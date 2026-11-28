@@ -38,14 +38,6 @@ abbrev C3 := Fin 3 → ℂ
 
 /-- The real constant `chi0 = 19`. -/
 def chi0 : ℝ := 19
-/-- The real coupling constant `kappa = 1 / 63`. -/
-def kappa : ℝ := 1 / 63
-/-- The kinetic normalization of the `chi` field, the ratio `chi0 / kappa` (equal to `1197`). -/
-def chiKineticNormalization : ℝ := chi0 / kappa
-
-theorem chi_kinetic_normalization_eq_1197 :
-    chiKineticNormalization = 1197 := by
-  norm_num [chiKineticNormalization, chi0, kappa]
 
 /-- A configuration of two `C3`-valued fields `psi` and `chi` on the sites `Site`. -/
 structure State (Site : Type) where
@@ -74,6 +66,85 @@ structure Bond (Site : Type) where
 def density (v : C3) : ℝ :=
   ∑ component, Complex.normSq (v component)
 
+/-!
+The oriented plane order is `(01, 02, 12)`. The Euclidean cubical Hodge map
+sends vector coordinates `(x, y, z)` to bivector coordinates `(z, -y, x)`.
+The V3.6 research action uses one Euclidean Clifford metric on these two
+grades, so corresponding vector and bivector blades carry equal kinetic
+weight. The two fields remain distinct; this map selects a shared metric and
+does not identify their states.
+-/
+
+/-- The cubical Euclidean Hodge map from vector to oriented-bivector coordinates. -/
+def cubicalVectorToBivector (v : C3) : C3
+  | 0 => v 2
+  | 1 => -v 1
+  | _ => v 0
+
+/-- The inverse cubical Euclidean Hodge map from bivector to vector coordinates. -/
+def cubicalBivectorToVector (b : C3) : C3
+  | 0 => b 2
+  | 1 => -b 1
+  | _ => b 0
+
+theorem cube_bivector_to_vector_left_inverse (v : C3) :
+    cubicalBivectorToVector (cubicalVectorToBivector v) = v := by
+  funext component
+  fin_cases component <;>
+    simp [cubicalVectorToBivector, cubicalBivectorToVector]
+
+theorem cube_vector_to_bivector_left_inverse (b : C3) :
+    cubicalVectorToBivector (cubicalBivectorToVector b) = b := by
+  funext component
+  fin_cases component <;>
+    simp [cubicalVectorToBivector, cubicalBivectorToVector]
+
+theorem cube_vector_bivector_density_isometry (v : C3) :
+    density (cubicalVectorToBivector v) = density v := by
+  simp [density, cubicalVectorToBivector, Fin.sum_univ_three]
+  ring
+
+theorem cube_bivector_vector_density_isometry (b : C3) :
+    density (cubicalBivectorToVector b) = density b := by
+  simp [density, cubicalBivectorToVector, Fin.sum_univ_three]
+  ring
+
+/-- A vector and corresponding bivector equipped with the common cubical metric. -/
+structure CubicalVectorBivectorFiber where
+  /-- The vector-grade component. -/
+  vector : C3
+  /-- The bivector-grade component. -/
+  bivector : C3
+
+/-- The sum of the vector- and bivector-grade densities in the common cubical metric. -/
+def cubicalCliffordKineticDensity
+    (fiber : CubicalVectorBivectorFiber) : ℝ :=
+  density fiber.vector + density fiber.bivector
+
+/-- A fixed unit vector used to evaluate the relative grade weight. -/
+def cubicalReferenceUnitVector : C3
+  | 0 => 1
+  | _ => 0
+
+/-- The relative `chi` kinetic weight computed from corresponding unit-blade norms. -/
+def chiKineticNormalization : ℝ :=
+  density (cubicalVectorToBivector cubicalReferenceUnitVector) /
+    density cubicalReferenceUnitVector
+
+/-- The reciprocal parameterization `chi0 / chiKineticNormalization`. -/
+def kappa : ℝ := chi0 / chiKineticNormalization
+
+theorem chi_kinetic_normalization_eq_one :
+    chiKineticNormalization = 1 := by
+  rw [chiKineticNormalization,
+    cube_vector_bivector_density_isometry cubicalReferenceUnitVector]
+  norm_num [density, cubicalReferenceUnitVector, Fin.sum_univ_three,
+    Complex.normSq]
+
+theorem kappa_eq_nineteen : kappa = 19 := by
+  rw [kappa, chi_kinetic_normalization_eq_one]
+  norm_num [chi0]
+
 /-- The Hermitian inner product `∑ i, conj (u i) * v i`, conjugate-linear in `u`. -/
 def inner (u v : C3) : ℂ :=
   ∑ component, star (u component) * v component
@@ -87,6 +158,18 @@ with the `chi` contribution weighted by `B`. -/
 def kinetic [Fintype Site] (B : ℝ) (velocity : Velocity Site) : ℝ :=
   (∑ site, density (velocity.psiDot site)) / 2 +
     B * (∑ site, density (velocity.chiDot site)) / 2
+
+/-- The V3.6 kinetic energy with the geometrically selected relative weight. -/
+def v36ResearchKinetic [Fintype Site] (velocity : Velocity Site) : ℝ :=
+  kinetic chiKineticNormalization velocity
+
+theorem v36_research_kinetic_has_equal_grade_weights [Fintype Site]
+    (velocity : Velocity Site) :
+    v36ResearchKinetic velocity =
+      (∑ site, density (velocity.psiDot site)) / 2 +
+        (∑ site, density (velocity.chiDot site)) / 2 := by
+  rw [v36ResearchKinetic, kinetic, chi_kinetic_normalization_eq_one]
+  ring
 
 theorem density_nonnegative (v : C3) : 0 ≤ density v := by
   unfold density

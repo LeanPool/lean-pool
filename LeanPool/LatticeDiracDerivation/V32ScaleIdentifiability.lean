@@ -12,7 +12,7 @@ Upstream source is dual-licensed under MIT or CC0 1.0; used here under MIT.
 module
 
 public import LeanPool.LatticeDiracDerivation.V32NonrelativisticLimit
-public import LeanPool.LatticeDiracDerivation.V2.UniformVacuumCurrentBridge
+public import LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge
 
 /-! # V3.2 Stage 12: native rest mass and physical-scale identifiability -/
 

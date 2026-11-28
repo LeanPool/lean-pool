@@ -6,15 +6,20 @@ Authors: G. D. Partin
 
 module
 
-public import LeanPool.LatticeDiracDerivation.V35CompleteCovariantObservables
+public import LeanPool.LatticeDiracDerivation.V36CompleteGeometricallyNormalizedAction
 
 /-!
-# Free Dirac covariance and observables from a reciprocal C19 lattice action
+# Geometrically normalized free Dirac sector from a reciprocal C19 lattice action
 
-Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/43859849eb6ed37e16c802fbae3fd50dd731665c
+Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/ba2cc3616cda93a80fe7140b5ede762bf52567e0
 Authors: G. D. Partin
 Status: verified
-Main declarations: `LeanDirac.V2.v35_complete_covariant_observables`,
+Main declarations: `LeanDirac.V2.v36_complete_geometrically_normalized_action`,
+  `LeanDirac.V2.v36_live_research_action_mode_to_free_dirac`,
+  `LeanDirac.V2.v36_cubical_vector_bivector_isometry`,
+  `LeanDirac.V2.v36_equal_inherited_metric_forces_B_one`,
+  `LeanDirac.V2.v36_candidate_radial_frequency_squares_strictly_ordered`,
+  `LeanDirac.V2.v35_complete_covariant_observables`,
   `LeanDirac.V2.v35_antiparticle_spin_sum_is_negative_pole`,
   `LeanDirac.V2.v35_lorentz_word_covariant`, `LeanDirac.V2.v35_lorentz_word_preserves_solutions`,
   `LeanDirac.V2.v35_fierz_completeness`, `LeanDirac.V2.v35_on_shell_pauli_lubanski_spin_half`,

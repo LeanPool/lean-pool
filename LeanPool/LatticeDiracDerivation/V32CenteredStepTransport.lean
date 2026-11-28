@@ -12,8 +12,8 @@ Upstream source is dual-licensed under MIT or CC0 1.0; used here under MIT.
 module
 
 public import LeanPool.LatticeDiracDerivation.V32TransportObservables
-public import LeanPool.LatticeDiracDerivation.V2.UniformVacuumVerletDispersion
-public import LeanPool.LatticeDiracDerivation.V2.UniformVacuumVerletStability
+public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletDispersion
+public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletStability
 
 /-! # V3.2 Stage 15: exact centered-step spectrum -/
 
