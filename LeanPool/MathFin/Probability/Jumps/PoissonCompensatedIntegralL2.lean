@@ -30,8 +30,10 @@ computation, not a definitional identity.
 
 Design mirrors our continuous Itô `ito_isometry_discrete`; the PRM kernel is from
 `Probability/Jumps/PoissonCompensatedIsometryAdapted` (PRM field shape consulted from
-`cgarryZA/LevyStochCalc`, cited). LevyStochCalc states this isometry as its cited axiom #6; here it
-is proved. References: Applebaum, *Lévy Processes and Stochastic Calculus*, CUP 2009, Thm 4.2.3.
+`cgarryZA/LevyStochCalc`, cited). This file gives the isometry for simple
+integrands on the stated time and mark partitions. The related LevyStochCalc
+theorem `itoIsometry_compensated_unified_existence` includes an isometry for
+progressively measurable integrands.
 
 ## Main results
 
@@ -42,7 +44,8 @@ is proved. References: Applebaum, *Lévy Processes and Stochastic Calculus*, CUP
 ## References
 
 * [Applebaum (2009)][Applebaum2009], Thm 4.2.3
-* [*cgarryZA/LevyStochCalc*][LevyStochCalc], cited axiom #6
+* [*cgarryZA/LevyStochCalc*][LevyStochCalc], `itoIsometry_compensated_unified_existence`
+  (related Itô–Lévy isometry for progressively measurable integrands)
 
 ## Tags
 

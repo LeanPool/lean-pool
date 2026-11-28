@@ -28,7 +28,10 @@ pairing `integral_bilinear_pairing`, and the `extendOfNorm` CLM are built on the
 
 ## Provenance
 
-Mirrors the continuous `ItoIntegralL2` assembly; the compensated-integral content is our own.
+The linear extension mirrors the continuous `ItoIntegralL2` assembly. The norm
+identity is stated on the closure of marked simple integrands. LevyStochCalc's
+`itoIsometry_compensated_unified_existence` proves a related horizon-wise isometry
+as part of its càdlàg construction for progressively measurable integrands.
 
 ## Main definitions
 
@@ -55,7 +58,8 @@ Mirrors the continuous `ItoIntegralL2` assembly; the compensated-integral conten
 ## References
 
 * [Applebaum (2009)][Applebaum2009], Thm 4.2.3
-* [*cgarryZA/LevyStochCalc*][LevyStochCalc], cited axiom #6
+* [*cgarryZA/LevyStochCalc*][LevyStochCalc], `itoIsometry_compensated_unified_existence`
+  (related Itô–Lévy isometry for progressively measurable integrands)
 
 ## Tags
 
@@ -440,10 +444,9 @@ noncomputable def itoLevyIntegralL2 (N : PoissonRandomMeasure P ν) :
   refine LinearMap.extendOfNorm (E := ↥(levySimpleModule N)) (F := Lp ℝ 2 P) (intAssembly N) ?_
   exact embCorestrict N
 
-/-- **The Itô–Lévy `L²` isometry, in full generality** — LevyStochCalc's cited axiom #6: on the
-whole `L²` closure `levyClosure`, `‖itoLevyIntegralL2 H‖ = ‖H‖`. The compensated-Poisson stochastic
-integral is an `L²` isometry — proven on marked simple integrands (`assembly_isometry`, summing the
-overlapping-box bilinear pairing) and extended by continuity to their closure. -/
+/-- **Compensated-Poisson norm isometry on the closure of marked simple integrands.**
+The overlapping-box bilinear pairing proves the norm identity on marked simple
+integrands (`assembly_isometry`). The identity extends by continuity to `levyClosure`. -/
 theorem itoLevyIntegralL2_norm (N : PoissonRandomMeasure P ν) (H : levyClosure N) :
     ‖itoLevyIntegralL2 N H‖ = ‖H‖ := by
   have key : ∀ V : levySimpleModule N, ‖intAssembly N V‖ = ‖embCorestrict N V‖ :=

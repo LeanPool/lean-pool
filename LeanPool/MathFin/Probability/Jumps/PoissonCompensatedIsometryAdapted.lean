@@ -34,7 +34,9 @@ are the Brownian ones, stated once in `IndepIsometryKernel`.
 
 Design mirrors our continuous `ItoIsometryAdapted`; the PRM object is from
 `Probability/Jumps/PoissonRandomMeasure` (field shape consulted from `cgarryZA/LevyStochCalc`,
-cited). The isometry content is our own — LevyStochCalc states it as cited axiom #6.
+cited). This file proves the isometry on simple adapted integrands. The
+related LevyStochCalc theorem `itoIsometry_compensated_unified_existence`
+includes an isometry for progressively measurable integrands.
 
 ## Main definitions
 

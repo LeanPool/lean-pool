@@ -51,14 +51,14 @@ covers the structure every copula shares.
 * `IsCopula.measureReal_coord_le`: each coordinate is uniform, `C(vᵢ ≤ t) = t` on `[0, 1]`.
 * `IsCopula.ae_mem_Ioo`: almost every point of a copula lies in the open cube `(0, 1)^ι`.
 * `IsCopula.measureReal_Iic_le`, `IsCopula.sum_sub_le_measureReal_Iic`: the Fréchet–Hoeffding
-  bounds.
+  bounds (McNeil, Frey and Embrechts, 2015, Theorem 7.8).
 * `ext_of_measure_Iic_pi`: joint distribution functions determine probability laws on `ℝ^ι`.
 * `not_exists_isCopula_frechetLower`: for `d ≥ 3` the lower Fréchet bound is not a copula.
 
 ## References
 
 * [A. J. McNeil, R. Frey and P. Embrechts, *Quantitative Risk Management: Concepts, Techniques and
-  Tools*][McNeilFreyEmbrechts], Section 7.1.2; Theorem 7.7
+  Tools*][McNeilFreyEmbrechts], revised edition (2015), §7.1.1, Theorem 7.8.
 * [*QRM Exercise Book*][QRMExerciseBook], Ex. 7.3
 
 ## Tags

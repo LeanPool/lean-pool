@@ -89,9 +89,11 @@ noncomputable def gevCDF (ξ x : ℝ) : ℝ :=
   else if 0 < 1 + ξ * x then exp (-(1 + ξ * x) ^ (-1 / ξ))
   else if 0 < ξ then 0 else 1
 
-/-- A distribution function `F` lies in the **maximum domain of attraction** of `H` if there
-are normalizing constants `cₙ > 0` and `dₙ` with `F(cₙ x + dₙ)ⁿ → H(x)` for every `x`
-(MFE Definition 5.3). -/
+/-- Pointwise convergence of normalized powers of `F` to `H`. For a distribution
+function `F` and a continuous nondegenerate distribution function `H`, this is
+the maximum domain of attraction condition in McNeil, Frey and Embrechts (2015),
+Definition 5.2. The predicate accepts arbitrary functions and requires convergence
+at every `x`. -/
 def InMDA (F H : ℝ → ℝ) : Prop :=
   ∃ c d : ℕ → ℝ, (∀ n, 0 < c n) ∧
     ∀ x, Tendsto (fun n : ℕ ↦ F (c n * x + d n) ^ n) atTop (𝓝 (H x))

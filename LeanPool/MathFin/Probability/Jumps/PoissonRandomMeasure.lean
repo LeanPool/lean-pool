@@ -33,9 +33,11 @@ index shift (`(n+1)·pmf(n+1) = r·pmf(n)`), with no exp-series differentiation.
 
 The `PoissonRandomMeasure` structure's field shape is consulted from
 `cgarryZA/LevyStochCalc` (Apache-2.0), itself a faithful rendering of Applebaum Def. 2.3.1;
-the isometry developed on top (see `PoissonCompensatedIsometryAdapted` / `…IntegralL2`) is our
-own — LevyStochCalc states that isometry as its cited axiom #6, we prove it. References:
-Applebaum, *Lévy Processes and Stochastic Calculus*, CUP 2009, Def. 2.3.1 / Thm 4.2.3.
+the simple adapted-integrand isometry is in `PoissonCompensatedIsometryAdapted`
+and `PoissonCompensatedIntegralL2`. The related LevyStochCalc theorem
+`itoIsometry_compensated_unified_existence` includes an isometry for progressively
+measurable integrands. References: Applebaum, *Lévy Processes and Stochastic
+Calculus*, CUP 2009, Definition 2.3.1 and Theorem 4.2.3.
 
 ## Main definitions
 

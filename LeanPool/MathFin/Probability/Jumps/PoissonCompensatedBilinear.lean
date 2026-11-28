@@ -51,7 +51,8 @@ consulted from `cgarryZA/LevyStochCalc`, Apache-2.0, cited — a rendering of Ap
 ## References
 
 * [Applebaum (2009)][Applebaum2009], Thm 4.2.3
-* [*cgarryZA/LevyStochCalc*][LevyStochCalc], cited axiom #6
+* [*cgarryZA/LevyStochCalc*][LevyStochCalc], `itoIsometry_compensated_unified_existence`
+  (related Itô–Lévy isometry for progressively measurable integrands)
 
 ## Tags
 

@@ -31,12 +31,11 @@ cross terms vanish by `ν̂(boxᵢ ∩ boxⱼ) = 0` rather than an interval-over
 Mirrors our continuous `ItoIntegralL2.simpleProcessL2_norm_sq`; consumes B1
 (`compensated_simple_isometry`), whose Poisson-random-measure object's field shape is consulted from
 `cgarryZA/LevyStochCalc` (Apache-2.0, cited) — a faithful rendering of Applebaum 2009 Def. 2.3.1.
-The isometry proved here (and in B1) is our own: LevyStochCalc states it as its cited **axiom #6**
-(`itoIsometry_compensated_unified_existence`); we prove it. The extension to a continuous-integral
-CLM over the *characterised* predictable `L²` (their axiom #6 in full generality) needs a
-marked-predictable `σ`-algebra + density argument built from scratch for the PRM filtration — a
-declared, deferred Summit. Reference: Applebaum, *Lévy Processes and Stochastic Calculus*, CUP 2009,
-Thm 4.2.3.
+The statements here give the isometry for adapted coefficients on a marked
+time grid. `PoissonCompensatedIntegralOperator` extends a marked simple-integrand
+isometry to the closure of those integrands. LevyStochCalc's related theorem
+`itoIsometry_compensated_unified_existence` includes the isometry for progressively
+measurable square-integrable integrands.
 
 ## Main results
 
@@ -48,7 +47,8 @@ Thm 4.2.3.
 ## References
 
 * [Applebaum (2009)][Applebaum2009], Thm 4.2.3
-* [*cgarryZA/LevyStochCalc*][LevyStochCalc], cited axiom #6
+* [*cgarryZA/LevyStochCalc*][LevyStochCalc], `itoIsometry_compensated_unified_existence`
+  (related Itô–Lévy isometry for progressively measurable integrands)
 
 ## Tags
 

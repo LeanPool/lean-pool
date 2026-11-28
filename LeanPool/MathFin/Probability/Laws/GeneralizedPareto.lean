@@ -80,14 +80,15 @@ variable {ξ β x : ℝ}
 
 /-! ### The tail and distribution functions -/
 
-/-- The **generalized Pareto tail function** `Gbar_{ξ,β}(x) = (1 + ξx/β)^{−1/ξ}` on the support,
-and `e^{−x/β}` when `ξ = 0`. It equals `1` for `x ≤ 0` and `0` beyond the right endpoint
-`−β/ξ` when `ξ < 0`. -/
+/-- For positive scale `β`, the **generalized Pareto tail function** is
+`Gbar_{ξ,β}(x) = (1 + ξx/β)^{−1/ξ}` on the support and `e^{−x/β}` when `ξ = 0`.
+It equals `1` for `x ≤ 0` and `0` beyond the right endpoint `−β/ξ` when `ξ < 0`. -/
 noncomputable def gpdTail (ξ β x : ℝ) : ℝ :=
   if ξ = 0 then exp (-(max x 0 / β)) else max (1 + ξ * (max x 0 / β)) 0 ^ (-1 / ξ)
 
-/-- The **generalized Pareto distribution function** `G_{ξ,β} = 1 − Gbar_{ξ,β}`
-(MFE Definition 5.14). -/
+/-- For positive scale `β`, the **generalized Pareto distribution function** is
+`G_{ξ,β} = 1 − Gbar_{ξ,β}` (McNeil, Frey and Embrechts, 2015,
+Definition 5.16, equation (5.8)). -/
 noncomputable def gpdCDF (ξ β x : ℝ) : ℝ :=
   1 - gpdTail ξ β x
 

@@ -108,13 +108,6 @@ namespace MathFin
 open Real Matrix
 open scoped Matrix.Norms.Operator
 
-/- MathFin commits to the `L∞` operator norm as *the* norm on square matrices (the only matrix norm
-the library uses), so downstream consumers — and the benchmark snippets that re-export the results
-below — get `NormedAddCommGroup`/`NormedSpace (Matrix n n ℝ)` without re-opening the scope. Mathlib
-keeps these `scoped` only because three matrix norms compete upstream; MathFin has no such conflict,
-so promoting them to global instances introduces no diamond. -/
-attribute [instance] Matrix.linftyOpNormedAddCommGroup Matrix.linftyOpNormedSpace
-
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ## §1  Abstract matrix Riccati closed form (spectral reduction) -/
