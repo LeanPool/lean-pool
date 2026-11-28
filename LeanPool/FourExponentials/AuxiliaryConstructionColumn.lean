@@ -35,9 +35,13 @@ open Filter Topology
 
 /-- **The construction, one algebraic column.** Let $x_1,x_2,y_1,y_2$ satisfy the column hypotheses.
 Then there are a transcendental $\omega$, and functions $\sigma_1,\sigma_2$ and constants
-$a_1,a_2\ge1$ satisfying the hypotheses of Theorem , such that for every $C$ and every large $N$
+$a_1,a_2\ge1$ satisfying the hypotheses of `FourExponentials.transcendence_criterion`, such that for
+every $C$
+and every large $N$
 there are natural numbers $S,T,R_1,R_2,S'$, coefficients $c(i,j,h)\in\mathbb{C}$ ($i<S$, $j,h<T$),
-not all zero, and $\lambda>0$ with the two properties listed in Lemma , for these $x_1,x_2,y_1,y_2$.
+not all zero, and $\lambda>0$ with the two properties listed in
+`FourExponentials.auxiliary_construction`, for
+these $x_1,x_2,y_1,y_2$.
 -/
 theorem auxiliary_construction_column :
     ∀ x₁ x₂ y₁ y₂ : ℂ, LinearIndependent ℚ ![x₁, x₂] → LinearIndependent ℚ ![y₁, y₂] →

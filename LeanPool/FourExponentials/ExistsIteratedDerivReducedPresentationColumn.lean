@@ -12,6 +12,7 @@ public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Set
 public import Mathlib.Tactic.SplitIfs
+public import LeanPool.FourExponentials.ExistsIteratedDerivReducedPresentation
 
 /-!
 # The derivatives with integer unknowns, reduced modulo `Q`, in the column case
@@ -40,48 +41,10 @@ proof accepted on Prove2Me as `FourExp.exists_iteratedDeriv_reduced_presentation
 
 namespace FourExponentials
 
-namespace ExistsIteratedDerivReducedPresentationColumn
-
-open Polynomial
-
-/-- The monomial `X^μ Y^ν` has length one. -/
-lemma exists_iteratedDeriv_reduced_presentation_column_length_monomial (μ ν : ℕ) :
-    ∑ k ∈ (C (X ^ μ) * X ^ ν : ℤ[X][X]).support,
-      ∑ i ∈ ((C (X ^ μ) * X ^ ν : ℤ[X][X]).coeff k).support,
-        (((C (X ^ μ) * X ^ ν : ℤ[X][X]).coeff k).coeff i).natAbs = 1 := by
-  rw [C_mul_X_pow_eq_monomial, support_monomial _ (pow_ne_zero _ X_ne_zero), Finset.sum_singleton,
-    coeff_monomial_same, support_X_pow, Finset.sum_singleton, coeff_X_pow_self]
-  rfl
-
-/-- Multiplying by `X^μ Y^ν` raises the `X`-degrees of the coefficients by at most `μ` and the
-`Y`-degree by at most `ν`. -/
-lemma exists_iteratedDeriv_reduced_presentation_column_monomial_mul_degrees (P : ℤ[X][X]) (μ ν : ℕ)
-    {e n : ℕ}
-    (he : ∀ k, (P.coeff k).natDegree ≤ e) (hn : P.natDegree ≤ n) :
-    (∀ k, ((C (X ^ μ) * X ^ ν * P).coeff k).natDegree ≤ μ + e) ∧
-      (C (X ^ μ) * X ^ ν * P).natDegree ≤ ν + n := by
-  refine ⟨fun k => ?_, ?_⟩
-  · rw [mul_assoc, coeff_C_mul, coeff_X_pow_mul']
-    refine natDegree_mul_le.trans ?_
-    split_ifs
-    · exact add_le_add (natDegree_X_pow_le μ) (he _)
-    · rw [natDegree_zero, add_zero]
-      exact (natDegree_X_pow_le μ).trans (Nat.le_add_right μ e)
-  · calc (C (X ^ μ) * X ^ ν * P).natDegree
-        ≤ (C (X ^ μ) * X ^ ν : ℤ[X][X]).natDegree + P.natDegree := natDegree_mul_le
-      _ ≤ ((C (X ^ μ) : ℤ[X][X]).natDegree + (X ^ ν : ℤ[X][X]).natDegree) + P.natDegree :=
-          Nat.add_le_add_right natDegree_mul_le _
-      _ ≤ (0 + ν) + n := by
-          gcongr
-          · exact (natDegree_C _).le
-          · exact natDegree_X_pow_le ν
-      _ = ν + n := by ring
-
-end ExistsIteratedDerivReducedPresentationColumn
-
-open Polynomial ExistsIteratedDerivReducedPresentationColumn in
-/-- **Reduced presentations, one algebraic column.** In the setting of Lemma , let moreover
-$Q\in\mathbb{Z}[X][Y]$ be monic in $Y$ with $\varphi(Q)=0$. Then the conclusion of Lemma holds with
+/-- **Reduced presentations, one algebraic column.** In the setting of
+`FourExponentials.exists_iteratedDeriv_presentation_column`, let moreover
+$Q\in\mathbb{Z}[X][Y]$ be monic in $Y$ with $\varphi(Q)=0$. Then the conclusion of
+`FourExponentials.exists_iteratedDeriv_reduced_presentation` holds with
 the $X$-degree bound $M+c(1+m+S+Ta)$ in place of $M+c(1+m+S)$. -/
 theorem exists_iteratedDeriv_reduced_presentation_column
     (x₁ x₂ y₁ y₂ : ℂ)
@@ -114,94 +77,11 @@ theorem exists_iteratedDeriv_reduced_presentation_column
             ((a : ℂ) * y₁ + (b : ℂ) * y₂) =
           Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁
             (∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T, ∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-              Polynomial.C (Polynomial.C (q i j k μ ν)) * R i j k μ ν) := by
-  obtain ⟨c₄, h4⟩ := exists_iteratedDeriv_presentation_column x₁ x₂ y₁ y₂ hexp₂ ω ω₁
-    D E G H hD hE hG hH
-  obtain ⟨C₀, h3⟩ := Transcendence.exists_modByMonic_length_le Q
-  -- `Q ≠ 1`, since `φ(Q) = 0`
-  have hQ1 : Q ≠ 1 := by
-    rintro rfl
-    rw [eval₂_one] at hQroot
-    exact one_ne_zero hQroot
-  refine ⟨C₀ + Q.natDegree + 2 * c₄ + C₀ * Q.natDegree + C₀ * c₄ + 1,
-    fun S T M a b m => ?_⟩
-  set c := C₀ + Q.natDegree + 2 * c₄ + C₀ * Q.natDegree + C₀ * c₄ + 1 with hc
-  obtain ⟨Λ, hΛ, hΛn, P, hPl, hPx, hPy, hPid⟩ := h4 S T a b m
-  have hTa : T * a ≤ T * (a + b) := Nat.mul_le_mul_left T (Nat.le_add_right a b)
-  set X' := 1 + m + S + T * (a + b) with hX'
-  set Y' := 1 + m + S + T + a + b with hY'
-  set Z' := 1 + m + S + T * a with hZ'
-  set Z := 1 + m + S with hZ
-  have hZ'1 : 1 ≤ Z' := by omega
-  have hZX : Z' ≤ X' := by omega
-  have hZY : 1 ≤ Y' := by omega
-  have hc1 : 1 ≤ c := by omega
-  refine ⟨Λ, hΛ, ?_, fun i j k μ ν => (C (X ^ (μ : ℕ)) * X ^ (ν : ℕ) * P i j k) %ₘ Q,
-    fun i j k μ ν => natDegree_modByMonic_lt _ hQm hQ1, fun i j k μ ν => ?_,
-    fun i j k μ ν r => ?_, fun q => ?_⟩
-  · -- the factor `Λ`: `c₄^(c₄ X') ≤ c^(c X')`
-    refine hΛn.trans ?_
-    calc (c₄ : ℝ) ^ (c₄ * X') ≤ (c : ℝ) ^ (c₄ * X') :=
-          pow_le_pow_left₀ (Nat.cast_nonneg _) (by exact_mod_cast (by omega : c₄ ≤ c)) _
-      _ ≤ (c : ℝ) ^ (c * X') :=
-          pow_le_pow_right₀ (by exact_mod_cast hc1) (Nat.mul_le_mul_right _ (by omega))
-  · -- the length: `C₀^(deg Q + c₄ Z') c₄^(c₄ X') Y'^(c₄ Z) ≤ c^(c X') Y'^(c Z)`
-    obtain ⟨hsx, hsy⟩ := exists_iteratedDeriv_reduced_presentation_column_monomial_mul_degrees (P i
-        j k) μ ν (hPx i j k) (hPy i j k)
-    have hν : (ν : ℕ) + c₄ * Z' ≤ Q.natDegree + c₄ * Z' := by have := ν.2; omega
-    have hmul := Transcendence.length_mul_le
-      (C (X ^ (μ : ℕ)) * X ^ (ν : ℕ)) (P i j k)
-    rw [exists_iteratedDeriv_reduced_presentation_column_length_monomial, one_mul] at hmul
-    refine ((h3 _ _ _ _ (hmul.trans (hPl i j k)) hsx (hsy.trans hν)).1).trans ?_
-    have hexp1 : Q.natDegree + c₄ * Z' + c₄ * X' ≤ c * X' := by
-      have h1 : Q.natDegree ≤ Q.natDegree * X' := Nat.le_mul_of_pos_right _ (by omega)
-      have h2 : c₄ * Z' ≤ c₄ * X' := Nat.mul_le_mul_left _ hZX
-      have h3 := Nat.mul_le_mul_right X' (show Q.natDegree + c₄ + c₄ ≤ c by omega)
-      rw [Nat.add_mul, Nat.add_mul] at h3
-      omega
-    calc C₀ ^ (Q.natDegree + c₄ * Z') * (c₄ ^ (c₄ * X') * Y' ^ (c₄ * Z))
-        ≤ c ^ (Q.natDegree + c₄ * Z') * (c ^ (c₄ * X') * Y' ^ (c₄ * Z)) :=
-          Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) _)
-            (Nat.mul_le_mul_right _ (Nat.pow_le_pow_left (by omega) _))
-      _ = c ^ (Q.natDegree + c₄ * Z' + c₄ * X') * Y' ^ (c₄ * Z) := by ring
-      _ ≤ c ^ (c * X') * Y' ^ (c * Z) :=
-          Nat.mul_le_mul (Nat.pow_le_pow_right hc1 hexp1)
-            (Nat.pow_le_pow_right hZY (Nat.mul_le_mul_right _ (by omega)))
-  · -- the `X`-degree: `μ + c₄ Z' + C₀ (ν + c₄ Z') ≤ M + c Z'`
-    obtain ⟨hsx, hsy⟩ := exists_iteratedDeriv_reduced_presentation_column_monomial_mul_degrees (P i
-        j k) μ ν (hPx i j k) (hPy i j k)
-    have hmul := Transcendence.length_mul_le
-      (C (X ^ (μ : ℕ)) * X ^ (ν : ℕ)) (P i j k)
-    rw [exists_iteratedDeriv_reduced_presentation_column_length_monomial, one_mul] at hmul
-    refine ((h3 _ _ _ _ (hmul.trans (hPl i j k)) hsx hsy).2 r).trans ?_
-    have hμ : (μ : ℕ) ≤ M := μ.2.le
-    have hν : (ν : ℕ) ≤ Q.natDegree := ν.2.le
-    have h1 : C₀ * ((ν : ℕ) + c₄ * Z') ≤ C₀ * Q.natDegree * Z' + C₀ * c₄ * Z' := by
-      have e1 : C₀ * (ν : ℕ) ≤ C₀ * Q.natDegree * Z' :=
-        (Nat.mul_le_mul_left C₀ hν).trans (Nat.le_mul_of_pos_right _ hZ'1)
-      have e2 : C₀ * ((ν : ℕ) + c₄ * Z') = C₀ * ν + C₀ * c₄ * Z' := by ring
-      omega
-    have h2 := Nat.mul_le_mul_right Z' (show c₄ + C₀ * Q.natDegree + C₀ * c₄ ≤ c by omega)
-    rw [Nat.add_mul, Nat.add_mul] at h2
-    omega
-  · -- the identity: `φ((X^μ Y^ν P) mod Q) = ω^μ ω₁^ν φ(P)` because `φ(Q) = 0`
-    have key := hPid (fun i j k => ∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-      ((q i j k μ ν : ℤ) : ℂ) * ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ))
-    refine key.trans ?_
-    have hφ : ∀ (P : ℤ[X][X]) (μ ν : ℕ),
-        eval₂ (eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ ((C (X ^ μ) * X ^ ν * P) %ₘ Q) =
-          ω ^ μ * ω₁ ^ ν * eval₂ (eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ P := by
-      intro P μ ν
-      have h := congrArg (eval₂ (eval₂RingHom (Int.castRingHom ℂ) ω) ω₁)
-        (modByMonic_add_div (C (X ^ μ) * X ^ ν * P) Q)
-      rw [eval₂_add, eval₂_mul, hQroot, zero_mul, add_zero] at h
-      rw [h]
-      simp only [eval₂_mul, eval₂_C, eval₂_X_pow, coe_eval₂RingHom]
-    simp only [eval₂_finsetSum, eval₂_mul, eval₂_C, hφ, coe_eval₂RingHom, Int.coe_castRingHom,
-      Finset.sum_mul]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
-      Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun μ _ =>
-        Finset.sum_congr rfl fun ν _ => ?_
-    ring
+              Polynomial.C (Polynomial.C (q i j k μ ν)) * R i j k μ ν) :=
+  reduce_presentation x₁ x₂ y₁ y₂ ω ω₁ Q hQm hQroot (fun S T a m => 1 + m + S + T * a)
+    (fun S T a m => show 1 ≤ 1 + m + S + T * a by omega)
+    (fun S T a b m => show 1 + m + S + T * a ≤ 1 + m + S + T * (a + b) by
+      have := Nat.mul_le_mul_left T (Nat.le_add_right a b); omega)
+    (exists_iteratedDeriv_presentation_column x₁ x₂ y₁ y₂ hexp₂ ω ω₁ D E G H hD hE hG hH)
 
 end FourExponentials
