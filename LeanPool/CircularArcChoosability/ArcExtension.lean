@@ -23,7 +23,7 @@ lies on `T_w` exactly when `w` is the strict minimiser of `fract (x - a z)` over
 `Q v = {w | InT w (a v)}`, and we prove:
 * `inT_of_onArc`: `X_w ⊆ T_w`;
 * `inT_edge`: two half-open arcs through a common point: one contains the start of the other;
-* `existsUnique_inT`: each colour class has exactly one `T_w` through each point.
+* `exists_inT` and `inT_unique`: each colour class has exactly one `T_w` through each point.
 -/
 
 @[expose] public section

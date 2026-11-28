@@ -3,6 +3,14 @@ Copyright (c) 2026 Ming-Chih Kao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ming-Chih Kao
 -/
+
+/-
+`IsKChoosable` is adapted from `SimpleGraph.IsKChoosable` in formal-conjectures.
+Copyright 2026 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0.
+https://github.com/google-deepmind/formal-conjectures
+This port places the definition in the `CircularArcChoosability` namespace.
+-/
 module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
