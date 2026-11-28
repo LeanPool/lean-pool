@@ -25,7 +25,7 @@ source:
   - Michel Waldschmidt
   url: https://github.com/carlok/four-exponentials-palomar
   github_repo: carlok/four-exponentials-palomar
-  commit: 8eb91e1664667ce90fa4f59272921c228f27d485
+  commit: 54998b27ea7a0a385e7e2ba1ee647dde429aacc2
   announcement: https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000054&version=1
   announcement_date: '2026-11-28'
   citation: 'M. Waldschmidt, Solution du huitième problème de Schneider, J. Number Theory 5 (1973),
