@@ -42,6 +42,8 @@ namespace FastDynamo
 
 noncomputable section
 
+attribute [local irreducible] associatedFormProdGraphDefect
+
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal
 
@@ -103,6 +105,15 @@ omit [CompleteSpace V] in
   rfl
 
 omit [CompleteSpace V] in
+private theorem associatedFormProdOperator_pencil_apply (j : V →L[ℂ] X)
+    (hj : Function.Injective j) (hdense : DenseRange j) (a : ComplexForm V) (z : ℂ)
+    (d : AssociatedFormProdDomain j a) :
+    (associatedFormProdOperator j hj hdense a).pencil z d = z • j d.1.1 + d.1.2 := by
+  simp only [DomainOperator.pencil, sub_apply, smul_apply,
+    associatedFormProdOperator_embedding_apply, associatedFormProdOperator_op_apply,
+    sub_neg_eq_add]
+
+omit [CompleteSpace V] in
 /-- The domain-valued solution map is a right inverse of the operator pencil. -/
 theorem formPencilDomainInverse_right_apply (j : V →L[ℂ] X) (hj : Function.Injective j)
     (hdense : DenseRange j) (a : ComplexForm V) (z : ℂ) (R : X →L[ℂ] V)
@@ -119,10 +130,10 @@ theorem formPencilDomainInverse_right_apply (j : V →L[ℂ] X) (hj : Function.I
       z • j (formPencilDomainInverse j a z R hR f).1.1 +
         (formPencilDomainInverse j a z R hR f).1.2 := by
     simp only [DomainOperator.pencil, sub_apply, smul_apply,
-      associatedFormProdOperator_embedding_apply, associatedFormProdOperator_op_apply]
-    module
-  rw [hpencil, hfst, hsnd]
-  module
+      associatedFormProdOperator_embedding_apply, associatedFormProdOperator_op_apply,
+      sub_neg_eq_add]
+  rw [hpencil, hfst, hsnd, add_comm]
+  exact sub_add_cancel _ _
 
 omit [CompleteSpace V] in
 /-- Injectivity of the pencil form identifies the first graph coordinate of any graph element
@@ -135,11 +146,8 @@ theorem formPencilDomainInverse_fst_of_injective (j : V →L[ℂ] X) (hj : Funct
     (d : AssociatedFormProdDomain j a) :
     R ((associatedFormProdOperator j hj hdense a).pencil z d) = d.1.1 := by
   set f : X := (associatedFormProdOperator j hj hdense a).pencil z d with hf
-  have hfval : f = z • j d.1.1 + d.1.2 := by
-    rw [hf]
-    simp only [DomainOperator.pencil, sub_apply, smul_apply,
-      associatedFormProdOperator_embedding_apply, associatedFormProdOperator_op_apply]
-    module
+  have hfval : f = z • j d.1.1 + d.1.2 :=
+    associatedFormProdOperator_pencil_apply j hj hdense a z d
   have hdiff : R f - d.1.1 = 0 := by
     apply hinj
     intro phi
@@ -169,19 +177,15 @@ theorem formPencilDomainInverse_left_apply (j : V →L[ℂ] X) (hj : Function.In
     formPencilDomainInverse j a z R hR
         ((associatedFormProdOperator j hj hdense a).pencil z d) = d := by
   set f : X := (associatedFormProdOperator j hj hdense a).pencil z d with hf
-  have hfval : f = z • j d.1.1 + d.1.2 := by
-    rw [hf]
-    simp only [DomainOperator.pencil, sub_apply, smul_apply,
-      associatedFormProdOperator_embedding_apply, associatedFormProdOperator_op_apply]
-    module
+  have hfval : f = z • j d.1.1 + d.1.2 :=
+    associatedFormProdOperator_pencil_apply j hj hdense a z d
   have hRf : R f = d.1.1 :=
     formPencilDomainInverse_fst_of_injective j hj hdense a z R hR hinj d
   apply Subtype.ext
   rw [formPencilDomainInverse_val, formPencilGraphPair_apply, hRf]
   refine Prod.ext rfl ?_
   change f - z • j d.1.1 = d.1.2
-  rw [hfval]
-  module
+  rw [hfval, add_sub_cancel_left]
 
 /-- The chosen domain-valued inverse family, junk outside the parameter set. -/
 def formPencilInvFamily (j : V →L[ℂ] X) (a : ComplexForm V) {S : Set ℂ}

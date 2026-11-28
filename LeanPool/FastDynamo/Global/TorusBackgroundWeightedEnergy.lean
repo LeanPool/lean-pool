@@ -610,25 +610,25 @@ theorem growth_mul_eps_gradientEnergy_le (D : BackgroundCoercivity β u ε K z S
   have hge := D.re_inner_pencil_ge h
   have hle := D.re_inner_pencil_le h
   have hgn := D.growth_mul_norm_le h
-  have hmul : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-  have hf := norm_nonneg ((horizontalInductionOperator u ε K).pencil z h)
   have hgN2 : 0 ≤ D.growth * ‖transverseH2Embedding h‖ ^ 2 :=
     mul_nonneg D.growth_pos.le (sq_nonneg _)
-  have hE1 : ε * transverseGradientEnergy h ≤
+  have hgrad : ε * transverseGradientEnergy h ≤
       2 * (Real.sqrt 2 * ‖transverseH2Embedding h‖ *
         ‖(horizontalInductionOperator u ε K).pencil z h‖) := by
-    linarith
-  have hE2 : D.growth * (ε * transverseGradientEnergy h) ≤
-      D.growth * (2 * (Real.sqrt 2 * ‖transverseH2Embedding h‖ *
-        ‖(horizontalInductionOperator u ε K).pencil z h‖)) :=
-    mul_le_mul_of_nonneg_left hE1 D.growth_pos.le
-  have hE4 : 2 * Real.sqrt 2 *
-        ‖(horizontalInductionOperator u ε K).pencil z h‖ *
-          (D.growth * ‖transverseH2Embedding h‖) ≤
-      2 * Real.sqrt 2 * ‖(horizontalInductionOperator u ε K).pencil z h‖ *
-        (Real.sqrt 2 * ‖(horizontalInductionOperator u ε K).pencil z h‖) :=
-    mul_le_mul_of_nonneg_left hgn (by positivity)
-  nlinarith [hE2, hE4, hmul]
+    linarith only [hge, hle, hgN2]
+  have combine (growth state forcing : ℝ) (hf : 0 ≤ forcing)
+      (hstate : growth * state ≤ Real.sqrt 2 * forcing) :
+      growth * (2 * (Real.sqrt 2 * state * forcing)) ≤ 4 * forcing ^ 2 := by
+    calc
+      _ = (2 * Real.sqrt 2 * forcing) * (growth * state) := by ring
+      _ ≤ (2 * Real.sqrt 2 * forcing) * (Real.sqrt 2 * forcing) :=
+        mul_le_mul_of_nonneg_left hstate (by positivity)
+      _ = 2 * (Real.sqrt 2 * Real.sqrt 2) * forcing ^ 2 := by ring
+      _ = _ := by
+        rw [Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+        norm_num
+  exact (mul_le_mul_of_nonneg_left hgrad D.growth_pos.le).trans
+    (combine _ _ _ (norm_nonneg _) hgn)
 
 /-- The constant of `eq:bg-resolvent` in terms
 of the retained growth rate `g`: `‖h‖₂ + √ε‖∇_⊥h‖₂ ≤ (√2/g + 2/√g)‖f‖₂`. -/

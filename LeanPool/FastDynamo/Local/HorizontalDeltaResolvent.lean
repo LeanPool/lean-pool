@@ -46,6 +46,8 @@ namespace FastDynamo
 
 noncomputable section
 
+attribute [local irreducible] associatedFormProdGraphDefect
+
 open MeasureTheory Metric Set
 
 /-- A family continuous on a compact parameter set is uniformly bounded in norm there.  This

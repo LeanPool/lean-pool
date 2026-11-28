@@ -45,6 +45,8 @@ What is *not* proved here is the distributional identity itself; it is stated ve
 noncomputable section
 
 namespace FastDynamo
+
+attribute [local irreducible] associatedFormProdGraphDefect
 namespace HorizontalMode
 
 open Complex MeasureTheory Metric Set
