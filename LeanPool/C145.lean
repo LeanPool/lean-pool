@@ -87,7 +87,10 @@ Source: url:https://github.com/VanGogh7777/c145-lean/blob/75d25568c084c8aab4faee
 Authors: Mark Gladden
 Status: verified
 Main declarations: `C145.PaperActualResponse.selected_response_theoremA_graph`,
-  `C145N6Frame.literal_N6_original_graph_identification`
+  `C145N6Frame.literal_N6_original_graph_identification`,
+  `C145.GraphSpectralRealization.ordinary_C2_jets_determine_small_graph`,
+  `C145DRE8.ordinary_C2_jets_determine_theoremC_graph`, `C145DRE8.physical_slice_rigidity`,
+  `C145DRE8.ker_physicalGridMap`, `C145DRE8.paper_fixed_calibration_stability`
 Tags: graph identification, inverse problems, reaction diffusion
-MSC: 93B30, 05C50
+MSC: 93B30, 05C50, 15A69, 15A29
 -/
