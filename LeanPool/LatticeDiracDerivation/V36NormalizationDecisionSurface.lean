@@ -21,8 +21,8 @@ This stage records why the live action is selected geometrically rather than
 numerically.  All three positive values satisfy the same free transverse
 tangent theorem, so free Dirac cannot choose among them.  The common
 Euclidean Clifford metric selects `B = 1`; the other values are controls with
-different nonlinear chi response.  Electron mobility and an Einstein-limit
-normalization remain independent validation obligations.
+different values of the candidate radial frequency formula. Electron mobility
+and an Einstein-limit normalization remain independent validation obligations.
 -/
 
 @[expose] public section

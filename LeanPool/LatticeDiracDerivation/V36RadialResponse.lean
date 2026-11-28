@@ -15,12 +15,12 @@ module
 public import LeanPool.LatticeDiracDerivation.V36KineticMetricClassification
 
 /-!
-# V3.6 Stage 5: radial-response consequences
+# V3.6 Stage 5: candidate radial frequency formulas
 
-The local chi potential already present in the repository fixes the radial
-restoring coefficient.  Combining it with a normalization pair yields the
-candidate squared small-oscillation frequencies.  No candidate is selected
-from numerical performance.
+This module identifies the on-site chi potential on the radial slice,
+expands a candidate force polynomial at the vacuum, and compares candidate
+squared-frequency formulas for the three normalizations. Deriving the
+candidates from the action's radial equation of motion remains open.
 -/
 
 @[expose] public section
@@ -50,7 +50,7 @@ theorem v36_radial_scalar_potential_is_native_site_slice (q : ℝ) :
     density, Fin.sum_univ_three, Complex.normSq]
   ring
 
-/-- Restoring force on the pure radial chi slice. -/
+/-- Candidate restoring force on the pure radial chi slice. -/
 def v36RadialScalarForce (q : ℝ) : ℝ :=
   -(q^2 - chi0^2) * q
 
@@ -60,11 +60,11 @@ theorem v36_radial_force_expansion (eps : ℝ) :
   simp [v36RadialScalarForce]
   ring
 
-/-- Squared radial frequency expressed using the relative kinetic weight. -/
+/-- Candidate squared radial frequency expressed using the relative kinetic weight. -/
 def v36RadialFrequencySquareFromB (candidateB : ℝ) : ℝ :=
   2 * chi0^2 / candidateB
 
-/-- Squared radial frequency expressed using `kappa`. -/
+/-- Candidate squared radial frequency expressed using `kappa`. -/
 def v36RadialFrequencySquareFromKappa (candidateKappa : ℝ) : ℝ :=
   2 * chi0 * candidateKappa
 
@@ -98,7 +98,7 @@ theorem v36_candidate_radial_frequency_squares_strictly_ordered :
   norm_num [v36RadialFrequencySquareFromKappa, v36LegacyKappa,
     v36C19WeightKappa, v36EqualMetricKappa, chi0]
 
-/-- Certificate comparing the exact radial responses of the normalization candidates. -/
+/-- Certificate for the on-site potential slice, force polynomial, and candidate frequencies. -/
 structure V36RadialResponseCertificate : Prop where
   nativePotentialSlice : ∀ q,
     sitePotential chi0 (v36RadialScalarState q) () =

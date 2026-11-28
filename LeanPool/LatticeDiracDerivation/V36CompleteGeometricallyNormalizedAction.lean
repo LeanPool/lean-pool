@@ -40,6 +40,7 @@ structure V36GeometricallyNormalizedActionCertificate : Prop where
     V36FreeDiracNormalizationIndependenceCertificate
   liveActionToFreeDirac : V36LiveActionModeToFreeDirac
   cubeMetricResult : V36KineticMetricClassificationCertificate
+  /-- The on-site potential and candidate radial frequency formulas. -/
   nonlinearRadialConsequence : V36RadialResponseCertificate
 
 theorem v36_complete_geometrically_normalized_action :
