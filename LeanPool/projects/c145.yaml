@@ -37,7 +37,9 @@ main_results:
       one vertex relabeling, when the source satisfies the stated separation, spectral-band
       and contraction criterion.
   - declaration: C145N6Frame.literal_N6_original_graph_identification
-    source_ref: "C145 v0.6, §10 (pp. 10–11), explicit six-vertex source"
+    source_ref: >-
+      C145 v0.6, §10 (pp. 10–11), explicit six-vertex source. See also
+      [C145 v0.7](https://github.com/VanGogh7777/c145-lean/blob/763eb7fffdf73eac3b6abcbd2b2858132694a0e6/paper/C145_v0.7.pdf), §10 (pp. 10–11).
     informal: >-
       The explicit six-vertex source has the same Laplacian and signed port up to a vertex
       relabeling as any connected symmetric nonnegative weighted competitor with a cyclic
