@@ -71,6 +71,8 @@ namespace FastDynamo
 
 noncomputable section
 
+attribute [local irreducible] associatedFormProdGraphDefect
+
 open MeasureTheory
 open scoped ENNReal LineDeriv SchwartzMap
 

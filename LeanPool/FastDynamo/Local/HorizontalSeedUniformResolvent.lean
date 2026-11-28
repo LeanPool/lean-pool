@@ -58,6 +58,8 @@ namespace FastDynamo
 
 noncomputable section
 
+attribute [local irreducible] associatedFormProdGraphDefect
+
 open MeasureTheory
 
 /-! ## Generic: the graph norm of the pencil solution map -/
