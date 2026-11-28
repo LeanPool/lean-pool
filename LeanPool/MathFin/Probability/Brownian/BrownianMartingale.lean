@@ -31,7 +31,8 @@ For a filtered pre-Brownian motion `X`, the following are martingales w.r.t. the
 
 ## References
 
-* [Y. F. Saporito, *Stochastic Processes*][Saporito], Proposition 4.3.6; Remark 5.1.6; Theorem 5.1.5
+* [Y. F. Saporito, *Stochastic Processes*][Saporito], Proposition 4.3.6
+  (fixed-level hitting), Remark 5.1.6 and Theorem 5.1.5.
 
 ## Tags
 
@@ -322,7 +323,8 @@ then applies `isStoppingTime_of_measurableSet_lt_of_isRightContinuous`.
 
 The result is generic — applies to any adapted continuous process — but lives
 here because the canonical application is to Brownian motion paths.
-Corresponds to Saporito Proposition 4.3.6. -/
+This is an open-set counterpart to the fixed-level result in Saporito's
+Proposition 4.3.6, with a right-continuous filtration. -/
 
 namespace MathFin
 
@@ -399,9 +401,9 @@ lemma measurableSet_hittingAfter_lt_of_open
   refine MeasurableSet.iUnion fun hq_lt ↦ ?_
   exact 𝓕.mono hq_lt.le _ (hX_adapted (q : ℝ) hA_open.measurableSet)
 
-/-- **Saporito Proposition 4.3.6.** For a continuous adapted process `X` and an
-open set `A`, the hitting time `hittingAfter X A 0` is a stopping time w.r.t.
-any right-continuous filtration. -/
+/-- **Open-set hitting time.** For a continuous adapted process `X` and an open set `A`,
+`hittingAfter X A 0` is a stopping time for a right-continuous filtration.
+Saporito's Proposition 4.3.6 concerns hitting a fixed level. -/
 theorem isStoppingTime_hittingAfter_of_open
     [TopologicalSpace β] [MeasurableSpace β] [BorelSpace β]
     {𝓕 : Filtration ℝ mΩ} [𝓕.IsRightContinuous]

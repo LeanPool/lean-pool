@@ -64,9 +64,10 @@ main_results:
     payment at maturity.
 - declaration: MathFin.coherentRisk_isLUB
   informal: >-
-    On a finite state space, a coherent risk measure equals the least upper
-    bound of expected loss over the probability vectors that assign
-    nonpositive expectation to every acceptable position.
+    On a finite state space with measurable singletons and a finite reference
+    measure, a coherent risk measure of losses equals the least upper bound
+    of expected loss over the probability vectors that assign nonpositive
+    expectation to every acceptable loss.
 tags:
 - mathematical-finance
 - discrete-time-martingales

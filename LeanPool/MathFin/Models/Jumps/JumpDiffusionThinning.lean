@@ -29,7 +29,8 @@ the number with size in `Aᶜ` are independent Poisson counts with means `Λ·P(
 ## References
 
 * [R. C. Merton, *Option pricing when underlying stock returns are discontinuous*][Merton1976]
-* [Y. F. Saporito, *Stochastic Processes*][Saporito], Theorem 3.3.10
+* G. Last and M. Penrose, *Lectures on the Poisson Process*, Proposition 1.3,
+  for independence and the two Poisson laws of the counts at a fixed time.
 
 ## Tags
 

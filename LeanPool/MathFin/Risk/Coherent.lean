@@ -34,11 +34,11 @@ paper (a position `X` is a gain, its loss is `−X`; `ρ` decreases with `X` and
 `ρ (X + m) = ρ X − m`) is the same object at `L ↦ ρ(−L)` on a finite state space with counting
 measure; `Risk/PositionsConvention.lean` proves that.
 
-The axioms only constrain `ρ` on integrable losses, and almost-sure monotonicity is the weakest
-order that makes `ρ` a function of the loss's law. On a finite state space with a finite measure
-every function is integrable and the order is still implied by the pointwise order, so the
-finite-state theory (`IsCoherentRiskMeasure.mono_of_le`, `IsCoherentRiskMeasure.continuous`) needs
-no support hypothesis.
+The axioms constrain `ρ` on integrable losses. Almost-sure monotonicity gives equal risk to losses
+that are equal almost surely. The additional law-invariance property is treated in
+`Risk/LawInvariance.lean`. On a finite state space with measurable singletons and a finite
+reference measure, every function is integrable and pointwise order implies almost-sure order.
+This gives the finite-state monotonicity and continuity lemmas for any such reference measure.
 
 ## Main definitions
 

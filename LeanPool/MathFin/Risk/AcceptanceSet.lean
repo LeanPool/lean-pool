@@ -26,10 +26,10 @@ The representation is stated as `IsLUB` (ρ L is the least upper bound of the ex
 is the precise "ρ = sup over measures" statement without the conditionally-complete-lattice `iSup`
 overhead.
 
-The state space carries any finite measure `P`: the axioms are required on `P`-integrable losses
-and almost surely, and on a finite space that implies the pointwise order, which is all the
-separation uses. The representing vectors `q` are scenarios and need not be absolutely continuous
-with respect to `P` in any sense the statement tracks.
+On a finite state space with measurable singletons and any finite reference measure `P`, every
+loss is integrable and pointwise order implies almost-sure order. The resulting pointwise
+monotonicity of `ρ` suffices for the separation argument. The representing vectors are specified
+by their nonpositive expectation on every acceptable loss.
 
 ## Main definitions
 

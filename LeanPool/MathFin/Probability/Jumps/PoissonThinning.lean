@@ -15,11 +15,12 @@ public import Mathlib.Topology.UniformSpace.Uniformizable
 /-!
 # Thinning (splitting) of a Poisson count: the binomial-marking factorisation
 
-Saporito, Theorem 3.3.10: mark each event of a `Poisson(r)` count
-independently as type 1 with probability `p`, type 2 with probability `1 − p`.
-Then the two type counts are **independent** Poissons with rates `p·r` and
-`(1−p)·r`. The surprise is the conclusion — independence plus the thinned
-marginal laws — and none of it is in Mathlib.
+Last and Penrose's Proposition 1.3 gives the thinning law for a single Poisson count.
+Mark each event of a `Poisson(r)` count independently as type 1 with
+probability `p` or type 2 with probability `1 − p`. The two type counts
+are independent Poisson variables with rates `p·r` and `(1−p)·r`.
+Saporito's Theorem 3.3.10 gives the component process laws by an
+interarrival argument.
 
 The textbook marking mechanism says: the joint pmf of the pair
 `(type-1 count, type-2 count)` at `(j, k)` is
@@ -53,17 +54,19 @@ the pair of counts satisfies the marking hypothesis (`thinned_streams_of_iid_mar
   factorises as `Poisson(p·r) ×ₘ Poisson((1−p)·r)`.
 * `PoissonThinning.thinned_streams` — for counts `M, K` whose joint law is the
   binomial marking of `Poisson(r)`: `M ∼ Poisson(p·r)`, `K ∼ Poisson((1−p)·r)`,
-  and `M ⟂ K` (Theorem 3.3.10, all three conclusions derived). `thinned_streams₀` is the
-  same statement for a.e.-measurable counts.
+  and `M ⟂ K`. `thinned_streams₀` gives the same statement for a.e.-measurable counts.
 * `PoissonThinning.measure_marksIn_eq` — the number of the first `n` i.i.d. marks in `A` is
   `Binomial(n, P(Y 0 ∈ A))`.
-* `PoissonThinning.thinned_streams_of_iid_marks` — Theorem 3.3.10 from the mechanism: for a
-  `Poisson(r)` count with i.i.d. marks independent of it, the counts of marks in `A` and in
+* `PoissonThinning.thinned_streams_of_iid_marks` — for a `Poisson(r)` count with i.i.d. marks
+  independent of it, the counts of marks in `A` and in
   `Aᶜ` are independent with laws `Poisson(p·r)` and `Poisson((1−p)·r)`.
 
 ## References
 
-* [Y. F. Saporito, *Stochastic Processes*][Saporito], Theorem 3.3.10
+* G. Last and M. Penrose, *Lectures on the Poisson Process*, Proposition 1.3,
+  for the product law of the two counts.
+* [Y. F. Saporito, *Stochastic Processes*][Saporito], Theorem 3.3.10,
+  for the component Poisson process laws.
 
 ## Tags
 
@@ -130,7 +133,7 @@ private lemma markedWeight_eq {r p : ℝ≥0} (hp : p ≤ 1) (j k : ℕ) :
 
 /-! ### The measure-level factorisation -/
 
-/-- **Thinning factorisation (Theorem 3.3.10, law level).** The binomially
+/-- **Poisson thinning factorisation.** The binomially
 marked `Poisson(r)` joint measure is the product
 `Poisson(p·r) ×ₘ Poisson((1−p)·r)` — thinned streams are independent Poissons
 at the thinned rates. -/
@@ -171,9 +174,9 @@ theorem map_pair_eq_marked {M K : Ω → ℕ} (hM : Measurable M) (hK : Measurab
     μ.map (fun ω ↦ (M ω, K ω)) = markedPoissonMeasure r p :=
   map_pair_eq_marked₀ hM.aemeasurable hK.aemeasurable hjoint
 
-/-- **Theorem 3.3.10 (thinning/splitting) for a.e.-measurable counts.** If the joint law of the
-type counts `(M, K)` is the binomial marking of `Poisson(r)` with marking probability `p ≤ 1`,
-then `M ∼ Poisson(p·r)`, `K ∼ Poisson((1−p)·r)`, and `M` and `K` are independent. -/
+/-- **Poisson thinning for a.e.-measurable counts.** If the law of `(M, K)` is the binomial
+marking of `Poisson(r)` with marking probability `p ≤ 1`, then `M ∼ Poisson(p·r)`,
+`K ∼ Poisson((1−p)·r)`, and `M` and `K` are independent. -/
 theorem thinned_streams₀ {M K : Ω → ℕ} (hM : AEMeasurable M μ) (hK : AEMeasurable K μ)
     {r p : ℝ≥0} (hp : p ≤ 1)
     (hjoint : ∀ j k : ℕ, μ {ω | M ω = j ∧ K ω = k}
@@ -194,9 +197,8 @@ theorem thinned_streams₀ {M K : Ω → ℕ} (hM : AEMeasurable M μ) (hK : AEM
   rw [indepFun_iff_map_prod_eq_prod_map_map' hM hK σM σK, hMlaw, hKlaw]
   exact hpair
 
-/-- **Theorem 3.3.10 (thinning/splitting), all three conclusions.** If the
-joint law of the type counts `(M, K)` is the binomial marking of `Poisson(r)`
-with marking probability `p ≤ 1`, then `M ∼ Poisson(p·r)`,
+/-- **Poisson thinning.** If the joint law of the type counts `(M, K)` is the binomial marking
+of `Poisson(r)` with marking probability `p ≤ 1`, then `M ∼ Poisson(p·r)`,
 `K ∼ Poisson((1−p)·r)`, and `M` and `K` are **independent**. -/
 theorem thinned_streams {M K : Ω → ℕ} (hM : Measurable M) (hK : Measurable K)
     {r p : ℝ≥0} (hp : p ≤ 1)
@@ -340,7 +342,7 @@ lemma measurable_marksIn_uncurry {A : Set α} (hA : MeasurableSet A) :
     (measurableSet_marksIn_eq (fun i ↦ measurable_pi_apply i) hA n j)
 
 open scoped Classical in
-/-- **Thinning by i.i.d. marks (Theorem 3.3.10, the marking derived).** Let `N` be a `Poisson(r)`
+/-- **Thinning by i.i.d. marks** (Last and Penrose, Proposition 1.3). Let `N` be a `Poisson(r)`
 count and `Y 0, Y 1, …` i.i.d. marks independent of `N`, and let `A` be a measurable set of marks,
 `p = P(Y 0 ∈ A)`. Then the number of the first `N` marks in `A` and the number in `Aᶜ` are
 independent, with laws `Poisson(p·r)` and `Poisson((1 − p)·r)`.

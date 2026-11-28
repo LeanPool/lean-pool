@@ -12,7 +12,8 @@ public import LeanPool.MathFin.Pricing.FTAP.FTAPDiscrete
 /-!
 # Second FTAP on a finite probability space: complete ↔ unique equivalent martingale measure
 
-For the finite-Ω, finite-horizon, single-asset market of `FTAPDiscrete.lean` (a full-support
+This is the finite-state, single-asset case of Föllmer and Schied's completeness theorem.
+For the finite-Ω, finite-horizon market of `FTAPDiscrete.lean` (a full-support
 probability `P`, an adapted discounted price `S`, a horizon `T`), a market with no arbitrage and
 full information at the horizon (`𝓕 T = ⊤`) is **complete** (`IsCompleteMarket`: every claim is
 the terminal wealth of a predictable strategy started from some initial wealth) **iff** its
@@ -36,7 +37,7 @@ equivalent martingale measure is **unique**.
 ## References
 
 * [H. Föllmer and A. Schied, *Stochastic Finance: An Introduction in Discrete Time*][FollmerSchied],
-  Theorem 5.30
+  3rd revised and extended edition, §5.4, Theorem 5.37.
 * [J. M. Harrison and S. R. Pliska, *Martingales and stochastic integrals in the theory of
   continuous trading*][HarrisonPliska1981]
 
