@@ -12,8 +12,8 @@ Upstream source is dual-licensed under MIT or CC0 1.0; used here under MIT.
 module
 
 public import LeanPool.LatticeDiracDerivation.V33CompleteFreeSpinor
-public import LeanPool.LatticeDiracDerivation.V2.CanonicalSpectralReadout
-public import LeanPool.LatticeDiracDerivation.V2.CovariantFreeDirac
+public import LeanPool.LatticeDiracDerivation.CanonicalSpectralReadout
+public import LeanPool.LatticeDiracDerivation.CovariantFreeDirac
 
 /-!
 # V3.4 Stage 1: covariant operators and native-derived spinors

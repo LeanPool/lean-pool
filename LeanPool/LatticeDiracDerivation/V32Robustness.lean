@@ -14,7 +14,7 @@ module
 public import LeanPool.LatticeDiracDerivation.V32ScaleIdentifiability
 public import LeanPool.LatticeDiracDerivation.V32LatticeArtifacts
 public import LeanPool.LatticeDiracDerivation.V32CopyClassification
-public import LeanPool.LatticeDiracDerivation.V2.ReadoutCharacterization
+public import LeanPool.LatticeDiracDerivation.ReadoutCharacterization
 
 /-! # V3.2 Stage 13: declared robustness and uniqueness scope -/
 

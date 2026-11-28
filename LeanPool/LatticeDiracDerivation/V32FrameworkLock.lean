@@ -11,7 +11,7 @@ Upstream source is dual-licensed under MIT or CC0 1.0; used here under MIT.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.V2.LorentzSpin
+public import LeanPool.LatticeDiracDerivation.LorentzSpin
 
 /-!
 # V3.2 framework and claim lock

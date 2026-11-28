@@ -13,7 +13,7 @@ module
 
 public import LeanPool.LatticeDiracDerivation.V32SpectralProjectors
 public import LeanPool.LatticeDiracDerivation.V32BrillouinZoneAudit
-public import LeanPool.LatticeDiracDerivation.V2.FlavorClassification
+public import LeanPool.LatticeDiracDerivation.FlavorClassification
 
 /-!
 # V3.2 Stage 5: internal-copy classification

@@ -12,8 +12,8 @@ Upstream source is dual-licensed under MIT or CC0 1.0; used here under MIT.
 module
 
 public import LeanPool.LatticeDiracDerivation.V32NonrelativisticLimit
-public import LeanPool.LatticeDiracDerivation.V2.UniformVacuumDiscreteTime
-public import LeanPool.LatticeDiracDerivation.V2.UniformVacuumVerletTime
+public import LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime
+public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletTime
 
 /-! # V3.2 Stage 10: separated spatial and centered-time defects -/
 

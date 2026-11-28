@@ -12,7 +12,7 @@ Upstream source is dual-licensed under MIT or CC0 1.0; used here under MIT.
 module
 
 public import LeanPool.LatticeDiracDerivation.V33SpinSums
-public import LeanPool.LatticeDiracDerivation.V2.PositiveFrequencyCurrentBridge
+public import LeanPool.LatticeDiracDerivation.PositiveFrequencyCurrentBridge
 
 /-!
 # V3.3 Stage 5: normalized free-spinor observables
