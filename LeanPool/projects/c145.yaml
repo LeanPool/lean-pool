@@ -45,25 +45,35 @@ main_results:
       of actual responses continuous at zero. A zero competitor diagonal also gives equality
       of the full weight matrices under that relabeling.
   - declaration: C145.GraphSpectralRealization.ordinary_C2_jets_determine_small_graph
-    source_ref: C145 v0.7, Theorem 3 (§2.2, p. 3; proof §4, pp. 4–5)
+    source_ref: >-
+      [C145 v0.7](https://github.com/VanGogh7777/c145-lean/blob/763eb7fffdf73eac3b6abcbd2b2858132694a0e6/paper/C145_v0.7.pdf),
+      Theorem 3 (§2.2, p. 3; proof §4, pp. 4–5)
     informal: The actual terminal-jet identification for sources of one through five vertices,
       with a finite admissible cyclic competitor. Actual local C² response existence is supplied
       by the existing response declaration.
   - declaration: C145DRE8.ordinary_C2_jets_determine_theoremC_graph
-    source_ref: C145 v0.7, Theorem 8 (§6.1, p. 7)
+    source_ref: >-
+      [C145 v0.7](https://github.com/VanGogh7777/c145-lean/blob/763eb7fffdf73eac3b6abcbd2b2858132694a0e6/paper/C145_v0.7.pdf),
+      Theorem 8 (§6.1, p. 7)
     informal: Identification under source joint-signature separation, the stated nonground band,
       and contraction. Existing theorems give the oriented frame and actual responses and relate
       the displayed frame criterion to the native one.
   - declaration: C145DRE8.physical_slice_rigidity
-    source_ref: C145 v0.7, Lemma 6 (§5, p. 6)
+    source_ref: >-
+      [C145 v0.7](https://github.com/VanGogh7777/c145-lean/blob/763eb7fffdf73eac3b6abcbd2b2858132694a0e6/paper/C145_v0.7.pdf),
+      Lemma 6 (§5, p. 6)
     informal: Physical slice rigidity with the exact orthogonality, normalization and separation
       used in the bound.
   - declaration: C145DRE8.ker_physicalGridMap
-    source_ref: C145 v0.7, Lemma 9 (§7, p. 8)
+    source_ref: >-
+      [C145 v0.7](https://github.com/VanGogh7777/c145-lean/blob/763eb7fffdf73eac3b6abcbd2b2858132694a0e6/paper/C145_v0.7.pdf),
+      Lemma 9 (§7, p. 8)
     informal: The ideal positive-transfer grid kernel with the actual distinct positive nodes
       and source rates.
   - declaration: C145DRE8.paper_fixed_calibration_stability
-    source_ref: C145 v0.7, Theorem 10 (§7, p. 8)
+    source_ref: >-
+      [C145 v0.7](https://github.com/VanGogh7777/c145-lean/blob/763eb7fffdf73eac3b6abcbd2b2858132694a0e6/paper/C145_v0.7.pdf),
+      Theorem 10 (§7, p. 8)
     informal: Fixed-calibration stability under the paper’s explicit orthogonality, grid, signal
       and separation premises.
 msc: ['93B30', '05C50', '15A69', '15A29']
