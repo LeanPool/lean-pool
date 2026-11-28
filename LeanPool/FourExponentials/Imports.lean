@@ -51,6 +51,7 @@ public import LeanPool.FourExponentials.NonvanishingDerivative
 public import LeanPool.FourExponentials.NormResultantLeMaxNormEval
 public import LeanPool.FourExponentials.NormToPolynomialAlg
 public import LeanPool.FourExponentials.NormToPolynomialAlgColumn
+public import LeanPool.FourExponentials.PresentationSize
 public import LeanPool.FourExponentials.RankOneParametrization
 public import LeanPool.FourExponentials.SiegelAux
 public import LeanPool.FourExponentials.SiegelEntrywise

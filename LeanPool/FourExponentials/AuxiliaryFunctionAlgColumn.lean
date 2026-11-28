@@ -7,11 +7,14 @@ module
 
 public import LeanPool.FourExponentials.AuxLinearSystemColumn
 public import LeanPool.FourExponentials.SiegelAux
+public import LeanPool.FourExponentials.ExistsIteratedDerivReducedPresentation
 
 /-!
 # Siegel's auxiliary function, in the column case
 
-As in `auxiliary_function_alg`, in two steps.
+The derivatives are presented by the hypothesis `hpres`, in the form `ReducedPresentations`;
+`auxiliary_function_alg` is the case of the presentation of
+`exists_iteratedDeriv_reduced_presentation`. The proof has two steps.
 
 * `aux_linear_system_column` turns the reduced presentation `hpres` into, for large `N`,
   an `M ≤ κ₁ S` and an integer linear system with at most half as many equations as unknowns and
@@ -21,8 +24,7 @@ As in `auxiliary_function_alg`, in two steps.
   non-zero coefficient `c_{ijk} = ∑ q_{ijkμν} ω^μ ω₁^ν`, and bounds `q` and `c` by
   `e^(κ N² √(log N))` with `κ ≥ κ₁`.
 
-Taking `N₀` past both thresholds, the auxiliary_function_alg_column `q` gives the auxiliary
-function.
+Taking `N₀` past both thresholds, the solution `q` gives the auxiliary function.
 
 From `Diaz/Mirror/auxiliary_function_alg_column.lean` of
 [diaz-modulus-lean](https://github.com/carlok/diaz-modulus-lean) at `465147a`, where it mirrors the
@@ -37,28 +39,13 @@ namespace FourExponentials
 $x_1,x_2,y_1,y_2,\omega,\omega_1\in\mathbb{C}$ and $Q\in\mathbb{Z}[X][Y]$ with $d=\deg_YQ\ge1$, such
 that no non-zero $A\in\mathbb{Z}[X][Y]$ with $\deg_YA<d$ vanishes at $(\omega,\omega_1)$, and
 suppose that the derivatives of the functions $F_q$ have reduced presentations as in the conclusion
-of Lemma . Then the conclusion of Lemma holds. -/
+of `FourExponentials.exists_iteratedDeriv_reduced_presentation_column`. Then the conclusion of
+`FourExponentials.auxiliary_function_alg` holds. -/
 theorem auxiliary_function_alg_column
     (x₁ x₂ y₁ y₂ : ℂ) (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ)) (hQd : 0 < Q.natDegree)
     (hQmin : ∀ A : Polynomial (Polynomial ℤ), A.natDegree < Q.natDegree →
         Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ A = 0 → A = 0)
-    (hpres : ∃ c : ℕ, ∀ S T M a b m : ℕ, ∃ Λ : ℂ, Λ ≠ 0 ∧
-      ‖Λ‖ ≤ (c : ℝ) ^ (c * (1 + m + S + T * (a + b))) ∧
-      ∃ R : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → Polynomial (Polynomial ℤ),
-        (∀ i j k μ ν, (R i j k μ ν).natDegree < Q.natDegree) ∧
-        (∀ i j k μ ν, ∑ r ∈ (R i j k μ ν).support, ∑ h ∈ ((R i j k μ ν).coeff r).support,
-            (((R i j k μ ν).coeff r).coeff h).natAbs ≤
-          c ^ (c * (1 + m + S + T * (a + b))) * (1 + m + S + T + a + b) ^ (c * (1 + m + S))) ∧
-        (∀ i j k μ ν r, ((R i j k μ ν).coeff r).natDegree ≤ M + c * (1 + m + S + T * a)) ∧
-        ∀ q : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → ℤ,
-          Λ * iteratedDeriv m (fun z : ℂ => ∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T,
-              (∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-                ((q i j k μ ν : ℤ) : ℂ) * ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) * z ^ (i : ℕ) *
-                Complex.exp ((((j : ℕ) : ℂ) * x₁ + ((k : ℕ) : ℂ) * x₂) * z))
-            ((a : ℂ) * y₁ + (b : ℂ) * y₂) =
-          Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁
-            (∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T, ∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-              Polynomial.C (Polynomial.C (q i j k μ ν)) * R i j k μ ν)) :
+    (hpres : ReducedPresentations x₁ x₂ y₁ y₂ ω ω₁ Q (fun S T a m => 1 + m + S + T * a)) :
     ∃ κ : ℝ, 0 < κ ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N →
       ∃ M : ℕ, (M : ℝ) ≤ κ * ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ ∧
       ∃ q : Fin ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ → Fin (2 * N) → Fin (2 * N) → Fin M →

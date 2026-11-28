@@ -23,7 +23,7 @@ MSC: 11J81, 11J85, 68V20
 -/
 
 /-!
-Ported from `carlok/four-exponentials-palomar` at `8eb91e1` (Apache-2.0). That repository is a
+Ported from `carlok/four-exponentials-palomar` at `54998b2` (Apache-2.0). That repository is a
 self-contained extract, from `carlok/diaz-modulus-lean` at `465147a`, of the three compared
 theorems and their import closure. Palomar registered the headline theorem as
 `PALOMAR-2026-11-28-000054` from the separate extract

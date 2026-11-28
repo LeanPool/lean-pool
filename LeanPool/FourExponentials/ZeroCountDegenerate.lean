@@ -15,7 +15,9 @@ public import Mathlib.Tactic.Ring
 /-!
 # The degenerate cases
 
-Let $f$, $n$ and $\Omega$ be as in Lemma , without the hypothesis $\Omega>0$, and suppose that
+Let $f$, $n$ and $\Omega$ be as in `FourExponentials.expPoly_zero_count_scaled`, without the
+hypothesis
+$\Omega>0$, and suppose that
 $n\le1$ or $\Omega=0$. Then for every finite set $S\subset\mathbb{C}$
 $$ \sum_{z\in S}\operatorname{ord}_zf\le n-1. $$
 
@@ -79,7 +81,9 @@ theorem sum_order_le (P : ℂ[X]) (hP : P ≠ 0) (c : ℂ) (S : Finset ℂ) :
 
 end FourExpDeg
 
-/-- **The degenerate cases.** Let $f$, $n$ and $\Omega$ be as in Lemma , without the hypothesis
+/-- **The degenerate cases.** Let $f$, $n$ and $\Omega$ be as in
+  `FourExponentials.expPoly_zero_count_scaled`,
+  without the hypothesis
 $\Omega>0$, and suppose that $n\le1$ or $\Omega=0$. Then for every finite set $S\subset\mathbb{C}$
 $$ \sum_{z\in S}\operatorname{ord}_zf\le n-1. $$ -/
 theorem zero_count_degenerate

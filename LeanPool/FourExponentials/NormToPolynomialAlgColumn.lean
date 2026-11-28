@@ -16,6 +16,7 @@ public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+public import LeanPool.FourExponentials.ExistsIteratedDerivReducedPresentation
 
 /-!
 # A small non-zero derivative gives an integer polynomial that is small at `ω`, in the column case
@@ -25,14 +26,15 @@ Write `φ(P) = P(ω, ω₁)` for `P ∈ ℤ[X][Y]`, `d = deg Q`, `s = √(log N)
 `F_q(z) = ∑ (∑_{μ,ν} q_{ijkμν} ω^μ ω₁^ν) z^i e^((j x₁ + k x₂) z)`, with integers
 `|q_{ijkμν}| ≤ e^(κ A)`, `i < S`, `j, k < 2N`, `μ < M ≤ κ S` and `ν < d`.
 
-The proof is that of `norm_to_polynomial_alg`, with the presentation `hpres` in place of
-`exists_iteratedDeriv_reduced_presentation`; the original's hypothesis `d > 0` follows
-from `Q` monic with `φ(Q) = 0`. At the point `a y₁ + b y₂` and the order `m < S / 2`,
+The derivatives are presented by the hypothesis `hpres`, in the form `ReducedPresentations`;
+`norm_to_polynomial_alg` is the case of the smaller degree bound of
+`exists_iteratedDeriv_reduced_presentation`. The degree `d > 0` follows from `Q` monic with
+`φ(Q) = 0`. At the point `a y₁ + b y₂` and the order `m < S / 2`,
 `Λ F_q⁽ᵐ⁾(a y₁ + b y₂) = φ(Pol)` with `Λ ≠ 0` and `Pol = ∑ q_{ijkμν} R_{ijkμν}` of `Y`-degree
 below `d`. Both `|Λ|` and the lengths of the `R_{ijkμν}` are at most `e^(κ₅ A)`, so `Pol` has
 length at most `e^(β A)`. The `X`-degree of `Pol` now grows with `a`: it is at most
 `e = M + c (1 + m + S + 2 N a)`. Since `a < 14 t₁ ≤ 14 N / s`, `2 N a ≤ 28 B`, so
-`e ≤ (κ + 31 c) B`, where the original has `(κ + 3 c) B`.
+`e ≤ (κ + 31 c) B`.
 
 If `F_q⁽ᵐ⁾(a y₁ + b y₂) ≠ 0`, the norm of `φ(Pol)` down to `ℚ(ω)` is an integer polynomial
 `P ≠ 0` of length at most `(c₁ e^(β A))^d` and degree at most `d (e + c₁)`, with
@@ -49,20 +51,19 @@ proof accepted on Prove2Me as `FourExp.norm_to_polynomial_alg_column`.
 
 namespace FourExponentials
 
-namespace NormToPolynomialAlgColumn
+namespace NormToPolynomialAlg
 
 open Polynomial
 
 /-- A coefficient of an integer polynomial is at most its length. -/
-lemma norm_to_polynomial_alg_column_natAbs_coeff_le (P : Polynomial ℤ) (i : ℕ) :
+lemma natAbs_coeff_le (P : Polynomial ℤ) (i : ℕ) :
     (P.coeff i).natAbs ≤ ∑ j ∈ P.support, (P.coeff j).natAbs := by
   by_cases hi : i ∈ P.support
   · exact Finset.single_le_sum (f := fun j => (P.coeff j).natAbs) (fun _ _ => Nat.zero_le _) hi
   · rw [notMem_support_iff.1 hi]; simp
 
 /-- Multiplying by an integer `a` multiplies the length by `|a|` at most. -/
-lemma norm_to_polynomial_alg_column_length_C_C_mul_le {a : ℤ} {P : Polynomial (Polynomial ℤ)} {x y :
-    ℝ} (ha : |(a : ℝ)| ≤ x)
+lemma length_C_C_mul_le {a : ℤ} {P : Polynomial (Polynomial ℤ)} {x y : ℝ} (ha : |(a : ℝ)| ≤ x)
     (hP : ((∑ k ∈ P.support, ∑ i ∈ (P.coeff k).support, ((P.coeff k).coeff i).natAbs : ℕ) : ℝ)
       ≤ y) :
     ((∑ k ∈ (C (C a) * P).support, ∑ i ∈ ((C (C a) * P).coeff k).support,
@@ -80,7 +81,7 @@ lemma norm_to_polynomial_alg_column_length_C_C_mul_le {a : ℤ} {P : Polynomial 
   exact mul_le_mul ha hP (Nat.cast_nonneg _) ((abs_nonneg _).trans ha)
 
 /-- The length of a sum is at most the number of terms times a bound on their lengths. -/
-lemma norm_to_polynomial_alg_column_length_sum_le {ι : Type*} (s : Finset ι) (f : ι →
+lemma norm_to_polynomial_alg_length_sum_le {ι : Type*} (s : Finset ι) (f : ι →
     Polynomial (Polynomial ℤ)) (B : ℝ)
     (h : ∀ i ∈ s, ((∑ k ∈ (f i).support, ∑ j ∈ ((f i).coeff k).support,
       (((f i).coeff k).coeff j).natAbs : ℕ) : ℝ) ≤ B) :
@@ -91,39 +92,23 @@ lemma norm_to_polynomial_alg_column_length_sum_le {ι : Type*} (s : Finset ι) (
   exact (Finset.sum_le_sum h).trans (by rw [Finset.sum_const, nsmul_eq_mul])
 
 /-- For `A ≥ 1`, a nonnegative `x` is at most `e^(x A)`. -/
-lemma norm_to_polynomial_alg_column_le_exp_mul {x A : ℝ} (hx : 0 ≤ x) (hA : 1 ≤ A) : x ≤ Real.exp (x
-    * A) := by
+lemma le_exp_mul {x A : ℝ} (hx : 0 ≤ x) (hA : 1 ≤ A) : x ≤ Real.exp (x * A) := by
   nlinarith [Real.add_one_le_exp (x * A), mul_le_mul_of_nonneg_left hA hx]
 
-end NormToPolynomialAlgColumn
+end NormToPolynomialAlg
 
-open Polynomial NormToPolynomialAlgColumn in
+open Polynomial NormToPolynomialAlg in
 /-- **A small polynomial, one algebraic column.** Let $x_1,x_2,y_1,y_2,\omega,\omega_1\in\mathbb{C}$
 and let $Q\in\mathbb{Z}[X][Y]$ be monic in $Y$ with $Q(\omega,\omega_1)=0$ and minimal there, and
 suppose that the derivatives of the functions $F_q$ have reduced presentations as in the conclusion
-of Lemma . Then the conclusion of Lemma holds. -/
+of `FourExponentials.exists_iteratedDeriv_reduced_presentation_column`. Then the conclusion of
+`FourExponentials.norm_to_polynomial_alg` holds. -/
 theorem norm_to_polynomial_alg_column
     (x₁ x₂ y₁ y₂ : ℂ) (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ)) (hQm : Q.Monic)
     (hQroot : Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ Q = 0)
     (hQmin : ∀ A : Polynomial (Polynomial ℤ), A.natDegree < Q.natDegree →
         Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ A = 0 → A = 0)
-    (hpres : ∃ c : ℕ, ∀ S T M a b m : ℕ, ∃ Λ : ℂ, Λ ≠ 0 ∧
-      ‖Λ‖ ≤ (c : ℝ) ^ (c * (1 + m + S + T * (a + b))) ∧
-      ∃ R : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → Polynomial (Polynomial ℤ),
-        (∀ i j k μ ν, (R i j k μ ν).natDegree < Q.natDegree) ∧
-        (∀ i j k μ ν, ∑ r ∈ (R i j k μ ν).support, ∑ h ∈ ((R i j k μ ν).coeff r).support,
-            (((R i j k μ ν).coeff r).coeff h).natAbs ≤
-          c ^ (c * (1 + m + S + T * (a + b))) * (1 + m + S + T + a + b) ^ (c * (1 + m + S))) ∧
-        (∀ i j k μ ν r, ((R i j k μ ν).coeff r).natDegree ≤ M + c * (1 + m + S + T * a)) ∧
-        ∀ q : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → ℤ,
-          Λ * iteratedDeriv m (fun z : ℂ => ∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T,
-              (∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-                ((q i j k μ ν : ℤ) : ℂ) * ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) * z ^ (i : ℕ) *
-                Complex.exp ((((j : ℕ) : ℂ) * x₁ + ((k : ℕ) : ℂ) * x₂) * z))
-            ((a : ℂ) * y₁ + (b : ℂ) * y₂) =
-          Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁
-            (∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T, ∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-              Polynomial.C (Polynomial.C (q i j k μ ν)) * R i j k μ ν))
+    (hpres : ReducedPresentations x₁ x₂ y₁ y₂ ω ω₁ Q (fun S T a m => 1 + m + S + T * a))
     (κ κ' : ℝ) (hκ : 0 < κ) (hκ' : 0 < κ') :
     ∃ k : ℝ, 0 < k ∧ ∀ C : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N →
       ∀ M : ℕ, (M : ℝ) ≤ κ * ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ →
@@ -153,6 +138,7 @@ theorem norm_to_polynomial_alg_column
             Real.sqrt (Real.log 3) else (N : ℝ) ^ 2 * Real.sqrt (Real.log (N : ℝ)))) * (k *
                 (if (N : ℝ) ≤ 3 then (N : ℝ) - 3 + 9 / Real.sqrt (Real.log 3) else (N : ℝ) ^ 2 /
                     Real.sqrt (Real.log (N : ℝ)))))) := by
+  simp only [ReducedPresentations] at hpres
   -- The presentation of the derivatives, the norm down to `ℚ(ω)`, and the growth bound for
   -- the grid `T ≤ 14 N`.
   obtain ⟨c, hc⟩ := hpres
@@ -259,12 +245,15 @@ theorem norm_to_polynomial_alg_column
       ((Pol.coeff k).coeff i).natAbs = lP := ⟨_, rfl⟩
   have hlPe : (lP : ℝ) ≤ Real.exp (β * A) := by
     rw [← hlP, hPol]
-    refine (norm_to_polynomial_alg_column_length_sum_le _ _ _ fun i _ =>
-        norm_to_polynomial_alg_column_length_sum_le _ _ _ fun j _ =>
-      norm_to_polynomial_alg_column_length_sum_le _ _ _ fun k' _ =>
-          norm_to_polynomial_alg_column_length_sum_le _ _ _ fun μ _ =>
-              norm_to_polynomial_alg_column_length_sum_le _ _ _ fun ν _ =>
-      norm_to_polynomial_alg_column_length_C_C_mul_le (hqq i j k' μ ν) ((Nat.cast_le.2 (hRl i j k' μ
+    refine (FourExponentials.NormToPolynomialAlg.norm_to_polynomial_alg_length_sum_le _ _ _ fun i _
+        =>
+        FourExponentials.NormToPolynomialAlg.norm_to_polynomial_alg_length_sum_le _ _ _ fun j _ =>
+      FourExponentials.NormToPolynomialAlg.norm_to_polynomial_alg_length_sum_le _ _ _ fun k' _ =>
+          FourExponentials.NormToPolynomialAlg.norm_to_polynomial_alg_length_sum_le _ _ _ fun μ _ =>
+              FourExponentials.NormToPolynomialAlg.norm_to_polynomial_alg_length_sum_le _ _ _ fun ν
+                  _ =>
+      FourExponentials.NormToPolynomialAlg.length_C_C_mul_le (hqq i j k' μ ν) ((Nat.cast_le.2 (hRl i
+          j k' μ
           ν)).trans hL5)).trans ?_
     simp only [Finset.card_univ, Fintype.card_fin]
     push_cast
@@ -277,7 +266,7 @@ theorem norm_to_polynomial_alg_column
       _ = 4 * κ * Q.natDegree * (N : ℝ) ^ 6 * (Real.exp (κ * A) * Real.exp (κ₅ * A)) := by ring
       _ ≤ Real.exp (4 * κ * Q.natDegree * A) * Real.exp (6 * A) *
             (Real.exp (κ * A) * Real.exp (κ₅ * A)) := by
-          gcongr; exact norm_to_polynomial_alg_column_le_exp_mul (by positivity) hA1
+          gcongr; exact FourExponentials.NormToPolynomialAlg.le_exp_mul (by positivity) hA1
       _ = Real.exp (β * A) := by rw [hβ]; simp only [add_mul, Real.exp_add]; ring
   -- The norm `P` of `φ(Pol)`, and the three bounds.
   obtain ⟨P, hP0, hPl, hPd, hPv⟩ :=
@@ -291,7 +280,7 @@ theorem norm_to_polynomial_alg_column
       mul_le_mul_of_nonneg_left hNa hc0]
   have hX : ((c₁ * lP : ℕ) : ℝ) ≤ Real.exp ((c₁ + β) * A) := by
     rw [Nat.cast_mul, add_mul, Real.exp_add]
-    exact mul_le_mul (norm_to_polynomial_alg_column_le_exp_mul (Nat.cast_nonneg _) hA1) hlPe
+    exact mul_le_mul (FourExponentials.NormToPolynomialAlg.le_exp_mul (Nat.cast_nonneg _) hA1) hlPe
         (Nat.cast_nonneg _)
       (Real.exp_pos _).le
   have hd0 : (0 : ℝ) ≤ Q.natDegree := Nat.cast_nonneg _
@@ -299,7 +288,7 @@ theorem norm_to_polynomial_alg_column
   · -- the height
     rw [ite_eq_right hN3', ← Int.cast_abs, ← Nat.cast_natAbs]
     have h1 : ((P.coeff i).natAbs : ℝ) ≤ ((c₁ * lP : ℕ) : ℝ) ^ Q.natDegree := by
-      exact_mod_cast (norm_to_polynomial_alg_column_natAbs_coeff_le P i).trans hPl
+      exact_mod_cast (FourExponentials.NormToPolynomialAlg.natAbs_coeff_le P i).trans hPl
     refine h1.trans ((pow_le_pow_left₀ (Nat.cast_nonneg _) hX _).trans ?_)
     rw [← Real.exp_nat_mul]
     refine Real.exp_le_exp.2 ?_

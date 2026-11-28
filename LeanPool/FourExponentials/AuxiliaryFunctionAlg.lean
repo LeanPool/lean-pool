@@ -7,6 +7,7 @@ module
 
 public import LeanPool.FourExponentials.AuxLinearSystem
 public import LeanPool.FourExponentials.SiegelAux
+public import LeanPool.FourExponentials.AuxiliaryFunctionAlgColumn
 
 /-!
 # The auxiliary function
@@ -19,6 +20,9 @@ at most $e^{\kappa N^{2}\sqrt{\log N}}$, and
 $$ F_q^{(m)}(ay_1+by_2)=0\qquad\text{for all }a<t_1,\ b<t_2,\ m<S. $$
 
 Source: [Wal73, Lemme 4], with Siegel's lemma.
+
+The proof is `auxiliary_function_alg_column`, applied through `ReducedPresentations.mono` to the
+presentation of `exists_iteratedDeriv_reduced_presentation`.
 
 ## References
 
@@ -43,7 +47,7 @@ $$ F_q^{(m)}(ay_1+by_2)=0\qquad\text{for all }a<t_1,\ b<t_2,\ m<S. $$ -/
 theorem auxiliary_function_alg
     (x₁ x₂ y₁ y₂ : ℂ)
     (hexp : ∀ i j : Fin 2, IsAlgebraic ℚ (Complex.exp (![x₁, x₂] i * ![y₁,
-        y₂] j))) (ω ω₁ : ℂ) (hω : Transcendental ℚ ω) (Q : Polynomial (Polynomial ℤ)) (hQm :
+        y₂] j))) (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ)) (hQm :
             Q.Monic) (hQd : 0 < Q.natDegree)
     (hQroot : Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁ Q = 0)
     (hQmin : ∀ A : Polynomial (Polynomial ℤ), A.natDegree < Q.natDegree →
@@ -75,15 +79,11 @@ theorem auxiliary_function_alg
               ∑ j : Fin (2 * N), ∑ k' : Fin (2 * N),
               (fun i j k' => ∑ μ : Fin M, ∑ ν : Fin Q.natDegree, ((q i j k' μ ν : ℤ) : ℂ) *
                   ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) i j k' * z ^ (i : ℕ) * Complex.exp ((((j : ℕ) : ℂ) *
-                      x₁ + ((k' : ℕ) : ℂ) * x₂) * z)) ((a : ℂ) * y₁ + (b : ℂ) * y₂) = 0) := by
-  obtain ⟨κ₁, hκ₁, N₁, hsys⟩ := aux_linear_system x₁ x₂ y₁ y₂ hexp ω ω₁ hω Q hQm hQd hQroot hQmin
-    D E G H hD hE hG hH
-  obtain ⟨κ, hκle, N₂, hsieg⟩ := siegel_aux ω ω₁ Q hQd hQmin κ₁ hκ₁
-  refine ⟨κ, lt_of_lt_of_le hκ₁ hκle, max N₁ N₂, fun N hN => ?_⟩
-  obtain ⟨M, hM0, hMle, R, hR, B, hBb, hvan⟩ := hsys N (lt_of_le_of_lt (le_max_left _ _) hN)
-  obtain ⟨q, hBq, hqb, hc0, hcb⟩ :=
-      hsieg N (lt_of_le_of_lt (le_max_right _ _) hN) M hM0 hMle R hR B hBb
-  exact ⟨M, hMle.trans (mul_le_mul_of_nonneg_right hκle (Nat.cast_nonneg _)), q, hqb, hc0, hcb,
-    hvan q hBq⟩
+                      x₁ + ((k' : ℕ) : ℂ) * x₂) * z)) ((a : ℂ) * y₁ + (b : ℂ) * y₂) = 0) :=
+  auxiliary_function_alg_column x₁ x₂ y₁ y₂ ω ω₁ Q hQd hQmin
+    (ReducedPresentations.mono (deg := fun S _ _ m => 1 + m + S)
+      (fun S T a m => Nat.le_add_right (1 + m + S) (T * a))
+      (exists_iteratedDeriv_reduced_presentation x₁ x₂ y₁ y₂ hexp ω ω₁ Q hQm hQroot D E G H hD hE hG
+        hH))
 
 end FourExponentials

@@ -18,13 +18,15 @@ public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+public import LeanPool.FourExponentials.ExistsIteratedDerivReducedPresentation
 
 /-!
 # The auxiliary linear system, in the column case
 
-As in `aux_linear_system`, with the reduced presentation of the derivatives as the
-hypothesis `hpres`, the conclusion of `exists_iteratedDeriv_reduced_presentation_column`,
-whose `X`-degrees are at most `M + c (1 + m + S + T a)`.
+The reduced presentation of the derivatives is the hypothesis `hpres`, in the form
+`ReducedPresentations` with `X`-degrees at most `M + c (1 + m + S + T a)`: the conclusion of
+`exists_iteratedDeriv_reduced_presentation_column`. `aux_linear_system` is the case of the smaller
+bound `M + c (1 + m + S)`.
 
 Write `φ(P) = P(ω, ω₁)` for `P ∈ ℤ[X][Y]`, `S = ⌊N² / √(log N)⌋`, `t₁ = ⌊N / √(log N)⌋` and
 `t₂ = ⌊N √(log N)⌋`, and take `T = 2 N`. For each point `a y₁ + b y₂` and order `m`,
@@ -47,10 +49,10 @@ proof accepted on Prove2Me as `FourExp.aux_linear_system_column`.
 
 namespace FourExponentials
 
-namespace AuxLinearSystemColumn
+namespace AuxLinearSystem
 
 /-- A single integer coefficient of `P ∈ ℤ[X][Y]` is at most its length. -/
-theorem aux_linear_system_column_natAbs_coeff_le_length (P : Polynomial (Polynomial ℤ)) (k i : ℕ) :
+lemma natAbs_coeff_le_length (P : Polynomial (Polynomial ℤ)) (k i : ℕ) :
     ((P.coeff k).coeff i).natAbs ≤
       ∑ k ∈ P.support, ∑ i ∈ (P.coeff k).support, ((P.coeff k).coeff i).natAbs := by
   by_cases hk : k ∈ P.support
@@ -62,33 +64,19 @@ theorem aux_linear_system_column_natAbs_coeff_le_length (P : Polynomial (Polynom
     · rw [Polynomial.notMem_support_iff.1 hi]; simp
   · rw [Polynomial.notMem_support_iff.1 hk]; simp
 
-end AuxLinearSystemColumn
+end AuxLinearSystem
 
 open Polynomial
 
 /-- **The linear system, one algebraic column.** Let $x_1,x_2,y_1,y_2,\omega,\omega_1\in\mathbb{C}$
 and $Q\in\mathbb{Z}[X][Y]$, and suppose that the derivatives of the functions $F_q$ have reduced
-presentations as in the conclusion of Lemma . Then the conclusion of Lemma holds, with $d=\deg_YQ$.
+presentations as in the conclusion of
+`FourExponentials.exists_iteratedDeriv_reduced_presentation_column`. Then
+the conclusion of `FourExponentials.aux_linear_system` holds, with $d=\deg_YQ$.
 -/
 theorem aux_linear_system_column
     (x₁ x₂ y₁ y₂ : ℂ) (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ))
-    (hpres : ∃ c : ℕ, ∀ S T M a b m : ℕ, ∃ Λ : ℂ, Λ ≠ 0 ∧
-      ‖Λ‖ ≤ (c : ℝ) ^ (c * (1 + m + S + T * (a + b))) ∧
-      ∃ R : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → Polynomial (Polynomial ℤ),
-        (∀ i j k μ ν, (R i j k μ ν).natDegree < Q.natDegree) ∧
-        (∀ i j k μ ν, ∑ r ∈ (R i j k μ ν).support, ∑ h ∈ ((R i j k μ ν).coeff r).support,
-            (((R i j k μ ν).coeff r).coeff h).natAbs ≤
-          c ^ (c * (1 + m + S + T * (a + b))) * (1 + m + S + T + a + b) ^ (c * (1 + m + S))) ∧
-        (∀ i j k μ ν r, ((R i j k μ ν).coeff r).natDegree ≤ M + c * (1 + m + S + T * a)) ∧
-        ∀ q : Fin S → Fin T → Fin T → Fin M → Fin Q.natDegree → ℤ,
-          Λ * iteratedDeriv m (fun z : ℂ => ∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T,
-              (∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-                ((q i j k μ ν : ℤ) : ℂ) * ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) * z ^ (i : ℕ) *
-                Complex.exp ((((j : ℕ) : ℂ) * x₁ + ((k : ℕ) : ℂ) * x₂) * z))
-            ((a : ℂ) * y₁ + (b : ℂ) * y₂) =
-          Polynomial.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom ℂ) ω) ω₁
-            (∑ i : Fin S, ∑ j : Fin T, ∑ k : Fin T, ∑ μ : Fin M, ∑ ν : Fin Q.natDegree,
-              Polynomial.C (Polynomial.C (q i j k μ ν)) * R i j k μ ν)) :
+    (hpres : ReducedPresentations x₁ x₂ y₁ y₂ ω ω₁ Q (fun S T a m => 1 + m + S + T * a)) :
     ∃ κ₁ : ℝ, 0 < κ₁ ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N →
       ∃ M : ℕ, 0 < M ∧ (M : ℝ) ≤ κ₁ * ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ ∧ ∃ R : ℕ,
           2 * R ≤ ⌊(N : ℝ) ^ 2 / Real.sqrt (Real.log (N : ℝ))⌋₊ * (2 * N) * (2 * N) * M *
@@ -109,6 +97,7 @@ theorem aux_linear_system_column
               (fun i j k' => ∑ μ : Fin M, ∑ ν : Fin Q.natDegree, ((q i j k' μ ν : ℤ) : ℂ) *
                   ω ^ (μ : ℕ) * ω₁ ^ (ν : ℕ)) i j k' * z ^ (i : ℕ) * Complex.exp ((((j : ℕ) : ℂ) *
                       x₁ + ((k' : ℕ) : ℂ) * x₂) * z)) ((a : ℂ) * y₁ + (b : ℂ) * y₂) = 0 := by
+  simp only [ReducedPresentations] at hpres
   classical
   -- The derivatives at the points `a y₁ + b y₂`, as values of polynomials reduced modulo `Q`.
   obtain ⟨c, hc⟩ := hpres
@@ -216,7 +205,7 @@ theorem aux_linear_system_column
       have : (0 : ℝ) ≤ (N : ℝ) * Real.sqrt (Real.log (N : ℝ)) := by positivity
       push_cast; linarith
     refine (Nat.cast_le.2
-        ((AuxLinearSystemColumn.aux_linear_system_column_natAbs_coeff_le_length _ r h).trans
+        ((FourExponentials.AuxLinearSystem.natAbs_coeff_le_length _ r h).trans
       (hRl a b m i j k μ ν))).trans ?_
     refine (hκb N S (2 * N) a b m hN3 hSr hm.le le_rfl hA hB).trans ?_
     exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (by linarith) (by positivity))
