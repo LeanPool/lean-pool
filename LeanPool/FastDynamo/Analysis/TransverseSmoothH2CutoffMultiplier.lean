@@ -64,6 +64,8 @@ namespace FastDynamo
 
 noncomputable section
 
+attribute [local irreducible] MeasureTheory.Lp
+
 open MeasureTheory
 open scoped ENNReal
 
@@ -354,27 +356,26 @@ theorem polynomialLaplacianProductMap_apply
         scalarVectorMulTransverse
           (polynomialLInf (polynomialLaplacian p))
             (transverseH2Embedding b) := by
-  simp [polynomialLaplacianProductMap]
+  simp only [polynomialLaplacianProductMap, add_apply, smul_apply, sum_apply,
+    ContinuousLinearMap.comp_apply]
 
 /-- Multiplication by the zero polynomial is the zero map. -/
 theorem polynomialValueMap_zero :
     polynomialValueMap (0 : TransverseTrigPolynomial) = 0 := by
-  ext b
-  simp [polynomialValueMap]
+  rw [polynomialValueMap, polynomialLInf_zero, map_zero, ContinuousLinearMap.zero_comp]
 
 /-- Physical multiplication depends additively on the polynomial cutoff. -/
 theorem polynomialValueMap_add
     (p q : TransverseTrigPolynomial) :
     polynomialValueMap (p + q) =
       polynomialValueMap p + polynomialValueMap q := by
-  ext b
-  simp [polynomialValueMap, polynomialLInf_add]
+  simp only [polynomialValueMap, polynomialLInf_add, map_add, ContinuousLinearMap.add_comp]
 
 /-- The first-order Leibniz candidate of the zero polynomial is the zero map. -/
 theorem polynomialDerivProductMap_zero (j : Fin 2) :
     polynomialDerivProductMap (0 : TransverseTrigPolynomial) j = 0 := by
-  ext b
-  simp [polynomialDerivProductMap]
+  simp only [polynomialDerivProductMap, map_zero, polynomialLInf_zero,
+    ContinuousLinearMap.zero_comp, add_zero]
 
 /-- The first-order Leibniz candidate depends additively on the polynomial cutoff. -/
 theorem polynomialDerivProductMap_add
@@ -391,8 +392,8 @@ theorem polynomialDerivProductMap_add
 /-- The second-order Leibniz candidate of the zero polynomial is the zero map. -/
 theorem polynomialLaplacianProductMap_zero :
     polynomialLaplacianProductMap (0 : TransverseTrigPolynomial) = 0 := by
-  ext b
-  simp [polynomialLaplacianProductMap]
+  simp only [polynomialLaplacianProductMap, map_zero, polynomialLInf_zero,
+    ContinuousLinearMap.zero_comp, Finset.sum_const_zero, smul_zero, add_zero]
 
 /-- The second-order Leibniz candidate depends additively on the polynomial cutoff. -/
 theorem polynomialLaplacianProductMap_add
@@ -420,13 +421,12 @@ theorem polynomialMul_hasFourierDerivative
   | zero =>
       rw [polynomialValueMap_zero, polynomialDerivProductMap_zero]
       intro n i
-      simp
+      simp only [zero_apply, map_zero, mul_zero]
   | add p q hp hq =>
       rw [polynomialValueMap_add, polynomialDerivProductMap_add]
       intro n i
       simp only [add_apply, map_add]
-      rw [hp n i, hq n i]
-      ring
+      rw [hp n i, hq n i, mul_add]
   | single m c =>
       intro q i
       change transverseCoeffCLM q i
@@ -458,13 +458,12 @@ theorem polynomialMul_hasFourierLaplacian
   | zero =>
       rw [polynomialValueMap_zero, polynomialLaplacianProductMap_zero]
       intro n i
-      simp
+      simp only [zero_apply, map_zero, mul_zero]
   | add p q hp hq =>
       rw [polynomialValueMap_add, polynomialLaplacianProductMap_add]
       intro n i
       simp only [add_apply, map_add]
-      rw [hp n i, hq n i]
-      ring
+      rw [hp n i, hq n i, mul_add]
   | single m c =>
       intro q i
       change transverseCoeffCLM q i
@@ -479,10 +478,8 @@ theorem polynomialMul_hasFourierLaplacian
         transverseCoeffCLM_transverseLaplacianFromH2,
         transverseCoeff_polynomialSingleVectorMul,
         transverseCoeff_polynomialSingleVectorMul]
-      simp_rw [map_sum, polynomialDeriv_single,
-        transverseCoeff_polynomialSingleVectorMul,
-        transverseCoeffCLM_transverseDerivFromH2]
-      simp only [smul_eq_mul]
+      simp only [map_sum, polynomialDeriv_single, transverseCoeff_polynomialSingleVectorMul,
+        transverseCoeffCLM_transverseDerivFromH2, smul_eq_mul]
       let z := transverseCoeffCLM (q - m) i (transverseH2Embedding b)
       change c * (-(transverseFrequencyEnergy (q - m) : ℂ) * z) +
           2 * (∑ x : Fin 2, transverseFourierDerivMultiplier x m * c *
@@ -622,6 +619,8 @@ estimate is not part of the construction below.
 namespace FastDynamo
 
 noncomputable section
+
+attribute [local irreducible] MeasureTheory.Lp
 
 open MeasureTheory
 
@@ -873,7 +872,7 @@ theorem embeddingDefect_completed_eq_zero
   unfold completedSecondOrderPackage
   rw [(embeddingDefect b).map_tsum
     (summable_secondOrderPackageSeries ha)]
-  simp [secondOrderPackageSeries, embeddingDefect_coefficient]
+  simp only [secondOrderPackageSeries, embeddingDefect_coefficient, tsum_zero]
 
 /-- The first-order Leibniz identity passes to the Fourier limit: the continuous linear
 defect map `derivativeDefect j b` annihilates the completed package. -/
@@ -885,7 +884,7 @@ theorem derivativeDefect_completed_eq_zero
   unfold completedSecondOrderPackage
   rw [(derivativeDefect j b).map_tsum
     (summable_secondOrderPackageSeries ha)]
-  simp [secondOrderPackageSeries, derivativeDefect_coefficient]
+  simp only [secondOrderPackageSeries, derivativeDefect_coefficient, tsum_zero]
 
 /-- The second-order Leibniz identity passes to the Fourier limit: the continuous linear
 defect map `laplacianDefect b` annihilates the completed package. -/
@@ -897,7 +896,7 @@ theorem laplacianDefect_completed_eq_zero
   unfold completedSecondOrderPackage
   rw [(laplacianDefect b).map_tsum
     (summable_secondOrderPackageSeries ha)]
-  simp [secondOrderPackageSeries, laplacianDefect_coefficient]
+  simp only [secondOrderPackageSeries, laplacianDefect_coefficient, tsum_zero]
 
 /-! ## The completed periodic cutoff -/
 

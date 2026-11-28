@@ -68,6 +68,9 @@ namespace FastDynamo
 
 noncomputable section
 
+-- Keep the Fourier graphs bundled while inferring the domain instances.
+attribute [local irreducible] productH2Submodule transverseH2Submodule
+
 open scoped ENNReal
 
 /-! ## Block diagonality of the all-frequency pencil -/

@@ -50,6 +50,10 @@ namespace FastDynamo
 
 noncomputable section
 
+-- Instance search on the form graph only needs the bundled defect map.
+-- Unfolding it expands the Sobolev and anti-dual instances during conversion.
+attribute [local irreducible] associatedFormProdGraphDefect wholePlaneH1Graph
+
 open MeasureTheory Metric Set
 
 /-! ## Two generic additions -/
@@ -373,8 +377,10 @@ theorem norm_stateResolvent_sub_le (nd : HorizontalNeumannData N delta w' w lam 
   have hmem := iso.neumannOpen_subset_neumannSet (iso.sphere_subset_neumannOpen hz)
   have bound := norm_horizontalDeltaStateResolvent_sub_le N delta w' w z (nd.size_le hmem)
     nd.small (nd.solutionBound_le z hmem)
-  rw [nd.stateResolvent_eq hz, iso.contour_stateResolvent hz]
-  exact bound
+  have difference := congrArg₂
+    (fun left right : WholePlaneC2L2 →L[ℂ] WholePlaneC2L2 => ‖left - right‖)
+    (nd.stateResolvent_eq hz) (iso.contour_stateResolvent hz)
+  exact difference.le.trans bound
 
 /-- **`‖P_{h,δ} - P⁰‖_{2→2} ≤ r‖j‖ Bη(1-Bη)^{-1}C`**, the explicit form of the display
 `‖P_{h,δ} - P⁰‖_{2→2} ≤ C(h^{1/4} + |δ-1|)` in the proof of `prop:local-seed`: the contour
@@ -394,23 +400,16 @@ theorem norm_stateResolvent_sub_le_two (nd : HorizontalNeumannData N delta w' w 
     (hz : z ∈ Metric.sphere lam iso.radius) :
     ‖nd.contourResolvent.stateResolvent z - iso.contourResolvent.stateResolvent z‖ ≤
       2 * ‖wholePlaneH1Embedding C2‖ * (nd.invBound * nd.formBound) * nd.solutionBound := by
-  have hden : (0 : ℝ) < 1 - nd.invBound * nd.formBound := by linarith
-  have hinvnn : (0 : ℝ) ≤ (1 - nd.invBound * nd.formBound)⁻¹ := le_of_lt (inv_pos.mpr hden)
-  have hmul : (1 - nd.invBound * nd.formBound)⁻¹ * (1 - nd.invBound * nd.formBound) = 1 :=
-    inv_mul_cancel₀ (ne_of_gt hden)
+  have hden : (1 / 2 : ℝ) ≤ 1 - nd.invBound * nd.formBound := by linarith only [hhalf]
   have hinvle : (1 - nd.invBound * nd.formBound)⁻¹ ≤ 2 := by
-    nlinarith [hmul, hinvnn, hhalf]
-  have hj0 : (0 : ℝ) ≤ ‖wholePlaneH1Embedding C2‖ :=
-    ContinuousLinearMap.opNorm_nonneg (wholePlaneH1Embedding C2)
-  have e1 : nd.invBound * nd.formBound * (1 - nd.invBound * nd.formBound)⁻¹ *
-      nd.solutionBound ≤ nd.invBound * nd.formBound * 2 * nd.solutionBound :=
-    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hinvle hc0) hC0
-  have e2 : ‖wholePlaneH1Embedding C2‖ * (nd.invBound * nd.formBound *
-      (1 - nd.invBound * nd.formBound)⁻¹ * nd.solutionBound) ≤
-      ‖wholePlaneH1Embedding C2‖ * (nd.invBound * nd.formBound * 2 * nd.solutionBound) :=
-    mul_le_mul_of_nonneg_left e1 hj0
-  refine le_trans (nd.norm_stateResolvent_sub_le hz) ?_
-  linarith [e2]
+    calc
+      _ ≤ (1 / 2 : ℝ)⁻¹ := inv_anti₀ (by norm_num) hden
+      _ = 2 := by norm_num
+  have bound := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hinvle hc0) hC0
+  refine (nd.norm_stateResolvent_sub_le hz).trans ?_
+  have reorder (embedding size solution : ℝ) :
+      embedding * (size * 2 * solution) = 2 * embedding * size * solution := by ring
+  exact (mul_le_mul_of_nonneg_left bound (norm_nonneg _)).trans_eq (reorder _ _ _)
 
 /-- The projection difference under the working smallness `Bη ≤ 1/2`. -/
 theorem norm_projection_sub_le_two (nd : HorizontalNeumannData N delta w' w lam iso)

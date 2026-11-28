@@ -50,6 +50,10 @@ namespace FastDynamo
 
 noncomputable section
 
+-- Instance search on the form graph only needs the bundled defect map.
+-- Unfolding it expands the Sobolev and anti-dual instances during conversion.
+attribute [local irreducible] associatedFormProdGraphDefect
+
 open MeasureTheory
 open scoped ENNReal
 

@@ -666,15 +666,12 @@ theorem transverseWeightedGradientDefect_young (β : TransverseScalarW1Inf)
       (transverseH2Embedding h)‖ ≤
       ‖β.grad j‖ * ‖transverseH2Embedding h‖ :=
     norm_scalarVectorMulTransverseVec_apply_le _ _
-  have hnn : (0 : ℝ) ≤ ‖scalarVectorMulTransverseVec ι (β.grad j)
-      (transverseH2Embedding h)‖ := norm_nonneg _
-  have hsq : ‖scalarVectorMulTransverseVec ι (β.grad j)
-      (transverseH2Embedding h)‖ ^ 2 ≤
-      ‖β.grad j‖ ^ 2 * ‖transverseH2Embedding h‖ ^ 2 := by
-    have := mul_self_le_mul_self hnn hhold
-    nlinarith [this]
-  nlinarith [sq_nonneg (‖transverseVecDerivFromH2 ι j h‖ / 2 -
-    ‖scalarVectorMulTransverseVec ι (β.grad j) (transverseH2Embedding h)‖), hsq]
+  have young (derivative error : ℝ) :
+      error * derivative ≤ derivative ^ 2 / 4 + error ^ 2 := by
+    nlinarith only [sq_nonneg (derivative / 2 - error)]
+  refine (young _ _).trans (add_le_add le_rfl ?_)
+  rw [← mul_pow]
+  exact pow_le_pow_left₀ (norm_nonneg _) hhold 2
 
 /-- The `ε`-weighted Young absorption used in `eq:background-coercivity`:
 `ε ∫ |∇β| |h| |∇h| ≤ (ε/4) ‖∇h‖₂² + ε ‖∇β‖_∞² ‖h‖₂²`. -/

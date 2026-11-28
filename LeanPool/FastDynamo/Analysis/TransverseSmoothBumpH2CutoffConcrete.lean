@@ -66,6 +66,8 @@ namespace FastDynamo
 
 noncomputable section
 
+attribute [local irreducible] transverseH2Submodule
+
 open scoped FourierTransform SchwartzMap
 
 namespace TransverseSmoothBumpH2Cutoff
@@ -85,12 +87,8 @@ theorem polynomialH2Multiplier_single_smul
   apply ContinuousLinearMap.ext
   intro b
   apply transverseH2Embedding_injective
-  simp only [smul_apply]
-  rw [map_smul, transverseH2Embedding_polynomialH2Multiplier]
-  rw [polynomialValueMap_apply, polynomialLInf_single, map_smul]
-  rw [transverseH2Embedding_polynomialH2Multiplier,
-    polynomialValueMap_apply]
-  rfl
+  simp only [smul_apply, map_smul, transverseH2Embedding_polynomialH2Multiplier,
+    polynomialValueMap_apply, polynomialLInf_single, one_smul]
 
 /-- The whole four-component package at frequency `n` is homogeneous in the coefficient:
 `coefficientSecondOrderPackage n c = c • monomialSecondOrderPackage n`. -/
@@ -133,27 +131,7 @@ theorem norm_coefficientSecondOrderPackage_le
     ‖coefficientSecondOrderPackage n c‖ ≤
       ‖c‖ * secondOrderFourierWeight n := by
   rw [coefficientSecondOrderPackage_eq_smul]
-  rw [secondOrderFourierWeight]
-  simp only [monomialSecondOrderPackage, Prod.norm_def, Prod.smul_fst,
-    Prod.smul_snd]
-  rw [max_le_iff, max_le_iff, max_le_iff]
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [norm_smul]
-    exact mul_le_mul_of_nonneg_left
-      (le_max_left _ (max _ (max _ _))) (norm_nonneg c)
-  · rw [norm_smul]
-    exact mul_le_mul_of_nonneg_left
-      ((le_max_left _ (max _ _)).trans
-        (le_max_right _ _)) (norm_nonneg c)
-  · rw [norm_smul]
-    exact mul_le_mul_of_nonneg_left
-      ((le_max_left _ _).trans
-        ((le_max_right _ _).trans (le_max_right _ _))) (norm_nonneg c)
-  · exact (ContinuousLinearMap.opNorm_smul_le c _).trans
-      (mul_le_mul_of_nonneg_left
-        ((le_max_right _ _).trans
-          ((le_max_right _ _).trans (le_max_right _ _)))
-        (norm_nonneg c))
+  exact norm_smul_le c (monomialSecondOrderPackage n)
 
 /-- The operator-adapted summability premise follows from the ordinary scalar
 weighted `ℓ1` premise.  This is the convenient interface for Fourier-decay
@@ -358,6 +336,8 @@ are all bounded by a fixed constant times `(1 + ‖n‖)²`. -/
 namespace FastDynamo
 
 noncomputable section
+
+attribute [local irreducible] transverseH2Submodule
 
 open MeasureTheory
 

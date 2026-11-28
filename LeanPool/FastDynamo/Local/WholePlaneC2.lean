@@ -248,11 +248,10 @@ theorem norm_wholePlaneC2CoordH1_apply_le (i : Fin 2) (b : WholePlaneC2H1) :
     have h0 := norm_wholePlaneC2CoordL2_apply_le i (wholePlaneH1Embedding C2 b)
     have h1 := norm_wholePlaneC2CoordL2_apply_le i (wholePlaneH1FirstDerivative C2 0 b)
     have h2 := norm_wholePlaneC2CoordL2_apply_le i (wholePlaneH1FirstDerivative C2 1 b)
-    have e0 := norm_nonneg (wholePlaneC2CoordL2 i (wholePlaneH1Embedding C2 b))
-    have e1 := norm_nonneg (wholePlaneC2CoordL2 i (wholePlaneH1FirstDerivative C2 0 b))
-    have e2 := norm_nonneg (wholePlaneC2CoordL2 i (wholePlaneH1FirstDerivative C2 1 b))
-    nlinarith [h0, h1, h2, e0, e1, e2]
-  nlinarith [hsq, norm_nonneg (wholePlaneC2CoordH1 i b), norm_nonneg b]
+    exact add_le_add (pow_le_pow_left₀ (norm_nonneg _) h0 2)
+      (add_le_add (pow_le_pow_left₀ (norm_nonneg _) h1 2)
+        (pow_le_pow_left₀ (norm_nonneg _) h2 2))
+  exact le_of_sq_le_sq hsq (norm_nonneg b)
 
 /-! ## Gradient, Laplacian, and the canonical inclusions -/
 

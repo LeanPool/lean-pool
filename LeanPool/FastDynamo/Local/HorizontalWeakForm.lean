@@ -601,10 +601,13 @@ theorem norm_horizontalStretchTransport_self_le (w : WholePlaneC3LInf)
       5 * ‖w‖ * ‖wholePlaneH1Embedding C2 b‖ *
         (‖wholePlaneH1FirstDerivative C2 0 b‖ +
           ‖wholePlaneH1FirstDerivative C2 1 b‖) := by
-  have h1 := norm_horizontalTransportForm_apply_le w b b
-  have h2 := norm_horizontalStretchDivergenceForm_apply_le w b b
-  have h3 := norm_horizontalStretchGradientForm_apply_le w b b
-  nlinarith [h1, h2, h3]
+  have sum_bounds (velocity derivatives state : ℝ) :
+      velocity * derivatives * state + 2 * velocity * derivatives * state +
+        2 * velocity * state * derivatives = 5 * velocity * state * derivatives := by
+    ring
+  exact (add_le_add (add_le_add (norm_horizontalTransportForm_apply_le w b b)
+    (norm_horizontalStretchDivergenceForm_apply_le w b b))
+    (norm_horizontalStretchGradientForm_apply_le w b b)).trans_eq (sum_bounds _ _ _)
 
 /-- The explicit Gårding constant of `eq:jump-sectorial-form`, depending only on `N` and
 `‖w‖_∞`. -/

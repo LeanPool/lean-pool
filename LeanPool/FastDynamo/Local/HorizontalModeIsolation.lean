@@ -47,6 +47,8 @@ namespace FastDynamo
 
 noncomputable section
 
+attribute [local irreducible] associatedFormProdGraphDefect
+
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal
 

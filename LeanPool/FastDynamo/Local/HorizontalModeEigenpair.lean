@@ -45,6 +45,8 @@ formalisation takes `ϱ = 32`, whence `448 - 4π²`.
 noncomputable section
 
 namespace FastDynamo
+
+attribute [local irreducible] associatedFormProdGraphDefect
 namespace HorizontalMode
 
 open Complex Filter MeasureTheory Metric Set Topology
