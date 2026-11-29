@@ -417,18 +417,8 @@ theorem sheafH_subsingleton_of_flasque
   | succ n ih =>
       obtain ⟨ip⟩ := EnoughInjectives.presentation F
       let S : ShortComplex (TopCat.Sheaf AddCommGrpCat.{u} X) := ip.shortComplex
-      let : Injective S.X₂ := by
-        simpa [S] using (inferInstance : Injective S.X₂)
-      have hX₁ : IsFlasqueSheaf S.X₁ := fun i ↦ by simpa [S] using hF i
+      let : Injective S.X₂ := ip.injective
+      have hS : S.ShortExact := ip.shortExact_shortComplex
       have hX₂ : IsFlasqueSheaf S.X₂ := isFlasque_of_injective S.X₂
-      have hX₃ : IsFlasqueSheaf S.X₃ := fun i ↦ by
-        simpa [S] using
-          (isFlasque_X₃_of_shortExact
-            (by simpa [S] using ip.shortExact_shortComplex) hX₁ hX₂) i
-      have h₃H : Subsingleton (Sheaf.H S.X₃ (n + 1)) := by
-        simpa using (ih S.X₃ hX₃)
-      simpa [S] using
-        (sheafH_dimension_shift_of_injective
-          (S := S)
-          (by simpa [S] using ip.shortExact_shortComplex)
-          (n + 1) h₃H)
+      have hX₃ : IsFlasqueSheaf S.X₃ := isFlasque_X₃_of_shortExact hS hF hX₂
+      exact sheafH_dimension_shift_of_injective hS (n + 1) (ih S.X₃ hX₃)

@@ -73,7 +73,16 @@ theorem sheafH_filtered_colimit_comparison_succ_compatibility
   refine colimit_isoOfNatIso_hom_desc shift source target shiftOnColimit ?_
   intro j
   let φ := sheafHFilteredColimitSuccStageHom Ysh csh hcsh j
-  exact sheafH_succ_iso_of_subsingleton_middle_natural
-    (sheafH_filtered_colimit_succ_stage_shortExact (Y' := Ysh) j)
-    (sheafH_filtered_colimit_succ_shortExact Ysh csh hcsh)
-    φ n (h_mid_n j) (h_mid_succ j) h_colim_n h_colim_succ
+  let stageExact := sheafH_filtered_colimit_succ_stage_shortExact (Y' := Ysh) j
+  let colimitExact := sheafH_filtered_colimit_succ_shortExact Ysh csh hcsh
+  apply AddCommGrpCat.ext
+  intro x
+  change AddCommGrpCat.Hom.hom
+      ((sheafHSuccIsoOfSubsingletonMiddle stageExact n (h_mid_n j) (h_mid_succ j)).hom ≫
+        (sheafCohomologyFunctor X (n + 1)).map φ.τ₁) x =
+    AddCommGrpCat.Hom.hom
+      ((sheafCohomologyFunctor X n).map φ.τ₃ ≫
+        (sheafHSuccIsoOfSubsingletonMiddle colimitExact n h_colim_n h_colim_succ).hom) x
+  exact congrArg (fun f ↦ AddCommGrpCat.Hom.hom f x)
+    (sheafH_succ_iso_of_subsingleton_middle_natural
+      stageExact colimitExact φ n (h_mid_n j) (h_mid_succ j) h_colim_n h_colim_succ)

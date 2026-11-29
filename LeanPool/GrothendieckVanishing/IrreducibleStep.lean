@@ -441,14 +441,10 @@ theorem closedComplementVanishing
   have hSX₁_zero : IsZero S.X₁ :=
     sheaf_isZero_of_zero_stalks X S.X₁.property (fun x a ↦ by
       by_cases hxY : x ∈ Y
-      · have : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map S.g.hom) := by
-          change IsIso
-            ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u}
-              ((ConcreteCategory.hom (TopCat.closedIncl hYcl)) ⟨x, hxY⟩)).map S.g.hom)
-          simpa [S, closedImmersionSES, closedIncl, Csh] using
-            (TopCat.closedIncl_unit_stalk_isIso (C := AddCommGrpCat.{u})
-              (hs := hYcl) Csh ⟨x, hxY⟩)
-        exact stalk_zero_of_ses_g_iso S hSE x inferInstance a
+      · have hiso : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map S.g.hom) :=
+          TopCat.closedIncl_unit_stalk_isIso (C := AddCommGrpCat.{u})
+            (hs := hYcl) Csh ⟨x, hxY⟩
+        exact stalk_zero_of_ses_g_iso S hSE x hiso a
       · exact stalk_zero_of_shortExact_kernel S hSE x
           (fun b ↦ hStalksOnV x (by rwa [Set.mem_compl_iff, not_not] at hxY) b)
           a)
