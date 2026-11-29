@@ -5,6 +5,7 @@ Authors: Vladislav Kuznetsov
 -/
 module
 
+import LeanPool.ConwaySoifer.Certificates.CheckpointOwnerProofs
 import LeanPool.ConwaySoifer.Certificates.FanCertificate
 
 public import LeanPool.ConwaySoifer.Simplified.Certificates.Checkpoints.Aown230000240000
@@ -133,8 +134,8 @@ theorem checked16 : StepValid model16 9000000000000 step16 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded16_0
     · exact excluded16_1
     · exact (hj rfl).elim
@@ -349,8 +350,8 @@ theorem checked17 : StepValid model17 9000000000000 step17 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact (hj rfl).elim
     · exact excluded17_1
     · exact excluded17_2
@@ -456,8 +457,8 @@ theorem checked18 : StepValid model18 9000000000000 step18 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact (hj rfl).elim
     · exact excluded18_1
     · exact excluded18_2
@@ -574,8 +575,8 @@ theorem checked19 : StepValid model19 9000000000000 step19 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact (hj rfl).elim
     · exact excluded19_1
     · exact excluded19_2
@@ -702,8 +703,8 @@ theorem checked20 : StepValid model20 9000000000000 step20 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded20_0
     · exact excluded20_1
     · exact (hj rfl).elim
@@ -829,8 +830,8 @@ theorem checked21 : StepValid model21 9000000000000 step21 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded21_0
     · exact excluded21_1
     · exact (hj rfl).elim
@@ -949,8 +950,8 @@ theorem checked22 : StepValid model22 9000000000000 step22 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded22_0
     · exact excluded22_1
     · exact excluded22_2
@@ -1070,8 +1071,8 @@ theorem checked23 : StepValid model23 9000000000000 step23 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded23_0
     · exact excluded23_1
     · exact excluded23_2

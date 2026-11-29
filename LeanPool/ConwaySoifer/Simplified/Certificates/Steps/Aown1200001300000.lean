@@ -5,6 +5,7 @@ Authors: Vladislav Kuznetsov
 -/
 module
 
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1200001300000Composition
 import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1200001300000Arithmetic
 import LeanPool.ConwaySoifer.Certificates.CheckpointOwnerProofs
 public import LeanPool.ConwaySoifer.Simplified.Certificates.FanData.Aown1200001300000
@@ -369,12 +370,7 @@ theorem excluded3_0 : ExcludedOn (model3.B 0 ++ [step3.q]) 9000000000000 (model3
       0 1
       100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded3Owner0
-  as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan3Owner0Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+  as_aux_lemma => exact checkedWitnessForExcluded3_0
 
 theorem excluded3_1 : ExcludedOn (model3.B 1 ++ [step3.q]) 9000000000000 (model3.caps 1) (model3.ord
     1) 0 1 100 := by
@@ -481,12 +477,7 @@ theorem excluded4_0 : ExcludedOn (model4.B 0 ++ [step4.q]) 9000000000000 (model4
       9000000000000) (fuel := 12) (by as_aux_lemma => decide) 0
       1 100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded4Owner0
-  as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan4Owner0Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+  as_aux_lemma => exact checkedWitnessForExcluded4_0
 
 theorem excluded4_1 : ExcludedOn (model4.B 1 ++ [step4.q]) 9000000000000 (model4.caps 1) (model4.ord
     1) 0 1 100 := by
@@ -592,12 +583,7 @@ theorem excluded5_0 : ExcludedOn (model5.B 0 ++ [step5.q]) 9000000000000 (model5
       (den :=
       9000000000000) (fuel := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded5Owner0
-  as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan5Owner0Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+  as_aux_lemma => exact checkedWitnessForExcluded5_0
 
 theorem excluded5_1 : ExcludedOn (model5.B 1 ++ [step5.q]) 9000000000000 (model5.caps 1) (model5.ord
     1) 0 1 100 := by

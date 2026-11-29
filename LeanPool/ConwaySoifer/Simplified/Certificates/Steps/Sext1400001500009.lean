@@ -273,9 +273,9 @@ def fan75Owner0Part1 : FanWitness := (.next ([1635000000000], [5160000000000]) (
 
 theorem excluded72_1 : ExcludedOn (model72.B 1 ++ [step72.q]) 9000000000000 (model72.caps 1)
     (model72.ord 1) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 2 5) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 2 5) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded72_2 : ExcludedOn (model72.B 2 ++ [step72.q]) 9000000000000 (model72.caps 2)
     (model72.ord 2) 0 1 100 := by
@@ -317,39 +317,39 @@ theorem excluded72_3 : ExcludedOn (model72.B 3 ++ [step72.q]) 9000000000000 (mod
 
 theorem excluded72_4 : ExcludedOn (model72.B 4 ++ [step72.q]) 9000000000000 (model72.caps 4)
     (model72.ord 4) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 5) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded72_5 : ExcludedOn (model72.B 5 ++ [step72.q]) 9000000000000 (model72.caps 5)
     (model72.ord 5) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 1 5) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 1 5) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded72_6 : ExcludedOn (model72.B 6 ++ [step72.q]) 9000000000000 (model72.caps 6)
     (model72.ord 6) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 3) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded72_7 : ExcludedOn (model72.B 7 ++ [step72.q]) 9000000000000 (model72.caps 7)
     (model72.ord 7) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 3) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded72_8 : ExcludedOn (model72.B 8 ++ [step72.q]) 9000000000000 (model72.caps 8)
     (model72.ord 8) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 4) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded72_9 : ExcludedOn (model72.B 9 ++ [step72.q]) 9000000000000 (model72.caps 9)
     (model72.ord 9) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 4) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem checked72 : StepValid model72 9000000000000 step72 0 1 100 := by
   apply step_checkpoint (fuel := 12)
@@ -420,45 +420,45 @@ theorem excluded73_2 : ExcludedOn (model73.B 2 ++ [step73.q]) 9000000000000 (mod
 
 theorem excluded73_3 : ExcludedOn (model73.B 3 ++ [step73.q]) 9000000000000 (model73.caps 3)
     (model73.ord 3) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 8) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 8) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded73_4 : ExcludedOn (model73.B 4 ++ [step73.q]) 9000000000000 (model73.caps 4)
     (model73.ord 4) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 5) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded73_5 : ExcludedOn (model73.B 5 ++ [step73.q]) 9000000000000 (model73.caps 5)
     (model73.ord 5) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 5) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded73_6 : ExcludedOn (model73.B 6 ++ [step73.q]) 9000000000000 (model73.caps 6)
     (model73.ord 6) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 3) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded73_7 : ExcludedOn (model73.B 7 ++ [step73.q]) 9000000000000 (model73.caps 7)
     (model73.ord 7) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 1 3) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 1 3) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded73_8 : ExcludedOn (model73.B 8 ++ [step73.q]) 9000000000000 (model73.caps 8)
     (model73.ord 8) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 4) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded73_9 : ExcludedOn (model73.B 9 ++ [step73.q]) 9000000000000 (model73.caps 9)
     (model73.ord 9) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 4) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem checked73 : StepValid model73 9000000000000 step73 0 1 100 := by
   apply step_checkpoint (fuel := 12)
@@ -483,9 +483,9 @@ theorem next73 : model73.insert step73 = model74 := by
 
 theorem excluded74_0 : ExcludedOn (model74.B 0 ++ [step74.q]) 9000000000000 (model74.caps 0)
     (model74.ord 0) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 1 8) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 1 8) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded74_2 : ExcludedOn (model74.B 2 ++ [step74.q]) 9000000000000 (model74.caps 2)
     (model74.ord 2) 0 1 100 := by
@@ -509,27 +509,27 @@ theorem excluded74_2 : ExcludedOn (model74.B 2 ++ [step74.q]) 9000000000000 (mod
 
 theorem excluded74_3 : ExcludedOn (model74.B 3 ++ [step74.q]) 9000000000000 (model74.caps 3)
     (model74.ord 3) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 8) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 8) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded74_4 : ExcludedOn (model74.B 4 ++ [step74.q]) 9000000000000 (model74.caps 4)
     (model74.ord 4) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 5) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded74_5 : ExcludedOn (model74.B 5 ++ [step74.q]) 9000000000000 (model74.caps 5)
     (model74.ord 5) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 5) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded74_6 : ExcludedOn (model74.B 6 ++ [step74.q]) 9000000000000 (model74.caps 6)
     (model74.ord 6) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 3) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded74_7 : ExcludedOn (model74.B 7 ++ [step74.q]) 9000000000000 (model74.caps 7)
     (model74.ord 7) 0 1 100 := by
@@ -547,15 +547,15 @@ theorem excluded74_7 : ExcludedOn (model74.B 7 ++ [step74.q]) 9000000000000 (mod
 
 theorem excluded74_8 : ExcludedOn (model74.B 8 ++ [step74.q]) 9000000000000 (model74.caps 8)
     (model74.ord 8) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 4) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded74_9 : ExcludedOn (model74.B 9 ++ [step74.q]) 9000000000000 (model74.caps 9)
     (model74.ord 9) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 4) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem checked74 : StepValid model74 9000000000000 step74 0 1 100 := by
   apply step_checkpoint (fuel := 12)
@@ -606,27 +606,27 @@ theorem excluded75_0 : ExcludedOn (model75.B 0 ++ [step75.q]) 9000000000000 (mod
 
 theorem excluded75_2 : ExcludedOn (model75.B 2 ++ [step75.q]) 9000000000000 (model75.caps 2)
     (model75.ord 2) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 6) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 6) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded75_3 : ExcludedOn (model75.B 3 ++ [step75.q]) 9000000000000 (model75.caps 3)
     (model75.ord 3) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 8) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 8) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded75_4 : ExcludedOn (model75.B 4 ++ [step75.q]) 9000000000000 (model75.caps 4)
     (model75.ord 4) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 5) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded75_5 : ExcludedOn (model75.B 5 ++ [step75.q]) 9000000000000 (model75.caps 5)
     (model75.ord 5) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 5) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded75_6 : ExcludedOn (model75.B 6 ++ [step75.q]) 9000000000000 (model75.caps 6)
     (model75.ord 6) 0 1 100 := by
@@ -646,21 +646,21 @@ theorem excluded75_6 : ExcludedOn (model75.B 6 ++ [step75.q]) 9000000000000 (mod
 
 theorem excluded75_7 : ExcludedOn (model75.B 7 ++ [step75.q]) 9000000000000 (model75.caps 7)
     (model75.ord 7) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 3) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded75_8 : ExcludedOn (model75.B 8 ++ [step75.q]) 9000000000000 (model75.caps 8)
     (model75.ord 8) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 4) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem excluded75_9 : ExcludedOn (model75.B 9 ++ [step75.q]) 9000000000000 (model75.caps 9)
     (model75.ord 9) 0 1 100 := by
-  apply ExclusionHint.sound (.pair 0 4) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0 1
-      100 (by decide +kernel)
-  decide +kernel
+  refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  as_aux_lemma => rfl
 
 theorem checked75 : StepValid model75 9000000000000 step75 0 1 100 := by
   apply step_checkpoint (fuel := 12)

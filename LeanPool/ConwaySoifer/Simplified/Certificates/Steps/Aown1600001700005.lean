@@ -8,6 +8,12 @@ module
 import LeanPool.ConwaySoifer.Certificates.CheckpointOwnerProofs
 import LeanPool.ConwaySoifer.Certificates.FanCertificate
 
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700005Arithmetic42
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700005Arithmetic43
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700005Arithmetic44
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700005Arithmetic45
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700005Arithmetic46
+
 public import LeanPool.ConwaySoifer.Simplified.Certificates.Checkpoints.Aown160000170000
 public import LeanPool.ConwaySoifer.Simplified.Certificates.FanData.Aown1600001700005
 
@@ -279,7 +285,7 @@ private theorem checkedFan42Owner0Part1Checks :
       fan42Owner0Part0.check (model42.B 0 ++ [step42.q]) 9000000000000
         (model42.caps 0) 0 1 100 12
         ([-630000000000], [5895000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan42Owner0Part0Arithmetic
   have checkedTail1 :
       fan42Owner0Part1.check (model42.B 0 ++ [step42.q]) 9000000000000
         (model42.caps 0) 0 1 100 12
@@ -331,7 +337,7 @@ private theorem checkedFan42Owner2Part0 :
     fan42Owner2Part0.check (model42.B 2 ++ [step42.q]) 9000000000000
       (model42.caps 2) 0 1 100 12
       ([435000000000], [7125000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan42Owner2Part0Arithmetic
 
 theorem excluded42_2 : ExcludedOn (model42.B 2 ++ [step42.q]) 9000000000000 (model42.caps 2)
     (model42.ord 2) 0 1 100 := by
@@ -459,7 +465,7 @@ private theorem checkedFan43Owner2Part1Checks :
       fan43Owner2Part0.check (model43.B 2 ++ [step43.q]) 9000000000000
         (model43.caps 2) 0 1 100 12
         ([0, -9000000000000], [3375000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan43Owner2Part0Arithmetic
   have checkedTail1 :
       fan43Owner2Part1.check (model43.B 2 ++ [step43.q]) 9000000000000
         (model43.caps 2) 0 1 100 12
@@ -498,7 +504,7 @@ private theorem checkedFan43Owner3Part0 :
     fan43Owner3Part0.check (model43.B 3 ++ [step43.q]) 9000000000000
       (model43.caps 3) 0 1 100 12
       ([5820000000000], [210000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan43Owner3Part0Arithmetic
 
 theorem excluded43_3 : ExcludedOn (model43.B 3 ++ [step43.q]) 9000000000000 (model43.caps 3)
     (model43.ord 3) 0 1 100 := by
@@ -626,7 +632,7 @@ private theorem checkedFan44Owner2Part7Checks :
       fan44Owner2Part0.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 0 4464 2064600 12
         ([-1440000000000, -9000000000000], [9000000000000, 0]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan44Owner2Part0Arithmetic
   have checkedTail1 :
       fan44Owner2Part1.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 0 4464 2064600 12
@@ -640,7 +646,7 @@ private theorem checkedFan44Owner2Part7Checks :
       fan44Owner2Part2.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 4464 7533 2064600 12
         ([-45000000000, -9000000000000], [480000000000, 0]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan44Owner2Part2Arithmetic
   have checkedTail3 :
       fan44Owner2Part3.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 4464 7533 2064600 12
@@ -654,7 +660,7 @@ private theorem checkedFan44Owner2Part7Checks :
       fan44Owner2Part4.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 7533 10619 2064600 12
         ([-1005000000000, -9000000000000], [8565000000000, 9000000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan44Owner2Part4Arithmetic
   have checkedTail5 :
       fan44Owner2Part5.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 7533 10619 2064600 12
@@ -668,7 +674,7 @@ private theorem checkedFan44Owner2Part7Checks :
       fan44Owner2Part6.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 287 558 55800 12
         ([-210000000000, -9000000000000], [6690000000000, 9000000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan44Owner2Part6Arithmetic
   have checkedTail7 :
       fan44Owner2Part7.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 287 558 55800 12
@@ -762,7 +768,7 @@ private theorem checkedFan44Owner3Part0 :
     fan44Owner3Part0.check (model44.B 3 ++ [step44.q]) 9000000000000
       (model44.caps 3) 0 1 100 12
       ([7815000000000], [0, 9000000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan44Owner3Part0Arithmetic
 
 theorem excluded44_3 : ExcludedOn (model44.B 3 ++ [step44.q]) 9000000000000 (model44.caps 3)
     (model44.ord 3) 0 1 100 := by
@@ -863,7 +869,7 @@ private theorem checkedFan45Owner0Part1Checks :
       fan45Owner0Part0.check (model45.B 0 ++ [step45.q]) 9000000000000
         (model45.caps 0) 0 1 100 12
         ([-1185000000000], [8895000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan45Owner0Part0Arithmetic
   have checkedTail1 :
       fan45Owner0Part1.check (model45.B 0 ++ [step45.q]) 9000000000000
         (model45.caps 0) 0 1 100 12
@@ -932,7 +938,7 @@ private theorem checkedFan45Owner4Part0 :
     fan45Owner4Part0.check (model45.B 4 ++ [step45.q]) 9000000000000
       (model45.caps 4) 0 1 100 12
       ([6375000000000], [915000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan45Owner4Part0Arithmetic
 
 theorem excluded45_4 : ExcludedOn (model45.B 4 ++ [step45.q]) 9000000000000 (model45.caps 4)
     (model45.ord 4) 0 1 100 := by
@@ -1036,7 +1042,7 @@ private theorem checkedFan46Owner0Part1Checks :
       fan46Owner0Part0.check (model46.B 0 ++ [step46.q]) 9000000000000
         (model46.caps 0) 0 1 100 12
         ([-780000000000], [5625000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan46Owner0Part0Arithmetic
   have checkedTail1 :
       fan46Owner0Part1.check (model46.B 0 ++ [step46.q]) 9000000000000
         (model46.caps 0) 0 1 100 12
@@ -1115,7 +1121,7 @@ private theorem checkedFan46Owner5Part0 :
     fan46Owner5Part0.check (model46.B 5 ++ [step46.q]) 9000000000000
       (model46.caps 5) 0 1 100 12
       ([7560000000000, -9000000000000], [165000000000, 9000000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan46Owner5Part0Arithmetic
 
 theorem excluded46_5 : ExcludedOn (model46.B 5 ++ [step46.q]) 9000000000000 (model46.caps 5)
     (model46.ord 5) 0 1 100 := by

@@ -251,8 +251,8 @@ checkpoint declarations, and emits the complete state payload and every exclusio
 Pairs and support triples are searched again. Retained orientation directions, split intervals
 and hint modes are seeds; they are not proof assumptions.
 
-The current output contains 100 Data inputs, 639 checkpoint/replay consumers, 44 FanData
-modules and 166 FanChecks modules (949 files). Checkpoint point literals, point lists, caps,
+The current output contains 100 Data inputs, 639 checkpoint/replay consumers, 55 FanData
+modules and 181 FanChecks modules (975 files). Checkpoint point literals, point lists, caps,
 flags and steps are rendered from the fresh payload. Shared fan definitions are recursively
 expanded before proposal generation and comparison; their values and each exclusion-check
 context are validated and rendered from the same freshly generated proposals. Separate leaf and

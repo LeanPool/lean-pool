@@ -5,6 +5,11 @@ Authors: Vladislav Kuznetsov
 -/
 module
 
+import LeanPool.ConwaySoifer.Certificates.CheckpointOwnerProofs
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700001Arithmetic8
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700001Arithmetic11
+import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700001Arithmetic15
+
 public import LeanPool.ConwaySoifer.Simplified.Certificates.FanData.Aown1600001700001
 import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700001Part0
 import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700001Part1
@@ -65,7 +70,7 @@ private theorem checkedFan8Owner0Part0 :
     fan8Owner0Part0.check (model8.B 0 ++ [step8.q]) 9000000000000
       (model8.caps 0) 0 1 100 12
       ([261600000000, -2490000000000], [796800000000, 4980000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan8Owner0Part0Arithmetic
 
 theorem excluded8_0 : ExcludedOn (model8.B 0 ++ [step8.q]) 9000000000000 (model8.caps 0) (model8.ord
     0) 0 1 100 := by
@@ -141,8 +146,8 @@ theorem checked8 : StepValid model8 9000000000000 step8 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded8_0
     · exact excluded8_1
     · exact excluded8_2
@@ -228,8 +233,8 @@ theorem checked9 : StepValid model9 9000000000000 step9 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded9_0
     · exact (hj rfl).elim
     · exact excluded9_2
@@ -313,8 +318,8 @@ theorem checked10 : StepValid model10 9000000000000 step10 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded10_0
     · exact excluded10_1
     · exact excluded10_2
@@ -334,7 +339,7 @@ private theorem checkedFan11Owner0Part0 :
     fan11Owner0Part0.check (model11.B 0 ++ [step11.q]) 9000000000000
       (model11.caps 0) 0 1 100 12
       ([398400000000, 2490000000000], [1838400000000, 2490000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan11Owner0Part0Arithmetic
 
 theorem excluded11_0 : ExcludedOn (model11.B 0 ++ [step11.q]) 9000000000000 (model11.caps 0)
     (model11.ord 0) 0 1 100 := by
@@ -410,8 +415,8 @@ theorem checked11 : StepValid model11 9000000000000 step11 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded11_0
     · exact excluded11_1
     · exact excluded11_2
@@ -496,8 +501,8 @@ theorem checked12 : StepValid model12 9000000000000 step12 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact (hj rfl).elim
     · exact excluded12_1
     · exact excluded12_2
@@ -583,8 +588,8 @@ theorem checked13 : StepValid model13 9000000000000 step13 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded13_0
     · exact excluded13_1
     · exact excluded13_2
@@ -669,8 +674,8 @@ theorem checked14 : StepValid model14 9000000000000 step14 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact (hj rfl).elim
     · exact excluded14_1
     · exact excluded14_2
@@ -709,7 +714,7 @@ private theorem checkedFan15Owner0Part5Checks :
       fan15Owner0Part0.check (model15.B 0 ++ [step15.q]) 9000000000000
         (model15.caps 0) 0 740624 318861100 12
         ([-660000000000], [2100000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan15Owner0Part0Arithmetic
   have checkedTail1 :
       fan15Owner0Part1.check (model15.B 0 ++ [step15.q]) 9000000000000
         (model15.caps 0) 0 740624 318861100 12
@@ -723,7 +728,7 @@ private theorem checkedFan15Owner0Part5Checks :
       fan15Owner0Part2.check (model15.B 0 ++ [step15.q]) 9000000000000
         (model15.caps 0) 740624 2083888 318861100 12
         ([-1533000000000], [4785000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan15Owner0Part2Arithmetic
   have checkedTail3 :
       fan15Owner0Part3.check (model15.B 0 ++ [step15.q]) 9000000000000
         (model15.caps 0) 740624 2083888 318861100 12
@@ -737,7 +742,7 @@ private theorem checkedFan15Owner0Part5Checks :
       fan15Owner0Part4.check (model15.B 0 ++ [step15.q]) 9000000000000
         (model15.caps 0) 2224 3403 340300 12
         ([-1533000000000], [4785000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan15Owner0Part4Arithmetic
   have checkedTail5 :
       fan15Owner0Part5.check (model15.B 0 ++ [step15.q]) 9000000000000
         (model15.caps 0) 2224 3403 340300 12
@@ -894,8 +899,8 @@ theorem checked15 : StepValid model15 9000000000000 step15 0 1 100 := by
   · as_aux_lemma => decide
   · as_aux_lemma => decide
   · as_aux_lemma => rfl
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded15_0
     · exact excluded15_1
     · exact (hj rfl).elim
