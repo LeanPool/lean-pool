@@ -19,7 +19,7 @@ public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle005
 
 -- Try the bounded Taylor evaluator before full interval replay.
 attribute [local instance 1100]
-  GerverSofa.PartE.FixedPointResiduals.BinaryGrid.ShortTaylor.decidableRejected
+  GerverSofa.PartE.FixedPointResiduals.BinaryGrid.ShortTaylor.DyadicReplay.decidableDyadicRejected
 
 @[expose] public section
 
