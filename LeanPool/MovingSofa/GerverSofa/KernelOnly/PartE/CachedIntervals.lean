@@ -8,6 +8,7 @@ module
 public meta import Lean.Elab.Tactic.ElabTerm
 public meta import Lean.Meta.Tactic.AuxLemma
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.FastIntervals
+import LeanPool.MovingSofa.KernelCertificate -- shake: keep
 
 /-!
 # Shared exact interval evaluations for the Gerver certificates
@@ -67,6 +68,19 @@ elab (name := gerverIntervalEq) "gerver_interval_eq" : tactic =>
     let name ← mkAuxLemma [] expectedType reflexivity
     pure (mkConst name)
 
+-- Evaluate the sparse polynomials when checking the exact cache entries.
+@[instance_reducible] private def decideCachedCosine (input cached : IntervalRat) :
+    Decidable (IntervalRat.cosComputable input 10 = cached) :=
+  decidable_of_iff (FastIntervals.cosineSparse input = cached)
+    (by rw [FastIntervals.cosineSparse_eq])
+
+@[instance_reducible] private def decideCachedSine (input cached : IntervalRat) :
+    Decidable (IntervalRat.sinComputable input 10 = cached) :=
+  decidable_of_iff (FastIntervals.sineSparse input = cached)
+    (by rw [FastIntervals.sineSparse_eq])
+
+attribute [local instance 1100] decideCachedCosine decideCachedSine
+
 /-- The common first-angle interval in cache entry 0. -/
 def input0 : IntervalRat :=
   ⟨(391 /
@@ -92,10 +106,10 @@ def sine0 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine0_eq :
-    IntervalRat.cosComputable input0 10 = cosine0 := by gerver_interval_eq
+    IntervalRat.cosComputable input0 10 = cosine0 := by gerver_kernel_decide
 
 theorem sine0_eq :
-    IntervalRat.sinComputable input0 10 = sine0 := by gerver_interval_eq
+    IntervalRat.sinComputable input0 10 = sine0 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 1. -/
 def input1 : IntervalRat :=
@@ -122,10 +136,10 @@ def sine1 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine1_eq :
-    IntervalRat.cosComputable input1 10 = cosine1 := by gerver_interval_eq
+    IntervalRat.cosComputable input1 10 = cosine1 := by gerver_kernel_decide
 
 theorem sine1_eq :
-    IntervalRat.sinComputable input1 10 = sine1 := by gerver_interval_eq
+    IntervalRat.sinComputable input1 10 = sine1 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 2. -/
 def input2 : IntervalRat :=
@@ -152,10 +166,10 @@ def sine2 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine2_eq :
-    IntervalRat.cosComputable input2 10 = cosine2 := by gerver_interval_eq
+    IntervalRat.cosComputable input2 10 = cosine2 := by gerver_kernel_decide
 
 theorem sine2_eq :
-    IntervalRat.sinComputable input2 10 = sine2 := by gerver_interval_eq
+    IntervalRat.sinComputable input2 10 = sine2 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 3. -/
 def input3 : IntervalRat :=
@@ -182,10 +196,10 @@ def sine3 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine3_eq :
-    IntervalRat.cosComputable input3 10 = cosine3 := by gerver_interval_eq
+    IntervalRat.cosComputable input3 10 = cosine3 := by gerver_kernel_decide
 
 theorem sine3_eq :
-    IntervalRat.sinComputable input3 10 = sine3 := by gerver_interval_eq
+    IntervalRat.sinComputable input3 10 = sine3 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 4. -/
 def input4 : IntervalRat :=
@@ -212,10 +226,10 @@ def sine4 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine4_eq :
-    IntervalRat.cosComputable input4 10 = cosine4 := by gerver_interval_eq
+    IntervalRat.cosComputable input4 10 = cosine4 := by gerver_kernel_decide
 
 theorem sine4_eq :
-    IntervalRat.sinComputable input4 10 = sine4 := by gerver_interval_eq
+    IntervalRat.sinComputable input4 10 = sine4 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 5. -/
 def input5 : IntervalRat :=
@@ -242,10 +256,10 @@ def sine5 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine5_eq :
-    IntervalRat.cosComputable input5 10 = cosine5 := by gerver_interval_eq
+    IntervalRat.cosComputable input5 10 = cosine5 := by gerver_kernel_decide
 
 theorem sine5_eq :
-    IntervalRat.sinComputable input5 10 = sine5 := by gerver_interval_eq
+    IntervalRat.sinComputable input5 10 = sine5 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 6. -/
 def input6 : IntervalRat :=
@@ -272,10 +286,10 @@ def sine6 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine6_eq :
-    IntervalRat.cosComputable input6 10 = cosine6 := by gerver_interval_eq
+    IntervalRat.cosComputable input6 10 = cosine6 := by gerver_kernel_decide
 
 theorem sine6_eq :
-    IntervalRat.sinComputable input6 10 = sine6 := by gerver_interval_eq
+    IntervalRat.sinComputable input6 10 = sine6 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 7. -/
 def input7 : IntervalRat :=
@@ -302,10 +316,10 @@ def sine7 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine7_eq :
-    IntervalRat.cosComputable input7 10 = cosine7 := by gerver_interval_eq
+    IntervalRat.cosComputable input7 10 = cosine7 := by gerver_kernel_decide
 
 theorem sine7_eq :
-    IntervalRat.sinComputable input7 10 = sine7 := by gerver_interval_eq
+    IntervalRat.sinComputable input7 10 = sine7 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 8. -/
 def input8 : IntervalRat :=
@@ -332,10 +346,10 @@ def sine8 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine8_eq :
-    IntervalRat.cosComputable input8 10 = cosine8 := by gerver_interval_eq
+    IntervalRat.cosComputable input8 10 = cosine8 := by gerver_kernel_decide
 
 theorem sine8_eq :
-    IntervalRat.sinComputable input8 10 = sine8 := by gerver_interval_eq
+    IntervalRat.sinComputable input8 10 = sine8 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 9. -/
 def input9 : IntervalRat :=
@@ -362,10 +376,10 @@ def sine9 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine9_eq :
-    IntervalRat.cosComputable input9 10 = cosine9 := by gerver_interval_eq
+    IntervalRat.cosComputable input9 10 = cosine9 := by gerver_kernel_decide
 
 theorem sine9_eq :
-    IntervalRat.sinComputable input9 10 = sine9 := by gerver_interval_eq
+    IntervalRat.sinComputable input9 10 = sine9 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 10. -/
 def input10 : IntervalRat :=
@@ -392,10 +406,10 @@ def sine10 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine10_eq :
-    IntervalRat.cosComputable input10 10 = cosine10 := by gerver_interval_eq
+    IntervalRat.cosComputable input10 10 = cosine10 := by gerver_kernel_decide
 
 theorem sine10_eq :
-    IntervalRat.sinComputable input10 10 = sine10 := by gerver_interval_eq
+    IntervalRat.sinComputable input10 10 = sine10 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 11. -/
 def input11 : IntervalRat :=
@@ -422,10 +436,10 @@ def sine11 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine11_eq :
-    IntervalRat.cosComputable input11 10 = cosine11 := by gerver_interval_eq
+    IntervalRat.cosComputable input11 10 = cosine11 := by gerver_kernel_decide
 
 theorem sine11_eq :
-    IntervalRat.sinComputable input11 10 = sine11 := by gerver_interval_eq
+    IntervalRat.sinComputable input11 10 = sine11 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 12. -/
 def input12 : IntervalRat :=
@@ -452,10 +466,10 @@ def sine12 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine12_eq :
-    IntervalRat.cosComputable input12 10 = cosine12 := by gerver_interval_eq
+    IntervalRat.cosComputable input12 10 = cosine12 := by gerver_kernel_decide
 
 theorem sine12_eq :
-    IntervalRat.sinComputable input12 10 = sine12 := by gerver_interval_eq
+    IntervalRat.sinComputable input12 10 = sine12 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 13. -/
 def input13 : IntervalRat :=
@@ -482,10 +496,10 @@ def sine13 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine13_eq :
-    IntervalRat.cosComputable input13 10 = cosine13 := by gerver_interval_eq
+    IntervalRat.cosComputable input13 10 = cosine13 := by gerver_kernel_decide
 
 theorem sine13_eq :
-    IntervalRat.sinComputable input13 10 = sine13 := by gerver_interval_eq
+    IntervalRat.sinComputable input13 10 = sine13 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 14. -/
 def input14 : IntervalRat :=
@@ -512,10 +526,10 @@ def sine14 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine14_eq :
-    IntervalRat.cosComputable input14 10 = cosine14 := by gerver_interval_eq
+    IntervalRat.cosComputable input14 10 = cosine14 := by gerver_kernel_decide
 
 theorem sine14_eq :
-    IntervalRat.sinComputable input14 10 = sine14 := by gerver_interval_eq
+    IntervalRat.sinComputable input14 10 = sine14 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 15. -/
 def input15 : IntervalRat :=
@@ -542,10 +556,10 @@ def sine15 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine15_eq :
-    IntervalRat.cosComputable input15 10 = cosine15 := by gerver_interval_eq
+    IntervalRat.cosComputable input15 10 = cosine15 := by gerver_kernel_decide
 
 theorem sine15_eq :
-    IntervalRat.sinComputable input15 10 = sine15 := by gerver_interval_eq
+    IntervalRat.sinComputable input15 10 = sine15 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 16. -/
 def input16 : IntervalRat :=
@@ -572,10 +586,10 @@ def sine16 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine16_eq :
-    IntervalRat.cosComputable input16 10 = cosine16 := by gerver_interval_eq
+    IntervalRat.cosComputable input16 10 = cosine16 := by gerver_kernel_decide
 
 theorem sine16_eq :
-    IntervalRat.sinComputable input16 10 = sine16 := by gerver_interval_eq
+    IntervalRat.sinComputable input16 10 = sine16 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 17. -/
 def input17 : IntervalRat :=
@@ -602,10 +616,10 @@ def sine17 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine17_eq :
-    IntervalRat.cosComputable input17 10 = cosine17 := by gerver_interval_eq
+    IntervalRat.cosComputable input17 10 = cosine17 := by gerver_kernel_decide
 
 theorem sine17_eq :
-    IntervalRat.sinComputable input17 10 = sine17 := by gerver_interval_eq
+    IntervalRat.sinComputable input17 10 = sine17 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 18. -/
 def input18 : IntervalRat :=
@@ -632,10 +646,10 @@ def sine18 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine18_eq :
-    IntervalRat.cosComputable input18 10 = cosine18 := by gerver_interval_eq
+    IntervalRat.cosComputable input18 10 = cosine18 := by gerver_kernel_decide
 
 theorem sine18_eq :
-    IntervalRat.sinComputable input18 10 = sine18 := by gerver_interval_eq
+    IntervalRat.sinComputable input18 10 = sine18 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 19. -/
 def input19 : IntervalRat :=
@@ -662,10 +676,10 @@ def sine19 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine19_eq :
-    IntervalRat.cosComputable input19 10 = cosine19 := by gerver_interval_eq
+    IntervalRat.cosComputable input19 10 = cosine19 := by gerver_kernel_decide
 
 theorem sine19_eq :
-    IntervalRat.sinComputable input19 10 = sine19 := by gerver_interval_eq
+    IntervalRat.sinComputable input19 10 = sine19 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 20. -/
 def input20 : IntervalRat :=
@@ -692,10 +706,10 @@ def sine20 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine20_eq :
-    IntervalRat.cosComputable input20 10 = cosine20 := by gerver_interval_eq
+    IntervalRat.cosComputable input20 10 = cosine20 := by gerver_kernel_decide
 
 theorem sine20_eq :
-    IntervalRat.sinComputable input20 10 = sine20 := by gerver_interval_eq
+    IntervalRat.sinComputable input20 10 = sine20 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 21. -/
 def input21 : IntervalRat :=
@@ -722,10 +736,10 @@ def sine21 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine21_eq :
-    IntervalRat.cosComputable input21 10 = cosine21 := by gerver_interval_eq
+    IntervalRat.cosComputable input21 10 = cosine21 := by gerver_kernel_decide
 
 theorem sine21_eq :
-    IntervalRat.sinComputable input21 10 = sine21 := by gerver_interval_eq
+    IntervalRat.sinComputable input21 10 = sine21 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 22. -/
 def input22 : IntervalRat :=
@@ -752,10 +766,10 @@ def sine22 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine22_eq :
-    IntervalRat.cosComputable input22 10 = cosine22 := by gerver_interval_eq
+    IntervalRat.cosComputable input22 10 = cosine22 := by gerver_kernel_decide
 
 theorem sine22_eq :
-    IntervalRat.sinComputable input22 10 = sine22 := by gerver_interval_eq
+    IntervalRat.sinComputable input22 10 = sine22 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 23. -/
 def input23 : IntervalRat :=
@@ -782,10 +796,10 @@ def sine23 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine23_eq :
-    IntervalRat.cosComputable input23 10 = cosine23 := by gerver_interval_eq
+    IntervalRat.cosComputable input23 10 = cosine23 := by gerver_kernel_decide
 
 theorem sine23_eq :
-    IntervalRat.sinComputable input23 10 = sine23 := by gerver_interval_eq
+    IntervalRat.sinComputable input23 10 = sine23 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 24. -/
 def input24 : IntervalRat :=
@@ -812,10 +826,10 @@ def sine24 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine24_eq :
-    IntervalRat.cosComputable input24 10 = cosine24 := by gerver_interval_eq
+    IntervalRat.cosComputable input24 10 = cosine24 := by gerver_kernel_decide
 
 theorem sine24_eq :
-    IntervalRat.sinComputable input24 10 = sine24 := by gerver_interval_eq
+    IntervalRat.sinComputable input24 10 = sine24 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 25. -/
 def input25 : IntervalRat :=
@@ -842,10 +856,10 @@ def sine25 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine25_eq :
-    IntervalRat.cosComputable input25 10 = cosine25 := by gerver_interval_eq
+    IntervalRat.cosComputable input25 10 = cosine25 := by gerver_kernel_decide
 
 theorem sine25_eq :
-    IntervalRat.sinComputable input25 10 = sine25 := by gerver_interval_eq
+    IntervalRat.sinComputable input25 10 = sine25 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 26. -/
 def input26 : IntervalRat :=
@@ -872,10 +886,10 @@ def sine26 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine26_eq :
-    IntervalRat.cosComputable input26 10 = cosine26 := by gerver_interval_eq
+    IntervalRat.cosComputable input26 10 = cosine26 := by gerver_kernel_decide
 
 theorem sine26_eq :
-    IntervalRat.sinComputable input26 10 = sine26 := by gerver_interval_eq
+    IntervalRat.sinComputable input26 10 = sine26 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 27. -/
 def input27 : IntervalRat :=
@@ -902,10 +916,10 @@ def sine27 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine27_eq :
-    IntervalRat.cosComputable input27 10 = cosine27 := by gerver_interval_eq
+    IntervalRat.cosComputable input27 10 = cosine27 := by gerver_kernel_decide
 
 theorem sine27_eq :
-    IntervalRat.sinComputable input27 10 = sine27 := by gerver_interval_eq
+    IntervalRat.sinComputable input27 10 = sine27 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 28. -/
 def input28 : IntervalRat :=
@@ -932,10 +946,10 @@ def sine28 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine28_eq :
-    IntervalRat.cosComputable input28 10 = cosine28 := by gerver_interval_eq
+    IntervalRat.cosComputable input28 10 = cosine28 := by gerver_kernel_decide
 
 theorem sine28_eq :
-    IntervalRat.sinComputable input28 10 = sine28 := by gerver_interval_eq
+    IntervalRat.sinComputable input28 10 = sine28 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 29. -/
 def input29 : IntervalRat :=
@@ -962,10 +976,10 @@ def sine29 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine29_eq :
-    IntervalRat.cosComputable input29 10 = cosine29 := by gerver_interval_eq
+    IntervalRat.cosComputable input29 10 = cosine29 := by gerver_kernel_decide
 
 theorem sine29_eq :
-    IntervalRat.sinComputable input29 10 = sine29 := by gerver_interval_eq
+    IntervalRat.sinComputable input29 10 = sine29 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 30. -/
 def input30 : IntervalRat :=
@@ -992,10 +1006,10 @@ def sine30 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine30_eq :
-    IntervalRat.cosComputable input30 10 = cosine30 := by gerver_interval_eq
+    IntervalRat.cosComputable input30 10 = cosine30 := by gerver_kernel_decide
 
 theorem sine30_eq :
-    IntervalRat.sinComputable input30 10 = sine30 := by gerver_interval_eq
+    IntervalRat.sinComputable input30 10 = sine30 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 31. -/
 def input31 : IntervalRat :=
@@ -1022,10 +1036,10 @@ def sine31 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine31_eq :
-    IntervalRat.cosComputable input31 10 = cosine31 := by gerver_interval_eq
+    IntervalRat.cosComputable input31 10 = cosine31 := by gerver_kernel_decide
 
 theorem sine31_eq :
-    IntervalRat.sinComputable input31 10 = sine31 := by gerver_interval_eq
+    IntervalRat.sinComputable input31 10 = sine31 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 32. -/
 def input32 : IntervalRat :=
@@ -1052,10 +1066,10 @@ def sine32 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine32_eq :
-    IntervalRat.cosComputable input32 10 = cosine32 := by gerver_interval_eq
+    IntervalRat.cosComputable input32 10 = cosine32 := by gerver_kernel_decide
 
 theorem sine32_eq :
-    IntervalRat.sinComputable input32 10 = sine32 := by gerver_interval_eq
+    IntervalRat.sinComputable input32 10 = sine32 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 33. -/
 def input33 : IntervalRat :=
@@ -1082,10 +1096,10 @@ def sine33 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine33_eq :
-    IntervalRat.cosComputable input33 10 = cosine33 := by gerver_interval_eq
+    IntervalRat.cosComputable input33 10 = cosine33 := by gerver_kernel_decide
 
 theorem sine33_eq :
-    IntervalRat.sinComputable input33 10 = sine33 := by gerver_interval_eq
+    IntervalRat.sinComputable input33 10 = sine33 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 34. -/
 def input34 : IntervalRat :=
@@ -1112,10 +1126,10 @@ def sine34 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine34_eq :
-    IntervalRat.cosComputable input34 10 = cosine34 := by gerver_interval_eq
+    IntervalRat.cosComputable input34 10 = cosine34 := by gerver_kernel_decide
 
 theorem sine34_eq :
-    IntervalRat.sinComputable input34 10 = sine34 := by gerver_interval_eq
+    IntervalRat.sinComputable input34 10 = sine34 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 35. -/
 def input35 : IntervalRat :=
@@ -1142,10 +1156,10 @@ def sine35 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine35_eq :
-    IntervalRat.cosComputable input35 10 = cosine35 := by gerver_interval_eq
+    IntervalRat.cosComputable input35 10 = cosine35 := by gerver_kernel_decide
 
 theorem sine35_eq :
-    IntervalRat.sinComputable input35 10 = sine35 := by gerver_interval_eq
+    IntervalRat.sinComputable input35 10 = sine35 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 36. -/
 def input36 : IntervalRat :=
@@ -1172,10 +1186,10 @@ def sine36 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine36_eq :
-    IntervalRat.cosComputable input36 10 = cosine36 := by gerver_interval_eq
+    IntervalRat.cosComputable input36 10 = cosine36 := by gerver_kernel_decide
 
 theorem sine36_eq :
-    IntervalRat.sinComputable input36 10 = sine36 := by gerver_interval_eq
+    IntervalRat.sinComputable input36 10 = sine36 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 37. -/
 def input37 : IntervalRat :=
@@ -1202,10 +1216,10 @@ def sine37 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine37_eq :
-    IntervalRat.cosComputable input37 10 = cosine37 := by gerver_interval_eq
+    IntervalRat.cosComputable input37 10 = cosine37 := by gerver_kernel_decide
 
 theorem sine37_eq :
-    IntervalRat.sinComputable input37 10 = sine37 := by gerver_interval_eq
+    IntervalRat.sinComputable input37 10 = sine37 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 38. -/
 def input38 : IntervalRat :=
@@ -1232,10 +1246,10 @@ def sine38 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine38_eq :
-    IntervalRat.cosComputable input38 10 = cosine38 := by gerver_interval_eq
+    IntervalRat.cosComputable input38 10 = cosine38 := by gerver_kernel_decide
 
 theorem sine38_eq :
-    IntervalRat.sinComputable input38 10 = sine38 := by gerver_interval_eq
+    IntervalRat.sinComputable input38 10 = sine38 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 39. -/
 def input39 : IntervalRat :=
@@ -1262,10 +1276,10 @@ def sine39 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine39_eq :
-    IntervalRat.cosComputable input39 10 = cosine39 := by gerver_interval_eq
+    IntervalRat.cosComputable input39 10 = cosine39 := by gerver_kernel_decide
 
 theorem sine39_eq :
-    IntervalRat.sinComputable input39 10 = sine39 := by gerver_interval_eq
+    IntervalRat.sinComputable input39 10 = sine39 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 40. -/
 def input40 : IntervalRat :=
@@ -1292,10 +1306,10 @@ def sine40 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine40_eq :
-    IntervalRat.cosComputable input40 10 = cosine40 := by gerver_interval_eq
+    IntervalRat.cosComputable input40 10 = cosine40 := by gerver_kernel_decide
 
 theorem sine40_eq :
-    IntervalRat.sinComputable input40 10 = sine40 := by gerver_interval_eq
+    IntervalRat.sinComputable input40 10 = sine40 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 41. -/
 def input41 : IntervalRat :=
@@ -1322,10 +1336,10 @@ def sine41 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine41_eq :
-    IntervalRat.cosComputable input41 10 = cosine41 := by gerver_interval_eq
+    IntervalRat.cosComputable input41 10 = cosine41 := by gerver_kernel_decide
 
 theorem sine41_eq :
-    IntervalRat.sinComputable input41 10 = sine41 := by gerver_interval_eq
+    IntervalRat.sinComputable input41 10 = sine41 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 42. -/
 def input42 : IntervalRat :=
@@ -1352,10 +1366,10 @@ def sine42 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine42_eq :
-    IntervalRat.cosComputable input42 10 = cosine42 := by gerver_interval_eq
+    IntervalRat.cosComputable input42 10 = cosine42 := by gerver_kernel_decide
 
 theorem sine42_eq :
-    IntervalRat.sinComputable input42 10 = sine42 := by gerver_interval_eq
+    IntervalRat.sinComputable input42 10 = sine42 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 43. -/
 def input43 : IntervalRat :=
@@ -1382,10 +1396,10 @@ def sine43 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine43_eq :
-    IntervalRat.cosComputable input43 10 = cosine43 := by gerver_interval_eq
+    IntervalRat.cosComputable input43 10 = cosine43 := by gerver_kernel_decide
 
 theorem sine43_eq :
-    IntervalRat.sinComputable input43 10 = sine43 := by gerver_interval_eq
+    IntervalRat.sinComputable input43 10 = sine43 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 44. -/
 def input44 : IntervalRat :=
@@ -1412,10 +1426,10 @@ def sine44 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine44_eq :
-    IntervalRat.cosComputable input44 10 = cosine44 := by gerver_interval_eq
+    IntervalRat.cosComputable input44 10 = cosine44 := by gerver_kernel_decide
 
 theorem sine44_eq :
-    IntervalRat.sinComputable input44 10 = sine44 := by gerver_interval_eq
+    IntervalRat.sinComputable input44 10 = sine44 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 45. -/
 def input45 : IntervalRat :=
@@ -1442,10 +1456,10 @@ def sine45 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine45_eq :
-    IntervalRat.cosComputable input45 10 = cosine45 := by gerver_interval_eq
+    IntervalRat.cosComputable input45 10 = cosine45 := by gerver_kernel_decide
 
 theorem sine45_eq :
-    IntervalRat.sinComputable input45 10 = sine45 := by gerver_interval_eq
+    IntervalRat.sinComputable input45 10 = sine45 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 46. -/
 def input46 : IntervalRat :=
@@ -1472,10 +1486,10 @@ def sine46 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine46_eq :
-    IntervalRat.cosComputable input46 10 = cosine46 := by gerver_interval_eq
+    IntervalRat.cosComputable input46 10 = cosine46 := by gerver_kernel_decide
 
 theorem sine46_eq :
-    IntervalRat.sinComputable input46 10 = sine46 := by gerver_interval_eq
+    IntervalRat.sinComputable input46 10 = sine46 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 47. -/
 def input47 : IntervalRat :=
@@ -1502,10 +1516,10 @@ def sine47 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine47_eq :
-    IntervalRat.cosComputable input47 10 = cosine47 := by gerver_interval_eq
+    IntervalRat.cosComputable input47 10 = cosine47 := by gerver_kernel_decide
 
 theorem sine47_eq :
-    IntervalRat.sinComputable input47 10 = sine47 := by gerver_interval_eq
+    IntervalRat.sinComputable input47 10 = sine47 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 48. -/
 def input48 : IntervalRat :=
@@ -1532,10 +1546,10 @@ def sine48 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine48_eq :
-    IntervalRat.cosComputable input48 10 = cosine48 := by gerver_interval_eq
+    IntervalRat.cosComputable input48 10 = cosine48 := by gerver_kernel_decide
 
 theorem sine48_eq :
-    IntervalRat.sinComputable input48 10 = sine48 := by gerver_interval_eq
+    IntervalRat.sinComputable input48 10 = sine48 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 49. -/
 def input49 : IntervalRat :=
@@ -1562,10 +1576,10 @@ def sine49 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine49_eq :
-    IntervalRat.cosComputable input49 10 = cosine49 := by gerver_interval_eq
+    IntervalRat.cosComputable input49 10 = cosine49 := by gerver_kernel_decide
 
 theorem sine49_eq :
-    IntervalRat.sinComputable input49 10 = sine49 := by gerver_interval_eq
+    IntervalRat.sinComputable input49 10 = sine49 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 50. -/
 def input50 : IntervalRat :=
@@ -1592,10 +1606,10 @@ def sine50 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine50_eq :
-    IntervalRat.cosComputable input50 10 = cosine50 := by gerver_interval_eq
+    IntervalRat.cosComputable input50 10 = cosine50 := by gerver_kernel_decide
 
 theorem sine50_eq :
-    IntervalRat.sinComputable input50 10 = sine50 := by gerver_interval_eq
+    IntervalRat.sinComputable input50 10 = sine50 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 51. -/
 def input51 : IntervalRat :=
@@ -1622,10 +1636,10 @@ def sine51 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine51_eq :
-    IntervalRat.cosComputable input51 10 = cosine51 := by gerver_interval_eq
+    IntervalRat.cosComputable input51 10 = cosine51 := by gerver_kernel_decide
 
 theorem sine51_eq :
-    IntervalRat.sinComputable input51 10 = sine51 := by gerver_interval_eq
+    IntervalRat.sinComputable input51 10 = sine51 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 52. -/
 def input52 : IntervalRat :=
@@ -1652,10 +1666,10 @@ def sine52 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine52_eq :
-    IntervalRat.cosComputable input52 10 = cosine52 := by gerver_interval_eq
+    IntervalRat.cosComputable input52 10 = cosine52 := by gerver_kernel_decide
 
 theorem sine52_eq :
-    IntervalRat.sinComputable input52 10 = sine52 := by gerver_interval_eq
+    IntervalRat.sinComputable input52 10 = sine52 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 53. -/
 def input53 : IntervalRat :=
@@ -1682,10 +1696,10 @@ def sine53 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine53_eq :
-    IntervalRat.cosComputable input53 10 = cosine53 := by gerver_interval_eq
+    IntervalRat.cosComputable input53 10 = cosine53 := by gerver_kernel_decide
 
 theorem sine53_eq :
-    IntervalRat.sinComputable input53 10 = sine53 := by gerver_interval_eq
+    IntervalRat.sinComputable input53 10 = sine53 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 54. -/
 def input54 : IntervalRat :=
@@ -1712,10 +1726,10 @@ def sine54 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine54_eq :
-    IntervalRat.cosComputable input54 10 = cosine54 := by gerver_interval_eq
+    IntervalRat.cosComputable input54 10 = cosine54 := by gerver_kernel_decide
 
 theorem sine54_eq :
-    IntervalRat.sinComputable input54 10 = sine54 := by gerver_interval_eq
+    IntervalRat.sinComputable input54 10 = sine54 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 55. -/
 def input55 : IntervalRat :=
@@ -1742,10 +1756,10 @@ def sine55 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine55_eq :
-    IntervalRat.cosComputable input55 10 = cosine55 := by gerver_interval_eq
+    IntervalRat.cosComputable input55 10 = cosine55 := by gerver_kernel_decide
 
 theorem sine55_eq :
-    IntervalRat.sinComputable input55 10 = sine55 := by gerver_interval_eq
+    IntervalRat.sinComputable input55 10 = sine55 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 56. -/
 def input56 : IntervalRat :=
@@ -1772,10 +1786,10 @@ def sine56 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine56_eq :
-    IntervalRat.cosComputable input56 10 = cosine56 := by gerver_interval_eq
+    IntervalRat.cosComputable input56 10 = cosine56 := by gerver_kernel_decide
 
 theorem sine56_eq :
-    IntervalRat.sinComputable input56 10 = sine56 := by gerver_interval_eq
+    IntervalRat.sinComputable input56 10 = sine56 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 57. -/
 def input57 : IntervalRat :=
@@ -1802,10 +1816,10 @@ def sine57 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine57_eq :
-    IntervalRat.cosComputable input57 10 = cosine57 := by gerver_interval_eq
+    IntervalRat.cosComputable input57 10 = cosine57 := by gerver_kernel_decide
 
 theorem sine57_eq :
-    IntervalRat.sinComputable input57 10 = sine57 := by gerver_interval_eq
+    IntervalRat.sinComputable input57 10 = sine57 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 58. -/
 def input58 : IntervalRat :=
@@ -1832,10 +1846,10 @@ def sine58 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine58_eq :
-    IntervalRat.cosComputable input58 10 = cosine58 := by gerver_interval_eq
+    IntervalRat.cosComputable input58 10 = cosine58 := by gerver_kernel_decide
 
 theorem sine58_eq :
-    IntervalRat.sinComputable input58 10 = sine58 := by gerver_interval_eq
+    IntervalRat.sinComputable input58 10 = sine58 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 59. -/
 def input59 : IntervalRat :=
@@ -1862,10 +1876,10 @@ def sine59 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine59_eq :
-    IntervalRat.cosComputable input59 10 = cosine59 := by gerver_interval_eq
+    IntervalRat.cosComputable input59 10 = cosine59 := by gerver_kernel_decide
 
 theorem sine59_eq :
-    IntervalRat.sinComputable input59 10 = sine59 := by gerver_interval_eq
+    IntervalRat.sinComputable input59 10 = sine59 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 60. -/
 def input60 : IntervalRat :=
@@ -1892,10 +1906,10 @@ def sine60 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine60_eq :
-    IntervalRat.cosComputable input60 10 = cosine60 := by gerver_interval_eq
+    IntervalRat.cosComputable input60 10 = cosine60 := by gerver_kernel_decide
 
 theorem sine60_eq :
-    IntervalRat.sinComputable input60 10 = sine60 := by gerver_interval_eq
+    IntervalRat.sinComputable input60 10 = sine60 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 61. -/
 def input61 : IntervalRat :=
@@ -1922,10 +1936,10 @@ def sine61 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine61_eq :
-    IntervalRat.cosComputable input61 10 = cosine61 := by gerver_interval_eq
+    IntervalRat.cosComputable input61 10 = cosine61 := by gerver_kernel_decide
 
 theorem sine61_eq :
-    IntervalRat.sinComputable input61 10 = sine61 := by gerver_interval_eq
+    IntervalRat.sinComputable input61 10 = sine61 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 62. -/
 def input62 : IntervalRat :=
@@ -1952,10 +1966,10 @@ def sine62 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine62_eq :
-    IntervalRat.cosComputable input62 10 = cosine62 := by gerver_interval_eq
+    IntervalRat.cosComputable input62 10 = cosine62 := by gerver_kernel_decide
 
 theorem sine62_eq :
-    IntervalRat.sinComputable input62 10 = sine62 := by gerver_interval_eq
+    IntervalRat.sinComputable input62 10 = sine62 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 63. -/
 def input63 : IntervalRat :=
@@ -1982,10 +1996,10 @@ def sine63 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine63_eq :
-    IntervalRat.cosComputable input63 10 = cosine63 := by gerver_interval_eq
+    IntervalRat.cosComputable input63 10 = cosine63 := by gerver_kernel_decide
 
 theorem sine63_eq :
-    IntervalRat.sinComputable input63 10 = sine63 := by gerver_interval_eq
+    IntervalRat.sinComputable input63 10 = sine63 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 64. -/
 def input64 : IntervalRat :=
@@ -2012,10 +2026,10 @@ def sine64 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine64_eq :
-    IntervalRat.cosComputable input64 10 = cosine64 := by gerver_interval_eq
+    IntervalRat.cosComputable input64 10 = cosine64 := by gerver_kernel_decide
 
 theorem sine64_eq :
-    IntervalRat.sinComputable input64 10 = sine64 := by gerver_interval_eq
+    IntervalRat.sinComputable input64 10 = sine64 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 65. -/
 def input65 : IntervalRat :=
@@ -2042,10 +2056,10 @@ def sine65 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine65_eq :
-    IntervalRat.cosComputable input65 10 = cosine65 := by gerver_interval_eq
+    IntervalRat.cosComputable input65 10 = cosine65 := by gerver_kernel_decide
 
 theorem sine65_eq :
-    IntervalRat.sinComputable input65 10 = sine65 := by gerver_interval_eq
+    IntervalRat.sinComputable input65 10 = sine65 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 66. -/
 def input66 : IntervalRat :=
@@ -2072,10 +2086,10 @@ def sine66 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine66_eq :
-    IntervalRat.cosComputable input66 10 = cosine66 := by gerver_interval_eq
+    IntervalRat.cosComputable input66 10 = cosine66 := by gerver_kernel_decide
 
 theorem sine66_eq :
-    IntervalRat.sinComputable input66 10 = sine66 := by gerver_interval_eq
+    IntervalRat.sinComputable input66 10 = sine66 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 67. -/
 def input67 : IntervalRat :=
@@ -2102,10 +2116,10 @@ def sine67 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine67_eq :
-    IntervalRat.cosComputable input67 10 = cosine67 := by gerver_interval_eq
+    IntervalRat.cosComputable input67 10 = cosine67 := by gerver_kernel_decide
 
 theorem sine67_eq :
-    IntervalRat.sinComputable input67 10 = sine67 := by gerver_interval_eq
+    IntervalRat.sinComputable input67 10 = sine67 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 68. -/
 def input68 : IntervalRat :=
@@ -2132,10 +2146,10 @@ def sine68 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine68_eq :
-    IntervalRat.cosComputable input68 10 = cosine68 := by gerver_interval_eq
+    IntervalRat.cosComputable input68 10 = cosine68 := by gerver_kernel_decide
 
 theorem sine68_eq :
-    IntervalRat.sinComputable input68 10 = sine68 := by gerver_interval_eq
+    IntervalRat.sinComputable input68 10 = sine68 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 69. -/
 def input69 : IntervalRat :=
@@ -2162,10 +2176,10 @@ def sine69 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine69_eq :
-    IntervalRat.cosComputable input69 10 = cosine69 := by gerver_interval_eq
+    IntervalRat.cosComputable input69 10 = cosine69 := by gerver_kernel_decide
 
 theorem sine69_eq :
-    IntervalRat.sinComputable input69 10 = sine69 := by gerver_interval_eq
+    IntervalRat.sinComputable input69 10 = sine69 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 70. -/
 def input70 : IntervalRat :=
@@ -2192,10 +2206,10 @@ def sine70 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine70_eq :
-    IntervalRat.cosComputable input70 10 = cosine70 := by gerver_interval_eq
+    IntervalRat.cosComputable input70 10 = cosine70 := by gerver_kernel_decide
 
 theorem sine70_eq :
-    IntervalRat.sinComputable input70 10 = sine70 := by gerver_interval_eq
+    IntervalRat.sinComputable input70 10 = sine70 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 71. -/
 def input71 : IntervalRat :=
@@ -2222,10 +2236,10 @@ def sine71 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine71_eq :
-    IntervalRat.cosComputable input71 10 = cosine71 := by gerver_interval_eq
+    IntervalRat.cosComputable input71 10 = cosine71 := by gerver_kernel_decide
 
 theorem sine71_eq :
-    IntervalRat.sinComputable input71 10 = sine71 := by gerver_interval_eq
+    IntervalRat.sinComputable input71 10 = sine71 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 72. -/
 def input72 : IntervalRat :=
@@ -2252,10 +2266,10 @@ def sine72 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine72_eq :
-    IntervalRat.cosComputable input72 10 = cosine72 := by gerver_interval_eq
+    IntervalRat.cosComputable input72 10 = cosine72 := by gerver_kernel_decide
 
 theorem sine72_eq :
-    IntervalRat.sinComputable input72 10 = sine72 := by gerver_interval_eq
+    IntervalRat.sinComputable input72 10 = sine72 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 73. -/
 def input73 : IntervalRat :=
@@ -2282,10 +2296,10 @@ def sine73 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine73_eq :
-    IntervalRat.cosComputable input73 10 = cosine73 := by gerver_interval_eq
+    IntervalRat.cosComputable input73 10 = cosine73 := by gerver_kernel_decide
 
 theorem sine73_eq :
-    IntervalRat.sinComputable input73 10 = sine73 := by gerver_interval_eq
+    IntervalRat.sinComputable input73 10 = sine73 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 74. -/
 def input74 : IntervalRat :=
@@ -2312,10 +2326,10 @@ def sine74 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine74_eq :
-    IntervalRat.cosComputable input74 10 = cosine74 := by gerver_interval_eq
+    IntervalRat.cosComputable input74 10 = cosine74 := by gerver_kernel_decide
 
 theorem sine74_eq :
-    IntervalRat.sinComputable input74 10 = sine74 := by gerver_interval_eq
+    IntervalRat.sinComputable input74 10 = sine74 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 75. -/
 def input75 : IntervalRat :=
@@ -2342,10 +2356,10 @@ def sine75 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine75_eq :
-    IntervalRat.cosComputable input75 10 = cosine75 := by gerver_interval_eq
+    IntervalRat.cosComputable input75 10 = cosine75 := by gerver_kernel_decide
 
 theorem sine75_eq :
-    IntervalRat.sinComputable input75 10 = sine75 := by gerver_interval_eq
+    IntervalRat.sinComputable input75 10 = sine75 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 76. -/
 def input76 : IntervalRat :=
@@ -2372,10 +2386,10 @@ def sine76 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine76_eq :
-    IntervalRat.cosComputable input76 10 = cosine76 := by gerver_interval_eq
+    IntervalRat.cosComputable input76 10 = cosine76 := by gerver_kernel_decide
 
 theorem sine76_eq :
-    IntervalRat.sinComputable input76 10 = sine76 := by gerver_interval_eq
+    IntervalRat.sinComputable input76 10 = sine76 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 77. -/
 def input77 : IntervalRat :=
@@ -2402,10 +2416,10 @@ def sine77 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine77_eq :
-    IntervalRat.cosComputable input77 10 = cosine77 := by gerver_interval_eq
+    IntervalRat.cosComputable input77 10 = cosine77 := by gerver_kernel_decide
 
 theorem sine77_eq :
-    IntervalRat.sinComputable input77 10 = sine77 := by gerver_interval_eq
+    IntervalRat.sinComputable input77 10 = sine77 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 78. -/
 def input78 : IntervalRat :=
@@ -2432,10 +2446,10 @@ def sine78 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine78_eq :
-    IntervalRat.cosComputable input78 10 = cosine78 := by gerver_interval_eq
+    IntervalRat.cosComputable input78 10 = cosine78 := by gerver_kernel_decide
 
 theorem sine78_eq :
-    IntervalRat.sinComputable input78 10 = sine78 := by gerver_interval_eq
+    IntervalRat.sinComputable input78 10 = sine78 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 79. -/
 def input79 : IntervalRat :=
@@ -2462,10 +2476,10 @@ def sine79 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine79_eq :
-    IntervalRat.cosComputable input79 10 = cosine79 := by gerver_interval_eq
+    IntervalRat.cosComputable input79 10 = cosine79 := by gerver_kernel_decide
 
 theorem sine79_eq :
-    IntervalRat.sinComputable input79 10 = sine79 := by gerver_interval_eq
+    IntervalRat.sinComputable input79 10 = sine79 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 80. -/
 def input80 : IntervalRat :=
@@ -2492,10 +2506,10 @@ def sine80 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine80_eq :
-    IntervalRat.cosComputable input80 10 = cosine80 := by gerver_interval_eq
+    IntervalRat.cosComputable input80 10 = cosine80 := by gerver_kernel_decide
 
 theorem sine80_eq :
-    IntervalRat.sinComputable input80 10 = sine80 := by gerver_interval_eq
+    IntervalRat.sinComputable input80 10 = sine80 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 81. -/
 def input81 : IntervalRat :=
@@ -2522,10 +2536,10 @@ def sine81 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine81_eq :
-    IntervalRat.cosComputable input81 10 = cosine81 := by gerver_interval_eq
+    IntervalRat.cosComputable input81 10 = cosine81 := by gerver_kernel_decide
 
 theorem sine81_eq :
-    IntervalRat.sinComputable input81 10 = sine81 := by gerver_interval_eq
+    IntervalRat.sinComputable input81 10 = sine81 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 82. -/
 def input82 : IntervalRat :=
@@ -2552,10 +2566,10 @@ def sine82 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine82_eq :
-    IntervalRat.cosComputable input82 10 = cosine82 := by gerver_interval_eq
+    IntervalRat.cosComputable input82 10 = cosine82 := by gerver_kernel_decide
 
 theorem sine82_eq :
-    IntervalRat.sinComputable input82 10 = sine82 := by gerver_interval_eq
+    IntervalRat.sinComputable input82 10 = sine82 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 83. -/
 def input83 : IntervalRat :=
@@ -2582,10 +2596,10 @@ def sine83 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine83_eq :
-    IntervalRat.cosComputable input83 10 = cosine83 := by gerver_interval_eq
+    IntervalRat.cosComputable input83 10 = cosine83 := by gerver_kernel_decide
 
 theorem sine83_eq :
-    IntervalRat.sinComputable input83 10 = sine83 := by gerver_interval_eq
+    IntervalRat.sinComputable input83 10 = sine83 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 84. -/
 def input84 : IntervalRat :=
@@ -2612,10 +2626,10 @@ def sine84 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine84_eq :
-    IntervalRat.cosComputable input84 10 = cosine84 := by gerver_interval_eq
+    IntervalRat.cosComputable input84 10 = cosine84 := by gerver_kernel_decide
 
 theorem sine84_eq :
-    IntervalRat.sinComputable input84 10 = sine84 := by gerver_interval_eq
+    IntervalRat.sinComputable input84 10 = sine84 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 85. -/
 def input85 : IntervalRat :=
@@ -2642,10 +2656,10 @@ def sine85 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine85_eq :
-    IntervalRat.cosComputable input85 10 = cosine85 := by gerver_interval_eq
+    IntervalRat.cosComputable input85 10 = cosine85 := by gerver_kernel_decide
 
 theorem sine85_eq :
-    IntervalRat.sinComputable input85 10 = sine85 := by gerver_interval_eq
+    IntervalRat.sinComputable input85 10 = sine85 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 86. -/
 def input86 : IntervalRat :=
@@ -2672,10 +2686,10 @@ def sine86 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine86_eq :
-    IntervalRat.cosComputable input86 10 = cosine86 := by gerver_interval_eq
+    IntervalRat.cosComputable input86 10 = cosine86 := by gerver_kernel_decide
 
 theorem sine86_eq :
-    IntervalRat.sinComputable input86 10 = sine86 := by gerver_interval_eq
+    IntervalRat.sinComputable input86 10 = sine86 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 87. -/
 def input87 : IntervalRat :=
@@ -2702,10 +2716,10 @@ def sine87 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine87_eq :
-    IntervalRat.cosComputable input87 10 = cosine87 := by gerver_interval_eq
+    IntervalRat.cosComputable input87 10 = cosine87 := by gerver_kernel_decide
 
 theorem sine87_eq :
-    IntervalRat.sinComputable input87 10 = sine87 := by gerver_interval_eq
+    IntervalRat.sinComputable input87 10 = sine87 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 88. -/
 def input88 : IntervalRat :=
@@ -2732,10 +2746,10 @@ def sine88 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine88_eq :
-    IntervalRat.cosComputable input88 10 = cosine88 := by gerver_interval_eq
+    IntervalRat.cosComputable input88 10 = cosine88 := by gerver_kernel_decide
 
 theorem sine88_eq :
-    IntervalRat.sinComputable input88 10 = sine88 := by gerver_interval_eq
+    IntervalRat.sinComputable input88 10 = sine88 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 89. -/
 def input89 : IntervalRat :=
@@ -2762,10 +2776,10 @@ def sine89 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine89_eq :
-    IntervalRat.cosComputable input89 10 = cosine89 := by gerver_interval_eq
+    IntervalRat.cosComputable input89 10 = cosine89 := by gerver_kernel_decide
 
 theorem sine89_eq :
-    IntervalRat.sinComputable input89 10 = sine89 := by gerver_interval_eq
+    IntervalRat.sinComputable input89 10 = sine89 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 90. -/
 def input90 : IntervalRat :=
@@ -2792,10 +2806,10 @@ def sine90 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine90_eq :
-    IntervalRat.cosComputable input90 10 = cosine90 := by gerver_interval_eq
+    IntervalRat.cosComputable input90 10 = cosine90 := by gerver_kernel_decide
 
 theorem sine90_eq :
-    IntervalRat.sinComputable input90 10 = sine90 := by gerver_interval_eq
+    IntervalRat.sinComputable input90 10 = sine90 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 91. -/
 def input91 : IntervalRat :=
@@ -2822,10 +2836,10 @@ def sine91 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine91_eq :
-    IntervalRat.cosComputable input91 10 = cosine91 := by gerver_interval_eq
+    IntervalRat.cosComputable input91 10 = cosine91 := by gerver_kernel_decide
 
 theorem sine91_eq :
-    IntervalRat.sinComputable input91 10 = sine91 := by gerver_interval_eq
+    IntervalRat.sinComputable input91 10 = sine91 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 92. -/
 def input92 : IntervalRat :=
@@ -2852,10 +2866,10 @@ def sine92 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine92_eq :
-    IntervalRat.cosComputable input92 10 = cosine92 := by gerver_interval_eq
+    IntervalRat.cosComputable input92 10 = cosine92 := by gerver_kernel_decide
 
 theorem sine92_eq :
-    IntervalRat.sinComputable input92 10 = sine92 := by gerver_interval_eq
+    IntervalRat.sinComputable input92 10 = sine92 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 93. -/
 def input93 : IntervalRat :=
@@ -2882,10 +2896,10 @@ def sine93 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine93_eq :
-    IntervalRat.cosComputable input93 10 = cosine93 := by gerver_interval_eq
+    IntervalRat.cosComputable input93 10 = cosine93 := by gerver_kernel_decide
 
 theorem sine93_eq :
-    IntervalRat.sinComputable input93 10 = sine93 := by gerver_interval_eq
+    IntervalRat.sinComputable input93 10 = sine93 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 94. -/
 def input94 : IntervalRat :=
@@ -2912,10 +2926,10 @@ def sine94 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine94_eq :
-    IntervalRat.cosComputable input94 10 = cosine94 := by gerver_interval_eq
+    IntervalRat.cosComputable input94 10 = cosine94 := by gerver_kernel_decide
 
 theorem sine94_eq :
-    IntervalRat.sinComputable input94 10 = sine94 := by gerver_interval_eq
+    IntervalRat.sinComputable input94 10 = sine94 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 95. -/
 def input95 : IntervalRat :=
@@ -2942,10 +2956,10 @@ def sine95 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine95_eq :
-    IntervalRat.cosComputable input95 10 = cosine95 := by gerver_interval_eq
+    IntervalRat.cosComputable input95 10 = cosine95 := by gerver_kernel_decide
 
 theorem sine95_eq :
-    IntervalRat.sinComputable input95 10 = sine95 := by gerver_interval_eq
+    IntervalRat.sinComputable input95 10 = sine95 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 96. -/
 def input96 : IntervalRat :=
@@ -2972,10 +2986,10 @@ def sine96 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine96_eq :
-    IntervalRat.cosComputable input96 10 = cosine96 := by gerver_interval_eq
+    IntervalRat.cosComputable input96 10 = cosine96 := by gerver_kernel_decide
 
 theorem sine96_eq :
-    IntervalRat.sinComputable input96 10 = sine96 := by gerver_interval_eq
+    IntervalRat.sinComputable input96 10 = sine96 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 97. -/
 def input97 : IntervalRat :=
@@ -3002,10 +3016,10 @@ def sine97 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine97_eq :
-    IntervalRat.cosComputable input97 10 = cosine97 := by gerver_interval_eq
+    IntervalRat.cosComputable input97 10 = cosine97 := by gerver_kernel_decide
 
 theorem sine97_eq :
-    IntervalRat.sinComputable input97 10 = sine97 := by gerver_interval_eq
+    IntervalRat.sinComputable input97 10 = sine97 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 98. -/
 def input98 : IntervalRat :=
@@ -3032,10 +3046,10 @@ def sine98 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine98_eq :
-    IntervalRat.cosComputable input98 10 = cosine98 := by gerver_interval_eq
+    IntervalRat.cosComputable input98 10 = cosine98 := by gerver_kernel_decide
 
 theorem sine98_eq :
-    IntervalRat.sinComputable input98 10 = sine98 := by gerver_interval_eq
+    IntervalRat.sinComputable input98 10 = sine98 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 99. -/
 def input99 : IntervalRat :=
@@ -3062,10 +3076,10 @@ def sine99 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine99_eq :
-    IntervalRat.cosComputable input99 10 = cosine99 := by gerver_interval_eq
+    IntervalRat.cosComputable input99 10 = cosine99 := by gerver_kernel_decide
 
 theorem sine99_eq :
-    IntervalRat.sinComputable input99 10 = sine99 := by gerver_interval_eq
+    IntervalRat.sinComputable input99 10 = sine99 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 100. -/
 def input100 : IntervalRat :=
@@ -3092,10 +3106,10 @@ def sine100 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine100_eq :
-    IntervalRat.cosComputable input100 10 = cosine100 := by gerver_interval_eq
+    IntervalRat.cosComputable input100 10 = cosine100 := by gerver_kernel_decide
 
 theorem sine100_eq :
-    IntervalRat.sinComputable input100 10 = sine100 := by gerver_interval_eq
+    IntervalRat.sinComputable input100 10 = sine100 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 101. -/
 def input101 : IntervalRat :=
@@ -3122,10 +3136,10 @@ def sine101 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine101_eq :
-    IntervalRat.cosComputable input101 10 = cosine101 := by gerver_interval_eq
+    IntervalRat.cosComputable input101 10 = cosine101 := by gerver_kernel_decide
 
 theorem sine101_eq :
-    IntervalRat.sinComputable input101 10 = sine101 := by gerver_interval_eq
+    IntervalRat.sinComputable input101 10 = sine101 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 102. -/
 def input102 : IntervalRat :=
@@ -3152,10 +3166,10 @@ def sine102 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine102_eq :
-    IntervalRat.cosComputable input102 10 = cosine102 := by gerver_interval_eq
+    IntervalRat.cosComputable input102 10 = cosine102 := by gerver_kernel_decide
 
 theorem sine102_eq :
-    IntervalRat.sinComputable input102 10 = sine102 := by gerver_interval_eq
+    IntervalRat.sinComputable input102 10 = sine102 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 103. -/
 def input103 : IntervalRat :=
@@ -3182,10 +3196,10 @@ def sine103 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine103_eq :
-    IntervalRat.cosComputable input103 10 = cosine103 := by gerver_interval_eq
+    IntervalRat.cosComputable input103 10 = cosine103 := by gerver_kernel_decide
 
 theorem sine103_eq :
-    IntervalRat.sinComputable input103 10 = sine103 := by gerver_interval_eq
+    IntervalRat.sinComputable input103 10 = sine103 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 104. -/
 def input104 : IntervalRat :=
@@ -3212,10 +3226,10 @@ def sine104 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine104_eq :
-    IntervalRat.cosComputable input104 10 = cosine104 := by gerver_interval_eq
+    IntervalRat.cosComputable input104 10 = cosine104 := by gerver_kernel_decide
 
 theorem sine104_eq :
-    IntervalRat.sinComputable input104 10 = sine104 := by gerver_interval_eq
+    IntervalRat.sinComputable input104 10 = sine104 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 105. -/
 def input105 : IntervalRat :=
@@ -3242,10 +3256,10 @@ def sine105 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine105_eq :
-    IntervalRat.cosComputable input105 10 = cosine105 := by gerver_interval_eq
+    IntervalRat.cosComputable input105 10 = cosine105 := by gerver_kernel_decide
 
 theorem sine105_eq :
-    IntervalRat.sinComputable input105 10 = sine105 := by gerver_interval_eq
+    IntervalRat.sinComputable input105 10 = sine105 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 106. -/
 def input106 : IntervalRat :=
@@ -3272,10 +3286,10 @@ def sine106 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine106_eq :
-    IntervalRat.cosComputable input106 10 = cosine106 := by gerver_interval_eq
+    IntervalRat.cosComputable input106 10 = cosine106 := by gerver_kernel_decide
 
 theorem sine106_eq :
-    IntervalRat.sinComputable input106 10 = sine106 := by gerver_interval_eq
+    IntervalRat.sinComputable input106 10 = sine106 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 107. -/
 def input107 : IntervalRat :=
@@ -3302,10 +3316,10 @@ def sine107 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine107_eq :
-    IntervalRat.cosComputable input107 10 = cosine107 := by gerver_interval_eq
+    IntervalRat.cosComputable input107 10 = cosine107 := by gerver_kernel_decide
 
 theorem sine107_eq :
-    IntervalRat.sinComputable input107 10 = sine107 := by gerver_interval_eq
+    IntervalRat.sinComputable input107 10 = sine107 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 108. -/
 def input108 : IntervalRat :=
@@ -3332,10 +3346,10 @@ def sine108 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine108_eq :
-    IntervalRat.cosComputable input108 10 = cosine108 := by gerver_interval_eq
+    IntervalRat.cosComputable input108 10 = cosine108 := by gerver_kernel_decide
 
 theorem sine108_eq :
-    IntervalRat.sinComputable input108 10 = sine108 := by gerver_interval_eq
+    IntervalRat.sinComputable input108 10 = sine108 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 109. -/
 def input109 : IntervalRat :=
@@ -3362,10 +3376,10 @@ def sine109 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine109_eq :
-    IntervalRat.cosComputable input109 10 = cosine109 := by gerver_interval_eq
+    IntervalRat.cosComputable input109 10 = cosine109 := by gerver_kernel_decide
 
 theorem sine109_eq :
-    IntervalRat.sinComputable input109 10 = sine109 := by gerver_interval_eq
+    IntervalRat.sinComputable input109 10 = sine109 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 110. -/
 def input110 : IntervalRat :=
@@ -3392,10 +3406,10 @@ def sine110 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine110_eq :
-    IntervalRat.cosComputable input110 10 = cosine110 := by gerver_interval_eq
+    IntervalRat.cosComputable input110 10 = cosine110 := by gerver_kernel_decide
 
 theorem sine110_eq :
-    IntervalRat.sinComputable input110 10 = sine110 := by gerver_interval_eq
+    IntervalRat.sinComputable input110 10 = sine110 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 111. -/
 def input111 : IntervalRat :=
@@ -3422,10 +3436,10 @@ def sine111 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine111_eq :
-    IntervalRat.cosComputable input111 10 = cosine111 := by gerver_interval_eq
+    IntervalRat.cosComputable input111 10 = cosine111 := by gerver_kernel_decide
 
 theorem sine111_eq :
-    IntervalRat.sinComputable input111 10 = sine111 := by gerver_interval_eq
+    IntervalRat.sinComputable input111 10 = sine111 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 112. -/
 def input112 : IntervalRat :=
@@ -3452,10 +3466,10 @@ def sine112 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine112_eq :
-    IntervalRat.cosComputable input112 10 = cosine112 := by gerver_interval_eq
+    IntervalRat.cosComputable input112 10 = cosine112 := by gerver_kernel_decide
 
 theorem sine112_eq :
-    IntervalRat.sinComputable input112 10 = sine112 := by gerver_interval_eq
+    IntervalRat.sinComputable input112 10 = sine112 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 113. -/
 def input113 : IntervalRat :=
@@ -3482,10 +3496,10 @@ def sine113 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine113_eq :
-    IntervalRat.cosComputable input113 10 = cosine113 := by gerver_interval_eq
+    IntervalRat.cosComputable input113 10 = cosine113 := by gerver_kernel_decide
 
 theorem sine113_eq :
-    IntervalRat.sinComputable input113 10 = sine113 := by gerver_interval_eq
+    IntervalRat.sinComputable input113 10 = sine113 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 114. -/
 def input114 : IntervalRat :=
@@ -3512,10 +3526,10 @@ def sine114 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine114_eq :
-    IntervalRat.cosComputable input114 10 = cosine114 := by gerver_interval_eq
+    IntervalRat.cosComputable input114 10 = cosine114 := by gerver_kernel_decide
 
 theorem sine114_eq :
-    IntervalRat.sinComputable input114 10 = sine114 := by gerver_interval_eq
+    IntervalRat.sinComputable input114 10 = sine114 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 115. -/
 def input115 : IntervalRat :=
@@ -3542,10 +3556,10 @@ def sine115 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine115_eq :
-    IntervalRat.cosComputable input115 10 = cosine115 := by gerver_interval_eq
+    IntervalRat.cosComputable input115 10 = cosine115 := by gerver_kernel_decide
 
 theorem sine115_eq :
-    IntervalRat.sinComputable input115 10 = sine115 := by gerver_interval_eq
+    IntervalRat.sinComputable input115 10 = sine115 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 116. -/
 def input116 : IntervalRat :=
@@ -3572,10 +3586,10 @@ def sine116 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine116_eq :
-    IntervalRat.cosComputable input116 10 = cosine116 := by gerver_interval_eq
+    IntervalRat.cosComputable input116 10 = cosine116 := by gerver_kernel_decide
 
 theorem sine116_eq :
-    IntervalRat.sinComputable input116 10 = sine116 := by gerver_interval_eq
+    IntervalRat.sinComputable input116 10 = sine116 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 117. -/
 def input117 : IntervalRat :=
@@ -3602,10 +3616,10 @@ def sine117 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine117_eq :
-    IntervalRat.cosComputable input117 10 = cosine117 := by gerver_interval_eq
+    IntervalRat.cosComputable input117 10 = cosine117 := by gerver_kernel_decide
 
 theorem sine117_eq :
-    IntervalRat.sinComputable input117 10 = sine117 := by gerver_interval_eq
+    IntervalRat.sinComputable input117 10 = sine117 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 118. -/
 def input118 : IntervalRat :=
@@ -3632,10 +3646,10 @@ def sine118 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine118_eq :
-    IntervalRat.cosComputable input118 10 = cosine118 := by gerver_interval_eq
+    IntervalRat.cosComputable input118 10 = cosine118 := by gerver_kernel_decide
 
 theorem sine118_eq :
-    IntervalRat.sinComputable input118 10 = sine118 := by gerver_interval_eq
+    IntervalRat.sinComputable input118 10 = sine118 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 119. -/
 def input119 : IntervalRat :=
@@ -3662,10 +3676,10 @@ def sine119 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine119_eq :
-    IntervalRat.cosComputable input119 10 = cosine119 := by gerver_interval_eq
+    IntervalRat.cosComputable input119 10 = cosine119 := by gerver_kernel_decide
 
 theorem sine119_eq :
-    IntervalRat.sinComputable input119 10 = sine119 := by gerver_interval_eq
+    IntervalRat.sinComputable input119 10 = sine119 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 120. -/
 def input120 : IntervalRat :=
@@ -3692,10 +3706,10 @@ def sine120 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine120_eq :
-    IntervalRat.cosComputable input120 10 = cosine120 := by gerver_interval_eq
+    IntervalRat.cosComputable input120 10 = cosine120 := by gerver_kernel_decide
 
 theorem sine120_eq :
-    IntervalRat.sinComputable input120 10 = sine120 := by gerver_interval_eq
+    IntervalRat.sinComputable input120 10 = sine120 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 121. -/
 def input121 : IntervalRat :=
@@ -3722,10 +3736,10 @@ def sine121 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine121_eq :
-    IntervalRat.cosComputable input121 10 = cosine121 := by gerver_interval_eq
+    IntervalRat.cosComputable input121 10 = cosine121 := by gerver_kernel_decide
 
 theorem sine121_eq :
-    IntervalRat.sinComputable input121 10 = sine121 := by gerver_interval_eq
+    IntervalRat.sinComputable input121 10 = sine121 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 122. -/
 def input122 : IntervalRat :=
@@ -3752,10 +3766,10 @@ def sine122 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine122_eq :
-    IntervalRat.cosComputable input122 10 = cosine122 := by gerver_interval_eq
+    IntervalRat.cosComputable input122 10 = cosine122 := by gerver_kernel_decide
 
 theorem sine122_eq :
-    IntervalRat.sinComputable input122 10 = sine122 := by gerver_interval_eq
+    IntervalRat.sinComputable input122 10 = sine122 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 123. -/
 def input123 : IntervalRat :=
@@ -3782,10 +3796,10 @@ def sine123 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine123_eq :
-    IntervalRat.cosComputable input123 10 = cosine123 := by gerver_interval_eq
+    IntervalRat.cosComputable input123 10 = cosine123 := by gerver_kernel_decide
 
 theorem sine123_eq :
-    IntervalRat.sinComputable input123 10 = sine123 := by gerver_interval_eq
+    IntervalRat.sinComputable input123 10 = sine123 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 124. -/
 def input124 : IntervalRat :=
@@ -3812,10 +3826,10 @@ def sine124 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine124_eq :
-    IntervalRat.cosComputable input124 10 = cosine124 := by gerver_interval_eq
+    IntervalRat.cosComputable input124 10 = cosine124 := by gerver_kernel_decide
 
 theorem sine124_eq :
-    IntervalRat.sinComputable input124 10 = sine124 := by gerver_interval_eq
+    IntervalRat.sinComputable input124 10 = sine124 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 125. -/
 def input125 : IntervalRat :=
@@ -3842,10 +3856,10 @@ def sine125 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine125_eq :
-    IntervalRat.cosComputable input125 10 = cosine125 := by gerver_interval_eq
+    IntervalRat.cosComputable input125 10 = cosine125 := by gerver_kernel_decide
 
 theorem sine125_eq :
-    IntervalRat.sinComputable input125 10 = sine125 := by gerver_interval_eq
+    IntervalRat.sinComputable input125 10 = sine125 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 126. -/
 def input126 : IntervalRat :=
@@ -3872,10 +3886,10 @@ def sine126 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine126_eq :
-    IntervalRat.cosComputable input126 10 = cosine126 := by gerver_interval_eq
+    IntervalRat.cosComputable input126 10 = cosine126 := by gerver_kernel_decide
 
 theorem sine126_eq :
-    IntervalRat.sinComputable input126 10 = sine126 := by gerver_interval_eq
+    IntervalRat.sinComputable input126 10 = sine126 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 127. -/
 def input127 : IntervalRat :=
@@ -3902,10 +3916,10 @@ def sine127 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine127_eq :
-    IntervalRat.cosComputable input127 10 = cosine127 := by gerver_interval_eq
+    IntervalRat.cosComputable input127 10 = cosine127 := by gerver_kernel_decide
 
 theorem sine127_eq :
-    IntervalRat.sinComputable input127 10 = sine127 := by gerver_interval_eq
+    IntervalRat.sinComputable input127 10 = sine127 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 128. -/
 def input128 : IntervalRat :=
@@ -3932,10 +3946,10 @@ def sine128 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine128_eq :
-    IntervalRat.cosComputable input128 10 = cosine128 := by gerver_interval_eq
+    IntervalRat.cosComputable input128 10 = cosine128 := by gerver_kernel_decide
 
 theorem sine128_eq :
-    IntervalRat.sinComputable input128 10 = sine128 := by gerver_interval_eq
+    IntervalRat.sinComputable input128 10 = sine128 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 129. -/
 def input129 : IntervalRat :=
@@ -3962,10 +3976,10 @@ def sine129 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine129_eq :
-    IntervalRat.cosComputable input129 10 = cosine129 := by gerver_interval_eq
+    IntervalRat.cosComputable input129 10 = cosine129 := by gerver_kernel_decide
 
 theorem sine129_eq :
-    IntervalRat.sinComputable input129 10 = sine129 := by gerver_interval_eq
+    IntervalRat.sinComputable input129 10 = sine129 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 130. -/
 def input130 : IntervalRat :=
@@ -3992,10 +4006,10 @@ def sine130 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine130_eq :
-    IntervalRat.cosComputable input130 10 = cosine130 := by gerver_interval_eq
+    IntervalRat.cosComputable input130 10 = cosine130 := by gerver_kernel_decide
 
 theorem sine130_eq :
-    IntervalRat.sinComputable input130 10 = sine130 := by gerver_interval_eq
+    IntervalRat.sinComputable input130 10 = sine130 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 131. -/
 def input131 : IntervalRat :=
@@ -4022,10 +4036,10 @@ def sine131 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine131_eq :
-    IntervalRat.cosComputable input131 10 = cosine131 := by gerver_interval_eq
+    IntervalRat.cosComputable input131 10 = cosine131 := by gerver_kernel_decide
 
 theorem sine131_eq :
-    IntervalRat.sinComputable input131 10 = sine131 := by gerver_interval_eq
+    IntervalRat.sinComputable input131 10 = sine131 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 132. -/
 def input132 : IntervalRat :=
@@ -4052,10 +4066,10 @@ def sine132 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine132_eq :
-    IntervalRat.cosComputable input132 10 = cosine132 := by gerver_interval_eq
+    IntervalRat.cosComputable input132 10 = cosine132 := by gerver_kernel_decide
 
 theorem sine132_eq :
-    IntervalRat.sinComputable input132 10 = sine132 := by gerver_interval_eq
+    IntervalRat.sinComputable input132 10 = sine132 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 133. -/
 def input133 : IntervalRat :=
@@ -4082,10 +4096,10 @@ def sine133 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine133_eq :
-    IntervalRat.cosComputable input133 10 = cosine133 := by gerver_interval_eq
+    IntervalRat.cosComputable input133 10 = cosine133 := by gerver_kernel_decide
 
 theorem sine133_eq :
-    IntervalRat.sinComputable input133 10 = sine133 := by gerver_interval_eq
+    IntervalRat.sinComputable input133 10 = sine133 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 134. -/
 def input134 : IntervalRat :=
@@ -4112,10 +4126,10 @@ def sine134 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine134_eq :
-    IntervalRat.cosComputable input134 10 = cosine134 := by gerver_interval_eq
+    IntervalRat.cosComputable input134 10 = cosine134 := by gerver_kernel_decide
 
 theorem sine134_eq :
-    IntervalRat.sinComputable input134 10 = sine134 := by gerver_interval_eq
+    IntervalRat.sinComputable input134 10 = sine134 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 135. -/
 def input135 : IntervalRat :=
@@ -4142,10 +4156,10 @@ def sine135 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine135_eq :
-    IntervalRat.cosComputable input135 10 = cosine135 := by gerver_interval_eq
+    IntervalRat.cosComputable input135 10 = cosine135 := by gerver_kernel_decide
 
 theorem sine135_eq :
-    IntervalRat.sinComputable input135 10 = sine135 := by gerver_interval_eq
+    IntervalRat.sinComputable input135 10 = sine135 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 136. -/
 def input136 : IntervalRat :=
@@ -4172,10 +4186,10 @@ def sine136 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine136_eq :
-    IntervalRat.cosComputable input136 10 = cosine136 := by gerver_interval_eq
+    IntervalRat.cosComputable input136 10 = cosine136 := by gerver_kernel_decide
 
 theorem sine136_eq :
-    IntervalRat.sinComputable input136 10 = sine136 := by gerver_interval_eq
+    IntervalRat.sinComputable input136 10 = sine136 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 137. -/
 def input137 : IntervalRat :=
@@ -4202,10 +4216,10 @@ def sine137 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine137_eq :
-    IntervalRat.cosComputable input137 10 = cosine137 := by gerver_interval_eq
+    IntervalRat.cosComputable input137 10 = cosine137 := by gerver_kernel_decide
 
 theorem sine137_eq :
-    IntervalRat.sinComputable input137 10 = sine137 := by gerver_interval_eq
+    IntervalRat.sinComputable input137 10 = sine137 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 138. -/
 def input138 : IntervalRat :=
@@ -4232,10 +4246,10 @@ def sine138 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine138_eq :
-    IntervalRat.cosComputable input138 10 = cosine138 := by gerver_interval_eq
+    IntervalRat.cosComputable input138 10 = cosine138 := by gerver_kernel_decide
 
 theorem sine138_eq :
-    IntervalRat.sinComputable input138 10 = sine138 := by gerver_interval_eq
+    IntervalRat.sinComputable input138 10 = sine138 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 139. -/
 def input139 : IntervalRat :=
@@ -4262,10 +4276,10 @@ def sine139 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine139_eq :
-    IntervalRat.cosComputable input139 10 = cosine139 := by gerver_interval_eq
+    IntervalRat.cosComputable input139 10 = cosine139 := by gerver_kernel_decide
 
 theorem sine139_eq :
-    IntervalRat.sinComputable input139 10 = sine139 := by gerver_interval_eq
+    IntervalRat.sinComputable input139 10 = sine139 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 140. -/
 def input140 : IntervalRat :=
@@ -4292,10 +4306,10 @@ def sine140 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine140_eq :
-    IntervalRat.cosComputable input140 10 = cosine140 := by gerver_interval_eq
+    IntervalRat.cosComputable input140 10 = cosine140 := by gerver_kernel_decide
 
 theorem sine140_eq :
-    IntervalRat.sinComputable input140 10 = sine140 := by gerver_interval_eq
+    IntervalRat.sinComputable input140 10 = sine140 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 141. -/
 def input141 : IntervalRat :=
@@ -4322,10 +4336,10 @@ def sine141 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine141_eq :
-    IntervalRat.cosComputable input141 10 = cosine141 := by gerver_interval_eq
+    IntervalRat.cosComputable input141 10 = cosine141 := by gerver_kernel_decide
 
 theorem sine141_eq :
-    IntervalRat.sinComputable input141 10 = sine141 := by gerver_interval_eq
+    IntervalRat.sinComputable input141 10 = sine141 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 142. -/
 def input142 : IntervalRat :=
@@ -4352,10 +4366,10 @@ def sine142 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine142_eq :
-    IntervalRat.cosComputable input142 10 = cosine142 := by gerver_interval_eq
+    IntervalRat.cosComputable input142 10 = cosine142 := by gerver_kernel_decide
 
 theorem sine142_eq :
-    IntervalRat.sinComputable input142 10 = sine142 := by gerver_interval_eq
+    IntervalRat.sinComputable input142 10 = sine142 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 143. -/
 def input143 : IntervalRat :=
@@ -4382,10 +4396,10 @@ def sine143 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine143_eq :
-    IntervalRat.cosComputable input143 10 = cosine143 := by gerver_interval_eq
+    IntervalRat.cosComputable input143 10 = cosine143 := by gerver_kernel_decide
 
 theorem sine143_eq :
-    IntervalRat.sinComputable input143 10 = sine143 := by gerver_interval_eq
+    IntervalRat.sinComputable input143 10 = sine143 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 144. -/
 def input144 : IntervalRat :=
@@ -4412,10 +4426,10 @@ def sine144 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine144_eq :
-    IntervalRat.cosComputable input144 10 = cosine144 := by gerver_interval_eq
+    IntervalRat.cosComputable input144 10 = cosine144 := by gerver_kernel_decide
 
 theorem sine144_eq :
-    IntervalRat.sinComputable input144 10 = sine144 := by gerver_interval_eq
+    IntervalRat.sinComputable input144 10 = sine144 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 145. -/
 def input145 : IntervalRat :=
@@ -4442,10 +4456,10 @@ def sine145 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine145_eq :
-    IntervalRat.cosComputable input145 10 = cosine145 := by gerver_interval_eq
+    IntervalRat.cosComputable input145 10 = cosine145 := by gerver_kernel_decide
 
 theorem sine145_eq :
-    IntervalRat.sinComputable input145 10 = sine145 := by gerver_interval_eq
+    IntervalRat.sinComputable input145 10 = sine145 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 146. -/
 def input146 : IntervalRat :=
@@ -4472,10 +4486,10 @@ def sine146 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine146_eq :
-    IntervalRat.cosComputable input146 10 = cosine146 := by gerver_interval_eq
+    IntervalRat.cosComputable input146 10 = cosine146 := by gerver_kernel_decide
 
 theorem sine146_eq :
-    IntervalRat.sinComputable input146 10 = sine146 := by gerver_interval_eq
+    IntervalRat.sinComputable input146 10 = sine146 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 147. -/
 def input147 : IntervalRat :=
@@ -4502,10 +4516,10 @@ def sine147 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine147_eq :
-    IntervalRat.cosComputable input147 10 = cosine147 := by gerver_interval_eq
+    IntervalRat.cosComputable input147 10 = cosine147 := by gerver_kernel_decide
 
 theorem sine147_eq :
-    IntervalRat.sinComputable input147 10 = sine147 := by gerver_interval_eq
+    IntervalRat.sinComputable input147 10 = sine147 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 148. -/
 def input148 : IntervalRat :=
@@ -4532,10 +4546,10 @@ def sine148 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine148_eq :
-    IntervalRat.cosComputable input148 10 = cosine148 := by gerver_interval_eq
+    IntervalRat.cosComputable input148 10 = cosine148 := by gerver_kernel_decide
 
 theorem sine148_eq :
-    IntervalRat.sinComputable input148 10 = sine148 := by gerver_interval_eq
+    IntervalRat.sinComputable input148 10 = sine148 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 149. -/
 def input149 : IntervalRat :=
@@ -4562,10 +4576,10 @@ def sine149 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine149_eq :
-    IntervalRat.cosComputable input149 10 = cosine149 := by gerver_interval_eq
+    IntervalRat.cosComputable input149 10 = cosine149 := by gerver_kernel_decide
 
 theorem sine149_eq :
-    IntervalRat.sinComputable input149 10 = sine149 := by gerver_interval_eq
+    IntervalRat.sinComputable input149 10 = sine149 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 150. -/
 def input150 : IntervalRat :=
@@ -4592,10 +4606,10 @@ def sine150 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine150_eq :
-    IntervalRat.cosComputable input150 10 = cosine150 := by gerver_interval_eq
+    IntervalRat.cosComputable input150 10 = cosine150 := by gerver_kernel_decide
 
 theorem sine150_eq :
-    IntervalRat.sinComputable input150 10 = sine150 := by gerver_interval_eq
+    IntervalRat.sinComputable input150 10 = sine150 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 151. -/
 def input151 : IntervalRat :=
@@ -4622,10 +4636,10 @@ def sine151 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine151_eq :
-    IntervalRat.cosComputable input151 10 = cosine151 := by gerver_interval_eq
+    IntervalRat.cosComputable input151 10 = cosine151 := by gerver_kernel_decide
 
 theorem sine151_eq :
-    IntervalRat.sinComputable input151 10 = sine151 := by gerver_interval_eq
+    IntervalRat.sinComputable input151 10 = sine151 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 152. -/
 def input152 : IntervalRat :=
@@ -4652,10 +4666,10 @@ def sine152 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine152_eq :
-    IntervalRat.cosComputable input152 10 = cosine152 := by gerver_interval_eq
+    IntervalRat.cosComputable input152 10 = cosine152 := by gerver_kernel_decide
 
 theorem sine152_eq :
-    IntervalRat.sinComputable input152 10 = sine152 := by gerver_interval_eq
+    IntervalRat.sinComputable input152 10 = sine152 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 153. -/
 def input153 : IntervalRat :=
@@ -4682,10 +4696,10 @@ def sine153 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine153_eq :
-    IntervalRat.cosComputable input153 10 = cosine153 := by gerver_interval_eq
+    IntervalRat.cosComputable input153 10 = cosine153 := by gerver_kernel_decide
 
 theorem sine153_eq :
-    IntervalRat.sinComputable input153 10 = sine153 := by gerver_interval_eq
+    IntervalRat.sinComputable input153 10 = sine153 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 154. -/
 def input154 : IntervalRat :=
@@ -4712,10 +4726,10 @@ def sine154 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine154_eq :
-    IntervalRat.cosComputable input154 10 = cosine154 := by gerver_interval_eq
+    IntervalRat.cosComputable input154 10 = cosine154 := by gerver_kernel_decide
 
 theorem sine154_eq :
-    IntervalRat.sinComputable input154 10 = sine154 := by gerver_interval_eq
+    IntervalRat.sinComputable input154 10 = sine154 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 155. -/
 def input155 : IntervalRat :=
@@ -4742,10 +4756,10 @@ def sine155 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine155_eq :
-    IntervalRat.cosComputable input155 10 = cosine155 := by gerver_interval_eq
+    IntervalRat.cosComputable input155 10 = cosine155 := by gerver_kernel_decide
 
 theorem sine155_eq :
-    IntervalRat.sinComputable input155 10 = sine155 := by gerver_interval_eq
+    IntervalRat.sinComputable input155 10 = sine155 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 156. -/
 def input156 : IntervalRat :=
@@ -4772,10 +4786,10 @@ def sine156 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine156_eq :
-    IntervalRat.cosComputable input156 10 = cosine156 := by gerver_interval_eq
+    IntervalRat.cosComputable input156 10 = cosine156 := by gerver_kernel_decide
 
 theorem sine156_eq :
-    IntervalRat.sinComputable input156 10 = sine156 := by gerver_interval_eq
+    IntervalRat.sinComputable input156 10 = sine156 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 157. -/
 def input157 : IntervalRat :=
@@ -4802,10 +4816,10 @@ def sine157 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine157_eq :
-    IntervalRat.cosComputable input157 10 = cosine157 := by gerver_interval_eq
+    IntervalRat.cosComputable input157 10 = cosine157 := by gerver_kernel_decide
 
 theorem sine157_eq :
-    IntervalRat.sinComputable input157 10 = sine157 := by gerver_interval_eq
+    IntervalRat.sinComputable input157 10 = sine157 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 158. -/
 def input158 : IntervalRat :=
@@ -4832,10 +4846,10 @@ def sine158 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine158_eq :
-    IntervalRat.cosComputable input158 10 = cosine158 := by gerver_interval_eq
+    IntervalRat.cosComputable input158 10 = cosine158 := by gerver_kernel_decide
 
 theorem sine158_eq :
-    IntervalRat.sinComputable input158 10 = sine158 := by gerver_interval_eq
+    IntervalRat.sinComputable input158 10 = sine158 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 159. -/
 def input159 : IntervalRat :=
@@ -4862,10 +4876,10 @@ def sine159 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine159_eq :
-    IntervalRat.cosComputable input159 10 = cosine159 := by gerver_interval_eq
+    IntervalRat.cosComputable input159 10 = cosine159 := by gerver_kernel_decide
 
 theorem sine159_eq :
-    IntervalRat.sinComputable input159 10 = sine159 := by gerver_interval_eq
+    IntervalRat.sinComputable input159 10 = sine159 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 160. -/
 def input160 : IntervalRat :=
@@ -4892,10 +4906,10 @@ def sine160 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine160_eq :
-    IntervalRat.cosComputable input160 10 = cosine160 := by gerver_interval_eq
+    IntervalRat.cosComputable input160 10 = cosine160 := by gerver_kernel_decide
 
 theorem sine160_eq :
-    IntervalRat.sinComputable input160 10 = sine160 := by gerver_interval_eq
+    IntervalRat.sinComputable input160 10 = sine160 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 161. -/
 def input161 : IntervalRat :=
@@ -4922,10 +4936,10 @@ def sine161 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine161_eq :
-    IntervalRat.cosComputable input161 10 = cosine161 := by gerver_interval_eq
+    IntervalRat.cosComputable input161 10 = cosine161 := by gerver_kernel_decide
 
 theorem sine161_eq :
-    IntervalRat.sinComputable input161 10 = sine161 := by gerver_interval_eq
+    IntervalRat.sinComputable input161 10 = sine161 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 162. -/
 def input162 : IntervalRat :=
@@ -4952,10 +4966,10 @@ def sine162 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine162_eq :
-    IntervalRat.cosComputable input162 10 = cosine162 := by gerver_interval_eq
+    IntervalRat.cosComputable input162 10 = cosine162 := by gerver_kernel_decide
 
 theorem sine162_eq :
-    IntervalRat.sinComputable input162 10 = sine162 := by gerver_interval_eq
+    IntervalRat.sinComputable input162 10 = sine162 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 163. -/
 def input163 : IntervalRat :=
@@ -4982,10 +4996,10 @@ def sine163 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine163_eq :
-    IntervalRat.cosComputable input163 10 = cosine163 := by gerver_interval_eq
+    IntervalRat.cosComputable input163 10 = cosine163 := by gerver_kernel_decide
 
 theorem sine163_eq :
-    IntervalRat.sinComputable input163 10 = sine163 := by gerver_interval_eq
+    IntervalRat.sinComputable input163 10 = sine163 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 164. -/
 def input164 : IntervalRat :=
@@ -5012,10 +5026,10 @@ def sine164 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine164_eq :
-    IntervalRat.cosComputable input164 10 = cosine164 := by gerver_interval_eq
+    IntervalRat.cosComputable input164 10 = cosine164 := by gerver_kernel_decide
 
 theorem sine164_eq :
-    IntervalRat.sinComputable input164 10 = sine164 := by gerver_interval_eq
+    IntervalRat.sinComputable input164 10 = sine164 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 165. -/
 def input165 : IntervalRat :=
@@ -5042,10 +5056,10 @@ def sine165 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine165_eq :
-    IntervalRat.cosComputable input165 10 = cosine165 := by gerver_interval_eq
+    IntervalRat.cosComputable input165 10 = cosine165 := by gerver_kernel_decide
 
 theorem sine165_eq :
-    IntervalRat.sinComputable input165 10 = sine165 := by gerver_interval_eq
+    IntervalRat.sinComputable input165 10 = sine165 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 166. -/
 def input166 : IntervalRat :=
@@ -5072,10 +5086,10 @@ def sine166 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine166_eq :
-    IntervalRat.cosComputable input166 10 = cosine166 := by gerver_interval_eq
+    IntervalRat.cosComputable input166 10 = cosine166 := by gerver_kernel_decide
 
 theorem sine166_eq :
-    IntervalRat.sinComputable input166 10 = sine166 := by gerver_interval_eq
+    IntervalRat.sinComputable input166 10 = sine166 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 167. -/
 def input167 : IntervalRat :=
@@ -5102,10 +5116,10 @@ def sine167 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine167_eq :
-    IntervalRat.cosComputable input167 10 = cosine167 := by gerver_interval_eq
+    IntervalRat.cosComputable input167 10 = cosine167 := by gerver_kernel_decide
 
 theorem sine167_eq :
-    IntervalRat.sinComputable input167 10 = sine167 := by gerver_interval_eq
+    IntervalRat.sinComputable input167 10 = sine167 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 168. -/
 def input168 : IntervalRat :=
@@ -5132,10 +5146,10 @@ def sine168 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine168_eq :
-    IntervalRat.cosComputable input168 10 = cosine168 := by gerver_interval_eq
+    IntervalRat.cosComputable input168 10 = cosine168 := by gerver_kernel_decide
 
 theorem sine168_eq :
-    IntervalRat.sinComputable input168 10 = sine168 := by gerver_interval_eq
+    IntervalRat.sinComputable input168 10 = sine168 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 169. -/
 def input169 : IntervalRat :=
@@ -5162,10 +5176,10 @@ def sine169 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine169_eq :
-    IntervalRat.cosComputable input169 10 = cosine169 := by gerver_interval_eq
+    IntervalRat.cosComputable input169 10 = cosine169 := by gerver_kernel_decide
 
 theorem sine169_eq :
-    IntervalRat.sinComputable input169 10 = sine169 := by gerver_interval_eq
+    IntervalRat.sinComputable input169 10 = sine169 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 170. -/
 def input170 : IntervalRat :=
@@ -5192,10 +5206,10 @@ def sine170 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine170_eq :
-    IntervalRat.cosComputable input170 10 = cosine170 := by gerver_interval_eq
+    IntervalRat.cosComputable input170 10 = cosine170 := by gerver_kernel_decide
 
 theorem sine170_eq :
-    IntervalRat.sinComputable input170 10 = sine170 := by gerver_interval_eq
+    IntervalRat.sinComputable input170 10 = sine170 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 171. -/
 def input171 : IntervalRat :=
@@ -5222,10 +5236,10 @@ def sine171 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine171_eq :
-    IntervalRat.cosComputable input171 10 = cosine171 := by gerver_interval_eq
+    IntervalRat.cosComputable input171 10 = cosine171 := by gerver_kernel_decide
 
 theorem sine171_eq :
-    IntervalRat.sinComputable input171 10 = sine171 := by gerver_interval_eq
+    IntervalRat.sinComputable input171 10 = sine171 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 172. -/
 def input172 : IntervalRat :=
@@ -5252,10 +5266,10 @@ def sine172 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine172_eq :
-    IntervalRat.cosComputable input172 10 = cosine172 := by gerver_interval_eq
+    IntervalRat.cosComputable input172 10 = cosine172 := by gerver_kernel_decide
 
 theorem sine172_eq :
-    IntervalRat.sinComputable input172 10 = sine172 := by gerver_interval_eq
+    IntervalRat.sinComputable input172 10 = sine172 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 173. -/
 def input173 : IntervalRat :=
@@ -5282,10 +5296,10 @@ def sine173 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine173_eq :
-    IntervalRat.cosComputable input173 10 = cosine173 := by gerver_interval_eq
+    IntervalRat.cosComputable input173 10 = cosine173 := by gerver_kernel_decide
 
 theorem sine173_eq :
-    IntervalRat.sinComputable input173 10 = sine173 := by gerver_interval_eq
+    IntervalRat.sinComputable input173 10 = sine173 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 174. -/
 def input174 : IntervalRat :=
@@ -5312,10 +5326,10 @@ def sine174 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine174_eq :
-    IntervalRat.cosComputable input174 10 = cosine174 := by gerver_interval_eq
+    IntervalRat.cosComputable input174 10 = cosine174 := by gerver_kernel_decide
 
 theorem sine174_eq :
-    IntervalRat.sinComputable input174 10 = sine174 := by gerver_interval_eq
+    IntervalRat.sinComputable input174 10 = sine174 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 175. -/
 def input175 : IntervalRat :=
@@ -5342,10 +5356,10 @@ def sine175 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine175_eq :
-    IntervalRat.cosComputable input175 10 = cosine175 := by gerver_interval_eq
+    IntervalRat.cosComputable input175 10 = cosine175 := by gerver_kernel_decide
 
 theorem sine175_eq :
-    IntervalRat.sinComputable input175 10 = sine175 := by gerver_interval_eq
+    IntervalRat.sinComputable input175 10 = sine175 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 176. -/
 def input176 : IntervalRat :=
@@ -5372,10 +5386,10 @@ def sine176 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine176_eq :
-    IntervalRat.cosComputable input176 10 = cosine176 := by gerver_interval_eq
+    IntervalRat.cosComputable input176 10 = cosine176 := by gerver_kernel_decide
 
 theorem sine176_eq :
-    IntervalRat.sinComputable input176 10 = sine176 := by gerver_interval_eq
+    IntervalRat.sinComputable input176 10 = sine176 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 177. -/
 def input177 : IntervalRat :=
@@ -5402,10 +5416,10 @@ def sine177 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine177_eq :
-    IntervalRat.cosComputable input177 10 = cosine177 := by gerver_interval_eq
+    IntervalRat.cosComputable input177 10 = cosine177 := by gerver_kernel_decide
 
 theorem sine177_eq :
-    IntervalRat.sinComputable input177 10 = sine177 := by gerver_interval_eq
+    IntervalRat.sinComputable input177 10 = sine177 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 178. -/
 def input178 : IntervalRat :=
@@ -5432,10 +5446,10 @@ def sine178 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine178_eq :
-    IntervalRat.cosComputable input178 10 = cosine178 := by gerver_interval_eq
+    IntervalRat.cosComputable input178 10 = cosine178 := by gerver_kernel_decide
 
 theorem sine178_eq :
-    IntervalRat.sinComputable input178 10 = sine178 := by gerver_interval_eq
+    IntervalRat.sinComputable input178 10 = sine178 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 179. -/
 def input179 : IntervalRat :=
@@ -5462,10 +5476,10 @@ def sine179 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine179_eq :
-    IntervalRat.cosComputable input179 10 = cosine179 := by gerver_interval_eq
+    IntervalRat.cosComputable input179 10 = cosine179 := by gerver_kernel_decide
 
 theorem sine179_eq :
-    IntervalRat.sinComputable input179 10 = sine179 := by gerver_interval_eq
+    IntervalRat.sinComputable input179 10 = sine179 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 180. -/
 def input180 : IntervalRat :=
@@ -5492,10 +5506,10 @@ def sine180 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine180_eq :
-    IntervalRat.cosComputable input180 10 = cosine180 := by gerver_interval_eq
+    IntervalRat.cosComputable input180 10 = cosine180 := by gerver_kernel_decide
 
 theorem sine180_eq :
-    IntervalRat.sinComputable input180 10 = sine180 := by gerver_interval_eq
+    IntervalRat.sinComputable input180 10 = sine180 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 181. -/
 def input181 : IntervalRat :=
@@ -5522,10 +5536,10 @@ def sine181 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine181_eq :
-    IntervalRat.cosComputable input181 10 = cosine181 := by gerver_interval_eq
+    IntervalRat.cosComputable input181 10 = cosine181 := by gerver_kernel_decide
 
 theorem sine181_eq :
-    IntervalRat.sinComputable input181 10 = sine181 := by gerver_interval_eq
+    IntervalRat.sinComputable input181 10 = sine181 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 182. -/
 def input182 : IntervalRat :=
@@ -5552,10 +5566,10 @@ def sine182 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine182_eq :
-    IntervalRat.cosComputable input182 10 = cosine182 := by gerver_interval_eq
+    IntervalRat.cosComputable input182 10 = cosine182 := by gerver_kernel_decide
 
 theorem sine182_eq :
-    IntervalRat.sinComputable input182 10 = sine182 := by gerver_interval_eq
+    IntervalRat.sinComputable input182 10 = sine182 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 183. -/
 def input183 : IntervalRat :=
@@ -5582,10 +5596,10 @@ def sine183 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine183_eq :
-    IntervalRat.cosComputable input183 10 = cosine183 := by gerver_interval_eq
+    IntervalRat.cosComputable input183 10 = cosine183 := by gerver_kernel_decide
 
 theorem sine183_eq :
-    IntervalRat.sinComputable input183 10 = sine183 := by gerver_interval_eq
+    IntervalRat.sinComputable input183 10 = sine183 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 184. -/
 def input184 : IntervalRat :=
@@ -5612,10 +5626,10 @@ def sine184 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine184_eq :
-    IntervalRat.cosComputable input184 10 = cosine184 := by gerver_interval_eq
+    IntervalRat.cosComputable input184 10 = cosine184 := by gerver_kernel_decide
 
 theorem sine184_eq :
-    IntervalRat.sinComputable input184 10 = sine184 := by gerver_interval_eq
+    IntervalRat.sinComputable input184 10 = sine184 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 185. -/
 def input185 : IntervalRat :=
@@ -5642,10 +5656,10 @@ def sine185 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine185_eq :
-    IntervalRat.cosComputable input185 10 = cosine185 := by gerver_interval_eq
+    IntervalRat.cosComputable input185 10 = cosine185 := by gerver_kernel_decide
 
 theorem sine185_eq :
-    IntervalRat.sinComputable input185 10 = sine185 := by gerver_interval_eq
+    IntervalRat.sinComputable input185 10 = sine185 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 186. -/
 def input186 : IntervalRat :=
@@ -5672,10 +5686,10 @@ def sine186 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine186_eq :
-    IntervalRat.cosComputable input186 10 = cosine186 := by gerver_interval_eq
+    IntervalRat.cosComputable input186 10 = cosine186 := by gerver_kernel_decide
 
 theorem sine186_eq :
-    IntervalRat.sinComputable input186 10 = sine186 := by gerver_interval_eq
+    IntervalRat.sinComputable input186 10 = sine186 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 187. -/
 def input187 : IntervalRat :=
@@ -5702,10 +5716,10 @@ def sine187 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine187_eq :
-    IntervalRat.cosComputable input187 10 = cosine187 := by gerver_interval_eq
+    IntervalRat.cosComputable input187 10 = cosine187 := by gerver_kernel_decide
 
 theorem sine187_eq :
-    IntervalRat.sinComputable input187 10 = sine187 := by gerver_interval_eq
+    IntervalRat.sinComputable input187 10 = sine187 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 188. -/
 def input188 : IntervalRat :=
@@ -5732,10 +5746,10 @@ def sine188 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine188_eq :
-    IntervalRat.cosComputable input188 10 = cosine188 := by gerver_interval_eq
+    IntervalRat.cosComputable input188 10 = cosine188 := by gerver_kernel_decide
 
 theorem sine188_eq :
-    IntervalRat.sinComputable input188 10 = sine188 := by gerver_interval_eq
+    IntervalRat.sinComputable input188 10 = sine188 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 189. -/
 def input189 : IntervalRat :=
@@ -5762,10 +5776,10 @@ def sine189 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine189_eq :
-    IntervalRat.cosComputable input189 10 = cosine189 := by gerver_interval_eq
+    IntervalRat.cosComputable input189 10 = cosine189 := by gerver_kernel_decide
 
 theorem sine189_eq :
-    IntervalRat.sinComputable input189 10 = sine189 := by gerver_interval_eq
+    IntervalRat.sinComputable input189 10 = sine189 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 190. -/
 def input190 : IntervalRat :=
@@ -5792,10 +5806,10 @@ def sine190 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine190_eq :
-    IntervalRat.cosComputable input190 10 = cosine190 := by gerver_interval_eq
+    IntervalRat.cosComputable input190 10 = cosine190 := by gerver_kernel_decide
 
 theorem sine190_eq :
-    IntervalRat.sinComputable input190 10 = sine190 := by gerver_interval_eq
+    IntervalRat.sinComputable input190 10 = sine190 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 191. -/
 def input191 : IntervalRat :=
@@ -5822,10 +5836,10 @@ def sine191 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine191_eq :
-    IntervalRat.cosComputable input191 10 = cosine191 := by gerver_interval_eq
+    IntervalRat.cosComputable input191 10 = cosine191 := by gerver_kernel_decide
 
 theorem sine191_eq :
-    IntervalRat.sinComputable input191 10 = sine191 := by gerver_interval_eq
+    IntervalRat.sinComputable input191 10 = sine191 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 192. -/
 def input192 : IntervalRat :=
@@ -5852,10 +5866,10 @@ def sine192 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine192_eq :
-    IntervalRat.cosComputable input192 10 = cosine192 := by gerver_interval_eq
+    IntervalRat.cosComputable input192 10 = cosine192 := by gerver_kernel_decide
 
 theorem sine192_eq :
-    IntervalRat.sinComputable input192 10 = sine192 := by gerver_interval_eq
+    IntervalRat.sinComputable input192 10 = sine192 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 193. -/
 def input193 : IntervalRat :=
@@ -5882,10 +5896,10 @@ def sine193 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine193_eq :
-    IntervalRat.cosComputable input193 10 = cosine193 := by gerver_interval_eq
+    IntervalRat.cosComputable input193 10 = cosine193 := by gerver_kernel_decide
 
 theorem sine193_eq :
-    IntervalRat.sinComputable input193 10 = sine193 := by gerver_interval_eq
+    IntervalRat.sinComputable input193 10 = sine193 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 194. -/
 def input194 : IntervalRat :=
@@ -5912,10 +5926,10 @@ def sine194 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine194_eq :
-    IntervalRat.cosComputable input194 10 = cosine194 := by gerver_interval_eq
+    IntervalRat.cosComputable input194 10 = cosine194 := by gerver_kernel_decide
 
 theorem sine194_eq :
-    IntervalRat.sinComputable input194 10 = sine194 := by gerver_interval_eq
+    IntervalRat.sinComputable input194 10 = sine194 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 195. -/
 def input195 : IntervalRat :=
@@ -5942,10 +5956,10 @@ def sine195 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine195_eq :
-    IntervalRat.cosComputable input195 10 = cosine195 := by gerver_interval_eq
+    IntervalRat.cosComputable input195 10 = cosine195 := by gerver_kernel_decide
 
 theorem sine195_eq :
-    IntervalRat.sinComputable input195 10 = sine195 := by gerver_interval_eq
+    IntervalRat.sinComputable input195 10 = sine195 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 196. -/
 def input196 : IntervalRat :=
@@ -5972,10 +5986,10 @@ def sine196 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine196_eq :
-    IntervalRat.cosComputable input196 10 = cosine196 := by gerver_interval_eq
+    IntervalRat.cosComputable input196 10 = cosine196 := by gerver_kernel_decide
 
 theorem sine196_eq :
-    IntervalRat.sinComputable input196 10 = sine196 := by gerver_interval_eq
+    IntervalRat.sinComputable input196 10 = sine196 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 197. -/
 def input197 : IntervalRat :=
@@ -6002,10 +6016,10 @@ def sine197 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine197_eq :
-    IntervalRat.cosComputable input197 10 = cosine197 := by gerver_interval_eq
+    IntervalRat.cosComputable input197 10 = cosine197 := by gerver_kernel_decide
 
 theorem sine197_eq :
-    IntervalRat.sinComputable input197 10 = sine197 := by gerver_interval_eq
+    IntervalRat.sinComputable input197 10 = sine197 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 198. -/
 def input198 : IntervalRat :=
@@ -6032,10 +6046,10 @@ def sine198 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine198_eq :
-    IntervalRat.cosComputable input198 10 = cosine198 := by gerver_interval_eq
+    IntervalRat.cosComputable input198 10 = cosine198 := by gerver_kernel_decide
 
 theorem sine198_eq :
-    IntervalRat.sinComputable input198 10 = sine198 := by gerver_interval_eq
+    IntervalRat.sinComputable input198 10 = sine198 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 199. -/
 def input199 : IntervalRat :=
@@ -6062,10 +6076,10 @@ def sine199 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine199_eq :
-    IntervalRat.cosComputable input199 10 = cosine199 := by gerver_interval_eq
+    IntervalRat.cosComputable input199 10 = cosine199 := by gerver_kernel_decide
 
 theorem sine199_eq :
-    IntervalRat.sinComputable input199 10 = sine199 := by gerver_interval_eq
+    IntervalRat.sinComputable input199 10 = sine199 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 200. -/
 def input200 : IntervalRat :=
@@ -6092,10 +6106,10 @@ def sine200 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine200_eq :
-    IntervalRat.cosComputable input200 10 = cosine200 := by gerver_interval_eq
+    IntervalRat.cosComputable input200 10 = cosine200 := by gerver_kernel_decide
 
 theorem sine200_eq :
-    IntervalRat.sinComputable input200 10 = sine200 := by gerver_interval_eq
+    IntervalRat.sinComputable input200 10 = sine200 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 201. -/
 def input201 : IntervalRat :=
@@ -6122,10 +6136,10 @@ def sine201 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine201_eq :
-    IntervalRat.cosComputable input201 10 = cosine201 := by gerver_interval_eq
+    IntervalRat.cosComputable input201 10 = cosine201 := by gerver_kernel_decide
 
 theorem sine201_eq :
-    IntervalRat.sinComputable input201 10 = sine201 := by gerver_interval_eq
+    IntervalRat.sinComputable input201 10 = sine201 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 202. -/
 def input202 : IntervalRat :=
@@ -6152,10 +6166,10 @@ def sine202 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine202_eq :
-    IntervalRat.cosComputable input202 10 = cosine202 := by gerver_interval_eq
+    IntervalRat.cosComputable input202 10 = cosine202 := by gerver_kernel_decide
 
 theorem sine202_eq :
-    IntervalRat.sinComputable input202 10 = sine202 := by gerver_interval_eq
+    IntervalRat.sinComputable input202 10 = sine202 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 203. -/
 def input203 : IntervalRat :=
@@ -6182,10 +6196,10 @@ def sine203 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine203_eq :
-    IntervalRat.cosComputable input203 10 = cosine203 := by gerver_interval_eq
+    IntervalRat.cosComputable input203 10 = cosine203 := by gerver_kernel_decide
 
 theorem sine203_eq :
-    IntervalRat.sinComputable input203 10 = sine203 := by gerver_interval_eq
+    IntervalRat.sinComputable input203 10 = sine203 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 204. -/
 def input204 : IntervalRat :=
@@ -6212,10 +6226,10 @@ def sine204 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine204_eq :
-    IntervalRat.cosComputable input204 10 = cosine204 := by gerver_interval_eq
+    IntervalRat.cosComputable input204 10 = cosine204 := by gerver_kernel_decide
 
 theorem sine204_eq :
-    IntervalRat.sinComputable input204 10 = sine204 := by gerver_interval_eq
+    IntervalRat.sinComputable input204 10 = sine204 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 205. -/
 def input205 : IntervalRat :=
@@ -6242,10 +6256,10 @@ def sine205 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine205_eq :
-    IntervalRat.cosComputable input205 10 = cosine205 := by gerver_interval_eq
+    IntervalRat.cosComputable input205 10 = cosine205 := by gerver_kernel_decide
 
 theorem sine205_eq :
-    IntervalRat.sinComputable input205 10 = sine205 := by gerver_interval_eq
+    IntervalRat.sinComputable input205 10 = sine205 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 206. -/
 def input206 : IntervalRat :=
@@ -6272,10 +6286,10 @@ def sine206 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine206_eq :
-    IntervalRat.cosComputable input206 10 = cosine206 := by gerver_interval_eq
+    IntervalRat.cosComputable input206 10 = cosine206 := by gerver_kernel_decide
 
 theorem sine206_eq :
-    IntervalRat.sinComputable input206 10 = sine206 := by gerver_interval_eq
+    IntervalRat.sinComputable input206 10 = sine206 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 207. -/
 def input207 : IntervalRat :=
@@ -6302,10 +6316,10 @@ def sine207 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine207_eq :
-    IntervalRat.cosComputable input207 10 = cosine207 := by gerver_interval_eq
+    IntervalRat.cosComputable input207 10 = cosine207 := by gerver_kernel_decide
 
 theorem sine207_eq :
-    IntervalRat.sinComputable input207 10 = sine207 := by gerver_interval_eq
+    IntervalRat.sinComputable input207 10 = sine207 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 208. -/
 def input208 : IntervalRat :=
@@ -6332,10 +6346,10 @@ def sine208 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine208_eq :
-    IntervalRat.cosComputable input208 10 = cosine208 := by gerver_interval_eq
+    IntervalRat.cosComputable input208 10 = cosine208 := by gerver_kernel_decide
 
 theorem sine208_eq :
-    IntervalRat.sinComputable input208 10 = sine208 := by gerver_interval_eq
+    IntervalRat.sinComputable input208 10 = sine208 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 209. -/
 def input209 : IntervalRat :=
@@ -6362,10 +6376,10 @@ def sine209 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine209_eq :
-    IntervalRat.cosComputable input209 10 = cosine209 := by gerver_interval_eq
+    IntervalRat.cosComputable input209 10 = cosine209 := by gerver_kernel_decide
 
 theorem sine209_eq :
-    IntervalRat.sinComputable input209 10 = sine209 := by gerver_interval_eq
+    IntervalRat.sinComputable input209 10 = sine209 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 210. -/
 def input210 : IntervalRat :=
@@ -6392,10 +6406,10 @@ def sine210 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine210_eq :
-    IntervalRat.cosComputable input210 10 = cosine210 := by gerver_interval_eq
+    IntervalRat.cosComputable input210 10 = cosine210 := by gerver_kernel_decide
 
 theorem sine210_eq :
-    IntervalRat.sinComputable input210 10 = sine210 := by gerver_interval_eq
+    IntervalRat.sinComputable input210 10 = sine210 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 211. -/
 def input211 : IntervalRat :=
@@ -6422,10 +6436,10 @@ def sine211 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine211_eq :
-    IntervalRat.cosComputable input211 10 = cosine211 := by gerver_interval_eq
+    IntervalRat.cosComputable input211 10 = cosine211 := by gerver_kernel_decide
 
 theorem sine211_eq :
-    IntervalRat.sinComputable input211 10 = sine211 := by gerver_interval_eq
+    IntervalRat.sinComputable input211 10 = sine211 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 212. -/
 def input212 : IntervalRat :=
@@ -6452,10 +6466,10 @@ def sine212 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine212_eq :
-    IntervalRat.cosComputable input212 10 = cosine212 := by gerver_interval_eq
+    IntervalRat.cosComputable input212 10 = cosine212 := by gerver_kernel_decide
 
 theorem sine212_eq :
-    IntervalRat.sinComputable input212 10 = sine212 := by gerver_interval_eq
+    IntervalRat.sinComputable input212 10 = sine212 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 213. -/
 def input213 : IntervalRat :=
@@ -6482,10 +6496,10 @@ def sine213 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine213_eq :
-    IntervalRat.cosComputable input213 10 = cosine213 := by gerver_interval_eq
+    IntervalRat.cosComputable input213 10 = cosine213 := by gerver_kernel_decide
 
 theorem sine213_eq :
-    IntervalRat.sinComputable input213 10 = sine213 := by gerver_interval_eq
+    IntervalRat.sinComputable input213 10 = sine213 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 214. -/
 def input214 : IntervalRat :=
@@ -6512,10 +6526,10 @@ def sine214 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine214_eq :
-    IntervalRat.cosComputable input214 10 = cosine214 := by gerver_interval_eq
+    IntervalRat.cosComputable input214 10 = cosine214 := by gerver_kernel_decide
 
 theorem sine214_eq :
-    IntervalRat.sinComputable input214 10 = sine214 := by gerver_interval_eq
+    IntervalRat.sinComputable input214 10 = sine214 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 215. -/
 def input215 : IntervalRat :=
@@ -6542,10 +6556,10 @@ def sine215 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine215_eq :
-    IntervalRat.cosComputable input215 10 = cosine215 := by gerver_interval_eq
+    IntervalRat.cosComputable input215 10 = cosine215 := by gerver_kernel_decide
 
 theorem sine215_eq :
-    IntervalRat.sinComputable input215 10 = sine215 := by gerver_interval_eq
+    IntervalRat.sinComputable input215 10 = sine215 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 216. -/
 def input216 : IntervalRat :=
@@ -6572,10 +6586,10 @@ def sine216 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine216_eq :
-    IntervalRat.cosComputable input216 10 = cosine216 := by gerver_interval_eq
+    IntervalRat.cosComputable input216 10 = cosine216 := by gerver_kernel_decide
 
 theorem sine216_eq :
-    IntervalRat.sinComputable input216 10 = sine216 := by gerver_interval_eq
+    IntervalRat.sinComputable input216 10 = sine216 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 217. -/
 def input217 : IntervalRat :=
@@ -6602,10 +6616,10 @@ def sine217 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine217_eq :
-    IntervalRat.cosComputable input217 10 = cosine217 := by gerver_interval_eq
+    IntervalRat.cosComputable input217 10 = cosine217 := by gerver_kernel_decide
 
 theorem sine217_eq :
-    IntervalRat.sinComputable input217 10 = sine217 := by gerver_interval_eq
+    IntervalRat.sinComputable input217 10 = sine217 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 218. -/
 def input218 : IntervalRat :=
@@ -6632,10 +6646,10 @@ def sine218 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine218_eq :
-    IntervalRat.cosComputable input218 10 = cosine218 := by gerver_interval_eq
+    IntervalRat.cosComputable input218 10 = cosine218 := by gerver_kernel_decide
 
 theorem sine218_eq :
-    IntervalRat.sinComputable input218 10 = sine218 := by gerver_interval_eq
+    IntervalRat.sinComputable input218 10 = sine218 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 219. -/
 def input219 : IntervalRat :=
@@ -6662,10 +6676,10 @@ def sine219 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine219_eq :
-    IntervalRat.cosComputable input219 10 = cosine219 := by gerver_interval_eq
+    IntervalRat.cosComputable input219 10 = cosine219 := by gerver_kernel_decide
 
 theorem sine219_eq :
-    IntervalRat.sinComputable input219 10 = sine219 := by gerver_interval_eq
+    IntervalRat.sinComputable input219 10 = sine219 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 220. -/
 def input220 : IntervalRat :=
@@ -6692,10 +6706,10 @@ def sine220 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine220_eq :
-    IntervalRat.cosComputable input220 10 = cosine220 := by gerver_interval_eq
+    IntervalRat.cosComputable input220 10 = cosine220 := by gerver_kernel_decide
 
 theorem sine220_eq :
-    IntervalRat.sinComputable input220 10 = sine220 := by gerver_interval_eq
+    IntervalRat.sinComputable input220 10 = sine220 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 221. -/
 def input221 : IntervalRat :=
@@ -6722,10 +6736,10 @@ def sine221 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine221_eq :
-    IntervalRat.cosComputable input221 10 = cosine221 := by gerver_interval_eq
+    IntervalRat.cosComputable input221 10 = cosine221 := by gerver_kernel_decide
 
 theorem sine221_eq :
-    IntervalRat.sinComputable input221 10 = sine221 := by gerver_interval_eq
+    IntervalRat.sinComputable input221 10 = sine221 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 222. -/
 def input222 : IntervalRat :=
@@ -6752,10 +6766,10 @@ def sine222 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine222_eq :
-    IntervalRat.cosComputable input222 10 = cosine222 := by gerver_interval_eq
+    IntervalRat.cosComputable input222 10 = cosine222 := by gerver_kernel_decide
 
 theorem sine222_eq :
-    IntervalRat.sinComputable input222 10 = sine222 := by gerver_interval_eq
+    IntervalRat.sinComputable input222 10 = sine222 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 223. -/
 def input223 : IntervalRat :=
@@ -6782,10 +6796,10 @@ def sine223 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine223_eq :
-    IntervalRat.cosComputable input223 10 = cosine223 := by gerver_interval_eq
+    IntervalRat.cosComputable input223 10 = cosine223 := by gerver_kernel_decide
 
 theorem sine223_eq :
-    IntervalRat.sinComputable input223 10 = sine223 := by gerver_interval_eq
+    IntervalRat.sinComputable input223 10 = sine223 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 224. -/
 def input224 : IntervalRat :=
@@ -6812,10 +6826,10 @@ def sine224 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine224_eq :
-    IntervalRat.cosComputable input224 10 = cosine224 := by gerver_interval_eq
+    IntervalRat.cosComputable input224 10 = cosine224 := by gerver_kernel_decide
 
 theorem sine224_eq :
-    IntervalRat.sinComputable input224 10 = sine224 := by gerver_interval_eq
+    IntervalRat.sinComputable input224 10 = sine224 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 225. -/
 def input225 : IntervalRat :=
@@ -6842,10 +6856,10 @@ def sine225 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine225_eq :
-    IntervalRat.cosComputable input225 10 = cosine225 := by gerver_interval_eq
+    IntervalRat.cosComputable input225 10 = cosine225 := by gerver_kernel_decide
 
 theorem sine225_eq :
-    IntervalRat.sinComputable input225 10 = sine225 := by gerver_interval_eq
+    IntervalRat.sinComputable input225 10 = sine225 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 226. -/
 def input226 : IntervalRat :=
@@ -6872,10 +6886,10 @@ def sine226 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine226_eq :
-    IntervalRat.cosComputable input226 10 = cosine226 := by gerver_interval_eq
+    IntervalRat.cosComputable input226 10 = cosine226 := by gerver_kernel_decide
 
 theorem sine226_eq :
-    IntervalRat.sinComputable input226 10 = sine226 := by gerver_interval_eq
+    IntervalRat.sinComputable input226 10 = sine226 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 227. -/
 def input227 : IntervalRat :=
@@ -6902,10 +6916,10 @@ def sine227 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine227_eq :
-    IntervalRat.cosComputable input227 10 = cosine227 := by gerver_interval_eq
+    IntervalRat.cosComputable input227 10 = cosine227 := by gerver_kernel_decide
 
 theorem sine227_eq :
-    IntervalRat.sinComputable input227 10 = sine227 := by gerver_interval_eq
+    IntervalRat.sinComputable input227 10 = sine227 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 228. -/
 def input228 : IntervalRat :=
@@ -6932,10 +6946,10 @@ def sine228 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine228_eq :
-    IntervalRat.cosComputable input228 10 = cosine228 := by gerver_interval_eq
+    IntervalRat.cosComputable input228 10 = cosine228 := by gerver_kernel_decide
 
 theorem sine228_eq :
-    IntervalRat.sinComputable input228 10 = sine228 := by gerver_interval_eq
+    IntervalRat.sinComputable input228 10 = sine228 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 229. -/
 def input229 : IntervalRat :=
@@ -6962,10 +6976,10 @@ def sine229 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine229_eq :
-    IntervalRat.cosComputable input229 10 = cosine229 := by gerver_interval_eq
+    IntervalRat.cosComputable input229 10 = cosine229 := by gerver_kernel_decide
 
 theorem sine229_eq :
-    IntervalRat.sinComputable input229 10 = sine229 := by gerver_interval_eq
+    IntervalRat.sinComputable input229 10 = sine229 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 230. -/
 def input230 : IntervalRat :=
@@ -6992,10 +7006,10 @@ def sine230 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine230_eq :
-    IntervalRat.cosComputable input230 10 = cosine230 := by gerver_interval_eq
+    IntervalRat.cosComputable input230 10 = cosine230 := by gerver_kernel_decide
 
 theorem sine230_eq :
-    IntervalRat.sinComputable input230 10 = sine230 := by gerver_interval_eq
+    IntervalRat.sinComputable input230 10 = sine230 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 231. -/
 def input231 : IntervalRat :=
@@ -7022,10 +7036,10 @@ def sine231 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine231_eq :
-    IntervalRat.cosComputable input231 10 = cosine231 := by gerver_interval_eq
+    IntervalRat.cosComputable input231 10 = cosine231 := by gerver_kernel_decide
 
 theorem sine231_eq :
-    IntervalRat.sinComputable input231 10 = sine231 := by gerver_interval_eq
+    IntervalRat.sinComputable input231 10 = sine231 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 232. -/
 def input232 : IntervalRat :=
@@ -7052,10 +7066,10 @@ def sine232 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine232_eq :
-    IntervalRat.cosComputable input232 10 = cosine232 := by gerver_interval_eq
+    IntervalRat.cosComputable input232 10 = cosine232 := by gerver_kernel_decide
 
 theorem sine232_eq :
-    IntervalRat.sinComputable input232 10 = sine232 := by gerver_interval_eq
+    IntervalRat.sinComputable input232 10 = sine232 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 233. -/
 def input233 : IntervalRat :=
@@ -7082,10 +7096,10 @@ def sine233 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine233_eq :
-    IntervalRat.cosComputable input233 10 = cosine233 := by gerver_interval_eq
+    IntervalRat.cosComputable input233 10 = cosine233 := by gerver_kernel_decide
 
 theorem sine233_eq :
-    IntervalRat.sinComputable input233 10 = sine233 := by gerver_interval_eq
+    IntervalRat.sinComputable input233 10 = sine233 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 234. -/
 def input234 : IntervalRat :=
@@ -7112,10 +7126,10 @@ def sine234 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine234_eq :
-    IntervalRat.cosComputable input234 10 = cosine234 := by gerver_interval_eq
+    IntervalRat.cosComputable input234 10 = cosine234 := by gerver_kernel_decide
 
 theorem sine234_eq :
-    IntervalRat.sinComputable input234 10 = sine234 := by gerver_interval_eq
+    IntervalRat.sinComputable input234 10 = sine234 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 235. -/
 def input235 : IntervalRat :=
@@ -7142,10 +7156,10 @@ def sine235 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine235_eq :
-    IntervalRat.cosComputable input235 10 = cosine235 := by gerver_interval_eq
+    IntervalRat.cosComputable input235 10 = cosine235 := by gerver_kernel_decide
 
 theorem sine235_eq :
-    IntervalRat.sinComputable input235 10 = sine235 := by gerver_interval_eq
+    IntervalRat.sinComputable input235 10 = sine235 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 236. -/
 def input236 : IntervalRat :=
@@ -7172,10 +7186,10 @@ def sine236 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine236_eq :
-    IntervalRat.cosComputable input236 10 = cosine236 := by gerver_interval_eq
+    IntervalRat.cosComputable input236 10 = cosine236 := by gerver_kernel_decide
 
 theorem sine236_eq :
-    IntervalRat.sinComputable input236 10 = sine236 := by gerver_interval_eq
+    IntervalRat.sinComputable input236 10 = sine236 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 237. -/
 def input237 : IntervalRat :=
@@ -7202,10 +7216,10 @@ def sine237 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine237_eq :
-    IntervalRat.cosComputable input237 10 = cosine237 := by gerver_interval_eq
+    IntervalRat.cosComputable input237 10 = cosine237 := by gerver_kernel_decide
 
 theorem sine237_eq :
-    IntervalRat.sinComputable input237 10 = sine237 := by gerver_interval_eq
+    IntervalRat.sinComputable input237 10 = sine237 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 238. -/
 def input238 : IntervalRat :=
@@ -7232,10 +7246,10 @@ def sine238 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine238_eq :
-    IntervalRat.cosComputable input238 10 = cosine238 := by gerver_interval_eq
+    IntervalRat.cosComputable input238 10 = cosine238 := by gerver_kernel_decide
 
 theorem sine238_eq :
-    IntervalRat.sinComputable input238 10 = sine238 := by gerver_interval_eq
+    IntervalRat.sinComputable input238 10 = sine238 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 239. -/
 def input239 : IntervalRat :=
@@ -7262,10 +7276,10 @@ def sine239 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine239_eq :
-    IntervalRat.cosComputable input239 10 = cosine239 := by gerver_interval_eq
+    IntervalRat.cosComputable input239 10 = cosine239 := by gerver_kernel_decide
 
 theorem sine239_eq :
-    IntervalRat.sinComputable input239 10 = sine239 := by gerver_interval_eq
+    IntervalRat.sinComputable input239 10 = sine239 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 240. -/
 def input240 : IntervalRat :=
@@ -7292,10 +7306,10 @@ def sine240 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine240_eq :
-    IntervalRat.cosComputable input240 10 = cosine240 := by gerver_interval_eq
+    IntervalRat.cosComputable input240 10 = cosine240 := by gerver_kernel_decide
 
 theorem sine240_eq :
-    IntervalRat.sinComputable input240 10 = sine240 := by gerver_interval_eq
+    IntervalRat.sinComputable input240 10 = sine240 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 241. -/
 def input241 : IntervalRat :=
@@ -7322,10 +7336,10 @@ def sine241 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine241_eq :
-    IntervalRat.cosComputable input241 10 = cosine241 := by gerver_interval_eq
+    IntervalRat.cosComputable input241 10 = cosine241 := by gerver_kernel_decide
 
 theorem sine241_eq :
-    IntervalRat.sinComputable input241 10 = sine241 := by gerver_interval_eq
+    IntervalRat.sinComputable input241 10 = sine241 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 242. -/
 def input242 : IntervalRat :=
@@ -7352,10 +7366,10 @@ def sine242 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine242_eq :
-    IntervalRat.cosComputable input242 10 = cosine242 := by gerver_interval_eq
+    IntervalRat.cosComputable input242 10 = cosine242 := by gerver_kernel_decide
 
 theorem sine242_eq :
-    IntervalRat.sinComputable input242 10 = sine242 := by gerver_interval_eq
+    IntervalRat.sinComputable input242 10 = sine242 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 243. -/
 def input243 : IntervalRat :=
@@ -7382,10 +7396,10 @@ def sine243 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine243_eq :
-    IntervalRat.cosComputable input243 10 = cosine243 := by gerver_interval_eq
+    IntervalRat.cosComputable input243 10 = cosine243 := by gerver_kernel_decide
 
 theorem sine243_eq :
-    IntervalRat.sinComputable input243 10 = sine243 := by gerver_interval_eq
+    IntervalRat.sinComputable input243 10 = sine243 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 244. -/
 def input244 : IntervalRat :=
@@ -7412,10 +7426,10 @@ def sine244 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine244_eq :
-    IntervalRat.cosComputable input244 10 = cosine244 := by gerver_interval_eq
+    IntervalRat.cosComputable input244 10 = cosine244 := by gerver_kernel_decide
 
 theorem sine244_eq :
-    IntervalRat.sinComputable input244 10 = sine244 := by gerver_interval_eq
+    IntervalRat.sinComputable input244 10 = sine244 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 245. -/
 def input245 : IntervalRat :=
@@ -7442,10 +7456,10 @@ def sine245 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine245_eq :
-    IntervalRat.cosComputable input245 10 = cosine245 := by gerver_interval_eq
+    IntervalRat.cosComputable input245 10 = cosine245 := by gerver_kernel_decide
 
 theorem sine245_eq :
-    IntervalRat.sinComputable input245 10 = sine245 := by gerver_interval_eq
+    IntervalRat.sinComputable input245 10 = sine245 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 246. -/
 def input246 : IntervalRat :=
@@ -7472,10 +7486,10 @@ def sine246 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine246_eq :
-    IntervalRat.cosComputable input246 10 = cosine246 := by gerver_interval_eq
+    IntervalRat.cosComputable input246 10 = cosine246 := by gerver_kernel_decide
 
 theorem sine246_eq :
-    IntervalRat.sinComputable input246 10 = sine246 := by gerver_interval_eq
+    IntervalRat.sinComputable input246 10 = sine246 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 247. -/
 def input247 : IntervalRat :=
@@ -7502,10 +7516,10 @@ def sine247 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine247_eq :
-    IntervalRat.cosComputable input247 10 = cosine247 := by gerver_interval_eq
+    IntervalRat.cosComputable input247 10 = cosine247 := by gerver_kernel_decide
 
 theorem sine247_eq :
-    IntervalRat.sinComputable input247 10 = sine247 := by gerver_interval_eq
+    IntervalRat.sinComputable input247 10 = sine247 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 248. -/
 def input248 : IntervalRat :=
@@ -7532,10 +7546,10 @@ def sine248 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine248_eq :
-    IntervalRat.cosComputable input248 10 = cosine248 := by gerver_interval_eq
+    IntervalRat.cosComputable input248 10 = cosine248 := by gerver_kernel_decide
 
 theorem sine248_eq :
-    IntervalRat.sinComputable input248 10 = sine248 := by gerver_interval_eq
+    IntervalRat.sinComputable input248 10 = sine248 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 249. -/
 def input249 : IntervalRat :=
@@ -7562,10 +7576,10 @@ def sine249 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine249_eq :
-    IntervalRat.cosComputable input249 10 = cosine249 := by gerver_interval_eq
+    IntervalRat.cosComputable input249 10 = cosine249 := by gerver_kernel_decide
 
 theorem sine249_eq :
-    IntervalRat.sinComputable input249 10 = sine249 := by gerver_interval_eq
+    IntervalRat.sinComputable input249 10 = sine249 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 250. -/
 def input250 : IntervalRat :=
@@ -7592,10 +7606,10 @@ def sine250 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine250_eq :
-    IntervalRat.cosComputable input250 10 = cosine250 := by gerver_interval_eq
+    IntervalRat.cosComputable input250 10 = cosine250 := by gerver_kernel_decide
 
 theorem sine250_eq :
-    IntervalRat.sinComputable input250 10 = sine250 := by gerver_interval_eq
+    IntervalRat.sinComputable input250 10 = sine250 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 251. -/
 def input251 : IntervalRat :=
@@ -7622,10 +7636,10 @@ def sine251 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine251_eq :
-    IntervalRat.cosComputable input251 10 = cosine251 := by gerver_interval_eq
+    IntervalRat.cosComputable input251 10 = cosine251 := by gerver_kernel_decide
 
 theorem sine251_eq :
-    IntervalRat.sinComputable input251 10 = sine251 := by gerver_interval_eq
+    IntervalRat.sinComputable input251 10 = sine251 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 252. -/
 def input252 : IntervalRat :=
@@ -7652,10 +7666,10 @@ def sine252 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine252_eq :
-    IntervalRat.cosComputable input252 10 = cosine252 := by gerver_interval_eq
+    IntervalRat.cosComputable input252 10 = cosine252 := by gerver_kernel_decide
 
 theorem sine252_eq :
-    IntervalRat.sinComputable input252 10 = sine252 := by gerver_interval_eq
+    IntervalRat.sinComputable input252 10 = sine252 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 253. -/
 def input253 : IntervalRat :=
@@ -7682,10 +7696,10 @@ def sine253 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine253_eq :
-    IntervalRat.cosComputable input253 10 = cosine253 := by gerver_interval_eq
+    IntervalRat.cosComputable input253 10 = cosine253 := by gerver_kernel_decide
 
 theorem sine253_eq :
-    IntervalRat.sinComputable input253 10 = sine253 := by gerver_interval_eq
+    IntervalRat.sinComputable input253 10 = sine253 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 254. -/
 def input254 : IntervalRat :=
@@ -7712,10 +7726,10 @@ def sine254 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine254_eq :
-    IntervalRat.cosComputable input254 10 = cosine254 := by gerver_interval_eq
+    IntervalRat.cosComputable input254 10 = cosine254 := by gerver_kernel_decide
 
 theorem sine254_eq :
-    IntervalRat.sinComputable input254 10 = sine254 := by gerver_interval_eq
+    IntervalRat.sinComputable input254 10 = sine254 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 255. -/
 def input255 : IntervalRat :=
@@ -7742,10 +7756,10 @@ def sine255 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine255_eq :
-    IntervalRat.cosComputable input255 10 = cosine255 := by gerver_interval_eq
+    IntervalRat.cosComputable input255 10 = cosine255 := by gerver_kernel_decide
 
 theorem sine255_eq :
-    IntervalRat.sinComputable input255 10 = sine255 := by gerver_interval_eq
+    IntervalRat.sinComputable input255 10 = sine255 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 256. -/
 def input256 : IntervalRat :=
@@ -7772,10 +7786,10 @@ def sine256 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine256_eq :
-    IntervalRat.cosComputable input256 10 = cosine256 := by gerver_interval_eq
+    IntervalRat.cosComputable input256 10 = cosine256 := by gerver_kernel_decide
 
 theorem sine256_eq :
-    IntervalRat.sinComputable input256 10 = sine256 := by gerver_interval_eq
+    IntervalRat.sinComputable input256 10 = sine256 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 257. -/
 def input257 : IntervalRat :=
@@ -7802,10 +7816,10 @@ def sine257 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine257_eq :
-    IntervalRat.cosComputable input257 10 = cosine257 := by gerver_interval_eq
+    IntervalRat.cosComputable input257 10 = cosine257 := by gerver_kernel_decide
 
 theorem sine257_eq :
-    IntervalRat.sinComputable input257 10 = sine257 := by gerver_interval_eq
+    IntervalRat.sinComputable input257 10 = sine257 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 258. -/
 def input258 : IntervalRat :=
@@ -7832,10 +7846,10 @@ def sine258 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine258_eq :
-    IntervalRat.cosComputable input258 10 = cosine258 := by gerver_interval_eq
+    IntervalRat.cosComputable input258 10 = cosine258 := by gerver_kernel_decide
 
 theorem sine258_eq :
-    IntervalRat.sinComputable input258 10 = sine258 := by gerver_interval_eq
+    IntervalRat.sinComputable input258 10 = sine258 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 259. -/
 def input259 : IntervalRat :=
@@ -7862,10 +7876,10 @@ def sine259 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine259_eq :
-    IntervalRat.cosComputable input259 10 = cosine259 := by gerver_interval_eq
+    IntervalRat.cosComputable input259 10 = cosine259 := by gerver_kernel_decide
 
 theorem sine259_eq :
-    IntervalRat.sinComputable input259 10 = sine259 := by gerver_interval_eq
+    IntervalRat.sinComputable input259 10 = sine259 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 260. -/
 def input260 : IntervalRat :=
@@ -7892,10 +7906,10 @@ def sine260 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine260_eq :
-    IntervalRat.cosComputable input260 10 = cosine260 := by gerver_interval_eq
+    IntervalRat.cosComputable input260 10 = cosine260 := by gerver_kernel_decide
 
 theorem sine260_eq :
-    IntervalRat.sinComputable input260 10 = sine260 := by gerver_interval_eq
+    IntervalRat.sinComputable input260 10 = sine260 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 261. -/
 def input261 : IntervalRat :=
@@ -7922,10 +7936,10 @@ def sine261 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine261_eq :
-    IntervalRat.cosComputable input261 10 = cosine261 := by gerver_interval_eq
+    IntervalRat.cosComputable input261 10 = cosine261 := by gerver_kernel_decide
 
 theorem sine261_eq :
-    IntervalRat.sinComputable input261 10 = sine261 := by gerver_interval_eq
+    IntervalRat.sinComputable input261 10 = sine261 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 262. -/
 def input262 : IntervalRat :=
@@ -7952,10 +7966,10 @@ def sine262 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine262_eq :
-    IntervalRat.cosComputable input262 10 = cosine262 := by gerver_interval_eq
+    IntervalRat.cosComputable input262 10 = cosine262 := by gerver_kernel_decide
 
 theorem sine262_eq :
-    IntervalRat.sinComputable input262 10 = sine262 := by gerver_interval_eq
+    IntervalRat.sinComputable input262 10 = sine262 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 263. -/
 def input263 : IntervalRat :=
@@ -7982,10 +7996,10 @@ def sine263 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine263_eq :
-    IntervalRat.cosComputable input263 10 = cosine263 := by gerver_interval_eq
+    IntervalRat.cosComputable input263 10 = cosine263 := by gerver_kernel_decide
 
 theorem sine263_eq :
-    IntervalRat.sinComputable input263 10 = sine263 := by gerver_interval_eq
+    IntervalRat.sinComputable input263 10 = sine263 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 264. -/
 def input264 : IntervalRat :=
@@ -8012,10 +8026,10 @@ def sine264 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine264_eq :
-    IntervalRat.cosComputable input264 10 = cosine264 := by gerver_interval_eq
+    IntervalRat.cosComputable input264 10 = cosine264 := by gerver_kernel_decide
 
 theorem sine264_eq :
-    IntervalRat.sinComputable input264 10 = sine264 := by gerver_interval_eq
+    IntervalRat.sinComputable input264 10 = sine264 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 265. -/
 def input265 : IntervalRat :=
@@ -8042,10 +8056,10 @@ def sine265 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine265_eq :
-    IntervalRat.cosComputable input265 10 = cosine265 := by gerver_interval_eq
+    IntervalRat.cosComputable input265 10 = cosine265 := by gerver_kernel_decide
 
 theorem sine265_eq :
-    IntervalRat.sinComputable input265 10 = sine265 := by gerver_interval_eq
+    IntervalRat.sinComputable input265 10 = sine265 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 266. -/
 def input266 : IntervalRat :=
@@ -8072,10 +8086,10 @@ def sine266 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine266_eq :
-    IntervalRat.cosComputable input266 10 = cosine266 := by gerver_interval_eq
+    IntervalRat.cosComputable input266 10 = cosine266 := by gerver_kernel_decide
 
 theorem sine266_eq :
-    IntervalRat.sinComputable input266 10 = sine266 := by gerver_interval_eq
+    IntervalRat.sinComputable input266 10 = sine266 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 267. -/
 def input267 : IntervalRat :=
@@ -8102,10 +8116,10 @@ def sine267 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine267_eq :
-    IntervalRat.cosComputable input267 10 = cosine267 := by gerver_interval_eq
+    IntervalRat.cosComputable input267 10 = cosine267 := by gerver_kernel_decide
 
 theorem sine267_eq :
-    IntervalRat.sinComputable input267 10 = sine267 := by gerver_interval_eq
+    IntervalRat.sinComputable input267 10 = sine267 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 268. -/
 def input268 : IntervalRat :=
@@ -8132,10 +8146,10 @@ def sine268 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine268_eq :
-    IntervalRat.cosComputable input268 10 = cosine268 := by gerver_interval_eq
+    IntervalRat.cosComputable input268 10 = cosine268 := by gerver_kernel_decide
 
 theorem sine268_eq :
-    IntervalRat.sinComputable input268 10 = sine268 := by gerver_interval_eq
+    IntervalRat.sinComputable input268 10 = sine268 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 269. -/
 def input269 : IntervalRat :=
@@ -8162,10 +8176,10 @@ def sine269 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine269_eq :
-    IntervalRat.cosComputable input269 10 = cosine269 := by gerver_interval_eq
+    IntervalRat.cosComputable input269 10 = cosine269 := by gerver_kernel_decide
 
 theorem sine269_eq :
-    IntervalRat.sinComputable input269 10 = sine269 := by gerver_interval_eq
+    IntervalRat.sinComputable input269 10 = sine269 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 270. -/
 def input270 : IntervalRat :=
@@ -8192,10 +8206,10 @@ def sine270 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine270_eq :
-    IntervalRat.cosComputable input270 10 = cosine270 := by gerver_interval_eq
+    IntervalRat.cosComputable input270 10 = cosine270 := by gerver_kernel_decide
 
 theorem sine270_eq :
-    IntervalRat.sinComputable input270 10 = sine270 := by gerver_interval_eq
+    IntervalRat.sinComputable input270 10 = sine270 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 271. -/
 def input271 : IntervalRat :=
@@ -8222,10 +8236,10 @@ def sine271 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine271_eq :
-    IntervalRat.cosComputable input271 10 = cosine271 := by gerver_interval_eq
+    IntervalRat.cosComputable input271 10 = cosine271 := by gerver_kernel_decide
 
 theorem sine271_eq :
-    IntervalRat.sinComputable input271 10 = sine271 := by gerver_interval_eq
+    IntervalRat.sinComputable input271 10 = sine271 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 272. -/
 def input272 : IntervalRat :=
@@ -8252,10 +8266,10 @@ def sine272 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine272_eq :
-    IntervalRat.cosComputable input272 10 = cosine272 := by gerver_interval_eq
+    IntervalRat.cosComputable input272 10 = cosine272 := by gerver_kernel_decide
 
 theorem sine272_eq :
-    IntervalRat.sinComputable input272 10 = sine272 := by gerver_interval_eq
+    IntervalRat.sinComputable input272 10 = sine272 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 273. -/
 def input273 : IntervalRat :=
@@ -8282,10 +8296,10 @@ def sine273 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine273_eq :
-    IntervalRat.cosComputable input273 10 = cosine273 := by gerver_interval_eq
+    IntervalRat.cosComputable input273 10 = cosine273 := by gerver_kernel_decide
 
 theorem sine273_eq :
-    IntervalRat.sinComputable input273 10 = sine273 := by gerver_interval_eq
+    IntervalRat.sinComputable input273 10 = sine273 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 274. -/
 def input274 : IntervalRat :=
@@ -8312,10 +8326,10 @@ def sine274 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine274_eq :
-    IntervalRat.cosComputable input274 10 = cosine274 := by gerver_interval_eq
+    IntervalRat.cosComputable input274 10 = cosine274 := by gerver_kernel_decide
 
 theorem sine274_eq :
-    IntervalRat.sinComputable input274 10 = sine274 := by gerver_interval_eq
+    IntervalRat.sinComputable input274 10 = sine274 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 275. -/
 def input275 : IntervalRat :=
@@ -8342,10 +8356,10 @@ def sine275 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine275_eq :
-    IntervalRat.cosComputable input275 10 = cosine275 := by gerver_interval_eq
+    IntervalRat.cosComputable input275 10 = cosine275 := by gerver_kernel_decide
 
 theorem sine275_eq :
-    IntervalRat.sinComputable input275 10 = sine275 := by gerver_interval_eq
+    IntervalRat.sinComputable input275 10 = sine275 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 276. -/
 def input276 : IntervalRat :=
@@ -8372,10 +8386,10 @@ def sine276 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine276_eq :
-    IntervalRat.cosComputable input276 10 = cosine276 := by gerver_interval_eq
+    IntervalRat.cosComputable input276 10 = cosine276 := by gerver_kernel_decide
 
 theorem sine276_eq :
-    IntervalRat.sinComputable input276 10 = sine276 := by gerver_interval_eq
+    IntervalRat.sinComputable input276 10 = sine276 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 277. -/
 def input277 : IntervalRat :=
@@ -8402,10 +8416,10 @@ def sine277 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine277_eq :
-    IntervalRat.cosComputable input277 10 = cosine277 := by gerver_interval_eq
+    IntervalRat.cosComputable input277 10 = cosine277 := by gerver_kernel_decide
 
 theorem sine277_eq :
-    IntervalRat.sinComputable input277 10 = sine277 := by gerver_interval_eq
+    IntervalRat.sinComputable input277 10 = sine277 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 278. -/
 def input278 : IntervalRat :=
@@ -8432,10 +8446,10 @@ def sine278 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine278_eq :
-    IntervalRat.cosComputable input278 10 = cosine278 := by gerver_interval_eq
+    IntervalRat.cosComputable input278 10 = cosine278 := by gerver_kernel_decide
 
 theorem sine278_eq :
-    IntervalRat.sinComputable input278 10 = sine278 := by gerver_interval_eq
+    IntervalRat.sinComputable input278 10 = sine278 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 279. -/
 def input279 : IntervalRat :=
@@ -8462,10 +8476,10 @@ def sine279 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine279_eq :
-    IntervalRat.cosComputable input279 10 = cosine279 := by gerver_interval_eq
+    IntervalRat.cosComputable input279 10 = cosine279 := by gerver_kernel_decide
 
 theorem sine279_eq :
-    IntervalRat.sinComputable input279 10 = sine279 := by gerver_interval_eq
+    IntervalRat.sinComputable input279 10 = sine279 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 280. -/
 def input280 : IntervalRat :=
@@ -8492,10 +8506,10 @@ def sine280 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine280_eq :
-    IntervalRat.cosComputable input280 10 = cosine280 := by gerver_interval_eq
+    IntervalRat.cosComputable input280 10 = cosine280 := by gerver_kernel_decide
 
 theorem sine280_eq :
-    IntervalRat.sinComputable input280 10 = sine280 := by gerver_interval_eq
+    IntervalRat.sinComputable input280 10 = sine280 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 281. -/
 def input281 : IntervalRat :=
@@ -8522,10 +8536,10 @@ def sine281 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine281_eq :
-    IntervalRat.cosComputable input281 10 = cosine281 := by gerver_interval_eq
+    IntervalRat.cosComputable input281 10 = cosine281 := by gerver_kernel_decide
 
 theorem sine281_eq :
-    IntervalRat.sinComputable input281 10 = sine281 := by gerver_interval_eq
+    IntervalRat.sinComputable input281 10 = sine281 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 282. -/
 def input282 : IntervalRat :=
@@ -8552,10 +8566,10 @@ def sine282 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine282_eq :
-    IntervalRat.cosComputable input282 10 = cosine282 := by gerver_interval_eq
+    IntervalRat.cosComputable input282 10 = cosine282 := by gerver_kernel_decide
 
 theorem sine282_eq :
-    IntervalRat.sinComputable input282 10 = sine282 := by gerver_interval_eq
+    IntervalRat.sinComputable input282 10 = sine282 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 283. -/
 def input283 : IntervalRat :=
@@ -8582,10 +8596,10 @@ def sine283 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine283_eq :
-    IntervalRat.cosComputable input283 10 = cosine283 := by gerver_interval_eq
+    IntervalRat.cosComputable input283 10 = cosine283 := by gerver_kernel_decide
 
 theorem sine283_eq :
-    IntervalRat.sinComputable input283 10 = sine283 := by gerver_interval_eq
+    IntervalRat.sinComputable input283 10 = sine283 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 284. -/
 def input284 : IntervalRat :=
@@ -8612,10 +8626,10 @@ def sine284 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine284_eq :
-    IntervalRat.cosComputable input284 10 = cosine284 := by gerver_interval_eq
+    IntervalRat.cosComputable input284 10 = cosine284 := by gerver_kernel_decide
 
 theorem sine284_eq :
-    IntervalRat.sinComputable input284 10 = sine284 := by gerver_interval_eq
+    IntervalRat.sinComputable input284 10 = sine284 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 285. -/
 def input285 : IntervalRat :=
@@ -8642,10 +8656,10 @@ def sine285 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine285_eq :
-    IntervalRat.cosComputable input285 10 = cosine285 := by gerver_interval_eq
+    IntervalRat.cosComputable input285 10 = cosine285 := by gerver_kernel_decide
 
 theorem sine285_eq :
-    IntervalRat.sinComputable input285 10 = sine285 := by gerver_interval_eq
+    IntervalRat.sinComputable input285 10 = sine285 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 286. -/
 def input286 : IntervalRat :=
@@ -8672,10 +8686,10 @@ def sine286 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine286_eq :
-    IntervalRat.cosComputable input286 10 = cosine286 := by gerver_interval_eq
+    IntervalRat.cosComputable input286 10 = cosine286 := by gerver_kernel_decide
 
 theorem sine286_eq :
-    IntervalRat.sinComputable input286 10 = sine286 := by gerver_interval_eq
+    IntervalRat.sinComputable input286 10 = sine286 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 287. -/
 def input287 : IntervalRat :=
@@ -8702,10 +8716,10 @@ def sine287 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine287_eq :
-    IntervalRat.cosComputable input287 10 = cosine287 := by gerver_interval_eq
+    IntervalRat.cosComputable input287 10 = cosine287 := by gerver_kernel_decide
 
 theorem sine287_eq :
-    IntervalRat.sinComputable input287 10 = sine287 := by gerver_interval_eq
+    IntervalRat.sinComputable input287 10 = sine287 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 288. -/
 def input288 : IntervalRat :=
@@ -8732,10 +8746,10 @@ def sine288 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine288_eq :
-    IntervalRat.cosComputable input288 10 = cosine288 := by gerver_interval_eq
+    IntervalRat.cosComputable input288 10 = cosine288 := by gerver_kernel_decide
 
 theorem sine288_eq :
-    IntervalRat.sinComputable input288 10 = sine288 := by gerver_interval_eq
+    IntervalRat.sinComputable input288 10 = sine288 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 289. -/
 def input289 : IntervalRat :=
@@ -8762,10 +8776,10 @@ def sine289 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine289_eq :
-    IntervalRat.cosComputable input289 10 = cosine289 := by gerver_interval_eq
+    IntervalRat.cosComputable input289 10 = cosine289 := by gerver_kernel_decide
 
 theorem sine289_eq :
-    IntervalRat.sinComputable input289 10 = sine289 := by gerver_interval_eq
+    IntervalRat.sinComputable input289 10 = sine289 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 290. -/
 def input290 : IntervalRat :=
@@ -8792,10 +8806,10 @@ def sine290 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine290_eq :
-    IntervalRat.cosComputable input290 10 = cosine290 := by gerver_interval_eq
+    IntervalRat.cosComputable input290 10 = cosine290 := by gerver_kernel_decide
 
 theorem sine290_eq :
-    IntervalRat.sinComputable input290 10 = sine290 := by gerver_interval_eq
+    IntervalRat.sinComputable input290 10 = sine290 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 291. -/
 def input291 : IntervalRat :=
@@ -8822,10 +8836,10 @@ def sine291 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine291_eq :
-    IntervalRat.cosComputable input291 10 = cosine291 := by gerver_interval_eq
+    IntervalRat.cosComputable input291 10 = cosine291 := by gerver_kernel_decide
 
 theorem sine291_eq :
-    IntervalRat.sinComputable input291 10 = sine291 := by gerver_interval_eq
+    IntervalRat.sinComputable input291 10 = sine291 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 292. -/
 def input292 : IntervalRat :=
@@ -8852,10 +8866,10 @@ def sine292 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine292_eq :
-    IntervalRat.cosComputable input292 10 = cosine292 := by gerver_interval_eq
+    IntervalRat.cosComputable input292 10 = cosine292 := by gerver_kernel_decide
 
 theorem sine292_eq :
-    IntervalRat.sinComputable input292 10 = sine292 := by gerver_interval_eq
+    IntervalRat.sinComputable input292 10 = sine292 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 293. -/
 def input293 : IntervalRat :=
@@ -8882,10 +8896,10 @@ def sine293 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine293_eq :
-    IntervalRat.cosComputable input293 10 = cosine293 := by gerver_interval_eq
+    IntervalRat.cosComputable input293 10 = cosine293 := by gerver_kernel_decide
 
 theorem sine293_eq :
-    IntervalRat.sinComputable input293 10 = sine293 := by gerver_interval_eq
+    IntervalRat.sinComputable input293 10 = sine293 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 294. -/
 def input294 : IntervalRat :=
@@ -8912,10 +8926,10 @@ def sine294 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine294_eq :
-    IntervalRat.cosComputable input294 10 = cosine294 := by gerver_interval_eq
+    IntervalRat.cosComputable input294 10 = cosine294 := by gerver_kernel_decide
 
 theorem sine294_eq :
-    IntervalRat.sinComputable input294 10 = sine294 := by gerver_interval_eq
+    IntervalRat.sinComputable input294 10 = sine294 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 295. -/
 def input295 : IntervalRat :=
@@ -8942,10 +8956,10 @@ def sine295 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine295_eq :
-    IntervalRat.cosComputable input295 10 = cosine295 := by gerver_interval_eq
+    IntervalRat.cosComputable input295 10 = cosine295 := by gerver_kernel_decide
 
 theorem sine295_eq :
-    IntervalRat.sinComputable input295 10 = sine295 := by gerver_interval_eq
+    IntervalRat.sinComputable input295 10 = sine295 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 296. -/
 def input296 : IntervalRat :=
@@ -8972,10 +8986,10 @@ def sine296 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine296_eq :
-    IntervalRat.cosComputable input296 10 = cosine296 := by gerver_interval_eq
+    IntervalRat.cosComputable input296 10 = cosine296 := by gerver_kernel_decide
 
 theorem sine296_eq :
-    IntervalRat.sinComputable input296 10 = sine296 := by gerver_interval_eq
+    IntervalRat.sinComputable input296 10 = sine296 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 297. -/
 def input297 : IntervalRat :=
@@ -9002,10 +9016,10 @@ def sine297 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine297_eq :
-    IntervalRat.cosComputable input297 10 = cosine297 := by gerver_interval_eq
+    IntervalRat.cosComputable input297 10 = cosine297 := by gerver_kernel_decide
 
 theorem sine297_eq :
-    IntervalRat.sinComputable input297 10 = sine297 := by gerver_interval_eq
+    IntervalRat.sinComputable input297 10 = sine297 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 298. -/
 def input298 : IntervalRat :=
@@ -9032,10 +9046,10 @@ def sine298 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine298_eq :
-    IntervalRat.cosComputable input298 10 = cosine298 := by gerver_interval_eq
+    IntervalRat.cosComputable input298 10 = cosine298 := by gerver_kernel_decide
 
 theorem sine298_eq :
-    IntervalRat.sinComputable input298 10 = sine298 := by gerver_interval_eq
+    IntervalRat.sinComputable input298 10 = sine298 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 299. -/
 def input299 : IntervalRat :=
@@ -9062,10 +9076,10 @@ def sine299 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine299_eq :
-    IntervalRat.cosComputable input299 10 = cosine299 := by gerver_interval_eq
+    IntervalRat.cosComputable input299 10 = cosine299 := by gerver_kernel_decide
 
 theorem sine299_eq :
-    IntervalRat.sinComputable input299 10 = sine299 := by gerver_interval_eq
+    IntervalRat.sinComputable input299 10 = sine299 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 300. -/
 def input300 : IntervalRat :=
@@ -9092,10 +9106,10 @@ def sine300 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine300_eq :
-    IntervalRat.cosComputable input300 10 = cosine300 := by gerver_interval_eq
+    IntervalRat.cosComputable input300 10 = cosine300 := by gerver_kernel_decide
 
 theorem sine300_eq :
-    IntervalRat.sinComputable input300 10 = sine300 := by gerver_interval_eq
+    IntervalRat.sinComputable input300 10 = sine300 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 301. -/
 def input301 : IntervalRat :=
@@ -9122,10 +9136,10 @@ def sine301 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine301_eq :
-    IntervalRat.cosComputable input301 10 = cosine301 := by gerver_interval_eq
+    IntervalRat.cosComputable input301 10 = cosine301 := by gerver_kernel_decide
 
 theorem sine301_eq :
-    IntervalRat.sinComputable input301 10 = sine301 := by gerver_interval_eq
+    IntervalRat.sinComputable input301 10 = sine301 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 302. -/
 def input302 : IntervalRat :=
@@ -9152,10 +9166,10 @@ def sine302 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine302_eq :
-    IntervalRat.cosComputable input302 10 = cosine302 := by gerver_interval_eq
+    IntervalRat.cosComputable input302 10 = cosine302 := by gerver_kernel_decide
 
 theorem sine302_eq :
-    IntervalRat.sinComputable input302 10 = sine302 := by gerver_interval_eq
+    IntervalRat.sinComputable input302 10 = sine302 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 303. -/
 def input303 : IntervalRat :=
@@ -9182,10 +9196,10 @@ def sine303 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine303_eq :
-    IntervalRat.cosComputable input303 10 = cosine303 := by gerver_interval_eq
+    IntervalRat.cosComputable input303 10 = cosine303 := by gerver_kernel_decide
 
 theorem sine303_eq :
-    IntervalRat.sinComputable input303 10 = sine303 := by gerver_interval_eq
+    IntervalRat.sinComputable input303 10 = sine303 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 304. -/
 def input304 : IntervalRat :=
@@ -9212,10 +9226,10 @@ def sine304 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine304_eq :
-    IntervalRat.cosComputable input304 10 = cosine304 := by gerver_interval_eq
+    IntervalRat.cosComputable input304 10 = cosine304 := by gerver_kernel_decide
 
 theorem sine304_eq :
-    IntervalRat.sinComputable input304 10 = sine304 := by gerver_interval_eq
+    IntervalRat.sinComputable input304 10 = sine304 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 305. -/
 def input305 : IntervalRat :=
@@ -9242,10 +9256,10 @@ def sine305 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine305_eq :
-    IntervalRat.cosComputable input305 10 = cosine305 := by gerver_interval_eq
+    IntervalRat.cosComputable input305 10 = cosine305 := by gerver_kernel_decide
 
 theorem sine305_eq :
-    IntervalRat.sinComputable input305 10 = sine305 := by gerver_interval_eq
+    IntervalRat.sinComputable input305 10 = sine305 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 306. -/
 def input306 : IntervalRat :=
@@ -9272,10 +9286,10 @@ def sine306 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine306_eq :
-    IntervalRat.cosComputable input306 10 = cosine306 := by gerver_interval_eq
+    IntervalRat.cosComputable input306 10 = cosine306 := by gerver_kernel_decide
 
 theorem sine306_eq :
-    IntervalRat.sinComputable input306 10 = sine306 := by gerver_interval_eq
+    IntervalRat.sinComputable input306 10 = sine306 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 307. -/
 def input307 : IntervalRat :=
@@ -9302,10 +9316,10 @@ def sine307 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine307_eq :
-    IntervalRat.cosComputable input307 10 = cosine307 := by gerver_interval_eq
+    IntervalRat.cosComputable input307 10 = cosine307 := by gerver_kernel_decide
 
 theorem sine307_eq :
-    IntervalRat.sinComputable input307 10 = sine307 := by gerver_interval_eq
+    IntervalRat.sinComputable input307 10 = sine307 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 308. -/
 def input308 : IntervalRat :=
@@ -9332,10 +9346,10 @@ def sine308 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine308_eq :
-    IntervalRat.cosComputable input308 10 = cosine308 := by gerver_interval_eq
+    IntervalRat.cosComputable input308 10 = cosine308 := by gerver_kernel_decide
 
 theorem sine308_eq :
-    IntervalRat.sinComputable input308 10 = sine308 := by gerver_interval_eq
+    IntervalRat.sinComputable input308 10 = sine308 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 309. -/
 def input309 : IntervalRat :=
@@ -9362,10 +9376,10 @@ def sine309 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine309_eq :
-    IntervalRat.cosComputable input309 10 = cosine309 := by gerver_interval_eq
+    IntervalRat.cosComputable input309 10 = cosine309 := by gerver_kernel_decide
 
 theorem sine309_eq :
-    IntervalRat.sinComputable input309 10 = sine309 := by gerver_interval_eq
+    IntervalRat.sinComputable input309 10 = sine309 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 310. -/
 def input310 : IntervalRat :=
@@ -9392,10 +9406,10 @@ def sine310 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine310_eq :
-    IntervalRat.cosComputable input310 10 = cosine310 := by gerver_interval_eq
+    IntervalRat.cosComputable input310 10 = cosine310 := by gerver_kernel_decide
 
 theorem sine310_eq :
-    IntervalRat.sinComputable input310 10 = sine310 := by gerver_interval_eq
+    IntervalRat.sinComputable input310 10 = sine310 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 311. -/
 def input311 : IntervalRat :=
@@ -9422,10 +9436,10 @@ def sine311 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine311_eq :
-    IntervalRat.cosComputable input311 10 = cosine311 := by gerver_interval_eq
+    IntervalRat.cosComputable input311 10 = cosine311 := by gerver_kernel_decide
 
 theorem sine311_eq :
-    IntervalRat.sinComputable input311 10 = sine311 := by gerver_interval_eq
+    IntervalRat.sinComputable input311 10 = sine311 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 312. -/
 def input312 : IntervalRat :=
@@ -9452,10 +9466,10 @@ def sine312 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine312_eq :
-    IntervalRat.cosComputable input312 10 = cosine312 := by gerver_interval_eq
+    IntervalRat.cosComputable input312 10 = cosine312 := by gerver_kernel_decide
 
 theorem sine312_eq :
-    IntervalRat.sinComputable input312 10 = sine312 := by gerver_interval_eq
+    IntervalRat.sinComputable input312 10 = sine312 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 313. -/
 def input313 : IntervalRat :=
@@ -9482,10 +9496,10 @@ def sine313 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine313_eq :
-    IntervalRat.cosComputable input313 10 = cosine313 := by gerver_interval_eq
+    IntervalRat.cosComputable input313 10 = cosine313 := by gerver_kernel_decide
 
 theorem sine313_eq :
-    IntervalRat.sinComputable input313 10 = sine313 := by gerver_interval_eq
+    IntervalRat.sinComputable input313 10 = sine313 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 314. -/
 def input314 : IntervalRat :=
@@ -9512,10 +9526,10 @@ def sine314 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine314_eq :
-    IntervalRat.cosComputable input314 10 = cosine314 := by gerver_interval_eq
+    IntervalRat.cosComputable input314 10 = cosine314 := by gerver_kernel_decide
 
 theorem sine314_eq :
-    IntervalRat.sinComputable input314 10 = sine314 := by gerver_interval_eq
+    IntervalRat.sinComputable input314 10 = sine314 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 315. -/
 def input315 : IntervalRat :=
@@ -9542,10 +9556,10 @@ def sine315 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine315_eq :
-    IntervalRat.cosComputable input315 10 = cosine315 := by gerver_interval_eq
+    IntervalRat.cosComputable input315 10 = cosine315 := by gerver_kernel_decide
 
 theorem sine315_eq :
-    IntervalRat.sinComputable input315 10 = sine315 := by gerver_interval_eq
+    IntervalRat.sinComputable input315 10 = sine315 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 316. -/
 def input316 : IntervalRat :=
@@ -9572,10 +9586,10 @@ def sine316 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine316_eq :
-    IntervalRat.cosComputable input316 10 = cosine316 := by gerver_interval_eq
+    IntervalRat.cosComputable input316 10 = cosine316 := by gerver_kernel_decide
 
 theorem sine316_eq :
-    IntervalRat.sinComputable input316 10 = sine316 := by gerver_interval_eq
+    IntervalRat.sinComputable input316 10 = sine316 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 317. -/
 def input317 : IntervalRat :=
@@ -9602,10 +9616,10 @@ def sine317 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine317_eq :
-    IntervalRat.cosComputable input317 10 = cosine317 := by gerver_interval_eq
+    IntervalRat.cosComputable input317 10 = cosine317 := by gerver_kernel_decide
 
 theorem sine317_eq :
-    IntervalRat.sinComputable input317 10 = sine317 := by gerver_interval_eq
+    IntervalRat.sinComputable input317 10 = sine317 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 318. -/
 def input318 : IntervalRat :=
@@ -9632,10 +9646,10 @@ def sine318 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine318_eq :
-    IntervalRat.cosComputable input318 10 = cosine318 := by gerver_interval_eq
+    IntervalRat.cosComputable input318 10 = cosine318 := by gerver_kernel_decide
 
 theorem sine318_eq :
-    IntervalRat.sinComputable input318 10 = sine318 := by gerver_interval_eq
+    IntervalRat.sinComputable input318 10 = sine318 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 319. -/
 def input319 : IntervalRat :=
@@ -9662,10 +9676,10 @@ def sine319 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine319_eq :
-    IntervalRat.cosComputable input319 10 = cosine319 := by gerver_interval_eq
+    IntervalRat.cosComputable input319 10 = cosine319 := by gerver_kernel_decide
 
 theorem sine319_eq :
-    IntervalRat.sinComputable input319 10 = sine319 := by gerver_interval_eq
+    IntervalRat.sinComputable input319 10 = sine319 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 320. -/
 def input320 : IntervalRat :=
@@ -9692,10 +9706,10 @@ def sine320 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine320_eq :
-    IntervalRat.cosComputable input320 10 = cosine320 := by gerver_interval_eq
+    IntervalRat.cosComputable input320 10 = cosine320 := by gerver_kernel_decide
 
 theorem sine320_eq :
-    IntervalRat.sinComputable input320 10 = sine320 := by gerver_interval_eq
+    IntervalRat.sinComputable input320 10 = sine320 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 321. -/
 def input321 : IntervalRat :=
@@ -9722,10 +9736,10 @@ def sine321 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine321_eq :
-    IntervalRat.cosComputable input321 10 = cosine321 := by gerver_interval_eq
+    IntervalRat.cosComputable input321 10 = cosine321 := by gerver_kernel_decide
 
 theorem sine321_eq :
-    IntervalRat.sinComputable input321 10 = sine321 := by gerver_interval_eq
+    IntervalRat.sinComputable input321 10 = sine321 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 322. -/
 def input322 : IntervalRat :=
@@ -9752,10 +9766,10 @@ def sine322 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine322_eq :
-    IntervalRat.cosComputable input322 10 = cosine322 := by gerver_interval_eq
+    IntervalRat.cosComputable input322 10 = cosine322 := by gerver_kernel_decide
 
 theorem sine322_eq :
-    IntervalRat.sinComputable input322 10 = sine322 := by gerver_interval_eq
+    IntervalRat.sinComputable input322 10 = sine322 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 323. -/
 def input323 : IntervalRat :=
@@ -9782,10 +9796,10 @@ def sine323 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine323_eq :
-    IntervalRat.cosComputable input323 10 = cosine323 := by gerver_interval_eq
+    IntervalRat.cosComputable input323 10 = cosine323 := by gerver_kernel_decide
 
 theorem sine323_eq :
-    IntervalRat.sinComputable input323 10 = sine323 := by gerver_interval_eq
+    IntervalRat.sinComputable input323 10 = sine323 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 324. -/
 def input324 : IntervalRat :=
@@ -9812,10 +9826,10 @@ def sine324 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine324_eq :
-    IntervalRat.cosComputable input324 10 = cosine324 := by gerver_interval_eq
+    IntervalRat.cosComputable input324 10 = cosine324 := by gerver_kernel_decide
 
 theorem sine324_eq :
-    IntervalRat.sinComputable input324 10 = sine324 := by gerver_interval_eq
+    IntervalRat.sinComputable input324 10 = sine324 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 325. -/
 def input325 : IntervalRat :=
@@ -9842,10 +9856,10 @@ def sine325 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine325_eq :
-    IntervalRat.cosComputable input325 10 = cosine325 := by gerver_interval_eq
+    IntervalRat.cosComputable input325 10 = cosine325 := by gerver_kernel_decide
 
 theorem sine325_eq :
-    IntervalRat.sinComputable input325 10 = sine325 := by gerver_interval_eq
+    IntervalRat.sinComputable input325 10 = sine325 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 326. -/
 def input326 : IntervalRat :=
@@ -9872,10 +9886,10 @@ def sine326 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine326_eq :
-    IntervalRat.cosComputable input326 10 = cosine326 := by gerver_interval_eq
+    IntervalRat.cosComputable input326 10 = cosine326 := by gerver_kernel_decide
 
 theorem sine326_eq :
-    IntervalRat.sinComputable input326 10 = sine326 := by gerver_interval_eq
+    IntervalRat.sinComputable input326 10 = sine326 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 327. -/
 def input327 : IntervalRat :=
@@ -9902,10 +9916,10 @@ def sine327 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine327_eq :
-    IntervalRat.cosComputable input327 10 = cosine327 := by gerver_interval_eq
+    IntervalRat.cosComputable input327 10 = cosine327 := by gerver_kernel_decide
 
 theorem sine327_eq :
-    IntervalRat.sinComputable input327 10 = sine327 := by gerver_interval_eq
+    IntervalRat.sinComputable input327 10 = sine327 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 328. -/
 def input328 : IntervalRat :=
@@ -9932,10 +9946,10 @@ def sine328 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine328_eq :
-    IntervalRat.cosComputable input328 10 = cosine328 := by gerver_interval_eq
+    IntervalRat.cosComputable input328 10 = cosine328 := by gerver_kernel_decide
 
 theorem sine328_eq :
-    IntervalRat.sinComputable input328 10 = sine328 := by gerver_interval_eq
+    IntervalRat.sinComputable input328 10 = sine328 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 329. -/
 def input329 : IntervalRat :=
@@ -9962,10 +9976,10 @@ def sine329 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine329_eq :
-    IntervalRat.cosComputable input329 10 = cosine329 := by gerver_interval_eq
+    IntervalRat.cosComputable input329 10 = cosine329 := by gerver_kernel_decide
 
 theorem sine329_eq :
-    IntervalRat.sinComputable input329 10 = sine329 := by gerver_interval_eq
+    IntervalRat.sinComputable input329 10 = sine329 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 330. -/
 def input330 : IntervalRat :=
@@ -9992,10 +10006,10 @@ def sine330 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine330_eq :
-    IntervalRat.cosComputable input330 10 = cosine330 := by gerver_interval_eq
+    IntervalRat.cosComputable input330 10 = cosine330 := by gerver_kernel_decide
 
 theorem sine330_eq :
-    IntervalRat.sinComputable input330 10 = sine330 := by gerver_interval_eq
+    IntervalRat.sinComputable input330 10 = sine330 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 331. -/
 def input331 : IntervalRat :=
@@ -10022,10 +10036,10 @@ def sine331 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine331_eq :
-    IntervalRat.cosComputable input331 10 = cosine331 := by gerver_interval_eq
+    IntervalRat.cosComputable input331 10 = cosine331 := by gerver_kernel_decide
 
 theorem sine331_eq :
-    IntervalRat.sinComputable input331 10 = sine331 := by gerver_interval_eq
+    IntervalRat.sinComputable input331 10 = sine331 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 332. -/
 def input332 : IntervalRat :=
@@ -10052,10 +10066,10 @@ def sine332 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine332_eq :
-    IntervalRat.cosComputable input332 10 = cosine332 := by gerver_interval_eq
+    IntervalRat.cosComputable input332 10 = cosine332 := by gerver_kernel_decide
 
 theorem sine332_eq :
-    IntervalRat.sinComputable input332 10 = sine332 := by gerver_interval_eq
+    IntervalRat.sinComputable input332 10 = sine332 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 333. -/
 def input333 : IntervalRat :=
@@ -10082,10 +10096,10 @@ def sine333 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine333_eq :
-    IntervalRat.cosComputable input333 10 = cosine333 := by gerver_interval_eq
+    IntervalRat.cosComputable input333 10 = cosine333 := by gerver_kernel_decide
 
 theorem sine333_eq :
-    IntervalRat.sinComputable input333 10 = sine333 := by gerver_interval_eq
+    IntervalRat.sinComputable input333 10 = sine333 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 334. -/
 def input334 : IntervalRat :=
@@ -10112,10 +10126,10 @@ def sine334 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine334_eq :
-    IntervalRat.cosComputable input334 10 = cosine334 := by gerver_interval_eq
+    IntervalRat.cosComputable input334 10 = cosine334 := by gerver_kernel_decide
 
 theorem sine334_eq :
-    IntervalRat.sinComputable input334 10 = sine334 := by gerver_interval_eq
+    IntervalRat.sinComputable input334 10 = sine334 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 335. -/
 def input335 : IntervalRat :=
@@ -10142,10 +10156,10 @@ def sine335 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine335_eq :
-    IntervalRat.cosComputable input335 10 = cosine335 := by gerver_interval_eq
+    IntervalRat.cosComputable input335 10 = cosine335 := by gerver_kernel_decide
 
 theorem sine335_eq :
-    IntervalRat.sinComputable input335 10 = sine335 := by gerver_interval_eq
+    IntervalRat.sinComputable input335 10 = sine335 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 336. -/
 def input336 : IntervalRat :=
@@ -10172,10 +10186,10 @@ def sine336 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine336_eq :
-    IntervalRat.cosComputable input336 10 = cosine336 := by gerver_interval_eq
+    IntervalRat.cosComputable input336 10 = cosine336 := by gerver_kernel_decide
 
 theorem sine336_eq :
-    IntervalRat.sinComputable input336 10 = sine336 := by gerver_interval_eq
+    IntervalRat.sinComputable input336 10 = sine336 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 337. -/
 def input337 : IntervalRat :=
@@ -10202,10 +10216,10 @@ def sine337 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine337_eq :
-    IntervalRat.cosComputable input337 10 = cosine337 := by gerver_interval_eq
+    IntervalRat.cosComputable input337 10 = cosine337 := by gerver_kernel_decide
 
 theorem sine337_eq :
-    IntervalRat.sinComputable input337 10 = sine337 := by gerver_interval_eq
+    IntervalRat.sinComputable input337 10 = sine337 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 338. -/
 def input338 : IntervalRat :=
@@ -10232,10 +10246,10 @@ def sine338 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine338_eq :
-    IntervalRat.cosComputable input338 10 = cosine338 := by gerver_interval_eq
+    IntervalRat.cosComputable input338 10 = cosine338 := by gerver_kernel_decide
 
 theorem sine338_eq :
-    IntervalRat.sinComputable input338 10 = sine338 := by gerver_interval_eq
+    IntervalRat.sinComputable input338 10 = sine338 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 339. -/
 def input339 : IntervalRat :=
@@ -10262,10 +10276,10 @@ def sine339 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine339_eq :
-    IntervalRat.cosComputable input339 10 = cosine339 := by gerver_interval_eq
+    IntervalRat.cosComputable input339 10 = cosine339 := by gerver_kernel_decide
 
 theorem sine339_eq :
-    IntervalRat.sinComputable input339 10 = sine339 := by gerver_interval_eq
+    IntervalRat.sinComputable input339 10 = sine339 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 340. -/
 def input340 : IntervalRat :=
@@ -10292,10 +10306,10 @@ def sine340 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine340_eq :
-    IntervalRat.cosComputable input340 10 = cosine340 := by gerver_interval_eq
+    IntervalRat.cosComputable input340 10 = cosine340 := by gerver_kernel_decide
 
 theorem sine340_eq :
-    IntervalRat.sinComputable input340 10 = sine340 := by gerver_interval_eq
+    IntervalRat.sinComputable input340 10 = sine340 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 341. -/
 def input341 : IntervalRat :=
@@ -10322,10 +10336,10 @@ def sine341 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine341_eq :
-    IntervalRat.cosComputable input341 10 = cosine341 := by gerver_interval_eq
+    IntervalRat.cosComputable input341 10 = cosine341 := by gerver_kernel_decide
 
 theorem sine341_eq :
-    IntervalRat.sinComputable input341 10 = sine341 := by gerver_interval_eq
+    IntervalRat.sinComputable input341 10 = sine341 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 342. -/
 def input342 : IntervalRat :=
@@ -10352,10 +10366,10 @@ def sine342 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine342_eq :
-    IntervalRat.cosComputable input342 10 = cosine342 := by gerver_interval_eq
+    IntervalRat.cosComputable input342 10 = cosine342 := by gerver_kernel_decide
 
 theorem sine342_eq :
-    IntervalRat.sinComputable input342 10 = sine342 := by gerver_interval_eq
+    IntervalRat.sinComputable input342 10 = sine342 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 343. -/
 def input343 : IntervalRat :=
@@ -10382,10 +10396,10 @@ def sine343 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine343_eq :
-    IntervalRat.cosComputable input343 10 = cosine343 := by gerver_interval_eq
+    IntervalRat.cosComputable input343 10 = cosine343 := by gerver_kernel_decide
 
 theorem sine343_eq :
-    IntervalRat.sinComputable input343 10 = sine343 := by gerver_interval_eq
+    IntervalRat.sinComputable input343 10 = sine343 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 344. -/
 def input344 : IntervalRat :=
@@ -10412,10 +10426,10 @@ def sine344 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine344_eq :
-    IntervalRat.cosComputable input344 10 = cosine344 := by gerver_interval_eq
+    IntervalRat.cosComputable input344 10 = cosine344 := by gerver_kernel_decide
 
 theorem sine344_eq :
-    IntervalRat.sinComputable input344 10 = sine344 := by gerver_interval_eq
+    IntervalRat.sinComputable input344 10 = sine344 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 345. -/
 def input345 : IntervalRat :=
@@ -10442,10 +10456,10 @@ def sine345 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine345_eq :
-    IntervalRat.cosComputable input345 10 = cosine345 := by gerver_interval_eq
+    IntervalRat.cosComputable input345 10 = cosine345 := by gerver_kernel_decide
 
 theorem sine345_eq :
-    IntervalRat.sinComputable input345 10 = sine345 := by gerver_interval_eq
+    IntervalRat.sinComputable input345 10 = sine345 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 346. -/
 def input346 : IntervalRat :=
@@ -10472,10 +10486,10 @@ def sine346 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine346_eq :
-    IntervalRat.cosComputable input346 10 = cosine346 := by gerver_interval_eq
+    IntervalRat.cosComputable input346 10 = cosine346 := by gerver_kernel_decide
 
 theorem sine346_eq :
-    IntervalRat.sinComputable input346 10 = sine346 := by gerver_interval_eq
+    IntervalRat.sinComputable input346 10 = sine346 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 347. -/
 def input347 : IntervalRat :=
@@ -10502,10 +10516,10 @@ def sine347 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine347_eq :
-    IntervalRat.cosComputable input347 10 = cosine347 := by gerver_interval_eq
+    IntervalRat.cosComputable input347 10 = cosine347 := by gerver_kernel_decide
 
 theorem sine347_eq :
-    IntervalRat.sinComputable input347 10 = sine347 := by gerver_interval_eq
+    IntervalRat.sinComputable input347 10 = sine347 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 348. -/
 def input348 : IntervalRat :=
@@ -10532,10 +10546,10 @@ def sine348 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine348_eq :
-    IntervalRat.cosComputable input348 10 = cosine348 := by gerver_interval_eq
+    IntervalRat.cosComputable input348 10 = cosine348 := by gerver_kernel_decide
 
 theorem sine348_eq :
-    IntervalRat.sinComputable input348 10 = sine348 := by gerver_interval_eq
+    IntervalRat.sinComputable input348 10 = sine348 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 349. -/
 def input349 : IntervalRat :=
@@ -10562,10 +10576,10 @@ def sine349 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine349_eq :
-    IntervalRat.cosComputable input349 10 = cosine349 := by gerver_interval_eq
+    IntervalRat.cosComputable input349 10 = cosine349 := by gerver_kernel_decide
 
 theorem sine349_eq :
-    IntervalRat.sinComputable input349 10 = sine349 := by gerver_interval_eq
+    IntervalRat.sinComputable input349 10 = sine349 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 350. -/
 def input350 : IntervalRat :=
@@ -10592,10 +10606,10 @@ def sine350 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine350_eq :
-    IntervalRat.cosComputable input350 10 = cosine350 := by gerver_interval_eq
+    IntervalRat.cosComputable input350 10 = cosine350 := by gerver_kernel_decide
 
 theorem sine350_eq :
-    IntervalRat.sinComputable input350 10 = sine350 := by gerver_interval_eq
+    IntervalRat.sinComputable input350 10 = sine350 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 351. -/
 def input351 : IntervalRat :=
@@ -10622,10 +10636,10 @@ def sine351 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine351_eq :
-    IntervalRat.cosComputable input351 10 = cosine351 := by gerver_interval_eq
+    IntervalRat.cosComputable input351 10 = cosine351 := by gerver_kernel_decide
 
 theorem sine351_eq :
-    IntervalRat.sinComputable input351 10 = sine351 := by gerver_interval_eq
+    IntervalRat.sinComputable input351 10 = sine351 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 352. -/
 def input352 : IntervalRat :=
@@ -10652,10 +10666,10 @@ def sine352 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine352_eq :
-    IntervalRat.cosComputable input352 10 = cosine352 := by gerver_interval_eq
+    IntervalRat.cosComputable input352 10 = cosine352 := by gerver_kernel_decide
 
 theorem sine352_eq :
-    IntervalRat.sinComputable input352 10 = sine352 := by gerver_interval_eq
+    IntervalRat.sinComputable input352 10 = sine352 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 353. -/
 def input353 : IntervalRat :=
@@ -10682,10 +10696,10 @@ def sine353 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine353_eq :
-    IntervalRat.cosComputable input353 10 = cosine353 := by gerver_interval_eq
+    IntervalRat.cosComputable input353 10 = cosine353 := by gerver_kernel_decide
 
 theorem sine353_eq :
-    IntervalRat.sinComputable input353 10 = sine353 := by gerver_interval_eq
+    IntervalRat.sinComputable input353 10 = sine353 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 354. -/
 def input354 : IntervalRat :=
@@ -10712,10 +10726,10 @@ def sine354 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine354_eq :
-    IntervalRat.cosComputable input354 10 = cosine354 := by gerver_interval_eq
+    IntervalRat.cosComputable input354 10 = cosine354 := by gerver_kernel_decide
 
 theorem sine354_eq :
-    IntervalRat.sinComputable input354 10 = sine354 := by gerver_interval_eq
+    IntervalRat.sinComputable input354 10 = sine354 := by gerver_kernel_decide
 
 /-- The common first-angle interval in cache entry 355. -/
 def input355 : IntervalRat :=
@@ -10742,10 +10756,10 @@ def sine355 : IntervalRat :=
    by decide +kernel⟩
 
 theorem cosine355_eq :
-    IntervalRat.cosComputable input355 10 = cosine355 := by gerver_interval_eq
+    IntervalRat.cosComputable input355 10 = cosine355 := by gerver_kernel_decide
 
 theorem sine355_eq :
-    IntervalRat.sinComputable input355 10 = sine355 := by gerver_interval_eq
+    IntervalRat.sinComputable input355 10 = sine355 := by gerver_kernel_decide
 
 end GerverSofa.PartE.CachedIntervals
 

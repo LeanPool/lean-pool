@@ -1625,6 +1625,189 @@ private theorem rejected_of_check (cell : AngleCell) (checked : rejects cell = t
     isTrue (by exact rejected_of_check cell checked)
   else ShiftedGrid.decidableRejected cell
 
+namespace DyadicReplay
+
+/-- Expose the endpoints' integer constructors before reusing them in the kernel. -/
+def withInteger (value : ℤ) (use : ℤ → α) : α :=
+  Int.casesOn value (fun n => use (.ofNat n)) (fun n => use (.negSucc n))
+
+private theorem withInteger_eq (value : ℤ) (use : ℤ → α) :
+    withInteger value use = use value := by
+  cases value <;> rfl
+
+/-- Expose both grid endpoint integers before passing the interval to the continuation. -/
+def withEndpoints (interval : SI) (use : SI → α) : α :=
+  withInteger interval.lo fun lower =>
+    withInteger interval.hi fun upper => use ⟨lower, upper⟩
+
+private theorem withEndpoints_eq (interval : SI) (use : SI → α) :
+    withEndpoints interval use = use interval := by
+  cases interval
+  simp only [withEndpoints, withInteger_eq]
+
+/-- The exact rational endpoints expressed with the same denominator. -/
+structure EndpointsMatch (scale : ℕ) (encoded : SI) (interval : IntervalRat) : Prop where
+  /-- Decoding the lower integer endpoint gives the original lower endpoint. -/
+  lower : (encoded.lo : ℚ) / (scale : ℚ) = interval.lo
+  /-- Decoding the upper integer endpoint gives the original upper endpoint. -/
+  upper : (encoded.hi : ℚ) / (scale : ℚ) = interval.hi
+
+/-- A numerator interval in lower-endpoint and width form. -/
+structure Segment where
+  /-- The lower endpoint numerator. -/
+  lower : ℤ
+  /-- Difference between the upper and lower numerators. -/
+  width : ℤ
+
+/-- Recover the two endpoint numerators. -/
+def Segment.endpoints (segment : Segment) : SI :=
+  ⟨segment.lower, segment.lower + segment.width⟩
+
+/-- Bisect a segment while doubling its denominator. The numerator width stays fixed. -/
+def Segment.bisect (segment : Segment) (high : Bool) : Segment :=
+  ⟨2 * segment.lower + (bif high then segment.width else 0), segment.width⟩
+
+/-- An exact integer representation of a cell obtained by dyadic subdivision. -/
+class DyadicCell (cell : AngleCell) where
+  /-- Common denominator for both angle intervals. -/
+  scale : ℕ
+  /-- The denominator is positive. -/
+  scale_pos : 0 < scale
+  /-- The numerator bounds of the first angle. -/
+  phi : Segment
+  /-- The numerator bounds of the second angle. -/
+  theta : Segment
+  /-- The first numerator interval represents the original rational interval. -/
+  phi_agrees : EndpointsMatch scale phi.endpoints cell.phiI
+  /-- The second numerator interval represents the original rational interval. -/
+  theta_agrees : EndpointsMatch scale theta.endpoints cell.thetaI
+
+/-- Bisect a numerator interval while doubling the denominator. -/
+def bisect (high : Bool) (encoded : SI) : SI :=
+  bif high then ⟨encoded.lo + encoded.hi, 2 * encoded.hi⟩
+  else ⟨2 * encoded.lo, encoded.lo + encoded.hi⟩
+
+private theorem double_div (scale : ℕ) (positive : 0 < scale) (num : ℤ) :
+    ((2 * num : ℤ) : ℚ) / ((2 * scale : ℕ) : ℚ) = (num : ℚ) / (scale : ℚ) := by
+  have ne : (scale : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr positive.ne'
+  push_cast
+  field_simp
+
+private theorem midpoint_div (scale : ℕ) (positive : 0 < scale) (lo hi : ℤ) :
+    ((lo + hi : ℤ) : ℚ) / ((2 * scale : ℕ) : ℚ) =
+      ((lo : ℚ) / (scale : ℚ) + (hi : ℚ) / (scale : ℚ)) / 2 := by
+  have ne : (scale : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr positive.ne'
+  push_cast
+  field_simp
+
+private theorem bisect_matches {scale : ℕ} (positive : 0 < scale)
+    {encoded : SI} {interval : IntervalRat} (agrees : EndpointsMatch scale encoded interval)
+    (high : Bool) :
+    EndpointsMatch (2 * scale) (bisect high encoded)
+      (bif high then intervalHigh interval else intervalLow interval) := by
+  cases high
+  · exact ⟨(double_div _ positive _).trans agrees.lower, by
+      rw [show (bisect false encoded).hi = encoded.lo + encoded.hi from rfl,
+        midpoint_div _ positive, agrees.lower, agrees.upper]
+      rfl⟩
+  · exact ⟨by
+      rw [show (bisect true encoded).lo = encoded.lo + encoded.hi from rfl,
+        midpoint_div _ positive, agrees.lower, agrees.upper]
+      rfl, (double_div _ positive _).trans agrees.upper⟩
+
+private theorem Segment.endpoints_bisect (segment : Segment) (high : Bool) :
+    (segment.bisect high).endpoints = DyadicReplay.bisect high segment.endpoints := by
+  cases high <;> simp only [Segment.bisect, Segment.endpoints, DyadicReplay.bisect, Bool.cond_false,
+    Bool.cond_true, add_zero] <;> congr 1 <;> ring
+
+/-- Carry the exact integer representation through one subdivision of each angle. -/
+@[instance_reducible] def DyadicCell.child {cell : AngleCell} (data : DyadicCell cell)
+    (highPhi highTheta : Bool) :
+    DyadicCell ⟨bif highPhi then intervalHigh cell.phiI else intervalLow cell.phiI,
+      bif highTheta then intervalHigh cell.thetaI else intervalLow cell.thetaI⟩ :=
+  ⟨2 * data.scale, Nat.mul_pos (by decide) data.scale_pos, data.phi.bisect highPhi,
+    data.theta.bisect highTheta,
+    (by rw [Segment.endpoints_bisect]; exact bisect_matches data.scale_pos data.phi_agrees _),
+    (by rw [Segment.endpoints_bisect]; exact bisect_matches data.scale_pos data.theta_agrees _)⟩
+
+instance : DyadicCell e24PhiBelowRoot :=
+  ⟨100000, by decide, ⟨0, 3910⟩, ⟨0, 80000⟩,
+    (by constructor <;> norm_num [Segment.endpoints, e24PhiBelowRoot]),
+    (by constructor <;> norm_num [Segment.endpoints, e24PhiBelowRoot])⟩
+
+instance : DyadicCell e24PhiAboveRoot :=
+  ⟨100000, by decide, ⟨3925, 76075⟩, ⟨0, 80000⟩,
+    (by constructor <;> norm_num [Segment.endpoints, e24PhiAboveRoot]),
+    (by constructor <;> norm_num [Segment.endpoints, e24PhiAboveRoot])⟩
+
+instance : DyadicCell e24ThetaBelowRoot :=
+  ⟨100000, by decide, ⟨0, 80000⟩, ⟨0, 68113⟩,
+    (by constructor <;> norm_num [Segment.endpoints, e24ThetaBelowRoot]),
+    (by constructor <;> norm_num [Segment.endpoints, e24ThetaBelowRoot])⟩
+
+instance : DyadicCell e24ThetaAboveRoot :=
+  ⟨100000, by decide, ⟨0, 80000⟩, ⟨68138, 11862⟩,
+    (by constructor <;> norm_num [Segment.endpoints, e24ThetaAboveRoot]),
+    (by constructor <;> norm_num [Segment.endpoints, e24ThetaAboveRoot])⟩
+
+instance {cell : AngleCell} [data : DyadicCell cell] : DyadicCell (childLL cell) :=
+  data.child false false
+
+instance {cell : AngleCell} [data : DyadicCell cell] : DyadicCell (childLH cell) :=
+  data.child false true
+
+instance {cell : AngleCell} [data : DyadicCell cell] : DyadicCell (childHL cell) :=
+  data.child true false
+
+instance {cell : AngleCell} [data : DyadicCell cell] : DyadicCell (childHH cell) :=
+  data.child true true
+
+/-- Round numerator intervals to the binary grid without normalizing intermediate rationals. -/
+def ofNumerators (scale : ℕ) (encoded : SI) : SI :=
+  ⟨(denominator * encoded.lo) / (scale : ℤ), (denominator * encoded.hi) / (scale : ℤ) + 1⟩
+
+private theorem floor_of_ratio (scale : ℕ) (num : ℤ) :
+    (denominator * num) / (scale : ℤ) = ⌊(denominator : ℚ) * ((num : ℚ) / (scale : ℚ))⌋ := by
+  rw [← Rat.floor_intCast_div_natCast, Int.cast_mul, mul_div_assoc]
+
+private theorem ofNumerators_eq {scale : ℕ} {encoded : SI} {interval : IntervalRat}
+    (agrees : EndpointsMatch scale encoded interval) :
+    ofNumerators scale encoded = ofRat interval := by
+  unfold ofNumerators ofRat
+  rw [floor_of_ratio, floor_of_ratio, agrees.lower, agrees.upper, floor, floor,
+    floor_scaled_fraction, floor_scaled_fraction]
+
+/-- Try bounded Taylor replay on the rounded integer intervals. -/
+def checkGrid (phi theta : SI) : Bool :=
+  bif ShiftedGrid.positive phi.lo && ShiftedGrid.positive theta.lo &&
+      ShiftedGrid.endpointLE phi.hi denominator && ShiftedGrid.endpointLE theta.hi denominator then
+    let phiTrig := trig phi
+    let thetaTrig := trig theta
+    let bounds := residuals phi theta phiTrig.1 phiTrig.2 thetaTrig.1 thetaTrig.2
+    ShiftedGrid.separated bounds.1 || ShiftedGrid.separated bounds.2
+  else false
+
+/-- Reduce the two angle intervals using their exact common denominator before replay. -/
+def checkDyadic (cell : AngleCell) [data : DyadicCell cell] : Bool :=
+  withEndpoints (ofNumerators data.scale data.phi.endpoints) fun phi =>
+  withEndpoints (ofNumerators data.scale data.theta.endpoints) fun theta =>
+    checkGrid phi theta
+
+private theorem checkDyadic_eq (cell : AngleCell) [data : DyadicCell cell] :
+    checkDyadic cell = rejects cell := by
+  simp only [checkDyadic, withEndpoints_eq, ofNumerators_eq data.phi_agrees,
+    ofNumerators_eq data.theta_agrees]
+  rfl
+
+/-- Decide a dyadic certificate with direct integer rounding and the existing fallback. -/
+@[instance_reducible] def decidableDyadicRejected (cell : AngleCell) [DyadicCell cell] :
+    Decidable (cell.rejected = true) :=
+  if checked : checkDyadic cell = true then
+    isTrue (by exact rejected_of_check cell (checkDyadic_eq cell ▸ checked))
+  else ShiftedGrid.decidableRejected cell
+
+end DyadicReplay
+
 end ShortTaylor
 
 end BinaryGrid
