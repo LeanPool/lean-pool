@@ -6,10 +6,6 @@ Authors: Egor Lyfar
 module
 
 public import LeanPool.Erdos97ConvexOctagon.CoverageCertificateConflictCoverTypes
-import Mathlib.Algebra.Order.Algebra
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Data.Sym.Sym2.Init
-import Mathlib.Tactic.NormNum.GCD
 
 /-! # Sharded repeated-pair row-mask covers -/
 
@@ -82,7 +78,7 @@ def conflictCovers04 : Array ConflictCover :=
 /-- Every entry in conflict-cover group 4 passes its audit. -/
 theorem conflictCovers04_valid :
     conflictCovers04.toList.all ConflictCover.validB = true := by
-  decide
+  decide +kernel
 
 /-- Conflict-cover data group 5. -/
 def conflictCovers05 : Array ConflictCover :=
@@ -146,7 +142,7 @@ def conflictCovers05 : Array ConflictCover :=
 /-- Every entry in conflict-cover group 5 passes its audit. -/
 theorem conflictCovers05_valid :
     conflictCovers05.toList.all ConflictCover.validB = true := by
-  decide
+  decide +kernel
 
 /-- Conflict-cover data group 6. -/
 def conflictCovers06 : Array ConflictCover :=
@@ -211,7 +207,7 @@ def conflictCovers06 : Array ConflictCover :=
 /-- Every entry in conflict-cover group 6 passes its audit. -/
 theorem conflictCovers06_valid :
     conflictCovers06.toList.all ConflictCover.validB = true := by
-  decide
+  decide +kernel
 
 /-- Conflict-cover data group 7. -/
 def conflictCovers07 : Array ConflictCover :=
@@ -283,6 +279,6 @@ def conflictCovers07 : Array ConflictCover :=
 /-- Every entry in conflict-cover group 7 passes its audit. -/
 theorem conflictCovers07_valid :
     conflictCovers07.toList.all ConflictCover.validB = true := by
-  decide
+  decide +kernel
 
 end Erdos97Octagon.RawIncidence.StaticDirectCoverage

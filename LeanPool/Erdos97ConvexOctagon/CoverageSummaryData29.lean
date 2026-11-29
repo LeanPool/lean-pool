@@ -132,12 +132,12 @@ def hardSummaryBuckets29 : Array (List HardSummary) := #[
 theorem patternSummaryBuckets29_valid :
     patternSummaryBuckets29.toList.all (fun bucket =>
       bucket.all (PatternSummary.validAgainstB patternBuckets29)) = true := by
-  rfl
+  decide +kernel
 
 /-- Every hard summary in this shard resolves to a valid exact-table entry. -/
 theorem hardSummaryBuckets29_valid :
     hardSummaryBuckets29.toList.all (fun bucket =>
       bucket.all (HardSummary.validAgainstB hardBuckets29)) = true := by
-  rfl
+  decide +kernel
 
 end Erdos97Octagon.RawIncidence

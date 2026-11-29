@@ -9,10 +9,7 @@ public import LeanPool.Erdos97ConvexOctagon.CoverageCertificateChecker
 public import LeanPool.Erdos97ConvexOctagon.PairStateExactness
 public import LeanPool.Erdos97ConvexOctagon.CoverageSearchRowChoiceSoundness
 import LeanPool.Erdos97ConvexOctagon.CoveragePairRowIndexMaskSoundness
-import Mathlib.Algebra.Order.Algebra
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Data.Sym.Sym2.Init
-import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.FinCases
 
 /-! # Support lemmas for compact coverage certificates -/
 

@@ -7,10 +7,7 @@ module
 
 public import LeanPool.Erdos97ConvexOctagon.Incidence
 public import Mathlib.Data.List.Sublists
-import Mathlib.Algebra.Order.Algebra
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Data.Sym.Sym2.Init
-import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Data.Finset.Sort
 
 /-! # Erdős 97 convex-octagon formalization: Finite Model -/
 
