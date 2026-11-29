@@ -253,4 +253,96 @@ def rectangle (row column : ℕ) : ℤ :=
 theorem rectangle_eq (row column : ℕ) : rectangle row column = rectAreaZ row column := by
   simp only [rectangle, contact_eq, eval_eq, rectAreaZ, rectLoZ, rectHiZ, rectHZ]
 
+/-- Match the sign constructor before passing an integer to the next calculation. -/
+def withInt (x : ℤ) (use : ℤ → α) : α :=
+  Int.casesOn x (fun n => use (Int.ofNat n)) (fun n => use (Int.negSucc n))
+
+private theorem withInt_eq (x : ℤ) (use : ℤ → α) : withInt x use = use x := by
+  cases x <;> rfl
+
+/-- Pass the four evaluated endpoints to the next step of an area sum. -/
+def withContact (contact : SI × SI) (use : (SI × SI) → α) : α :=
+  withInt contact.1.lo fun xLo =>
+  withInt contact.1.hi fun xHi =>
+  withInt contact.2.lo fun yLo =>
+  withInt contact.2.hi fun yHi =>
+    use (⟨xLo, xHi⟩, ⟨yLo, yHi⟩)
+
+private theorem withContact_eq (contact : SI × SI) (use : (SI × SI) → α) :
+    withContact contact use = use contact := by
+  rcases contact with ⟨⟨xLo, xHi⟩, ⟨yLo, yHi⟩⟩
+  simp only [withContact, withInt_eq]
+
+/-- Traverse adjacent pairs, reusing the right contact as the next left contact. -/
+def sumAdjacent (sample : ℕ → SI × SI) (area : ℕ → (SI × SI) → (SI × SI) → ℤ) :
+    (start : ℕ) → (left : SI × SI) → (length : ℕ) → ℤ
+  | _, _, 0 => 0
+  | start, left, length + 1 =>
+    withContact (sample (start + 1)) fun right =>
+      area start left right + sumAdjacent sample area (start + 1) right length
+
+/-- The traversal adds the same terms as the independent evaluations. -/
+theorem sumAdjacent_eq (sample : ℕ → SI × SI)
+    (area : ℕ → (SI × SI) → (SI × SI) → ℤ) (start length : ℕ) :
+    sumAdjacent sample area start (sample start) length =
+      ((List.range' start length).map fun i => area i (sample i) (sample (i + 1))).sum := by
+  induction length generalizing start with
+  | zero => rfl
+  | succ length ih =>
+    simp only [sumAdjacent, withContact_eq, ih, List.range'_succ, List.map_cons, List.sum_cons]
+
+/-- Compute a fan determinant using the contact points supplied by the traversal. -/
+def crossFromContacts (center left right : SI × SI) : SI :=
+  sub (mul (sub left.1 center.1) (sub right.2 center.2))
+    (mul (sub left.2 center.2) (sub right.1 center.1))
+
+/-- Sum the lower endpoints of a block of fan determinants. -/
+def capBlock (start length : ℕ) : ℤ :=
+  withContact anchor fun center =>
+  withContact (fan start) fun left =>
+    sumAdjacent fan (fun _ left right => (crossFromContacts center left right).lo)
+      start left length
+
+/-- The block sums the original lower endpoints. -/
+theorem capBlock_eq (start length : ℕ) :
+    capBlock start length = ((List.range' start length).map fun i => (crossZ i).lo).sum := by
+  simp only [capBlock, withContact_eq, sumAdjacent_eq]
+  have terms : (fun i => (crossFromContacts anchor (fan i) (fan (i + 1))).lo) =
+      (fun i => (crossZ i).lo) := by
+    funext i
+    rw [← cross_eq]
+    rfl
+  rw [terms]
+
+/-- Compute the area of a niche rectangle using its two supplied contacts. -/
+def rectangleFromContacts (row index : ℕ) (left right : SI × SI) : ℤ :=
+  let lo := if rowFwd row then left.1.lo else right.1.lo
+  let hi := if rowFwd row then right.1.hi else left.1.hi
+  let height := imax (eval (stageOf (index + 1)) ⟨(ttZ index).lo, (ttZ (index + 1)).hi⟩
+    (rowKind row)).2.hi left.2.hi
+  imax 0 (hi - lo) * imax 0 height
+
+/-- Sum an adjacent block of niche rectangles. -/
+def nicheBlock (row start length : ℕ) : ℤ :=
+  let sample := fun column => contact (rowBase row column) (rowKind row)
+  withContact (sample start) fun left =>
+    sumAdjacent sample (fun column => rectangleFromContacts row (rowBase row column))
+      start left length
+
+/-- The block sums the original covering rectangles. -/
+theorem nicheBlock_eq (row start length : ℕ) :
+    nicheBlock row start length = ((List.range' start length).map (rectAreaZ row)).sum := by
+  simp only [nicheBlock, withContact_eq, sumAdjacent_eq]
+  have terms : (fun i => rectangleFromContacts row (rowBase row i)
+      (contact (rowBase row i) (rowKind row)) (contact (rowBase row (i + 1)) (rowKind row))) =
+      rectAreaZ row := by
+    funext i
+    rw [← rectangle_eq]
+    have next : rowBase row (i + 1) = rowBase row i + 1 := by
+      unfold rowBase
+      rw [Nat.add_assoc]
+    rw [next]
+    rfl
+  rw [terms]
+
 end MovingSofa.GerverAreaCert.AreaReplay

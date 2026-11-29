@@ -55,7 +55,13 @@ private theorem rectangleBlockReplay_eq (row start length : ℕ) :
   decidable_of_iff (rectangleBlockReplay row start length = expected)
     (by rw [rectangleBlockReplay_eq])
 
-attribute [local instance 1100] decideRectangleBlock
+@[instance_reducible] private def decideAdjacentBlock (row start length : ℕ) (expected : ℤ) :
+    Decidable (rectangleBlock row start length = expected) :=
+  decidable_of_iff (AreaReplay.nicheBlock row start length = expected) (by
+    rw [AreaReplay.nicheBlock_eq]
+    rfl)
+
+attribute [local instance 1100] decideAdjacentBlock
 
 private theorem nicheRow0First : rectangleBlock 0 0 32 =
     8845072297334670692780361894254852519218486529319646026 := by gerver_kernel_decide

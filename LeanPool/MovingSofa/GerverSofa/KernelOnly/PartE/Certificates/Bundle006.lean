@@ -16,9 +16,9 @@ public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle005
 * `GerverSofa.KernelOnly.PartE.Certificates.Batch023`.
 -/
 
--- Replay closed rejections with the exact shift-based binary-grid evaluator.
+-- Try the bounded Taylor evaluator before full interval replay.
 attribute [local instance 1100]
-  GerverSofa.PartE.FixedPointResiduals.BinaryGrid.ShiftedGrid.decidableRejected
+  GerverSofa.PartE.FixedPointResiduals.BinaryGrid.ShortTaylor.decidableRejected
 
 @[expose] public section
 

@@ -79,7 +79,13 @@ private theorem replayLower_eq : replayLower = capLower := by
     Decidable (blockSum capLower start length = expected) :=
   decidable_of_iff (blockSum replayLower start length = expected) (by rw [replayLower_eq])
 
-attribute [local instance 1100] decideBlock
+@[instance_reducible] private def decideAdjacentBlock (start length : ℕ) (expected : ℤ) :
+    Decidable (blockSum capLower start length = expected) :=
+  decidable_of_iff (AreaReplay.capBlock start length = expected) (by
+    rw [AreaReplay.capBlock_eq]
+    rfl)
+
+attribute [local instance 1100] decideAdjacentBlock
 
 private theorem capBlock0 : blockSum capLower 0 64 = -333692128541 := by
   decide +kernel
