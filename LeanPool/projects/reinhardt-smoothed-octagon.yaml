@@ -1,0 +1,63 @@
+slug: reinhardt-smoothed-octagon
+title: The Reinhardt conjecture and its equality case
+summary: >
+  Proves that the smoothed octagon minimizes the supremal packing density
+  among centrally symmetric planar convex disks, and classifies all
+  minimizers as its invertible affine images. The proof establishes the
+  geometric reduction to Hales's optimal control problem, the lower bound
+  for admissible trajectories, and the comparison of all switch patterns.
+branch: metric geometry
+entry_module: LeanPool.SmoothedOctagon
+authors:
+- The-Anh Vu-Le
+source:
+  title: The Reinhardt conjecture, formalized in Lean 4
+  url: https://github.com/vltanh/lean4-smoothed-octagon/tree/af448b5312461133ff60bb3e1c2834e09fda7161
+  github_repo: vltanh/lean4-smoothed-octagon
+  commit: af448b5312461133ff60bb3e1c2834e09fda7161
+  announcement_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-09-000008&version=1
+  announcement_date: '2026-11-09'
+  related_arxiv: '2405.04331'
+  smoothed_polygon_url: https://github.com/vltanh/lean4-smoothed-polygon/tree/b9846532aa26ddf49945ae9fe94549f3ed7918d2
+  optimal_control_url: https://github.com/vltanh/lean4-optimal-control/tree/88689a80ebc400f2e7b3656ee0b9d95a7bf42820
+  provenance_url: https://github.com/vltanh/lean4-smoothed-octagon/blob/af448b5312461133ff60bb3e1c2834e09fda7161/docs/CREDITS.md
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- ReinhardtChallenge.octagon_density
+- ReinhardtChallenge.reinhardt
+- ReinhardtChallenge.reinhardt_equality
+- SmoothedOctagon.reinhardt_cost
+main_results:
+- declaration: ReinhardtChallenge.octagon_density
+  informal: >
+    The smoothed octagon is a centrally symmetric planar convex disk
+    whose supremal packing density is (8 − 4√2 − log 2)/(2√2 − 1).
+  source_ref: Vu-Le, Palomar entry PALOMAR-2026-11-09-000008, octagon_density.
+- declaration: ReinhardtChallenge.reinhardt
+  informal: >
+    The supremal packing density of every centrally symmetric planar convex
+    disk is at least (8 − 4√2 − log 2)/(2√2 − 1).
+  source_ref: Vu-Le, Palomar entry PALOMAR-2026-11-09-000008, reinhardt.
+- declaration: ReinhardtChallenge.reinhardt_equality
+  informal: >
+    A centrally symmetric planar convex disk attains that bound exactly
+    when it is an invertible affine image of the smoothed octagon.
+  source_ref: Vu-Le, Palomar entry PALOMAR-2026-11-09-000008, reinhardt_equality.
+- declaration: SmoothedOctagon.reinhardt_cost
+  informal: >
+    Every state trajectory of Hales's control problem that starts at the
+    identity, ends at the prescribed rotation R, and has terminal state
+    R⁻¹ X(0) R has cost at least √12 times the smoothed-octagon density.
+  source_ref: >
+    Vu-Le, SmoothedOctagon.lean, reinhardt_cost. For the control formulation,
+    see Hales and Vajjha, Packings of Smoothed Polygons, arXiv:2405.04331.
+tags:
+- packing-density
+- convex-geometry
+- optimal-control
+msc:
+- 52C17
+- 52A10
+- 49K15
