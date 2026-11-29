@@ -10,7 +10,7 @@ public import LeanPool.CutoffRigidity.ConvexInteractionTheorem
 public import LeanPool.CutoffRigidity.EuclideanGaussianSplitting
 public import LeanPool.CutoffRigidity.Friedrichs.FormContraction
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionConservativity
-public import LeanPool.CutoffRigidity.Friedrichs.DiffusionTransitionKernel
+public import LeanPool.CutoffRigidity.Friedrichs.DiffusionDynkin
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionPositivity
 public import LeanPool.CutoffRigidity.GaussianTransport.RiemannianLowerBound
 public import LeanPool.CutoffRigidity.RiemannianSplitting.Extra.SplitPotential
@@ -44,7 +44,8 @@ Main declarations: `CutoffRigidity.normalized_convexInteraction_theorem`,
   `CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_integral`,
   `CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_add`,
   `CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_markov`,
-  `CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_invariant`
+  `CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_invariant`,
+  `CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_dynkin`
 Tags: curvature, spectral-gap, gaussian-factorization, gibbs-measures
 MSC: 60J60, 47D07, 53C21
 -/
