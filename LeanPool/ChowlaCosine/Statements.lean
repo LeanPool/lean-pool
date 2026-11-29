@@ -100,8 +100,12 @@ def WeightsStatement : Prop :=
 
 /-! ## Profiles (Lemma 3 and §3) -/
 
-/-- Output of Lemma 3 (label rescaled to period one). `W_s = ∑ b_l e(ls) ∈ [0,1]`,
-`Q_s = ∑ m(2πl/T) b_l e(ls)` has nonnegative physical Fourier transform, (4) and (5). -/
+/-- The form of manuscript Lemma 3 used here, with the label rescaled to period one.
+
+The coefficients are twice continuously differentiable and the mass is at least `c / T`.
+The manuscript states smoothness and the mass asymptotic `H = (π + o(1)) / T` in (4).
+This form retains the variance bound from (4), the discrete-sample bound from (5),
+and the nonnegative physical Fourier transform of `Q_s = ∑ m(2πl/T) b_l e(ls)`. -/
 def Lemma3Statement : Prop :=
   ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ T₀ : ℝ, ∀ T : ℝ, T₀ ≤ T →
     ∃ (J : ℕ) (b : ℤ → ℝ → ℂ),
@@ -148,7 +152,12 @@ structure IsProfile {k : ℕ} (T : ℝ) (S : Finset (Fin (k + 1) → ℤ))
     (trigEval S (fun v => mult (2 * Real.pi * v 0 / T) * 𝓕 (cf v) y) θ).im = 0 ∧
     0 ≤ (trigEval S (fun v => mult (2 * Real.pi * v 0 / T) * 𝓕 (cf v) y) θ).re
 
-/-- Output of §3: separated profiles for all large `T`, with the bounds (4), (5). -/
+/-- Separated profiles for all large `T` in the form of manuscript §3 used here.
+
+The separated coefficients are twice continuously differentiable. The output carries forward
+the `c / T` mass lower bound of `Lemma3Statement`. The manuscript's display (4) gives
+the mass asymptotic `H = (π + o(1)) / T`. The variance bound in (4) and the discrete-sample
+bound in (5) also hold for these profiles. -/
 def ProfileStatement : Prop :=
   ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ T₀ : ℝ, ∀ T : ℝ, T₀ ≤ T →
     ∃ (k : ℕ) (S : Finset (Fin (k + 1) → ℤ)) (cf : (Fin (k + 1) → ℤ) → ℝ → ℂ) (K : ℝ),
