@@ -5,10 +5,6 @@ Authors: Egor Lyfar
 -/
 module
 
-import Mathlib.Algebra.Order.Algebra
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Data.Sym.Sym2.Init
-import Mathlib.Tactic.NormNum.GCD
 
 /-! # Precomputed legal-row index masks for bulk pair pruning -/
 

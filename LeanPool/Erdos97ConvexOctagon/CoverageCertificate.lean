@@ -7,10 +7,6 @@ module
 
 public import LeanPool.Erdos97ConvexOctagon.CoverageCertificateSoundness
 
-import Mathlib.Algebra.Order.Algebra
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Data.Sym.Sym2.Init
-import Mathlib.Tactic.NormNum.GCD
 
 /-! # Audited flat coverage certificates -/
 

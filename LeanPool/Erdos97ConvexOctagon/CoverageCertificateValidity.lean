@@ -100,10 +100,7 @@ import LeanPool.Erdos97ConvexOctagon.CoverageCertificateFacts90
 import LeanPool.Erdos97ConvexOctagon.CoverageCertificateFacts91
 import LeanPool.Erdos97ConvexOctagon.CoverageCertificateFacts92
 import LeanPool.Erdos97ConvexOctagon.CoverageCertificateFacts93
-import Mathlib.Algebra.Order.Algebra
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Data.Sym.Sym2.Init
-import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.FinCases
 
 /-! # Assembled coverage-certificate validity facts -/
 

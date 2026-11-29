@@ -8,10 +8,6 @@ module
 public import LeanPool.Erdos97ConvexOctagon.CoverageCertificateData03
 public import LeanPool.Erdos97ConvexOctagon.CoverageCertificateData04
 import all LeanPool.Erdos97ConvexOctagon.CoverageCertificateReplay
-import Mathlib.Algebra.Order.Algebra
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Data.Sym.Sym2.Init
-import Mathlib.Tactic.NormNum.GCD
 
 /-! # Bounded coverage-certificate computation facts -/
 
@@ -19,7 +15,7 @@ import Mathlib.Tactic.NormNum.GCD
 
 namespace Erdos97Octagon.RawIncidence.StaticDirectCoverage
 
-attribute [local instance 2000] nodeChunkReplayDecidable
+attribute [local instance 2000] nodeChunkPackedReplayDecidable
 
 /-- Root audit for fixed branch (0, 25). -/
 theorem coverageBranchRoot_0_25 :

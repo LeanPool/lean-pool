@@ -337,10 +337,251 @@ private theorem replayChunk_eq (claims : BranchClaims) (start count : Nat) :
     replayChunk claims start count = nodeClaimChunkValidB claims start count := by
   simp only [replayChunk, nodeClaimChunkValidB, replayNode_eq]
 
-/-- Decidability via the faster kernel replay. The fact files install this instance locally
-and use `import all` so the kernel can reduce the private replay definitions. -/
+/-- Decidability via list-based kernel replay. Use `import all` to make the private replay
+definitions available for kernel reduction. -/
 @[instance_reducible] public def nodeChunkReplayDecidable (claims : BranchClaims)
     (start count : Nat) : Decidable (nodeClaimChunkValidB claims start count = true) :=
   decidable_of_iff (replayChunk claims start count = true) (by rw [replayChunk_eq])
+
+-- The kernel can reduce the underlying Nat bit operations directly.
+private theorem packedBEq_eq (left right : UInt64) :
+    (left.toNat == right.toNat) = (left == right) := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [beq_iff_eq, UInt64.toNat_inj]
+
+private theorem packedBNe_eq (left right : UInt64) :
+    (left.toNat != right.toNat) = (left != right) := by
+  change (!(left.toNat == right.toNat)) = !(left == right)
+  rw [packedBEq_eq]
+
+private theorem packedShiftAmount (offset : Nat) :
+    (UInt64.ofNat offset).toNat % 64 = offset % 64 := by
+  rw [UInt64.toNat_ofNat']
+  exact Nat.mod_mod_of_dvd _ (by decide)
+
+private theorem packedBit_eq (code : UInt64) (index : Nat) :
+    code.toNat.testBit (index % 64) = bitSetB code index := by
+  rw [← bitSetB_eq_testBit code _ (Nat.mod_lt _ (by decide))]
+  have shift_eq : code >>> UInt64.ofNat (index % 64) = code >>> UInt64.ofNat index := by
+    apply UInt64.toNat_inj.mp
+    simp only [UInt64.toNat_shiftRight, packedShiftAmount, Nat.mod_mod]
+  simp only [bitSetB, shift_eq]
+
+private def packedRowIndices (rows offset : Nat) : List Nat :=
+  let word := (rows >>> (offset % 64)) &&& 31
+  (listLookupDefault fiveBitIndices word []).map fun index => offset + index
+
+private theorem packedRowIndices_eq (rows : UInt64) (offset : Nat) :
+    packedRowIndices rows.toNat offset = replayRowIndices rows offset := by
+  simp only [packedRowIndices, replayRowIndices, UInt64.toNat_and,
+    UInt64.toNat_shiftRight, packedShiftAmount, show (31 : UInt64).toNat = 31 from rfl]
+
+private theorem packedRowIndices_zero (offset : Nat) : packedRowIndices 0 offset = [] := by
+  simp only [packedRowIndices, Nat.zero_shiftRight, Nat.zero_and]
+  rfl
+
+private def packedPatternMatch (identifier code : Nat) : Bool :=
+  match groupedLookup densePatternSummaryGroups identifier with
+  | none => false
+  | some summary => (summary.mask.toNat &&& code) == summary.mask.toNat
+
+private theorem packedPatternMatch_eq (identifier : Nat) (code : UInt64) :
+    packedPatternMatch identifier code.toNat = replayPatternMatch identifier code := by
+  unfold packedPatternMatch replayPatternMatch
+  cases groupedLookup densePatternSummaryGroups identifier with
+  | none => rfl
+  | some summary =>
+      change ((summary.mask.toNat &&& code.toNat) == summary.mask.toNat) = _
+      rw [← UInt64.toNat_and, packedBEq_eq]
+
+private def packedHardMatch (identifier code : Nat) : Bool :=
+  match groupedLookup denseHardSummaryGroups identifier with
+  | none => false
+  | some summary => summary.code.toNat == code
+
+private theorem packedHardMatch_eq (identifier : Nat) (code : UInt64) :
+    packedHardMatch identifier code.toNat = replayHardMatch identifier code := by
+  unfold packedHardMatch replayHardMatch
+  cases groupedLookup denseHardSummaryGroups identifier with
+  | none => rfl
+  | some summary => exact packedBEq_eq summary.code code
+
+private def packedAddRow (code row : Nat) (centre : Vertex) : Nat :=
+  code ||| (((row &&& 255) <<< ((8 * centre.val) % 64)) % (2 ^ 64))
+
+private theorem packedAddRow_eq (code row : UInt64) (centre : Vertex) :
+    packedAddRow code.toNat row.toNat centre = (addRowCode code row centre).toNat := by
+  simp only [packedAddRow, addRowCode, UInt64.toNat_or, UInt64.toNat_shiftLeft, UInt64.toNat_and,
+    packedShiftAmount, show (255 : UInt64).toNat = 255 from rfl]
+
+private def packedActiveRow
+    (claims : BranchClaims) (identifier : Nat) (claim : NodeClaim)
+    (centre : Vertex) (remaining : List Vertex) (pairState : PairState)
+    (cursor : LocalCursor) (index : Nat) : LocalCursor :=
+  bif !cursor.ok then cursor
+  else
+    let choice := replayRowChoice centre index
+    let nextCode := packedAddRow claim.code.toNat choice.rowMask.toNat centre
+    bif claim.patternRows.toNat.testBit (index % 64) then
+      match cursor.patternOrigins with
+      | [] => ⟨false, [], cursor.childIds, cursor.hardOrigins⟩
+      | patternIdentifier :: rest =>
+          ⟨packedPatternMatch patternIdentifier nextCode, rest, cursor.childIds,
+            cursor.hardOrigins⟩
+    else bif remaining.isEmpty then
+      match cursor.hardOrigins with
+      | [] => ⟨false, cursor.patternOrigins, cursor.childIds, []⟩
+      | hardIdentifier :: rest =>
+          ⟨packedHardMatch hardIdentifier nextCode, cursor.patternOrigins,
+            cursor.childIds, rest⟩
+    else
+      match cursor.childIds with
+      | [] => ⟨false, cursor.patternOrigins, [], cursor.hardOrigins⟩
+      | childId :: rest =>
+          let child := replayNodeAt claims childId
+          let pairs := choice.pairMask.toNat
+          let once := pairState.seenOnce.toNat
+          let twice := pairState.seenTwice.toNat
+          let childValid := decide (childId < identifier) &&
+            decide (childId < claims.nodeCount) &&
+            (child.depth == claim.depth + 1) && (child.code.toNat == nextCode) &&
+            (child.pairOnce.toNat == (once ||| pairs)) &&
+            (child.pairTwice.toNat == (twice ||| (once &&& pairs)))
+          ⟨childValid, cursor.patternOrigins, rest, cursor.hardOrigins⟩
+
+private theorem packedActiveRow_eq
+    (claims : BranchClaims) (identifier : Nat) (claim : NodeClaim)
+    (centre : Vertex) (remaining : List Vertex) (pairState : PairState) :
+    packedActiveRow claims identifier claim centre remaining pairState =
+      replayActiveRow claims identifier claim centre remaining pairState := by
+  funext cursor index
+  simp only [packedActiveRow, replayActiveRow, packedBit_eq, packedAddRow_eq, packedPatternMatch_eq,
+    packedHardMatch_eq, Bool.cond_eq_ite, ← UInt64.toNat_and, ← UInt64.toNat_or, packedBEq_eq]
+  rfl
+
+private def packedActiveWord
+    (claims : BranchClaims) (identifier : Nat) (claim : NodeClaim)
+    (centre : Vertex) (remaining : List Vertex) (pairState : PairState)
+    (wordIndex : Nat) : Bool :=
+  let wordClaim := replayWordAt claim wordIndex
+  let initial : LocalCursor := ⟨true, wordClaim.patternOrigins, wordClaim.childIds,
+    wordClaim.hardOrigins⟩
+  let result := (packedRowIndices claim.activeRows.toNat (5 * wordIndex)).foldl
+    (packedActiveRow claims identifier claim centre remaining pairState) initial
+  result.ok && result.patternOrigins.isEmpty && result.childIds.isEmpty &&
+    result.hardOrigins.isEmpty
+
+private theorem packedActiveWord_eq
+    (claims : BranchClaims) (identifier : Nat) (claim : NodeClaim)
+    (centre : Vertex) (remaining : List Vertex) (pairState : PairState) :
+    packedActiveWord claims identifier claim centre remaining pairState =
+      replayActiveWord claims identifier claim centre remaining pairState := by
+  funext wordIndex
+  simp only [packedActiveWord, replayActiveWord, packedRowIndices_eq, packedActiveRow_eq]
+
+private def packedRejectedWord (claim : NodeClaim) (centre : Vertex)
+    (remaining : List Vertex) (wordIndex : Nat) : Bool :=
+  replayRejectedWord claim centre remaining
+    (packedRowIndices claim.rejectedRows.toNat (5 * wordIndex))
+    (replayWordAt claim wordIndex).rejectionTargets
+
+-- A zero mask and an empty witness stream satisfy all seven word checks at once.
+private def packedWords (mask : UInt64) (words : Array NodeWordClaim) (check : Nat → Bool) : Bool :=
+  (mask.toNat == 0 && words.isEmpty) || (List.range 7).all check
+
+private theorem packedWords_eq (mask : UInt64) (words : Array NodeWordClaim) (check : Nat → Bool)
+    (empty : mask = 0 → words.isEmpty = true → ∀ wordIndex, check wordIndex = true) :
+    packedWords mask words check = (List.range 7).all check := by
+  unfold packedWords
+  by_cases h : (mask.toNat == 0 && words.isEmpty) = true
+  · obtain ⟨hmask, hwords⟩ := Bool.and_eq_true_iff.mp h
+    have hzero : mask = 0 := UInt64.toNat_inj.mp (beq_iff_eq.mp hmask)
+    have hall : (List.range 7).all check = true :=
+      List.all_eq_true.mpr fun wordIndex _ => empty hzero hwords wordIndex
+    rw [h, Bool.true_or, hall]
+  · rw [Bool.eq_false_of_not_eq_true h, Bool.false_or]
+
+private theorem replayWordAt_empty (claim : NodeClaim) (wordIndex : Nat)
+    (hwords : claim.wordClaims.isEmpty = true) :
+    replayWordAt claim wordIndex = emptyNodeWordClaim wordIndex := by
+  rw [replayWordAt, Array.isEmpty_iff.mp hwords]
+  rfl
+
+private theorem packedRejectedWord_empty (claim : NodeClaim) (centre : Vertex)
+    (remaining : List Vertex) (hmask : claim.rejectedRows = 0)
+    (hwords : claim.wordClaims.isEmpty = true) (wordIndex : Nat) :
+    packedRejectedWord claim centre remaining wordIndex = true := by
+  rw [packedRejectedWord, hmask, UInt64.toNat_zero, packedRowIndices_zero,
+    replayWordAt_empty claim wordIndex hwords]
+  rfl
+
+private theorem packedActiveWord_empty
+    (claims : BranchClaims) (identifier : Nat) (claim : NodeClaim) (centre : Vertex)
+    (remaining : List Vertex) (pairState : PairState) (hmask : claim.activeRows = 0)
+    (hwords : claim.wordClaims.isEmpty = true) (wordIndex : Nat) :
+    packedActiveWord claims identifier claim centre remaining pairState wordIndex = true := by
+  rw [packedActiveWord, hmask, UInt64.toNat_zero, packedRowIndices_zero,
+    replayWordAt_empty claim wordIndex hwords]
+  rfl
+
+private def packedPruning (claim : NodeClaim) (centre : Vertex) (remaining : List Vertex) : Bool :=
+  match groupedLookup conflictCoverGroups claim.conflictCoverId with
+  | none => false
+  | some cover =>
+      let incompatible := cover.incompatibleRows.toNat
+      let inactive := claim.rejectedRows.toNat ||| incompatible
+      let legalRows : UInt64 := 34359738367
+      bif cover.centre != centre.val ||
+          (cover.requiredPairs.toNat &&& claim.pairTwice.toNat) != cover.requiredPairs.toNat ||
+          (claim.patternRows.toNat &&& claim.activeRows.toNat) != claim.patternRows.toNat ||
+          (claim.rejectedRows.toNat &&& incompatible) != 0 ||
+          (claim.activeRows.toNat &&& inactive) != 0 ||
+          (claim.activeRows.toNat ||| inactive) != legalRows.toNat then false
+      else
+        packedWords claim.rejectedRows claim.wordClaims (packedRejectedWord claim centre remaining)
+
+private theorem packedPruning_eq (claim : NodeClaim) (centre : Vertex) (remaining : List Vertex) :
+    packedPruning claim centre remaining = replayPruning claim centre remaining := by
+  unfold packedPruning replayPruning
+  cases groupedLookup conflictCoverGroups claim.conflictCoverId with
+  | none => rfl
+  | some cover =>
+      simp only [← UInt64.toNat_and, ← UInt64.toNat_or, ← UInt64.toNat_zero,
+        packedBNe_eq, Bool.cond_eq_ite]
+      rw [packedWords_eq _ _ _ (packedRejectedWord_empty claim centre remaining)]
+      congr 2
+      funext wordIndex
+      simp only [packedRejectedWord, packedRowIndices_eq]
+
+private def packedNode (claims : BranchClaims) (identifier : Nat) : Bool :=
+  if identifier < claims.nodeCount then
+    let claim := replayNodeAt claims identifier
+    if claim.depth < searchCentres.length then
+      let centre := searchCentres.getD claim.depth 0
+      let remaining := searchCentres.drop (claim.depth + 1)
+      let pairState : PairState := ⟨claim.pairOnce, claim.pairTwice⟩
+      packedPruning claim centre remaining &&
+        packedWords claim.activeRows claim.wordClaims
+          (packedActiveWord claims identifier claim centre remaining pairState)
+    else false
+  else false
+
+private theorem packedNode_eq (claims : BranchClaims) (identifier : Nat) :
+    packedNode claims identifier = replayNode claims identifier := by
+  simp only [packedNode, replayNode, packedPruning_eq]
+  congr 2
+  rw [packedWords_eq _ _ _ (packedActiveWord_empty claims identifier _ _ _ _), packedActiveWord_eq]
+
+private def packedChunk (claims : BranchClaims) (start count : Nat) : Bool :=
+  (List.range count).all fun offset => packedNode claims (start + offset)
+
+/-- Decidability of the chunk check via natural-number bit operations. The fact modules install
+this instance locally and use `import all` for kernel reduction of the private definitions. -/
+@[instance_reducible] public def nodeChunkPackedReplayDecidable (claims : BranchClaims)
+    (start count : Nat) : Decidable (nodeClaimChunkValidB claims start count = true) :=
+  decidable_of_iff (packedChunk claims start count = true) (by
+    have h : packedChunk claims start count = replayChunk claims start count := by
+      simp only [packedChunk, replayChunk, packedNode_eq]
+    rw [h, replayChunk_eq])
 
 end Erdos97Octagon.RawIncidence.StaticDirectCoverage
