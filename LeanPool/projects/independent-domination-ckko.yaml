@@ -1,0 +1,49 @@
+slug: independent-domination-ckko
+title: Independent domination in graphs with bounded maximum degree
+summary: >-
+  Proves the even and odd maximum-degree forms of Cho, Kim, Kim and Oum's bound
+  on the independent domination number of a finite simple graph with positive
+  minimum degree. The proof uses edge reductions that lift independent
+  dominating sets and a neighborhood-deletion argument that counts newly
+  isolated vertices.
+branch: graph theory
+entry_module: LeanPool.IndependentDominationCKKO
+authors:
+- Eonwoo Yoo
+source:
+  title: Independent domination of graphs with bounded maximum degree
+  authors:
+  - Eun-Kyung Cho
+  - Jinha Kim
+  - Minki Kim
+  - Sang-il Oum
+  arxiv: 2202.09594v2
+  doi: 10.1016/j.jctb.2022.10.004
+  url: https://github.com/yooeonwoo/independent-domination-ckko-lean/tree/1a5f1d5928a86473b16ddc08cf84f3cd13dc30d1
+  github_repo: yooeonwoo/independent-domination-ckko-lean
+  commit: 1a5f1d5928a86473b16ddc08cf84f3cd13dc30d1
+  announcement_url: https://github.com/yooeonwoo/independent-domination-ckko-lean/commit/1a5f1d5928a86473b16ddc08cf84f3cd13dc30d1
+  announcement_date: '2026-11-29'
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- IndependentDominationCKKO.independentDominationEven
+- IndependentDominationCKKO.independentDominationOdd
+main_results:
+- declaration: IndependentDominationCKKO.independentDominationEven
+  source_ref: Corollary 1.3, bound for even maximum degree
+  informal: >-
+    For a finite simple graph with positive minimum degree, if the maximum degree D is even, the independent domination number i and
+    the order n satisfy (D + 2)^2 times i at most (D^2 + 4) times n.
+- declaration: IndependentDominationCKKO.independentDominationOdd
+  source_ref: Corollary 1.3, bound for odd maximum degree
+  informal: >-
+    For a finite simple graph with positive minimum degree, if the maximum degree D is odd, the independent domination number i and
+    the order n satisfy (D + 1)(D + 3) times i at most (D^2 + 3) times n.
+tags:
+- graph-theory
+- domination
+- combinatorics
+msc:
+- 05C69
