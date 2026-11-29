@@ -29,8 +29,7 @@ Departure from the paper: the book verifies the polynomial identity on the dense
 with distinct nonzero eigenvalues, through a differentiable diagonalization `A = L⁻¹DL`. Mathlib
 has neither a differentiable eigen-decomposition nor that density fact, so the formula is proved
 instead by differentiating the Leibniz expansion of `det` (product rule) and recognizing
-`∑ᵢ det(A with column i replaced by that of A') = tr(adj(A) A')` through Cramer's rule. The user
-approved this departure. -/
+`∑ᵢ det(A with column i replaced by that of A') = tr(adj(A) A')` through Cramer's rule. -/
 theorem lemma3_1_12_adjugate {n : ℕ} (A : ℝ → Matrix (Fin n) (Fin n) ℂ)
     (A' : Matrix (Fin n) (Fin n) ℂ) (t : ℝ) (hA : HasDerivAtEntrywise A A' t) :
     HasDerivAt (fun s ↦ (A s).det) ((A t).adjugate * A').trace t := by
@@ -71,8 +70,7 @@ Departure from the paper: the book verifies the polynomial identity on the dense
 with distinct nonzero eigenvalues, through a differentiable diagonalization `A = L⁻¹DL`. Mathlib
 has neither a differentiable eigen-decomposition nor that density fact, so the formula is proved
 instead by differentiating the Leibniz expansion of `det` (product rule) and recognizing
-`∑ᵢ det(A with column i replaced by that of A') = tr(adj(A) A')` through Cramer's rule. The user
-approved this departure. -/
+`∑ᵢ det(A with column i replaced by that of A') = tr(adj(A) A')` through Cramer's rule. -/
 theorem lemma3_1_12 {n : ℕ} (A : ℝ → Matrix (Fin n) (Fin n) ℂ) (A' : Matrix (Fin n) (Fin n) ℂ)
     (t : ℝ) (hA : HasDerivAtEntrywise A A' t) (hinv : IsUnit (A t).det) :
     HasDerivAt (fun s ↦ (A s).det) ((A t).det * ((A t)⁻¹ * A').trace) t := by
