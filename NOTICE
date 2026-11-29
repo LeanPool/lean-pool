@@ -74,6 +74,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Chudnovsky                https://github.com/ldct/lean-eval-chudnovsky
   LeanPool/CircuitComplexity         https://github.com/SamuelSchlesinger/circuit-complexity
   LeanPool/Circuitlib                https://github.com/matthunz/circuitlib
+  LeanPool/CircularArcChoosability   https://github.com/koolkao/tao-circular-arc-lean
   LeanPool/ClassicalGraphColouring   https://github.com/jtraverso/galvin-dinitz
   LeanPool/ClassicalMatchingFactors  https://github.com/jtraverso/tutte-f-factor
   LeanPool/ClassificationOfSurfaces  https://github.com/mccorvie/classification-of-surfaces
@@ -165,10 +166,12 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/FoZfc                     https://github.com/ishiut/fo_zfc
   LeanPool/FormalLearningTheory      https://github.com/Zetetic-Dhruv/formal-learning-theory-kernel
   LeanPool/FormalizingGMT            https://github.com/uw-math-ai/FormalizingGMT
+  LeanPool/FourExponentials          https://github.com/carlok/four-exponentials-palomar
   LeanPool/FriezePatterns            https://github.com/Antoine-dSG/frieze_patterns
   LeanPool/FrontierMathOpenHypergraphs
                                      https://github.com/math-inc/FrontierMathOpen-Hypergraphs
   LeanPool/FullyDynamicMatching      https://github.com/ykanoria/fd1d-lean
+  LeanPool/FunctionSpaces            https://github.com/mario-ullrich/Lean-FunctionSpaces
   LeanPool/FundamentalInequality     https://github.com/linzialessandro/FundamentalInequality
   LeanPool/GKPCarry                  https://github.com/lyfar/gkp-carry-lean
   LeanPool/GapCVP                    https://github.com/openai/ten-proofs
@@ -214,6 +217,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/KasamiCyclicAdditive      https://github.com/dsm054/kasami_cyclic_additive
   LeanPool/KloostermanWeil           https://github.com/charliedorsey/weil-bounds-toolkit
   LeanPool/KnillLaflamme             https://github.com/zblore/knill-laflamme-lean
+  LeanPool/KochenSpecker             https://github.com/zblore/kochen-specker-lean
   LeanPool/Koethe                    https://github.com/tadamcz/koethe
   LeanPool/Komlos                    https://github.com/gdahia/Komlos
   LeanPool/KrafftSieve               https://github.com/ElNando888/KrafftSieve
@@ -253,6 +257,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/MarshallHall              https://github.com/arthur742ramos/marshallhalltheorem
   LeanPool/MassFormula               https://github.com/0stellensatz/MassFormula
   LeanPool/MatchingLogic             https://github.com/eveil-labs/matching-logic-lean
+  LeanPool/MathFin                   https://github.com/formal-applied-math/formal-mathfin
   LeanPool/MatrixMultiplicationAllFields
                                      https://github.com/jzuiddam/omega-nine-quarters-all-fields
   LeanPool/MaxFlowMinCut             https://github.com/jtraverso/erdos-81-chordal-clique-partitions
@@ -335,6 +340,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/RamseyReservoir           https://github.com/Egly443/lean-ramsey-reservoir
   LeanPool/RareSubtreePatterns       https://github.com/igor-kortchemski/rare-subtree-patterns
   LeanPool/Ratpoints                 https://github.com/MichaelStollBayreuth/RatpointsLean
+  LeanPool/ReadL1                    https://github.com/zblore/fc-read-l1
   LeanPool/RearrangementNumber       https://github.com/vo-rodrigues/rr-equals-nonmeager-paper
   LeanPool/RegtsSevenster            https://github.com/willwhistler/regts-sevenster
   LeanPool/RellichKondrachov         https://github.com/abenenson/rellich-kondrachov
@@ -454,6 +460,7 @@ MIT permission notice that follows them.
   LeanPool/FelConjecture             https://github.com/AxiomMath/fel-polynomial
       Copyright (c) 2026 Axiom Math
 
+  LeanPool/FormalLinguistics         https://github.com/bocchitherock888-ux/lean-grammar-equivalences
   LeanPool/FormalizationOfBoundedArithmetic
                                      https://github.com/ruplet/formalization-of-bounded-arithmetic
       The upstream MIT LICENSE file leaves the copyright line as the unfilled
