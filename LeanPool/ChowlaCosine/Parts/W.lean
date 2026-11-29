@@ -7,6 +7,7 @@ Authors: Shengtong Zhang
 module
 
 public import LeanPool.ChowlaCosine.Statements
+public import LeanPool.ChowlaCosine.Profile.BumpFacts
 public import Mathlib.Algebra.Order.Interval.Set.Group
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
@@ -36,21 +37,19 @@ lemma rhoH_eq {T : ℝ} (y : ℝ) : rhoH ρ (hT T) y = ρ (y * T ^ 2) * T ^ 2 :=
   unfold rhoH hT; simp [div_inv_eq_mul]
 
 lemma rhoH_nonneg (hρ : IsBump ρ) {T : ℝ} (hT1 : 1 ≤ T) (y : ℝ) : 0 ≤ rhoH ρ (hT T) y := by
-  unfold rhoH; exact div_nonneg (hρ.nonneg _) (hT_pos hT1).le
+  exact ChowlaOpus.rhoH_nonneg hρ (hT_pos hT1) y
 
 lemma rhoH_le (hρ : IsBump ρ) {T : ℝ} (y : ℝ) : rhoH ρ (hT T) y ≤ ρ 0 * T ^ 2 := by
   rw [rhoH_eq]; exact mul_le_mul_of_nonneg_right (hρ.le_at_zero _) (by positivity)
 
 lemma rhoH_continuous (hρ : IsBump ρ) (T : ℝ) : Continuous (rhoH ρ (hT T)) := by
-  unfold rhoH; exact (hρ.smooth.continuous.comp (continuous_id.div_const _)).div_const _
+  exact ChowlaOpus.rhoH_continuous hρ (hT T)
 
 lemma rhoH_integrable (hρ : IsBump ρ) {T : ℝ} (hT1 : 1 ≤ T) : Integrable (rhoH ρ (hT T)) := by
-  unfold rhoH; exact ((rho_integrable hρ).comp_div (hT_pos hT1).ne').div_const _
+  exact ChowlaOpus.rhoH_integrable hρ (hT_pos hT1)
 
 lemma rhoH_integral (hρ : IsBump ρ) {T : ℝ} (hT1 : 1 ≤ T) : ∫ y, rhoH ρ (hT T) y = 1 := by
-  unfold rhoH
-  rw [integral_div, Measure.integral_comp_div, hρ.integral_eq, abs_of_pos (hT_pos hT1)]
-  simp [(hT_pos hT1).ne']
+  exact ChowlaOpus.rhoH_integral hρ (hT_pos hT1)
 
 lemma ee_continuous : Continuous ee := by unfold ee; fun_prop
 

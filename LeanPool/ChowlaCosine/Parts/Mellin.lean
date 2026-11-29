@@ -531,7 +531,7 @@ theorem multStatement_holds : MultStatement := by
       ring
     rw [e1, e2, show (1:ℂ) - Complex.I * τ / 2 = 1 + Complex.I * ((-τ:ℝ):ℂ) / 2 by push_cast; ring]
 
-theorem mellinStatement_holds (hJ : J0Statement) (_hB : BesselPlaneStatement) :
+theorem mellinStatement_holds (hJ : J0Statement) :
     MellinStatement := by
   intro ξ x hx
   refine ⟨MellinAux.integrable_besselG hJ hx, ?_⟩

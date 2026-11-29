@@ -34,5 +34,6 @@ public import LeanPool.ChowlaCosine.Parts.Var
 public import LeanPool.ChowlaCosine.Parts.W
 public import LeanPool.ChowlaCosine.Parts.W10
 public import LeanPool.ChowlaCosine.Parts.W9
+public import LeanPool.ChowlaCosine.Profile.BumpFacts
 public import LeanPool.ChowlaCosine.Profile.Defs
 public import LeanPool.ChowlaCosine.Statements

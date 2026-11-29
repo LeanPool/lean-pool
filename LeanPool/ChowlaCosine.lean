@@ -31,7 +31,7 @@ open scoped Finset
 
 /-- The negation of the eventual square-root lower bound on cosine-sum depth. -/
 theorem erdos_510 :
-    ¬ ∃ (c : ℝ) (_hc : 0 < c),
+    ¬ ∃ (c : ℝ) (_ : 0 < c),
       ∀ᶠ N in atTop, ∀ (A : Finset ℕ), 0 ∉ A → #A = N →
       ∃ θ, ∑ n ∈ A, cos (n * θ) < -c * sqrt N := by
   rintro ⟨c, hc, h⟩

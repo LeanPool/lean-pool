@@ -7,6 +7,7 @@ Authors: Shengtong Zhang
 module
 
 public import LeanPool.ChowlaCosine.Statements
+public import LeanPool.ChowlaCosine.Profile.BumpFacts
 public import Mathlib.Algebra.Order.Interval.Set.Group
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
@@ -285,22 +286,7 @@ lemma lint_min_inv_sq {c : ℝ} (hc : 0 ≤ c) :
 
 variable {ρ : ℝ → ℝ}
 
-lemma rho_cont (hρ : IsBump ρ) : Continuous ρ := hρ.smooth.continuous
-
-lemma rho_zero_pos (hρ : IsBump ρ) : 0 < ρ 0 := by
-  by_contra h
-  push Not at h
-  have h0 : ∀ x, ρ x = 0 := fun x => le_antisymm ((hρ.le_at_zero x).trans h) (hρ.nonneg x)
-  have h1 := hρ.integral_eq
-  simp [h0] at h1
-
-lemma psi_nonneg (hρ : IsBump ρ) (u : ℝ) : 0 ≤ psiF ρ u :=
-  div_nonneg (hρ.nonneg u) (rho_zero_pos hρ).le
-
-lemma psi_le_one (hρ : IsBump ρ) (u : ℝ) : psiF ρ u ≤ 1 :=
-  (div_le_one (rho_zero_pos hρ)).mpr (hρ.le_at_zero u)
-
-lemma psi_cont (hρ : IsBump ρ) : Continuous (psiF ρ) := (rho_cont hρ).div_const _
+lemma psi_cont (hρ : IsBump ρ) : Continuous (psiF ρ) := (psi_contDiff hρ).continuous
 
 lemma psi_lip (hρ : IsBump ρ) : ∃ L : ℝ, 0 ≤ L ∧ ∀ u, 1 - psiF ρ u ≤ L * |u| := by
   have hcs : HasCompactSupport ρ := by
@@ -311,7 +297,7 @@ lemma psi_lip (hρ : IsBump ρ) : ∃ L : ℝ, 0 ≤ L ∧ ∀ u, 1 - psiF ρ u 
     · rw [abs_of_neg (by linarith)]; linarith
     · rw [abs_of_pos (by linarith)]; linarith
   obtain ⟨K, hK⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hcs hρ.smooth (by simp)
-  have h0 := rho_zero_pos hρ
+  have h0 := rho0_pos hρ
   refine ⟨K / ρ 0, by positivity, fun u => ?_⟩
   have := hK.dist_le_mul u 0
   rw [Real.dist_eq, Real.dist_eq, sub_zero] at this
@@ -324,33 +310,10 @@ lemma psi_lip (hρ : IsBump ρ) : ∃ L : ℝ, 0 ≤ L ∧ ∀ u, 1 - psiF ρ u 
   rw [abs_sub_comm] at this
   linarith
 
-lemma rhoH_cont (hρ : IsBump ρ) (h : ℝ) : Continuous (rhoH ρ h) := by
-  unfold rhoH; exact ((rho_cont hρ).comp (continuous_id.div_const h)).div_const h
-
-lemma rhoH_nonneg (hρ : IsBump ρ) {h : ℝ} (hh : 0 < h) (y : ℝ) : 0 ≤ rhoH ρ h y :=
-  div_nonneg (hρ.nonneg _) hh.le
-
-lemma rhoH_eq_zero (hρ : IsBump ρ) {h : ℝ} (hh : 0 < h) {y : ℝ} (hy : h ≤ |y|) :
-    rhoH ρ h y = 0 := by
-  unfold rhoH; rw [hρ.supp (y/h) ?_, zero_div]
-  rw [abs_div, abs_of_pos hh, le_div_iff₀ hh, one_mul]; exact hy
-
-lemma rhoH_integral (hρ : IsBump ρ) {h : ℝ} (hh : 0 < h) : ∫ y, rhoH ρ h y = 1 := by
-  unfold rhoH
-  rw [integral_div, Measure.integral_comp_div (fun y => ρ y) h, hρ.integral_eq, abs_of_pos hh,
-    smul_eq_mul, mul_one, div_self hh.ne']
-
-lemma rhoH_integrable (hρ : IsBump ρ) {h : ℝ} (hh : 0 < h) : Integrable (rhoH ρ h) := by
-  by_contra hni
-  have := integral_undef hni
-  rw [rhoH_integral hρ hh] at this; norm_num at this
-
 lemma rhoH_lintegral (hρ : IsBump ρ) {h : ℝ} (hh : 0 < h) :
     ∫⁻ y, ENNReal.ofReal (rhoH ρ h y) = 1 := by
   rw [← ofReal_integral_eq_lintegral_ofReal (rhoH_integrable hρ hh)
     (ae_of_all _ (rhoH_nonneg hρ hh)), rhoH_integral hρ hh, ENNReal.ofReal_one]
-
-lemma hT_pos {T : ℝ} (hT0 : 0 < T) : 0 < hT T := by unfold hT; positivity
 
 /-! ### Facts about the Fejér kernel -/
 
@@ -441,7 +404,7 @@ lemma measurable_annB_diff (hA : AnnulusStatement) {α : Type*} [MeasurableSpace
 lemma smB_measurable (hρ : IsBump ρ) (hA : AnnulusStatement) (T : ℝ) :
     Measurable (fun p : ℝ × ℝ => smB ρ T p.1 p.2) := by
   have hm : Measurable (fun q : (ℝ × ℝ) × ℝ => rhoH ρ (hT T) q.2 * annB q.1.1 (q.1.2 - q.2)) :=
-    ((rhoH_cont hρ _).measurable.comp measurable_snd).mul
+    ((rhoH_continuous hρ _).measurable.comp measurable_snd).mul
       (measurable_annB_comp hA (measurable_fst.comp measurable_fst)
         ((measurable_snd.comp measurable_fst).sub measurable_snd))
   exact (hm.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable
@@ -506,7 +469,7 @@ lemma smooth_err (hρ : IsBump ρ) (hA : AnnulusStatement) {T : ℝ} (hT0 : 0 < 
   have hh := hT_pos hT0
   have hm : Measurable (fun p : ℝ × ℝ => ENNReal.ofReal (rhoH ρ (hT T) p.2) *
       ENNReal.ofReal |annB σ (p.1 - p.2) - annB σ p.1|) :=
-    ((rhoH_cont hρ _).measurable.comp measurable_snd).ennreal_ofReal.mul
+    ((rhoH_continuous hρ _).measurable.comp measurable_snd).ennreal_ofReal.mul
       (measurable_annB_diff hA measurable_const (by fun_prop) measurable_const measurable_fst)
   calc ∫⁻ x, ENNReal.ofReal |smB ρ T σ x - annB σ x|
       ≤ ∫⁻ x, ∫⁻ y, ENNReal.ofReal (rhoH ρ (hT T) y) *
@@ -526,7 +489,7 @@ lemma smooth_err (hρ : IsBump ρ) (hA : AnnulusStatement) {T : ℝ} (hT0 : 0 < 
           refine (E2_lint hA σ y).trans (ENNReal.ofReal_le_ofReal ?_)
           rw [mul_min_of_nonneg _ _ (by norm_num : (0:ℝ) ≤ 4)]
           exact min_le_min (by linarith) le_rfl
-        · push Not at hy; rw [rhoH_eq_zero hρ hh hy]; simp
+        · push Not at hy; rw [rhoH_supp hρ hh _ hy]; simp
     _ = ENNReal.ofReal (4 * min (hT T) (Real.exp (-|σ|))) := by
         rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top, rhoH_lintegral hρ hh, one_mul]
 
@@ -700,7 +663,7 @@ lemma pointwise (hρ : IsBump ρ) (hA : AnnulusStatement) (hF : FejerStatement)
   have hT0 : 0 < T := by linarith
   obtain ⟨-, hrep⟩ := hW ρ hρ T hT1 J s x
   obtain ⟨-, hW0, hW1⟩ := hWb ρ hρ T hT1 J s x
-  have ha : 0 ≤ aT ρ T := by unfold aT; have := rho_zero_pos hρ; positivity
+  have ha : 0 ≤ aT ρ T := by unfold aT; have := rho0_pos hρ; positivity
   have hκ0 : 0 ≤ psiF ρ (x / T ^ 2) / (1 + aT ρ T) := div_nonneg (psi_nonneg hρ _) (by linarith)
   have hκ1 : psiF ρ (x / T ^ 2) / (1 + aT ρ T) ≤ 1 :=
     (div_le_one (by linarith)).mpr ((psi_le_one hρ _).trans (by linarith))
@@ -815,7 +778,7 @@ lemma G2_inner (hA : AnnulusStatement) (hF : FejerStatement) {T : ℝ} (hT1 : 1 
 
 lemma G2_integral (hA : AnnulusStatement) (hF : FejerStatement) {T : ℝ} (hT1 : 1 ≤ T) (J : ℕ)
     {CF : ℝ} (hmom : ∫⁻ r in Ioc (-(1 / 2) : ℝ) (1 / 2), ENNReal.ofReal (fejer J r * √|r|) ≤
-      ENNReal.ofReal (CF / √J)) (_hCF : 0 ≤ CF) :
+      ENNReal.ofReal (CF / √J)) :
     ∫⁻ x, ∫⁻ s in Ioc 0 1, G2 T J s x ≤
       ENNReal.ofReal (T⁻¹ * (2 * π * √(2 * T)) * (CF / √J)) := by
   have hT0 : 0 < T := by linarith
@@ -860,7 +823,7 @@ lemma G2_integral (hA : AnnulusStatement) (hF : FejerStatement) {T : ℝ} (hT1 :
     _ ≤ ENNReal.ofReal (T⁻¹ * (2 * π * √(2 * T))) * ENNReal.ofReal (CF / √J) := by gcongr
     _ = _ := (ENNReal.ofReal_mul (by positivity)).symm
 
-lemma step4_ineq {L a T σ : ℝ} (hL : 0 ≤ L) (_ha : 0 ≤ a) (hT : 0 < T) :
+lemma step4_ineq {L a T σ : ℝ} (hL : 0 ≤ L) (hT : 0 < T) :
     (min 1 (L * exp σ / T ^ 2) + a) * (2 * exp (-|σ|)) ≤
       2 * max L 1 * min (T ^ 2)⁻¹ (exp (-|σ|)) + 2 * a * min 1 (exp (-|σ|)) := by
   have he : exp (-|σ|) ≤ 1 := exp_le_one_iff.mpr (by linarith [abs_nonneg σ])
@@ -886,7 +849,7 @@ lemma G3_integral (hρ : IsBump ρ) (hA : AnnulusStatement) {T : ℝ} (hT1 : 1 �
       ENNReal.ofReal (T⁻¹ * (2 * max L 1 * (2 * (T ^ 2)⁻¹ * (Real.log ((T ^ 2)⁻¹)⁻¹ + 1)) +
         2 * aT ρ T * (2 * 1 * (Real.log (1:ℝ)⁻¹ + 1)))) := by
   have hT0 : 0 < T := by linarith
-  have ha : 0 ≤ aT ρ T := by unfold aT; have := rho_zero_pos hρ; positivity
+  have ha : 0 ≤ aT ρ T := by unfold aT; have := rho0_pos hρ; positivity
   set c : ℝ → ℝ≥0∞ := fun x => ENNReal.ofReal |psiF ρ (x / T ^ 2) / (1 + aT ρ T) - 1| with hc
   have hcm : Measurable c := (continuous_abs.comp ((((psi_cont hρ).comp
     (continuous_id.div_const _)).div_const _).sub continuous_const)).measurable.ennreal_ofReal
@@ -936,7 +899,7 @@ lemma G3_integral (hρ : IsBump ρ) (hA : AnnulusStatement) {T : ℝ} (hT1 : 1 �
           ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_add (by positivity)
           (by positivity)]
         apply ENNReal.ofReal_le_ofReal
-        have := step4_ineq (σ := σ) hL0 ha hT0
+        have := step4_ineq (a := aT ρ T) (σ := σ) hL0 hT0
         linarith
     _ = ENNReal.ofReal T⁻¹ * (ENNReal.ofReal (2 * max L 1) *
           (∫⁻ σ, ENNReal.ofReal (min (T ^ 2)⁻¹ (exp (-|σ|)))) +
@@ -1058,7 +1021,7 @@ theorem varStatement_holds (hA : AnnulusStatement) (hF : FejerStatement)
   intro ρ hρ
   obtain ⟨L, hL0, hL⟩ := psi_lip hρ
   obtain ⟨CF, hCF, hmom⟩ := fejer_moment_lint hF
-  have hρ0 := rho_zero_pos hρ
+  have hρ0 := rho0_pos hρ
   refine ⟨24 + 4 * π * CF + 12 * max L 1 + 768 * ρ 0, 3, by positivity, ?_⟩
   intro T hT3 J hJ
   have hT1 : 1 ≤ T := by linarith
@@ -1117,7 +1080,7 @@ theorem varStatement_holds (hA : AnnulusStatement) (hF : FejerStatement)
           lint_add3 (meas_lint_slice hm1 _) (meas_lint_slice hm2 _)
       _ ≤ ENNReal.ofReal Ba + ENNReal.ofReal Bb + ENNReal.ofReal Bc :=
           add_le_add (add_le_add (G1_integral hρ hA hF hT1 J)
-            (G2_integral hA hF hT1 J (hmom J hJ1) hCF.le)) (G3_integral hρ hA hT1 hL0 hL)
+            (G2_integral hA hF hT1 J (hmom J hJ1))) (G3_integral hρ hA hT1 hL0 hL)
       _ = ENNReal.ofReal (Ba + Bb + Bc) := by
           rw [ENNReal.ofReal_add (by positivity) hBc0, ENNReal.ofReal_add hBa0 hBb0]
   have hbound : Ba + Bb + Bc ≤ (24 + 4 * π * CF + 12 * max L 1 + 768 * ρ 0) *

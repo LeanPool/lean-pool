@@ -7,6 +7,7 @@ Authors: Shengtong Zhang
 module
 
 public import LeanPool.ChowlaCosine.Statements
+public import LeanPool.ChowlaCosine.Profile.BumpFacts
 
 /-!
 # The phase-adjusted profile
@@ -76,38 +77,10 @@ lemma rho_dil_zero (hρ : IsBump ρ) {c x : ℝ} (hc : 0 < c) (hx : c ≤ |x|) :
   apply hρ.supp
   rw [abs_div, abs_of_pos hc, le_div_iff₀ hc, one_mul]; exact hx
 
-lemma rhoH_nonneg (hρ : IsBump ρ) {h : ℝ} (hh : 0 < h) (y : ℝ) : 0 ≤ rhoH ρ h y :=
-  div_nonneg (hρ.nonneg _) hh.le
-
-lemma rhoH_le (hρ : IsBump ρ) {h : ℝ} (hh : 0 < h) (y : ℝ) : rhoH ρ h y ≤ ρ 0 / h :=
-  div_le_div_of_nonneg_right (hρ.le_at_zero _) hh.le
-
-lemma rhoH_eq_zero (hρ : IsBump ρ) {h : ℝ} (hh : 0 < h) {y : ℝ} (hy : h ≤ |y|) :
-    rhoH ρ h y = 0 := by
-  unfold rhoH; rw [rho_dil_zero hρ hh hy, zero_div]
-
-lemma rhoH_cont (hρ : IsBump ρ) {h : ℝ} : Continuous (rhoH ρ h) := by
-  have := hρ.smooth.continuous
-  unfold rhoH; fun_prop
-
-lemma rhoH_hcs (hρ : IsBump ρ) {h : ℝ} (hh : 0 < h) : HasCompactSupport (rhoH ρ h) :=
-  HasCompactSupport.intro (isCompact_Icc (a := -h) (b := h))
-    (fun _ hy => rhoH_eq_zero hρ hh (le_abs_of_nmem hy))
-
-lemma rhoH_integrable (hρ : IsBump ρ) {h : ℝ} (hh : 0 < h) : Integrable (rhoH ρ h) :=
-  (rhoH_cont hρ).integrable_of_hasCompactSupport (rhoH_hcs hρ hh)
-
-lemma rhoH_even (hρ : IsBump ρ) (h y : ℝ) : rhoH ρ h (-y) = rhoH ρ h y := by
-  unfold rhoH; rw [neg_div, hρ.even]
-
-lemma rhoH_integral (hρ : IsBump ρ) {h : ℝ} (hh : 0 < h) : ∫ y, rhoH ρ h y = 1 := by
-  unfold rhoH
-  rw [integral_div, Measure.integral_comp_div ρ h, hρ.integral_eq, abs_of_pos hh, smul_eq_mul,
-    mul_one, div_self hh.ne']
-
 lemma rhoH_mul_integrable (hρ : IsBump ρ) {h : ℝ} (hh : 0 < h) {f : ℝ → ℝ} (hf : Continuous f) :
     Integrable (fun y => rhoH ρ h y * f y) :=
-  ((rhoH_cont hρ).mul hf).integrable_of_hasCompactSupport (rhoH_hcs hρ hh).mul_right
+  ((rhoH_continuous hρ _).mul hf).integrable_of_hasCompactSupport
+    (rhoH_hasCompactSupport hρ hh).mul_right
 
 lemma psi_zero (hρ : IsBump ρ) (hT1 : 1 ≤ T) {x : ℝ} (hx : T ^ 2 ≤ |x|) :
     psiF ρ (x / T ^ 2) = 0 := by
@@ -203,7 +176,7 @@ lemma Rr_abs_le (hρ : IsBump ρ) (hT1 : 1 ≤ T) (om : ℝ) : |Rr ρ T om| ≤ 
     _ = 1 := rhoH_integral hρ hh
 
 lemma Rr_meas (hρ : IsBump ρ) : Measurable (Rr ρ T) := by
-  have hc := rhoH_cont hρ (h := hT T)
+  have hc := rhoH_continuous hρ (hT T)
   have hcont : Continuous (fun p : ℝ × ℝ => rhoH ρ (hT T) p.2 * cos (p.1 * p.2)) := by fun_prop
   exact (hcont.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable
 
@@ -242,7 +215,7 @@ lemma plane_wave (hB : BesselPlaneStatement) (hρ : IsBump ρ) (hT1 : 1 ≤ T) (
       (volume.prod (volume.restrict (Set.Ioc 0 (2 * π)))) := by
     refine Integrable.mono' ((rhoH_integrable hρ hh).mul_prod (integrable_const (2 : ℝ))) ?_ ?_
     · apply Continuous.aestronglyMeasurable
-      have := rhoH_cont hρ (h := hT T)
+      have := rhoH_continuous hρ (hT T)
       change Continuous (fun p : ℝ × ℝ => rhoH ρ (hT T) p.1 *
         ((1 - cos (exp (-σ) * sin p.2)) * cos (exp (-σ) * (x - p.1) * cos p.2)))
       fun_prop
@@ -513,7 +486,7 @@ lemma conv_bound_pt (hρ : IsBump ρ) (hT1 : 1 ≤ T) {x R : ℝ} (hx : |x| ≤ 
     rw [Set.indicator_of_mem hmem]
     exact mul_le_mul_of_nonneg_right (rhoH_le hρ hh y) (by linarith)
   · push Not at hy
-    rw [rhoH_eq_zero hρ hh hy, zero_mul]
+    rw [rhoH_supp hρ hh _ hy, zero_mul]
     apply mul_nonneg (div_nonneg (hρ.nonneg 0) hh.le)
     exact Set.indicator_nonneg (fun z _ => by linarith [kq_ge_one z]) _
 
@@ -526,7 +499,7 @@ lemma conv_integrable (hρ : IsBump ρ) (hT1 : 1 ≤ T) (x : ℝ) :
     Integrable (fun y => rhoH ρ (hT T) y * kq (x - y)) := by
   have hh := hT_pos hT1
   refine Integrable.mono' (dom_integrable T (ρ 0) |x| x (abs_nonneg x)) ?_ ?_
-  · exact ((rhoH_cont hρ).measurable.mul
+  · exact ((rhoH_continuous hρ _).measurable.mul
       (kq_meas.comp (measurable_const.sub measurable_id))).aestronglyMeasurable
   · filter_upwards with y
     rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (rhoH_nonneg hρ hh y)
@@ -713,7 +686,7 @@ end ChowlaOpus.QAux
 namespace ChowlaOpus
 
 theorem qposStatement_holds (hJ : J0Statement) (hB : BesselPlaneStatement)
-    (hM : MultStatement) (hMe : MellinStatement) (_hA : AnnulusStatement)
+    (hM : MultStatement) (hMe : MellinStatement)
     (hF : FejerStatement) : QposStatement := by
   intro ρ hρ T hT1 J
   obtain ⟨Cg, hCg, hG⟩ := QAux.G_bound hJ hB

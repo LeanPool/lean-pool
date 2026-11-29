@@ -46,8 +46,7 @@ theorem lemma3_final : Lemma3Statement :=
     (coeffMassStatement_holds annulusStatement_holds)
     (wboundStatement_holds annulusStatement_holds fejerStatement_holds)
     (qposStatement_holds j0Statement_holds besselPlaneStatement_holds multStatement_holds
-      (mellinStatement_holds j0Statement_holds besselPlaneStatement_holds)
-      annulusStatement_holds fejerStatement_holds)
+      (mellinStatement_holds j0Statement_holds) fejerStatement_holds)
     (varStatement_holds annulusStatement_holds fejerStatement_holds
       (wrepStatement_holds annulusStatement_holds fejerStatement_holds)
       (wboundStatement_holds annulusStatement_holds fejerStatement_holds))

@@ -11,11 +11,10 @@ public import LeanPool.ChowlaCosine.Profile.Defs
 /-!
 # Statements of the components of the proof
 
-Each `...Statement` is a `Prop` proved by exactly one file in `ChowlaOpus/Parts/`, possibly
-assuming other statements as hypotheses. `ChowlaOpus/Main.lean` composes them.
+Each `...Statement` is proved by a component in `LeanPool/ChowlaCosine/Parts/`.
+The main module composes the component results.
 
-Dependency graph (component : proves  ←  assumes). A few hypotheses are taken but unused:
-`BesselPlaneStatement` in `mellinStatement_holds` and `AnnulusStatement` in `qposStatement_holds`.
+Dependency graph (component : proves  ←  assumes).
 * Fejer     : FejerStatement
 * Bump      : BumpStatement
 * J0        : J0Statement, BesselPlaneStatement
