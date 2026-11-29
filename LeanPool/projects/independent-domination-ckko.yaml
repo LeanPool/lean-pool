@@ -2,8 +2,8 @@ slug: independent-domination-ckko
 title: Independent domination in graphs with bounded maximum degree
 summary: >-
   Proves the even and odd maximum-degree forms of Cho, Kim, Kim and Oum's bound
-  on the independent domination number of a finite simple graph without
-  isolated vertices. The proof uses edge reductions that lift independent
+  on the independent domination number of a finite simple graph with positive
+  minimum degree. The proof uses edge reductions that lift independent
   dominating sets and a neighborhood-deletion argument that counts newly
   isolated vertices.
 branch: graph theory
@@ -34,12 +34,12 @@ main_results:
 - declaration: IndependentDominationCKKO.independentDominationEven
   source_ref: Corollary 1.3, bound for even maximum degree
   informal: >-
-    For a finite simple graph with no isolated vertices, if the maximum degree D is even, the independent domination number i and
+    For a finite simple graph with positive minimum degree, if the maximum degree D is even, the independent domination number i and
     the order n satisfy (D + 2)^2 times i at most (D^2 + 4) times n.
 - declaration: IndependentDominationCKKO.independentDominationOdd
   source_ref: Corollary 1.3, bound for odd maximum degree
   informal: >-
-    For a finite simple graph with no isolated vertices, if the maximum degree D is odd, the independent domination number i and
+    For a finite simple graph with positive minimum degree, if the maximum degree D is odd, the independent domination number i and
     the order n satisfy (D + 1)(D + 3) times i at most (D^2 + 3) times n.
 tags:
 - graph-theory
