@@ -122,13 +122,10 @@ theorem stalk_zero_of_ses_g_iso
   let T := TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x
   have hTf_mono : Mono (T.map S.f.hom) := stalkFunctor_map_f_mono S hS x
   have hf0 : T.map S.f.hom = 0 := by
-    have : T.map S.f.hom ≫ T.map S.g.hom = 0 := by
-      have hzero : S.f.hom ≫ S.g.hom = 0 := congrArg InducedCategory.Hom.hom S.zero
-      have hcomp_map : T.map (S.f.hom ≫ S.g.hom) = 0 :=
-        (congrArg (fun h ↦ T.map h) hzero).trans
-          (Functor.map_zero T S.X₁.obj S.X₃.obj)
-      simpa [Functor.map_comp] using hcomp_map
-    simp_all
+    have : IsIso (T.map S.g.hom) := hiso
+    have hzero : S.f.hom ≫ S.g.hom = 0 := congrArg InducedCategory.Hom.hom S.zero
+    apply (cancel_mono (T.map S.g.hom)).mp
+    rw [zero_comp, ← T.map_comp, hzero, T.map_zero]
   exact (AddCommGrpCat.mono_iff_injective _).mp hTf_mono
     (show ConcreteCategory.hom (T.map S.f.hom) a = ConcreteCategory.hom (T.map S.f.hom) 0 by
       simp [hf0])

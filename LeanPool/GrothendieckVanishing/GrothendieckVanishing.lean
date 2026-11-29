@@ -76,17 +76,14 @@ theorem reducible_vanishing
     have hker : Subsingleton (Sheaf.H S.X₁ n) :=
       ih (fun Z' hZ' ↦ hs_irred Z' (Finset.mem_insert_of_mem hZ')) S.X₁ fun x hx a ↦ by
         by_cases hxZ : x ∈ Z
-        · -- closedIncl_unit_stalk_isIso: iso on stalks at z ∈ Z
-          have : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map S.g.hom) := by
-            change IsIso
-              ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u}
-                ((ConcreteCategory.hom (TopCat.closedIncl hZ_closed)) ⟨x, hxZ⟩)).map S.g.hom)
-            simpa [S, closedImmersionSES] using
-              (TopCat.closedIncl_unit_stalk_isIso (C := AddCommGrpCat.{u})
-                (hs := hZ_closed) Gsh ⟨x, hxZ⟩)
-          exact stalk_zero_of_ses_g_iso S hSE x inferInstance a
-        · exact stalk_zero_of_shortExact_kernel S hSE x (hG_stalks x (by
-            simp_all)) a
+        · have hiso : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map S.g.hom) :=
+            TopCat.closedIncl_unit_stalk_isIso (C := AddCommGrpCat.{u})
+              (hs := hZ_closed) Gsh ⟨x, hxZ⟩
+          exact stalk_zero_of_ses_g_iso S hSE x hiso a
+        · have hx' : x ∉ ⋃₀ (↑(insert Z s') : Set (Set X)) := by
+            rw [Finset.coe_insert, Set.sUnion_insert]
+            exact fun h ↦ Or.elim h hxZ hx
+          exact stalk_zero_of_shortExact_kernel S hSE x (hG_stalks x hx') a
     have : IrreducibleSpace (TopCat.of Z) := isIrreducible_iff_irreducibleSpace.mp hZ_comp.1
     exact subsingleton_sheafH_of_closedImmersion_middle
       (Z := Z) (hZ := hZ_closed) Gsh n hker
