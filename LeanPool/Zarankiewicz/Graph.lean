@@ -23,22 +23,27 @@ variable {V W : Type*} [Fintype V] [Fintype W] [DecidableEq V]
 /-- Rows incident with column `w`. -/
 def columnRows (w : W) : Finset V := univ.filter fun v => G.Adj (.inl v) (.inr w)
 
-/-- Every common-column set of the prescribed row size avoids having `l + 1`
-members, since those members would give an explicit forbidden subgraph. -/
+omit [Fintype W] [DecidableEq V] in
+@[simp] theorem mem_columnRows {v : V} {w : W} :
+    v ∈ G.columnRows w ↔ G.Adj (.inl v) (.inr w) := by
+  simp [columnRows]
+
+/-- The forbidden graph excludes an all-ones rectangle in the oriented
+incidence matrix, so common-column counts obey the cap. -/
 theorem card_commonColumns_le {s l : ℕ}
     (hf : (completeBipartiteGraph (Fin s) (Fin (l + 1))).Free G)
     (A : Finset V) (hA : A.card = s) :
     (univ.filter fun w => A ⊆ G.columnRows w).card ≤ l := by
-  by_contra! h
-  obtain ⟨T, hT, hc⟩ := exists_subset_card_eq (show l + 1 ≤ _ from h)
+  apply (Zarankiewicz.codegree_le_iff_no_rectangle G.columnRows s l).2 ?_ A hA
+  rintro ⟨rows, columns, hRows, hColumns, hIncidence⟩
   apply hf
   apply completeBipartiteGraph_isContained_iff.mpr
-  refine ⟨A.map Function.Embedding.inl, T.map Function.Embedding.inr,
-    by simpa using hA, by simpa using hc, ?_⟩
+  refine ⟨rows.map Function.Embedding.inl, columns.map Function.Embedding.inr,
+    by simpa using hRows, by simpa using hColumns, ?_⟩
   intro x hx y hy
   obtain ⟨v, hv, rfl⟩ := mem_map.mp hx
   obtain ⟨w, hw, rfl⟩ := mem_map.mp hy
-  exact (mem_filter.mp ((mem_filter.mp (hT hw)).2 hv)).2
+  exact (G.mem_columnRows).1 (hIncidence w hw hv)
 
 omit [DecidableEq V] in
 /-- Summing the sizes of the column neighbourhoods counts every edge once. -/
@@ -51,14 +56,11 @@ theorem sum_card_columnRows (hG : G ≤ completeBipartiteGraph V W) :
     simpa [L, R] using (show G.IsBipartiteWith (Set.range Sum.inl) (Set.range Sum.inr) from
       ⟨hb.disjoint, fun {_ _} h => hb.mem_of_adj (hG h)⟩)
   have hd (w : W) : (G.columnRows w).card = G.degree (.inr w) := by
-    have he : (G.columnRows w).map Function.Embedding.inl = G.neighborFinset (.inr w) := by
-      ext x
-      cases x with
-      | inl v => simp [columnRows, adj_comm]
-      | inr u =>
-        have hn : ¬ G.Adj (.inr w) (.inr u) := fun h => by simpa using hG h
-        simp [hn]
-    simpa using congrArg Finset.card he
+    have hw : Sum.inr w ∈ R := mem_map.mpr ⟨w, mem_univ _, rfl⟩
+    have he : G.neighborFinset (.inr w) = (G.columnRows w).map Function.Embedding.inl := by
+      rw [G.isBipartiteWith_neighborFinset' hb' hw]
+      simp only [L, filter_map, columnRows, Function.comp_apply, Function.Embedding.inl_apply]
+    rw [← card_map (f := Function.Embedding.inl), ← he, card_neighborFinset_eq_degree]
   simp_rw [hd]
   convert G.isBipartiteWith_sum_degrees_eq_card_edges' hb' using 1
   rw [Finset.sum_map]

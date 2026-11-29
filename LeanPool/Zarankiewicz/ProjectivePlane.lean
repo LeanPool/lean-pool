@@ -21,7 +21,8 @@ variable (P L : Type*) [Membership P L] [ProjectivePlane P L] [Finite P] [Fintyp
 
 /-- Among all matrices indexed by the points and lines of a finite projective
 plane of order `q` avoiding an all-ones square of side two, the largest number
-of ones is `(q² + q + 1)(q + 1)`. The point-line incidence matrix attains it. -/
+of ones is `(q² + q + 1)(q + 1)`. The point-line incidence matrix attains it.
+This extends Reiman's finite-field construction to arbitrary finite projective planes. -/
 theorem isGreatest_rectangleFree :
     IsGreatest {e : ℕ | ∃ B : L → Finset P,
       (¬ ∃ (A : Finset P) (T : Finset L), A.card = 2 ∧ T.card = 2 ∧ ∀ i ∈ T, A ⊆ B i) ∧
@@ -49,7 +50,7 @@ theorem isGreatest_rectangleFree :
   · exact ⟨D, (Zarankiewicz.codegree_le_iff_no_rectangle D 2 1).1
       (fun A h => (balanced A h).le), weight⟩
   · rintro e ⟨B, hB, rfl⟩
-    exact (Zarankiewicz.sum_card_le_of_design B D _ 1 1 (by decide) (by omega)
+    exact (Zarankiewicz.sum_card_le_of_design B D _ 1 1 (by omega)
       ((Zarankiewicz.codegree_le_iff_no_rectangle B 2 1).2 hB) uniform balanced).trans_eq weight
 
 end Configuration.ProjectivePlane

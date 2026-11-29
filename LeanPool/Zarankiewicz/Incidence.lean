@@ -81,8 +81,9 @@ theorem sum_choose_eq_sum_codegrees (B : I → Finset V) (s : ℕ) :
     sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (fun i A => A ⊆ B i)
       (s := univ) (t := (univ : Finset V).powersetCard s)
 
-/-- Roman's bound for an incidence matrix. Here the forbidden rectangle has
-`r + 1` rows and `l + 1` columns. Each choice of `k` gives a valid inequality. -/
+/-- Roman's denominator-cleared inequality for an incidence matrix with a
+forbidden rectangle on `r + 1` rows and `l + 1` columns. It holds for every
+natural `k` and bounds the number of ones when `r ≤ k`. -/
 theorem roman (B : I → Finset V) (k r l : ℕ)
     (h : ∀ A : Finset V, A.card = r + 1 → (univ.filter fun i => A ⊆ B i).card ≤ l) :
     (∑ i, (B i).card) * k.choose r + Fintype.card I * k.choose (r + 1) ≤

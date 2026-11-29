@@ -18,8 +18,10 @@ open Finset
 
 namespace Zarankiewicz
 
-/-- Čulík's theorem for oriented rectangles. Once there are enough columns
-for `l` copies of each `r + 1`-set, every extra column contributes `r` ones. -/
+/-- The extremal form of Čulík's many-column formula for oriented rectangles.
+Once there are enough columns for `l` copies of each `r + 1`-set, every extra
+column contributes `r` ones. This statement includes boundary sizes where
+the forbidden rectangle cannot fit in the matrix. -/
 theorem isGreatest_culik (m n r l : ℕ) (hr : r ≤ m)
     (hn : m.choose (r + 1) * l ≤ n) :
     IsGreatest {e : ℕ | ∃ B : Fin n → Finset (Fin m),

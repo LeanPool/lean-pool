@@ -85,17 +85,23 @@ variable [Finite V]
 
 /-- A uniform indexed design with constant row-set multiplicity maximizes the
 total size among all systems with the same types and the same multiplicity cap. -/
-theorem sum_card_le_of_design (B D : I → Finset V) (k r l : ℕ) (hr : 0 < r) (hk : r ≤ k)
+theorem sum_card_le_of_design (B D : I → Finset V) (k r l : ℕ) (hk : r ≤ k)
     (cap : ∀ A : Finset V, A.card = r + 1 → (univ.filter fun i => A ⊆ B i).card ≤ l)
     (uniform : ∀ i, (D i).card = k)
     (balanced : ∀ A : Finset V, A.card = r + 1 → (univ.filter fun i => A ⊆ D i).card = l) :
     ∑ i, (B i).card ≤ ∑ i, (D i).card := by
   let : Fintype V := Fintype.ofFinite V
-  have he := (roman_eq_iff D k r l hr hk (fun A h => (balanced A h).le)).2
-    ⟨fun i => Or.inl (uniform i), balanced⟩
-  have hb := roman B k r l cap
-  rw [← he] at hb
-  exact Nat.le_of_mul_le_mul_right (Nat.le_of_add_le_add_right hb) (Nat.choose_pos hk)
+  have weight : ∑ i, (D i).card = Fintype.card I * k := by
+    simp only [uniform, sum_const, card_univ, Nat.nsmul_eq_mul]
+  have saturation : Fintype.card I * k.choose (r + 1) =
+      (Fintype.card V).choose (r + 1) * l := by
+    have count := sum_choose_eq_sum_codegrees D (r + 1)
+    rw [sum_congr rfl (fun A hA => balanced A (mem_powersetCard.mp hA).2)] at count
+    simpa only [uniform, sum_const, card_univ, card_powersetCard, Nat.nsmul_eq_mul] using count
+  have bound := roman B k r l cap
+  rw [← saturation, add_comm (Fintype.card I * k.choose (r + 1)), ← Nat.mul_assoc,
+    ← weight] at bound
+  exact Nat.le_of_mul_le_mul_right (Nat.le_of_add_le_add_right bound) (Nat.choose_pos hk)
 
 /-- At the parameters of a uniform design, every maximizing competitor is
 itself uniform and balanced, with the same parameters. -/

@@ -1,12 +1,14 @@
 slug: zarankiewicz
 title: Roman's Zarankiewicz bound and extremal incidence designs
 summary: >-
-  Proves Roman's forbidden-rectangle inequality for indexed incidence matrices
-  and transfers it to Mathlib's graph-theoretic Zarankiewicz function. Describes
-  equality before rounding, proves Čulík's exact formula in the many-column
-  range, and shows that incidence matrices of arbitrary finite projective planes
-  reach the square rectangle-free maximum. A separate double count gives
-  replication identities for arbitrary-strength uniform indexed designs.
+  Proves a denominator-cleared form of Roman's forbidden-rectangle inequality
+  for indexed incidence matrices and transfers it to Mathlib's graph-theoretic
+  Zarankiewicz function. For r ≤ k the inequality bounds the count of ones or
+  edges. The development describes equality before rounding, proves the
+  extremal form of Čulík's many-column formula with boundary cases, and extends
+  Reiman's square construction to arbitrary finite projective planes. A
+  separate double count gives replication identities for arbitrary-strength
+  uniform indexed designs.
 branch: extremal combinatorics
 entry_module: LeanPool.Zarankiewicz
 authors:
@@ -34,8 +36,9 @@ main_results:
 - declaration: Zarankiewicz.roman
   informal: >-
     For a matrix with m rows, n columns and e ones, excluding an all-ones
-    rectangle on r + 1 rows and l + 1 columns gives Roman's binomial upper
-    bound for every natural supporting degree k.
+    rectangle on r + 1 rows and l + 1 columns gives the denominator-cleared
+    binomial inequality for every natural k. When r ≤ k, its coefficient
+    on e is positive and it yields Roman's upper bound.
 - declaration: Zarankiewicz.roman_eq_iff
   informal: >-
     For 1 ≤ r ≤ k, equality in the unrounded inequality holds exactly when
@@ -43,17 +46,21 @@ main_results:
     exactly l columns.
 - declaration: SimpleGraph.zarankiewicz_roman
   informal: >-
-    The same inequality bounds Mathlib's extremal edge count for a complete
-    bipartite forbidden subgraph.
+    The denominator-cleared inequality holds for Mathlib's extremal edge
+    count for a complete bipartite forbidden subgraph for every natural k.
+    It gives an upper bound on that count when r ≤ k.
 - declaration: Zarankiewicz.isGreatest_culik
   informal: >-
-    If r ≤ m and there are at least l times the number of (r + 1)-subsets
-    of the rows many columns, the maximum is n r plus that threshold.
+    For an oriented forbidden rectangle, if r ≤ m and n ≥ l times the
+    number of (r + 1)-subsets of the rows, the maximum is n r plus that
+    threshold. This is the extremal form of Čulík's forcing threshold on
+    admissible sizes and includes cases where the forbidden rectangle cannot fit.
 - declaration: Configuration.ProjectivePlane.isGreatest_rectangleFree
   informal: >-
     On the point and line types of a finite projective plane of order q,
     the rectangle-free maximum is (q² + q + 1)(q + 1), attained by its
-    incidence matrix.
+    incidence matrix. This extends Reiman's finite-field construction to
+    every finite projective plane.
 - declaration: IncidenceSystem.IsUniform.replication_eq_div
   informal: >-
     In a t-(v,k,l) indexed design with t ≤ k, the number of blocks

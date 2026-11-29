@@ -19,6 +19,10 @@ namespace Zarankiewicz
 /-- The translates of the cyclic difference set {0,1,3} in ℤ/7ℤ. -/
 def fanoColumn (i : Fin 7) : Finset (Fin 7) := {i, i + 1, i + 3}
 
+@[simp] theorem mem_fanoColumn {i x : Fin 7} :
+    x ∈ fanoColumn i ↔ x = i ∨ x = i + 1 ∨ x = i + 3 := by
+  simp [fanoColumn]
+
 private theorem fano_pair_check :
     ∀ x y : Fin 7, x ≠ y →
       (univ.filter fun i => {x, y} ⊆ fanoColumn i).card = 1 := by decide +kernel

@@ -29,11 +29,19 @@ MSC: 05D05, 05B05, 05B25
 /-! ## References
 
 * Steven Roman, [A problem of Zarankiewicz](https://doi.org/10.1016/0097-3165(75)90007-2),
-  Journal of Combinatorial Theory, Series A 18 (1975), 187–198.
-* Karel Čulík, [Teilweise Lösung eines verallgemeinerten Problems von K. Zarankiewicz]
-  (https://doi.org/10.4064/ap-3-1-165-168), Annales Polonici Mathematici 3 (1956), 165–168.
+  Journal of Combinatorial Theory, Series A 18 (1975), 187–198. Theorem 1 gives the upper bound
+  in the range `r ≤ k`. Lean clears the denominator and proves the resulting inequality
+  for every natural `k`.
+* Karel Čulík, [Teilweise Lösung](https://doi.org/10.4064/ap-3-1-165-168),
+  Annales Polonici Mathematici 3 (1956), 165–168. On admissible sizes, complementing the
+  entries and subtracting one from the forcing threshold gives the extremal maximum.
+  Lean includes cases where the forbidden rectangle cannot fit.
 * István Reiman, [Über ein Problem von K. Zarankiewicz](https://doi.org/10.1007/BF02020254),
-  Acta Mathematica Academiae Scientiarum Hungaricae 9 (1958), 269–273.
+  Acta Mathematica Academiae Scientiarum Hungaricae 9 (1958), 269–273. The square equality
+  construction uses a projective plane over a finite field. Lean permits arbitrary finite
+  projective planes, including non-Desarguesian ones.
 * Noam Elkies, [Math 165 course notes](https://people.math.harvard.edu/~elkies/M165.24/notes.html),
-  design parameters and the count of blocks containing a fixed subset.
+  design parameters and the count of blocks containing a fixed subset. The arbitrary-strength
+  identity specializes to the singleton replication formula for two-designs, also developed in
+  [Tau Ceti](https://github.com/TauCetiProject/TauCeti/blob/28888d633efccda84025ae07299d1c0e3a7b97da/TauCeti/Combinatorics/Design/Basic.lean#L156-L161).
 -/
