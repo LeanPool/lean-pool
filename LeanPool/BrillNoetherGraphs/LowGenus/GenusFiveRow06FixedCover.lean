@@ -231,6 +231,33 @@ private noncomputable def decidableRow06Tree (tree : CompactCellTree)
 
 attribute [local instance 2000] decidableRow06Tree
 
+private def cellConeAtBlocked (index : ℕ) : List (ExplicitPotential.AffineForm 12) :=
+  (List.lookupChunksByBlock cellBlocks index
+    { divisor := fun _ => 0
+      witness := fun _ =>
+        { alpha := fun _ => 0
+          beta := fun _ => 0
+          potential := fun _ => 0 }
+      cone := [] }).cone
+
+private theorem cellConeAtBlocked_eq (index : ℕ) :
+    cellConeAtBlocked index = CellTree.coneAt cells index := by
+  unfold cellConeAtBlocked
+  rw [List.lookupChunksByBlock_eq]
+  exact cellConeAt_eq index
+
+-- Decide the original proposition through the lookups with shared prefixes.
+@[instance_reducible]
+private noncomputable def decidableRow06TreeBlocked (tree : CompactCellTree)
+    (forms active : List (ExplicitPotential.AffineForm 12)) :
+    Decidable (tree.checkPaired forms farkasReceiptLookup cells active = true) :=
+  @decidable_of_iff _ (tree.checkPaired forms farkasReceiptBlockedLookup cells active = true)
+    (by rw [farkasReceiptBlockedLookup_eq])
+    (CompactCellTree.decidableCheckPairedKernelWithLookup tree forms farkasReceiptBlockedLookup
+      cells active 483 cellConeAtBlocked cells_count cellConeAtBlocked_eq)
+
+attribute [local instance 2010] decidableRow06TreeBlocked
+
 private theorem treePart0_check_paired :
     treePart0.checkPaired splitForms farkasReceiptLookup cells
       ((((base ++ [aff [0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0]]) ++ [aff [0, 0, 0, 0, 0, 0, 0, 0,

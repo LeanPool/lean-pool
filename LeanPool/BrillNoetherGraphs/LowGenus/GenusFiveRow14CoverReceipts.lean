@@ -799,4 +799,12 @@ theorem farkasReceiptLookup_eq_getD (index : ℕ) :
   rw [hTable] at hLookup
   exact hLookup
 
+/-- Receipt lookup with shared prefixes inside the existing blocks. -/
+def farkasReceiptBlockedLookup (index : ℕ) : Certificate.AffineCover.FarkasData :=
+  List.lookupChunksByBlock farkasReceiptChunks index { terms := [] }
+
+theorem farkasReceiptBlockedLookup_eq : farkasReceiptBlockedLookup = farkasReceiptLookup := by
+  funext index
+  exact List.lookupChunksByBlock_eq farkasReceiptChunks index { terms := [] }
+
 end AtanasovRanganathan.GenusFiveRow14FixedCover
