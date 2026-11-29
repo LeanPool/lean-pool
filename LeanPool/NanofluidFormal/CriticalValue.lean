@@ -16,8 +16,9 @@ Proposition 5(2) of the paper, ODE part, for `F = ξ + S`:
   (`prop5_resonance_two`). With `prop5_S0_ge_one` and `Exact.selected_problem`, this shows that
   `μ = 2` is the first `μ ≥ 0` with `H_f(0) = 0`, i.e. the first resonance `q₁ = 2ε`.
 
-The spectral statement of Proposition 4 (that the resonances are the Dirichlet eigenvalues of
-`T = -d²/dξ² + V`) is not formalized; see `FORMALIZATION.md`.
+That the resonances are exactly the Dirichlet eigenvalues is proved in `StartupSpectral.lean`
+(`Spectral.prop4_eigen`, `Spectral.prop4_S0`), directly for the ODE rather than for the operator
+`T = -d²/dξ² + V`.
 -/
 
 @[expose] public section

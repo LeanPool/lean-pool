@@ -14,11 +14,11 @@ Consequences of the closed form of Proposition 5 for `S = 0` (`paper/main.tex`, 
 
   `Nu*(μ) = √(2 A₅ Pr D) · Γ(1 - μ/2) / Γ((1 - μ)/2)`.
 
-**Scope.** The derivation of this closed form from the selected boundary-value problem uses
-Hermite functions `H_ν` of non-integer order, which are not available in Mathlib; it is *not*
-formalized.  The closed form is taken here as a definition, and we formalize what the paper
-deduces from it with the Gamma function alone: the sign structure in Proposition 5(2) and the
-`S = 0` statements of Corollary 2.  At `μ = 1` the paper's value `Nu* = 0` is the value of the
+**Scope.** In this file the closed form is taken as a definition (`NuStar`), and we prove what
+the paper deduces from it with the Gamma function alone: the sign structure in Proposition 5(2)
+and the `S = 0` statements of Corollary 2. Its derivation from the selected boundary-value problem
+is proved elsewhere in this project: `HermiteSelected.selected_solution` (`0 ≤ μ < 1`) and
+`HermiteAll.prop5_S0_all` (every `μ ≥ 0`), with Hermite functions of every real order.  At `μ = 1` the paper's value `Nu* = 0` is the value of the
 entire function `1/Γ` at `0`; we prove it as a limit, so it does not rely on Mathlib's
 convention `Γ(0) = 0`.
 -/

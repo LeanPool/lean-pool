@@ -29,9 +29,11 @@ with `φ(0) = 0` and `∫ ρφ² < ∞`. We prove:
   state is `ξ e^{-εξ²/2}` (`q₁ = 2ε`), and for every `μ > 2` the selected solution changes sign.
   This completes Proposition 5(2) on the ODE side.
 
-Not formalized: that `T` is self-adjoint with purely discrete spectrum (in particular, existence of
-a ground state for a general drift), and the parabolic statements (convergence of the start-up
-solution, growth for `q > q₁`), which need semigroup theory. See `FORMALIZATION.md`.
+Proved in later files of this project: existence of a ground state for a general drift
+(`GroundStateExistence.exists_groundState`), the full Dirichlet spectrum
+(`Spectrum.prop4_spectrum`), and the start-up statements (`StartupEvolution`, `StartupGrowth`,
+`StartupExplicit`, `Uniqueness`). Not formalized: the operator `T` itself (self-adjointness and the
+unitary map to `L²(0, ∞)`); the spectral statements are proved directly for the ODE.
 -/
 
 @[expose] public section

@@ -18,7 +18,8 @@ prove
 * `g` is continuous and strictly increasing on `[0, 1)`, `g(0) = 0`, `g → ∞` as `μ → 1⁻`;
 * hence for every `A₆/D > 0` there is a unique `μ* ∈ (0, 1)` with `g(μ*) = A₆/D`, and a higher
   conductivity lowers `Nu*` iff `μ > μ*`.
-The quoted numerical values `μ* = 0.3967, 0.3198, 0.2546` are not formalized.
+The quoted numerical values `μ* = 0.3967, 0.3198, 0.2546` are certified in `MuStarNumeric.lean`
+(`MuStar.prop5_3_values`).
 As in `ExactSelected.lean`, the closed form itself is taken as a definition.
 -/
 
