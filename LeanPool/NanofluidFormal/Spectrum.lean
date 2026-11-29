@@ -1160,15 +1160,14 @@ theorem eigen_infinite (hF : Drift F F' δ) (hε : 0 < ε) :
   have := hM ⟨_, _, muK_eigen hF hε hk⟩
   linarith
 
-/-- **Proposition 4: the spectrum of `T`, for a general drift.** Under `Drift` and `ε > 0`, the
-Dirichlet eigenvalues `q = εμ` form an infinite sequence `q₁ < q₂ < ⋯ → ∞`:
+/-- **Dirichlet ODE eigenvalues for a general drift (Proposition 5.7).** Under `Drift`
+and `ε > 0`, the square-integrable Dirichlet solutions have the following properties:
 1. the least eigenvalue `μ₁ > 0` has an eigenfunction positive on `(0, ∞)`;
-2. every bounded set of eigenvalues is finite (no finite accumulation point);
+2. every bounded set of eigenvalues is finite;
 3. the set of eigenvalues is infinite and unbounded above;
 4. every eigenvalue is simple;
 5. eigenfunctions of larger eigenvalues have strictly more zeros in `(0, ∞)`.
-The paper obtains discreteness from a compact embedding. Here it follows from Sturm oscillation
-theory. -/
+The proof uses Sturm oscillation and shooting. The statement concerns the ODE eigenvalue set. -/
 theorem prop4_spectrum (hF : Drift F F' δ) (hε : 0 < ε) :
     ∃ μ₁, 0 < μ₁ ∧ (∃ φ φ', IsEigen F ε μ₁ φ φ' ∧ ∀ ξ, 0 < ξ → 0 < φ ξ) ∧
       (∀ μ, (∃ φ φ', IsEigen F ε μ φ φ') → μ₁ ≤ μ) ∧

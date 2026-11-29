@@ -5,20 +5,16 @@ Authors: Bibek Nagpal
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
-public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Complex.RealDeriv
+public import TauCeti.Analysis.SpecialFunctions.Gamma.Real
 
 /-!
 The real digamma function `ψ = Γ'/Γ` on `(0, ∞)`.
 
-Mathlib provides `Complex.digamma` but no real-variable theory.  We prove, without any series
-manipulation of `Γ` itself:
+The recurrence and monotonicity follow from Tau Ceti's real digamma API. We also prove:
 
-* `psi_add_one`: `ψ(x + 1) = ψ(x) + 1/x`;
-* `psi_monotoneOn`: `ψ` is nondecreasing on `(0, ∞)` (from log-convexity of `Γ`);
 * `psi_continuousOn`: `ψ` is continuous on `(0, ∞)` (via the holomorphy of `Γ`);
 * `tendsto_halfShift_sum`: for `b > 0`,
   `ψ(b + ½) - ψ(b) = lim_n Σ_{k<n} (1/(b+k) - 1/(b+k+½))`;
@@ -45,38 +41,22 @@ lemma hasDerivAt_Gamma {x : ℝ} (hx : 0 < x) : HasDerivAt Gamma (deriv Gamma x)
 
 /-- `ψ(x + 1) = ψ(x) + 1/x`. -/
 theorem psi_add_one {x : ℝ} (hx : 0 < x) : psi (x + 1) = psi x + 1 / x := by
-  have h1 : HasDerivAt (fun y => Gamma (y + 1)) (deriv Gamma (x + 1)) x :=
-    (hasDerivAt_Gamma (by linarith : 0 < x + 1)).comp_add_const x 1
-  have h2 : HasDerivAt (fun y => y * Gamma y) (1 * Gamma x + x * deriv Gamma x) x :=
-    (hasDerivAt_id x).fun_mul (hasDerivAt_Gamma hx)
-  have hev : (fun y => Gamma (y + 1)) =ᶠ[𝓝 x] fun y => y * Gamma y := by
-    filter_upwards [Ioi_mem_nhds hx] with y hy
-    exact Gamma_add_one (ne_of_gt hy)
-  have key := h1.unique (h2.congr_of_eventuallyEq hev)
-  have hG := (Gamma_pos_of_pos hx).ne'
-  simp only [psi]
-  rw [key, Gamma_add_one hx.ne']
-  field_simp
-  ring
+  simpa only [psi, Real.digamma_def, logDeriv_apply] using
+    Real.digamma_apply_add_one (not_neg_nat hx)
 
 /-- `ψ(x + n) = ψ(x) + Σ_{k<n} 1/(x + k)`. -/
 theorem psi_add_nat {x : ℝ} (hx : 0 < x) (n : ℕ) :
     psi (x + n) = psi x + ∑ k ∈ Finset.range n, 1 / (x + k) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    have hxn : 0 < x + n := by have : (0 : ℝ) ≤ n := n.cast_nonneg; linarith
-    rw [Finset.sum_range_succ, ← add_assoc, ← ih, ← psi_add_one hxn]
-    push_cast; ring_nf
+  simpa only [one_div, psi, Real.digamma_def, logDeriv_apply] using
+    Real.digamma_apply_add_nat (not_neg_nat hx) n
 
 /-- `ψ` is nondecreasing on `(0, ∞)`. -/
 theorem psi_monotoneOn : MonotoneOn psi (Ioi 0) := by
-  have hd : ∀ x ∈ Ioi (0 : ℝ), HasDerivAt (log ∘ Gamma) (psi x) x := fun x hx =>
-    (hasDerivAt_Gamma hx).log (Gamma_pos_of_pos hx).ne'
-  have hmono := convexOn_log_Gamma.monotoneOn_deriv fun x hx => (hd x hx).differentiableAt
-  intro a ha b hb hab
-  have := hmono ha hb hab
-  rwa [(hd a ha).deriv, (hd b hb).deriv] at this
+  have equality : psi = Real.digamma := by
+    funext x
+    simp only [psi, Real.digamma_def, logDeriv_apply]
+  rw [equality]
+  exact Real.monotoneOn_digamma
 
 /-- `ψ` is continuous on `(0, ∞)`. -/
 theorem psi_continuousOn : ContinuousOn psi (Ioi 0) := by

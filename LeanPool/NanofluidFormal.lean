@@ -46,7 +46,7 @@ public import LeanPool.NanofluidFormal.Spectrum
 /-!
 # Selection, resonance and start-up in nanofluid boundary-layer energy equations
 
-Source: url:https://github.com/bibek-nagpal/nanofluid-boundary-layer-analysis
+Source: url:https://github.com/bibek-nagpal/nanofluid-boundary-layer-analysis/blob/78f95826fc664df092957a856c3b5771a8190390/paper/main.pdf
 Authors: Bibek Nagpal
 Status: verified
 Main declarations: `Nanofluid.Spectrum.prop4_spectrum`, `Nanofluid.Uniqueness.prop4_S0_wellposed`
