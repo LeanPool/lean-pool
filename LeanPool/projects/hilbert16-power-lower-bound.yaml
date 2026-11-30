@@ -38,8 +38,9 @@ main_results:
     exponent from the Perron growth rate of the iteration.
 - declaration: Hilbert16.root_certification
   informal: >
-    The specified exponential template has at least 367 pairwise distinct real roots
-    with nonzero derivative, as certified by directed integer interval arithmetic.
+    There are positive dyadic parameters for a 49-pair exponential template with
+    at least 367 pairwise distinct roots in (-22, 22), each with nonzero derivative.
+    Directed integer interval arithmetic certifies these witnesses.
 tags:
 - dynamical-systems
 - polynomial-vector-fields
