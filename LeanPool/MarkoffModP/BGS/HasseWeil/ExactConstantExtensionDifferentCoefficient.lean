@@ -12,6 +12,8 @@ public import LeanPool.MarkoffModP.BGS.HasseWeil.ExactConstantExtensionInfinityP
 public import LeanPool.MarkoffModP.BGS.HasseWeil.ExactConstantExtensionGenusInvariance
 public import LeanPool.MarkoffModP.BGS.HasseWeil.IdealMultiplicityMap
 
+/- Modified for Lean Pool to use definitional equality in the normalization transport. -/
+
 /-!
 # Local different coefficients under exact constant extension
 
@@ -783,11 +785,9 @@ private theorem exactConstantExtension_presented_totalDifferentMultiplicity_eq_f
       a hAlgebra inferInstance inferInstance
   have hUpstairs :
       exactConstantExtensionUpstairsFinitePlace C S N hExact q =
-        heightOneSpectrumEquivOfAlgEquiv e q := by
-    simpa [e, a, hAlgebra,
-      integralClosureAlgEquivRatFuncFiniteOfAlgebraMap] using
-        (exactConstantExtensionUpstairsFinitePlace_eq_compatibleNormalizationTransport
-          C S N hExact q)
+        heightOneSpectrumEquivOfAlgEquiv e q :=
+    exactConstantExtensionUpstairsFinitePlace_eq_compatibleNormalizationTransport
+      C S N hExact q
   rw [exactConstantExtensionPresentedUpstairsPlaceEquiv_apply]
   simp only [exactConstantExtensionPresentedUpstairsPlace,
     exactConstantExtensionPresentedDownstairsPlace,

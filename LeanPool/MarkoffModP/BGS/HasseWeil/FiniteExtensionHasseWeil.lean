@@ -12,6 +12,8 @@ public import LeanPool.MarkoffModP.BGS.HasseWeil.ExactConstantExtensionNormalClo
 public import LeanPool.MarkoffModP.BGS.HasseWeil.FiniteExtensionDivisibleErrorFromConstantBase
 public import LeanPool.MarkoffModP.BGS.HasseWeil.FiniteFieldDivisibleExtension
 
+/- Modified for Lean Pool to rewrite the constant-field extension degree directly. -/
+
 /-!
 # Hasse--Weil for finite separable function-field extensions
 
@@ -469,9 +471,12 @@ theorem exactConstantExtensionClosedPlaceError_le_normalClosureConstants
         K F Cbig hExact).symm.trans
         (normalClosureOriginalCompositum_rationalPlaceCount_eq_originalExactExtensionCount
           K F Cbig hExact)
-    convert htransport using 2
-    simpa only [Cbig, Nat.mul_assoc] using
-      (FiniteField.finrank_extension C p (2 * (H * n))).symm
+    let : Module C Cbig := Algebra.toModule
+    have hdegree : Module.finrank C Cbig = 2 * H * n := by
+      simpa only [Cbig, Nat.mul_assoc] using
+        FiniteField.finrank_extension C p (2 * (H * n))
+    rw [← hdegree]
+    exact htransport
   change |(exactConstantExtensionClosedPlaceExtensionCount C Cbig M hExactM 1 : ℝ) -
       (Nat.card C : ℝ) ^ (2 * H * n) - 1| ≤
     2 * (D : ℝ) ^ 2 + 2 * (D : ℝ) ^ 3 +

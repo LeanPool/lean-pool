@@ -14,6 +14,8 @@ public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.LinearAlgebra.Dimension.Localization
 public import Mathlib.RingTheory.RamificationInertia.Basic
 
+/- Modified for Lean Pool to compose the residue algebra maps directly. -/
+
 /-!
 # Rational normalization places and affine exceptional fibers
 
@@ -942,16 +944,12 @@ theorem planeCurveGoodRationalFinitePlaceCenter_secondCoordinate_residue
         (ratFuncSpecialization_comp_polynomial_algebraMap
           (planeCurveFunction f 0) hx)
       simpa [E, planeCurveFirstCoordinateRatFuncAlgebra] using h.symm)
-  let : IsScalarTower K K[X] E :=
-    IsScalarTower.of_algebraMap_eq' (by
-      ext c
-      rw [IsScalarTower.algebraMap_apply K (RatFunc K) E,
-        IsScalarTower.algebraMap_apply K K[X] (RatFunc K)]
-      rfl)
-  let : IsScalarTower K B E := IsScalarTower.of_algebraMap_eq' (by
-    ext c
-    rw [IsScalarTower.algebraMap_apply K K[X] E]
-    rfl)
+  let : IsScalarTower K K[X] E := IsScalarTower.of_algebraMap_eq fun c =>
+    (IsScalarTower.algebraMap_apply K (RatFunc K) E c).trans
+      (congrArg (algebraMap (RatFunc K) E)
+        (IsScalarTower.algebraMap_apply K K[X] (RatFunc K) c))
+  let : IsScalarTower K B E :=
+    IsScalarTower.of_algebraMap_eq (IsScalarTower.algebraMap_apply K K[X] E)
   dsimp only
   intro Q
   let V := HeightOneSpectrum.valuationSubringAtPrime E Q.1.1
@@ -969,10 +967,8 @@ theorem planeCurveGoodRationalFinitePlaceCenter_secondCoordinate_residue
   let : SMul K V := Algebra.toSMul
   let : Module K V := Algebra.toModule
   let : IsScalarTower K B V := IsScalarTower.of_algebraMap_eq' rfl
-  let : IsScalarTower K V E := IsScalarTower.of_algebraMap_eq' (by
-    ext c
-    rw [IsScalarTower.algebraMap_apply K B E]
-    rfl)
+  let : IsScalarTower K V E :=
+    IsScalarTower.of_algebraMap_eq (IsScalarTower.algebraMap_apply K B E)
   let m := IsLocalRing.maximalIdeal V
   have hglobalResidue : Function.Surjective
       (algebraMap K Q.1.1.asIdeal.ResidueField) :=
@@ -1149,16 +1145,12 @@ theorem exists_planeCurveGoodRationalFinitePlace_centeredCoordinateRingHom
         (ratFuncSpecialization_comp_polynomial_algebraMap
           (planeCurveFunction f 0) hx)
       simpa [E, planeCurveFirstCoordinateRatFuncAlgebra] using h.symm)
-  let : IsScalarTower K K[X] E :=
-    IsScalarTower.of_algebraMap_eq' (by
-      ext c
-      rw [IsScalarTower.algebraMap_apply K (RatFunc K) E,
-        IsScalarTower.algebraMap_apply K K[X] (RatFunc K)]
-      rfl)
-  let : IsScalarTower K B E := IsScalarTower.of_algebraMap_eq' (by
-    ext c
-    rw [IsScalarTower.algebraMap_apply K K[X] E]
-    rfl)
+  let : IsScalarTower K K[X] E := IsScalarTower.of_algebraMap_eq fun c =>
+    (IsScalarTower.algebraMap_apply K (RatFunc K) E c).trans
+      (congrArg (algebraMap (RatFunc K) E)
+        (IsScalarTower.algebraMap_apply K K[X] (RatFunc K) c))
+  let : IsScalarTower K B E :=
+    IsScalarTower.of_algebraMap_eq (IsScalarTower.algebraMap_apply K K[X] E)
   dsimp only
   intro Q
   let V := HeightOneSpectrum.valuationSubringAtPrime E Q.1.1
@@ -1176,10 +1168,8 @@ theorem exists_planeCurveGoodRationalFinitePlace_centeredCoordinateRingHom
   let : SMul K V := Algebra.toSMul
   let : Module K V := Algebra.toModule
   let : IsScalarTower K B V := IsScalarTower.of_algebraMap_eq' rfl
-  let : IsScalarTower K V E := IsScalarTower.of_algebraMap_eq' (by
-    ext c
-    rw [IsScalarTower.algebraMap_apply K B E]
-    rfl)
+  let : IsScalarTower K V E :=
+    IsScalarTower.of_algebraMap_eq (IsScalarTower.algebraMap_apply K B E)
   let m := IsLocalRing.maximalIdeal V
   let xv : V := algebraMap K[X] V Polynomial.X
   have hxv : (xv : E) = planeCurveFunction f 0 := by
