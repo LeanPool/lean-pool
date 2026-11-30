@@ -41,7 +41,8 @@ variable (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
   {V : M → ℝ} (hV : MSmooth F V) {μ : Measure M} [IsFiniteMeasure μ]
   (hμ : IsWeightedVolume F μ V) (regular : HasContinuousDiffusion F hV hμ)
 
-private theorem norm_diffusionTestOrbit_le (f : testSub F M) {bound : ℝ}
+/-- A Markov test orbit is bounded by a uniform bound on its initial function. -/
+theorem norm_diffusionTestOrbit_le (f : testSub F M) {bound : ℝ}
     (hBound : ∀ y, ‖(f : M → ℝ) y‖ ≤ bound) (x : M) (t : ℝ≥0) :
     ‖diffusionTestOrbit F hV hμ regular f x t‖ ≤ bound := by
   let : IsMarkovKernel (diffusionTransitionKernel F hV hμ regular t) :=
