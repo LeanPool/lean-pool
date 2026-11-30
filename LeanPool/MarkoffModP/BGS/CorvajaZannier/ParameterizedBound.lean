@@ -9,6 +9,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic
 
+/- Modified for Lean Pool to use direct inequalities in the degree optimization. -/
+
 /-!
 # The parameterized numerical bound in Corvaja--Zannier Theorem 4
 
@@ -359,8 +361,10 @@ theorem theoremFour_parameterizedBound_of_propositionTwo
     rw [hkScaleCube, hhScaleCube]
     apply (div_le_div_iff₀ (by positivity : 0 < B * C)
       (by positivity : 0 < A * C)).2
-    nlinarith [mul_nonneg (sub_nonneg.mpr hAB)
-      (by positivity : 0 ≤ A ^ 2 + A * B + B ^ 2)]
+    calc
+      A ^ 2 * (A * C) = A ^ 3 * C := by rw [pow_succ A 2, mul_assoc]
+      _ ≤ B ^ 3 * C := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hAPos.le hAB 3) hCPos.le
+      _ = B ^ 2 * (B * C) := by rw [pow_succ B 2, mul_assoc]
   have hxKLeXH : xK ≤ xH :=
     mul_le_mul_of_nonneg_left hkScaleLeHScale ht.le
   have hkh : k ≤ h := by
@@ -373,7 +377,7 @@ theorem theoremFour_parameterizedBound_of_propositionTwo
   have hCommonCubeLt : (2 * t * (A * hScale)) ^ 3 < (P + A + B) ^ 3 := by
     have hdiv : 8 * t ^ 3 * (A * B) ^ 2 / C < (P + A + B) ^ 3 := by
       apply (div_lt_iff₀ hCPos).2
-      nlinarith [hSizeCross]
+      simpa only [mul_comm (8 * t ^ 3)] using hSizeCross
     calc
       (2 * t * (A * hScale)) ^ 3 =
           8 * t ^ 3 * (A * B) ^ 2 / C := by
@@ -400,9 +404,10 @@ theorem theoremFour_parameterizedBound_of_propositionTwo
     have htA : t ^ 3 * A ^ 2 < 8 * (B * C) :=
       (div_lt_iff₀ (by positivity : 0 < B * C)).mp htkCube
     have htACube : t ^ 3 * A ^ 3 < 8 * base := by
-      have := mul_lt_mul_of_pos_left htA hAPos
-      dsimp [base]
-      nlinarith
+      calc
+        t ^ 3 * A ^ 3 = (t ^ 3 * A ^ 2) * A := by rw [pow_succ A 2, mul_assoc]
+        _ < (8 * (B * C)) * A := mul_lt_mul_of_pos_right htA hAPos
+        _ = 8 * base := by unfold base; ac_rfl
     have hACube : A ^ 3 < 8 * base / t ^ 3 := by
       apply (lt_div_iff₀ (by positivity : 0 < t ^ 3)).2
       simpa [mul_comm] using htACube
