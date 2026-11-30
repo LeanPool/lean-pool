@@ -1,0 +1,53 @@
+slug: discrete-hudson
+title: The discrete Hudson theorem for odd-dimensional quantum systems
+summary: Characterizes pure stabilizer states by nonnegativity of the discrete Wigner
+  function for any number of qudits of any odd local dimension, including composite
+  dimensions. Develops Weyl operators, phase-point operators, and finite character
+  orthogonality on the same phase space.
+branch: mathematical physics
+entry_module: LeanPool.DiscreteHudson
+authors:
+- Zayn Blore
+source:
+  title: Hudson's theorem for finite-dimensional quantum systems
+  arxiv: quant-ph/0602001
+  doi: 10.1063/1.2393152
+  url: https://github.com/zblore/discrete-hudson-lean/tree/4f57f08b9ccbf907e3cde2556a053440a00c07de
+  github_repo: zblore/discrete-hudson-lean
+  commit: 4f57f08b9ccbf907e3cde2556a053440a00c07de
+  announcement_url: https://github.com/zblore/discrete-hudson-lean/commit/bb2229cec1914df3498bcd04b0e6f82192d3a5ac
+  announcement_date: "2026-11-25"
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- DiscreteHudson.discrete_hudson
+- DiscreteHudson.isStabilizerState_iff_exists_vec
+- DiscreteHudson.wigner_im
+- DiscreteHudson.wigner_eq
+main_results:
+- declaration: DiscreteHudson.discrete_hudson
+  informal: For odd local dimension, the Wigner function of a pure state is
+    everywhere nonnegative if and only if the state is a stabilizer state.
+    The Lean equivalence also applies to unnormalized vectors, including zero.
+  source_ref: Gross, Theorem 2. The proof uses phase-point operators along the
+    lines of Gross, Nezami and Walter, Section 8.1 (arXiv:1712.08628).
+- declaration: DiscreteHudson.isStabilizerState_iff_exists_vec
+  informal: The common eigenvalues of the Weyl operators of the stabilizer
+    subgroup can be written as a symplectic character of a phase-space vector.
+  source_ref: Gross, Lemma 8, for the character formulation.
+- declaration: DiscreteHudson.wigner_im
+  informal: Every Wigner value has zero imaginary part in odd local dimension.
+  source_ref: Gross, Theorem 6, item 2.
+- declaration: DiscreteHudson.wigner_eq
+  informal: The Wigner value is the normalized character sum of paired amplitudes
+    at displacements by half a position vector.
+  source_ref: Gross, Theorem 6, item 2, after reversing the summation variable.
+tags:
+- quantum-information
+- wigner-functions
+- stabilizer-states
+- finite-fourier-analysis
+msc:
+- 81S30
+- 81P45
