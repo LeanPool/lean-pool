@@ -859,6 +859,11 @@ private theorem leafOK_of_cost {W nv : Nat} {build : T → Option Row} {z : Nat}
     exact ⟨r, hb, valid_of_costEntries_lt (W := W) (z := z) (by omega),
       valid_of_costEntries_lt (W := W) (z := z) (by omega)⟩
 
+/-- A leaf cost below the penalty for an invalid row certifies the row and its indices. -/
+theorem LeafOK.of_cost_lt {W nv : Nat} {build : T → Option Row} {z : Nat} {t : T}
+    (h : leafCost W nv build z t < 2 ^ W) : LeafOK nv build z t :=
+  leafOK_of_cost h
+
 private theorem get_pack {W L D nv : Nat} {build : T → Option Row} {sel : Row → List (Nat × Nat)}
     (hsel : ∀ r, sel r = r.pos ∨ sel r = r.neg) (hL : nv ≤ L * 2 ^ D) {w : WTree T}
     (hw : w.Forall (LeafOK nv build)) {q : Nat} (hq : q < 2 ^ D) :

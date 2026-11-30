@@ -208,22 +208,31 @@ private theorem upperUnitSummary_eq :
       upperUnitSummary := by
   s4_check_equality
 
+private theorem rowIndicesChecked_of_summary {row : Option Row} {summary : PackedSummary}
+    (checked : rowSummary 1 row = summary) (cost : summary.cost < 2 ^ 256) :
+    rowIndicesChecked row = true := by
+  have leafCostBound : leafCost 256 params.nv (fun _ : Unit ↦ row) 1 () < 2 ^ 256 :=
+    (congrArg PackedSummary.cost checked).trans_lt cost
+  obtain ⟨entries, row_eq, positive, negative⟩ := LeafOK.of_cost_lt leafCostBound
+  change row = some entries at row_eq
+  rw [row_eq]
+  exact Bool.and_eq_true_iff.mpr
+    ⟨List.all_eq_true.mpr fun entry membership ↦ Nat.blt_eq.mpr (positive entry membership),
+     List.all_eq_true.mpr fun entry membership ↦ Nat.blt_eq.mpr (negative entry membership)⟩
+
 private theorem momentIndices :
     rowIndicesChecked (buildIntWithSharedDenominator params 0 0 .mlo) = true := by
-  -- Check the indices of the fixed 1,283-point grid row by kernel reduction.
-  decide +kernel
+  as_aux_lemma => exact rowIndicesChecked_of_summary momentUnitSummary_eq (by decide)
 
 private theorem lowerIndices :
     rowIndicesChecked (buildIntWithSharedDenominator params (caseY.get 0) (caseY.get 1)
       .caselo) = true := by
-  -- Check the indices of the fixed 1,283-point grid row by kernel reduction.
-  decide +kernel
+  as_aux_lemma => exact rowIndicesChecked_of_summary lowerUnitSummary_eq (by decide)
 
 private theorem upperIndices :
     rowIndicesChecked (buildIntWithSharedDenominator params (caseY.get 0) (caseY.get 1)
       .casehi) = true := by
-  -- Check the indices of the fixed 1,283-point grid row by kernel reduction.
-  decide +kernel
+  as_aux_lemma => exact rowIndicesChecked_of_summary upperUnitSummary_eq (by decide)
 
 /-- The checked common denominator of the coefficients of each interval-bound row. -/
 def gridCoefficientDenominator : Nat := 16384000000000000
