@@ -208,17 +208,15 @@ theorem normalized_integral_mode_pow_four
       rw [cos_pow_three]
       push_cast
       ring_nf]
-  have hcont : ∀ m : ℕ, Continuous (mode L m) := by
-    intro m
-    unfold mode
-    continuity
   rw [intervalIntegral.integral_add
       (f := fun y => (3 / 4 : ℝ) *
         (mode L n y * mode L n y))
       (g := fun y => (1 / 4 : ℝ) *
         (mode L (3 * n) y * mode L n y))
-      ((continuous_const.mul ((hcont n).mul (hcont n))).intervalIntegrable _ _)
-      ((continuous_const.mul ((hcont (3 * n)).mul (hcont n))).intervalIntegrable _ _),
+      ((continuous_const.mul
+        ((continuous_mode L n).mul (continuous_mode L n))).intervalIntegrable _ _)
+      ((continuous_const.mul
+        ((continuous_mode L (3 * n)).mul (continuous_mode L n))).intervalIntegrable _ _),
     intervalIntegral.integral_const_mul,
     intervalIntegral.integral_const_mul,
     integral_mode_mul_mode L hL,

@@ -83,16 +83,13 @@ theorem tsum_mul_tsum_bounded {ι ι' : Type*} (u : ι → ℝ) (v : ι' → ℝ
   ring
 
 theorem norm_cos_phase_le_one (L : ℝ) (n : ℕ) (x : ℝ) :
-    ‖Real.cos ((n : ℝ) * Real.pi * x / L)‖ ≤ 1 := by
-  simpa only [Real.norm_eq_abs] using
-    Real.abs_cos_le_one ((n : ℝ) * Real.pi * x / L)
+    ‖Real.cos ((n : ℝ) * Real.pi * x / L)‖ ≤ 1 :=
+  norm_mode_le_one L n x
 
 theorem norm_cos_phase_mul_le_one (L : ℝ) (q : ℕ × ℕ) (x : ℝ) :
     ‖Real.cos ((q.1 : ℝ) * Real.pi * x / L) *
-      Real.cos ((q.2 : ℝ) * Real.pi * x / L)‖ ≤ 1 := by
-  rw [norm_mul]
-  simpa only [one_mul] using mul_le_mul (norm_cos_phase_le_one L q.1 x)
-    (norm_cos_phase_le_one L q.2 x) (norm_nonneg _) (by norm_num)
+      Real.cos ((q.2 : ℝ) * Real.pi * x / L)‖ ≤ 1 :=
+  norm_pairMode_le_one L q x
 
 /-- Product of two absolutely summable cosine series, pointwise. -/
 theorem cosineSeries_mul_cosineSeries (L : ℝ) (u v : ℕ → ℝ)
@@ -283,8 +280,8 @@ theorem norm_sin_phase_le_one (L : ℝ) (n : ℕ) (x : ℝ) :
     Real.abs_sin_le_one ((n : ℝ) * Real.pi * x / L)
 
 theorem continuous_cos_phase (L : ℝ) (n : ℕ) :
-    Continuous fun x : ℝ => Real.cos ((n : ℝ) * Real.pi * x / L) := by
-  fun_prop
+    Continuous fun x : ℝ => Real.cos ((n : ℝ) * Real.pi * x / L) :=
+  continuous_mode L n
 
 theorem continuous_sin_phase (L : ℝ) (n : ℕ) :
     Continuous fun x : ℝ => Real.sin ((n : ℝ) * Real.pi * x / L) := by

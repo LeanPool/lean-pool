@@ -1,11 +1,11 @@
 slug: neumann-cosine
 title: Neumann cosine series and the discrete Neumann Laplacian
 summary: >-
-  Formalizes cosine-mode orthogonality and product integration on an interval,
+  Formalizes cosine-mode orthogonality and product integration on a positive-length interval,
   absolute coefficient summability and pointwise expansion for W^{2,1} and H²
   Neumann data, and a reflected-grid cosine eigenbasis. Proves convergence of
-  the discrete eigenvalues and of positive-mode minima for continuous
-  objectives with a positive linear lower bound.
+  the discrete eigenvalues and of positive-mode minima for objectives that
+  are continuous and have a positive linear lower bound on the positive reals.
 branch: analysis
 entry_module: LeanPool.NeumannCosine
 authors:
@@ -37,25 +37,26 @@ main_results:
     On a positive-length interval, a function and its first derivative with
     the stated absolute-continuity and homogeneous Neumann conditions have
     a pointwise expansion in their cosine coefficients.
-  source_ref: NeumannCosine/Coefficients.lean in the v0.1.0 release.
+  source_ref: https://github.com/chenle02/neumann-cosine-lean/blob/5187281bb6acc011251d1ac0ebd051337affca1e/NeumannCosine/Coefficients.lean#L380
 - declaration: NeumannCosine.Sobolev.H2Neumann.H2.hasSum_cosineCoeff
   informal: >-
     An H² function with the stated continuous representative of its first
     weak derivative vanishing at both endpoints has a continuous
     representative given pointwise by its cosine series.
-  source_ref: NeumannCosine/Sobolev/H2Neumann.lean in the v0.1.0 release.
+  source_ref: https://github.com/chenle02/neumann-cosine-lean/blob/5187281bb6acc011251d1ac0ebd051337affca1e/NeumannCosine/Sobolev/H2Neumann.lean#L146
 - declaration: NeumannCosine.Discrete.Laplacian.discreteCosineMode_exhaustion
   informal: >-
     The cosine modes of the reflected three-point Neumann operator form a
     basis of the real grid functions for a grid with at least one step and
     nonzero length.
-  source_ref: NeumannCosine/Discrete/Laplacian.lean in the v0.1.0 release.
+  source_ref: https://github.com/chenle02/neumann-cosine-lean/blob/5187281bb6acc011251d1ac0ebd051337affca1e/NeumannCosine/Discrete/Laplacian.lean#L301
 - declaration: NeumannCosine.Discrete.ModalMinimumLimit.discreteModalMin_tendsto
   informal: >-
-    For a real objective continuous at positive eigenvalues and bounded below
-    there by a positive linear function, the minimum over discrete positive
-    modes converges to the infimum over continuum positive modes.
-  source_ref: NeumannCosine/Discrete/ModalMinimumLimit.lean in the v0.1.0 release.
+    On an interval of positive length, the minimum over discrete positive modes
+    converges to the continuum positive-mode infimum if the real objective f is
+    continuous at every positive real x and Kx ≤ f(x) for every positive real x
+    for some K > 0.
+  source_ref: https://github.com/chenle02/neumann-cosine-lean/blob/5187281bb6acc011251d1ac0ebd051337affca1e/NeumannCosine/Discrete/ModalMinimumLimit.lean#L79
 tags:
 - Fourier-series
 - Sobolev-spaces

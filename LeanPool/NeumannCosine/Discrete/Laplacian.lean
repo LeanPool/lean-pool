@@ -89,11 +89,8 @@ def discreteCosineMode (N n : ℕ) : GridFunction N :=
 theorem cos_step_identity (x theta : ℝ) :
     2 * Real.cos x - Real.cos (x - theta) - Real.cos (x + theta) =
       4 * Real.sin (theta / 2) ^ 2 * Real.cos x := by
-  have hsc := Real.sin_sq_add_cos_sq (theta / 2)
   have hcos : Real.cos theta = 1 - 2 * Real.sin (theta / 2) ^ 2 := by
-    rw [show theta = 2 * (theta / 2) by ring, Real.cos_two_mul]
-    ring_nf at hsc ⊢
-    nlinarith
+    rw [← Real.cos_two_mul_eq_one_sub, two_mul, add_halves]
   rw [Real.cos_sub, Real.cos_add, hcos]
   ring
 
@@ -102,15 +99,15 @@ theorem cos_reflected_right_identity (n : ℕ) (theta : ℝ) :
     2 * Real.cos ((n : ℝ) * Real.pi) -
         2 * Real.cos ((n : ℝ) * Real.pi - theta) =
       4 * Real.sin (theta / 2) ^ 2 * Real.cos ((n : ℝ) * Real.pi) := by
-  have hsc := Real.sin_sq_add_cos_sq (theta / 2)
-  have hcos : Real.cos theta = 1 - 2 * Real.sin (theta / 2) ^ 2 := by
-    rw [show theta = 2 * (theta / 2) by ring, Real.cos_two_mul]
-    ring_nf at hsc ⊢
-    nlinarith
   have hsin : Real.sin ((n : ℝ) * Real.pi) = 0 := by
     simpa [mul_comm] using Real.sin_nat_mul_pi n
-  rw [Real.cos_sub, hsin, hcos]
-  ring_nf
+  have hShift : Real.cos ((n : ℝ) * Real.pi + theta) =
+      Real.cos ((n : ℝ) * Real.pi - theta) := by
+    rw [Real.cos_add, Real.cos_sub, hsin, zero_mul, sub_zero, add_zero]
+  calc
+    _ = 2 * Real.cos ((n : ℝ) * Real.pi) - Real.cos ((n : ℝ) * Real.pi - theta) -
+        Real.cos ((n : ℝ) * Real.pi + theta) := by rw [hShift]; ring
+    _ = _ := cos_step_identity _ _
 
 /-- Each discrete cosine mode `n ≤ N` is an eigenfunction of the reflected
 stencil with the discrete Neumann eigenvalue. -/
