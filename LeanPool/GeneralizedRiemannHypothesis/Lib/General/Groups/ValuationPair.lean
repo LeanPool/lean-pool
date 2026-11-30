@@ -108,7 +108,7 @@ section
 variable [Countable m] [Countable n] [Monoid R] [TopologicalSpace R] [ContinuousMul R]
   [MeasurableSpace R] [BorelSpace R]
 
--- Match the entrywise measure used by the derived matrix Borel space in GRH proofs.
+/-- The entrywise measurable space used by the matrix Borel-space instance in GRH proofs. -/
 scoped instance matrixEntryMeasurableSpace : MeasurableSpace (Matrix m n R) := .pi
 
 variable [SecondCountableTopology R] [Finite m] [Finite n] [Countable R] [LocallyCompactSpace R] in

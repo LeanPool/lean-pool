@@ -57,10 +57,12 @@ weight with integral one over each orbit. -/
 abbrev HasCutoff X [MeasurableSpace X] [SMul H X] := Fact
     (∃ β, IsCutoff (X := X) ν β)
 
-@[to_additive]
+/-- The action of a subgroup on its ambient group by left multiplication. -/
+@[to_additive /-- The action of an additive subgroup on its ambient group by translation. -/]
 scoped instance (priority := high) mulActionSubgroupSelf : MulAction N G := inferInstance
 
-@[to_additive]
+/-- Left multiplication by a member of a subgroup acts on the ambient group. -/
+@[to_additive /-- Translation by a member of an additive subgroup acts on the ambient group. -/]
 scoped instance (priority := high) smulSubgroupSelf : SMul N G := inferInstance
 
 /-- The measure `orbitMeasure` on G for counting measure on the subgroup N and μ on G: μ weighted by
