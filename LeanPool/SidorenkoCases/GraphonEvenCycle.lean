@@ -183,37 +183,8 @@ private lemma weighted_mean_pow_le_trace {N : ℕ} (hN : 0 < N)
     ((∑ i : Fin N, ∑ j : Fin N, M i j) / (N : ℝ)) ^ (2 * k) ≤ (M ^ (2 * k)).trace := by
   have : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
   have hM : M.IsHermitian := Matrix.isHermitian_iff_isSymm.mpr (by ext i j; exact hMsym j i)
-  let d := hM.eigenvalues
-  let U := hM.eigenvectorUnitary
-  let C := Unitary.conjStarAlgAut ℝ (Matrix (Fin N) (Fin N) ℝ) U
-  have hspec : M = C (diagonal d) := hM.spectral_theorem
-  obtain ⟨j, _, hj⟩ := Finset.exists_max_image univ d univ_nonempty
-  have hdiag : (d j • (1 : Matrix (Fin N) (Fin N) ℝ) - diagonal d).PosSemidef := by
-    rw [← diagonal_one, ← diagonal_smul, diagonal_sub]
-    exact Matrix.PosSemidef.diagonal fun i => by simpa [d] using sub_nonneg.mpr (hj i (mem_univ i))
-  have hpsd : (d j • (1 : Matrix (Fin N) (Fin N) ℝ) - M).PosSemidef := by
-    have he : C (d j • (1 : Matrix (Fin N) (Fin N) ℝ) - diagonal d) =
-        d j • (1 : Matrix (Fin N) (Fin N) ℝ) - M := by rw [map_sub, map_smul, map_one, ← hspec]
-    rw [← he]
-    exact hdiag.mul_mul_conjTranspose_same (U : Matrix (Fin N) (Fin N) ℝ)
-  have hbound := hpsd.dotProduct_mulVec_nonneg (1 : Fin N → ℝ)
-  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
-  have havg : (∑ i : Fin N, ∑ j : Fin N, M i j) / (N : ℝ) ≤ d j := by
-    rw [div_le_iff₀ hNpos]
-    simp only [dotProduct, Matrix.mulVec, Pi.one_apply, star_one, one_mul, mul_one,
-      Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_zero,
-      Finset.sum_sub_distrib, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte,
-      Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hbound
-    linarith
-  have hsum_nonneg : 0 ≤ (∑ i : Fin N, ∑ j : Fin N, M i j) / (N : ℝ) :=
-    div_nonneg (Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => hM0 i j) hNpos.le
-  calc ((∑ i : Fin N, ∑ j : Fin N, M i j) / (N : ℝ)) ^ (2 * k)
-      ≤ d j ^ (2 * k) := pow_le_pow_left₀ hsum_nonneg havg _
-    _ ≤ ∑ i : Fin N, d i ^ (2 * k) := Finset.single_le_sum
-        (f := fun i => d i ^ (2 * k)) (fun i _ => (even_two_mul k).pow_nonneg _) (mem_univ j)
-    _ = (M ^ (2 * k)).trace := by
-        rw [hspec, ← map_pow, diagonal_pow]
-        simp [C, Unitary.conjStarAlgAut_apply, Matrix.trace_mul_cycle]
+  simpa only [Fintype.card_fin] using SidorenkoCases.EC.mean_pow_le_trace M hM
+    (Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => hM0 i j) k
 
 theorem weighted_cycle_bound (k : ℕ) (hk : 1 ≤ k)
     (N : ℕ) (hN : 0 < N) (M : Matrix (Fin N) (Fin N) ℝ)

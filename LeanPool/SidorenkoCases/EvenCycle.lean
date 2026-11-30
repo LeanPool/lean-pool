@@ -83,41 +83,53 @@ theorem cycle_edge_count (n : ℕ) : (cycleGraph (n + 3)).edgeFinset.card = n + 
     smul_eq_mul] at h
   omega
 
+/-- For a real symmetric matrix of nonnegative total mass, the even trace moment
+bounds the corresponding power of the mean row sum. -/
+theorem mean_pow_le_trace {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (M : Matrix ι ι ℝ) (hM : M.IsHermitian) (hsum : 0 ≤ ∑ i, ∑ j, M i j) (k : ℕ) :
+    ((∑ i, ∑ j, M i j) / (Fintype.card ι : ℝ)) ^ (2 * k) ≤ (M ^ (2 * k)).trace := by
+  let d := hM.eigenvalues
+  let U := hM.eigenvectorUnitary
+  let C := Unitary.conjStarAlgAut ℝ (Matrix ι ι ℝ) U
+  have hspec : M = C (diagonal d) := hM.spectral_theorem
+  obtain ⟨j, _, hj⟩ := Finset.exists_max_image univ d univ_nonempty
+  have hdiag : (d j • (1 : Matrix ι ι ℝ) - diagonal d).PosSemidef := by
+    rw [← diagonal_one, ← diagonal_smul, diagonal_sub]
+    exact Matrix.PosSemidef.diagonal fun i => by simpa [d] using sub_nonneg.mpr (hj i (mem_univ i))
+  have hpsd : (d j • (1 : Matrix ι ι ℝ) - M).PosSemidef := by
+    have he : C (d j • (1 : Matrix ι ι ℝ) - diagonal d) =
+        d j • (1 : Matrix ι ι ℝ) - M := by rw [map_sub, map_smul, map_one, ← hspec]
+    rw [← he]
+    exact hdiag.mul_mul_conjTranspose_same (U : Matrix ι ι ℝ)
+  have hbound := hpsd.dotProduct_mulVec_nonneg (1 : ι → ℝ)
+  have hcard : (0 : ℝ) < Fintype.card ι := Nat.cast_pos.mpr Fintype.card_pos
+  have havg : (∑ i : ι, ∑ j : ι, M i j) / (Fintype.card ι : ℝ) ≤ d j := by
+    rw [div_le_iff₀ hcard]
+    simp only [dotProduct, Matrix.mulVec, Pi.one_apply, star_one, one_mul, mul_one,
+      Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_zero,
+      Finset.sum_sub_distrib, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte,
+      Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hbound
+    linarith
+  have hsum_nonneg : 0 ≤ (∑ i : ι, ∑ j : ι, M i j) / (Fintype.card ι : ℝ) :=
+    div_nonneg hsum hcard.le
+  calc ((∑ i : ι, ∑ j : ι, M i j) / (Fintype.card ι : ℝ)) ^ (2 * k)
+      ≤ d j ^ (2 * k) := pow_le_pow_left₀ hsum_nonneg havg _
+    _ ≤ ∑ i : ι, d i ^ (2 * k) := Finset.single_le_sum
+        (f := fun i => d i ^ (2 * k)) (fun i _ => (even_two_mul k).pow_nonneg _) (mem_univ j)
+    _ = (M ^ (2 * k)).trace := by
+        rw [hspec, ← map_pow, diagonal_pow]
+        simp [C, Unitary.conjStarAlgAut_apply, Matrix.trace_mul_cycle]
+
 theorem degree_mean_pow_le_trace {W : Type} [Fintype W] [DecidableEq W] [Nonempty W]
     (G : SimpleGraph W) [DecidableRel G.Adj] (k : ℕ) :
     ((Fintype.card G.Dart : ℝ) / Fintype.card W) ^ (2 * k) ≤
       (G.adjMatrix ℝ ^ (2 * k)).trace := by
-  classical
-  let A := G.adjMatrix ℝ
-  have hA : A.IsHermitian := Matrix.isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix
-  let d := hA.eigenvalues
-  let U := hA.eigenvectorUnitary
-  let C := Unitary.conjStarAlgAut ℝ (Matrix W W ℝ) U
-  have hspec : A = C (diagonal d) := hA.spectral_theorem
-  obtain ⟨j, _, hj⟩ := Finset.exists_max_image univ d univ_nonempty
-  have hdiag : (d j • (1 : Matrix W W ℝ) - diagonal d).PosSemidef := by
-    rw [← diagonal_one, ← diagonal_smul, diagonal_sub]
-    exact Matrix.PosSemidef.diagonal fun i => by simpa [d] using sub_nonneg.mpr (hj i (mem_univ i))
-  have hpsd : (d j • (1 : Matrix W W ℝ) - A).PosSemidef := by
-    have he : C (d j • (1 : Matrix W W ℝ) - diagonal d) =
-        d j • (1 : Matrix W W ℝ) - A := by rw [map_sub, map_smul, map_one, ← hspec]
-    rw [← he]
-    exact hdiag.mul_mul_conjTranspose_same (U : Matrix W W ℝ)
-  have hbound := hpsd.dotProduct_mulVec_nonneg (1 : W → ℝ)
-  have havg : (Fintype.card G.Dart : ℝ) / Fintype.card W ≤ d j := by
-    apply (div_le_iff₀ (Nat.cast_pos.mpr Fintype.card_pos)).mpr
+  have hA : (G.adjMatrix ℝ).IsHermitian :=
+    Matrix.isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix
+  have hsum : (Fintype.card G.Dart : ℝ) = ∑ i, ∑ j, G.adjMatrix ℝ i j := by
     rw [G.natCast_card_dart_eq_dotProduct]
-    simp [A, Matrix.sub_mulVec, Matrix.smul_mulVec, dotProduct, Finset.sum_sub_distrib] at hbound ⊢
-    linarith
-  have hpow : ((Fintype.card G.Dart : ℝ) / Fintype.card W) ^ (2 * k) ≤ d j ^ (2 * k) :=
-    pow_le_pow_left₀ (by positivity) havg _
-  calc
-    _ ≤ d j ^ (2 * k) := hpow
-    _ ≤ ∑ i, d i ^ (2 * k) := Finset.single_le_sum
-      (f := fun i => d i ^ (2 * k)) (fun i _ => (even_two_mul k).pow_nonneg _) (mem_univ j)
-    _ = (A ^ (2 * k)).trace := by
-      rw [hspec, ← map_pow, diagonal_pow]
-      simp [C, Unitary.conjStarAlgAut_apply, Matrix.trace_mul_cycle]
+    simp only [dotProduct, Matrix.mulVec, Pi.one_apply, mul_one]
+  exact hsum ▸ mean_pow_le_trace (G.adjMatrix ℝ) hA (by rw [← hsum]; positivity) k
 
 theorem proved (k : ℕ) (hk : 2 ≤ k)
     {W : Type} [Fintype W] [Nonempty W]
