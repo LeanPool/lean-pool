@@ -58,6 +58,7 @@ public import LeanPool.CutoffRigidity.Friedrichs.DiffusionDynkin
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionForm
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionKernelDerivative
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionPositivity
+public import LeanPool.CutoffRigidity.Friedrichs.DiffusionResolventLaplace
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionTestFunctions
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionTransitionKernel
 public import LeanPool.CutoffRigidity.Friedrichs.EnergyForm
@@ -66,6 +67,7 @@ public import LeanPool.CutoffRigidity.Friedrichs.FormSublevels
 public import LeanPool.CutoffRigidity.Friedrichs.FunctionalCalculusSemigroup
 public import LeanPool.CutoffRigidity.Friedrichs.PositiveContraction
 public import LeanPool.CutoffRigidity.Friedrichs.Resolvent
+public import LeanPool.CutoffRigidity.Friedrichs.ResolventLaplace
 public import LeanPool.CutoffRigidity.Friedrichs.SemigroupDerivative
 public import LeanPool.CutoffRigidity.Friedrichs.SemigroupPowers
 public import LeanPool.CutoffRigidity.Friedrichs.TransitionKernel

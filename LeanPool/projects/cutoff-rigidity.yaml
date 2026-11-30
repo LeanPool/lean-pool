@@ -24,6 +24,9 @@ summary: >-
   continuous representatives of the positive-time L² outputs, the semigroup
   is represented by Markov kernels that compose, preserve weighted volume, and
   satisfy the pointwise Dynkin identity on smooth compactly supported functions.
+  The Friedrichs resolvent is the Laplace transform of the semigroup. Under
+  the same continuous-representative input, the transition kernel formula
+  gives a continuous representative of the resolvent on test functions.
 branch: probability theory
 entry_module: LeanPool.CutoffRigidity
 authors:
@@ -68,6 +71,8 @@ main_declarations:
 - CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_markov
 - CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_invariant
 - CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_dynkin
+- CutoffRigidity.Riemann.Diff.FormData.resolvent_eq_laplace
+- CutoffRigidity.Riemann.Diff.diffusion_resolvent_laplace
 main_results:
 - declaration: CutoffRigidity.normalized_convexInteraction_theorem
   informal: >-
@@ -187,6 +192,21 @@ main_results:
     With continuous representatives at positive times, the same weighted
     Friedrichs transition kernels satisfy Dynkin’s integral identity at
     every starting point on every smooth compactly supported test function.
+- declaration: CutoffRigidity.Riemann.Diff.FormData.resolvent_eq_laplace
+  informal: >-
+    For every positive parameter, the Friedrichs resolvent on the Hilbert
+    space equals the Bochner integral of the contraction semigroup with the
+    corresponding exponential weight.
+  source_ref: CutoffRigidity/Riemann/DiffLap1.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.diffusion_resolvent_laplace
+  informal: >-
+    With continuous representatives of the positive-time semigroup, the
+    time Laplace transform of the weighted transition kernel applied to a
+    smooth compactly supported function is continuous in the starting point
+    and agrees almost everywhere with the Friedrichs resolvent.
+  source_ref: >-
+    Continuous-representative version of the Laplace argument in
+    CutoffRigidity/Riemann/DiffKer11.lean in the pinned upstream revision.
 tags:
 - curvature
 - spectral-gap
