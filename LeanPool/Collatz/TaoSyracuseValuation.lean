@@ -442,10 +442,8 @@ lemma geomVec_succ_snoc : ∀ k : ℕ,
 noncomputable def syrSum (N : ℕ) {k : ℕ} (a : Fin k → ℕ) : ZMod N :=
   ∑ i : Fin k, 3 ^ (k - 1 - i) * (2⁻¹ : ZMod N) ^ (vsum a - psum a i)
 
-/-- **Tao (1.22).** `Syrac(ℤ/3^k)`: the law of `∑_{i<k} 3^(k-1-i) 2^(-(a_i + ⋯ + a_{k-1}))`
-mod `3^k` for independent `a_i ~ Geom(2)`. Tao writes the sum with prefix sums
-`∑_m 3^(m-1) 2^(-a_{[1,m]})`; reversing the i.i.d. vector `a` turns one form into the other, so the
-two laws coincide. -/
+/-- **Tao (1.22).** The law of the offset map in (1.5), reduced modulo `3^k), for
+independent `a_i ~ Geom(2)`. The offset uses suffix sums `a_i + ⋯ + a_{k-1}`. -/
 noncomputable def Syrac (k : ℕ) : PMF (ZMod (3 ^ k)) := (geomVec k).map (syrSum (3 ^ k))
 
 lemma two_mul_inv_two {N : ℕ} (h : Nat.Coprime 2 N) : (2 : ZMod N) * 2⁻¹ = 1 := by

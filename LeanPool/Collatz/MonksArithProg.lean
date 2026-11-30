@@ -21,8 +21,10 @@ and Sec. 4 (Lemma 4.3, Theorem 4.1).
 Main results (namespace `Collatz.MonksAP`):
 * `exists_pred_mod`: if `3 ∤ m`, every residue class `a mod d` (`d ≥ 1`) contains arbitrarily
   large `y` with `T^K y = m` for some `K` (`T = kstepT`).
-* `conjecture_of_arith_prog`, `conjecture_iff_arith_prog` (Monks' theorem): the conjecture
-  holds iff it holds for the positive members of one progression `{a + d n : n ≥ 0}`, `d ≥ 1`.
+* `exists_merge` (Monks, Theorem 1.1): every positive orbit meets the orbit of a positive member
+  of the progression `{a + d n : n ≥ 0}`, with `d ≥ 1`.
+* `conjecture_of_arith_prog`, `conjecture_iff_arith_prog`: the convergence consequence of this
+  theorem. The conjecture holds iff it holds for the positive members of one such progression.
 * Analogues for the other two conjectures, from the same key lemma:
   `exists_unbounded_of_unbounded` (an unbounded positive orbit forces an unbounded orbit in
   the progression), `exists_not_reachesOne` (an orbit not reaching `1` merges with that of a
@@ -500,7 +502,8 @@ theorem exists_mod_three_ne (x : ℕ) (hx : 1 ≤ x) : ∃ i, step^[i] x % 3 ≠
 
 /-! ## (G) Assembly -/
 
-/-- Every positive orbit merges with the orbit of some positive member of `{a + d n}`. -/
+/-- **Monks (2006), Theorem 1.1**, in ordinary Collatz steps. Every positive orbit merges with
+the orbit of some positive member of `{a + d n}`. -/
 theorem exists_merge (a d : ℕ) (hd : 1 ≤ d) (x : ℕ) (hx : 1 ≤ x) :
     ∃ n i j, 1 ≤ a + d * n ∧ step^[j] (a + d * n) = step^[i] x := by
   obtain ⟨i, hi⟩ := exists_mod_three_ne x hx
@@ -511,8 +514,9 @@ theorem exists_merge (a d : ℕ) (hd : 1 ≤ d) (x : ℕ) (hx : 1 ≤ x) :
   obtain ⟨j, -, hj⟩ := step_iterate_of_kstepT K y
   exact ⟨q, i, j, by omega, by rw [← hy, hj, hyK]⟩
 
-/-- **Monks (2006), Theorem 1.1.** If the Collatz conjecture holds for every positive
-integer of one arithmetic progression `{a + d n : n ≥ 0}` (`d ≥ 1`), then it holds. -/
+/-- The convergence consequence of Monks's sufficiency theorem. If the Collatz conjecture
+holds for every positive integer of one arithmetic progression `{a + d n : n ≥ 0}`
+with `d ≥ 1`, then it holds for all positive integers. -/
 theorem conjecture_of_arith_prog (a d : ℕ) (hd : 1 ≤ d)
     (h : ∀ n, 1 ≤ a + d * n → ReachesOne (a + d * n)) : Conjecture := by
   intro x hx

@@ -26,23 +26,25 @@ Main results:
 * **Lemma 5.1** (top bits of `Φ`), `conj_top_bits`: for `z = y + 2^n m`,
   `Φ z - Φ y - (z - y) ≡ 2^(n+1) pop_(n-1)(y) m (mod 2^(n+2))`; the `Q`-side form is
   `Q_add_pow_mul`.
-* **Theorem 5.1** (telescoping), `conj_telescope`; **Corollary 5.1(ii)**, `conj_pop_sum_even`.
+* **Theorem 5.1** (telescoping), `conj_telescope`.
+* The population-count parity in the proof of Corollary 5.1(ii), `conj_pop_sum_even`.
 * **Theorem 3.1** (stability of inert cycles): `conj_inert_stable` (2-adic) and
   `sigma_inert_stable` (for `σ_n` on `ℤ/2^n`).
 * **Corollary 3.1a**: `orderOf_qPerm : orderOf (qPerm k) = 2^(k-4)` for `k ≥ 6`, likewise
   `orderOf_qPerm_inv`; in 2-adic form `conj_iterate_dvd` (`Φ^(2^(k-4)) ≡ id mod 2^k`) and
   `conj_iterate_five` (`Φ^(2^(k-5)) 5 ≢ 5 mod 2^k`); cycle form `minimalPeriod_sigma_five`.
-* **The three long odd cycles**: for `k ≥ 6` the odd residues carry exactly three cycles of
-  length `2^(k-4)`, those of `5`, `9`, `41` (`minimalPeriod_sigma_long`,
+* Table 2.2 gives cycle counts at finite levels. The Lean classification by representatives
+  derives that for every `k ≥ 6` the odd residues carry exactly three cycles of length
+  `2^(k-4)`, those of `5`, `9`, and `41` (`minimalPeriod_sigma_long`,
   `sigma_long_cycles_distinct`, `sigma_pow_res_mod_two`, `sigma_long_odd_cycles`).
 
 Proof route. The paper proves Lemma 5.1 from Bernstein's formula for `Φ`. We prove the
 analogous congruence for `Q` directly from the dynamics of `T`
 (`T^n (y + 2^n m) = T^n y + 3^s m`, `Q v ≡ v (mod 4)`, `3^s ≡ 1 + 2s (mod 4)`) and transfer it to
 `Φ` through `Q ∘ Φ = id`; the correction count `#{i < n | T^i (Φ y) odd}` equals the number of
-`1` bits of `y mod 2^n` (`oddCount2_eq_onesBefore`). Theorem 5.1, Corollary 5.1(ii) and
-Theorem 3.1 are proved once for any map satisfying this congruence (`TopBits`) and a parity
-flip of the correction (`ParityFlip`), and instantiated for `Q` and `Φ`. In Theorem 3.1 the
+`1` bits of `y mod 2^n` (`oddCount2_eq_onesBefore`). The telescoping, population-count parity,
+and inert-cycle stability are proved for maps satisfying this congruence (`TopBits`) and the
+parity-flip condition (`ParityFlip`), then instantiated for `Q` and `Φ`. In the stability proof the
 half-length `q` of the level-`n` cycle may be any even number (the paper has `q = 2^(j-1)`).
 Base cases (levels 6, 7, 8) are `decide +kernel` checks of `parityVec` on small numbers.
 -/
@@ -146,12 +148,12 @@ theorem oddCount2_flip (N : ℕ) (a b : ℤ_[2]) (h : (2 : ℤ_[2]) ^ (N + 1) �
   rw [oddCount2_succ, oddCount2_succ, h1]
   exact ⟨oddCount2 N b, by omega⟩
 
-/-! ## The abstract mechanism (Theorem 5.1, Corollary 5.1(ii), Theorem 3.1)
+/-! ## The abstract mechanism for telescoping, population-count parity, and stability
 
 We work with any `f : ℤ₂ → ℤ₂` satisfying the "top bits" congruence
 `f (y + 2^n m) ≡ f y + 2^n m + 2^(n+1) c_n(y) m (mod 2^(n+2))` (hypothesis `hK`), and
-(for Corollary 5.1(ii)) the parity flip of `c` (hypothesis `hF`). Both `Q` and its inverse
-`Φ = Qequiv.symm` satisfy them. -/
+the parity flip of `c` used in the proof of Corollary 5.1(ii) (hypothesis `hF`).
+Both `Q` and its inverse `Φ = Qequiv.symm` satisfy them. -/
 
 section Generic
 
@@ -261,9 +263,9 @@ lemma even_sum_odd {g : ℕ → ℕ} : ∀ q : ℕ, (∀ i < q, Odd (g i)) →
     rw [← Nat.not_even_iff_odd] at this
     tauto
 
-/-- **Corollary 5.1(ii)**, abstract form: if the cycle of `x` at level `N+1` is inert over
-period `q` (`f^q x ≡ x + 2^N (mod 2^(N+1))`) and `q` is even, then
-`N = ∑_{i<2q} c_(N+1)(f^i x)` is even. -/
+/-- Abstract population-count parity from the proof of Corollary 5.1(ii).
+If the cycle of `x` at level `N+1` is inert over an even period `q`,
+then `∑_{i<2q} c_(N+1)(f^i x)` is even. -/
 theorem TopBits.sum_even (hK : TopBits f c) (hF : ParityFlip c) {N q : ℕ} (hq : Even q)
     {x : ℤ_[2]} (h0 : (2 : ℤ_[2]) ^ (N + 1) ∣ f^[q] x - x - 2 ^ N) :
     Even (∑ i ∈ range (2 * q), c (N + 1) (f^[i] x)) := by
@@ -609,8 +611,9 @@ theorem conj_telescope {n p : ℕ} {x : ℤ_[2]}
   simp only [oddCount2_eq_onesBefore, Q_Phi] at this
   exact this
 
-/-- **Corollary 5.1(ii)** (Bernstein–Lagarias) for the 3x+1 map: if the cycle at level `N+1`
-is inert over an even period `q`, then `∑_{i<2q} pop_N(Φ^i x)` is even. -/
+/-- Population-count parity in Bernstein–Lagarias's proof of Corollary 5.1(ii).
+If the cycle at level `N+1` is inert over an even period `q`,
+then `∑_{i<2q} pop_N(Φ^i x)` is even. -/
 theorem conj_pop_sum_even {N q : ℕ} (hq : Even q) {x : ℤ_[2]}
     (h0 : (2 : ℤ_[2]) ^ (N + 1) ∣ Qequiv.symm^[q] x - x - 2 ^ N) :
     Even (∑ i ∈ range (2 * q), onesBefore (bits (Qequiv.symm^[i] x)) (N + 1)) := by
@@ -942,7 +945,8 @@ theorem sigma_pow_res_mod_two {k : ℕ} (hk : 1 ≤ k) (m x : ℕ) :
   rw [natCast_dvd_iff, pow_one, Nat.mod_mod_of_dvd _ (dvd_pow_self 2 (by omega))] at h3
   exact h3
 
-/-- **The three long odd cycles** (Bernstein–Lagarias, Table 2.2): for `k ≥ 6`, every odd
+/-- The classification by representatives, derived from the cycle lifting results.
+Bernstein and Lagarias report finite-level counts in Table 2.2. For `k ≥ 6`, every odd
 residue whose `σ_k`-cycle has the maximal length `2^(k-4)` lies on the cycle of `5`, `9` or
 `41`. Together with `minimalPeriod_sigma_long`, `sigma_long_cycles_distinct` and
 `sigma_pow_res_mod_two`, the odd residues mod `2^k` carry exactly three cycles of length

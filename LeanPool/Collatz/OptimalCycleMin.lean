@@ -39,7 +39,7 @@ Main results (namespace `Collatz.HH`):
   - together (`isGreatest_min_rotate`): `M_{l,k} = max_s min_r φ(rot_r s)`.
 * Lemma 7 (`hhM_strictMono`): `k ↦ M_{l,k}` is strictly increasing (for all `k`, not only
   `k ≤ l`).
-* Theorem 4, the optimal criterion, for positive integer `T`-cycles:
+* The cycle minimum estimates behind the criterion in Theorem 4:
   - `exists_le_hhM`: some element `x` of a `T`-cycle of length `l` with `k` odd steps satisfies
     `(2^l - 3^k) x ≤ M_{l,k}`;
   - `le_hhM_of_forall_ge`: if every element is `≥ N`, then `N (2^l - 3^k) ≤ M_{l,k}`;
@@ -48,10 +48,11 @@ Main results (namespace `Collatz.HH`):
 * Lemma 9 (`gcd_rotate`): if `1 ≤ k`, `1 ≤ l` and `3^k < 2^l`, then
   `gcd_r φ(rot_r s) = gcd(φ(s), 2^l - 3^k)`.
 
-The paper works with rational cycles of `x ↦ (3x + 1)/2, x/2`; here Theorem 4 is stated for
-cycles of positive integers (cycles in `ℕ` of `kstepT`). The combinatorial part (Lemmas 4, 5, 7,
-9) is stated for arbitrary words and is exactly the paper's. Lemma 4 is proved in the
-position form (the paper uses an exchange argument), and the upper half of Lemma 5 by the
+The paper works with rational cycles of `x ↦ (3x + 1)/2, x/2`. The Lean estimates
+formalize the inequalities underlying (11) for cycles in `ℕ`. They give the positive-integer
+instance of the exclusion criterion in Theorem 4 by ruling out proposed lengths that fail
+the necessary inequality. The combinatorial lemmas apply to arbitrary words. The proof of
+Lemma 4 uses the position form, and the proof of the upper half of Lemma 5 uses the
 cycle-lemma argument with the integer potential `m k - l · (number of ones in the first m letters)`.
 
 The criterion is optimal as a structural statement, but combined with the known lower bounds
@@ -559,11 +560,11 @@ theorem three_pow_lt_two_pow_of_cycle {n l : ℕ} (hl : 1 ≤ l)
     push Not at hge
     nlinarith
 
-/-! ## Theorem 4: the optimal criterion -/
+/-! ## Cycle minimum estimates for the criterion in Theorem 4 -/
 
-/-- **Theorem 4** (Halbeisen–Hungerbühler, via Lemma 2 and Lemma 5), for `T`-cycles in `ℕ`:
-a cycle of length `l ≥ 1` with `k` odd steps has an element `x` with `(2^l - 3^k) x ≤ M_{l,k}`.
-(The positivity hypothesis `1 ≤ n` is not needed: `0` is a fixed point with `k = 0`.) -/
+/-- The cycle minimum bound used in (11) of Halbeisen–Hungerbühler. A natural-number cycle
+of length `l ≥ 1` with `k` odd steps has an element `x` with `(2^l - 3^k) x ≤ M_{l,k}`.
+The statement includes the fixed point `0`, where `k = 0`. -/
 theorem exists_le_hhM' {n l : ℕ} (hl : 1 ≤ l) (hper : kstepT^[l] n = n) :
     ∃ i < l, (2 ^ l - 3 ^ oddCount l n) * kstepT^[i] n ≤ hhM l (oddCount l n) := by
   obtain ⟨r, hr, hc, hle⟩ := exists_shift_phiW_le hl (par_periodic hper)
@@ -577,12 +578,12 @@ theorem exists_le_hhM' {n l : ℕ} (hl : 1 ≤ l) (hper : kstepT^[l] n = n) :
   rw [h, oddCount_eq_cnt]
   exact hle
 
-/-- **Theorem 4** (Halbeisen–Hungerbühler) in the form stated for positive integer cycles. -/
+/-- The cycle minimum estimate used in (11) for positive integer cycles. -/
 theorem exists_le_hhM {n l : ℕ} (_hn : 1 ≤ n) (hl : 1 ≤ l) (hper : kstepT^[l] n = n) :
     ∃ i < l, (2 ^ l - 3 ^ oddCount l n) * kstepT^[i] n ≤ hhM l (oddCount l n) :=
   exists_le_hhM' hl hper
 
-/-- **Theorem 4, criterion form.** If every element of a `T`-cycle of length `l ≥ 1` with `k`
+/-- A necessary inequality from (11). If every element of a `T`-cycle of length `l ≥ 1` with `k`
 odd steps is `≥ N`, then `N (2^l - 3^k) ≤ M_{l,k}`. -/
 theorem le_hhM_of_forall_ge {N n l : ℕ} (hl : 1 ≤ l) (hper : kstepT^[l] n = n)
     (hN : ∀ i, N ≤ kstepT^[i] n) : N * (2 ^ l - 3 ^ oddCount l n) ≤ hhM l (oddCount l n) := by
@@ -591,7 +592,7 @@ theorem le_hhM_of_forall_ge {N n l : ℕ} (hl : 1 ≤ l) (hper : kstepT^[l] n = 
     _ ≤ (2 ^ l - 3 ^ oddCount l n) * kstepT^[i] n := Nat.mul_le_mul_left _ (hN i)
     _ ≤ _ := hi
 
-/-- **Theorem 4, criterion depending on `l` only** (via Lemma 7). With
+/-- The necessary length-only bound in (11), obtained using Lemma 7. With
 `K = Nat.log 3 (2^l) = ⌊l log_3 2⌋`: if a `T`-cycle of length `l ≥ 1` has all
 elements `≥ N`, then `N (2^l - 3^K) ≤ M_{l,K}`. -/
 theorem le_hhM_log {N n l : ℕ} (hl : 1 ≤ l) (hper : kstepT^[l] n = n)
