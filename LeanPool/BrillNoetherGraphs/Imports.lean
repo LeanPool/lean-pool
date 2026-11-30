@@ -226,6 +226,7 @@ public import LeanPool.BrillNoetherGraphs.LowGenus
 public import LeanPool.BrillNoetherGraphs.LowGenus.AtanasovRanganathanExistence
 public import LeanPool.BrillNoetherGraphs.LowGenus.AtanasovRanganathanProgram
 public import LeanPool.BrillNoetherGraphs.LowGenus.ClosedConstructionTail
+public import LeanPool.BrillNoetherGraphs.LowGenus.CodedCellReplay
 public import LeanPool.BrillNoetherGraphs.LowGenus.CompactCellTreeLookup
 public import LeanPool.BrillNoetherGraphs.LowGenus.ConfigurationBananaDoubleChip
 public import LeanPool.BrillNoetherGraphs.LowGenus.ConfigurationBananaTail

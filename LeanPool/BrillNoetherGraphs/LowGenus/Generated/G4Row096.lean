@@ -1511,13 +1511,41 @@ def proof : PProof where
           false, false, false, false, false, false, false] }
           (.use 13 [⟨1, [(9, 1), (10, 1)], [], 2⟩, ⟨1, [(10, 1)], [], 1⟩]))))
 
-/-- The deep-embedded checker accepts, by kernel reduction.
+private theorem subsCheck_append {vertices edges : ℕ}
+    (dimension : ℕ) (core : ExplicitPotential.Core vertices edges) (degree : ℤ)
+    (earlier : List (List Form)) (front back : List (List Form × PTree)) :
+    subsCheck dimension core degree earlier (front ++ back) =
+      (subsCheck dimension core degree earlier front &&
+        subsCheck dimension core degree (earlier ++ front.map Prod.fst) back) := by
+  induction front generalizing earlier with
+  | nil => simp only [List.nil_append, List.map_nil, List.append_nil, subsCheck, Bool.true_and]
+  | cons subtree front ih =>
+    obtain ⟨entry, tree⟩ := subtree
+    simp only [List.cons_append, subsCheck, List.map_cons, ih, Bool.and_assoc,
+      List.append_assoc, List.nil_append]
 
-`decide +kernel` uses ordinary kernel reduction and avoids duplicate evaluation by the elaborator.
--/
+private theorem frontChecked :
+    subsCheck 9 core 3 [] (proof.subs.take 4) = true := by
+  decide +kernel
+
+private theorem backChecked :
+    subsCheck 9 core 3 ((proof.subs.take 4).map Prod.fst) (proof.subs.drop 4) = true := by
+  decide +kernel
+
+private theorem mainChecked :
+    PTree.checksIn 9 core 3 (proof.subs.map Prod.fst) (rootContextClosed 9) proof.main = true := by
+  decide +kernel
+
+/-- The deep-embedded checker accepts. Check the two groups of named subtrees and the main
+tree separately to bound the kernel's working set. -/
 theorem checks :
     PProof.checks 9 core 3 (rootContextClosed 9) proof = true := by
-  decide +kernel
+  as_aux_lemma =>
+    apply Bool.and_eq_true_iff.mpr
+    refine ⟨?_, mainChecked⟩
+    have split := subsCheck_append 9 core 3 [] (proof.subs.take 4) (proof.subs.drop 4)
+    rw [List.take_append_drop, List.nil_append, frontChecked, backChecked] at split
+    exact split
 
 /-- **`BNExists … 1 3` for catalog row `g4row096`, from its `.rpf` and nothing
 else.**  Quantified over every length vector whose vanishing set is a non-loopy
