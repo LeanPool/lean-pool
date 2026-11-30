@@ -22,10 +22,28 @@ open FarkasPackedCheck
 /-- Proposed summary for subtree 3 of case 3. -/
 noncomputable def case03Summary3 : PackedSummary := s4_summary% 3, case03Rows3
 
+-- Replay each half separately so the kernel can release memory between checks.
+private noncomputable def leftRows : WTree Tag := s4_subtree% case03Rows3 1 0
+
+private noncomputable def rightRows : WTree Tag := s4_subtree% case03Rows3 1 1
+
+private noncomputable def leftSummary : PackedSummary := s4_summary% 3, leftRows
+
+private noncomputable def rightSummary : PackedSummary := s4_summary% 3, rightRows
+
+private theorem leftReplay :
+    replaySummaryWithCachedRows (caseY.get 3) (caseY.get 4) leftRows = leftSummary := by
+  s4_check_equality
+
+private theorem rightReplay :
+    replaySummaryWithCachedRows (caseY.get 3) (caseY.get 4) rightRows = rightSummary := by
+  s4_check_equality
+
 private theorem cachedReplay :
     replaySummaryWithCachedRows (caseY.get 3) (caseY.get 4)
       case03Rows3 = case03Summary3 := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact (congrArg₂ PackedSummary.combine leftReplay rightReplay).trans (by rfl)
 
 private theorem certificateReplay :
     SummaryValid 256 params.box case03Build case03Rows3 case03Summary3 :=
