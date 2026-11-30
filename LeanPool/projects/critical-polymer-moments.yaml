@@ -1,0 +1,57 @@
+slug: critical-polymer-moments
+title: Moment limits for the critical two-dimensional Gaussian polymer
+summary: >-
+  Proves convergence of the first four joint moments of compact endpoint
+  pairings for the period-two planar Gaussian directed polymer, at fixed times
+  and along converging time intervals. The limit is the delta-Bose moment
+  integral with the critical parameter shifted by the Euler–Mascheroni
+  constant. The proofs include limits of individual collision diagrams,
+  geometric domination of their sums, and vanishing of the non-pair
+  remainder. The model and test class are those used in the Gaussian
+  moment step of the critical 2D stochastic heat flow construction.
+branch: probability and mathematical physics
+entry_module: LeanPool.CriticalPolymerMoments
+authors:
+- Scott Armstrong
+- Ahmed Bou-Rabee
+- Tuomo Kuusi
+source:
+  title: The Critical 2D KPZ Process
+  arxiv: '2610.31614v1'
+  url: https://github.com/scottnarmstrong/Critical2DKPZ/tree/f1c98dacb2a83737096bd976019dfa2c5986ee5a
+  github_repo: scottnarmstrong/Critical2DKPZ
+  commit: f1c98dacb2a83737096bd976019dfa2c5986ee5a
+  announcement_date: '2026-10-25'
+  announcement_url: https://x.com/scottnarmstrong/status/2114387112820670885
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- Critical2DKPZ.SHF.Moments.criticalPolymerMomentLimit
+- Critical2DKPZ.SHF.Moments.criticalPolymerMovingMomentLimit
+- Critical2DKPZ.SHF.Moments.criticalPolymerWordLimits
+main_results:
+- declaration: Critical2DKPZ.SHF.Moments.criticalPolymerMomentLimit
+  informal: >-
+    For any critical parameter and fixed nonnegative start and strictly later
+    end times, the expectation of the product of one to four compactly
+    supported continuous endpoint tests paired against the Gaussian polymer
+    measure tends to the corresponding delta-Bose moment integral.
+- declaration: Critical2DKPZ.SHF.Moments.criticalPolymerMovingMomentLimit
+  informal: >-
+    For converging time sequences with nonnegative starts and a strictly
+    positive limiting duration, the rescaled Gaussian polymer densities give
+    the same limit for one to four compactly supported endpoint pairings.
+- declaration: Critical2DKPZ.SHF.Moments.criticalPolymerWordLimits
+  informal: >-
+    Every tested collision word for at most four replicas has the limiting
+    diagram integral specified by the continuum kernels.
+tags:
+- directed-polymers
+- stochastic-heat-flow
+- moment-convergence
+- random-walks
+msc:
+- 60H17
+- 60F17
+- 82D60
