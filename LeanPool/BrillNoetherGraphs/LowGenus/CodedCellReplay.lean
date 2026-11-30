@@ -127,4 +127,61 @@ theorem checkClosedRowsAtHints_of_codes {vertices edges : ℕ} {core : Core vert
     exact ⟨lower ▸ matchesRowCode_sound dictionary (forms edge).1,
       upper ▸ matchesRowCode_sound dictionary (forms edge).2⟩
 
+/-- Expand each witness row. Positions `2 * edge` and `2 * edge + 1` store the lower and upper
+endpoint codes, and absent entries denote zero. -/
+def expandEndpointCodes (edges : ℕ) (table : List (List (ℕ × ℕ))) : List (List (ℕ × ℕ)) :=
+  table.map fun row => (List.range edges).map fun edge =>
+    ((row.lookup (2 * edge)).getD 0, (row.lookup (2 * edge + 1)).getD 0)
+
+/-- Compare the recorded endpoint codes in cones that begin with the coordinate rows. -/
+def checkSparseCodedCell (vertices edges : ℕ) (table : List (List (ℕ × ℕ)))
+    (selection extraRows : List ℕ) (hints : List (List ℕ)) : Bool :=
+  let cone := List.range' 1 edges ++ extraRows
+  allFinFold fun anchor : Fin vertices =>
+    let witness := selection.getD anchor.val 0
+    let rowHints := hints.getD anchor.val []
+    (witness < table.length) && ((table.getD witness []).all fun entry =>
+      matchesRowCode entry.2 cone (rowHints.getD entry.1 0))
+
+private theorem matchesRowCode_of_sparse (row : List (ℕ × ℕ)) (cone hints : List ℕ)
+    (checked : ∀ entry ∈ row, matchesRowCode entry.2 cone (hints.getD entry.1 0) = true)
+    (position : ℕ) : matchesRowCode ((row.lookup position).getD 0) cone
+      (hints.getD position 0) = true := by
+  cases found : row.lookup position with
+  | none => rfl
+  | some code =>
+    obtain ⟨before, after, rfl, _⟩ := List.lookup_eq_some_iff.mp found
+    exact checked (position, code) (List.mem_append_right _ List.mem_cons_self)
+
+private theorem endpointCodes_expand {edges witness : ℕ} (table : List (List (ℕ × ℕ)))
+    (bound : witness < table.length) (edge : Fin edges) :
+    endpointCodes (expandEndpointCodes edges table) witness edge.val =
+      let row := table.getD witness []
+      ((row.lookup (2 * edge.val)).getD 0, (row.lookup (2 * edge.val + 1)).getD 0) := by
+  simp only [endpointCodes, expandEndpointCodes, List.getD_eq_getElem?_getD, List.getElem?_map,
+    List.getElem?_eq_getElem bound, Option.map_some, Option.getD_some,
+    List.getElem?_range edge.isLt]
+
+private theorem coordinateCodeMatches {edges : ℕ} (extraRows : List ℕ) (edge : Fin edges) :
+    matchesRowCode (edge.val + 1) (List.range' 1 edges ++ extraRows) (edge.val + 1) = true := by
+  have bound : edge.val < (List.range' 1 edges).length := by
+    simpa only [List.length_range'] using edge.isLt
+  have coordinate : (List.range' 1 edges ++ extraRows)[edge.val]? = some (edge.val + 1) := by
+    rw [List.getElem?_append_left bound, List.getElem?_range' edge.isLt, one_mul, Nat.add_comm]
+  simp [matchesRowCode, coordinate]
+
+/-- A sparse check and the coordinate prefix imply the original dense check. -/
+theorem checkCodedCell_of_sparse {vertices edges : ℕ} {table : List (List (ℕ × ℕ))}
+    {selection extraRows : List ℕ} {hints : List (List ℕ)}
+    (checked : checkSparseCodedCell vertices edges table selection extraRows hints = true) :
+    checkCodedCell vertices edges (expandEndpointCodes edges table) selection
+      (List.range' 1 edges ++ extraRows) hints = true := by
+  simp only [checkSparseCodedCell, checkCodedCell, allFinFold_eq, allFin_eq_true_iff,
+    Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at checked ⊢
+  refine ⟨coordinateCodeMatches extraRows, fun anchor => ?_⟩
+  obtain ⟨bound, row⟩ := checked anchor
+  refine ⟨by simpa only [expandEndpointCodes, List.length_map] using bound, fun edge => ?_⟩
+  rw [endpointCodes_expand table bound edge]
+  exact ⟨matchesRowCode_of_sparse _ _ _ row _, matchesRowCode_of_sparse _ _ _ row _⟩
+
 end AtanasovRanganathan.GenusFiveClosedCover
