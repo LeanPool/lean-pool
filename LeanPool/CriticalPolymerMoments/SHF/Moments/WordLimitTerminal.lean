@@ -11,6 +11,7 @@ module
 
 public import LeanPool.CriticalPolymerMoments.SHF.Moments.WordDominationBlockWordSupport
 public import LeanPool.CriticalPolymerMoments.SHF.Moments.CollisionRunExpansion
+public import LeanPool.CriticalPolymerMoments.SHF.DeltaBose.KernelBlocks
 import LeanPool.CriticalPolymerMoments.MomentBounds.CCR25IndependentDurationSum
 import LeanPool.CriticalPolymerMoments.Polymer.Profiles
 import Mathlib.Tactic

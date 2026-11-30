@@ -9,7 +9,6 @@ Modified for Lean Pool's pinned toolchain and module layout. -/
 
 module
 
-public import LeanPool.CriticalPolymerMoments.SHF.Tsai.BlockMoments
 public import LeanPool.CriticalPolymerMoments.SHF.Tsai.MomentOperators
 import Mathlib.MeasureTheory.Integral.Pi
 

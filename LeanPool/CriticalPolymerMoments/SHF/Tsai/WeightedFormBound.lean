@@ -9,7 +9,6 @@ Modified for Lean Pool's pinned toolchain and module layout. -/
 
 module
 
-public import LeanPool.CriticalPolymerMoments.SHF.Tsai.Defs
 public import LeanPool.CriticalPolymerMoments.SHF.DeltaBose.FormBounds
 public import LeanPool.CriticalPolymerMoments.SHF.DeltaBose.KernelCompositionL2
 import Mathlib.Tactic

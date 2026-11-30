@@ -9,7 +9,7 @@ Modified for Lean Pool's pinned toolchain and module layout. -/
 
 module
 
-public import LeanPool.CriticalPolymerMoments.SHF.Tsai.Defs
+public import LeanPool.CriticalPolymerMoments.Definitions.Plane
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 
 /-! # Compact tensor tests and dense endpoint approximations

@@ -356,9 +356,9 @@ private theorem finiteLpNorm_kernelApply_le_of_bilinearBound {α : Type*}
       _ = B * finiteLpNorm u q f := by ring
   exact hnormAbs.trans hnormF
 
-/-- CCR25 Proposition 4.23's weighted free-operator bound. The walk kernel
-estimate supplies the exponential cutoff factor; the finite LZ21 inequality
-supplies the `q · q/(q−1)` factor. -/
+/-- Finite-configuration planar-walk bound adapted from CCR25 Proposition 4.23
+(arXiv:2307.02453v3). The walk kernel supplies the exponential cutoff factor, and the finite
+LZ21 inequality supplies the `q · q/(q−1)` factor. -/
 theorem finiteLpNorm_weighted_hattedFreeReplicaKernel_le (h : ℕ) (hh : 3 ≤ h) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ t : ℝ, 0 ≤ t → ∀ L : ℕ, ∀ q : ℝ, 1 < q →
       ∀ (s : Finset (LatticeConfiguration h)) (I J : ReplicaPartition h),

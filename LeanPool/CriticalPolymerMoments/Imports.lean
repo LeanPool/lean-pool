@@ -734,12 +734,10 @@ public import LeanPool.CriticalPolymerMoments.SHF.Moments.WordLimitWeightedEntra
 public import LeanPool.CriticalPolymerMoments.SHF.Moments.WordLimitsFromPairAndLongWordLimits
 public import LeanPool.CriticalPolymerMoments.SHF.Moments.WordPotentialDomination
 public import LeanPool.CriticalPolymerMoments.SHF.Moments.WordPotentialInduction
-public import LeanPool.CriticalPolymerMoments.SHF.Tsai.BlockMoments
 public import LeanPool.CriticalPolymerMoments.SHF.Tsai.CompactTensorMajorants
 public import LeanPool.CriticalPolymerMoments.SHF.Tsai.CompactTensorTests
 public import LeanPool.CriticalPolymerMoments.SHF.Tsai.ConfigurationKernelForms
 public import LeanPool.CriticalPolymerMoments.SHF.Tsai.CoveringKernel
-public import LeanPool.CriticalPolymerMoments.SHF.Tsai.Defs
 public import LeanPool.CriticalPolymerMoments.SHF.Tsai.DiagramSpectatorFactorization
 public import LeanPool.CriticalPolymerMoments.SHF.Tsai.FinsetCoordinateSplit
 public import LeanPool.CriticalPolymerMoments.SHF.Tsai.HeadCoordinateSplit

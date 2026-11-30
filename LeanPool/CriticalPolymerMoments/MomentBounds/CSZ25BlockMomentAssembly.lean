@@ -685,8 +685,8 @@ private theorem blockFourthMomentBound_first
     _ ≤ max (max |CshortInt| |CshortFinal|) |Cgen| * _ :=
       mul_le_mul_of_nonneg_right (le_max_of_le_left (le_max_left _ _)) (sq_nonneg _)
 
-/-- The fourth-moment comparison of CSZ25 Theorem 1.11 implies the uniform geometric-block
-fourth-moment bound. -/
+/-- The Gaussian fourth-moment hypothesis `GenMomentBound 4`, adapted from CSZ25 Theorem 1.11,
+implies the uniform geometric-block fourth-moment bound. -/
 theorem blockFourthMomentBound_of_genMomentBound (h4 : GenMomentBound 4) :
     BlockFourthMomentBound := by
   intro A ρ₀ ρ₁ hρ₀
@@ -1664,8 +1664,11 @@ private theorem genMomentBound_of_ccr_boundEvent
       _ = C * Vtr n ^ α := by rw [← hvarScale]
   exact hmomentRawBound
 
-/-- CSZ25 Theorem 1.11: the finite-support CCR estimate extends to every
-probability profile by normalized box truncation. -/
+/-- Conditional Gaussian specialization of Caravenna–Sun–Zygouras, Theorem 1.11
+(arXiv:2504.06128v2). For planar simple random walk with terminal profile `1`, normalized box
+truncation extends the finite-support bound to probability profiles satisfying exponential
+localization, local uniformity, and bounded variance. At orders `h ≥ 3` this assumes
+`CCRMomentBound h`. -/
 theorem genMomentBound_of_ccr (h : ℕ) (hccr : 3 ≤ h → CCRMomentBound h) :
     GenMomentBound h := by
   unfold GenMomentBound

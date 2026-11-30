@@ -1164,7 +1164,8 @@ theorem ccrMomentBound_six_of_wordRuns (hW : WordRunsBound 6) : CCRMomentBound 6
       hsigDltOne hp1 hq1 hHone hHpos hlamw hlamwL hxpos hxlt hGpos hcUpos hcQpos hleftpos hrightpos
       hWpos hleftBound hrightBound hu hv hUbound hQbound
 
-/-- CSZ25 Theorem 5.7's estimate holds at the sixth moment order for the profile observable. -/
+/-- The finite-support Gaussian estimate adapted from CSZ25 Theorem 5.7 holds at order six
+for the profile observable with terminal profile `1`. -/
 theorem ccrMomentBound_six : CCRMomentBound 6 :=
   ccrMomentBound_six_of_wordRuns wordRunsBound_six
 

@@ -10,7 +10,6 @@ Modified for Lean Pool's pinned toolchain and module layout. -/
 module
 
 public import LeanPool.CriticalPolymerMoments.SHF.Flow.SlabProductsLattice
-public import LeanPool.CriticalPolymerMoments.SHF.Tsai.Defs
 public import LeanPool.CriticalPolymerMoments.SHF.Limit.SlabMean
 public import LeanPool.CriticalPolymerMoments.SHF.Limit.LocalFinite
 public import LeanPool.CriticalPolymerMoments.Analysis.Lattice.Volume

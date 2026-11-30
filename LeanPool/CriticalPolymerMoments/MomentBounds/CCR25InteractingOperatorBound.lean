@@ -1408,8 +1408,9 @@ private theorem finiteLpNorm_weighted_hattedInteractingReplicaKernelAbs_le_col
       simp
     simpa [hKzero] using (show 0 ≤ 1 + B * ρ from by positivity)
 
-/-- CCR25 Proposition 4.24: the weighted finite-volume interacting kernel is
-bounded on every counting `ℓ^q`, uniformly in the volume and in `q>1`. -/
+/-- Finite-configuration Gaussian bound adapted from CCR25 Proposition 4.24
+(arXiv:2307.02453v3). Under the partition-moment and damped-overlap hypotheses below, the
+weighted interacting kernel is bounded on counting `ℓ^q`, uniformly in the cutoff and in `q > 1`. -/
 theorem finiteLpNorm_weighted_hattedInteractingReplicaKernelAbs_le
     (h : ℕ) (hh : 2 ≤ h) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ t : ℝ, 0 ≤ t → ∀ L : ℕ, ∀ lam β : ℝ, 0 ≤ lam →

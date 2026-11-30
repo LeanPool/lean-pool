@@ -32,8 +32,9 @@ open scoped BigOperators Topology ENNReal
 
 namespace Critical2DKPZ.MomentBounds
 
-/-- The moment-bound hypothesis records CSZ25 Theorem 5.7's fixed-exponent estimate for terminal
-profile `1`, with centered integrability supplied by `integrable_centeredMoment_profileP2Fun`. -/
+/-- The finite-support Gaussian moment estimate adapted from Caravenna–Sun–Zygouras,
+Theorem 5.7 (arXiv:2504.06128v2), with terminal profile `1`. The centered integrability is
+supplied by `integrable_centeredMoment_profileP2Fun`. -/
 def CCRMomentBound (h : ℕ) : Prop :=
   ∀ t : ℝ, 0 < t → ∃ σ₀ K : ℝ, 0 < σ₀ ∧ 0 < K ∧ ∀ lam : ℝ, 0 ≤ lam → ∃ C : ℝ, 0 < C ∧
     ∀ β : ℝ, Polymer.sigmaSq β ≤ σ₀ → ∀ L : ℕ, t ^ 2 ≤ L →
@@ -808,7 +809,9 @@ private theorem centeredMoment_final_calc {M M' C B B' V V' : ℝ}
     _ ≤ C * B' * V := mul_le_mul_of_nonneg_right hcoeff hVnonneg
     _ ≤ C * B' * V' := mul_le_mul_of_nonneg_left hV hCB'
 
-/-- CSZ25 Proposition 5.9 from Theorem 5.7, with the translated start profile centred at `z₀`. -/
+/-- Conditional Gaussian form of CSZ25 Proposition 5.9, with finite initial support and terminal
+profile `1`. It takes the adapted Theorem 5.7 bound `CCRMomentBound h` as input and allows the
+start profile to be centred at any site `z₀`. -/
 theorem abs_centeredMoment_profileP2Fun_le_improved_of_ccr {h : ℕ} (hh : 3 ≤ h)
     (hccr : CCRMomentBound h) (t : ℝ) (ht : 0 < t) :
     ∃ σ₀ K : ℝ, 0 < σ₀ ∧ 0 < K ∧ ∀ lam : ℝ, 0 ≤ lam → ∃ C : ℝ, 0 < C ∧
@@ -1095,8 +1098,9 @@ private theorem centeredMoment_variance_coefficient_le {h : ℕ} (hh : 3 ≤ h)
       rw [hsplitPow]
       ring
 
-/-- CSZ25 Theorem 5.2 from Theorem 5.7, with finite support and a site-centred localization bound.
--/
+/-- Conditional Gaussian form of CSZ25 Theorem 5.2 for order `h ≥ 3` with terminal profile `1`.
+It assumes `CCRMomentBound h`, finite initial support, site-centred exponential localization,
+the stated Green-energy bound, and bounded variance. -/
 theorem abs_centeredMoment_le_variance_pow_of_greenEnergy_of_ccr {h : ℕ} (hh : 3 ≤ h)
     (hccr : CCRMomentBound h) (t c₁ c₂' c₃ : ℝ) (ht : 0 < t) (hc₁ : 0 < c₁) (hc₂ : 0 < c₂')
     (hc₃ : 0 < c₃) :
