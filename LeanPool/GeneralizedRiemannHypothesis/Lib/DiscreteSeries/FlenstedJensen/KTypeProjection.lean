@@ -12,12 +12,15 @@ public import LeanPool.GeneralizedRiemannHypothesis.Lib.DiscreteSeries.FlenstedJ
 /-! Known result: Flensted-Jensen's function, the coefficient of the lowest K-type of a discrete
 series. It is treated for U(p,q) and parameters with a gap, with the integrand written by principal
 minors and a decay bound whose constant does not depend on the parameter. Existence of the discrete
-series is not assumed. Source: M. Flensted-Jensen, Discrete series for semisimple symmetric spaces,
-Ann. of Math. 111 (1980) 253-311; B. Sun, Matrix coefficients of cohomologically induced
-representations, Compositio Math. 143 (2007), Thm 1.1 (arXiv math/0403440); A. Knapp, Representation
-Theory of Semisimple Groups (1986), ch. IX.
+series is not assumed. See M. Flensted-Jensen, Discrete series for semisimple symmetric spaces,
+Ann. of Math. 111 (1980), 253–311, and A. Knapp, Representation Theory of Semisimple Groups (1986),
+ch. IX. For the lowest K-type coefficient formula, see B. Sun, Matrix coefficients of
+cohomologically induced representations, Compositio Math. 143 (2007), Theorem 6.3 and §6.3,
+<https://doi.org/10.1112/S0010437X06002508>.
 
-This file: Lowest K-type occurs once; K-types outside the cone above it do not occur. -/
+The projection identity below is a separate derivation using the Flensted-Jensen integral,
+analytic continuation, and torus averaging. It gives the lowest K-type projection and the
+vanishing outside the cone. -/
 
 @[expose] public section
 
@@ -30,7 +33,7 @@ attribute [local simp] diagTorus Pi.star_def ne_of_gt weightMinors_unitary_inv
 conj(m_ν(k)) ψ_λ(xkb) dk is c_Λ ψ_λ(x)ψ_λ(b), c_Λ = ∫_K |m_Λ|², if ν = Λ, and 0 if ν ≠ Λ and
 ν − Λ lies outside `HCParam.rootCone`.
 
-Known result: Flensted-Jensen's function: coefficient of the lowest K-type of a discrete series. -/
+The proof reduces the integral to a circle mean of the lowest K-type coefficient. -/
 lemma integral_conj_weightMinors_mul_dsCoeff {n} [Fintype n] {ε l h} (hg : @HasGap n _ ε l h) (x b :
   USign ε) {ν} (hν : IsKDominant ε (-l) ν) (hz : ν = l.lowestKType ∨ ν - l.lowestKType ∉
   l.rootCone) : ∫ k, conj (weightMinors ν k.1) * l.dsCoeff ↑(x * k * b) ∂haarK ε = if ν =

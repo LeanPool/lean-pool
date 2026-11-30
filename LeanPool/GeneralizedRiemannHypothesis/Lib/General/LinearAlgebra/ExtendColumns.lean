@@ -149,7 +149,7 @@ abbrev unitriangular (lev : n → α) R [CommRing R] := agreeWithOneOn (lev · �
 lemma mem_agreeWithOneOn {h x} : x ∈ agreeWithOneOn r R h ↔ ∀ a b : n, r a b → x a b =
   (1 : Matrix ..) a b := .rfl
 
-attribute [simp] Subgroup.copy mem_agreeWithOneOn
+attribute [scoped simp] Subgroup.copy mem_agreeWithOneOn
 
 /-- If d in GL_n(R), R a commutative ring, is block upper triangular for the levels lev and u is
 block upper triangular with identity diagonal blocks, then d⁻¹ud also has identity diagonal
