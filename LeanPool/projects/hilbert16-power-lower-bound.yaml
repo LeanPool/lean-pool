@@ -1,0 +1,52 @@
+slug: hilbert16-power-lower-bound
+title: A power lower bound for the Hilbert numbers of planar polynomial vector fields
+summary: >
+  For every integer degree budget at least 343, a real planar polynomial vector
+  field of that degree or less has at least a constant times the degree raised
+  to 2.221004 in distinct hyperbolic limit cycles. The construction starts from
+  an exact integer certificate for 367 simple roots of an exponential template,
+  amplifies the count by iteration, and realizes the resulting return maps by
+  polynomial vector fields.
+branch: dynamical systems
+entry_module: LeanPool.Hilbert16
+authors:
+- Jihao Liu
+- Chaoyang Qin
+- Xiaoming Sun
+source:
+  arxiv: '2611.37789'
+  url: https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/tree/45c42d03ac134216ecc9f448831e73edfd129331
+  github_repo: AscendFoam/hilbert16-power-lower-bound-lean
+  commit: 45c42d03ac134216ecc9f448831e73edfd129331
+license: Apache-2.0
+status: verified
+provenance: mix
+main_declarations:
+- hilbert16_power_lower_bound
+- Hilbert16.Paper.finite_witnesses
+- Hilbert16.root_certification
+main_results:
+- declaration: hilbert16_power_lower_bound
+  informal: >
+    For every sufficiently large natural degree budget, a real planar polynomial
+    vector field of degree at most that budget has at least a positive constant
+    times the budget to the power 2.221004 in distinct hyperbolic limit cycles.
+- declaration: Hilbert16.Paper.finite_witnesses
+  informal: >
+    For each degree budget at least 343 the construction produces a field and
+    a power of 367 distinct hyperbolic limit cycles, with the stronger real
+    exponent from the Perron growth rate of the iteration.
+- declaration: Hilbert16.root_certification
+  informal: >
+    There are positive dyadic parameters for a 49-pair exponential template with
+    at least 367 pairwise distinct roots in (-22, 22), each with nonzero derivative.
+    Directed integer interval arithmetic certifies these witnesses.
+tags:
+- dynamical-systems
+- polynomial-vector-fields
+- limit-cycles
+- interval-arithmetic
+msc:
+- 34C07
+- 34C05
+- 37C27
