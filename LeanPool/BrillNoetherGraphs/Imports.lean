@@ -260,6 +260,7 @@ public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveCoreAtlas
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveCubicAtlas
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveCubicCoverage
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFivePseudocoreCoverage
+public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03CoverCodes
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03CoverReceipts
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03FixedCover
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03FixedCoverChecks0
@@ -277,6 +278,7 @@ public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow03FixedCoverData
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04CoverBase
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04CoverCells0
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04CoverCells1
+public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04CoverCodes
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04CoverReceipts
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04FixedCover
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow04FixedCoverChecks0
@@ -296,6 +298,7 @@ public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06CoverCells1
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06CoverCells2
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06CoverCells3
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06CoverCells4
+public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06CoverCodes
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06CoverReceipts
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06FixedCover
 public import LeanPool.BrillNoetherGraphs.LowGenus.GenusFiveRow06Symmetry
