@@ -341,16 +341,17 @@ theorem isSheafFor_imageSieve_of_isDenseFor {P : Sheaf J (Type u) → Prop}
     rw [← mono_iff_injective]; infer_instance
   set S := Presheaf.imageSieve m.hom b
   let α : S.functor ⟶ A.obj :=
-    { app := fun c => ↾fun g => g.2.choose
+    { app := fun c => ↾fun g => g.property.choose
       naturality := fun c c' h => by
         ext g
         apply hinj
-        change m.hom.app c' (S.functor.map h g).2.choose = m.hom.app c' (A.obj.map h g.2.choose)
-        rw [(S.functor.map h g).2.choose_spec, NatTrans.naturality_apply m.hom,
-          g.2.choose_spec, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
+        change m.hom.app c' (S.functor.map h g).property.choose = m.hom.app c' (A.obj.map h
+            g.property.choose)
+        rw [(S.functor.map h g).property.choose_spec, NatTrans.naturality_apply m.hom,
+          g.property.choose_spec, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
         rfl }
-  have hα : ∀ c (g : S.functor.obj c), m.hom.app c (α.app c g) = B.obj.map g.1.op b :=
-    fun c g => g.2.choose_spec
+  have hα : ∀ c (g : S.functor.obj c), m.hom.app c (α.app c g) = B.obj.map g.val.op b :=
+    fun c g => g.property.choose_spec
   have sq : IsPullback S.functorInclusion α (yonedaEquiv.symm b) m.hom := by
     refine IsPullback.of_forall_isPullback_app fun c => ?_
     rw [Types.isPullback_iff]
@@ -488,14 +489,15 @@ theorem exists_orderIso_ici_of_sheafEquiv {C D : Type u} [SmallCategory C] [Smal
     (J : GrothendieckTopology C) (K : GrothendieckTopology D)
     (e : Sheaf J (Type u) ≌ Sheaf K (Type u)) :
     ∃ φ : Set.Ici J ≃o Set.Ici K, ∀ (J' : Set.Ici J) (F : Sheaf J (Type u)),
-      Presheaf.IsSheaf J'.1 F.obj ↔ Presheaf.IsSheaf (φ J').1 (e.functor.obj F).obj := by
+      Presheaf.IsSheaf J'.val F.obj ↔ Presheaf.IsSheaf (φ J').val (e.functor.obj F).obj := by
   let φ : Set.Ici J ≃ Set.Ici K :=
-    { toFun := fun J' => ⟨transportTopology e J'.1, le_transportTopology e _⟩
-      invFun := fun K' => ⟨transportTopology e.symm K'.1, le_transportTopology e.symm _⟩
-      left_inv := fun J' => Subtype.ext (transportTopology_symm_transportTopology e J'.2)
-      right_inv := fun K' => Subtype.ext (transportTopology_symm_transportTopology e.symm K'.2) }
+    { toFun := fun J' => ⟨transportTopology e J'.val, le_transportTopology e _⟩
+      invFun := fun K' => ⟨transportTopology e.symm K'.val, le_transportTopology e.symm _⟩
+      left_inv := fun J' => Subtype.ext (transportTopology_symm_transportTopology e J'.property)
+      right_inv := fun K' => Subtype.ext (transportTopology_symm_transportTopology e.symm
+          K'.property) }
   refine ⟨Equiv.toOrderIso φ (fun _ _ h => transportTopology_mono e h)
     (fun _ _ h => transportTopology_mono e.symm h), fun J' F => ?_⟩
-  exact isSheaf_iff_isSheaf_transportTopology e J'.2 F
+  exact isSheaf_iff_isSheaf_transportTopology e J'.property F
 
 end LeanPool.ToposTheoreticBridges

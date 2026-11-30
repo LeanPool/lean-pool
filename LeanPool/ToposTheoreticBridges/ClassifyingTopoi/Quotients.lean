@@ -406,12 +406,12 @@ finer than `J`, each quotient being classified by the corresponding topology wit
 sheafified generic model. -/
 theorem exists_orderEmbedding_quotients_ici (hU : IsClassifyingSite T J U) :
     ∃ Φ : T.Quotients ↪o Set.Ici J, ∀ T₁ : T.QuotientTheory,
-      IsClassifyingSite T₁.1 (Φ (toAntisymmetrization _ T₁)).1
+      IsClassifyingSite T₁.val (Φ (toAntisymmetrization _ T₁)).val
         (U.map (sheafToPresheaf J (Type u) ⋙
-          presheafToSheaf (Φ (toAntisymmetrization _ T₁)).1 (Type u))) := by
+          presheafToSheaf (Φ (toAntisymmetrization _ T₁)).val (Type u))) := by
   obtain ⟨Φ, hΦ⟩ := hU.exists_orderEmbedding_of_isClassifyingSite
-    (fun T₁ => quotientTopology U T₁.1) (fun T₁ => le_quotientTopology U T₁.1)
-    fun T₁ => hU.quotient T₁.2
+    (fun T₁ => quotientTopology U T₁.val) (fun T₁ => le_quotientTopology U T₁.val)
+    fun T₁ => hU.quotient T₁.property
   exact ⟨Φ, fun T₁ => (hΦ T₁).2⟩
 
 /-- **Bridges between theories, under definability.** Let `T` and `T'` be Morita-equivalent
@@ -426,7 +426,7 @@ theorem exists_orderIso_quotients' {L' : FirstOrder.Language.{u₃, u₄}}
     (h : MoritaEquivalent T T') :
     ∃ Ψ : T.Quotients ≃o T'.Quotients, ∀ (T₁ : T.QuotientTheory) (T₂ : T'.QuotientTheory),
       Ψ (toAntisymmetrization _ T₁) = toAntisymmetrization _ T₂ →
-        MoritaEquivalent T₁.1 T₂.1 :=
+        MoritaEquivalent T₁.val T₂.val :=
   hU.exists_orderIso_quotients hU' (hU.hasQuotientTopologies hdef)
     (hU'.hasQuotientTopologies hdef') h
 

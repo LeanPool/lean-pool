@@ -7,6 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 public import Mathlib.RingTheory.Flat.Basic
+public import TauCeti.RingTheory.Flat.Pi
 
 /-!
 # Flatness of finite products
@@ -18,7 +19,7 @@ A finite product of modules is flat if and only if each factor is flat; in parti
 
 * `Module.Flat.pi_iff`: `Π i, M i` is flat iff every `M i` is, for a finite index.
 * `Module.Flat.prod_iff`: `M × N` is flat iff `M` and `N` are.
-* `Module.Flat.prod`: the product of two flat modules is flat.
+* `Module.Flat.prod` from Tau Ceti supplies the binary product instance.
 -/
 
 public section
@@ -49,8 +50,5 @@ theorem prod_iff : Flat R (M × N) ↔ Flat R M ∧ Flat R N := by
       ext <;> simp
     simpa [LinearMap.coe_prodMap, Prod.map_injective] using congr(Function.Injective ⇑$this)
   simp_rw [iff_rTensor_injectiveₛ, key, forall_and]
-
-/-- The product of two flat `R`-modules is flat. -/
-instance prod [Flat R M] [Flat R N] : Flat R (M × N) := prod_iff.mpr ⟨‹_›, ‹_›⟩
 
 end Module.Flat

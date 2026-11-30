@@ -258,28 +258,28 @@ finer than `J` correspond, order-reversingly, to the subtopoi of `Sheaf J (Type 
 is sent to the subtopos of `J'`-sheaves (`subtoposOfLE`), and a subtopos `S` to
 `topologyOfSheaves J S.prop`. A finer topology has fewer sheaves, whence the order dual. -/
 noncomputable def subtoposOrderIso : (Set.Ici J)ᵒᵈ ≃o Subtopos (Sheaf J (Type u)) where
-  toFun J' := subtoposOfLE (OrderDual.ofDual J').2
+  toFun J' := subtoposOfLE (OrderDual.ofDual J').property
   invFun S := OrderDual.toDual ⟨topologyOfSheaves J S.prop, le_topologyOfSheaves _⟩
   left_inv J' := by
     refine congrArg OrderDual.toDual (Subtype.ext ?_)
     dsimp only
-    rw [subtoposOfLE_prop, topologyOfSheaves_isSheaf (OrderDual.ofDual J').2]
+    rw [subtoposOfLE_prop, topologyOfSheaves_isSheaf (OrderDual.ofDual J').property]
     rfl
   right_inv S := by exact subtoposOfLE_topologyOfSheaves S
   map_rel_iff' {J₁ J₂} := by
     change (∀ F, (subtoposOfLE _).prop F → (subtoposOfLE _).prop F) ↔
-      (OrderDual.ofDual J₂).1 ≤ (OrderDual.ofDual J₁).1
-    rw [le_iff_forall_isSheaf (OrderDual.ofDual J₁).2]
+      (OrderDual.ofDual J₂).val ≤ (OrderDual.ofDual J₁).val
+    rw [le_iff_forall_isSheaf (OrderDual.ofDual J₁).property]
     simp only [subtoposOfLE_prop_iff]
 
 /-- The subtopos attached to `J'` by `subtoposOrderIso` consists of the `J'`-sheaves. -/
 theorem subtoposOrderIso_apply_prop_iff (J' : (Set.Ici J)ᵒᵈ) (F : Sheaf J (Type u)) :
-    (subtoposOrderIso J J').prop F ↔ Presheaf.IsSheaf (OrderDual.ofDual J').1 F.obj :=
+    (subtoposOrderIso J J').prop F ↔ Presheaf.IsSheaf (OrderDual.ofDual J').val F.obj :=
   subtoposOfLE_prop_iff _ F
 
 /-- The topology attached to a subtopos `S` by `subtoposOrderIso` is `topologyOfSheaves J S`. -/
 theorem subtoposOrderIso_symm_apply (S : Subtopos (Sheaf J (Type u))) :
-    (OrderDual.ofDual ((subtoposOrderIso J).symm S)).1 = topologyOfSheaves J S.prop :=
+    (OrderDual.ofDual ((subtoposOrderIso J).symm S)).val = topologyOfSheaves J S.prop :=
   rfl
 
 end Sheaves
