@@ -16,7 +16,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 
 /-! # Regular transport between two positive unstable faces
 
-Source: manuscript §2.4, lines 253–274, corrected forward Lemma 2.3.
+Source: manuscript §2.4, lines 253–274, corrected forward draft Lemma 2.3 (published as Lemma 7.1).
 This is a finite regular passage inside the supplied factorized coordinates.
 -/
 

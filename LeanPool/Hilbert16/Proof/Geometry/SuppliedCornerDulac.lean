@@ -29,7 +29,7 @@ open HostSourceFamily ForwardDulac
 /-- Analytic data for the actual coordinate field `(-x*A,y*B)` in a supplied rectangle.
 The internal cuts lie strictly below the supplied faces. The physical regular legs,
 branch centering, and comparison with a supplied transition remain separate obligations.
-Source: corrected Lemma 2.3. DAG: D_SuppliedCornerDulacData. -/
+Source: corrected draft Lemma 2.3 (published as Lemma 7.1). DAG: D_SuppliedCornerDulacData. -/
 structure SuppliedCornerDulacData {s : ℕ} (P : Set (Parameters s))
     (A B : Parameters s → (ℝ × ℝ) → ℝ) (u v : ℝ) where
   /-- Parameter neighborhood on which the local data hold. -/
@@ -80,7 +80,8 @@ structure SuppliedCornerDulacData {s : ℕ} (P : Set (Parameters s))
       (-(path r).1 * A p (path r), (path r).2 * B p (path r)) r)
 
 /-- Construct a forward expansion without changing the given coordinate factors.
-Source: corrected Lemma 2.3, lines 257–274. DAG: G11_SuppliedCornerDulac.
+Source: corrected draft Lemma 2.3 (published as Lemma 7.1), lines 257–274. DAG:
+G11_SuppliedCornerDulac.
 Proof: restrict the rectangular smooth domain to the square of radius min(u,v),
 choose finite linear parameter coordinates and a compact ball inside the open parameter
 set, and apply factorized_dulac_existence with mu=A(p,0), lam=B(p,0), f=mu-A,

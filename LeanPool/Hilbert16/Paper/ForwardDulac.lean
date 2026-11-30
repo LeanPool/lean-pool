@@ -18,17 +18,13 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 
 /-!
-# The corrected forward Dulac passage
+# The forward Dulac passage
 
-Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §2.4, Lemma 2.3,
-lines 257–274; authorized correction and uniform estimates in `coord/PROOF_ROUTE.md`,
-Section 2, items 4–5. This is the statement interface for DAG node `G09_ForwardDulac`.
-
-The incoming section is `(u₀,t)` and the outgoing section is `(D(t),v₀)`. The exponent is
-`μ / λ`. Charts are conclusions, and passage maps are linked to actual solutions of the
-original vector field. Neither straightening nor the asymptotic estimate is an input.
-The regular-section clause applies to smooth local coordinate changes supplied by
-`G09E_RegularSectionTransport`, retaining the outgoing separatrix displacement.
+In [Lemma 7.1](https://arxiv.org/html/2611.37789v1#S7.Thmthm1), the passage starts at `(u₀, t)`
+and exits at `(D(t), v₀)`, with exponent `μ / λ`. The source also transports
+the estimate through regular section changes in the proof of [Proposition 7.2](https://arxiv.org/html/2611.37789v1#S7.Thmthm2).
+The Lean development supplies the local saddle charts and keeps explicit
+trajectory witnesses and the outgoing separatrix displacement.
 -/
 
 @[expose] public section
@@ -114,7 +110,7 @@ structure SaddleCharts {m : ℕ} (F : SmoothSaddleFamily m) (P : Set (Fin m → 
     fderiv ℝ (chart p) z (z.1 * (-F.mu p + f p z), z.2 * (F.lam p + g p z)) =
       F.field p (chart p z)
 
-/-- A genuine finite forward passage, in the corrected direction of Lemma 2.3.
+/-- A genuine finite forward passage in the direction of the published Lemma 7.1.
 The path remains below the outgoing section until the exit time. Both the chart ODE
 and the original vector-field ODE are recorded, so a scalar asymptotic expression alone
 cannot constitute a passage. Sources: G09 steps 1 and 4, and G09D. -/
@@ -223,11 +219,10 @@ structure ForwardDulacData {m : ℕ} (F : SmoothSaddleFamily m) (P : Set (Fin m 
         (deriv (S.incoming p) 0) ^ (F.mu p / F.lam p))
       (fun p t ↦ S.outgoing p (passage p (S.incoming p t))) t₁ eta K₁
 
-/-- Corrected parameter-uniform forward Dulac theorem, including regular section transport.
+/-- Parameter-uniform forward Dulac theorem, including regular section transport.
 
-Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §2.4, Lemma 2.3,
-lines 257–274, corrected by `coord/PROOF_ROUTE.md`, Section 2, items 4–5.
-DAG node: `G09_ForwardDulac`; proof inputs: G09A, G09B, G09C, G09D and G09E.
+The passage and weighted error estimate follow Lemma 7.1. The additional chart and
+regular-section clauses supply the geometry and transport used in Proposition 7.2.
 
 Proof: Apply G09A to straighten the stable and unstable separatrices smoothly in the
 parameters on a neighborhood of the base point. Restrict to a positive-radius closed

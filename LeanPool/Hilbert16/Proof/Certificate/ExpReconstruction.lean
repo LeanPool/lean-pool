@@ -19,23 +19,12 @@ public import LeanPool.Hilbert16.Proof.Certificate.ExpEndpointLift
 /-!
 # Reconstruction of interval exponential enclosures
 
-Source: `literature/source/verify_template.py`, lines 48–59 and 71–81;
-`literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §4.1, lines 392–396.
-DAG node: `R01_ExpReconstruction`.
+The published interval method is specified in [Construction 3.4](https://arxiv.org/html/2611.37789v1#S3.Thmthm4).
+The exact integer program follows the [upstream checker](https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/blob/45c42d03ac134216ecc9f448831e73edfd129331/certificate/candidate/verify_template.py).
 
-This is the reconstruction interface for the actual independent 960-bit checker. It
-reuses the landed interval interpretation, reciprocal, square iteration and special
-branches. The signed reconstruction accepts any enclosed reduced exponential with lower
-integer endpoint at least `scale`; obtaining that enclosure from the Taylor loop is a
-separate obligation. The generic endpoint clause takes explicit point-enclosure premises
-and can subsequently be instantiated with `expAt` without circularly assuming its
-correctness here.
-
-The specification is a proposition, and its correctness theorem takes no global analytic
-or certificate-success hypothesis. The proof dependencies that are not yet stated are
-`R01_ExpCutoff`, `R01_IntervalReciprocal`, `R01_IteratedIntervalSquare` and
-`R01_ExpEndpointLift`. The original manuscript's missing 320-bit attachment is not
-identified with this independent program.
+The reconstruction composes directed reciprocal and squaring for an enclosed
+range-reduced exponential. Monotonicity lifts the checked endpoint values to all
+real inputs inside the interval.
 -/
 
 @[expose] public section

@@ -15,17 +15,11 @@ public import Mathlib.Analysis.Complex.Exponential
 /-!
 # Lifting exponential point enclosures to interval enclosures
 
-Source: `literature/source/verify_template.py`, lines 78–81, with the interval convention
-at lines 3–4 and fixed scale at lines 12–13; the exponential-monotonicity argument is in
-`literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §4.1, lines 395–396.
-DAG node: `R01_ExpEndpointLift`.
+The published interval method is specified in [Construction 3.4](https://arxiv.org/html/2611.37789v1#S3.Thmthm4).
+The exact integer program follows the [upstream checker](https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/blob/45c42d03ac134216ecc9f448831e73edfd129331/certificate/candidate/verify_template.py).
 
-The point evaluator is an arbitrary total function with explicit enclosure hypotheses.
-The endpoint formula is exactly the one in `IntervalProgram.expInterval` after substituting
-`expAt` for that function. Proving the point hypotheses for `expAt` remains the caller's
-responsibility. The existing interval representation and its fixed denominator are reused.
-This is the independent 960-bit checker, without any identification with the manuscript's
-missing original attachment.
+An endpoint rule for any point evaluator satisfying the given enclosure hypotheses.
+`IntervalProgram.expInterval` applies the rule to `expAt`.
 -/
 
 @[expose] public section

@@ -15,17 +15,11 @@ public import LeanPool.Hilbert16.Proof.Certificate.IntervalSquare
 /-!
 # Repeated directed squaring of a nonnegative interval
 
-Source: `literature/source/verify_template.py`, lines 73–74; repeated-squaring
-reconstruction in `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §4.1,
-line 396. DAG node: `R01_IteratedIntervalSquare`.
+The published interval method is specified in [Construction 3.4](https://arxiv.org/html/2611.37789v1#S3.Thmthm4).
+The exact integer program follows the [upstream checker](https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/blob/45c42d03ac134216ecc9f448831e73edfd129331/certificate/candidate/verify_template.py).
 
-This module states the loop invariant for the existing `squareIterate` at the
-independent checker's fixed scale `2 ^ 960`. The exponent is a natural number,
-and the enclosure is uniform over every real value in the input interval.
-No exponential identity, Taylor bound, or certificate acceptance is assumed.
-The source-level count of square updates follows from the existing recursion;
-it is not a claim about machine instructions. The independent witness is not
-identified with the manuscript's missing original attachment.
+The loop invariant encloses the appropriate power of every real value in the
+input interval. Each squaring step uses the fixed-scale outward interval operations.
 -/
 
 @[expose] public section

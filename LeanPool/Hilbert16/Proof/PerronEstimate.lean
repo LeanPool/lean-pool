@@ -75,9 +75,8 @@ strictly below `(507 / 100) * λ`. No monotonicity or strict positivity of eithe
 is assumed. For natural budgets all hypotheses transport through the cast to `ℝ`;
 any terminal length at most `n j + b j` inherits the bound by transitivity.
 
-The source's displayed enclosure for `s` does not alone imply its printed narrower enclosure
-for `η`. The weaker rational bounds explicitly established here suffice for the same `5.07`
-constant, with no change to the recurrence or growth rate.
+The proof uses rational enclosures sufficient for the bound in
+[Lemma 2.13](https://arxiv.org/html/2611.37789v1#S2.Thmthm13).
 -/
 theorem perron_estimate (n b : ℕ → ℝ)
     (hn_nonneg : ∀ r : ℕ, 0 ≤ n r) (_hb_nonneg : ∀ r : ℕ, 0 ≤ b r)

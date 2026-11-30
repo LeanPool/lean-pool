@@ -13,18 +13,14 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.Defs
 
 /-!
-# Fixed-scale intervals for the independent certificate
+# Fixed-scale intervals for the published certificate
 
-Source: `literature/source/verify_template.py`, module docstring (lines 1–6), constants
-(lines 12–14), and dyadic decoder (lines 21–28); DAG node `D_R01_ScaledInterval`.
+The published interval method is specified in [Construction 3.4](https://arxiv.org/html/2611.37789v1#S3.Thmthm4).
+The exact integer program follows the [upstream checker](https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/blob/45c42d03ac134216ecc9f448831e73edfd129331/certificate/candidate/verify_template.py).
 
-The independent checker uses integer endpoints at the fixed denominator `2 ^ 960`.
-Endpoint order is a separate predicate, so subsequent integer operations can be total
-functions on arbitrary pairs. Reversed endpoints denote the empty real interval and equal
-endpoints denote a singleton. Dyadic input pairs retain both signed integer components.
-These definitions specify data and their meaning; enclosure of the checker's arithmetic
-operations is proved separately. This is the independent 960-bit witness, with no assertion
-of equality to the source manuscript's missing attachment.
+An interval uses integer endpoints at the denominator `2 ^ 960`. Order is a
+separate predicate. Reversed endpoints denote the empty real interval and equal
+endpoints denote a singleton. Dyadic input keeps both signed integer components.
 -/
 
 @[expose] public section

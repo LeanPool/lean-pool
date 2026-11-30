@@ -16,15 +16,12 @@ public import LeanPool.Hilbert16.Proof.Certificate.DirectedDivision
 /-!
 # Soundness and exactness of the signed dyadic decoder
 
-Source: `literature/source/verify_template.py`, input convention at lines 3–4,
-scale at lines 12–13, and decoder at lines 21–28. DAG node: `R01_DyadicDecoder`.
+The published interval method is specified in [Construction 3.4](https://arxiv.org/html/2611.37789v1#S3.Thmthm4).
+The exact integer program follows the [upstream checker](https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/blob/45c42d03ac134216ecc9f448831e73edfd129331/certificate/candidate/verify_template.py).
 
-The statement concerns the existing integer-pair decoder at scale `2 ^ 960`.
-Every signed input is enclosed, and a nonnegative shifted exponent gives an exact
-singleton. The enclosure and order pair is the specification required by
-`ArithmeticCorrect.dyadic_sound`; the exactness clause is retained independently.
-This is the independent witness's decoder, without identification with the missing
-original attachment. The directed-division proof dependency is not yet stated.
+The decoder encloses every signed dyadic input at scale `2 ^ 960`. A nonnegative
+shifted exponent gives an exact singleton. The order and enclosure results supply
+`ArithmeticCorrect.dyadic_sound`.
 -/
 
 @[expose] public section

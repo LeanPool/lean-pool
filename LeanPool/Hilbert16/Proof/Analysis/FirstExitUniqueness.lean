@@ -14,7 +14,8 @@ public import Mathlib.Analysis.ODE.ExistUnique
 /-!
 # Uniqueness of a first exit for a Lipschitz ODE
 
-Source: manuscript §2.4, Lemma 2.3, lines 265–274; corrected forward passage in
+Source: manuscript §2.4, draft Lemma 2.3 (published as Lemma 7.1), lines 265–274; corrected
+forward passage in
 `coord/PROOF_ROUTE.md`, Section 2 item 4. DAG: G09F_FirstExitUniqueness.
 -/
 

@@ -19,7 +19,7 @@ public import LeanPool.Hilbert16.Proof.Geometry.OpenIncoming.IncomingPassageCent
 public import LeanPool.Hilbert16.Proof.Geometry.OpenIncoming.IncomingPassageOrientation
 
 /-! # Centered incoming transport to the supplied outer face
-Source: manuscript §2.4, lines 253–280, corrected forward Lemma 2.3.
+Source: manuscript §2.4, lines 253–280, corrected forward draft Lemma 2.3 (published as Lemma 7.1).
 -/
 
 @[expose] public section

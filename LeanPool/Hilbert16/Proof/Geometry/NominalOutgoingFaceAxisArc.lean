@@ -29,7 +29,8 @@ open HostSourceFamily HostSectionGaps
 open Hilbert16Target (Plane)
 
 /-- The supplied positive outgoing axis lies on the initial closed reference edge arc.
-Source: manuscript §§2.3–2.4, lines 232–280; corrected forward Lemma 2.3.
+Source: manuscript §§2.3–2.4, lines 232–280; corrected forward draft Lemma 2.3 (published as
+Lemma 7.1).
 Proof: solve the positive stable scalar equation for B, then compose with H to solve
 minus the physical field. The complete reference edge, with reversed and shifted
 time, solves the same equation and agrees at the prescribed cut. Endpoint uniqueness

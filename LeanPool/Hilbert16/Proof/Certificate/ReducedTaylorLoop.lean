@@ -28,8 +28,8 @@ Its unguarded integer term sequences are explicit local primitive recursions. In
 no sequence, numerical enclosure, stopping observation or correctness assumption is supplied
 by the caller. All inclusive partial sums use `Finset.range (k + 1)`.
 
-The four program-specific proof dependencies are not yet stated: `R01_BinaryRangeReduction`,
-`R01_TaylorTermInvariants`, `R01_TaylorUpperDecay` and `R01_GuardedTaylorAgreement`.
+The proof uses binary range reduction, Taylor term invariants, upper term decay
+and agreement between the bounded loop and its guarded updates.
 The imported exponential module supplies the two stated Mathlib proof leaves
 `Real.sum_le_exp_of_nonneg` and `Real.exp_bound'`.
 -/

@@ -19,7 +19,7 @@ public import LeanPool.Hilbert16.Paper.PositiveCompactClock
 /-!
 # Weighted Dulac expansion in factorized coordinates
 
-Source: manuscript §2.4, Lemma 2.3, lines 265–274, corrected by
+Source: manuscript §2.4, draft Lemma 2.3 (published as Lemma 7.1), lines 265–274, corrected by
 `coord/PROOF_ROUTE.md`, Section 2 items 4–5. DAG: G09F_FactorizedDulacExistence.
 This constructs the coordinate solution; chart conjugacy and first-exit uniqueness
 are proved separately in the parent, with no additional hypothesis on the input field.
@@ -36,7 +36,8 @@ namespace Hilbert16
 /-- A factorized smooth saddle has genuine forward passages with a uniform weighted
 power expansion, on a compact parameter set.
 
-Source: manuscript §2.4, Lemma 2.3, lines 265–274; corrected forward direction and
+Source: manuscript §2.4, draft Lemma 2.3 (published as Lemma 7.1), lines 265–274; corrected
+forward direction and
 axis normalization in PROOF_ROUTE Section 2 items 4–5.
 
 Proof: If P is empty take u0=v0=radius/2, t0=radius/4, nu_min=1, eta=1/2,

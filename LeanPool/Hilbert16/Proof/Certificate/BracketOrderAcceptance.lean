@@ -19,10 +19,9 @@ Source: `literature/source/verify_template.py`, decoder lines 21–28 and bracke
 lines 117–121, 127, applied to the `roots` field of
 `literature/source/hilbert16_367_roots.json`. DAG node: `R02_BracketOrderAcceptance`.
 
-The statement covers every local endpoint bound and all 182 adjacent pairs among the
-183 fixed brackets. It uses the existing integer decoder and scale, with no input
-hypothesis. The proof is postponed to stage 3, using the raw finite-table obligation
-`R02_RawBracketOrder` and the exact positive-scaling argument below.
+The proof checks local endpoint inequalities and all 182 adjacent pairs of the
+published 183 brackets. Exact positive scaling transfers the checked integer
+comparisons to the fixed-scale decoder.
 -/
 
 @[expose] public section

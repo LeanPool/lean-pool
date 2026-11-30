@@ -23,9 +23,8 @@ Words are lists in traversal order: `[s₁, ..., sₙ]` evaluates to `sₙ ∘ .
 Length, concatenation and prefixes use the native list operations. In particular, lengths
 count the chosen representation; words are not identified by equality of their evaluated maps.
 
-The empty word represents the identity with length zero and exponent product one. This extends
-the printed `n ≥ 1` convention as required by the seed base `B₀ = id`, `b₀ = 0` in §4.2,
-line 412, and explicitly authorized in `coord/PROOF_ROUTE.md`, Section 3, item 1.
+The empty word represents the identity with length zero and exponent product one,
+as in [Definition 2.3](https://arxiv.org/html/2611.37789v1#S2.Thmthm3).
 
 Legality is a predicate on arbitrary real sets, so it can also describe open neighborhoods and
 moving image tubes. The source's positive compact intervals use `Set.Icc` with ordered positive
@@ -77,13 +76,8 @@ noncomputable def exponentProduct (W : PositiveWord) : ℝ :=
 
 /-- Every input and every prefix output is strictly positive on `K`.
 
-Source: intermediate-image positivity in Definition `def:word`, line 58 of
-`literature/source/Hilbert16_PowerLowerBound_Proof.tex`.
-The `k = 0` condition says that `K` consists of positive inputs; on a source positive tube
-this already follows from its endpoints. The `k = W.length` condition checks the final output.
-For a nonempty word on a positive tube, the remaining conditions are exactly the printed
-conditions `W⁽ᵏ⁾(K) ⊆ (0,∞)` for `1 ≤ k ≤ W.length`. For the empty word, only input positivity
-is required. The predicate is vacuous on the empty set.
+Definition 2.3 of the published paper checks all prefixes from zero to the length
+of the word. The zeroth prefix checks the input and the last prefix checks the final output.
 -/
 def LegalOn (W : PositiveWord) (K : Set ℝ) : Prop :=
   ∀ x ∈ K, ∀ k : ℕ, k ≤ W.length → 0 < prefixEval W k x

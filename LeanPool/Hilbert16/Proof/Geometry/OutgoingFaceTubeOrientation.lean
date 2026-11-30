@@ -17,7 +17,7 @@ public import LeanPool.Hilbert16.Proof.Geometry.SourceNominalSectionLocalSide
 public import LeanPool.Hilbert16.Analysis.ODE.TubeTransverseRegularity
 
 /-! # Orientation of the supplied outgoing face
-Source: manuscript §2.4, lines 253–280; corrected forward Lemma 2.3.
+Source: manuscript §2.4, lines 253–280; corrected forward draft Lemma 2.3 (published as Lemma 7.1).
 -/
 
 @[expose] public section

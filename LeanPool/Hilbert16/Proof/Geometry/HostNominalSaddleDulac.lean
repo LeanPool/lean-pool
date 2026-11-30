@@ -24,7 +24,7 @@ namespace Hilbert16.HostCyclicPassage
 open HostSourceFamily HostSectionGaps ForwardDulac
 
 /-- Apply the existing Dulac estimate to an arbitrary supplied source chart.
-Source: §2.4, corrected Lemma 2.3. DAG: G11_HostNominalSaddleDulac.
+Source: §2.4, corrected draft Lemma 2.3 (published as Lemma 7.1). DAG: G11_HostNominalSaddleDulac.
 Proof: identify the finite parameter space with real coordinates. Put mu=A(p,0),
 lam=B(p,0), f=mu-A, g=B-lam. Smoothness and the positive speed bounds verify every
 hypothesis of factorized_dulac_existence. Choose a closed parameter ball inside the

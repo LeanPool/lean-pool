@@ -21,7 +21,8 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 /-!
 # Genuine Dulac passages in supplied saddle charts
 
-Source: manuscript §2.4, Lemma 2.3, lines 265–274, with the corrected direction
+Source: manuscript §2.4, draft Lemma 2.3 (published as Lemma 7.1), lines 265–274, with the
+corrected direction
 and axis normalization in `coord/PROOF_ROUTE.md`, Section 2, items 4–5.
 This interface isolates the analysis after separatrix straightening. It deliberately
 uses raw functions, so the parent can bundle it without an import cycle. The two local
@@ -39,7 +40,8 @@ namespace Hilbert16
 
 /-- Construct genuine forward passages with weighted estimates in factorized saddle charts.
 
-Source: manuscript §2.4, Lemma 2.3, lines 265–274, corrected and expanded by
+Source: manuscript §2.4, draft Lemma 2.3 (published as Lemma 7.1), lines 265–274, corrected and
+expanded by
 `coord/PROOF_ROUTE.md`, Section 2, items 4–5. DAG: G09F_FactorizedDulacCore.
 The stable-manifold construction is not part of this lemma: the supplied chart conjugates
 an actual smooth field to `(u*(-mu+f),v*(lam+g))` on an open parameter rectangle.

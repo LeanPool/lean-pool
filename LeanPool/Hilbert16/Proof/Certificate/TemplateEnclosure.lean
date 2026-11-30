@@ -19,20 +19,12 @@ public import LeanPool.Hilbert16.Proof.Certificate.FactoredTemplateDerivative
 /-!
 # Soundness of the template interval evaluator
 
-Source: `literature/source/verify_template.py`, `evaluate_f` and `evaluate_h`, lines 99–112;
-`literature/source/Hilbert16_PowerLowerBound_Proof.tex`, equation `eq:template`, lines 92–95,
-and §4.1, lines 389–401. DAG node: `R02_TemplateEnclosure`.
+The published interval method is specified in [Construction 3.4](https://arxiv.org/html/2611.37789v1#S3.Thmthm4).
+The exact integer program follows the [upstream checker](https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/blob/45c42d03ac134216ecc9f448831e73edfd129331/certificate/candidate/verify_template.py).
 
-The statement connects the existing fixed-scale integer program to the source template and
-its ordinary real derivative. One computed interval encloses every value on the input box.
-The parameters and finite index size are unrestricted; positivity and successful strict-sign
-tests belong to the separate certificate-acceptance argument. The real expressions F and D
-are local abbreviations, and no new template or interval representation is introduced.
-
-This is the soundness bridge for the supplied independent 960-bit checker. It makes no
-identification with the manuscript's unavailable 320-bit attachment. Stage 2 leaves the
-single named theorem below to stage 3. Its analytic proof dependency
-`R02_FactoredTemplateDerivative` has not yet been stated and therefore is not imported.
+The fixed-scale program encloses the template and its ordinary derivative over
+an entire input interval. The strict-sign claims for the fixed witness use these
+enclosures separately.
 -/
 
 @[expose] public section

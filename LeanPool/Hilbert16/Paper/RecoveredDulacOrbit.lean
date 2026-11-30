@@ -14,7 +14,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-! # Recovering a physical orbit graph from the normalized passage
-Source: PROOF_ROUTE.md §2 item 4, corrected manuscript Lemma 2.3. -/
+Source: PROOF_ROUTE.md §2 item 4, corrected manuscript draft Lemma 2.3 (published as Lemma 7.1). -/
 
 @[expose] public section
 

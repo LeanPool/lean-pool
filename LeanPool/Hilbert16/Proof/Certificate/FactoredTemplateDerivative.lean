@@ -14,23 +14,14 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Tactic.Ring
 
 /-!
-# Factored formula and derivative of the source template
+# Factored formula and derivative of the template
 
-Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, equation `eq:template`,
-lines 92–95; the independent checker `literature/source/verify_template.py`, lines 5–6
-and `evaluate_f`/`evaluate_h`, lines 99–112. DAG node: `R02_FactoredTemplateDerivative`.
+The published interval method is specified in [Construction 3.4](https://arxiv.org/html/2611.37789v1#S3.Thmthm4).
+The exact integer program follows the [upstream checker](https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/blob/45c42d03ac134216ecc9f448831e73edfd129331/certificate/candidate/verify_template.py).
 
-This module identifies the checker's factored real expressions with the source template
-and its genuine derivative. The only template definition is the existing `Hilbert16.template`.
-The expressions F and D are local explicit functions in the theorem, with no new data or
-analytic assumptions. All real parameters and every finite index size, including zero,
-are allowed. Interval enclosure and successful certificate checks are separate obligations.
-
-The theorem is stated for stage 3. Its proof uses the existing addition, product and chain
-rules, real exponential addition and differentiation, and the constant, linear, finite-sum
-and derivative-extraction rules recorded in the DAG. These Mathlib declarations are provided
-by the imports above. The unavailable original certificate attachment is not identified
-with the supplied independent checker.
+The real expressions evaluated by the checker agree with `Hilbert16.template` and
+its ordinary derivative for every finite index size. The interval enclosure lemmas
+use these identities to interpret the integer computations.
 -/
 
 @[expose] public section

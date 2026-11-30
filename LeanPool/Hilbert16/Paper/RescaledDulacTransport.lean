@@ -13,7 +13,8 @@ public import LeanPool.Hilbert16.Paper.RescaledDulacPassage
 public import LeanPool.Hilbert16.Paper.ScalarSmoothStrip
 
 /-! # Transport of the rescaled Dulac exit to physical axis sections
-Source: corrected manuscript Lemma 2.3 and PROOF_ROUTE.md §2 item 4. -/
+Source: corrected manuscript draft Lemma 2.3 (published as Lemma 7.1) and PROOF_ROUTE.md §2 item
+4. -/
 
 @[expose] public section
 

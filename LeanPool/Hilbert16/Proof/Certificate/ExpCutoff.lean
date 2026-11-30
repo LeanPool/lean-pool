@@ -13,17 +13,13 @@ public import LeanPool.Hilbert16.Proof.Certificate.IntervalProgram
 public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# Negative exponential cutoff for the independent certificate
+# Negative exponential cutoff
 
-Source: `literature/source/verify_template.py`, lines 51–53, including the comment
-that `e > 2` implies `exp(-BITS) < 1/S`; manuscript §4.1, lines 392–396 gives the
-surrounding exponential/reciprocal method. DAG node: `R01_ExpCutoff`.
+The published interval method is specified in [Construction 3.4](https://arxiv.org/html/2611.37789v1#S3.Thmthm4).
+The exact integer program follows the [upstream checker](https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/blob/45c42d03ac134216ecc9f448831e73edfd129331/certificate/candidate/verify_template.py).
 
-The statement uses the existing 960-bit scale and interval interpretation. It gives
-strict real bounds and enclosure by the checker's returned pair `(0,1)`, including
-the threshold itself. It does not use the Taylor evaluator or a rounded reciprocal.
-The independent checker is not identified with the manuscript's missing 320-bit
-attachment, and no numerical evaluation is a proof premise.
+For inputs at or below the negative cutoff, the checker uses the directed pair
+`(0, 1)`. This encloses the real exponential because `exp (-bits) < 1 / scale`.
 -/
 
 @[expose] public section

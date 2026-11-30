@@ -23,14 +23,10 @@ public import Mathlib.Tactic.Ring
 /-!
 # Rescaling a weighted Dulac remainder
 
-Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §2.4, lines 260–280;
-`coord/PROOF_ROUTE.md`, Section 2, items 4–5. DAG node: `G11_WeightedErrorRescaling`.
-
-The host's corrected forward Dulac estimate controls a remainder and its weighted spatial
-derivative. Substituting a shrinking positive section scale gives uniform convergence to
-zero of the remainder and its ordinary derivative on a fixed positive compact interval.
-This module states that analytic implication using Mathlib's functions, derivatives and
-uniform convergence. It introduces no replacement host or convergence predicate.
+[Lemma 7.1](https://arxiv.org/html/2611.37789v1#S7.Thmthm1) describes the forward saddle passage.
+[Proposition 7.2](https://arxiv.org/html/2611.37789v1#S7.Thmthm2) gives the weighted remainder estimate for section-to-section transitions.
+Section 7.2 substitutes a shrinking positive scale to obtain uniform decay of both
+the remainder and its spatial derivative on a fixed positive compact interval.
 -/
 
 @[expose] public section
@@ -42,11 +38,7 @@ open scoped Topology
 
 /-- Rescaling a weighted remainder gives ordinary C¹ decay on a positive compact interval.
 
-Source: the weighted error estimate in §2.4, lines 260–265, and the section rescaling in
-the proof of `thm:host`, lines 269–280, of
-`literature/source/Hilbert16_PowerLowerBound_Proof.tex`. The complete eight-step agent
-expansion is recorded in DAG node `G11_WeightedErrorRescaling`. The hypothesis is the
-corrected forward Dulac estimate; this theorem does not invoke the printed reversed map.
+This formalizes the rescaling of Proposition 7.2's weighted estimate in Section 7.2.
 
 All derivatives are in the spatial variable. The scale path only has to tend to zero and
 be eventually positive; no parameter differentiability or continuity is assumed. The

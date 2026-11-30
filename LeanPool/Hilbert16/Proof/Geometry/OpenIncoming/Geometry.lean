@@ -13,7 +13,8 @@ public import LeanPool.Hilbert16.Proof.Geometry.HostCyclicPassage
 
 /-! # Incoming chart geometry on supplied open supports
 
-Source: manuscript §2.4, corrected forward Lemma 2.3. This retains the supplied
+Source: manuscript §2.4, corrected forward draft Lemma 2.3 (published as Lemma 7.1). This
+retains the supplied
 charts, sections, and tubes; it does not select replacement compact supports.
 The following lemmas adapt the corresponding nominal-support proofs to open supports.
 -/

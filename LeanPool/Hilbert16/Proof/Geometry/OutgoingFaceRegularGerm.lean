@@ -16,7 +16,7 @@ public import LeanPool.Hilbert16.Proof.Geometry.OutgoingFaceTubeOrientation
 
 /-! # The regular outgoing germ on the original outer face
 
-Source: manuscript §2.4, lines 253–280; corrected forward Lemma 2.3.
+Source: manuscript §2.4, lines 253–280; corrected forward draft Lemma 2.3 (published as Lemma 7.1).
 This result uses just one supplied corner and its outgoing regular tube.
 -/
 

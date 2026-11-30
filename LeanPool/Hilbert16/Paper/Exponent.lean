@@ -16,7 +16,7 @@ public import LeanPool.Hilbert16.Paper.RefinedLogMargin
 /-!
 # The exact exponent in the Hilbert-number lower bound
 
-Liu, Qin and Sun, [arXiv:2611.37789](https://arxiv.org/abs/2611.37789), Theorem 1.1.
+[Lemma 2.15 of Liu, Qin and Sun](https://arxiv.org/html/2611.37789v1#S2.Thmthm15) proves the strict bound used in Theorem 1.1.
 
 This module proves the numerical comparison from a rational upper bound on the square
 root and the logarithm inequality `refined_log_margin`.
@@ -42,13 +42,6 @@ By `Real.log_pos`, `0 < Real.log λ`. By `Real.log_lt_log`,
 logarithm comparison by the positive integer 555251 and chaining the inequalities gives
 `555251 * Real.log λ < 500000 * Real.log 367`. Divide by the strictly positive real
 `250000 * Real.log λ` to obtain `e < 2 * Real.log 367 / Real.log λ`, as required.
-The exact difference `e - 2221 / 1000 = 1 / 250000 > 0` also gives the weaker
-exponent displayed in the source.
-
-The manuscript uses the larger upper bound `U₀ = 203923 / 1000` in its integer
-witness for `2221 / 1000`. The exact difference is `U₀ - U = 699 / 1000000 > 0`.
-The smaller denominator bound `Real.log U` gives the strict comparison for the frozen
-exponent above.
 -/
 theorem exponent_lower_bound :
     (555251 : ℝ) / 250000 < 2 * Real.log 367 / Real.log (101 + Real.sqrt 10593) := by

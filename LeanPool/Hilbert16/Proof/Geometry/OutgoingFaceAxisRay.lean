@@ -25,7 +25,8 @@ open HostSourceFamily HostSectionGaps
 open Hilbert16Target (Plane)
 
 /-- The supplied positive outgoing axis tangent has the prescribed ray near zero parameters.
-Source: manuscript §§2.3–2.4, lines 232–280; corrected forward Lemma 2.3.
+Source: manuscript §§2.3–2.4, lines 232–280; corrected forward draft Lemma 2.3 (published as
+Lemma 7.1).
 Proof: the smooth inverse chart makes its derivative invertible. Differentiating the
 field identity at the equilibrium conjugates the linearization to diag(-A,B).
 The positive eigenvalue of the supplied ray forces its inverse image to be vertical,

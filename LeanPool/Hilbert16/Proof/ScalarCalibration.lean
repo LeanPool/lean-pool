@@ -21,15 +21,10 @@ public import Mathlib.Tactic.NormNum
 /-!
 # Scalar calibration of the last Dulac multiplier
 
-Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §2.4, lines 274–280;
-the continuity-only repair is specified in `coord/PROOF_ROUTE.md`, Section 2, item 5.
-DAG node: `G10_ScalarCalibration`.
-
-The three clauses distinguish approximate calibration under continuity at zero, existence
-of exact roots under continuity on a neighborhood, and the unique continuous exact branch
-with a second-order logarithmic remainder under a C¹ germ. Only the first clause is needed
-by the host construction. The manuscript's uniqueness and remainder do not follow from
-continuity alone.
+The host construction uses the approximate calibration under continuity at zero
+from [Lemma 7.3](https://arxiv.org/html/2611.37789v1#S7.Thmthm3). The two additional clauses show
+existence of exact roots under neighborhood continuity and local uniqueness of a
+continuous exact branch with a logarithmic remainder under a C¹ germ.
 
 Calibration functions are represented by total real functions, with all branch conditions
 restricted to the indicated open intervals. Thus `ContinuousOn τ (Set.Ioo 0 ε)` expresses
@@ -46,9 +41,7 @@ namespace Hilbert16
 
 /-- Calibration with three separate regularity hypotheses.
 
-Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §2.4, lines 274–280,
-and the permitted repair in `coord/PROOF_ROUTE.md`, Section 2, item 5.
-The complete argument is recorded in DAG node `G10_ScalarCalibration`.
+The first clause formalizes the approximate calibration in published Lemma 7.3.
 
 Proof of the first clause: define `τa σ = -log (K 0) / (γ * log σ)`. Since
 `log σ → -∞` as `σ → 0+`, the reciprocal-log limit gives `τa σ → 0`.

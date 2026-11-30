@@ -37,9 +37,8 @@ coordinate realization in `EuclideanSpace ℝ (Fin 2)`. In particular, no inner 
 is imposed on the default product norm. All auxiliary notation below is local `let`
 data; there are no new global definitions or assumed geometric witnesses.
 
-The three proof dependencies `G01Q_SmoothCoordinateChart`, `G01Q_QuadrantFrontier`
-and `G01Q_LinearSector` are not yet stated. Their modules belong in the stage-3 proof
-when available. This generic result does not import its consumer, ChebyshevGeometry.
+The proof uses a smooth coordinate chart, the frontier of the quadrant, and the
+linear sector theorem. It applies to the Chebyshev geometry later in the development.
 -/
 
 @[expose] public section

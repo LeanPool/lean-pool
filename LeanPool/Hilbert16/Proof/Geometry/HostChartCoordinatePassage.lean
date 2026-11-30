@@ -23,7 +23,8 @@ open HostSourceFamily HostSectionGaps
 
 /-- A finite coordinate passage in an existing source chart. This is the coordinate
 part of `ForwardDulac.IsForwardPassage`, with speeds written as `A,B`.
-Source: §2.4, corrected Lemma 2.3. DAG: D_HostChartCoordinatePassage. -/
+Source: §2.4, corrected draft Lemma 2.3 (published as Lemma 7.1). DAG:
+D_HostChartCoordinatePassage. -/
 def HostNominalSaddleChartData.IsCoordinatePassage
     {s : ℕ} {d : HostSourceFamily.Data s} {T : ℝ} {D₀ : HostSectionGaps.Data d T}
     {k : Edge s} (C : HostNominalSaddleChartData D₀ k) (p : Parameters s)

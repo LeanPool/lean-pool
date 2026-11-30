@@ -18,17 +18,13 @@ public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.List.Basic
 
 /-!
-# Closed acceptance statement for the independent finite witness
+# Closed acceptance of the published finite witness
 
-Source: `literature/source/verify_template.py`, lines 92–132, applied to
-`literature/source/hilbert16_367_roots.json`; DAG node `R02_FiniteAcceptance`.
-The independent 960-bit witness is authorized in `coord/PROOF_ROUTE.md`.
+The published interval method is specified in [Construction 3.4](https://arxiv.org/html/2611.37789v1#S3.Thmthm4).
+The exact integer program follows the [upstream checker](https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/blob/45c42d03ac134216ecc9f448831e73edfd129331/certificate/candidate/verify_template.py).
 
-This module states that the existing integer program accepts exactly its fixed 49 parameter
-pairs and 183 brackets. The statement has no hypotheses. Its proof is postponed to stage 3,
-using the four component acceptance nodes and the ordered-fold argument below. A successful
-external run, analytic enclosure, or a reference to the unavailable original attachment is
-not a proof of this closed computation.
+The Boolean checker accepts all 49 parameter pairs and 183 brackets. The proof
+combines the kernel-checked order and sign computations in the original index order.
 -/
 
 @[expose] public section

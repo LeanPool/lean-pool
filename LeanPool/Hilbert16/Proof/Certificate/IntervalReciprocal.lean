@@ -16,15 +16,11 @@ public import Mathlib.Algebra.Order.Field.Basic
 /-!
 # Outward reciprocal of a positive fixed-scale interval
 
-Source: `literature/source/verify_template.py`, interval interpretation at line 4,
-precision and scale at lines 12–13, ceiling division at lines 17–18, and reciprocal
-before squaring at lines 71–72. DAG node: `R01_IntervalReciprocal`.
+The published interval method is specified in [Construction 3.4](https://arxiv.org/html/2611.37789v1#S3.Thmthm4).
+The exact integer program follows the [upstream checker](https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/blob/45c42d03ac134216ecc9f448831e73edfd129331/certificate/candidate/verify_template.py).
 
-This module states correctness of the existing integer reciprocal formula for the
-independent 960-bit certificate. It retains positivity of both input denominators,
-nonnegativity and order of the output, and positivity of every enclosed input value.
-The rounded lower output endpoint can be zero, even for a positive singleton input.
-No equality with the manuscript's missing original certificate is asserted.
+The reciprocal has nonnegative ordered endpoints and encloses the reciprocal of
+every input value. Outward rounding can give a zero lower endpoint.
 -/
 
 @[expose] public section

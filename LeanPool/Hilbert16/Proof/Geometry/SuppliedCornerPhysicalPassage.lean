@@ -31,7 +31,8 @@ open Hilbert16Target (Plane)
 flight interval. Its endpoints use the supplied internal cuts, and every point lies in
 the positive chart quadrant, including the final endpoint.
 
-Source: corrected forward Lemma 2.3 and the composition in §2.4, lines 253–280.
+Source: corrected forward draft Lemma 2.3 (published as Lemma 7.1) and the composition in §2.4,
+lines 253–280.
 DAG: G11_SuppliedCornerPhysicalPassage.
 Proof: use C.actual_passage and compose its path with the given H. The confinement
 inequalities put the path in the open chart rectangle before the final time; at that

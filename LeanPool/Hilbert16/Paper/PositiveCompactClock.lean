@@ -36,7 +36,8 @@ namespace Hilbert16
 /-- A positive continuous speed on a nontrivial compact interval admits a finite
 strictly increasing clock parametrization, including ordinary endpoint derivatives.
 
-Source: manuscript §2.4, Lemma 2.3, corrected orbit construction in PROOF_ROUTE.md
+Source: manuscript §2.4, draft Lemma 2.3 (published as Lemma 7.1), corrected orbit construction
+in PROOF_ROUTE.md
 §2 item 4. Extend the reciprocal speed by clamping its argument to [a,b]. This is
 globally continuous and has a positive lower bound by compactness. Its integral
 from a is strictly increasing and grows at least linearly in both directions,

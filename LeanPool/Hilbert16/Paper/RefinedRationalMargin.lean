@@ -14,16 +14,11 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.NormNum
 
 /-!
-# Finite rational margin for the exact target exponent
+# Finite rational inequalities for the refined logarithm estimate
 
-Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §1.2, lines 109–122,
-and §4.2, lines 446–450. DAG node `A05_RefinedRationalMargin` supplies the finite
-arithmetic step in the refined logarithm comparison used for the exact exponent
-`555251 / 250000`. This certificate is an agent-written numerical completion allowed
-by `coord/PROOF_ROUTE.md`; the source displays only the weaker `2221 / 1000` witness.
-
-The proof evaluates the finite sums, natural powers and rational remainders directly
-in real arithmetic.
+The proof of [Lemma 2.15 of Liu, Qin and Sun](https://arxiv.org/html/2611.37789v1#S2.Thmthm15) uses finite logarithm sums and
+rational remainders to certify the exponent `555251 / 250000`. This module checks
+their strict comparison by evaluating the sums in real arithmetic.
 -/
 
 @[expose] public section
@@ -34,9 +29,7 @@ namespace Hilbert16
 
 /-- The strict finite rational comparison needed by the refined logarithm margin.
 
-Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §1.2, lines 109–122,
-and §4.2, lines 446–450, with the local numerical completion recorded in DAG node
-`A05_RefinedRationalMargin` and permitted by `coord/PROOF_ROUTE.md`.
+This supplies the finite rational comparison in the proof of Lemma 2.15.
 
 Proof: Use the explicit local `S`, `E`, `a`, `b`, and `c` in the statement. The sum
 has twelve terms, indexed by the naturals 0 through 11, with highest power 23. The

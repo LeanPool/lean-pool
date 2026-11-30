@@ -18,16 +18,10 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # From terminal word length to every sufficiently large degree
 
-Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §4.2, lines 436–445,
-with the rational enclosure at lines 418–421 and the host degree formula at lines 82–88.
-This module states DAG node `A04_AllDegreeArithmetic`; `coord/PROOF_ROUTE.md`, Section 4,
-records the source corrections. It contains only the numerical conversion. The compiler,
-host construction, and conversion to limit cycles are separate DAG obligations.
-
-The source's estimate of the maximum by `10 * √L + 20` fails for small positive `L`.
-The statement retains the complete natural degree budget `20 * max 2 ⌈√L / 2⌉₊`.
-At degree 343 it retains the constructive strict count bound, avoiding the separate
-printed strict comparison of two expressions that both equal 1.
+[Lemma 2.14 of Liu, Qin and Sun](https://arxiv.org/html/2611.37789v1#S2.Thmthm14) bounds both branches of the host degree
+`20 * max 2 ⌈√L / 2⌉₊` and uses the successive powers of the Perron scale
+to choose an iteration layer for each degree at least 343. The strict layer count
+and the weak comparison of powers in the proof of Corollary 1.2 both apply at 343.
 -/
 
 @[expose] public section
@@ -37,17 +31,15 @@ namespace Hilbert16.Paper
 /-- The terminal word budget gives a host degree below `24 * q ^ j`, and every integer
 degree at least 343 admits a layer whose constructive count exceeds `(D / 343) ^ β`.
 
-Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §4.2, lines 436–445;
-the rational square-root estimate is at lines 418–421. This is DAG node
-`A04_AllDegreeArithmetic`. The four conjuncts state the degree estimate, the threshold
-comparison, existence of a positive natural layer, and the count comparison for every
+The arithmetic is Lemma 2.14 of the published paper. The four conjuncts give the degree
+estimate, the threshold comparison, existence of a positive layer, and the count for every
 layer satisfying the two degree inequalities. Natural degree budgets specialize the
 integer statements by taking `D = (Dnat : ℤ)`. The length is real, so natural word lengths
 specialize by casting. The ceiling and the entire degree budget are computed in `ℕ`
 before casting to `ℝ`; `λ ^ j`, `q ^ j`, and `367 ^ j` use natural powers, whereas the
 exponent `β` uses real powers. All three constants are explicit local abbreviations.
 
-Proof, following the source with the missing elementary details supplied:
+Proof of the numerical conversion:
 
 1. Put `t = √10593`. The Mathlib leaves `A03_MathlibRealSqSqrt` and
    `A03_MathlibRealSqrtNonneg` give `t ≥ 0` and `t ^ 2 = 10593`.

@@ -31,10 +31,8 @@ derivatives, including on the axes. Their joint smoothness holds on the same ope
 signed rectangle. The optional diagonal state derivative identifies their origin values
 and yields smooth nonlinear remainders vanishing there.
 
-This is a stage 2 interface. The project proof dependency
-`G09B_SmoothFixedIntervalIntegral` is not yet stated and remains a DAG obligation.
-The parent saddle-chart and logarithmic-coordinate modules are not needed to state this
-lemma. No existence of invariant manifolds is assumed beyond the stated axis cancellations.
+Smoothness of the fixed-interval integrals gives the smooth extension using
+the stated cancellations on the axes.
 -/
 
 @[expose] public section

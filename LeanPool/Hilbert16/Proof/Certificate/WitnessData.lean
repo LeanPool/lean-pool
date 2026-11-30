@@ -12,23 +12,17 @@ module
 public import LeanPool.Hilbert16.Proof.Certificate.ScaledInterval
 
 /-!
-# Literal data for the independent 367-root witness
+# Exact data for the published 367-root certificate
 
-Source: `literature/source/hilbert16_367_roots.json`, complete object; DAG node
-`D_R02_WitnessData`. The source SHA-256 is
+The two scalar parameters, 49 coefficient pairs and 183 positive brackets are
+the data in [Appendix A](https://arxiv.org/html/2611.37789v1#A1) and the [pinned witness](https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/blob/45c42d03ac134216ecc9f448831e73edfd129331/certificate/candidate/hilbert16_367_roots.json).
+The pinned JSON has SHA-256
 `a89baf820b81a1be7929f1dc0052aa8b10943035893b7bd91b5517260c4d9ee7`.
 
-Every integer below is copied literally, in the source order. Each pair `(m, e)`
-denotes the exact real value `m * 2 ^ e` through `Hilbert16.Certificate.dyadicValue`.
-The finite index types fix the lengths at 49 coefficient pairs and 183 brackets.
-Array lookup uses the index bound directly, without default entries or proof fields.
-All entries are present in this source; no file is read when the module is imported
-or its definitions are evaluated.
-
-These are the independent replacement data described in `coord/PROOF_ROUTE.md`,
-not an identification with the manuscript's missing attachment. This module makes
-no positivity, enclosure, successful-check or root-existence assertion. In particular,
-the bracket endpoints are input data, not asserted root locations.
+Each pair `(m, e)` denotes the real value `m * 2 ^ e`.
+Entries are stored literally and in publication order. The bracket endpoints are
+the input to the interval checker, which proves strict signs and root existence
+in later modules.
 -/
 
 @[expose] public section

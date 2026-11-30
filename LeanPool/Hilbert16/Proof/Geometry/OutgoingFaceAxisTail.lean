@@ -14,7 +14,8 @@ public import LeanPool.Hilbert16.Proof.Geometry.OutgoingFaceAxisRay
 public import LeanPool.Hilbert16.Proof.Geometry.NormalizedPositiveCurve
 
 /-! # The backward axis tail of a supplied outgoing face
-Source: manuscript §§2.3–2.4, lines 232–280; corrected forward Lemma 2.3.
+Source: manuscript §§2.3–2.4, lines 232–280; corrected forward draft Lemma 2.3 (published as
+Lemma 7.1).
 -/
 
 @[expose] public section

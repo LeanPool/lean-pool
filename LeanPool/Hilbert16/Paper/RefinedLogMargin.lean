@@ -13,16 +13,11 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import LeanPool.Hilbert16.Paper.RefinedRationalMargin
 
 /-!
-# Refined logarithm margin for the exact target exponent
+# Logarithm bounds for the refined Perron exponent
 
-Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §1.2, lines 109–122,
-and §4.2, lines 446–450. DAG node `A05_RefinedLogMargin` supplies the local numerical
-completion allowed by `coord/PROOF_ROUTE.md`. The source's displayed integer witness
-proves the exponent `2221 / 1000`; its six-decimal asymptotic claim requires the finer
-comparison used here, with the rational upper bound `203922301 / 1000000`.
-
-This module bounds the two logarithms by finite sums and uses
-`refined_rational_margin` for the strict arithmetic comparison.
+The proof of [Lemma 2.15 of Liu, Qin and Sun](https://arxiv.org/html/2611.37789v1#S2.Thmthm15) uses twelve terms of the logarithm
+series and a rational remainder estimate. This module proves the required comparison
+of the two real logarithms using `refined_rational_margin`.
 -/
 
 @[expose] public section
@@ -31,10 +26,7 @@ namespace Hilbert16
 
 /-- The refined rational upper bound on the Perron root has the required logarithm margin.
 
-Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §1.2, lines 109–122,
-and §4.2, lines 446–450, with the local numerical completion described in
-`coord/PROOF_ROUTE.md` and DAG node `A05_RefinedLogMargin`. The refined finite
-certificate is an agent-written completion, not a claim printed in the manuscript.
+This is the logarithm comparison in Lemma 2.15.
 
 Proof: Put `U = 203922301 / 1000000`, `a = 1 / 3`, `b = 111 / 623`, and
 `c = 75922301 / 331922301`, as reals. Define local finite expressions

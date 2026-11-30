@@ -16,7 +16,8 @@ public import LeanPool.Hilbert16.Paper.RecoveredDulacOrbit
 /-!
 # Weighted orbit graphs after axis normalization
 
-Source: manuscript §2.4, Lemma 2.3, corrected by PROOF_ROUTE.md §2 item 4.
+Source: manuscript §2.4, draft Lemma 2.3 (published as Lemma 7.1), corrected by PROOF_ROUTE.md
+§2 item 4.
 This is the remaining rescaling, logarithmic passage and scalar transport step.
 The rate bounds, normalized charts and fixed physical sections are supplied by
 factorized_saddle_preparation. Physical-time reconstruction is proved separately.

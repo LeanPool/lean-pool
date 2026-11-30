@@ -36,9 +36,7 @@ we realize the same coordinates in `EuclideanSpace ℝ (Fin 2)`. All auxiliary s
 and vectors below are concrete local let-bindings; no new global data definitions
 or geometric assumptions are introduced.
 
-The four angle proof dependencies are imported from Mathlib. The remaining proof
-dependency `G01Q_QuadrantFrontier` is not yet stated, so its module must be imported
-when the proof is implemented in stage 3.
+The proof uses the frontier of the quadrant and Mathlib's angle identities.
 -/
 
 @[expose] public section

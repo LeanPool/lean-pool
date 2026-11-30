@@ -14,7 +14,7 @@ public import LeanPool.Hilbert16.Proof.Analysis.ScalarStableAxisOrbit
 public import LeanPool.Hilbert16.Proof.Analysis.LinearVariationZero
 
 /-! # A regular passage between two positive stable faces
-Source: corrected forward Lemma 2.3, manuscript §2.4, lines 253–274.
+Source: corrected forward draft Lemma 2.3 (published as Lemma 7.1), manuscript §2.4, lines 253–274.
 This is a finite regular segment away from the saddle, not a Dulac crossing.
 -/
 

@@ -16,7 +16,8 @@ public import Mathlib.Analysis.Calculus.Deriv.CompMul
 /-!
 # Rescaling normalized axes to the unit passage square
 
-Source: PROOF_ROUTE.md §2 item 4; manuscript §2.4, corrected Lemma 2.3.
+Source: PROOF_ROUTE.md §2 item 4; manuscript §2.4, corrected draft Lemma 2.3 (published as Lemma
+7.1).
 The packet retains the actual orbit, its endpoint derivatives, and the continuous
 weighted exit error needed when returning to the physical sections.
 -/
@@ -59,7 +60,7 @@ structure RescaledDulacPassage {m : ℕ}
     |error p s| + s * |deriv (error p) s| ≤ K * s ^ eta
 
 /-- Fixed positive axis sections reduce the normalized equation to the unit square.
-Source: PROOF_ROUTE.md §2 item 4; corrected manuscript Lemma 2.3.
+Source: PROOF_ROUTE.md §2 item 4; corrected manuscript draft Lemma 2.3 (published as Lemma 7.1).
 Proof: the smooth rescaling `(p,x,y) ↦ (p,Phi(p,r)*x,Psi(p,r)*y)` pulls the
 open normalized rectangle back to an open neighborhood of the closed unit square.
 Both section values lie between zero and delta, so the mixed error bound scales by

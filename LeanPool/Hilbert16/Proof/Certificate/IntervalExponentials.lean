@@ -16,22 +16,14 @@ public import LeanPool.Hilbert16.Proof.Certificate.ReducedTaylorLoop
 public import LeanPool.Hilbert16.Proof.Certificate.ExpReconstruction
 
 /-!
-# Soundness interface for the independent interval exponential evaluator
+# Soundness of the interval exponential evaluator
 
-Source: `literature/source/verify_template.py`, lines 17–89 and 102–115;
-`literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §4.1, lines 389–396.
-DAG node: `R01_IntervalExponentials`.
+The published interval method is specified in [Construction 3.4](https://arxiv.org/html/2611.37789v1#S3.Thmthm4).
+The exact integer program follows the [upstream checker](https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/blob/45c42d03ac134216ecc9f448831e73edfd129331/certificate/candidate/verify_template.py).
 
-This module states correctness of the actual 960-bit integer program, including the
-48-update implementation of the Taylor loop. The finite expression language below merely
-composes the existing integer operations; its real semantics uses Mathlib's `Real.exp`.
-All evaluation functions are defined by structural recursion, with no analytic proof used
-as data. The correctness record is a proposition, and the theorem asserting it has no
-certificate-success, numerical-oracle, or analytic-soundness hypothesis.
-
-The original manuscript's unavailable 320-bit attachment is not identified with this
-independent checker. Checking the actual coefficients, the 183 brackets, and the derivative
-formula belongs to `R02_CertificateChecks`, not to this interface.
+The fixed-scale integer arithmetic encloses the real expressions built from
+arithmetic and the real exponential. The range-reduced Taylor loop uses 48 updates.
+Reciprocal and repeated squaring recover bounds for the original input.
 -/
 
 @[expose] public section
