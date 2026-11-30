@@ -1,0 +1,60 @@
+slug: prescribed-quantum-helper-spectrum
+title: Unequal-noise information profiles with a prescribed quantum helper spectrum
+summary: Formalizes the prescribed-spectrum profile limit for a fixed finite faithful
+  helper under the article's noisy binary preparation model. The selected results also
+  cover qubit branches, a condition-number envelope, repeated-spectrum allocation and
+  rounding, a simultaneous optimizer, and semialgebraicity and algebraic values in
+  fixed finite dimension. Each group retains its stated hypotheses.
+branch: quantum information theory
+entry_module: LeanPool.C149
+authors:
+- Mark Gladden
+source:
+  title: Unequal-noise information profiles with a prescribed quantum helper spectrum
+  url: https://github.com/VanGogh7777/c149-lean/tree/795421d288250accb0e9cb981c9688e731d7b2f6
+  github_repo: VanGogh7777/c149-lean
+  commit: 795421d288250accb0e9cb981c9688e731d7b2f6
+  paper: https://github.com/VanGogh7777/c149-lean/blob/6c8692af7997d84c59712e14bc4d19ec93893386/paper/c149_manuscript_v0_6_finaldraft.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- C149.GeneralPhysicalProfileLimit.four_physical_profiles_tendsto_palomar
+- C149Pilot.Qubit.profile_eq_sixBranchValue
+- C149Pilot.Envelope.contact_unique
+- C149Pilot.Allocation.repeated_profile_eq_allocationValue
+- C149Pilot.Optimizer.exists_simultaneous_optimizer_and_dual
+- C149Pilot.Algebraic.graph_isRationalSemialgebraic
+main_results:
+- declaration: C149.GeneralPhysicalProfileLimit.four_physical_profiles_tendsto_palomar
+  informal: For the stated preparation model and a fixed finite faithful helper, the
+    four exact and budget, faithful and supported physical profiles have the
+    prescribed leading profile limit at finite input rate.
+  source_ref: C149 v0.6, Section 3, Theorem 1.
+- declaration: C149Pilot.Qubit.profile_eq_sixBranchValue
+  informal: The literal qubit matrix optimum agrees with the six-branch formula
+    under the theorem's qubit assumptions.
+  source_ref: C149 v0.6, Section 4, Theorem 2.
+- declaration: C149Pilot.Envelope.contact_unique
+  informal: The normalized contact equation has a unique solution on the stated
+    open interval.
+  source_ref: C149 v0.6, Section 5, Theorem 3.
+- declaration: C149Pilot.Allocation.repeated_profile_eq_allocationValue
+  informal: The repeated-spectrum profile equals the scalar average allocation
+    value under the stated sufficient anchor.
+  source_ref: C149 v0.6, Section 6, Theorem 4.
+- declaration: C149Pilot.Optimizer.exists_simultaneous_optimizer_and_dual
+  informal: A simultaneous optimizer and a dual certificate are attained under
+    the stated extra-rate and comparison-effect conditions.
+  source_ref: C149 v0.6, Appendix D.1–D.2.
+- declaration: C149Pilot.Algebraic.graph_isRationalSemialgebraic
+  informal: The physical-domain leading optimum graph is rational semialgebraic
+    in fixed finite dimension.
+  source_ref: C149 v0.6, Appendix D.3.
+tags:
+- quantum-information
+- matrix-analysis
+- semialgebraic-geometry
+msc:
+- 81P47
+- 81P17
