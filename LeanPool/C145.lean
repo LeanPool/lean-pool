@@ -79,6 +79,7 @@ public import LeanPool.C145.C145PaperActualResponse
 public import LeanPool.C145.C145PaperPositiveWitness
 public import LeanPool.C145.C145PaperApplication
 public import LeanPool.C145.C145PaperTheoremC
+public import LeanPool.C145.RootedSixIdentification
 
 /-!
 # Exact single-port graph identification from two response derivatives
@@ -90,7 +91,8 @@ Main declarations: `C145.PaperActualResponse.selected_response_theoremA_graph`,
   `C145N6Frame.literal_N6_original_graph_identification`,
   `C145.GraphSpectralRealization.ordinary_C2_jets_determine_small_graph`,
   `C145DRE8.ordinary_C2_jets_determine_theoremC_graph`, `C145DRE8.physical_slice_rigidity`,
-  `C145DRE8.ker_physicalGridMap`, `C145DRE8.paper_fixed_calibration_stability`
+  `C145DRE8.ker_physicalGridMap`, `C145DRE8.paper_fixed_calibration_stability`,
+  `C145.RootedSix.rootedSourceIdentification`
 Tags: graph identification, inverse problems, reaction diffusion
 MSC: 93B30, 05C50, 15A69, 15A29
 -/
@@ -99,6 +101,7 @@ MSC: 93B30, 05C50, 15A69, 15A29
 ## C145 v0.7 results
 
 The card links all six results to the [pinned C145 v0.7 manuscript][v07].
+Corollary 4 uses the same manuscript.
 
 [v07]: https://github.com/VanGogh7777/c145-lean/blob/763eb7fffdf73eac3b6abcbd2b2858132694a0e6/paper/C145_v0.7.pdf
 -/

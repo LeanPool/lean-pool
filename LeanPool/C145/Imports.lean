@@ -71,6 +71,9 @@ public import LeanPool.C145.C145PaperTheoremC
 public import LeanPool.C145.C145PhysicalFrame
 public import LeanPool.C145.C145PhysicalTraceResidue
 public import LeanPool.C145.C145ReceivingLagrangeMoments
+public import LeanPool.C145.C145RootMoment
+public import LeanPool.C145.C145RootPulse
+public import LeanPool.C145.C145RootedResidue
 public import LeanPool.C145.C145SignedGroundPulseCalibration
 public import LeanPool.C145.C145SixFixedProducts
 public import LeanPool.C145.C145SmallPhysicalTraceSeparation
@@ -78,3 +81,7 @@ public import LeanPool.C145.C145ThreePlaneFactor
 public import LeanPool.C145.C145TimeKernelContinuation
 public import LeanPool.C145.C145UncalibratedSmallH2
 public import LeanPool.C145.C145WeightedGraph
+public import LeanPool.C145.RootedContraction
+public import LeanPool.C145.RootedGraph
+public import LeanPool.C145.RootedSixIdentification
+public import LeanPool.C145.RootedTransfer
