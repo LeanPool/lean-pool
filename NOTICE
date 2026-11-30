@@ -71,6 +71,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Champernowne              https://github.com/OldMathematician/ChampernowneNormality
   LeanPool/ChannelCapacity           https://github.com/abenenson/channel-capacity
   LeanPool/ChipFiring                https://github.com/dhyeymavani2003/chip-firing-with-lean
+  LeanPool/ChowlaCosine              https://github.com/shengtongz/chowla-cosine-counterexample
   LeanPool/Chudnovsky                https://github.com/ldct/lean-eval-chudnovsky
   LeanPool/CircuitComplexity         https://github.com/SamuelSchlesinger/circuit-complexity
   LeanPool/Circuitlib                https://github.com/matthunz/circuitlib
@@ -200,6 +201,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/HubbardMoments            https://github.com/zhineos/hubbard-spectral-moments
   LeanPool/HyperellipticCurves       https://github.com/MichaelStollBayreuth/HyperellipticCurves
   LeanPool/Incompleteness            https://github.com/FormalizedFormalLogic/Incompleteness
+  LeanPool/IndependentDominationCKKO https://github.com/yooeonwoo/independent-domination-ckko-lean
   LeanPool/InfinitaryLogic           https://github.com/cameronfreer/infinitary-logic
   LeanPool/InfiniteConnesRigidity    https://github.com/openai/ten-proofs
   LeanPool/InteractionCombinators    https://github.com/Lorenzobattistela/interaction-combinators-lean
@@ -278,6 +280,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/NagataFactoriality        https://github.com/arthur742ramos/nagatafactoriality
   LeanPool/NairTenenbaum             https://github.com/jasondavies/nair-tenenbaum-short-sums
   LeanPool/NandakumarRamanaRao       https://github.com/akopjan/nrr-aak
+  LeanPool/NanofluidFormal           https://github.com/bibek-nagpal/nanofluid-formalization-lean
   LeanPool/NashEmbedding             https://github.com/langlerangle/nashembedding
   LeanPool/NashWilliams              https://github.com/yannpequignot/TwoBQO
   LeanPool/NashWilliamsTutte         https://github.com/jtraverso/nash-williams-trees
@@ -371,6 +374,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Siegel                    https://github.com/jtraverso/siegel-theorem
   LeanPool/SingularModuli            https://github.com/ElodinLaarz/lean-thesis
   LeanPool/SixExponentials           https://github.com/carlok/six-exponentials-lean
+  LeanPool/SmoothedOctagon           https://github.com/vltanh/lean4-smoothed-octagon
   LeanPool/SophieGermainArchives     https://github.com/mycaule/lean-pool
   LeanPool/SpectralPositivity        https://github.com/mrdouglasny/spectral-positivity
   LeanPool/SpectralTheory            https://github.com/savarin/lean-spectral-theory
@@ -414,6 +418,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/WhiteheadTheorem          https://github.com/jzxia/WhiteheadTheorem
   LeanPool/WordRepTensor             https://github.com/Horace-Maxwell/ai4math-results
   LeanPool/ZFLean                    https://github.com/VTrelat/ZFLean
+  LeanPool/Zarankiewicz              https://github.com/bibek-nagpal/extremal-combinatorics-lean
   LeanPool/Zeta32                    https://github.com/dtq1997/zeta2-zeta3-linear-independence
   LeanPool/Zeta3Irrational           https://github.com/ahhwuhu/zeta_3_irrational
   LeanPool/Zeta5Irrational           https://github.com/mo271/Zeta5
