@@ -15,7 +15,7 @@ zero, so the module is Hausdorff and every Cauchy sequence is eventually constan
 
 ## Main statements
 
-* `IsAdicComplete.of_isNilpotent`: if `I` is nilpotent, every `R`-module is `I`-adically
+* `IsAdicComplete.of_isNilpotent_module`: if `I` is nilpotent, every `R`-module is `I`-adically
   complete.
 -/
 
@@ -26,7 +26,7 @@ open Submodule
 variable {R : Type*} [CommRing R] {I : Ideal R} (M : Type*) [AddCommGroup M] [Module R M]
 
 /-- A module is adically complete along a nilpotent ideal. -/
-theorem IsAdicComplete.of_isNilpotent (hI : IsNilpotent I) : IsAdicComplete I M := by
+theorem IsAdicComplete.of_isNilpotent_module (hI : IsNilpotent I) : IsAdicComplete I M := by
   obtain ⟨k, hk⟩ := hI
   have h {n : ℕ} (hn : k ≤ n) : (I ^ n • ⊤ : Submodule R M) = ⊥ := by
     rw [le_bot_iff.1 ((Ideal.pow_le_pow_right hn).trans_eq hk), Submodule.bot_smul]

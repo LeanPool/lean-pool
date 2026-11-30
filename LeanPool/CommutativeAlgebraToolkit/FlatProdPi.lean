@@ -17,8 +17,8 @@ A finite product of modules is flat if and only if each factor is flat; in parti
 ## Main statements
 
 * `Module.Flat.pi_iff`: `Π i, M i` is flat iff every `M i` is, for a finite index.
-* `Module.Flat.prod_iff`: `M × N` is flat iff `M` and `N` are.
-* `Module.Flat.prod`: the product of two flat modules is flat.
+* `Module.Flat.prod_iff_flat_and_flat`: `M × N` is flat iff `M` and `N` are; the product of two
+  flat modules is flat (an instance).
 -/
 
 public section
@@ -39,7 +39,7 @@ theorem pi_iff {ι : Type v} {M : ι → Type w} [Π i, AddCommMonoid (M i)] [Π
   rw [← directSum_iff]
   exact equiv_iff (DirectSum.linearEquivFunOnFintype R ι M).symm
 
-theorem prod_iff : Flat R (M × N) ↔ Flat R M ∧ Flat R N := by
+theorem prod_iff_flat_and_flat : Flat R (M × N) ↔ Flat R M ∧ Flat R N := by
   have key {P : Type u} [AddCommMonoid P] [Module R P] (Q : Submodule R P) :
       Function.Injective (Q.subtype.rTensor (M × N)) ↔
         Function.Injective (Q.subtype.rTensor M) ∧ Function.Injective (Q.subtype.rTensor N) := by
@@ -51,6 +51,6 @@ theorem prod_iff : Flat R (M × N) ↔ Flat R M ∧ Flat R N := by
   simp_rw [iff_rTensor_injectiveₛ, key, forall_and]
 
 /-- The product of two flat `R`-modules is flat. -/
-instance prod [Flat R M] [Flat R N] : Flat R (M × N) := prod_iff.mpr ⟨‹_›, ‹_›⟩
+instance [Flat R M] [Flat R N] : Flat R (M × N) := prod_iff_flat_and_flat.mpr ⟨‹_›, ‹_›⟩
 
 end Module.Flat
