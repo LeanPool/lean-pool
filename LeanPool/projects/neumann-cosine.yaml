@@ -1,0 +1,71 @@
+slug: neumann-cosine
+title: Neumann cosine series and the discrete Neumann Laplacian
+summary: >-
+  Formalizes cosine-mode orthogonality and product integration on a positive-length interval,
+  absolute coefficient summability and pointwise expansion for W^{2,1} and H²
+  Neumann data, and a reflected-grid cosine eigenbasis. Proves convergence of
+  the discrete eigenvalues and of positive-mode minima for objectives that
+  are continuous and have a positive linear lower bound on the positive reals.
+branch: analysis
+entry_module: LeanPool.NeumannCosine
+authors:
+- Le Chen
+source:
+  title: 'NeumannCosine: Neumann cosine series on an interval and the discrete Neumann Laplacian in Lean 4'
+  doi: 10.5281/zenodo.23488176
+  url: https://github.com/chenle02/neumann-cosine-lean/tree/5187281bb6acc011251d1ac0ebd051337affca1e
+  github_repo: chenle02/neumann-cosine-lean
+  commit: 5187281bb6acc011251d1ac0ebd051337affca1e
+  announcement_url: https://github.com/chenle02/neumann-cosine-lean/releases/tag/v0.1.0
+  announcement_date: '2026-10-20'
+license: Apache-2.0
+status: verified
+provenance: mix
+provenance_evidence: >-
+  The upstream NOTICE credits Le Chen's earlier cosine-mode proofs in
+  Chemataxis_Numerics. The upstream formalization.yaml documents AI proof
+  drafting and extraction under Chen's direction. The extent of AI drafting
+  in individual proofs is unspecified.
+main_declarations:
+- NeumannCosine.Coefficients.hasSum_cosineCoeff
+- NeumannCosine.Sobolev.H2Neumann.H2.hasSum_cosineCoeff
+- NeumannCosine.Discrete.Laplacian.discreteCosineMode_exhaustion
+- NeumannCosine.Discrete.ModalMinimumLimit.discreteModalMin_tendsto
+main_results:
+- declaration: NeumannCosine.Coefficients.hasSum_cosineCoeff
+  informal: >-
+    Let w be a function on a positive-length interval with first derivative v
+    on the interior. Assume w and v are absolutely continuous on the closed
+    interval and v vanishes at both endpoints. Then the cosine series with
+    coefficients of w sums to w at every point of the closed interval.
+  source_ref: https://github.com/chenle02/neumann-cosine-lean/blob/5187281bb6acc011251d1ac0ebd051337affca1e/NeumannCosine/Coefficients.lean#L380
+- declaration: NeumannCosine.Sobolev.H2Neumann.H2.hasSum_cosineCoeff
+  informal: >-
+    Suppose w and its first two weak derivatives are square integrable on the
+    interior of a positive-length interval. If the first weak derivative has
+    a continuous representative on the closed interval that vanishes at both
+    endpoints, then w agrees almost everywhere on the interior with a
+    function continuous on the closed interval. The cosine series with
+    coefficients of w sums to that function at every point there.
+  source_ref: https://github.com/chenle02/neumann-cosine-lean/blob/5187281bb6acc011251d1ac0ebd051337affca1e/NeumannCosine/Sobolev/H2Neumann.lean#L146
+- declaration: NeumannCosine.Discrete.Laplacian.discreteCosineMode_exhaustion
+  informal: >-
+    On a grid with at least one step and nonzero length, every real grid
+    function is a finite linear combination of the cosine modes of the
+    reflected three-point Neumann operator.
+  source_ref: https://github.com/chenle02/neumann-cosine-lean/blob/5187281bb6acc011251d1ac0ebd051337affca1e/NeumannCosine/Discrete/Laplacian.lean#L301
+- declaration: NeumannCosine.Discrete.ModalMinimumLimit.discreteModalMin_tendsto
+  informal: >-
+    On an interval of positive length, the minimum over discrete positive modes
+    converges to the continuum positive-mode infimum if the real objective f is
+    continuous at every positive real x and Kx ≤ f(x) for every positive real x
+    for some K > 0.
+  source_ref: https://github.com/chenle02/neumann-cosine-lean/blob/5187281bb6acc011251d1ac0ebd051337affca1e/NeumannCosine/Discrete/ModalMinimumLimit.lean#L79
+tags:
+- Fourier-series
+- Sobolev-spaces
+- spectral-convergence
+msc:
+- 42A16
+- 46E35
+- 65N25
