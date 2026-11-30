@@ -15,7 +15,7 @@ public import LeanPool.Collatz.Mixing
 Following
 
 * K. G. Monks, J. Yazinski, *The autoconjugacy of the 3x+1 function*,
-  Discrete Math. 275 (2004) 219–236,
+  Discrete Math. 275 (2004) 219–236, <https://monks.scranton.edu/files/pubs/AutoConjV13.pdf>,
 
 with the classification argument in the style of M. Monks (*Endomorphisms of the shift
 dynamical system, discrete derivatives, and applications*) and of Edgington
@@ -31,13 +31,11 @@ Main results:
   Haar-measure-preserving bijection;
 * `par_Ω`, `Ω_ne_self`: `Ω` flips parity, hence has no fixed point;
 * `Ω_zero`, `Ω_neg_one`, `Ω_one`, `Ω_two`: `Ω 0 = -1`, `Ω (-1) = 0`, `Ω 1 = 2`, `Ω 2 = 1`;
-* `solenoidal_commute_classification`: a solenoidal map `f : ℤ₂ → ℤ₂`
+* `solenoidal_commute_classification`: the extension to solenoidal maps `f : ℤ₂ → ℤ₂`
   (`2^k ∣ x - y → 2^k ∣ f x - f y`) with `T ∘ f = f ∘ T` is one of `id`, `Ω`,
   `fun _ => 0`, `fun _ => -1`; `solenoidal_commute_iff` gives the converse too;
-* `solenoidal_bijective_autoconjugacy`: the only solenoidal bijective (indeed: injective)
-  autoconjugacies of `T` are `id` and `Ω` (the Monks–Yazinski uniqueness statement).
-
-No weakening of the stated results was necessary.
+* `solenoidal_bijective_autoconjugacy`: the solenoidal case of the Monks–Yazinski
+  uniqueness theorem for continuous automorphisms of `T`.
 -/
 
 @[expose] public section
@@ -296,8 +294,8 @@ theorem solenoidal_shift_classification {g : ℤ_[2] → ℤ_[2]} (hg : Solenoid
     funext y; apply bits_injective; funext i
     rw [key', bits_neg_one_fun]; cases bits y i <;> assumption
 
-/-- **Classification** (Monks–Yazinski): a solenoidal map commuting with `T` is `id`, `Ω`,
-or one of the constants `0`, `-1`. -/
+/-- Extend the automorphism classification to solenoidal maps commuting with `T`.
+The possibilities are `id`, `Ω`, and the constant maps with value `0` or `-1`. -/
 theorem solenoidal_commute_classification {f : ℤ_[2] → ℤ_[2]} (hf : Solenoidal f)
     (hT : ∀ x, T (f x) = f (T x)) :
     f = id ∨ f = Ω ∨ f = (fun _ => 0) ∨ f = (fun _ => -1) := by
@@ -319,8 +317,8 @@ theorem solenoidal_commute_iff (f : ℤ_[2] → ℤ_[2]) :
   · exact ⟨solenoidal_const 0, fun _ => T_zero⟩
   · exact ⟨solenoidal_const (-1), fun _ => T_neg_one⟩
 
-/-- **Uniqueness** (Monks–Yazinski): `id` and `Ω` are the only solenoidal injective
-(in particular, bijective) maps commuting with `T`. -/
+/-- The injective version of uniqueness in the solenoidal class.
+The Monks–Yazinski theorem concerns continuous automorphisms. -/
 theorem solenoidal_injective_autoconjugacy {f : ℤ_[2] → ℤ_[2]} (hf : Solenoidal f)
     (hT : ∀ x, T (f x) = f (T x)) (hi : Function.Injective f) : f = id ∨ f = Ω := by
   rcases solenoidal_commute_classification hf hT with h | h | h | h
@@ -333,6 +331,7 @@ theorem solenoidal_injective_autoconjugacy {f : ℤ_[2] → ℤ_[2]} (hf : Solen
     have := @hi 0 1 (by rw [h])
     exact zero_ne_one this
 
+/-- The solenoidal case of the continuous automorphism theorem of Monks and Yazinski, §1. -/
 theorem solenoidal_bijective_autoconjugacy {f : ℤ_[2] → ℤ_[2]} (hf : Solenoidal f)
     (hT : ∀ x, T (f x) = f (T x)) (hb : Function.Bijective f) : f = id ∨ f = Ω :=
   solenoidal_injective_autoconjugacy hf hT hb.1

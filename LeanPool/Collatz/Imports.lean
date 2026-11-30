@@ -120,6 +120,8 @@ public import LeanPool.Collatz.Certificate.Cycle.Replay031
 public import LeanPool.Collatz.Certificate.Interval
 public import LeanPool.Collatz.Certificate.MCycle
 public import LeanPool.Collatz.Certificate.MCycleCert
+public import LeanPool.Collatz.Certificate.ReplayGenerator
+public import LeanPool.Collatz.Certificate.ReplayPlan
 public import LeanPool.Collatz.Certificate.Sieve
 public import LeanPool.Collatz.Certificate.Sieve.Assemble00
 public import LeanPool.Collatz.Certificate.Sieve.Assemble01

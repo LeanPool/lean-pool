@@ -11,11 +11,10 @@ public import LeanPool.Collatz.Periodic
 /-!
 # The 2-adic integrality form of the Collatz conjecture
 
-The Collatz conjecture is equivalent to an integrality statement about the conjugacy map `Q`
-(Lagarias 1985, §2.8, "third form"; Bernstein 1994 restated it via an explicit formula for
-`Q⁻¹`, which is not formalized here): a positive integer `n` reaches `1` if and only if `3 Q(n)`
-is an
-ordinary integer, i.e. `Q(n) ∈ ℤ[1/3] ∩ ℤ₂ = (1/3) ℤ`.
+Lagarias's third form (1985, §2.8) is an integrality statement about the parity map `Q`.
+A positive integer `n` reaches `1` if and only if `3 Q(n)` is an ordinary integer, or
+equivalently, `Q(n)` belongs to the additive subgroup `(1/3) ℤ` of the 2-adic integers.
+See <https://doi.org/10.1080/00029890.1985.11971528>.
 
 * `three_mul_Q_one`: `3 Q(1) = -1`, i.e. `Q(1) = -1/3 = …010101₂` (the parity sequence of the
   trivial cycle `1 → 2 → 1`); also `3 Q(2) = -2`.

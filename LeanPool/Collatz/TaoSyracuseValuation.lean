@@ -11,10 +11,11 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import LeanPool.Collatz.Krasikov
 
 /-!
-# The Syracuse valuation vector (Tao 2022, §1–§2, Lemma 6.2, Prop. 1.9 special case)
+# The Syracuse valuation vector and random variables
 
 Reference: T. Tao, *Almost all orbits of the Collatz map attain almost bounded values*,
-Forum Math. Pi **10** (2022), e12, arXiv:1909.03562.
+Forum Math. Pi **10** (2022), e12. Equation numbers follow the published version.
+<https://doi.org/10.1017/fmp.2022.8>
 
 Let `syracuse n = oddPart (3n + 1)` (see `Collatz/Krasikov.lean`) and
 `syrVal n = ν₂(3n + 1)`, so `3n + 1 = 2 ^ syrVal n * syracuse n`. The `k`-step valuation vector of
@@ -29,17 +30,19 @@ Main results:
 * `uniqueness` (Tao Lemma 2.1): if all `aᵢ ≥ 1`, `m` is odd and `2^|a| m = 3^k n + off a`, then
   `a = syrVec k n` and `m = Syr^k n`.
 * `off_div_injOn` (Tao Lemma 6.2): `a ↦ off a / 2^|a|` is injective on vectors with entries `≥ 1`.
-* `card_syrVec_eq` / `prob_syrVec_eq` (exact special case of Tao Prop. 1.9): for `M ≥ |a| + 1`,
-  exactly `2^(M - |a| - 1)` odd `n < 2^M` have `syrVec k n = a`; i.e. for `N` uniform on the odd
-  residues mod `2^M`, `P(syrVec k N = a) = 2^(-|a|)`, the law of `k` i.i.d. `Geom(2)` variables.
+* `card_syrVec_eq` / `prob_syrVec_eq` (the pointwise calculation in the proof of Tao
+  Prop. 1.9, §4): for a fixed positive vector `a` and `M ≥ |a| + 1`, exactly
+  `2^(M - |a| - 1)` odd `n < 2^M` have `syrVec k n = a`. The corresponding probability
+  `2^(-|a|)` is the product geometric mass at this vector. Tao's proposition bounds the
+  total variation distance between the two laws.
 
 Remarks on the statements.
 * `affine` and `uniqueness` are stated for every `n : ℕ`, not only odd `n`: the identity
   `3n + 1 = 2^syrVal n * syracuse n` holds for all `n`, so the oddness hypothesis on `n` is not
   needed (the statements are thus slightly stronger than in the paper).
-* `Syrac k : PMF (ZMod (3^k))` is Tao's `Syrac(ℤ/3^k)` (1.21), defined here as the law of
+* `Syrac k : PMF (ZMod (3^k))` is Tao's `Syrac(ℤ/3^k)` (1.22), defined here as the law of
   `∑_{i<k} 3^(k-1-i) 2^(-(a_i + ⋯ + a_{k-1})) mod 3^k` for i.i.d. `a_i ~ Geom(2)` (built from
-  Mathlib's `PMF.bind`/`PMF.map`). We prove the compatibility (1.22) (`Syrac_compat`) and the
+  Mathlib's `PMF.bind`/`PMF.map`). We prove the compatibility (1.23) (`Syrac_compat`) and the
   recursive description `Syrac_{k+1} = (3 Syrac_k + 1) 2^(-Geom(2))` (`Syrac_succ`; this is the
   recursion used in Tao's Lemma 1.12, stated here as an identity of laws).
 * The proof of the counting statement does not go through parity vectors; it uses `affine` and
@@ -266,7 +269,7 @@ theorem off_div_injOn (k : ℕ) :
     obtain ⟨e1, e2⟩ := two_pow_mul_odd_inj (off_odd a ha) (off_odd b hb) h'
     exact off_inj _ a b ha hb e1.symm e2
 
-/-! ## The exact special case of Tao Prop. 1.9 -/
+/-! ## The pointwise residue count used in the proof of Tao Prop. 1.9 -/
 
 /-- Each residue class `r < q` meets `[0, q t)` in exactly `t` points. -/
 lemma card_filter_mod_eq (q t r : ℕ) (hr : r < q) :
@@ -341,7 +344,7 @@ lemma exists_residue {k : ℕ} (a : Fin k → ℕ) :
   push_cast
   rfl
 
-/-- **Exact special case of Tao Prop. 1.9.** If all `aᵢ ≥ 1` and `M ≥ |a| + 1`, exactly
+/-- The pointwise count in the proof of Tao Prop. 1.9. If all `aᵢ ≥ 1` and `M ≥ |a| + 1`, exactly
 `2^(M - |a| - 1)` odd `n < 2^M` have valuation vector `syrVec k n = a`. -/
 theorem card_syrVec_eq {k : ℕ} (a : Fin k → ℕ) (ha : ∀ i, 1 ≤ a i) (M : ℕ) (hM : vsum a + 1 ≤ M) :
     ((range (2 ^ M)).filter (fun n => n % 2 = 1 ∧ syrVec k n = a)).card = 2 ^ (M - vsum a - 1) := by
@@ -358,9 +361,9 @@ lemma card_odd (M : ℕ) (hM : 1 ≤ M) :
   rw [show 2 ^ M = 2 * 2 ^ (M - 1) by rw [← pow_succ']; congr 1; omega]
   exact card_filter_mod_eq _ _ _ (by norm_num)
 
-/-- **Tao Prop. 1.9, exact form.** For `N` uniform on the odd residues mod `2^M` with
-`M ≥ |a| + 1`, `P(syrVec k N = a) = 2^(-|a|)`: the valuation vector is distributed exactly as `k`
-independent `Geom(2)` variables (`P(aᵢ = j) = 2^(-j)`, `j ≥ 1`). -/
+/-- The pointwise probability in the proof of Tao Prop. 1.9. For `N` uniform on the odd
+residues modulo `2^M`, a fixed positive vector `a` with `M ≥ |a| + 1` has probability
+`P(syrVec k N = a) = 2^(-|a|)`. This equals the product geometric mass at `a`. -/
 theorem prob_syrVec_eq {k : ℕ} (a : Fin k → ℕ) (ha : ∀ i, 1 ≤ a i) (M : ℕ) (hM : vsum a + 1 ≤ M) :
     (((range (2 ^ M)).filter (fun n => n % 2 = 1 ∧ syrVec k n = a)).card : ℚ) /
       ((range (2 ^ M)).filter (fun n => n % 2 = 1)).card = 1 / 2 ^ vsum a := by
@@ -369,7 +372,7 @@ theorem prob_syrVec_eq {k : ℕ} (a : Fin k → ℕ) (ha : ∀ i, 1 ≤ a i) (M 
   push_cast
   field_simp
 
-/-! ## The Syracuse random variables `Syrac(ℤ/3^k)` (Tao (1.21), (1.22), Lemma 1.12) -/
+/-! ## The Syracuse random variables `Syrac(ℤ/3^k)` (Tao (1.22), (1.23), Lemma 1.12) -/
 
 section Syrac
 
@@ -439,7 +442,7 @@ lemma geomVec_succ_snoc : ∀ k : ℕ,
 noncomputable def syrSum (N : ℕ) {k : ℕ} (a : Fin k → ℕ) : ZMod N :=
   ∑ i : Fin k, 3 ^ (k - 1 - i) * (2⁻¹ : ZMod N) ^ (vsum a - psum a i)
 
-/-- **Tao (1.21).** `Syrac(ℤ/3^k)`: the law of `∑_{i<k} 3^(k-1-i) 2^(-(a_i + ⋯ + a_{k-1}))`
+/-- **Tao (1.22).** `Syrac(ℤ/3^k)`: the law of `∑_{i<k} 3^(k-1-i) 2^(-(a_i + ⋯ + a_{k-1}))`
 mod `3^k` for independent `a_i ~ Geom(2)`. Tao writes the sum with prefix sums
 `∑_m 3^(m-1) 2^(-a_{[1,m]})`; reversing the i.i.d. vector `a` turns one form into the other, so the
 two laws coincide. -/
@@ -513,7 +516,7 @@ lemma three_mul_val_cast (k : ℕ) (y : ZMod (3 ^ (k + 1))) :
     rw [pow_succ', Nat.mul_mod_mul_left, Nat.mul_mod_mul_left, Nat.mod_mod]
   exact_mod_cast e
 
-/-- **Tao (1.22).** Compatibility: `Syrac(ℤ/3^(k+1)) mod 3^k = Syrac(ℤ/3^k)`. -/
+/-- **Tao (1.23).** Compatibility: `Syrac(ℤ/3^(k+1)) mod 3^k = Syrac(ℤ/3^k)`. -/
 theorem Syrac_compat (k : ℕ) :
     (Syrac (k + 1)).map (ZMod.castHom (pow_dvd_pow 3 (Nat.le_succ k)) (ZMod (3 ^ k))) =
       Syrac k := by

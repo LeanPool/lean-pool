@@ -34,8 +34,9 @@ the maps `x ↦ 2x`, `x ↦ (3x+1)/2`.
 **Theorem 1.1** (`mem_S3_iff`): `S3` is exactly the set of positive rationals whose reduced
 denominator is prime to `3`. In particular (`weak_conjecture`) every positive integer lies in
 `S3` (Farkas' weak 3x+1 conjecture), and (`wild_numbers`) the integers in `Wild` are exactly the
-`m ≥ 1` with `3 ∤ m` (Lagarias' wild numbers conjecture). The 3x+1 conjecture implies the weak
-conjecture (`mem_S3_of_reachesOne`), but not conversely.
+`m ≥ 1` with `3 ∤ m` (Lagarias' wild numbers conjecture). The declaration
+`mem_S3_of_reachesOne` gives the implication from ordinary orbit convergence to semigroup
+membership used in the introduction of <https://arxiv.org/abs/math/0411140>.
 
 ## Proof
 
@@ -60,8 +61,8 @@ The tools are: `x ∈ S3` if `w x ∈ S3` for some `w ∈ Wild` (`mem_S3_of_mul_
   with `z ∈ S3 → x ∈ S3`, provided all `m` with `3 ∤ m` and `128 m < x` are wild. With
   `x + 1 = 2^k c`, `c` odd, we take `j = 7` (so `w = 43 ∈ H`) if `k ≤ 18` and otherwise some
   `j ∈ [k-11, k-8]` with `j ≡ 1, 5 (mod 6)`; then `y = x + (x+1)/2^j ≢ -1 (mod 4096)` and
-  Lemma 2.1 applied to `y` gives `z ≤ 76/79 y < x`. (The paper instead carries the bound
-  `1235/1264` through an induction on `k`; the single induction on `N` makes this unnecessary.)
+  Lemma 2.1 applied to `y` gives `z ≤ 76/79 y < x`. The paper uses the stronger quantitative
+  decrease factor `1235/1264` in its outer induction in §4.
 * **Lemma 3.2** (`lemma_3_2`, in a modified form): a prime `q ≥ 2^15` is wild if all primes
   `5 ≤ p < q` are wild and all `1 ≤ n ≤ 128 q` lie in `S3`. As in the paper, the set `Σ_q` of
   `q`-smooth `s < 6q` prime to `6q` has more than `q - 1` elements, so (pigeonhole in
@@ -510,10 +511,12 @@ lemma not_dvd_4096 {a o : ℕ} (ha : a ≤ 11) (ho : o % 2 = 1) : ¬ 4096 ∣ 2 
   omega
 
 /-- **Lemma 2.3** (modified form). If `x ≡ -1 (mod 4096)` and every `m ≥ 1` with `3 ∤ m` and
-`128 m < x` is wild, then there is `1 ≤ z < x` with `z ∈ S → x ∈ S`.
+`128 m < x` is wild, then there is `1 ≤ z < x` with `z ∈ S3 → x ∈ S3`.
 
-(The paper's Lemma 2.3 instead assumes the decrease property `s x ≤ 1235/1264 x` for the classes
-`≢ -1 (mod 2^k)` and extends it to `2^{k+1}`, using the wild numbers `(2^j + 1)/3`.) -/
+Applegate and Lagarias derive the decrease factor `1235/1264` for their exceptional class
+from wild-multiplier hypotheses in Lemma 2.3. The decrease estimate on the other classes
+is part of the induction in §4. The Lean result supplies the strict descent and membership
+implication needed by its induction. -/
 theorem lemma_2_3 {x : ℕ} (hx : x % 4096 = 4095)
     (hW : ∀ m, 1 ≤ m → ¬ 3 ∣ m → 128 * m < x → (m : ℚ) ∈ Wild) :
     ∃ z, 1 ≤ z ∧ z < x ∧ ((z : ℚ) ∈ S3 → (x : ℚ) ∈ S3) := by

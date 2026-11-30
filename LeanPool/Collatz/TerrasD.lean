@@ -83,7 +83,7 @@ lemma weight_lower {k s : ℕ} (hs : s ≤ k) (h : 2 ^ k ≤ 3 ^ s) :
     Real.log_lt_log hθ1 (by linarith [half_lt_theta])
   nlinarith [mul_nonneg (sub_nonneg.2 hks) (sub_nonneg.2 hlog.le)]
 
-/-- **Lagarias' Theorem D**: `#badSet k ≤ exp (k H(θ))`. -/
+/-- The binomial tail estimate used with (2.19) in the proof of Lagarias's Theorem D. -/
 theorem badSet_card_le (k : ℕ) : ((badSet k).card : ℝ) ≤ Real.exp (k * binEntropy theta) := by
   have hθ := theta_pos
   have hθ1 : 0 < 1 - theta := by linarith [theta_lt_one]
@@ -123,7 +123,8 @@ theorem card_not_good_le (k : ℕ) :
 theorem binEntropy_theta_lt : binEntropy theta < Real.log 2 :=
   binEntropy_lt_log_two.2 (by have := half_lt_theta; intro h; rw [h] at this; norm_num at this)
 
-/-- The density of integers with stopping time `> k` decays exponentially:
+/-- **Lagarias's Theorem D** (1985, §2.2). The density of integers with stopping time
+`> k` is bounded by the complement of the good classes, which decays exponentially:
 `1 - #goodSet k / 2^k ≤ exp (-(log 2 - H(θ)) k)`, with `log 2 - H(θ) > 0`. -/
 theorem density_tail_le (k : ℕ) :
     1 - ((goodSet k).card : ℝ) / 2 ^ k ≤ Real.exp (-((Real.log 2 - binEntropy theta) * k)) := by
