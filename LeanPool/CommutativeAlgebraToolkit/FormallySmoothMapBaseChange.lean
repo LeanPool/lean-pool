@@ -40,3 +40,7 @@ lemma KaehlerDifferential.exists_retraction_mapBaseChange_of_projective
   ((exact_mapBaseChange_map R S T).split_tfae (mapBaseChange_injective_of_subsingleton R S T)
     (map_surjective R S T)).out 1 2 |>.mp <|
     Module.projective_lifting_property _ _ (map_surjective R S T)
+
+/-- The original name for the base-change retraction under the projectivity hypothesis. -/
+alias KaehlerDifferential.exists_retraction_mapBaseChange :=
+  KaehlerDifferential.exists_retraction_mapBaseChange_of_projective
