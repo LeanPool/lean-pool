@@ -5,6 +5,11 @@ Authors: Le Chen
 -/
 
 -- Adapted from NeumannCosine v0.1.0 for Lean Pool.
+-- From the upstream NOTICE:
+-- Provenance. This library was first developed for the Lean companion of
+-- L. Chen, I. Ruau and W. Shen, "Chemotaxis models with signal-dependent
+-- sensitivity and a logistic-type source, III: Bifurcation and spike-like
+-- solutions", arXiv:2610.20976. Only the general mathematics is kept here.
 
 module
 
