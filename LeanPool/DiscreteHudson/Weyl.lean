@@ -118,16 +118,6 @@ lemma phasePoint_apply (hd : Odd d) (a : PhaseSpace d n) (ψ : Config d n → �
   · simp only [dotProduct_smul, smul_eq_mul]
   · rw [smul_sub, two_smul, two_smul]; abel
 
-lemma phasePoint_phasePoint_self (hd : Odd d) (a : PhaseSpace d n) (ψ : Config d n → ℂ) :
-    phasePoint a (phasePoint a ψ) = ψ := by
-  funext x
-  rw [phasePoint_apply hd, phasePoint_apply hd, ← mul_assoc, ← AddChar.map_add_eq_mul,
-    show (2 : ZMod d) • a.2 - ((2 : ZMod d) • a.2 - x) = x by abel]
-  have : 2 * (a.1 ⬝ᵥ (x - a.2)) + 2 * (a.1 ⬝ᵥ ((2 : ZMod d) • a.2 - x - a.2)) = 0 := by
-    rw [show (2 : ZMod d) • a.2 - x - a.2 = -(x - a.2) by rw [two_smul]; abel, dotProduct_neg]
-    ring
-  rw [this, AddChar.map_zero_eq_one, one_mul]
-
 /-- `A(a)` is self-adjoint. -/
 lemma inner_phasePoint (hd : Odd d) (a : PhaseSpace d n) (φ ψ : Config d n → ℂ) :
     ∑ x, star (φ x) * phasePoint a ψ x = ∑ x, star (phasePoint a φ x) * ψ x := by
@@ -152,5 +142,11 @@ lemma phasePoint_phasePoint (hd : Odd d) (a b : PhaseSpace d n) (ψ : Config d n
     linear_combination (2 * (a.1 ⬝ᵥ a.2 - b.1 ⬝ᵥ a.2 - a.1 ⬝ᵥ b.2 + b.1 ⬝ᵥ b.2)) *
       inv_two_mul_two hd + 2 * dotProduct_comm b.2 a.1
   · rw [smul_sub]; abel
+
+/-- Each phase point operator is an involution. -/
+lemma phasePoint_phasePoint_self (hd : Odd d) (a : PhaseSpace d n) (ψ : Config d n → ℂ) :
+    phasePoint a (phasePoint a ψ) = ψ := by
+  rw [phasePoint_phasePoint hd, symp_self, mul_zero, AddChar.map_zero_eq_one, sub_self,
+    smul_zero, weyl_zero, one_smul]
 
 end DiscreteHudson

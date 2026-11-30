@@ -126,6 +126,15 @@ private lemma normSq_inner_weyl_of_eigen {v : PhaseSpace d n} {ψ : Config d n �
   rw [inner_weyl_of_eigen hc, Complex.normSq_mul, hc_norm, one_mul, Complex.normSq_ofReal]
   exact (sq _).symm
 
+private lemma sum_normSq_inner_weyl_of_eigen {ψ : Config d n → ℂ} (hψ : ψ ≠ 0)
+    (s : Finset (PhaseSpace d n)) (heigen : ∀ v ∈ s, ∃ c : ℂ, weyl v ψ = c • ψ) :
+    ∑ v ∈ s, Complex.normSq (∑ x, star (ψ x) * weyl v ψ x) = (s.card : ℝ) * (nsq ψ) ^ 2 := by
+  have hvalue (v : PhaseSpace d n) (hv : v ∈ s) :
+      Complex.normSq (∑ x, star (ψ x) * weyl v ψ x) = (nsq ψ) ^ 2 := by
+    obtain ⟨c, hc⟩ := heigen v hv
+    exact normSq_inner_weyl_of_eigen hψ hc
+  rw [Finset.sum_congr rfl hvalue, Finset.sum_const, nsmul_eq_mul]
+
 /-! ### The phase point operators -/
 
 lemma star_inner_phasePoint (hd : Odd d) (a : PhaseSpace d n) (ψ : Config d n → ℂ) :
@@ -316,14 +325,12 @@ theorem isStabilizerState_of_nonneg (hd : Odd d) (ψ : Config d n → ℂ)
     set χ : PhaseSpace d n → ℂ := fun v => ∑ x, star (ψ x) * weyl v ψ x with hχ
     have hall : ∑ v, Complex.normSq (χ v) = (d : ℝ) ^ n * N ^ 2 :=
       sum_normSq_inner_weyl ψ
-    have hM2 : ∀ v ∈ F, Complex.normSq (χ v) = N ^ 2 := by
-      intro v hv
-      obtain ⟨c, hc⟩ := heig v (Finset.mem_filter.1 hv).2
-      exact normSq_inner_weyl_of_eigen hψ hc
+    have hsumF : ∑ v ∈ F, Complex.normSq (χ v) = (F.card : ℝ) * N ^ 2 :=
+      sum_normSq_inner_weyl_of_eigen hψ F fun v hv => heig v (Finset.mem_filter.1 hv).2
     have h1 : ∑ v ∈ F, Complex.normSq (χ v) ≤ ∑ v, Complex.normSq (χ v) :=
       Finset.sum_le_sum_of_subset_of_nonneg (subset_univ F)
         (fun _ _ _ => Complex.normSq_nonneg _)
-    rw [Finset.sum_congr rfl hM2, Finset.sum_const, nsmul_eq_mul, hall] at h1
+    rw [hsumF, hall] at h1
     have hN2 : 0 < N ^ 2 := pow_pos hN 2
     have h2 : (F.card : ℝ) ≤ (d : ℝ) ^ n := le_of_mul_le_mul_right h1 hN2
     exact_mod_cast h2
@@ -363,17 +370,15 @@ theorem inner_phasePoint_of_stabilizer (hd : Odd d) (ψ : Config d n → ℂ) (h
   have hFcard : F.card = d ^ n := by
     rw [← hcard, Nat.card_eq_fintype_card, Fintype.card_subtype]
   -- `|χ| = N` on `M`, and `χ = 0` off `M`
-  have hM2 : ∀ v ∈ F, Complex.normSq (χ v) = N ^ 2 := by
-    intro v hv
-    obtain ⟨c, hc⟩ := heig v (Finset.mem_filter.1 hv).2
-    exact normSq_inner_weyl_of_eigen hψ hc
+  have hsumF : ∑ v ∈ F, Complex.normSq (χ v) = (F.card : ℝ) * N ^ 2 :=
+    sum_normSq_inner_weyl_of_eigen hψ F fun v hv => heig v (Finset.mem_filter.1 hv).2
   have hall : ∑ v, Complex.normSq (χ v) = (d : ℝ) ^ n * N ^ 2 :=
     sum_normSq_inner_weyl ψ
   have hoff : ∀ v, v ∉ M → χ v = 0 := by
     have h1 : ∑ v ∈ univ \ F, Complex.normSq (χ v) = 0 := by
       have h2 := Finset.sum_sdiff (s₁ := F) (s₂ := univ) (f := fun v => Complex.normSq (χ v))
         (subset_univ F)
-      rw [Finset.sum_congr rfl hM2, Finset.sum_const, nsmul_eq_mul, hFcard, hall] at h2
+      rw [hsumF, hFcard, hall] at h2
       push_cast at h2
       linarith
     intro v hv

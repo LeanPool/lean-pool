@@ -38,7 +38,7 @@ main_results:
   source_ref: Gross, Lemma 8, for the character formulation.
 - declaration: DiscreteHudson.wigner_im
   informal: Every Wigner value has zero imaginary part in odd local dimension.
-  source_ref: Gross, Theorem 6, item 2.
+  source_ref: Gross, Theorem 6, item 1.
 - declaration: DiscreteHudson.wigner_eq
   informal: The Wigner value is the normalized character sum of paired amplitudes
     at displacements by half a position vector.

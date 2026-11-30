@@ -14,7 +14,7 @@ public import LeanPool.DiscreteHudson.Weyl
 
 For odd `d`, with `‖ψ‖² = Σ_x |ψ(x)|²`:
 
-* `inner_phasePoint_eq`: `⟨ψ|A(p, q)|ψ⟩ = Σ_ξ ω(p · ξ) ψ̄(q + ξ/2) ψ(q - ξ/2)`;
+* `inner_phasePoint_eq`: `⟨ψ|A(p, q)|ψ⟩ = Σ_ξ ω(p · ξ) conj(ψ(q + ξ/2)) ψ(q - ξ/2)`;
 * `sum_inner_phasePoint`: `Σ_a ⟨ψ|A(a)|ψ⟩ = dⁿ ‖ψ‖²`;
 * `sum_inner_phasePoint_sq`: `Σ_a |⟨ψ|A(a)|ψ⟩|² = dⁿ ‖ψ‖⁴`;
 * `sum_inner_weyl_sq`: `Σ_v |⟨ψ|w(v)|ψ⟩|² = dⁿ ‖ψ‖⁴`.

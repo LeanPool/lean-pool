@@ -38,8 +38,9 @@ theorem wigner_im (hd : Odd d) (ψ : Config d n → ℂ) (a : PhaseSpace d n) :
   rw [wigner, ← h1, ← Complex.ofReal_natCast, ← Complex.ofReal_pow, ← Complex.ofReal_inv,
     ← Complex.ofReal_mul, Complex.ofReal_im]
 
-/-- The Wigner function in closed form, `W(p, q) = d⁻ⁿ Σ_ξ ω(p · ξ) ψ̄(q + ξ/2) ψ(q - ξ/2)`. This is
-Gross's Theorem 6.2 after the substitution `ξ ↦ -ξ`. -/
+/-- The closed-form Wigner function is
+`W(p, q) = d⁻ⁿ Σ_ξ ω(p · ξ) conj(ψ(q + ξ/2)) ψ(q - ξ/2)`.
+This is Gross's Theorem 6, item 2, after the substitution `ξ ↦ -ξ`. -/
 theorem wigner_eq (hd : Odd d) (ψ : Config d n → ℂ) (p q : Config d n) :
     wigner ψ (p, q) = ((d : ℂ) ^ n)⁻¹ * ∑ ξ : Config d n, ZMod.stdAddChar (p ⬝ᵥ ξ) *
       (star (ψ (q + (2 : ZMod d)⁻¹ • ξ)) * ψ (q - (2 : ZMod d)⁻¹ • ξ)) := by
