@@ -18,6 +18,7 @@ summary: >-
   explicit six-vertex source under a separate set of assumptions.
   Additional results cover sources of size at most five, the joint-signature criterion,
   the ideal positive-transfer grid and qualified tensor stability.
+  The rooted-source result also covers every admissible signed coordinate port through six vertices.
 branch: main
 main_declarations:
   - C145.PaperActualResponse.selected_response_theoremA_graph
@@ -27,6 +28,7 @@ main_declarations:
   - C145DRE8.physical_slice_rigidity
   - C145DRE8.ker_physicalGridMap
   - C145DRE8.paper_fixed_calibration_stability
+  - C145.RootedSix.rootedSourceIdentification
 main_results:
   - declaration: C145.PaperActualResponse.selected_response_theoremA_graph
     source_ref: "C145 v0.6, Theorem 1 (§2.1, p. 2; Theorem A in Lean) and Appendix D (pp. 14–15)"
@@ -78,5 +80,14 @@ main_results:
       Theorem 10 (§7, p. 8)
     informal: Fixed-calibration stability under the paper’s explicit orthogonality, grid, signal
       and separation premises.
+  - declaration: C145.RootedSix.rootedSourceIdentification
+    source_ref: >-
+      [C145 v0.7](https://github.com/VanGogh7777/c145-lean/blob/763eb7fffdf73eac3b6abcbd2b2858132694a0e6/paper/C145_v0.7.pdf),
+      Corollary 4 (§2.2, p. 3 and Appendix A, p. 12)
+    informal: >-
+      First and mixed second terminal response derivatives identify every admissible signed
+      coordinate source with at most six vertices among normalized finite cyclic competitors
+      with the same known positive damping. One vertex permutation identifies the signed port,
+      generator and Laplacian. Both local responses exist and are twice differentiable at zero.
 msc: ['93B30', '05C50', '15A69', '15A29']
 tags: [graph identification, inverse problems, reaction diffusion]
