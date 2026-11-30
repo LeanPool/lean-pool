@@ -151,7 +151,7 @@ def IsMor (X Y : HornCat.{u} L) (σ : Fin Y.n → L.Term (Fin X.n)) : Prop :=
 variable (T) in
 /-- Two morphisms are identified when `T` entails the equality of their terms. -/
 def homSetoid (X Y : HornCat.{u} L) : Setoid {σ // IsMor T X Y σ} where
-  r σ τ := ∀ i, T.Entails X.toFormula (.equal (σ.1 i) (τ.1 i))
+  r σ τ := ∀ i, T.Entails X.toFormula (.equal (σ.val i) (τ.val i))
   iseqv :=
     { refl := fun _ _ => GeometricTheory.Entails.of_realize fun _ _ _ _ => rfl
       symm := fun h i => (h i).trans (GeometricTheory.Entails.of_realize fun _ _ _ hx =>
@@ -208,9 +208,9 @@ structure Hom (X Y : HornTheoryCat.{u} T) : Type (max u₁ u₂ u) where
 instance : Category (HornTheoryCat.{u} T) where
   Hom := Hom
   id X := ⟨⟦⟨_, isMor_id X.obj⟩⟧⟩
-  comp f g := ⟨Quotient.map₂ (fun σ τ => ⟨_, isMor_comp σ.2 τ.2⟩)
-    (fun σ σ' hσ τ τ' hτ j => entails_equal_trans (σ.2.trans ((hτ j).subst σ.1))
-      (entails_equal_subst hσ (τ'.1 j))) f.q g.q⟩
+  comp f g := ⟨Quotient.map₂ (fun σ τ => ⟨_, isMor_comp σ.property τ.property⟩)
+    (fun σ σ' hσ τ τ' hτ j => entails_equal_trans (σ.property.trans ((hτ j).subst σ.val))
+      (entails_equal_subst hσ (τ'.val j))) f.q g.q⟩
   id_comp f := by
     obtain ⟨f⟩ := f
     induction f using Quotient.ind
@@ -240,7 +240,7 @@ def mor {X Y : HornCat.{u} L} (σ : Fin Y.n → L.Term (Fin X.n)) (hσ : IsMor T
 theorem exists_eq_mor {X Y : HornTheoryCat.{u} T} (f : X ⟶ Y) :
     ∃ (σ : Fin Y.obj.n → L.Term (Fin X.obj.n)) (hσ : IsMor T X.obj Y.obj σ), f = mor σ hσ := by
   obtain ⟨f⟩ := f
-  induction f using Quotient.ind with | _ σ => exact ⟨σ.1, σ.2, rfl⟩
+  induction f using Quotient.ind with | _ σ => exact ⟨σ.val, σ.property, rfl⟩
 
 /-- Equality of morphisms of the Horn category of `T`. -/
 theorem mor_eq_mor_iff {X Y : HornCat.{u} L} {σ τ : Fin Y.n → L.Term (Fin X.n)}
@@ -271,7 +271,7 @@ variable (T) in
 abbrev quotientFunctor : HornCat.{u} L ⥤ HornTheoryCat.{u} T where
   obj X := ⟨X⟩
   map {X Y} f := Quotient.lift (s := HornCat.homSetoid X Y)
-    (fun σ => mor σ.1 (isMor_of_isMor σ.2))
+    (fun σ => mor σ.val (isMor_of_isMor σ.property))
     (fun σ τ h => (mor_eq_mor_iff _ _).2 fun i => GeometricTheory.Entails.of_realize
       fun N _ x hx => h N x ((HornCat.realize_toFormula X x).1 hx) i) f.q
   map_id _ := rfl

@@ -107,7 +107,7 @@ theorem range_imageSubobject_arrow {A : Type u} (f : A ⟶ X) :
       imageSubobject_le_mk m f (ofHom fun a => ⟨f a, a, rfl⟩) rfl
     refine ((le_iff_range_subset _ _).1 this).trans ?_
     rw [range_mk_arrow]
-    exact fun _ ⟨y, hy⟩ => hy ▸ y.2
+    exact fun _ ⟨y, hy⟩ => hy ▸ y.property
   · rintro _ ⟨a, rfl⟩
     exact ⟨factorThruImageSubobject f a, types_congr_hom (imageSubobject_arrow_comp f) a⟩
 
@@ -182,7 +182,7 @@ noncomputable abbrev ofStructure (M : Type u) [L.Structure M] :
     (Types.productIso _).hom ≫ TypeCat.ofHom fun x => FirstOrder.Language.Structure.funMap f x
   relMap {k} R := Over.mk
     (TypeCat.ofHom
-      (fun x : {x : Fin k → M // FirstOrder.Language.Structure.RelMap R x} => x.1) ≫
+      (fun x : {x : Fin k → M // FirstOrder.Language.Structure.RelMap R x} => x.val) ≫
       (Types.productIso _).inv)
 
 variable (M : Type u) [L.Structure M]
@@ -237,7 +237,7 @@ theorem range_interp_ofStructure {n : ℕ} (φ : GeometricFormula.{u} L n) :
       rw [productIso_hom_piLift] at this
       simp only [Over.mk_hom, types_comp_apply, Iso.inv_hom_id_apply] at this
       simp_rw [← termMap_ofStructure, ← this]
-      exact y.2
+      exact y.property
     · intro h
       refine ⟨⟨_, h⟩, productIso_hom_injective M ?_⟩
       rw [productIso_hom_piLift]

@@ -105,7 +105,7 @@ def QuotientTheory (T : GeometricTheory.{u} L) : Type _ :=
 `T₁`: `T₂` is a quotient of `T₁` up to equivalence. -/
 instance (T : GeometricTheory.{u} L) : Preorder (QuotientTheory T) where
   le T₁ T₂ := ∀ (D : Type u) [SmallCategory D] (K : GrothendieckTopology D)
-    (M : CatStructure L (Sheaf K (Type u))), M.IsModel T₂.1 → M.IsModel T₁.1
+    (M : CatStructure L (Sheaf K (Type u))), M.IsModel T₂.val → M.IsModel T₁.val
   le_refl _ _ _ _ _ h := h
   le_trans _ _ _ h₁ h₂ D _ K M h := h₁ D K M (h₂ D K M h)
 
@@ -190,13 +190,13 @@ topologies finer than `J` (by `le_iff_forall_isModel`), sending each quotient to
 topology, which classifies it. -/
 theorem exists_orderEmbedding_of_isClassifyingSite (hU : IsClassifyingSite T J U)
     (f : T.QuotientTheory → GrothendieckTopology C) (hf : ∀ T₁, J ≤ f T₁)
-    (hfc : ∀ T₁ : T.QuotientTheory, IsClassifyingSite T₁.1 (f T₁)
+    (hfc : ∀ T₁ : T.QuotientTheory, IsClassifyingSite T₁.val (f T₁)
       (U.map (sheafToPresheaf J (Type u) ⋙ presheafToSheaf (f T₁) (Type u)))) :
     ∃ Φ : T.Quotients ↪o Set.Ici J, ∀ T₁ : T.QuotientTheory,
-      (Φ (toAntisymmetrization _ T₁)).1 = f T₁ ∧
-        IsClassifyingSite T₁.1 (Φ (toAntisymmetrization _ T₁)).1
+      (Φ (toAntisymmetrization _ T₁)).val = f T₁ ∧
+        IsClassifyingSite T₁.val (Φ (toAntisymmetrization _ T₁)).val
           (U.map (sheafToPresheaf J (Type u) ⋙
-            presheafToSheaf (Φ (toAntisymmetrization _ T₁)).1 (Type u))) := by
+            presheafToSheaf (Φ (toAntisymmetrization _ T₁)).val (Type u))) := by
   have key : ∀ T₁ T₂ : T.QuotientTheory, f T₁ ≤ f T₂ ↔ T₁ ≤ T₂ := fun T₁ T₂ =>
     hU.le_iff_forall_isModel (hf T₁) (hf T₂) (hfc T₁) (hfc T₂)
   let g : T.Quotients → Set.Ici J := fun q => ⟨f (ofAntisymmetrization _ q), hf _⟩
@@ -210,8 +210,8 @@ theorem exists_orderEmbedding_of_isClassifyingSite (hU : IsClassifyingSite T J U
     rw [hg, hg, toAntisymmetrization_le_toAntisymmetrization_iff]
     exact key a b
   refine ⟨OrderEmbedding.ofMapLEIff g hgle, fun T₁ => ⟨congrArg Subtype.val (hg T₁), ?_⟩⟩
-  have aux : ∀ X : Set.Ici J, X.1 = f T₁ → IsClassifyingSite T₁.1 X.1
-      (U.map (sheafToPresheaf J (Type u) ⋙ presheafToSheaf X.1 (Type u))) := by
+  have aux : ∀ X : Set.Ici J, X.val = f T₁ → IsClassifyingSite T₁.val X.val
+      (U.map (sheafToPresheaf J (Type u) ⋙ presheafToSheaf X.val (Type u))) := by
     rintro ⟨X, -⟩ (rfl : X = f T₁)
     exact hfc T₁
   exact aux _ (congrArg Subtype.val (hg T₁))
@@ -222,15 +222,15 @@ sheafified generic model. -/
 theorem exists_orderIso_quotients_ici (hU : IsClassifyingSite T J U)
     (hQ : HasQuotientTopologies T J U) :
     ∃ Φ : T.Quotients ≃o Set.Ici J, ∀ T₁ : T.QuotientTheory,
-      IsClassifyingSite T₁.1 (Φ (toAntisymmetrization _ T₁)).1
+      IsClassifyingSite T₁.val (Φ (toAntisymmetrization _ T₁)).val
         (U.map (sheafToPresheaf J (Type u) ⋙
-          presheafToSheaf (Φ (toAntisymmetrization _ T₁)).1 (Type u))) := by
-  choose f hf hfc using fun T₁ : T.QuotientTheory => hQ.1 T₁.1 T₁.2
+          presheafToSheaf (Φ (toAntisymmetrization _ T₁)).val (Type u))) := by
+  choose f hf hfc using fun T₁ : T.QuotientTheory => hQ.1 T₁.val T₁.property
   obtain ⟨Φ, hΦ⟩ := hU.exists_orderEmbedding_of_isClassifyingSite f hf hfc
   have hs : Function.Surjective Φ := fun J₁ => by
-    obtain ⟨T₁, hT₁, hc⟩ := hQ.2 J₁.1 J₁.2
+    obtain ⟨T₁, hT₁, hc⟩ := hQ.2 J₁.val J₁.property
     refine ⟨toAntisymmetrization _ (⟨T₁, hT₁⟩ : T.QuotientTheory), Subtype.ext ?_⟩
-    exact (hΦ _).1.trans ((hU.eq_iff_forall_isModel (hf _) J₁.2 (hfc _) hc).2
+    exact (hΦ _).1.trans ((hU.eq_iff_forall_isModel (hf _) J₁.property (hfc _) hc).2
       fun _ _ _ _ => Iff.rfl)
   exact ⟨OrderIso.ofSurjective Φ hs, fun T₁ => (hΦ T₁).2⟩
 
@@ -304,7 +304,7 @@ theorem exists_orderIso_quotients {L' : FirstOrder.Language.{u₃, u₄}}
     (hQ' : HasQuotientTopologies T' K U') (h : MoritaEquivalent T T') :
     ∃ Ψ : T.Quotients ≃o T'.Quotients, ∀ (T₁ : T.QuotientTheory) (T₂ : T'.QuotientTheory),
       Ψ (toAntisymmetrization _ T₁) = toAntisymmetrization _ T₂ →
-        MoritaEquivalent T₁.1 T₂.1 := by
+        MoritaEquivalent T₁.val T₂.val := by
   obtain ⟨e⟩ := (hU.moritaEquivalent_iff hU').1 h
   obtain ⟨Φ, hΦ⟩ := hU.exists_orderIso_quotients_ici hQ
   obtain ⟨Φ', hΦ'⟩ := hU'.exists_orderIso_quotients_ici hQ'
@@ -315,8 +315,8 @@ theorem exists_orderIso_quotients {L' : FirstOrder.Language.{u₃, u₄}}
     simp
   have c₂ := hΦ' T₂
   rw [h₂] at c₂
-  obtain ⟨e₁⟩ := nonempty_sheafEquiv_of_isSheaf_iff (Φ (toAntisymmetrization _ T₁)).2
-    (φ (Φ (toAntisymmetrization _ T₁))).2 e (hφ _)
+  obtain ⟨e₁⟩ := nonempty_sheafEquiv_of_isSheaf_iff (Φ (toAntisymmetrization _ T₁)).property
+    (φ (Φ (toAntisymmetrization _ T₁))).property e (hφ _)
   exact ⟨C, D, inferInstance, inferInstance, _, _, _, _, hΦ T₁, c₂, ⟨e₁⟩⟩
 
 end IsClassifyingSite

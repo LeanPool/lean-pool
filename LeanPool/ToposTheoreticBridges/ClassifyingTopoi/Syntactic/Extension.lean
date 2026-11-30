@@ -148,7 +148,7 @@ instance (n : ℕ) :
 /-- The isomorphism between the carrier of the structure of the fibers and the carrier. -/
 noncomputable def fibersCarrierIso : (fibers.{u} P).flip.obj (top 1) ≅ P.carrier :=
   NatIso.ofComponents (fun d => Equiv.toIso
-    { toFun := fun x => x.1 0
+    { toFun := fun x => x.val 0
       invFun := fun a => ⟨fun _ => a, fun _ h => nomatch h⟩
       left_inv := fun x => Subtype.ext (funext fun i => by rw [Subsingleton.elim i 0])
       right_inv := fun _ => rfl })
@@ -157,7 +157,7 @@ noncomputable def fibersCarrierIso : (fibers.{u} P).flip.obj (top 1) ≅ P.carri
 /-- The tuple of a section of a power of the carrier of the structure of the fibers. -/
 theorem secEquiv_isoPow_fibers {k : ℕ} (d : Dᵒᵖ) (z : ((fibers.{u} P).flip.obj (top k)).obj d) :
     secEquiv _ k d ((isoPow (fibers.{u} P).flip k).hom.app d z) =
-      fun i => ⟨fun _ => z.1 i, fun _ h => nomatch h⟩ := by
+      fun i => ⟨fun _ => z.val i, fun _ h => nomatch h⟩ := by
   rw [secEquiv_isoPow_hom]
   rfl
 
@@ -165,9 +165,9 @@ theorem secEquiv_isoPow_fibers {k : ℕ} (d : Dᵒᵖ) (z : ((fibers.{u} P).flip
 theorem isoPow_fibers_inv_secEquiv_symm {k : ℕ} (d : Dᵒᵖ)
     (x : Fin k → ((fibers.{u} P).flip.obj (top 1)).obj d) :
     (isoPow (fibers.{u} P).flip k).inv.app d ((secEquiv _ k d).symm x) =
-      ⟨fun i => (x i).1 0, fun _ h => nomatch h⟩ := by
+      ⟨fun i => (x i).val 0, fun _ h => nomatch h⟩ := by
   have : (secEquiv _ k d).symm x = (isoPow (fibers.{u} P).flip k).hom.app d
-      ⟨fun i => (x i).1 0, fun _ h => nomatch h⟩ := by
+      ⟨fun i => (x i).val 0, fun _ h => nomatch h⟩ := by
     rw [Equiv.symm_apply_eq]
     erw [secEquiv_isoPow_fibers]
     funext i
@@ -190,8 +190,8 @@ theorem isomorphic_fibers : (hornStructure (fibers.{u} P).flip).Isomorphic P := 
     change (isoPow (fibers.{u} P).flip k).inv.app d ((isoPow (fibers.{u} P).flip k).hom.app d
       (((fibers.{u} P).flip.map (ι (relObj R))).app d y)) = _ at h₁
     rw [Iso.hom_inv_id_app_apply, isoPow_fibers_inv_secEquiv_symm] at h₁
-    have h₂ : y.1 = fun i => (x i).1 0 := congrArg Subtype.val h₁
-    have hR := y.2 _ (List.mem_singleton_self _)
+    have h₂ : y.val = fun i => (x i).val 0 := congrArg Subtype.val h₁
+    have hR := y.property _ (List.mem_singleton_self _)
     rw [h₂] at hR
     exact hR
   · rw [CatStructure.fiberStr_funMap, CatStructure.fiberStr_funMap]

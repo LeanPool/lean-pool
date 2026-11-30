@@ -154,7 +154,7 @@ def IsMor (X Y : HornCat.{u} L) (σ : Fin Y.n → L.Term (Fin X.n)) : Prop :=
 /-- Two morphisms `X ⟶ Y` are identified when they agree on all assignments satisfying `X`. -/
 def homSetoid (X Y : HornCat.{u} L) : Setoid {σ // IsMor X Y σ} where
   r σ τ := ∀ (M : Type (max u₁ u₂ u)) [L.Structure M] (x : Fin X.n → M), X.Holds x →
-    ∀ i, (σ.1 i).realize x = (τ.1 i).realize x
+    ∀ i, (σ.val i).realize x = (τ.val i).realize x
   iseqv :=
     { refl := fun _ _ _ _ _ _ => rfl
       symm := fun h M _ x hx i => (h M x hx i).symm
@@ -174,7 +174,7 @@ def Arrow.mk' {X Y : HornCat.{u} L} (σ : Fin Y.n → L.Term (Fin X.n)) (hσ : I
 theorem Arrow.exists_eq_mk' {X Y : HornCat.{u} L} (f : Arrow X Y) :
     ∃ (σ : Fin Y.n → L.Term (Fin X.n)) (hσ : IsMor X Y σ), f = Arrow.mk' σ hσ := by
   obtain ⟨q⟩ := f
-  induction q using Quotient.ind with | _ σ => exact ⟨σ.1, σ.2, rfl⟩
+  induction q using Quotient.ind with | _ σ => exact ⟨σ.val, σ.property, rfl⟩
 
 /-- Two tuples give the same morphism iff they agree on all assignments satisfying the
 source. -/
@@ -201,12 +201,12 @@ theorem isMor_id (X : HornCat.{u} L) : IsMor X X fun i => Term.var i :=
 instance : Category (HornCat.{u} L) where
   Hom := Arrow
   id X := Arrow.mk' _ (isMor_id X)
-  comp f g := ⟨Quotient.map₂ (fun σ τ => ⟨_, isMor_comp σ.2 τ.2⟩)
+  comp f g := ⟨Quotient.map₂ (fun σ τ => ⟨_, isMor_comp σ.property τ.property⟩)
     (fun σ σ' hσ τ τ' hτ M _ x hx i => by
       simp only [Term.realize_subst]
-      rw [show (fun a => (σ.1 a).realize x) = fun a => (σ'.1 a).realize x from
+      rw [show (fun a => (σ.val a).realize x) = fun a => (σ'.val a).realize x from
         funext (hσ M x hx)]
-      exact hτ M _ (σ'.2 M x hx) i) f.q g.q⟩
+      exact hτ M _ (σ'.property M x hx) i) f.q g.q⟩
   id_comp f := by
     obtain ⟨σ, hσ, rfl⟩ := f.exists_eq_mk'
     exact (Arrow.mk'_eq_mk'_iff _ _).2 fun _ _ _ _ _ => by simp [Term.realize_subst]

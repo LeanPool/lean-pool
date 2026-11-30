@@ -82,7 +82,7 @@ theorem baer_of_primaryComponent_eq_top (hQ : primaryComponent Q I = ⊤)
   have hker : LinearMap.ker φ ≤ LinearMap.ker g := fun x hx ↦ by
     have hxm : (x : A) ∈ I ^ (n + k) := by
       simpa [φ, Ideal.Quotient.eq_zero_iff_mem] using hx
-    simpa using hgIJ x (hAR x x.2 hxm)
+    simpa using hgIJ x (hAR x x.property hxm)
   obtain ⟨w, hw⟩ := h (n + k) (LinearMap.range φ)
     ((LinearMap.ker φ).liftQ g hker ∘ₗ φ.quotKerEquivRange.symm.toLinearMap)
   refine ⟨w ∘ₗ (I ^ (n + k)).mkQ, fun x hx ↦ ?_⟩

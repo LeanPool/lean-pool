@@ -107,7 +107,7 @@ theorem MoritaEquivalent.exists_orderIso_quotients {L' : Language.{u₃, u₄}}
     (h : MoritaEquivalent T T') :
     ∃ Ψ : T.Quotients ≃o T'.Quotients, ∀ (T₁ : T.QuotientTheory) (T₂ : T'.QuotientTheory),
       Ψ (toAntisymmetrization _ T₁) = toAntisymmetrization _ T₂ →
-        MoritaEquivalent T₁.1 T₂.1 := by
+        MoritaEquivalent T₁.val T₂.val := by
   obtain ⟨C, C', _, _, J, J', U, U', hU, hU', -⟩ := id h
   exact hU.exists_orderIso_quotients hU'
     (IsClassifyingSite.hasQuotientTopologies_of_univ.{u₁, u₂, max u₃ u₄ u} hU)

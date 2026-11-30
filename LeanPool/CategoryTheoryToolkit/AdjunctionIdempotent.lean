@@ -127,7 +127,7 @@ instance : adj.fixedRight.IsClosedUnderIsomorphisms where
 /-- The unit of `L ⊣ R` at a fixed object of `C`, as an isomorphism. -/
 noncomputable def fixedLeftUnitIso (X : adj.fixedLeft.FullSubcategory) :
     X.obj ≅ R.obj (L.obj X.obj) :=
-  @asIso _ _ _ _ (adj.unit.app X.obj) X.2
+  @asIso _ _ _ _ (adj.unit.app X.obj) X.property
 
 @[simp]
 lemma fixedLeftUnitIso_hom (X : adj.fixedLeft.FullSubcategory) :
@@ -137,7 +137,7 @@ lemma fixedLeftUnitIso_hom (X : adj.fixedLeft.FullSubcategory) :
 /-- The counit of `L ⊣ R` at a fixed object of `D`, as an isomorphism. -/
 noncomputable def fixedRightCounitIso (Y : adj.fixedRight.FullSubcategory) :
     L.obj (R.obj Y.obj) ≅ Y.obj :=
-  @asIso _ _ _ _ (adj.counit.app Y.obj) Y.2
+  @asIso _ _ _ _ (adj.counit.app Y.obj) Y.property
 
 @[simp]
 lemma fixedRightCounitIso_hom (Y : adj.fixedRight.FullSubcategory) :
@@ -159,12 +159,12 @@ lemma fixedLeft_iff_exists {X : C} :
 /-- The restriction of `L` to the fixed objects. -/
 @[simps!]
 def fixedLeftToFixedRight : adj.fixedLeft.FullSubcategory ⥤ adj.fixedRight.FullSubcategory :=
-  adj.fixedRight.lift (adj.fixedLeft.ι ⋙ L) fun X ↦ fixedRight_obj X.2
+  adj.fixedRight.lift (adj.fixedLeft.ι ⋙ L) fun X ↦ fixedRight_obj X.property
 
 /-- The restriction of `R` to the fixed objects. -/
 @[simps!]
 def fixedRightToFixedLeft : adj.fixedRight.FullSubcategory ⥤ adj.fixedLeft.FullSubcategory :=
-  adj.fixedLeft.lift (adj.fixedRight.ι ⋙ R) fun Y ↦ fixedLeft_obj Y.2
+  adj.fixedLeft.lift (adj.fixedRight.ι ⋙ R) fun Y ↦ fixedLeft_obj Y.property
 
 /-- Any adjunction `L ⊣ R` restricts to an equivalence between the objects at which the unit is
 an isomorphism and the objects at which the counit is an isomorphism. -/

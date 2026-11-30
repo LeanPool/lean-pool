@@ -42,15 +42,16 @@ namespace HornCat
 /-- The substitution of a morphism of the Horn category, on assignments of a structure. -/
 def subst {X Y : HornCat.{u} L} (f : X ⟶ Y) (M : Type (max u₁ u₂ u)) [L.Structure M] :
     {x : Fin X.n → M // X.Holds x} → {y : Fin Y.n → M // Y.Holds y} :=
-  Quotient.lift (fun σ x => ⟨fun i => (σ.1 i).realize x.1, σ.2 M x.1 x.2⟩)
+  Quotient.lift (fun σ x => ⟨fun i => (σ.val i).realize x.val, σ.property M x.val x.property⟩)
     (fun _ _ (h : ∀ (N : Type (max u₁ u₂ u)) [L.Structure N] (x : Fin X.n → N), X.Holds x →
-        ∀ _, _ = _) => funext fun x => Subtype.ext (funext (h M x.1 x.2))) (f : Arrow X Y).q
+        ∀ _, _ = _) => funext fun x => Subtype.ext (funext (h M x.val x.property))) (f : Arrow X
+            Y).q
 
 /-- The substitution of the morphism given by a tuple of terms. -/
 @[simp]
 theorem subst_mor {X Y : HornCat.{u} L} (σ : Fin Y.n → L.Term (Fin X.n)) (hσ : IsMor X Y σ)
     (M : Type (max u₁ u₂ u)) [L.Structure M] (x : {x : Fin X.n → M // X.Holds x}) :
-    subst (mor σ hσ) M x = ⟨fun i => (σ i).realize x.1, hσ M x.1 x.2⟩ :=
+    subst (mor σ hσ) M x = ⟨fun i => (σ i).realize x.val, hσ M x.val x.property⟩ :=
   rfl
 
 variable (M : Type (max u₁ u₂ u)) [L.Structure M]
@@ -73,7 +74,7 @@ def fiber : HornCat.{u} L ⥤ Type (max u₁ u₂ u) where
 @[simp]
 theorem fiber_map_mor {X Y : HornCat.{u} L} (σ : Fin Y.n → L.Term (Fin X.n)) (hσ : IsMor X Y σ)
     (x : (fiber M).obj X) :
-    (fiber M).map (mor σ hσ) x = ⟨fun i => (σ i).realize x.1, hσ M x.1 x.2⟩ :=
+    (fiber M).map (mor σ hσ) x = ⟨fun i => (σ i).realize x.val, hσ M x.val x.property⟩ :=
   rfl
 
 /-- The concatenation of two Horn formulas in context, in the concatenated context. -/
@@ -136,11 +137,11 @@ instance isCofiltered_fiber : IsCofiltered (fiber.{u} (L := L) M).Elements where
   nonempty := ⟨(fiber M).elementsMk (top 0) ⟨Fin.elim0, holds_top _⟩⟩
   cone_objs x y := by
     refine ⟨(fiber M).elementsMk (append x.obj y.obj)
-      ⟨Fin.append x.val.1 y.val.1, (holds_append _ _ _).2 ⟨?_, ?_⟩⟩,
+      ⟨Fin.append x.val.val y.val.val, (holds_append _ _ _).2 ⟨?_, ?_⟩⟩,
       Functor.Elements.homMk (appendFst _ _) ?_, Functor.Elements.homMk (appendSnd _ _) ?_,
       trivial⟩
-    · simpa [Function.comp_def] using x.val.2
-    · simpa [Function.comp_def] using y.val.2
+    · simpa [Function.comp_def] using x.val.property
+    · simpa [Function.comp_def] using y.val.property
     · exact Subtype.ext (funext fun i => Fin.append_left _ _ _)
     · exact Subtype.ext (funext fun i => Fin.append_right _ _ _)
   cone_maps {x y} f g := by
@@ -150,11 +151,11 @@ instance isCofiltered_fiber : IsCofiltered (fiber.{u} (L := L) M).Elements where
     have hgx := g.map_val
     rw [hf, fiber_map_mor] at hfx
     rw [hg, fiber_map_mor] at hgx
-    have heq : ∀ i, (σ i).realize x.val.1 = (τ i).realize x.val.1 := fun i => by
+    have heq : ∀ i, (σ i).realize x.val.val = (τ i).realize x.val.val := fun i => by
       rw [← hgx] at hfx
       exact congrFun (congrArg Subtype.val hfx) i
-    refine ⟨(fiber M).elementsMk (addEqs x.obj σ τ) ⟨x.val.1, (holds_addEqs _ _ _ _).2
-      ⟨x.val.2, heq⟩⟩, Functor.Elements.homMk (addEqsι _ _ _) rfl, ?_⟩
+    refine ⟨(fiber M).elementsMk (addEqs x.obj σ τ) ⟨x.val.val, (holds_addEqs _ _ _ _).2
+      ⟨x.val.property, heq⟩⟩, Functor.Elements.homMk (addEqsι _ _ _) rfl, ?_⟩
     ext
     change addEqsι _ _ _ ≫ f.hom = addEqsι _ _ _ ≫ g.hom
     rw [hf, hg]
@@ -177,7 +178,7 @@ variable {M} {N : Type (max u₁ u₂ u)} [L.Structure N]
 
 /-- A homomorphism of structures induces a morphism of fiber functors. -/
 def fiberMap (h : M →[L] N) : fiber.{u} (L := L) M ⟶ fiber N where
-  app X := TypeCat.ofHom fun x => ⟨h ∘ x.1, holds_hom h X x.2⟩
+  app X := TypeCat.ofHom fun x => ⟨h ∘ x.val, holds_hom h X x.property⟩
   naturality X Y f := by
     obtain ⟨σ, hσ, rfl⟩ := exists_eq_mor f
     ext x
