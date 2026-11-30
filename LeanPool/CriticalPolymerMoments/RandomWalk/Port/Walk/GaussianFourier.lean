@@ -9,7 +9,12 @@ Modified for Critical2DKPZ, 2026.
 -/
 
 /- Ported from scottnarmstrong/Critical2DKPZ at f1c98dacb2a8.
-Modified for Lean Pool's pinned toolchain and module layout. -/
+Modified for Lean Pool's pinned toolchain and module layout.
+
+This Critical2DKPZ module builds on Ahmed Bou-Rabee's Lattice-Probability walk port.
+Earlier walk development (Apache-2.0)
+https://github.com/nitromannitol/Lattice-Probability/tree/9d44b4d4670df393bb86ac5a4e042f215001cddf/LatticeProb/Walk
+-/
 
 module
 

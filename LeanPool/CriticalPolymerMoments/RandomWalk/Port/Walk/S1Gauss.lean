@@ -9,7 +9,12 @@ Modified for Critical2DKPZ, 2026.
 -/
 
 /- Ported from scottnarmstrong/Critical2DKPZ at f1c98dacb2a8.
-Modified for Lean Pool's pinned toolchain and module layout. -/
+Modified for Lean Pool's pinned toolchain and module layout.
+
+This file includes code from Lattice-Probability, copyright 2026 Ahmed Bou-Rabee.
+The earlier file is licensed under Apache-2.0.
+https://github.com/nitromannitol/Lattice-Probability/blob/9d44b4d4670df393bb86ac5a4e042f215001cddf/LatticeProb/Walk/S1Gauss.lean
+-/
 
 module
 

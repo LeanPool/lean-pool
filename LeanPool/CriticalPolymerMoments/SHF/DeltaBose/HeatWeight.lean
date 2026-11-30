@@ -12,8 +12,9 @@ module
 public import LeanPool.CriticalPolymerMoments.SHF.DeltaBose.KernelBlocks
 import Mathlib.Tactic
 
-/-! The planar heat-kernel comparison used in Surendranath–Tsai’s weighted estimates holds with
-exponential factor `exp(2 a² t)` for every real weight `a`. -/
+/-! This planar heat-kernel estimate gives the displacement bound for Surendranath–Tsai’s
+weighted comparison (arXiv:2410.16550v2, equation (19)). Completing the square corrects the
+printed factor `exp(2 a t)` to `exp(2 a² t)` for every real weight `a`. -/
 
 @[expose] public section
 

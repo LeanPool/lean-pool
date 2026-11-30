@@ -1410,7 +1410,9 @@ private theorem finiteLpNorm_weighted_hattedInteractingReplicaKernelAbs_le_col
 
 /-- Finite-configuration Gaussian bound adapted from CCR25 Proposition 4.24
 (arXiv:2307.02453v3). Under the partition-moment and damped-overlap hypotheses below, the
-weighted interacting kernel is bounded on counting `ℓ^q`, uniformly in the cutoff and in `q > 1`. -/
+weighted interacting kernel is bounded uniformly over finite spatial configuration sets and
+exponents `q > 1`. The bound depends on the time horizon `L` through its exponential factor and
+damped overlap. -/
 theorem finiteLpNorm_weighted_hattedInteractingReplicaKernelAbs_le
     (h : ℕ) (hh : 2 ≤ h) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ t : ℝ, 0 ≤ t → ∀ L : ℕ, ∀ lam β : ℝ, 0 ≤ lam →

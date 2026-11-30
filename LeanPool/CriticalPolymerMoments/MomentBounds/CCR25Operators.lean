@@ -43,8 +43,8 @@ noncomputable def replicaBlockSize {h : ℕ} (I : ReplicaPartition h) (i : Fin h
 def gaussianDisorderMoment (β : ℝ) (k : ℕ) : ℝ :=
   ∫ ω : Disorder, Critical2DKPZ.Polymer.xi β (0, 0) ω ^ k ∂disorderLaw
 
-/-- The product of disorder moments over the nonsingleton blocks of a partition,
-with singleton coordinates omitted as in CCR25 equation (4.9). -/
+/-- Gaussian form of the partition disorder factor in CCR25 equation (4.10), the product of
+disorder moments over the nonsingleton blocks. -/
 noncomputable def replicaPartitionDisorderMoment {h : ℕ} (β : ℝ) (I : ReplicaPartition h) : ℝ := by
   classical
   exact ∏ i ∈ replicaBlockRepresentatives I,

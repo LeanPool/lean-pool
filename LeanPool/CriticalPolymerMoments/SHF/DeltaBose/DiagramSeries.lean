@@ -15,10 +15,10 @@ import Mathlib.Tactic
 
 /-! # The nonnegative collision-diagram series
 
-Each collision word contributes the ordered time-space integral in Tsai (2024), equation (2.13),
-with product Lebesgue measure on the free collision coordinates. The moment kernel is the free
-kernel plus the sum over nonempty words; at one particle the collision correction vanishes, and at
-two particles only the single resummed collision term remains. -/
+Each nonempty collision word contributes a recursive form of the ordered time-space integral in
+Tsai (2024), equation (2.12) of arXiv:2410.14657v1, with product Lebesgue measure on the free
+collision coordinates. Equation (2.13) adds the free kernel to the sum over nonempty words. There
+are no nonempty words for one particle, and two particles have one resummed collision term. -/
 
 @[expose] public section
 
