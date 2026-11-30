@@ -28,79 +28,16 @@ and the weak comparison of powers in the proof of Corollary 1.2 both apply at 34
 
 namespace Hilbert16.Paper
 
-/-- The terminal word budget gives a host degree below `24 * q ^ j`, and every integer
-degree at least 343 admits a layer whose constructive count exceeds `(D / 343) ^ β`.
+/-- The terminal word budget gives a host degree below `24 * q ^ j`. Each integer
+degree at least 343 admits a positive iteration layer, with count exceeding `(D / 343) ^ β`.
 
-The arithmetic is Lemma 2.14 of the published paper. The four conjuncts give the degree
-estimate, the threshold comparison, existence of a positive layer, and the count for every
-layer satisfying the two degree inequalities. Natural degree budgets specialize the
-integer statements by taking `D = (Dnat : ℤ)`. The length is real, so natural word lengths
-specialize by casting. The ceiling and the entire degree budget are computed in `ℕ`
-before casting to `ℝ`; `λ ^ j`, `q ^ j`, and `367 ^ j` use natural powers, whereas the
-exponent `β` uses real powers. All three constants are explicit local abbreviations.
+This is the arithmetic of Lemma 2.14. The ceiling branch of the natural maximum is
+bounded by `10 * √L + 20`. The constant branch contributes 40, which is bounded
+directly using `q ^ j > 14`. Both estimates give a degree below `24 * q ^ j`.
 
-Proof of the numerical conversion:
-
-1. Put `t = √10593`. The Mathlib leaves `A03_MathlibRealSqSqrt` and
-   `A03_MathlibRealSqrtNonneg` give `t ≥ 0` and `t ^ 2 = 10593`.
-   Since `100 ^ 2 < 10593`, comparison of nonnegative squares gives `t > 100`.
-   Hence `λ > 201 > 14 ^ 2`, and the same square-root facts give `q > 14`.
-   The exact integer inequality
-   `10593 * 1000000 = 10593000000 < 10593143929 = 102923 ^ 2`
-   gives `t < 102923 / 1000`, so `λ < 203923 / 1000`.
-   Thus `(24 * q) ^ 2 < 117459648 / 1000 < 117649 = 343 ^ 2`.
-   Comparing positive squares proves `24 * q < 343`.
-
-2. For `j ≥ 1`, write `j = k + 1` and put `Q = q ^ j`. Induction gives `q ^ k ≥ 1`,
-   since `q > 1`, so `Q ≥ q > 14`. The square-root equation `q ^ 2 = λ` and the
-   natural-power laws give `λ ^ j = Q ^ 2`.
-
-3. The exact rational identity
-   `(563 / 250) ^ 2 - 507 / 100 = 47 / 31250 > 0`
-   shows that `L ≤ (507 / 100) * Q ^ 2 < ((563 / 250) * Q) ^ 2`.
-   Since `L ≥ 1`, the nonnegative square-root identities imply `√L < (563 / 250) * Q`.
-   Also `20 < (10 / 7) * Q` because `Q > 14`. Therefore
-   `10 * √L + 20 < (563 / 25 + 10 / 7) * Q = (4191 / 175) * Q < 24 * Q`;
-   the final slack is `24 - 4191 / 175 = 9 / 175 > 0`.
-   This remains strict when the assumed upper bound on `L` is an equality.
-
-4. Set `u = √L / 2 ≥ 0` and `c = Nat.ceil u`. The leaf `M_A04_NatCeilLtAddOne`
-   gives `(c : ℝ) < u + 1`, hence `20 * (c : ℝ) < 10 * √L + 20 < 24 * Q`.
-   Independently `40 < 24 * Q`, because `Q > 14`. Cast the natural maximum to the
-   reals and split on its two branches to get `(20 * max 2 c : ℕ) < 24 * Q` after
-   casting the left side to `ℝ`. This covers `c ≤ 2` without the source's invalid
-   intermediate bound: at `L = 1` the degree budget is 40, but `10 * √L + 20 = 30`.
-
-5. For an integer `D ≥ 343`, step 1 gives `q < (D : ℝ) / 24`, hence
-   `1 ≤ (D : ℝ) / 24`. Apply `M_A04_NatPowerBracket` (`exists_nat_pow_near`) with
-   `x = (D : ℝ) / 24` and `y = q > 1`. It gives a natural `j` with
-   `q ^ j ≤ (D : ℝ) / 24 < q ^ (j + 1)`. Multiplication by positive 24 gives the
-   two required degree inequalities. If `j = 0`, the strict upper inequality
-   contradicts `q < (D : ℝ) / 24`; therefore `j ≥ 1`.
-
-6. The leaf `M_A04_RealLogPos` gives `log q > 0` and `log 367 > 0`, so `β > 0`.
-   For any natural `j`, `M_A04_RealLogNatPow` gives
-   `log (q ^ j) = j * log q` and `log (367 ^ j) = j * log 367`.
-   Cancellation of the nonzero denominator `log q` yields
-   `β * log (q ^ j) = log (367 ^ j)`.
-   Both natural powers are positive, so `M_A04_RealPowerLogEquivalence` gives
-   `(q ^ j) ^ β = 367 ^ j`. In particular `q ^ β = 367`. Also `q ^ 2 = λ` gives
-   `log λ = 2 * log q`, so `β = 2 * log 367 / log λ`, the source exponent.
-
-7. For any bracketed `j` and `D ≥ 343`, positivity and `24 * q < 343` imply
-   `0 < (D : ℝ) / 343 < (D : ℝ) / (24 * q)`.
-   The strict upper bracket gives `(D : ℝ) / (24 * q) < q ^ j`.
-   Twice apply `M_A04_RealRpowStrictMono` with the positive exponent `β`:
-   `((D : ℝ) / 343) ^ β < ((D : ℝ) / (24 * q)) ^ β < (q ^ j) ^ β = 367 ^ j`.
-
-8. Combine these conclusions. At the chosen layer, the host degree is below
-   `24 * q ^ j ≤ D`, and the constructive count has the strict lower bound just proved.
-   At `D = 343` the comparison is `1 < 367 ^ j`, and `j ≥ 1` gives `367 ^ j ≥ 367`.
-   No strict comparison between two powers of 1 is used. The exclusion of `j = 0`
-   is essential for the degree bound, since at `L = 1` it would assert `40 < 24`.
-
-The single named proof obligation below is left for stage 3; existence of words or fields
-is neither assumed nor asserted by this numerical theorem.
+Successive powers of `q` select the layer. The inequality `24 * q < 343` and the
+upper endpoint of the layer interval give `D / 343 < q ^ j`. Raising to the positive
+exponent `β = log 367 / log q` gives the strict count comparison.
 -/
 theorem all_degree_arithmetic :
     let lam : ℝ := 101 + Real.sqrt 10593
