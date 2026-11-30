@@ -34,21 +34,25 @@ main_declarations:
 main_results:
 - declaration: NeumannCosine.Coefficients.hasSum_cosineCoeff
   informal: >-
-    On a positive-length interval, a function and its first derivative with
-    the stated absolute-continuity and homogeneous Neumann conditions have
-    a pointwise expansion in their cosine coefficients.
+    Let w be a function on a positive-length interval with first derivative v
+    on the interior. Assume w and v are absolutely continuous on the closed
+    interval and v vanishes at both endpoints. Then the cosine series with
+    coefficients of w sums to w at every point of the closed interval.
   source_ref: https://github.com/chenle02/neumann-cosine-lean/blob/5187281bb6acc011251d1ac0ebd051337affca1e/NeumannCosine/Coefficients.lean#L380
 - declaration: NeumannCosine.Sobolev.H2Neumann.H2.hasSum_cosineCoeff
   informal: >-
-    An H² function with the stated continuous representative of its first
-    weak derivative vanishing at both endpoints has a continuous
-    representative given pointwise by its cosine series.
+    Suppose w and its first two weak derivatives are square integrable on the
+    interior of a positive-length interval. If the first weak derivative has
+    a continuous representative on the closed interval that vanishes at both
+    endpoints, then w agrees almost everywhere on the interior with a
+    function continuous on the closed interval. The cosine series with
+    coefficients of w sums to that function at every point there.
   source_ref: https://github.com/chenle02/neumann-cosine-lean/blob/5187281bb6acc011251d1ac0ebd051337affca1e/NeumannCosine/Sobolev/H2Neumann.lean#L146
 - declaration: NeumannCosine.Discrete.Laplacian.discreteCosineMode_exhaustion
   informal: >-
-    The cosine modes of the reflected three-point Neumann operator form a
-    basis of the real grid functions for a grid with at least one step and
-    nonzero length.
+    On a grid with at least one step and nonzero length, every real grid
+    function is a finite linear combination of the cosine modes of the
+    reflected three-point Neumann operator.
   source_ref: https://github.com/chenle02/neumann-cosine-lean/blob/5187281bb6acc011251d1ac0ebd051337affca1e/NeumannCosine/Discrete/Laplacian.lean#L301
 - declaration: NeumannCosine.Discrete.ModalMinimumLimit.discreteModalMin_tendsto
   informal: >-
