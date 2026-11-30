@@ -4,6 +4,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mark Gladden
 -/
 
+/-
+Attribution from the registered source NOTICE.
+https://github.com/VanGogh7777/c145-lean/blob/089de25d19a3a637ab5dcd15afdb3ac1b59aac9f/rooted-six/NOTICE
+
+C145 v0.7, Corollary 4
+Copyright 2026 Mark Gladden
+
+The C145 manuscript and AbPh-owned Lean code in this package are available
+under the Apache License, Version 2.0. Mark Gladden (VanGogh7777) directs
+the research and is the responsible maintainer. AI contributed to the
+scientific development, formal proofs and verification. Preserve the
+attribution for Lean, Mathlib and their respective dependencies.
+-/
+
 module
 
 public import LeanPool.C145.RootedGraph
