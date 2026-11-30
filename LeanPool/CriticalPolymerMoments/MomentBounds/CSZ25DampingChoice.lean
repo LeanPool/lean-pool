@@ -13,7 +13,7 @@ public import LeanPool.CriticalPolymerMoments.MomentBounds.CSZ25Green
 public import LeanPool.CriticalPolymerMoments.Lattice.Basic
 import Mathlib.NumberTheory.Harmonic.Bounds
 
-/-! # Damping the replica overlap in CSZ25 Lemma 5.6 -/
+/-! # A half-coefficient bound for the damped replica overlap -/
 
 @[expose] public noncomputable section
 
@@ -42,8 +42,10 @@ theorem log_div_le_sum_Icc_inv {K L : ℕ} (hK : 1 ≤ K) (hKL : K ≤ L) :
       (div_le_div_of_nonneg_right (by exact_mod_cast Nat.le_succ L) hK0.le)
   exact hlog.trans (by simpa only [Finset.Ico_add_one_right_eq_Icc] using hi)
 
-/-- Damping reduces the replica overlap by at least `aLo / 2 * log (lam / 2)`, as in CSZ25 Lemma
-5.6. -/
+/-- Damping reduces the replica overlap by at least `aLo / 2 * log (lam / 2)`. This is the
+half-coefficient estimate obtained in Appendix B.5 of Caravenna–Sun–Zygouras
+(arXiv:2504.06128v2) in the proof of Lemma 5.6. The printed statement (5.13) uses the full
+lower return-bound coefficient `aLo`. -/
 theorem dampedOverlap_le_replicaOverlap_sub_log {aLo : ℝ} (ha₀ : 0 ≤ aLo)
     (ha : ∀ n : ℕ, 1 ≤ n → aLo / n ≤ srwKernel (2 * n) 0) {L : ℕ} {lam : ℝ}
     (hlam : 1 ≤ lam) (hlamL : lam ≤ L) :

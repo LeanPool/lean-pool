@@ -126,7 +126,8 @@ theorem exists_dampingRate (θ M σ₀ : ℝ) (hσ₀ : 0 < σ₀) :
         _ ≤ 1 := hcrit
     exact ⟨hσbound, hσdam⟩
 
-/-- Steps (b)–(c) of CSZ25 Lemma 5.6: choose `q` and the two uniform constants. -/
+/-- The choice of `q` in equation (5.28) gives the uniform bounds of equation (5.24) in
+Caravenna–Sun–Zygouras (arXiv:2504.06128v2), §5.3, proof of Theorem 5.2, steps (b)–(c). -/
 theorem exists_q_choice (η K c₂' c₃ aHi : ℝ) (hη : 0 < η) (hK : 0 < K)
     (hc₂ : 0 < c₂') (hc₃ : 0 < c₃) (haHi : 0 ≤ aHi) :
     ∃ C C' : ℝ, 0 < C ∧ 0 < C' ∧ ∀ Γ Rh RL V X : ℝ, 0 < Γ → Γ ≤ 1 / 16 → η ≤ Rh → Rh ≤ RL →

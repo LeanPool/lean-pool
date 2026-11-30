@@ -19,7 +19,7 @@ import Mathlib.Analysis.PSeries
 
 Summing the local central limit error at the origin gives a bounded difference
 from the harmonic sum. The integral bounds on harmonic numbers then give
-`R_N = π⁻¹ log N + O(1)`, as in KPZ equation (1.6).
+`R_N = π⁻¹ log N + O(1)`, as in KPZ (arXiv:2610.31614v1), equation (1.5).
 -/
 
 public section
