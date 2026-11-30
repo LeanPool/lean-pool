@@ -80,7 +80,8 @@ namespace GRH
 
 /-- The proposition that α is empty, that is, has no elements; a synonym for `IsEmpty α`. -/
 def IsVoid := IsEmpty
-@[simp 1001] lemma isEmpty_iff_isVoid α : IsEmpty α ↔ IsVoid α := .rfl
+lemma isEmpty_iff_isVoid α : IsEmpty α ↔ IsVoid α := .rfl
+attribute [scoped simp 1001] isEmpty_iff_isVoid
 attribute [scoped instance 20] MonTypeEquivalenceMon.monMonoid
   CommMonTypeEquivalenceCommMon.commMonCommMonoid GrpTypeEquivalenceGrp.grpGroup
   IsPurelyInseparable.isIntegral NonUnitalNonAssocSemiring.toAddCommMonoid

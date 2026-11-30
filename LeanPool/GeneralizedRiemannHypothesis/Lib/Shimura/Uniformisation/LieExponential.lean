@@ -36,9 +36,9 @@ open Complex LinearMap Submodule FourierTransform
 
 open scoped Real
 
-instance : SMulCommClass ℂ ℝ ℂ := inferInstance
+scoped instance : SMulCommClass ℂ ℝ ℂ := inferInstance
 
-instance : ContinuousAdd ℂ := inferInstance
+scoped instance : ContinuousAdd ℂ := inferInstance
 
 /-- The standard additive character of the reals, as a complex exponential. -/
 @[simp] lemma coe_fourierChar_eq_exp t : 𝐞 t = exp (2 * π * I * t) := by

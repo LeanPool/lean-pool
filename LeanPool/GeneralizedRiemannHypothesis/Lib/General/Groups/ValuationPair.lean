@@ -32,7 +32,7 @@ attribute [fun_prop] Continuous.mul_const
 
 open Function Matrix MeasureTheory MulOpposite Set Notation Topology Units
 
-attribute [simp] Matrix.one_apply conjTranspose_fromCols_eq_fromRows_conjTranspose
+attribute [scoped simp] Matrix.one_apply conjTranspose_fromCols_eq_fromRows_conjTranspose
   conjTranspose_fromRows_eq_fromCols_conjTranspose fromCols_mul_fromRows fromCols_mul_fromBlocks
   fromBlocks_mul_fromRows fromCols_map fromRows_map fromBlocks_multiply fromBlocks_conjTranspose
   fromBlocks_map
@@ -108,7 +108,8 @@ section
 variable [Countable m] [Countable n] [Monoid R] [TopologicalSpace R] [ContinuousMul R]
   [MeasurableSpace R] [BorelSpace R]
 
-instance matrixEntryMeasurableSpace : MeasurableSpace (Matrix m n R) := .pi
+-- Match the entrywise measure used by the derived matrix Borel space in GRH proofs.
+scoped instance matrixEntryMeasurableSpace : MeasurableSpace (Matrix m n R) := .pi
 
 variable [SecondCountableTopology R] [Finite m] [Finite n] [Countable R] [LocallyCompactSpace R] in
 deriving instance Countable, LocallyCompactSpace, BorelSpace for Matrix m n R
