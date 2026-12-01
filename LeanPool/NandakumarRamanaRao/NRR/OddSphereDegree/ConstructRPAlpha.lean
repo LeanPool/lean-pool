@@ -101,8 +101,7 @@ monodromy functional `m`). For every odd self-map `f` of `Sⁿ` with descent
 (inducedOnRPPullback f hf 1) (rpAlpha n m) = rpAlpha n m,
 ```
 
-i.e. `fbar^*(α) = α`. This is exactly the action hypothesis the final-assembly
-theorems take as input; here it is proved. -/
+i.e. `fbar^*(α) = α`. -/
 theorem inducedOnRPPullback_rpAlpha (n : ℕ) (m : MonodromyFunctional n)
     (f : C(Sphere n, Sphere n)) (hf : IsOddMap f) :
     (inducedOnRPPullback f hf 1).hom (rpAlpha n m) = rpAlpha n m :=

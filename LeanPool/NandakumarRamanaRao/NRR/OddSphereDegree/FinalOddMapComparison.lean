@@ -162,10 +162,10 @@ predicates as inputs and does not mention `proj^*`. -/
 descent half of the argument: every odd self-map `f` of `Sⁿ` fixes some nonzero class
 `c ∈ Hⁿ(Sⁿ; F₂)` (`f^* c = c`, `c ≠ 0`).
 
-Mathematically this holds because `f` descends to `fbar : RPⁿ → RPⁿ`, which acts
-as the identity on the one-dimensional top group `Hⁿ(RPⁿ; F₂) = ⟨αⁿ⟩` (the unique
-nonzero element is fixed by any ring map), and the double-cover *transfer*
-homomorphism transports this to the nonzero sphere top class. That argument uses the
+Mathematically, `f` descends to `fbar : RPⁿ → RPⁿ`. One first shows that `fbar`
+fixes the degree-one generator, `fbar^* α = α`. Since `fbar^*` is a ring map, it then
+fixes the top class `αⁿ`, and the double-cover *transfer* homomorphism transports
+this to the nonzero sphere top class. That argument uses the
 `F₂` transfer/Gysin sequence of the double cover `Sⁿ → RPⁿ`, which this project does not
 formalize, so the property is an explicit input. -/
 def OddMapFixesTopClass (n : ℕ) : Prop :=
