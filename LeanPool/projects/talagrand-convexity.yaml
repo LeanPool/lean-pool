@@ -2,9 +2,10 @@ slug: talagrand-convexity
 title: Talagrand's convexity problem in countable Gaussian space
 summary: >-
   Proves Ben Green's Problem 54, a countable-product formulation of Talagrand's
-  convexity problem. The Lean proof develops the Gaussian decomposition and
-  convex separation argument of Hua, Song, and Tudose using a discrete Gaussian
-  bridge and transfers the finite-dimensional estimates to countable product space.
+  convexity problem. The Lean proof develops the Gaussian decomposition of
+  Hua, Song, and Tudose using a discrete Gaussian bridge. It uses Michel
+  Talagrand's Hahn–Banach separation argument, as presented in Section 5 of
+  their paper, and transfers the estimates to countable product space.
 branch: probability theory
 entry_module: LeanPool.GreenOpenProblem54
 authors:
