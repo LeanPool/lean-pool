@@ -1,0 +1,49 @@
+slug: talagrand-convexity
+title: Talagrand's convexity problem in countable Gaussian space
+summary: >-
+  Proves Ben Green's Problem 54, a countable-product formulation of Talagrand's
+  convexity problem. The Lean proof develops the Gaussian decomposition of
+  Hua, Song, and Tudose using a discrete Gaussian bridge. It uses Michel
+  Talagrand's Hahn–Banach separation argument, as presented in Section 5 of
+  their paper, and transfers the estimates to countable product space.
+branch: probability theory
+entry_module: LeanPool.GreenOpenProblem54
+authors:
+- Eonwoo Yoo
+- The Formal Conjectures Authors
+source:
+  title: On Talagrand's Convexity Conjecture
+  authors:
+  - Dongming Merrick Hua
+  - Antoine Song
+  - Stefan Tudose
+  arxiv: '2605.10908v2'
+  url: https://github.com/yooeonwoo/green-open-problem-54-lean/tree/e62de5fd889b06b1c8d7e2c93bc42fcb82722af7
+  github_repo: yooeonwoo/green-open-problem-54-lean
+  commit: e62de5fd889b06b1c8d7e2c93bc42fcb82722af7
+  announcement_url: https://github.com/lefttosolve2/open-math-agents/pull/35598
+  announcement_date: '2026-11-28'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Eonwoo Yoo directed and checked the AI-generated proof and first submitted it in
+  Open Math Agents PR 35598 at 63cc4b256b899c40056ae0312f1c60d4b8f5c23f. The
+  standalone repository ports that submission, with its initial standalone
+  revision at 412f44609e13bbad6ef1d34ff022446d562326f6.
+main_declarations:
+- GreenOpenProblem54.green_54_proved
+main_results:
+- declaration: GreenOpenProblem54.green_54_proved
+  source_ref: 'Ben Green, 100 Open Problems, Problem 54 (p. 27)'
+  informal: >-
+    The ten-fold Minkowski sum of a balanced compact subset of countable product
+    Gaussian space of measure at least 0.99 contains a compact convex set of measure
+    at least 0.01.
+tags:
+- gaussian-measure
+- convexity
+- probability
+msc:
+- 60G15
+- 52A07
