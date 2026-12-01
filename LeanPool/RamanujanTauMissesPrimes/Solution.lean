@@ -82,7 +82,12 @@ def oddPrimesSigned : Set ℤ :=
 def X2k (k : ℕ) : Set ℤ :=
   {z : ℤ | ∃ p : ℕ+, (p : ℕ).Prime ∧ z = R.τ (p ^ (2 * k))}
 
-/-- The (sharper, `N ^ (1/2)`) form of Xiong's Proposition 5.4 used as a hypothesis. -/
+/-- The hypothesis assumed alongside `ABC`; it is not proved here. It has two clauses, with
+constants `c₄`, `C₄` and `c₅`. For every `N > c₄` and every `k` with
+`3 ≤ k < log N / (2 log 2)`, at most `C₄ * N ^ (1/2)` signed odd primes of absolute value at
+most `N` lie in `X2k R k`. This is the sharper, `N ^ (1/2)` form of Xiong's Proposition 5.4,
+and the one constant `C₄` serves every such `N` and `k`. For every `N > c₅` and every
+`k ≥ log N / (2 log 2)`, no element of `X2k R k` has absolute value at most `N`. -/
 def Proposition54 : Prop :=
   (∃ c₄ C₄ : ℝ, 0 < c₄ ∧ 0 < C₄ ∧
     ∀ N : ℝ, c₄ < N →
@@ -5342,6 +5347,13 @@ lemma combine_five_bounds {S t₁ t₂ t₃ t₄ t₅ B C₁ : ℝ}
   have hsum : t₁ + t₂ + t₃ + t₄ + t₅ ≤ 5 * B := by linarith
   nlinarith [mul_le_mul_of_nonneg_left hsum hC₁.le]
 
+/-- **Main theorem**, conditional on the ABC conjecture `ABC` and on `Proposition54 R`, which
+is assumed here and not proved. For all large `N`, `Proposition54 R` has two clauses. For each
+`3 ≤ k < log N / (2 log 2)`, it bounds the number of signed odd primes of absolute value at
+most `N` in `X2k R k` by `C₄ * N ^ (1/2)`, with one constant `C₄` for every such `N` and `k`;
+this is the sharper form of Xiong's Proposition 5.4. For each `k ≥ log N / (2 log 2)`, it says
+that `X2k R k` has no element of absolute value at most `N`. Under both hypotheses, the number
+`S R X` of primes `ℓ ≤ X` attained by `|τ|` is `O(X ^ (13/22))`. -/
 theorem main_theorem (habc : ABC) (h54 : Proposition54 R) :
     ∃ C : ℝ, 0 < C ∧ ∃ X₀ : ℝ, 0 < X₀ ∧
       ∀ X : ℝ, X₀ < X →

@@ -11,7 +11,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Tactic.Positivity.Finset
 
 /-!
-# ABC implies that Ramanujan's tau function misses almost all primes
+# ABC and Proposition54 imply that Ramanujan's tau function misses almost all primes
 
 Source: arxiv:2603.29970
 Authors: Evan Chen, Kenny Lau, Ken Ono, Jujian Zhang
@@ -35,10 +35,15 @@ multiplicativity, the Hecke recurrence at prime powers, the parity criterion
 
 Define the counting function
 `S(X) = #{ ℓ ≤ X : ℓ prime, |τ n| = ℓ for some n ≥ 1 }`.
-Assuming the ABC conjecture and (the sharper `N^{1/2}` form of) Xiong's
-Proposition 5.4, the main theorem `main_theorem` shows `S(X) = O(X^{13/22})`,
-i.e. the tau function takes prime absolute values at a density-zero set of
-primes. The argument passes through a reduction lemma (`reduction_lemma`)
+Assuming the ABC conjecture and the hypothesis `Proposition54`, the main
+theorem `main_theorem` shows `S(X) = O(X^{13/22})`, i.e. the tau function
+takes prime absolute values at a density-zero set of primes. `Proposition54`
+is assumed and not proved. It has two clauses, both for all sufficiently
+large `N`. The first is the sharper `N^{1/2}` form of the prime count in
+Xiong's Proposition 5.4, with one constant for every `N` and every exponent
+`3 ≤ k < log N / (2 log 2)`. The second says that no `τ(p^{2k})` with `p`
+prime has absolute value at most `N` when `k ≥ log N / (2 log 2)`.
+The argument passes through a reduction lemma (`reduction_lemma`)
 bounding `S(X)` by error terms `E₂(X)` and `E₄(X)` counting near-misses of
 `x^{11}` by squares and of `5 x^{22}` by squares, and ABC-driven bounds on
 those error terms (`abc_bound_E2`, `abc_bound_E4`).
