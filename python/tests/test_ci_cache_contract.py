@@ -857,3 +857,71 @@ def test_cold_main_push_restores_the_merged_queue_build() -> None:
     ) < names.index("Build project")
     overlay = steps[names.index("Reuse compiled projects from merged PRs")]
     assert "steps.queue-full-build.outcome != 'success'" in overlay["if"]
+
+
+def _pool_cache_checks() -> dict[str, dict]:
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    return {
+        name: step
+        for name, job in jobs.items()
+        for step in job["steps"]
+        if step.get("name") == "Verify pool build cache"
+    }
+
+
+@pytest.mark.parametrize(
+    ("listings", "status", "requests"),
+    [
+        (["1"], 0, 1),
+        (["0", "0", "1"], 0, 3),
+        (["unavailable", "1"], 0, 2),
+        (["0"] * 6, 1, 6),
+        (["unavailable"] * 6, 1, 6),
+    ],
+)
+def test_pool_cache_check_asks_again_before_reporting_a_missing_cache(
+    tmp_path: Path, listings: list[str], status: int, requests: int
+) -> None:
+    """The listing can trail the save; only a cache still unlisted fails the run."""
+    checks = _pool_cache_checks()
+    assert set(checks) == {"build", "finalize"}
+    assert checks["build"] == checks["finalize"]
+    assert "steps.save-build.outcome == 'success'" in checks["build"]["if"]
+    tools = tmp_path / "bin"
+    tools.mkdir()
+    (tools / "gh").write_text(
+        "#!/bin/sh\n"
+        'count=$(($(cat "$REQUESTS" 2>/dev/null || echo 0) + 1))\n'
+        'echo "$count" > "$REQUESTS"\n'
+        'answer=$(sed -n "${count}p" "$LISTINGS")\n'
+        '[ "$answer" = unavailable ] && exit 1\n'
+        'echo "$answer"\n'
+    )
+    (tools / "sleep").write_text("#!/bin/sh\nexit 0\n")
+    for tool in tools.iterdir():
+        tool.chmod(0o755)
+    (tmp_path / "listings").write_text("\n".join(listings) + "\n")
+    result = subprocess.run(
+        [
+            "bash",
+            "--noprofile",
+            "--norc",
+            "-eo",
+            "pipefail",
+            "-c",
+            checks["build"]["run"],
+        ],
+        env={
+            "PATH": f"{tools}{os.pathsep}{os.environ['PATH']}",
+            "KEY": "LeanPoolBuild-v1-Linux-pins-revision",
+            "GITHUB_REPOSITORY": "owner/repo",
+            "REQUESTS": str(tmp_path / "requests"),
+            "LISTINGS": str(tmp_path / "listings"),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == status, result.stderr
+    assert (tmp_path / "requests").read_text().strip() == str(requests)
+    assert ("was not saved" in result.stdout) == (status == 1)
