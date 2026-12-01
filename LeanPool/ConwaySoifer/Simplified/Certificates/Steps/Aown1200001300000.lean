@@ -19,6 +19,7 @@ import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1200001300000
 import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1200001300000Part8
 
 public import LeanPool.ConwaySoifer.Simplified.Certificates.Checkpoints.Aown120000130000
+import LeanPool.ConwaySoifer.Simplified.Certificates.ArithmeticChecks.Aown1200001300000
 
 /-!
 # Aown 120000 130000 0
@@ -152,7 +153,7 @@ theorem next0 : model0.insert step0 = model1 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints0 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -250,7 +251,7 @@ theorem next1 : model1.insert step1 = model2 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints1 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -349,7 +350,7 @@ theorem next2 : model2.insert step2 = model3 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints2 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -370,11 +371,7 @@ theorem excluded3_0 : ExcludedOn (model3.B 0 ++ [step3.q]) 9000000000000 (model3
       100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded3Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan3Owner0Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedAssembly3_0 checkedFan3Owner0Part0
 
 theorem excluded3_1 : ExcludedOn (model3.B 1 ++ [step3.q]) 9000000000000 (model3.caps 1) (model3.ord
     1) 0 1 100 := by
@@ -461,7 +458,7 @@ theorem next3 : model3.insert step3 = model4 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints3 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -482,11 +479,7 @@ theorem excluded4_0 : ExcludedOn (model4.B 0 ++ [step4.q]) 9000000000000 (model4
       1 100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded4Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan4Owner0Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedAssembly4_0 checkedFan4Owner0Part0
 
 theorem excluded4_1 : ExcludedOn (model4.B 1 ++ [step4.q]) 9000000000000 (model4.caps 1) (model4.ord
     1) 0 1 100 := by
@@ -573,7 +566,7 @@ theorem next4 : model4.insert step4 = model5 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints4 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -593,11 +586,7 @@ theorem excluded5_0 : ExcludedOn (model5.B 0 ++ [step5.q]) 9000000000000 (model5
       9000000000000) (fuel := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded5Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan5Owner0Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedAssembly5_0 checkedFan5Owner0Part0
 
 theorem excluded5_1 : ExcludedOn (model5.B 1 ++ [step5.q]) 9000000000000 (model5.caps 1) (model5.ord
     1) 0 1 100 := by
@@ -682,7 +671,7 @@ theorem next5 : model5.insert step5 = model6 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints5 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -778,7 +767,7 @@ theorem next6 : model6.insert step6 = model7 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints6 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -846,100 +835,15 @@ private theorem checkedFan7Owner0Part3 :
 
 theorem excluded7_0 : ExcludedOn (model7.B 0 ++ [step7.q]) 9000000000000 (model7.caps 0) (model7.ord
     0) 0 1 100 := by
-  refine exclude_checkpoint (.split (0) (2984) (3973) (397300) (.split (0) (3836) (116376)
-      (15494700) (.witnessedFan (.next ([1393200000000, 2610000000000], [313200000000,
-      2610000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next ([7018200000000, 2610000000000],
-      [1668600000000, -5220000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next ([7331400000000,
-      5220000000000], [1981800000000, -2610000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next
-      ([6391800000000, -2610000000000], [1981800000000, -2610000000000]) (some (7, 1, 4)) (some (7,
-      1, 4)) (.next ([626400000000, 5220000000000], [196800000000, -2610000000000]) (some (7, 1, 4))
-      (some (7, 1, 4)) (.next ([6195000000000], [2295000000000]) (some (7, 1, 4)) (some (7, 1, 4))
-      (.next ([7018200000000, 2610000000000], [2608200000000, 2610000000000]) (some (7, 1, 4)) (some
-      (7, 1, 4)) (.next ([823200000000, 2610000000000], [313200000000, 2610000000000]) (some (7, 1,
-      4)) (some (7, 1, 4)) (.next ([6705000000000], [2805000000000]) (some (7, 1, 4)) (some (7, 1,
-      4)) (.next ([196800000000, -2610000000000], [116400000000, 5220000000000]) (some (7, 1, 4))
-      (some (7, 1, 4)) (.next ([5625000000000], [3375000000000]) (some (7, 1, 4)) (some (7, 1, 4))
-      (.next ([766800000000, -2610000000000], [626400000000, 5220000000000]) (some (7, 1, 4)) (some
-      (7, 1, 7)) (.next ([570000000000], [510000000000]) (some (7, 1, 7)) (some (7, 1, 7)) (.next
-      ([313200000000, 2610000000000], [313200000000, 2610000000000]) (some (7, 1, 7)) (some (7, 1,
-      7)) (.next ([510000000000], [570000000000]) (some (7, 1, 7)) (some (7, 2, 7)) (.next
-      ([626400000000, 5220000000000], [766800000000, -2610000000000]) (some (7, 2, 7)) (some (7, 2,
-      7)) (.next ([116400000000, 5220000000000], [196800000000, -2610000000000]) (some (7, 2, 7))
-      (some (7, 2, 7)) fan7Owner0Part0)))))))))))))))))) (.split (3836) (60106) (116376) (15494700)
-      (.witnessedFan (.next ([1393200000000, 2610000000000], [313200000000, 2610000000000]) (some
-      (7, 1, 4)) (some (7, 1, 4)) (.next ([7018200000000, 2610000000000], [1668600000000,
-      -5220000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next ([7331400000000, 5220000000000],
-      [1981800000000, -2610000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next ([626400000000,
-      5220000000000], [196800000000, -2610000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next
-      ([6195000000000], [2295000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next ([7018200000000,
-      2610000000000], [2608200000000, 2610000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next
-      ([823200000000, 2610000000000], [313200000000, 2610000000000]) (some (7, 1, 4)) (some (7, 1,
-      4)) (.next ([6705000000000], [2805000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next
-      ([5625000000000], [3375000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next ([196800000000,
-      -2610000000000], [116400000000, 5220000000000]) (some (7, 1, 4)) (some (7, 1, 7)) (.next
-      ([766800000000, -2610000000000], [626400000000, 5220000000000]) (some (7, 1, 7)) (some (7, 1,
-      7)) (.next ([570000000000], [510000000000]) (some (7, 1, 7)) (some (7, 1, 7)) (.next
-      ([313200000000, 2610000000000], [313200000000, 2610000000000]) (some (7, 1, 7)) (some (7, 1,
-      7)) (.next ([510000000000], [570000000000]) (some (7, 1, 7)) (some (7, 2, 7)) (.next
-      ([626400000000, 5220000000000], [766800000000, -2610000000000]) (some (7, 2, 7)) (some (7, 2,
-      7)) fan7Owner0Part1)))))))))))))))) (.witnessedFan (.next ([1393200000000, 2610000000000],
-      [313200000000, 2610000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next ([7331400000000,
-      5220000000000], [1981800000000, -2610000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next
-      ([626400000000, 5220000000000], [196800000000, -2610000000000]) (some (7, 1, 4)) (some (7, 1,
-      4)) (.next ([6391800000000, -2610000000000], [1981800000000, -2610000000000]) (some (7, 1, 4))
-      (some (7, 1, 4)) (.next ([6195000000000], [2295000000000]) (some (7, 1, 4)) (some (7, 1, 4))
-      (.next ([7018200000000, 2610000000000], [2608200000000, 2610000000000]) (some (7, 1, 4)) (some
-      (7, 1, 4)) (.next ([823200000000, 2610000000000], [313200000000, 2610000000000]) (some (7, 1,
-      4)) (some (7, 1, 4)) (.next ([6705000000000], [2805000000000]) (some (7, 1, 4)) (some (7, 1,
-      4)) (.next ([5625000000000], [3375000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next
-      ([196800000000, -2610000000000], [116400000000, 5220000000000]) (some (7, 1, 4)) (some (7, 1,
-      7)) (.next ([766800000000, -2610000000000], [626400000000, 5220000000000]) (some (7, 1, 7))
-      (some (7, 1, 7)) (.next ([570000000000], [510000000000]) (some (7, 1, 7)) (some (7, 1, 7))
-      (.next ([313200000000, 2610000000000], [313200000000, 2610000000000]) (some (7, 1, 7)) (some
-      (7, 1, 7)) (.next ([510000000000], [570000000000]) (some (7, 1, 7)) (some (7, 2, 7)) (.next
-      ([626400000000, 5220000000000], [766800000000, -2610000000000]) (some (7, 2, 7)) (some (7, 2,
-      7)) fan7Owner0Part2)))))))))))))))))) (.witnessedFan (.next ([7018200000000, 2610000000000],
-      [1668600000000, -5220000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next ([1393200000000,
-      2610000000000], [313200000000, 2610000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next
-      ([626400000000, 5220000000000], [196800000000, -2610000000000]) (some (7, 1, 4)) (some (7, 1,
-      4)) (.next ([7331400000000, 5220000000000], [1981800000000, -2610000000000]) (some (7, 1, 4))
-      (some (7, 1, 4)) (.next ([6391800000000, -2610000000000], [1981800000000, -2610000000000])
-      (some (7, 1, 4)) (some (7, 1, 4)) (.next ([6195000000000], [2295000000000]) (some (7, 1, 4))
-      (some (7, 1, 4)) (.next ([7018200000000, 2610000000000], [2608200000000, 2610000000000]) (some
-      (7, 1, 4)) (some (7, 1, 4)) (.next ([823200000000, 2610000000000], [313200000000,
-      2610000000000]) (some (7, 1, 4)) (some (7, 1, 4)) (.next ([6705000000000], [2805000000000])
-      (some (7, 1, 4)) (some (7, 1, 4)) fan7Owner0Part3))))))))))) (den := 9000000000000) (fuel :=
-      12)
-      (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  refine exclude_checkpoint splitWitness7Owner0 (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  delta splitWitness7Owner0
   as_aux_lemma =>
-    refine split_check_of_checks ?_ ?_ ?_ ?_ ?_
-    · decide
-    · decide
-    · decide
-    · refine split_check_of_checks ?_ ?_ ?_ ?_ ?_
-      · decide
-      · decide
-      · decide
-      · simp only [ExclusionHint.check, FanWitness.check, checkedFan7Owner0Part0,
-          Bool.and_eq_true, and_true]
-        repeat' apply And.intro
-        all_goals decide
-      · refine split_check_of_checks ?_ ?_ ?_ ?_ ?_
-        · decide
-        · decide
-        · decide
-        · simp only [ExclusionHint.check, FanWitness.check, checkedFan7Owner0Part1,
-            Bool.and_eq_true, and_true]
-          repeat' apply And.intro
-          all_goals decide
-        · simp only [ExclusionHint.check, FanWitness.check, checkedFan7Owner0Part2,
-            Bool.and_eq_true, and_true]
-          repeat' apply And.intro
-          all_goals decide
-    · simp only [ExclusionHint.check, FanWitness.check, checkedFan7Owner0Part3,
-        Bool.and_eq_true, and_true]
-      repeat' apply And.intro
-      all_goals decide
+    exact checkedSplit7_0
+      checkedFan7Owner0Part0
+      checkedFan7Owner0Part1
+      checkedFan7Owner0Part2
+      checkedFan7Owner0Part3
 
 theorem excluded7_1 : ExcludedOn (model7.B 1 ++ [step7.q]) 9000000000000 (model7.caps 1) (model7.ord
     1) 0 1 100 := by
@@ -1024,7 +928,7 @@ theorem next7 : model7.insert step7 = model8 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints7 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl

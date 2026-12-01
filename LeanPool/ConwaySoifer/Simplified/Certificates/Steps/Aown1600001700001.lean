@@ -17,6 +17,7 @@ import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700001
 import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1600001700001Part8
 
 public import LeanPool.ConwaySoifer.Simplified.Certificates.Checkpoints.Aown160000170000
+import LeanPool.ConwaySoifer.Simplified.Certificates.ArithmeticChecks.Aown1600001700001
 
 /-!
 # Aown 160000 170000 1
@@ -65,7 +66,7 @@ private theorem checkedFan8Owner0Part0 :
     fan8Owner0Part0.check (model8.B 0 ++ [step8.q]) 9000000000000
       (model8.caps 0) 0 1 100 12
       ([261600000000, -2490000000000], [796800000000, 4980000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan8Owner0Part0Verification
 
 theorem excluded8_0 : ExcludedOn (model8.B 0 ++ [step8.q]) 9000000000000 (model8.caps 0) (model8.ord
     0) 0 1 100 := by
@@ -74,11 +75,7 @@ theorem excluded8_0 : ExcludedOn (model8.B 0 ++ [step8.q]) 9000000000000 (model8
       9000000000000) (fuel := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded8Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan8Owner0Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedAssembly8_0 checkedFan8Owner0Part0
 
 theorem excluded8_1 : ExcludedOn (model8.B 1 ++ [step8.q]) 9000000000000 (model8.caps 1) (model8.ord
     1) 0 1 100 := by
@@ -155,6 +152,8 @@ theorem checked8 : StepValid model8 9000000000000 step8 0 1 100 := by
     · exact excluded8_9
 theorem next8 : model8.insert step8 = model9 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints8 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 theorem excluded9_0 : ExcludedOn (model9.B 0 ++ [step9.q]) 9000000000000 (model9.caps 0) (model9.ord
@@ -242,6 +241,8 @@ theorem checked9 : StepValid model9 9000000000000 step9 0 1 100 := by
     · exact excluded9_9
 theorem next9 : model9.insert step9 = model10 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints9 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 theorem excluded10_0 : ExcludedOn (model10.B 0 ++ [step10.q]) 9000000000000 (model10.caps 0)
@@ -327,6 +328,8 @@ theorem checked10 : StepValid model10 9000000000000 step10 0 1 100 := by
     · exact excluded10_9
 theorem next10 : model10.insert step10 = model11 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints10 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 -- Limit kernel memory by checking this fan tail separately.
@@ -334,7 +337,7 @@ private theorem checkedFan11Owner0Part0 :
     fan11Owner0Part0.check (model11.B 0 ++ [step11.q]) 9000000000000
       (model11.caps 0) 0 1 100 12
       ([398400000000, 2490000000000], [1838400000000, 2490000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan11Owner0Part0Verification
 
 theorem excluded11_0 : ExcludedOn (model11.B 0 ++ [step11.q]) 9000000000000 (model11.caps 0)
     (model11.ord 0) 0 1 100 := by
@@ -343,11 +346,7 @@ theorem excluded11_0 : ExcludedOn (model11.B 0 ++ [step11.q]) 9000000000000 (mod
       (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded11Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan11Owner0Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedAssembly11_0 checkedFan11Owner0Part0
 
 theorem excluded11_1 : ExcludedOn (model11.B 1 ++ [step11.q]) 9000000000000 (model11.caps 1)
     (model11.ord 1) 0 1 100 := by
@@ -424,6 +423,8 @@ theorem checked11 : StepValid model11 9000000000000 step11 0 1 100 := by
     · exact excluded11_9
 theorem next11 : model11.insert step11 = model12 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints11 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 theorem excluded12_1 : ExcludedOn (model12.B 1 ++ [step12.q]) 9000000000000 (model12.caps 1)
@@ -510,6 +511,8 @@ theorem checked12 : StepValid model12 9000000000000 step12 0 1 100 := by
     · exact excluded12_9
 theorem next12 : model12.insert step12 = model13 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints12 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 theorem excluded13_0 : ExcludedOn (model13.B 0 ++ [step13.q]) 9000000000000 (model13.caps 0)
@@ -597,6 +600,8 @@ theorem checked13 : StepValid model13 9000000000000 step13 0 1 100 := by
     · exact excluded13_9
 theorem next13 : model13.insert step13 = model14 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints13 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 theorem excluded14_1 : ExcludedOn (model14.B 1 ++ [step14.q]) 9000000000000 (model14.caps 1)
@@ -683,6 +688,8 @@ theorem checked14 : StepValid model14 9000000000000 step14 0 1 100 := by
     · exact excluded14_9
 theorem next14 : model14.insert step14 = model15 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints14 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 -- Verify the shared tails in one proof to bound the kernel working set.
@@ -709,7 +716,7 @@ private theorem checkedFan15Owner0Part5Checks :
       fan15Owner0Part0.check (model15.B 0 ++ [step15.q]) 9000000000000
         (model15.caps 0) 0 740624 318861100 12
         ([-660000000000], [2100000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan15Owner0Part5Checks0Verification
   have checkedTail1 :
       fan15Owner0Part1.check (model15.B 0 ++ [step15.q]) 9000000000000
         (model15.caps 0) 0 740624 318861100 12
@@ -723,7 +730,7 @@ private theorem checkedFan15Owner0Part5Checks :
       fan15Owner0Part2.check (model15.B 0 ++ [step15.q]) 9000000000000
         (model15.caps 0) 740624 2083888 318861100 12
         ([-1533000000000], [4785000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan15Owner0Part5Checks2Verification
   have checkedTail3 :
       fan15Owner0Part3.check (model15.B 0 ++ [step15.q]) 9000000000000
         (model15.caps 0) 740624 2083888 318861100 12
@@ -737,7 +744,7 @@ private theorem checkedFan15Owner0Part5Checks :
       fan15Owner0Part4.check (model15.B 0 ++ [step15.q]) 9000000000000
         (model15.caps 0) 2224 3403 340300 12
         ([-1533000000000], [4785000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan15Owner0Part5Checks4Verification
   have checkedTail5 :
       fan15Owner0Part5.check (model15.B 0 ++ [step15.q]) 9000000000000
         (model15.caps 0) 2224 3403 340300 12
@@ -769,67 +776,14 @@ private theorem checkedFan15Owner0Part5 :
 
 theorem excluded15_0 : ExcludedOn (model15.B 0 ++ [step15.q]) 9000000000000 (model15.caps 0)
     (model15.ord 0) 0 1 100 := by
-  refine exclude_checkpoint (.split (0) (2224) (3403) (340300) (.split (0) (740624) (2083888)
-      (318861100) (.witnessedFan (.next ([2592000000000], [93000000000]) (some (10, 2, 10)) (some
-      (10, 2, 10)) (.next ([1838400000000, 2490000000000], [398400000000, 2490000000000]) (some (10,
-      2, 10)) (some (10, 2, 10)) (.next ([3252000000000], [873000000000]) (some (10, 2, 10)) (some
-      (10, 2, 10)) (.next ([796800000000, 4980000000000], [261600000000, -2490000000000]) (some (10,
-      2, 10)) (some (10, 2, 10)) (.next ([3388800000000, 4980000000000], [1134600000000,
-      -2490000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next ([1058400000000, 2490000000000],
-      [398400000000, 2490000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next ([1440000000000],
-      [660000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next ([3252000000000],
-      [1533000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next ([261600000000, -2490000000000],
-      [136800000000, 4980000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next ([2990400000000,
-      2490000000000], [1931400000000, 2490000000000]) (some (10, 2, 10)) (some (10, 3, 10)) (.next
-      ([1041600000000, -2490000000000], [796800000000, 4980000000000]) (some (10, 3, 10)) (some (10,
-      3, 10)) (.next ([2592000000000], [2193000000000]) (some (10, 3, 10)) (some (10, 3, 10)) (.next
-      ([780000000000], [660000000000]) (some (10, 3, 10)) (some (10, 3, 10)) (.next ([398400000000,
-      2490000000000], [398400000000, 2490000000000]) (some (10, 3, 10)) (some (10, 3, 10)) (.next
-      ([2193600000000, -2490000000000], [2329800000000, 4980000000000]) (some (10, 3, 10)) (some
-      (10, 3, 10)) fan15Owner0Part1)))))))))))))))) (.witnessedFan (.next ([2592000000000],
-      [93000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next ([1838400000000, 2490000000000],
-      [398400000000, 2490000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next ([3252000000000],
-      [873000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next ([796800000000, 4980000000000],
-      [261600000000, -2490000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next ([3388800000000,
-      4980000000000], [1134600000000, -2490000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next
-      ([1058400000000, 2490000000000], [398400000000, 2490000000000]) (some (10, 2, 10)) (some (10,
-      2, 10)) (.next ([1440000000000], [660000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next
-      ([3252000000000], [1533000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next
-      ([261600000000, -2490000000000], [136800000000, 4980000000000]) (some (10, 2, 10)) (some (10,
-      2, 10)) (.next ([1041600000000, -2490000000000], [796800000000, 4980000000000]) (some (10, 2,
-      10)) (some (10, 3, 10)) (.next ([2592000000000], [2193000000000]) (some (10, 3, 10)) (some
-      (10, 3, 10)) (.next ([780000000000], [660000000000]) (some (10, 3, 10)) (some (10, 3, 10))
-      (.next ([398400000000, 2490000000000], [398400000000, 2490000000000]) (some (10, 3, 10)) (some
-      (10, 3, 10)) (.next ([2193600000000, -2490000000000], [2329800000000, 4980000000000]) (some
-      (10, 3, 10)) (some (10, 3, 10)) (.next ([1932000000000], [2193000000000]) (some (10, 3, 10))
-      (some (10, 3, 10)) (.next ([660000000000], [780000000000]) (some (10, 3, 10)) (some (10, 3,
-      10)) (.next ([796800000000, 4980000000000], [1041600000000, -2490000000000]) (some (10, 3,
-      10)) (some (10, 3, 10)) fan15Owner0Part3))))))))))))))))))) (.witnessedFan (.next
-      ([2592000000000], [93000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next ([1838400000000,
-      2490000000000], [398400000000, 2490000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next
-      ([3252000000000], [873000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next ([796800000000,
-      4980000000000], [261600000000, -2490000000000]) (some (10, 2, 10)) (some (10, 2, 10)) (.next
-      ([3388800000000, 4980000000000], [1134600000000, -2490000000000]) (some (10, 2, 10)) (some
-      (10, 2, 10)) (.next ([1058400000000, 2490000000000], [398400000000, 2490000000000]) (some (10,
-      2, 10)) (some (10, 2, 10)) (.next ([1440000000000], [660000000000]) (some (10, 2, 10)) (some
-      (10, 2, 10)) (.next ([3252000000000], [1533000000000]) (some (10, 2, 10)) (some (10, 2, 10))
-      (.next ([2990400000000, 2490000000000], [1931400000000, 2490000000000]) (some (10, 2, 10))
-      (some (10, 2, 10)) (.next ([261600000000, -2490000000000], [136800000000, 4980000000000])
-      (some (10, 2, 10)) (some (10, 2, 10)) (.next ([1041600000000, -2490000000000], [796800000000,
-      4980000000000]) (some (10, 2, 10)) (some (10, 3, 10)) (.next ([2592000000000],
-      [2193000000000]) (some (10, 3, 10)) (some (10, 3, 10)) (.next ([780000000000], [660000000000])
-      (some (10, 3, 10)) (some (10, 3, 10)) (.next ([398400000000, 2490000000000], [398400000000,
-      2490000000000]) (some (10, 3, 10)) (some (10, 3, 10)) (.next ([2193600000000, -2490000000000],
-      [2329800000000, 4980000000000]) (some (10, 3, 10)) (some (10, 3, 10)) (.next ([1932000000000],
-      [2193000000000]) (some (10, 3, 10)) (some (10, 3, 10)) (.next ([660000000000], [780000000000])
-      (some (10, 3, 10)) (some (10, 3, 10)) fan15Owner0Part5))))))))))))))))))) (den :=
-      9000000000000) (fuel := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  refine exclude_checkpoint splitWitness15Owner0 (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  delta splitWitness15Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan15Owner0Part1, checkedFan15Owner0Part3, checkedFan15Owner0Part5,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedSplit15_0
+      checkedFan15Owner0Part1
+      checkedFan15Owner0Part3
+      checkedFan15Owner0Part5
 
 theorem excluded15_1 : ExcludedOn (model15.B 1 ++ [step15.q]) 9000000000000 (model15.caps 1)
     (model15.ord 1) 0 1 100 := by
@@ -908,6 +862,8 @@ theorem checked15 : StepValid model15 9000000000000 step15 0 1 100 := by
     · exact excluded15_9
 theorem next15 : model15.insert step15 = model16 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints15 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 end Aown160000170000

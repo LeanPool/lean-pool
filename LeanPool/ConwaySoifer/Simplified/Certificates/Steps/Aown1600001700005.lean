@@ -9,6 +9,7 @@ import LeanPool.ConwaySoifer.Certificates.CheckpointOwnerProofs
 import LeanPool.ConwaySoifer.Certificates.FanCertificate
 
 public import LeanPool.ConwaySoifer.Simplified.Certificates.Checkpoints.Aown160000170000
+import LeanPool.ConwaySoifer.Simplified.Certificates.ArithmeticChecks.Aown1600001700005
 public import LeanPool.ConwaySoifer.Simplified.Certificates.FanData.Aown1600001700005
 
 /-!
@@ -60,47 +61,27 @@ theorem excluded40_0 : ExcludedOn (model40.B 0 ++ [step40.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 5 8) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair40_0
 
 theorem excluded40_1 : ExcludedOn (model40.B 1 ++ [step40.q]) 9000000000000 (model40.caps 1)
     (model40.ord 1) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair40_1
 
 theorem excluded40_2 : ExcludedOn (model40.B 2 ++ [step40.q]) 9000000000000 (model40.caps 2)
     (model40.ord 2) 0 1 100 := by
   refine exclude_checkpoint (.pair 1 7) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair40_2
 
 theorem excluded40_4 : ExcludedOn (model40.B 4 ++ [step40.q]) 9000000000000 (model40.caps 4)
     (model40.ord 4) 0 1 100 := by
-  refine exclude_checkpoint (.witnessedFan (.next ([5250000000000], [480000000000]) (some (3, 0, 2))
-      (some (3, 1, 2)) (.next ([6375000000000], [915000000000]) (some (3, 1, 2)) (some (3, 1, 2))
-      (.next ([3720000000000], [2010000000000]) (some (3, 1, 2)) (some (3, 1, 2)) (.next
-      ([2145000000000], [1650000000000]) (some (3, 1, 2)) (some (3, 1, 2)) (.next ([1485000000000],
-      [1500000000000]) (some (3, 1, 2)) (some (3, 1, 5)) (.next ([3600000000000], [4275000000000])
-      (some (3, 1, 5)) (some (3, 1, 5)) (.next ([2070000000000], [5805000000000]) (some (3, 1, 5))
-      (some (3, 1, 5)) (.next ([960000000000, 9000000000000], [4290000000000, -9000000000000]) (some
-      (3, 1, 5)) (some (3, 1, 5)) (.next ([615000000000], [4320000000000, -9000000000000]) (some (3,
-      1, 5)) (some (3, 1, 5)) (.next ([645000000000], [4635000000000]) (some (3, 1, 5)) (some (4, 1,
-      5)) (.next ([615000000000], [5760000000000]) (some (4, 1, 5)) (some (4, 1, 5)) (.next ([0],
-      [1530000000000]) (some (4, 1, 5)) (some (4, 1, 5)) (.next ([-480000000000], [5730000000000])
-      (some (0, 1, 5)) (some (0, 1, 5)) (.next ([-915000000000], [7290000000000]) (some (0, 1, 5))
-      (some (0, 1, 5)) (.next ([-2010000000000], [5730000000000]) (some (0, 1, 5)) (some (0, 1, 5))
-      (.next ([-1650000000000], [3795000000000]) (some (0, 1, 5)) (some (0, 2, 5)) (.next
-      ([-1500000000000], [2985000000000]) (some (0, 2, 5)) (some (0, 2, 5)) (.next
-      ([-4275000000000], [7875000000000]) (some (0, 2, 3)) (some (0, 2, 3)) (.next
-      ([-5805000000000], [7875000000000]) (some (0, 2, 3)) (some (0, 2, 3)) (.next ([-4290000000000,
-      9000000000000], [5250000000000]) (some (0, 2, 3)) (some (0, 2, 3)) (.next ([-4320000000000,
-      9000000000000], [4935000000000, -9000000000000]) (some (0, 2, 3)) (some (0, 2, 3)) (.next
-      ([-4635000000000], [5280000000000]) (some (0, 2, 3)) (some (0, 2, 3)) (.next
-      ([-5760000000000], [6375000000000]) (some (0, 2, 3)) (some (0, 2, 3)) (.terminal (some (0, 2,
-      3)) (some (0, 2, 3)) (some (0, 2, 3))))))))))))))))))))))))))) (den := 9000000000000) (fuel :=
-      12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  refine exclude_checkpoint orientationWitness40Owner4 (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  delta orientationWitness40Owner4
   certify_fan
 
 theorem excluded40_5 : ExcludedOn (model40.B 5 ++ [step40.q]) 9000000000000 (model40.caps 5)
@@ -108,35 +89,35 @@ theorem excluded40_5 : ExcludedOn (model40.B 5 ++ [step40.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair40_5
 
 theorem excluded40_6 : ExcludedOn (model40.B 6 ++ [step40.q]) 9000000000000 (model40.caps 6)
     (model40.ord 6) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair40_6
 
 theorem excluded40_7 : ExcludedOn (model40.B 7 ++ [step40.q]) 9000000000000 (model40.caps 7)
     (model40.ord 7) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair40_7
 
 theorem excluded40_8 : ExcludedOn (model40.B 8 ++ [step40.q]) 9000000000000 (model40.caps 8)
     (model40.ord 8) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair40_8
 
 theorem excluded40_9 : ExcludedOn (model40.B 9 ++ [step40.q]) 9000000000000 (model40.caps 9)
     (model40.ord 9) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair40_9
 
 theorem checked40 : StepValid model40 9000000000000 step40 0 1 100 := by
   apply step_checkpoint (fuel := 12)
@@ -165,7 +146,7 @@ theorem next40 : model40.insert step40 = model41 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints40 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -176,63 +157,63 @@ theorem excluded41_0 : ExcludedOn (model41.B 0 ++ [step41.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 5 8) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair41_0
 
 theorem excluded41_1 : ExcludedOn (model41.B 1 ++ [step41.q]) 9000000000000 (model41.caps 1)
     (model41.ord 1) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair41_1
 
 theorem excluded41_2 : ExcludedOn (model41.B 2 ++ [step41.q]) 9000000000000 (model41.caps 2)
     (model41.ord 2) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 7) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair41_2
 
 theorem excluded41_3 : ExcludedOn (model41.B 3 ++ [step41.q]) 9000000000000 (model41.caps 3)
     (model41.ord 3) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair41_3
 
 theorem excluded41_4 : ExcludedOn (model41.B 4 ++ [step41.q]) 9000000000000 (model41.caps 4)
     (model41.ord 4) 0 1 100 := by
   refine exclude_checkpoint (.pair 3 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair41_4
 
 theorem excluded41_6 : ExcludedOn (model41.B 6 ++ [step41.q]) 9000000000000 (model41.caps 6)
     (model41.ord 6) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair41_6
 
 theorem excluded41_7 : ExcludedOn (model41.B 7 ++ [step41.q]) 9000000000000 (model41.caps 7)
     (model41.ord 7) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair41_7
 
 theorem excluded41_8 : ExcludedOn (model41.B 8 ++ [step41.q]) 9000000000000 (model41.caps 8)
     (model41.ord 8) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair41_8
 
 theorem excluded41_9 : ExcludedOn (model41.B 9 ++ [step41.q]) 9000000000000 (model41.caps 9)
     (model41.ord 9) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair41_9
 
 theorem checked41 : StepValid model41 9000000000000 step41 0 1 100 := by
   apply step_checkpoint (fuel := 12)
@@ -261,7 +242,7 @@ theorem next41 : model41.insert step41 = model42 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints41 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -279,7 +260,7 @@ private theorem checkedFan42Owner0Part1Checks :
       fan42Owner0Part0.check (model42.B 0 ++ [step42.q]) 9000000000000
         (model42.caps 0) 0 1 100 12
         ([-630000000000], [5895000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan42Owner0Part1Checks0Verification
   have checkedTail1 :
       fan42Owner0Part1.check (model42.B 0 ++ [step42.q]) 9000000000000
         (model42.caps 0) 0 1 100 12
@@ -324,14 +305,14 @@ theorem excluded42_1 : ExcludedOn (model42.B 1 ++ [step42.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 1 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair42_1
 
 -- Limit kernel memory by checking this fan tail separately.
 private theorem checkedFan42Owner2Part0 :
     fan42Owner2Part0.check (model42.B 2 ++ [step42.q]) 9000000000000
       (model42.caps 2) 0 1 100 12
       ([435000000000], [7125000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan42Owner2Part0Verification
 
 theorem excluded42_2 : ExcludedOn (model42.B 2 ++ [step42.q]) 9000000000000 (model42.caps 2)
     (model42.ord 2) 0 1 100 := by
@@ -370,42 +351,42 @@ theorem excluded42_4 : ExcludedOn (model42.B 4 ++ [step42.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair42_4
 
 theorem excluded42_5 : ExcludedOn (model42.B 5 ++ [step42.q]) 9000000000000 (model42.caps 5)
     (model42.ord 5) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair42_5
 
 theorem excluded42_6 : ExcludedOn (model42.B 6 ++ [step42.q]) 9000000000000 (model42.caps 6)
     (model42.ord 6) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair42_6
 
 theorem excluded42_7 : ExcludedOn (model42.B 7 ++ [step42.q]) 9000000000000 (model42.caps 7)
     (model42.ord 7) 0 1 100 := by
   refine exclude_checkpoint (.pair 1 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair42_7
 
 theorem excluded42_8 : ExcludedOn (model42.B 8 ++ [step42.q]) 9000000000000 (model42.caps 8)
     (model42.ord 8) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair42_8
 
 theorem excluded42_9 : ExcludedOn (model42.B 9 ++ [step42.q]) 9000000000000 (model42.caps 9)
     (model42.ord 9) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair42_9
 
 theorem checked42 : StepValid model42 9000000000000 step42 0 1 100 := by
   apply step_checkpoint (fuel := 12)
@@ -434,7 +415,7 @@ theorem next42 : model42.insert step42 = model43 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints42 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -445,7 +426,7 @@ theorem excluded43_1 : ExcludedOn (model43.B 1 ++ [step43.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 1 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair43_1
 
 -- Verify the shared tails in one proof to bound the kernel working set.
 private theorem checkedFan43Owner2Part1Checks :
@@ -459,7 +440,7 @@ private theorem checkedFan43Owner2Part1Checks :
       fan43Owner2Part0.check (model43.B 2 ++ [step43.q]) 9000000000000
         (model43.caps 2) 0 1 100 12
         ([0, -9000000000000], [3375000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan43Owner2Part1Checks0Verification
   have checkedTail1 :
       fan43Owner2Part1.check (model43.B 2 ++ [step43.q]) 9000000000000
         (model43.caps 2) 0 1 100 12
@@ -498,7 +479,7 @@ private theorem checkedFan43Owner3Part0 :
     fan43Owner3Part0.check (model43.B 3 ++ [step43.q]) 9000000000000
       (model43.caps 3) 0 1 100 12
       ([5820000000000], [210000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan43Owner3Part0Verification
 
 theorem excluded43_3 : ExcludedOn (model43.B 3 ++ [step43.q]) 9000000000000 (model43.caps 3)
     (model43.ord 3) 0 1 100 := by
@@ -519,42 +500,42 @@ theorem excluded43_4 : ExcludedOn (model43.B 4 ++ [step43.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair43_4
 
 theorem excluded43_5 : ExcludedOn (model43.B 5 ++ [step43.q]) 9000000000000 (model43.caps 5)
     (model43.ord 5) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair43_5
 
 theorem excluded43_6 : ExcludedOn (model43.B 6 ++ [step43.q]) 9000000000000 (model43.caps 6)
     (model43.ord 6) 0 1 100 := by
   refine exclude_checkpoint (.pair 1 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair43_6
 
 theorem excluded43_7 : ExcludedOn (model43.B 7 ++ [step43.q]) 9000000000000 (model43.caps 7)
     (model43.ord 7) 0 1 100 := by
   refine exclude_checkpoint (.pair 1 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair43_7
 
 theorem excluded43_8 : ExcludedOn (model43.B 8 ++ [step43.q]) 9000000000000 (model43.caps 8)
     (model43.ord 8) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair43_8
 
 theorem excluded43_9 : ExcludedOn (model43.B 9 ++ [step43.q]) 9000000000000 (model43.caps 9)
     (model43.ord 9) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair43_9
 
 theorem checked43 : StepValid model43 9000000000000 step43 0 1 100 := by
   apply step_checkpoint (fuel := 12)
@@ -583,7 +564,7 @@ theorem next43 : model43.insert step43 = model44 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints43 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -594,7 +575,7 @@ theorem excluded44_1 : ExcludedOn (model44.B 1 ++ [step44.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 1 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair44_1
 
 -- Verify the shared tails in one proof to bound the kernel working set.
 private theorem checkedFan44Owner2Part7Checks :
@@ -626,7 +607,7 @@ private theorem checkedFan44Owner2Part7Checks :
       fan44Owner2Part0.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 0 4464 2064600 12
         ([-1440000000000, -9000000000000], [9000000000000, 0]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan44Owner2Part7Checks0Verification
   have checkedTail1 :
       fan44Owner2Part1.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 0 4464 2064600 12
@@ -640,7 +621,7 @@ private theorem checkedFan44Owner2Part7Checks :
       fan44Owner2Part2.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 4464 7533 2064600 12
         ([-45000000000, -9000000000000], [480000000000, 0]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan44Owner2Part7Checks2Verification
   have checkedTail3 :
       fan44Owner2Part3.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 4464 7533 2064600 12
@@ -654,7 +635,7 @@ private theorem checkedFan44Owner2Part7Checks :
       fan44Owner2Part4.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 7533 10619 2064600 12
         ([-1005000000000, -9000000000000], [8565000000000, 9000000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan44Owner2Part7Checks4Verification
   have checkedTail5 :
       fan44Owner2Part5.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 7533 10619 2064600 12
@@ -668,7 +649,7 @@ private theorem checkedFan44Owner2Part7Checks :
       fan44Owner2Part6.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 287 558 55800 12
         ([-210000000000, -9000000000000], [6690000000000, 9000000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan44Owner2Part7Checks6Verification
   have checkedTail7 :
       fan44Owner2Part7.check (model44.B 2 ++ [step44.q]) 9000000000000
         (model44.caps 2) 287 558 55800 12
@@ -707,62 +688,20 @@ private theorem checkedFan44Owner2Part7 :
 
 theorem excluded44_2 : ExcludedOn (model44.B 2 ++ [step44.q]) 9000000000000 (model44.caps 2)
     (model44.ord 2) 0 1 100 := by
-  refine exclude_checkpoint (.split (0) (287) (558) (55800) (.split (0) (4464) (10619) (2064600)
-      (.witnessedFan (.next ([435000000000, -9000000000000], [0, 9000000000000]) (some (0, 7, 3))
-      (some (0, 7, 4)) (.next ([7875000000000, 0], [480000000000, 9000000000000]) (some (0, 7, 4))
-      (some (0, 7, 4)) (.next ([7605000000000, 0], [960000000000, 9000000000000]) (some (0, 7, 4))
-      (some (0, 7, 4)) (.next ([7560000000000, 0], [1005000000000, 9000000000000]) (some (0, 7, 4))
-      (some (0, 7, 4)) (.next ([7560000000000, -9000000000000], [1440000000000, 9000000000000])
-      (some (0, 7, 4)) (some (0, 7, 4)) (.next ([1395000000000], [270000000000]) (some (0, 7, 4))
-      (some (0, 7, 4)) (.next ([1185000000000, -9000000000000], [255000000000, 9000000000000]) (some
-      (0, 7, 4)) (some (0, 7, 4)) (.next ([5790000000000, 0], [1440000000000, 9000000000000]) (some
-      (0, 7, 4)) (some (0, 7, 4)) (.next ([6435000000000], [1665000000000]) (some (0, 7, 4)) (some
-      (0, 7, 4)) (.next ([5040000000000], [1395000000000]) (some (0, 2, 4)) (some (0, 2, 4)) (.next
-      ([6165000000000], [2145000000000]) (some (0, 2, 4)) (some (0, 2, 4))
-      fan44Owner2Part1)))))))))))) (.split (4464) (7533) (10619) (2064600) (.witnessedFan (.next
-      ([6480000000000, 0], [210000000000, 9000000000000]) (some (0, 7, 3)) (some (0, 7, 4)) (.next
-      ([435000000000, -9000000000000], [0, 9000000000000]) (some (0, 7, 4)) (some (0, 7, 4)) (.next
-      ([7605000000000, 0], [960000000000, 9000000000000]) (some (0, 7, 4)) (some (0, 7, 4)) (.next
-      ([7560000000000, 0], [1005000000000, 9000000000000]) (some (0, 7, 4)) (some (0, 7, 4)) (.next
-      ([435000000000, -9000000000000], [45000000000, 9000000000000]) (some (0, 7, 4)) (some (0, 7,
-      4)) (.next ([1395000000000], [270000000000]) (some (0, 7, 4)) (some (0, 7, 4)) (.next
-      ([7560000000000, -9000000000000], [1440000000000, 9000000000000]) (some (0, 7, 4)) (some (0,
-      7, 4)) (.next ([1185000000000, -9000000000000], [255000000000, 9000000000000]) (some (0, 7,
-      4)) (some (0, 7, 4)) (.next ([5790000000000, 0], [1440000000000, 9000000000000]) (some (0, 7,
-      4)) (some (0, 7, 4)) (.next ([6435000000000], [1665000000000]) (some (0, 7, 4)) (some (0, 7,
-      4)) (.next ([5040000000000], [1395000000000]) (some (0, 2, 4)) (some (0, 2, 4))
-      fan44Owner2Part3)))))))))))) (.witnessedFan (.next ([6480000000000, 0], [210000000000,
-      9000000000000]) (some (0, 7, 3)) (some (0, 7, 4)) (.next ([7875000000000, 0], [480000000000,
-      9000000000000]) (some (0, 7, 4)) (some (0, 7, 4)) (.next ([435000000000, -9000000000000], [0,
-      9000000000000]) (some (0, 7, 4)) (some (0, 7, 4)) (.next ([7605000000000, 0], [960000000000,
-      9000000000000]) (some (0, 7, 4)) (some (0, 7, 4)) (.next ([7560000000000, 0], [1005000000000,
-      9000000000000]) (some (0, 7, 4)) (some (0, 7, 4)) (.next ([1395000000000], [270000000000])
-      (some (0, 7, 4)) (some (0, 7, 4)) (.next ([7560000000000, -9000000000000], [1440000000000,
-      9000000000000]) (some (0, 7, 4)) (some (0, 7, 4)) (.next ([5790000000000, 0], [1440000000000,
-      9000000000000]) (some (0, 7, 4)) (some (0, 7, 4)) (.next ([6435000000000], [1665000000000])
-      (some (0, 7, 4)) (some (0, 7, 4)) (.next ([5040000000000], [1395000000000]) (some (0, 2, 4))
-      (some (0, 2, 4)) (.next ([6165000000000], [2145000000000]) (some (0, 2, 4)) (some (0, 2, 4))
-      fan44Owner2Part5)))))))))))))) (.witnessedFan (.next ([6480000000000, 0], [210000000000,
-      9000000000000]) (some (0, 7, 3)) (some (0, 7, 4)) (.next ([7875000000000, 0], [480000000000,
-      9000000000000]) (some (0, 7, 4)) (some (0, 7, 4)) (.next ([7605000000000, 0], [960000000000,
-      9000000000000]) (some (0, 7, 4)) (some (0, 7, 4)) fan44Owner2Part7)))))
-      (den := 9000000000000) (fuel := 12)
-      (by as_aux_lemma => decide) 0 1 100
-      (by as_aux_lemma => decide) ?_
+  refine exclude_checkpoint splitWitness44Owner2 (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  delta splitWitness44Owner2
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan44Owner2Part1, checkedFan44Owner2Part3, checkedFan44Owner2Part5,
-      checkedFan44Owner2Part7,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedSplit44_2
+      checkedFan44Owner2Part1 checkedFan44Owner2Part3
+      checkedFan44Owner2Part5 checkedFan44Owner2Part7
 
 -- Limit kernel memory by checking this fan tail separately.
 private theorem checkedFan44Owner3Part0 :
     fan44Owner3Part0.check (model44.B 3 ++ [step44.q]) 9000000000000
       (model44.caps 3) 0 1 100 12
       ([7815000000000], [0, 9000000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan44Owner3Part0Verification
 
 theorem excluded44_3 : ExcludedOn (model44.B 3 ++ [step44.q]) 9000000000000 (model44.caps 3)
     (model44.ord 3) 0 1 100 := by
@@ -781,42 +720,42 @@ theorem excluded44_4 : ExcludedOn (model44.B 4 ++ [step44.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair44_4
 
 theorem excluded44_5 : ExcludedOn (model44.B 5 ++ [step44.q]) 9000000000000 (model44.caps 5)
     (model44.ord 5) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair44_5
 
 theorem excluded44_6 : ExcludedOn (model44.B 6 ++ [step44.q]) 9000000000000 (model44.caps 6)
     (model44.ord 6) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair44_6
 
 theorem excluded44_7 : ExcludedOn (model44.B 7 ++ [step44.q]) 9000000000000 (model44.caps 7)
     (model44.ord 7) 0 1 100 := by
   refine exclude_checkpoint (.pair 1 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair44_7
 
 theorem excluded44_8 : ExcludedOn (model44.B 8 ++ [step44.q]) 9000000000000 (model44.caps 8)
     (model44.ord 8) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair44_8
 
 theorem excluded44_9 : ExcludedOn (model44.B 9 ++ [step44.q]) 9000000000000 (model44.caps 9)
     (model44.ord 9) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair44_9
 
 theorem checked44 : StepValid model44 9000000000000 step44 0 1 100 := by
   apply step_checkpoint (fuel := 12)
@@ -845,7 +784,7 @@ theorem next44 : model44.insert step44 = model45 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints44 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -863,7 +802,7 @@ private theorem checkedFan45Owner0Part1Checks :
       fan45Owner0Part0.check (model45.B 0 ++ [step45.q]) 9000000000000
         (model45.caps 0) 0 1 100 12
         ([-1185000000000], [8895000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan45Owner0Part1Checks0Verification
   have checkedTail1 :
       fan45Owner0Part1.check (model45.B 0 ++ [step45.q]) 9000000000000
         (model45.caps 0) 0 1 100 12
@@ -911,28 +850,28 @@ theorem excluded45_1 : ExcludedOn (model45.B 1 ++ [step45.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair45_1
 
 theorem excluded45_2 : ExcludedOn (model45.B 2 ++ [step45.q]) 9000000000000 (model45.caps 2)
     (model45.ord 2) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 7) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair45_2
 
 theorem excluded45_3 : ExcludedOn (model45.B 3 ++ [step45.q]) 9000000000000 (model45.caps 3)
     (model45.ord 3) 0 1 100 := by
   refine exclude_checkpoint (.pair 3 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair45_3
 
 -- Limit kernel memory by checking this fan tail separately.
 private theorem checkedFan45Owner4Part0 :
     fan45Owner4Part0.check (model45.B 4 ++ [step45.q]) 9000000000000
       (model45.caps 4) 0 1 100 12
       ([6375000000000], [915000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan45Owner4Part0Verification
 
 theorem excluded45_4 : ExcludedOn (model45.B 4 ++ [step45.q]) 9000000000000 (model45.caps 4)
     (model45.ord 4) 0 1 100 := by
@@ -950,24 +889,9 @@ theorem excluded45_4 : ExcludedOn (model45.B 4 ++ [step45.q]) 9000000000000 (mod
 
 theorem excluded45_6 : ExcludedOn (model45.B 6 ++ [step45.q]) 9000000000000 (model45.caps 6)
     (model45.ord 6) 0 1 100 := by
-  refine exclude_checkpoint (.witnessedFan (.next ([5190000000000, 9000000000000], [720000000000,
-      -9000000000000]) (some (4, 1, 2)) (some (4, 1, 3)) (.next ([7665000000000], [1335000000000])
-      (some (4, 1, 3)) (some (4, 1, 3)) (.next ([3750000000000], [2160000000000]) (some (4, 1, 3))
-      (some (4, 1, 3)) (.next ([1755000000000], [5085000000000]) (some (4, 1, 3)) (some (4, 1, 3))
-      (.next ([1980000000000], [7020000000000]) (some (4, 1, 3)) (some (4, 1, 3)) (.next
-      ([1440000000000, 9000000000000], [5685000000000]) (some (4, 1, 3)) (some (4, 1, 3)) (.next
-      ([225000000000], [1935000000000]) (some (4, 1, 3)) (some (4, 1, 3)) (.next ([105000000000,
-      9000000000000], [7560000000000, -9000000000000]) (some (4, 1, 3)) (some (4, 1, 3)) (.next ([0,
-      0], [1440000000000, 9000000000000]) (some (4, 1, 3)) (some (4, 1, 3)) (.next ([-720000000000,
-      9000000000000], [5910000000000]) (some (4, 1, 3)) (some (4, 2, 3)) (.next ([-1335000000000],
-      [9000000000000]) (some (4, 2, 3)) (some (4, 2, 3)) (.next ([-2160000000000], [5910000000000])
-      (some (4, 2, 3)) (some (4, 2, 3)) (.next ([-5085000000000], [6840000000000]) (some (4, 2, 3))
-      (some (4, 2, 3)) (.next ([-7020000000000], [9000000000000]) (some (4, 2, 3)) (some (4, 2, 3))
-      (.next ([-5685000000000, 0], [7125000000000, 9000000000000]) (some (4, 2, 3)) (some (4, 2, 4))
-      (.next ([-1935000000000], [2160000000000]) (some (4, 2, 4)) (some (4, 2, 4)) (.next
-      ([-7560000000000, 9000000000000], [7665000000000]) (some (4, 2, 4)) (some (4, 2, 4))
-      (.terminal (some (1, 2, 4)) (some (1, 2, 4)) (some (1, 2, 4))))))))))))))))))))) (den :=
-      9000000000000) (fuel := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  refine exclude_checkpoint orientationWitness45Owner6 (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  delta orientationWitness45Owner6
   certify_fan
 
 theorem excluded45_7 : ExcludedOn (model45.B 7 ++ [step45.q]) 9000000000000 (model45.caps 7)
@@ -975,21 +899,21 @@ theorem excluded45_7 : ExcludedOn (model45.B 7 ++ [step45.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair45_7
 
 theorem excluded45_8 : ExcludedOn (model45.B 8 ++ [step45.q]) 9000000000000 (model45.caps 8)
     (model45.ord 8) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair45_8
 
 theorem excluded45_9 : ExcludedOn (model45.B 9 ++ [step45.q]) 9000000000000 (model45.caps 9)
     (model45.ord 9) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair45_9
 
 theorem checked45 : StepValid model45 9000000000000 step45 0 1 100 := by
   apply step_checkpoint (fuel := 12)
@@ -1018,7 +942,7 @@ theorem next45 : model45.insert step45 = model46 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints45 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -1036,7 +960,7 @@ private theorem checkedFan46Owner0Part1Checks :
       fan46Owner0Part0.check (model46.B 0 ++ [step46.q]) 9000000000000
         (model46.caps 0) 0 1 100 12
         ([-780000000000], [5625000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan46Owner0Part1Checks0Verification
   have checkedTail1 :
       fan46Owner0Part1.check (model46.B 0 ++ [step46.q]) 9000000000000
         (model46.caps 0) 0 1 100 12
@@ -1087,35 +1011,35 @@ theorem excluded46_1 : ExcludedOn (model46.B 1 ++ [step46.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 2 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair46_1
 
 theorem excluded46_2 : ExcludedOn (model46.B 2 ++ [step46.q]) 9000000000000 (model46.caps 2)
     (model46.ord 2) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 7) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair46_2
 
 theorem excluded46_3 : ExcludedOn (model46.B 3 ++ [step46.q]) 9000000000000 (model46.caps 3)
     (model46.ord 3) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair46_3
 
 theorem excluded46_4 : ExcludedOn (model46.B 4 ++ [step46.q]) 9000000000000 (model46.caps 4)
     (model46.ord 4) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair46_4
 
 -- Limit kernel memory by checking this fan tail separately.
 private theorem checkedFan46Owner5Part0 :
     fan46Owner5Part0.check (model46.B 5 ++ [step46.q]) 9000000000000
       (model46.caps 5) 0 1 100 12
       ([7560000000000, -9000000000000], [165000000000, 9000000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan46Owner5Part0Verification
 
 theorem excluded46_5 : ExcludedOn (model46.B 5 ++ [step46.q]) 9000000000000 (model46.caps 5)
     (model46.ord 5) 0 1 100 := by
@@ -1136,21 +1060,21 @@ theorem excluded46_7 : ExcludedOn (model46.B 7 ++ [step46.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 1 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair46_7
 
 theorem excluded46_8 : ExcludedOn (model46.B 8 ++ [step46.q]) 9000000000000 (model46.caps 8)
     (model46.ord 8) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair46_8
 
 theorem excluded46_9 : ExcludedOn (model46.B 9 ++ [step46.q]) 9000000000000 (model46.caps 9)
     (model46.ord 9) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair46_9
 
 theorem checked46 : StepValid model46 9000000000000 step46 0 1 100 := by
   apply step_checkpoint (fuel := 12)
@@ -1179,7 +1103,7 @@ theorem next46 : model46.insert step46 = model47 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints46 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl
@@ -1190,52 +1114,41 @@ theorem excluded47_0 : ExcludedOn (model47.B 0 ++ [step47.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 0 9) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair47_0
 
 theorem excluded47_1 : ExcludedOn (model47.B 1 ++ [step47.q]) 9000000000000 (model47.caps 1)
     (model47.ord 1) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair47_1
 
 theorem excluded47_2 : ExcludedOn (model47.B 2 ++ [step47.q]) 9000000000000 (model47.caps 2)
     (model47.ord 2) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 7) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair47_2
 
 theorem excluded47_3 : ExcludedOn (model47.B 3 ++ [step47.q]) 9000000000000 (model47.caps 3)
     (model47.ord 3) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair47_3
 
 theorem excluded47_4 : ExcludedOn (model47.B 4 ++ [step47.q]) 9000000000000 (model47.caps 4)
     (model47.ord 4) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair47_4
 
 theorem excluded47_6 : ExcludedOn (model47.B 6 ++ [step47.q]) 9000000000000 (model47.caps 6)
     (model47.ord 6) 0 1 100 := by
-  refine exclude_checkpoint (.witnessedFan (.next ([3915000000000], [2850000000000]) (some (0, 4,
-      2)) (some (0, 4, 3)) (.next ([4875000000000], [4725000000000]) (some (0, 4, 3)) (some (0, 4,
-      3)) (.next ([960000000000, 0], [2475000000000, -9000000000000]) (some (0, 4, 3)) (some (0, 4,
-      3)) (.next ([2040000000000], [5685000000000]) (some (0, 1, 3)) (some (0, 1, 3)) (.next
-      ([1440000000000, 9000000000000], [5685000000000]) (some (0, 1, 3)) (some (0, 1, 3)) (.next
-      ([960000000000], [3915000000000]) (some (0, 1, 3)) (some (0, 1, 3)) (.next ([0],
-      [7725000000000]) (some (0, 1, 3)) (some (0, 1, 3)) (.next ([-2850000000000], [6765000000000])
-      (some (0, 1, 3)) (some (0, 2, 3)) (.next ([-4725000000000], [9600000000000]) (some (0, 2, 3))
-      (some (4, 2, 3)) (.next ([-2475000000000, 9000000000000], [3435000000000, -9000000000000])
-      (some (4, 2, 3)) (some (4, 2, 3)) (.next ([-5685000000000], [7725000000000]) (some (4, 2, 3))
-      (some (4, 2, 3)) (.next ([-5685000000000, 0], [7125000000000, 9000000000000]) (some (4, 2, 0))
-      (some (4, 2, 0)) (.next ([-3915000000000], [4875000000000]) (some (4, 2, 0)) (some (4, 2, 0))
-      (.terminal (some (4, 2, 0)) (some (4, 2, 0)) (some (4, 2, 0))))))))))))))))) (den :=
-      9000000000000) (fuel := 12) (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  refine exclude_checkpoint orientationWitness47Owner6 (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  delta orientationWitness47Owner6
   certify_fan
 
 theorem excluded47_7 : ExcludedOn (model47.B 7 ++ [step47.q]) 9000000000000 (model47.caps 7)
@@ -1243,34 +1156,20 @@ theorem excluded47_7 : ExcludedOn (model47.B 7 ++ [step47.q]) 9000000000000 (mod
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair47_7
 
 theorem excluded47_8 : ExcludedOn (model47.B 8 ++ [step47.q]) 9000000000000 (model47.caps 8)
     (model47.ord 8) 0 1 100 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
       (by as_aux_lemma => decide) 0 1
       100 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair47_8
 
 theorem excluded47_9 : ExcludedOn (model47.B 9 ++ [step47.q]) 9000000000000 (model47.caps 9)
     (model47.ord 9) 0 1 100 := by
-  refine exclude_checkpoint (.witnessedFan (.next ([2625000000000], [615000000000]) (some (4, 0, 1))
-      (some (4, 1, 2)) (.next ([1185000000000, -9000000000000], [615000000000]) (some (4, 1, 2))
-      (some (4, 1, 2)) (.next ([5085000000000, 0], [3435000000000, -9000000000000]) (some (4, 1, 2))
-      (some (4, 1, 3)) (.next ([5085000000000], [4875000000000]) (some (4, 1, 3)) (some (4, 1, 3))
-      (.next ([3645000000000, -9000000000000], [4875000000000]) (some (4, 1, 3)) (some (4, 1, 3))
-      (.next ([2460000000000], [4260000000000]) (some (4, 1, 3)) (some (4, 1, 3)) (.next
-      ([825000000000, 9000000000000], [1800000000000, -9000000000000]) (some (4, 1, 3)) (some (4, 1,
-      4)) (.next ([0, 0], [1440000000000, 9000000000000]) (some (4, 1, 4)) (some (4, 1, 4)) (.next
-      ([-615000000000], [3240000000000]) (some (4, 1, 4)) (some (4, 1, 4)) (.next ([-615000000000],
-      [1800000000000, -9000000000000]) (some (4, 1, 4)) (some (4, 1, 4)) (.next ([-3435000000000,
-      9000000000000], [8520000000000, -9000000000000]) (some (4, 1, 4)) (some (4, 1, 4)) (.next
-      ([-4875000000000], [9960000000000]) (some (0, 1, 4)) (some (0, 1, 4)) (.next
-      ([-4875000000000], [8520000000000, -9000000000000]) (some (0, 1, 4)) (some (0, 1, 4)) (.next
-      ([-4260000000000], [6720000000000]) (some (0, 1, 4)) (some (0, 1, 4)) (.next ([-1800000000000,
-      9000000000000], [2625000000000, 0]) (some (0, 1, 4)) (some (0, 1, 4)) (.terminal (some (0, 1,
-      4)) (some (0, 1, 4)) (some (0, 1, 4))))))))))))))))))) (den := 9000000000000) (fuel := 12)
-      (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  refine exclude_checkpoint orientationWitness47Owner9 (den := 9000000000000) (fuel := 12)
+    (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
+  delta orientationWitness47Owner9
   certify_fan
 
 theorem checked47 : StepValid model47 9000000000000 step47 0 1 100 := by
@@ -1300,7 +1199,7 @@ theorem next47 : model47.insert step47 = model48 := by
     constructor
   all_goals try
     guard_target = (_ : List IPoint) = _
-    as_aux_lemma => rfl
+    as_aux_lemma => exact checkedPoints47 _
   all_goals try
     guard_target = (_ : List Cap) = _
     as_aux_lemma => rfl

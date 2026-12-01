@@ -8,6 +8,7 @@ module
 import LeanPool.ConwaySoifer.Certificates.FanCertificate
 
 public import LeanPool.ConwaySoifer.Simplified.Certificates.Checkpoints.Across037500042500
+import LeanPool.ConwaySoifer.Simplified.Certificates.ArithmeticChecks.Across0375000425000
 
 /-!
 # Across 037500 042500 0
@@ -81,49 +82,49 @@ theorem excluded0_1 : ExcludedOn (model0.B 1 ++ [step0.q]) 9000000000000 (model0
     1) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair0_1
 
 theorem excluded0_2 : ExcludedOn (model0.B 2 ++ [step0.q]) 9000000000000 (model0.caps 2) (model0.ord
     2) 0 1 200 := by
   refine exclude_checkpoint (.pair 2 4) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair0_2
 
 theorem excluded0_4 : ExcludedOn (model0.B 4 ++ [step0.q]) 9000000000000 (model0.caps 4) (model0.ord
     4) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair0_4
 
 theorem excluded0_5 : ExcludedOn (model0.B 5 ++ [step0.q]) 9000000000000 (model0.caps 5) (model0.ord
     5) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair0_5
 
 theorem excluded0_6 : ExcludedOn (model0.B 6 ++ [step0.q]) 9000000000000 (model0.caps 6) (model0.ord
     6) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair0_6
 
 theorem excluded0_7 : ExcludedOn (model0.B 7 ++ [step0.q]) 9000000000000 (model0.caps 7) (model0.ord
     7) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 4) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair0_7
 
 theorem excluded0_8 : ExcludedOn (model0.B 8 ++ [step0.q]) 9000000000000 (model0.caps 8) (model0.ord
     8) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair0_8
 
 theorem excluded0_9 : ExcludedOn (model0.B 9 ++ [step0.q]) 9000000000000 (model0.caps 9) (model0.ord
     9) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair0_9
 
 theorem checked0 : StepValid model0 9000000000000 step0 0 1 200 := by
   apply step_checkpoint (fuel := 12)
@@ -144,6 +145,8 @@ theorem checked0 : StepValid model0 9000000000000 step0 0 1 200 := by
     · exact excluded0_9
 theorem next0 : model0.insert step0 = model1 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints0 _)
   all_goals intro j; fin_cases j <;> decide +kernel
 
 theorem excluded1_1 : ExcludedOn (model1.B 1 ++ [step1.q]) 9000000000000 (model1.caps 1) (model1.ord
@@ -166,7 +169,7 @@ theorem excluded1_2 : ExcludedOn (model1.B 2 ++ [step1.q]) 9000000000000 (model1
     2) 0 1 200 := by
   refine exclude_checkpoint (.pair 2 4) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair1_2
 
 theorem excluded1_3 : ExcludedOn (model1.B 3 ++ [step1.q]) 9000000000000 (model1.caps 3) (model1.ord
     3) 0 1 200 := by
@@ -187,37 +190,37 @@ theorem excluded1_4 : ExcludedOn (model1.B 4 ++ [step1.q]) 9000000000000 (model1
     4) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair1_4
 
 theorem excluded1_5 : ExcludedOn (model1.B 5 ++ [step1.q]) 9000000000000 (model1.caps 5) (model1.ord
     5) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair1_5
 
 theorem excluded1_6 : ExcludedOn (model1.B 6 ++ [step1.q]) 9000000000000 (model1.caps 6) (model1.ord
     6) 0 1 200 := by
   refine exclude_checkpoint (.pair 1 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair1_6
 
 theorem excluded1_7 : ExcludedOn (model1.B 7 ++ [step1.q]) 9000000000000 (model1.caps 7) (model1.ord
     7) 0 1 200 := by
   refine exclude_checkpoint (.pair 1 4) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair1_7
 
 theorem excluded1_8 : ExcludedOn (model1.B 8 ++ [step1.q]) 9000000000000 (model1.caps 8) (model1.ord
     8) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair1_8
 
 theorem excluded1_9 : ExcludedOn (model1.B 9 ++ [step1.q]) 9000000000000 (model1.caps 9) (model1.ord
     9) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair1_9
 
 theorem checked1 : StepValid model1 9000000000000 step1 0 1 200 := by
   apply step_checkpoint (fuel := 12)
@@ -238,6 +241,8 @@ theorem checked1 : StepValid model1 9000000000000 step1 0 1 200 := by
     · exact excluded1_9
 theorem next1 : model1.insert step1 = model2 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints1 _)
   all_goals intro j; fin_cases j <;> decide +kernel
 
 theorem excluded2_0 : ExcludedOn (model2.B 0 ++ [step2.q]) 9000000000000 (model2.caps 0) (model2.ord
@@ -312,37 +317,37 @@ theorem excluded2_3 : ExcludedOn (model2.B 3 ++ [step2.q]) 9000000000000 (model2
     3) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair2_3
 
 theorem excluded2_4 : ExcludedOn (model2.B 4 ++ [step2.q]) 9000000000000 (model2.caps 4) (model2.ord
     4) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair2_4
 
 theorem excluded2_5 : ExcludedOn (model2.B 5 ++ [step2.q]) 9000000000000 (model2.caps 5) (model2.ord
     5) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair2_5
 
 theorem excluded2_6 : ExcludedOn (model2.B 6 ++ [step2.q]) 9000000000000 (model2.caps 6) (model2.ord
     6) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair2_6
 
 theorem excluded2_8 : ExcludedOn (model2.B 8 ++ [step2.q]) 9000000000000 (model2.caps 8) (model2.ord
     8) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair2_8
 
 theorem excluded2_9 : ExcludedOn (model2.B 9 ++ [step2.q]) 9000000000000 (model2.caps 9) (model2.ord
     9) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair2_9
 
 theorem checked2 : StepValid model2 9000000000000 step2 0 1 200 := by
   apply step_checkpoint (fuel := 12)
@@ -363,13 +368,15 @@ theorem checked2 : StepValid model2 9000000000000 step2 0 1 200 := by
     · exact excluded2_9
 theorem next2 : model2.insert step2 = model3 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints2 _)
   all_goals intro j; fin_cases j <;> decide +kernel
 
 theorem excluded3_0 : ExcludedOn (model3.B 0 ++ [step3.q]) 9000000000000 (model3.caps 0) (model3.ord
     0) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 5) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair3_0
 
 theorem excluded3_2 : ExcludedOn (model3.B 2 ++ [step3.q]) 9000000000000 (model3.caps 2) (model3.ord
     2) 0 1 200 := by
@@ -402,25 +409,25 @@ theorem excluded3_3 : ExcludedOn (model3.B 3 ++ [step3.q]) 9000000000000 (model3
     3) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair3_3
 
 theorem excluded3_4 : ExcludedOn (model3.B 4 ++ [step3.q]) 9000000000000 (model3.caps 4) (model3.ord
     4) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair3_4
 
 theorem excluded3_5 : ExcludedOn (model3.B 5 ++ [step3.q]) 9000000000000 (model3.caps 5) (model3.ord
     5) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair3_5
 
 theorem excluded3_6 : ExcludedOn (model3.B 6 ++ [step3.q]) 9000000000000 (model3.caps 6) (model3.ord
     6) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair3_6
 
 theorem excluded3_7 : ExcludedOn (model3.B 7 ++ [step3.q]) 9000000000000 (model3.caps 7) (model3.ord
     7) 0 1 200 := by
@@ -452,13 +459,13 @@ theorem excluded3_8 : ExcludedOn (model3.B 8 ++ [step3.q]) 9000000000000 (model3
     8) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair3_8
 
 theorem excluded3_9 : ExcludedOn (model3.B 9 ++ [step3.q]) 9000000000000 (model3.caps 9) (model3.ord
     9) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair3_9
 
 theorem checked3 : StepValid model3 9000000000000 step3 0 1 200 := by
   apply step_checkpoint (fuel := 12)
@@ -479,6 +486,8 @@ theorem checked3 : StepValid model3 9000000000000 step3 0 1 200 := by
     · exact excluded3_9
 theorem next3 : model3.insert step3 = model4 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints3 _)
   all_goals intro j; fin_cases j <;> decide +kernel
 
 theorem excluded4_1 : ExcludedOn (model4.B 1 ++ [step4.q]) 9000000000000 (model4.caps 1) (model4.ord
@@ -528,25 +537,25 @@ theorem excluded4_3 : ExcludedOn (model4.B 3 ++ [step4.q]) 9000000000000 (model4
     3) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair4_3
 
 theorem excluded4_4 : ExcludedOn (model4.B 4 ++ [step4.q]) 9000000000000 (model4.caps 4) (model4.ord
     4) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair4_4
 
 theorem excluded4_5 : ExcludedOn (model4.B 5 ++ [step4.q]) 9000000000000 (model4.caps 5) (model4.ord
     5) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair4_5
 
 theorem excluded4_6 : ExcludedOn (model4.B 6 ++ [step4.q]) 9000000000000 (model4.caps 6) (model4.ord
     6) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair4_6
 
 theorem excluded4_7 : ExcludedOn (model4.B 7 ++ [step4.q]) 9000000000000 (model4.caps 7) (model4.ord
     7) 0 1 200 := by
@@ -582,13 +591,13 @@ theorem excluded4_8 : ExcludedOn (model4.B 8 ++ [step4.q]) 9000000000000 (model4
     8) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair4_8
 
 theorem excluded4_9 : ExcludedOn (model4.B 9 ++ [step4.q]) 9000000000000 (model4.caps 9) (model4.ord
     9) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair4_9
 
 theorem checked4 : StepValid model4 9000000000000 step4 0 1 200 := by
   apply step_checkpoint (fuel := 12)
@@ -609,6 +618,8 @@ theorem checked4 : StepValid model4 9000000000000 step4 0 1 200 := by
     · exact excluded4_9
 theorem next4 : model4.insert step4 = model5 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints4 _)
   all_goals intro j; fin_cases j <;> decide +kernel
 
 theorem excluded5_1 : ExcludedOn (model5.B 1 ++ [step5.q]) 9000000000000 (model5.caps 1) (model5.ord
@@ -654,25 +665,25 @@ theorem excluded5_3 : ExcludedOn (model5.B 3 ++ [step5.q]) 9000000000000 (model5
     3) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair5_3
 
 theorem excluded5_4 : ExcludedOn (model5.B 4 ++ [step5.q]) 9000000000000 (model5.caps 4) (model5.ord
     4) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair5_4
 
 theorem excluded5_5 : ExcludedOn (model5.B 5 ++ [step5.q]) 9000000000000 (model5.caps 5) (model5.ord
     5) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair5_5
 
 theorem excluded5_6 : ExcludedOn (model5.B 6 ++ [step5.q]) 9000000000000 (model5.caps 6) (model5.ord
     6) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair5_6
 
 theorem excluded5_7 : ExcludedOn (model5.B 7 ++ [step5.q]) 9000000000000 (model5.caps 7) (model5.ord
     7) 0 1 200 := by
@@ -706,13 +717,13 @@ theorem excluded5_8 : ExcludedOn (model5.B 8 ++ [step5.q]) 9000000000000 (model5
     8) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair5_8
 
 theorem excluded5_9 : ExcludedOn (model5.B 9 ++ [step5.q]) 9000000000000 (model5.caps 9) (model5.ord
     9) 0 1 200 := by
   refine exclude_checkpoint (.pair 0 3) (den := 9000000000000) (fuel := 12)
     (by as_aux_lemma => decide) 0 1 200 (by as_aux_lemma => decide) ?_
-  as_aux_lemma => rfl
+  as_aux_lemma => exact checkedPair5_9
 
 theorem checked5 : StepValid model5 9000000000000 step5 0 1 200 := by
   apply step_checkpoint (fuel := 12)
@@ -733,6 +744,8 @@ theorem checked5 : StepValid model5 9000000000000 step5 0 1 200 := by
     · exact excluded5_9
 theorem next5 : model5.insert step5 = model6 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints5 _)
   all_goals intro j; fin_cases j <;> decide +kernel
 
 end Across037500042500

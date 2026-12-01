@@ -17,6 +17,7 @@ import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1500001600003
 import LeanPool.ConwaySoifer.Simplified.Certificates.FanChecks.Aown1500001600003Part8
 
 public import LeanPool.ConwaySoifer.Simplified.Certificates.Checkpoints.Aown150000160000
+import LeanPool.ConwaySoifer.Simplified.Certificates.ArithmeticChecks.Aown1500001600003
 
 /-!
 # Aown 150000 160000 3
@@ -78,7 +79,7 @@ private theorem checkedFan24Owner0Part3Checks :
       fan24Owner0Part0.check (model24.B 0 ++ [step24.q]) 9000000000000
         (model24.caps 0) 0 1 100 12
         ([-1005000000000], [2880000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan24Owner0Part3Checks0Verification
   have checkedTail1 :
       fan24Owner0Part1.check (model24.B 0 ++ [step24.q]) 9000000000000
         (model24.caps 0) 0 1 100 12
@@ -122,11 +123,7 @@ theorem excluded24_0 : ExcludedOn (model24.B 0 ++ [step24.q]) 9000000000000 (mod
       (by as_aux_lemma => decide) ?_
   delta witnessForExcluded24Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan24Owner0Part3,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedAssembly24_0 checkedFan24Owner0Part3
 
 theorem excluded24_1 : ExcludedOn (model24.B 1 ++ [step24.q]) 9000000000000 (model24.caps 1)
     (model24.ord 1) 0 1 100 := by
@@ -147,7 +144,7 @@ private theorem checkedFan24Owner4Part0 :
     fan24Owner4Part0.check (model24.B 4 ++ [step24.q]) 9000000000000
       (model24.caps 4) 0 1 100 12
       ([4875000000000], [3450000000000, -9000000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan24Owner4Part0Verification
 
 theorem excluded24_4 : ExcludedOn (model24.B 4 ++ [step24.q]) 9000000000000 (model24.caps 4)
     (model24.ord 4) 0 1 100 := by
@@ -156,11 +153,7 @@ theorem excluded24_4 : ExcludedOn (model24.B 4 ++ [step24.q]) 9000000000000 (mod
       0 1 100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded24Owner4
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan24Owner4Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedAssembly24_4 checkedFan24Owner4Part0
 
 theorem excluded24_5 : ExcludedOn (model24.B 5 ++ [step24.q]) 9000000000000 (model24.caps 5)
     (model24.ord 5) 0 1 100 := by
@@ -216,6 +209,8 @@ theorem checked24 : StepValid model24 9000000000000 step24 0 1 100 := by
     · exact excluded24_9
 theorem next24 : model24.insert step24 = model25 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints24 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 theorem excluded25_0 : ExcludedOn (model25.B 0 ++ [step25.q]) 9000000000000 (model25.caps 0)
@@ -300,6 +295,8 @@ theorem checked25 : StepValid model25 9000000000000 step25 0 1 100 := by
     · exact excluded25_9
 theorem next25 : model25.insert step25 = model26 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints25 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 -- Verify the shared tails in one proof to bound the kernel working set.
@@ -320,7 +317,7 @@ private theorem checkedFan26Owner0Part3Checks :
       fan26Owner0Part0.check (model26.B 0 ++ [step26.q]) 9000000000000
         (model26.caps 0) 0 1 100 12
         ([-3000000000000], [9450000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan26Owner0Part3Checks0Verification
   have checkedTail1 :
       fan26Owner0Part1.check (model26.B 0 ++ [step26.q]) 9000000000000
         (model26.caps 0) 0 1 100 12
@@ -364,11 +361,7 @@ theorem excluded26_0 : ExcludedOn (model26.B 0 ++ [step26.q]) 9000000000000 (mod
       (by as_aux_lemma => decide) ?_
   delta witnessForExcluded26Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan26Owner0Part3,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedAssembly26_0 checkedFan26Owner0Part3
 
 theorem excluded26_1 : ExcludedOn (model26.B 1 ++ [step26.q]) 9000000000000 (model26.caps 1)
     (model26.ord 1) 0 1 100 := by
@@ -447,6 +440,8 @@ theorem checked26 : StepValid model26 9000000000000 step26 0 1 100 := by
     · exact excluded26_9
 theorem next26 : model26.insert step26 = model27 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints26 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 -- Verify the shared tails in one proof to bound the kernel working set.
@@ -464,7 +459,7 @@ private theorem checkedFan27Owner0Part2Checks :
       fan27Owner0Part0.check (model27.B 0 ++ [step27.q]) 9000000000000
         (model27.caps 0) 0 1 100 12
         ([-2025000000000], [8700000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan27Owner0Part2Checks0Verification
   have checkedTail1 :
       fan27Owner0Part1.check (model27.B 0 ++ [step27.q]) 9000000000000
         (model27.caps 0) 0 1 100 12
@@ -499,11 +494,7 @@ theorem excluded27_0 : ExcludedOn (model27.B 0 ++ [step27.q]) 9000000000000 (mod
       (by as_aux_lemma => decide) ?_
   delta witnessForExcluded27Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan27Owner0Part2,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedAssembly27_0 checkedFan27Owner0Part2
 
 theorem excluded27_1 : ExcludedOn (model27.B 1 ++ [step27.q]) 9000000000000 (model27.caps 1)
     (model27.ord 1) 0 1 100 := by
@@ -582,6 +573,8 @@ theorem checked27 : StepValid model27 9000000000000 step27 0 1 100 := by
     · exact excluded27_9
 theorem next27 : model27.insert step27 = model28 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints27 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 -- Verify the shared tails in one proof to bound the kernel working set.
@@ -599,7 +592,7 @@ private theorem checkedFan28Owner0Part2Checks :
       fan28Owner0Part0.check (model28.B 0 ++ [step28.q]) 9000000000000
         (model28.caps 0) 0 1 100 12
         ([-1800000000000], [7500000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan28Owner0Part2Checks0Verification
   have checkedTail1 :
       fan28Owner0Part1.check (model28.B 0 ++ [step28.q]) 9000000000000
         (model28.caps 0) 0 1 100 12
@@ -634,11 +627,7 @@ theorem excluded28_0 : ExcludedOn (model28.B 0 ++ [step28.q]) 9000000000000 (mod
       (by as_aux_lemma => decide) ?_
   delta witnessForExcluded28Owner0
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan28Owner0Part2,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedAssembly28_0 checkedFan28Owner0Part2
 
 theorem excluded28_1 : ExcludedOn (model28.B 1 ++ [step28.q]) 9000000000000 (model28.caps 1)
     (model28.ord 1) 0 1 100 := by
@@ -717,6 +706,8 @@ theorem checked28 : StepValid model28 9000000000000 step28 0 1 100 := by
     · exact excluded28_9
 theorem next28 : model28.insert step28 = model29 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints28 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 -- Verify the shared tails in one proof to bound the kernel working set.
@@ -749,7 +740,7 @@ private theorem checkedFan29Owner0Part7Checks :
       fan29Owner0Part0.check (model29.B 0 ++ [step29.q]) 9000000000000
         (model29.caps 0) 0 485 95100 12
         ([-3900000000000], [9750000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan29Owner0Part7Checks0Verification
   have checkedTail1 :
       fan29Owner0Part1.check (model29.B 0 ++ [step29.q]) 9000000000000
         (model29.caps 0) 0 485 95100 12
@@ -781,7 +772,7 @@ private theorem checkedFan29Owner0Part7Checks :
       fan29Owner0Part4.check (model29.B 0 ++ [step29.q]) 9000000000000
         (model29.caps 0) 485 951 95100 12
         ([-3828000000000, -2520000000000], [9756000000000, 5040000000000]) = true := by
-    decide +kernel
+    as_aux_lemma => exact checkedFan29Owner0Part7Checks4Verification
   have checkedTail5 :
       fan29Owner0Part5.check (model29.B 0 ++ [step29.q]) 9000000000000
         (model29.caps 0) 485 951 95100 12
@@ -926,6 +917,8 @@ theorem checked29 : StepValid model29 9000000000000 step29 0 1 100 := by
     · exact excluded29_9
 theorem next29 : model29.insert step29 = model30 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints29 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 theorem excluded30_0 : ExcludedOn (model30.B 0 ++ [step30.q]) 9000000000000 (model30.caps 0)
@@ -961,7 +954,7 @@ private theorem checkedFan30Owner4Part0 :
     fan30Owner4Part0.check (model30.B 4 ++ [step30.q]) 9000000000000
       (model30.caps 4) 0 1 100 12
       ([1350000000000, 9000000000000], [1350000000000, 9000000000000]) = true := by
-  decide +kernel
+  as_aux_lemma => exact checkedFan30Owner4Part0Verification
 
 theorem excluded30_4 : ExcludedOn (model30.B 4 ++ [step30.q]) 9000000000000 (model30.caps 4)
     (model30.ord 4) 0 1 100 := by
@@ -971,11 +964,7 @@ theorem excluded30_4 : ExcludedOn (model30.B 4 ++ [step30.q]) 9000000000000 (mod
       (by as_aux_lemma => decide) 0 1 100 (by as_aux_lemma => decide) ?_
   delta witnessForExcluded30Owner4
   as_aux_lemma =>
-    simp only [ExclusionHint.check, FanWitness.check,
-      checkedFan30Owner4Part0,
-      Bool.and_eq_true, and_true]
-    repeat' apply And.intro
-    all_goals decide
+    exact checkedAssembly30_4 checkedFan30Owner4Part0
 
 theorem excluded30_5 : ExcludedOn (model30.B 5 ++ [step30.q]) 9000000000000 (model30.caps 5)
     (model30.ord 5) 0 1 100 := by
@@ -1024,6 +1013,8 @@ theorem checked30 : StepValid model30 9000000000000 step30 0 1 100 := by
     · exact excluded30_9
 theorem next30 : model30.insert step30 = model31 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints30 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 theorem excluded31_0 : ExcludedOn (model31.B 0 ++ [step31.q]) 9000000000000 (model31.caps 0)
@@ -1110,6 +1101,8 @@ theorem checked31 : StepValid model31 9000000000000 step31 0 1 100 := by
     · exact excluded31_9
 theorem next31 : model31.insert step31 = model32 := by
   apply Model.ext_fields
+  · intro j
+    fin_cases j <;> (as_aux_lemma => exact checkedPoints31 _)
   all_goals intro j; fin_cases j <;> (as_aux_lemma => rfl)
 
 end Aown150000160000
