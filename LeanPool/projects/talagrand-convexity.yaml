@@ -20,12 +20,16 @@ source:
   url: https://github.com/yooeonwoo/green-open-problem-54-lean/tree/e62de5fd889b06b1c8d7e2c93bc42fcb82722af7
   github_repo: yooeonwoo/green-open-problem-54-lean
   commit: e62de5fd889b06b1c8d7e2c93bc42fcb82722af7
-  announcement_url: https://github.com/yooeonwoo/green-open-problem-54-lean/commit/412f44609e13bbad6ef1d34ff022446d562326f6
+  announcement_url: https://github.com/lefttosolve2/open-math-agents/pull/35598
   announcement_date: '2026-11-28'
 license: Apache-2.0
 status: verified
 provenance: AI
-provenance_evidence: Eonwoo Yoo directed and checked proofs produced by AI coding agents.
+provenance_evidence: >-
+  Eonwoo Yoo directed and checked the AI-generated proof and first submitted it in
+  Open Math Agents PR 35598 at 63cc4b256b899c40056ae0312f1c60d4b8f5c23f. The
+  standalone repository ports that submission, with its initial standalone
+  revision at 412f44609e13bbad6ef1d34ff022446d562326f6.
 main_declarations:
 - GreenOpenProblem54.green_54_proved
 main_results:

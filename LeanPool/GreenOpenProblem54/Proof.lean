@@ -20,6 +20,7 @@ import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Analysis.Matrix.MeasurableSpace
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
@@ -51,6 +52,9 @@ Ben Green's Problem 54 asks whether the ten-fold Minkowski sum of `K` contains a
 set of Gaussian measure at least `0.01`. This development proves that statement in countable
 product Gaussian space. The proof adapts the Gaussian decomposition and Hahn–Banach argument
 from Sections 3–5 of Hua, Song, and Tudose, [arXiv:2605.10908v2](https://arxiv.org/abs/2605.10908v2).
+Eonwoo Yoo first submitted this formalization in
+[Open Math Agents PR 35598](https://github.com/lefttosolve2/open-math-agents/pull/35598)
+at commit `63cc4b256b899c40056ae0312f1c60d4b8f5c23f`. The standalone repository ports that proof.
 
 ## Proof
 
@@ -98,11 +102,8 @@ compactly supported laws
    between `ℝ^ℕ` and its finite-dimensional marginals (`half_le_T`,
    `green54_of_landing`).
 
-The development also provides the reductions `green54_of_threeGaussians`
-(from the
-Three Gaussians theorem `ThreeGaussians`, Theorem 1.1 of Hua–Song–Tudose) and
-`green54_of_twoGaussians` (from `TwoGaussians`, the
-smooth, Lipschitz-tilted case of their Corollary 2.5).
+The reduction `green54_of_twoGaussians` uses `TwoGaussians`, the smooth, Lipschitz-tilted
+case of Hua, Song, and Tudose's Corollary 2.5. The bridge proof establishes this case directly.
 
 ## References
 
@@ -300,37 +301,22 @@ theorem gInf_map_neg :
 theorem gInf_map_proj (n : ℕ) :
     (Green54.gaussianMeasureInf).map (fun (x : ℕ → ℝ) (i : Fin n) => x i)
       = Measure.pi (fun _ : Fin n => gaussianReal 0 1) := by
-  classical
-  unfold Green54.gaussianMeasureInf
-  symm
-  apply Measure.pi_eq
-  intro s hs
-  have hmeas : Measurable (fun (x : ℕ → ℝ) (i : Fin n) => x i) := by fun_prop
-  rw [Measure.map_apply hmeas (MeasurableSet.univ_pi hs)]
-  set t : ℕ → Set ℝ := fun k => if h : k < n then s ⟨k, h⟩ else univ with ht
-  have hpre : (fun (x : ℕ → ℝ) (i : Fin n) => x i) ⁻¹' (univ.pi s)
-      = Set.pi (Finset.range n : Set ℕ) t := by
-    ext x
-    simp only [mem_preimage, Set.mem_pi, Finset.coe_range, mem_Iio]
-    constructor
-    · intro h k hk
-      have h1 : t k = s ⟨k, hk⟩ := by simp only [ht, dite_eq_left hk]
-      rw [h1]
-      exact h ⟨k, hk⟩ (mem_univ _)
-    · intro h i _
-      have h1 : t i = s i := by simp only [ht, dite_eq_left i.2]
-      have h2 := h i i.2
-      rw [h1] at h2
-      exact h2
-  rw [hpre, Measure.infinitePi_pi]
-  · rw [← Fin.prod_univ_eq_prod_range (fun k => (gaussianReal 0 1) (t k)) n]
-    refine Finset.prod_congr rfl fun i _ => ?_
-    simp only [ht, dite_eq_left i.2]
-  · intro k hk
-    simp only [ht]
-    split_ifs with h
-    · exact hs _
-    · exact MeasurableSet.univ
+  let e : (Finset.range n : Set ℕ) ≃ Fin n :=
+    { toFun := fun i => ⟨i, Finset.mem_range.mp i.property⟩
+      invFun := fun i => ⟨i, Finset.mem_range.mpr i.isLt⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  let reindex := MeasurableEquiv.piCongrLeft (fun _ : Fin n => ℝ) e
+  have project_eq :
+      (fun (x : ℕ → ℝ) (i : Fin n) => x i) = reindex ∘ (Finset.range n).restrict := by
+    funext x j
+    obtain ⟨i, rfl⟩ := e.surjective j
+    exact (MeasurableEquiv.piCongrLeft_apply_apply e (β := fun _ => ℝ)
+      ((Finset.range n).restrict x) i).symm
+  rw [project_eq, Green54.gaussianMeasureInf,
+    ← Measure.map_map reindex.measurable (Finset.measurable_restrict _),
+    Measure.infinitePi_map_restrict]
+  exact Measure.pi_map_piCongrLeft e (β := fun _ => ℝ) (fun _ => gaussianReal 0 1)
 
 theorem pi_gauss_map_neg (n : ℕ) :
     (Measure.pi (fun _ : Fin n => gaussianReal 0 1)).map (fun x : Fin n → ℝ => -x)
@@ -554,21 +540,26 @@ section ModCyl
 open MeasureTheory ProbabilityTheory Filter Topology Set
 open scoped Pointwise ENNReal
 
+/-- The finite-dimensional landing property used in the separation argument. A compactly supported
+probability law dominated by the standard Gaussian in convex order gives mass at least one half to
+the triple sum of any compact balanced set with Gaussian mass at least 0.99. -/
+def FiniteGaussianLanding : Prop :=
+  ∀ (n : ℕ) (μ : Measure (Fin n → ℝ)), IsProbabilityMeasure μ →
+  (∃ S : Set (Fin n → ℝ), IsCompact S ∧ μ Sᶜ = 0) →
+  (∀ f : (Fin n → ℝ) → ℝ, ConvexOn ℝ univ f →
+    Integrable f (Measure.pi fun _ : Fin n => gaussianReal 0 1) →
+    ∫ x, f x ∂μ ≤ ∫ x, f x ∂(Measure.pi fun _ : Fin n => gaussianReal 0 1)) →
+  ∀ A : Set (Fin n → ℝ), IsCompact A → Balanced ℝ A →
+    (0.99 : ℝ≥0∞) ≤ (Measure.pi fun _ : Fin n => gaussianReal 0 1) A →
+    (1 / 2 : ℝ≥0∞) ≤ μ (A + A + A)
+
 /-- **Finite-dimensional step.**  Let `ν` be a probability measure on `ℕ → ℝ`, carried by a compact
 set, satisfying Talagrand's dual condition `∫ f dν ≤ 3` for all admissible `f`.  Projecting the
 symmetrisation of `x ↦ x/3` to the first `n` coordinates gives a compactly supported measure which
-is dominated in the convex order by the standard Gaussian of `ℝⁿ`.  The landing property `hL`
-(a consequence of the Three Gaussians theorem) then shows that `ν` gives mass at least `1/2` to the
-`n`-th cylinder over `3 • (K + K + K)`. -/
+is dominated in the convex order by the standard Gaussian of `ℝⁿ`. The landing property `hL`
+then shows that `ν` gives mass at least `1/2` to the `n`-th cylinder over `3 • (K + K + K)`. -/
 theorem half_le_cylinder
-    (hL : ∀ (n : ℕ) (μ : Measure (Fin n → ℝ)), IsProbabilityMeasure μ →
-      (∃ S : Set (Fin n → ℝ), IsCompact S ∧ μ Sᶜ = 0) →
-      (∀ f : (Fin n → ℝ) → ℝ, ConvexOn ℝ univ f →
-        Integrable f (Measure.pi fun _ : Fin n => gaussianReal 0 1) →
-        ∫ x, f x ∂μ ≤ ∫ x, f x ∂(Measure.pi fun _ : Fin n => gaussianReal 0 1)) →
-      ∀ A : Set (Fin n → ℝ), IsCompact A → Balanced ℝ A →
-        (0.99 : ℝ≥0∞) ≤ (Measure.pi fun _ : Fin n => gaussianReal 0 1) A →
-        (1 / 2 : ℝ≥0∞) ≤ μ (A + A + A))
+    (hL : FiniteGaussianLanding)
     {K : Set (ℕ → ℝ)} (hK : IsCompact K) (hKb : Balanced ℝ K)
     (hKm : (0.99 : ℝ≥0∞) ≤ Green54.gaussianMeasureInf K)
     (ν : Measure (ℕ → ℝ)) [IsProbabilityMeasure ν] {Q : Set (ℕ → ℝ)} (hQ : IsCompact Q)
@@ -789,14 +780,7 @@ theorem measure_D (B : Set (ℕ → ℝ)) (hBm : MeasurableSet B)
 
 /-- Passing to the limit along the cylinders: `ν` gives mass at least `1/2` to `3 (K + K + K)`. -/
 theorem half_le_T
-    (hL : ∀ (n : ℕ) (μ : Measure (Fin n → ℝ)), IsProbabilityMeasure μ →
-      (∃ S : Set (Fin n → ℝ), IsCompact S ∧ μ Sᶜ = 0) →
-      (∀ f : (Fin n → ℝ) → ℝ, ConvexOn ℝ univ f →
-        Integrable f (Measure.pi fun _ : Fin n => gaussianReal 0 1) →
-        ∫ x, f x ∂μ ≤ ∫ x, f x ∂(Measure.pi fun _ : Fin n => gaussianReal 0 1)) →
-      ∀ A : Set (Fin n → ℝ), IsCompact A → Balanced ℝ A →
-        (0.99 : ℝ≥0∞) ≤ (Measure.pi fun _ : Fin n => gaussianReal 0 1) A →
-        (1 / 2 : ℝ≥0∞) ≤ μ (A + A + A))
+    (hL : FiniteGaussianLanding)
     {K : Set (ℕ → ℝ)} (hK : IsCompact K) (hKb : Balanced ℝ K)
     (hKm : (0.99 : ℝ≥0∞) ≤ Green54.gaussianMeasureInf K)
     (ν : Measure (ℕ → ℝ)) [IsProbabilityMeasure ν] {Q : Set (ℕ → ℝ)} (hQ : IsCompact Q)
@@ -835,14 +819,7 @@ theorem half_le_T
 /-- **Talagrand's convexity conjecture in the form of Green's Problem 54**, conditional on the
 landing property `hL` of measures dominated by the Gaussian in the convex order. -/
 theorem green54_of_landing
-    (hL : ∀ (n : ℕ) (μ : Measure (Fin n → ℝ)), IsProbabilityMeasure μ →
-      (∃ S : Set (Fin n → ℝ), IsCompact S ∧ μ Sᶜ = 0) →
-      (∀ f : (Fin n → ℝ) → ℝ, ConvexOn ℝ univ f →
-        Integrable f (Measure.pi fun _ : Fin n => gaussianReal 0 1) →
-        ∫ x, f x ∂μ ≤ ∫ x, f x ∂(Measure.pi fun _ : Fin n => gaussianReal 0 1)) →
-      ∀ A : Set (Fin n → ℝ), IsCompact A → Balanced ℝ A →
-        (0.99 : ℝ≥0∞) ≤ (Measure.pi fun _ : Fin n => gaussianReal 0 1) A →
-        (1 / 2 : ℝ≥0∞) ≤ μ (A + A + A)) :
+    (hL : FiniteGaussianLanding) :
     ∀ K : Set (ℕ → ℝ), IsCompact K → Balanced ℝ K →
       (0.99 : ℝ≥0∞) ≤ Green54.gaussianMeasureInf K →
       ∃ C : Set (ℕ → ℝ), IsCompact C ∧ Convex ℝ C ∧ C ⊆ (10 : ℕ) • K ∧
@@ -980,115 +957,6 @@ theorem green54_of_landing
     simp at hhalf
 
 end ModMain
-
-section ModThree
-
-open MeasureTheory ProbabilityTheory Filter Topology Set
-open scoped Pointwise ENNReal
-
-/-- **The Three Gaussians theorem** (Hua–Song–Tudose, arXiv:2605.10908v2, Theorem 1.1), stated for
-compactly supported laws: a probability measure `μ` on `ℝⁿ` which is dominated in the convex order
-by the standard Gaussian measure `γₙ` is the law of a sum `G₁ + G₂ + G₃` of three (coupled) standard
-Gaussian vectors.  The coupling is encoded by a measure `π` on `ℝⁿ × ℝⁿ × ℝⁿ` whose three marginals
-are `γₙ` and whose image under `(x, y, z) ↦ x + y + z` is `μ`. -/
-def ThreeGaussians : Prop :=
-  ∀ (n : ℕ) (μ : Measure (Fin n → ℝ)), IsProbabilityMeasure μ →
-    (∃ S : Set (Fin n → ℝ), IsCompact S ∧ μ Sᶜ = 0) →
-    (∀ f : (Fin n → ℝ) → ℝ, ConvexOn ℝ univ f →
-      Integrable f (Measure.pi fun _ : Fin n => gaussianReal 0 1) →
-      ∫ x, f x ∂μ ≤ ∫ x, f x ∂(Measure.pi fun _ : Fin n => gaussianReal 0 1)) →
-    ∃ π : Measure ((Fin n → ℝ) × (Fin n → ℝ) × (Fin n → ℝ)),
-      π.map (fun p => p.1) = Measure.pi (fun _ : Fin n => gaussianReal 0 1) ∧
-      π.map (fun p => p.2.1) = Measure.pi (fun _ : Fin n => gaussianReal 0 1) ∧
-      π.map (fun p => p.2.2) = Measure.pi (fun _ : Fin n => gaussianReal 0 1) ∧
-      π.map (fun p => p.1 + p.2.1 + p.2.2) = μ
-
-/-- The union bound: a sum of three standard Gaussian vectors lands in `A + A + A` with
-probability at least `1 - 3 (1 - γₙ(A))`. -/
-theorem landing_of_threeGaussians (h3 : ThreeGaussians) :
-    ∀ (n : ℕ) (μ : Measure (Fin n → ℝ)), IsProbabilityMeasure μ →
-      (∃ S : Set (Fin n → ℝ), IsCompact S ∧ μ Sᶜ = 0) →
-      (∀ f : (Fin n → ℝ) → ℝ, ConvexOn ℝ univ f →
-        Integrable f (Measure.pi fun _ : Fin n => gaussianReal 0 1) →
-        ∫ x, f x ∂μ ≤ ∫ x, f x ∂(Measure.pi fun _ : Fin n => gaussianReal 0 1)) →
-      ∀ A : Set (Fin n → ℝ), IsCompact A → Balanced ℝ A →
-        (0.99 : ℝ≥0∞) ≤ (Measure.pi fun _ : Fin n => gaussianReal 0 1) A →
-        (1 / 2 : ℝ≥0∞) ≤ μ (A + A + A) := by
-  intro n μ hμ hcpt hdom A hAc _ hAm
-  obtain ⟨π, h1, h2, h3', h4⟩ := h3 n μ hμ hcpt hdom
-  set γn : Measure (Fin n → ℝ) := Measure.pi (fun _ : Fin n => gaussianReal 0 1) with hγn
-  have hγn1 : IsProbabilityMeasure γn := by rw [hγn]; infer_instance
-  have hf1 : Measurable (fun p : (Fin n → ℝ) × (Fin n → ℝ) × (Fin n → ℝ) => p.1) := measurable_fst
-  have hf2 : Measurable (fun p : (Fin n → ℝ) × (Fin n → ℝ) × (Fin n → ℝ) => p.2.1) :=
-    measurable_fst.comp measurable_snd
-  have hf3 : Measurable (fun p : (Fin n → ℝ) × (Fin n → ℝ) × (Fin n → ℝ) => p.2.2) :=
-    measurable_snd.comp measurable_snd
-  have hsum : Measurable (fun p : (Fin n → ℝ) × (Fin n → ℝ) × (Fin n → ℝ) => p.1 + p.2.1 + p.2.2) :=
-    (hf1.add hf2).add hf3
-  have hπ1 : IsProbabilityMeasure π := by
-    constructor
-    have := Measure.map_apply (μ := π) hf1 MeasurableSet.univ
-    rw [h1, measure_univ, Set.preimage_univ] at this
-    exact this.symm
-  have hAmeas : MeasurableSet A := hAc.measurableSet
-  have hAr : (0.99 : ℝ) ≤ γn.real A := le_real_of_ofScientific_le γn A _ _ _ hAm
-  have hAcr : γn.real Aᶜ ≤ 0.01 := by
-    rw [probReal_compl_eq_one_sub hAmeas]
-    linarith
-  -- the three bad events
-  have hb1 : π.real ((fun p : (Fin n → ℝ) × (Fin n → ℝ) × (Fin n → ℝ) => p.1) ⁻¹' Aᶜ)
-      = γn.real Aᶜ := by
-    rw [measureReal_def, ← Measure.map_apply hf1 hAmeas.compl, h1, measureReal_def]
-  have hb2 : π.real ((fun p : (Fin n → ℝ) × (Fin n → ℝ) × (Fin n → ℝ) => p.2.1) ⁻¹' Aᶜ)
-      = γn.real Aᶜ := by
-    rw [measureReal_def, ← Measure.map_apply hf2 hAmeas.compl, h2, measureReal_def]
-  have hb3 : π.real ((fun p : (Fin n → ℝ) × (Fin n → ℝ) × (Fin n → ℝ) => p.2.2) ⁻¹' Aᶜ)
-      = γn.real Aᶜ := by
-    rw [measureReal_def, ← Measure.map_apply hf3 hAmeas.compl, h3', measureReal_def]
-  set S : Set ((Fin n → ℝ) × (Fin n → ℝ) × (Fin n → ℝ)) :=
-    (fun p => p.1 + p.2.1 + p.2.2) ⁻¹' (A + A + A) with hS
-  have hAAA : IsCompact (A + A + A) := (hAc.add hAc).add hAc
-  have hSm : MeasurableSet S := hsum hAAA.measurableSet
-  have hsub : Sᶜ ⊆ ((fun p : (Fin n → ℝ) × (Fin n → ℝ) × (Fin n → ℝ) => p.1) ⁻¹' Aᶜ)
-      ∪ ((fun p : (Fin n → ℝ) × (Fin n → ℝ) × (Fin n → ℝ) => p.2.1) ⁻¹' Aᶜ)
-      ∪ ((fun p : (Fin n → ℝ) × (Fin n → ℝ) × (Fin n → ℝ) => p.2.2) ⁻¹' Aᶜ) := by
-    intro p hp
-    by_contra hcon
-    have ha : p.1 ∈ A := by
-      by_contra h
-      exact hcon (Or.inl (Or.inl h))
-    have hb : p.2.1 ∈ A := by
-      by_contra h
-      exact hcon (Or.inl (Or.inr h))
-    have hc : p.2.2 ∈ A := by
-      by_contra h
-      exact hcon (Or.inr h)
-    exact hp (add_mem_add (add_mem_add ha hb) hc)
-  have hSc : π.real Sᶜ ≤ 0.03 := by
-    have := (measureReal_mono (μ := π) hsub).trans ((measureReal_union_le _ _).trans
-      (add_le_add_left (measureReal_union_le _ _) _))
-    rw [hb1, hb2, hb3] at this
-    linarith
-  have hSr : (0.97 : ℝ) ≤ π.real S := by
-    have := probReal_compl_eq_one_sub (μ := π) hSm
-    linarith
-  have hμS : μ.real (A + A + A) = π.real S := by
-    rw [measureReal_def, ← h4, Measure.map_apply hsum hAAA.measurableSet, measureReal_def]
-  have hhalf : (1 / 2 : ℝ≥0∞) = ENNReal.ofReal (1 / 2) := by
-    rw [ENNReal.ofReal_div_of_pos two_pos]
-    simp
-  rw [hhalf, ENNReal.ofReal_le_iff_le_toReal (measure_ne_top μ _), ← measureReal_def, hμS]
-  linarith
-
-/-- **Green's Problem 54 (Talagrand's convexity conjecture), conditional on the Three Gaussians
-theorem.** -/
-theorem green54_of_threeGaussians (h3 : ThreeGaussians) :
-    (∀ K : Set (ℕ → ℝ), IsCompact K → Balanced ℝ K → (0.99 : ENNReal) ≤
-    Green54.gaussianMeasureInf K → ∃ C : Set (ℕ → ℝ), IsCompact C ∧ Convex ℝ C ∧ C ⊆ (10 : ℕ) • K ∧
-    (0.01 : ENNReal) ≤ Green54.gaussianMeasureInf C) :=
-  green54_of_landing (landing_of_threeGaussians h3)
-
-end ModThree
 
 section ModLse
 
@@ -2769,14 +2637,7 @@ measure on `ℝⁿ` dominated by the Gaussian in the convex order gives mass at 
 `A + A + A` whenever `A` is a balanced compact set with `γₙ(A) ≥ 0.99`.  (Discretise, contract by
 `1 - ε`, apply the entropic coupling and the union bound, then let the mesh go to zero.) -/
 theorem landing_of_twoGaussians (h2 : TwoGaussians) :
-    ∀ (n : ℕ) (μ : Measure (Fin n → ℝ)), IsProbabilityMeasure μ →
-      (∃ S : Set (Fin n → ℝ), IsCompact S ∧ μ Sᶜ = 0) →
-      (∀ f : (Fin n → ℝ) → ℝ, ConvexOn ℝ univ f →
-        Integrable f (Measure.pi fun _ : Fin n => gaussianReal 0 1) →
-        ∫ x, f x ∂μ ≤ ∫ x, f x ∂(Measure.pi fun _ : Fin n => gaussianReal 0 1)) →
-      ∀ A : Set (Fin n → ℝ), IsCompact A → Balanced ℝ A →
-        (0.99 : ℝ≥0∞) ≤ (Measure.pi fun _ : Fin n => gaussianReal 0 1) A →
-        (1 / 2 : ℝ≥0∞) ≤ μ (A + A + A) := by
+    FiniteGaussianLanding := by
   intro n μ hμ hcpt hdom A hAc hAb hAm
   classical
   obtain ⟨S, hS, hμS⟩ := hcpt
@@ -3391,23 +3252,6 @@ theorem tilted_lipschitz_mgf_mul {n : ℕ} (μ : Measure (Fin n → ℝ)) [NeZer
   rw [mgf_tilted_ratio, mgf_tilted_ratio, div_mul_div_comm, div_le_iff₀ (mul_pos hZ hZ)]
   simpa [pow_two, f] using hs
 
-/-- The sharp directional Poincaré constant for a Lipschitz observable of a log-concave
-tilt, assuming the midpoint Prékopa–Leindler inequality for the reference law. -/
-theorem tilted_lipschitz_variance {n : ℕ} (μ : Measure (Fin n → ℝ)) [NeZero μ]
-    (hPL : SharpGaussianMidpoint n μ) (A X : (Fin n → ℝ) → ℝ) (L : ℝ)
-    (hA : Continuous A) (hAc : ConcaveOn ℝ univ A) (hX : Continuous X)
-    (hLip : ∀ z w, |X z - X w| ≤ L * Real.sqrt (∑ i, (z i - w i) ^ 2))
-    (hI : ∀ t : ℝ, Integrable (fun z => Real.exp (A z + t * X z)) μ) :
-    variance X (μ.tilted A) ≤ L ^ 2 := by
-  have hi : Integrable (fun z => Real.exp (A z)) μ := by simpa using (hI 0)
-  have : IsProbabilityMeasure (μ.tilted A) := isProbabilityMeasure_tilted hi
-  apply variance_le_of_mgf_mul
-  · intro t
-    apply mgf_pos_iff.mp
-    rw [mgf_tilted_ratio]
-    exact div_pos (integral_exp_pos (hI t)) (integral_exp_pos hi)
-  · exact tilted_lipschitz_mgf_mul μ hPL A X L hA hAc hX hLip hI
-
 /-- A symmetric MGF bound gives uniform control of the third absolute
 centered moment at its natural scale. -/
 theorem abs_third_central_moment_le_of_mgf_mul {Ω : Type*} [MeasurableSpace Ω]
@@ -3527,14 +3371,6 @@ theorem gaussian_tilt_lipschitz_moments_memLp {n : ℕ} (A X : (Fin n → ℝ) �
     rw [he]
     simp
   · exact abs_third_central_moment_le_of_mgf_mul _ _ hpos hIX hMG
-
-theorem gaussian_tilt_lipschitz_moments {n : ℕ} (A X : (Fin n → ℝ) → ℝ)
-    {K L : ℝ} (hL : 0 ≤ L) (hAc : ConcaveOn ℝ univ A)
-    (hA : ∀ z w, |A z - A w| ≤ K * ‖z - w‖)
-    (hX : ∀ z w, |X z - X w| ≤ L * Real.sqrt (∑ i, (z i - w i) ^ 2)) :
-    let μ := (Measure.pi fun _ : Fin n => gaussianReal 0 1).tilted A
-    variance X μ ≤ L ^ 2 ∧ (∫ z, |X z - ∫ w, X w ∂μ|^3 ∂μ) ≤ 12 * Real.exp 1 * L ^ 3 :=
-  (gaussian_tilt_lipschitz_moments_memLp A X hL hAc hA hX).2
 
 end ModHeatCov
 
@@ -4088,15 +3924,6 @@ theorem bridgeLogWeight_continuous {n : ℕ} {ψ : (Fin n → ℝ) → ℝ} {L :
   exact (bridgeLogWeight_lipschitz hc hL s x y).trans
     (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal L) (norm_nonneg _))
 
-theorem bridgeEndpoint_markov {n : ℕ} {ψ : (Fin n → ℝ) → ℝ} {L : ℝ} (hc : Continuous ψ)
-    (hL : ∀ u v, |ψ u - ψ v| ≤ L * ‖u - v‖) (s : ℝ≥0) :
-    IsMarkovKernel (bridgeEndpoint (potentialWeight ψ) s) := by
-  refine doobStep_markov _ (measurable_potentialWeight hc) (fun x => ?_) (fun x => ?_)
-  · change heatWeight _ _ _ ≠ 0
-    rw [heatWeight_exp_log hc hL]; exact (ENNReal.ofReal_pos.mpr (Real.exp_pos _)).ne'
-  · change heatWeight _ _ _ ≠ ∞
-    rw [heatWeight_exp_log hc hL]; exact ENNReal.ofReal_ne_top
-
 theorem bridgeStep_markov {n : ℕ} {ψ : (Fin n → ℝ) → ℝ} {L : ℝ} (hc : Continuous ψ)
     (hL : ∀ u v, |ψ u - ψ v| ≤ L * ‖u - v‖) (s t : ℝ≥0) :
     IsMarkovKernel (bridgeStep (potentialWeight ψ) s t) := by
@@ -4446,20 +4273,13 @@ open scoped NNReal RealInnerProductSpace MatrixOrder Matrix.Norms.L2Operator
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-local instance : MeasurableSpace (Matrix ι ι ℝ) :=
-  inferInstanceAs (MeasurableSpace (ι → ι → ℝ))
-
-omit [Fintype ι] in
-local instance [Countable ι] : BorelSpace (Matrix ι ι ℝ) :=
-  inferInstanceAs (BorelSpace (ι → ι → ℝ))
-
 /-- The centered Gaussian with a measurable positive semidefinite covariance matrix
 depends measurably on the parameter, including at singular covariances. -/
 theorem measurable_centered_multivariateGaussian {α : Type*} [MeasurableSpace α]
     (R : α → Matrix ι ι ℝ) (hR : ∀ i j, Measurable (fun a => R a i j)) (hpos : ∀ a, (R
       a).PosSemidef) :
     Measurable (fun a => multivariateGaussian (0 : EuclideanSpace ℝ ι) (R a)) := by
-  have hRm : Measurable R := Measurable.of_eval fun i => Measurable.of_eval (hR i)
+  have hRm : Measurable R := Measurable.of_eval_matrix R hR
   have hs : Measurable (fun a => CFC.sqrt (R a)) := by
     let p := {A : Matrix ι ι ℝ | 0 ≤ A}
     have h : Continuous (fun A : p => CFC.sqrt A.val) :=
@@ -4505,29 +4325,10 @@ noncomputable def compensatedPair (p : EuclideanSpace ℝ ι × EuclideanSpace �
   ((2⁻¹ : ℝ) • p.1 + p.2, (2⁻¹ : ℝ) • p.1 - p.2)
 
 omit [Fintype ι] [DecidableEq ι] in
-theorem measurable_compensatedPair [Finite ι] : Measurable (compensatedPair (ι := ι)) := by
-  let := Fintype.ofFinite ι
-  unfold compensatedPair
-  fun_prop
-
-omit [Fintype ι] [DecidableEq ι] in
 @[simp] theorem compensatedPair_sum (p : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     (compensatedPair p).1 + (compensatedPair p).2 = p.1 := by
   unfold compensatedPair
   module
-
-/-- The pair can be sampled conditionally on any measurable past state. -/
-noncomputable def compensatedKernel {α : Type*} [MeasurableSpace α]
-    (κ : Kernel α (EuclideanSpace ℝ ι)) (R : α → Matrix ι ι ℝ) (hR : ∀ i j, Measurable (fun a =>
-      R a i j))
-    (hpos : ∀ a, (R a).PosSemidef) : Kernel α (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :=
-  (κ.prod (compensationNoiseKernel R hR hpos)).map compensatedPair
-
-instance {α : Type*} [MeasurableSpace α]
-    (κ : Kernel α (EuclideanSpace ℝ ι)) [IsMarkovKernel κ] (R : α → Matrix ι ι ℝ)
-    (hR : ∀ i j, Measurable (fun a => R a i j)) (hpos : ∀ a, (R a).PosSemidef) :
-    IsMarkovKernel (compensatedKernel κ R hR hpos) := Kernel.IsMarkovKernel.map _
-      measurable_compensatedPair
 
 /-- Projected first and second moments after adding or subtracting the independent
 Gaussian compensation. The scalar `c` is normally either `1` or `-1`. -/
@@ -4562,17 +4363,6 @@ theorem compensated_projection_moments (μ : Measure (EuclideanSpace ℝ ι)) [I
     simp [integral_const_mul, hμI, hνI]
   · rw [variance_add_prod hf hg, variance_const_mul, variance_const_mul, hc, one_mul, hv]
     norm_num [L]
-
-/-- Pushing the compensated increment pair forward by addition recovers
-the prescribed conditional increment distribution. -/
-theorem compensatedKernel_sum {α : Type*} [MeasurableSpace α]
-    (κ : Kernel α (EuclideanSpace ℝ ι)) [IsMarkovKernel κ] (R : α → Matrix ι ι ℝ)
-    (hR : ∀ i j, Measurable (fun a => R a i j)) (hpos : ∀ a, (R a).PosSemidef)
-    (a : α) :
-    ((compensatedKernel κ R hR hpos) a).map (fun p => p.1 + p.2) = κ a := by
-  rw [compensatedKernel, Kernel.map_apply _ measurable_compensatedPair,
-    Kernel.prod_apply, Measure.map_map (by fun_prop) measurable_compensatedPair]
-  simp [Function.comp_def]
 
 /-- Covariance deficit after splitting an increment in half. -/
 noncomputable def covarianceDeficit (δ : ℝ) (μ : Measure (EuclideanSpace ℝ ι)) : Matrix ι ι ℝ :=
@@ -5003,7 +4793,7 @@ noncomputable def walkStep (ρ : Measure (WalkState α ι))
 
 theorem walkStep_prob {ρ : Measure (WalkState α ι)} [IsProbabilityMeasure ρ]
     (T : Kernel α (α × EuclideanSpace ℝ ι)) [IsMarkovKernel T]
-    {f g : α → EuclideanSpace ℝ ι} (_hf : Measurable f) (_hg : Measurable g) :
+    {f g : α → EuclideanSpace ℝ ι} :
     IsProbabilityMeasure (walkStep ρ T f g) := by
   unfold walkStep
   infer_instance
@@ -5016,10 +4806,10 @@ noncomputable def walkLaw (x₀ : α) (T : ℕ → Kernel α (α × EuclideanSpa
 
 theorem walkLaw_prob (x₀ : α) (T : ℕ → Kernel α (α × EuclideanSpace ℝ ι))
     [∀ k, IsMarkovKernel (T k)] (M : ℕ → α → EuclideanSpace ℝ ι)
-    (hM : ∀ k, Measurable (M k)) (k : ℕ) : IsProbabilityMeasure (walkLaw x₀ T M k) := by
+    (k : ℕ) : IsProbabilityMeasure (walkLaw x₀ T M k) := by
   induction k with
   | zero => unfold walkLaw; infer_instance
-  | succ k ih => exact walkStep_prob (T k) (hM k) (hM (k + 1))
+  | succ k ih => exact walkStep_prob (T k)
 
 /-- The site marginal evolves by the site marginal of the transition kernel. -/
 theorem walkStep_fst [Finite ι] (ρ : Measure (WalkState α ι)) [IsProbabilityMeasure ρ]
@@ -5052,7 +4842,7 @@ theorem walkLaw_sum [Finite ι] (x₀ : α) (T : ℕ → Kernel α (α × Euclid
     simp
   | succ k ih =>
     let ρ := walkLaw x₀ T M k
-    have : IsProbabilityMeasure ρ := walkLaw_prob _ _ _ hM _
+    have : IsProbabilityMeasure ρ := walkLaw_prob _ _ _ _
     let η : Kernel (WalkState α ι) (α × EuclideanSpace ℝ ι) := (T k).comap Prod.fst measurable_fst
     change ∀ᵐ p ∂(ρ ⊗ₘ η).map (walkUpdate (M k) (M (k + 1))), _
     rw [ae_map_iff (measurable_walkUpdate (hM k) (hM (k + 1))).aemeasurable
@@ -5079,7 +4869,7 @@ theorem walkLaw_fst [Finite ι] (x₀ : α) (T : ℕ → Kernel α (α × Euclid
   induction N with
   | zero => simp [walkLaw, hz, Measure.map_dirac' measurable_fst]
   | succ k ih =>
-    have := walkLaw_prob x₀ T M hM k
+    have := walkLaw_prob x₀ T M k
     rw [walkLaw, walkStep_fst _ _ (hM k) (hM (k + 1)), ih (fun j hj => hnext j (Nat.lt_succ_of_lt
       hj))]
     exact hnext _ (Nat.lt_succ_self k)
@@ -5159,7 +4949,7 @@ theorem walkLaw_phase_bound [Finite ι] (x₀ : α) (T : ℕ → Kernel α (α �
     simp
   · exact_mod_cast (show ‖1 - v / 2‖ ≤ 1 from hv)
   · intro k hk
-    have := walkLaw_prob x₀ T M hM k
+    have := walkLaw_prob x₀ T M k
     exact walkStep_phase_bound _ (T k) (hM k) (hM (k + 1)) L v (b k) (hlocal k hk)
 
 variable [Fintype ι]
@@ -5448,7 +5238,7 @@ theorem gaussian_sum_of_walk_bounds {n : ℕ} (m : Fin n → ℝ) (μ : Probabil
     ∃ π : Measure ((Fin n → ℝ) × (Fin n → ℝ)), π.map Prod.fst = gaussianIncrements n 1 ∧
       π.map Prod.snd = gaussianIncrements n 1 ∧ π.map (fun q => m + (q.1 + q.2)) = μ := by
   let ρ := fun N => walkLaw 0 (T N) (M N) N
-  have hρ N : IsProbabilityMeasure (ρ N) := walkLaw_prob _ _ _ (hM N) _
+  have hρ N : IsProbabilityMeasure (ρ N) := walkLaw_prob _ _ _ _
   let R := fun p : WalkState (Fin n → ℝ) (Fin n) => (ofLp p.2.1, ofLp p.2.2)
   have hR : Measurable R := by
     exact ((PiLp.continuous_ofLp 2 _).measurable.comp (measurable_fst.comp measurable_snd)).prodMk
