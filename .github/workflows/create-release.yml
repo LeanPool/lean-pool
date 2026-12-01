@@ -1,22 +1,52 @@
 name: Create Release
 
+# Do not add a `paths` filter. GitHub matches one against only the first 3,000
+# changed files, and `lean-toolchain` sorts after `LeanPool/`, so a large version
+# bump would skip its own release (v4.36.0 did). Each push instead checks whether
+# the current toolchain has a release, so a later push also makes up a missed one.
 on:
   push:
     branches:
-      - 'main'
-      - 'master'
-    paths:
-      - 'lean-toolchain'
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: create-release
+  cancel-in-progress: false
 
 jobs:
-  lean-release-tag:
-    name: Add Lean release tag
+  release:
+    name: Release each new Lean version
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-    - name: lean-release-tag action
-      uses: leanprover-community/lean-release-tag@9ca7ed09e240259871327bfc3a3a8d8c4bcb41aa
-      with:
-        do-release: true
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          sparse-checkout: lean-toolchain
+          sparse-checkout-cone-mode: false
+      - name: Create the release if it does not exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's|^leanprover/lean4:\(v[0-9].*\)$|\1|p' lean-toolchain)"
+          if [ -z "$version" ]; then
+            echo "The toolchain is not a Lean release; nothing to publish."
+            exit 0
+          fi
+          # Assigned first so that a failed request stops the job instead of
+          # looking like a missing release.
+          releases="$(gh release list --limit 1000 --json tagName --jq '.[].tagName')"
+          if grep -Fxq -- "$version" <<< "$releases"; then
+            echo "$version is already released."
+            exit 0
+          fi
+          gh release create "$version" --target "$GITHUB_SHA" --title "$version" \
+            --notes "Automated release for Lean version $version"
