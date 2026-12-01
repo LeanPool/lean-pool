@@ -264,6 +264,8 @@ MSC: 14P10, 90C22, 12D15
 
 Sum-of-squares proofs with their degrees and sizes, pseudo-expectations and pseudo-distributions,
 exact and approximate soundness, and a toolkit of sum-of-squares proofs of classical inequalities.
-See `SumOfSquares/README.md` for the design and a map of the files. The sum-of-squares algorithm on
-Turing machines is the separate package in `solver/`.
+The [upstream design guide](https://github.com/raresbuhai/sos-lean/blob/13b34721bc0969efa46f814a7f72c2f7605da988/SumOfSquares/README.md)
+describes the proof calculus and maps the source files.
+The [upstream solver](https://github.com/raresbuhai/sos-lean/tree/13b34721bc0969efa46f814a7f72c2f7605da988/solver)
+is a separate package outside the Lean Pool import.
 -/

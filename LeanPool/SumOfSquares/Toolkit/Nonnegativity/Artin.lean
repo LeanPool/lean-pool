@@ -25,8 +25,9 @@ public import TauCeti.Algebra.Order.Ring.Ordering.Semireal
   on `ℝⁿ` is a sum of squares of rational functions: `h² f` is a sum of squares of polynomials
   for some nonzero polynomial `h`.
 
-**Proof** (Artin's). A sum of squares `s` of the field `K = ℝ(x)` of rational functions clears
-to a sum of squares of polynomials: `b² s = t` for a nonzero polynomial `b` and a sum of squares
+**Proof.** This formalization adapts Artin's argument [Art27] using Tarski transfer [Tar51].
+A sum of squares `s` in the rational function field `K = ℝ(x)` clears to a sum of squares of
+polynomials: `b² s = t` for a nonzero polynomial `b` and a sum of squares
 `t` of polynomials. So `-1` is not a sum of squares in `K` (`-b² = t` fails at a real point where
 `b ≠ 0`), and the sums of squares of `K` form a preordering. If `f` is not one of them, adjoining
 `-f` gives a preordering (TauCeti's `Subsemiring.IsPreordering.isPreordering_adjoin`), which
@@ -42,6 +43,7 @@ in `K`, and `b² f = t` for a nonzero polynomial `b` and a sum of squares `t` of
   Emerging Applications of Algebraic Geometry, IMA Vol. Math. Appl. 149, Springer (2009).
 * [Art27] E. Artin, *Über die Zerlegung definiter Funktionen in Quadrate*, Abh. Math. Sem. Univ.
   Hamburg 5 (1927).
+* [Tar51] A. Tarski, *A Decision Method for Elementary Algebra and Geometry*, RAND R-109 (1951).
 -/
 
 @[expose] public section
