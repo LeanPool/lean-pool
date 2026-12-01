@@ -32,17 +32,23 @@ main_results:
     The dynamic programming recurrence attains the least cost among warping
     paths for cell costs in a linearly ordered additive commutative monoid
     with monotone addition.
+  source_ref: Maruthachalam, arXiv:2611.41065v1, Theorem 2.
 - declaration: DTW.lbKeoghRegion_le_dtwRegion
   informal: >-
     The envelope lower bound holds for any admissible region and for sequences
-    of unequal lengths when local cost is a nonnegative monotone function of
-    absolute difference.
+    of unequal lengths when local cost is a function of absolute difference
+    that is nonnegative and nondecreasing on nonnegative inputs.
+  source_ref: Maruthachalam, arXiv:2611.41065v1, Theorem 8.
 - declaration: DTW.lbKim_le_dtw
   informal: >-
-    The maximum of the endpoint and extremal-value bounds is a lower bound
-    for dynamic time warping with nonnegative monotone local cost.
+    For real sequences and local cost f of the absolute difference, with f
+    nonnegative and nondecreasing on nonnegative inputs, the maximum cost
+    among the corresponding first elements, last elements, maxima, and minima
+    is a lower bound for dynamic time warping.
+  source_ref: Maruthachalam, arXiv:2611.41065v1, Theorem 7(2).
 - declaration: DTW.dtwFast_eq_table
   informal: The executable row-by-row computation returns the recurrence value.
+  source_ref: Maruthachalam, arXiv:2611.41065v1, section 7.
 tags:
 - dynamic programming
 - verified algorithms

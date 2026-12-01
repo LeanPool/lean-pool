@@ -28,18 +28,19 @@ sequences of the same length and a Sakoe–Chiba band of half-width `w`, build t
   `LB_Keogh(x, y) = ∑ⱼ f (dist(y j, [L j, U j])) ≤ DTW_w(x, y)`,
 
 where `DTW_w` is DTW restricted to the band and the local cost is `f |a - b|` with `f` monotone
-and nonnegative on `[0,∞)`. The paper's Eq. (9) is the case `f t = t²`, under a square root.
+and nonnegative on `[0,∞)`. This is the band specialization of Maruthachalam (arXiv:2611.41065v1,
+Theorem 8). Keogh and Ratanamahatana's Proposition 1 uses squared costs and an outer square root.
 
 ## Main results
 * `DTW.IsWarpingPath.nodup`: a warping path visits no cell twice.
 * `DTW.lbKeoghRegion_le_dtwRegion`: **for any global constraint `R`** (Sakoe–Chiba, Itakura, …)
   and sequences of possibly different lengths, the envelope-based LB_Keogh is a lower bound for
   `R`-constrained DTW. The envelope of column `j` is `{x k : k ≤ m, R k j}`.
-* `DTW.lbKeogh_le_dtwBand`: the Sakoe–Chiba instance, as in KAIS 2005.
-* `DTW.lbYi_le_dtw`: LB_Yi (Yi, Jagadish & Faloutsos, ICDE 1998, as described in KAIS 2005, p. 8).
-  Points of `y` above `max x` or below `min x` each contribute at least their distance to that
-  range. This is the unconstrained instance `R = ⊤`, where the envelope is the global
-  `[min x, max x]`.
+* `DTW.lbKeogh_le_dtwBand`: the Sakoe–Chiba specialization of Maruthachalam, Theorem 8.
+* `DTW.lbYi_le_dtw`: a one-sided variant motivated by the KAIS 2005 discussion of LB_Yi (§3.2).
+  It counts deviations of `y` from the global range `[min x, max x]`, using the unconstrained
+  region. Yi, Jagadish and Faloutsos (ICDE 1998, §4.2) use both sequences and cases based on
+  how their ranges intersect.
 * `DTW.lbKeogh_le_dtwBand_sq`: the squared-cost instance (KAIS 2005, Proposition 1, without the
   square root).
 -/
@@ -180,8 +181,8 @@ the envelope is `U j = max {x k : k ≤ n, |k - j| ≤ w}` and `L j = min {…}`
 noncomputable def lbKeogh (f : ℝ → ℝ) (w : ℕ) (x y : ℕ → ℝ) (n : ℕ) : ℝ :=
   lbKeoghRegion (band w) f x y n n
 
-/-- **M5.** LB_Keogh is a lower bound for DTW restricted to the Sakoe–Chiba band, for any
-cost `f |a - b|` with `f` monotone and nonnegative on `[0,∞)` (KAIS 2005, Proposition 1). -/
+/-- The Sakoe–Chiba specialization of Maruthachalam (arXiv:2611.41065v1, Theorem 8).
+The local cost is `f |a - b|` with `f` monotone and nonnegative on `[0,∞)`. -/
 theorem lbKeogh_le_dtwBand (f : ℝ → ℝ) (hf : MonotoneOn f (Set.Ici 0))
     (hf0 : ∀ t, 0 ≤ t → 0 ≤ f t) (w : ℕ) (x y : ℕ → ℝ) (n : ℕ) :
     ((lbKeogh f w x y n : ℝ) : WithTop ℝ) ≤ dtwBand (fun a b => f |a - b|) x y w n n :=
@@ -195,7 +196,7 @@ theorem lbKeogh_le_dtwBand_sq (w : ℕ) (x y : ℕ → ℝ) (n : ℕ) :
   lbKeogh_le_dtwBand (· ^ 2) (fun _ ha _ _ hab => pow_le_pow_left₀ ha hab 2)
     (fun _ _ => sq_nonneg _) w x y n
 
-/-! ### LB_Yi: the unconstrained instance -/
+/-! ### One-sided LB_Yi variant from the unconstrained region -/
 
 /-- With the trivial constraint, constrained DTW is ordinary DTW. -/
 theorem dtwRegion_top {α : Type*} (c : α → α → ℝ) (x y : ℕ → α) (m n : ℕ) :
@@ -218,13 +219,13 @@ theorem lowerR_top (x : ℕ → ℝ) (m j : ℕ) : lowerR (fun _ _ => True) x m 
   · simp only [windowR_top]
   · exact absurd (by rw [windowR_top]; exact ⟨0, by simp⟩) h
 
-/-- LB_Yi for the cost `f |a - b|`: every `y j` outside `[min x, max x]` contributes `f` of its
-distance to that interval. -/
+/-- A one-sided LB_Yi variant motivated by Keogh and Ratanamahatana (§3.2). It sums `f` of the
+distance of each point of `y` to `[min x, max x]`, the range of `x`. -/
 noncomputable def lbYi (f : ℝ → ℝ) (x y : ℕ → ℝ) (m n : ℕ) : ℝ :=
   ∑ j ∈ range (n + 1), f (envDist (seqMin x m) (seqMax x m) (y j))
 
-/-- **LB_Yi** is a lower bound for (unconstrained) DTW, for any cost `f |a - b|` with `f` monotone
-and nonnegative on `[0,∞)`. -/
+/-- The one-sided LB_Yi variant lower-bounds unconstrained DTW for local cost `f |a - b|`
+with `f` monotone and nonnegative on `[0,∞)`. -/
 theorem lbYi_le_dtw (f : ℝ → ℝ) (hf : MonotoneOn f (Set.Ici 0)) (hf0 : ∀ t, 0 ≤ t → 0 ≤ f t)
     (x y : ℕ → ℝ) (m n : ℕ) : lbYi f x y m n ≤ dtw (fun a b => f |a - b|) x y m n := by
   have h := lbKeoghRegion_le_dtwRegion (R := fun _ _ => True) f hf hf0 x y m n

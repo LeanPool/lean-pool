@@ -20,8 +20,9 @@ public import LeanPool.DynamicTimeWarping.Defs
 
 `DTW.table` is the specification: a recursive definition that is exponential if evaluated
 naively. Here we give the standard row-by-row dynamic program, which keeps one row of
-`n + 1` values and performs `O(1)` work per cell, so `O(m · n)` operations in total (this
-cost count is informal; it is not formally proved).
+`n + 1` values and performs `O(1)` work per cell, for `O((m + 1) * (n + 1))` operations on sequences
+with last indices `m` and `n`. The operation count is informal. The recursive row and list
+traversals also use call frames.
 
 * `DTW.firstRow C n = [D(0,0), …, D(0,n)]`;
 * `DTW.stepRow c prev` turns row `i` into row `i + 1`, where `c j = C (i+1) j`;
