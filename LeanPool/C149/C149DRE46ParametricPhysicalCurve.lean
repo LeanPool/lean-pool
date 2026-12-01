@@ -14,12 +14,12 @@ public import LeanPool.C149.C149QubitPhysicalProfileLower
 /-! DRE46: actual fixed-control parametric curved physical equality.
 For d<v<=z1 and every real-time input path x(T)/T->C(v), the supported
 full-coherent exact/budget noisy Umegaki profile divided by T converges to
-Y(v)=B(v)*v+a*mcap(v). The upper uses the same source noise and the accepted
+Y(v)=B(v)*v+a*mcap(v). The upper uses the same source noise and the
 Fin2/repeatedHelper1 coordinate transport. The lower is the actual faithful
 fixed-angle construction at z=v, with its two caps evaluated at C(v).
 No lambda inversion, all-input interval coverage, general-parameter theorem,
 faithful-only supremum equality, scalar globalH evaluation or later branch
-is asserted. All dependency source/object pairs are accepted cold406/focused408/410. -/
+is asserted. -/
 
 @[expose] public section
 

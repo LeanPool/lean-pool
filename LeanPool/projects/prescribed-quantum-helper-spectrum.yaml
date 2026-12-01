@@ -1,10 +1,12 @@
 slug: prescribed-quantum-helper-spectrum
 title: Unequal-noise information profiles with a prescribed quantum helper spectrum
 summary: Formalizes the prescribed-spectrum profile limit for a fixed finite faithful
-  helper under the article's noisy binary preparation model. The selected results also
-  cover qubit branches, a condition-number envelope, repeated-spectrum allocation and
-  rounding, a simultaneous optimizer, and semialgebraicity and algebraic values in
-  fixed finite dimension. Each group retains its stated hypotheses.
+  trace-one helper and noisy binary preparations in canonical qubit coordinates. The
+  selected results cover qubit branches, a condition-number envelope, repeated-spectrum
+  allocation and rounding, and a simultaneous optimizer. In fixed finite dimension,
+  the leading optimum graph on the physical domain is rational semialgebraic. Its
+  values are algebraic when the helper entries and scalar controls, including the
+  input rate, are algebraic.
 branch: quantum information theory
 entry_module: LeanPool.C149
 authors:
@@ -27,26 +29,31 @@ main_declarations:
 - C149Pilot.Algebraic.graph_isRationalSemialgebraic
 main_results:
 - declaration: C149.GeneralPhysicalProfileLimit.four_physical_profiles_tendsto_palomar
-  informal: For the stated preparation model and a fixed finite faithful helper, the
-    four exact and budget, faithful and supported physical profiles have the
-    prescribed leading profile limit at finite input rate.
+  informal: Fix a finite faithful trace-one helper and noisy binary preparations
+    satisfying the article's noise bounds in canonical qubit coordinates. For an
+    eventually nonnegative input path with a finite limiting normalized rate, the
+    normalized exact and budget profiles for both faithful and supported inputs
+    converge to the same prescribed-spectrum matrix optimum.
   source_ref: C149 v0.6, Section 3, Theorem 1.
 - declaration: C149Pilot.Qubit.profile_eq_sixBranchValue
-  informal: The literal qubit matrix optimum agrees with the six-branch formula
-    under the theorem's qubit assumptions.
-  source_ref: C149 v0.6, Section 4, Theorem 2.
+  informal: For nonnegative input rates, the qubit matrix optimum equals a uniform
+    form of the six-branch formula. It includes the equal-eigenvalue and equal-noise
+    cases and extends to zero preparation overlap.
+  source_ref: C149 v0.6, Section 4, Theorem 2 (uniform extension).
 - declaration: C149Pilot.Envelope.contact_unique
-  informal: The normalized contact equation has a unique solution on the stated
-    open interval.
+  informal: For a nontracial qubit helper, overlap 0 < c < 1, and noise exponents
+    0 < α < β, the normalized contact equation has a unique root in (zₛ, 1).
   source_ref: C149 v0.6, Section 5, Theorem 3.
 - declaration: C149Pilot.Allocation.repeated_profile_eq_allocationValue
   informal: The repeated-spectrum profile equals the scalar average allocation
     value under the stated sufficient anchor.
   source_ref: C149 v0.6, Section 6, Theorem 4.
 - declaration: C149Pilot.Optimizer.exists_simultaneous_optimizer_and_dual
-  informal: A simultaneous optimizer and a dual certificate are attained under
-    the stated extra-rate and comparison-effect conditions.
-  source_ref: C149 v0.6, Appendix D.1–D.2.
+  informal: One maximizing tuple realizes the rate and comparison-effect reductions
+    and attains the inner scalar dual minimum. This extends the optimizer and dual
+    analysis to finite positive-definite helpers without trace normalization,
+    overlap 0 ≤ c < 1, noise exponents 0 ≤ α ≤ β, and nonnegative input rate.
+  source_ref: C149 v0.6, Appendix D.1–D.2 (extension).
 - declaration: C149Pilot.Algebraic.graph_isRationalSemialgebraic
   informal: The physical-domain leading optimum graph is rational semialgebraic
     in fixed finite dimension.
