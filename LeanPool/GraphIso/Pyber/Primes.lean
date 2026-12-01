@@ -12,7 +12,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating
 public import Mathlib.Tactic.Linarith
 
 /-!
-# The primes of Lemma 12
+# Prime estimates for the Lean adaptation of Pyber's Lemma 12
 
 Stage 15d. Pyber's Proposition 11 is replaced by Chebyshev's elementary lower bound, in the
 natural-number form of mathlib: `2^N ≤ (N + 1) lcm(1, …, N)`
@@ -76,7 +76,7 @@ theorem card_primesLE_ge {L : ℕ} (hL : 1 ≤ L) : 2 * L ^ 2 + 1 ≤ #(Nat.prim
     Nat.pow_lt_pow_right (by norm_num) h4
   omega
 
-/-- **Odd primes for Lemma 12:** for `L ≥ 1` and `R ≤ 2 L²` there is a set of `R` odd primes,
+/-- For `L ≥ 1` and `R ≤ 2 L²` there is a set of `R` odd primes,
 each at most `64 L³`. -/
 theorem exists_odd_primes {L R : ℕ} (hL : 1 ≤ L) (hR : R ≤ 2 * L ^ 2) :
     ∃ s : Finset ℕ, #s = R ∧ ∀ p ∈ s, p.Prime ∧ p ≠ 2 ∧ p ≤ 64 * L ^ 3 := by
@@ -90,7 +90,7 @@ theorem exists_odd_primes {L R : ℕ} (hL : 1 ≤ L) (hR : R ≤ 2 * L ^ 2) :
   rw [Finset.mem_erase, Nat.mem_primesLE] at hp'
   exact ⟨hp'.2.2, hp'.1, hp'.2.1⟩
 
-/-- **The permutation of Lemma 12:** for a finite set `s` of odd primes with `∑ s ≤ |Λ|`, there
+/-- For a finite set `s` of odd primes with `∑ s ≤ |Λ|`, there
 is an even permutation of `Λ` whose order is divisible by every `p ∈ s`. -/
 theorem exists_mem_alternatingGroup {Λ : Type*} [Fintype Λ] [DecidableEq Λ] (s : Finset ℕ)
     (hs : ∀ p ∈ s, p.Prime ∧ p ≠ 2) (hsum : ∑ p ∈ s, p ≤ Fintype.card Λ) :

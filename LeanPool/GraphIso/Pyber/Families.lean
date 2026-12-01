@@ -19,11 +19,13 @@ public import Mathlib.Order.CompleteLattice.Finset
 
 Stage 15a (`PLAN-15.md` §3, items 4–5).
 
-* **Trivial intersection** (`compA_subset_iUnion_of_iInf`, Pyber's Lemma 5 and Proposition 6 for
-  subdirect products): for a finite family of normal subgroups `N i` with `⨅ i, N i = ⊥`,
+* **Trivial intersection** (`compA_subset_iUnion_of_iInf`), an analogue of Pyber's
+  subdirect-product result for the intrinsic profile `compA`. For a finite family of normal
+  subgroups `N i` with `⨅ i, N i = ⊥`,
   `compA G ⊆ ⋃ i, compA (G ⧸ N i)`. The general form (`compA_subset_biUnion_of_ker`) takes
   homomorphisms `f i : G →* Q i` with subnormal ranges and trivially intersecting kernels; it is
   proved by induction on the family, passing to the kernel of the first homomorphism.
+  [Pyber, Lemma 5 and Proposition 6](https://arxiv.org/pdf/1605.08266v2#page=4).
 * **Joins** (`compA_subset_iUnion_of_iSup`): for a finite family of normal subgroups with
   `⨆ i, N i = ⊤`, `compA G ⊆ ⋃ i, compA (N i)`, from `(H ⊔ L)/L ≅ H/(H ⊓ L)`.
 * **Minimal normal subgroups** (`IsMinNormal`): a nontrivial finite group has one
@@ -88,8 +90,9 @@ theorem compA_subset_biUnion_of_ker {ι : Type*} {Q : ι → Type*} [∀ i, Grou
       rw [comap_iInf]
       rfl
 
-/-- **Pyber's Proposition 6 (subdirect products):** if `⨅ i, N i = ⊥` for a finite family of
-normal subgroups, then `compA G ⊆ ⋃ i, compA (G ⧸ N i)`. -/
+/-- **Analogue of Pyber's Proposition 6 for `compA`.** The paper treats all composition
+factors of a subdirect product. Here trivially intersecting normal subgroups `N i` give
+`compA G ⊆ ⋃ i, compA (G ⧸ N i)`. -/
 theorem compA_subset_iUnion_of_iInf {G : Type*} [Group G] [Finite G] {ι : Type*} [Finite ι]
     (N : ι → Subgroup G) [∀ i, (N i).Normal] (h : ⨅ i, N i = ⊥) :
     compA G ⊆ ⋃ i, compA (G ⧸ N i) := by

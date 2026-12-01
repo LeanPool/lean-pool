@@ -14,11 +14,16 @@ public import LeanPool.GraphIso.Pyber.Imprimitive
 /- Relocated from the upstream GraphIso module tree for Lean Pool. -/
 
 /-!
-# Pyber's Theorem 7: point stabilizers have few abelian composition factors
+# Bounds on abelian composition factors adapted from Pyber's Theorem 7
 
-Stage 15c. For a finite group `G : Type` and a core-free `H ≤ G` of index `n`,
-`|compA H| ≤ 2 λ(n)² + 1` (`ncard_compA_le_of_coreFree`). For a transitive group `G` of degree `n`,
-`|compA G_x| ≤ 2 λ(n)² + 1` and `|compA G| ≤ 2 λ(n)² + λ(n) + 1`.
+Stage 15c. Pyber bounds the number of distinct abelian composition factors of a point stabilizer
+in a transitive permutation group of degree `n` by strictly less than `2 (log₂ n)²`.
+[Pyber, Theorem 7](https://arxiv.org/pdf/1605.08266v2#page=4).
+
+The Lean adaptation bounds the intrinsic profile `compA` using `λ = Nat.log 2`. It gives
+`|compA H| ≤ 2 λ(n)² + 1` for a core-free subgroup `H` of index `n` in a finite group. For a
+faithful transitive action of degree `n` it gives `|compA G_x| ≤ 2 λ(n)² + 1` and, when the
+action is nonempty, `|compA G| ≤ 2 λ(n)² + λ(n) + 1`.
 
 By strong induction on `n`, with `F(m) = 2 λ(m)² + 1`:
 * `H = ⊤`: `G` is trivial.
@@ -30,8 +35,9 @@ By strong induction on `n`, with `F(m) = 2 λ(m)² + 1`:
     `|compA H| ≤ ω(|P|) ≤ λ(d)² + 2 λ(d)`;
   - `P` primitive, nonabelian minimal normal subgroup: `compA P ⊆ compA P_y`, and the induction
     at `d` applies;
-  - `P` imprimitive: Lemma 8 for `P_y` in `P`, and Proposition 3 for `P_y ≤ P`.
-* `H` neither `⊤` nor maximal: Lemma 8.
+  - `P` imprimitive: `exists_ncard_compA_le` for `P_y` in `P`, and `compA_sdiff_subset`
+    (adapted from the proof of Proposition 3) for `P_y ≤ P`.
+* `H` neither `⊤` nor maximal: `exists_ncard_compA_le` (adapted from Lemma 8).
 -/
 
 @[expose] public section
@@ -113,7 +119,7 @@ theorem ncard_compA_le_of_coreFree_aux (n : ℕ) :
     exact Nat.zero_le _
   by_cases hmax : IsCoatom H
   swap
-  · -- Lemma 8
+  · -- Imprimitive reduction adapted from Lemma 8
     obtain ⟨t, b, ht, hb, htb, hle⟩ :=
       exists_ncard_compA_le (fun m => 2 * Nat.log 2 m ^ 2 + 1) ih hc hn htop hmax
     have ha : 1 ≤ Nat.log 2 t := Nat.le_log_of_pow_le Nat.one_lt_two (by omega)
@@ -207,7 +213,7 @@ theorem ncard_compA_le_of_coreFree_aux (n : ℕ) :
       exact hb (hσ.symm.trans hσ')
     obtain ⟨t, b, ht, hb, htb, hle⟩ := exists_ncard_compA_le (fun m => 2 * Nat.log 2 m ^ 2 + 1)
       (fun m hm => ih m (hm.trans hdn)) hPc hPi htopP hmaxP
-    -- Proposition 3 for `P_y ≤ P`
+    -- The prime-divisor inclusion for `P_y ≤ P` comes from the proof of Proposition 3.
     have h3 := compA_sdiff_subset (stabilizer P y')
     rw [hPi] at h3
     have hs : compA P ∪ compA (stabilizer P y') ⊆
@@ -227,15 +233,16 @@ theorem ncard_compA_le_of_coreFree_aux (n : ℕ) :
     have h6 := F_add_add_le ha hb' hs' hL
     omega
 
-/-- **Pyber's Theorem 7**, abstract form: for a finite group `G : Type` and a core-free subgroup
-`H` of index `n`, `|compA H| ≤ 2 λ(n)² + 1`. -/
+/-- **Adaptation of Pyber's Theorem 7 in subgroup-index form.** For a core-free subgroup `H`
+of index `n` in a finite group, `|compA H| ≤ 2 λ(n)² + 1` with `λ = Nat.log 2`. -/
 theorem ncard_compA_le_of_coreFree {G : Type} [Group G] [Finite G] {H : Subgroup G}
     (hc : H.normalCore = ⊥) :
     (compA H).ncard ≤ 2 * Nat.log 2 H.index ^ 2 + 1 :=
   ncard_compA_le_of_coreFree_aux _ G H hc rfl
 
-/-- **Theorem 7, concretely:** for a faithful transitive action of a finite group of degree `n`,
-a point stabilizer has `|compA G_x| ≤ 2 λ(n)² + 1`. -/
+/-- **Adaptation of Pyber's Theorem 7 for faithful transitive actions.** For an action of a
+finite group of degree `n`, a point stabilizer has `|compA G_x| ≤ 2 λ(n)² + 1`, where
+`λ = Nat.log 2`. Pyber gives a strict bound on the classical factor set using the real logarithm. -/
 theorem ncard_compA_stabilizer_le {G Ω : Type} [Group G] [Finite G] [MulAction G Ω]
     [IsPretransitive G Ω] (hf : Faithful G Ω) (x : Ω) :
     (compA (stabilizer G x)).ncard ≤ 2 * Nat.log 2 (Nat.card Ω) ^ 2 + 1 := by
@@ -243,7 +250,8 @@ theorem ncard_compA_stabilizer_le {G Ω : Type} [Group G] [Finite G] [MulAction 
   rwa [index_stabilizer_of_transitive] at h
 
 /-- **The corollary for transitive groups:** for a faithful transitive action of a finite group
-of degree `n ≥ 1`, `|compA G| ≤ 2 λ(n)² + λ(n) + 1` (Proposition 3 for `G_x ≤ G`). -/
+of degree `n ≥ 1`, `|compA G| ≤ 2 λ(n)² + λ(n) + 1`. Apply the prime-divisor inclusion
+adapted from the proof of Pyber's Proposition 3 to `G_x ≤ G`. -/
 theorem ncard_compA_le_of_transitive {G Ω : Type} [Group G] [Finite G] [MulAction G Ω]
     [IsPretransitive G Ω] [Nonempty Ω] (hf : Faithful G Ω) :
     (compA G).ncard ≤ 2 * Nat.log 2 (Nat.card Ω) ^ 2 + Nat.log 2 (Nat.card Ω) + 1 := by

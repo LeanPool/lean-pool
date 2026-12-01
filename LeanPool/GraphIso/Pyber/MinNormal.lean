@@ -13,10 +13,13 @@ public import Mathlib.Tactic.Group
 /- Relocated from the upstream GraphIso module tree for Lean Pool. -/
 
 /-!
-# Minimal normal subgroups of primitive groups (Pyber's Lemma 10, without socles)
+# Minimal normal subgroups for the Lean adaptation of Pyber's Lemma 10
 
 Stage 15c. `G` is a finite group acting faithfully and primitively on a finite `Ω`, and `N` is a
-minimal normal subgroup of `G` (15a's `IsMinNormal`).
+minimal normal subgroup of `G` (15a's `IsMinNormal`). These are ingredients for the primitive
+reduction in `Theorem7.lean`. Pyber reduces the stabilizer bound by cases on its suborbit
+image. This module supplies a group order bound or a `compA` inclusion for a primitive action.
+[Pyber, Lemma 10](https://arxiv.org/pdf/1605.08266v2#page=6).
 
 * **Normal subgroups are transitive** (`isPretransitive_of_normal`): a nontrivial normal subgroup
   of a faithful primitive group acts transitively (mathlib's quasiprimitivity).
@@ -167,8 +170,9 @@ theorem compA_subset_of_noncomm [Finite G] [IsPreprimitive G Ω] (hf : Faithful 
     have h := (inferInstance : N.Normal).conj_mem _ n.2 g⁻¹
     rwa [show ((n : G)⁻¹ * g)⁻¹ * g = g⁻¹ * n * g⁻¹⁻¹ by group]
 
-/-- **The dichotomy of Lemma 10:** for a nontrivial finite group acting faithfully and
-primitively on a finite set, `|G| ≤ |Ω|^(λ(|Ω|) + 1)` or `compA G ⊆ compA G_x`. -/
+/-- The dichotomy used in the Lean adaptation of Pyber's primitive reduction. For a nontrivial
+finite group acting faithfully and primitively on a finite set, `|G| ≤ |Ω|^(λ(|Ω|) + 1)` or
+`compA G ⊆ compA G_x`. -/
 theorem card_le_or_compA_subset [Finite G] [Nontrivial G] [Finite Ω] [IsPreprimitive G Ω]
     (hf : Faithful G Ω) (x : Ω) :
     Nat.card G ≤ Nat.card Ω ^ (Nat.log 2 (Nat.card Ω) + 1) ∨

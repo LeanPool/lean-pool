@@ -14,7 +14,8 @@ public import LeanPool.GraphIso.Main.GraphQP
 /-!
 # The discharge of `AltQuotientIso`
 
-Stage 15d. Pyber's Lemma 12 gives `AltQuotientIso Kpy` with `Kpy n = 192 (λ(n) + 1)⁵`, monotone.
+Stage 15d. The Lean adaptation of Pyber's Lemma 12 gives `AltQuotientIso Kpy` at the explicit
+sufficient threshold `Kpy n = 192 (λ(n) + 1)⁵`, which is monotone.
 So the interface hypotheses of milestone 14 reduce to Wielandt's bound:
 
 * **`qpHyp_pyber`**: `TransitivityBound T` and `T m ≤ C' (λ(m) + 1)` give `QPHyp Kpy T 192 C'`.

@@ -13,10 +13,11 @@ public import LeanPool.GraphIso.Pyber.CompA
 /-!
 # Wielandt's residuals for the class `compA ⊆ S`
 
-Stage 15a (`PLAN-15.md` §3, item 6). Wielandt's Lemma 4, as Pyber uses it, rests on the smallest
-subnormal subgroup `H*` of `H` such that every composition factor between `H` and `H*` lies in a
-given class. We take the class of groups `Q` with `compA Q ⊆ S`, for a set `S` of primes, and work
-with subgroups of an ambient group `G`.
+Stage 15a (`PLAN-15.md` §3, item 6). The proof of Wielandt's result reproduced as Lemma 4 by
+Pyber uses the smallest subnormal subgroup `H*` of `H` such that every composition factor
+between `H` and `H*` lies in a given class. We take the class of groups `Q` with `compA Q ⊆ S`, for
+a set `S` of primes, and work with subgroups of an ambient group `G`.
+[Pyber, Lemma 4](https://arxiv.org/pdf/1605.08266v2#page=3).
 
 * **Chains** (`SChain S A L`): `A = A₀ ≥ A₁ ≥ … ≥ A_r = L`, each `A_{i+1}` normal in `A_i` with
   `compA (A_i ⧸ A_{i+1}) ⊆ S`. Such an `L` is subnormal in `A` (`SChain.isSubnormal`), and chains

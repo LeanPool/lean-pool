@@ -37,10 +37,13 @@ composition factors of point stabilizers. We define them without composition ser
 * **Extensions** (`compA_subset_union`): for `N` normal, `compA G ⊆ compA N ∪ compA (G ⧸ N)`,
   from `[A : B] = [A ⊓ N : B ⊓ N] · [A ⊔ N : B ⊔ N]` (`relIndex_eq_mul_relIndex`). The form with a
   homomorphism whose range is subnormal is `compA_subset_union_of_hom`.
-* **Pyber's Proposition 3** (`compA_sdiff_subset`): for every subgroup `H`,
-  `compA G ∖ compA H ⊆ primeFactors [G : H]`. For subnormal `A`, `[A : A ⊓ H]` divides `[G : H]`
-  (`relIndex_dvd_index_of_isSubnormal`); then a prime index `p ∤ [G : H]` survives the
-  intersection with `H`.
+* **Prime-divisor inclusion** (`compA_sdiff_subset`), adapted from the proof of Proposition 3.
+  Pyber bounds the size of the factor-set difference for a point stabilizer by strictly less
+  than `log₂ n`, where `n` is the degree of a transitive permutation group. The Lean inclusion
+  `compA G ∖ compA H ⊆ primeFactors [G : H]` holds for any subgroup `H` of a finite group.
+  For subnormal `A`, `[A : A ⊓ H]` divides `[G : H]` (`relIndex_dvd_index_of_isSubnormal`), so a
+  prime section index `p ∤ [G : H]` survives the intersection with `H`.
+  [Pyber, Proposition 3](https://arxiv.org/pdf/1605.08266v2#page=2).
 -/
 
 @[expose] public section
@@ -283,7 +286,8 @@ theorem relIndex_dvd_index_of_isSubnormal [Finite G] (H : Subgroup G) {A : Subgr
     rw [relIndex_subgroupOf hAK] at h
     exact h.trans ih
 
-/-- **Pyber's Proposition 3:** `compA G ∖ compA H ⊆ primeFactors [G : H]`. -/
+/-- **Prime-divisor inclusion adapted from the proof of Pyber's Proposition 3.** For any
+subgroup `H` of a finite group `G`, every prime in `compA G ∖ compA H` divides `[G : H]`. -/
 theorem compA_sdiff_subset [Finite G] (H : Subgroup G) :
     compA G \ compA H ⊆ ↑H.index.primeFactors := by
   rintro p ⟨⟨hp, A, B, hA, hBA, hN, hidx⟩, hnot⟩

@@ -16,9 +16,10 @@ public import LeanPool.GraphIso.Wielandt.Bound
 # Graph isomorphism in quasipolynomial time, with no hypothesis
 
 Stage 16b (`PLAN-16.md` §5). The interfaces of milestone 12 are discharged: `AltQuotientIso Kpy`
-(Pyber's Lemma 12, milestone 15, `Kpy n = 192 (λ(n) + 1)⁵`) and `TransitivityBound Tq`
-(stage 16a, `Tq m = 256 (λ(m) + 1)²`). With the depth bound `jq n₀ = Tq (2 n₀)`, milestone 14's
-generalized hypothesis holds: **`qpHypJ_final : QPHypJ Kpy Tq 192 181 jq`**.
+(the Lean adaptation of Pyber's Lemma 12 with the sufficient threshold
+`Kpy n = 192 (λ(n) + 1)⁵`) and `TransitivityBound Tq` (stage 16a, `Tq m = 256 (λ(m) + 1)²`).
+With the depth bound `jq n₀ = Tq (2 n₀)`, milestone 14's generalized hypothesis holds.
+**`qpHypJ_final : QPHypJ Kpy Tq 192 181 jq`**.
 
 * `Tq` is monotone, so `supTo Tq m ≤ Tq k` for `m ≤ k` (`supTo_Tq_le`).
 * **`TBelow Tq (ℓT 181)`** (`tBelow_Tq`): above `ℓT 181 = 64 · 182² > 2²¹`, `λ(m) ≥ 21` and

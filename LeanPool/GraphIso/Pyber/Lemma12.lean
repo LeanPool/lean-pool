@@ -13,18 +13,22 @@ public import LeanPool.GraphIso.AltQuot.Interfaces
 /- Relocated from the upstream GraphIso module tree for Lean Pool. -/
 
 /-!
-# Pyber's Lemma 12: the CFSG-free Lemma 4.1
+# A CFSG-free alternating quotient criterion adapted from Pyber's Lemma 12
 
-Stage 15d. The threshold is `Kpy n = 192 (λ(n) + 1)⁵`, with `λ = Nat.log 2`.
+Stage 15d. Pyber assumes `k > (log₂ n)⁵` for sufficiently large alternating degree `k`.
+Troy Lee's formalization uses the explicit sufficient bound `Kpy n ≤ k`, where
+`Kpy n = 192 (λ(n) + 1)⁵` and `λ = Nat.log 2`.
+[Pyber, Lemma 12](https://arxiv.org/pdf/1605.08266v2#page=7).
 
-* **Lemma 12** (`injective_of_surjective_alt`): let `G` be finite, acting faithfully and
-  primitively on a finite `Ω` of size `n`, and `φ : G →* Alt(Λ)` onto with `|Λ| ≥ Kpy n`. Then
-  `φ` is injective. Suppose `N = ker φ ≠ ⊥`. With `ℓ = λ(n)`, take `R = 2 ℓ² + ℓ + 2` odd primes
-  of at most `64 (ℓ + 1)³` each (`exists_odd_primes`); their sum is at most `Kpy n`, so some
-  `σ ∈ Alt(Λ)` has order divisible by each of them (`exists_mem_alternatingGroup`). Then
-  `H = φ⁻¹(⟨σ⟩)` contains `N`, which is transitive (15c), so `H` is transitive and faithful, and
-  `H` maps onto `⟨σ⟩`, so `compA H` contains the `R` primes. Theorem 7 bounds `|compA H|` by
-  `2 ℓ² + ℓ + 1`, a contradiction.
+* **Alternating quotient criterion** (`injective_of_surjective_alt`): let `G` be finite, acting
+  faithfully and primitively on a finite `Ω` of size `n`. If `φ : G →* Alt(Λ)` is onto with
+  `|Λ| ≥ Kpy n`, then `φ` is injective. Suppose `N = ker φ ≠ ⊥`. With `ℓ = λ(n)`, take
+  `R = 2 ℓ² + ℓ + 2` odd primes of at most `64 (ℓ + 1)³` each (`exists_odd_primes`). Their sum
+  is at most `Kpy n`, so some `σ ∈ Alt(Λ)` has order divisible by each of them
+  (`exists_mem_alternatingGroup`). Then `H = φ⁻¹(⟨σ⟩)` contains the transitive subgroup `N`.
+  Thus `H` acts transitively and faithfully and maps onto `⟨σ⟩`, so `compA H` contains the `R`
+  primes. The transitive-group corollary of the Lean adaptation of Theorem 7 bounds
+  `|compA H|` by `2 ℓ² + ℓ + 1`, a contradiction.
 * **The interface** (`altQuotientIso_pyber`): `AltQuotientIso Kpy`, with `Kpy` monotone
   (`Kpy_mono`).
 -/
@@ -35,13 +39,15 @@ namespace GraphIso.Pyber
 
 open Subgroup MulAction Finset
 
-/-- **Pyber's threshold:** `Kpy n = 192 (λ(n) + 1)⁵`. -/
+/-- The explicit sufficient threshold `192 (λ(n) + 1)⁵` in Troy Lee's formalization
+of the argument of Pyber's Lemma 12. Here `λ = Nat.log 2`. -/
 def Kpy (n : ℕ) : ℕ := 192 * (Nat.log 2 n + 1) ^ 5
 
 theorem Kpy_mono : Monotone Kpy := fun _ _ h =>
   Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (Nat.add_le_add_right (Nat.log_mono_right h) 1) 5)
 
-/-- The arithmetic of Lemma 12: `R (64 (ℓ + 1)³) ≤ 192 (ℓ + 1)⁵` for `R = 2 ℓ² + ℓ + 2`. -/
+/-- The explicit threshold bounds the prime sum via `R (64 (ℓ + 1)³) ≤ 192 (ℓ + 1)⁵`
+for `R = 2 ℓ² + ℓ + 2`. -/
 theorem lemma12_arith (l : ℕ) :
     (2 * l ^ 2 + l + 2) * (64 * (l + 1) ^ 3) ≤ 192 * (l + 1) ^ 5 := by
   have h : 2 * l ^ 2 + l + 2 ≤ 3 * (l + 1) ^ 2 := by nlinarith
@@ -49,8 +55,9 @@ theorem lemma12_arith (l : ℕ) :
         Nat.mul_le_mul_right _ h
     _ = 192 * (l + 1) ^ 5 := by ring
 
-/-- **Pyber's Lemma 12.** A surjection `φ` from a finite group acting faithfully and primitively
-on a finite `Ω` onto `Alt(Λ)`, with `|Λ| ≥ Kpy |Ω|`, is injective. -/
+/-- **Adaptation of Pyber's Lemma 12 with an explicit threshold.** A surjection `φ` from a
+finite group acting faithfully and primitively on a finite `Ω` onto `Alt(Λ)` is injective
+when `|Λ| ≥ Kpy |Ω|`. -/
 theorem injective_of_surjective_alt {G Ω Λ : Type} [Group G] [Finite G] [MulAction G Ω]
     [IsPreprimitive G Ω] (hf : Faithful G Ω) [Fintype Λ] [DecidableEq Λ]
     (φ : G →* alternatingGroup Λ) (hφ : Function.Surjective φ)
@@ -105,7 +112,8 @@ theorem injective_of_surjective_alt {G Ω Λ : Type} [Group G] [Finite G] [MulAc
     exact Set.ncard_le_ncard hsub compA_finite
   omega
 
-/-- **The CFSG-free Lemma 4.1** (Pyber's Lemma 12): `AltQuotientIso Kpy`. -/
+/-- The `AltQuotientIso` interface is supplied by the adaptation of Pyber's Lemma 12
+at the explicit sufficient threshold `Kpy`. -/
 theorem altQuotientIso_pyber : AltQuot.AltQuotientIso Kpy := by
   intro Ω _ _ G hG Λ _ _ φ hφ hk
   exact injective_of_surjective_alt (faithful_perm G) φ hφ (by rwa [Nat.card_eq_fintype_card])

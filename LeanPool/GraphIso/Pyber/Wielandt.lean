@@ -13,23 +13,27 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup
 /- Relocated from the upstream GraphIso module tree for Lean Pool. -/
 
 /-!
-# Wielandt's Lemma 4, self-paired form
+# A self-paired orbital case of Wielandt's lemma for `compA`
 
 Stage 15c. `G` acts faithfully and primitively on `Ω`, and `x ≠ y` with the orbital
 `O = orbit G (x, y)` self-paired: `(y, x) ∈ O`. For a point `a`, `T(a)` (`suborbitKer G x y a`)
 is the subgroup fixing `a` and every point of the suborbit `{b | (a, b) ∈ O}` at `a`. Let
 `G_{xy} = G_x ∩ G_y` and `S = compA (G_{xy} ⧸ T(x))`.
+Wielandt's result concerns all composition factors and allows distinct paired suborbits.
+The Lean adaptation uses the intrinsic profile `compA` on a self-paired suborbit.
+[Pyber, Lemma 4](https://arxiv.org/pdf/1605.08266v2#page=3).
 
-* **Wielandt's Lemma 4** (`compA_suborbitKer_subset`): `compA T(x) ⊆ S`. With `R(a)` the
+* **Kernel bound** (`compA_suborbitKer_subset`): `compA T(x) ⊆ S`. With `R(a)` the
   residual of `T(a)` for the class `compA ⊆ S` (15a item 6):
   - `G_{xy} ≥ T(x)` and `G_{xy} ≥ T(y)` are one-step chains: the first by the definition of
     `S`, the second by conjugating with an element exchanging `x` and `y` (self-pairing);
   - so `R(x) = resid S G_{xy} = R(y)`, and by equivariance `R(a) = R(b)` for every `(a, b) ∈ O`;
   - by the connectivity lemma `R(a) = R(x)` for every `a`, so `R(x)` fixes every point, and
     `R(x) = ⊥` by faithfulness.
-* **The corollary** (Pyber's `(∗)`, `compA_stabilizer_subset`): with `P` the image of `G_x` in
-  `Perm Δ(x)` and `P_y` the stabilizer of `y` in `P`, `compA G_x ⊆ compA P ∪ compA P_y`. Here
-  `T(x)` is the kernel of `G_x → P`, and `G_{xy} ⧸ T(x) ≅ P_y`.
+* **The corollary** (the `compA` analogue of Pyber's `(∗)`, `compA_stabilizer_subset`): with `P`
+  the image of `G_x` in `Perm Δ(x)` and `P_y` the stabilizer of `y` in `P`,
+  `compA G_x ⊆ compA P ∪ compA P_y`. Here `T(x)` is the kernel of `G_x → P`, and
+  `G_{xy} ⧸ T(x) ≅ P_y`.
 -/
 
 @[expose] public section
@@ -116,8 +120,9 @@ theorem resid_eq_of_schain [Finite G] {S : Set ℕ} {A L : Subgroup G} (h : SCha
   | refl => rfl
   | step _ hle hS ih => exact ih.trans (resid_eq_of_step hle hS)
 
-/-- **Wielandt's Lemma 4, self-paired form.** For a faithful primitive action of a finite group,
-`x ≠ y`, and the orbital of `(x, y)` self-paired, `compA T(x) ⊆ compA (G_{xy} ⧸ T(x))`. -/
+/-- **Adaptation of Wielandt's lemma for `compA` on a self-paired orbital.** For a faithful
+primitive action of a finite group with `x ≠ y` and the orbital of `(x, y)` self-paired,
+`compA T(x) ⊆ compA (G_{xy} ⧸ T(x))`. -/
 theorem compA_suborbitKer_subset [Finite G] [IsPreprimitive G Ω] (hf : Faithful G Ω) {x y : Ω}
     (hxy : x ≠ y) (hsp : (y, x) ∈ orbit G (x, y)) :
     compA (suborbitKer G x y x) ⊆
@@ -173,8 +178,8 @@ theorem ker_toPermHom_suborbit (x y : Ω) :
     rintro ⟨b, hb⟩
     exact Subtype.ext (h b (mem_orbit_stabilizer_iff.mp hb))
 
-/-- **The corollary of Wielandt's lemma** (Pyber's `(∗)`): for a faithful primitive action of a
-finite group, `x ≠ y`, and the orbital of `(x, y)` self-paired,
+/-- The `compA` analogue of equation `(∗)` in the proof of Pyber's Lemma 10. For a faithful
+primitive action of a finite group, `x ≠ y`, and the orbital of `(x, y)` self-paired,
 `compA G_x ⊆ compA P ∪ compA P_y`, where `P` is the image of `G_x` in `Perm Δ(x)` and `P_y` the
 stabilizer of `y` in `P`. -/
 theorem compA_stabilizer_subset [Finite G] [IsPreprimitive G Ω] (hf : Faithful G Ω) {x y : Ω}

@@ -12,23 +12,28 @@ public import Mathlib.Tactic.Linarith
 /- Relocated from the upstream GraphIso module tree for Lean Pool. -/
 
 /-!
-# Pyber's Lemma 8: the reduction for imprimitive groups
+# An imprimitive reduction adapted from Pyber's Lemma 8
 
-Stage 15c, in the abstract form: `H ≤ G` is core-free of index `n`, neither `⊤` nor maximal.
+Stage 15c. Pyber bounds the factor set of a point stabilizer using two lower-degree actions
+and an additive `log₂ n`. The Lean reduction uses core-free subgroups of smaller index and
+an additive `Nat.log 2 b`, where `b` is one of the two smaller indices. The subgroup
+`H ≤ G` is core-free of index `n`, neither `⊤` nor maximal.
+[Pyber, Lemma 8](https://arxiv.org/pdf/1605.08266v2#page=4).
 
 * **The core-free image of a subgroup** (`compA_subset_union_core`): for every subgroup `L` of
   a finite group `A`, `compA L ⊆ compA A ∪ compA L'`, where `L'` is the image of `L` in
   `A ⧸ L.normalCore`: the core is normal in `A` and contained in `L`.
-* **Lemma 8** (`exists_ncard_compA_le`): suppose that `|compA H'| ≤ F m` for every core-free
-  `H'` of index `m < n` (in any finite group in `Type`). Then `|compA H| ≤ F t + F b + λ(b)` for
-  some `t, b ≥ 2` with `t b = n`. Take `M ≠ ⊤` covering `H`, `t = [G : M]`, `b = [M : H]`, and
-  `K = M.normalCore`:
+* **Subgroup-index reduction** (`exists_ncard_compA_le`): suppose that `|compA H'| ≤ F m` for
+  every core-free `H'` of index `m < n` in a finite group. Then `|compA H| ≤ F t + F b + λ(b)`
+  for some `t, b ≥ 2` with `t b = n`. Take `M ≠ ⊤` covering `H`, `t = [G : M]`, `b = [M : H]`,
+  and `K = M.normalCore`:
   - `K = ⊥`: `M` is core-free of index `t`, and `compA H ⊆ compA M ∪ compA H'`, `H'` the image
     of `H` in `M ⧸ core`, core-free of index `b`;
   - `K ≠ ⊥`: `K ⊔ H = M`, so `H` maps onto `M ⧸ K`, which is core-free of index `t` in
     `G ⧸ K`, with kernel `K ∩ H`. In `K`, `compA (K ∩ H) ⊆ compA K ∪ compA L'` with `L'` the
     core-free image of `K ∩ H` in `K ⧸ J` of index `b`; and
-    `compA K ⊆ compA (K ⧸ J) ⊆ compA L' ∪ primeFactors b` (stage 15b and Proposition 3).
+    `compA K ⊆ compA (K ⧸ J) ⊆ compA L' ∪ primeFactors b` by stage 15b and the inclusion
+    `compA_sdiff_subset` adapted from the proof of Proposition 3.
 -/
 
 @[expose] public section
@@ -73,9 +78,10 @@ theorem compA_subgroupOf_comm {G : Type*} [Group G] (H K : Subgroup G) :
     compA_eq_of_mulEquiv (subgroupOfEquivOfLe (inf_le_right : K ⊓ H ≤ H)),
     compA_eq_of_mulEquiv (subgroupOfEquivOfLe (inf_le_right : H ⊓ K ≤ K)), inf_comm]
 
-/-- **Pyber's Lemma 8, abstract form.** If every core-free subgroup of index `m < n` (in a finite
-group in `Type`) has `|compA| ≤ F m`, then a core-free `H` of index `n` that is neither `⊤` nor
-maximal has `|compA H| ≤ F t + F b + λ(b)` for some `t, b ≥ 2` with `t b = n`. -/
+/-- **Adaptation of Pyber's Lemma 8 in subgroup-index form.** If every core-free subgroup
+of index `m < n` in a finite group has `|compA| ≤ F m`, then a core-free `H` of index `n`
+that is neither `⊤` nor maximal has `|compA H| ≤ F t + F b + λ(b)` for some
+`t, b ≥ 2` with `t b = n`. -/
 theorem exists_ncard_compA_le (F : ℕ → ℕ) {n : ℕ}
     (ih : ∀ m < n, ∀ (G : Type) [Group G] [Finite G] (H : Subgroup G), H.normalCore = ⊥ →
       H.index = m → (compA H).ncard ≤ F m)

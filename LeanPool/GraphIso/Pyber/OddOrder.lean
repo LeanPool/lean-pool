@@ -13,10 +13,15 @@ public import Mathlib.Tactic.Linarith
 /- Relocated from the upstream GraphIso module tree for Lean Pool. -/
 
 /-!
-# The odd-order bound
+# Odd-order prime counts adapted from the proof of Pyber's Lemma 2
 
-Stage 15b (`PLAN-15.md` §4, item 6): the claim in Pyber's Lemma 2. If `G` is a finite group of
-odd order and `H ≤ G` is core-free of index `n`, then
+Stage 15b (`PLAN-15.md` §4, item 6). In the proof of Lemma 2, Pyber bounds the product of the
+distinct prime divisors of `|G|` by `n^(log₂ n)` for an odd-order transitive permutation group
+of degree `n`.
+[Pyber, Lemma 2](https://arxiv.org/pdf/1605.08266v2#page=2).
+
+The Lean adaptation also inducts on the degree, bounding the number of those primes.
+If `G` is a finite group of odd order and `H ≤ G` is core-free of index `n`, then
 `ω(|G|) ≤ λ(n) (λ(n) + 1) / 2`, where `ω(m) = |m.primeFactors|` and `λ = Nat.log 2`
 (`card_primeFactors_le_of_odd`). The concrete form (`card_primeFactors_le_of_odd_action`) is
 for a faithful transitive action of degree `n`.
@@ -193,15 +198,17 @@ theorem card_primeFactors_le_of_odd_aux (n : ℕ) :
           rw [← hbt, mul_comm b t]
           exact log_add_log_le (by omega) (by omega)
 
-/-- **The odd-order bound** (the claim in Pyber's Lemma 2). If `G : Type` is finite of odd order
-and `H` is core-free, then `ω(|G|) ≤ λ(n) (λ(n) + 1) / 2` with `n = [G : H]`. -/
+/-- **Prime-count bound adapted from the proof of Pyber's Lemma 2.** If `G` is finite of
+odd order and `H` is core-free of index `n`, the number of distinct prime divisors of `|G|`
+is at most `λ(n) (λ(n) + 1) / 2`, where `λ = Nat.log 2`. -/
 theorem card_primeFactors_le_of_odd {G : Type} [Group G] [Finite G] {H : Subgroup G}
     (hc : H.normalCore = ⊥) (hodd : Odd (Nat.card G)) :
     (Nat.card G).primeFactors.card ≤ Nat.log 2 H.index * (Nat.log 2 H.index + 1) / 2 :=
   card_primeFactors_le_of_odd_aux _ G H hc rfl hodd
 
-/-- **The odd-order bound, concretely:** for a faithful transitive action of a finite group of
-odd order on `Ω`, `ω(|G|) ≤ λ(|Ω|) (λ(|Ω|) + 1) / 2`. -/
+/-- The action form of the prime-count bound adapted from the proof of Pyber's Lemma 2.
+For a faithful transitive action of a finite odd-order group on `Ω`,
+`ω(|G|) ≤ λ(|Ω|) (λ(|Ω|) + 1) / 2`. -/
 theorem card_primeFactors_le_of_odd_action {G Ω : Type} [Group G] [Finite G] [MulAction G Ω]
     [IsPretransitive G Ω] (hf : Faithful G Ω) (hodd : Odd (Nat.card G)) :
     (Nat.card G).primeFactors.card ≤ Nat.log 2 (Nat.card Ω) * (Nat.log 2 (Nat.card Ω) + 1) / 2 := by
