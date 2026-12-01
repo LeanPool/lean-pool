@@ -1,0 +1,56 @@
+slug: babai-graph-isomorphism
+title: Babai's quasipolynomial-time graph isomorphism algorithm
+summary: >-
+  Formalizes a classification-free version of Babai's algorithm for simple
+  graphs, adapting Pyber's arguments for the group-theoretic analysis. The
+  project develops permutation-group algorithms with an explicit cost model, proves
+  the correctness and quasipolynomial cost of the recursion, and compiles the
+  programs to Mathlib's single-tape Turing machines. The resulting machines
+  decide isomorphism and compute a coset describing all isomorphisms.
+branch: theoretical computer science
+entry_module: LeanPool.GraphIso
+authors:
+- Troy Lee
+source:
+  title: Graph isomorphism in quasipolynomial time
+  arxiv: '1512.03547'
+  url: https://github.com/troyjlee/graph-iso-lean/tree/70d55e26b7fbf8a8725b5faf65c3372a2aa5c26a
+  github_repo: troyjlee/graph-iso-lean
+  commit: 70d55e26b7fbf8a8725b5faf65c3372a2aa5c26a
+  announcement_url: https://github.com/troyjlee/graph-iso-lean/commit/3991d5f767d718937a2e2fa5178e6637f35bebb2
+  announcement_date: '2026-10-29'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream README and formalization.yaml state that Claude Code wrote the
+  Lean development under Troy Lee's direction. Codex reviewed the milestones
+  and repaired submission tooling and documentation.
+main_declarations:
+- GraphIsoPalomar.gi_singleTape
+- GraphIsoPalomar.gi_coset_singleTape
+- GraphIsoPalomar.cosetWord_injective
+main_results:
+- declaration: GraphIsoPalomar.gi_singleTape
+  informal: >-
+    A fixed finite-state, finite-alphabet single-tape Turing machine decides
+    isomorphism of simple graphs on n vertices in at most
+    2^(c (floor(log2 n) + 1)^8) transitions for a constant c.
+- declaration: GraphIsoPalomar.gi_coset_singleTape
+  informal: >-
+    A fixed single-tape Turing machine with the same form of time bound outputs
+    either an indication of non-isomorphism or an isomorphism and generators
+    for the associated subgroup, whose coset consists of all isomorphisms.
+- declaration: GraphIsoPalomar.cosetWord_injective
+  informal: Distinct coset answers have distinct output words.
+tags:
+- graph theory
+- graph isomorphism
+- algorithms
+- computational complexity
+- permutation groups
+msc:
+- 05C60
+- 20B40
+- 68Q25
+- 68R10
