@@ -11,7 +11,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Tactic.Positivity.Finset
 
 /-!
-# ABC and `Proposition54` imply that Ramanujan's tau function misses almost all primes
+# ABC and Proposition54 imply that Ramanujan's tau function misses almost all primes
 
 Source: arxiv:2603.29970
 Authors: Evan Chen, Kenny Lau, Ken Ono, Jujian Zhang
