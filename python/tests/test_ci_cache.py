@@ -375,3 +375,25 @@ def test_pruning_after_every_main_run_bounds_retained_builds(monkeypatch):
         most_retained = max(most_retained, len(saved))
     assert most_retained == 3
     assert [cache["id"] for cache in saved] == [21, 22, 23]
+
+
+def test_record_listed_on_two_pages_is_deleted_once(monkeypatch):
+    """A listing that shifts between pages repeats a record; a second delete fails."""
+    first, second, replacement = _main_builds(600, 500, 45)
+    pages = [
+        {"actions_caches": [first, replacement]},
+        {"actions_caches": [first, second]},
+    ]
+    assert obsolete_main_caches([first, replacement, first, second]) == [0, 1]
+    calls = []
+    monkeypatch.setattr(
+        subprocess, "check_output", lambda *args, **kwargs: json.dumps(pages)
+    )
+    monkeypatch.setattr(
+        subprocess, "run", lambda command, **kwargs: calls.append(command)
+    )
+    prune_cache("owner/repo", now=NOW)
+    assert calls == [
+        ["gh", "api", "--method", "DELETE", f"repos/owner/repo/actions/caches/{index}"]
+        for index in (0, 1)
+    ]

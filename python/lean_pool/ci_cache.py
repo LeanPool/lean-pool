@@ -133,7 +133,7 @@ def obsolete_main_caches(
     replacement, so every newer record and that replacement are retained. A
     record without a readable creation time is neither a replacement nor removed.
     """
-    obsolete: list[int] = []
+    obsolete: set[int] = set()
     for records in _complete_main_families(caches).values():
         settled = [
             created
@@ -142,7 +142,7 @@ def obsolete_main_caches(
         ]
         if settled:
             replacement = max(settled)
-            obsolete.extend(
+            obsolete.update(
                 identifier for created, identifier in records if created < replacement
             )
     return sorted(obsolete)
