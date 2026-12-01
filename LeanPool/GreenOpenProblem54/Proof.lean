@@ -3228,33 +3228,6 @@ section ModHeatCov
 open MeasureTheory ProbabilityTheory Set
 open scoped BigOperators NNReal
 
-/-- The second derivative of a cumulant bounded in curvature by a quadratic bounds the variance. -/
-theorem variance_le_of_concave_cgf {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
-    [IsProbabilityMeasure μ] (X : Ω → ℝ) (c : ℝ)
-    (hI : ∀ t : ℝ, Integrable (fun y => Real.exp (t * X y)) μ)
-    (h : ConcaveOn ℝ univ (fun t : ℝ => cgf X μ t - c * t ^ 2 / 2)) :
-    variance X μ ≤ c := by
-  have hset : integrableExpSet X μ = univ := eq_univ_of_forall hI
-  have hint (t : ℝ) : t ∈ interior (integrableExpSet X μ) := by simp [hset]
-  have ha (t : ℝ) := analyticAt_cgf (hint t)
-  have hd (t : ℝ) : HasDerivAt (fun u : ℝ => c * u ^ 2 / 2) (c * t) t := by
-    have hp := ((hasDerivAt_const t c).mul ((hasDerivAt_id t).pow 2)).div_const (2 : ℝ)
-    convert hp using 1 <;> first | rfl | (simp [id]; ring)
-  let f (t : ℝ) := cgf X μ t - c * t ^ 2 / 2
-  have hdf (t : ℝ) : HasDerivAt f (deriv (cgf X μ) t - c * t) t :=
-    (ha t).differentiableAt.hasDerivAt.sub (hd t)
-  have hmono : Antitone (deriv f) :=
-    antitoneOn_univ.mp (h.antitoneOn_deriv (fun t _ => (hdf t).differentiableAt))
-  have hdd := hmono.deriv_nonpos (x := 0)
-  have hder : deriv f = fun t => deriv (cgf X μ) t - c * t := funext (fun t => (hdf t).deriv)
-  rw [hder, deriv_fun_sub (ha 0).deriv.differentiableAt (by fun_prop),
-      deriv_const_mul _ differentiableAt_id, deriv_id''] at hdd
-  have hv := iteratedDeriv_two_cgf_eq_integral (hint 0)
-  rw [iteratedDeriv_succ, iteratedDeriv_one, deriv_cgf_zero (hint 0)] at hv
-  simp only [probReal_univ, div_one, zero_mul, Real.exp_zero, mul_one, mgf_zero] at hv
-  rw [variance_eq_integral (aemeasurable_of_mem_interior_integrableExpSet (hint 0))]
-  linarith
-
 /-- Exponent of the unnormalised Gaussian likelihood with variance parameter `s`. -/
 noncomputable def heatExponent {n : ℕ} (s : ℝ) (x y : Fin n → ℝ) : ℝ :=
   -(∑ i, (y i - x i) ^ 2) / (2 * s)
@@ -3290,43 +3263,6 @@ theorem heat_mgf {n : ℕ} (ν : Measure (Fin n → ℝ)) {s : ℝ} (hs : 0 < s)
   simp only [smul_eq_mul]
   rw [div_mul_eq_mul_div, ← Real.exp_add, heatExponent_shift hs, Real.exp_add]
   ring
-
-/-- Every directional variance of the posterior is bounded by `s` times the squared
-Euclidean length of the direction when its Gaussian partition function is log-concave. -/
-theorem heat_variance_le {n : ℕ} (ν : Measure (Fin n → ℝ)) [NeZero ν]
-    {s : ℝ} (hs : 0 < s) (hpos : ∀ z, 0 < heatMass ν s z)
-    (hlog : ConcaveOn ℝ univ (fun z => Real.log (heatMass ν s z))) (x v : Fin n → ℝ) :
-    variance (fun y => ∑ i, v i * (y i - x i)) (ν.tilted (heatExponent s x))
-      ≤ s * ∑ i, v i ^ 2 := by
-  have : IsProbabilityMeasure (ν.tilted (heatExponent s x)) :=
-    isProbabilityMeasure_tilted (Integrable.of_integral_ne_zero (hpos x).ne')
-  apply variance_le_of_concave_cgf
-  · intro t
-    apply mgf_pos_iff.mp
-    rw [heat_mgf ν hs]
-    exact mul_pos (div_pos (Real.exp_pos _) (hpos x)) (hpos _)
-  · have hid (t : ℝ) :
-        cgf (fun y => ∑ i, v i * (y i - x i)) (ν.tilted (heatExponent s x)) t -
-          (s * ∑ i, v i ^ 2) * t ^ 2 / 2 =
-        Real.log (heatMass ν s (x + (s * t) • v)) - Real.log (heatMass ν s x) := by
-      rw [cgf, heat_mgf ν hs, Real.log_mul (div_pos (Real.exp_pos _) (hpos x)).ne' (hpos _).ne',
-        Real.log_div (Real.exp_pos _).ne' (hpos x).ne', Real.log_exp]
-      ring
-    simp_rw [hid]
-    constructor
-    · exact convex_univ
-    · intro t₁ _ t₂ _ a b ha hb hab
-      have harg : x + (s * (a • t₁ + b • t₂)) • v =
-          a • (x + (s * t₁) • v) + b • (x + (s * t₂) • v) := by
-        ext i
-        simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul]
-        linear_combination (-(x i)) * hab
-      have hc := hlog.2 (mem_univ (x + (s * t₁) • v)) (mem_univ (x + (s * t₂) • v)) ha hb hab
-      dsimp only at hc ⊢
-      rw [harg]
-      simp only [smul_eq_mul] at hc ⊢
-      linarith only [hc, show (a + b) * Real.log (heatMass ν s x) = Real.log (heatMass ν s x) by
-        rw [hab, one_mul]]
 
 private theorem secondDeriv_nonpos_at_max {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f)
     (hmax : ∀ t, f t ≤ f 0) : iteratedDeriv 2 f 0 ≤ 0 := by
@@ -4900,40 +4836,6 @@ theorem martingale_phase_step {Ω : Type*} {m₀ : MeasurableSpace Ω}
   rw [he, norm_mul, hPn, one_mul]
   exact phase_remainder_le _
 
-/-- Finite-time characteristic-function estimate for real projections of a martingale.
-The conditional variance of every projected increment is equal to the same scalar. -/
-theorem martingale_phase_bound {Ω : Type*} {m₀ : MeasurableSpace Ω}
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (N : ℕ) (m : ℕ → MeasurableSpace Ω)
-    (S D : ℕ → Ω → ℝ) (v : ℝ) (hv : |1 - v / 2| ≤ 1)
-    (hzero : S 0 =ᵐ[μ] fun _ => 0)
-    (hadd : ∀ k < N, S (k + 1) =ᵐ[μ] fun ω => S k ω + D k ω)
-    (hm : ∀ k < N, m k ≤ m₀) (hS : ∀ k < N, Measurable[m k] (S k))
-    (hD : ∀ k < N, Integrable (D k) μ)
-    (hD2 : ∀ k < N, Integrable (fun ω => D k ω ^ 2) μ)
-    (hD3 : ∀ k < N, Integrable (fun ω => |D k ω| ^ 3) μ)
-    (hmean : ∀ k < N, μ[D k | m k] =ᵐ[μ] fun _ => 0)
-    (hvar : ∀ k < N, μ[fun ω => D k ω ^ 2 | m k] =ᵐ[μ] fun _ => v) :
-    ‖(∫ ω, Complex.exp ((S N ω : ℂ) * Complex.I) ∂μ) - (1 - (v : ℂ) / 2) ^ N‖ ≤
-      4 * ∑ k ∈ Finset.range N, ∫ ω, |D k ω| ^ 3 ∂μ := by
-  rw [Finset.mul_sum]
-  apply phase_recurrence_bound (fun k => ∫ ω, Complex.exp ((S k ω : ℂ) * Complex.I) ∂μ)
-  · calc
-      _ = ∫ _ : Ω, (1 : ℂ) ∂μ := by
-        apply integral_congr_ae
-        filter_upwards [hzero] with ω hω
-        simp [hω]
-      _ = 1 := by simp
-  · exact_mod_cast (show ‖1 - v / 2‖ ≤ 1 from hv)
-  · intro k hk
-    have heq : (∫ ω, Complex.exp ((S (k + 1) ω : ℂ) * Complex.I) ∂μ) =
-        ∫ ω, Complex.exp (((S k ω + D k ω : ℝ) : ℂ) * Complex.I) ∂μ := by
-      apply integral_congr_ae
-      filter_upwards [hadd k hk] with ω hω
-      rw [hω]
-    rw [heq]
-    exact martingale_phase_step μ (hm k hk) (hS k hk) (hD k hk) (hD2 k hk) (hD3 k hk)
-      (hmean k hk) (hvar k hk)
-
 /-- Passing a triangular-array estimate to the Gaussian characteristic-function limit. -/
 theorem tendsto_gaussian_phase_of_bound {a : ℕ → ℂ} {e : ℕ → ℝ} (v : ℝ)
     (he : Tendsto e atTop (𝓝 0))
@@ -4951,41 +4853,6 @@ theorem tendsto_gaussian_phase_of_bound {a : ℕ → ℂ} {e : ℕ → ℝ} (v :
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds he
       (.of_forall fun _ => norm_nonneg _) h
   simpa using hdiff.add hb
-
-/-- Scalar characteristic-function CLT for triangular arrays of martingale increments.
-The spaces can vary by row. Apply to the projection of each vector increment onto the
-chosen Fourier frequency; its total variance `v` includes the frequency factor. -/
-theorem martingale_phase_clt {Ω : ℕ → Type*} [M : ∀ n, MeasurableSpace (Ω n)]
-    (μ : ∀ n, Measure (Ω n)) [∀ n, IsProbabilityMeasure (μ n)]
-    (m : ∀ n, ℕ → MeasurableSpace (Ω n)) (S D : ∀ n, ℕ → Ω n → ℝ)
-    {v : ℝ} (hv : 0 ≤ v)
-    (hzero : ∀ n, S n 0 =ᵐ[μ n] fun _ => 0)
-    (hadd : ∀ n k, k < n → S n (k + 1) =ᵐ[μ n] fun ω => S n k ω + D n k ω)
-    (hm : ∀ n k, k < n → m n k ≤ M n)
-    (hS : ∀ n k, k < n → Measurable[m n k] (S n k))
-    (hD : ∀ n k, k < n → Integrable (D n k) (μ n))
-    (hD2 : ∀ n k, k < n → Integrable (fun ω => D n k ω ^ 2) (μ n))
-    (hD3 : ∀ n k, k < n → Integrable (fun ω => |D n k ω| ^ 3) (μ n))
-    (hmean : ∀ n k, k < n → (μ n)[D n k | m n k] =ᵐ[μ n] fun _ => 0)
-    (hvar : ∀ n k, k < n → (μ n)[fun ω => D n k ω ^ 2 | m n k] =ᵐ[μ n] fun _ => v / n)
-    (hsmall : Tendsto (fun n => ∑ k ∈ Finset.range n, ∫ ω, |D n k ω| ^ 3 ∂μ n)
-      atTop (𝓝 0)) :
-    Tendsto (fun n => ∫ ω, Complex.exp ((S n n ω : ℂ) * Complex.I) ∂μ n)
-      atTop (𝓝 (Complex.exp (-(v : ℂ) / 2))) := by
-  apply tendsto_gaussian_phase_of_bound (e := fun n =>
-    4 * ∑ k ∈ Finset.range n, ∫ ω, |D n k ω|^3 ∂μ n) v
-  · simpa using hsmall.const_mul 4
-  · have hn : ∀ᶠ n : ℕ in atTop, v + 1 ≤ (n : ℝ) :=
-      tendsto_natCast_atTop_atTop.eventually_ge_atTop (v + 1)
-    filter_upwards [hn] with n hn
-    have hnpos : 0 < (n : ℝ) := by linarith
-    have hq : |1 - v / n / 2| ≤ 1 := by
-      have hle : v / n ≤ 1 := (div_le_one hnpos).mpr (by linarith)
-      have hge := div_nonneg hv hnpos.le
-      rw [abs_le]
-      constructor <;> linarith
-    exact martingale_phase_bound (μ n) n (m n) (S n) (D n) (v / n) hq
-      (hzero n) (hadd n) (hm n) (hS n) (hD n) (hD2 n) (hD3 n) (hmean n) (hvar n)
 
 end ModMartingaleCLT
 
