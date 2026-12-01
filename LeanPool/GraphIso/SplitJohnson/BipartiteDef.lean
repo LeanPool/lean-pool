@@ -20,7 +20,8 @@ public import Mathlib.Data.Nat.Pairing
 /-!
 # Bipartite Split-or-Johnson: the procedure
 
-Helfgott, Prop. 5.7. The input is a bipartite graph `(V₁, V₂; A)`: `V₁` is a set of points,
+This choice-tree procedure adapts Helfgott's Proposition 5.7. In the bipartite input
+`(V₁, V₂; A)`, `V₁` is a set of points,
 `V₂` a set of cells (Babai's "ideal points", nonempty and pairwise disjoint), and
 `A : α → Finset α → Bool`; with it a threshold `t` that stays fixed through the recursion
 (Helfgott's "original value of `|V₁|`"). `bsoj t V₁ V₂ A` returns a choice tree whose leaves
@@ -321,8 +322,8 @@ def bstep (t : ℕ) (V₁ : Finset α) (V₂ : Finset (Finset α)) (A : α → F
     -- 1. no large class without twins
     .leaf (some (.inl (twinPart V₁ V₂ A)))
 
-/-- **Bipartite Split-or-Johnson** (Helfgott, Prop. 5.7), by recursion on the number of
-cells. -/
+/-- The fixed-threshold choice tree for the adaptation of Helfgott's Proposition 5.7.
+The recursion decreases the number of cells. -/
 def bsoj (t : ℕ) (V₁ : Finset α) (V₂ : Finset (Finset α)) (A : α → Finset α → Bool) :
     STree α :=
   bstep t V₁ V₂ A fun V₁' V₂' A' =>

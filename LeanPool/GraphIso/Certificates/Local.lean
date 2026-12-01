@@ -13,8 +13,11 @@ public import LeanPool.GraphIso.Certificates.Beard
 /-!
 # Local certificates
 
-Babai, Thm. 10.1.3 with Claims 10.1.6 and 10.1.7 (Helfgott §6.1.1), against the CFSG-free
-interface `AltQuotientIso K` of milestone 12 (`Thresholds`).
+The certificate correctness argument adapts Babai's Theorem 10.1.3 and Claims 10.1.6 and
+10.1.7 under the `AltQuotientIso K` interface of milestone 12. Babai states an explicit
+range for test-set sizes and gives bounds on recursive calls and time. This module proves
+certificate correctness under `Thresholds`.
+[Babai, Theorem 10.1.3](https://arxiv.org/pdf/1512.03547v2#page=69).
 
 * **Certificate of fullness** (`cert_full`): if `ψ_A(H(A))` is a giant, then
   `K(A) = H(A)_(Ω \ W(A))` consists of automorphisms of `x` and `Alt(A) ≤ ψ_A(K(A))` — by the
@@ -164,7 +167,7 @@ theorem cert_not_full {A : Finset Γ} (x : Ω → L) (h : ¬ IsGiantOn φ A (bea
   ⟨h, Subgroup.map_mono (autW_univ_le_beard φ A x _)⟩
 
 omit [DecidableEq Ω] [Fintype Γ] in
-/-- **The certificates decide fullness** (Babai, Thm. 10.1.3). -/
+/-- Certificate correctness adapted from Babai's Theorem 10.1.3 under `Thresholds`. -/
 theorem isFull_iff {K : ℕ → ℕ} {A : Finset Γ} (x : Ω → L)
     (hT : Thresholds K (Fintype.card Ω) A.card) :
     IsFull φ A x ↔ IsGiantOn φ A (beardH φ A x) :=

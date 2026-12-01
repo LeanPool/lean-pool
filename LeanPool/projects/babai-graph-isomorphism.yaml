@@ -2,8 +2,8 @@ slug: babai-graph-isomorphism
 title: Babai's quasipolynomial-time graph isomorphism algorithm
 summary: >-
   Formalizes a classification-free version of Babai's algorithm for simple
-  graphs, using Pyber's bounds for the group-theoretic analysis. The project
-  develops permutation-group algorithms with an explicit cost model, proves
+  graphs, adapting Pyber's arguments for the group-theoretic analysis. The
+  project develops permutation-group algorithms with an explicit cost model, proves
   the correctness and quasipolynomial cost of the recursion, and compiles the
   programs to Mathlib's single-tape Turing machines. The resulting machines
   decide isomorphism and compute a coset describing all isomorphisms.

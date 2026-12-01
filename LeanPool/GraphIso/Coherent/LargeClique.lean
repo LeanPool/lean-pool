@@ -14,10 +14,10 @@ public import LeanPool.GraphIso.Coherent.Fisher
 /-!
 # The large clique lemma
 
-**The large clique lemma** (Helfgott, Lemma 5.2): in a classical coherent configuration, a
-vertex colour class `C` with `2 |C| > |V|` on which all pairs of distinct points have one colour
-consists of pairwise twins (`isTwin2_of_large_clique`). Helfgott states `|C| ≥ |V|/2`; his
-proof uses the strict inequality.
+The strict-majority form of Helfgott's large clique lemma says a vertex colour class `C`
+with `2 |C| > |V|` that induces a clique consists of pairwise twins. The published statement
+of Lemma 5.2 allows equality, and the proof uses the strict inequality.
+[Helfgott, Lemma 5.2](https://arxiv.org/pdf/1710.04574v1#page=23).
 
 * **Every outside point sees `C` in one colour** (`eq_of_large_clique`). Suppose `x ∉ C` has
   `c x u ≠ c x v` with `u, v ∈ C`; call `c x u` azure. The sets `A_b = {y ∈ C | c b y = azure}`,
@@ -126,9 +126,9 @@ theorem eq_of_large_clique {c : V → V → ℕ} (hc : IsCoherent2 c) {κ : ℕ}
     (univ.filter fun w => c w w = c x x))
   omega
 
-/-- **The large clique lemma** (Helfgott, Lemma 5.2): in a classical coherent configuration, a
-vertex colour class `C` with `2 |C| > |V|` on which all pairs of distinct points have one colour
-consists of pairwise twins. -/
+/-- **Strict-majority adaptation of Helfgott's Lemma 5.2.** In a classical coherent
+configuration, a vertex colour class `C` with `2 |C| > |V|` that induces a clique consists of
+pairwise twins. -/
 theorem isTwin2_of_large_clique {c : V → V → ℕ} (hc : IsCoherent2 c) {κ : ℕ}
     (hC : Fintype.card V < 2 * (univ.filter fun x => c x x = κ).card)
     (hcl : IsClique c (univ.filter fun x => c x x = κ)) {u v : V} (hu : c u u = κ)

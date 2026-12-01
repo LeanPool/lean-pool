@@ -13,7 +13,8 @@ public import LeanPool.GraphIso.AltQuot.Affected
 /-!
 # The Unaffected Stabilizer Theorem and the Affected Orbit Lemma
 
-Babai §8.3 (Helfgott §4.1, Prop. 4.4), against the CFSG-free interface `AltQuotientIso K`.
+The unaffected-stabilizer proof adapts Babai §8.3 and Helfgott §4.1 to `AltQuotientIso K`.
+The Lean statement uses the threshold `K` and the explicit factorial bound on orbit sizes.
 * `unaffected_stabilizer` (**the Unaffected Stabilizer Theorem**, Babai Thm. 8.3.5; Helfgott,
   Prop. 4.4 (a)): for a giant representation `φ : G → Sym(Λ)` and `D` the unaffected points,
   `Alt(Λ) ≤ φ(G_(D))`, the image of the pointwise stabilizer of `D`. The proof reduces to the
@@ -209,8 +210,9 @@ theorem unaffected_stabilizer_alt [Finite Ω] {K : ℕ → ℕ} (hL : AltQuotien
   exact (hρ h y).trans (mem_stabilizer_iff.1 hh)
 
 omit [DecidableEq Ω] [Fintype Ω] in
-/-- **The Unaffected Stabilizer Theorem** (Babai, Thm. 8.3.5; Helfgott, Prop. 4.4 (a)): the
-pointwise stabilizer of the unaffected points still maps onto a group containing `Alt(Λ)`. -/
+/-- An adaptation of Babai's Theorem 8.3.5 and Helfgott's Proposition 4.4 (a) to
+`AltQuotientIso K` with a factorial orbit bound. The pointwise stabilizer of the unaffected
+points still maps onto a group containing `Alt(Λ)`. -/
 theorem unaffected_stabilizer [Finite Ω] {K : ℕ → ℕ} (hL : AltQuotientIso K) (hK : Monotone K)
     (G : Subgroup (Perm Ω)) (φ : G →* Perm Λ) (hφ : IsGiant φ) (h5 : 5 ≤ Fintype.card Λ)
     {N : ℕ} (hN : ∀ x : Ω, Nat.card (orbit G x) ≤ N) (hk : K N ≤ Fintype.card Λ)

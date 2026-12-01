@@ -17,7 +17,8 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 /-!
 # Alternating quotients versus stabilizers
 
-Babai §8.3 (Helfgott §4.1), proved against the CFSG-free interface `AltQuotientIso K`.
+These adaptations of Babai §8.3 and Helfgott §4.1 use the threshold from `AltQuotientIso K`.
+The hypotheses below give an explicit lower bound `5 ≤ k` and an orbit-size bound `N < k!/2`.
 Throughout, `G : Subgroup (Perm Ω)` is a permutation group on a finite type `Ω` and `k = |Λ|`.
 
 * `stabilizer_map_ne_top` (Babai, Lemma 8.3.1; Helfgott, Lemma 4.3 (a)): for `G` transitive and
@@ -115,8 +116,8 @@ theorem index_le_of_le {G : Type} [Group G] [Finite G] {H M : Subgroup G} (h : H
     M.index ≤ H.index :=
   Nat.le_of_dvd (Nat.pos_of_ne_zero (Subgroup.index_ne_zero_of_finite)) (Subgroup.index_dvd_of_le h)
 
-/-- **Babai's Lemma 8.3.1 for an abstract transitive action** whose kernel lies in `ker φ`, by
-induction on the order of the group. -/
+/-- An adaptation of Babai's Lemma 8.3.1 to an abstract transitive action whose kernel lies
+in `ker φ`. This version uses `AltQuotientIso K` and inducts on the group order. -/
 theorem stab_map_ne_top_aux {K : ℕ → ℕ} (hL : AltQuotientIso K) (hK : Monotone K)
     (h5 : 5 ≤ Fintype.card Λ) :
     ∀ (n : ℕ) (G : Type) [Group G] [Finite G] (X : Type) [Finite X] [MulAction G X]
@@ -320,7 +321,8 @@ theorem stab_map_ne_top_aux {K : ℕ → ℕ} (hL : AltQuotientIso K) (hK : Mono
 end Aux
 
 omit [DecidableEq Ω] in
-/-- **Transitive groups** (Babai, Lemma 8.3.1; Helfgott, Lemma 4.3 (a)). -/
+/-- An adaptation of Babai's Lemma 8.3.1 and Helfgott's Lemma 4.3 (a) with the threshold
+from `AltQuotientIso K` and the explicit factorial bound on the degree. -/
 theorem stabilizer_map_ne_top {K : ℕ → ℕ} (hL : AltQuotientIso K) (hK : Monotone K)
     (G : Subgroup (Perm Ω)) [IsPretransitive G Ω] (φ : G →* alternatingGroup Λ)
     (hφ : Function.Surjective φ) (h5 : 5 ≤ Fintype.card Λ)
@@ -333,7 +335,8 @@ theorem stabilizer_map_ne_top {K : ℕ → ℕ} (hL : AltQuotientIso K) (hK : Mo
   rw [this, map_one]
 
 omit [DecidableEq Ω] [Fintype Ω] in
-/-- **Some point is affected** (Babai, Lemma 8.3.3; Helfgott, Lemma 4.3 (b)). -/
+/-- An affected point exists under the explicit orbit bounds. This adapts Babai's
+Lemma 8.3.3 and Helfgott's Lemma 4.3 (b) to `AltQuotientIso K`. -/
 theorem exists_affected [Finite Ω] {K : ℕ → ℕ} (hL : AltQuotientIso K) (hK : Monotone K)
     (G : Subgroup (Perm Ω)) (φ : G →* alternatingGroup Λ) (hφ : Function.Surjective φ)
     (h5 : 5 ≤ Fintype.card Λ) {N : ℕ} (hN : ∀ x : Ω, Nat.card (orbit G x) ≤ N)

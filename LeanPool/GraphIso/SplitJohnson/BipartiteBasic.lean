@@ -13,8 +13,8 @@ public import LeanPool.GraphIso.SplitJohnson.BipartiteDef
 /-!
 # Bipartite Split-or-Johnson: the invariant and dropped pieces
 
-`BInv t V₁ V₂ A` is the invariant of the recursion (Helfgott, Prop. 5.7, with a fixed threshold
-`t`): the cells of `V₂` are nonempty and pairwise disjoint, `|V₂| ≤ t`, `|V₁| + 2 ≤ 2t`,
+`BInv t V₁ V₂ A` is the recursive invariant of the fixed-threshold adaptation of Helfgott's
+Proposition 5.7. The cells of `V₂` are nonempty and pairwise disjoint, `|V₂| ≤ t`, `|V₁| + 2 ≤ 2t`,
 `t < |V₁|`, and no twin class of `V₁` has more than `t` points.
 
 Dropped pieces preserve validity: adding a set `D` of at most `t` points, disjoint from `W`, as

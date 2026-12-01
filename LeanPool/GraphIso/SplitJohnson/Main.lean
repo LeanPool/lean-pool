@@ -14,14 +14,17 @@ public import LeanPool.GraphIso.SplitJohnson.Bipartite
 /-!
 # Split-or-Johnson
 
-**Split-or-Johnson** (Helfgott, Thm. 5.3; Babai, §7): for a uniprimitive classical coherent
-configuration `c` on a finite type `Γ` and a threshold `t` with `|Γ| + 2 ≤ 2t` and `t < |Γ|`
-(Helfgott's `α` is the case `t = ⌊α|Γ|⌋`, covered when `|Γ| + 2 ≤ 2⌊α|Γ|⌋`), the choice tree
-`soj c t` is live, has at most `2^{129 (⌈log₂ |Γ|⌉ + 2)²}` paths — a multiplicative cost
-`|Γ|^{O(log |Γ|)}` — and every reachable leaf is a colored `t`-partition of `Γ` or a Johnson
-scheme embedded in `Γ` on more than `t` points (`split_or_johnson`). It is canonical under
-`Sym(Γ)` (`split_or_johnson_relabel`), so a relabelling carries the reachable leaves onto those
-of the relabelled input (`split_or_johnson_reach`).
+This choice-tree adaptation follows Helfgott's Theorem 5.3, with Babai's §7 as background.
+The published theorem uses a fraction `2/3 ≤ α < 1` and obtains one output canonical under a
+subgroup of quasipolynomial index in polynomial time.
+[Helfgott, Theorem 5.3](https://arxiv.org/pdf/1710.04574v1#page=25).
+
+In Lean, the input is a uniprimitive classical coherent configuration `c` on a finite type
+`Γ` and a natural threshold `t` satisfying `|Γ| + 2 ≤ 2t` and `t < |Γ|`. Its choice tree
+`soj c t` is live, has at most `2^{129 (⌈log₂ |Γ|⌉ + 2)²}` paths, and every reachable leaf is a
+colored `t`-partition or a Johnson scheme on more than `t` points. The tree is equivariant
+under `Sym(Γ)`, so a relabelling carries its reachable leaves onto those of the relabelled
+input (`split_or_johnson_reach`).
 
 The choice of `x` costs `|Γ|`. Exercise B.7 gives the colours `beige` and `cyan`; the bipartite
 graph `(C_aqua, C_beige; cyan)` is semiregular, nonempty and not complete (its degrees on
@@ -497,7 +500,8 @@ theorem sojAt_spec {c : Γ → Γ → ℕ} {t : ℕ} (hc : IsCoherent2 c) (hu : 
 
 end MainValid
 
-/-- **Split-or-Johnson** (Helfgott, Thm. 5.3). -/
+/-- **Choice-tree adaptation of Helfgott's Theorem 5.3.** The live tree has the displayed
+path bound and every reachable leaf gives a valid output at the natural threshold `t`. -/
 theorem split_or_johnson {c : Γ → Γ → ℕ} {t : ℕ} (hc : IsCoherent2 c)
     (hu : IsUniprimitive univ c) (ht : Fintype.card Γ + 2 ≤ 2 * t)
     (ht' : t < Fintype.card Γ) :

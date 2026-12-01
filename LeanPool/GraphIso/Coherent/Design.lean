@@ -12,16 +12,21 @@ public import LeanPool.GraphIso.Coherent.LargeClique
 /- Relocated from the upstream GraphIso module tree for Lean Pool. -/
 
 /-!
-# The Design Lemma
+# An integer-threshold adaptation of Helfgott's Design Lemma
 
-**The Design Lemma** (Helfgott, *Graph isomorphisms in quasi-polynomial time*, Prop. 5.1;
-Babai, Thm. 6.1.1), with a natural threshold `t` in place of `α |Γ|`: a class of a vertex
-colouring is *dominant* if it has more than `t` points. It is proved for every `t` with
-`|V| ≤ 2t + 1` (`design_lemma_of_le_succ`): a class has more than `α |V|` points exactly when it
-has more than `⌊α |V|⌋`, and `|V| ≤ 2 ⌊α |V|⌋ + 1` for every `α ≥ 1/2`, so this is Helfgott's
-whole range. `design_lemma` is the case `|V| ≤ 2t`. Let `c` be a `k`-ary coherent
-configuration, `k ≥ 2`, with no set of more than `t` pairwise twins. Then some list `x` of fewer
-than `k` points satisfies one of:
+Helfgott's Proposition 5.1 assumes `2 ≤ k ≤ |V|/2` and defines dominance by a class size at
+least `α |V|`. The Lean adaptation requires only the lower arity bound `2 ≤ k` and uses
+strict dominance above a natural threshold `t`. The twin classes are capped at `t`.
+`design_lemma_of_le_succ` assumes `|V| ≤ 2t + 1` and `design_lemma` assumes `|V| ≤ 2t`.
+[Helfgott, Proposition 5.1](https://arxiv.org/pdf/1710.04574v1#page=23).
+
+The Lean conclusions concern the individualized 1- and 2-skeletons. Babai's Design Lemma is
+background and gives a timed construction of a canonical partition or an embedded uniprimitive
+configuration relative to the individualized vertices.
+[Babai, Theorem 6.1.1](https://arxiv.org/pdf/1512.03547v2#page=39).
+
+For a coherent configuration under the Lean hypotheses, some list `x` of fewer than `k`
+points satisfies one of the following.
 
 * (a) the vertex colouring individualized at `x` has no dominant class; or
 * (b) `x` has fewer than `k − 1` points, the vertex colouring has a dominant class `C`, and the
@@ -208,13 +213,12 @@ private theorem dominant_class_eq {t : ℕ} {c : (Fin k → V) → ℕ}
     simp only [mem_erase, mem_sdiff, List.mem_toFinset, List.mem_append, List.mem_singleton]
     tauto
 
-/-- **The Design Lemma for every threshold `t ≥ (|V| − 1)/2`**: Helfgott's Prop. 5.1 with
-`|V| ≤ 2t + 1`, which holds for `t = ⌊α |V|⌋` whenever `α ≥ 1/2` (a class has more than `α |V|`
-points exactly when it has more than `⌊α |V|⌋`). Let `c` be a `k`-ary coherent configuration,
-`k ≥ 2`, with no set of more than `t` pairwise twins. Then some list `x` of fewer than `k` points
-satisfies one of: (a) the vertex colouring individualized at `x` has no class of more than `t`
-points; or (b) `x` has fewer than `k − 1` points, the vertex colouring has a class `C` of more
-than `t` points, and the individualized 2-skeleton is not a clique on `C`. -/
+/-- **Adaptation of Helfgott's Proposition 5.1 with `|V| ≤ 2t + 1`.** This form uses strict
+class dominance above `t` and allows every arity `k ≥ 2`. If all sets of pairwise twins have
+size at most `t`, some list `x` of fewer than `k` points gives one of the following. Either the
+vertex colouring individualized at `x` has no class of more than `t` points, or `x` has fewer
+than `k − 1` points and there is a class `C` of more than `t` points whose individualized
+2-skeleton is not a clique. -/
 theorem design_lemma_of_le_succ {t : ℕ} (hk : 2 ≤ k) {c : (Fin k → V) → ℕ}
     (hc : IsCoherent c) (ht : Fintype.card V ≤ 2 * t + 1)
     (htw : ∀ T : Finset V, (∀ u ∈ T, ∀ v ∈ T, IsTwin c u v) → T.card ≤ t) :
@@ -374,13 +378,8 @@ theorem design_lemma_of_le_succ {t : ℕ} (hk : 2 ≤ k) {c : (Fin k → V) → 
     have hiv : w i ≠ v := fun e => hvi (e ▸ by simp)
     exact Equiv.swap_apply_of_ne_of_ne hiu hiv
 
-/-- **The Design Lemma** (Helfgott, Prop. 5.1; Babai, Thm. 6.1.1), with a threshold `t ≥ |V|/2`
-in place of `α |Γ|`; `design_lemma_of_le_succ` allows `t ≥ (|V| − 1)/2`. Let `c` be a `k`-ary
-coherent configuration, `k ≥ 2`, with no set of more than `t` pairwise twins. Then some list `x`
-of fewer than `k` points satisfies one of: (a) the vertex colouring individualized at `x` has no
-class of more than `t` points; or (b) `x` has fewer than `k − 1` points, the vertex colouring has
-a class `C` of more than `t` points, and the individualized 2-skeleton is not a clique on
-`C`. -/
+/-- **Adaptation of Helfgott's Proposition 5.1 with `|V| ≤ 2t`.** This is the half-size case of
+`design_lemma_of_le_succ`. It allows every arity `k ≥ 2` and uses strict dominance above `t`. -/
 theorem design_lemma {t : ℕ} (hk : 2 ≤ k) {c : (Fin k → V) → ℕ} (hc : IsCoherent c)
     (ht : Fintype.card V ≤ 2 * t)
     (htw : ∀ T : Finset V, (∀ u ∈ T, ∀ v ∈ T, IsTwin c u v) → T.card ≤ t) :

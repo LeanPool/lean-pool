@@ -13,7 +13,8 @@ public import LeanPool.GraphIso.SplitJohnson.BipartiteDef
 /-!
 # Split-or-Johnson: the procedure
 
-Helfgott, Thm. 5.3. The input is a uniprimitive classical coherent configuration
+This choice-tree procedure adapts Helfgott's Theorem 5.3. It takes a uniprimitive classical
+coherent configuration
 `c : Γ → Γ → ℕ` on a finite type and a threshold `t` (`|Γ| + 2 ≤ 2t`, `t < |Γ|`).
 `soj c t` chooses a point `x ∈ Γ` and colours `Γ` by `c x ·`.
 * If no colour class has more than `t` points, this colouring is the output.
@@ -58,7 +59,8 @@ def sojAt (c : Γ → Γ → ℕ) (t : ℕ) (x : Γ) : STree Γ :=
         fun o => .leaf (extendOut big (c x) o)
     else .leaf none
 
-/-- **Split-or-Johnson** (Helfgott, Thm. 5.3): choose `x ∈ Γ`, then `sojAt`. -/
+/-- The choice tree for the adaptation of Helfgott's Theorem 5.3. It chooses `x ∈ Γ`
+and continues with `sojAt`. -/
 def soj (c : Γ → Γ → ℕ) (t : ℕ) : STree Γ :=
   .node (univ.image fun x => ([.inl x] : List (Γ ⊕ Finset Γ))) fun ch =>
     match (show List (Γ ⊕ Finset Γ) from ch) with

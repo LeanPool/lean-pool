@@ -13,10 +13,12 @@ public import LeanPool.GraphIso.SplitJohnson.Relabel
 /-!
 # Coherent Split-or-Johnson: correctness and canonicity
 
-`coherent_split_or_johnson` (Helfgott, Prop. 5.8): under the hypotheses of the proposition the
-procedure `cohSoj` is live, makes at most `|C₂|` choices, and every reachable leaf is valid
-(`CohValid`). `coherent_split_or_johnson_relabel`: it is canonical under every permutation of
-the point type.
+Helfgott's Proposition 5.8 gives a polynomial-time output canonical relative to a point of
+`C₂`, with a bipartite graph on subsets of the two classes in one case. The Lean adaptation
+proves liveness and a count of at most `|C₂|` for the full choice tree `cohSoj`. Each reachable
+leaf satisfies `CohValid`, with disjoint nonempty cells of `C₂` on the second side of the
+bipartite output. The tree is equivariant by `coherent_split_or_johnson_relabel`.
+[Helfgott, Proposition 5.8](https://arxiv.org/pdf/1710.04574v1#page=29).
 
 The hypotheses are bundled as `CohHyp`. One lemma per kind of leaf:
 * `isColPart_comp`: the components of a disconnected colour of `X[C₁]`;
@@ -136,7 +138,7 @@ theorem twinCls_image_singleton (V B : Finset R) (c : R → R → ℕ) (g : ℕ)
   ext x'
   simp only [mem_twinCls, forall_mem_image, bipEdge, mem_singleton, exists_eq_left]
 
-/-! ### The hypotheses of Prop. 5.8 -/
+/-! ### Hypotheses for the coherent choice-tree adaptation -/
 
 /-- The hypotheses of Coherent Split-or-Johnson. -/
 structure CohHyp (C₁ C₂ : Finset R) (c : R → R → ℕ) : Prop where
@@ -599,7 +601,8 @@ theorem blues_nonempty {y : R} (hy : y ∈ C₂) :
 
 end CohHyp
 
-/-- **Coherent Split-or-Johnson** (Helfgott, Prop. 5.8). -/
+/-- **Choice-tree adaptation of Helfgott's Proposition 5.8.** The tree is live, has at most
+`|C₂|` paths, and gives a valid output at every reachable leaf. -/
 theorem coherent_split_or_johnson {C₁ C₂ : Finset R} {c : R → R → ℕ}
     (hc : IsCoh2On (C₁ ∪ C₂) c) (hdisj : Disjoint C₁ C₂)
     (h₁ : ∀ x ∈ C₁, ∀ y ∈ C₁, c x x = c y y) (h₂ : ∀ x ∈ C₂, ∀ y ∈ C₂, c x x = c y y)

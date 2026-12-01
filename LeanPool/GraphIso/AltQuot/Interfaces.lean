@@ -19,15 +19,22 @@ Two results of Babai's analysis depend on the classification of finite simple gr
 Following the decision recorded in `PLAN-10.md` and `PLAN-12.md`, the formalization uses them
 through explicit hypotheses in their weak, CFSG-free form, to be discharged later.
 
-* `AltQuotientIso K` — Helfgott's Lemma 4.1 (Babai's Lemma 8.2.4) with threshold function `K`:
-  every epimorphism from a primitive permutation group of degree `n` onto `Alt(k)`, `k ≥ K n`, is
-  injective. With CFSG it holds for `K n = max 9 (⌊log₂ n⌋ + 3)` (Babai, using Schreier's
-  hypothesis); without CFSG, Pyber (*A CFSG-free analysis of Babai's quasipolynomial GI
-  algorithm*, Lemma 12) proves it for `K n = max C ((⌊log₂ n⌋ + 1)⁵)`, `C` an absolute constant.
-* `TransitivityBound T` — Wielandt's bound (1934; Babai, Thm. 13.1.1) with threshold function
-  `T`: a `t`-transitive permutation group of degree `k ≥ t` not containing `Alt(k)` has
-  `t ≤ T k`. Wielandt gives `t < 3 ln k`, so `T k = 3 (⌊log₂ k⌋ + 1)`. It replaces Cameron's
-  theorem (through Babai §13.1) and the bound `d ≤ 5` of Helfgott §6, Case 2b.
+* `AltQuotientIso K` abstracts the sufficient threshold in Helfgott's Lemma 4.1 and Babai's
+  Lemma 8.2.4. It asks for injectivity of an epimorphism from a primitive permutation group
+  of degree `n` onto `Alt(k)` whenever `k ≥ K n`. Babai's bound via Schreier's hypothesis gives
+  the sufficient integer threshold `max 9 (⌊log₂ n⌋ + 3)`. Pyber's published CFSG-free statement
+  assumes `k > (log₂ n)⁵` and sufficiently large `k`. For positive degree, the threshold
+  `max C ((⌊log₂ n⌋ + 1)⁵)` with sufficiently large absolute `C` is an integer reformulation
+  sufficient for those hypotheses. The Lean proof `GraphIso.Pyber.altQuotientIso_pyber` uses
+  the explicit threshold `192 * (Nat.log 2 n + 1)^5`.
+  [Helfgott, Lemma 4.1](https://arxiv.org/pdf/1710.04574v1#page=19).
+  [Pyber, Lemma 12](https://arxiv.org/pdf/1605.08266v2#page=7).
+* `TransitivityBound T` abstracts the transitivity bound. A `t`-transitive permutation group
+  of degree `k ≥ t` not containing `Alt(k)` must have `t ≤ T k`. In the doubly transitive
+  case, Wielandt gives a strict bound of `3 ln k` on the degree of transitivity. This implies
+  the sufficient integer bound `3 (⌊log₂ k⌋ + 1)`, which also covers transitivity at most one.
+  The Lean proof `GraphIso.Wielandt.transitivityBound_quad` supplies the quadratic bound
+  `256 * (Nat.log 2 k + 1)^2`. [Babai, Theorem 13.1.1](https://arxiv.org/pdf/1512.03547v2#page=81).
 
 Both interfaces are satisfiable (`altQuotientIso_succ`, `transitivityBound_id`), with thresholds
 useless for quasipolynomial time; this certifies that neither hypothesis is contradictory.
@@ -39,15 +46,16 @@ namespace GraphIso.AltQuot
 
 open Equiv MulAction
 
-/-- **Helfgott's Lemma 4.1 with threshold function `K`**: every epimorphism from a primitive
-permutation group of degree `n` onto `Alt(k)`, `k ≥ K n`, is injective. -/
+/-- The alternating quotient criterion from Helfgott's Lemma 4.1 with an abstract threshold.
+Every epimorphism from a primitive permutation group of degree `n` onto `Alt(k)` is injective
+when `k ≥ K n`. -/
 def AltQuotientIso (K : ℕ → ℕ) : Prop :=
   ∀ (Ω : Type) [Fintype Ω] [DecidableEq Ω] (G : Subgroup (Perm Ω)), IsPreprimitive G Ω →
     ∀ (Λ : Type) [Fintype Λ] [DecidableEq Λ] (φ : G →* alternatingGroup Λ),
       Function.Surjective φ → K (Fintype.card Ω) ≤ Fintype.card Λ → Function.Injective φ
 
-/-- **Wielandt's bound with threshold function `T`**: a `t`-transitive permutation group of
-degree `k ≥ t` not containing `Alt(k)` has `t ≤ T k`. -/
+/-- An interface for transitivity bounds motivated by Wielandt's theorem. A `t`-transitive
+permutation group of degree `k ≥ t` not containing `Alt(k)` has `t ≤ T k`. -/
 def TransitivityBound (T : ℕ → ℕ) : Prop :=
   ∀ (Λ : Type) [Fintype Λ] [DecidableEq Λ] (G : Subgroup (Perm Λ)) (t : ℕ),
     t ≤ Fintype.card Λ → IsMultiplyPretransitive G Λ t → ¬ alternatingGroup Λ ≤ G →

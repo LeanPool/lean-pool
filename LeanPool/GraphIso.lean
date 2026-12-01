@@ -29,13 +29,13 @@ The single-tape decision and coset-output theorems from the upstream Palomar sol
 proved by `LeanPool.GraphIso.Palomar.Bridge`. The development adapts
 [Babai's algorithm](https://arxiv.org/abs/1512.03547) and its Split-or-Johnson correction.
 It follows parts of the exposition by [Helfgott, Bajpai and Dona](https://arxiv.org/abs/1710.04574)
-and uses [Pyber's classification-free bound](https://arxiv.org/abs/1605.08266). The fixed
+and adapts [Pyber's classification-free analysis](https://arxiv.org/abs/1605.08266). The fixed
 logarithmic exponent and Mathlib machine-level statements are those of Lee's formalization.
 
-The Theo project's [Beyond the Library](https://openreview.net/forum?id=XF8jQ5EnrA),
-§3.2.9 and Appendix C.10, reports an independent Lean formalization using an explicit RAM
-model and five cited group-theoretic inputs. Lee's proof uses single-tape machines and
-discharges the group-theoretic inputs to its own solver in `GraphIso.Wielandt.qpHypJ_final`.
+Theo's independent formalization includes a graph-isomorphism result in an explicit RAM model.
+[Theo's archived `Algo.corollary_1_1_2`](https://github.com/BeyondTheLibrary/formal_archive/blob/2ff27f984baa1f0f5c9031fb6eb2302f89ab4afa/files/GraphIsomorphism/lean_workspace/Workspace/Algo/TopMasterClose.lean#L59-L69).
+Lee's proof uses single-tape machines and discharges the group-theoretic inputs to its own
+solver in `GraphIso.Wielandt.qpHypJ_final`.
 -/
 
 @[expose] public section

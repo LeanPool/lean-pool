@@ -16,9 +16,10 @@ public import LeanPool.GraphIso.Coherent.BipGraph
 /-!
 # Coherent Split-or-Johnson: the procedure
 
-Helfgott, Prop. 5.8. The input is a classical coherent configuration `c` on `C₁ ∪ C₂` whose
-vertex colour classes are `C₁` and `C₂`, with `|C₁| > |C₂|`, `c` not constant on `C₁ × C₂`
-and `X[C₂]` not a clique. `cohSoj C₁ C₂ c` makes at most one choice, a point `y ∈ C₂`, and
+This procedure adapts Helfgott's Proposition 5.8 as a choice tree. The input is a classical
+coherent configuration `c` with vertex colour classes `C₁` and `C₂`, with `|C₁| > |C₂|`,
+`c` not constant on `C₁ × C₂` and `X[C₂]` not a clique. The tree `cohSoj C₁ C₂ c` makes at
+most one choice, a point `y ∈ C₂`, and
 returns one of the following (`CohOut`):
 * `part p`: a colored partition of `C₁` whose blocks have at most `|C₁|/2` points;
 * `bip W₁ W₂ A'`: a bipartite graph with `W₁ ⊆ C₁`, `|W₁| ≥ |C₁|/2`, `W₂` a set of nonempty,
@@ -65,7 +66,7 @@ def bipEdge (c : R → R → ℕ) (g : ℕ) (x : R) (B : Finset R) : Bool :=
 def disconn (S : Finset R) (c : R → R → ℕ) : Finset ℕ :=
   (offCols S c).filter fun r => ∃ x ∈ S, comp S c r x ≠ S
 
-/-- **Coherent Split-or-Johnson** (Helfgott, Prop. 5.8). -/
+/-- A choice-tree procedure adapted from the proof of Helfgott's Proposition 5.8. -/
 def cohSoj (C₁ C₂ : Finset R) (c : R → R → ℕ) : CTree R (Option (CohOut R)) :=
   if h₁ : (disconn C₁ c).Nonempty then
     -- `X[C₁]` is imprimitive: the components of its reddest disconnected colour
