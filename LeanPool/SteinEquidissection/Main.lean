@@ -14,8 +14,9 @@ public import LeanPool.SteinEquidissection.Specialization
 /-!
 # Stein's equidissection conjecture
 
-This file assembles the proof of Theorem 2 of Krachun's paper: a balanced polygon admits no
-equidissection into an odd number of triangles (`stein_equidissection_proved`).
+This file proves the parity conclusion of Krachun's Theorem 2 for `BalancedPolygon`. The
+formal predicate extends Stein's simply connected special polygons to balanced regions with
+holes or multiple components.
 
 Given an equidissection of a balanced polygon, orient all triangles counterclockwise. By
 `sum_sides_parallel_eq_zero` the side vectors of the triangles parallel to any given direction
@@ -99,8 +100,9 @@ theorem even_of_isEquidissection_of_pos {P : Set (ℝ × ℝ)} (hP : BalancedPol
       refine Finset.sum_eq_zero fun e he => ?_
       exact absurd (Finset.mem_filter.1 he).2 (hc e)
 
-/-- **Stein's equidissection conjecture** (Theorem 2 of the paper). If a balanced polygon is
-dissected into `n` triangles of equal area, then `n` is even. -/
+/-- The parity conclusion of **Stein's equidissection conjecture** (Krachun, Theorem 2).
+An equidissection of a balanced polygonal region uses an even number of triangles. The region
+may have holes or multiple components, extending Stein's original simply connected case. -/
 theorem stein_equidissection_proved {P : Set (ℝ × ℝ)} (hP : BalancedPolygon P) {n : ℕ}
     (T : Fin n → Fin 3 → ℝ × ℝ) (hT : IsEquidissection P T) : Even n := by
   classical

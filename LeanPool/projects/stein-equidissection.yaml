@@ -1,9 +1,10 @@
 slug: stein-equidissection
 title: Stein's equidissection conjecture
 summary: >-
-  Formalizes Dmitry Krachun's theorem that a balanced planar polygon admits
-  only even equidissections. The proof uses cancellation for flows over
-  discrete valuation rings with residue characteristic two, a reduction
+  Formalizes the parity conclusion of Dmitry Krachun's theorem for balanced planar
+  regions, extending Stein's simply connected case to regions with holes or
+  multiple components. The proof uses cancellation for flows over discrete
+  valuation rings with residue characteristic two, a reduction
   from real side coordinates to a number field, and an additive boundary
   identity for triangle dissections.
 branch: combinatorial geometry
@@ -30,17 +31,23 @@ main_declarations:
 - SteinEquidissection.flow_cancellation_numberField_proved
 main_results:
 - declaration: SteinEquidissection.stein_equidissection_proved
-  informal: Every equidissection of a balanced planar polygon uses an even number of triangles.
+  source_ref: "Krachun, Theorem 2. Stein's simply connected case is defined on p. 141 of doi:10.1007/s004540010021."
+  informal: >-
+    Every equidissection of a balanced planar region uses an even number of
+    triangles. Here a region may have holes or multiple components.
 - declaration: SteinEquidissection.flow_cancellation_dvr_proved
+  source_ref: 'Extension of Krachun, Theorem 3, to discrete valuation rings with residue characteristic two.'
   informal: >-
     For a flow on a finite loopless trivalent multigraph over a discretely valued field
     of residue characteristic two, assume that some vertex area is nonzero. Summing the
     signed vertex areas of minimum additive valuation gives a strictly larger valuation.
 - declaration: SteinEquidissection.flow_cancellation_numberField_proved
+  source_ref: 'Krachun, Theorem 3.'
   informal: >-
-    At a prime over two in the ring of integers of a number field, the sum of the signed
-    vertex areas of minimum additive valuation has strictly larger valuation whenever
-    some vertex area is nonzero.
+    Given a flow valued in pairs of elements of a number field on a finite
+    loopless trivalent multigraph, assume that some signed vertex area is
+    nonzero. At a prime over two in the ring of integers, summing the signed
+    vertex areas of minimum additive valuation gives a strictly larger valuation.
 tags:
 - discrete-geometry
 - combinatorics

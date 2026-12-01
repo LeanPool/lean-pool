@@ -21,7 +21,7 @@ The planar definitions used in the equidissection theorem.
 * `triangle`, `triangleArea`, `IsEquidissection`: closed plane triangles, their areas, and
   dissections of a plane set into triangles of equal area.
 * `leftNormal`, `IsOrientedBoundary`, `BalancedPolygon`: plane sets bounded by finitely many
-  oriented segments, and Stein's balanced polygons.
+  oriented segments, with a balance condition extending Stein's special polygons.
 -/
 
 @[expose] public section
@@ -63,10 +63,10 @@ def IsOrientedBoundary (P : Set (ℝ × ℝ)) {k : ℕ} (a b : Fin k → ℝ × 
   ∀ j, ∀ x ∈ openSegment ℝ (a j) (b j), ∃ ε > 0, ∀ t : ℝ, 0 < t → t < ε →
     x + t • leftNormal (b j - a j) ∈ P ∧ x - t • leftNormal (b j - a j) ∉ P
 
-/-- A balanced polygon (Stein's *special polygon*): a compact plane set `P` whose boundary is a
-finite union of oriented segments, with `P` on their left, such that for every direction `u` the
-oriented boundary vectors parallel to `u` sum to zero. Polygonal regions with holes or with
-several components are allowed. -/
+/-- A compact plane set `P` with an oriented polygonal boundary whose oriented edge vectors
+parallel to each nonzero direction sum to zero. This extends Stein's definition of a special
+polygon, which requires simple connectivity (doi:10.1007/s004540010021, p. 141). The predicate
+also allows regions with holes or multiple components. -/
 def BalancedPolygon (P : Set (ℝ × ℝ)) : Prop :=
   IsCompact P ∧ ∃ (k : ℕ) (a b : Fin k → ℝ × ℝ), IsOrientedBoundary P a b ∧
     ∀ u : ℝ × ℝ, u ≠ 0 → ∑ j with areaForm (b j - a j) u = 0, (b j - a j) = 0
