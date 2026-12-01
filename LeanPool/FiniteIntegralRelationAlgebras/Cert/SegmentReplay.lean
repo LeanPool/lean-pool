@@ -180,6 +180,24 @@ noncomputable def checkSegment (t size lo hi : ℕ) (columns : List ℕ)
     (segmentLoop t size (Nat.succ (Nat.log2 size))
       (Nat.sub (Nat.pow 2 size) 1) hi columns segment lo)
 
+/-- The replay checker agrees with the original column checker when the group lists the
+identity first. -/
+theorem checkSegment_eq_checkSegUsingColumns {t size lo hi : ℕ} {columns : List ℕ}
+    {perms : List (List ℕ × List ℕ)} {gens : List (ℕ × List ℕ)} {inv : List ℕ}
+    {segment : List (ℕ × ℕ)} (group : checkBitGroup t perms gens inv = true)
+    (groupSize : perms.length = size) (checkedColumns : cols t size perms = columns) :
+    checkSegment t size lo hi columns segment =
+      checkSegUsingColumns t size lo hi columns segment := by
+  subst size columns
+  have hmatrix (α : ℕ) : matrixOfColumns (cols t perms.length perms) α = imgMat t perms α := by
+    rw [imgMat, matLoop_eq_matrixOfColumns, Nat.zero_or]
+  have identity assignment j (hj : j < t) :=
+    imgMat_identity group assignment j hj
+  rw [checkSegment, checkSegUsingColumns, segmentLoop_eq _ _ _ _ _ _ _ _ (fun assignment j hj => by
+    rw [hmatrix]
+    exact identity assignment j hj)]
+  rfl
+
 /-- The shared check verifies the same segment when the group lists the identity first. -/
 theorem checkSegUsingColumns_of_checkSegment {t size lo hi : ℕ} {columns : List ℕ}
     {perms : List (List ℕ × List ℕ)} {gens : List (ℕ × List ℕ)} {inv : List ℕ}
@@ -187,14 +205,52 @@ theorem checkSegUsingColumns_of_checkSegment {t size lo hi : ℕ} {columns : Lis
     (groupSize : perms.length = size) (checkedColumns : cols t size perms = columns)
     (checked : checkSegment t size lo hi columns segment = true) :
     checkSegUsingColumns t size lo hi columns segment = true := by
-  subst size columns
-  have hmatrix (α : ℕ) : matrixOfColumns (cols t perms.length perms) α = imgMat t perms α := by
-    rw [imgMat, matLoop_eq_matrixOfColumns, Nat.zero_or]
-  have identity assignment j (hj : j < t) :=
-    imgMat_identity group assignment j hj
-  rw [checkSegment, segmentLoop_eq _ _ _ _ _ _ _ _ (fun assignment j hj => by
-    rw [hmatrix]
-    exact identity assignment j hj)] at checked
-  exact checked
+  rwa [checkSegment_eq_checkSegUsingColumns group groupSize checkedColumns] at checked
+
+/-- Decide the original column check using the replay that shares high-bit matrices and stops
+when the identity is the only remaining permutation. -/
+noncomputable def decideUsingReplay {t size lo hi : ℕ} {columns : List ℕ}
+    {perms : List (List ℕ × List ℕ)} {gens : List (ℕ × List ℕ)} {inv : List ℕ}
+    {segment : List (ℕ × ℕ)} (group : checkBitGroup t perms gens inv = true)
+    (groupSize : perms.length = size) (checkedColumns : cols t size perms = columns) :
+    Decidable (checkSegUsingColumns t size lo hi columns segment = true) :=
+  decidable_of_iff (checkSegment t size lo hi columns segment = true)
+    (by rw [checkSegment_eq_checkSegUsingColumns group groupSize checkedColumns])
+
+private theorem loop_lower {t size bits full hi lo lower : ℕ} {columns : List ℕ}
+    {segment : List (ℕ × ℕ)} (bound : lower ≤ lo)
+    (checked : segmentLoop t size bits full hi columns segment lo = true) :
+    segmentLoop t size bits full hi columns segment lower = true := by
+  cases segment with
+  | nil => exact Nat.ble_eq.mpr (bound.trans (Nat.le_of_ble_eq_true checked))
+  | cons entry tail =>
+    obtain ⟨assignment, orbitSize⟩ := entry
+    obtain ⟨order, representative, rest⟩ := and3_eq_true.mp checked
+    exact and3_eq_true.mpr ⟨Nat.ble_eq.mpr (bound.trans (Nat.le_of_ble_eq_true order)),
+      representative, rest⟩
+
+private theorem loop_append {t size bits full lo mid hi : ℕ} {columns : List ℕ}
+    {left right : List (ℕ × ℕ)}
+    (checkedLeft : segmentLoop t size bits full mid columns left lo = true)
+    (checkedRight : segmentLoop t size bits full hi columns right mid = true) :
+    segmentLoop t size bits full hi columns (left ++ right) lo = true := by
+  induction left generalizing lo with
+  | nil => exact loop_lower (Nat.le_of_ble_eq_true checkedLeft) checkedRight
+  | cons entry left ih =>
+    obtain ⟨assignment, orbitSize⟩ := entry
+    obtain ⟨order, representative, rest⟩ := and3_eq_true.mp checkedLeft
+    exact and3_eq_true.mpr ⟨order, representative, ih rest⟩
+
+/-- Validate adjacent subsegments independently. This bounds the number of matrices held
+in a single kernel reduction, even when a complete segment contains thousands of entries. -/
+theorem checkSegment_append {t size lo mid hi : ℕ} {columns : List ℕ}
+    {left right : List (ℕ × ℕ)} (checkedLeft : checkSegment t size lo mid columns left = true)
+    (checkedRight : checkSegment t size mid hi columns right = true) :
+    checkSegment t size lo hi columns (left ++ right) = true := by
+  obtain ⟨_, lower, leftLoop⟩ := and3_eq_true.mp checkedLeft
+  obtain ⟨upper, higher, rightLoop⟩ := and3_eq_true.mp checkedRight
+  exact and3_eq_true.mpr ⟨upper,
+    Nat.ble_eq.mpr ((Nat.le_of_ble_eq_true lower).trans (Nat.le_of_ble_eq_true higher)),
+    loop_append leftLoop rightLoop⟩
 
 end RACert.SegmentReplay

@@ -1310,9 +1310,53 @@ private noncomputable def seg : List (ℕ × ℕ) :=
   seg0 ++ (seg1 ++ (seg2 ++ (seg3 ++ (seg4 ++ (seg5 ++ (seg6 ++ (seg7 ++
   (seg8))))))))
 
+private theorem orbitPart0 :
+    SegmentReplay.checkSegment 26 48 23515105 23516605 orbitColumns seg0 = true := by
+  decide +kernel
+
+private theorem orbitPart1 :
+    SegmentReplay.checkSegment 26 48 23516605 23516907 orbitColumns seg1 = true := by
+  decide +kernel
+
+private theorem orbitPart2 :
+    SegmentReplay.checkSegment 26 48 23516907 23517166 orbitColumns seg2 = true := by
+  decide +kernel
+
+private theorem orbitPart3 :
+    SegmentReplay.checkSegment 26 48 23517166 23517874 orbitColumns seg3 = true := by
+  decide +kernel
+
+private theorem orbitPart4 :
+    SegmentReplay.checkSegment 26 48 23517874 23518424 orbitColumns seg4 = true := by
+  decide +kernel
+
+private theorem orbitPart5 :
+    SegmentReplay.checkSegment 26 48 23518424 23518854 orbitColumns seg5 = true := by
+  decide +kernel
+
+private theorem orbitPart6 :
+    SegmentReplay.checkSegment 26 48 23518854 23518975 orbitColumns seg6 = true := by
+  decide +kernel
+
+private theorem orbitPart7 :
+    SegmentReplay.checkSegment 26 48 23518975 23519180 orbitColumns seg7 = true := by
+  decide +kernel
+
+private theorem orbitPart8 :
+    SegmentReplay.checkSegment 26 48 23519180 23520680 orbitColumns seg8 = true := by
+  decide +kernel
+
 private theorem orbitSegmentChecked :
     SegmentReplay.checkSegment 26 48 23515105 23520680 orbitColumns seg = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact SegmentReplay.checkSegment_append orbitPart0
+      (SegmentReplay.checkSegment_append orbitPart1
+      (SegmentReplay.checkSegment_append orbitPart2
+      (SegmentReplay.checkSegment_append orbitPart3
+      (SegmentReplay.checkSegment_append orbitPart4
+      (SegmentReplay.checkSegment_append orbitPart5
+      (SegmentReplay.checkSegment_append orbitPart6
+      (SegmentReplay.checkSegment_append orbitPart7 orbitPart8)))))))
 
 private theorem segOK : checkSeg 26 perms 23515105 23520680 seg = true :=
   checkSeg_of_columns orbitGroupSize orbitColumnsChecked (by

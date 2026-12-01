@@ -1582,9 +1582,123 @@ private noncomputable def seg : List (ℕ × ℕ) :=
   (seg8 ++ (seg9 ++ (seg10 ++ (seg11 ++ (seg12 ++ (seg13 ++ (seg14 ++ (seg15 ++ (seg16 ++ (seg17 ++
   (seg18 ++ (seg19 ++ (seg20 ++ (seg21 ++ (seg22))))))))))))))))))))))
 
+private theorem orbitPart0 :
+    SegmentReplay.checkSegment 26 48 8388510 16565902 orbitColumns seg0 = true := by
+  decide +kernel
+
+private theorem orbitPart1 :
+    SegmentReplay.checkSegment 26 48 16565902 16567788 orbitColumns seg1 = true := by
+  decide +kernel
+
+private theorem orbitPart2 :
+    SegmentReplay.checkSegment 26 48 16567788 16570398 orbitColumns seg2 = true := by
+  decide +kernel
+
+private theorem orbitPart3 :
+    SegmentReplay.checkSegment 26 48 16570398 16571135 orbitColumns seg3 = true := by
+  decide +kernel
+
+private theorem orbitPart4 :
+    SegmentReplay.checkSegment 26 48 16571135 16571958 orbitColumns seg4 = true := by
+  decide +kernel
+
+private theorem orbitPart5 :
+    SegmentReplay.checkSegment 26 48 16571958 16572347 orbitColumns seg5 = true := by
+  decide +kernel
+
+private theorem orbitPart6 :
+    SegmentReplay.checkSegment 26 48 16572347 16631428 orbitColumns seg6 = true := by
+  decide +kernel
+
+private theorem orbitPart7 :
+    SegmentReplay.checkSegment 26 48 16631428 16632499 orbitColumns seg7 = true := by
+  decide +kernel
+
+private theorem orbitPart8 :
+    SegmentReplay.checkSegment 26 48 16632499 16633071 orbitColumns seg8 = true := by
+  decide +kernel
+
+private theorem orbitPart9 :
+    SegmentReplay.checkSegment 26 48 16633071 16633306 orbitColumns seg9 = true := by
+  decide +kernel
+
+private theorem orbitPart10 :
+    SegmentReplay.checkSegment 26 48 16633306 16633537 orbitColumns seg10 = true := by
+  decide +kernel
+
+private theorem orbitPart11 :
+    SegmentReplay.checkSegment 26 48 16633537 16633694 orbitColumns seg11 = true := by
+  decide +kernel
+
+private theorem orbitPart12 :
+    SegmentReplay.checkSegment 26 48 16633694 16633803 orbitColumns seg12 = true := by
+  decide +kernel
+
+private theorem orbitPart13 :
+    SegmentReplay.checkSegment 26 48 16633803 16636146 orbitColumns seg13 = true := by
+  decide +kernel
+
+private theorem orbitPart14 :
+    SegmentReplay.checkSegment 26 48 16636146 16636643 orbitColumns seg14 = true := by
+  decide +kernel
+
+private theorem orbitPart15 :
+    SegmentReplay.checkSegment 26 48 16636643 16637178 orbitColumns seg15 = true := by
+  decide +kernel
+
+private theorem orbitPart16 :
+    SegmentReplay.checkSegment 26 48 16637178 16637589 orbitColumns seg16 = true := by
+  decide +kernel
+
+private theorem orbitPart17 :
+    SegmentReplay.checkSegment 26 48 16637589 16637844 orbitColumns seg17 = true := by
+  decide +kernel
+
+private theorem orbitPart18 :
+    SegmentReplay.checkSegment 26 48 16637844 16639366 orbitColumns seg18 = true := by
+  decide +kernel
+
+private theorem orbitPart19 :
+    SegmentReplay.checkSegment 26 48 16639366 16639719 orbitColumns seg19 = true := by
+  decide +kernel
+
+private theorem orbitPart20 :
+    SegmentReplay.checkSegment 26 48 16639719 16641274 orbitColumns seg20 = true := by
+  decide +kernel
+
+private theorem orbitPart21 :
+    SegmentReplay.checkSegment 26 48 16641274 16641615 orbitColumns seg21 = true := by
+  decide +kernel
+
+private theorem orbitPart22 :
+    SegmentReplay.checkSegment 26 48 16641615 16641772 orbitColumns seg22 = true := by
+  decide +kernel
+
 private theorem orbitSegmentChecked :
     SegmentReplay.checkSegment 26 48 8388510 16641772 orbitColumns seg = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact SegmentReplay.checkSegment_append orbitPart0
+      (SegmentReplay.checkSegment_append orbitPart1
+      (SegmentReplay.checkSegment_append orbitPart2
+      (SegmentReplay.checkSegment_append orbitPart3
+      (SegmentReplay.checkSegment_append orbitPart4
+      (SegmentReplay.checkSegment_append orbitPart5
+      (SegmentReplay.checkSegment_append orbitPart6
+      (SegmentReplay.checkSegment_append orbitPart7
+      (SegmentReplay.checkSegment_append orbitPart8
+      (SegmentReplay.checkSegment_append orbitPart9
+      (SegmentReplay.checkSegment_append orbitPart10
+      (SegmentReplay.checkSegment_append orbitPart11
+      (SegmentReplay.checkSegment_append orbitPart12
+      (SegmentReplay.checkSegment_append orbitPart13
+      (SegmentReplay.checkSegment_append orbitPart14
+      (SegmentReplay.checkSegment_append orbitPart15
+      (SegmentReplay.checkSegment_append orbitPart16
+      (SegmentReplay.checkSegment_append orbitPart17
+      (SegmentReplay.checkSegment_append orbitPart18
+      (SegmentReplay.checkSegment_append orbitPart19
+      (SegmentReplay.checkSegment_append orbitPart20
+      (SegmentReplay.checkSegment_append orbitPart21 orbitPart22)))))))))))))))))))))
 
 private theorem segOK : checkSeg 26 perms 8388510 16641772 seg = true :=
   checkSeg_of_columns orbitGroupSize orbitColumnsChecked (by

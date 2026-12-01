@@ -9,6 +9,7 @@ Authors: Chris Henson
 module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.Columns
+import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.OrbitReplay
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -17,6 +18,7 @@ public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.Columns
 namespace RACert.S2N2.C0
 
 open RACert RACert.Problem
+open scoped OrbitReplay
 
 namespace S0
 
