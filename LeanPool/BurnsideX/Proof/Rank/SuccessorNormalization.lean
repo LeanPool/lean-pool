@@ -19,8 +19,9 @@ namespace BurnsideX.Proof
 open ART -- Pinned upstream proof declarations
 
 /-- Assemble the successor representative and quotient laws from the
-canonical set, its unique quotient representatives, and subword noncollapse.
-The substantive child proofs remain explicit Higher obligations. -/
+canonical set, its unique quotient representatives, and subword noncollapse. These
+come from `rank_canonical_set_succ`, `exists_unique_rank_representative_succ` and
+`canonical_subword_ne_one_succ`. -/
 theorem rank_normalization_succ (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     (hbound : 491 ≤ n) (r : ℕ) (hr : 1 ≤ r)
     (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →

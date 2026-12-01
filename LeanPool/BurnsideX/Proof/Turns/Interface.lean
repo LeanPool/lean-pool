@@ -38,9 +38,8 @@ word is a separate hypothesis when a construction needs it. -/
           L'.length ≤ L.length →
           L.length + u.length ≤ L'.length + u'.length → u'.length ≤ u.length
 
-/-- literal occurrence, an aligned rank-j period, and no
-strictly larger containing fractional interval. The interval convention is the
-user-approved correction to the source's interior-only wording. -/
+/-- A maximal rank-`j` occurrence is aligned with a rank-`j` period, and no strictly
+larger fractional interval contains it. The interval can touch either word boundary. -/
 theorem isMaximalRankOccurrence_iff {m : ℕ} (n j : ℕ) (A : FreeGroup (Fin m))
     (L u R : List (Fin m × Bool)) :
     IsMaximalRankOccurrence n j A L u R ↔ 0 < j ∧

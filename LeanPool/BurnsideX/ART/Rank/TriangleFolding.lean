@@ -13,7 +13,7 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 # Literal bookkeeping for protected triangle folds
 
 These facts do not select triangles or assume canonical-form properties.
-They isolate the user-approved one-letter margin and the subgroup equation
+They isolate the one-letter margin and the subgroup equation
 preserved by a fold. Applying this rule still requires the selected rank-one
 side provenance and the geometric existence argument.
 -/

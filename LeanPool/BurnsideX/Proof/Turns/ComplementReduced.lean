@@ -137,7 +137,7 @@ theorem IsMaximalRankOccurrence.isReduced_complement_of_prefix_relator
 
 /-- A nonidentity complement of any maximal rank occurrence is literally
 reduced in its original contexts. The period remainder may be any prefix;
-in particular this covers the approved proper-remainder convention and the
+in particular this covers the proper-remainder convention and the
 boundary k=n with a nonempty remainder. -/
 theorem IsMaximalRankOccurrence.isReduced_complement
     (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (j : ℕ)

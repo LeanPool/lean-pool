@@ -14,7 +14,7 @@ public import LeanPool.BurnsideX.ART.Word.CyclicContexts
 
 The proof uses one full period to exclude opposite orientations, parity to
 exclude a relator square, and literal single-letter commutation for the last
-case. It does not use the unfinished current-rank construction.
+case. This local argument is independent of the current-rank construction.
 -/
 
 @[expose] public section

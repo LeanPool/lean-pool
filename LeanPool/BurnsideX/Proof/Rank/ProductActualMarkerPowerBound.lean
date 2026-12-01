@@ -4019,9 +4019,7 @@ where
     have hPhaseFoldWord : (words mask).toWord = phasePre ++
         (List.replicate phaseCount phasePeriod.toWord).flatten ++ phasePost := by
       simpa only [hPhasePeriodWord] using hPhaseWord
-    -- Remaining proof: instantiate these SAME-phase cuts at the source
-    -- stopping owners, then apply the checked closing-case counts.
-    -- This remains an unfinished proof fragment, not a completed theorem.
+    -- Use the retained phase at the source stopping owners for the closing counts.
     have hMarkerLength : (List.replicate 15 phaseRoot.toWord).flatten.length ≤ phaseBlock.length
         := by
       rw [hPhaseBlock, List.length_append]

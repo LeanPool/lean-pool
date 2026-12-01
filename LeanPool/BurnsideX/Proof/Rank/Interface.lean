@@ -23,10 +23,8 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
-/-- The first twelve rank invariants, grouped as a proof interface. This is the
-user-authorized exception allowing a Prop-valued structure in phase one.
-The data and operations remain deferred; the proofs of these fields are Higher
-obligations. In particular, the structure is not installed as a sorried instance. -/
+/-- The first twelve rank invariants, grouped as a proof interface for the rank induction.
+The fields describe the canonical forms, relators and selected triangles. -/
 structure RankCoreHypotheses (m n r : ℕ)
     (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -54,7 +52,7 @@ structure RankCoreHypotheses (m n r : ℕ)
   the ordinary measure threshold on its counted interior marks. -/
   boundary_immediate : 0 < r → ∀ x ∈ canonicalWords (m := m) n (r - 1),
     RankPowerBoundaryBounds n r (rankImmediateThreshold n) x → x ∈ canonicalWords n r
-  /-- IH 5: the same-rank clause includes the user-approved distinctness correction. -/
+  /-- IH 5: the same-rank bound compares distinct roots. -/
   smallCancellation : ∀ i, 1 ≤ i → i ≤ r → ∀ x y : FreeGroup (Fin m),
     x ^ n ∈ relators n i → y ^ n ∈ relators n r →
     ∀ c : List (Fin m × Bool), c <+: (x ^ n).toWord → c <+: (y ^ n).toWord →

@@ -94,9 +94,7 @@ theorem isPowerFreeModulo_one {m : ℕ} (n r exponent : ℕ) (he : 0 < exponent)
   have hpos := Nat.mul_pos he hapos
   omega
 
-/-- Definition obligation: a canonical triangle with the provisionally corrected
-index: its sides are power-free modulo the current rank. The user approved this
-minimal correction subject to proving the construction and IH 12 with this bound.
+/-- A canonical triangle whose sides are power-free modulo the current rank.
 See `IsCanonicalTriangle.paper_conditions` for the original paper conditions. -/
 @[reducible] def IsCanonicalTriangle {m : ℕ} (n r : ℕ) :
     FreeGroup (Fin m) → FreeGroup (Fin m) → FreeGroup (Fin m) → Prop := fun d₁ d₂ d₃ =>

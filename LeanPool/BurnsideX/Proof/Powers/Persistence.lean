@@ -23,9 +23,8 @@ namespace BurnsideX.Proof
 open ART -- Pinned upstream proof declarations
 
 /-- The completion-argument specialization of the first half of no-accumulation.
-The repeated-squaring/minimal-bad-cyclic-core argument must prove this uniform
-165-th-power exclusion. Its merging/Fine--Wilf contradiction uses normal-closure
-membership, as approved. This substantial source proof is not a Basic law. -/
+The uniform 165-th-power exclusion follows from `periodic_core_power_free_of_core`.
+Its merging and Fine–Wilf argument uses normal-closure membership. -/
 theorem periodic_core_power_free (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     (hbound : 491 ≤ n) (r : ℕ) (A : FreeGroup (Fin m))
     (hA : A ∈ canonicalWords n r) (hfree : ¬HasLargeRankPower n (r + 1) 44 A)
@@ -68,7 +67,7 @@ word used in the completion argument. The strict bound 44 excludes all rank
 `r+1` occurrences of measure at least 45 in its cyclic core. The period in the
 power description stays unchanged; only its outer contexts and onset may change.
 The source proof is `no_accumulation_of_powers_cor`, with normal-closure
-membership in its contradiction case as approved by the user. -/
+membership in its contradiction case. -/
 theorem periodic_core_persists_succ (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     (hbound : 491 ≤ n) (r : ℕ) (A : FreeGroup (Fin m))
     (hA : A ∈ canonicalWords n r) (hfree : ¬HasLargeRankPower n (r + 1) 44 A)

@@ -62,7 +62,7 @@ theorem isCyclicallyCanonical_zero_iff {m : ℕ} (n : ℕ) (a : FreeGroup (Fin m
     IsCyclicallyCanonical n 0 a ↔ FreeGroup.IsCyclicallyReduced a.toWord := by
   rfl
 
-/-- Basic obligation: the positive-rank definition, with the approved positive
+/-- The positive-rank definition, with the positive
 primitive-root exponent and the explicit no-earlier-relator condition. -/
 theorem isCyclicallyCanonical_pos_iff {m : ℕ} (n i : ℕ) (hi : 0 < i)
     (a : FreeGroup (Fin m)) :
@@ -92,7 +92,7 @@ theorem mem_relators_one_iff {m : ℕ} (n : ℕ) (x : FreeGroup (Fin m)) :
     x ∈ relators n 1 ↔ ∃ a : FreeGroup (Fin m), a.toWord.length = 1 ∧ x = a ^ n := by
   rfl
 
-/-- Basic obligation: the rank-two definition, with the approved cyclic
+/-- The rank-two definition, with the cyclic
 centralizer interpretation expressed through the proved primitive equivalence. -/
 theorem mem_relators_two_iff {m : ℕ} (n : ℕ) (x : FreeGroup (Fin m)) :
     x ∈ relators n 2 ↔ ∃ a : FreeGroup (Fin m), IsPrimitive a ∧ 1 < a.toWord.length ∧

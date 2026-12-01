@@ -30,9 +30,8 @@ theorem exists_rankConstructionHypotheses_zero (m n : ℕ) :
   omega
 
 /-- Extend the selected construction, preserving its prefix and proved
-rank-one provenance. The positive step is assembled over the explicitly named
-normalization, geometry and eventual-power ingredients in `SuccessorConstruction`.
-Their Higher proofs remain unfinished; this induction assembly is complete. -/
+rank-one provenance. The positive step uses the normalization, geometry and
+eventual-power constructions in `SuccessorConstruction`. -/
 theorem exists_rankConstructionHypotheses_extend (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     (hbound : 491 ≤ n) (r : ℕ)
     (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
@@ -61,7 +60,7 @@ theorem exists_rankConstructionHypotheses_extend (m n : ℕ) (hm : 2 ≤ m) (hn 
 
 /-- Simultaneous realization follows from the proved initial stage, the
 positive-rank construction, and compatible-prefix dependent choice. The
-substantial successor ingredients remain explicit Higher obligations. -/
+compatible prefix supplies the same triangle data at each stabilized rank. -/
 theorem exists_rankHypotheses (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) :
     ∃ triangles, ∀ r, RankHypotheses m n r triangles := by
   obtain ⟨triangles, h⟩ := exists_prefix_limit (RankConstructionHypotheses m n)

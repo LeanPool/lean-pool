@@ -11,7 +11,7 @@ public import Mathlib.Data.List.Basic
 /-!
 # Proper remainders of literal fractional powers
 
-The user-approved remainder convention uses a proper prefix of the period,
+The remainder convention uses a proper prefix of the period,
 with the empty prefix allowed. The quotient and remainder below are existing
 natural-number operations; no fractional-power predicate is defined here.
 -/
