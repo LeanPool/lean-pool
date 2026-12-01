@@ -7,10 +7,14 @@ import hashlib
 import json
 import logging
 import subprocess
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 LOGGER = logging.getLogger(__name__)
+# A restore that resolved its key just before a replacement appeared is still
+# downloading the previous copy; the pool build takes several minutes to fetch.
+REPLACEMENT_SETTLING = timedelta(minutes=30)
 CACHE_PREFIXES = (
     "LeanPoolBuild-v1-",
     "LeanDependencies-v1-",
@@ -88,8 +92,23 @@ def _obsolete_before(
     )
 
 
-def obsolete_main_caches(caches: list[dict[str, Any]]) -> list[int]:
-    """Retain the newest completed main record per family/OS across cache versions."""
+def _settled(cache: dict[str, Any], settled_before: datetime | None) -> bool:
+    if settled_before is None:
+        return True
+    try:
+        return datetime.fromisoformat(cache["created_at"]) <= settled_before
+    except (TypeError, ValueError):
+        return False
+
+
+def obsolete_main_caches(
+    caches: list[dict[str, Any]], settled_before: datetime | None = None
+) -> list[int]:
+    """Retain the newest completed main record per family/OS across cache versions.
+
+    With ``settled_before``, only a record created by then counts as a
+    replacement, so every newer record and that replacement are retained.
+    """
     completed = [
         cache
         for cache in caches
@@ -102,6 +121,8 @@ def obsolete_main_caches(caches: list[dict[str, Any]]) -> list[int]:
     ]
     newest: dict[str, dict[str, Any]] = {}
     for cache in completed:
+        if not _settled(cache, settled_before):
+            continue
         try:
             family = cache_family(cache.get("key", ""))
         except ValueError:
@@ -118,8 +139,10 @@ def obsolete_main_caches(caches: list[dict[str, Any]]) -> list[int]:
     )
 
 
-def prune_cache(repository: str, key: str | None = None) -> None:
-    """Remove older main caches after a specific or the newest replacement."""
+def prune_cache(
+    repository: str, key: str | None = None, now: datetime | None = None
+) -> None:
+    """Remove older main caches after a specific or the newest settled replacement."""
     if key is not None:
         cache_family(key)
     pages = json.loads(
@@ -136,10 +159,11 @@ def prune_cache(repository: str, key: str | None = None) -> None:
         )
     )
     caches = [cache for page in pages for cache in page["actions_caches"]]
+    settled_before = (now or datetime.now(UTC)) - REPLACEMENT_SETTLING
     obsolete = (
         obsolete_caches(caches, key)
         if key is not None
-        else obsolete_main_caches(caches)
+        else obsolete_main_caches(caches, settled_before)
     )
     for identifier in obsolete:
         subprocess.run(
