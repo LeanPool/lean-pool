@@ -1,8 +1,8 @@
 slug: cencov-petz
 title: Finite Čencov-Petz Uniqueness
-summary: Formalizes the finite/discrete Čencov-Petz uniqueness theorem, showing that
-  any continuous metric family on finite probability simplexes that is monotone under
-  Markov morphisms is a scalar multiple of the Fisher information metric.
+summary: Derives continuity of metric evaluations on finite open probability simplices
+  from monotonicity under Markov morphisms. On finite alphabets in Type, a monotone
+  metric family is a fixed scalar multiple of the Fisher information metric.
 branch: information geometry
 entry_module: LeanPool.CencovPetz
 authors:
@@ -17,13 +17,21 @@ license: Apache-2.0
 status: verified
 provenance: AI
 main_declarations:
-- LeanPool.CencovPetz.MonotoneMetricFamily.eq_smul_fisher_of_continuous
+- LeanPool.CencovPetz.MonotoneMetricFamily.eq_smul_fisher
+- LeanPool.CencovPetz.MonotoneMetricFamily.continuous_g_apply
 main_results:
-- declaration: LeanPool.CencovPetz.MonotoneMetricFamily.eq_smul_fisher_of_continuous
-  informal: Proves that every continuous monotone metric family on a finite probability
-    simplex is a scalar multiple of the Fisher information metric.
+- declaration: LeanPool.CencovPetz.MonotoneMetricFamily.eq_smul_fisher
+  informal: Shows that a metric family monotone under all Markov morphisms is a scalar
+    multiple of Fisher on every finite open simplex in Type. The same scalar is
+    determined at the uniform two-point simplex.
   source_ref: N. N. Chentsov, Statistical Decision Rules and Optimal Inference, AMS
     Translations of Mathematical Monographs 53, 1982.
+- declaration: LeanPool.CencovPetz.MonotoneMetricFamily.continuous_g_apply
+  informal: Derives continuity in the simplex point for fixed tangent vectors
+    from Markov monotonicity, for finite alphabets in any universe.
+- declaration: LeanPool.CencovPetz.MonotoneMetricFamily.eq_smul_fisher_of_continuous
+  informal: Gives the scalar Fisher-form identity from continuity on an alphabet
+    with two distinct elements.
 - declaration: LeanPool.CencovPetz.MonotoneMetricFamily.eq_smul_fisher_of_isRational
   informal: Establishes the scalar Fisher-form identity at rational simplex points
     using split representations.

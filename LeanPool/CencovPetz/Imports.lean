@@ -15,6 +15,7 @@ public import LeanPool.CencovPetz.FisherContinuity
 public import LeanPool.CencovPetz.LeftInverseIsometry
 public import LeanPool.CencovPetz.MarkovMorphism
 public import LeanPool.CencovPetz.MonotoneMetric
+public import LeanPool.CencovPetz.MonotoneMetricContinuity
 public import LeanPool.CencovPetz.PermutationInvariance
 public import LeanPool.CencovPetz.PermutationInvariantBilinForm
 public import LeanPool.CencovPetz.RationalDensity

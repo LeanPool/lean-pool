@@ -13,6 +13,7 @@ public import LeanPool.CencovPetz.FisherContinuity
 public import LeanPool.CencovPetz.LeftInverseIsometry
 public import LeanPool.CencovPetz.MarkovMorphism
 public import LeanPool.CencovPetz.MonotoneMetric
+public import LeanPool.CencovPetz.MonotoneMetricContinuity
 public import LeanPool.CencovPetz.PermutationInvariance
 public import LeanPool.CencovPetz.PermutationInvariantBilinForm
 public import LeanPool.CencovPetz.RationalDensity
@@ -41,7 +42,8 @@ import Mathlib.Tactic.ContinuousFunctionalCalculus
 Source: url:https://bookstore.ams.org/mmono-53
 Authors: Adam Benenson
 Status: verified
-Main declarations: `LeanPool.CencovPetz.MonotoneMetricFamily.eq_smul_fisher_of_continuous`
+Main declarations: `LeanPool.CencovPetz.MonotoneMetricFamily.eq_smul_fisher`,
+  `LeanPool.CencovPetz.MonotoneMetricFamily.continuous_g_apply`
 Tags: information-geometry, fisher-information, markov-morphisms, finite-simplex
 MSC: 62B10, 53C21
 -/
@@ -50,7 +52,7 @@ MSC: 62B10, 53C21
 
 /-!
 This project formalizes the finite/discrete Čencov-Petz uniqueness theorem:
-every continuous monotone metric family on finite probability simplexes is a
-scalar multiple of the Fisher information metric. The imported declarations
-are placed under `LeanPool.CencovPetz`.
+monotonicity under Markov morphisms forces continuity of metric evaluations on each finite
+open probability simplex. On finite alphabets in `Type`, the family is one scalar multiple of
+the Fisher information metric, with its scale fixed by the uniform two-point simplex.
 -/
