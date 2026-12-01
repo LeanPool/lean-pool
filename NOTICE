@@ -59,6 +59,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/BruhatTits                https://github.com/chrisflav/bruhat-tits
   LeanPool/Burkholder                https://github.com/SmaniaD/Burkholder
   LeanPool/C145                      https://github.com/VanGogh7777/c145-lean
+  LeanPool/C149                      https://github.com/VanGogh7777/c149-lean
   LeanPool/CCDN                      https://github.com/jasondavies/ccdn-dimension-growth
   LeanPool/CIVAxisymmetric           https://github.com/scottnarmstrong/CIVAxisymmetric
   LeanPool/CaffarelliKohnNirenberg   https://github.com/scottnarmstrong/CaffarelliKohnNirenberg
@@ -96,6 +97,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Copula                    https://github.com/Corrram/copula
   LeanPool/CorlessNilpotent          https://github.com/marcelbtec/corless-nilpotent
   LeanPool/CramerWold                https://github.com/Lemmy00/lean-pool
+  LeanPool/CriticalPolymerMoments    https://github.com/scottnarmstrong/Critical2DKPZ
   LeanPool/CriticalPortraits         https://github.com/no-way-labs/lean-critical-portraits
   LeanPool/CryptidsGoldbach          https://github.com/google-deepmind/cryptids
   LeanPool/Cutfast                   https://github.com/djalilchafai/cutoff-fastdiff
@@ -110,6 +112,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Desargues                 https://github.com/oneofvalts/desargues
   LeanPool/DescriptiveCounting       https://github.com/PierreSenellart/descriptive-complexity
   LeanPool/Dilatations               https://github.com/rndmx/DilCat
+  LeanPool/DiscreteHudson            https://github.com/zblore/discrete-hudson-lean
   LeanPool/DistanceGeometry          https://github.com/lyfar/distance-geometry-lean
   LeanPool/DistinctDistances         https://github.com/mysticflounder/distinct-distances-general-position
   LeanPool/DomainTheory              https://github.com/catskillsresearch/domain_theory
@@ -176,6 +179,8 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/FundamentalInequality     https://github.com/linzialessandro/FundamentalInequality
   LeanPool/GKPCarry                  https://github.com/lyfar/gkp-carry-lean
   LeanPool/GapCVP                    https://github.com/openai/ten-proofs
+  LeanPool/GeneralizedRiemannHypothesis
+                                     https://github.com/lsernau/grh-lean
   LeanPool/Giambelli                 https://github.com/DataDotFoundation/RMTlib
   LeanPool/GoemansFlow               https://github.com/jyh/dinitz-verify
   LeanPool/GoldbergSeymour           https://github.com/wpegden/goldberg_seymour
@@ -195,6 +200,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/HasseMinkowski            https://github.com/jayyswan/hasse-minkowski
   LeanPool/HighContrastHomogenization
                                      https://github.com/scottnarmstrong/HighContrastHomogenization
+  LeanPool/Hilbert16                 https://github.com/AscendFoam/hilbert16-power-lower-bound-lean
   LeanPool/HomotopyTheoryOfCategories
                                      https://github.com/mycaule/lean-pool
   LeanPool/HopfProblem               https://github.com/plby/HopfProblem
@@ -287,6 +293,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/NavierStokesAndEuler      https://github.com/openai/NavierStokesAndEuler
   LeanPool/NemytskiiLebesgue         https://github.com/madvorak/nemytskii-lebesgue
   LeanPool/Neukirch                  https://github.com/jjdishere/neukirch
+  LeanPool/NeumannCosine             https://github.com/chenle02/neumann-cosine-lean
   LeanPool/Nikodym                   https://github.com/shengtongzhang-alt/nikodym
   LeanPool/NonSoficGroup             https://github.com/openai/ten-proofs
   LeanPool/NoncommutativeAMGM        https://github.com/lowrank/noncommutative-amgm-lean
@@ -371,6 +378,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/SharpSymmetryBounds       https://github.com/carlok/sharp-symmetry-bounds-lean
   LeanPool/ShelahHalesJewett         https://github.com/gdahia/ShelahHalesJewett
   LeanPool/ShellsortMean             https://github.com/EternalYMZ/Optimal-mean-comparisons-in-Shellsort
+  LeanPool/SidorenkoCases            https://github.com/yooeonwoo/sidorenko-conjecture-cases-lean
   LeanPool/Siegel                    https://github.com/jtraverso/siegel-theorem
   LeanPool/SingularModuli            https://github.com/ElodinLaarz/lean-thesis
   LeanPool/SixExponentials           https://github.com/carlok/six-exponentials-lean
@@ -447,6 +455,7 @@ MIT permission notice that follows them.
 
   LeanPool/Chvatal                   https://github.com/boonsuan/chvatal
   LeanPool/CoboundaryK3              https://github.com/dicipler-pixel/coboundary-k3-lean
+  LeanPool/Collatz                   https://github.com/visvirial/collatz-conjecture-lean
   LeanPool/CommonNeighbourConjecture https://github.com/alunik/common-neighbour-conjecture
   LeanPool/ConwaySoifer              https://github.com/AnanasClassic/conway-soifer-n3-lean
   LeanPool/CutAndProject             https://github.com/dkunert/cut-and-project
