@@ -33,13 +33,14 @@ main_results:
   informal: Every equidissection of a balanced planar polygon uses an even number of triangles.
 - declaration: SteinEquidissection.flow_cancellation_dvr_proved
   informal: >-
-    For a flow on a finite loopless trivalent multigraph, summing the signed vertex areas of
-    minimum valuation strictly raises their valuation when the valuation ring is discrete and
-    its residue characteristic is two.
+    For a flow on a finite loopless trivalent multigraph over a discretely valued field
+    of residue characteristic two, assume that some vertex area is nonzero. Summing the
+    signed vertex areas of minimum additive valuation gives a strictly larger valuation.
 - declaration: SteinEquidissection.flow_cancellation_numberField_proved
   informal: >-
-    The same flow cancellation holds for the adic valuation of a prime lying over two
-    in the ring of integers of a number field.
+    At a prime over two in the ring of integers of a number field, the sum of the signed
+    vertex areas of minimum additive valuation has strictly larger valuation whenever
+    some vertex area is nonzero.
 tags:
 - discrete-geometry
 - combinatorics

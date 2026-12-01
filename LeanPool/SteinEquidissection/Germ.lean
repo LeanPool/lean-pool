@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eonwoo Yoo
 -/
 
+/- Modified for Lean Pool. The port updates the imports and module layout for Lean 4.36. -/
+
 module
 
 public import Mathlib.Topology.Order.DenselyOrdered

@@ -4,6 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eonwoo Yoo
 -/
 
+/- Modified for Lean Pool.
+The port extracts these declarations into a separate importable module. -/
+
 module
 
 public import LeanPool.SteinEquidissection.AreaForm
