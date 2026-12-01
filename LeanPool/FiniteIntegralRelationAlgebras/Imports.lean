@@ -121,6 +121,7 @@ public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S0N3.Group
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.Columns
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.Defs
+public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.OrbitReplay
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.S0
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.S1
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.S10
@@ -201,6 +202,7 @@ public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S4N1.C0.G0x1
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S4N1.C0.G0x2
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S4N1.C0.G0x3
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S4N1.C0.G0x4
+public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S4N1.C0.OrbitReplay
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S4N1.C0.S0
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S4N1.C0.S1
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S4N1.C0.S10
@@ -500,6 +502,7 @@ public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.G0x6
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.G0x7
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.G0x8
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.G0x9
+public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.OrbitReplay
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.Permutations01
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.Permutations02
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.Permutations03
@@ -1358,6 +1361,7 @@ public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Group
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.GroupParts
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Model
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Orbit
+public import LeanPool.FiniteIntegralRelationAlgebras.Cert.PermutationReplay
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Popcount
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Prim
 public import LeanPool.FiniteIntegralRelationAlgebras.Cert.Problem

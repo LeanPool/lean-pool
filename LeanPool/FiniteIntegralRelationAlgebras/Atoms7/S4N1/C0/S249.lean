@@ -1467,9 +1467,103 @@ private noncomputable def seg : List (ℕ × ℕ) :=
   (seg8 ++ (seg9 ++ (seg10 ++ (seg11 ++ (seg12 ++ (seg13 ++ (seg14 ++ (seg15 ++ (seg16 ++ (seg17 ++
   (seg18))))))))))))))))))
 
+private theorem orbitPart0 :
+    SegmentReplay.checkSegment 26 48 24629181 24630694 orbitColumns seg0 = true := by
+  decide +kernel
+
+private theorem orbitPart1 :
+    SegmentReplay.checkSegment 26 48 24630694 24630978 orbitColumns seg1 = true := by
+  decide +kernel
+
+private theorem orbitPart2 :
+    SegmentReplay.checkSegment 26 48 24630978 24631199 orbitColumns seg2 = true := by
+  decide +kernel
+
+private theorem orbitPart3 :
+    SegmentReplay.checkSegment 26 48 24631199 24631614 orbitColumns seg3 = true := by
+  decide +kernel
+
+private theorem orbitPart4 :
+    SegmentReplay.checkSegment 26 48 24631614 24632557 orbitColumns seg4 = true := by
+  decide +kernel
+
+private theorem orbitPart5 :
+    SegmentReplay.checkSegment 26 48 24632557 24632936 orbitColumns seg5 = true := by
+  decide +kernel
+
+private theorem orbitPart6 :
+    SegmentReplay.checkSegment 26 48 24632936 24633073 orbitColumns seg6 = true := by
+  decide +kernel
+
+private theorem orbitPart7 :
+    SegmentReplay.checkSegment 26 48 24633073 24633278 orbitColumns seg7 = true := by
+  decide +kernel
+
+private theorem orbitPart8 :
+    SegmentReplay.checkSegment 26 48 24633278 24634678 orbitColumns seg8 = true := by
+  decide +kernel
+
+private theorem orbitPart9 :
+    SegmentReplay.checkSegment 26 48 24634678 24635046 orbitColumns seg9 = true := by
+  decide +kernel
+
+private theorem orbitPart10 :
+    SegmentReplay.checkSegment 26 48 24635046 24636506 orbitColumns seg10 = true := by
+  decide +kernel
+
+private theorem orbitPart11 :
+    SegmentReplay.checkSegment 26 48 24636506 24636827 orbitColumns seg11 = true := by
+  decide +kernel
+
+private theorem orbitPart12 :
+    SegmentReplay.checkSegment 26 48 24636827 24637040 orbitColumns seg12 = true := by
+  decide +kernel
+
+private theorem orbitPart13 :
+    SegmentReplay.checkSegment 26 48 24637040 24637177 orbitColumns seg13 = true := by
+  decide +kernel
+
+private theorem orbitPart14 :
+    SegmentReplay.checkSegment 26 48 24637177 24637342 orbitColumns seg14 = true := by
+  decide +kernel
+
+private theorem orbitPart15 :
+    SegmentReplay.checkSegment 26 48 24637342 24640636 orbitColumns seg15 = true := by
+  decide +kernel
+
+private theorem orbitPart16 :
+    SegmentReplay.checkSegment 26 48 24640636 24641074 orbitColumns seg16 = true := by
+  decide +kernel
+
+private theorem orbitPart17 :
+    SegmentReplay.checkSegment 26 48 24641074 24641231 orbitColumns seg17 = true := by
+  decide +kernel
+
+private theorem orbitPart18 :
+    SegmentReplay.checkSegment 26 48 24641231 24823551 orbitColumns seg18 = true := by
+  decide +kernel
+
 private theorem orbitSegmentChecked :
     SegmentReplay.checkSegment 26 48 24629181 24823551 orbitColumns seg = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact SegmentReplay.checkSegment_append orbitPart0
+      (SegmentReplay.checkSegment_append orbitPart1
+      (SegmentReplay.checkSegment_append orbitPart2
+      (SegmentReplay.checkSegment_append orbitPart3
+      (SegmentReplay.checkSegment_append orbitPart4
+      (SegmentReplay.checkSegment_append orbitPart5
+      (SegmentReplay.checkSegment_append orbitPart6
+      (SegmentReplay.checkSegment_append orbitPart7
+      (SegmentReplay.checkSegment_append orbitPart8
+      (SegmentReplay.checkSegment_append orbitPart9
+      (SegmentReplay.checkSegment_append orbitPart10
+      (SegmentReplay.checkSegment_append orbitPart11
+      (SegmentReplay.checkSegment_append orbitPart12
+      (SegmentReplay.checkSegment_append orbitPart13
+      (SegmentReplay.checkSegment_append orbitPart14
+      (SegmentReplay.checkSegment_append orbitPart15
+      (SegmentReplay.checkSegment_append orbitPart16
+      (SegmentReplay.checkSegment_append orbitPart17 orbitPart18)))))))))))))))))
 
 private theorem segOK : checkSeg 26 perms 24629181 24823551 seg = true :=
   checkSeg_of_columns orbitGroupSize orbitColumnsChecked (by

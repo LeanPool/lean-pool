@@ -32,6 +32,8 @@ public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.Permutation
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.Permutations19
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S6N0.C0.Permutations20
 
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.PermutationReplay
+
 /-! Aggregate symmetry data and checks for the counting certificate. -/
 
 @[expose] public section
@@ -629,6 +631,12 @@ def generatorSymmetries : List Sym :=
 theorem symsOK :
     P.checkGeneratorSymmetries (20 + 6) perms gens generatorSymmetries = true := by
   decide +kernel
+
+@[instance_reducible] private noncomputable def decidePermutations :
+    Decidable (perms.all (fun e => checkBitPerm 30 e.1 e.2) = true) :=
+  PermutationReplay.decidablePermutations 30 perms
+
+attribute [local instance high] decidePermutations
 
 private def checkedPermutations : Subtype (fun _ : Unit =>
     perms.all (fun e => checkBitPerm 30 e.1 e.2) = true) :=

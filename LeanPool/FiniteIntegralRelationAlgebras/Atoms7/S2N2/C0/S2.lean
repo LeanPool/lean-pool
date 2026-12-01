@@ -1134,9 +1134,28 @@ private theorem sumOK3 :
 /-- All orbit minima of this file. -/
 private noncomputable def seg : List (ℕ × ℕ) := seg0 ++ (seg1 ++ (seg2 ++ (seg3)))
 
+private theorem orbitPart0 :
+    SegmentReplay.checkSegment 22 16 50635 53415 orbitColumns seg0 = true := by
+  decide +kernel
+
+private theorem orbitPart1 :
+    SegmentReplay.checkSegment 22 16 53415 54915 orbitColumns seg1 = true := by
+  decide +kernel
+
+private theorem orbitPart2 :
+    SegmentReplay.checkSegment 22 16 54915 56415 orbitColumns seg2 = true := by
+  decide +kernel
+
+private theorem orbitPart3 :
+    SegmentReplay.checkSegment 22 16 56415 61630 orbitColumns seg3 = true := by
+  decide +kernel
+
 private theorem orbitSegmentChecked :
     SegmentReplay.checkSegment 22 16 50635 61630 orbitColumns seg = true := by
-  decide +kernel
+  as_aux_lemma =>
+    exact SegmentReplay.checkSegment_append orbitPart0
+      (SegmentReplay.checkSegment_append orbitPart1
+      (SegmentReplay.checkSegment_append orbitPart2 orbitPart3))
 
 private theorem segOK : checkSeg 22 perms 50635 61630 seg = true :=
   checkSeg_of_columns orbitGroupSize orbitColumnsChecked (by
