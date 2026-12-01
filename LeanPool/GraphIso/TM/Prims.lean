@@ -97,12 +97,14 @@ theorem sizes_le (B : ℕ) (h h' : List Cell) :
 theorem primB_ge (M : ℕ) :
     4 * fcE M M + 3 * allocBound (2 * M + 2) M + 100 * (M * M) + 1000 * M + 1000 ≤ primB M := by
   have hA := allocBound_mono (a := 2 * M + 2) (b := M * M + 3 * M + 2) (m := M) (n := M)
-    (by nlinarith) le_rfl
+    (by omega) le_rfl
   have e : primB M = 2 * (M * (fcE M M + allocBound (M * M + 3 * M + 2) M + 100 * M + 100)) +
       10 * (fcE M M + allocBound (M * M + 3 * M + 2) M + 100 * M + 100) := by
     unfold primB; ring
   have : 100 * (M * M) ≤ M * (fcE M M + allocBound (M * M + 3 * M + 2) M + 100 * M + 100) := by
-    nlinarith
+    calc
+      100 * (M * M) = M * (100 * M) := by ac_rfl
+      _ ≤ _ := Nat.mul_le_mul_left _ (by omega)
   omega
 
 /-- The bound per unit of cost covers `M` lookups and allocations. -/
@@ -110,10 +112,20 @@ theorem primB_ge' (M : ℕ) :
     M * (fcE M M + allocBound (M * M + 3 * M + 2) M + 100 * M + 100) +
       M * (fcE M M + allocBound (M * M + 3 * M + 2) M + 100 * M + 100) +
       10 * (fcE M M + allocBound (M * M + 3 * M + 2) M + 100 * M + 100) ≤ primB M := by
-  unfold primB; nlinarith
+  rw [primB, Nat.add_mul, Nat.two_mul, Nat.add_mul]
 
 theorem le_mul_primB {C X M : ℕ} (hC : 1 ≤ C) (hX : X ≤ primB M) : X ≤ C * primB M :=
   hX.trans (Nat.le_mul_of_pos_left _ hC)
+
+private theorem encodedFields_le_allocation {count width bound : ℕ}
+    (hcount : count ≤ bound) (hwidth : width ≤ bound) :
+    count * (width + 1) ≤ bound * bound + 3 * bound + 2 := by
+  calc
+    count * (width + 1) ≤ bound * (bound + 1) :=
+      Nat.mul_le_mul hcount (Nat.add_le_add_right hwidth 1)
+    _ ≤ bound * bound + 3 * bound + 2 := by
+      rw [Nat.mul_succ]
+      omega
 
 /-! ### One cell from the arguments -/
 
@@ -1069,7 +1081,7 @@ theorem out_arrayOfList {a : Ty} {B F : ℕ} {h : List Cell} {c : Cfg Stk Sym Rg
     rw [← hM] at s1 s2 ⊢
     have hkM : xs.length ≤ M := by omega
     have hEM : E ≤ M := by omega
-    have hm : xs.length * (E + 1) ≤ M * M + 3 * M + 2 := by nlinarith
+    have hm := encodedFields_le_allocation hkM hEM
     have hA := allocBound_mono (a := xs.length * (E + 1)) (b := M * M + 3 * M + 2)
       (m := h.length) (n := M) hm (by omega)
     have hf := fcE_mono s2 hEM
@@ -1226,7 +1238,7 @@ theorem out_arraySize {a : Ty} {B F : ℕ} {h : List Cell} {c : Cfg Stk Sym Rg} 
     have hkM : v.size ≤ M := by omega
     have hEM : E ≤ M := by omega
     have hA := allocBound_mono (a := v.size + 2) (b := M * M + 3 * M + 2) (m := h.length) (n := M)
-      (by nlinarith) (by omega)
+      (by omega) (by omega)
     have hA3 : 300 ≤ allocBound (M * M + 3 * M + 2) M := by unfold allocBound; omega
     have hf := fcE_mono s2 hEM
     have hm : v.size * (2 * E + 35 * v.size + 150) ≤
@@ -1407,7 +1419,7 @@ theorem out_arrayMk {a : Ty} {B F : ℕ} {h : List Cell} {c : Cfg Stk Sym Rg} {w
     rw [← hM] at s1 s2 ⊢
     have hkM : k ≤ M := by omega
     have hEM : E ≤ M := by omega
-    have hm : k * (E + 1) ≤ M * M + 3 * M + 2 := by nlinarith
+    have hm := encodedFields_le_allocation hkM hEM
     have hA := allocBound_mono (a := k * (E + 1)) (b := M * M + 3 * M + 2)
       (m := h.length) (n := M) hm (by omega)
     have hf := fcE_mono s2 hEM
@@ -2666,7 +2678,7 @@ theorem upd_bound {n k E N₀ n₀ M : ℕ} (hk : k ≤ M) (hE : E ≤ M) (hN : 
   have hf := fcE_mono hN hE
   have hA := allocBound_ge (M * M + 3 * M + 2) M
   have hf150 := fcE_ge M
-  have hm : k * (E + 1) ≤ M * M + 3 * M + 2 := by nlinarith
+  have hm := encodedFields_le_allocation hk hE
   have hA' := allocBound_mono (a := k * (E + 1)) (b := M * M + 3 * M + 2) (m := n₀) (n := M) hm hn
   have m1 : k * (92 * E + 225) ≤
       M * (fcE M M + allocBound (M * M + 3 * M + 2) M + 100 * M + 100) :=
@@ -2894,6 +2906,9 @@ theorem primCode_spec (prog : Program Stk Sym Rg P) {B F K : ℕ} {Q : ℕ → �
   have h2K : 2 ≤ K := (two_le_pw p).trans hpw
   have h1B : 1 ≤ B := by omega
   have h1F : 1 ≤ F := by omega
+  have leAlloc (n : ℕ) : n ≤ K * n := Nat.le_mul_of_pos_left n (by omega)
+  have one_le_alloc (n : ℕ) : 1 ≤ K * (n + 1) :=
+    (Nat.succ_le_succ (Nat.zero_le n)).trans (leAlloc _)
   cases p with
   | unit =>
     obtain rfl := Args.eq_nil xs; obtain rfl := hR.nil_inv
@@ -2966,23 +2981,23 @@ theorem primCode_spec (prog : Program Stk Sym Rg P) {B F K : ℕ} {Q : ℕ → �
   | append =>
     obtain ⟨x, y, rfl⟩ := Args.eq_two xs; obtain ⟨l₁, l₂, rfl, r₁, r₂⟩ := hR.two_inv
     exact (out_append (prog := prog) hH hB h1B h2F hv hw r₁ r₂ (hls _ (by simp))
-      (hls _ (by simp)) (by nlinarith)).spec hQ
+      (hls _ (by simp)) ((Nat.le_succ _).trans (leAlloc _))).spec hQ
   | reverse =>
     obtain ⟨x, rfl⟩ := Args.eq_one xs; obtain ⟨l, rfl, r⟩ := hR.one_inv
     exact (out_reverse (prog := prog) hH hB h1B h2F hv hw r (hls _ (by simp))
-      (by nlinarith)).spec hQ
+      (leAlloc _)).spec hQ
   | length =>
     obtain ⟨x, rfl⟩ := Args.eq_one xs; obtain ⟨l, rfl, r⟩ := hR.one_inv
     exact (out_length (prog := prog) hH hB hFB hv hw r (hls _ (by simp)) hcost
-      (by nlinarith)).spec hQ
+      (one_le_alloc _)).spec hQ
   | range =>
     obtain ⟨x, rfl⟩ := Args.eq_one xs; obtain ⟨l, rfl, r⟩ := hR.one_inv
     exact (out_range (prog := prog) hH hB hFB h2F hv hw r (hls _ (by simp)) hcost
-      (by nlinarith)).spec hQ
+      (by have := Nat.mul_le_mul_right (x + 1) h2K; omega)).spec hQ
   | arrayMk =>
     obtain ⟨x, y, rfl⟩ := Args.eq_two xs; obtain ⟨l₁, l₂, rfl, r₁, r₂⟩ := hR.two_inv
     exact (out_arrayMk (prog := prog) hH hB h1B hv hw r₁ r₂ (hls _ (by simp)) (hls _ (by simp))
-      hcost (by omega) (by nlinarith)).spec hQ
+      hcost (by omega) (one_le_alloc _)).spec hQ
   | arraySize =>
     obtain ⟨x, rfl⟩ := Args.eq_one xs; obtain ⟨l, rfl, r⟩ := hR.one_inv
     exact (out_arraySize (prog := prog) hH hB hFB h1F hv hw r (hls _ (by simp))
@@ -2995,15 +3010,15 @@ theorem primCode_spec (prog : Program Stk Sym Rg P) {B F K : ℕ} {Q : ℕ → �
   | arrayUpdate =>
     obtain ⟨x, y, rfl⟩ := Args.eq_two xs; obtain ⟨l₁, l₂, rfl, r₁, r₂⟩ := hR.two_inv
     exact (out_arrayUpdate (prog := prog) hH hB h1B (by omega) hv hw r₁ r₂ (hls _ (by simp))
-      (hls _ (by simp)) (by nlinarith)).spec hQ
+      (hls _ (by simp)) (one_le_alloc (x.size + y.length))).spec hQ
   | arrayOfList =>
     obtain ⟨x, rfl⟩ := Args.eq_one xs; obtain ⟨l, rfl, r⟩ := hR.one_inv
     exact (out_arrayOfList (prog := prog) hH hB h1B hv hw r (hls _ (by simp)) hcost (by omega)
-      (by nlinarith)).spec hQ
+      (one_le_alloc _)).spec hQ
   | arrayToList =>
     obtain ⟨x, rfl⟩ := Args.eq_one xs; obtain ⟨l, rfl, r⟩ := hR.one_inv
     exact (out_arrayToList (prog := prog) hH hB h1B h2F hv hw r (hls _ (by simp))
-      (by nlinarith)).spec hQ
+      (leAlloc _)).spec hQ
 
 theorem primB_mono {M M' : ℕ} (h : M ≤ M') : primB M ≤ primB M' := by
   unfold primB

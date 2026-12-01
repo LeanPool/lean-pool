@@ -1507,14 +1507,17 @@ theorem sp_cohSojD_leafOK (f : ℕ → ℕ → ℕ) (N : ℕ) {C₁ C₂ : List 
     (h₁ : C₁.length ≤ B) (h₂ : C₂.length * C₂.length + 1 ≤ B) :
     (∀ o, cohSojD f N C₁ C₂ = .leaf o → LeafOK B o) ∧
       ∀ opts kk, cohSojD f N C₁ C₂ = .node opts kk → ∀ y, LeafOK B (kk y) := by
-  have hC₂ : C₂.length ≤ B := by nlinarith
+  have hC₂ : C₂.length ≤ B := by
+    have hsquare := Nat.le_self_pow (n := 2) (by decide) C₂.length
+    rw [pow_two] at hsquare
+    omega
   have hcomp : ∀ r y, (compD f C₂ r y).length ≤ B := fun r y =>
     (length_compD_le f C₂ r y).trans h₂
   have hsing : ∀ L : List ℕ, ∀ l ∈ L.map fun z => [z], l.length ≤ B := by
     intro L l hl
     obtain ⟨z, -, rfl⟩ := List.mem_map.1 hl
     simp only [List.length_singleton]
-    nlinarith
+    omega
   have hfilt : ∀ p : ℕ → Bool, (C₁.filter p).length ≤ B := fun p =>
     (List.length_filter_le _ _).trans h₁
   refine ⟨fun o h => ?_, fun opts kk h y => ?_⟩
@@ -1617,7 +1620,7 @@ theorem RunsWithin.spContSmallProg (m : ℕ) (W DW D₁ D₂ : List ℕ) {B : �
     simp only [colBlkCost]
     have hcb : m * (6 * W.length + 7) ≤ B * (6 * B + 7) := Nat.mul_le_mul hm (by omega)
     have e₃ : B * (6 * B + 7) = 6 * B ^ 2 + 7 * B := by ring
-    have p1 : B ≤ B ^ 2 := by nlinarith
+    have p1 : B ≤ B ^ 2 := Nat.le_self_pow (by decide) _
     omega
 
 theorem RunsWithin.spContBipProg (m t k g : ℕ) (cs : List (List ℕ)) (D₁ D₂ C₁ : List ℕ)
@@ -1779,7 +1782,7 @@ theorem sp_cohI_leaf (m t k : ℕ) (cs : List (List ℕ)) (D₁ D₂ C₁ C₂ :
     have p6 := sp_pow_le hB (show 6 ≤ 7 by norm_num)
     have p1 := sp_pow_le hB (show 1 ≤ 7 by norm_num)
     simp only [pow_one] at p1
-    have : C₂.length ≤ B := by nlinarith
+    have : C₂.length ≤ B := by omega
     omega
 
 theorem sp_cohI_node (m t k : ℕ) (cs : List (List ℕ)) (D₁ D₂ C₁ C₂ : List ℕ) (c : Array ℕ)
@@ -1842,7 +1845,7 @@ theorem sp_cohI_node (m t k : ℕ) (cs : List (List ℕ)) (D₁ D₂ C₁ C₂ :
     have p6 := sp_pow_le hB (show 6 ≤ 7 by norm_num)
     have p1 := sp_pow_le hB (show 1 ≤ 7 by norm_num)
     simp only [pow_one] at p1
-    have : C₂.length ≤ B := by nlinarith
+    have : C₂.length ≤ B := by omega
     have hl : opts.length * (320 * B ^ 6 + 1 + 3 + 15) ≤ opts.length * (116000 * B ^ 7) :=
       Nat.mul_le_mul_left _ (by omega)
     have e' : opts.length * (320 * B ^ 6 + 1 + 3 + 15) =
@@ -1899,7 +1902,7 @@ theorem RunsWithin.spCallProg (m k : ℕ) (V' : List ℕ) (cs : List (List ℕ))
     have h1 : m * (js.length * 6 + 5) ≤ B * (B * 6 + 5) := Nat.mul_le_mul hm (by omega)
     have h2 : 2 * m * (js.length + 3) ≤ 2 * B * (B + 3) := Nat.mul_le_mul (by omega) (by omega)
     have e : B * (B * 6 + 5) + 2 * B * (B + 3) = 8 * B ^ 2 + 11 * B := by ring
-    have p1 : B ≤ B ^ 2 := by nlinarith
+    have p1 : B ≤ B ^ 2 := Nat.le_self_pow (by decide) _
     omega
 
 /-- A guarded call on the cells chosen by `selThird` and Exercise 5.5. -/
@@ -1930,7 +1933,7 @@ theorem RunsWithin.spSelCallProg (m k : ℕ) (V' : List ℕ) (hV' : ∀ x ∈ V'
     have e : B * (3 * B + 6) + B * (B * (8 * B + 5) + 5) = 8 * B ^ 3 + 8 * B ^ 2 + 11 * B := by
       ring
     have e' : (2 * B) ^ 3 = 8 * B ^ 3 := by ring
-    have p1 : B ≤ B ^ 3 := by nlinarith [sp_pow_le hB (show 1 ≤ 3 by norm_num)]
+    have p1 : B ≤ B ^ 3 := Nat.le_self_pow (by decide) _
     have p2 : B ^ 2 ≤ B ^ 3 := sp_pow_le hB (by norm_num)
     omega
 
@@ -1961,7 +1964,7 @@ theorem sp_dlBig_rect (m k : ℕ) (V₁' C₂ : List ℕ) (cs : List (List ℕ))
   simp only [List.length_range]
   have h1 : k * (3 * C₂.length + 2 + 4) ≤ B * (3 * B + 6) := Nat.mul_le_mul hk (by omega)
   have e : B * (3 * B + 6) = 3 * B ^ 2 + 6 * B := by ring
-  have p1 : B ≤ B ^ 2 := by nlinarith
+  have p1 : B ≤ B ^ 2 := Nat.le_self_pow (by decide) _
   omega
 
 /-- The branch of `dlI` with a non-constant rectangle: `cohI`. -/
@@ -1981,7 +1984,7 @@ theorem sp_dlBig_coh (m t k : ℕ) (V₁' C₁ C₂ : List ℕ) (cs : List (List
       hC₂ hN hC₂k) ?_
   have h1 : V₁'.length * (3 * C₁.length + 6) ≤ B * (3 * B + 6) := Nat.mul_le_mul hV (by omega)
   have e : B * (3 * B + 6) = 3 * B ^ 2 + 6 * B := by ring
-  have p1 : B ≤ B ^ 7 := by nlinarith [sp_pow_le hB (show 1 ≤ 7 by norm_num)]
+  have p1 : B ≤ B ^ 7 := Nat.le_self_pow (by decide) _
   have p2 : B ^ 2 ≤ B ^ 7 := sp_pow_le hB (by norm_num)
   have e' : ∀ w : ℕ, 116100 * B ^ 7 * (1 + w) = 116000 * B ^ 7 * (1 + w) + 100 * B ^ 7 * (1 + w) :=
     fun w => by ring
@@ -2011,17 +2014,17 @@ theorem RunsWithin.spDlBigProg (m t k : ℕ) (V₁' : List ℕ) (cs : List (List
   have hC₂k : ∀ j ∈ C₂, j < k := fun j hj => List.mem_range.1 (sp_bigL_sub _ _ _ j hj)
   have hk : k ≤ B := by omega
   have hV : V₁'.length ≤ B := by omega
-  have hC₂B : C₂.length * C₂.length + 1 ≤ B := by nlinarith
+  have hC₂B := (Nat.add_le_add_right (Nat.mul_le_mul hC₂l hC₂l) 1).trans hkk
   have hdiag := (RunsWithin.spDiagProg (X := X) (body := body) (offsArr (m + k)) c 0 m).of_eq
     (show _ = colP by simp only [Nat.zero_add, hcolP, hf])
-  have p1 : B ≤ B ^ 7 := by nlinarith [sp_pow_le hB (show 1 ≤ 7 by norm_num)]
+  have p1 : B ≤ B ^ 7 := Nat.le_self_pow (by decide) _
   have p2 : B ^ 2 ≤ B ^ 7 := sp_pow_le hB (by norm_num)
   have hpre : k * (7 * k + 9) + 2 + 1 + (9 * m + 5) + (V₁'.length * (7 * V₁'.length + 9) + 2) + 1
       ≤ 60 * B ^ 2 := by
     have h1 : k * (7 * k + 9) ≤ B * (7 * B + 9) := Nat.mul_le_mul hk (by omega)
     have h2 : V₁'.length * (7 * V₁'.length + 9) ≤ B * (7 * B + 9) := Nat.mul_le_mul hV (by omega)
     have e : B * (7 * B + 9) = 7 * B ^ 2 + 9 * B := by ring
-    have p1 : B ≤ B ^ 2 := by nlinarith
+    have p1 : B ≤ B ^ 2 := Nat.le_self_pow (by decide) _
     omega
   rcases hC₁e : C₁ with _ | ⟨y, ys⟩
   · have hval : spDlBigI m t k V₁' cs a D f =
@@ -2054,7 +2057,7 @@ theorem RunsWithin.spDlBigProg (m t k : ℕ) (V₁' : List ℕ) (cs : List (List
     have h2 : C₁.length * (C₂.length * 5 + 3) ≤ B * (B * 5 + 3) :=
       Nat.mul_le_mul (hC₁l.trans hV) (by omega)
     have e : B * (8 * B + 9) + B * (B * 5 + 3) = 13 * B ^ 2 + 12 * B := by ring
-    have p1 : B ≤ B ^ 2 := by nlinarith
+    have p1 : B ≤ B ^ 2 := Nat.le_self_pow (by decide) _
     omega
   by_cases hct : constRectL C₁ C₂ (Coherent.get2 (rectArr m k f)) = true
   · have hval : spDlBigI m t k V₁' cs a D f =
@@ -2141,7 +2144,7 @@ theorem sp_sqCodeArrCost_le {m p q B : ℕ} (hB : 1 ≤ B) (hm : m ≤ B) (hpq :
     Nat.mul_le_mul (by omega) (by omega)
   have e₁ : B * (3 * B + 5) = 3 * B ^ 2 + 5 * B := by ring
   have e₂ : (B ^ 2 + 1) * (4 * B + 1) = 4 * B ^ 3 + B ^ 2 + 4 * B + 1 := by ring
-  have p1 : B ≤ B ^ 3 := by nlinarith [sp_pow_le hB (show 1 ≤ 3 by norm_num)]
+  have p1 : B ≤ B ^ 3 := Nat.le_self_pow (by decide) _
   have p2 : B ^ 2 ≤ B ^ 3 := sp_pow_le hB (by norm_num)
   omega
 
@@ -2154,7 +2157,7 @@ theorem sp_cQArrCost_le {p k N B : ℕ} (hB : 1 ≤ B) (hp : p + k ≤ B) (hN : 
   have h₂ : 2 * N * N ≤ 2 * B * B := Nat.mul_le_mul (by omega) hN
   have e : B * (B * (24 * B + 49) + 5) = 24 * B ^ 3 + 49 * B ^ 2 + 5 * B := by ring
   have e' : 2 * B * B = 2 * B ^ 2 := by ring
-  have p1 : B ≤ B ^ 3 := by nlinarith [sp_pow_le hB (show 1 ≤ 3 by norm_num)]
+  have p1 : B ≤ B ^ 3 := Nat.le_self_pow (by decide) _
   have p2 : B ^ 2 ≤ B ^ 3 := sp_pow_le hB (by norm_num)
   omega
 
@@ -2167,7 +2170,7 @@ theorem sp_skelArrCost_le {k d l B : ℕ} (hB : 1 ≤ B) (hk : k ≤ B) (hd : d 
   have h₂ : 2 * k * k ≤ 2 * B * B := Nat.mul_le_mul (by omega) hk
   have e : B * (B * (8 * B + 5) + 5) = 8 * B ^ 3 + 5 * B ^ 2 + 5 * B := by ring
   have e' : 2 * B * B = 2 * B ^ 2 := by ring
-  have p1 : B ≤ B ^ 3 := by nlinarith [sp_pow_le hB (show 1 ≤ 3 by norm_num)]
+  have p1 : B ≤ B ^ 3 := Nat.le_self_pow (by decide) _
   have p2 : B ^ 2 ≤ B ^ 3 := sp_pow_le hB (by norm_num)
   omega
 
@@ -2196,7 +2199,7 @@ theorem RunsWithin.spDlSkelProg (m t : ℕ) (V₁' : List ℕ) (hV' : ∀ x ∈ 
   have p3 : B ^ 3 ≤ B ^ 8 := sp_pow_le hB (by norm_num)
   have p7 : B ^ 7 ≤ B ^ 8 := sp_pow_le hB (by norm_num)
   have p2 : B ^ 2 ≤ B ^ 8 := sp_pow_le hB (by norm_num)
-  have p1 : B ≤ B ^ 8 := by nlinarith [sp_pow_le hB (show 1 ≤ 8 by norm_num)]
+  have p1 : B ≤ B ^ 8 := Nat.le_self_pow (by decide) _
   have hsm : k * (7 * k + 8) ≤ B * (7 * B + 8) := Nat.mul_le_mul hkB (by omega)
   have esm : B * (7 * B + 8) = 7 * B ^ 2 + 8 * B := by ring
   by_cases hsmall : allSmallL (List.range k) (get col₂) (2 * k / 3) = true
@@ -2270,7 +2273,7 @@ theorem RunsWithin.spDlProg (m t : ℕ) (V₁ V₁' : List ℕ) (hV' : ∀ x ∈
   have hV : V₁'.length ≤ B := by omega
   have p8 : B ^ 3 ≤ B ^ 8 := sp_pow_le hB (by norm_num)
   have p2 : B ^ 2 ≤ B ^ 8 := sp_pow_le hB (by norm_num)
-  have p1 : B ≤ B ^ 8 := by nlinarith [sp_pow_le hB (show 1 ≤ 8 by norm_num)]
+  have p1 : B ≤ B ^ 8 := Nat.le_self_pow (by decide) _
   have hc1 : k * (7 * d + 5) ≤ B * (7 * B + 5) := Nat.mul_le_mul hkB (by omega)
   have hdm : col1.length * (6 * col1.length + 9) ≤ B * (6 * B + 9) :=
     Nat.mul_le_mul (by omega) (by omega)
@@ -2451,7 +2454,7 @@ theorem RunsWithin.spBaseProg (m k : ℕ) {offs : Array ℕ} (hoffs : ∀ x < m,
     have e₁ : B * (B * (4 * B + 9) + B + 7 + 3 * B + 6) = 4 * B ^ 3 + 13 * B ^ 2 + 13 * B := by
       ring
     have e₂ : B * (15 * B + 16) = 15 * B ^ 2 + 16 * B := by ring
-    have p1 : B ≤ B ^ 3 := by nlinarith [sp_pow_le hB (show 1 ≤ 3 by norm_num)]
+    have p1 : B ≤ B ^ 3 := Nat.le_self_pow (by decide) _
     have p2 : B ^ 2 ≤ B ^ 3 := sp_pow_le hB (by norm_num)
     have e₃ : 100 * B ^ 3 * (1 + F) = 100 * B ^ 3 + F * (100 * B ^ 3) := by ring
     have h4 : F * (4 * B ^ 3 + 13 * B ^ 2 + 13 * B) + F * (15 * B ^ 2 + 16 * B + 26) ≤
@@ -2535,7 +2538,7 @@ theorem RunsWithin.spDaryRecProg (m k : ℕ) (V₁' : List ℕ) (hV' : ∀ x ∈
       Nat.mul_le_mul (by omega) (by omega)
     have e : B * (3 * B + 6) + B * (B * (8 * B + 5) + 5) + B * (B * 6 + 5) + 2 * B * (B + 3) =
         8 * B ^ 3 + 16 * B ^ 2 + 22 * B := by ring
-    have p1 : B ≤ B ^ 3 := by nlinarith [sp_pow_le hB (show 1 ≤ 3 by norm_num)]
+    have p1 : B ≤ B ^ 3 := Nat.le_self_pow (by decide) _
     have p2 : B ^ 2 ≤ B ^ 3 := sp_pow_le hB (by norm_num)
     omega
 
@@ -2692,7 +2695,7 @@ theorem RunsWithin.spDaryDLProg (m t : ℕ) (V₁ V₁' : List ℕ) (hV' : ∀ x
     have p3 := sp_pow_le hQ (show 3 ≤ 8 by norm_num)
     have p5 := sp_pow_le hQ (show 5 ≤ 8 by norm_num)
     have p2 := sp_pow_le hQ (show 2 ≤ 8 by norm_num)
-    have p1 : Q ≤ Q ^ 8 := by nlinarith [sp_pow_le hQ (show 1 ≤ 8 by norm_num)]
+    have p1 : Q ≤ Q ^ 8 := Nat.le_self_pow (by decide) _
     omega
 
 theorem sp_length_fOfD (k : ℕ) (a : Array Bool) (d₁ x : ℕ) : (fOfD k a d₁ x).length ≤ k := by
@@ -2771,12 +2774,12 @@ theorem RunsWithin.spDaryProg (m t : ℕ) (V₁ : List ℕ) (hV₁ : ∀ x ∈ V
     have e₁ : Q * (3 * Q + 10) = 3 * Q ^ 2 + 10 * Q := by ring
     have e₂ : Q * (9 * Q + 10) = 9 * Q ^ 2 + 10 * Q := by ring
     have e₃ : Q * (3 * Q + 6) = 3 * Q ^ 2 + 6 * Q := by ring
-    have p1 : Q ≤ Q ^ 2 := by nlinarith
+    have p1 : Q ≤ Q ^ 2 := Nat.le_self_pow (by decide) _
     omega
   have p3 := sp_pow_le hQ1 (show 3 ≤ 8 by norm_num)
   have p4 := sp_pow_le hQ1 (show 4 ≤ 8 by norm_num)
   have p2 := sp_pow_le hQ1 (show 2 ≤ 8 by norm_num)
-  have p1 : Q ≤ Q ^ 8 := by nlinarith [sp_pow_le hQ1 (show 1 ≤ 8 by norm_num)]
+  have p1 : Q ≤ Q ^ 8 := Nat.le_self_pow (by decide) _
   have hB8 : B ^ 8 ≤ Q ^ 8 := Nat.pow_le_pow_left hBQ 8
   have hB3 : B ^ 3 ≤ Q ^ 8 := (Nat.pow_le_pow_left hBQ 3).trans p3
   rcases hSe : S with _ | ⟨j, js⟩
@@ -2930,7 +2933,7 @@ theorem RunsWithin.spBstepProg (m t : ℕ) (V₁ : List ℕ) (hV₁ : ∀ x ∈ 
   have hB4 : B ^ 4 ≤ Q ^ 8 := (Nat.pow_le_pow_left hBQ 4).trans (sp_pow_le hQ1 (by norm_num))
   have hB3 : B ^ 3 ≤ B ^ 4 := sp_pow_le hB (by norm_num)
   have hB2 : B ^ 2 ≤ B ^ 4 := sp_pow_le hB (by norm_num)
-  have hB1 : B ≤ B ^ 4 := by nlinarith [sp_pow_le hB (show 1 ≤ 4 by norm_num)]
+  have hB1 : B ≤ B ^ 4 := Nat.le_self_pow (by decide) _
   have c₁ := sp_minBigDegCost_le hB hVB hkB
   have hpre := fun (w : ℕ) => (show 500000 * Q ^ 8 ≤ 500000 * Q ^ 8 * (1 + w) from
     Nat.le_mul_of_pos_right _ (by omega))

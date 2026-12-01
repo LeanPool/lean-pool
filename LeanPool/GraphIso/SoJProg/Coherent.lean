@@ -680,17 +680,16 @@ theorem decode_cohSojD (hf : ∀ u v : Fin m, f u v = colOf m c u v) (hn₁ : C�
   dsimp only
   rcases e₁ : disconnD f C₁ with _ | ⟨r, rs⟩
   · rw [e₁] at hd₁
+    have hNoFirst : ¬ (disconn (setOf m C₁) (colOf m c)).Nonempty := by
+      rw [hd₁, List.toFinset_nil]
+      exact Finset.not_nonempty_empty
+    rw [dite_eq_right hNoFirst]
     rcases e₂ : disconnD f C₂ with _ | ⟨r₂, rs₂⟩
     · rw [e₂] at hd₂
-      dsimp only
-      split
-      · rename_i hne
-        rw [hd₁] at hne
-        simp at hne
-      split
-      · rename_i hne
-        rw [hd₂] at hne
-        simp at hne
+      have hNoSecond : ¬ (disconn (setOf m C₂) (colOf m c)).Nonempty := by
+        rw [hd₂, List.toFinset_nil]
+        exact Finset.not_nonempty_empty
+      rw [dite_eq_right hNoSecond]
       simp only [decodeTree]
       congr 1
       funext y
@@ -703,7 +702,7 @@ theorem decode_cohSojD (hf : ∀ u v : Fin m, f u v = colOf m c u v) (hn₁ : C�
         split
         · rename_i hv
           rw [hbp] at hv
-          simp at hv
+          exact ((List.toFinset_nonempty_iff _).1 hv rfl).elim
         · exact congrArg CTree.leaf (decode_colPartD hf y)
       · rw [eb] at hbp
         rcases ebl : bluesD f C₂ y.val with _ | ⟨b₀, bs⟩
@@ -713,11 +712,11 @@ theorem decode_cohSojD (hf : ∀ u v : Fin m, f u v = colOf m c u v) (hn₁ : C�
           · split
             · rename_i hb
               rw [hbl] at hb
-              simp at hb
+              exact ((List.toFinset_nonempty_iff _).1 hb rfl).elim
             · rfl
           · rename_i hv
             rw [hbp] at hv
-            simp at hv
+            exact (hv ((List.toFinset_nonempty_iff _).2 (List.cons_ne_nil _ _))).elim
         · rw [ebl] at hbl
           dsimp only
           split
@@ -733,30 +732,22 @@ theorem decode_cohSojD (hf : ∀ u v : Fin m, f u v = colOf m c u v) (hn₁ : C�
                 simp [hf]
             · rename_i hb
               rw [hbl] at hb
-              simp at hb
+              exact (hb ((List.toFinset_nonempty_iff _).2 (List.cons_ne_nil _ _))).elim
           · rename_i hv
             rw [hbp] at hv
-            simp at hv
+            exact (hv ((List.toFinset_nonempty_iff _).2 (List.cons_ne_nil _ _))).elim
     · rw [e₂] at hd₂
-      dsimp only
-      split
-      · rename_i hne
-        rw [hd₁] at hne
-        simp at hne
-      split
-      swap
-      · rename_i hne
-        rw [hd₂] at hne
-        simp at hne
-      rename_i hne
-      rw [min'_eq_minD hd₂ hne]
+      have hSecond : (disconn (setOf m C₂) (colOf m c)).Nonempty := by
+        rw [hd₂, List.toFinset_nonempty_iff]
+        exact List.cons_ne_nil _ _
+      rw [dite_eq_left hSecond, min'_eq_minD hd₂ hSecond]
       simp only [imprimTree]
       rcases eb : bigImpD f C₁ C₂ with _ | ⟨v₀, vs⟩
       · dsimp only
         split
         · rename_i hv
           rw [bigImp_eq hf hn₁ h₁ h₂, eb] at hv
-          simp at hv
+          exact ((List.toFinset_nonempty_iff _).1 hv rfl).elim
         · simp only [decodeTree]
           congr 1
           funext w
@@ -775,15 +766,15 @@ theorem decode_cohSojD (hf : ∀ u v : Fin m, f u v = colOf m c u v) (hn₁ : C�
               rw [min'_eq_minD (hbi _) hv]
               split
               · rename_i hg
-                exact absurd ((hgn _).1 hg) (by rw [eg]; simp)
+                exact (((hgn _).1 hg) eg).elim
               · split
                 · rename_i hg'
                   rw [hoc] at hg'
-                  simp at hg'
+                  exact ((List.toFinset_nonempty_iff _).1 hg' rfl).elim
                 · rfl
             · rename_i hv
               rw [hbi] at hv
-              simp at hv
+              exact (hv ((List.toFinset_nonempty_iff _).2 (List.cons_ne_nil _ _))).elim
           · rw [eo] at hoc
             dsimp only
             split
@@ -791,17 +782,17 @@ theorem decode_cohSojD (hf : ∀ u v : Fin m, f u v = colOf m c u v) (hn₁ : C�
               rw [min'_eq_minD (hbi _) hv]
               split
               · rename_i hg
-                exact absurd ((hgn _).1 hg) (by rw [eg]; simp)
+                exact (((hgn _).1 hg) eg).elim
               · split
                 · rename_i hg'
                   simp only [decodeTree]
                   rw [min'_eq_minD hoc hg', decode_bipLeaf, famOf_comp hf hn₂ h₂]
                 · rename_i hg'
                   rw [hoc] at hg'
-                  simp at hg'
+                  exact (hg' ((List.toFinset_nonempty_iff _).2 (List.cons_ne_nil _ _))).elim
             · rename_i hv
               rw [hbi] at hv
-              simp at hv
+              exact (hv ((List.toFinset_nonempty_iff _).2 (List.cons_ne_nil _ _))).elim
         · dsimp only
           split
           · rename_i hv
@@ -813,20 +804,17 @@ theorem decode_cohSojD (hf : ∀ u v : Fin m, f u v = colOf m c u v) (hn₁ : C�
               funext y
               rw [decode_bipLeaf, famOf_singletons (compD_lt h₂ _ _), comp_eq hf hn₂ h₂]
             · rename_i hg
-              exact absurd ((hgn _).2 (by rw [eg]; simp)) hg
+              exact (hg ((hgn _).2 (fun h => List.cons_ne_nil _ _ (eg.symm.trans h)))).elim
           · rename_i hv
             rw [hbi] at hv
-            simp at hv
+            exact (hv ((List.toFinset_nonempty_iff _).2 (List.cons_ne_nil _ _))).elim
   · rw [e₁] at hd₁
-    dsimp only
-    split
-    · rename_i hne
-      rw [min'_eq_minD hd₁ hne]
-      simp only [decodeTree]
-      rw [decode_compPart hf hn₁ h₁]
-    · rename_i hne
-      rw [hd₁] at hne
-      simp at hne
+    have hFirst : (disconn (setOf m C₁) (colOf m c)).Nonempty := by
+      rw [hd₁, List.toFinset_nonempty_iff]
+      exact List.cons_ne_nil _ _
+    rw [dite_eq_left hFirst, min'_eq_minD hd₁ hFirst]
+    simp only [decodeTree]
+    rw [decode_compPart hf hn₁ h₁]
 
 end DecodeMain
 
