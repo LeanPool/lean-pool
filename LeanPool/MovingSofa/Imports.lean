@@ -32,6 +32,8 @@ public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle005
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle006
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle007
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle008
+public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.CachedTrigonometry
+public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.ExactTaylor
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.NewtonImageCertificates
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.ProductCellBounds
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.SparseJacobian
@@ -68,6 +70,8 @@ public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.Certificates.Bundl
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.Certificates.Bundle030
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.Certificates.Bundle031
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.Certificates.Bundle032
+public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.ClosedGrid
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.FastIntervals
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.FixedPointResiduals
+public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.ReplayData
 public import LeanPool.MovingSofa.KernelCertificate

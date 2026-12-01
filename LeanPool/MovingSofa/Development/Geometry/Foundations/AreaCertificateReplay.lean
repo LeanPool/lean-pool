@@ -345,4 +345,231 @@ theorem nicheBlock_eq (row start length : ℕ) :
     rfl
   rw [terms]
 
+/-- The successive Taylor terms alternate signs, so their magnitudes use one recurrence. -/
+def magnitudeStep (square magnitude : SI) (divisor : ℤ) : SI :=
+  let combined := M * divisor
+  ⟨(magnitude.lo * square.lo) / combined, -((-(magnitude.hi * square.hi)) / combined)⟩
+
+/-- Restore the sign of a Taylor term from its magnitude interval. -/
+def orientTerm (positive : Bool) (magnitude : SI) : SI :=
+  bif positive then magnitude else SI.neg magnitude
+
+private theorem mul_choose_of_nonpos (value left right : ℤ) (nonpositive : value ≤ 0) :
+    value * (if 0 ≤ value then left else right) = value * right := by
+  split
+  next nonnegative =>
+    have zero : value = 0 := le_antisymm nonpositive nonnegative
+    simp only [zero, zero_mul]
+  next => rfl
+
+private theorem orient_magnitudeStep (square magnitude : SI) (divisor : ℤ) (positive : Bool)
+    (lo : 0 ≤ magnitude.lo) (hi : 0 ≤ magnitude.hi) :
+    multiplyDivideNeg (orientTerm positive magnitude) square divisor =
+      orientTerm (!positive) (magnitudeStep square magnitude divisor) := by
+  cases positive
+  · change multiplyDivideNeg (SI.neg magnitude) square divisor = _
+    have first := mul_choose_of_nonpos (SI.neg magnitude).hi square.hi square.lo
+      (show (SI.neg magnitude).hi ≤ 0 from neg_nonpos.mpr lo)
+    have second := mul_choose_of_nonpos (SI.neg magnitude).lo square.lo square.hi
+      (show (SI.neg magnitude).lo ≤ 0 from neg_nonpos.mpr hi)
+    unfold multiplyDivideNeg
+    rw [first, second]
+    simp only [SI.neg, magnitudeStep, orientTerm, Bool.not_false, Bool.cond_true, neg_mul, neg_neg]
+  · change multiplyDivideNeg magnitude square divisor = _
+    unfold multiplyDivideNeg
+    rw [ite_eq_left lo, ite_eq_left hi]
+    simp only [SI.neg, magnitudeStep, orientTerm, Bool.not_true, Bool.cond_false, neg_neg]
+
+private theorem magnitudeStep_nonnegative (square magnitude : SI) (divisor : ℤ)
+    (positive : 0 < divisor) (squareLo : 0 ≤ square.lo) (squareHi : 0 ≤ square.hi)
+    (lo : 0 ≤ magnitude.lo) (hi : 0 ≤ magnitude.hi) :
+    0 ≤ (magnitudeStep square magnitude divisor).lo ∧
+      0 ≤ (magnitudeStep square magnitude divisor).hi := by
+  have denominator : 0 < M * divisor := mul_pos (by decide) positive
+  refine ⟨Int.ediv_nonneg (mul_nonneg lo squareLo) denominator.le, ?_⟩
+  change 0 ≤ -((-(magnitude.hi * square.hi)) / (M * divisor))
+  apply neg_nonneg.mpr
+  simpa only [Int.zero_ediv] using
+    Int.ediv_le_ediv denominator (neg_nonpos.mpr (mul_nonneg hi squareHi))
+
+/-- Upward rounding of a nonnegative integer quotient. -/
+def ceilNatQuotient (numerator denominator : ℕ) : ℕ :=
+  match numerator with
+  | 0 => 0
+  | smaller + 1 => smaller / denominator + 1
+
+private theorem ceilNatQuotient_eq (numerator denominator : ℕ) (positive : 0 < denominator) :
+    (ceilNatQuotient numerator denominator : ℤ) =
+      -((-(numerator : ℤ)) / (denominator : ℤ)) := by
+  cases denominator
+  · exact (Nat.not_lt_zero _ positive).elim
+  · cases numerator
+    · simp only [ceilNatQuotient, Nat.cast_zero, neg_zero, Int.zero_ediv]
+    · rfl
+
+/-- Use natural-number arithmetic while the Taylor term magnitudes are nonnegative. -/
+def magnitudeStepNat (square magnitude : SI) (divisor : ℕ) : SI :=
+  let denominator := M.toNat * divisor
+  ⟨(magnitude.lo.toNat * square.lo.toNat / denominator : ℕ),
+    ceilNatQuotient (magnitude.hi.toNat * square.hi.toNat) denominator⟩
+
+private theorem magnitudeStepNat_eq (square magnitude : SI) (divisor : ℕ) (positive : 0 < divisor)
+    (squareLo : 0 ≤ square.lo) (squareHi : 0 ≤ square.hi)
+    (termLo : 0 ≤ magnitude.lo) (termHi : 0 ≤ magnitude.hi) :
+    magnitudeStepNat square magnitude divisor = magnitudeStep square magnitude (divisor : ℤ) := by
+  have scale : ((M.toNat : ℕ) : ℤ) = M := Int.toNat_of_nonneg (by decide)
+  have denominator : 0 < M.toNat * divisor := Nat.mul_pos (by decide) positive
+  simp only [magnitudeStepNat, magnitudeStep, Int.natCast_ediv, ceilNatQuotient_eq _ _ denominator,
+    Nat.cast_mul, scale, Int.toNat_of_nonneg squareLo, Int.toNat_of_nonneg squareHi,
+    Int.toNat_of_nonneg termLo, Int.toNat_of_nonneg termHi]
+
+/-- Magnitudes of the current Taylor terms, their common sign, and both running sums. -/
+structure MagnitudeIteration where
+  /-- True for a nonnegative term and false for a nonpositive term. -/
+  positive : Bool
+  /-- Magnitude of the sine term. -/
+  sine : SI
+  /-- Magnitude of the cosine term. -/
+  cosine : SI
+  /-- Sum of all sine terms so far. -/
+  sineSum : SI
+  /-- Sum of all cosine terms so far. -/
+  cosineSum : SI
+
+/-- Iterate without testing the sign of each separately computed term endpoint. -/
+def iterateMagnitudes (square input : SI) : ℕ → MagnitudeIteration
+  | 0 => ⟨true, input, one, input, one⟩
+  | n + 1 =>
+    let previous := iterateMagnitudes square input n
+    let positive := !previous.positive
+    let sine := magnitudeStepNat square previous.sine ((2 * n + 2) * (2 * n + 3))
+    let cosine := magnitudeStepNat square previous.cosine ((2 * n + 1) * (2 * n + 2))
+    ⟨positive, sine, cosine, add previous.sineSum (orientTerm positive sine),
+      add previous.cosineSum (orientTerm positive cosine)⟩
+
+/-- Interpret an iteration state as the two signed terms and two sums. -/
+def MagnitudeIteration.signed (state : MagnitudeIteration) : SI × SI × SI × SI :=
+  (orientTerm state.positive state.sine, orientTerm state.positive state.cosine,
+    state.sineSum, state.cosineSum)
+
+private theorem iterateMagnitudes_eq (square input : SI)
+    (squareLo : 0 ≤ square.lo) (squareHi : 0 ≤ square.hi)
+    (inputLo : 0 ≤ input.lo) (inputHi : 0 ≤ input.hi) (n : ℕ) :
+    let state := iterateMagnitudes square input n
+    state.signed = iterate square input n ∧
+      (0 ≤ state.sine.lo ∧ 0 ≤ state.sine.hi) ∧
+      (0 ≤ state.cosine.lo ∧ 0 ≤ state.cosine.hi) := by
+  induction n with
+  | zero => exact ⟨rfl, ⟨inputLo, inputHi⟩, by
+      change 0 ≤ one.lo ∧ 0 ≤ one.hi
+      decide⟩
+  | succ n ih =>
+    let state := iterateMagnitudes square input n
+    rcases ih with ⟨same, sineNonnegative, cosineNonnegative⟩
+    have positive2 : (0 : ℕ) < 2 * n + 2 := by omega
+    have positive3 : (0 : ℕ) < 2 * n + 3 := by omega
+    have positive1 : (0 : ℕ) < 2 * n + 1 := by omega
+    have sineDenominator : 0 < (((2 * n + 2) * (2 * n + 3) : ℕ) : ℤ) :=
+      Int.natCast_pos.mpr (Nat.mul_pos positive2 positive3)
+    have cosineDenominator : 0 < (((2 * n + 1) * (2 * n + 2) : ℕ) : ℤ) :=
+      Int.natCast_pos.mpr (Nat.mul_pos positive1 positive2)
+    have sameSine := magnitudeStepNat_eq square state.sine _ (Nat.mul_pos positive2 positive3)
+      squareLo squareHi sineNonnegative.1 sineNonnegative.2
+    have sameCosine := magnitudeStepNat_eq square state.cosine _ (Nat.mul_pos positive1 positive2)
+      squareLo squareHi cosineNonnegative.1 cosineNonnegative.2
+    simp only [iterateMagnitudes]
+    change _ ∧ (0 ≤ (magnitudeStepNat square state.sine _).lo ∧
+      0 ≤ (magnitudeStepNat square state.sine _).hi) ∧
+      (0 ≤ (magnitudeStepNat square state.cosine _).lo ∧
+      0 ≤ (magnitudeStepNat square state.cosine _).hi)
+    rw [sameSine, sameCosine]
+    refine ⟨?_, magnitudeStep_nonnegative _ _ _ sineDenominator squareLo squareHi
+      sineNonnegative.1 sineNonnegative.2, magnitudeStep_nonnegative _ _ _
+      cosineDenominator squareLo squareHi cosineNonnegative.1 cosineNonnegative.2⟩
+    change state.signed = _ at same
+    simp only [iterate]
+    rw [← same]
+    simp only [MagnitudeIteration.signed]
+    rw [orient_magnitudeStep _ _ _ _ sineNonnegative.1 sineNonnegative.2,
+      orient_magnitudeStep _ _ _ _ cosineNonnegative.1 cosineNonnegative.2]
+
+/-- Compute the original trigonometric intervals by alternating the sign of each magnitude step. -/
+def trigMagnitudes (input : SI) : SI × SI :=
+  if 0 ≤ input.lo ∧ input.lo ≤ input.hi then
+    let state := iterateMagnitudes (multiply input input) input 20
+    (⟨state.sineSum.lo - 1, state.sineSum.hi + 1⟩,
+      ⟨state.cosineSum.lo - 1, state.cosineSum.hi + 1⟩)
+  else trigZ input
+
+private theorem trigMagnitudes_eq (input : SI) : trigMagnitudes input = trig input := by
+  unfold trigMagnitudes trig
+  split_ifs with ordered
+  · have squareLo := square_nonnegative input ordered.1
+    have squareHi := squareLo.trans (multiply_ordered _ _ ordered.2 ordered.2 ordered.1)
+    have same := (iterateMagnitudes_eq _ _ squareLo squareHi ordered.1
+      (ordered.1.trans ordered.2) 20).1
+    exact congrArg (fun (value : SI × SI × SI × SI) =>
+      ((⟨value.2.2.1.lo - 1, value.2.2.1.hi + 1⟩ : SI),
+        (⟨value.2.2.2.lo - 1, value.2.2.2.hi + 1⟩ : SI)))
+      same
+  · rfl
+
+/-- Evaluate a contact using the common magnitude recurrence for sine and cosine. -/
+def evalMagnitudes (stage : ℕ) (time : SI) (kind : ℕ) : SI × SI :=
+  evalFromTrig stage time kind (trigMagnitudes time)
+
+private theorem evalMagnitudes_eq (stage : ℕ) (time : SI) (kind : ℕ) :
+    evalMagnitudes stage time kind = eval stage time kind := by
+  simp only [evalMagnitudes, eval, trigMagnitudes_eq]
+
+/-- A sample contact using the common magnitude recurrence. -/
+def contactMagnitudes (index kind : ℕ) : SI × SI :=
+  evalMagnitudes (stageOf index) (ttZ index) kind
+
+private theorem contactMagnitudes_eq (index kind : ℕ) :
+    contactMagnitudes index kind = contact index kind :=
+  evalMagnitudes_eq _ _ _
+
+/-- Check the lower area sum using magnitude-only Taylor steps. -/
+def capBlockMagnitudes (start length : ℕ) : ℤ :=
+  let sample := fun index => contactMagnitudes (fanIdx index) (fanKind index)
+  withContact (contactMagnitudes (5 * NN) 3) fun center =>
+  withContact (sample start) fun left =>
+    sumAdjacent sample (fun _ left right => (crossFromContacts center left right).lo)
+      start left length
+
+/-- The same cap sum is obtained with magnitude-only Taylor steps. -/
+theorem capBlockMagnitudes_eq (start length : ℕ) :
+    capBlockMagnitudes start length = capBlock start length := by
+  simp only [capBlockMagnitudes, capBlock, contactMagnitudes_eq]
+  rfl
+
+/-- Check a niche rectangle using magnitude-only Taylor steps at its spanning interval. -/
+def rectangleMagnitudes (row index : ℕ) (left right : SI × SI) : ℤ :=
+  let lo := if rowFwd row then left.1.lo else right.1.lo
+  let hi := if rowFwd row then right.1.hi else left.1.hi
+  let height := imax (evalMagnitudes (stageOf (index + 1))
+    ⟨(ttZ index).lo, (ttZ (index + 1)).hi⟩ (rowKind row)).2.hi left.2.hi
+  imax 0 (hi - lo) * imax 0 height
+
+private theorem rectangleMagnitudes_eq (row index : ℕ) (left right : SI × SI) :
+    rectangleMagnitudes row index left right = rectangleFromContacts row index left right := by
+  simp only [rectangleMagnitudes, rectangleFromContacts, evalMagnitudes_eq]
+
+/-- Check a niche block using the common magnitude recurrence. -/
+def nicheBlockMagnitudes (row start length : ℕ) : ℤ :=
+  let sample := fun column => contactMagnitudes (rowBase row column) (rowKind row)
+  withContact (sample start) fun left =>
+    sumAdjacent sample (fun column => rectangleMagnitudes row (rowBase row column))
+      start left length
+
+/-- The same niche sum is obtained with magnitude-only Taylor steps. -/
+theorem nicheBlockMagnitudes_eq (row start length : ℕ) :
+    nicheBlockMagnitudes row start length = nicheBlock row start length := by
+  have same : (fun column ↦ rectangleMagnitudes row (rowBase row column)) =
+      (fun column ↦ rectangleFromContacts row (rowBase row column)) :=
+    funext fun column ↦ funext (fun left ↦ funext fun right ↦
+      rectangleMagnitudes_eq row (rowBase row column) left right)
+  simp only [nicheBlockMagnitudes, nicheBlock, contactMagnitudes_eq, same]
+
 end MovingSofa.GerverAreaCert.AreaReplay
