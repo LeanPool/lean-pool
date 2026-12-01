@@ -1931,33 +1931,55 @@ private theorem checkPackedBlocks_eq (mask blocks start packed : Nat) :
   | succ blocks ih =>
     rw [checkPackedBlocks, ih, Nat.succ_mul, Nat.add_comm (blocks * 64) 64, checkPacked_split]
 
+private theorem checkPackedBlocks_append {mask start packed : Nat} (lower upper : Nat)
+    (first : checkPackedBlocks mask lower start (packed % 262144 ^ (lower * 64)) = true)
+    (second : checkPackedBlocks mask upper (start + lower * 64)
+      (packed / 262144 ^ (lower * 64)) = true) :
+    checkPackedBlocks mask (lower + upper) start packed = true := by
+  rw [checkPackedBlocks_eq, Nat.add_mul, checkPacked_split, ← checkPackedBlocks_eq,
+    ← checkPackedBlocks_eq, first, second]
+  rfl
+
+-- Each closed check covers 512 witnesses, bounding the kernel's reduction cache.
+private theorem packedBlocksCheck_of_lt_seven (mask : Nat) (bound : mask < 7) :
+    checkPackedBlocks mask 64 0 (table mask) = true := by
+  have masks := List.mem_range.mpr bound
+  change mask ∈ [0, 1, 2, 3, 4, 5, 6] at masks
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at masks
+  rcases masks with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    apply checkPackedBlocks_append 32 32 <;>
+    apply checkPackedBlocks_append 16 16 <;>
+    apply checkPackedBlocks_append 8 8 <;>
+    decide +kernel
+
+-- Keep the original kernel auxiliary declarations at their original statements.
 private theorem packedBlocksCheck0 :
     checkPackedBlocks 0 64 0 (table 0) = true := by
-  decide +kernel
+  as_aux_lemma => exact packedBlocksCheck_of_lt_seven 0 (by decide)
 
 private theorem packedBlocksCheck1 :
     checkPackedBlocks 1 64 0 (table 1) = true := by
-  decide +kernel
+  as_aux_lemma => exact packedBlocksCheck_of_lt_seven 1 (by decide)
 
 private theorem packedBlocksCheck2 :
     checkPackedBlocks 2 64 0 (table 2) = true := by
-  decide +kernel
+  as_aux_lemma => exact packedBlocksCheck_of_lt_seven 2 (by decide)
 
 private theorem packedBlocksCheck3 :
     checkPackedBlocks 3 64 0 (table 3) = true := by
-  decide +kernel
+  as_aux_lemma => exact packedBlocksCheck_of_lt_seven 3 (by decide)
 
 private theorem packedBlocksCheck4 :
     checkPackedBlocks 4 64 0 (table 4) = true := by
-  decide +kernel
+  as_aux_lemma => exact packedBlocksCheck_of_lt_seven 4 (by decide)
 
 private theorem packedBlocksCheck5 :
     checkPackedBlocks 5 64 0 (table 5) = true := by
-  decide +kernel
+  as_aux_lemma => exact packedBlocksCheck_of_lt_seven 5 (by decide)
 
 private theorem packedBlocksCheck6 :
     checkPackedBlocks 6 64 0 (table 6) = true := by
-  decide +kernel
+  as_aux_lemma => exact packedBlocksCheck_of_lt_seven 6 (by decide)
 
 /-- Pack the same witness at every index. -/
 private def repeatWitness (witness : Nat) : Nat → Nat
