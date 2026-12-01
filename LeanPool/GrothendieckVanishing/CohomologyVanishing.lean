@@ -33,10 +33,9 @@ private theorem ext_dimension_shift (Z : C') {S : ShortComplex C'} (hS : S.Short
     (h₃ : Subsingleton (Ext Z S.X₃ n))
     (h₂ : Subsingleton (Ext Z S.X₂ (n + 1))) :
     Subsingleton (Ext Z S.X₁ (n + 1)) := by
-  constructor; intro a b
-  obtain ⟨c, hc⟩ := Ext.covariant_sequence_exact₁ _ hS a (@Subsingleton.elim _ h₂ _ _) rfl
-  obtain ⟨d, hd⟩ := Ext.covariant_sequence_exact₁ _ hS b (@Subsingleton.elim _ h₂ _ _) rfl
-  rw [← hc, ← hd, @Subsingleton.elim _ h₃ c d]
+  refine subsingleton_of_forall_eq 0 (fun x ↦ ?_)
+  obtain ⟨y, hy⟩ := Ext.covariant_sequence_exact₁ Z hS x (@Subsingleton.elim _ h₂ _ _) rfl
+  rw [← hy, show y = 0 from @Subsingleton.elim _ h₃ y 0, Ext.zero_comp]
 
 /-- Reverse dimension shift: `Ext^n(Z, X₂) = 0` and `Ext^{n+1}(Z, X₁) = 0` imply
     `Ext^n(Z, X₃) = 0`. Uses exactness at X₃ in the covariant LES. -/
@@ -44,21 +43,18 @@ private theorem ext_dimension_shift_X₃ (Z : C') {S : ShortComplex C'} (hS : S.
     (h₂ : Subsingleton (Ext Z S.X₂ n))
     (h₁ : Subsingleton (Ext Z S.X₁ (n + 1))) :
     Subsingleton (Ext Z S.X₃ n) := by
-  constructor; intro a b
-  obtain ⟨c, hc⟩ := Ext.covariant_sequence_exact₃ _ hS a rfl (@Subsingleton.elim _ h₁ _ _)
-  obtain ⟨d, hd⟩ := Ext.covariant_sequence_exact₃ _ hS b rfl (@Subsingleton.elim _ h₁ _ _)
-  rw [← hc, ← hd, @Subsingleton.elim _ h₂ c d]
+  refine subsingleton_of_forall_eq 0 (fun x ↦ ?_)
+  obtain ⟨y, hy⟩ := Ext.covariant_sequence_exact₃ Z hS x rfl (@Subsingleton.elim _ h₁ _ _)
+  rw [← hy, show y = 0 from @Subsingleton.elim _ h₂ y 0, Ext.zero_comp]
 
 /-- If both outer terms in an Ext exact sequence vanish, its middle term vanishes. -/
 private theorem ext_subsingleton_of_shortExact_middle (Z : C')
     {S : ShortComplex C'} (hS : S.ShortExact) (n : ℕ)
     (h₁ : Subsingleton (Ext Z S.X₁ n)) (h₃ : Subsingleton (Ext Z S.X₃ n)) :
     Subsingleton (Ext Z S.X₂ n) := by
-  constructor
-  intro a b
-  obtain ⟨c, hc⟩ := Ext.covariant_sequence_exact₂ Z hS a (Subsingleton.elim _ _)
-  obtain ⟨d, hd⟩ := Ext.covariant_sequence_exact₂ Z hS b (Subsingleton.elim _ _)
-  rw [← hc, ← hd, @Subsingleton.elim _ h₁ c d]
+  refine subsingleton_of_forall_eq 0 (fun x ↦ ?_)
+  obtain ⟨y, hy⟩ := Ext.covariant_sequence_exact₂ Z hS x (@Subsingleton.elim _ h₃ _ _)
+  rw [← hy, show y = 0 from @Subsingleton.elim _ h₁ y 0, Ext.zero_comp]
 
 /-- Internal helper: if `Y` is zero in an abelian category, `Ext X Y n` is subsingleton
     for all `X`, `n`.

@@ -5,9 +5,6 @@ Authors: Vasily Ilin, Brian Nugent
 -/
 module
 
-public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
-public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
-public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import LeanPool.GrothendieckVanishing.ClosedImmersion
 public import LeanPool.GrothendieckVanishing.CohomologyCalculus
 public import LeanPool.GrothendieckVanishing.CohomologyVanishing

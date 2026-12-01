@@ -30,5 +30,6 @@ public import LeanPool.GrothendieckVanishing.PresheafFilteredColimitDiagrams
 public import LeanPool.GrothendieckVanishing.PresheafFilteredColimitGeneral
 public import LeanPool.GrothendieckVanishing.PresheafFilteredColimitVanishing
 public import LeanPool.GrothendieckVanishing.PresheafFilteredColimitZero
+public import LeanPool.GrothendieckVanishing.ReducibleVanishing
 public import LeanPool.GrothendieckVanishing.TopologicalKrullDim
 public import LeanPool.GrothendieckVanishing.ZeroOutside
