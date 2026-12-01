@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Elias Judin, Stefano Rocca
 -/
 
+-- This file was modified from BurnsideX for Lean Pool.
+
 module
 
 public import LeanPool.BurnsideX.Proof.Turns.ThreeGuardComplementTail
