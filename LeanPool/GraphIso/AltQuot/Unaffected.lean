@@ -27,8 +27,12 @@ The Lean statement uses the threshold `K` and the explicit factorial bound on or
   `|y^{ker φ}| · [H : φ(G_x)] = |x^G|`. With `N = ker φ` normal, `[H : φ(G_x)] = [G : G_x ⊔ N]`
   and `[G_x ⊔ N : G_x] = [N : N_x] = |x^N|` (`relIndex_sup_of_normal`); the orbits of `N` along
   `x^G` all have the size of `x^N` (`card_orbit_smul_of_normal`).
-* `affected_orbit` (**the Affected Orbit Lemma**, Cor. 8.3.7; Helfgott, Prop. 4.4 (b)): for a
-  giant `φ`, `k ≥ 5` and `x` affected, `k · |x^{ker φ}| ≤ |x^G|`.
+* `affected_orbit` is Babai's Affected Orbit Lemma. For a giant `φ`, `k ≥ 5` and `x`
+  affected, `k · |x^{ker φ}| ≤ |x^G|`.
+  [Babai, Corollary 8.3.7](https://arxiv.org/pdf/1512.03547v2#page=63).
+  The proof of Helfgott's Proposition 4.4(b) also starts with an affected point. Its printed
+  statement reverses that condition.
+  [Helfgott, Proposition 4.4(b) and proof](https://arxiv.org/pdf/1710.04574v1#page=20).
 -/
 
 @[expose] public section
@@ -93,8 +97,8 @@ theorem card_orbit_ker_mul_index [Finite Ω] {G : Subgroup (Perm Ω)} {H : Type*
   exact Subgroup.relIndex_mul_index le_sup_left
 
 omit [DecidableEq Ω] [Fintype Ω] in
-/-- **The Affected Orbit Lemma** (Babai, Cor. 8.3.7; Helfgott, Prop. 4.4 (b)): the kernel of a
-giant representation splits an affected orbit into orbits of at most `1/k` of its size. -/
+/-- **Babai's Affected Orbit Lemma** (Corollary 8.3.7). The kernel of a giant representation
+splits an affected orbit into orbits of at most `1/k` of its size. -/
 theorem affected_orbit [Finite Ω] {G : Subgroup (Perm Ω)} (φ : G →* Perm Λ) (hφ : IsGiant φ)
     (h5 : 5 ≤ Fintype.card Λ) {x : Ω} (hx : IsAffected φ x) :
     Fintype.card Λ * Nat.card (orbit φ.ker x) ≤ Nat.card (orbit G x) := by
