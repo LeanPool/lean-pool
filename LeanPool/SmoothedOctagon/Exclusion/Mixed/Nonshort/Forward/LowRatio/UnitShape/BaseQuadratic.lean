@@ -41,6 +41,14 @@ def nlrQC {R : Type*} [CommRing R] (z : R) : R :=
 private def nlrGram {R : Type*} [CommRing R] (z : R) : R :=
   4 * (nlrQA z - 4) * nlrQC z - nlrQB z ^ 2
 
+/-- Expand the determinant once before taking Taylor derivatives. -/
+private theorem nlrGram_expansion {R : Type*} [CommRing R] (z : R) :
+    nlrGram z = 957751 + 16127984 * z - 10677028 * z ^ 2 - 84014494 * z ^ 3 + 120620806 * z ^ 4
+      + 3031694 * z ^ 5 - 73302289 * z ^ 6 - 2529454 * z ^ 7 + 32930413 * z ^ 8
+      + 19667526 * z ^ 9 + 5333251 * z ^ 10 + 728752 * z ^ 11 + 41460 * z ^ 12 := by
+  unfold nlrGram nlrQA nlrQB nlrQC
+  ring1
+
 private noncomputable def gramPoly : Polynomial ℝ := nlrGram Polynomial.X
 
 private theorem gram_eval (z : ℝ) : gramPoly.eval z = nlrGram z := by
@@ -87,20 +95,20 @@ private theorem gram_third_nonneg {z : ℝ} (hz : 1 / 4 ≤ z) (hz1 : z ≤ 1 / 
       - gramPoly.derivative.derivative.derivative.derivative.eval (1 / 4) * u
       - gramPoly.derivative.derivative.derivative.derivative.derivative.eval (1 / 4) / 2
         * u ^ 2 := by
-    norm_num [gramPoly, nlrGram, nlrQA, nlrQB, nlrQC, Polynomial.derivative_mul,
+    norm_num [gramPoly, nlrGram_expansion, Polynomial.derivative_mul,
       Polynomial.derivative_pow]
     ring_nf
     positivity
   have h0 : 0 < gramPoly.derivative.derivative.derivative.eval (1 / 4) := by
-    norm_num [gramPoly, nlrGram, nlrQA, nlrQB, nlrQC, Polynomial.derivative_mul,
+    norm_num [gramPoly, nlrGram_expansion, Polynomial.derivative_mul,
       Polynomial.derivative_pow]
   have h1 : (1536000000 : ℝ) ≤ gramPoly.derivative.derivative.derivative.derivative.eval (1
     / 4) := by
-    norm_num [gramPoly, nlrGram, nlrQA, nlrQB, nlrQC, Polynomial.derivative_mul,
+    norm_num [gramPoly, nlrGram_expansion, Polynomial.derivative_mul,
       Polynomial.derivative_pow]
   have h2 : (-4320000000 : ℝ) ≤
       gramPoly.derivative.derivative.derivative.derivative.derivative.eval (1 / 4) / 2 := by
-    norm_num [gramPoly, nlrGram, nlrQA, nlrQB, nlrQC, Polynomial.derivative_mul,
+    norm_num [gramPoly, nlrGram_expansion, Polynomial.derivative_mul,
       Polynomial.derivative_pow]
   have hm1 := mul_le_mul_of_nonneg_right h1 hu
   have hm2 := mul_le_mul_of_nonneg_right h2 (sq_nonneg u)
@@ -113,12 +121,12 @@ private theorem gram_middle_pos {z : ℝ} (hz : 1 / 4 ≤ z) (hz1 : z ≤ 1 / 2)
     have hm := UnitShape.polynomial_mono (p := gramPoly.derivative.derivative) hs1
       (fun r hsr hr1 => gram_third_nonneg (hs.trans hsr) hr1)
     have he : gramPoly.derivative.derivative.eval (1 / 2) ≤ 0 := by
-      norm_num [gramPoly, nlrGram, nlrQA, nlrQB, nlrQC, Polynomial.derivative_mul,
+      norm_num [gramPoly, nlrGram_expansion, Polynomial.derivative_mul,
         Polynomial.derivative_pow]
     exact hm.trans he
   have hfloor := UnitShape.polynomial_floor (p := gramPoly) (m := 1) hz hz1 hconc
-    (by norm_num [gramPoly, nlrGram, nlrQA, nlrQB, nlrQC])
-    (by norm_num [gramPoly, nlrGram, nlrQA, nlrQB, nlrQC])
+    (by norm_num [gramPoly, nlrGram_expansion])
+    (by norm_num [gramPoly, nlrGram_expansion])
   rw [gram_eval] at hfloor
   linarith only [hfloor]
 
@@ -130,22 +138,22 @@ private theorem gram_right_pos {z : ℝ} (hz : 1 / 2 ≤ z) (hz1 : z ≤ 1) : 0 
       - gramPoly.derivative.eval (1 / 2) * u - gramPoly.derivative.derivative.eval (1 / 2)
         / 2 * u ^ 2
       - gramPoly.derivative.derivative.derivative.eval (1 / 2) / 6 * u ^ 3 := by
-    norm_num [gramPoly, nlrGram, nlrQA, nlrQB, nlrQC, Polynomial.derivative_mul,
+    norm_num [gramPoly, nlrGram_expansion, Polynomial.derivative_mul,
       Polynomial.derivative_pow]
     ring_nf
     apply sub_nonneg.mp
     ring_nf
     positivity
   have h0 : (2000000 : ℝ) < gramPoly.eval (1 / 2) := by
-    norm_num [gramPoly, nlrGram, nlrQA, nlrQB, nlrQC]
+    norm_num [gramPoly, nlrGram_expansion]
   have h1 : (-8000000 : ℝ) ≤ gramPoly.derivative.eval (1 / 2) := by
-    norm_num [gramPoly, nlrGram, nlrQA, nlrQB, nlrQC, Polynomial.derivative_mul,
+    norm_num [gramPoly, nlrGram_expansion, Polynomial.derivative_mul,
       Polynomial.derivative_pow]
   have h2 : (-2000000 : ℝ) ≤ gramPoly.derivative.derivative.eval (1 / 2) / 2 := by
-    norm_num [gramPoly, nlrGram, nlrQA, nlrQB, nlrQC, Polynomial.derivative_mul,
+    norm_num [gramPoly, nlrGram_expansion, Polynomial.derivative_mul,
       Polynomial.derivative_pow]
   have h3 : (64000000 : ℝ) ≤ gramPoly.derivative.derivative.derivative.eval (1 / 2) / 6 := by
-    norm_num [gramPoly, nlrGram, nlrQA, nlrQB, nlrQC, Polynomial.derivative_mul,
+    norm_num [gramPoly, nlrGram_expansion, Polynomial.derivative_mul,
       Polynomial.derivative_pow]
   have hm1 := mul_le_mul_of_nonneg_right h1 hu
   have hm2 := mul_le_mul_of_nonneg_right h2 (sq_nonneg u)

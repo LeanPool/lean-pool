@@ -305,13 +305,13 @@ theorem urcx_N0_neg {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 1
           (urcxDx (13 / 6 + X) (4 / 3 - A)) (urcxU (13 / 6 + X) (4 / 3 - A))
           (urcxV (4 / 3 - A)) =
         upperRatioNumeratorBase X A + ∑ j : Fin 12, upperRatioNumeratorGroup X A j := by
-    unfold urcxN0 urcxPa urcxP1 urcxP2 urcxG0 urcxC0 urcxH0 urcxH1 urcxE0 urcxE1
-      urcxDx urcxU urcxV urcxl urcK urcbp ssDg upperRatioNumeratorBase
     norm_num [Fin.sum_univ_succ, upperRatioNumeratorGroup,
       upperRatioNumeratorRow0, upperRatioNumeratorRow1, upperRatioNumeratorRow2,
       upperRatioNumeratorRow3, upperRatioNumeratorRow4, upperRatioNumeratorRow5,
       upperRatioNumeratorRow6, upperRatioNumeratorRow7, upperRatioNumeratorRow8,
       upperRatioNumeratorRow9, upperRatioNumeratorRow10, upperRatioNumeratorRow11]
+    unfold urcxN0 urcxPa urcxP1 urcxP2 urcxG0 urcxC0 urcxH0 urcxH1 urcxE0 urcxE1
+      urcxDx urcxU urcxV urcxl urcK urcbp ssDg upperRatioNumeratorBase
     ring
   rw [decomposition]
   calc
@@ -338,7 +338,6 @@ theorem urcx_N1_neg {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 1
   clear hx hx2 ha ha2
   unfold urcxN1 urcxPa urcxP1 urcxP2 urcxG1 urcxC1 urcxH0 urcxH1 urcxE0 urcxE1
     urcxDx urcxU urcxV urcxl urcK urcbp ssDg
-  ring_nf
   linarith only [hAA 10 3 (by norm_num), hAA 10 2 (by norm_num), hm 10 1, hXX 10 0 (by norm_num),
     hAA 9 5 (by norm_num), hm 9 4, hAA 9 3 (by norm_num), hm 9 2, hm 9 1, hXX 9 0 (by norm_num),
     hAA 8 6 (by norm_num), hAA 8 5 (by norm_num), hm 8 4, hAA 8 3 (by norm_num), hm 8 2,
@@ -373,7 +372,7 @@ theorem urcx_Mv0_pos {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 
   obtain ⟨hm, hAA, hXX⟩ := urcx_box hX hX' hA hA'
   clear hx hx2 ha ha2
   unfold urcxMv0 urcxG0 urcK urcbp ssDg
-  linarith [hm 7 2, hXX 7 1 (by norm_num), hm 7 0, hAA 6 4 (by norm_num), hm 6 3, hm 6 2,
+  linarith only [hm 7 2, hXX 7 1 (by norm_num), hm 7 0, hAA 6 4 (by norm_num), hm 6 3, hm 6 2,
     hXX 6 1 (by norm_num), hm 6 0, hAA 5 5 (by norm_num), hAA 5 4 (by norm_num), hm 5 3,
     hAA 5 2 (by norm_num), hXX 5 1 (by norm_num), hm 5 0, hm 4 6, hAA 4 5 (by norm_num), hm 4 4,
     hm 4 3, hAA 4 2 (by norm_num), hXX 4 1 (by norm_num), hm 4 0, hm 3 7, hm 3 6,
@@ -400,7 +399,8 @@ theorem urcx_Mu0_pos {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 
   obtain ⟨hm, hAA, hXX⟩ := urcx_box hX hX' hA hA'
   clear hx hx2 ha ha2
   unfold urcxMu0 urcxG0 urcxC0 urcxDx urcxl urcK urcbp ssDg
-  linarith [hm 8 2, hXX 8 1 (by norm_num), hm 8 0, hm 7 2, hXX 7 1 (by norm_num), hm 7 0, hm 6 5,
+  linarith only [hm 8 2, hXX 8 1 (by norm_num), hm 8 0, hm 7 2, hXX 7 1 (by norm_num),
+    hm 7 0, hm 6 5,
     hm 6 4, hAA 6 3 (by norm_num), hm 6 2, hXX 6 1 (by norm_num), hm 6 0, hAA 5 6 (by norm_num),
     hm 5 5, hAA 5 4 (by norm_num), hAA 5 3 (by norm_num), hm 5 2, hXX 5 1 (by norm_num), hm 5 0,
     hAA 4 7 (by norm_num), hAA 4 6 (by norm_num), hm 4 5, hAA 4 4 (by norm_num),
@@ -427,7 +427,8 @@ theorem urcx_Mv1_pos {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 
   obtain ⟨hm, hAA, hXX⟩ := urcx_box hX hX' hA hA'
   clear hx hx2 ha ha2
   unfold urcxMv1 urcxG1 urcK urcbp ssDg
-  linarith [hXX 7 1 (by norm_num), hm 7 0, hAA 6 3 (by norm_num), hm 6 2, hXX 6 1 (by norm_num),
+  linarith only [hXX 7 1 (by norm_num), hm 7 0, hAA 6 3 (by norm_num), hm 6 2,
+    hXX 6 1 (by norm_num),
     hm 6 0, hAA 5 4 (by norm_num), hAA 5 3 (by norm_num), hm 5 2, hXX 5 1 (by norm_num), hm 5 0,
     hm 4 5, hAA 4 4 (by norm_num), hAA 4 3 (by norm_num), hm 4 2, hXX 4 1 (by norm_num), hm 4 0,
     hm 3 6, hm 3 5, hAA 3 4 (by norm_num), hm 3 3, hm 3 2, hXX 3 1 (by norm_num), hm 3 0, hm 2 6,
@@ -451,7 +452,7 @@ theorem urcx_Mu1_pos {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 
   obtain ⟨hm, hAA, hXX⟩ := urcx_box hX hX' hA hA'
   clear hx hx2 ha ha2
   unfold urcxMu1 urcxG1 urcxC1 urcxDx urcxl urcK urcbp ssDg
-  linarith [hm 9 2, hXX 9 1 (by norm_num), hm 9 0, hm 8 4, hAA 8 3 (by norm_num), hm 8 2,
+  linarith only [hm 9 2, hXX 9 1 (by norm_num), hm 9 0, hm 8 4, hAA 8 3 (by norm_num), hm 8 2,
     hXX 8 1 (by norm_num), hm 8 0, hm 7 4, hAA 7 3 (by norm_num), hm 7 2, hXX 7 1 (by norm_num),
     hm 7 0, hm 6 6, hAA 6 5 (by norm_num), hm 6 4, hAA 6 3 (by norm_num), hm 6 2,
     hXX 6 1 (by norm_num), hm 6 0, hm 5 7, hm 5 6, hAA 5 5 (by norm_num), hm 5 4,
@@ -480,7 +481,8 @@ theorem urcx_Z_pos {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 1 
   obtain ⟨hm, hAA, hXX⟩ := urcx_box hX hX' hA hA'
   clear hx hx2 ha ha2
   unfold urcxZ urcxl urcK urcbp
-  linarith [hXX 2 1 (by norm_num), hm 0 3, hX, hA, hX', hA', mul_nonneg hX hA, mul_nonneg hX hX,
+  linarith only [hXX 2 1 (by norm_num), hm 0 3, hX, hA, hX', hA', mul_nonneg hX hA,
+    mul_nonneg hX hX,
     mul_nonneg hA hA, mul_nonneg hX (sub_nonneg.2 hA'), mul_nonneg hA (sub_nonneg.2 hA'),
     mul_nonneg hX (sub_nonneg.2 hX'), mul_nonneg (sub_nonneg.2 hX') (sub_nonneg.2 hA')]
 

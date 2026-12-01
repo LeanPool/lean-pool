@@ -75,7 +75,10 @@ def valueLower2 {R : Type*} [CommRing R] (X e : R) : R :=
 theorem valueLower2_eq (X e : ℝ) :
     normalizationLower * clearedLower2 (12 / 5 + X)
       ((22 * (12 / 5 + X) + 20 + 13 * e) / 55) = valueLower2 X e := by
-  norm_num only [valueLower2, Finset.sum_range_succ, Finset.sum_range_zero, coefficientLower2]
+  simp only [valueLower2]
+  change _ = ((List.range _).map (fun i ↦ coefficientLower2 i e * X ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientLower2]
   unfold normalizationLower clearedLower2 numerator2 cleared
   dsimp only
   ring
@@ -130,7 +133,10 @@ def valueLowerT {R : Type*} [CommRing R] (X e : R) : R :=
 theorem valueLowerT_eq (X e : ℝ) :
     normalizationLower * clearedLowerT (12 / 5 + X)
       ((22 * (12 / 5 + X) + 20 + 13 * e) / 55) = valueLowerT X e := by
-  norm_num only [valueLowerT, Finset.sum_range_succ, Finset.sum_range_zero, coefficientLowerT]
+  simp only [valueLowerT]
+  change _ = ((List.range _).map (fun i ↦ coefficientLowerT i e * X ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientLowerT]
   unfold normalizationLower clearedLowerT numeratorT cleared
   dsimp only
   ring
@@ -185,7 +191,10 @@ def valueLower8 {R : Type*} [CommRing R] (X e : R) : R :=
 theorem valueLower8_eq (X e : ℝ) :
     normalizationLower * clearedLower8 (12 / 5 + X)
       ((22 * (12 / 5 + X) + 20 + 13 * e) / 55) = valueLower8 X e := by
-  norm_num only [valueLower8, Finset.sum_range_succ, Finset.sum_range_zero, coefficientLower8]
+  simp only [valueLower8]
+  change _ = ((List.range _).map (fun i ↦ coefficientLower8 i e * X ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientLower8]
   unfold normalizationLower clearedLower8 numerator8 cleared
   dsimp only
   ring
@@ -281,7 +290,10 @@ def valueUpper2 {R : Type*} [CommRing R] (X e : R) : R :=
 theorem valueUpper2_eq (X e : ℝ) :
     normalizationUpper * clearedUpper2 (12 / 5 + X)
       ((22 * (12 / 5 + X) + 20 + 13 * e) / 55) = valueUpper2 X e := by
-  norm_num only [valueUpper2, Finset.sum_range_succ, Finset.sum_range_zero, coefficientUpper2]
+  simp only [valueUpper2]
+  change _ = ((List.range _).map (fun i ↦ coefficientUpper2 i e * X ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientUpper2]
   unfold normalizationUpper clearedUpper2 numerator2 cleared
   unfold S0Central.betaNumerator S0Central.gapDenominator
   dsimp only
@@ -369,7 +381,10 @@ def valueUpperT {R : Type*} [CommRing R] (X e : R) : R :=
 theorem valueUpperT_eq (X e : ℝ) :
     normalizationUpper * clearedUpperT (12 / 5 + X)
       ((22 * (12 / 5 + X) + 20 + 13 * e) / 55) = valueUpperT X e := by
-  norm_num only [valueUpperT, Finset.sum_range_succ, Finset.sum_range_zero, coefficientUpperT]
+  simp only [valueUpperT]
+  change _ = ((List.range _).map (fun i ↦ coefficientUpperT i e * X ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientUpperT]
   unfold normalizationUpper clearedUpperT numeratorT cleared
   unfold S0Central.betaNumerator S0Central.gapDenominator
   dsimp only
@@ -464,7 +479,10 @@ def valueUpper8 {R : Type*} [CommRing R] (X e : R) : R :=
 theorem valueUpper8_eq (X e : ℝ) :
     normalizationUpper * clearedUpper8 (12 / 5 + X)
       ((22 * (12 / 5 + X) + 20 + 13 * e) / 55) = valueUpper8 X e := by
-  norm_num only [valueUpper8, Finset.sum_range_succ, Finset.sum_range_zero, coefficientUpper8]
+  simp only [valueUpper8]
+  change _ = ((List.range _).map (fun i ↦ coefficientUpper8 i e * X ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientUpper8]
   unfold normalizationUpper clearedUpper8 numerator8 cleared
   unfold S0Central.betaNumerator S0Central.gapDenominator
   dsimp only

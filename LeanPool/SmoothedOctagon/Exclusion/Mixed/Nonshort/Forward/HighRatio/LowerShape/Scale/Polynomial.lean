@@ -303,52 +303,98 @@ def slope {R : Type*} [CommRing R] (h j y : R) : R :=
 
 theorem row0_derivative (h j : ℝ) :
     ((row0 Polynomial.X (Polynomial.C j)).derivative).eval h = -slopeRow0 h j := by
-  norm_num [row0, slopeRow0, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring
+  simp only [row0, slopeRow0, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C,
+    Polynomial.derivative_X, Polynomial.derivative_ofNat, Polynomial.derivative_neg,
+    Polynomial.derivative_pow, zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero,
+    Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat,
+    Polynomial.eval_neg, Polynomial.eval_one]
+  ring1
 
 theorem row1_derivative (h j : ℝ) :
     ((row1 Polynomial.X (Polynomial.C j)).derivative).eval h = -slopeRow1 h j := by
-  norm_num [row1, slopeRow1, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring
+  simp only [row1, slopeRow1, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C,
+    Polynomial.derivative_X, Polynomial.derivative_ofNat, Polynomial.derivative_neg,
+    Polynomial.derivative_pow, zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero,
+    Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat,
+    Polynomial.eval_neg, Polynomial.eval_one]
+  ring1
 
 theorem row2_derivative (h j : ℝ) :
     ((row2 Polynomial.X (Polynomial.C j)).derivative).eval h = -slopeRow2 h j := by
-  norm_num [row2, slopeRow2, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring
+  simp only [row2, slopeRow2, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C,
+    Polynomial.derivative_X, Polynomial.derivative_ofNat, Polynomial.derivative_neg,
+    Polynomial.derivative_pow, zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero,
+    Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat,
+    Polynomial.eval_neg, Polynomial.eval_one]
+  ring1
 
 theorem row3_derivative (h j : ℝ) :
     ((row3 Polynomial.X (Polynomial.C j)).derivative).eval h = -slopeRow3 h j := by
-  norm_num [row3, slopeRow3, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring
+  simp only [row3, slopeRow3, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C,
+    Polynomial.derivative_X, Polynomial.derivative_ofNat, Polynomial.derivative_neg,
+    Polynomial.derivative_pow, zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero,
+    Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat,
+    Polynomial.eval_neg, Polynomial.eval_one]
+  ring1
 
 theorem row4_derivative (h j : ℝ) :
     ((row4 Polynomial.X (Polynomial.C j)).derivative).eval h = -slopeRow4 h j := by
-  norm_num [row4, slopeRow4, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring
+  simp only [row4, slopeRow4, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C,
+    Polynomial.derivative_X, Polynomial.derivative_ofNat, Polynomial.derivative_neg,
+    Polynomial.derivative_pow, zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero,
+    Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat,
+    Polynomial.eval_neg, Polynomial.eval_one]
+  ring1
 
 theorem row5_derivative (h j : ℝ) :
     ((row5 Polynomial.X (Polynomial.C j)).derivative).eval h = -slopeRow5 h j := by
-  norm_num [row5, slopeRow5, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring
+  simp only [row5, slopeRow5, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C,
+    Polynomial.derivative_X, Polynomial.derivative_ofNat, Polynomial.derivative_neg,
+    Polynomial.derivative_pow, zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero,
+    Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat,
+    Polynomial.eval_neg, Polynomial.eval_one]
+  ring1
 
 theorem row6_derivative (h j : ℝ) :
     ((row6 Polynomial.X (Polynomial.C j)).derivative).eval h = -slopeRow6 h j := by
-  norm_num [row6, slopeRow6, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring
+  simp only [row6, slopeRow6, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C,
+    Polynomial.derivative_X, Polynomial.derivative_ofNat, Polynomial.derivative_neg,
+    Polynomial.derivative_pow, zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero,
+    Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat,
+    Polynomial.eval_one]
+  ring1
 
 /-- The residual numerator `128 S` as a polynomial in duration. -/
 noncomputable def valuePolynomial (j y : ℝ) : Polynomial ℝ :=
   value Polynomial.X (Polynomial.C j) (Polynomial.C y)
 
 theorem valuePolynomial_eval (h j y : ℝ) : (valuePolynomial j y).eval h = value h j y := by
-  simp [valuePolynomial, value, row0, row1, row2, row3, row4, row5, row6]
+  simp only [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg,
+    valuePolynomial, value, row0, row1, row2, row3, row4, row5, row6]
 
 /-- The scale slope `-128 S_h` as a polynomial in duration. -/
 noncomputable def slopePolynomial (j y : ℝ) : Polynomial ℝ :=
   slope Polynomial.X (Polynomial.C j) (Polynomial.C y)
 
 theorem slopePolynomial_eval (h j y : ℝ) : (slopePolynomial j y).eval h = slope h j y := by
-  simp [slopePolynomial, slope, slopeRow0, slopeRow1, slopeRow2, slopeRow3, slopeRow4,
+  simp only [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg,
+    slopePolynomial, slope, slopeRow0, slopeRow1, slopeRow2, slopeRow3, slopeRow4,
     slopeRow5, slopeRow6]
 
 /-- The difference polynomial used to compare the certified scale slopes. -/
@@ -356,7 +402,9 @@ noncomputable def slopeGapPolynomial (h y : ℝ) : Polynomial ℝ :=
   slope (Polynomial.C h) Polynomial.X (Polynomial.C y)
 
 theorem slopeGapPolynomial_eval (h j y : ℝ) : (slopeGapPolynomial h y).eval j = slope h j y := by
-  simp [slopeGapPolynomial, slope, slopeRow0, slopeRow1, slopeRow2, slopeRow3, slopeRow4,
+  simp only [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg,
+    slopeGapPolynomial, slope, slopeRow0, slopeRow1, slopeRow2, slopeRow3, slopeRow4,
     slopeRow5, slopeRow6]
 
 theorem value_derivative (h j y : ℝ) :

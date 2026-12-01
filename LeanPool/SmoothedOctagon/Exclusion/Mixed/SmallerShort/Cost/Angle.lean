@@ -318,9 +318,9 @@ theorem cost_angle_core (hx : 1 < x) (hal : 0 < al) (hbe : 0 < be) (hρ : 0 < ρ
       sin δ * (((2 * x + 1) * al + (x + 2) * be) * (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩
         : Point).AA +
         3 * (be * x - al) * (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).BB) ≤ 0 := by
-  have h1ρ : 0 < 1 - ρ := by linarith
-  have hab : 0 < al + be := by linarith
-  have hS : 0 < 1 + x := by linarith
+  have h1ρ : 0 < 1 - ρ := sub_pos.mpr hρ1
+  have hab : 0 < al + be := add_pos hal hbe
+  have hS : 0 < 1 + x := add_pos zero_lt_one (zero_lt_one.trans hx)
   have hKx : 0 < x ^ 2 + x + 1 := by positivity
   have hKA : 0 < al ^ 2 + al * be + be ^ 2 := by positivity
   -- the facts at the point
@@ -339,15 +339,15 @@ theorem cost_angle_core (hx : 1 < x) (hal : 0 < al) (hbe : 0 < be) (hρ : 0 < ρ
   have hTk : (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).Tk =
       2 * (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).kap * (1 - ρ) ^ 2 := rfl
   rw [Point.AA, Point.BB]
-  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).m00 = m00 at *
-  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).m01 = m01 at *
-  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).m10 = m10 at *
-  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).m11 = m11 at *
-  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).h11 = h11 at *
-  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).h12 = h12 at *
-  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).h21 = h21 at *
-  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).Tk = Tk at *
-  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).kap = kap at *
+  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).m00 = m00 at hdetm hl1 hl2 hsh ⊢
+  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).m01 = m01 at hdetm hl1 hl2 hsh ⊢
+  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).m10 = m10 at hdetm hl1 hl2 hsh ⊢
+  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).m11 = m11 at hdetm hl1 hl2 hsh ⊢
+  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).h11 = h11 at hk1 hk2 hcas ⊢
+  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).h12 = h12 at hk1 hk2 hcas ⊢
+  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).h21 = h21 at hk1 hk2 hcas ⊢
+  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).Tk = Tk at hTk ⊢
+  generalize (⟨1 / (1 + x), be / x - 1, al, ρ, v, E⟩ : Point).kap = kap at hTk hkap2' hsup
   obtain ⟨hRe, hIm, hΔ, hdK⟩ := cost_rot_traces x m00 m01 m10 m11 h11 h12 h21 Tk
   rw [hdetm] at hΔ
   rw [hl1, hl2] at hRe hIm hΔ
@@ -420,10 +420,7 @@ theorem cost_angle_core (hx : 1 < x) (hal : 0 < al) (hbe : 0 < be) (hρ : 0 < ρ
       sin δ * ((c + k₁) * (1 + A) + √3 * κ₂ * (√3 * η) + c + k₃)) ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos hΛ0.le hg
   rw [← hfin] at hrhs
-  by_contra hcon
-  push Not at hcon
-  have := mul_pos hpos hcon
-  linarith
+  exact nonpos_of_mul_nonpos_right hrhs hpos
 
 end Point
 

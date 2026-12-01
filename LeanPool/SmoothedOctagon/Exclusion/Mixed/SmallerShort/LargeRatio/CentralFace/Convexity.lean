@@ -75,7 +75,10 @@ def valuePhi {R : Type*} [CommRing R] (u e : R) : R :=
 
 theorem valuePhi_eq (u e : ℝ) :
     normalization * lgrPhi2f (12 / 5 + u) (1 + e / 12 * (5 * (12 / 5 + u) - 8)) = valuePhi u e := by
-  norm_num only [valuePhi, Finset.sum_range_succ, Finset.sum_range_zero, coefficientPhi]
+  simp only [valuePhi]
+  change _ = ((List.range _).map (fun i ↦ coefficientPhi i e * u ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientPhi]
   unfold normalization lgrPhi2f
   ring
 
@@ -156,8 +159,10 @@ def valueContinuation {R : Type*} [CommRing R] (u e : R) : R :=
 theorem valueContinuation_eq (u e : ℝ) :
     normalization * lgrQnf (12 / 5 + u) (1 + e / 12 * (5 * (12 / 5 + u) - 8))
       = valueContinuation u e := by
-  norm_num only [valueContinuation, Finset.sum_range_succ, Finset.sum_range_zero,
-    coefficientContinuation]
+  simp only [valueContinuation]
+  change _ = ((List.range _).map (fun i ↦ coefficientContinuation i e * u ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientContinuation]
   unfold normalization lgrQnf
   ring
 
