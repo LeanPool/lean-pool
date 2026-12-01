@@ -430,15 +430,18 @@ noncomputable def sheafHFilteredColimitComparisonOneIso :
     (sectionsFunctor.map (cokernel.π ι')) eInj eQ
       (sheafH_filtered_colimit_h1_boundary_square Ysh csh hcsh hc_sections_inj hc_sections_q)
   let globalIso := sheafHFilteredColimitH1GlobalCokernelIso Ysh csh hcsh h_colim
-  dsimp [sheafHFilteredColimitComparisonOneIso]
+  let cokIso := sheafHFilteredColimitH1CokernelFunctorIso Ysh
+  let stageNat := sheafHFilteredColimitH1StageNatIso Ysh h_mid
+  change (HasColimit.isoOfNatIso stageNat).inv ≫
+      (HasColimit.isoOfNatIso cokIso).hom ≫
+        (PreservesCokernel.iso (colim (C := AddCommGrpCat.{u})) α).hom ≫
+          mapIso.hom ≫ globalIso.hom = sheafHFilteredColimitComparison Ysh 1 csh
   refine colimit.hom_ext (fun j ↦ ?_)
   let stageHom := sheafHFilteredColimitSuccStageHom Ysh csh hcsh j
   let appTop {F G : TopCat.Sheaf AddCommGrpCat.{u} X} (f : F ⟶ G) := f.hom.app (op ⊤)
   let stageCokMap :=
     cokernel.map (α.app j) (sectionsFunctor.map (cokernel.π ι'))
       (appTop stageHom.τ₂) (appTop stageHom.τ₃) (congrArg appTop stageHom.comm₂₃.symm)
-  let cokIso := sheafHFilteredColimitH1CokernelFunctorIso Ysh
-  let stageNat := sheafHFilteredColimitH1StageNatIso Ysh h_mid
   have hnat : stageCokMap ≫ globalIso.hom =
       stageNat.hom.app j ≫ (sheafCohomologyFunctor X 1).map (csh.ι.app j) := by
     change stageCokMap ≫ globalIso.hom =

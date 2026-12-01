@@ -246,12 +246,11 @@ private theorem subsingleton_H1_via_surj {C' : Type*} [Category C'] [Abelian C']
     (h_surj : ∀ y : Ext Z S.X₃ 0,
       ∃ z : Ext Z S.X₂ 0, z.comp (Ext.mk₀ S.g) (add_zero 0) = y) :
     Subsingleton (Ext Z S.X₁ 1) := by
-  constructor; intro a b
-  obtain ⟨c, hc⟩ := Ext.covariant_sequence_exact₁ _ hSE a (@Subsingleton.elim _ hJ _ _) rfl
-  obtain ⟨d, hd⟩ := Ext.covariant_sequence_exact₁ _ hSE b (@Subsingleton.elim _ hJ _ _) rfl
-  obtain ⟨c', hc'⟩ := h_surj c; obtain ⟨d', hd'⟩ := h_surj d
-  simp only [← hc, ← hd, ← hc', ← hd', Ext.comp_assoc_of_second_deg_zero _ (Ext.mk₀ S.g)
-    hSE.extClass rfl, hSE.comp_extClass, Ext.comp_zero _ _ 1 1 rfl]
+  refine subsingleton_of_forall_eq 0 (fun a ↦ ?_)
+  obtain ⟨b, hb⟩ := Ext.covariant_sequence_exact₁ Z hSE a (@Subsingleton.elim _ hJ _ _) rfl
+  obtain ⟨c, hc⟩ := h_surj b
+  rw [← hb, ← hc, Ext.comp_assoc_of_second_deg_zero c (Ext.mk₀ S.g) hSE.extClass rfl,
+    hSE.comp_extClass, Ext.comp_zero]
 
 /-- `H¹` vanishing via degree-zero surjectivity. -/
 theorem sheafH_subsingleton_H1_via_surj {X : TopCat.{u}}
@@ -327,16 +326,19 @@ theorem sheafH1_cokernel_iso_of_subsingleton_middle_natural {X : TopCat.{u}}
       (sheafCohomologyFunctor X 1).map φ.τ₁ := by
   apply (cancel_epi (cokernel.π (S₁.g.hom.app (op ⊤)))).mp
   rw [cokernel.π_desc_assoc, Category.assoc]
-  ext s
+  apply AddCommGrpCat.ext
+  intro s
   have hs :
       (((sheafH0EquivSections S₁.X₃).symm s).comp
           (Ext.mk₀ φ.τ₃) (add_zero 0)) =
         (sheafH0EquivSections S₂.X₃).symm
           (ConcreteCategory.hom (φ.τ₃.hom.app (op ⊤)) s) := by
-    apply (sheafH0EquivSections S₂.X₃).injective
-    simpa using
-      (sheafH0EquivSections_natural (f := φ.τ₃)
-        (x := (sheafH0EquivSections S₁.X₃).symm s))
+    symm
+    apply (AddEquiv.symm_apply_eq _).2
+    exact ((sheafH0EquivSections_natural φ.τ₃
+      ((sheafH0EquivSections S₁.X₃).symm s)).trans <|
+        congrArg (ConcreteCategory.hom (φ.τ₃.hom.app (op ⊤)))
+          ((sheafH0EquivSections S₁.X₃).apply_symm_apply s)).symm
   change ConcreteCategory.hom (sheafH1CokernelIsoOfSubsingletonMiddle hS₂ h₂₂H).hom
       (ConcreteCategory.hom (cokernel.π (S₂.g.hom.app (op ⊤)))
         (ConcreteCategory.hom (φ.τ₃.hom.app (op ⊤)) s)) =
@@ -350,9 +352,8 @@ theorem sheafH1_cokernel_iso_of_subsingleton_middle_natural {X : TopCat.{u}}
       ((((sheafH0EquivSections S₁.X₃).symm s).comp hS₁.extClass rfl).comp
         (Ext.mk₀ φ.τ₁) (add_zero 1))
   rw [← hs]
-  simpa using
-    (sheafH_comp_extClass_naturality hS₁ hS₂ φ 0
-      ((sheafH0EquivSections S₁.X₃).symm s)).symm
+  exact (sheafH_comp_extClass_naturality hS₁ hS₂ φ 0
+    ((sheafH0EquivSections S₁.X₃).symm s)).symm
 
 /-- The degree-`0` sheaf cohomology functor is naturally isomorphic to taking sections on `⊤`. -/
 noncomputable def sheafH0NatIsoSections {X : TopCat.{u}} :
@@ -420,7 +421,8 @@ theorem sheafH_succ_iso_of_subsingleton_middle_natural {X : TopCat.{u}}
         (sheafCohomologyFunctor X (n + 1)).map φ.τ₁ =
       (sheafCohomologyFunctor X n).map φ.τ₃ ≫
         (sheafHSuccIsoOfSubsingletonMiddle hS₂ n h₂₂n h₂₂succ).hom := by
-  ext y
+  apply AddCommGrpCat.ext
+  intro y
   change
       (ConcreteCategory.hom ((sheafCohomologyFunctor X (n + 1)).map φ.τ₁)
         (ConcreteCategory.hom ((sheafHSuccIsoOfSubsingletonMiddle
