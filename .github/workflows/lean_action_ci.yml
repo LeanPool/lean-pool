@@ -551,6 +551,7 @@ jobs:
 
       # actions/cache only warns when a save fails; a missing main cache makes
       # every later run rebuild from an older one, so fail loudly instead.
+      # The listing can trail the save by a moment, so ask for a minute first.
       - name: Verify pool build cache
         if: always() && steps.save-build.outcome == 'success'
         env:
@@ -558,11 +559,17 @@ jobs:
           KEY: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
         run: |
           set -euo pipefail
-          saved=$(gh cache list --repo "$GITHUB_REPOSITORY" --key "$KEY" --json key --jq length)
-          if [ "$saved" = 0 ]; then
-            echo "::error::Pool build cache $KEY was not saved; later runs will rebuild from a stale cache."
-            exit 1
-          fi
+          for attempt in 1 2 3 4 5 6; do
+            saved=$(gh cache list --repo "$GITHUB_REPOSITORY" --key "$KEY" --json key --jq length) || saved=0
+            if [ "$saved" != 0 ]; then
+              exit 0
+            fi
+            if [ "$attempt" != 6 ]; then
+              sleep 10
+            fi
+          done
+          echo "::error::Pool build cache $KEY was not saved; later runs will rebuild from a stale cache."
+          exit 1
 
   shard:
     needs: plan
@@ -1055,6 +1062,7 @@ jobs:
 
       # actions/cache only warns when a save fails; a missing main cache makes
       # every later run rebuild from an older one, so fail loudly instead.
+      # The listing can trail the save by a moment, so ask for a minute first.
       - name: Verify pool build cache
         if: always() && steps.save-build.outcome == 'success'
         env:
@@ -1062,11 +1070,17 @@ jobs:
           KEY: LeanPoolBuild-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ needs.plan.outputs.build_revision }}
         run: |
           set -euo pipefail
-          saved=$(gh cache list --repo "$GITHUB_REPOSITORY" --key "$KEY" --json key --jq length)
-          if [ "$saved" = 0 ]; then
-            echo "::error::Pool build cache $KEY was not saved; later runs will rebuild from a stale cache."
-            exit 1
-          fi
+          for attempt in 1 2 3 4 5 6; do
+            saved=$(gh cache list --repo "$GITHUB_REPOSITORY" --key "$KEY" --json key --jq length) || saved=0
+            if [ "$saved" != 0 ]; then
+              exit 0
+            fi
+            if [ "$attempt" != 6 ]; then
+              sleep 10
+            fi
+          done
+          echo "::error::Pool build cache $KEY was not saved; later runs will rebuild from a stale cache."
+          exit 1
 
   # Reuse the prior green project's compiled modules and current main's cache.
   # A missing artifact falls back to the full validation sequence in this job.
