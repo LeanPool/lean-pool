@@ -21,8 +21,9 @@ Both are solenoidal, so they induce permutations of `ℤ/2^k`: `qPerm k = Q mod 
 (built from `parityVec`) and `σ_k = Φ mod 2^k = (qPerm k)⁻¹` (`sigma k`).
 
 Main results:
-* **Lemma 3.1** (solenoidal doubling): `Q_add_two_pow_mul_dvd`, `conj_add_two_pow_mul_dvd`,
-  and the finite form `parityVec_add_two_pow`: `Q_(n+1)(x + 2^n) ≡ Q_(n+1)(x) + 2^n`.
+* The congruence obtained by reducing Lemma 5.1 modulo `2^(n+1)`, in the direct form
+  `conj_add_two_pow_mul_dvd` for `Φ`, the inverse-map form `Q_add_two_pow_mul_dvd`, and the
+  finite form `parityVec_add_two_pow`: `Q_(n+1)(x + 2^n) ≡ Q_(n+1)(x) + 2^n`.
 * **Lemma 5.1** (top bits of `Φ`), `conj_top_bits`: for `z = y + 2^n m`,
   `Φ z - Φ y - (z - y) ≡ 2^(n+1) pop_(n-1)(y) m (mod 2^(n+2))`; the `Q`-side form is
   `Q_add_pow_mul`.
@@ -168,7 +169,8 @@ def TopBits (f : ℤ_[2] → ℤ_[2]) (c : ℕ → ℤ_[2] → ℕ) : Prop :=
 def ParityFlip (c : ℕ → ℤ_[2] → ℕ) : Prop :=
   ∀ (N : ℕ) (a b : ℤ_[2]), (2 : ℤ_[2]) ^ (N + 1) ∣ a - b - 2 ^ N → Odd (c (N + 1) a + c (N + 1) b)
 
-/-- Solenoidal doubling (Lemma 3.1): `f(y + 2^n m) ≡ f y + 2^n m (mod 2^(n+1))`. -/
+/-- The lower-modulus consequence of the top-bit congruence:
+`f(y + 2^n m) ≡ f y + 2^n m (mod 2^(n+1))`. -/
 lemma TopBits.dbl (hK : TopBits f c) (n : ℕ) (y m : ℤ_[2]) :
     (2 : ℤ_[2]) ^ (n + 1) ∣ f (y + 2 ^ n * m) - f y - 2 ^ n * m := by
   have h1 : (2 : ℤ_[2]) ^ (n + 1) ∣ 2 ^ (n + 2) := pow_dvd_pow 2 (by omega)
@@ -388,13 +390,13 @@ theorem Phi_parityFlip : ParityFlip cPhi := by
   have := Phi_topBits.dbl' (m := 1) (by simpa using h)
   exact oddCount2_flip N _ _ (by simpa using this)
 
-/-! ## Lemma 3.1 and Lemma 5.1 -/
+/-! ## Lemma 5.1 and its lower-modulus consequences -/
 
-/-- **Lemma 3.1** (solenoidal doubling) for `Q`: `Q (y + 2^n m) ≡ Q y + 2^n m (mod 2^(n+1))`. -/
+/-- The inverse-map form of the lower-modulus consequence of Lemma 5.1 for `Q = Φ⁻¹`. -/
 theorem Q_add_two_pow_mul_dvd (n : ℕ) (y m : ℤ_[2]) :
     (2 : ℤ_[2]) ^ (n + 1) ∣ Q (y + 2 ^ n * m) - Q y - 2 ^ n * m := Q_topBits.dbl n y m
 
-/-- **Lemma 3.1** (solenoidal doubling) for `Φ`: `Φ (y + 2^n m) ≡ Φ y + 2^n m (mod 2^(n+1))`. -/
+/-- The congruence for `Φ` obtained by reducing Lemma 5.1 modulo `2^(n+1)`. -/
 theorem conj_add_two_pow_mul_dvd (n : ℕ) (y m : ℤ_[2]) :
     (2 : ℤ_[2]) ^ (n + 1) ∣ Qequiv.symm (y + 2 ^ n * m) - Qequiv.symm y - 2 ^ n * m :=
   Phi_topBits.dbl n y m
@@ -422,7 +424,7 @@ theorem conj_top_bits (n : ℕ) (y m : ℤ_[2]) :
 lemma parityVec_sub_Q (k v : ℕ) : (2 : ℤ_[2]) ^ k ∣ ((parityVec k v : ℕ) : ℤ_[2]) - Q v :=
   ⟨-Q (T^[k] (v : ℤ_[2])), by rw [Q_partial (v : ℤ_[2]) k, S_natCast]; ring⟩
 
-/-- **Lemma 3.1**, finite form: `Q_(n+1)(x + 2^n) ≡ Q_(n+1)(x) + 2^n (mod 2^(n+1))`. -/
+/-- The finite inverse-map form of the lower-modulus consequence of Lemma 5.1. -/
 theorem parityVec_add_two_pow (n x : ℕ) :
     parityVec (n + 1) (x + 2 ^ n) = (parityVec (n + 1) x + 2 ^ n) % 2 ^ (n + 1) := by
   have h1 := parityVec_sub_Q (n + 1) (x + 2 ^ n)

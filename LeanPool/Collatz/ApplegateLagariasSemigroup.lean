@@ -54,7 +54,8 @@ The tools are: `x ∈ S3` if `w x ∈ S3` for some `w ∈ Wild` (`mem_S3_of_mul_
   `s x ∈ ℕ` and `s x ≤ 76/79 x`. The 28 class/path rows of Tables 1–2 are checked by symbolic
   affine tracking of `2^K m + s` under `T` and multiplication by elements of `H`
   (`Collatz.ALSemigroup.alRowsOK`, `alCover`, by `decide +kernel`).
-* **Lemma 2.2** (`lemma_2_2`): for `j ≡ 1, 5 (mod 6)`, `j ≤ k` and `x ≡ -1 (mod 2^k)`,
+* The iterate identity from Lemma 2.2 (`lemma_2_2`), for `j ≡ 1, 5 (mod 6)`,
+  `j ≤ k` and `x ≡ -1 (mod 2^k)`:
   `T^j(((2^j+1)/3) x) = x + (x+1)/2^j`; multiplicatively (`lemma_2_2_S3`):
   if `3w = 2^j + 1`, `3 w x + 1 = 2^j y`, `w ∈ Wild` and `y ∈ S3`, then `x ∈ S3`.
 * **Lemma 2.3** (`lemma_2_3`, in a modified form): for `x ≡ -1 (mod 4096)` there is `1 ≤ z < x`
@@ -447,8 +448,8 @@ lemma kstepT_iterate_two_pow : ∀ (i y : ℕ), kstepT^[i] (2 ^ i * y) = y
         omega
     rw [this, kstepT_iterate_two_pow i y]
 
-/-- **Lemma 2.2.** If `x ≡ -1 (mod 2^k)`, `j ≤ k` and `j ≡ 1, 5 (mod 6)`, then
-`T^j(((2^j + 1)/3) x) = x + (x + 1)/2^j`. -/
+/-- The iterate identity from Applegate–Lagarias Lemma 2.2. If `x ≡ -1 (mod 2^k)`,
+`j ≤ k` and `j ≡ 1, 5 (mod 6)`, then `T^j(((2^j + 1)/3) x) = x + (x + 1)/2^j`. -/
 theorem lemma_2_2 {x k j : ℕ} (hx : (x + 1) % 2 ^ k = 0) (hjk : j ≤ k)
     (hj : j % 6 = 1 ∨ j % 6 = 5) :
     kstepT^[j] ((2 ^ j + 1) / 3 * x) = x + (x + 1) / 2 ^ j := by
@@ -476,8 +477,8 @@ theorem lemma_2_2 {x k j : ℕ} (hx : (x + 1) % 2 ^ k = 0) (hjk : j ≤ k)
       omega
   rw [this, kstepT_iterate_two_pow]
 
-/-- Lemma 2.2, multiplicatively: if `3w = 2^j + 1`, `3 w x + 1 = 2^j y`, `w ∈ W` and `y ∈ S`,
-then `x ∈ S`. -/
+/-- A multiplicative membership consequence of the iterate identity in Lemma 2.2.
+If `3w = 2^j + 1`, `3 w x + 1 = 2^j y`, `w ∈ Wild` and `y ∈ S3`, then `x ∈ S3`. -/
 lemma lemma_2_2_S3 {x y j w : ℕ} (hj : 1 ≤ j) (hy : 3 * (w * x) + 1 = 2 ^ j * y)
     (hW : (w : ℚ) ∈ Wild) (hyS : (y : ℚ) ∈ S3) : (x : ℚ) ∈ S3 := by
   obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
