@@ -1559,7 +1559,7 @@ theorem helper_hseedBuild_496.{u_1, u_2} :
 theorem helper_branch_880.{u_1, u_2} :
     helperBranch880Conditions.{u_1, u_2} := by
   classical
-  intro V E _ _ _ _ G k e0 input T generating ett hMP hpositive hlower v sigma this q hqTerminal
+  intro V E _ _ _ G k e0 input T generating ett hMP hpositive hlower v sigma q hqTerminal
       hvFinal hfirstUpper hfirstPositive jSlot hjSlot stepSegment trace rho1
       hrho1Proper hrho1One hb1Rho terminalPosition hterminalAt hterminalPositionPositive
       hterminalPositionBound seed hjTreeIndex hseedTj segmentVertexBefore transportSeedRoute

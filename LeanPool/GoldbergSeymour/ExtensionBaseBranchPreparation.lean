@@ -1516,7 +1516,7 @@ theorem helper_branch_5591.{u_1, u_2} :
       hrho1One hb1Rho terminalPosition hterminalAt hterminalPositionPositive hterminalPositionBound
       seed hjTreeIndex hseedTj segmentVertexBefore transportSeedRoute commonPrefix hjPositive
   exact @helper_branch_880 (@V) (@E) inferInstance inferInstance inferInstance
-    inferInstance (@G) (@k) (@e0) (@input) (@T) (@generating) (@ett) (@hMP) (@hpositive)
+    (@G) (@k) (@e0) (@input) (@T) (@generating) (@ett) (@hMP) (@hpositive)
     (@hlower) (@v) (@sigma) (@hqTerminal) (@hvFinal) (@hfirstUpper) (@hfirstPositive)
     (@hjSlot) (@stepSegment) (@trace) (@hrho1Proper) (@hrho1One)
     (@hb1Rho) (@terminalPosition) (@hterminalAt) (@hterminalPositionPositive)
