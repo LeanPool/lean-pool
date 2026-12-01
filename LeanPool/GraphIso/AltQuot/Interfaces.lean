@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
 
+-- This file was modified from troyjlee/graph-iso-lean for Lean Pool.
+
 module
 
 public import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
