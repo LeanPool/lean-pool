@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import json
 import subprocess
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
 from lean_pool.ci_cache import (
     CACHE_PREFIXES,
+    REPLACEMENT_SETTLING,
     build_revision,
     obsolete_caches,
     obsolete_main_caches,
@@ -297,3 +299,101 @@ def test_retention_selects_a_record_when_versions_share_a_key(reverse):
     assert obsolete_main_caches(caches) == [0, 1]
     assert obsolete_caches(caches, "LeanPoolBuild-v1-Linux-A") == [0, 1]
     assert obsolete_caches(caches, "LeanPoolBuild-v1-Linux-B") == [0]
+
+
+NOW = datetime(2026, 12, 1, 3, 16, tzinfo=UTC)
+
+
+def _main_builds(*minutes_old: float) -> list[dict]:
+    """List main pool builds by age, in GitHub's timestamp format."""
+    return [
+        {
+            "id": index,
+            "key": f"LeanPoolBuild-v1-Linux-{index}",
+            "ref": "refs/heads/main",
+            "created_at": (NOW - timedelta(minutes=age))
+            .isoformat(timespec="microseconds")
+            .replace("+00:00", "Z"),
+            "size_in_bytes": 11_646_610_481,
+        }
+        for index, age in enumerate(minutes_old)
+    ]
+
+
+def test_pruning_spares_the_copy_an_unsettled_replacement_supersedes():
+    """A restore that began before the newest save still reads the previous copy."""
+    caches = _main_builds(600, 90, 31, 29, 1)
+    settled_before = NOW - REPLACEMENT_SETTLING
+    assert obsolete_main_caches(caches, settled_before) == [0, 1]
+    assert obsolete_main_caches(caches[3:], settled_before) == []
+    assert obsolete_main_caches(caches) == [0, 1, 2, 3]
+
+
+def test_unreadable_creation_time_is_neither_replacement_nor_removed():
+    """Only records whose age is known are ordered, whatever their text sorts as."""
+    caches = _main_builds(600, 500, 400, 45)
+    replacement = caches[3]["created_at"]
+    caches[1]["created_at"] = "2026-11-31T00:00:00Z"
+    caches[2]["created_at"] = caches[2]["created_at"].removesuffix("Z")
+    assert max(caches[1]["created_at"], caches[2]["created_at"]) < replacement
+    settled_before = NOW - REPLACEMENT_SETTLING
+    assert obsolete_main_caches(caches, settled_before) == [0]
+    assert obsolete_main_caches(caches) == [0]
+    caches[3]["created_at"] = "9999"
+    assert obsolete_main_caches(caches, settled_before) == []
+    assert obsolete_main_caches(caches) == []
+
+
+def test_pruning_after_every_main_run_bounds_retained_builds(monkeypatch):
+    """Nine builds between prunings passed the cache limit; one per run cannot."""
+    saved: list[dict] = []
+    deleted: list[int] = []
+    monkeypatch.setattr(
+        subprocess,
+        "check_output",
+        lambda *args, **kwargs: json.dumps([{"actions_caches": saved}]),
+    )
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda command, **kwargs: deleted.append(int(command[-1].rsplit("/", 1)[1])),
+    )
+    most_retained = 0
+    for index in range(24):
+        now = NOW + timedelta(minutes=20 * index)
+        saved.append(
+            {
+                "id": index,
+                "key": f"LeanPoolBuild-v1-Linux-{index}",
+                "ref": "refs/heads/main",
+                "created_at": now.isoformat().replace("+00:00", "Z"),
+                "size_in_bytes": 11_646_610_481,
+            }
+        )
+        prune_cache("owner/repo", now=now + timedelta(minutes=1))
+        saved[:] = [cache for cache in saved if cache["id"] not in deleted]
+        most_retained = max(most_retained, len(saved))
+    assert most_retained == 3
+    assert [cache["id"] for cache in saved] == [21, 22, 23]
+
+
+def test_record_listed_on_two_pages_is_deleted_once(monkeypatch):
+    """A listing that shifts between pages repeats a record; a second delete fails."""
+    first, second, replacement = _main_builds(600, 500, 45)
+    pages = [
+        {"actions_caches": [first, replacement]},
+        {"actions_caches": [first, second]},
+    ]
+    assert obsolete_main_caches([first, replacement, first, second]) == [0, 1]
+    calls = []
+    monkeypatch.setattr(
+        subprocess, "check_output", lambda *args, **kwargs: json.dumps(pages)
+    )
+    monkeypatch.setattr(
+        subprocess, "run", lambda command, **kwargs: calls.append(command)
+    )
+    prune_cache("owner/repo", now=NOW)
+    assert calls == [
+        ["gh", "api", "--method", "DELETE", f"repos/owner/repo/actions/caches/{index}"]
+        for index in (0, 1)
+    ]

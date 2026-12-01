@@ -777,8 +777,8 @@ def test_pinned_lean_ci_runs_compiled_axiom_audit(job_name: str) -> None:
     )
 
 
-def test_profiling_is_automatic_and_cache_pruning_is_scheduled() -> None:
-    """PRs get advisory profiles while cache maintenance stays scheduled."""
+def test_profiling_is_automatic_and_cache_pruning_follows_main_runs() -> None:
+    """PRs get advisory profiles while cache pruning stays off the build path."""
     profiling = yaml.safe_load((WORKFLOWS / "proof-profile.yml").read_text())
     assert set(profiling.get("on", profiling.get(True))) == {
         "pull_request",
@@ -786,11 +786,19 @@ def test_profiling_is_automatic_and_cache_pruning_is_scheduled() -> None:
         "workflow_dispatch",
     }
     maintenance = yaml.safe_load((WORKFLOWS / "cache-maintenance.yml").read_text())
-    assert set(maintenance.get("on", maintenance.get(True))) == {
-        "schedule",
-        "workflow_dispatch",
+    triggers = maintenance.get("on", maintenance.get(True))
+    assert set(triggers) == {"workflow_run", "schedule", "workflow_dispatch"}
+    # GitHub starts few scheduled runs, so the run that saves an 11 GB pool
+    # build must itself start the pruning; the trigger names it by `name:`.
+    build = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())
+    assert triggers["workflow_run"] == {
+        "workflows": [build["name"]],
+        "types": ["completed"],
+        "branches": ["main"],
     }
+    assert "push" in build.get("on", build.get(True))
     assert maintenance["permissions"]["actions"] == "write"
+    assert maintenance["concurrency"]["cancel-in-progress"] is False
     for filename in ("lean_action_ci.yml", "docs.yml"):
         workflow = yaml.safe_load((WORKFLOWS / filename).read_text())
         assert not any(

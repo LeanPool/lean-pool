@@ -1,6 +1,14 @@
 name: Cache maintenance
 
 on:
+  # Each main run saves a pool build of over 11 GB, and GitHub starts only a
+  # few of the 24 scheduled runs a day. Unpruned, the builds pass the
+  # repository's cache limit within a day and GitHub then evicts the least
+  # recently read caches, the daily documentation checkpoint first.
+  workflow_run:
+    workflows: [Lean Action CI]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '43 * * * *'
   workflow_dispatch:
