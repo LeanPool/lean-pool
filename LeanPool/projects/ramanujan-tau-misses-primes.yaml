@@ -30,10 +30,11 @@ main_results:
     the non-unit property), the ABC conjecture together with the hypothesis `Proposition54`
     implies that the number of primes ℓ ≤ X with |τ(n)| = ℓ for some n is O(X^{13/22}),
     so tau misses almost all primes. `Proposition54` is assumed and not proved. For all
-    sufficiently large N it has two clauses. First, for each k with 3 ≤ k < log N / (2 log 2),
-    at most a constant times N^{1/2} signed odd primes of absolute value at most N have
-    the form τ(p^{2k}) with p prime (the sharper form of Xiong's Proposition 5.4). Second,
-    for each k ≥ log N / (2 log 2), no τ(p^{2k}) with p prime has absolute value at most N.
+    sufficiently large N it has two clauses. First, there is one constant C, independent
+    of N and k, such that for each k with 3 ≤ k < log N / (2 log 2), at most C N^{1/2}
+    signed odd primes of absolute value at most N have the form τ(p^{2k}) with p prime
+    (the sharper form of Xiong's Proposition 5.4). Second, for each k ≥ log N / (2 log 2),
+    no τ(p^{2k}) with p prime has absolute value at most N.
 - declaration: reduction_lemma
   informal: Assuming ABC and both clauses of `Proposition54`, bounds the prime-value
     count S(X), for all sufficiently large X, by a constant times
