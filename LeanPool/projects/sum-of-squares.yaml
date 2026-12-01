@@ -1,0 +1,52 @@
+slug: sum-of-squares
+title: Degree- and size-bounded sum-of-squares proofs
+summary: >-
+  Develops a calculus of sum-of-squares proofs over real multivariate
+  polynomials, with degree, width, and size bounds and exact and approximate
+  soundness for pseudo-expectations. Includes applications to polynomial
+  inequalities, real algebra, analysis of Boolean functions, and probability.
+branch: real algebra and polynomial optimization
+entry_module: LeanPool.SumOfSquares
+authors:
+- Rares Buhai
+source:
+  title: 'Sum of Squares in Lean: A Reference'
+  url: https://github.com/raresbuhai/sos-lean/blob/13b34721bc0969efa46f814a7f72c2f7605da988/docs/reference.pdf
+  github_repo: raresbuhai/sos-lean
+  commit: 13b34721bc0969efa46f814a7f72c2f7605da988
+  announcement_url: https://leanprover.zulipchat.com/#narrow/channel/583339/near/644409735
+  announcement_date: '2026-11-28'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream README credits Claude and GPT with writing and formalizing the work.
+main_declarations:
+- SoS.Derives.neg_le_apply
+- SoS.exists_ne_zero_isSumSq_mul_self_mul
+- SoS.Derives.putinar
+main_results:
+- declaration: SoS.Derives.neg_le_apply
+  informal: >-
+    A degree-ℓ pseudo-expectation that satisfies the constraints up to η ≥ 0
+    gives a value at least −ηZ to a polynomial with a certificate of degree
+    at most ℓ and size at most Z.
+  source_ref: Sum of Squares in Lean, Soundness.
+- declaration: SoS.exists_ne_zero_isSumSq_mul_self_mul
+  informal: >-
+    A polynomial nonnegative at every real input becomes a sum of squares
+    after multiplication by the square of a nonzero polynomial.
+  source_ref: Sum of Squares in Lean, Artin's theorem.
+- declaration: SoS.Derives.putinar
+  informal: >-
+    A polynomial strictly positive on the feasible set of a system with a
+    width-one ball certificate admits a width-one sum-of-squares certificate.
+  source_ref: Sum of Squares in Lean, Putinar's Positivstellensatz.
+tags:
+- sum of squares
+- polynomial optimization
+- real algebra
+- pseudo-expectations
+msc:
+- 14P10
+- 90C22
+- 12D15
