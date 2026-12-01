@@ -1101,7 +1101,7 @@ theorem lse_sum_pos {ι : Type*} [Fintype ι] [Nonempty ι] (p : ι → ℝ) (hp
     (a : ι → ℝ) : 0 < ∑ i, p i * Real.exp (a i) :=
   Finset.sum_pos (fun i _ => mul_pos (hp i) (Real.exp_pos _)) Finset.univ_nonempty
 
-theorem lse_ge {ι : Type*} [Fintype ι] [Nonempty ι] (p : ι → ℝ) (hp : ∀ i, 0 < p i)
+theorem lse_ge {ι : Type*} [Fintype ι] (p : ι → ℝ) (hp : ∀ i, 0 < p i)
     (a : ι → ℝ) (j : ι) :
     a j + Real.log (p j) ≤ Real.log (∑ i, p i * Real.exp (a i)) := by
   have h1 : a j + Real.log (p j) = Real.log (p j * Real.exp (a j)) := by
@@ -1480,7 +1480,7 @@ theorem abs_lse_dot_le {ι : Type*} [Fintype ι] [Nonempty ι] (p : ι → ℝ) 
 /-- **First-order conditions at the entropy maximiser**: the softmax weights reproduce the
 prescribed moments. -/
 theorem softmax_stationary {Y : Type*} [MeasurableSpace Y] (γ : Measure Y)
-    [IsProbabilityMeasure γ] {d : ℕ} (T : Y → Fin d → ℝ) (hTm : Measurable T)
+    {d : ℕ} (T : Y → Fin d → ℝ) (hTm : Measurable T)
     (hTi : ∀ k, Integrable (fun y => T y k) γ)
     {ι : Type*} [Fintype ι] [Nonempty ι] (p : ι → ℝ) (hp : ∀ i, 0 < p i) (hp1 : ∑ i, p i = 1)
     (t : ι → Fin d → ℝ) (θs : ι → Fin d → ℝ)
@@ -5008,7 +5008,7 @@ limits, some joint law realizes all three limits simultaneously. -/
 theorem exists_coupling_of_tendsto {E F T : Type*}
     [MetricSpace E] [CompleteSpace E] [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E]
     [MetricSpace F] [CompleteSpace F] [SecondCountableTopology F] [MeasurableSpace F] [BorelSpace F]
-    [MetricSpace T] [SecondCountableTopology T] [MeasurableSpace T] [BorelSpace T]
+    [MetricSpace T] [MeasurableSpace T] [BorelSpace T]
     (p : ℕ → ProbabilityMeasure (E × F)) (a : ProbabilityMeasure E) (b : ProbabilityMeasure F)
     (f : E × F → T) (hf : Continuous f) (c : ProbabilityMeasure T)
     (ha : Tendsto (fun k => (p k).map Prod.fst) atTop (𝓝 a))
