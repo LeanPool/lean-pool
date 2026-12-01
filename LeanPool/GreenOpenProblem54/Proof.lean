@@ -1028,8 +1028,8 @@ theorem landing_of_threeGaussians (h3 : ThreeGaussians) :
   have hπ1 : IsProbabilityMeasure π := by
     constructor
     have := Measure.map_apply (μ := π) hf1 MeasurableSet.univ
-    rw [h1, measure_univ] at this
-    simpa using this.symm
+    rw [h1, measure_univ, Set.preimage_univ] at this
+    exact this.symm
   have hAmeas : MeasurableSet A := hAc.measurableSet
   have hAr : (0.99 : ℝ) ≤ γn.real A := le_real_of_ofScientific_le γn A _ _ _ hAm
   have hAcr : γn.real Aᶜ ≤ 0.01 := by
