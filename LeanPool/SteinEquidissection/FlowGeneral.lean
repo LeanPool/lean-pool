@@ -32,7 +32,8 @@ the sum of `ordArea v` over the vertices of weight exactly `m` has valuation at 
 The proof follows the paper: it is an induction on `m` for integral flows. Vertices having a
 primitive dart are handled by the residue quadratic form `q(s₁, s₂) = s₁ s₂` in an adapted basis
 of the lattice attached to the vertex (Proposition 7), and the remaining vertices by clearing the
-primitive darts with a lifted residue flow (Proposition 8) and dividing by `π`.
+primitive darts with a lifted residue flow (the support-preserving extension of Krachun's
+Proposition 8 in `exists_flow_lift`) and dividing by `π`.
 -/
 
 @[expose] public section

@@ -16,10 +16,10 @@ import Mathlib.Tactic.Abel
 /-!
 # Lifting a residue flow
 
-This file proves Proposition 8 of Krachun's paper (*lifting a residue flow*): on a finite
-multigraph, an antisymmetric labelling `g` of the darts by elements of an abelian group `A` whose
-divergence at every vertex lies in a subgroup `A'` is congruent modulo `A'` to an `A`-valued
-flow.
+This file proves a support-preserving extension of Krachun's Proposition 8 (*lifting a residue
+flow*) to finite multigraphs that may have loops. An antisymmetric labelling `g` of the darts
+by elements of an abelian group `A` whose divergence at every vertex lies in a subgroup `A'`
+is congruent modulo `A'` to an `A`-valued flow supported on the same prescribed set of edges.
 
 The proof is the elementary one indicated in the remark following the proposition, organised as
 an induction on the number of non-loop edges: contracting a non-loop edge `e₀` merges its two
@@ -118,10 +118,10 @@ theorem sum_dartsAt_edgeBump [Fintype E] [DecidableEq V] [AddCommGroup A] [Decid
   · intro h
     exact absurd (Finset.mem_univ e₀) h
 
-/-- **Lifting a residue flow** (Proposition 8 of the paper). Let `g` be an antisymmetric
-labelling of the darts of a finite multigraph by elements of an abelian group `A`, supported on
-a set `S` of edges, whose divergence at every vertex lies in the subgroup `A'`. Then there is an
-`A`-valued flow `z`, supported on `S`, with `z d - g d ∈ A'` for every dart `d`. -/
+/-- A support-preserving extension of Krachun's Proposition 8 to finite multigraphs with loops
+allowed. Let `g` be an antisymmetric labelling of the darts by elements of an abelian group `A`,
+supported on a set `S` of edges, whose divergence at every vertex lies in the subgroup `A'`.
+There is an `A`-valued flow `z`, supported on `S`, with `z d - g d ∈ A'` for every dart `d`. -/
 theorem exists_flow_lift [Fintype E] [DecidableEq V] [AddCommGroup A] [Finite V]
     (A' : AddSubgroup A) (S : Set E) (src dst : E → V)
     (g : E × Bool → A) (hanti : ∀ e b, g (e, !b) = -g (e, b))
