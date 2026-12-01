@@ -135,10 +135,10 @@ theorem swap_notMem_orbit (hodd : Odd (Nat.card G)) {x y : Ω} (hxy : x ≠ y) :
   calc x = g ^ orderOf g • x := by rw [pow_orderOf_eq_one, one_smul]
     _ = y := by rw [hm, pow_succ', mul_smul, hpow, h1]
 
-/-- **Odd order: small suborbits.** If `G` and `Ω` are finite, `|G|` is odd, the action is
+/-- **Odd order: small suborbits.** If `Ω` is finite, `|G|` is odd, the action is
 transitive and `x ≠ y`, then `2 |Δ(x)| + 1 ≤ |Ω|`: the suborbit and the paired suborbit are
 disjoint, have the same size, and avoid `x`. -/
-theorem two_mul_ncard_suborbit_add_one_le [Finite G] [Finite Ω] [IsPretransitive G Ω]
+theorem two_mul_ncard_suborbit_add_one_le [Finite Ω] [IsPretransitive G Ω]
     (hodd : Odd (Nat.card G)) {x y : Ω} (hxy : x ≠ y) :
     2 * (orbit (stabilizer G x) y).ncard + 1 ≤ Nat.card Ω := by
   set D' := {b | (b, x) ∈ orbit G (x, y)}

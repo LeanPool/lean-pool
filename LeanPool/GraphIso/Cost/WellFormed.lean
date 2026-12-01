@@ -251,7 +251,7 @@ theorem WfProc.runs_subst {a b : Ty} {O : Oracle S} {B : CostSchedule S}
 /-- Prove a well-formedness goal by following the syntax of a concrete program: apply the
 constructor matching the program, introduce fresh variable pairs at binders, and discharge
 context membership. -/
-macro "prog_wf" : tactic =>
+macro (name := progWellFormed) "prog_wf" : tactic =>
   `(tactic| repeat' (first | assumption | (intro _ _) | constructor!))
 
 end GraphIso.Cost

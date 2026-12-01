@@ -109,7 +109,7 @@ variable {S : Set ℕ} {A L : Subgroup G}
 
 /-- **Intersecting a chain with a subnormal subgroup:** from `A` to `L`, cut down by `X`, gives a
 chain from `X` to `X ⊓ L`. -/
-theorem inf_left [Finite G] (h : SChain S A L) {X : Subgroup G} (hXA : X ≤ A)
+theorem inf_left (h : SChain S A L) {X : Subgroup G} (hXA : X ≤ A)
     (hX : (X.subgroupOf A).IsSubnormal) : SChain S X (X ⊓ L) := by
   induction h with
   | refl => rw [inf_of_le_left hXA]; exact refl
@@ -119,7 +119,7 @@ theorem inf_left [Finite G] (h : SChain S A L) {X : Subgroup G} (hXA : X ≤ A)
       ((compA_inf_section_subset X hc.le hX).trans hS)
 
 /-- **Chains from `A` are closed under intersection.** -/
-theorem inf [Finite G] {L₁ L₂ : Subgroup G} (h₁ : SChain S A L₁) (h₂ : SChain S A L₂) :
+theorem inf {L₁ L₂ : Subgroup G} (h₁ : SChain S A L₁) (h₂ : SChain S A L₂) :
     SChain S A (L₁ ⊓ L₂) :=
   h₁.trans (h₂.inf_left h₁.le h₁.isSubnormal)
 
