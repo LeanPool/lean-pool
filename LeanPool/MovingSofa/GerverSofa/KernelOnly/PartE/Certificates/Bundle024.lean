@@ -6,8 +6,9 @@ Authors: Dawid Trela
 module
 
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.FixedPointResiduals
+import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.ReplayData
 
-import LeanPool.MovingSofa.KernelCertificate
+import LeanPool.MovingSofa.KernelCertificate -- shake: keep
 
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle005
 /-!
@@ -16,9 +17,19 @@ public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle005
 * `GerverSofa.KernelOnly.PartE.Certificates.Batch037`.
 -/
 
--- Try the bounded Taylor evaluator before full interval replay.
-attribute [local instance 1100]
-  GerverSofa.PartE.FixedPointResiduals.BinaryGrid.ShortTaylor.DyadicReplay.decidableDyadicRejected
+-- Check for a containing rectangle before replaying the cell's own residuals.
+open GerverSofa.PartE.FixedPointResiduals.BinaryGrid.ShortTaylor.DyadicReplay
+open GerverSofa.PartE.ReplayData.Bundle024
+
+noncomputable section
+
+@[instance_reducible] private def chooseRectangle (cell : GerverSofa.PartE.AngleCell)
+    [DyadicCell cell] : Decidable (cell.rejected = true) :=
+  decideWithRectangleCover cover coverChecked cell
+
+end
+
+attribute [local instance 1100] chooseRectangle
 
 @[expose] public section
 

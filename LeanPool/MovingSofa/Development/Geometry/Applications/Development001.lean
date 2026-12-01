@@ -351,9 +351,9 @@ private theorem region_under_roof_diff_subset (K : SpecialCapSpace) {k w z h : �
     Real.sin_pos_of_pos_of_lt_pi hrIoo.1 (by linarith [Real.pi_pos, hrIoo.2])
   have hpy : Real.sin r ^ 2 + Real.cos r ^ 2 = 1 := Real.sin_sq_add_cos_sq r
   have hsinl : Real.sin l = Real.cos r := by
-    rw [show l = Real.pi / 2 - r by linarith, Real.sin_pi_div_two_sub]
+    rw [show l = Real.pi / 2 - r by linarith only [hsum], Real.sin_pi_div_two_sub]
   have hcosl : Real.cos l = Real.sin r := by
-    rw [show l = Real.pi / 2 - r by linarith, Real.cos_pi_div_two_sub]
+    rw [show l = Real.pi / 2 - r by linarith only [hsum], Real.cos_pi_div_two_sub]
   have hcosladd : Real.cos (l + Real.pi / 2) = -Real.cos r := by
     rw [Real.cos_add, Real.cos_pi_div_two, Real.sin_pi_div_two, hsinl]
     ring
@@ -618,7 +618,7 @@ theorem capMiddle_area_lower_bound (K : SpecialCapSpace) :
     linear_combination (-(hgt / 2)) * hXR + (hgt / 2) * hXL
   rw [show (distinguishedCapSides K.val).1.corner = xc r from rfl,
     show (distinguishedCapSides K.val).2.corner = xc l from rfl]
-  linarith [harith, hreal]
+  linarith only [hreal, harith]
 
 end MovingSofa
 
@@ -741,7 +741,7 @@ theorem sqIntegral_quadratic_convex {α : Type*} {Ω : Type*} [MeasurableSpace �
       realCombination]
     ring
   rw [hfB, hfB, hfB, realCombination, hexp]
-  nlinarith [mul_nonneg (mul_nonneg s.2.1 (sub_nonneg.mpr s.2.2)) hnn]
+  nlinarith only [hnn, mul_nonneg (mul_nonneg s.2.1 (sub_nonneg.mpr s.2.2)) hnn]
 
 /-- The Mamikon offset is convex-linear in the body along a convex-linear family of paths. -/
 theorem mamikonOffset_convexBodyCombination (s : unitInterval) (K L : ConvexBody Point)
@@ -895,7 +895,7 @@ private theorem mamikon_frame_identity (K : ConvexBody Point) {a b : ℝ}
     rw [Fin.sum_univ_two, hDval, hDval, hT, hT] at h
     simp only [hZ, hW]
     linear_combination (-A.toFun t) * h
-  linarith [hkey, hWzero, hsquare]
+  linarith only [hkey, hWzero, hsquare]
 
 private theorem mamikon_arc_identity (K : ConvexBody Point) {a b : ℝ}
     (hab : a < b) (hba : b < a + Real.pi) (hturn : b ≤ a + 2 * Real.pi)
@@ -1137,7 +1137,7 @@ theorem mamikon_integral (K : ConvexBody Point) (a b : ℝ)
     have h := congrArg (fun p : Point ↦ p i) (hrecon t)
     simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at h
     rw [hDval i t, hT i t, ← hoffset t]
-    linarith [h]
+    linarith only [h]
   have hDU0 : ∀ t : Set.Icc a b,
       (Z 0).toFun t - (W 0).toFun t = -(A.toFun t * (U 1).toFun t) := by
     intro t
@@ -1334,7 +1334,7 @@ theorem tailFanPoint_identities
   obtain ⟨hr0, hr2⟩ := hr
   obtain ⟨hl0, hl2⟩ := hl
   have hpi := Real.pi_pos
-  have hcosr : 0 < Real.cos r := Real.cos_pos_of_mem_Ioo ⟨by linarith, hr2⟩
+  have hcosr : 0 < Real.cos r := Real.cos_pos_of_mem_Ioo ⟨by linarith only [hr0, hr2], hr2⟩
   have hsinl : 0 < Real.sin l := Real.sin_pos_of_pos_of_lt_pi hl0 (by linarith)
   have hcast : ∀ a b : ℝ, a = b → ((a : ℝ) : Real.Angle) = ((b : ℝ) : Real.Angle) :=
     fun a b h => by rw [h]
@@ -1396,13 +1396,13 @@ theorem tailFanPoint_identities
       supportValue (K.1 : Set Point) ((r : ℝ) : Real.Angle) - 1 := by
     have h := supportingIntersection_inner_left B (Real.pi + r) (3 * Real.pi / 2)
     rw [hnr, inner_neg_right, hB1] at h
-    linarith
+    linarith only [h]
   have h4 : inner ℝ (supportingIntersection B ((Real.pi + r : ℝ) : Real.Angle)
       ((3 * Real.pi / 2 : ℝ) : Real.Angle))
       (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) = 0 := by
     have h := supportingIntersection_inner_right B (Real.pi + r) (3 * Real.pi / 2) hs1
     rw [hn32, inner_neg_right, hB2] at h
-    linarith
+    linarith only [h]
   have h7 : inner ℝ (supportingIntersection D ((3 * Real.pi / 2 : ℝ) : Real.Angle)
       ((3 * Real.pi / 2 + l : ℝ) : Real.Angle))
       (normalVector ((Real.pi / 2 + l : ℝ) : Real.Angle)) =
@@ -1410,13 +1410,13 @@ theorem tailFanPoint_identities
     have h := supportingIntersection_inner_right D (3 * Real.pi / 2)
       (3 * Real.pi / 2 + l) hs2
     rw [hn32l, inner_neg_right, hD2] at h
-    linarith
+    linarith only [h]
   have h8 : inner ℝ (supportingIntersection D ((3 * Real.pi / 2 : ℝ) : Real.Angle)
       ((3 * Real.pi / 2 + l : ℝ) : Real.Angle))
       (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) = 0 := by
     have h := supportingIntersection_inner_left D (3 * Real.pi / 2) (3 * Real.pi / 2 + l)
     rw [hn32, inner_neg_right, hD1] at h
-    linarith
+    linarith only [h]
   -- the cap corners and the tail vertices
   have h9 : inner ℝ (capInnerCorner K r) (normalVector ((r : ℝ) : Real.Angle)) =
       supportValue (K.1 : Set Point) ((r : ℝ) : Real.Angle) - 1 := (inner_capInnerCorner K r).1
@@ -1432,7 +1432,7 @@ theorem tailFanPoint_identities
         supportValue (B : Set Point) ((Real.pi + r : ℝ) : Real.Angle) :=
       (edgeVertices_fst_mem B ((Real.pi + r : ℝ) : Real.Angle)).2
     rw [hnr, inner_neg_right, hB1] at h
-    linarith
+    linarith only [h]
   have h11 : inner ℝ (edgeVertices B ((3 * Real.pi / 2 : ℝ) : Real.Angle)).2
       (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) = 0 := by
     have h : inner ℝ (edgeVertices B ((3 * Real.pi / 2 : ℝ) : Real.Angle)).2
@@ -1440,7 +1440,7 @@ theorem tailFanPoint_identities
         supportValue (B : Set Point) ((3 * Real.pi / 2 : ℝ) : Real.Angle) :=
       (edgeVertices_snd_mem B ((3 * Real.pi / 2 : ℝ) : Real.Angle)).2
     rw [hn32, inner_neg_right, hB2] at h
-    linarith
+    linarith only [h]
   have h12 : inner ℝ (edgeVertices D ((3 * Real.pi / 2 : ℝ) : Real.Angle)).1
       (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) = 0 := by
     have h : inner ℝ (edgeVertices D ((3 * Real.pi / 2 : ℝ) : Real.Angle)).1
@@ -1448,7 +1448,7 @@ theorem tailFanPoint_identities
         supportValue (D : Set Point) ((3 * Real.pi / 2 : ℝ) : Real.Angle) :=
       (edgeVertices_fst_mem D ((3 * Real.pi / 2 : ℝ) : Real.Angle)).2
     rw [hn32, inner_neg_right, hD1] at h
-    linarith
+    linarith only [h]
   have h14 : inner ℝ (edgeVertices D ((3 * Real.pi / 2 + l : ℝ) : Real.Angle)).2
       (normalVector ((Real.pi / 2 + l : ℝ) : Real.Angle)) =
       supportValue (K.1 : Set Point) ((Real.pi / 2 + l : ℝ) : Real.Angle) - 1 := by
@@ -1457,7 +1457,7 @@ theorem tailFanPoint_identities
         supportValue (D : Set Point) ((3 * Real.pi / 2 + l : ℝ) : Real.Angle) :=
       (edgeVertices_snd_mem D ((3 * Real.pi / 2 + l : ℝ) : Real.Angle)).2
     rw [hn32l, inner_neg_right, hD2] at h
-    linarith
+    linarith only [h]
   refine ⟨?_, ?_, segmentArea_eq_zero_of_inner_normalVector_eq_zero h2 h11,
     segmentArea_eq_zero_of_inner_normalVector_eq_zero h12 h6,
     segmentArea_sub_segmentArea_of_inner_normalVector_eq h9 h10 h1, ?_⟩
@@ -1471,7 +1471,7 @@ theorem tailFanPoint_identities
     rw [show Real.pi / 2 + l - Real.pi / 2 = l by ring]
     exact ne_of_gt hsinl
   · have h := segmentArea_sub_segmentArea_of_inner_normalVector_eq h13 h14 h5
-    linarith [segmentArea_swap (wedgeEndpoints K l).2 (capInnerCorner K l),
+    linarith only [h, segmentArea_swap (wedgeEndpoints K l).2 (capInnerCorner K l),
       segmentArea_swap (wedgeEndpoints K l).2
         (edgeVertices D ((3 * Real.pi / 2 + l : ℝ) : Real.Angle)).2,
       segmentArea_swap (capInnerCorner K l)
@@ -1495,25 +1495,25 @@ theorem upperBoundQ_decomposition (X : CapTailSpace) :
       ((3 * Real.pi / 2 : ℝ) : Real.Angle) = 0 := by
     have h := X.right_eq (Real.pi / 2) (by simp)
     rw [hcast _ _ (show Real.pi + Real.pi / 2 = 3 * Real.pi / 2 by ring), htop] at h
-    linarith
+    linarith only [h]
   have hD1 : supportValue (X.leftBody : Set Point)
       ((3 * Real.pi / 2 : ℝ) : Real.Angle) = 0 := by
     have h := X.left_eq 0 (by simp)
     rw [hcast _ _ (show Real.pi / 2 + (0 : ℝ) = Real.pi / 2 by ring),
       hcast _ _ (show 3 * Real.pi / 2 + (0 : ℝ) = 3 * Real.pi / 2 by ring), htop] at h
-    linarith
+    linarith only [h]
   have hD2 : supportValue (X.leftBody : Set Point)
       ((3 * Real.pi / 2 + paperGerverConstants.2.2 : ℝ) : Real.Angle) =
       1 - supportValue (X.cap.1.1 : Set Point)
         ((Real.pi / 2 + paperGerverConstants.2.2 : ℝ) : Real.Angle) := by
     have h := X.left_eq paperGerverConstants.2.2 (by simp)
-    linarith
+    linarith only [h]
   obtain ⟨e1, e2, e3, e4, e5, e6⟩ :=
     tailFanPoint_identities X.cap.val X.rightBody X.leftBody hr hl hB1 hB2 hD1 hD2
   simp only [upperBoundQ, upperBoundMiddle, rightTailMamikon, leftTailMamikon,
     tangentMamikonValue, rightLeftTailArcs, distinguishedCapSides]
   rw [e1, e2]
-  linarith
+  linarith only [e3, e4, e5, e6]
 
 end MovingSofa
 
@@ -1708,15 +1708,15 @@ private theorem mem_innerQuadrant_iff_lt_min_affine {Θ : AngleSet}
   · rintro ⟨hB, hD⟩
     constructor
     · apply (lt_div_iff₀ hs).2
-      nlinarith
+      nlinarith only [hB]
     · apply (lt_div_iff₀ hc).2
-      nlinarith
+      nlinarith only [hD]
   · rintro ⟨hB, hD⟩
     constructor
     · apply (lt_div_iff₀ hs).mp at hB
-      nlinarith
+      nlinarith only [hB]
     · apply (lt_div_iff₀ hc).mp at hD
-      nlinarith
+      nlinarith only [hD]
 
 private theorem mem_capFan_iff_max_affine_le {Θ : AngleSet}
     (p : Point) :
@@ -1735,7 +1735,7 @@ private theorem mem_capFan_iff_max_affine_le {Θ : AngleSet}
   rw [heq]
   constructor
   · rintro ⟨hfan, hy⟩
-    exact ⟨hy, (div_le_iff₀ hs).2 (by nlinarith)⟩
+    exact ⟨hy, (div_le_iff₀ hs).2 (by nlinarith only [hfan])⟩
   · rintro ⟨hy, hfan⟩
     apply (div_le_iff₀ hs).mp at hfan
     exact ⟨by nlinarith, hy⟩
@@ -1976,9 +1976,9 @@ theorem polygonCap_left_x_lt_right_x {Θ : AngleSet} (K : PolygonCapSpace Θ) :
       · have hrI : r ∈ Set.Ioo 0 Real.pi := by
           rcases hr with (hr | ⟨s, hs, rfl⟩) | hr
           · exact ⟨(Θ.interior r hr).1,
-              by linarith [(Θ.interior r hr).2, Θ.angle_le, Real.pi_pos]⟩
-          · exact ⟨by linarith [(Θ.interior s hs).1, Real.pi_pos],
-              by linarith [(Θ.interior s hs).2, hω, Real.pi_pos]⟩
+              by linarith only [hω, hr, (Θ.interior r hr).2, Θ.angle_le, Real.pi_pos]⟩
+          · exact ⟨by linarith only [hs, (Θ.interior s hs).1, Real.pi_pos],
+              by linarith only [hω, hs, (Θ.interior s hs).2, hω, Real.pi_pos]⟩
           · rcases hr with rfl | hr
             · rw [hω]
               constructor <;> linarith [Real.pi_pos]
@@ -1996,7 +1996,7 @@ theorem polygonCap_left_x_lt_right_x {Θ : AngleSet} (K : PolygonCapSpace Θ) :
             gt_iff_lt, m]
           rw [hux]
           norm_num
-          nlinarith
+          nlinarith only [hsin]
         exact htop.trans_le (inner_le_supportValue K.val.val huK _)
       · simp only [capLowerNormals, Set.mem_insert_iff, Set.mem_singleton_iff] at htLower
         rcases htLower with rfl | rfl
@@ -2030,7 +2030,7 @@ theorem polygonCap_left_x_lt_right_x {Θ : AngleSet} (K : PolygonCapSpace Θ) :
       ring
     have := hq_le_A q hqK
     rw [hq0] at this
-    linarith
+    linarith only [hε, this]
   · have hωlt : Θ.angle < Real.pi / 2 := Θ.angle_le.lt_of_ne hω
     rw [capVertices_zero_snd_eq K, capVertices_angle_fst_eq K]
     have hA0 : 0 < supportValue K.val.val (0 : Real.Angle) := by
@@ -2052,7 +2052,7 @@ theorem polygonCap_left_x_lt_right_x {Θ : AngleSet} (K : PolygonCapSpace Θ) :
           (Real.sin_pos_of_pos_of_lt_pi Θ.angle_pos
             (Θ.angle_le.trans_lt (by linarith [Real.pi_pos]))).le
         have hmul := mul_le_mul_of_nonneg_left hpy hsin
-        nlinarith
+        nlinarith only [hsin_lt, hp, hmul, hcos]
       exact hpx.trans_le (by
         have := inner_le_supportValue K.val.val hpK (0 : Real.Angle)
         simpa [normalVector, frame, PiLp.inner_apply] using this)
@@ -2070,7 +2070,7 @@ theorem polygonCap_left_x_lt_right_x {Θ : AngleSet} (K : PolygonCapSpace Θ) :
           Real.sin Θ.angle := by
       simpa only [Real.Angle.coe_add] using hprod
     simp [normalVector, tangentVector, frame]
-    nlinarith
+    nlinarith only [hA0, hprod']
 
 private theorem capBoundaryHeight_eq_zero_of_right {Θ : AngleSet}
     (K : PolygonCapSpace Θ) {x : ℝ}
@@ -2107,7 +2107,7 @@ private theorem capBoundaryHeight_eq_zero_of_right {Θ : AngleSet}
           Real.sin Θ.angle := by ring
     rw [heq]
     apply div_nonpos_of_nonpos_of_nonneg
-    · nlinarith [h]
+    · nlinarith only [h]
     · exact hsinω.le
   have hfan : affineValue (fanAffine Θ.angle) x ≤ 0 := by
     simp only [affineValue, fanAffine, add_zero] at hfanA ⊢
@@ -2138,7 +2138,8 @@ private theorem capBoundaryHeight_eq_zero_of_right {Θ : AngleSet}
       have hdiv := (sub_pos.mp hgap)
       have hmul := (div_lt_iff₀ hcost).mp hdiv
       rw [hAcoord] at hx
-      nlinarith
+      have ordered := mul_le_mul_of_nonneg_left hx hcost.le
+      linarith only [hmul, ordered]
     simp only [affineValue, capBAffine]
     have heq : -Real.cos t / Real.sin t * x +
         (supportValue K.val.val (t : Real.Angle) - 1) / Real.sin t =
@@ -2175,7 +2176,7 @@ private theorem capBoundaryHeight_eq_fanAffine_of_left {Θ : AngleSet}
         simp [tangentVector, frame]
       have hx0 : x ≤ 0 := by
         rw [hCx] at hx
-        nlinarith [mul_nonneg hL hsinω.le]
+        nlinarith only [hx, hL, hsinω, mul_nonneg hL hsinω.le]
       simp only [affineValue, fanAffine, add_zero]
       exact mul_nonneg_of_nonpos_of_nonpos
         (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hcosω) hsinω.le) hx0
@@ -2215,7 +2216,7 @@ private theorem capBoundaryHeight_eq_fanAffine_of_left {Θ : AngleSet}
           (-L * Real.sin Θ.angle) = -L * Real.cos (Θ.angle - t) := by
         field_simp [hsinω.ne']
       rw [hrhs] at hmul
-      nlinarith
+      linarith only [hsupport, hmul]
     have hdiff : affineValue (capDAffine K t) x -
         affineValue (fanAffine Θ.angle) x =
         (Real.cos (Θ.angle - t) / Real.sin Θ.angle * x +
@@ -2228,7 +2229,7 @@ private theorem capBoundaryHeight_eq_fanAffine_of_left {Θ : AngleSet}
     rw [sub_eq_iff_eq_add] at hdiff
     rw [hdiff]
     have hdiv := div_nonpos_of_nonpos_of_nonneg hnum.le hcost.le
-    linarith
+    linarith only [hdiv]
   unfold capBoundaryHeight
   rw [max_eq_left hpieces, max_eq_right hfan_nonneg]
 
@@ -2328,7 +2329,7 @@ theorem capLeftOpenRay_eq_graph_image {Θ : AngleSet}
   constructor
   · rintro ⟨s, hspos, rfl⟩
     let x := C 0 - s * Real.sin Θ.angle
-    have hx : x < C 0 := by dsimp [x]; nlinarith
+    have hx : x < C 0 := by dsimp [x]; nlinarith only [hs, hspos]
     refine ⟨x, by simpa [C] using hx, ?_⟩
     have hh := capBoundaryHeight_eq_fanAffine_of_left K
       (x := x) (by simpa [C] using hx.le)
@@ -2475,7 +2476,7 @@ theorem polygonCap_polyline {Θ : AngleSet} (K : PolygonCapSpace Θ) :
     intro x hx hy
     have hx' : x < C 0 := by simpa [C] using hx
     have hy' : A 0 < x := by simpa [A] using hy
-    linarith
+    linarith only [hCA, hx', hy']
 
 end MovingSofa
 
@@ -2610,7 +2611,7 @@ private lemma inner_le_support_iff_snd_le_affine (K : ConvexBody Point)
   simp only [normalVector, frame, PiLp.inner_apply, Fin.sum_univ_two]
   simp only [Fin.isValue, Real.Angle.cos_coe, Real.Angle.sin_coe, Matrix.cons_val_zero,
     RCLike.inner_apply, conj_trivial, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  constructor <;> intro h <;> nlinarith
+  constructor <;> intro h <;> nlinarith only [h]
 
 private lemma snd_le_upperSupportHeight_iff (K : ConvexBody Point)
     (D : Finset ℝ) (hne : D.Nonempty) (hD : ∀ t ∈ D, 0 < Real.sin t) (q : Point) :
@@ -2658,7 +2659,7 @@ private lemma mem_capFan_of_fst_eq_of_snd_le {ω : ℝ} (hω : 0 ≤ Real.sin ω
     Real.cos_pi_div_two, Real.sin_pi_div_two, zero_mul, one_mul, zero_add] at hp ⊢
   rw [hx] at hp
   constructor
-  · nlinarith [hp.1, mul_nonneg hω (sub_nonneg.mpr hy)]
+  · nlinarith only [hp, hω, hy, hp.1, mul_nonneg hω (sub_nonneg.mpr hy)]
   · exact hp.2.trans hy
 
 private lemma pointOnGraph_upperSupportHeight_mem {Θ : AngleSet} (K : PolygonCapSpace Θ)
@@ -2779,7 +2780,7 @@ lemma PolygonCapSpace.capVertices_fst_bounds {Θ : AngleSet} (K : PolygonCapSpac
     change 0 ≤ inner ℝ q (normalVector (Θ.angle : Real.Angle)) at hu
     simp [normalVector, tangentVector, frame, PiLp.inner_apply,
       Real.Angle.cos_add_pi_div_two, Real.Angle.sin_add_pi_div_two] at hu hv ⊢
-    nlinarith [congrArg (fun z : ℝ ↦ z * q 0) (Real.sin_sq_add_cos_sq Θ.angle),
+    nlinarith only [hu, hc, hv, hs, congrArg (fun z : ℝ ↦ z * q 0) (Real.sin_sq_add_cos_sq Θ.angle),
       mul_nonneg hu hc, mul_le_mul_of_nonneg_right hv hs,
       sq_nonneg (Real.sin Θ.angle), sq_nonneg (Real.cos Θ.angle)]
   · have hq' := inner_le_supportValue K.val.val hq (0 : Real.Angle)
@@ -2840,7 +2841,7 @@ private lemma PolygonCapSpace.exposedEdge_eq_upperSupportGraph_inter {Θ : Angle
       simp [normalVector, frame, PiLp.inner_apply] at heq
       dsimp [affineValue, upperSupportAffine]
       field_simp [(hsin t ht).ne']
-      nlinarith [heq]
+      nlinarith only [heq]
     have hy : upperSupportHeight K.val.val D hne (q 0) = q 1 :=
       le_antisymm (haff ▸ hge) hle
     ext i
@@ -3292,7 +3293,7 @@ theorem evalZ_sound (s : ℕ) (hs1 : 1 ≤ s) (hs5 : s ≤ 5) {z : SI} {x : ℝ}
     (kind : ℕ) (hk : kind ≤ 4) :
     SI.Contains (evalZ s z kind).1 (gerverContactPoint kind x 0) ∧
       SI.Contains (evalZ s z kind).2 (gerverContactPoint kind x 1) := by
-  have hx2 : x ≤ 2 := by linarith [Real.pi_lt_d2]
+  have hx2 : x ≤ 2 := by linarith only [hxT, Real.pi_lt_d2]
   obtain ⟨hsin, hcos⟩ := trigZ_sound hz hx0 hx2
   obtain ⟨hp, hab⟩ := gerverBranch_eq s hs1 hs5 hxhi hxlo
   obtain ⟨h0x, h0y⟩ := evalZ_zero_sound s hs1 hs5 hz hsin hcos
@@ -3546,7 +3547,7 @@ theorem gerverOuterCap_subset_box :
   refine ⟨⟨?_, ?_⟩, hy, ?_⟩
   · have h := hT.2
     rw [inner_tangentVector_pi_div_two] at h
-    linarith
+    linarith only [h]
   · have h := h0.1
     simpa using h
   · have h := h0.2
@@ -3574,9 +3575,15 @@ theorem isCompact_gerverOuterCap : IsCompact gerverOuterCap := by
   have hy : |q 1| ≤ K := by
     rw [abs_le]
     exact ⟨by linarith, by linarith⟩
-  have hx2 : q 0 ^ 2 ≤ K ^ 2 := by nlinarith [sq_abs (q 0), abs_nonneg (q 0)]
-  have hy2 : q 1 ^ 2 ≤ K ^ 2 := by nlinarith [sq_abs (q 1), abs_nonneg (q 1)]
-  nlinarith [norm_nonneg q, hsq, hx2, hy2, hK1]
+  have squareBound (x : ℝ) (hx : |x| ≤ K) : x ^ 2 ≤ K ^ 2 := by
+    simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg x) hx 2
+  have normSquared : ‖q‖ ^ 2 ≤ (2 * K) ^ 2 := by
+    rw [hsq]
+    calc
+      _ ≤ K ^ 2 + K ^ 2 := add_le_add (squareBound _ hx) (squareBound _ hy)
+      _ ≤ (2 * K) ^ 2 := by nlinarith only [sq_nonneg K]
+  have boundNonnegative : 0 ≤ 2 * K := mul_nonneg (by norm_num) (zero_le_one.trans hK1)
+  exact (sq_le_sq₀ (norm_nonneg q) boundNonnegative).mp normSquared
 
 /-- The outer cap is Borel measurable. -/
 theorem measurableSet_gerverOuterCap : MeasurableSet gerverOuterCap :=
@@ -3660,7 +3667,7 @@ theorem gerverOuterCap_quadrant {q : Point} (hq : q ∈ gerverOuterCap) :
     inner_normalVector_zero, inner_normalVector_zero] at h
   change gerverFanAnchor 0 ≤ q 0
   simp only [gerverFanAnchor]
-  linarith
+  linarith only [h]
 
 /-- The listed support normals are strictly increasing. -/
 theorem gerverFanNormal_lt_succ (i : ℕ) (hi : i + 1 < fanCount) :
@@ -3995,18 +4002,18 @@ private theorem antitoneOn_paperGerverPath_fst :
       gerverStageTime 2 ≤ gerverStageTime 2 + (gerverStageTime 4 - t) / c ∧
         gerverStageTime 2 + (gerverStageTime 4 - t) / c ≤ gerverStageTime 3 := by
     intro t ht1 ht4
-    have hnn : 0 ≤ (gerverStageTime 4 - t) / c := div_nonneg (by linarith) hc.le
+    have hnn : 0 ≤ (gerverStageTime 4 - t) / c := div_nonneg (by linarith only [ht4]) hc.le
     have hstep : (gerverStageTime 4 - gerverStageTime 1) / c -
         (gerverStageTime 4 - t) / c = (t - gerverStageTime 1) / c := by
       field_simp
       ring
-    have hnn2 : 0 ≤ (t - gerverStageTime 1) / c := div_nonneg (by linarith) hc.le
-    exact ⟨by linarith, by linarith⟩
+    have hnn2 : 0 ≤ (t - gerverStageTime 1) / c := div_nonneg (by linarith only [ht1]) hc.le
+    exact ⟨by linarith only [hnn], by linarith⟩
   intro a ha b hb hab
   obtain ⟨ha2, ha3⟩ := hmem a ha.1 ha.2
   obtain ⟨hb2, hb3⟩ := hmem b hb.1 hb.2
   have hAmem : gerverStageTime 2 + (gerverStageTime 4 - a) / c ∈
-      Set.Icc (0 : ℝ) (Real.pi / 2) := ⟨by linarith, by linarith⟩
+      Set.Icc (0 : ℝ) (Real.pi / 2) := ⟨by linarith only [h0, c01, c12, ha2], by linarith⟩
   have hBmem : gerverStageTime 2 + (gerverStageTime 4 - b) / c ∈
       Set.Icc (0 : ℝ) (Real.pi / 2) := ⟨by linarith, by linarith⟩
   have hba : gerverStageTime 2 + (gerverStageTime 4 - b) / c ≤
@@ -4014,8 +4021,8 @@ private theorem antitoneOn_paperGerverPath_fst :
     have hsub : (gerverStageTime 4 - a) / c - (gerverStageTime 4 - b) / c = (b - a) / c := by
       field_simp
       ring
-    have hnn : 0 ≤ (b - a) / c := div_nonneg (by linarith) hc.le
-    linarith
+    have hnn : 0 ≤ (b - a) / c := div_nonneg (by linarith only [hab]) hc.le
+    linarith only [hsub, hnn]
   have h := gerverNicheRoof_fst_le_of_le hBmem hAmem hba
   rwa [gerverNicheRoof_eq_path hBmem hb2 hb3, gerverNicheRoof_eq_path hAmem ha2 ha3,
     hinv a, hinv b] at h
@@ -4697,7 +4704,7 @@ private theorem gerver_cap_contact_faces (Kb : ConvexBody Point)
           inner ℝ z (normalVector (t : Real.Angle)) ≤
         (inner ℝ (paperGerverPath s) (normalVector (s : Real.Angle)) + 1) -
           inner ℝ z (normalVector (s : Real.Angle))
-      linarith
+      linarith only [heq, h]
     have hzero := hgmin.hasDerivAt_eq_zero hgd
     refine hpteq (t : Real.Angle) z (paperGerverContacts t 0) ?_ ?_
     · rw [hAn t]; exact heq
@@ -4732,7 +4739,7 @@ private theorem gerver_cap_contact_faces (Kb : ConvexBody Point)
     have hzero := hgmin.hasDerivAt_eq_zero hgd
     rw [inner_neg_right] at hzero
     refine hpteq (t : Real.Angle) z (paperGerverContacts t 2) ?_ ?_
-    · rw [hCn t]; linarith
+    · rw [hCn t]; linarith only [hzero]
     · rw [hCt t]; exact heq
   -- the interior exposed faces are the two contact singletons
   have hedgeA : ∀ t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
@@ -4903,7 +4910,7 @@ private theorem gerver_literal_standard_position
     rintro _ ⟨z, hz, rfl⟩
     have ht : r.val * (Real.pi / 2) ∈ Set.Icc (0 : ℝ) (Real.pi / 2) :=
       ⟨mul_nonneg r.2.1 hTpos.le, by
-        nlinarith [r.2.2, hTpos]⟩
+        nlinarith only [hTpos, r.2.2]⟩
     have hzP : z ∈ paperGerverSofa := by rw [paperGerverSofa_eq_literal]; exact hz
     obtain ⟨w, hw, hwz⟩ :=
       Set.mem_iInter₂.1 hzP.2 (r.val * (Real.pi / 2)) ht
@@ -4932,7 +4939,7 @@ private theorem gerver_literal_standard_position
       exact hcapy1 z hz.1
     · rw [hcoord1, hTm', inner_sub_left]
       have h := (hz.1.2 (Real.pi / 2) hTmem).2
-      linarith
+      linarith only [h]
   · -- the motion realizes the lifted clockwise angle
     intro r p
     rw [hmapply, hmapply]
@@ -5119,7 +5126,7 @@ theorem gerver_capSupport_identification :
   have hA0y : paperGerverContacts 0 0 1 = 0 := by
     have h := inner_tangentVector_zero (paperGerverContacts 0 0)
     rw [hAt 0, hpath0, inner_zero_left, halpha0] at h
-    linarith
+    linarith only [h]
   have hC0y : paperGerverContacts 0 2 1 = 1 := by
     have h := inner_tangentVector_zero (paperGerverContacts 0 2)
     rw [hCt 0, hpath0, inner_zero_left] at h
@@ -5194,7 +5201,7 @@ theorem gerver_capSupport_identification :
   have hsv1 : supportValue gerverLiteralSofa ((Real.pi / 2 : ℝ) : Real.Angle) = 1 := by
     have h := (hsupG 0 h0mem).2
     rw [add_zero, hpath0, inner_zero_left] at h
-    linarith
+    linarith only [h]
   have hstd := gerver_literal_standard_position hTpos hTmem hGcomp hmotioncont hpath0 hpathTy
     hcapx1 hcapy1 hsv1
   -- ### Conjunct 5: the paper cap of the sofa is the certified cap
@@ -5444,7 +5451,8 @@ private theorem exists_phaseCurves_of_stage (j : Fin 5) :
   have hθη : GerversSofa.θ ≤ Real.pi / 2 - GerversSofa.θ := by
     have := GerverSofa.PartC.switchOrder.theta_le_eta
     rw [htheta'] at this; exact this
-  have hητ : Real.pi / 2 - GerversSofa.θ ≤ Real.pi / 2 - GerversSofa.φ := by linarith
+  have hητ : Real.pi / 2 - GerversSofa.θ ≤ Real.pi / 2 - GerversSofa.φ :=
+    sub_le_sub_left hφθ.le _
   have heta : GerverSofa.PartC.eta = Real.pi / 2 - GerversSofa.θ := by
     simp only [GerverSofa.PartC.eta, GerverSofa.PartC.T, htheta']
   have htau : GerverSofa.PartC.tau = Real.pi / 2 - GerversSofa.φ := by
@@ -5464,11 +5472,7 @@ private theorem exists_phaseCurves_of_stage (j : Fin 5) :
       exact ⟨paperGerverContacts_zero_eq_toPlane hx hw, paperGerverContacts_two_eq_toPlane hx hw⟩
     · change ∀ t ∈ Set.Ioc (0 : ℝ) GerversSofa.φ, _
       intro t ht
-      refine ⟨?_, ?_⟩ <;> simp only [rhoA, rhoC, hphi', htheta', heta, htau] <;>
-        split_ifs with h1 h2 h3 h4 <;>
-        first
-          | rfl
-          | (exfalso; linarith [ht.1, ht.2, hφθ, hθη, hητ])
+      refine ⟨?_, ?_⟩ <;> simp only [rhoA, rhoC, hphi', ite_eq_left ht.2]
   · refine ⟨phaseA2, phaseC2,
       fun t ↦ -(1 / 4 : ℝ) * t * t + GerverSofa.PartC.params.b1 * t +
         GerverSofa.PartC.params.b2 + 1 / 2,
@@ -5484,11 +5488,8 @@ private theorem exists_phaseCurves_of_stage (j : Fin 5) :
       exact ⟨paperGerverContacts_zero_eq_toPlane hx hw, paperGerverContacts_two_eq_toPlane hx hw⟩
     · change ∀ t ∈ Set.Ioc GerversSofa.φ GerversSofa.θ, _
       intro t ht
-      refine ⟨?_, ?_⟩ <;> simp only [rhoA, rhoC, hphi', htheta', heta, htau] <;>
-        split_ifs with h1 h2 h3 h4 <;>
-        first
-          | rfl
-          | (exfalso; linarith [ht.1, ht.2, hφθ, hθη, hητ])
+      refine ⟨?_, ?_⟩ <;>
+        simp only [rhoA, rhoC, hphi', htheta', ite_eq_right (not_le.mpr ht.1), ite_eq_left ht.2]
   · refine ⟨phaseA3, phaseC3, fun t ↦ 1 + GerverSofa.PartC.params.c1 - t,
       fun t ↦ 1 + GerverSofa.PartC.params.c2 + t,
       fun t ↦ A3_hasDerivAt_public t, fun t ↦ C3_hasDerivAt_public t, by fun_prop, by fun_prop,
@@ -5502,11 +5503,10 @@ private theorem exists_phaseCurves_of_stage (j : Fin 5) :
       exact ⟨paperGerverContacts_zero_eq_toPlane hx hw, paperGerverContacts_two_eq_toPlane hx hw⟩
     · change ∀ t ∈ Set.Ioc GerversSofa.θ (Real.pi / 2 - GerversSofa.θ), _
       intro t ht
-      refine ⟨?_, ?_⟩ <;> simp only [rhoA, rhoC, hphi', htheta', heta, htau] <;>
-        split_ifs with h1 h2 h3 h4 <;>
-        first
-          | rfl
-          | (exfalso; linarith [ht.1, ht.2, hφθ, hθη, hητ])
+      have afterPhi := hφθ.trans ht.1
+      refine ⟨?_, ?_⟩ <;>
+        simp only [rhoA, rhoC, hphi', htheta', heta, ite_eq_right (not_le.mpr afterPhi),
+          ite_eq_right (not_le.mpr ht.1), ite_eq_left ht.2]
   · refine ⟨phaseA4, phaseC4, fun t ↦ GerverSofa.PartC.params.d1 - t / 2,
       fun t ↦ -(1 / 4 : ℝ) * t * t + GerverSofa.PartC.params.d1 * t +
         GerverSofa.PartC.params.d2 + 1 / 2,
@@ -5521,11 +5521,11 @@ private theorem exists_phaseCurves_of_stage (j : Fin 5) :
       exact ⟨paperGerverContacts_zero_eq_toPlane hx hw, paperGerverContacts_two_eq_toPlane hx hw⟩
     · change ∀ t ∈ Set.Ioc (Real.pi / 2 - GerversSofa.θ) (Real.pi / 2 - GerversSofa.φ), _
       intro t ht
-      refine ⟨?_, ?_⟩ <;> simp only [rhoA, rhoC, hphi', htheta', heta, htau] <;>
-        split_ifs with h1 h2 h3 h4 <;>
-        first
-          | rfl
-          | (exfalso; linarith [ht.1, ht.2, hφθ, hθη, hητ])
+      have afterTheta := hθη.trans_lt ht.1
+      have afterPhi := hφθ.trans afterTheta
+      refine ⟨?_, ?_⟩ <;>
+        simp only [rhoA, rhoC, hphi', htheta', heta, htau, ite_eq_right (not_le.mpr afterPhi),
+          ite_eq_right (not_le.mpr afterTheta), ite_eq_right (not_le.mpr ht.1), ite_eq_left ht.2]
   · refine ⟨phaseA5, phaseC5, fun _ ↦ 1 / 2, fun _ ↦ 0, fun t ↦ A5_hasDerivAt_public t,
       fun t ↦ by simpa using C5_hasDerivAt_public t, continuous_const, continuous_const, ?_, ?_⟩
     · change ∀ t ∈ Set.Icc (Real.pi / 2 - GerversSofa.φ) (Real.pi / 2), _
@@ -5537,11 +5537,13 @@ private theorem exists_phaseCurves_of_stage (j : Fin 5) :
       exact ⟨paperGerverContacts_zero_eq_toPlane hx hw, paperGerverContacts_two_eq_toPlane hx hw⟩
     · change ∀ t ∈ Set.Ioc (Real.pi / 2 - GerversSofa.φ) (Real.pi / 2), _
       intro t ht
-      refine ⟨?_, ?_⟩ <;> simp only [rhoA, rhoC, hphi', htheta', heta, htau] <;>
-        split_ifs with h1 h2 h3 h4 <;>
-        first
-          | rfl
-          | (exfalso; linarith [ht.1, ht.2, hφθ, hθη, hητ])
+      have afterEta := hητ.trans_lt ht.1
+      have afterTheta := hθη.trans_lt afterEta
+      have afterPhi := hφθ.trans afterTheta
+      refine ⟨?_, ?_⟩ <;>
+        simp only [rhoA, rhoC, hphi', htheta', heta, htau, ite_eq_right (not_le.mpr afterPhi),
+          ite_eq_right (not_le.mpr afterTheta), ite_eq_right (not_le.mpr afterEta),
+          ite_eq_right (not_le.mpr ht.1)]
 
 /-! ### Contact derivatives on the open stages -/
 
@@ -5817,9 +5819,9 @@ private theorem rhoA_le_one_of_gerverStageTimes_three_lt {t : ℝ}
   rw [rhoA]
   split_ifs with hphi htheta heta
   · exact absurd (h1 ▸ hphi) (by linarith)
-  · exact absurd (h2 ▸ htheta) (by linarith)
+  · exact absurd (h2 ▸ htheta) (by linarith only [ht, h2, h23, htheta])
   · exact absurd (h3 ▸ heta) (by linarith)
-  · linarith
+  · linarith only [ht, h23, h32, hd1, hpi]
   · norm_num
 
 open GerverSofa.PartC.Stage2 in
@@ -5834,8 +5836,8 @@ private theorem rhoC_le_one_of_le_gerverStageTimes_two {t : ℝ}
   rw [rhoC]
   split_ifs with hphi htheta
   · norm_num
-  · linarith
-  · exact absurd (h2 ▸ ht) (by linarith)
+  · linarith only [ht, hb1, hθ]
+  · exact absurd (h2 ▸ ht) (by linarith only [ht, h2, htheta])
   · exact absurd (h2 ▸ ht) (by linarith)
   · exact absurd (h2 ▸ ht) (by linarith)
 
@@ -5937,7 +5939,7 @@ private theorem exists_gerverCap_positiveVertex :
     refine surfaceAreaMeasure_singleton_eq_zero_of_inner_edgeVertices_le K.val _ ?_
     rw [inner_tangentVector_pi, inner_tangentVector_pi, ← hCT, hcontactCTy]
     have h := hKupper _ (edgeVertices_fst_mem K.val ((Real.pi : ℝ) : Real.Angle)).1
-    linarith
+    linarith only [h]
   refine ⟨K, by rw [hpaper, hcapEq]; exact hKset, hatom0, ?_, ?_⟩
   · intro t ht
     rcases eq_or_lt_of_le ht.1 with h | h
@@ -6015,7 +6017,7 @@ private theorem surfaceAreaMeasure_angleImage_eq_withDensity_rhoC_of_stage (K : 
       refine Set.eq_empty_iff_forall_notMem.2 fun x hx ↦ ?_
       have hx' := hSsub hx
       rw [Set.mem_Ioc] at hx'
-      linarith [hx'.1, hx'.2]
+      linarith only [hle, hx', hx'.1, hx'.2]
     rw [hempty]
     simp
   obtain ⟨PA, PC, rA, rC, hPA, hPC, hcA, hcC, hmem, hrho⟩ := exists_phaseCurves_of_stage j
@@ -6044,12 +6046,12 @@ private theorem surfaceAreaMeasure_angleImage_eq_withDensity_rhoC_of_stage (K : 
     exact h2
   · intro s hs
     rw [hvertexC s ⟨le_trans ha0 hs.1, le_trans hs.2 hbpi⟩]
-    exact (hmem (s - Real.pi / 2) ⟨by linarith [hs.1], by linarith [hs.2]⟩).2
+    exact (hmem (s - Real.pi / 2) ⟨by linarith only [hja, hs, hs.1], by linarith [hs.2]⟩).2
   · intro s hs
-    exact (hrho (s - Real.pi / 2) ⟨by linarith [hs.1], by linarith [hs.2]⟩).2
+    exact (hrho (s - Real.pi / 2) ⟨by linarith only [hja, hs, hs.1], by linarith [hs.2]⟩).2
   · intro s hs
     have hs0 : (0 : ℝ) ≤ s - Real.pi / 2 := by linarith [hs.1]
-    have hsT : s - Real.pi / 2 ≤ Real.pi / 2 := by linarith [hs.2, hbpi]
+    have hsT : s - Real.pi / 2 ≤ Real.pi / 2 := by linarith only [hbpi, hs, hs.2]
     exact GerverSofa.PartC.Stage2.rhoC_nonneg ⟨hs0, hsT⟩
 
 /-! ### Exhausting the last stage of the first arc from inside -/
@@ -6064,12 +6066,12 @@ private theorem surfaceAreaMeasure_angleImage_eq_withDensity_rhoA_of_final_stage
     surfaceAreaMeasure K ((fun s : ℝ ↦ (s : Real.Angle)) '' S) =
       volume.withDensity (fun s ↦ ENNReal.ofReal (GerverSofa.PartC.Stage2.rhoA s)) S := by
   have h4T := gerverStageTimes_four_lt_pi_div_two
-  have hpos : 0 < Real.pi / 2 - gerverStageTimes 4 := by linarith
+  have hpos : 0 < Real.pi / 2 - gerverStageTimes 4 := by linarith only [h4T]
   have hbnlt : ∀ n : ℕ, Real.pi / 2 -
       (Real.pi / 2 - gerverStageTimes 4) / ((n : ℝ) + 2) < Real.pi / 2 := by
     intro n
     have h : 0 < (Real.pi / 2 - gerverStageTimes 4) / ((n : ℝ) + 2) := by positivity
-    linarith
+    linarith only [h]
   refine measure_angleImage_eq_of_iUnion
     (J := fun n : ℕ ↦ Set.Ioc (gerverStageTimes 4)
       (Real.pi / 2 - (Real.pi / 2 - gerverStageTimes 4) / ((n : ℝ) + 2)))
@@ -6082,7 +6084,7 @@ private theorem surfaceAreaMeasure_angleImage_eq_withDensity_rhoA_of_final_stage
     have hd : (Real.pi / 2 - gerverStageTimes 4) / ((n : ℝ) + 2) ≤
         (Real.pi / 2 - gerverStageTimes 4) / ((m : ℝ) + 2) := by
       gcongr
-    linarith
+    linarith only [hd]
   · intro n S' hS' hS'sub
     exact surfaceAreaMeasure_angleImage_eq_withDensity_rhoA_of_stage K hvertexA 4 _ _
       (le_refl _) (hbnlt n).le (hbnlt n) S' hS' hS'sub
@@ -6094,8 +6096,8 @@ private theorem surfaceAreaMeasure_angleImage_eq_withDensity_rhoA_of_final_stage
     rw [div_lt_iff₀ h1] at hn
     have h4 : (Real.pi / 2 - gerverStageTimes 4) / ((n : ℝ) + 2) < Real.pi / 2 - x := by
       rw [div_lt_iff₀ (by positivity)]
-      nlinarith [h1]
-    linarith
+      nlinarith only [hn, h1]
+    linarith only [h4]
 
 /-! ### Gluing two adjacent arcs -/
 
@@ -6112,7 +6114,7 @@ private theorem surfaceAreaMeasure_angleImage_eq_withDensity_rhoA_of_union (K : 
     surfaceAreaMeasure K ((fun s : ℝ ↦ (s : Real.Angle)) '' S) =
       volume.withDensity (fun s ↦ ENNReal.ofReal (GerverSofa.PartC.Stage2.rhoA s)) S := by
   have hpi := Real.pi_gt_three
-  refine measure_angleImage_eq_of_union (c := -1) (d := Real.pi / 2) (by linarith)
+  refine measure_angleImage_eq_of_union (c := -1) (d := Real.pi / 2) (by linarith only [hpi])
     (I := Set.Icc x y) (J := Set.Ioc y z)
     (fun u hu ↦ ⟨by linarith [hu.1], by linarith [hu.2]⟩)
     (fun u hu ↦ ⟨by linarith [hu.1], by linarith [hu.2]⟩)
@@ -6169,7 +6171,7 @@ private theorem surfaceAreaMeasure_angleImage_eq_withDensity_rhoA (K : ConvexBod
   have hlt34 : gerverStageTimes 3 < gerverStageTimes 4 := gerverStageTimes_lt_succ 3
   have h4T := gerverStageTimes_four_lt_pi_div_two
   have h1T : gerverStageTimes 1 < Real.pi / 2 := by linarith
-  have h2T : gerverStageTimes 2 < Real.pi / 2 := by linarith
+  have h2T : gerverStageTimes 2 < Real.pi / 2 := by linarith only [hlt23, hlt34, h4T]
   have h3T : gerverStageTimes 3 < Real.pi / 2 := by linarith
   have h04 : gerverStageTimes 0 ≤ gerverStageTimes 4 := by linarith
   -- the left endpoint carries no atom
@@ -6258,7 +6260,7 @@ private theorem surfaceAreaMeasure_angleImage_eq_withDensity_rhoC (K : ConvexBod
     (Real.pi / 2 + gerverStageTimes 0)
     (Real.pi / 2 + gerverStageTimes 1) (Real.pi / 2 + gerverStageTimes 2)
     (by linarith [gerverStageTimes_nonneg 0]) (by linarith) (by linarith)
-    (by linarith [gerverStageTimes_le_pi_div_two 2]) hc0 hc1
+    (by linarith only [hT5, hlt23, hlt34, hlt45, gerverStageTimes_le_pi_div_two 2]) hc0 hc1
   have hstep2 := surfaceAreaMeasure_angleImage_eq_withDensity_rhoC_of_union K
     (Real.pi / 2 + gerverStageTimes 0)
     (Real.pi / 2 + gerverStageTimes 2) (Real.pi / 2 + gerverStageTimes 3)
@@ -6546,7 +6548,7 @@ theorem gerver_cap_area_lower_bound :
     ext i
     fin_cases i <;> rfl
   have hpathT : path p (Real.pi / 2) = (1 - p.a1 + p.k51, 0) := by
-    rw [path_eq_path5_of_mem_Icc heqs h1 h2 ⟨by linarith, le_rfl⟩]
+    rw [path_eq_path5_of_mem_Icc heqs h1 h2 ⟨by linarith only [hphieq, hphipos], le_rfl⟩]
     simp only [path5, addK, rot, Real.cos_pi_div_two, Real.sin_pi_div_two, he1, he2, ha2, hk52,
       Prod.mk.injEq]
     constructor <;> ring
@@ -6570,10 +6572,10 @@ theorem gerver_cap_area_lower_bound :
     rw [hvel 0 0 (by rw [hI0]; exact ⟨le_rfl, h0.le⟩)]
     simp [gerverBranchVelocityComponents, hp, alphaBeta1, ha2]
   have halphaT : (paperGerverVelocityComponents (Real.pi / 2)).1 = 1 - 2 * p.a1 := by
-    rw [hvel 4 (Real.pi / 2) (by rw [hI4]; exact ⟨by linarith, le_rfl⟩)]
+    rw [hvel 4 (Real.pi / 2) (by rw [hI4]; exact ⟨by linarith only [hphieq, hphipos], le_rfl⟩)]
     simp [gerverBranchVelocityComponents, hp, alphaBeta5, he1]
   have hbetaT : (paperGerverVelocityComponents (Real.pi / 2)).2 = 0 := by
-    rw [hvel 4 (Real.pi / 2) (by rw [hI4]; exact ⟨by linarith, le_rfl⟩)]
+    rw [hvel 4 (Real.pi / 2) (by rw [hI4]; exact ⟨by linarith only [hphieq, hphipos], le_rfl⟩)]
     simp [gerverBranchVelocityComponents, hp, alphaBeta5, he2, ha2]
     norm_num
   -- The four displayed cap contacts, in coordinates.
@@ -6609,12 +6611,12 @@ theorem gerver_cap_area_lower_bound :
     (hC0 ▸ gerver_outer_contact_C 0 ⟨le_rfl, by positivity⟩)
     (hAT ▸ gerver_outer_contact_A (Real.pi / 2) ⟨by positivity, le_rfl⟩)
   have hvol := EuclideanSpace.volume_horizontalTrapezoid (l₀ := p.k51 - p.a1) (r₀ := 1)
-    (l₁ := 1 - 2 * p.a1) (r₁ := p.a1 + p.k51) (by linarith) (by linarith)
+    (l₁ := 1 - 2 * p.a1) (r₁ := p.a1 + p.k51) (by linarith only [hk51hi, ha1lo]) (by linarith)
   have hkey : ENNReal.ofReal (2 * p.a1) ≤ MeasureTheory.volume gerverOuterCap := by
     rw [show (2 * p.a1 : ℝ) =
       (1 - (p.k51 - p.a1) + (p.a1 + p.k51 - (1 - 2 * p.a1))) / 2 by ring, ← hvol]
     exact MeasureTheory.measure_mono hsub
-  refine ⟨?_, by linarith, by norm_num⟩
+  refine ⟨?_, by linarith only [ha1lo], by norm_num⟩
   rw [ClassicalResults.area]
   exact (ENNReal.ofReal_le_iff_le_toReal hcomp.measure_lt_top.ne).1 hkey
 
@@ -6798,7 +6800,7 @@ theorem polygonNiche_subset_of_polyline_subset {Θ : AngleSet}
         (by linarith [Θ.angle_le, Real.pi_pos])
       simp [normalVector, frame, PiLp.inner_apply, hrx] at hrzero hqnonneg
       exfalso
-      nlinarith
+      nlinarith only [hrzero, hqnonneg, hry, hs]
     · exact hrpoly
     · obtain ⟨c, hc, hr⟩ := hrright
       have hrzero : r 1 = 0 := by
@@ -6883,7 +6885,7 @@ private lemma fst_mem_Icc_of_mem_segment_mc4d199c {a b q : Point}
   rw [segment_eq_image'] at hq
   obtain ⟨r, hr, rfl⟩ := hq
   change a 0 + r * (b 0 - a 0) ∈ Set.Icc (a 0) (b 0)
-  constructor <;> nlinarith [hr.1, hr.2]
+  constructor <;> nlinarith only [hab, hr, hr.1, hr.2]
 
 private theorem frontier_inter_open_eq_frontier_sdiff_open_on_interior
     {F X : Set Point} :
@@ -7300,7 +7302,7 @@ private theorem IsCapPolyline.edge_subset_dLine_of_orthogonal {Θ : AngleSet}
     rw [inner_sub_left, hright, hleft, sub_self]
   have htI : t + Real.pi / 2 ∈ Set.Ioo 0 Real.pi := by
     constructor
-    · linarith [(Θ.interior t ht).1, Real.pi_pos]
+    · linarith only [ht, (Θ.interior t ht).1, Real.pi_pos]
     · linarith [(Θ.interior t ht).2, Θ.angle_le]
   simp only [polygonCapBoundaryLines, Finset.mem_union] at hl
   rcases hl with hl | hl
@@ -8059,7 +8061,7 @@ private theorem polygonCapPolyline_carrier_inter_bottom_subset_exposedEdge_of_lt
         (Real.sin_pos_of_pos_of_lt_pi Θ.angle_pos
           (Θ.angle_le.trans_lt (by linarith [Real.pi_pos]))).le
       have hmul := mul_le_mul_of_nonneg_left huy hsin
-      nlinarith
+      nlinarith only [hsin_lt, hu, hmul, hcos]
     exact hux.trans_le (by
       have := inner_le_supportValue K.val.val huK (0 : Real.Angle)
       simpa [normalVector, frame, PiLp.inner_apply] using this)
@@ -8139,10 +8141,10 @@ private theorem polygonCapPolyline_carrier_inter_left_subset_exposedEdge_of_lt
       simpa [normalVector, frame, PiLp.inner_apply] using hqy
     simp [normalVector, frame, PiLp.inner_apply] at hline
     have hcos : 0 < Real.cos Θ.angle := Real.cos_pos_of_mem_Ioo
-      ⟨by linarith [Θ.angle_pos, Real.pi_pos], hω⟩
+      ⟨by linarith only [hω, Θ.angle_pos, Real.pi_pos], hω⟩
     have hsin : 0 < Real.sin Θ.angle := Real.sin_pos_of_pos_of_lt_pi Θ.angle_pos
       (by linarith [Θ.angle_le, Real.pi_pos])
-    nlinarith
+    nlinarith only [hline, hqy', hsin, hcos]
   have hCline : C ∈ normalLine (Θ.angle : Real.Angle) 0 := by
     change inner ℝ C (normalVector (Θ.angle : Real.Angle)) = 0
     rw [hCeq, real_inner_smul_left, real_inner_comm, inner_normalVector_tangentVector]
@@ -8257,11 +8259,11 @@ private theorem IsCapPolyline.edge_subset_fanLine_of_orthogonal
               (by linarith [Real.pi_pos])⟩
         have heq := real_eq_of_normal_orthogonal_of_mem_Ioo_zero_pi
           (edge_direction_ne_zero p i) hsI hTI hlorth hi
-        linarith [(Θ.interior s hs).2, Θ.angle_le]
+        linarith only [heq, hs, (Θ.interior s hs).2, Θ.angle_le]
       · have hsI : s + Real.pi / 2 ∈ Set.Ioo 0 Real.pi := by
           constructor
           · linarith [(Θ.interior s hs).1, Real.pi_pos]
-          · linarith [(Θ.interior s hs).2, Θ.angle_le]
+          · linarith only [hs, (Θ.interior s hs).2, Θ.angle_le]
         have heq := real_eq_of_normal_orthogonal_of_mem_Ioo_zero_pi
           (edge_direction_ne_zero p i) hsI hTI hlorth hi
         linarith [(Θ.interior s hs).1]
@@ -8321,7 +8323,7 @@ private theorem polygonNiche_inter_bottom_subset_exposedEdge_of_lt
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, hqy, mul_zero,
       add_zero] at hfan
     have hcosω : 0 < Real.cos Θ.angle := Real.cos_pos_of_mem_Ioo
-      ⟨by linarith [Θ.angle_pos, Real.pi_pos], hω⟩
+      ⟨by linarith only [hω, Θ.angle_pos, Real.pi_pos], hω⟩
     exact nonneg_of_mul_nonneg_left (by simpa [mul_comm] using hfan) hcosω
   have hApos : 0 < (capVertices K.val 0).1.2 0 :=
     hqx_nonneg.trans_lt (hqx_endpoint.trans hendpoint_A)
@@ -8415,7 +8417,7 @@ private theorem polygonNiche_inter_left_subset_exposedEdge_of_lt
         (tangentVector (Θ.angle : Real.Angle)) = 1 by
           exact inner_tangentVector_self Θ.angle, mul_one]
     rw [hendpoint]
-    exact (lt_div_iff₀ hcosδ).2 (by linarith [hd])
+    exact (lt_div_iff₀ hcosδ).2 (by linarith only [hd])
   have hendpoint_C : inner ℝ (wedgeEndpoints K.val t).2
       (tangentVector (Θ.angle : Real.Angle)) <
       inner ℝ (capVertices K.val Θ.angle).2.1
@@ -8431,7 +8433,7 @@ private theorem polygonNiche_inter_left_subset_exposedEdge_of_lt
     rw [hqnormal, zero_smul, zero_add] at hqdecomp
     rw [← hqdecomp, real_inner_smul_left] at hfan
     have hcosω : 0 < Real.cos Θ.angle := Real.cos_pos_of_mem_Ioo
-      ⟨by linarith [Θ.angle_pos, Real.pi_pos], hω⟩
+      ⟨by linarith only [hω, Θ.angle_pos, Real.pi_pos], hω⟩
     have hinner : inner ℝ (tangentVector (Θ.angle : Real.Angle))
         (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) = Real.cos Θ.angle := by
       simp [tangentVector, normalVector, frame, PiLp.inner_apply,
@@ -8525,7 +8527,7 @@ private theorem polygonNiche_inter_bottom_subset_exposedEdge_of_eq
         _ = _ := by rw [hcosEq]
     rw [hendpoint]
     have hcosT : 0 < Real.cos (Real.pi / 2 - t) := by simpa [hω] using hcosδ
-    exact (lt_div_iff₀ hcosT).2 (by linarith [hd])
+    exact (lt_div_iff₀ hcosT).2 (by linarith only [hd])
   have hendpoint_C : inner ℝ (wedgeEndpoints K.val t).2
       (tangentVector ((Real.pi / 2 : ℝ) : Real.Angle)) <
       inner ℝ (capVertices K.val Θ.angle).2.1
@@ -8614,7 +8616,7 @@ private theorem frontier_innerQuadrant_inter_fanLine_countable
   have hsTt : s + Real.pi / 2 ≠ t := by
     rcases Set.mem_insert_iff.mp ht with rfl | ht
     · intro heq
-      linarith [(Θ.interior s hs).1, Θ.angle_le]
+      linarith only [heq, hs, (Θ.interior s hs).1, Θ.angle_le]
     · rw [Set.mem_singleton_iff.mp ht]
       exact ne_of_gt (by linarith [(Θ.interior s hs).1])
   refine ((normalLine_inter_normalLine_subsingleton hsI htI hst
@@ -8697,7 +8699,7 @@ private theorem capVertices_zero_fst_pos_of_lt {Θ : AngleSet}
       (Real.sin_pos_of_pos_of_lt_pi Θ.angle_pos
         (Θ.angle_le.trans_lt (by linarith [Real.pi_pos]))).le
     have hmul := mul_le_mul_of_nonneg_left huy hsin
-    nlinarith
+    nlinarith only [hsin_lt, hu, hmul, hcos]
   have hsupport : 0 < supportValue K.val.val (0 : Real.Angle) :=
     hux.trans_le (by
       have := inner_le_supportValue K.val.val huK (0 : Real.Angle)
@@ -9784,8 +9786,8 @@ private lemma exists_pos_lt_of_quadratic_error {f : ℝ → ℝ} {a C η δ : �
   have hεa : ε ≤ a / (2 * (C + 1)) := (min_le_right _ _).trans (min_le_right _ _)
   have hprod : ε * (2 * (C + 1)) ≤ a :=
     (le_div_iff₀ (by positivity : 0 < 2 * (C + 1))).mp hεa
-  have hsmall : C * ε < a := by nlinarith
-  have hquad : C * ε ^ 2 < a * ε := by nlinarith [mul_pos (sub_pos.mpr hsmall) hε]
+  have hsmall : C * ε < a := by nlinarith only [ha, hε, hprod]
+  have hquad : C * ε ^ 2 < a * ε := by nlinarith only [hsmall, hε, mul_pos (sub_pos.mpr hsmall) hε]
   have hlower := (abs_le.mp (herror ε hε.le hεη)).1
   exact ⟨ε, hε, hεδ, by linarith⟩
 
@@ -9932,7 +9934,7 @@ theorem properEdgeNormal_eq_constraint_or_add_pi
   rw [midpoint_eq_smul_add, inner_smul_left, inner_add_left] at hcx
   norm_num at hcx
   have hpcEq : inner ℝ p (normalVector c.1) = c.2 := by linarith
-  have hqcEq : inner ℝ q (normalVector c.1) = c.2 := by linarith
+  have hqcEq : inner ℝ q (normalVector c.1) = c.2 := by linarith only [hpc, hcx, hqc]
   have hvt : inner ℝ (p - q) (normalVector t) = 0 := by
     rw [inner_sub_left, hp.2, hq.2, sub_self]
   have hvc : inner ℝ (p - q) (normalVector c.1) = 0 := by
@@ -10017,7 +10019,7 @@ theorem properEdgeNormal_eq_constraint (K : ConvexBody Point)
     rw [inner_add_left, real_inner_smul_left, real_inner_smul_left]
     ring
   rw [hmid] at hact
-  have hpceq : inner ℝ p (normalVector c.1) = c.2 := by linarith
+  have hpceq : inner ℝ p (normalVector c.1) = c.2 := by linarith only [hact, hqc, hpc]
   have hqceq : inner ℝ q (normalVector c.1) = c.2 := by linarith
   have hvt : inner ℝ (p - q) (normalVector t) = 0 := by
     rw [inner_sub_left, hp.2, hq.2, sub_self]

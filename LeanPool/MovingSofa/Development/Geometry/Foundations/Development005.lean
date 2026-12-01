@@ -924,7 +924,7 @@ theorem hausdorffMeasure_bRay_inter_normalHalfPlane (s : Set Point) (t u h : ℝ
           rw [hp, inner_sub_left, real_inner_smul_left] at hu
           apply (le_div_iff₀ hd).2
           dsimp [d]
-          nlinarith
+          nlinarith only [hu]
         by_cases hα0 : α = 0
         · have : lam = 0 := le_antisymm (hα0 ▸ hlamα) hlam0
           simp [hα0, hp, this]
@@ -949,14 +949,14 @@ theorem hausdorffMeasure_bRay_inter_normalHalfPlane (s : Set Point) (t u h : ℝ
           · simp only [inner_sub_left, real_inner_smul_left]
             change inner ℝ x v - r * α * inner ℝ v v ≤ _
             rw [hvv, mul_one, hxt]
-            nlinarith [mul_nonneg hr.1 hα]
+            nlinarith only [hr, hα, mul_nonneg hr.1 hα]
         · simp only [inner_sub_left, real_inner_smul_left]
-          have hrα : r * α ≤ α := by nlinarith [hr.1, hr.2, hα]
+          have hrα : r * α ≤ α := by nlinarith only [hα, hr, hr.1, hr.2]
           have hαeq : inner ℝ x (normalVector (u : Real.Angle)) - h = α * d := by
             dsimp [α]
             rw [div_mul_cancel₀ _ hd.ne']
           dsimp [d] at hαeq ⊢
-          nlinarith
+          nlinarith only [hαeq, htrans, hrα]
     rw [hset, MeasureTheory.hausdorffMeasure_segment, edist_dist, dist_eq_norm]
     have hvnorm : ‖v‖ = 1 := by
       dsimp [v]
@@ -987,7 +987,7 @@ theorem hausdorffMeasure_bRay_inter_normalHalfPlane (s : Set Point) (t u h : ℝ
         rw [hp', inner_sub_left, real_inner_smul_left] at hu
         apply (le_div_iff₀ hd).2
         dsimp [d]
-        nlinarith
+        nlinarith only [hu]
       linarith
     rw [hset]
     have hα' : α ≤ 0 := le_of_not_ge hα
@@ -1004,7 +1004,7 @@ theorem hausdorffMeasure_le_of_frame_bounds {S : Set Point} {t e lo hi : ℝ}
   have hnorm : ‖tangentVector (t : Real.Angle)‖ = 1 := by
     have h := real_inner_self_eq_norm_mul_norm (tangentVector (t : Real.Angle))
     rw [hvv] at h
-    nlinarith [norm_nonneg (tangentVector (t : Real.Angle))]
+    nlinarith only [h, norm_nonneg (tangentVector (t : Real.Angle))]
   have hsub : S ⊆ segment ℝ
       (e • normalVector (t : Real.Angle) + lo • tangentVector (t : Real.Angle))
       (e • normalVector (t : Real.Angle) + max lo hi • tangentVector (t : Real.Angle)) := by
@@ -1297,7 +1297,7 @@ theorem parallelogram_gap (ω : ℝ) (hω : ω ∈ Set.Ico 0 (Real.pi / 2)) :
     rw [inner_normalVector_three_pi_div_two]
     constructor
     · rintro ⟨⟨⟨hp₀, hp₁⟩, hq₀, hq₁⟩, hbottom⟩
-      have hpzero : p 1 = 0 := by linarith
+      have hpzero : p 1 = 0 := by linarith only [hbottom]
       have hx₀ : 0 ≤ p 0 * Real.cos ω := by
         simpa [normalVector, frame, PiLp.inner_apply, Fin.sum_univ_two, hpzero,
           mul_comm] using hq₀
@@ -1581,14 +1581,14 @@ theorem stripTopReflection_eq_capReflection (ω : ℝ)
         _ = c * C := by rw [hc]
         _ = 1 - S := hcC
     have hcoef₀ : c * c - 1 = -S * (c * c + 1) := by
-      nlinarith [hcsq]
+      nlinarith only [hcsq]
     have hbase : 2 = (1 + S) * (c * c + 1) := by
-      nlinarith [hcoef₀]
+      nlinarith only [hcsq, hcoef₀]
     have hcoef₁ : 2 * c = C * (c * c + 1) := by
       rw [← hc]
       linear_combination c * hbase
     have hcoef₂ : 1 - c * c = S * (c * c + 1) := by
-      nlinarith [hcsq]
+      nlinarith only [hcsq]
     have hden : c * c + 1 ≠ 0 := by nlinarith [sq_nonneg c]
     ext i
     fin_cases i
@@ -1846,7 +1846,7 @@ theorem subset_supportingHallway (s : Set Point) (t : Real.Angle)
   rcases (mem_hallway_iff q).mp hq |>.2 with hq₀ | hq₁
   · have hcoord : inner ℝ p (normalVector t) = q 0 + inner ℝ v (normalVector t) := by
       rw [← hqp, inner_add_left, inner_rotationMap_normalVector]
-    exact Or.inl (by linarith)
+    exact Or.inl (by linarith only [hbound₁, hx₀, hq₀, hcoord])
   · have hcoord : inner ℝ p (tangentVector t) = q 1 + inner ℝ v (tangentVector t) := by
       rw [← hqp, inner_add_left, inner_rotationMap_tangentVector]
     exact Or.inr (by linarith)
@@ -1990,7 +1990,7 @@ private theorem upperGraphHeight_eq_coordinate_of_isExteriorNormal_of_pos
     rw [show -(e o 0) + e p 0 = e p 0 - e o 0 by ring] at hs
     have hnonpos : e (normalVector a) 1 *
         (upperGraphHeight K o e (e p 0 - e o 0) - (e p 1 - e o 1)) ≤ 0 := by
-      nlinarith [hs]
+      nlinarith only [hs]
     exact (not_lt_of_ge hnonpos) (mul_pos hpos (sub_pos.mpr hgt))
   · exact (upperGraphHeight_isGreatest K o e hx).2 (by
       change o + e.symm !₂[e (p - o) 0, e (p - o) 1] ∈ (K : Set Point)
@@ -2230,7 +2230,7 @@ theorem upperGraph_deriv_isExteriorNormal (K : ConvexBody Point) (o : Point)
     RCLike.inner_apply, conj_trivial, Fin.sum_univ_two, Matrix.cons_val_zero,
     Matrix.cons_val_one, PiLp.sub_apply, PiLp.add_apply]
   dsimp only [g] at hvertical' htangent' ⊢
-  nlinarith [hvertical', htangent']
+  nlinarith only [hvertical', htangent']
 
 /-- Angular normal vectors have norm one. -/
 theorem norm_normalVector (a : Real.Angle) : ‖normalVector a‖ = 1 := by
@@ -2262,7 +2262,7 @@ private theorem horizontalCoordinate_eq_endpoint_of_isExteriorNormal_of_vertical
       simp only [map_sub, PiLp.inner_apply, RCLike.inner_apply, conj_trivial,
         Fin.sum_univ_two, PiLp.sub_apply, hzero] at hs
       have hxcoord : e (q - o) 0 - e (p - o) 0 = e q 0 - e p 0 := by simp
-      nlinarith
+      nlinarith only [hs, hneg, hxcoord]
     exact hleast.unique ((K.isCompact.image (by fun_prop)).isLeast_sInf (K.nonempty.image _))
   · right
     have hgreatest : IsGreatest (horizontalProjection K o e) (e (p - o) 0) := by
@@ -2273,7 +2273,7 @@ private theorem horizontalCoordinate_eq_endpoint_of_isExteriorNormal_of_vertical
       simp only [map_sub, PiLp.inner_apply, RCLike.inner_apply, conj_trivial,
         Fin.sum_univ_two, PiLp.sub_apply, hzero] at hs
       have hxcoord : e (q - o) 0 - e (p - o) 0 = e q 0 - e p 0 := by simp
-      nlinarith
+      nlinarith only [hs, hpos, hxcoord]
     exact hgreatest.unique ((K.isCompact.image (by fun_prop)).isGreatest_sSup
       (K.nonempty.image _))
 
@@ -2320,7 +2320,7 @@ private theorem upperGraph_tangent_orthogonal_of_isExteriorNormal
       Matrix.cons_val_one, PiLp.sub_apply, PiLp.add_apply] at hsupport
     dsimp only [f, g, n]
     dsimp only [g] at hsupport
-    nlinarith [hsupport]
+    nlinarith only [hsupport]
   have hfderiv : HasDerivAt f (n 0 + deriv g x * n 1) x := by
     convert (((hasDerivAt_id x).sub_const x).mul_const (n 0)).add
       ((hdiff.hasDerivAt.sub_const (g x)).mul_const (n 1)) using 1
@@ -2332,7 +2332,7 @@ private theorem upperGraph_tangent_orthogonal_of_isExteriorNormal
   simp only [LinearIsometryEquiv.apply_symm_apply, PiLp.inner_apply, RCLike.inner_apply,
     conj_trivial, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
   dsimp only [g, n] at hzero ⊢
-  nlinarith [hzero]
+  nlinarith only [hzero]
 
 private theorem normalVector_injective : Function.Injective normalVector := by
   intro a b hab
@@ -2960,7 +2960,7 @@ private theorem eventually_innerIcc_nonempty {a b : ℝ} (hab : a < b) :
       a + 1 / ((n : ℝ) + 1) ≤ b - 1 / ((n : ℝ) + 1) := by
   have hevent := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).eventually
     (Iio_mem_nhds (half_pos (sub_pos.mpr hab)))
-  exact hevent.mono fun n hn ↦ by linarith
+  exact hevent.mono fun n hn ↦ by linarith only [hn]
 
 /-- Integrals over the inner upper graph equal integrals over its coordinate interval. -/
 theorem eventually_integral_innerUpperGraph_eq_innerIcc
@@ -3459,7 +3459,7 @@ private theorem exists_horizontal_side_points (L : ConvexBody Point) (o : Point)
   have hlcoord : (a + x) / 2 ∈ horizontalProjection L o e := by
     rw [horizontalProjection_eq_Icc]
     dsimp [a, b]
-    constructor <;> linarith [hx.1, hx.2]
+    constructor <;> linarith only [hx, hx.1, hx.2]
   have hrcoord : (x + b) / 2 ∈ horizontalProjection L o e := by
     rw [horizontalProjection_eq_Icc]
     dsimp [a, b]
@@ -3474,7 +3474,7 @@ private theorem exists_horizontal_side_points (L : ConvexBody Point) (o : Point)
   · change e (r - o) 0 = (x + b) / 2 at hreq
     rw [hreq]
     dsimp [b]
-    linarith [hx.2]
+    linarith only [hx, hx.2]
 
 /-- Points on an interior horizontal fiber can be approximated within the same fibers. -/
 theorem exists_tendsto_points_with_horizontal_coordinate
@@ -3772,12 +3772,12 @@ theorem ae_tendsto_upperGraphSurfaceIntegrand_of_hausdorffDist
   let right := (horizontalBounds L o e).2
   let a := (left + x) / 2
   let b := (x + right) / 2
-  have hax : a < x := by dsimp [a, left]; linarith [hx.1]
+  have hax : a < x := by dsimp [a, left]; linarith only [hx, hx.1]
   have hxb : x < b := by dsimp [b, right]; linarith [hx.2]
   have haL : a ∈ Set.Ioo (horizontalBounds L o e).1
       (horizontalBounds L o e).2 := by
     dsimp [a, left]
-    constructor <;> linarith [hx.1, hx.2]
+    constructor <;> linarith only [hx, hx.1, hx.2]
   have hbL : b ∈ Set.Ioo (horizontalBounds L o e).1
       (horizontalBounds L o e).2 := by
     dsimp [b, right]
@@ -4382,14 +4382,22 @@ private theorem exists_normalCoordinateFrame (t : Real.Angle) :
     ∃ i, (1 / 2 : ℝ) < normalCoordinateFrames i (normalVector t) 1 := by
   by_contra h
   push Not at h
-  have h0 := h 0
-  have h1 := h 1
-  have h2 := h 2
-  have h3 := h 3
-  simp [normalCoordinateFrames, coordinateSwap, normalVector, frame] at h0 h1 h2 h3
-  have hs : t.sin ^ 2 ≤ 1 / 4 := by nlinarith
-  have hc : t.cos ^ 2 ≤ 1 / 4 := by nlinarith
-  nlinarith [t.cos_sq_add_sin_sq]
+  have sineUpper : t.sin ≤ 1 / 2 := by
+    simpa [normalCoordinateFrames, coordinateSwap, normalVector, frame] using h 0
+  have sineLower : -t.sin ≤ 1 / 2 := by
+    simpa [normalCoordinateFrames, coordinateSwap, normalVector, frame] using h 1
+  have cosineUpper : t.cos ≤ 1 / 2 := by
+    simpa [normalCoordinateFrames, coordinateSwap, normalVector, frame] using h 2
+  have cosineLower : -t.cos ≤ 1 / 2 := by
+    simpa [normalCoordinateFrames, coordinateSwap, normalVector, frame] using h 3
+  have squareBound {x : ℝ} (lower : -x ≤ 1 / 2) (upper : x ≤ 1 / 2) : x ^ 2 ≤ 1 / 4 := by
+    have absolute : |x| ≤ 1 / 2 := abs_le.mpr ⟨neg_le.mp lower, upper⟩
+    have squared := pow_le_pow_left₀ (abs_nonneg x) absolute 2
+    simpa only [sq_abs, show (1 / 2 : ℝ) ^ 2 = 1 / 4 by norm_num] using squared
+  have sineSquared := squareBound sineLower sineUpper
+  have cosineSquared := squareBound cosineLower cosineUpper
+  linarith only [sineSquared, cosineSquared, t.cos_sq_add_sin_sq]
+
 
 /-- Four coordinate half-circles admit a continuous partition of unity supported
 where the upward component of the normal is at least one half. -/
@@ -5262,7 +5270,7 @@ theorem surfaceAreaMeasure_atom_length (K : ConvexBody Point) (t : Real.Angle) :
     have hnorm : ‖tangentVector (t : Real.Angle)‖ = 1 := by
       have h := inner_tangentVector_self t
       rw [real_inner_self_eq_norm_sq] at h
-      nlinarith [norm_nonneg (tangentVector (t : Real.Angle))]
+      nlinarith only [h, norm_nonneg (tangentVector (t : Real.Angle))]
     have hdist : dist (edgeVertices K (t : Real.Angle)).1
         (edgeVertices K (t : Real.Angle)).2 = sSup S - sInf S := by
       rw [dist_eq_norm, hdiff, norm_smul, Real.norm_eq_abs, abs_of_nonneg hnonneg,
@@ -5512,7 +5520,7 @@ theorem CapSpace.supportValue_upper_bounds {ω t : ℝ} (K : CapSpace ω)
     have hy := inner_le_supportValue K.val hp ((Real.pi / 2 : ℝ) : Real.Angle)
     rw [K.property.2.2.2.1] at hy
     simp [normalVector, frame, PiLp.inner_apply] at hx hy ⊢
-    nlinarith
+    nlinarith only [hcost, hx, hsint, hy]
   · apply csSup_le (K.val.nonempty.image _)
     rintro _ ⟨p, hp, rfl⟩
     have hu := inner_le_supportValue K.val hp (ω : Real.Angle)
@@ -5531,7 +5539,7 @@ theorem CapSpace.supportValue_upper_bounds {ω t : ℝ} (K : CapSpace ω)
         supportValue K.val ((ω + Real.pi / 2 : ℝ) : Real.Angle) := by
       simpa [normalVector, tangentVector, frame, Real.Angle.cos_add_pi_div_two,
         Real.Angle.sin_add_pi_div_two] using hv
-    nlinarith
+    nlinarith only [hcosδ, hv', hsinδ, hu]
 
 /-- Every point of a cap lies above the horizontal base line. -/
 theorem CapSpace.inner_normalVector_pi_div_two_nonneg {ω : ℝ} (K : CapSpace ω) {q : Point}
@@ -5562,7 +5570,7 @@ theorem CapSpace.base_projection_mem (K : CapSpace (Real.pi / 2)) {q : Point}
   · intro s hs
     have hs' : 0 ≤ s ∧ s ≤ Real.pi := by
       rcases hs with hs | hs
-      · exact ⟨hs.1, by linarith [hs.2, Real.pi_pos]⟩
+      · exact ⟨hs.1, by linarith only [hs, hs.2, Real.pi_pos]⟩
       · exact ⟨by linarith [hs.1, Real.pi_pos], by linarith [hs.2]⟩
     have hsin : 0 ≤ Real.sin s := Real.sin_nonneg_of_nonneg_of_le_pi hs'.1 hs'.2
     rw [hinner]
@@ -5674,7 +5682,7 @@ theorem hasHalfPlaneRepresentation_of_base_projection (M : ConvexBody Point)
         rcases le_or_gt 0 (Real.cos s) with hc | hc
         · have h := inner_le_supportValue M (hproj qR hqR) ((s : ℝ) : Real.Angle)
           rw [inner_normalVector_real, (hflat qR).1, (hflat qR).2] at h
-          nlinarith [mul_le_mul_of_nonneg_right hpR hc,
+          nlinarith only [h, hpR, hc, hp1, hsin, mul_le_mul_of_nonneg_right hpR hc,
             mul_nonpos_of_nonneg_of_nonpos hp1 hsin.le]
         · have h := inner_le_supportValue M (hproj qL hqL) ((s : ℝ) : Real.Angle)
           rw [inner_normalVector_real, (hflat qL).1, (hflat qL).2] at h
@@ -5711,7 +5719,7 @@ theorem supportValue_nonneg_of_mem_capUpperAngles {ω : ℝ} (K : CapSpace ω)
     (hω : ω < Real.pi / 2) {φ : ℝ} (hφ : φ ∈ capUpperAngles ω) :
     0 ≤ supportValue K.val (φ : Real.Angle) := by
   have hcosω : 0 < Real.cos ω := Real.cos_pos_of_mem_Ioo
-    ⟨by linarith [K.property.1, Real.pi_pos], hω⟩
+    ⟨by linarith only [hω, K.property.1, Real.pi_pos], hω⟩
   rcases hφ with hφ | hφ
   · obtain ⟨p, hpK, hpnormal⟩ := exists_mem_inner_eq_supportValue K.val
       ((3 * Real.pi / 2 : ℝ) : Real.Angle)
@@ -5926,7 +5934,7 @@ theorem supportValue_add_pi_div_two_smul_tangentVector_mem_of_lt {ω : ℝ}
       rcases hφ with hφ | hφ
       · exact ⟨by linarith [hφ.1, K.property.2.1],
           by linarith [hφ.2, Real.pi_pos]⟩
-      · exact ⟨by linarith [hφ.1, K.property.2.1, Real.pi_pos],
+      · exact ⟨by linarith only [hω, hφ, hφ.1, K.property.2.1, Real.pi_pos],
           by linarith [hφ.2]⟩
     have hcos : 0 ≤ Real.cos (φ - ω) := Real.cos_nonneg_of_mem_Icc hdiff
     have hnu : inner ℝ (normalVector (ω : Real.Angle))
@@ -6034,7 +6042,7 @@ theorem CapSpace.exposedEdge_subset_singleton_of_isMaxOn (K : CapSpace (Real.pi 
   rw [inner_normalVector_real, inner_normalVector_real, hflat0, hflat1] at hple
   have h1 : p 0 * Real.cos t ≤ q 0 * Real.cos t := isMaxOn_iff.mp hmax p hpK
   have h2 : p 1 * Real.sin t ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hp1 hsin.le
-  have he1 : p 0 * Real.cos t = q 0 * Real.cos t := by linarith
+  have he1 : p 0 * Real.cos t = q 0 * Real.cos t := by linarith only [hple, h2, h1]
   have he2 : p 1 = 0 := by
     have h3 : p 1 * Real.sin t = 0 := by linarith
     exact (mul_eq_zero.mp h3).resolve_right hsin.ne
@@ -6478,7 +6486,7 @@ private theorem supportingIntersection_le_supportValue_of_mem_Icc_left
       simpa only [add_sub_cancel] using normalVector_add_real a (b - a)
     rw [hnb, inner_add_right, inner_smul_right, inner_smul_right, hnormal,
       mul_zero, zero_add] at hdiff
-    nlinarith
+    nlinarith only [hdiff, hsin]
   have hqr : inner ℝ q (normalVector (r : Real.Angle)) ≤
       supportValue K (r : Real.Angle) := inner_le_supportValue K hqmem.1 _
   have hnr : normalVector (r : Real.Angle) =
@@ -6528,7 +6536,7 @@ private theorem supportingIntersection_le_supportValue_of_mem_Icc_right
       simpa only [add_sub_cancel] using normalVector_add_real b (a - b)
     rw [hna, inner_add_right, inner_smul_right, inner_smul_right, hnormal,
       mul_zero, zero_add] at hdiff
-    nlinarith
+    nlinarith only [hdiff, hsina]
   have hqr : inner ℝ q (normalVector (r : Real.Angle)) ≤
       supportValue K (r : Real.Angle) := inner_le_supportValue K hqmem.1 _
   have hnr : normalVector (r : Real.Angle) =
@@ -6663,7 +6671,7 @@ theorem stripParallelogram_top_mem_of_angle_lt (Θ : AngleSet)
     · let c := Real.sin (t - Θ.angle) / Real.cos Θ.angle
       let s := -Real.cos t / Real.cos Θ.angle
       have hc0 : 0 ≤ c := div_nonneg
-        (Real.sin_nonneg_of_nonneg_of_le_pi (by linarith [ht.1, Θ.angle_le])
+        (Real.sin_nonneg_of_nonneg_of_le_pi (by linarith only [hΘ, ht, ht.1, Θ.angle_le])
           (by linarith [ht.2, Θ.angle_pos, Real.pi_pos])) hc.le
       have hs0 : 0 ≤ s := div_nonneg
         (neg_nonneg.mpr (Real.cos_nonpos_of_pi_div_two_le_of_le ht.1
@@ -6956,11 +6964,11 @@ private theorem exposedEdge_eq_singleton_of_common_endpoint
     have hzea : inner ℝ z (normalVector (a : Real.Angle)) = supportValue K a := by
       by_contra hne
       have hlt := lt_of_le_of_ne hza hne
-      nlinarith
+      nlinarith only [hzt, hsa, hlt, hsb, hzb]
     have hzeb : inner ℝ z (normalVector (b : Real.Angle)) = supportValue K b := by
       by_contra hne
       have hlt := lt_of_le_of_ne hzb hne
-      nlinarith
+      nlinarith only [hzt, hsa, hza, hsb, hlt]
     have hzpa : inner ℝ (z - p) (normalVector (a : Real.Angle)) = 0 := by
       rw [inner_sub_left, hzea, hpa.2, sub_self]
     have hzpb : inner ℝ (z - p) (normalVector (b : Real.Angle)) = 0 := by
@@ -7028,7 +7036,7 @@ private theorem exists_cut_angle
     have hid : -(Real.cos a * Real.sin b) + Real.sin a * Real.cos b =
         -Real.sin (b - a) := by rw [Real.sin_sub]; ring
     rw [hid]
-    nlinarith
+    nlinarith only [hβ, hsin]
   have hfb : 0 < f b := by
     dsimp only [f]
     rw [hchord, inner_add_left, real_inner_smul_left, real_inner_smul_left]
@@ -7038,7 +7046,7 @@ private theorem exists_cut_angle
     have hid : -(Real.cos b * Real.sin a) + Real.sin b * Real.cos a =
         Real.sin (b - a) := by rw [Real.sin_sub]; ring
     rw [hid]
-    nlinarith
+    nlinarith only [hα, hsin]
   have hz : (0 : ℝ) ∈ Set.Icc (f a) (f b) := ⟨hfa.le, hfb.le⟩
   obtain ⟨t, ht, hft⟩ := intermediate_value_Icc hab.le hf.continuousOn hz
   have hat : a < t := lt_of_le_of_ne ht.1 fun h ↦ by subst t; linarith
@@ -7064,7 +7072,7 @@ private theorem exists_cut_angle
       have h' := h
       linarith
     rw [hinner] at hqa
-    nlinarith
+    nlinarith only [hqa, hsinat]
   exact ⟨t, d, hat, htb, hd, hdecomp⟩
 
 private theorem mem_segment_of_mem_body_of_eq_cut_inner
@@ -7099,7 +7107,7 @@ private theorem mem_segment_of_mem_body_of_eq_cut_inner
     linarith
   have hr0 : 0 ≤ r := by
     rw [hzrepr, inner_add_left, real_inner_smul_left, hta, hPa] at hza
-    nlinarith
+    nlinarith only [hza, hsinA]
   have hzb := inner_le_supportValue K hzK (b : Real.Angle)
   have hQb : inner ℝ Q (normalVector (b : Real.Angle)) = supportValue K b := by
     rw [hQ]
@@ -7122,7 +7130,7 @@ private theorem mem_segment_of_mem_body_of_eq_cut_inner
     have hQsupport := hQb
     rw [hQrepr, inner_add_left, real_inner_smul_left, htbinner] at hQsupport
     rw [← hQsupport] at hzb
-    nlinarith
+    nlinarith only [hzb, hsinB]
   rw [segment_eq_image']
   refine ⟨r / d, ⟨div_nonneg hr0 hd.le, (div_le_one hd).2 hrd⟩, ?_⟩
   rw [hdir]
@@ -7163,7 +7171,7 @@ private theorem exposedEdge_subset_upper_cut
     have hp_le := inner_le_supportValue K hpK (s : Real.Angle)
     rw [← hz.2, hn, inner_add_right, inner_smul_right, inner_smul_right,
       inner_add_right, inner_smul_right, inner_smul_right, hPa, hPc] at hp_le
-    nlinarith
+    nlinarith only [hp_le, hA, hza, hB, hnot]
   · have hn := normalVector_eq_positive_combo htb (by linarith) hts hs.2
     have hA : 0 < Real.sin (b - s) / Real.sin (b - t) := div_pos
       (Real.sin_pos_of_pos_of_lt_pi (sub_pos.mpr hs.2) (by linarith))
@@ -7180,7 +7188,7 @@ private theorem exposedEdge_subset_upper_cut
     have hq_le := inner_le_supportValue K hqK (s : Real.Angle)
     rw [← hz.2, hn, inner_add_right, inner_smul_right, inner_smul_right,
       inner_add_right, inner_smul_right, inner_smul_right, hQc, hQb] at hq_le
-    nlinarith
+    nlinarith only [hq_le, hA, hnot, hB, hzb]
 
 private theorem not_collinear_of_inner_eq_eq_lt
     (P Q O n : Point) (hPQ : P ≠ Q)
@@ -7256,7 +7264,7 @@ private theorem exposedEdge_upper_cut_first (K K' : ConvexBody Point)
     rw [hrotate, inner_add_right, inner_smul_right, inner_smul_right, hnormal,
       mul_zero, zero_add] at hcut
     have htangent0 : inner ℝ (z - P) (tangentVector (a : Real.Angle)) = 0 := by
-      nlinarith
+      nlinarith only [hcut, hsin, htangent]
     have hzP : z = P := by
       rw [show z = P + (z - P) by abel,
         ← inner_normalVector_smul_add_inner_tangentVector_smul
@@ -7320,7 +7328,7 @@ private theorem exposedEdge_upper_cut_last (K K' : ConvexBody Point)
     rw [hrotate, inner_add_right, inner_smul_right, inner_smul_right, hnormal,
       mul_zero, zero_add] at hcut
     have htangent0 : inner ℝ (z - Q) (tangentVector (b : Real.Angle)) = 0 := by
-      nlinarith
+      nlinarith only [htangent, hcut, hsinb]
     have hzQ : z = Q := by
       rw [show z = Q + (z - Q) by abel,
         ← inner_normalVector_smul_add_inner_tangentVector_smul
@@ -7407,7 +7415,7 @@ theorem convexBoundaryArc_cut (K : ConvexBody Point) (a b : ℝ)
     have hcO : c < inner ℝ O (normalVector (t : Real.Angle)) := by
       change O = P + α • tangentVector (a : Real.Angle) at hOa
       rw [hOa, inner_add_left, real_inner_smul_left, hta, ← hPc]
-      nlinarith
+      nlinarith only [hα, hsin]
     have hncol : ¬Collinear ℝ ({P, Q, O} : Set Point) :=
       not_collinear_of_inner_eq_eq_lt P Q O (normalVector (t : Real.Angle))
         hPQ (hPc.trans hQc.symm) hcO
@@ -7578,7 +7586,7 @@ theorem exists_rectifiableOrientedArc_of_cut_with_area
       change inner ℝ P (normalVector θ) = supportValue K θ at h
       change inner ℝ P (normalVector (((t + Real.pi : ℝ) : Real.Angle))) = _ at h
       rw [normalVector_add_pi, inner_neg_right, hPt] at h
-      linarith
+      linarith only [h]
     change inner ℝ z (normalVector θ) ≤ -c
     rwa [hsupp] at hzle
   have hQline : Q ∈ normalLine θ (-c) := by
@@ -7770,7 +7778,7 @@ lemma ConvexBody.eq_of_mem_of_fst_eq_of_fst_extremal
         simp only [Fin.isValue, Matrix.cons_val_zero, RCLike.inner_apply, conj_trivial,
           Matrix.cons_val_one, Matrix.cons_val_fin_one] at heq
         rw [hab] at heq
-        nlinarith
+        nlinarith only [heq]
       exact hy (sub_eq_zero.mp ((mul_eq_zero.mp hdiff).resolve_left (hsin t ht)))
     have hmid : inner ℝ m (normalVector t) =
         (inner ℝ a (normalVector t) + inner ℝ b (normalVector t)) / 2 := by
@@ -8609,7 +8617,7 @@ theorem path_eq_path5_of_mem_Icc {p : Params} (heq : Equations p) (hpt : p.phi <
     (hq : p.theta < Real.pi / 4) {s : ℝ}
     (hs : s ∈ Set.Icc (Real.pi / 2 - p.phi) (Real.pi / 2)) : path p s = path5 p s := by
   have hb := hs.1
-  rw [path_eq_ite, ite_eq_right (by linarith : ¬ s ≤ p.phi),
+  rw [path_eq_ite, ite_eq_right (by linarith only [hpt, hq, hb] : ¬ s ≤ p.phi),
     ite_eq_right (by linarith : ¬ s ≤ p.theta),
     ite_eq_right (by linarith : ¬ s ≤ Real.pi / 2 - p.theta)]
   by_cases hc : s ≤ Real.pi / 2 - p.phi
@@ -8747,7 +8755,7 @@ theorem gerver_direct_path_regularity (p : GerverSofa.Romik.Params)
   have hphi_theta : p.phi < p.theta := hdom.2.1
   have htheta_quarter : p.theta < Real.pi / 4 := hdom.2.2.1
   have htheta_eta : p.theta < Real.pi / 2 - p.theta := by linarith
-  have heta_tau : Real.pi / 2 - p.theta < Real.pi / 2 - p.phi := by linarith
+  have heta_tau : Real.pi / 2 - p.theta < Real.pi / 2 - p.phi := by linarith only [hphi_theta]
   -- The body-frame velocity matches at the four switches.
   have hw12 := GerverSofa.PartF.Phases.alphaBeta12_eq (p := p) heq
   have hw23 := GerverSofa.PartF.Phases.alphaBeta23_eq (p := p) heq
@@ -9015,7 +9023,7 @@ theorem paperGerverSofa_eq_literal : paperGerverSofa = gerverLiteralSofa := by
       (inner ℝ w n ≤ inner ℝ z n + 1 ↔ inner ℝ (w - z) n ≤ 1) := by
     intro w z n
     rw [inner_sub_left]
-    constructor <;> intro h <;> linarith
+    constructor <;> intro h <;> linarith only [h]
   ext q
   constructor
   · rintro ⟨hs, hint⟩
@@ -10013,7 +10021,7 @@ theorem gerverStageTimes_two_le_seven_div_ten : gerverStageTimes 2 ≤ (7 : ℝ)
   have h := GerverSofa.PartB.theta_bounds.2
   rw [gerverStageTimes_two]
   norm_num at h ⊢
-  linarith
+  linarith only [h]
 
 /-- The first Gerver stage runs between the first two stage times. -/
 theorem gerverStageIntervals_zero :
@@ -10178,7 +10186,7 @@ theorem hasDerivWithinAt_paperGerverContacts_one_neg_smul {i : Fin 5} (hi : i = 
       hasDerivWithinAt_paperGerverContacts_one ht hα hbranch (by ring)⟩
     rw [gerverStageIntervals_three] at ht
     have hrefl : gerverStageTimes 3 = Real.pi / 2 - gerverStageTimes 2 := rfl
-    linarith [gerverDirectBox_d1_upper_bound GerverSofa.PartB.params_mem,
+    linarith only [hrefl, ht, gerverDirectBox_d1_upper_bound GerverSofa.PartB.params_mem,
       gerverStageTimes_two_le_seven_div_ten, ht.1, Real.pi_gt_three]
   · have hbranch : ∀ s ∈ gerverStageIntervals 4, paperGerverVelocityComponents s =
         (1 - 2 * GerverSofa.PartB.params.e1 * Real.sin s +
@@ -10246,7 +10254,7 @@ theorem hasDerivWithinAt_paperGerverContacts_three_pos_smul {i : Fin 5} (hi : i 
     refine ⟨1 + GerverSofa.PartB.params.b1 - t / 2, ?_,
       hasDerivWithinAt_paperGerverContacts_three ht hβ hbranch (by ring)⟩
     rw [gerverStageIntervals_one] at ht
-    linarith [gerverDirectBox_b1_lower_bound GerverSofa.PartB.params_mem,
+    linarith only [ht, gerverDirectBox_b1_lower_bound GerverSofa.PartB.params_mem,
       gerverStageTimes_two_le_seven_div_ten, ht.2]
 
 /-! ### Frame coordinates of the direct path -/
@@ -10527,7 +10535,7 @@ theorem gerverGridTime_succ_sub (m : ℕ) :
     have hrR : ((m % NN : ℕ) : ℝ) = (NN : ℝ) - 1 := by
       have : ((m % NN + 1 : ℕ) : ℝ) = ((NN : ℕ) : ℝ) := by rw [hfull]
       push_cast at this
-      linarith
+      linarith only [this]
     rw [hrR]
     simp only [Nat.sub_zero]
     push_cast
@@ -10542,8 +10550,8 @@ theorem gerverGridTime_lt_succ (m : ℕ) (hm : m < 5 * NN) :
   have hstep := gerverGridTime_succ_sub m
   have hstage := gerverStageTime_lt_succ (m / NN) hlt
   have hpos : 0 < (gerverStageTime (m / NN + 1) - gerverStageTime (m / NN)) / (NN : ℝ) :=
-    div_pos (by linarith) hNNR
-  linarith
+    div_pos (by linarith only [hstage]) hNNR
+  linarith only [hstep, hpos]
 
 /-- Strict monotonicity of the grid angles below the top index, from `gerverGridTime_lt_succ`. -/
 theorem gerverGridTime_lt_of_lt {m n : ℕ} (hmn : m < n) (hn : n ≤ 5 * NN) :
@@ -10953,7 +10961,7 @@ theorem gerver_niche_vertical_fills :
   have hτT : tau < Real.pi / 2 := hTeq ▸ GerverSofa.PartC.Stage4.tau_lt_T
   have hDeq : ∀ t ∈ Set.Icc (0 : ℝ) params.theta,
       (fun t ↦ paperGerverContacts t 3) t = toPlane (GerverSofa.PartC.D t) := fun t ht =>
-    paperGerverContacts_three_eq_toPlane ⟨ht.1, by linarith [ht.2]⟩
+    paperGerverContacts_three_eq_toPlane ⟨ht.1, by linarith only [hθη, hητ, hτT, ht, ht.2]⟩
   have hpeq : ∀ t ∈ Set.Icc params.phi tau,
       paperGerverPath t = toPlane (GerverSofa.Romik.path params t) := fun _ _ => rfl
   have hBeq : ∀ t ∈ Set.Icc eta GerverSofa.PartC.T,

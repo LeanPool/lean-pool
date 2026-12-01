@@ -8,6 +8,7 @@ module
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.Bundle001
 public import Mathlib.Tactic.FinCases
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.ProductCellBounds
+import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.ExactTaylor
 /-!
 # Gerver sofa: related certificate and semantic modules
 
@@ -6012,6 +6013,22 @@ def cachedSine (i : Cell) : RatInterval :=
   | 61 => cachedSine61
   | 62 => cachedSine62
   | _ => cachedSine63
+
+/-- Use integer Taylor numerators when comparing the 64 cached cosine intervals. -/
+@[instance_reducible] private def decideMeshCosine :
+    Decidable (∀ i : Cell, ExactReplay.cosineInterval (cellTimeInterval i) = cachedCosine i) :=
+  decidable_of_iff
+    (∀ i : Cell, ExactReplay.cosineIntervalExact (cellTimeInterval i) = cachedCosine i)
+    (by simp only [ExactReplay.cosineIntervalExact_eq])
+
+/-- Use integer Taylor numerators when comparing the 64 cached sine intervals. -/
+@[instance_reducible] private def decideMeshSine :
+    Decidable (∀ i : Cell, ExactReplay.sineInterval (cellTimeInterval i) = cachedSine i) :=
+  decidable_of_iff
+    (∀ i : Cell, ExactReplay.sineIntervalExact (cellTimeInterval i) = cachedSine i)
+    (by simp only [ExactReplay.sineIntervalExact_eq])
+
+attribute [local instance 1100] decideMeshCosine decideMeshSine
 
 theorem cachedCosine_eq : ∀ i : Cell,
     ExactReplay.cosineInterval (cellTimeInterval i) = cachedCosine i := by

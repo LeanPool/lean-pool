@@ -228,10 +228,10 @@ private theorem isBounded_of_oblique_bounds (s : Set Point) (a c d A B : ℝ)
   obtain ⟨hx0, hx1⟩ := hx p hp
   have hl : l ≤ p 0 := by
     apply (div_le_iff₀ hd).2
-    nlinarith
+    nlinarith only [hx1, hc, hy0]
   have hu : p 0 ≤ u := by
     apply (le_div_iff₀ hc).2
-    nlinarith
+    nlinarith only [hx0, hd, hy0]
   have hM : 0 ≤ M := add_nonneg (abs_nonneg _) (abs_nonneg _)
   have hN : 0 ≤ N := add_nonneg (abs_nonneg _) (abs_nonneg _)
   have hxabs : |p 0| ≤ M := by
@@ -247,7 +247,7 @@ private theorem isBounded_of_oblique_bounds (s : Set Point) (a c d A B : ℝ)
   have hy2 := pow_le_pow_left₀ (abs_nonneg (p 1)) hyabs 2
   have hnorm := EuclideanSpace.norm_sq_eq p
   simp only [Fin.sum_univ_two, Real.norm_eq_abs, sq_abs] at hnorm hx2 hy2
-  nlinarith [mul_nonneg hM hN, norm_nonneg p]
+  nlinarith only [hnorm, hx2, hy2, hM, hN, mul_nonneg hM hN, norm_nonneg p]
 
 theorem HasRotationAngle.isCompact {s : Set Point} {ω : ℝ}
     (hs : HasRotationAngle s ω) (hω : ω ∈ Set.Ioc 0 (Real.pi / 2)) : IsCompact s := by
@@ -425,7 +425,7 @@ private theorem norm_le_of_coordinate_bounds {p : Point} {C : ℝ}
   have hx2 := sq_le_sq₀ (abs_nonneg (p 0)) hC |>.mpr hx
   have hy2 := sq_le_sq₀ (abs_nonneg (p 1)) (by positivity : (0 : ℝ) ≤ 1) |>.mpr hy
   rw [sq_abs] at hx2 hy2
-  nlinarith [norm_nonneg p]
+  nlinarith only [hC, hn, hx2, hy2, norm_nonneg p]
 
 private theorem affineIsometry_coordinate (e : Point ≃ᵃⁱ[ℝ] Point) (p : Point) (i : Fin 2) :
     e p i = (e.linearIsometryEquiv !₂[1, 0]) i * p 0 +
@@ -895,14 +895,14 @@ private theorem rotationBound_arccos :
     norm_num
   have hsq : Real.sqrt 96 ^ 2 = 96 := Real.sq_sqrt (by norm_num)
   have hlo : 97 / 10 < Real.sqrt 96 := by
-    nlinarith [Real.sqrt_nonneg 96]
+    nlinarith only [hsq, Real.sqrt_nonneg 96]
   have hhi : Real.sqrt 96 < 49 / 5 := by
-    nlinarith [Real.sqrt_nonneg 96]
+    nlinarith only [hsq, hlo, Real.sqrt_nonneg 96]
   unfold rotationBound
   rw [Real.cos_arccos (by norm_num) (by norm_num), hs]
   have hpos : 0 < Real.sqrt 96 := by positivity
   field_simp
-  nlinarith
+  nlinarith only [hsq, hlo, hhi]
 
 private theorem rotationBound_arctan_left :
     rotationBound (5 / 4) (Real.arctan (11 / 5)) < 1 := by
@@ -912,7 +912,7 @@ private theorem rotationBound_arctan_left :
   have hs : Real.sqrt (146 : ℝ) ^ 2 = 146 := Real.sq_sqrt (by norm_num)
   have hp : 0 < Real.sqrt (146 : ℝ) := by positivity
   field_simp
-  nlinarith
+  nlinarith only [hs]
 
 private theorem rotationBound_arctan_right :
     rotationBound (11 / 10) (Real.arctan (11 / 5)) < 1 := by
@@ -922,7 +922,7 @@ private theorem rotationBound_arctan_right :
   have hs : Real.sqrt (146 : ℝ) ^ 2 = 146 := Real.sq_sqrt (by norm_num)
   have hp : 0 < Real.sqrt (146 : ℝ) := by positivity
   field_simp
-  nlinarith
+  nlinarith only [hs]
 
 private theorem rotationBound_pi_div_two (d : ℝ) : rotationBound d (Real.pi / 2) = 1 := by
   simp [rotationBound]
@@ -942,10 +942,10 @@ theorem rotationCalculation_angle_bounds :
   refine ⟨?_, ?_, Real.arctan_lt_pi_div_two _⟩
   · rw [ha, ← Real.arctan_one]
     apply Real.arctan_strictMono
-    nlinarith
+    nlinarith only [hs, hpos]
   · rw [ha]
     apply Real.arctan_strictMono
-    nlinarith
+    nlinarith only [hs, hpos]
 
 private theorem rotationBound_lt_one (ω : RotationCalculationAngle) :
     rotationBound (rotationCalculationMinimum ω) ω.val < 1 := by
@@ -982,8 +982,8 @@ private theorem rotationCalculation_sin_bound (ω : RotationCalculationAngle) :
     norm_num at hs
     have hsqrt := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 96)
     have hp := Real.sqrt_nonneg 96
-    have : 44 / 5 < Real.sqrt 96 := by nlinarith
-    nlinarith
+    have : 44 / 5 < Real.sqrt 96 := by nlinarith only [hsqrt, hp]
+    nlinarith only [hs, this]
   · have hs := hsinmono
       (show Real.arctan (11 / 5 : ℝ) ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2) by
         constructor <;> linarith [Real.pi_pos])
@@ -993,16 +993,16 @@ private theorem rotationCalculation_sin_bound (ω : RotationCalculationAngle) :
     norm_num at hs
     have hsqrt := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 146)
     have hp : 0 < Real.sqrt 146 := by positivity
-    have hupper : Real.sqrt 146 < 121 / 10 := by nlinarith
-    have hbase : 10 / 11 < 11 / Real.sqrt 146 := (lt_div_iff₀ hp).2 (by nlinarith)
-    nlinarith
+    have hupper : Real.sqrt 146 < 121 / 10 := by nlinarith only [hsqrt, hp]
+    have hbase : 10 / 11 < 11 / Real.sqrt 146 := (lt_div_iff₀ hp).2 (by nlinarith only [hupper])
+    nlinarith only [hs, hbase]
 
 private theorem rotationCalculation_g_bound (ω : RotationCalculationAngle)
     (d : Set.Icc (rotationCalculationMinimum ω) (Real.tan ω.val))
     (hr : 0 ≤ (rotationCalculationValues ω d).1) :
     2 * Real.cos ω.val < (rotationCalculationValues ω d).2.1 := by
   obtain ⟨ha, hab, hb⟩ := rotationCalculation_angle_bounds
-  have hw0 : 0 < ω.val := by linarith [ω.property.1, Real.pi_pos]
+  have hw0 : 0 < ω.val := by linarith only [ha, hab, hb, ω.property.1, Real.pi_pos]
   have hsin : 0 < Real.sin ω.val :=
     Real.sin_pos_of_pos_of_lt_pi hw0 (by linarith [ω.property.2, Real.pi_pos])
   have hcos : 0 < Real.cos ω.val := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos],
@@ -1016,15 +1016,15 @@ private theorem rotationCalculation_g_bound (ω : RotationCalculationAngle)
   have hf := rotationBound_lt_one ω
   unfold rotationBound at hf
   have hrle : 1 - d.val * (Real.cos ω.val / Real.sin ω.val) ≤
-      1 - rotationCalculationMinimum ω * (Real.cos ω.val / Real.sin ω.val) := by linarith
+      1 - rotationCalculationMinimum ω * (Real.cos ω.val / Real.sin ω.val) := by linarith only [hdd]
   have hr0 : 0 ≤ 1 - rotationCalculationMinimum ω * (Real.cos ω.val / Real.sin ω.val) := by linarith
   have hsquares := sq_le_sq₀ hr hr0 |>.2 hrle
   have hrad : 0 ≤ 1 - (1 - d.val * (Real.cos ω.val / Real.sin ω.val)) ^ 2 := by
-    nlinarith [sq_nonneg (Real.cos ω.val)]
+    nlinarith only [hf, hsquares, sq_nonneg (Real.cos ω.val)]
   have hsqrt := Real.sq_sqrt hrad
   have hnonneg := Real.sqrt_nonneg (1 - (1 - d.val * (Real.cos ω.val / Real.sin ω.val)) ^ 2)
   change 2 * Real.cos ω.val < Real.sqrt _
-  nlinarith
+  nlinarith only [hf, hsquares, hsqrt, hcos, hnonneg]
 
 theorem rotationCalculation_inequalities (ω : RotationCalculationAngle)
     (d : Set.Icc (rotationCalculationMinimum ω) (Real.tan ω.val))
@@ -1038,11 +1038,11 @@ theorem rotationCalculation_inequalities (ω : RotationCalculationAngle)
         ((stripParallelogram ω.val).2.2 - normalVector (ω.val : Real.Angle)))
       (tangentVector ((Real.pi / 2 - ω.val : ℝ) : Real.Angle)) := by
   obtain ⟨ha, hab, hb⟩ := rotationCalculation_angle_bounds
-  have hw0 : 0 < ω.val := by linarith [ω.property.1, Real.pi_pos]
+  have hw0 : 0 < ω.val := by linarith only [ha, hab, hb, ω.property.1, Real.pi_pos]
   have hsin : 0 < Real.sin ω.val :=
-    Real.sin_pos_of_pos_of_lt_pi hw0 (by linarith [ω.property.2, Real.pi_pos])
+    Real.sin_pos_of_pos_of_lt_pi hw0 (by linarith only [ha, hab, hb, ω.property.2, Real.pi_pos])
   have hcos : 0 < Real.cos ω.val :=
-    Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], ω.property.2⟩
+    Real.cos_pos_of_mem_Ioo ⟨by linarith only [ha, hab, hb, hw0, Real.pi_pos], ω.property.2⟩
   have hg := rotationCalculation_g_bound ω d hr
   have hd := mul_le_mul_of_nonneg_right d.property.1 hsin.le
   have hds := rotationCalculation_sin_bound ω
@@ -1062,7 +1062,7 @@ theorem rotationCalculation_inequalities (ω : RotationCalculationAngle)
     simp [normalVector, tangentVector, frame, PiLp.inner_apply, Fin.sum_univ_two,
       Real.sin_pi_div_two_sub, Real.cos_pi_div_two_sub, -Real.Angle.coe_sub]
     have hm := mul_lt_mul_of_pos_right hg hcos
-    nlinarith [Real.sin_sq_add_cos_sq ω.val]
+    nlinarith only [hm, Real.sin_sq_add_cos_sq ω.val]
 
 end MovingSofa
 
@@ -1393,7 +1393,7 @@ theorem exists_standardPosition_translation (s : Set Point) (ω : ℝ)
       · intro hlt
         have hy : v 1 = w 1 := by
           simp [normalVector, frame, PiLp.inner_apply, Fin.sum_univ_two] at hvπ hwπ
-          linarith
+          linarith only [hvπ, hwπ]
         apply PiLp.ext
         intro i
         fin_cases i
@@ -1404,11 +1404,11 @@ theorem exists_standardPosition_translation (s : Set Point) (ω : ℝ)
             Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at hvω hwω
           rw [hy] at hvω
           apply mul_left_cancel₀ hcω
-          linarith [hvω, hwω]
+          linarith only [hvω, hwω]
         · exact hy
       · intro _
         simp [normalVector, frame, PiLp.inner_apply, Fin.sum_univ_two] at hvπ hwπ
-        linarith
+        linarith only [hvπ, hwπ]
     · constructor
       · intro v hv hωeq a
         subst ω
@@ -1422,7 +1422,7 @@ theorem exists_standardPosition_translation (s : Set Point) (ω : ℝ)
           linarith
         · rw [hadd]
           simp [normalVector, frame, PiLp.inner_apply, Fin.sum_univ_two] at hvπ ⊢
-          linarith
+          linarith only [hvπ]
       · intro v hv
         exact hv.subset_strips
 
@@ -1584,7 +1584,7 @@ private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
       supportValue K.val ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1) :
     p ∈ (K.val : Set Point) := by
   have hsint : 0 < Real.sin t := Real.sin_pos_of_pos_of_lt_pi ht.1
-    (by linarith [ht.2, K.property.2.1, Real.pi_pos])
+    (by linarith only [ht, ht.2, K.property.2.1, Real.pi_pos])
   have hcost : 0 < Real.cos t := Real.cos_pos_of_mem_Ioo
     ⟨by linarith [Real.pi_pos, ht.1], ht.2.trans_le K.property.2.1⟩
   have hsinδ : 0 < Real.sin (ω - t) := Real.sin_pos_of_pos_of_lt_pi
@@ -1616,7 +1616,7 @@ private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
       have hpt' := hpt
       simp [normalVector, frame, PiLp.inner_apply, hpy0] at hpt'
       dsimp [r]
-      nlinarith [hbounds.1]
+      nlinarith only [hbounds, hsint_lt, hpt', hcost, hbounds.1]
     have hangle : ((ω + Real.pi / 2 : ℝ) : Real.Angle) =
         (Real.pi : Real.Angle) := by
       congr 1
@@ -1664,7 +1664,7 @@ private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
     have hzero := zero_mem_cap_of_lt K hωlt
     have hbounds := K.supportValue_upper_bounds ht
     have hcosω : 0 < Real.cos ω := Real.cos_pos_of_mem_Ioo
-      ⟨by linarith [K.property.1, Real.pi_pos], hωlt⟩
+      ⟨by linarith only [hωlt, K.property.1, Real.pi_pos], hωlt⟩
     rcases hpboundary with hpy0 | hpω0
     · have hpy0' : p 1 = 0 := by
         simpa [normalVector, frame, PiLp.inner_apply] using hpy0
@@ -1675,11 +1675,11 @@ private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
         have := mul_neg_of_pos_of_neg hcosω (lt_of_not_ge hneg)
         linarith
       have hsint_lt : Real.sin t < 1 := by
-        nlinarith [Real.sin_sq_add_cos_sq t, sq_pos_of_pos hcost]
+        nlinarith only [hcost, hsint, Real.sin_sq_add_cos_sq t, sq_pos_of_pos hcost]
       have hpxr : p 0 ≤ supportValue K.val (0 : Real.Angle) := by
         have hpt' := hpt
         simp [normalVector, frame, PiLp.inner_apply, hpy0'] at hpt'
-        nlinarith [hbounds.1]
+        nlinarith only [hbounds, hsint_lt, hpt', hcost, hbounds.1]
       have hpEq : p = p 0 • normalVector (0 : Real.Angle) := by
         ext i
         fin_cases i <;> simp [normalVector, frame, hpy0']
@@ -1700,7 +1700,7 @@ private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
         rw [← hp1] at hpy'
         by_contra hneg
         have := mul_neg_of_neg_of_pos (lt_of_not_ge hneg) hcosω
-        linarith
+        linarith only [hpy', this]
       have hsinδ_lt : Real.sin (ω - t) < 1 := by
         nlinarith only [Real.sin_sq_add_cos_sq (ω - t), sq_pos_of_pos hcosδ]
       have htv : inner ℝ (tangentVector (ω : Real.Angle))
@@ -1711,7 +1711,7 @@ private theorem cap_fan_boundary_mem {ω : ℝ} (K : CapSpace ω)
           ((ω + Real.pi / 2 : ℝ) : Real.Angle) := by
         have hptv' := hptv
         rw [← hpEq, real_inner_smul_left, htv] at hptv'
-        nlinarith [hbounds.2]
+        nlinarith only [hbounds, hsinδ_lt, hptv', hcosδ, hbounds.2]
       rw [← hpEq]
       exact K.val.convex.smul_mem_of_nonneg_of_le hzero
         (supportValue_add_pi_div_two_smul_tangentVector_mem_of_lt K hωlt) hμ0 hμL
@@ -1757,7 +1757,7 @@ theorem capWedge_subset_of_innerCorner_mem {ω : ℝ} (K : CapSpace ω)
   have hdv : inner ℝ d (tangentVector (t : Real.Angle)) < 0 := by
     change inner ℝ (q - z) (tangentVector (t : Real.Angle)) < 0
     rw [inner_sub_left]
-    linarith [hqQuad.2, hzv]
+    linarith only [hqQuad, hzv, hqQuad.2]
   have hdφ (φ : ℝ) : inner ℝ d (normalVector (φ : Real.Angle)) =
       inner ℝ d (normalVector (t : Real.Angle)) * Real.cos (φ - t) +
         inner ℝ d (tangentVector (t : Real.Angle)) * Real.sin (φ - t) := by
@@ -1774,13 +1774,13 @@ theorem capWedge_subset_of_innerCorner_mem {ω : ℝ} (K : CapSpace ω)
       ring
     rw [hsin]
   have hsint : 0 < Real.sin t := Real.sin_pos_of_pos_of_lt_pi ht.1
-    (by linarith [ht.2, K.property.2.1, Real.pi_pos])
+    (by linarith only [ht, ht.2, K.property.2.1, Real.pi_pos])
   have hcost : 0 < Real.cos t := Real.cos_pos_of_mem_Ioo
     ⟨by linarith [Real.pi_pos, ht.1], ht.2.trans_le K.property.2.1⟩
   have hsinδ : 0 < Real.sin (ω - t) := Real.sin_pos_of_pos_of_lt_pi
     (sub_pos.mpr ht.2) (by linarith [ht.1, K.property.2.1, Real.pi_pos])
   have hcosδ : 0 < Real.cos (ω - t) := Real.cos_pos_of_mem_Ioo
-    ⟨by linarith [sub_pos.mpr ht.2, Real.pi_pos],
+    ⟨by linarith only [ht, sub_pos.mpr ht.2, Real.pi_pos],
       by linarith [ht.1, K.property.2.1]⟩
   have hdy : inner ℝ d (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) < 0 := by
     rw [hdφ, Real.cos_pi_div_two_sub, Real.sin_pi_div_two_sub]
@@ -1810,7 +1810,7 @@ theorem capWedge_subset_of_innerCorner_mem {ω : ℝ} (K : CapSpace ω)
       rw [inner_sub_left]
     rw [hdiff, hzu]
     have := mul_neg_of_pos_of_neg hspos hdu
-    linarith
+    linarith only [this]
   have hptv : inner ℝ p (tangentVector (t : Real.Angle)) <
       supportValue K.val ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1 := by
     have hpinner := inner_lineMap z q (tangentVector (t : Real.Angle)) s
@@ -1823,7 +1823,7 @@ theorem capWedge_subset_of_innerCorner_mem {ω : ℝ} (K : CapSpace ω)
       rw [inner_sub_left]
     rw [hdiff, hzv]
     have := mul_neg_of_pos_of_neg hspos hdv
-    linarith
+    linarith only [this]
   have hpFan : p ∈ capFan ω := ⟨hpω, hpy⟩
   have hqp : q ∈ segment ℝ z p := mem_segment_lineMap_of_one_le z q hs
   have hpK := cap_fan_boundary_mem K t ht p hpy hpω hpboundary hpt hptv
@@ -1932,11 +1932,11 @@ private theorem clippedArea_bound_low {u t : ℝ}
     (ht : 39 / 20 < t) (ht' : t ≤ 11 / 5) (hu : u < 121 / 50) :
     u - (t - 5 / 4) ^ 2 / t < 11 / 5 := by
   have ht0 : 0 < t := by linarith
-  have hsq : 49 / 100 < (t - 5 / 4) ^ 2 := by nlinarith
+  have hsq : 49 / 100 < (t - 5 / 4) ^ 2 := by nlinarith only [ht]
   have hquot : 49 / 220 < (t - 5 / 4) ^ 2 / t := by
     apply (lt_div_iff₀ ht0).2
-    nlinarith
-  linarith
+    nlinarith only [ht', hsq]
+  linarith only [hu, hquot]
 
 private theorem clippedArea_bound {C S : ℝ} (hC : 0 < C) (hS : 0 < S)
     (hcircle : S ^ 2 + C ^ 2 = 1) (hC' : C ≤ 5 / 11) :
@@ -1947,30 +1947,30 @@ private theorem clippedArea_bound {C S : ℝ} (hC : 0 < C) (hS : 0 < S)
   · have ht : 0 < S / C := div_pos hS hC
     have hid : (1 / C) ^ 2 = 1 + (S / C) ^ 2 := by
       field_simp
-      nlinarith
+      nlinarith only [hcircle]
     have hu : 11 / 5 ≤ 1 / C := by
       apply (le_div_iff₀ hC).2
-      linarith
-    have hlo : 39 / 20 < S / C := by nlinarith
+      linarith only [hC']
+    have hlo : 39 / 20 < S / C := by nlinarith only [hC', hid, hu, hC, ht]
     have hhi : 1 / C < 121 / 50 := by
       have hu0 : 0 < 1 / C := by positivity
-      nlinarith
+      nlinarith only [hC', hid, hC, h, ht, hu]
     have hb := clippedArea_bound_low hlo h.le hhi
     convert hb using 1
     field_simp
-  · have hs1 : S ≤ 1 := by nlinarith [sq_nonneg C]
+  · have hs1 : S ≤ 1 := by nlinarith only [hcircle, hC, hS, sq_nonneg C]
     have hc : C / (1 + S) ≤ C / S / 2 := by
-      have hs' : 0 < 1 + S := by linarith
+      have hs' : 0 < 1 + S := by linarith only [hC, hS, hC']
       apply (div_le_iff₀ hs').2
       field_simp
-      nlinarith [mul_nonneg hC.le (sub_nonneg.mpr hs1)]
+      nlinarith only [hs1, mul_nonneg hC.le (sub_nonneg.mpr hs1)]
     have hid : 1 / C - (S / C - 11 / 10) ^ 2 * (C / S) =
         C / (1 + S) + 11 / 5 - (121 / 100) * (C / S) := by
       field_simp
-      nlinarith [hcircle]
+      nlinarith only [hcircle, hC]
     rw [hid]
     have hp : 0 < C / S := div_pos hC hS
-    linarith
+    linarith only [hc, hp]
 
 theorem rotationCalculation_area_estimate (ω : RotationCalculationAngle) :
     1 / Real.cos ω.val - (Real.tan ω.val - rotationCalculationMinimum ω) ^ 2 *
@@ -2020,7 +2020,7 @@ theorem rotationCalculationMinimum_lt_tan (ω : RotationCalculationAngle) :
     pow_le_pow_left₀ hC.le hC' 2
   have ht : (5 / 4 : ℝ) < Real.tan ω.val := by
     rw [Real.tan_eq_sin_div_cos, lt_div_iff₀ hC]
-    nlinarith [Real.sin_sq_add_cos_sq ω.val]
+    nlinarith only [hC', hC, hS, Real.sin_sq_add_cos_sq ω.val]
   unfold rotationCalculationMinimum
   split_ifs <;> linarith
 
@@ -2081,7 +2081,7 @@ theorem clippedCap_removed_pieces_disjoint {C S c d : ℝ}
   have hmul := mul_le_mul_of_nonneg_left hp.1 hC.le
   have hmul' := mul_le_mul_of_nonneg_left (le_of_lt hp.2) hS
   have hprod := mul_nonneg hd (by linarith : 0 ≤ 1 + S)
-  nlinarith
+  nlinarith only [hc, hq, hmul, hmul', hprod]
 
 private theorem mem_stripParallelogram_coordinates (ω : ℝ) (p : Point) :
     p ∈ (stripParallelogram ω).1 ↔
@@ -2192,7 +2192,7 @@ private theorem volume_rightRemovedTriangle (ω d : ℝ)
   have hcC : c * C = 1 - S := by
     rw [hgap, htan]
     field_simp [hC.ne']
-  have hS1 : S < 1 := by nlinarith [sq_pos_of_pos hC]
+  have hS1 : S < 1 := by nlinarith only [hcircle, hC, hS, sq_pos_of_pos hC]
   have hc0 : 0 < c := by
     have hcdiv : c = (1 - S) / C := by
       apply (eq_div_iff hC.ne').2
@@ -2206,13 +2206,13 @@ private theorem volume_rightRemovedTriangle (ω d : ℝ)
     field_simp [hC.ne']
   have hAC : A * C = 1 - b * C := by
     dsimp [A]
-    nlinarith [hcC, hbC]
+    nlinarith only [hcC, hbC]
   have hH0 : 0 ≤ H := by positivity
   have hH1 : H ≤ 1 := by
     dsimp [H, b]
     apply (div_le_iff₀ hS).2
     dsimp [b] at hbC
-    nlinarith
+    nlinarith only [hbC, hd0, hC]
   have hf : Measurable f := measurable_const
   have hg : Measurable g := by fun_prop
   have hfi : IntegrableOn f (Icc (0 : ℝ) H) :=
@@ -2228,7 +2228,7 @@ private theorem volume_rightRemovedTriangle (ω d : ℝ)
     dsimp [H, b] at hy
     dsimp [b] at hbC hAC
     have hy' := (le_div_iff₀ hS).1 hy.2
-    nlinarith
+    nlinarith only [hcC, hbC, hy']
   have hset : rightRemovedTriangle ω d =
       {p : Point | p 1 ∈ Icc (0 : ℝ) H ∧ p 0 ∈ Ioc (f (p 1)) (g (p 1))} := by
     ext p
@@ -2241,9 +2241,9 @@ private theorem volume_rightRemovedTriangle (ω d : ℝ)
       · dsimp [H, b]
         have hu : C * A + S * p 1 < 1 := by
           dsimp [A]
-          nlinarith [mul_lt_mul_of_pos_left hxA hC]
+          nlinarith only [hz, hxA, hC, mul_lt_mul_of_pos_left hxA hC]
         apply (le_div_iff₀ hS).2
-        nlinarith [hAC]
+        nlinarith only [hcC, hbC, hu, hAC]
       · simpa [f, A, add_comm]
       · dsimp [g]
         apply (le_div_iff₀ hC).2
@@ -2252,7 +2252,7 @@ private theorem volume_rightRemovedTriangle (ω d : ℝ)
       refine ⟨⟨⟨hy.1, hy.2.trans hH1⟩, ?_, ?_⟩, ?_⟩
       · have hA0 : 0 < A := by dsimp [A]; linarith
         dsimp [f, A] at hxA
-        nlinarith [mul_pos hC (lt_trans hA0 hxA)]
+        nlinarith only [hcC, hS1, hd0, hC, hxA, hS, hy, mul_pos hC (lt_trans hA0 hxA)]
       · dsimp [g] at hxU
         have := (le_div_iff₀ hC).1 hxU
         linarith
@@ -2387,7 +2387,7 @@ theorem clippedCap_area_formula (ω d : ℝ)
     field_simp [hC.ne']
   have hc : c * (1 + S) = C := by
     apply (mul_right_cancel₀ hC.ne')
-    nlinarith [hcC, Real.sin_sq_add_cos_sq ω]
+    nlinarith only [hcC, hS, hcC, Real.sin_sq_add_cos_sq ω]
   have hP := volume_stripParallelogram ω hC
   have hR := volume_rightRemovedTriangle ω d hω hd0 hdt
   have hL : volume (leftRemovedTriangle ω d) = ENNReal.ofReal T := by
@@ -2425,7 +2425,7 @@ theorem clippedCap_area_formula (ω d : ℝ)
     ENNReal.toReal_ofReal hT0] at hreal
   unfold ClassicalResults.area
   dsimp [T, C, S] at hreal ⊢
-  linarith
+  linarith only [hreal]
 
 theorem clippedCap_minimum_area (ω : RotationCalculationAngle) :
     ClassicalResults.area (clippedCap ω.val (rotationCalculationMinimum ω)) < 11 / 5 := by
@@ -2517,7 +2517,7 @@ theorem HasCapDensities.surfaceAreaMeasure_singleton_eq_zero_of_mem_Ioc
       ⟨by linarith [hx.1, Real.pi_pos], by linarith [hx.2]⟩)
     (show y + Real.pi / 2 ∈ Icc 0 Real.pi from
       ⟨by linarith [hy.1, Real.pi_pos], by linarith [hy.2]⟩) hxy
-  linarith
+  linarith only [heq]
 
 theorem capDensities_contact_eq (K : RightAngleCapSpace)
     (hK : ∃ r s, HasCapDensities K r s) :
@@ -2757,7 +2757,7 @@ private theorem CapSpace.mem_frontier_of_mem_upperBoundary {ω : ℝ}
       have hpω := (K.subset_capFan hpedge.1).1
       change 0 ≤ inner ℝ p (normalVector (ω : Real.Angle)) at hpω
       simp at *
-      nlinarith
+      nlinarith only [hpω, he, hcos]
     · change 0 ≤ inner ℝ q (normalVector ((Real.pi / 2 : ℝ) : Real.Angle))
       dsimp [q]
       rw [inner_add_left, inner_smul_left, inner_normalVector_normalVector]
@@ -2765,7 +2765,7 @@ private theorem CapSpace.mem_frontier_of_mem_upperBoundary {ω : ℝ}
       change 0 ≤ inner ℝ p (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) at hpT
       rw [Real.cos_sub]
       simp
-      nlinarith
+      nlinarith only [hpT, he, hsin]
   have hqball : (⟨q, hqfan⟩ : capFan ω) ∈ Metric.ball z ε := by
     change dist q p < ε
     simp only [q, dist_eq_norm, add_sub_cancel_left, norm_smul, norm_normalVector_real,
@@ -2875,19 +2875,19 @@ private theorem niche_coordinate_bounds {c s l r x y : ℝ}
     (hx : c * x + s * y < c * r + s - 1)
     (hz : -s * x + c * y < -s * l + c - 1) :
     l < x ∧ x < r ∧ y < (r - l) / 2 := by
-  have hc1 : c ≤ 1 := by nlinarith [sq_nonneg s]
-  have hs1 : s ≤ 1 := by nlinarith [sq_nonneg c]
-  have hsc : s * c ≤ 1 / 2 := by nlinarith [sq_nonneg (s - c)]
-  have hsum : 1 ≤ s + c := by nlinarith [mul_pos hs hc]
-  have hxlo : l < x := by nlinarith [mul_nonneg hc.le hy]
-  have hxhi : x < r := by nlinarith [mul_nonneg hs.le hy]
+  have hc1 : c ≤ 1 := by nlinarith only [hcircle, hc, sq_nonneg s]
+  have hs1 : s ≤ 1 := by nlinarith only [hcircle, hs, sq_nonneg c]
+  have hsc : s * c ≤ 1 / 2 := by nlinarith only [hcircle, sq_nonneg (s - c)]
+  have hsum : 1 ≤ s + c := by nlinarith only [hcircle, hs, hc, hs1, mul_pos hs hc]
+  have hxlo : l < x := by nlinarith only [hz, hc1, hc, hy, hs, mul_nonneg hc.le hy]
+  have hxhi : x < r := by nlinarith only [hx, hs1, hs, hy, hc, mul_nonneg hs.le hy]
   have h₁ := mul_lt_mul_of_pos_left hx hs
   have h₂ := mul_lt_mul_of_pos_left hz hc
   have hcomb : y < s * c * (r - l) + 1 - s - c := by
-    nlinarith [show s ^ 2 * y + c ^ 2 * y = y by nlinarith [hcircle]]
+    nlinarith only [hcircle, h₁, h₂, hy, show s ^ 2 * y + c ^ 2 * y = y by nlinarith [hcircle]]
   refine ⟨hxlo, hxhi, hcomb.trans_le ?_⟩
   have := mul_le_mul_of_nonneg_right hsc (sub_nonneg.mpr hlr)
-  linarith
+  linarith only [hsum, this]
 
 theorem horizontalMin_le (K : ConvexBody Point) {p : Point} (hp : p ∈ K) :
     horizontalMin K ≤ p 0 := by
@@ -2992,7 +2992,7 @@ theorem CapSpace.supportValue_horizontal_bounds {ω t : ℝ} (K : CapSpace ω)
     have hx := mul_le_mul_of_nonneg_left (le_horizontalMax K.val hp) hc
     have hy := mul_le_mul_of_nonneg_left (K.mem_horizontalStrip hp).2 hs
     simp [normalVector, frame, PiLp.inner_apply]
-    nlinarith
+    nlinarith only [hx, hy]
   · apply csSup_le (K.val.nonempty.image _)
     rintro _ ⟨p, hp, rfl⟩
     have hx := mul_le_mul_of_nonneg_left (horizontalMin_le K.val hp) hs
@@ -3016,7 +3016,7 @@ theorem CapSpace.horizontal_le_supportValue {ω t : ℝ} (K : CapSpace ω)
     simp [normalVector, frame, PiLp.inner_apply] at hinner
     change p 0 = horizontalMax K.val at hpmax
     rw [← hpmax]
-    nlinarith [mul_nonneg hs hy]
+    nlinarith only [hinner, hs, hy, mul_nonneg hs hy]
   · obtain ⟨p, hp, hpmin⟩ := hcompact.sInf_mem hne
     have hinner := inner_le_supportValue K.val hp ((t + Real.pi / 2 : ℝ) : Real.Angle)
     have hy := (K.mem_horizontalStrip hp).1
@@ -3024,7 +3024,7 @@ theorem CapSpace.horizontal_le_supportValue {ω t : ℝ} (K : CapSpace ω)
       -Real.Angle.coe_add] at hinner
     change p 0 = horizontalMin K.val at hpmin
     rw [← hpmin]
-    nlinarith [mul_nonneg hc hy]
+    nlinarith only [hinner, hc, hy, mul_nonneg hc hy]
 
 private theorem mem_niche_rectangle {ω t : ℝ} (K : CapSpace ω)
     (ht : t ∈ Set.Ioo 0 ω) {p : Point}
@@ -3264,7 +3264,7 @@ private theorem fst_tangent_le_of_mem_exposedEdge_add (K : ConvexBody Point) (t 
   have hqle := inner_le_supportValue K hq.1 (t : Real.Angle)
   have hsin := Real.sin_pos_of_pos_of_lt_pi hδ.1 (hδ.2.trans (by linarith [Real.pi_pos]))
   have hcos := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos, hδ.1], hδ.2⟩
-  nlinarith
+  nlinarith only [hcomp, hqle, hcos, hsin]
 
 private theorem tendsto_facePoint_right (K : ConvexBody Point) (t : ℝ) (q : ℝ → Point)
     (hq : ∀ s : ℝ, q s ∈ exposedEdge K (s : Real.Angle)) :
@@ -3288,7 +3288,7 @@ private theorem tendsto_facePoint_right (K : ConvexBody Point) (t : ℝ) (q : �
     apply ge_of_tendsto (hqs.inner tendsto_const_nhds)
     filter_upwards [hnear] with n hn
     have hn' : s n - t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2) := by
-      constructor <;> linarith [hn.1, hn.2]
+      constructor <;> linarith only [hn, hn.1, hn.2]
     simpa only [add_sub_cancel, Function.comp_apply] using
       fst_tangent_le_of_mem_exposedEdge_add K t (s n - t) hn'
         (by simpa only [add_sub_cancel, Function.comp_apply] using hq (s n))
@@ -3319,7 +3319,7 @@ private theorem tangent_le_snd_of_mem_exposedEdge_add (K : ConvexBody Point) (t 
     simpa using h
   have hcos : 0 < Real.cos δ := Real.cos_pos_of_mem_Ioo
     ⟨hδ.1, by linarith [Real.pi_pos, hδ.2]⟩
-  nlinarith
+  nlinarith only [hcomp, hqle, hcos, hsin]
 
 private theorem tendsto_facePoint_left (K : ConvexBody Point) (t : ℝ) (q : ℝ → Point)
     (hq : ∀ s : ℝ, q s ∈ exposedEdge K (s : Real.Angle)) :
@@ -3688,7 +3688,7 @@ theorem measurable_negativeVertex_coordinate (K : ConvexBody Point) {a b : ℝ}
     have hpos : (0 : ℝ) < (t : ℝ) - a := by linarith
     have hNle : (N : ℝ) ≤ (n : ℝ) := Nat.cast_le.2 hn
     have hlt : 1 / (n + 1 : ℝ) < (t : ℝ) - a := by
-      have h1 : 1 / ((t : ℝ) - a) < (n + 1 : ℝ) := by linarith
+      have h1 : 1 / ((t : ℝ) - a) < (n + 1 : ℝ) := by linarith only [hN, hNle]
       rw [div_lt_iff₀ (by positivity : (0 : ℝ) < (n + 1 : ℝ))]
       rw [div_lt_iff₀ hpos] at h1
       linarith
@@ -4715,7 +4715,7 @@ theorem tangentArm_convolution (K : RightAngleCapSpace) (t : ℝ) :
       (normalVector (t : Real.Angle)),
       real_inner_comm (edgeVertices K.val (t : Real.Angle)).1
         (normalVector (t : Real.Angle))]
-    linarith
+    linarith only [hproj]
   have hkernel := integral_sin_sub_eq_neg_inner_integral_tangentVector
     (surfaceAreaMeasure K.val) A id (t : Real.Angle) hu
   simp only [id_eq] at hkernel
@@ -5297,10 +5297,10 @@ theorem positiveArm_stieltjes_surface (K : RightAngleCapSpace) :
             ((fun s : Set.Icc (0 : ℝ) (Real.pi / 2) ↦ ((s : ℝ) : Real.Angle)) '' E)).toReal := by
   have hT : 0 < (Real.pi / 2) := by positivity
   obtain ⟨HA, PA, hHA, hPA, hmA⟩ := exists_positiveVertex_frame_products K.val hT
-    (by linarith [Real.pi_pos])
+    (by linarith only [hT, Real.pi_pos])
   obtain ⟨HC, PC, hHC, hPC, hmC⟩ := exists_positiveVertex_frame_products K.val
     (a := 0 + (Real.pi / 2)) (b := (Real.pi / 2) + (Real.pi / 2)) (by linarith)
-    (by linarith [Real.pi_pos])
+    (by linarith only [hT, Real.pi_pos])
   have hHC_support (t : Icc (0 + (Real.pi / 2)) ((Real.pi / 2) + (Real.pi / 2))) :
       HC.toFun t = supportValue K.val (((t : ℝ) : Real.Angle)) := by
     rw [hHC, (edgeVertices_fst_mem K.val (((t : ℝ) : Real.Angle))).2]
@@ -5718,8 +5718,8 @@ theorem oppositeSurfaceData_angleImage_eq_withDensity_of_openLeft (K : ConvexBod
   have hlt : ∀ n : ℕ, a + (b - a) / (n + 2) < b := by
     intro n
     have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    have h1 : (b - a) / ((n : ℝ) + 2) ≤ (b - a) / 2 := by gcongr; linarith
-    linarith
+    have h1 : (b - a) / ((n : ℝ) + 2) ≤ (b - a) / 2 := by gcongr; linarith only
+    linarith only [hab, h1]
   refine measure_angleImage_eq_of_iUnion (μ := (oppositeSurfaceData K).1)
     (J := fun n : ℕ ↦ Set.Ioc (a + (b - a) / (n + 2)) b)
     (ν := volume.withDensity (fun s ↦ ENNReal.ofReal (f s))) ?_ (fun n ↦ measurableSet_Ioc) ?_
@@ -5729,12 +5729,12 @@ theorem oppositeSurfaceData_angleImage_eq_withDensity_of_openLeft (K : ConvexBod
     have hmn' : ((m : ℝ)) ≤ n := Nat.cast_le.2 hmn
     have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m
     have h1 : (b - a) / ((n : ℝ) + 2) ≤ (b - a) / ((m : ℝ) + 2) := by gcongr
-    linarith
+    linarith only [h1]
   · intro n T hT hTsub
     refine oppositeSurfaceData_angleImage_eq_withDensity K (hlt n) (by linarith [hpos n])
       F f g hF hg (fun s hs ↦ hgnn s ⟨by linarith [hs.1, hpos n], hs.2⟩)
       (fun s hs ↦ hfg s ⟨by linarith [hs.1, hpos n], hs.2⟩)
-      (fun s hs ↦ hvertex s ⟨by linarith [hs.1, hpos n], hs.2⟩) hT hTsub
+      (fun s hs ↦ hvertex s ⟨by linarith only [hs, hpos, hs.1, hpos n], hs.2⟩) hT hTsub
   · intro s hs
     obtain ⟨n, hn⟩ := exists_nat_div_add_two_lt (d := b - a) (e := s - a)
       (by linarith [(hSsub hs).1])
@@ -5767,7 +5767,7 @@ theorem oppositeSurfaceData_angleImage_eq_withDensity_of_openRight (K : ConvexBo
     have hmn' : ((m : ℝ)) ≤ n := Nat.cast_le.2 hmn
     have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m
     have h1 : (b - a) / ((n : ℝ) + 2) ≤ (b - a) / ((m : ℝ) + 2) := by gcongr
-    linarith
+    linarith only [h1]
   · intro n T hT hTsub
     refine oppositeSurfaceData_angleImage_eq_withDensity K (hlt n) (by linarith [hpos n])
       F f g hF hg (fun s hs ↦ hgnn s ⟨hs.1, by linarith [hs.2, hpos n]⟩)
@@ -7069,7 +7069,7 @@ private theorem tangentLineCoordinate_le (K : ConvexBody Point) {t s : ℝ}
         Real.cos (s - t) := by
     field_simp [hsin.ne]
   rw [hc]
-  nlinarith
+  nlinarith only [hbound]
 
 private theorem tangentLineCoordinate_eq_of_mem_support (K : ConvexBody Point) {t s : ℝ}
     (hs : s ∈ Ioo (t - Real.pi) t) {p : Point}
@@ -7301,7 +7301,7 @@ theorem tangentLinePath_segment_area (K : ConvexBody Point) (t a b : ℝ)
         dsimp [r]
         constructor
         · exact le_add_of_nonneg_right (mul_nonneg hu.1 (sub_nonneg.mpr hAB))
-        · nlinarith [mul_le_mul_of_nonneg_right hu.2 (sub_nonneg.mpr hAB)]
+        · nlinarith only [hu, hAB, mul_le_mul_of_nonneg_right hu.2 (sub_nonneg.mpr hAB)]
       have hrange : r ∈ Set.range Q := by simpa [A, B, hQrange] using hr
       obtain ⟨s, hs⟩ := hrange
       refine ⟨s, ?_⟩
@@ -7622,10 +7622,10 @@ theorem convexBoundaryArc_inter_segment_eq_endpoints_of_cut
         simp only [map_sub, map_one, RCLike.conj_to_real] at hxEq
         have hPEq : inner ℝ P (normalVector (s : Real.Angle)) =
             supportValue K' (s : Real.Angle) := by
-          nlinarith
+          nlinarith only [hxEq, hrpos, hQLe, hrlt, hPLe]
         have hQEq : inner ℝ Q (normalVector (s : Real.Angle)) =
             supportValue K' (s : Real.Angle) := by
-          nlinarith
+          nlinarith only [hPLe, hxEq, hrpos, hPEq, hQLe]
         have hPs : P ∈ exposedEdge K' (s : ℝ) := ⟨hPK, hPEq⟩
         have hQs : Q ∈ exposedEdge K' (s : ℝ) := ⟨hQK, hQEq⟩
         have hos : inner ℝ (Q - P) (normalVector (s : Real.Angle)) = 0 := by
@@ -7647,11 +7647,11 @@ theorem convexBoundaryArc_inter_segment_eq_endpoints_of_cut
             inner_normalVector_self]
         have htupper : t < a + Real.pi := lt_trans htb hba
         have hlower : -(2 * Real.pi) < s - (t + Real.pi) := by
-          nlinarith [hs.1, htupper]
+          nlinarith only [htb, hba, hs, hs.1, htupper]
         have hupper : s - (t + Real.pi) < 2 * Real.pi := by
-          nlinarith [hs.2, hat, Real.pi_pos]
+          nlinarith only [hat, htb, hba, hs, hs.2, Real.pi_pos]
         have := (Real.cos_eq_one_iff_of_lt_of_lt hlower hupper).mp hcos
-        have hbtpi : b < t + Real.pi := by nlinarith [hba, hat]
+        have hbtpi : b < t + Real.pi := by nlinarith only [hat, hba]
         linarith [hs.2, hbtpi]
     · right
       simpa [hQ] using hxQ
@@ -7996,7 +7996,7 @@ private theorem surfaceAreaMeasure_openArc_eq_zero_of_convexBoundaryArc_eq_singl
     exact hxArc
   have hunion_nonempty : (⋃ t ∈ E, exposedEdge K t).Nonempty := by
     let r := (a + b) / 2
-    have hr : r ∈ Set.Ioo a b := by dsimp [r]; constructor <;> linarith
+    have hr : r ∈ Set.Ioo a b := by dsimp [r]; constructor <;> linarith only [hab]
     obtain ⟨x, hx⟩ := exposedEdge_nonempty K (r : Real.Angle)
     exact ⟨x, Set.mem_iUnion.2 ⟨(r : Real.Angle), Set.mem_iUnion.2
       ⟨⟨r, hr, rfl⟩, hx⟩⟩⟩
@@ -8062,7 +8062,7 @@ private theorem exists_pos_smul_tangentVector_of_cut
     linarith
   have hdnonneg : 0 ≤ d := by
     rw [hdecomp, real_inner_smul_left, htana] at hinner
-    nlinarith
+    nlinarith only [hinner, hsin]
   have hdne : d ≠ 0 := by
     intro hd
     apply hne
@@ -8317,7 +8317,7 @@ private theorem terminal_surface_term_eq_segmentArea_of_cut
     have htangent_norm : ‖tangentVector (t : Real.Angle)‖ = 1 := by
       have hsq : ‖tangentVector (t : Real.Angle)‖ ^ 2 = 1 := by
         rw [← real_inner_self_eq_norm_sq, inner_tangentVector_self]
-      nlinarith [norm_nonneg (tangentVector (t : Real.Angle))]
+      nlinarith only [hsq, norm_nonneg (tangentVector (t : Real.Angle))]
     rw [Measure.real, (surfaceAreaMeasure_atom_length K θ).1, hterminal',
       MeasureTheory.hausdorffMeasure_segment, edist_dist]
     simp only [dist_eq_norm, sub_eq_add_neg]
@@ -8410,7 +8410,7 @@ private theorem jordanArcArea_eq_integral_of_cut_interior_nonempty
   have hterminalArea := terminal_surface_term_eq_segmentArea_of_cut K hPt hQt hterminal
     hd hdir
   rw [hAarea, hsplit] at hxarea
-  linarith
+  linarith only [hxarea, hterminalArea]
 
 private theorem convexArcArea_eq_integral_of_cut_interior_nonempty
     (K K' : ConvexBody Point) {a b t c d α β : ℝ} {P Q : Point}
@@ -8459,7 +8459,7 @@ private theorem integral_openArc_eq_segmentArea_of_segment
   have htangent_norm : ‖tangentVector (t : Real.Angle)‖ = 1 := by
     have hsq : ‖tangentVector (t : Real.Angle)‖ ^ 2 = 1 := by
       rw [← real_inner_self_eq_norm_sq, inner_tangentVector_self]
-    nlinarith [norm_nonneg (tangentVector (t : Real.Angle))]
+    nlinarith only [hsq, norm_nonneg (tangentVector (t : Real.Angle))]
   have hdist : dist P Q = d := by
     rw [dist_eq_norm, show P - Q = -(Q - P) by module, norm_neg, hdir,
       norm_smul, htangent_norm, mul_one, Real.norm_eq_abs, abs_of_pos hd]
@@ -8749,7 +8749,7 @@ theorem convexArc_bilinear_computation (a b : ℝ) (hab : a < b) (hba : b < a + 
   have harea := (convexArc_area a b hab hba).2.1 K
   have hK := hcross1 K K
   rw [harea]
-  linarith
+  linarith only [hK]
 
 /-- Antisymmetry of the vertex cross Stieltjes integral over the open interval, up to the two
 endpoint corrections: the negative vertices at `b` and the positive vertices at `a`. -/
@@ -8790,7 +8790,7 @@ theorem openIntervalCrossIntegral_antisymm {a b : ℝ} (hab : a < b)
   have k01 := key 0 1
   have k10 := key 1 0
   simp only [openIntervalCrossIntegral, segmentArea, planeCrossProduct]
-  linarith
+  linarith only [k01, k10]
 
 end MovingSofa
 
@@ -9162,7 +9162,7 @@ private theorem isPathConcatenation_concatThreeUnitPaths_jordan
         simpa [cuts, Matrix.cons_val_zero, Matrix.cons_val_one] using t.property
       refine ⟨⟨2 * (t : ℝ), by
         change (0 : ℝ) ≤ 2 * (t : ℝ) ∧ 2 * (t : ℝ) ≤ 1
-        constructor <;> nlinarith [ht.1, ht.2]⟩, ?_⟩
+        constructor <;> nlinarith only [h01, h12, ht, ht.1, ht.2]⟩, ?_⟩
       apply Subtype.ext
       change 2 * (t : ℝ) / 2 = t
       ring
@@ -9185,7 +9185,7 @@ private theorem isPathConcatenation_concatThreeUnitPaths_jordan
         simpa [cuts, Matrix.cons_val_zero, Matrix.cons_val_one] using t.property
       refine ⟨⟨2 * (t : ℝ) - 1, by
         change (0 : ℝ) ≤ 2 * (t : ℝ) - 1 ∧ 2 * (t : ℝ) - 1 ≤ 1
-        constructor <;> nlinarith [ht.1, ht.2]⟩, ?_⟩
+        constructor <;> nlinarith only [h01, h12, ht, ht.1, ht.2]⟩, ?_⟩
       apply Subtype.ext
       change (1 + (2 * (t : ℝ) - 1)) / 2 = t
       ring
@@ -9284,7 +9284,7 @@ private theorem segment_fst_supportingIntersection_inter_body
         (continuous_id.inner continuous_const)).bddAbove ⟨_, hzedge, rfl⟩
     rw [hO, inner_add_left, real_inner_smul_left, real_inner_smul_left,
       inner_add_left, real_inner_smul_left, inner_tangentVector_self] at hzle
-    have hr0 : r = 0 := by nlinarith [hr.1]
+    have hr0 : r = 0 := by nlinarith only [hr, hzle, hd, hr.1]
     simp [hr0]
   · intro z hz
     have hzP : z = P := by simpa [P] using hz
@@ -9325,7 +9325,7 @@ private theorem segment_supportingIntersection_snd_inter_body
         (continuous_id.inner continuous_const)).bddBelow ⟨_, hzedge, rfl⟩
     rw [hO, inner_add_left, real_inner_smul_left, real_inner_smul_left,
       inner_sub_left, real_inner_smul_left, inner_tangentVector_self] at hzge
-    have hr1 : r = 1 := by nlinarith [hr.2]
+    have hr1 : r = 1 := by nlinarith only [hzge, hd, hr, hr.2]
     simp [hr1]
   · intro z hz
     have hzQ : z = Q := by simpa [Q] using hz
@@ -9484,7 +9484,7 @@ private theorem brokenSupportPath_injective
     apply Subtype.ext
     have := congrArg Subtype.val heq
     norm_num at this ⊢
-    linarith
+    linarith only [this]
   · have hmem : (Path.segment P O) ⟨2 * (s : ℝ), by constructor <;> linarith
         [s.property.1, s.property.2]⟩ ∈ segment ℝ P O ∩ segment ℝ O Q := by
       constructor
@@ -9500,7 +9500,7 @@ private theorem brokenSupportPath_injective
       have heq := path_segment_injective hOQne (hst.symm.trans (hO.trans (Path.source _).symm))
       exact congrArg Subtype.val heq
     apply Subtype.ext
-    linarith
+    linarith only [ht, ht0]
   · have hmem : (Path.segment P O) ⟨2 * (t : ℝ), by constructor <;> linarith
         [t.property.1, t.property.2]⟩ ∈ segment ℝ P O ∩ segment ℝ O Q := by
       constructor
@@ -9516,12 +9516,12 @@ private theorem brokenSupportPath_injective
       have heq := path_segment_injective hOQne (hst.trans (hO.trans (Path.source _).symm))
       exact congrArg Subtype.val heq
     apply Subtype.ext
-    linarith
+    linarith only [hs, hs0]
   · have heq := path_segment_injective hOQne hst
     apply Subtype.ext
     have := congrArg Subtype.val heq
     norm_num at this ⊢
-    linarith
+    linarith only [this]
 
 private theorem brokenSupportPath_range
     (K : ConvexBody Point) (a b : ℝ) :
@@ -9742,7 +9742,7 @@ private theorem reparam_support_segments_eq_brokenSupportPath
   by_cases ht : (t : ℝ) ≤ 1 / 2
   · simp only [Path.trans_apply, dite_eq_left ht]
     unfold Function.concatUnitIntervals
-    rw [ite_eq_left (by linarith)]
+    rw [ite_eq_left (by linarith only [ht])]
     congr 1
     apply Subtype.ext
     simp only [Set.coe_projIcc]
@@ -9840,7 +9840,7 @@ private theorem inner_midpoint_normal_pos {a b t : ℝ}
       (normalVector (t : Real.Angle)) := by
   rw [inner_normalVector_normalVector]
   apply Real.cos_pos_of_mem_Ioo
-  constructor <;> linarith [ht.1, ht.2]
+  constructor <;> linarith only [hba, ht, ht.1, ht.2]
 
 private theorem sub_pos_midpoint_normal_inner_lt_support
     (K : ConvexBody Point) {a b r : ℝ} (hab : a < b) (hba : b < a + Real.pi)
@@ -9855,7 +9855,7 @@ private theorem sub_pos_midpoint_normal_inner_lt_support
     exact Set.mem_iInter₂.mp hp t ht
   rw [inner_sub_left, real_inner_smul_left]
   have hdot := inner_midpoint_normal_pos hab hba ht
-  nlinarith
+  nlinarith only [hple, hr, hdot]
 
 private theorem brokenSupportPath_mem_support_eq
     (K : ConvexBody Point) {a b : ℝ} (hab : a < b) (hba : b < a + Real.pi) {p : Point}
@@ -10590,7 +10590,7 @@ theorem curveArea_variation (a b : ℝ) (hab : a ≤ b) :
   rw [hd, coordinateIntegral_difference, coordinateIntegral_difference]
   simp only [continuousBVCoordinate] at h01 h10
   simp only [segmentArea, planeCrossProduct]
-  linarith
+  linarith only [hab, h01, h10]
 
 private theorem curveAreaFunctional_eq_coordinateIntegral {a b : ℝ}
     (x : ContinuousBVPaths a b) :

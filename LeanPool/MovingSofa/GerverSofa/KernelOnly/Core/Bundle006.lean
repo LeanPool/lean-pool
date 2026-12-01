@@ -732,75 +732,35 @@ def rhoC (t : ℝ) : ℝ :=
   else
     0
 
-private theorem b1_lower : (-53 / 100 : ℝ) ≤ params.b1 := by
-  have hp := params_mem
-  dsimp [Romik.box, qR] at hp
-  have h :
-      ((-52762459802678462416060380937 : ℝ) /
-        100000000000000000000000000000) ≤ params.b1 := by
-    aesop
-  norm_num at h ⊢
-  linarith
+private theorem coarsePhaseCoefficientBounds :
+    (-53 / 100 : ℝ) ≤ params.b1 ∧ params.b1 ≤ (-1 / 2 : ℝ) ∧
+      (9 / 10 : ℝ) ≤ params.b2 ∧ (3 / 5 : ℝ) ≤ params.c1 ∧
+      (-1 : ℝ) ≤ params.c2 ∧ (13 / 10 : ℝ) ≤ params.d1 ∧ (-53 / 100 : ℝ) ≤ params.d2 := by
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
+    b1Lower, b1Upper, b2Lower, -, c1Lower, -, c2Lower, -, d1Lower, -, d2Lower, -⟩ := params_mem
+  refine ⟨le_trans ?_ b1Lower, le_trans b1Upper ?_, le_trans ?_ b2Lower, le_trans ?_ c1Lower,
+    le_trans ?_ c2Lower, le_trans ?_ d1Lower, le_trans ?_ d2Lower⟩ <;> norm_num [qR]
 
-private theorem b1_upper : params.b1 ≤ (-1 / 2 : ℝ) := by
-  have hp := params_mem
-  dsimp [Romik.box, qR] at hp
-  have h : params.b1 ≤
-      ((-52762459802678462416040380937 : ℝ) /
-        100000000000000000000000000000) := by
-    aesop
-  norm_num at h ⊢
-  linarith
+private theorem b1_lower : (-53 / 100 : ℝ) ≤ params.b1 :=
+  coarsePhaseCoefficientBounds.1
 
-private theorem b2_lower : (9 / 10 : ℝ) ≤ params.b2 := by
-  have hp := params_mem
-  dsimp [Romik.box, qR] at hp
-  have h :
-      ((92025838516063762289360579501 : ℝ) /
-        100000000000000000000000000000) ≤ params.b2 := by
-    aesop
-  norm_num at h ⊢
-  linarith
+private theorem b1_upper : params.b1 ≤ (-1 / 2 : ℝ) :=
+  coarsePhaseCoefficientBounds.2.1
 
-private theorem c1_lower : (3 / 5 : ℝ) ≤ params.c1 := by
-  have hp := params_mem
-  dsimp [Romik.box, qR] at hp
-  have h :
-      ((313022761424232933776114655193 : ℝ) /
-        500000000000000000000000000000) ≤ params.c1 := by
-    aesop
-  norm_num at h ⊢
-  linarith
+private theorem b2_lower : (9 / 10 : ℝ) ≤ params.b2 :=
+  coarsePhaseCoefficientBounds.2.2.1
 
-private theorem c2_lower : (-1 : ℝ) ≤ params.c2 := by
-  have hp := params_mem
-  dsimp [Romik.box, qR] at hp
-  have h :
-      ((-151160128631428920268654781 : ℝ) /
-        160000000000000000000000000) ≤ params.c2 := by
-    aesop
-  norm_num at h ⊢
-  linarith
+private theorem c1_lower : (3 / 5 : ℝ) ≤ params.c1 :=
+  coarsePhaseCoefficientBounds.2.2.2.1
 
-private theorem d1_lower : (13 / 10 : ℝ) ≤ params.d1 := by
-  have hp := params_mem
-  dsimp [Romik.box, qR] at hp
-  have h :
-      ((1641278451780291167220080819 : ℝ) /
-        1250000000000000000000000000) ≤ params.d1 := by
-    aesop
-  norm_num at h ⊢
-  linarith
+private theorem c2_lower : (-1 : ℝ) ≤ params.c2 :=
+  coarsePhaseCoefficientBounds.2.2.2.2.1
 
-private theorem d2_lower : (-53 / 100 : ℝ) ≤ params.d2 := by
-  have hp := params_mem
-  dsimp [Romik.box, qR] at hp
-  have h :
-      ((-105076534082910887440587258861 : ℝ) /
-        200000000000000000000000000000) ≤ params.d2 := by
-    aesop
-  norm_num at h ⊢
-  linarith
+private theorem d1_lower : (13 / 10 : ℝ) ≤ params.d1 :=
+  coarsePhaseCoefficientBounds.2.2.2.2.2.1
+
+private theorem d2_lower : (-53 / 100 : ℝ) ≤ params.d2 :=
+  coarsePhaseCoefficientBounds.2.2.2.2.2.2
 
 private theorem theta_lower_crude : (2 / 3 : ℝ) ≤ params.theta := by
   have h := theta_bounds.1
@@ -2610,13 +2570,8 @@ private theorem a1_lower : (6 / 5 : ℝ) ≤ params.a1 := by
   linarith
 
 private theorem k51_lower : (-11 / 10 : ℝ) ≤ params.k51 := by
-  have hp := params_mem
-  dsimp [Romik.box] at hp
-  have hlo :
-      qR (-20344080735756291713874857283) 20000000000000000000000000000 ≤ params.k51 := by
-    aesop
-  norm_num [qR] at hlo ⊢
-  linarith
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, lower, -⟩ := params_mem
+  exact le_trans (by norm_num [qR]) lower
 
 private theorem endpointGap_nonneg : 0 ≤ 3 * params.a1 + params.k51 - 1 := by
   nlinarith [a1_lower, k51_lower]
@@ -3257,24 +3212,22 @@ theorem path_core_y_pos {t : ℝ} (ht : t ∈ Icc params.phi tau) :
 
 /-! A compact phase-2 lower bound for the reflected contact `D`.  It is also
 used, by the exact phase-2/phase-4 reflection, to control the late `B` arc. -/
-private theorem b1_lower_crude : (-53 / 100 : ℝ) ≤ params.b1 := by
-  have hb := PartB.b1_contains.1
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at hb ⊢
-  linarith
+private theorem b1_lower_crude : (-53 / 100 : ℝ) ≤ params.b1 :=
+  Stage2.b1_lower
 
-private theorem theta_upper_crude : params.theta ≤ (7 / 10 : ℝ) := by
-  have h := theta_bounds.2
-  norm_num at h ⊢
-  linarith
+private theorem theta_upper_crude : params.theta ≤ (7 / 10 : ℝ) :=
+  Stage2.theta_upper_crude
+
+private theorem k22_sub_b1_sub_one_strict :
+    0 < params.k22 - params.b1 - 1 := by
+  obtain ⟨-, -, -, -, -, -, k22Lower, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
+    b1Upper, -⟩ := params_mem
+  norm_num [qR] at k22Lower b1Upper ⊢
+  linarith only [k22Lower, b1Upper]
 
 private theorem k22_sub_b1_sub_one_nonneg :
-    0 ≤ params.k22 - params.b1 - 1 := by
-  have hk := PartB.k22_contains.1
-  have hb := PartB.b1_contains.2
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at hk hb ⊢
-  linarith
+    0 ≤ params.k22 - params.b1 - 1 :=
+  k22_sub_b1_sub_one_strict.le
 
 private theorem phase2_D_y_nonneg {t : ℝ}
     (ht0 : 0 ≤ t) (htθ : t ≤ params.theta) :
@@ -3381,12 +3334,8 @@ theorem B_y_nonneg {t : ℝ} (ht : t ∈ Icc eta T) : 0 ≤ (B t).2 := by
 and `Ico`.  These statements are used only for topology of the strict vertical
 fills; the existing closed-interval nonnegativity theorems remain unchanged. -/
 private theorem k22_sub_b1_sub_one_pos :
-    0 < params.k22 - params.b1 - 1 := by
-  have hk := PartB.k22_contains.1
-  have hb := PartB.b1_contains.2
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at hk hb ⊢
-  linarith
+    0 < params.k22 - params.b1 - 1 :=
+  k22_sub_b1_sub_one_strict
 
 private theorem phase2_D_y_pos {t : ℝ}
     (ht0 : 0 ≤ t) (htθ : t ≤ params.theta) :
@@ -3537,11 +3486,8 @@ private theorem b1_upper_crude : params.b1 ≤ (-527 / 1000 : ℝ) := by
     CertificateManifest.z22, CertificateManifest.q] at h ⊢
   linarith
 
-private theorem b2_lower_crude : (9 / 10 : ℝ) ≤ params.b2 := by
-  have h := PartB.b2_contains.1
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at h ⊢
-  linarith
+private theorem b2_lower_crude : (9 / 10 : ℝ) ≤ params.b2 :=
+  Stage2.b2_lower
 
 private theorem b2_upper_921 : params.b2 ≤ (921 / 1000 : ℝ) := by
   have h := PartB.b2_contains.2
@@ -3639,7 +3585,7 @@ private theorem phase2_U_phi_formula {t : ℝ}
           t ^ 2 * Real.sin t ^ 2 * (1 / 4 : ℝ) =
           t ^ 2 * (1 / 4 : ℝ) * (Real.cos t ^ 2 + Real.sin t ^ 2) := by ring
       _ = t ^ 2 * (1 / 4 : ℝ) := by rw [hunit]; ring
-  linarith [hb1collapse, hb2collapse, ht2collapse]
+  linarith only [hb1collapse, hb2collapse, ht2collapse]
 private theorem phase2_U_phi_nonneg {t : ℝ}
     (ht : t ∈ Icc params.phi params.theta) :
     0 ≤ Stage2.UValue params.phi t := by
@@ -4385,27 +4331,19 @@ open Stage2
 
 noncomputable section
 
-private theorem phi_upper_twentieth : params.phi ≤ (1 / 20 : ℝ) := by
-  have h := phi_bounds.2
-  norm_num at h ⊢
-  linarith
+private theorem phi_upper_twentieth : params.phi ≤ (1 / 20 : ℝ) :=
+  phi_upper_crude
 
 private theorem a1_lower_six_fifths : (6 / 5 : ℝ) ≤ params.a1 := by
   have h := Romik.a1_lower_bound_of_mem_box params_mem
   norm_num at h ⊢
   linarith
 
-private theorem b1_upper_neg_half : params.b1 ≤ (-1 / 2 : ℝ) := by
-  have h := PartB.b1_contains.2
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at h ⊢
-  linarith
+private theorem b1_upper_neg_half : params.b1 ≤ (-1 / 2 : ℝ) :=
+  Stage2.b1_upper
 
-private theorem d1_lower_thirteen_tenths : (13 / 10 : ℝ) ≤ params.d1 := by
-  have h := PartB.d1_contains.1
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at h ⊢
-  linarith
+private theorem d1_lower_thirteen_tenths : (13 / 10 : ℝ) ≤ params.d1 :=
+  Stage2.d1_lower
 
 private theorem T_lt_eight_fifths : T < (8 / 5 : ℝ) := by
   have hp := ExactReplay.piI_contains_pi
@@ -4616,25 +4554,14 @@ open Stage2
 
 noncomputable section
 
-private theorem b1_upper_neg_half_turn : params.b1 ≤ (-1 / 2 : ℝ) := by
-  have h := PartB.b1_contains.2
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at h ⊢
-  linarith
+private theorem b1_upper_neg_half_turn : params.b1 ≤ (-1 / 2 : ℝ) :=
+  b1_upper_neg_half
 
-private theorem d1_lower_thirteen_tenths_turn : (13 / 10 : ℝ) ≤ params.d1 := by
-  have h := PartB.d1_contains.1
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at h ⊢
-  linarith
+private theorem d1_lower_thirteen_tenths_turn : (13 / 10 : ℝ) ≤ params.d1 :=
+  d1_lower_thirteen_tenths
 
-private theorem T_lt_eight_fifths_turn : T < (8 / 5 : ℝ) := by
-  have hp := ExactReplay.piI_contains_pi
-  have hhi : Real.pi ≤ (ExactReplay.piI.hi : ℝ) := hp.2
-  have h32 : (ExactReplay.piI.hi : ℝ) < (16 / 5 : ℝ) := by
-    norm_num [ExactReplay.piI, ExactReplay.q]
-  dsimp [T]
-  linarith
+private theorem T_lt_eight_fifths_turn : T < (8 / 5 : ℝ) :=
+  T_lt_eight_fifths
 
 /-! The next six statements expose the coefficient-derivative signs used in
 the manuscript's tangent-angle argument.  They are deliberately stated for
@@ -5773,15 +5700,11 @@ namespace Stage4
 open Set
 
 private theorem phi_le_one_twentieth_diag :
-    params.phi ≤ (1 / 20 : ℝ) := by
-  have h := phi_bounds.2
-  norm_num at h ⊢
-  linarith
+    params.phi ≤ (1 / 20 : ℝ) :=
+  phi_upper_twentieth
 
-private theorem a1_lower_diag : (6 / 5 : ℝ) ≤ params.a1 := by
-  have h := Romik.a1_lower_bound_of_mem_box params_mem
-  norm_num at h ⊢
-  linarith
+private theorem a1_lower_diag : (6 / 5 : ℝ) ≤ params.a1 :=
+  a1_lower_six_fifths
 
 private theorem a1_upper_diag : params.a1 ≤ (5 / 4 : ℝ) := by
   have h := PartB.a1_contains.2
@@ -5812,27 +5735,8 @@ private theorem phase1_alpha_lower {s : ℝ}
 
 private theorem phase1_alpha_nonpos_diag {s : ℝ}
     (hs0 : 0 ≤ s) (hs20 : s ≤ (1 / 20 : ℝ)) :
-    (Romik.alphaBeta1 params s).1 ≤ 0 := by
-  have hpi : s ≤ Real.pi := by
-    nlinarith [Real.pi_gt_three]
-  have hsin0 : 0 ≤ Real.sin s :=
-    Real.sin_nonneg_of_nonneg_of_le_pi hs0 hpi
-  have hsinLower := Real.sin_ge_sub_cube hs0
-  have hcosLower : 1 - s ^ 2 / 2 ≤ Real.cos s :=
-    Real.one_sub_sq_div_two_le_cos
-  have hquad : 0 ≤ s * ((1 / 20 : ℝ) - s) :=
-    mul_nonneg hs0 (sub_nonneg.mpr hs20)
-  have hcube : 0 ≤ s ^ 2 * ((1 / 20 : ℝ) - s) :=
-    mul_nonneg (sq_nonneg s) (sub_nonneg.mpr hs20)
-  have hcoef : (12 / 5 : ℝ) ≤ 2 * params.a1 := by
-    nlinarith [a1_lower_diag]
-  have hmul : (12 / 5 : ℝ) * Real.sin s ≤
-      2 * params.a1 * Real.sin s :=
-    mul_le_mul_of_nonneg_right hcoef hsin0
-  have ha2 := Romik.a2_eq_neg_quarter_of_equations params_equations
-  dsimp [Romik.alphaBeta1]
-  rw [ha2]
-  nlinarith [hsinLower, hcosLower, hquad, hcube, hmul]
+    (Romik.alphaBeta1 params s).1 ≤ 0 :=
+  alphaBeta1_fst_nonpos_small hs0 hs20
 
 private theorem phase1_beta_lower {s : ℝ}
     (hs0 : 0 ≤ s) (hs20 : s ≤ (1 / 20 : ℝ)) :
@@ -6041,10 +5945,8 @@ private theorem diagPhaseB5_eq_B {r : ℝ} (hr : r ∈ Icc tau T) :
         not_le.mpr (lt_trans (lt_trans theta_lt_eta eta_lt_tau) h),
         not_le.mpr hetaRaw, not_le.mpr htauRaw, eta, tau, T]
 
-private theorem theta_upper_diag : params.theta ≤ (689 / 1000 : ℝ) := by
-  have h := theta_bounds.2
-  norm_num at h ⊢
-  linarith
+private theorem theta_upper_diag : params.theta ≤ (689 / 1000 : ℝ) :=
+  theta_upper_689
 
 private theorem halfT_le_eta_sub_phi : T / 2 ≤ eta - params.phi := by
   have hp : (157 / 50 : ℝ) < Real.pi := by
@@ -6054,15 +5956,11 @@ private theorem halfT_le_eta_sub_phi : T / 2 ≤ eta - params.phi := by
   dsimp [eta, T]
   nlinarith [theta_upper_diag, phi_le_one_twentieth_diag]
 
-private theorem d1_upper_diag : params.d1 ≤ (33 / 25 : ℝ) := by
-  have h := PartB.d1_contains.2
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at h ⊢
-  linarith
+private theorem d1_upper_diag : params.d1 ≤ (33 / 25 : ℝ) :=
+  d1_upper_33_25
 
-private theorem eta_lower_diag : (4 / 5 : ℝ) ≤ eta := by
-  dsimp [eta, T]
-  nlinarith [Real.pi_gt_three, theta_upper_diag]
+private theorem eta_lower_diag : (4 / 5 : ℝ) ≤ eta :=
+  eta_lower_four_fifths
 
 private theorem phaseB4_coeff_nonpos_diag {r : ℝ} (hr : eta ≤ r) :
     params.d1 - r / 2 - 1 ≤ 0 := by
@@ -7188,41 +7086,17 @@ private theorem cos_pos_physical {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) T) :
     ⟨by linarith [Real.pi_pos, ht.1], by simpa [T] using ht.2⟩
 
 private theorem phi_upper_twentieth_membership :
-    params.phi ≤ (1 / 20 : ℝ) := by
-  have h := phi_bounds.2
-  norm_num at h ⊢
-  linarith
+    params.phi ≤ (1 / 20 : ℝ) :=
+  phi_upper_twentieth
 
 private theorem a1_lower_six_fifths_membership :
-    (6 / 5 : ℝ) ≤ params.a1 := by
-  have h := Romik.a1_lower_bound_of_mem_box params_mem
-  norm_num at h ⊢
-  linarith
+    (6 / 5 : ℝ) ≤ params.a1 :=
+  a1_lower_six_fifths
 
 private theorem alphaBeta1_snd_nonneg_early {s : ℝ}
     (hs0 : 0 ≤ s) (hs20 : s ≤ (1 / 20 : ℝ)) :
-    0 ≤ (Romik.alphaBeta1 params s).2 := by
-  have hpi : s ≤ Real.pi := by
-    nlinarith [Real.pi_gt_three]
-  have hsin0 : 0 ≤ Real.sin s :=
-    Real.sin_nonneg_of_nonneg_of_le_pi hs0 hpi
-  have hsinUpper := Real.sin_le hs0
-  have hcosLower : 1 - s ^ 2 / 2 ≤ Real.cos s :=
-    Real.one_sub_sq_div_two_le_cos
-  have hcos0 : 0 ≤ Real.cos s := by
-    apply Real.cos_nonneg_of_mem_Icc
-    constructor <;> nlinarith [Real.pi_gt_three]
-  have hquad : 0 ≤ s * ((1 / 20 : ℝ) - s) :=
-    mul_nonneg hs0 (sub_nonneg.mpr hs20)
-  have hcoef : (12 / 5 : ℝ) ≤ 2 * params.a1 := by
-    nlinarith [a1_lower_six_fifths_membership]
-  have hmul : (12 / 5 : ℝ) * Real.cos s ≤
-      2 * params.a1 * Real.cos s :=
-    mul_le_mul_of_nonneg_right hcoef hcos0
-  have ha2 := Romik.a2_eq_neg_quarter_of_equations params_equations
-  dsimp [Romik.alphaBeta1]
-  rw [ha2]
-  nlinarith [hsinUpper, hcosLower, hquad, hmul]
+    0 ≤ (Romik.alphaBeta1 params s).2 :=
+  alphaBeta1_snd_nonneg_small hs0 hs20
 
 private theorem beta_nonneg_early {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) params.theta) : 0 ≤ beta t := by
@@ -7499,40 +7373,23 @@ private theorem dot_fixed_hasDerivAt_frontier
     HasDerivAt (fun s => dot (f s) w) (dot df w) t :=
   dot_fixed_hasDerivAt h w
 
-private theorem b1_lower_frontier : (-53 / 100 : ℝ) ≤ params.b1 := by
-  have h := PartB.b1_contains.1
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at h ⊢
-  linarith
+private theorem b1_lower_frontier : (-53 / 100 : ℝ) ≤ params.b1 :=
+  b1_lower_crude
 
-private theorem theta_upper_frontier : params.theta ≤ (689 / 1000 : ℝ) := by
-  have h := theta_bounds.2
-  norm_num at h ⊢
-  linarith
+private theorem theta_upper_frontier : params.theta ≤ (689 / 1000 : ℝ) :=
+  theta_upper_689
 
-private theorem d1_lower_frontier : (13 / 10 : ℝ) ≤ params.d1 := by
-  have h := PartB.d1_contains.1
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at h ⊢
-  linarith
+private theorem d1_lower_frontier : (13 / 10 : ℝ) ≤ params.d1 :=
+  d1_lower_thirteen_tenths
 
-private theorem d1_upper_frontier : params.d1 ≤ (33 / 25 : ℝ) := by
-  have h := PartB.d1_contains.2
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at h ⊢
-  linarith
+private theorem d1_upper_frontier : params.d1 ≤ (33 / 25 : ℝ) :=
+  d1_upper_33_25
 
-private theorem eta_lower_frontier : (4 / 5 : ℝ) ≤ eta := by
-  dsimp [eta, T]
-  nlinarith [Real.pi_gt_three, theta_upper_frontier]
+private theorem eta_lower_frontier : (4 / 5 : ℝ) ≤ eta :=
+  eta_lower_four_fifths
 
-private theorem T_upper_frontier : T < (8 / 5 : ℝ) := by
-  have hp := ExactReplay.piI_contains_pi
-  have hhi : Real.pi ≤ (ExactReplay.piI.hi : ℝ) := hp.2
-  have h32 : (ExactReplay.piI.hi : ℝ) < (16 / 5 : ℝ) := by
-    norm_num [ExactReplay.piI, ExactReplay.q]
-  dsimp [T]
-  linarith
+private theorem T_upper_frontier : T < (8 / 5 : ℝ) :=
+  T_lt_eight_fifths
 
 private theorem phaseD1_fst_strictMono :
     StrictMonoOn (fun t => (phaseD1 t).1) (Icc (0 : ℝ) params.phi) := by
@@ -7753,17 +7610,11 @@ theorem B_fst_strictMono :
       simpa [phaseB5_eq_B hx5, phaseB5_eq_B hy5] using
         phaseB5_fst_strictMono hx5 hy5 hxy
 
-private theorem b1_upper_frontier : params.b1 ≤ (-527 / 1000 : ℝ) := by
-  have h := PartB.b1_contains.2
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at h ⊢
-  linarith
+private theorem b1_upper_frontier : params.b1 ≤ (-527 / 1000 : ℝ) :=
+  b1_upper_crude
 
-private theorem c2_lower_frontier : (-1 : ℝ) ≤ params.c2 := by
-  have h := PartB.c2_contains.1
-  norm_num [RatInterval.Contains, ExactReplay.fullInputBox, ExactReplay.getI,
-    CertificateManifest.z22, CertificateManifest.q] at h ⊢
-  linarith
+private theorem c2_lower_frontier : (-1 : ℝ) ≤ params.c2 :=
+  Stage2.c2_lower
 
 private theorem path_fst_deriv_neg {t : ℝ} (ht : t ∈ Ioo params.phi tau) :
     deriv (fun s => (Romik.path params s).1) t < 0 := by
@@ -8905,41 +8756,17 @@ private theorem physical_cos_diff_nonneg {s t : ℝ}
     linarith
 
 private theorem phi_upper_twentieth_fiber :
-    params.phi ≤ (1 / 20 : ℝ) := by
-  have h := phi_bounds.2
-  norm_num at h ⊢
-  linarith
+    params.phi ≤ (1 / 20 : ℝ) :=
+  phi_upper_twentieth
 
 private theorem a1_lower_six_fifths_fiber :
-    (6 / 5 : ℝ) ≤ params.a1 := by
-  have h := Romik.a1_lower_bound_of_mem_box params_mem
-  norm_num at h ⊢
-  linarith
+    (6 / 5 : ℝ) ≤ params.a1 :=
+  a1_lower_six_fifths
 
 private theorem alphaBeta1_snd_nonneg_fiber {s : ℝ}
     (hs0 : 0 ≤ s) (hs20 : s ≤ (1 / 20 : ℝ)) :
-    0 ≤ (Romik.alphaBeta1 params s).2 := by
-  have hpi : s ≤ Real.pi := by
-    nlinarith [Real.pi_gt_three]
-  have hsin0 : 0 ≤ Real.sin s :=
-    Real.sin_nonneg_of_nonneg_of_le_pi hs0 hpi
-  have hsinUpper := Real.sin_le hs0
-  have hcosLower : 1 - s ^ 2 / 2 ≤ Real.cos s :=
-    Real.one_sub_sq_div_two_le_cos
-  have hcos0 : 0 ≤ Real.cos s := by
-    apply Real.cos_nonneg_of_mem_Icc
-    constructor <;> nlinarith [Real.pi_gt_three]
-  have hquad : 0 ≤ s * ((1 / 20 : ℝ) - s) :=
-    mul_nonneg hs0 (sub_nonneg.mpr hs20)
-  have hcoef : (12 / 5 : ℝ) ≤ 2 * params.a1 := by
-    nlinarith [a1_lower_six_fifths_fiber]
-  have hmul : (12 / 5 : ℝ) * Real.cos s ≤
-      2 * params.a1 * Real.cos s :=
-    mul_le_mul_of_nonneg_right hcoef hcos0
-  have ha2 := Romik.a2_eq_neg_quarter_of_equations params_equations
-  dsimp [Romik.alphaBeta1]
-  rw [ha2]
-  nlinarith [hsinUpper, hcosLower, hquad, hmul]
+    0 ≤ (Romik.alphaBeta1 params s).2 :=
+  alphaBeta1_snd_nonneg_small hs0 hs20
 
 /-- The early inner-contact coefficient is nonnegative on the whole `D`
 parameter interval. -/

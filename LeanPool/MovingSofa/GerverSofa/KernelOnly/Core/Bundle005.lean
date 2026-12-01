@@ -15,7 +15,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Ring
 import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.NewtonImageCertificates
-import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.SparseJacobian
+import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.CachedTrigonometry
 /-!
 # Gerver sofa: related certificate and semantic modules
 
@@ -3943,7 +3943,20 @@ def jacobianCache (i j : Fin 22) : IntervalRat :=
       rw [SparseJacobian.derivative_eq]
       rfl)
 
-attribute [local instance 1100] decideJacobianRow
+/-- Decide exact Jacobian equality with shared trigonometric intervals. -/
+@[instance_reducible] private def decideCachedJacobianRow (row : Fin 22) :
+    Decidable (∀ j : Fin 22,
+      intervalJacobian fullExpr (unitBox (n := 22)) cfg row j = jacobianCache row j) :=
+  decidable_of_iff
+    (∀ j : Fin 22,
+      (SparseJacobian.derivativeCached (finBoxEnv (unitBox (n := 22))) j.val cfg
+        SparseJacobian.GerverTrig.gerverTrigEntries (fullExpr row)).getD
+        (IntervalRat.singleton 0) = jacobianCache row j)
+    (forall_congr' fun j => by
+      rw [SparseJacobian.derivativeCached_eq, SparseJacobian.derivative_eq]
+      rfl)
+
+attribute [local instance 1100] decideCachedJacobianRow
 
 theorem jacobianRow00_eq : ∀ j : Fin 22,
     intervalJacobian fullExpr (unitBox (n := 22)) cfg (0 : Fin 22) j =

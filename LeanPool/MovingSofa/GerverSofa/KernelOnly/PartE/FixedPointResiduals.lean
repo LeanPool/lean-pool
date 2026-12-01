@@ -6,6 +6,7 @@ Authors: Dawid Trela, OpenAI
 module
 
 public import LeanPool.MovingSofa.Development.Geometry.Foundations.AreaCertificateInputs
+public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.ClosedGrid
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.FastIntervals
 
 /-!
@@ -725,9 +726,6 @@ grid.
 
 namespace BinaryGrid
 
-/-- One grid unit is 2⁻³⁰, so most endpoint products fit in small integers. -/
-def denominator : ℤ := 1073741824
-
 private theorem denominator_pos : (0 : ℚ) < (denominator : ℚ) := by
   norm_num [denominator]
 
@@ -1057,38 +1055,15 @@ inconclusive. -/
 
 namespace ShiftedGrid
 
-/-- Test whether an integer is nonnegative by inspecting its constructor. -/
-def nonnegative : Int → Bool
-  | .ofNat _ => true
-  | .negSucc _ => false
-
 private theorem nonnegative_spec (value : Int) : nonnegative value = true ↔ 0 ≤ value := by
   cases value <;> simp [nonnegative]
-
-/-- Test strict positivity without subtracting the two sides of a comparison. -/
-def positive : Int → Bool
-  | .ofNat n => n != 0
-  | .negSucc _ => false
 
 private theorem positive_spec (value : Int) : positive value = true ↔ 0 < value := by
   cases value <;> simp [positive, Nat.pos_iff_ne_zero]
 
 -- Comparing the magnitudes directly avoids constructing an integer difference in the kernel.
-/-- Compare signed endpoints by comparing their natural magnitudes. -/
-def endpointLE : Int → Int → Bool
-  | .ofNat a, .ofNat b => Nat.ble a b
-  | .negSucc a, .negSucc b => Nat.ble b a
-  | .negSucc _, .ofNat _ => true
-  | .ofNat _, .negSucc _ => false
-
 private theorem endpointLE_spec (a b : Int) : endpointLE a b = true ↔ a ≤ b := by
   cases a <;> cases b <;> simp [endpointLE] <;> omega
-
-/-- Select the lower of two endpoints for a product enclosure. -/
-def lowerEndpoint (a b : ℤ) : ℤ := bif endpointLE a b then a else b
-
-/-- Select the higher of two endpoints for a product enclosure. -/
-def upperEndpoint (a b : ℤ) : ℤ := bif endpointLE a b then b else a
 
 private theorem lowerEndpoint_eq (a b : ℤ) : lowerEndpoint a b = SI.imin a b := by
   simp only [lowerEndpoint, SI.imin, Bool.cond_eq_ite, endpointLE_spec]
@@ -1096,18 +1071,9 @@ private theorem lowerEndpoint_eq (a b : ℤ) : lowerEndpoint a b = SI.imin a b :
 private theorem upperEndpoint_eq (a b : ℤ) : upperEndpoint a b = SI.imax a b := by
   simp only [upperEndpoint, SI.imax, Bool.cond_eq_ite, endpointLE_spec]
 
-/-- Round a product down at its lower endpoint and up at its upper endpoint. -/
-def round (lo hi : ℤ) : SI := ⟨lo >>> (30 : Nat), -((-hi) >>> (30 : Nat))⟩
-
 private theorem shift_eq (value : ℤ) : value >>> (30 : Nat) = value / denominator := by
   rw [Int.shiftRight_eq_div_pow]
   rfl
-
-/-- Multiply on the binary grid when the right interval is nonnegative. -/
-def mulRight (left right : SI) : SI :=
-  round
-    (left.lo * (bif nonnegative left.lo then right.lo else right.hi))
-    (left.hi * (bif nonnegative left.hi then right.hi else right.lo))
 
 private theorem mulRight_eq (left right : SI) :
     mulRight left right = mulNonnegativeRight left right := by
@@ -1119,18 +1085,6 @@ private theorem mulRight_lower_nonnegative {left right : SI}
   change 0 ≤ left.lo * (if 0 ≤ left.lo then right.lo else right.hi) / denominator
   rw [ite_eq_left leftNonneg]
   exact Int.ediv_nonneg (mul_nonneg leftNonneg rightNonneg) (by decide)
-
-/-- Multiply on the binary grid with shifts for outward rounding. -/
-def mul (left right : SI) : SI :=
-  bif nonnegative right.lo then mulRight left right
-  else bif nonnegative left.lo then mulRight right left
-  else
-    let ll := left.lo * right.lo
-    let lh := left.lo * right.hi
-    let hl := left.hi * right.lo
-    let hh := left.hi * right.hi
-    round (lowerEndpoint (lowerEndpoint ll lh) (lowerEndpoint hl hh))
-      (upperEndpoint (upperEndpoint ll lh) (upperEndpoint hl hh))
 
 private theorem mul_eq (left right : SI) : mul left right = BinaryGrid.mul left right := by
   simp only [mul, BinaryGrid.mul, Bool.cond_eq_ite, nonnegative_spec, mulRight_eq,
@@ -1216,10 +1170,6 @@ private theorem scale_eq (value : ℚ) (interval : SI) :
   next eq =>
     simp [Int.shiftRight_eq_div_pow, scaleNonnegative, SI.divn, eq]
   next => rfl
-
-/-- Test whether the interval lies strictly on one side of zero. -/
-def separated (interval : SI) : Bool :=
-  !nonnegative interval.hi || positive interval.lo
 
 private theorem separated_eq (interval : SI) : separated interval = excludesZero interval := by
   apply Bool.eq_iff_iff.mpr
@@ -1320,14 +1270,6 @@ private theorem horner_encloses (leading tail : List ℚ) {square tailBounds : S
     rw [ShiftedGrid.mulRight_eq_mul _ _ nonnegative]
     exact (point_encloses coefficient).add (ih.mul squareEnclosed)
 
-/-- Product for a nonpositive left interval and nonnegative right interval. -/
-def mulNonpositive (left right : SI) : SI :=
-  ShiftedGrid.round (left.lo * right.hi) (left.hi * right.lo)
-
-/-- Product of two nonnegative intervals. -/
-def mulNonnegative (left right : SI) : SI :=
-  ShiftedGrid.round (left.lo * right.lo) (left.hi * right.hi)
-
 private theorem mulNonpositive_eq (left right : SI) (lo : left.lo < 0) (hi : left.hi < 0) :
     mulNonpositive left right = ShiftedGrid.mulRight left right := by
   simp only [mulNonpositive, ShiftedGrid.mulRight, Bool.cond_eq_ite, ShiftedGrid.nonnegative_spec,
@@ -1352,12 +1294,6 @@ private theorem upper_round (bound lo hi : ℤ) (h : hi ≤ bound * denominator)
   have positive : 0 < denominator := by decide
   simpa only [← neg_mul, Int.mul_ediv_cancel _ positive.ne'] using
     Int.ediv_le_ediv positive (neg_le_neg h)
-
-/-- Three Horner steps for the successive negative, positive and negative accumulators. -/
-def hornerThree (constantTerm linear quadratic tailBounds square : SI) : SI :=
-  let high := SI.add quadratic (mulNonpositive tailBounds square)
-  let middle := SI.add linear (mulNonnegative high square)
-  SI.add constantTerm (mulNonpositive middle square)
 
 private theorem hornerThree_eq (constantTerm linear quadratic tailBounds square : SI)
     (squareNonnegative : 0 ≤ square.lo) (squareOrdered : square.lo ≤ square.hi)
@@ -1436,16 +1372,6 @@ private theorem sineTail :
   unfold Encloses
   decide +kernel
 
-/-- Bound the trigonometric intervals using three cell-dependent Horner steps. -/
-def trig (input : SI) : SI × SI :=
-  let square := ShiftedGrid.mulRight input input
-  let error : SI := ⟨-27, 27⟩
-  let cosine := hornerThree ⟨1073741824, 1073741825⟩ ⟨-536870912, -536870911⟩
-    ⟨44739242, 44739243⟩ ⟨-1491309, -1464677⟩ square
-  let sine := hornerThree ⟨1073741824, 1073741825⟩ ⟨-178956971, -178956970⟩
-    ⟨8947848, 8947849⟩ ⟨-213045, -210084⟩ square
-  (SI.add cosine error, SI.add (ShiftedGrid.mulRight sine input) error)
-
 private theorem trig_encloses {input : SI} {interval : IntervalRat}
     (enclosed : Encloses input interval) (positive : 0 < input.lo)
     (atMostOne : input.hi ≤ denominator) :
@@ -1503,12 +1429,6 @@ private theorem trig_encloses {input : SI} {interval : IntervalRat}
   exact ⟨(cosine.add remainder).trans (covers_clip _),
     ((sine.mul enclosed).add remainder).trans (covers_clip _)⟩
 
-/-- Divide the grid endpoints by two with outward rounding. -/
-def half (x : SI) : SI := ⟨x.lo >>> (1 : Nat), -((-x.hi) >>> (1 : Nat))⟩
-
-/-- Divide the grid endpoints by four with outward rounding. -/
-def quarter (x : SI) : SI := ⟨x.lo >>> (2 : Nat), -((-x.hi) >>> (2 : Nat))⟩
-
 private theorem half_eq (x : SI) : half x = ShiftedGrid.scale (1 / 2) x := by
   have numerator : ((1 / 2 : ℚ)).num = 1 := by decide +kernel
   have divisor : ((1 / 2 : ℚ)).den = 2 := by decide +kernel
@@ -1521,45 +1441,6 @@ private theorem quarter_eq (x : SI) : quarter x = ShiftedGrid.scale (1 / 4) x :=
 
 private theorem scaleInteger_eq (n : ℕ) (x : SI) :
     ShiftedGrid.scale (n : ℚ) x = ⟨n * x.lo, n * x.hi⟩ := rfl
-
-/-- Evaluate the scaled residuals with their fixed binary-grid constants
-and power-of-two divisors. -/
-def residuals (phi theta cosinePhi sinePhi cosineTheta sineTheta : SI) : SI × SI :=
-  let multiply := ShiftedGrid.mul
-  let subtract := fun a b => SI.add a (SI.neg b)
-  let twice := fun (x : SI) => (⟨2 * x.lo, 2 * x.hi⟩ : SI)
-  let triple := fun (x : SI) => (⟨3 * x.lo, 3 * x.hi⟩ : SI)
-  let one : SI := ⟨1073741824, 1073741825⟩
-  let oneHalf : SI := ⟨536870912, 536870913⟩
-  let halfPi : SI := ⟨1686629713, 1686629714⟩
-  let delta := subtract theta phi
-  let halfDelta := half delta
-  let base := SI.add (SI.add (subtract (subtract halfPi phi) theta) halfDelta)
-    (quarter (multiply delta delta))
-  let onePlusHalfDelta := SI.add one halfDelta
-  let denominator := subtract cosinePhi (multiply onePlusHalfDelta sinePhi)
-  let numerator := SI.add (subtract (SI.add sinePhi oneHalf) (half cosinePhi))
-    (multiply base sinePhi)
-  let twiceNumeratorB := twice (SI.add (multiply numerator onePlusHalfDelta)
-    (multiply base denominator))
-  let deltaMinusOne := subtract delta one
-  let cosinePhiProduct := multiply cosinePhi denominator
-  let sinePhiProduct := multiply sinePhi denominator
-  let first := SI.add
-    (SI.add (SI.add (SI.add
-      (subtract (multiply numerator (subtract cosineTheta cosinePhi))
-        (multiply twiceNumeratorB sinePhi))
-      (multiply (multiply deltaMinusOne cosineTheta) denominator))
-      (SI.neg (multiply sineTheta denominator)))
-      cosinePhiProduct) sinePhiProduct
-  let second := SI.add
-    (SI.add (SI.add (SI.add
-      (subtract (multiply numerator (SI.add (triple sineTheta) sinePhi))
-        (multiply twiceNumeratorB cosinePhi))
-      (multiply (multiply (triple deltaMinusOne) sineTheta) denominator))
-      (multiply (triple cosineTheta) denominator))
-      (SI.neg sinePhiProduct)) cosinePhiProduct
-  (first, second)
 
 private theorem residuals_eq (phi theta cosinePhi sinePhi cosineTheta sineTheta : SI) :
     residuals phi theta cosinePhi sinePhi cosineTheta sineTheta =
@@ -1588,6 +1469,49 @@ def rejects (cell : AngleCell) : Bool :=
     ShiftedGrid.separated bounds.1 || ShiftedGrid.separated bounds.2
   else false
 
+private theorem rejected_of_grid_bounds (cell : AngleCell) {phiGrid thetaGrid : SI}
+    (phi : Encloses phiGrid cell.phiI) (theta : Encloses thetaGrid cell.thetaI)
+    (phiPositive : 0 < phiGrid.lo) (thetaPositive : 0 < thetaGrid.lo)
+    (phiSmall : phiGrid.hi ≤ denominator) (thetaSmall : thetaGrid.hi ≤ denominator)
+    (checked :
+      let phiTrig := trig phiGrid
+      let thetaTrig := trig thetaGrid
+      let bounds := residuals phiGrid thetaGrid phiTrig.1 phiTrig.2 thetaTrig.1 thetaTrig.2
+      (ShiftedGrid.separated bounds.1 || ShiftedGrid.separated bounds.2) = true) :
+    cell.rejected = true := by
+  have phiTrig := trig_encloses phi phiPositive phiSmall
+  have thetaTrig := trig_encloses theta thetaPositive thetaSmall
+  have scaleFunction : ShiftedGrid.scale = scaleNonnegative :=
+    funext fun value => funext (ShiftedGrid.scale_eq value)
+  have mulFunction : ShiftedGrid.mul = BinaryGrid.mul :=
+    funext fun left => funext (ShiftedGrid.mul_eq left)
+  dsimp only at checked
+  simp only [residuals_eq, scaleFunction, mulFunction, ShiftedGrid.separated_eq,
+    Bool.or_eq_true] at checked
+  have covered := residualsFromGrid_encloses point (ofRat kernelPiInterval)
+    scaleNonnegative mul point_encloses (ofRat_encloses _) Encloses.scaleNonnegative
+    Encloses.add Encloses.neg
+    Encloses.mul phi theta phiTrig.1 phiTrig.2 thetaTrig.1 thetaTrig.2
+  have original : FastIntervals.rejectWith IntervalRat.mul cell
+      (cosComputable cell.phiI 10) (sinComputable cell.phiI 10)
+      (cosComputable cell.thetaI 10) (sinComputable cell.thetaI 10) =
+      cell.rejected := rfl
+  rw [← original]
+  simp only [FastIntervals.rejectWith, Bool.or_eq_true]
+  exact checked.imp covered.1.excludesZero covered.2.excludesZero
+
+private theorem rejected_of_grid_check (cell : AngleCell) {phiGrid thetaGrid : SI}
+    (phi : Encloses phiGrid cell.phiI) (theta : Encloses thetaGrid cell.thetaI)
+    (checked : DyadicReplay.checkGrid phiGrid thetaGrid = true) : cell.rejected = true := by
+  unfold DyadicReplay.checkGrid at checked
+  simp only [Bool.cond_eq_ite, Bool.and_eq_true, ShiftedGrid.positive_spec,
+    ShiftedGrid.endpointLE_spec] at checked
+  split at checked
+  next angles =>
+    exact rejected_of_grid_bounds cell phi theta angles.1.1.1 angles.1.1.2
+      angles.1.2 angles.2 checked
+  next => cases checked
+
 private theorem rejected_of_check (cell : AngleCell) (checked : rejects cell = true) :
     cell.rejected = true := by
   unfold rejects at checked
@@ -1595,27 +1519,8 @@ private theorem rejected_of_check (cell : AngleCell) (checked : rejects cell = t
     ShiftedGrid.endpointLE_spec] at checked
   split at checked
   next angles =>
-    let phi := ofRat_encloses cell.phiI
-    let theta := ofRat_encloses cell.thetaI
-    have phiTrig := trig_encloses phi angles.1.1.1 angles.1.2
-    have thetaTrig := trig_encloses theta angles.1.1.2 angles.2
-    have scaleFunction : ShiftedGrid.scale = scaleNonnegative :=
-      funext fun value => funext (ShiftedGrid.scale_eq value)
-    have mulFunction : ShiftedGrid.mul = BinaryGrid.mul :=
-      funext fun left => funext (ShiftedGrid.mul_eq left)
-    simp only [residuals_eq, scaleFunction, mulFunction, ShiftedGrid.separated_eq,
-      Bool.or_eq_true] at checked
-    have covered := residualsFromGrid_encloses point (ofRat kernelPiInterval)
-      scaleNonnegative mul point_encloses (ofRat_encloses _) Encloses.scaleNonnegative
-      Encloses.add Encloses.neg
-      Encloses.mul phi theta phiTrig.1 phiTrig.2 thetaTrig.1 thetaTrig.2
-    have original : FastIntervals.rejectWith IntervalRat.mul cell
-        (cosComputable cell.phiI 10) (sinComputable cell.phiI 10)
-        (cosComputable cell.thetaI 10) (sinComputable cell.thetaI 10) =
-        cell.rejected := rfl
-    rw [← original]
-    simp only [FastIntervals.rejectWith, Bool.or_eq_true]
-    exact checked.imp covered.1.excludesZero covered.2.excludesZero
+    exact rejected_of_grid_bounds cell (ofRat_encloses cell.phiI) (ofRat_encloses cell.thetaI)
+      angles.1.1.1 angles.1.1.2 angles.1.2 angles.2 checked
   next => cases checked
 
 /-- Decide a rejection first with the bounded Taylor intervals and then with the full evaluator. -/
@@ -1777,16 +1682,6 @@ private theorem ofNumerators_eq {scale : ℕ} {encoded : SI} {interval : Interva
   rw [floor_of_ratio, floor_of_ratio, agrees.lower, agrees.upper, floor, floor,
     floor_scaled_fraction, floor_scaled_fraction]
 
-/-- Try bounded Taylor replay on the rounded integer intervals. -/
-def checkGrid (phi theta : SI) : Bool :=
-  bif ShiftedGrid.positive phi.lo && ShiftedGrid.positive theta.lo &&
-      ShiftedGrid.endpointLE phi.hi denominator && ShiftedGrid.endpointLE theta.hi denominator then
-    let phiTrig := trig phi
-    let thetaTrig := trig theta
-    let bounds := residuals phi theta phiTrig.1 phiTrig.2 thetaTrig.1 thetaTrig.2
-    ShiftedGrid.separated bounds.1 || ShiftedGrid.separated bounds.2
-  else false
-
 /-- Reduce the two angle intervals using their exact common denominator before replay. -/
 def checkDyadic (cell : AngleCell) [data : DyadicCell cell] : Bool :=
   withEndpoints (ofNumerators data.scale data.phi.endpoints) fun phi =>
@@ -1805,6 +1700,42 @@ private theorem checkDyadic_eq (cell : AngleCell) [data : DyadicCell cell] :
   if checked : checkDyadic cell = true then
     isTrue (by exact rejected_of_check cell (checkDyadic_eq cell ▸ checked))
   else ShiftedGrid.decidableRejected cell
+
+private theorem encloses_of_covers {outer inner : SI} {interval : IntervalRat}
+    (included : coversGrid outer inner = true) (encloses : Encloses inner interval) :
+    Encloses outer interval := by
+  simp only [coversGrid, Bool.and_eq_true, ShiftedGrid.endpointLE_spec] at included
+  have lower : (outer.lo : ℚ) ≤ (inner.lo : ℚ) := by exact_mod_cast included.1
+  have upper : (inner.hi : ℚ) ≤ (outer.hi : ℚ) := by exact_mod_cast included.2
+  exact ⟨(div_le_div_of_nonneg_right lower denominator_pos.le).trans encloses.1,
+    encloses.2.trans (div_le_div_of_nonneg_right upper denominator_pos.le)⟩
+
+/-- Compare a certified rectangle with the exact grid rounding of a dyadic cell. -/
+def CheckedRectangle.contains (rectangle : CheckedRectangle) (cell : AngleCell)
+    [data : DyadicCell cell] : Bool :=
+  coversGrid rectangle.phi (ofNumerators data.scale data.phi.endpoints) &&
+    coversGrid rectangle.theta (ofNumerators data.scale data.theta.endpoints)
+
+/-- Transfer the residual sign from the containing rectangle to a dyadic cell. -/
+theorem CheckedRectangle.rejects (rectangle : CheckedRectangle) {cell : AngleCell}
+    [data : DyadicCell cell] (included : rectangle.contains cell = true) :
+    cell.rejected = true := by
+  simp only [CheckedRectangle.contains, Bool.and_eq_true, ofNumerators_eq data.phi_agrees,
+    ofNumerators_eq data.theta_agrees] at included
+  exact rejected_of_grid_check cell
+    (encloses_of_covers included.1 (ofRat_encloses cell.phiI))
+    (encloses_of_covers included.2 (ofRat_encloses cell.thetaI)) rectangle.checked
+
+/-- Reuse a verified sign after checking containment of the query cell. -/
+def decideWithRectangleCover (cover : RectangleCover) (valid : cover.check = true)
+    (cell : AngleCell) [data : DyadicCell cell] : Decidable (cell.rejected = true) :=
+  let phi := ofNumerators data.scale data.phi.endpoints
+  let theta := ofNumerators data.scale data.theta.endpoints
+  match cover.find valid phi.lo theta.lo with
+  | none => decidableDyadicRejected cell
+  | some rectangle =>
+    if contained : rectangle.contains cell = true then isTrue (by exact rectangle.rejects contained)
+    else decidableDyadicRejected cell
 
 end DyadicReplay
 
