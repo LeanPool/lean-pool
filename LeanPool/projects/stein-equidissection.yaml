@@ -1,0 +1,50 @@
+slug: stein-equidissection
+title: Stein's equidissection conjecture
+summary: >-
+  Formalizes Dmitry Krachun's theorem that a balanced planar polygon admits
+  only even equidissections. The proof uses cancellation for flows over
+  discrete valuation rings with residue characteristic two, a reduction
+  from real side coordinates to a number field, and an additive boundary
+  identity for triangle dissections.
+branch: combinatorial geometry
+entry_module: LeanPool.SteinEquidissection
+authors:
+- Eonwoo Yoo
+source:
+  title: A Proof of Stein's Equidissection Conjecture
+  authors:
+  - Dmitry Krachun
+  arxiv: '2611.20240'
+  url: https://github.com/yooeonwoo/stein-equidissection-lean/tree/a0c4d0ef5c0a93eb4d96055cb41225d4ceed7a7f
+  github_repo: yooeonwoo/stein-equidissection-lean
+  commit: a0c4d0ef5c0a93eb4d96055cb41225d4ceed7a7f
+  announcement_url: https://github.com/yooeonwoo/stein-equidissection-lean/commit/a0c4d0ef5c0a93eb4d96055cb41225d4ceed7a7f
+  announcement_date: '2026-11-29'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Eonwoo Yoo directed and checked proofs produced by AI coding agents.
+main_declarations:
+- SteinEquidissection.stein_equidissection_proved
+- SteinEquidissection.flow_cancellation_dvr_proved
+- SteinEquidissection.flow_cancellation_numberField_proved
+main_results:
+- declaration: SteinEquidissection.stein_equidissection_proved
+  informal: Every equidissection of a balanced planar polygon uses an even number of triangles.
+- declaration: SteinEquidissection.flow_cancellation_dvr_proved
+  informal: >-
+    For a flow on a finite loopless trivalent multigraph, summing the signed vertex areas of
+    minimum valuation strictly raises their valuation when the valuation ring is discrete and
+    its residue characteristic is two.
+- declaration: SteinEquidissection.flow_cancellation_numberField_proved
+  informal: >-
+    The same flow cancellation holds for the adic valuation of a prime lying over two
+    in the ring of integers of a number field.
+tags:
+- discrete-geometry
+- combinatorics
+- valuation-theory
+msc:
+- 52C20
+- 05C21
+- 12J20
