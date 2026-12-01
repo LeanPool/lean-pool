@@ -1,0 +1,52 @@
+slug: dynamic-time-warping
+title: Dynamic time warping
+summary: >-
+  Formalizes warping paths, the dynamic programming recurrence over ordered
+  additive commutative monoids, arbitrary region constraints, and lower bounds
+  used in time-series search. A row-by-row executable algorithm is proved equal
+  to the specification.
+branch: verified algorithms
+entry_module: LeanPool.DynamicTimeWarping
+authors:
+- Srihari Maruthachalam
+source:
+  title: A Machine-Checked Theory of Dynamic Time Warping in Lean 4
+  arxiv: 2611.41065v1
+  url: https://github.com/harimaruthachalam/dtw-lean/tree/a2b27a4d28965858c655494963467ed94922ec1a
+  github_repo: harimaruthachalam/dtw-lean
+  commit: a2b27a4d28965858c655494963467ed94922ec1a
+  announcement_url: https://arxiv.org/abs/2611.41065v1
+  announcement_date: '2026-11-30'
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: The paper credits Claude Code with drafting the Lean development under the author's direction and review.
+main_declarations:
+- DTW.isLeast_table
+- DTW.lbKeoghRegion_le_dtwRegion
+- DTW.lbKim_le_dtw
+- DTW.dtwFast_eq_table
+main_results:
+- declaration: DTW.isLeast_table
+  informal: >-
+    The dynamic programming recurrence attains the least cost among warping
+    paths for cell costs in a linearly ordered additive commutative monoid
+    with monotone addition.
+- declaration: DTW.lbKeoghRegion_le_dtwRegion
+  informal: >-
+    The envelope lower bound holds for any admissible region and for sequences
+    of unequal lengths when local cost is a nonnegative monotone function of
+    absolute difference.
+- declaration: DTW.lbKim_le_dtw
+  informal: >-
+    The maximum of the endpoint and extremal-value bounds is a lower bound
+    for dynamic time warping with nonnegative monotone local cost.
+- declaration: DTW.dtwFast_eq_table
+  informal: The executable row-by-row computation returns the recurrence value.
+tags:
+- dynamic programming
+- verified algorithms
+- time series
+msc:
+- 68Q25
+- 62M10
