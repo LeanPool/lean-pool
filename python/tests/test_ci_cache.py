@@ -329,12 +329,19 @@ def test_pruning_spares_the_copy_an_unsettled_replacement_supersedes():
     assert obsolete_main_caches(caches) == [0, 1, 2, 3]
 
 
-def test_unreadable_creation_time_cannot_settle_a_replacement():
-    """A record whose age is unknown neither replaces a copy nor is removed."""
-    caches = _main_builds(600, 90, 45)
-    caches[2]["created_at"] = "yesterday"
-    caches[1]["created_at"] = caches[1]["created_at"].removesuffix("Z")
-    assert obsolete_main_caches(caches, NOW - REPLACEMENT_SETTLING) == []
+def test_unreadable_creation_time_is_neither_replacement_nor_removed():
+    """Only records whose age is known are ordered, whatever their text sorts as."""
+    caches = _main_builds(600, 500, 400, 45)
+    replacement = caches[3]["created_at"]
+    caches[1]["created_at"] = "2026-11-31T00:00:00Z"
+    caches[2]["created_at"] = caches[2]["created_at"].removesuffix("Z")
+    assert max(caches[1]["created_at"], caches[2]["created_at"]) < replacement
+    settled_before = NOW - REPLACEMENT_SETTLING
+    assert obsolete_main_caches(caches, settled_before) == [0]
+    assert obsolete_main_caches(caches) == [0]
+    caches[3]["created_at"] = "9999"
+    assert obsolete_main_caches(caches, settled_before) == []
+    assert obsolete_main_caches(caches) == []
 
 
 def test_pruning_after_every_main_run_bounds_retained_builds(monkeypatch):

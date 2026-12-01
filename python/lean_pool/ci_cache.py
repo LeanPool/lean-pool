@@ -92,13 +92,36 @@ def _obsolete_before(
     )
 
 
-def _settled(cache: dict[str, Any], settled_before: datetime | None) -> bool:
-    if settled_before is None:
-        return True
+def _created(cache: dict[str, Any]) -> datetime | None:
+    """Read a creation time that can be ordered against any other."""
     try:
-        return datetime.fromisoformat(cache["created_at"]) <= settled_before
-    except (TypeError, ValueError):
-        return False
+        created = datetime.fromisoformat(cache["created_at"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return created if created.tzinfo is not None else None
+
+
+def _complete_main_families(
+    caches: list[dict[str, Any]],
+) -> dict[str, list[tuple[datetime, int]]]:
+    families: dict[str, list[tuple[datetime, int]]] = {}
+    for cache in caches:
+        created = _created(cache)
+        size = cache.get("size_in_bytes")
+        if (
+            cache.get("ref") != "refs/heads/main"
+            or created is None
+            or not isinstance(size, int)
+            or size <= 0
+            or not isinstance(cache.get("key"), str)
+        ):
+            continue
+        try:
+            family = cache_family(cache["key"])
+        except ValueError:
+            continue
+        families.setdefault(family, []).append((created, cache["id"]))
+    return families
 
 
 def obsolete_main_caches(
@@ -107,36 +130,22 @@ def obsolete_main_caches(
     """Retain the newest completed main record per family/OS across cache versions.
 
     With ``settled_before``, only a record created by then counts as a
-    replacement, so every newer record and that replacement are retained.
+    replacement, so every newer record and that replacement are retained. A
+    record without a readable creation time is neither a replacement nor removed.
     """
-    completed = [
-        cache
-        for cache in caches
-        if cache.get("ref") == "refs/heads/main"
-        and isinstance(cache.get("created_at"), str)
-        and cache["created_at"]
-        and isinstance(cache.get("size_in_bytes"), int)
-        and cache["size_in_bytes"] > 0
-        and isinstance(cache.get("key"), str)
-    ]
-    newest: dict[str, dict[str, Any]] = {}
-    for cache in completed:
-        if not _settled(cache, settled_before):
-            continue
-        try:
-            family = cache_family(cache.get("key", ""))
-        except ValueError:
-            continue
-        previous = newest.get(family)
-        if previous is None or cache["created_at"] > previous["created_at"]:
-            newest[family] = cache
-    return sorted(
-        {
-            identifier
-            for cache in newest.values()
-            for identifier in _obsolete_before(completed, cache)
-        }
-    )
+    obsolete: list[int] = []
+    for records in _complete_main_families(caches).values():
+        settled = [
+            created
+            for created, _ in records
+            if settled_before is None or created <= settled_before
+        ]
+        if settled:
+            replacement = max(settled)
+            obsolete.extend(
+                identifier for created, identifier in records if created < replacement
+            )
+    return sorted(obsolete)
 
 
 def prune_cache(
