@@ -418,11 +418,12 @@ universe u
 noncomputable section Engine
 
 /-- A group acting on `G` by left translations through a homomorphism, together with an
-equivariant retraction onto the group. It makes the simplices of `G` free over the group. -/
+equivariant coordinate map to the acting group. This makes the simplices of `G` free over the
+acting group. -/
 structure Triv (Γ : Type*) [Group Γ] (G : Type u) [Group G] where
   /-- The group homomorphism along which to restrict the standard resolution. -/
   φ : Γ →* G
-  /-- The equivariant retraction along the chosen homomorphism. -/
+  /-- The coordinate map equivariant for the chosen left action. -/
   τ : G → Γ
   τ_mul : ∀ γ g, τ (φ γ * g) = γ * τ g
 

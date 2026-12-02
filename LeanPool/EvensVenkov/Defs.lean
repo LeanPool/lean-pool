@@ -27,8 +27,16 @@ public import Mathlib.RingTheory.Finiteness.Basic
 The graded Yoneda product makes the direct sum of self-Ext groups into an algebra.
 The bialgebra counit supplies the action on its trivial module.
 
-Adapted from the Formal Conjectures Authors' `FiniteGenerationOfCohomology.lean` at
-revision `f606af160664c5a10952e9a957b100a1cd45bbeb`, with modifications by Eonwoo Yoo.
+Eonwoo Yoo adapted definitions from four modules of `FormalConjecturesForMathlib` at
+revision `f606af160664c5a10952e9a957b100a1cd45bbeb`:
+
+* `Algebra/GradedMonoid.lean`
+* `Algebra/Homology/DerivedCategory/Ext/GradedAlgebra.lean`
+* `RingTheory/Bialgebra/TrivialModule.lean`
+* `RingTheory/Bialgebra/Cohomology.lean`
+
+At that revision, `FormalConjectures/Arxiv/math.0301027/FiniteGenerationOfCohomology.lean`
+supplies the target statement.
 -/
 
 @[expose] public noncomputable section

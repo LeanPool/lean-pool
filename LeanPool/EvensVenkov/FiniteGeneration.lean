@@ -284,7 +284,7 @@ private theorem gradedFixedCosetFactors_intro (k : Type u) [Field k] (P D : ℕ 
   rintro b ⟨a, ha, x, hbx⟩
   exact factor b a ha x hbx
 
-/-- The norm polynomial: every homogeneous class of even degree of a subgroup of finite index is
+/-- The norm polynomial: each homogeneous even-degree class of a subgroup of a finite group is
 a root, up to sign, of a monic polynomial whose coefficients are restrictions of even classes. -/
 theorem fixedCosetFactors (k : Type u) [Field k] {G : Type u} [Group G] [Finite G]
     (H : Subgroup G) : FixedCosetFactors k H :=
