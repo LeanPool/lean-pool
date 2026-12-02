@@ -1,0 +1,53 @@
+slug: fractional-illumination
+title: Fractional illumination and the exponential rate of Hadwiger covering
+summary: The fractional illumination number of a full-dimensional convex body
+  in positive dimension d is at most 2^d, with equality exactly for parallelotopes.
+  The worst-case covering number has exponential rate 2, with an explicit
+  eventual upper bound. The proof develops fractional covering measures,
+  covariogram estimates, and the equality case for antipodal sets.
+branch: geometry
+entry_module: LeanPool.Hadwiger
+authors:
+- Yegor Gorodzha
+source:
+  title: Fractional illumination and the optimal exponential rate in Hadwiger's covering conjecture
+  arxiv: "2609.23913"
+  url: https://github.com/egor1729/hadwiger-lean/tree/d8f4f5f62a96a88b7ed9cfaa7031b1c0cf5be184
+  github_repo: egor1729/hadwiger-lean
+  commit: d8f4f5f62a96a88b7ed9cfaa7031b1c0cf5be184
+  announcement_url: https://github.com/egor1729/hadwiger-lean/commit/d8f4f5f62a96a88b7ed9cfaa7031b1c0cf5be184
+  announcement_date: "2026-12-01"
+  dependency: https://github.com/egor1729/lean-convex-geometry/tree/0d397978aa3bf621684f19c8bd840a11c25a9a39
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Upstream formalization metadata credits Codex for the Hadwiger
+  proof development and coding agents for the convex-geometry dependency.
+main_declarations:
+- Hadwiger.fractionalIlluminationNumber_le_and_eq_iff
+- Hadwiger.eventually_worstCaseCoveringNumber_le
+- Hadwiger.eventually_worstCaseCoveringNumber_rate
+main_results:
+- declaration: Hadwiger.fractionalIlluminationNumber_le_and_eq_iff
+  informal: In positive dimension d a full-dimensional convex body has fractional
+    illumination number at most 2^d, and attains that bound exactly when it is a
+    parallelotope.
+  source_ref: Gorodzha, arXiv:2609.23913v1, Theorem 1.
+- declaration: Hadwiger.eventually_worstCaseCoveringNumber_le
+  informal: For all sufficiently large d the worst-case number of smaller
+    positive homothetic copies needed to cover a full-dimensional convex body
+    is bounded by 2^d (d log d + d log log d + 23d).
+  source_ref: Gorodzha, arXiv:2609.23913v1, Theorem 2 and Section 4.
+    The Lean proof supplies the explicit constant 23 for the linear remainder.
+- declaration: Hadwiger.eventually_worstCaseCoveringNumber_rate
+  informal: The worst-case covering number eventually lies between 2^d and
+    2^d times d cubed.
+  source_ref: Gorodzha, arXiv:2609.23913v1, Theorem 2, exponential-rate conclusion.
+tags:
+- convex-geometry
+- illumination
+- covering-numbers
+- antipodal-sets
+msc:
+- 52A20
+- 52C17

@@ -1334,76 +1334,21 @@ theorem velu_singleton_deficit_cleared_eq_psi {x₀ y₀ x y : R}
         + (W.a₄ - 5 * W.veluT x₀ y₀) * W.veluXNum x₀ y₀ x * (x - x₀) ^ 4
         + (W.a₆ - W.b₂ * W.veluT x₀ y₀ - 7 * W.veluW x₀ y₀) * (x - x₀) ^ 6)
       = W.veluDeficitPsiCofactor x₀ x * (W.Ψ₃).eval x₀ := by
-  rw [Affine.equation_iff] at hP hQ
-  rw [W.eval_Ψ₃_eq']
-  simp only [veluDeficitPsiCofactor, b₂, b₄, b₆, b₈, veluXNum, veluYNum, veluT, veluU, veluW,
-    veluGx, veluGy]
-  linear_combination
-    (W.a₁ ^ 4*x ^ 2*x₀ ^ 2 + 2*W.a₁ ^ 4*x*x₀ ^ 3 + W.a₁ ^ 4*x₀ ^ 4 + 2*W.a₁ ^ 3*W.a₃*x ^ 2*x₀
-      + 8*W.a₁ ^ 3*W.a₃*x*x₀ ^ 2 + 6*W.a₁ ^ 3*W.a₃*x₀ ^ 3 + 16*W.a₁ ^ 3*x*x₀ ^ 2*y₀
-      + 16*W.a₁ ^ 3*x₀ ^ 3*y₀ + 8*W.a₁ ^ 2*W.a₂*x ^ 2*x₀ ^ 2 - 8*W.a₁ ^ 2*W.a₂*x₀ ^ 4
-      + W.a₁ ^ 2*W.a₃ ^ 2*x ^ 2 + 10*W.a₁ ^ 2*W.a₃ ^ 2*x*x₀ + 13*W.a₁ ^ 2*W.a₃ ^ 2*x₀ ^ 2
-      + 32*W.a₁ ^ 2*W.a₃*x*x₀*y₀ + 64*W.a₁ ^ 2*W.a₃*x₀ ^ 2*y₀ + 4*W.a₁ ^ 2*W.a₄*x ^ 2*x₀
-      - 4*W.a₁ ^ 2*W.a₄*x₀ ^ 3 - 2*W.a₁ ^ 2*x ^ 4*x₀ + 4*W.a₁ ^ 2*x ^ 3*x₀ ^ 2
-      + 12*W.a₁ ^ 2*x ^ 2*x₀ ^ 3 - 4*W.a₁ ^ 2*x*x₀ ^ 4 + 16*W.a₁ ^ 2*x*x₀*y₀ ^ 2
-      - 10*W.a₁ ^ 2*x₀ ^ 5 + 80*W.a₁ ^ 2*x₀ ^ 2*y₀ ^ 2 + 8*W.a₁*W.a₂*W.a₃*x ^ 2*x₀
-      + 16*W.a₁*W.a₂*W.a₃*x*x₀ ^ 2 - 24*W.a₁*W.a₂*W.a₃*x₀ ^ 3 + 64*W.a₁*W.a₂*x*x₀ ^ 2*y₀
-      - 64*W.a₁*W.a₂*x₀ ^ 3*y₀ + 4*W.a₁*W.a₃ ^ 3*x + 12*W.a₁*W.a₃ ^ 3*x₀ + 16*W.a₁*W.a₃ ^ 2*x*y₀
-      + 80*W.a₁*W.a₃ ^ 2*x₀*y₀ + 4*W.a₁*W.a₃*W.a₄*x ^ 2 + 8*W.a₁*W.a₃*W.a₄*x*x₀
-      - 12*W.a₁*W.a₃*W.a₄*x₀ ^ 2 - 2*W.a₁*W.a₃*x ^ 4 + 24*W.a₁*W.a₃*x ^ 2*x₀ ^ 2
-      + 8*W.a₁*W.a₃*x*x₀ ^ 3 + 16*W.a₁*W.a₃*x*y₀ ^ 2 - 30*W.a₁*W.a₃*x₀ ^ 4
-      + 176*W.a₁*W.a₃*x₀*y₀ ^ 2 + 32*W.a₁*W.a₄*x*x₀*y₀ - 32*W.a₁*W.a₄*x₀ ^ 2*y₀
-      - 16*W.a₁*x ^ 3*x₀*y₀ + 48*W.a₁*x ^ 2*x₀ ^ 2*y₀ + 48*W.a₁*x*x₀ ^ 3*y₀ - 80*W.a₁*x₀ ^ 4*y₀
-      + 128*W.a₁*x₀*y₀ ^ 3 + 16*W.a₂ ^ 2*x ^ 2*x₀ ^ 2 - 32*W.a₂ ^ 2*x*x₀ ^ 3 + 16*W.a₂ ^ 2*x₀ ^ 4
-      + 16*W.a₂*W.a₃ ^ 2*x*x₀ - 16*W.a₂*W.a₃ ^ 2*x₀ ^ 2 + 64*W.a₂*W.a₃*x*x₀*y₀
-      - 64*W.a₂*W.a₃*x₀ ^ 2*y₀ + 16*W.a₂*W.a₄*x ^ 2*x₀ - 32*W.a₂*W.a₄*x*x₀ ^ 2
-      + 16*W.a₂*W.a₄*x₀ ^ 3 - 8*W.a₂*x ^ 4*x₀ + 32*W.a₂*x ^ 3*x₀ ^ 2 - 64*W.a₂*x*x₀ ^ 4
-      + 64*W.a₂*x*x₀*y₀ ^ 2 + 40*W.a₂*x₀ ^ 5 - 64*W.a₂*x₀ ^ 2*y₀ ^ 2 + 4*W.a₃ ^ 4 + 32*W.a₃ ^ 3*y₀
-      + 8*W.a₃ ^ 2*W.a₄*x - 8*W.a₃ ^ 2*W.a₄*x₀ - 4*W.a₃ ^ 2*x ^ 3 + 12*W.a₃ ^ 2*x ^ 2*x₀
-      + 12*W.a₃ ^ 2*x*x₀ ^ 2 - 20*W.a₃ ^ 2*x₀ ^ 3 + 96*W.a₃ ^ 2*y₀ ^ 2 + 32*W.a₃*W.a₄*x*y₀
-      - 32*W.a₃*W.a₄*x₀*y₀ - 16*W.a₃*x ^ 3*y₀ + 48*W.a₃*x ^ 2*x₀*y₀ + 48*W.a₃*x*x₀ ^ 2*y₀
-      - 80*W.a₃*x₀ ^ 3*y₀ + 128*W.a₃*y₀ ^ 3 + 4*W.a₄ ^ 2*x ^ 2 - 8*W.a₄ ^ 2*x*x₀
-      + 4*W.a₄ ^ 2*x₀ ^ 2 - 4*W.a₄*x ^ 4 + 16*W.a₄*x ^ 3*x₀ - 32*W.a₄*x*x₀ ^ 3 + 32*W.a₄*x*y₀ ^ 2
-      + 20*W.a₄*x₀ ^ 4 - 32*W.a₄*x₀*y₀ ^ 2 + x ^ 6 - 6*x ^ 5*x₀ + 3*x ^ 4*x₀ ^ 2 + 28*x ^ 3*x₀ ^ 3
-      - 16*x ^ 3*y₀ ^ 2 - 21*x ^ 2*x₀ ^ 4 + 48*x ^ 2*x₀*y₀ ^ 2 - 30*x*x₀ ^ 5 + 48*x*x₀ ^ 2*y₀ ^ 2
-      + 25*x₀ ^ 6 - 80*x₀ ^ 3*y₀ ^ 2 + 64*y₀ ^ 4) * hP
-    + (2*W.a₁ ^ 4*x ^ 3*x₀ - 4*W.a₁ ^ 4*x ^ 2*x₀ ^ 2 - 2*W.a₁ ^ 4*x*x₀ ^ 3 + 2*W.a₁ ^ 3*W.a₃*x ^ 3
-      - 2*W.a₁ ^ 3*W.a₃*x ^ 2*x₀ - 14*W.a₁ ^ 3*W.a₃*x*x₀ ^ 2 - 2*W.a₁ ^ 3*W.a₃*x₀ ^ 3
-      + 12*W.a₁ ^ 3*x ^ 2*x₀*y₀ - 40*W.a₁ ^ 3*x*x₀ ^ 2*y₀ - 4*W.a₁ ^ 3*x₀ ^ 3*y₀
-      + 16*W.a₁ ^ 2*W.a₂*x ^ 3*x₀ - 44*W.a₁ ^ 2*W.a₂*x ^ 2*x₀ ^ 2 + 24*W.a₁ ^ 2*W.a₂*x*x₀ ^ 3
-      + 4*W.a₁ ^ 2*W.a₂*x₀ ^ 4 + 2*W.a₁ ^ 2*W.a₃ ^ 2*x ^ 2 - 16*W.a₁ ^ 2*W.a₃ ^ 2*x*x₀
-      - 10*W.a₁ ^ 2*W.a₃ ^ 2*x₀ ^ 2 + 12*W.a₁ ^ 2*W.a₃*x ^ 2*y₀ - 56*W.a₁ ^ 2*W.a₃*x*x₀*y₀
-      - 52*W.a₁ ^ 2*W.a₃*x₀ ^ 2*y₀ + 4*W.a₁ ^ 2*W.a₄*x ^ 3 - 16*W.a₁ ^ 2*W.a₄*x ^ 2*x₀
-      + 12*W.a₁ ^ 2*W.a₄*x*x₀ ^ 2 + 12*W.a₁ ^ 2*W.a₆*x ^ 2 - 24*W.a₁ ^ 2*W.a₆*x*x₀
-      + 12*W.a₁ ^ 2*W.a₆*x₀ ^ 2 - 6*W.a₁ ^ 2*x ^ 5 + 32*W.a₁ ^ 2*x ^ 4*x₀
-      - 28*W.a₁ ^ 2*x ^ 3*x₀ ^ 2 - 12*W.a₁ ^ 2*x ^ 2*x₀ ^ 3 + 12*W.a₁ ^ 2*x ^ 2*y₀ ^ 2
-      - 14*W.a₁ ^ 2*x*x₀ ^ 4 - 40*W.a₁ ^ 2*x*x₀*y₀ ^ 2 + 28*W.a₁ ^ 2*x₀ ^ 5
-      - 68*W.a₁ ^ 2*x₀ ^ 2*y₀ ^ 2 + 8*W.a₁*W.a₂*W.a₃*x ^ 3 - 8*W.a₁*W.a₂*W.a₃*x ^ 2*x₀
-      - 40*W.a₁*W.a₂*W.a₃*x*x₀ ^ 2 + 40*W.a₁*W.a₂*W.a₃*x₀ ^ 3 + 48*W.a₁*W.a₂*x ^ 2*x₀*y₀
-      - 160*W.a₁*W.a₂*x*x₀ ^ 2*y₀ + 112*W.a₁*W.a₂*x₀ ^ 3*y₀ - 4*W.a₁*W.a₃ ^ 3*x
-      - 12*W.a₁*W.a₃ ^ 3*x₀ - 16*W.a₁*W.a₃ ^ 2*x*y₀ - 80*W.a₁*W.a₃ ^ 2*x₀*y₀
-      - 16*W.a₁*W.a₃*W.a₄*x ^ 2 + 16*W.a₁*W.a₃*W.a₄*x*x₀ + 2*W.a₁*W.a₃*x ^ 4 + 24*W.a₁*W.a₃*x ^ 3*x₀
-      + 12*W.a₁*W.a₃*x ^ 2*x₀ ^ 2 - 152*W.a₁*W.a₃*x*x₀ ^ 3 - 16*W.a₁*W.a₃*x*y₀ ^ 2
-      + 114*W.a₁*W.a₃*x₀ ^ 4 - 176*W.a₁*W.a₃*x₀*y₀ ^ 2 - 32*W.a₁*W.a₄*x*x₀*y₀
-      + 32*W.a₁*W.a₄*x₀ ^ 2*y₀ + 16*W.a₁*x ^ 3*x₀*y₀ + 96*W.a₁*x ^ 2*x₀ ^ 2*y₀
-      - 336*W.a₁*x*x₀ ^ 3*y₀ + 224*W.a₁*x₀ ^ 4*y₀ - 128*W.a₁*x₀*y₀ ^ 3 + 32*W.a₂ ^ 2*x ^ 3*x₀
-      - 112*W.a₂ ^ 2*x ^ 2*x₀ ^ 2 + 128*W.a₂ ^ 2*x*x₀ ^ 3 - 48*W.a₂ ^ 2*x₀ ^ 4
-      + 24*W.a₂*W.a₃ ^ 2*x ^ 2 - 64*W.a₂*W.a₃ ^ 2*x*x₀ + 40*W.a₂*W.a₃ ^ 2*x₀ ^ 2
-      + 48*W.a₂*W.a₃*x ^ 2*y₀ - 160*W.a₂*W.a₃*x*x₀*y₀ + 112*W.a₂*W.a₃*x₀ ^ 2*y₀ + 16*W.a₂*W.a₄*x ^ 3
-      - 64*W.a₂*W.a₄*x ^ 2*x₀ + 80*W.a₂*W.a₄*x*x₀ ^ 2 - 32*W.a₂*W.a₄*x₀ ^ 3 + 48*W.a₂*W.a₆*x ^ 2
-      - 96*W.a₂*W.a₆*x*x₀ + 48*W.a₂*W.a₆*x₀ ^ 2 - 24*W.a₂*x ^ 5 + 128*W.a₂*x ^ 4*x₀
-      - 128*W.a₂*x ^ 3*x₀ ^ 2 - 144*W.a₂*x ^ 2*x₀ ^ 3 + 48*W.a₂*x ^ 2*y₀ ^ 2 + 280*W.a₂*x*x₀ ^ 4
-      - 160*W.a₂*x*x₀*y₀ ^ 2 - 112*W.a₂*x₀ ^ 5 + 112*W.a₂*x₀ ^ 2*y₀ ^ 2 - 4*W.a₃ ^ 4
-      - 32*W.a₃ ^ 3*y₀ - 8*W.a₃ ^ 2*W.a₄*x + 8*W.a₃ ^ 2*W.a₄*x₀ + 4*W.a₃ ^ 2*x ^ 3
-      + 60*W.a₃ ^ 2*x ^ 2*x₀ - 156*W.a₃ ^ 2*x*x₀ ^ 2 + 92*W.a₃ ^ 2*x₀ ^ 3 - 96*W.a₃ ^ 2*y₀ ^ 2
-      - 32*W.a₃*W.a₄*x*y₀ + 32*W.a₃*W.a₄*x₀*y₀ + 16*W.a₃*x ^ 3*y₀ + 96*W.a₃*x ^ 2*x₀*y₀
-      - 336*W.a₃*x*x₀ ^ 2*y₀ + 224*W.a₃*x₀ ^ 3*y₀ - 128*W.a₃*y₀ ^ 3 - 16*W.a₄ ^ 2*x ^ 2
-      + 32*W.a₄ ^ 2*x*x₀ - 16*W.a₄ ^ 2*x₀ ^ 2 + 4*W.a₄*x ^ 4 + 32*W.a₄*x ^ 3*x₀
-      - 72*W.a₄*x ^ 2*x₀ ^ 2 + 32*W.a₄*x*x₀ ^ 3 - 32*W.a₄*x*y₀ ^ 2 + 4*W.a₄*x₀ ^ 4
-      + 32*W.a₄*x₀*y₀ ^ 2 + 144*W.a₆*x ^ 2*x₀ - 288*W.a₆*x*x₀ ^ 2 + 144*W.a₆*x₀ ^ 3 - 72*x ^ 5*x₀
-      + 372*x ^ 4*x₀ ^ 2 - 624*x ^ 3*x₀ ^ 3 + 16*x ^ 3*y₀ ^ 2 + 360*x ^ 2*x₀ ^ 4
-      + 96*x ^ 2*x₀*y₀ ^ 2 + 24*x*x₀ ^ 5 - 336*x*x₀ ^ 2*y₀ ^ 2 - 60*x₀ ^ 6 + 224*x₀ ^ 3*y₀ ^ 2
-      - 64*y₀ ^ 4) * hQ
+  rw [W.velu_singleton_deficit_cleared_factored hP hQ]
+  rw [Affine.equation_iff] at hQ
+  have division :
+      (W.a₂ + 3 * x₀) * (-W.veluGy x₀ y₀) ^ 2
+        - W.a₁ * (-W.veluGy x₀ y₀) * W.veluGx x₀ y₀ - W.veluGx x₀ y₀ ^ 2 =
+      (W.Ψ₃).eval x₀ := by
+    rw [W.eval_Ψ₃_eq']
+    simp only [veluGx, veluGy, b₂, b₄, b₆, b₈]
+    linear_combination (W.a₁ ^ 2 + 4 * (W.a₂ + 3 * x₀)) * hQ
+  have cofactor :
+      (x - x₀) ^ 2 * (3 * W.veluU x₀ y₀ + 2 * W.veluT x₀ y₀ * (x - x₀)
+        - 6 * (x - x₀) ^ 3) = W.veluDeficitPsiCofactor x₀ x := by
+    simp only [veluDeficitPsiCofactor, veluU, veluT, veluGx, veluGy]
+    linear_combination 12 * (x - x₀) ^ 2 * hQ
+  rw [division, cofactor]
 
 end PsiCofactor
 section PsiField
