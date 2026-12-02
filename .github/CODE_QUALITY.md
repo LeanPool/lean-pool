@@ -222,8 +222,8 @@ Scheduled update checks are future work.
 [`docs.yml`](workflows/docs.yml) retains cheap workspace and generated-index
 preflight checks for PRs and merge groups. It does not generate documentation.
 
-[`docs-publish.yml`](workflows/docs-publish.yml) publishes documentation daily
-(scheduled for 20:23 UTC) or on manual dispatch, independently of merges. It documents only
+[`docs-publish.yml`](workflows/docs-publish.yml) publishes documentation when it is
+dispatched, independently of merges: daily by a timer on the automation VM, or by hand. It documents only
 LeanPool modules and links dependencies to their hosted documentation. Bounded
 analysis jobs save consistent incremental checkpoints; a separate rendering job
 and exposition build must both finish and validate before Pages is replaced.

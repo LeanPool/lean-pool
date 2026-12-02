@@ -1,10 +1,10 @@
 name: Daily documentation
 'on':
-  schedule:
-  # GitHub starts this repository's schedules 6 to 12 hours late (observed
-  # October 31 to November 24, 2026). From 20:23 UTC the run finishes before the
-  # announcement job on the VM reads the site at 16:15 UTC, late or on time.
-  - cron: 23 20 * * *
+  # No schedule: GitHub starts this repository's scheduled workflows many hours
+  # late (20 hours on December 2, 2026), and the delay keeps growing. The
+  # automation VM's `lean-pool-documentation.timer` dispatches this workflow
+  # daily at 18:15 America/Los_Angeles, 14 hours before the announcement job
+  # there reads the deployed site.
   workflow_dispatch: {}
 concurrency:
   group: daily-documentation-${{ github.ref }}
