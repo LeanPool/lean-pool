@@ -39,8 +39,9 @@ inequality, the central intersection lemma, and asymmetric covering bounds.
 * `ConvexGeom.logConcave_convolution`: convolution preserves log-concavity.
 * `ConvexGeom.covariogram_lintegral`, `ConvexGeom.covariogram_rpow_concave`: covariogram integral
   and `1 / d`-concavity.
-* `ConvexGeom.rogers_shephard`, `ConvexGeom.two_pow_mul_volume_le_volume_diff`: **Rogers–Shephard
-  Inequality** `2^d * vol(K) ≤ vol(K - K) ≤ C(2d, d) * vol(K)`.
+* `ConvexGeom.two_pow_mul_volume_le_volume_diff` gives the Brunn–Minkowski lower bound
+  `2^d * vol(K) ≤ vol(K - K)`. `ConvexGeom.rogers_shephard` gives the Rogers–Shephard
+  upper bound `vol(K - K) ≤ C(2d, d) * vol(K)` for compact convex sets.
 * `ConvexGeom.exists_reflectedCovariogram_ge`,
   `ConvexGeom.translativeCoveringNumber_mul_volume_le_four_pow`,
   `ConvexGeom.translativeCoveringNumber_convex_smul_le`: Stein's reflected intersection bound
@@ -906,10 +907,13 @@ theorem translativeCoveringNumber_mul_reflectedCovariogram_le
   · rw [Set.not_nonempty_iff_eq_empty.mp hSne, measure_empty, mul_zero]
     exact zero_le
 
-/-- **Asymmetric Volumetric Covering Bound (Milman / Rogers–Zong):**
-for any set `A ⊆ E` and any measurable convex set `T ⊆ E` with finite Haar measure in dimension
-`d = finrank ℝ E`:
-`N(A, T) * μ T ≤ 4 ^ d * μ (A + (1 / 2) • T)`. -/
+/-- **Asymmetric volumetric covering bound for a measurable convex tile.**
+For any set `A ⊆ E` and any measurable convex set `T ⊆ E` with finite Haar measure in
+dimension `d = finrank ℝ E`, we have `N(A, T) * μ T ≤ 4 ^ d * μ (A + (1 / 2) • T)`.
+
+The proof combines Stein's reflected intersection bound with a measurable-set adaptation of
+the volumetric packing argument in
+[Artstein-Avidan, Giannopoulos, and Milman, §4.1](https://doi.org/10.1090/surv/202). -/
 theorem translativeCoveringNumber_mul_volume_le_four_pow (μ : Measure E) [μ.IsAddHaarMeasure]
     (A : Set E) {T : Set E} (hTconv : Convex ℝ T) (hTm : MeasurableSet T) (hTfin : μ T ≠ ⊤) :
     (translativeCoveringNumber A T : ℝ≥0∞) * μ T ≤

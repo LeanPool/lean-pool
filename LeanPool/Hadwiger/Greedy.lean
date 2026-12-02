@@ -13,8 +13,10 @@ public import Mathlib.Tactic.TypeStar
 /-!
 # Greedy rounding on finite sets
 
-Averaging against a fractional cover produces a translate that removes at least a
-fraction of the remaining points. Iterating this estimate proves Lemma 2 in §4.
+Averaging against a fractional cover produces a translate that removes a fixed
+fraction of the remaining points. Iteration gives a measurable-tile generalization
+of [Gorodzha, Lemma 2](https://arxiv.org/html/2609.23913v1#S4) in an additive commutative
+group with measurable subtraction. The original lemma uses a compact Euclidean tile.
 -/
 
 open Set MeasureTheory ConvexGeom
@@ -76,7 +78,7 @@ theorem exists_card_uncovered_le (S : Finset E) {T : Set E} (hT : MeasurableSet 
     ((S.filter (fun x => x - z ∉ T)).card : ℝ) ≤ (S.card : ℝ) - S.card / F := by linarith
     _ = S.card * (1 - 1 / F) := by ring
 
-/-- After a fixed number of greedy steps, the residual has the geometric decay of Lemma 2. -/
+/-- After a fixed number of greedy steps, the residual satisfies a geometric decay bound. -/
 theorem exists_greedy_centers (S : Finset E) {T : Set E} (hT : MeasurableSet T)
     {ν : Measure E} (hν : IsFractionalTranslativeCover (S : Set E) T ν)
     {F : ℝ} (hF : 1 < F) (hMass : ν univ ≤ ENNReal.ofReal F) (k : ℕ) :
@@ -107,8 +109,11 @@ theorem exists_greedy_centers (S : Finset E) {T : Set E} (hT : MeasurableSet T)
           mul_le_mul_of_nonneg_right hz (pow_nonneg hq _)
         _ = S.card * (1 - 1 / F) ^ (k + 1) := by rw [pow_succ']; ring
 
-/-- Lemma 2. The natural ceiling agrees with the usual ceiling since the logarithm is
-nonnegative on the cardinality of a nonempty finite set. -/
+/-- **Greedy covering bound for a finite set and a measurable tile.**
+
+This generalizes [Gorodzha, Lemma 2](https://arxiv.org/html/2609.23913v1#S4) from
+compact Euclidean tiles to measurable tiles in an additive commutative group with
+measurable subtraction. The ceiling is nonnegative since the finite set is nonempty. -/
 theorem translativeCoveringNumber_le_greedy (S : Finset E) (hS : S.Nonempty)
     {T : Set E} (hT : MeasurableSet T) {ν : Measure E}
     (hν : IsFractionalTranslativeCover (S : Set E) T ν)
