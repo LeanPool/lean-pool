@@ -188,14 +188,56 @@ local macro "v35FierzFinish" : tactic =>
       gammaSignature, standardCell4Basis, Complex.I_sq] <;>
     ring_nf <;> norm_num [Complex.I_sq])
 
+-- The diagonal tensor entries vanish, and reversing both factors preserves
+-- their product. The pair normalization then leaves one term per pair.
+private theorem tensor_sum_of_pairs (f : Fin 4 → Fin 4 → ℂ)
+    (diagonal : ∀ mu, f mu mu = 0) (symmetric : ∀ mu nu, f nu mu = f mu nu) :
+    v35TensorPairNormalization * (∑ mu, ∑ nu, f mu nu) =
+      f 0 1 + f 0 2 + f 0 3 + f 1 2 + f 1 3 + f 2 3 := by
+  simp only [v35_tensor_pair_normalization_eq_half, Fin.sum_univ_four, diagonal]
+  rw [symmetric 0 1, symmetric 0 2, symmetric 0 3,
+    symmetric 1 2, symmetric 1 3, symmetric 2 3]
+  ring
+
+-- Each Clifford operator is monomial on the coordinate basis. With the
+-- two output rows fixed, its scalar coefficient and input column are
+-- determined. Grouping the resulting products proves all input columns
+-- at once.
+private theorem fierz_of_rows (a b c d : Fin 4) : v35FierzEntry a b c d := by
+  have diagonal (mu : Fin 4) :
+      v34OperatorEntry (v34Sigma mu mu) a b *
+        v34OperatorEntry (v35SigmaLower mu mu) c d = 0 := by
+    simp [v34OperatorEntry, v35_sigma_diagonal_zero]
+  have antisymmetric (mu nu row column : Fin 4) :
+      v34OperatorEntry (v34Sigma nu mu) row column =
+        -v34OperatorEntry (v34Sigma mu nu) row column :=
+    congrFun (v35_sigma_antisymmetric mu nu (standardCell4Basis column)) row
+  have symmetric (mu nu : Fin 4) :
+      v34OperatorEntry (v34Sigma nu mu) a b *
+          v34OperatorEntry (v35SigmaLower nu mu) c d =
+        v34OperatorEntry (v34Sigma mu nu) a b *
+          v34OperatorEntry (v35SigmaLower mu nu) c d := by
+    rw [sigma_lower_entry nu mu, sigma_lower_entry mu nu,
+      antisymmetric mu nu a b, antisymmetric mu nu c d]
+    ring
+  unfold v35FierzEntry
+  rw [tensor_sum_of_pairs _ diagonal symmetric]
+  fin_cases a <;> fin_cases c <;>
+    simp only [v35_spinor_channel_normalization_eq_quarter, Fin.sum_univ_four,
+      gamma_lower_entry, axial_lower_entry, sigma_lower_entry, gamma_entry, gamma_five_entry,
+      axial_upper_entry, sigma_entry] <;>
+    norm_num [gammaColumn, gammaCoefficient, gammaFiveColumn, gammaSignature] <;>
+    ring_nf <;> norm_num [Complex.I_sq] <;> ring
+
+-- Keep one direct coordinate check alongside the shared row proof.
 private theorem v35_fierz_000 (d : Fin 4) : v35FierzEntry 0 0 0 d := by
   fin_cases d <;> v35FierzFinish
 private theorem v35_fierz_001 (d : Fin 4) : v35FierzEntry 0 0 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 0 1 d
 private theorem v35_fierz_002 (d : Fin 4) : v35FierzEntry 0 0 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 0 2 d
 private theorem v35_fierz_003 (d : Fin 4) : v35FierzEntry 0 0 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 0 3 d
 
 private theorem v35_fierz_00 (c d : Fin 4) : v35FierzEntry 0 0 c d := by
   fin_cases c
@@ -204,13 +246,13 @@ private theorem v35_fierz_00 (c d : Fin 4) : v35FierzEntry 0 0 c d := by
     | exact v35_fierz_002 d | exact v35_fierz_003 d
 
 private theorem v35_fierz_010 (d : Fin 4) : v35FierzEntry 0 1 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 1 0 d
 private theorem v35_fierz_011 (d : Fin 4) : v35FierzEntry 0 1 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 1 1 d
 private theorem v35_fierz_012 (d : Fin 4) : v35FierzEntry 0 1 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 1 2 d
 private theorem v35_fierz_013 (d : Fin 4) : v35FierzEntry 0 1 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 1 3 d
 
 private theorem v35_fierz_01 (c d : Fin 4) : v35FierzEntry 0 1 c d := by
   fin_cases c
@@ -219,13 +261,13 @@ private theorem v35_fierz_01 (c d : Fin 4) : v35FierzEntry 0 1 c d := by
     | exact v35_fierz_012 d | exact v35_fierz_013 d
 
 private theorem v35_fierz_020 (d : Fin 4) : v35FierzEntry 0 2 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 2 0 d
 private theorem v35_fierz_021 (d : Fin 4) : v35FierzEntry 0 2 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 2 1 d
 private theorem v35_fierz_022 (d : Fin 4) : v35FierzEntry 0 2 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 2 2 d
 private theorem v35_fierz_023 (d : Fin 4) : v35FierzEntry 0 2 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 2 3 d
 
 private theorem v35_fierz_02 (c d : Fin 4) : v35FierzEntry 0 2 c d := by
   fin_cases c
@@ -234,13 +276,13 @@ private theorem v35_fierz_02 (c d : Fin 4) : v35FierzEntry 0 2 c d := by
     | exact v35_fierz_022 d | exact v35_fierz_023 d
 
 private theorem v35_fierz_030 (d : Fin 4) : v35FierzEntry 0 3 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 3 0 d
 private theorem v35_fierz_031 (d : Fin 4) : v35FierzEntry 0 3 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 3 1 d
 private theorem v35_fierz_032 (d : Fin 4) : v35FierzEntry 0 3 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 3 2 d
 private theorem v35_fierz_033 (d : Fin 4) : v35FierzEntry 0 3 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 0 3 3 d
 
 private theorem v35_fierz_03 (c d : Fin 4) : v35FierzEntry 0 3 c d := by
   fin_cases c
@@ -249,13 +291,13 @@ private theorem v35_fierz_03 (c d : Fin 4) : v35FierzEntry 0 3 c d := by
     | exact v35_fierz_032 d | exact v35_fierz_033 d
 
 private theorem v35_fierz_100 (d : Fin 4) : v35FierzEntry 1 0 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 0 0 d
 private theorem v35_fierz_101 (d : Fin 4) : v35FierzEntry 1 0 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 0 1 d
 private theorem v35_fierz_102 (d : Fin 4) : v35FierzEntry 1 0 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 0 2 d
 private theorem v35_fierz_103 (d : Fin 4) : v35FierzEntry 1 0 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 0 3 d
 
 private theorem v35_fierz_10 (c d : Fin 4) : v35FierzEntry 1 0 c d := by
   fin_cases c
@@ -264,13 +306,13 @@ private theorem v35_fierz_10 (c d : Fin 4) : v35FierzEntry 1 0 c d := by
     | exact v35_fierz_102 d | exact v35_fierz_103 d
 
 private theorem v35_fierz_110 (d : Fin 4) : v35FierzEntry 1 1 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 1 0 d
 private theorem v35_fierz_111 (d : Fin 4) : v35FierzEntry 1 1 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 1 1 d
 private theorem v35_fierz_112 (d : Fin 4) : v35FierzEntry 1 1 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 1 2 d
 private theorem v35_fierz_113 (d : Fin 4) : v35FierzEntry 1 1 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 1 3 d
 
 private theorem v35_fierz_11 (c d : Fin 4) : v35FierzEntry 1 1 c d := by
   fin_cases c
@@ -279,13 +321,13 @@ private theorem v35_fierz_11 (c d : Fin 4) : v35FierzEntry 1 1 c d := by
     | exact v35_fierz_112 d | exact v35_fierz_113 d
 
 private theorem v35_fierz_120 (d : Fin 4) : v35FierzEntry 1 2 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 2 0 d
 private theorem v35_fierz_121 (d : Fin 4) : v35FierzEntry 1 2 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 2 1 d
 private theorem v35_fierz_122 (d : Fin 4) : v35FierzEntry 1 2 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 2 2 d
 private theorem v35_fierz_123 (d : Fin 4) : v35FierzEntry 1 2 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 2 3 d
 
 private theorem v35_fierz_12 (c d : Fin 4) : v35FierzEntry 1 2 c d := by
   fin_cases c
@@ -294,13 +336,13 @@ private theorem v35_fierz_12 (c d : Fin 4) : v35FierzEntry 1 2 c d := by
     | exact v35_fierz_122 d | exact v35_fierz_123 d
 
 private theorem v35_fierz_130 (d : Fin 4) : v35FierzEntry 1 3 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 3 0 d
 private theorem v35_fierz_131 (d : Fin 4) : v35FierzEntry 1 3 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 3 1 d
 private theorem v35_fierz_132 (d : Fin 4) : v35FierzEntry 1 3 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 3 2 d
 private theorem v35_fierz_133 (d : Fin 4) : v35FierzEntry 1 3 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 1 3 3 d
 
 private theorem v35_fierz_13 (c d : Fin 4) : v35FierzEntry 1 3 c d := by
   fin_cases c
@@ -309,13 +351,13 @@ private theorem v35_fierz_13 (c d : Fin 4) : v35FierzEntry 1 3 c d := by
     | exact v35_fierz_132 d | exact v35_fierz_133 d
 
 private theorem v35_fierz_200 (d : Fin 4) : v35FierzEntry 2 0 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 0 0 d
 private theorem v35_fierz_201 (d : Fin 4) : v35FierzEntry 2 0 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 0 1 d
 private theorem v35_fierz_202 (d : Fin 4) : v35FierzEntry 2 0 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 0 2 d
 private theorem v35_fierz_203 (d : Fin 4) : v35FierzEntry 2 0 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 0 3 d
 
 private theorem v35_fierz_20 (c d : Fin 4) : v35FierzEntry 2 0 c d := by
   fin_cases c
@@ -324,13 +366,13 @@ private theorem v35_fierz_20 (c d : Fin 4) : v35FierzEntry 2 0 c d := by
     | exact v35_fierz_202 d | exact v35_fierz_203 d
 
 private theorem v35_fierz_210 (d : Fin 4) : v35FierzEntry 2 1 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 1 0 d
 private theorem v35_fierz_211 (d : Fin 4) : v35FierzEntry 2 1 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 1 1 d
 private theorem v35_fierz_212 (d : Fin 4) : v35FierzEntry 2 1 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 1 2 d
 private theorem v35_fierz_213 (d : Fin 4) : v35FierzEntry 2 1 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 1 3 d
 
 private theorem v35_fierz_21 (c d : Fin 4) : v35FierzEntry 2 1 c d := by
   fin_cases c
@@ -339,13 +381,13 @@ private theorem v35_fierz_21 (c d : Fin 4) : v35FierzEntry 2 1 c d := by
     | exact v35_fierz_212 d | exact v35_fierz_213 d
 
 private theorem v35_fierz_220 (d : Fin 4) : v35FierzEntry 2 2 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 2 0 d
 private theorem v35_fierz_221 (d : Fin 4) : v35FierzEntry 2 2 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 2 1 d
 private theorem v35_fierz_222 (d : Fin 4) : v35FierzEntry 2 2 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 2 2 d
 private theorem v35_fierz_223 (d : Fin 4) : v35FierzEntry 2 2 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 2 3 d
 
 private theorem v35_fierz_22 (c d : Fin 4) : v35FierzEntry 2 2 c d := by
   fin_cases c
@@ -354,13 +396,13 @@ private theorem v35_fierz_22 (c d : Fin 4) : v35FierzEntry 2 2 c d := by
     | exact v35_fierz_222 d | exact v35_fierz_223 d
 
 private theorem v35_fierz_230 (d : Fin 4) : v35FierzEntry 2 3 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 3 0 d
 private theorem v35_fierz_231 (d : Fin 4) : v35FierzEntry 2 3 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 3 1 d
 private theorem v35_fierz_232 (d : Fin 4) : v35FierzEntry 2 3 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 3 2 d
 private theorem v35_fierz_233 (d : Fin 4) : v35FierzEntry 2 3 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 2 3 3 d
 
 private theorem v35_fierz_23 (c d : Fin 4) : v35FierzEntry 2 3 c d := by
   fin_cases c
@@ -369,13 +411,13 @@ private theorem v35_fierz_23 (c d : Fin 4) : v35FierzEntry 2 3 c d := by
     | exact v35_fierz_232 d | exact v35_fierz_233 d
 
 private theorem v35_fierz_300 (d : Fin 4) : v35FierzEntry 3 0 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 0 0 d
 private theorem v35_fierz_301 (d : Fin 4) : v35FierzEntry 3 0 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 0 1 d
 private theorem v35_fierz_302 (d : Fin 4) : v35FierzEntry 3 0 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 0 2 d
 private theorem v35_fierz_303 (d : Fin 4) : v35FierzEntry 3 0 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 0 3 d
 
 private theorem v35_fierz_30 (c d : Fin 4) : v35FierzEntry 3 0 c d := by
   fin_cases c
@@ -384,13 +426,13 @@ private theorem v35_fierz_30 (c d : Fin 4) : v35FierzEntry 3 0 c d := by
     | exact v35_fierz_302 d | exact v35_fierz_303 d
 
 private theorem v35_fierz_310 (d : Fin 4) : v35FierzEntry 3 1 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 1 0 d
 private theorem v35_fierz_311 (d : Fin 4) : v35FierzEntry 3 1 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 1 1 d
 private theorem v35_fierz_312 (d : Fin 4) : v35FierzEntry 3 1 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 1 2 d
 private theorem v35_fierz_313 (d : Fin 4) : v35FierzEntry 3 1 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 1 3 d
 
 private theorem v35_fierz_31 (c d : Fin 4) : v35FierzEntry 3 1 c d := by
   fin_cases c
@@ -399,13 +441,13 @@ private theorem v35_fierz_31 (c d : Fin 4) : v35FierzEntry 3 1 c d := by
     | exact v35_fierz_312 d | exact v35_fierz_313 d
 
 private theorem v35_fierz_320 (d : Fin 4) : v35FierzEntry 3 2 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 2 0 d
 private theorem v35_fierz_321 (d : Fin 4) : v35FierzEntry 3 2 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 2 1 d
 private theorem v35_fierz_322 (d : Fin 4) : v35FierzEntry 3 2 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 2 2 d
 private theorem v35_fierz_323 (d : Fin 4) : v35FierzEntry 3 2 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 2 3 d
 
 private theorem v35_fierz_32 (c d : Fin 4) : v35FierzEntry 3 2 c d := by
   fin_cases c
@@ -414,13 +456,13 @@ private theorem v35_fierz_32 (c d : Fin 4) : v35FierzEntry 3 2 c d := by
     | exact v35_fierz_322 d | exact v35_fierz_323 d
 
 private theorem v35_fierz_330 (d : Fin 4) : v35FierzEntry 3 3 0 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 3 0 d
 private theorem v35_fierz_331 (d : Fin 4) : v35FierzEntry 3 3 1 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 3 1 d
 private theorem v35_fierz_332 (d : Fin 4) : v35FierzEntry 3 3 2 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 3 2 d
 private theorem v35_fierz_333 (d : Fin 4) : v35FierzEntry 3 3 3 d := by
-  fin_cases d <;> v35FierzFinish
+  exact fierz_of_rows 3 3 3 d
 
 private theorem v35_fierz_33 (c d : Fin 4) : v35FierzEntry 3 3 c d := by
   fin_cases c
