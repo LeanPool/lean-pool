@@ -37,10 +37,6 @@ def WeakEq (A : ι → ι → E → ℝ) (w F : E → ℝ) (G : ι → E → ℝ
     ∑ i, ∑ j, ∫ x, A i j x * wd (b j) w x * pd (b i) φ x =
       (∫ x, F x * φ x) + ∑ i, ∫ x, G i x * pd (b i) φ x
 
-/-- `n`-th mollification. -/
-noncomputable def molN (n : ℕ) (f : E → ℝ) : E → ℝ :=
-  mol (1 / ((n : ℝ) + 1)) (by positivity) f
-
 theorem tendsto_integral_mul_of_L2 {a : E → ℝ} (ha : MemLp a 2 volume) {c : ℕ → E → ℝ} {c' : E → ℝ}
     (hc : ∀ n, MemLp (c n) 2 volume) (hc' : MemLp c' 2 volume)
     (hlim : Filter.Tendsto (fun n => ∫ x, (c n x - c' x) ^ 2) Filter.atTop (nhds 0)) :
@@ -59,34 +55,6 @@ theorem tendsto_integral_mul_of_L2 {a : E → ℝ} (ha : MemLp a 2 volume) {c : 
   rw [Real.norm_eq_abs, e]
   change _ ≤ l2 a * Real.sqrt _
   exact abs_integral_mul_le_l2 ha ((hc n).sub hc')
-
-theorem tendsto_molN_sq {f : E → ℝ} (hf : MemLp f 2 volume) :
-    Filter.Tendsto (fun n => ∫ x, (molN n f x - f x) ^ 2) Filter.atTop (nhds 0) :=
-  tendsto_integral_sq_mol_sub f hf
-
-theorem molN_contDiff (n : ℕ) {f : E → ℝ} (hf : MemLp f 2 volume) :
-    ContDiff ℝ ∞ (molN n f) :=
-  mol_contDiff _ _ (hf.locallyIntegrable (by norm_num))
-
-theorem molN_memLp (n : ℕ) {f : E → ℝ} (hf : MemLp f 2 volume) : MemLp (molN n f) 2 volume :=
-  memLp_mol _ _ hf
-
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-theorem exists_norm_bound_of_compactSupport {f : E → ℝ} (hc : HasCompactSupport f) :
-    ∃ R : ℝ, ∀ x, R < ‖x‖ → f x = 0 := by
-  obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.1 hc.isCompact.isBounded
-  refine ⟨R, fun x hx => ?_⟩
-  by_contra h
-  exact absurd (hR x (subset_tsupport _ h)) (not_le.2 hx)
-
-/-- Almost everywhere compact support. -/
-def AESupp (f : E → ℝ) : Prop := ∃ R : ℝ, ∀ᵐ x ∂(volume : Measure E), R < ‖x‖ → f x = 0
-
-theorem molN_isTest (n : ℕ) {f : E → ℝ} (hf : MemLp f 2 volume) (hc : AESupp f) :
-    IsTest Set.univ (molN n f) := by
-  obtain ⟨R, hR⟩ := hc
-  have h1 : HasCompactSupport (molN n f) := mol_hasCompactSupport _ _ R hR
-  exact ⟨molN_contDiff n hf, h1, Set.subset_univ _⟩
 
 theorem Sob.one_wd {w : E → ℝ} (hw : Sob b 1 w) :
     MemLp w 2 volume ∧ ∀ j, HasWDeriv Set.univ (b j) w (wd (b j) w) ∧ MemLp (wd
@@ -151,22 +119,6 @@ namespace CutoffRigidity.Riemann.Diff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
-
-theorem AESupp.dq {f : E → ℝ} (hf : AESupp f) (e : E) (h : ℝ) : AESupp (dq e h f) := by
-  obtain ⟨R, hR⟩ := hf
-  refine ⟨R + |h| * ‖e‖, ?_⟩
-  have h2 : ∀ᵐ x ∂(volume : Measure E), R < ‖x + h • e‖ → f (x + h • e) = 0 :=
-    (measurePreserving_add_right volume (h • e)).quasiMeasurePreserving.ae hR
-  filter_upwards [hR, h2] with x h1 h3 hx
-  have hn : ‖x‖ - |h| * ‖e‖ ≤ ‖x + h • e‖ := by
-    have := norm_sub_norm_le x (-(h • e))
-    rw [sub_neg_eq_add, norm_neg, norm_smul, Real.norm_eq_abs] at this
-    exact this
-  have hx1 : R < ‖x‖ := by
-    linarith only [hx, mul_nonneg (abs_nonneg h) (norm_nonneg e)]
-  have hx2 : R < ‖x + h • e‖ := by linarith
-  change (f (x + h • e) - f x) / h = 0
-  rw [h3 hx2, h1 hx1]; simp
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem abs_dq_le_of_fderiv_bound {a : E → ℝ} (ha : ContDiff ℝ ∞ a) {K : ℝ}
@@ -253,10 +205,6 @@ theorem lhs_decomp {a u g : E → ℝ} {e : E} {h : ℝ} (hh : h ≠ 0) (ha : Co
   congr 1; funext x
   rw [dq_mul hh a u x]
   ring
-
-theorem AESupp.neg {f : E → ℝ} (hf : AESupp f) : AESupp (fun x => -f x) := by
-  obtain ⟨R, hR⟩ := hf
-  exact ⟨R, by filter_upwards [hR] with x hx h; simp [hx h]⟩
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem Ell.fderiv_bound {A : ι → ι → E → ℝ} {θ K : ℝ} {N : ℕ} (hA : Ell A θ K (N + 1)) (i j : ι)

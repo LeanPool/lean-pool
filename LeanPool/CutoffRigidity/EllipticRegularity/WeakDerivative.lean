@@ -65,4 +65,19 @@ noncomputable def sobSmooth (b : OrthonormalBasis ι ℝ E) : ℕ → (E → ℝ
   | 0, u => ∫ x, u x ^ 2
   | m + 1, u => (∫ x, u x ^ 2) + ∑ i, sobSmooth b m (pd (b i) u)
 
+omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
+theorem exists_norm_bound_of_compactSupport {f : E → ℝ} (hc : HasCompactSupport f) :
+    ∃ R : ℝ, ∀ x, R < ‖x‖ → f x = 0 := by
+  obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.1 hc.isCompact.isBounded
+  refine ⟨R, fun x hx => ?_⟩
+  by_contra h
+  exact absurd (hR x (subset_tsupport _ h)) (not_le.2 hx)
+
+/-- Almost everywhere compact support. -/
+def AESupp (f : E → ℝ) : Prop := ∃ R : ℝ, ∀ᵐ x ∂(volume : Measure E), R < ‖x‖ → f x = 0
+
+theorem AESupp.neg {f : E → ℝ} (hf : AESupp f) : AESupp (fun x => -f x) := by
+  obtain ⟨R, hR⟩ := hf
+  exact ⟨R, by filter_upwards [hR] with x hx h; simp [hx h]⟩
+
 end CutoffRigidity.Riemann.Diff

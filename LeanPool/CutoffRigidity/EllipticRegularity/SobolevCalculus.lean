@@ -540,4 +540,22 @@ theorem Sob.of_smooth (m : ℕ) {f : E → ℝ} (hf : ContDiff ℝ ∞ f) (hc : 
     congr 1
     exact Finset.sum_congr rfl (fun i _ => (key i).2.2)
 
+theorem Sob.sub {m : ℕ} {f g : E → ℝ} (hf : Sob b m f) (hg : Sob b m g) :
+    Sob b m (fun x => f x - g x) ∧
+      sobSq b m (fun x => f x - g x) ≤ 2 * (sobSq b m f + sobSq b m g) := by
+  obtain ⟨h1, h2⟩ := Sob.smul b (-1) hg
+  obtain ⟨h3, h4⟩ := Sob.add b hf h1
+  have e : (fun x => f x - g x) = f + fun x => -1 * g x := by
+    funext x; simp [sub_eq_add_neg]
+  rw [e]
+  refine ⟨h3, h4.trans ?_⟩
+  rw [h2]; nlinarith
+
+theorem sobSq_wd_le (m : ℕ) (u : E → ℝ) (k : ι) : sobSq b m (wd (b k) u) ≤ sobSq b (m + 1) u := by
+  change _ ≤ (∫ x, u x ^ 2) + ∑ i, sobSq b m (wd (b i) u)
+  have h0 : 0 ≤ ∫ x, u x ^ 2 := integral_nonneg (fun x => sq_nonneg _)
+  have := Finset.single_le_sum (f := fun i => sobSq b m (wd (b i) u))
+    (fun i _ => sobSq_nonneg b m _) (Finset.mem_univ k)
+  linarith
+
 end CutoffRigidity.Riemann.Diff

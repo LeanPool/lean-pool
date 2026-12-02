@@ -23,24 +23,6 @@ namespace CutoffRigidity.Riemann.Diff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
 
-theorem Sob.sub {m : ℕ} {f g : E → ℝ} (hf : Sob b m f) (hg : Sob b m g) :
-    Sob b m (fun x => f x - g x) ∧
-      sobSq b m (fun x => f x - g x) ≤ 2 * (sobSq b m f + sobSq b m g) := by
-  obtain ⟨h1, h2⟩ := Sob.smul b (-1) hg
-  obtain ⟨h3, h4⟩ := Sob.add b hf h1
-  have e : (fun x => f x - g x) = f + fun x => -1 * g x := by
-    funext x; simp [sub_eq_add_neg]
-  rw [e]
-  refine ⟨h3, h4.trans ?_⟩
-  rw [h2]; nlinarith
-
-theorem sobSq_wd_le (m : ℕ) (u : E → ℝ) (k : ι) : sobSq b m (wd (b k) u) ≤ sobSq b (m + 1) u := by
-  change _ ≤ (∫ x, u x ^ 2) + ∑ i, sobSq b m (wd (b i) u)
-  have h0 : 0 ≤ ∫ x, u x ^ 2 := integral_nonneg (fun x => sq_nonneg _)
-  have := Finset.single_le_sum (f := fun i => sobSq b m (wd (b i) u))
-    (fun i _ => sobSq_nonneg b m _) (Finset.mem_univ k)
-  linarith
-
 /-- Global higher regularity with constants depending only on `(m, θ, K, #ι)`. -/
 theorem global_regularity (θ K : ℝ) (hθ : 0 < θ) (m : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (A : ι → ι → E → ℝ), Ell A θ K (m + 1) → ∀ (w F : E → ℝ)

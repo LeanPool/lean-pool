@@ -137,4 +137,20 @@ theorem hasWDeriv_dq {v e : E} {h : ℝ} (hh : h ≠ 0) {u w : E → ℝ} (hu : 
   rw [this]
   linarith
 
+theorem AESupp.dq {f : E → ℝ} (hf : AESupp f) (e : E) (h : ℝ) : AESupp (dq e h f) := by
+  obtain ⟨R, hR⟩ := hf
+  refine ⟨R + |h| * ‖e‖, ?_⟩
+  have h2 : ∀ᵐ x ∂(volume : Measure E), R < ‖x + h • e‖ → f (x + h • e) = 0 :=
+    (measurePreserving_add_right volume (h • e)).quasiMeasurePreserving.ae hR
+  filter_upwards [hR, h2] with x h1 h3 hx
+  have hn : ‖x‖ - |h| * ‖e‖ ≤ ‖x + h • e‖ := by
+    have := norm_sub_norm_le x (-(h • e))
+    rw [sub_neg_eq_add, norm_neg, norm_smul, Real.norm_eq_abs] at this
+    exact this
+  have hx1 : R < ‖x‖ := by
+    linarith only [hx, mul_nonneg (abs_nonneg h) (norm_nonneg e)]
+  have hx2 : R < ‖x + h • e‖ := by linarith
+  change (f (x + h • e) - f x) / h = 0
+  rw [h3 hx2, h1 hx1]; simp
+
 end CutoffRigidity.Riemann.Diff
