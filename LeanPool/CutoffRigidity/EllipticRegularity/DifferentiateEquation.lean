@@ -8,7 +8,7 @@ Authors: Djalil Chafaï
 
 module
 
-public import LeanPool.CutoffRigidity.EllipticRegularity.SecondOrderRegularity
+public import LeanPool.CutoffRigidity.EllipticRegularity.WeakEquationEnergy
 
 /-! # The differentiated equation
 -/

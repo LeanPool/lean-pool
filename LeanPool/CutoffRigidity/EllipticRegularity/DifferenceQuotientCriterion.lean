@@ -9,7 +9,6 @@ Authors: Djalil Chafaï
 module
 
 public import LeanPool.CutoffRigidity.EllipticRegularity.DifferenceQuotientBound
-import LeanPool.CutoffRigidity.RealL2Identities
 import TauCeti.Analysis.Sobolev.DifferenceQuotient
 
 /-! # Bounded difference quotients give a weak derivative
@@ -18,21 +17,12 @@ import TauCeti.Analysis.Sobolev.DifferenceQuotient
 @[expose] public section
 
 open Filter MeasureTheory TopologicalSpace
-open scoped ContDiff Distributions Topology
+open scoped Topology
 
 namespace CutoffRigidity.Riemann.Diff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
-
-theorem Lp_norm_eq_l2 (y : Lp ℝ 2 (volume : Measure E)) : ‖y‖ = l2 (fun x => y x) := by
-  unfold l2
-  rw [← CutoffRigidity.lp_real_norm_sq_eq_integral (Filter.EventuallyEq.rfl : y =ᵐ[volume] y),
-    Real.sqrt_sq (norm_nonneg _)]
-
-theorem norm_toLp_eq_l2 {g : E → ℝ} (hg : MemLp g 2 volume) : ‖hg.toLp g‖ = l2 g := by
-  unfold l2
-  rw [← CutoffRigidity.norm_toLp_sq hg, Real.sqrt_sq (norm_nonneg _)]
 
 /-- Tau Ceti's difference-quotient criterion applied on the sequence `1 / (n + 1)`. -/
 theorem exists_hasWDeriv_of_bdd_dq {v : E} {f : E → ℝ} (hf : MemLp f 2 volume) {M : ℝ}
@@ -72,13 +62,7 @@ theorem exists_hasWDeriv_of_bdd_dq {v : E} {f : E → ℝ} (hf : MemLp f 2 volum
   have hMeasure : (volume : Measure E).restrict (⊤ : Opens E) = volume :=
     Measure.restrict_univ
   obtain ⟨w, hwNorm, hwWeak⟩ : existence volume := hMeasure ▸ hInitial
-  refine ⟨w, Lp.memLp w, ⟨hfLoc, hwWeak.locallyIntegrableOn_deriv, ?_⟩,
+  exact ⟨w, Lp.memLp w, HasWDeriv.of_hasWeakLineDerivOn hwWeak,
     (Lp_norm_eq_l2 w).symm.le.trans hwNorm⟩
-  intro φ hφ
-  let test : 𝓓((⊤ : Opens E), ℝ) := ⟨φ, hφ.1, hφ.2.1, hφ.2.2⟩
-  have hDeriv (x : E) : lineDeriv ℝ φ x v = pd v φ x :=
-    (hφ.1.differentiable (by simp) x).lineDeriv_eq_fderiv
-  simpa only [test, TestFunction.coe_mk, smul_eq_mul, mul_comm, hDeriv]
-    using hwWeak.integral_lineDeriv_smul_eq_neg_integral_smul test
 
 end CutoffRigidity.Riemann.Diff

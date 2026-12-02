@@ -55,6 +55,16 @@ theorem HasWDeriv.restrictTo {Ω : Set E} {U : Opens E} {v : E} {u w : E → ℝ
   simpa only [hderiv, smul_eq_mul, mul_comm] using
     h.2.2 φ ⟨φ.contDiff, φ.hasCompactSupport, φ.tsupport_subset.trans hU⟩
 
+/-- Recover the unbundled weak derivative on the whole space from smooth test functions. -/
+theorem HasWDeriv.of_hasWeakLineDerivOn {v : E} {u w : E → ℝ}
+    (h : HasWeakLineDerivOn volume (⊤ : Opens E) u w v) : HasWDeriv Set.univ v u w := by
+  refine ⟨h.locallyIntegrableOn, h.locallyIntegrableOn_deriv, fun φ hφ => ?_⟩
+  let test : 𝓓((⊤ : Opens E), ℝ) := ⟨φ, hφ.1, hφ.2.1, hφ.2.2⟩
+  have hderiv (x : E) : lineDeriv ℝ φ x v = pd v φ x :=
+    (hφ.1.differentiable (by simp) x).lineDeriv_eq_fderiv
+  simpa only [test, TestFunction.coe_mk, smul_eq_mul, mul_comm, hderiv]
+    using h.integral_lineDeriv_smul_eq_neg_integral_smul test
+
 /-- Canonical (global, `L²`) weak derivative; junk value `0` when there is none. -/
 noncomputable def wd (v : E) (u : E → ℝ) : E → ℝ :=
   open Classical in
@@ -76,14 +86,6 @@ noncomputable def sobSq (b : OrthonormalBasis ι ℝ E) : ℕ → (E → ℝ) �
 noncomputable def sobSmooth (b : OrthonormalBasis ι ℝ E) : ℕ → (E → ℝ) → ℝ
   | 0, u => ∫ x, u x ^ 2
   | m + 1, u => (∫ x, u x ^ 2) + ∑ i, sobSmooth b m (pd (b i) u)
-
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-theorem exists_norm_bound_of_compactSupport {f : E → ℝ} (hc : HasCompactSupport f) :
-    ∃ R : ℝ, ∀ x, R < ‖x‖ → f x = 0 := by
-  obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.1 hc.isCompact.isBounded
-  refine ⟨R, fun x hx => ?_⟩
-  by_contra h
-  exact absurd (hR x (subset_tsupport _ h)) (not_le.2 hx)
 
 /-- Almost everywhere compact support. -/
 def AESupp (f : E → ℝ) : Prop := ∃ R : ℝ, ∀ᵐ x ∂(volume : Measure E), R < ‖x‖ → f x = 0

@@ -247,9 +247,8 @@ theorem dq_energy {A : ι → ι → E → ℝ} {θ K : ℝ} (hA : Ell A θ K 1)
   have hφs : AESupp φ := ((hs.dq e h).dq e (-h)).neg
   have hφ' : ∀ i, HasWDeriv Set.univ (b i) φ (φ' i) := by
     intro i
-    have h1 := hasWDeriv_dq (e := e) (h := h) hh hwm (hwd i).2 (hwd i).1
-    have h2 := hasWDeriv_dq (e := e) (h := -h) (neg_ne_zero.2 hh) (memLp_dq hwm)
-      (memLp_dq (hwd i).2) h1
+    have h1 := hasWDeriv_dq (e := e) (h := h) (hwd i).1
+    have h2 := hasWDeriv_dq (e := e) (h := -h) h1
     exact h2.neg
   have hφ'm : ∀ i, MemLp (φ' i) 2 volume := fun i => (memLp_dq (memLp_dq (hwd i).2)).neg
   have E1 := WeakEq.extend b hA hw hF hGm heq hφm hφs hφ' hφ'm
@@ -308,7 +307,7 @@ theorem dq_energy {A : ι → ι → E → ℝ} {θ K : ℝ} (hA : Ell A θ K 1)
         mul_le_mul h2 (hWs i) (l2_nonneg _) (mul_nonneg hK0 (l2_nonneg _))
   have hFb : |∫ x, F x * φ x| ≤ l2 F * s := by
     have h1 := abs_integral_mul_neg_dq_le' (e := e) (h := h) hh hF (memLp_dq hwm)
-      (memLp_dq (hwd k).2) (hasWDeriv_dq (v := e) (e := e) hh hwm (hwd k).2 (hwd k).1)
+      (memLp_dq (hwd k).2) (hasWDeriv_dq (v := e) (e := e) (h := h) (hwd k).1)
     exact h1.trans (mul_le_mul_of_nonneg_left (hWs k) (l2_nonneg _))
   have hGb : ∀ i, |∫ x, G i x * φ' i x| ≤ l2 (wd (b k) (G i)) * s := by
     intro i

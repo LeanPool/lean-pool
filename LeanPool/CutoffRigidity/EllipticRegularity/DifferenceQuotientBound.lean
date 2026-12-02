@@ -10,6 +10,7 @@ module
 
 public import LeanPool.CutoffRigidity.EllipticRegularity.DifferenceQuotient
 public import LeanPool.CutoffRigidity.EllipticRegularity.Mollification
+import LeanPool.CutoffRigidity.RealL2Identities
 
 /-! # `L²` toolbox and the bound `‖D_h f‖₂ ≤ ‖∂ f‖₂`
 -/
@@ -26,6 +27,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-- `L²` norm of a function. -/
 noncomputable def l2 (f : E → ℝ) : ℝ := Real.sqrt (∫ x, f x ^ 2)
+
+theorem Lp_norm_eq_l2 (y : Lp ℝ 2 (volume : Measure E)) : ‖y‖ = l2 (fun x => y x) := by
+  unfold l2
+  rw [← CutoffRigidity.lp_real_norm_sq_eq_integral (Filter.EventuallyEq.rfl : y =ᵐ[volume] y),
+    Real.sqrt_sq (norm_nonneg _)]
+
+theorem norm_toLp_eq_l2 {g : E → ℝ} (hg : MemLp g 2 volume) : ‖hg.toLp g‖ = l2 g := by
+  unfold l2
+  rw [← CutoffRigidity.norm_toLp_sq hg, Real.sqrt_sq (norm_nonneg _)]
 
 theorem l2_nonneg (f : E → ℝ) : 0 ≤ l2 f := Real.sqrt_nonneg _
 
@@ -45,23 +55,9 @@ theorem abs_integral_mul_le_l2 {f g : E → ℝ} (hf : MemLp f 2 volume) (hg : M
 
 theorem l2_add_le {f g : E → ℝ} (hf : MemLp f 2 volume) (hg : MemLp g 2 volume) :
     l2 (fun x => f x + g x) ≤ l2 f + l2 g := by
-  have hfg : MemLp (fun x => f x + g x) 2 volume := hf.add hg
-  have e : ∫ x, (f x + g x) ^ 2 = (∫ x, f x ^ 2) + 2 * (∫ x, f x * g x) + ∫ x, g x ^ 2 := by
-    have i1 := hf.integrable_sq
-    have i2 := hg.integrable_sq
-    have i3 : Integrable (fun x => f x * g x) volume := hf.integrable_mul hg
-    rw [show (fun x => (f x + g x) ^ 2) = fun x => (f x ^ 2 + 2 * (f x * g x)) + g x ^ 2 from by
-      funext x; ring]
-    have j1 : Integrable (fun x => f x ^ 2 + 2 * (f x * g x)) volume :=
-      i1.add (i3.const_mul 2)
-    rw [integral_add j1 i2, integral_add i1 (i3.const_mul 2), integral_const_mul]
-  apply Real.sqrt_le_iff.2
-  refine ⟨add_nonneg (l2_nonneg f) (l2_nonneg g), ?_⟩
-  rw [e]
-  have := abs_integral_mul_le_l2 hf hg
-  have h5 := l2_sq f
-  have h6 := l2_sq g
-  nlinarith [le_abs_self (∫ x, f x * g x)]
+  change l2 (f + g) ≤ l2 f + l2 g
+  rw [← norm_toLp_eq_l2 (hf.add hg), MemLp.toLp_add, ← norm_toLp_eq_l2 hf, ← norm_toLp_eq_l2 hg]
+  exact norm_add_le _ _
 
 theorem l2_const_mul (c : ℝ) (f : E → ℝ) : l2 (fun x => c * f x) = |c| * l2 f := by
   unfold l2

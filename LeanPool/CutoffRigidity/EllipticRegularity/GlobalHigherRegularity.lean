@@ -9,6 +9,7 @@ Authors: Djalil Chafaï
 module
 
 public import LeanPool.CutoffRigidity.EllipticRegularity.DifferentiateEquation
+import LeanPool.CutoffRigidity.EllipticRegularity.SecondOrderRegularity
 
 /-! # Global higher regularity (induction on the order)
 -/
