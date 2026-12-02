@@ -716,9 +716,12 @@ theorem measure_le_translativeCoveringNumber_mul (μ : Measure E) [μ.IsAddHaarM
     _ = (translativeCoveringNumber A T : ℝ≥0∞) * μ T := by
           rw [← hcard, hfin.encard_eq_coe_toFinset_card]; simp
 
-/-- **Zorn Packing / Difference-Body Upper Bound (Ball / Artstein-Avidan–Giannopoulos–Milman):**
-for any `A ⊆ E` and any nonempty measurable set `B ⊆ E`,
-`N(A, B - B) * μ B ≤ μ (A + B)`. -/
+/-- The difference-body covering bound `N(A, B - B) * μ B ≤ μ (A + B)` holds for
+an arbitrary target `A ⊆ E` and a nonempty measurable packing tile `B ⊆ E`.
+
+The proof adapts the packing argument for spherical nets in [Ball, Lecture 2][ball1997]
+and the volumetric argument for convex bodies with centrally symmetric covering tiles in
+[Artstein-Avidan, Giannopoulos, and Milman, Theorem 4.1.13][agm2015]. -/
 theorem translativeCoveringNumber_sub_mul_le (μ : Measure E) [μ.IsAddHaarMeasure]
     (A : Set E) {B : Set E} (hBne : B.Nonempty) (hBm : MeasurableSet B) :
     (translativeCoveringNumber A (B - B) : ℝ≥0∞) * μ B ≤ μ (A + B) := by
