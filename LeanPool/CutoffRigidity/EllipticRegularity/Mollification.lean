@@ -14,6 +14,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 public import Mathlib.Analysis.Convolution
 import LeanPool.CutoffRigidity.RealL2Identities
+import TauCeti.Analysis.Sobolev.Mollification.Basic
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity
 
 /-! # Mollification in `L²(E)` compatible with weak derivatives
@@ -23,7 +24,7 @@ import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity
 
 @[expose] public section
 
-open MeasureTheory Filter Topology
+open MeasureTheory Filter TopologicalSpace Topology
 open scoped ContDiff Convolution
 
 namespace CutoffRigidity.Riemann.Diff
@@ -54,10 +55,6 @@ theorem molK_norm_lt (ε : ℝ) (hε : 0 < ε) {y : E} (hy : molK ε hε y ≠ 0
   rw [(molBump ε hε : ContDiffBump (0 : E)).support_normed_eq] at hs
   have h : (molBump ε hε : ContDiffBump (0 : E)).rOut = ε := rfl
   simpa only [Metric.mem_ball, dist_zero_right, h] using hs
-
-theorem mol_eq_integral (ε : ℝ) (hε : 0 < ε) (f : E → ℝ) (x : E) :
-    mol ε hε f x = ∫ y, molK ε hε (x - y) * f y := by
-  simp only [mol, molK, convolution_lsmul_swap, smul_eq_mul]
 
 theorem mol_eq_integral' (ε : ℝ) (hε : 0 < ε) (f : E → ℝ) (x : E) :
     mol ε hε f x = ∫ y, molK ε hε y * f (x - y) := by
@@ -95,38 +92,13 @@ theorem mol_hasCompactSupport (ε : ℝ) (hε : 0 < ε) {f : E → ℝ} (R : ℝ
 theorem fderiv_mol (ε : ℝ) (hε : 0 < ε) {v : E} {f w : E → ℝ}
     (h : HasWDeriv Set.univ v f w) (x : E) :
     fderiv ℝ (mol ε hε f) x v = mol ε hε w x := by
-  have hloc : LocallyIntegrable f volume := by
-    simpa [locallyIntegrableOn_univ] using h.1
-  have hk1 : ContDiff ℝ 1 (molK ε hε : E → ℝ) :=
-    (molK_contDiff ε hε).of_le (by exact_mod_cast le_top)
-  have hd := (molK_compact ε hε).hasFDerivAt_convolution_right
-    (ContinuousLinearMap.lsmul ℝ ℝ).flip hloc hk1 x
-  have hm : mol ε hε f = f ⋆[(ContinuousLinearMap.lsmul ℝ ℝ).flip, volume] (molK ε hε) :=
-    (convolution_flip _).symm
-  rw [hm, hd.fderiv, convolution_precompR_apply _ hloc ((molK_compact ε hε).fderiv ℝ)
-    ((molK_contDiff ε hε).continuous_fderiv (by simp))]
-  -- test function `y ↦ k (x - y)`
-  have hφd : ∀ y, HasFDerivAt (fun y => molK ε hε (x - y)) (-(fderiv ℝ (molK ε hε) (x - y))) y := by
-    intro y
-    have h1 : HasFDerivAt (fun y : E => x - y) (-(ContinuousLinearMap.id ℝ E)) y :=
-      (hasFDerivAt_const x y).sub (hasFDerivAt_id y) |>.congr_fderiv (by simp)
-    have h2 := ((molK_contDiff ε hε).differentiable (by simp)).differentiableAt.hasFDerivAt
-      (x := x - y)
-    exact (h2.comp y h1).congr_fderiv (by ext; simp)
-  have htest : IsTest Set.univ (fun y => molK ε hε (x - y)) := by
-    refine ⟨(molK_contDiff ε hε).comp (contDiff_const.sub contDiff_id), ?_, by simp⟩
-    have := (molK_compact ε hε).comp_homeomorph ((Homeomorph.neg E).trans (Homeomorph.addLeft x))
-    simpa [Function.comp_def, sub_eq_add_neg, add_comm] using this
-  have hw := h.2.2 _ htest
-  have hpd : ∀ y, pd v (fun y => molK ε hε (x - y)) y = -(fderiv ℝ (molK ε hε) (x - y) v) := by
-    intro y; simp [pd, (hφd y).fderiv]
-  simp only [hpd, mul_neg, integral_neg, neg_inj] at hw
-  rw [mol_eq_integral]
-  simp only [convolution_def, ContinuousLinearMap.flip_apply, ContinuousLinearMap.lsmul_apply,
-    smul_eq_mul]
-  calc _ = ∫ a, f a * (fderiv ℝ (molK ε hε) (x - a)) v := by congr 1; ext t; ring
-    _ = _ := hw
-    _ = _ := by congr 1; ext t; ring
+  have hloc : LocallyIntegrable f volume := locallyIntegrableOn_univ.mp h.1
+  let identity : ℝ →L[ℝ] ℝ := ContinuousLinearMap.id ℝ ℝ
+  have hweak : TauCeti.HasWeakLineDerivOn volume (⊤ : Opens E)
+      (fun y => identity (f y)) w v :=
+    h.restrictTo (Set.subset_univ _)
+  exact (hweak.convolution_eq_apply_fderiv_convolution hloc (molK_contDiff ε hε)
+    (molK_compact ε hε) (x := x) (by simp)).symm
 
 /-- Mollification preserves square integrability. -/
 theorem memLp_mol (ε : ℝ) (hε : 0 < ε) {f : E → ℝ} (hf : MemLp f 2 volume) :

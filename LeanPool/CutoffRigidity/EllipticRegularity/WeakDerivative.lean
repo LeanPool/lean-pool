@@ -8,6 +8,7 @@ Authors: Djalil Chafaï
 
 module
 
+public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -23,8 +24,8 @@ classes `Sob m` and squared norms `sobSq m` (relative to an orthonormal basis `b
 
 @[expose] public section
 
-open MeasureTheory
-open scoped ContDiff
+open MeasureTheory TopologicalSpace TauCeti
+open scoped ContDiff Distributions
 
 namespace CutoffRigidity.Riemann.Diff
 
@@ -42,6 +43,17 @@ def IsTest (Ω : Set E) (φ : E → ℝ) : Prop :=
 def HasWDeriv (Ω : Set E) (v : E) (u w : E → ℝ) : Prop :=
   LocallyIntegrableOn u Ω ∧ LocallyIntegrableOn w Ω ∧
     ∀ φ, IsTest Ω φ → ∫ x, u x * pd v φ x = -∫ x, w x * φ x
+
+/-- Restrict the unbundled weak formulation to an open subset. -/
+theorem HasWDeriv.restrictTo {Ω : Set E} {U : Opens E} {v : E} {u w : E → ℝ}
+    (h : HasWDeriv Ω v u w) (hU : (U : Set E) ⊆ Ω) :
+    HasWeakLineDerivOn volume U u w v := by
+  refine hasWeakLineDerivOn_iff_testFunction.mpr
+    ⟨inferInstance, h.1.mono_set hU, h.2.1.mono_set hU, fun φ => ?_⟩
+  have hderiv (x : E) : lineDeriv ℝ (φ : E → ℝ) x v = pd v φ x :=
+    (φ.contDiff.differentiable (by simp) x).lineDeriv_eq_fderiv
+  simpa only [hderiv, smul_eq_mul, mul_comm] using
+    h.2.2 φ ⟨φ.contDiff, φ.hasCompactSupport, φ.tsupport_subset.trans hU⟩
 
 /-- Canonical (global, `L²`) weak derivative; junk value `0` when there is none. -/
 noncomputable def wd (v : E) (u : E → ℝ) : E → ℝ :=

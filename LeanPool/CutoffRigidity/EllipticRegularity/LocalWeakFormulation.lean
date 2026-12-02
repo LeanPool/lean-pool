@@ -37,17 +37,6 @@ structure LocH1 (b : OrthonormalBasis ι ℝ E) (Ω : Set E) (u : E → ℝ) (u'
   /-- The coordinate functions satisfy the weak derivative identities. -/
   wd : ∀ j, HasWDeriv Ω (b j) u (u' j)
 
-/-- Restrict the unbundled weak formulation to an open subset. -/
-theorem HasWDeriv.restrictTo {Ω : Set E} {U : Opens E} {v : E} {u w : E → ℝ}
-    (h : HasWDeriv Ω v u w) (hU : (U : Set E) ⊆ Ω) :
-    HasWeakLineDerivOn volume U u w v := by
-  refine hasWeakLineDerivOn_iff_testFunction.mpr
-    ⟨inferInstance, h.1.mono_set hU, h.2.1.mono_set hU, fun φ => ?_⟩
-  have hderiv (x : E) : lineDeriv ℝ (φ : E → ℝ) x v = pd v φ x :=
-    (φ.contDiff.differentiable (by simp) x).lineDeriv_eq_fderiv
-  simpa only [hderiv, smul_eq_mul, mul_comm] using
-    h.2.2 φ ⟨φ.contDiff, φ.hasCompactSupport, φ.tsupport_subset.trans hU⟩
-
 /-- Local square integrability gives square integrability on every relatively compact open set. -/
 theorem LocL2.memLp_restrict {Ω : Set E} {U : Opens E} {f : E → ℝ}
     (hf : LocL2 Ω f) {K : Set E} (hK : IsCompact K) (hUK : (U : Set E) ⊆ K) (hKΩ : K ⊆ Ω) :
