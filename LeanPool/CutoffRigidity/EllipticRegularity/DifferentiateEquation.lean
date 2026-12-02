@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Djalil Chafaï
 -/
 
+-- Modified for Lean Pool from the cutoff-rigidity elliptic regularity development.
+
 module
 
 public import LeanPool.CutoffRigidity.EllipticRegularity.CutoffSupport

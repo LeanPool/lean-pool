@@ -4,128 +4,170 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Djalil Chafaï
 -/
 
+-- Modified for Lean Pool to use the interior regularity theorem in Tau Ceti.
+
 module
 
-public import LeanPool.CutoffRigidity.EllipticRegularity.SmoothRepresentative
+public import LeanPool.CutoffRigidity.EllipticRegularity.LocalWeakFormulation
+import LeanPool.CutoffRigidity.EllipticRegularity.BallRegularity
+import LeanPool.CutoffRigidity.EllipticRegularity.CompactEllipticity
+import LeanPool.CutoffRigidity.EllipticRegularity.CoordinateChange
+import TauCeti.MeasureTheory.Function.LocalRepresentative
 
-/-! # Smoothness of weak solutions of `-div(ϱ A ∇u) + λ ϱ u = ϱ g`
--/
+/-! # Smooth representatives for weighted divergence-form equations -/
 
-@[expose] public section
+public section
 
-open MeasureTheory Filter Topology
-open scoped ContDiff
+open Filter MeasureTheory Metric Set TopologicalSpace
+open scoped ContDiff Distributions Topology
 
 namespace CutoffRigidity.Riemann.Diff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  [MeasurableSpace E] [BorelSpace E] {ι : Type*} [Fintype ι] [DecidableEq ι]
-  (b : OrthonormalBasis ι ℝ E)
+  [MeasurableSpace E] [BorelSpace E] {ι : Type*} [Fintype ι]
 
-theorem locL2_of_continuousOn {Ω : Set E} {f : E → ℝ} (hf : ContinuousOn f Ω) : LocL2 Ω f := by
-  intro K hK hKΩ
-  have hfK : ContinuousOn f K := hf.mono hKΩ
-  obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn hfK
-  have : IsFiniteMeasure (volume.restrict K) := ⟨by simpa using hK.measure_lt_top⟩
-  refine MemLp.of_bound (hfK.aestronglyMeasurable hK.measurableSet) C ?_
-  filter_upwards [ae_restrict_mem hK.measurableSet] with x hx using hC x hx
+local notation "V" => EuclideanSpace ℝ ι
 
-theorem locL2_mul {Ω : Set E} {f a : E → ℝ} (hf : LocL2 Ω f) (ha : ContinuousOn a Ω) :
-    LocL2 Ω (fun x => a x * f x) := by
-  intro K hK hKΩ
-  have haK : ContinuousOn a K := ha.mono hKΩ
-  obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn haK
-  have h1 := hf K hK hKΩ
-  refine MemLp.of_le_mul (c := C) h1 ((haK.aestronglyMeasurable hK.measurableSet).mul
-    h1.aestronglyMeasurable) ?_
-  filter_upwards [ae_restrict_mem hK.measurableSet] with x hx
-  rw [norm_mul]
-  exact mul_le_mul_of_nonneg_right (hC x hx) (norm_nonneg _)
+/-- The weighted weak equation against all compactly supported smooth tests in the domain. -/
+@[expose] def WeightedWeakEquation (b : OrthonormalBasis ι ℝ E) (Ω : Set E) (A : ι → ι → E → ℝ)
+    (density : E → ℝ) (parameter : ℝ) (forcing u : E → ℝ) (du : ι → E → ℝ) : Prop :=
+  ∀ φ, IsTest Ω φ →
+    (∑ i, ∑ j, ∫ x, A i j x * du j x * pd (b i) φ x * density x) +
+      parameter * ∫ x, u x * φ x * density x =
+      ∫ x, forcing x * φ x * density x
 
-theorem integrable_mul_test_loc {Ω : Set E} {u : E → ℝ} (hu : LocL2 Ω u) {ψ : E → ℝ}
-    (hψ : IsTest Ω ψ) (hΩ : IsOpen Ω) : Integrable (fun x => ψ x * u x) volume := by
-  obtain ⟨χ, hχ, hχc, hχΩ, hχ1, -⟩ := exists_cutoff hψ.2.1 hΩ hψ.2.2
-  have h1 : MemLp (fun x => ψ x * u x) 2 volume := memLp_mul_test hu hψ
-  have h2 : MemLp χ 2 volume := hχ.continuous.memLp_of_hasCompactSupport hχc
-  have := h1.integrable_mul h2
-  refine this.congr (Filter.Eventually.of_forall fun x => ?_)
-  by_cases hx : ψ x = 0
-  · simp [hx]
-  · have := hχ1 x (subset_tsupport _ hx)
-    simp [this]
+private theorem coordinate_equation (b : OrthonormalBasis ι ℝ E) {Ω : Set E} {U : Opens V}
+    (hU : b.repr ⁻¹' (U : Set V) ⊆ Ω)
+    {A : ι → ι → E → ℝ} {density forcing u : E → ℝ} {du : ι → E → ℝ} {parameter : ℝ}
+    (hweak : WeightedWeakEquation b Ω A density parameter forcing u du) :
+    CoordinateWeakEquation U (fun y i j => density (b.repr.symm y) * A i j (b.repr.symm y))
+      (fun y => parameter * density (b.repr.symm y))
+      (fun y => density (b.repr.symm y) * forcing (b.repr.symm y))
+      (u ∘ b.repr.symm) (fun i => du i ∘ b.repr.symm) := by
+  classical
+  intro φ
+  let ψ : E → ℝ := (φ : V → ℝ) ∘ b.repr
+  have htest : IsTest (b.repr ⁻¹' (U : Set V)) ψ :=
+    IsTest.comp_repr b ⟨φ.contDiff, φ.hasCompactSupport, φ.tsupport_subset⟩
+  have hψ (x : E) (hx : x ∉ b.repr ⁻¹' (U : Set V)) : ψ x = 0 :=
+    image_eq_zero_of_notMem_tsupport (fun h => hx (htest.2.2 h))
+  have hpd (x : E) (hx : x ∉ b.repr ⁻¹' (U : Set V)) (i : ι) : pd (b i) ψ x = 0 := by
+    unfold pd
+    rw [fderiv_of_notMem_tsupport ℝ (fun h => hx (htest.2.2 h)), zero_apply]
+  have hprime (i j : ι) :
+      ∫ y in (U : Set V), density (b.repr.symm y) * A i j (b.repr.symm y) *
+          du j (b.repr.symm y) * pd (EuclideanSpace.basisFun ι ℝ i) φ y =
+        ∫ x, A i j x * du j x * pd (b i) ψ x * density x := by
+    rw [← (b.measurePreserving_repr.restrict_preimage U.isOpen.measurableSet).integral_comp
+      b.repr.toHomeomorph.measurableEmbedding]
+    calc
+      _ = ∫ x in b.repr ⁻¹' (U : Set V), A i j x * du j x * pd (b i) ψ x * density x := by
+        refine integral_congr_ae (ae_of_all _ fun x => ?_)
+        simp only [LinearIsometryEquiv.symm_apply_apply, ψ]
+        rw [pd_comp_repr b φ.contDiff i x]
+        ring
+      _ = _ := setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx => by
+        rw [hpd x hx i]
+        simp
+  have hmass :
+      ∫ y in (U : Set V), (parameter * density (b.repr.symm y)) * u (b.repr.symm y) * φ y =
+        parameter * ∫ x, u x * ψ x * density x := by
+    rw [← integral_const_mul]
+    rw [← (b.measurePreserving_repr.restrict_preimage U.isOpen.measurableSet).integral_comp
+      b.repr.toHomeomorph.measurableEmbedding]
+    calc
+      _ = ∫ x in b.repr ⁻¹' (U : Set V), parameter * (u x * ψ x * density x) := by
+        refine integral_congr_ae (ae_of_all _ fun x => ?_)
+        simp only [LinearIsometryEquiv.symm_apply_apply, ψ, Function.comp_apply]
+        ring
+      _ = _ := setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx => by simp [hψ x hx]
+  have hforce :
+      ∫ y in (U : Set V), (density (b.repr.symm y) * forcing (b.repr.symm y)) * φ y =
+        ∫ x, forcing x * ψ x * density x := by
+    rw [← (b.measurePreserving_repr.restrict_preimage U.isOpen.measurableSet).integral_comp
+      b.repr.toHomeomorph.measurableEmbedding]
+    calc
+      _ = ∫ x in b.repr ⁻¹' (U : Set V), forcing x * ψ x * density x := by
+        refine integral_congr_ae (ae_of_all _ fun x => ?_)
+        simp only [LinearIsometryEquiv.symm_apply_apply, ψ, Function.comp_apply]
+        ring
+      _ = _ := setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx => by simp [hψ x hx]
+  simp only [Function.comp_apply]
+  rw [hmass, hforce]
+  simp_rw [hprime]
+  exact hweak ψ ⟨htest.1, htest.2.1, htest.2.2.trans hU⟩
 
-omit [DecidableEq ι] in
-/-- **Weak solutions of divergence form elliptic equations with smooth coefficients are smooth.** -/
-theorem weak_solution_smooth {Ω : Set E} (hΩ : IsOpen Ω) {A : ι → ι → E → ℝ}
-    (hAs : ∀ i j, ContDiffOn ℝ ∞ (A i j) Ω) (hAsym : ∀ i j, ∀ x ∈ Ω, A i j x = A j i x)
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
+private theorem weighted_pointwise_ellipticity (b : OrthonormalBasis ι ℝ E) {Ω : Set E}
+    {A : ι → ι → E → ℝ} {density : E → ℝ}
+    (hA : ∀ x ∈ Ω, ∃ c > 0, ∀ ξ : ι → ℝ,
+      c * ∑ i, ξ i ^ 2 ≤ ∑ i, ∑ j, A i j x * ξ j * ξ i)
+    (hpositive : ∀ x ∈ Ω, 0 < density x)
+    (y : V) (hy : y ∈ b.repr.symm ⁻¹' Ω) : ∃ c > 0, ∀ ξ : ι → ℝ,
+      c * ∑ i, ξ i ^ 2 ≤
+        ∑ i, ∑ j, (density (b.repr.symm y) * A i j (b.repr.symm y)) * ξ j * ξ i := by
+  let x := b.repr.symm y
+  obtain ⟨c, hc, hquad⟩ := hA x hy
+  refine ⟨density x * c, mul_pos (hpositive x hy) hc, fun ξ => ?_⟩
+  calc
+    _ = density x * (c * ∑ i, ξ i ^ 2) := mul_assoc _ _ _
+    _ ≤ density x * ∑ i, ∑ j, A i j x * ξ j * ξ i :=
+      mul_le_mul_of_nonneg_left (hquad ξ) (hpositive x hy).le
+    _ = _ := by
+      simp only [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      ring
+
+/-- Local H¹ weak solutions of a weighted divergence-form elliptic equation with smooth
+coefficients, positive smooth density and smooth forcing have a smooth representative. -/
+theorem weak_solution_smooth (b : OrthonormalBasis ι ℝ E) {Ω : Set E} (hΩ : IsOpen Ω)
+    {A : ι → ι → E → ℝ} (hAs : ∀ i j, ContDiffOn ℝ ∞ (A i j) Ω)
     (hAell : ∀ x ∈ Ω, ∃ c > 0, ∀ ξ : ι → ℝ,
       c * ∑ i, ξ i ^ 2 ≤ ∑ i, ∑ j, A i j x * ξ j * ξ i)
     {ϱ : E → ℝ} (hϱ : ContDiffOn ℝ ∞ ϱ Ω) (hϱpos : ∀ x ∈ Ω, 0 < ϱ x) (lam : ℝ)
     {g : E → ℝ} (hg : ContDiffOn ℝ ∞ g Ω) {u : E → ℝ} {u' : ι → E → ℝ}
-    (hu : LocH1 b Ω u u')
-    (hweak : ∀ φ, IsTest Ω φ →
-      (∑ i, ∑ j, ∫ x, A i j x * u' j x * pd (b i) φ x * ϱ x) + lam * ∫ x, u x * φ x * ϱ x =
-        ∫ x, g x * φ x * ϱ x) :
+    (hu : LocH1 b Ω u u') (hweak : WeightedWeakEquation b Ω A ϱ lam g u u') :
     ∃ ū : E → ℝ, ContDiffOn ℝ ∞ ū Ω ∧ u =ᵐ[volume.restrict Ω] ū := by
-  set At : ι → ι → E → ℝ := fun i j x => ϱ x * A i j x with hAt
-  have hAts : ∀ i j, ContDiffOn ℝ ∞ (At i j) Ω := fun i j => hϱ.mul (hAs i j)
-  have hAtsym : ∀ i j, ∀ x ∈ Ω, At i j x = At j i x := fun i j x hx => by
-    simp only [hAt, hAsym i j x hx]
-  have hAtell : ∀ x ∈ Ω, ∃ c > 0, ∀ ξ : ι → ℝ,
-      c * ∑ i, ξ i ^ 2 ≤ ∑ i, ∑ j, At i j x * ξ j * ξ i := by
-    intro x hx
-    obtain ⟨c, hc, hell⟩ := hAell x hx
-    refine ⟨ϱ x * c, mul_pos (hϱpos x hx) hc, fun ξ => ?_⟩
-    have := mul_le_mul_of_nonneg_left (hell ξ) (hϱpos x hx).le
-    calc ϱ x * c * ∑ i, ξ i ^ 2 = ϱ x * (c * ∑ i, ξ i ^ 2) := by ring
-      _ ≤ ϱ x * ∑ i, ∑ j, A i j x * ξ j * ξ i := this
-      _ = _ := by
-        simp only [hAt, Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-        ring
-  set F : E → ℝ := fun x => ϱ x * g x - lam * (ϱ x * u x) with hFdef
-  have hF : LocL2 Ω F := by
-    intro K hK hKΩ
-    exact ((locL2_of_continuousOn (hϱ.continuousOn.mul hg.continuousOn)) K hK hKΩ).sub
-      (((locL2_mul hu.l2 hϱ.continuousOn) K hK hKΩ).const_mul lam)
-  have heq : LocEq b Ω At u' F := by
-    intro φ hφ
-    have h := hweak φ hφ
-    have I1 : Integrable (fun x => g x * φ x * ϱ x) volume := by
-      have hs := contDiff_mul_of_contDiffOn hΩ hφ.1 hφ.2.2 (hϱ.mul hg)
-      refine (hs.continuous.integrable_of_hasCompactSupport (hφ.2.1.mul_right)).congr
-        (Filter.Eventually.of_forall fun x => ?_)
-      ring
-    have I2 : Integrable (fun x => u x * φ x * ϱ x) volume := by
-      have hψ : IsTest Ω (fun x => φ x * ϱ x) :=
-        ⟨contDiff_mul_of_contDiffOn hΩ hφ.1 hφ.2.2 hϱ, hφ.2.1.mul_right,
-          tsupport_mul_subset_left.trans hφ.2.2⟩
-      refine (integrable_mul_test_loc hu.l2 hψ hΩ).congr (Filter.Eventually.of_forall fun x => ?_)
-      ring
-    have e1 : ∫ x, F x * φ x = (∫ x, g x * φ x * ϱ x) - lam * ∫ x, u x * φ x * ϱ x := by
-      rw [← integral_const_mul, ← integral_sub I1 (I2.const_mul lam)]
-      congr 1; funext x; simp only [hFdef]; ring
-    rw [e1]
-    have e2 : ∀ i j, ∫ x, At i j x * u' j x * pd (b i) φ x =
-        ∫ x, A i j x * u' j x * pd (b i) φ x * ϱ x := by
-      intro i j; congr 1; funext x; simp only [hAt]; ring
-    simp only [e2]
-    linarith
-  have hFreg : ∀ m, LocSob b Ω (m + 1) u → LocSob b Ω m F := by
-    intro m hum χ hχ
-    have hs1 : ContDiff ℝ ∞ (fun x => χ x * (ϱ x * g x)) :=
-      contDiff_mul_of_contDiffOn hΩ hχ.1 hχ.2.2 (hϱ.mul hg)
-    have S1 := (Sob.of_smooth b m hs1 hχ.2.1.mul_right).1
-    have hs2 : ContDiff ℝ ∞ (fun x => χ x * ϱ x) :=
-      contDiff_mul_of_contDiffOn hΩ hχ.1 hχ.2.2 hϱ
-    have S2 := sob_mul_of_locSob b hΩ hum hs2 hχ.2.1.mul_right
-      (tsupport_mul_subset_left.trans hχ.2.2)
-    have S2' := Sob.mono b (Nat.le_succ m) S2
-    have S3 := (Sob.smul b lam S2').1
-    have S4 := (Sob.sub b S1 S3).1
-    refine Sob.congr_ae b S4 (Filter.Eventually.of_forall fun x => ?_)
-    simp only [hFdef]; ring
-  have h1 := locSob_all b hΩ hAts hAtsym hAtell hu hF heq hFreg
-  exact exists_smooth_global b hΩ (fun m => (h1 m).mono b (Nat.le_succ m))
+  classical
+  let repr := b.repr
+  let Ω' : Set V := repr.symm ⁻¹' Ω
+  have hΩ' : IsOpen Ω' := hΩ.preimage repr.symm.continuous
+  refine TauCeti.exists_contDiffOn_ae_eq_of_locally fun x hx => ?_
+  have hx' : repr x ∈ Ω' := by simpa [Ω'] using hx
+  obtain ⟨r, hr, hrΩ⟩ := nhds_basis_closedBall.mem_iff.1 (hΩ'.mem_nhds hx')
+  let U : Opens V := ⟨ball (repr x) r, isOpen_ball⟩
+  let K : Set V := closedBall (repr x) r
+  have hK : IsCompact K := isCompact_closedBall _ _
+  have hUK : (U : Set V) ⊆ K := ball_subset_closedBall
+  let W : Opens E := ⟨repr ⁻¹' (U : Set V), U.isOpen.preimage repr.continuous⟩
+  have hKΩ : repr ⁻¹' K ⊆ Ω := fun z hz => by simpa [Ω'] using hrΩ hz
+  have hW : (W : Set E) ⊆ Ω := (preimage_mono hUK).trans hKΩ
+  have hU : (U : Set V) = repr.symm ⁻¹' (W : Set E) := by
+    ext y
+    simp [W]
+  obtain ⟨w, hw, hw'⟩ := hu.exists_sobolev b (U := W)
+    (repr.toHomeomorph.isCompact_preimage.2 hK) (preimage_mono hUK) hKΩ
+  obtain ⟨v, hv, hv'⟩ := exists_sobolev_repr b hU w hw hw'
+  let a : V → Matrix ι ι ℝ := fun y i j => ϱ (repr.symm y) * A i j (repr.symm y)
+  have hcoord : ContDiffOn ℝ ∞ repr.symm Ω' :=
+    repr.symm.toContinuousLinearEquiv.contDiff.contDiffOn
+  have hmaps : MapsTo repr.symm Ω' Ω := mapsTo_preimage repr.symm Ω
+  have ha (i j : ι) : ContDiffOn ℝ ∞ (fun y => a y i j) Ω' :=
+    (hϱ.comp hcoord hmaps).mul ((hAs i j).comp hcoord hmaps)
+  obtain ⟨lower, upper, hell⟩ :=
+    uniformlyEllipticOn_of_isCompact (fun i j => (ha i j).continuousOn)
+      (weighted_pointwise_ellipticity b hAell hϱpos) hK hrΩ
+  have hmass : ContDiffOn ℝ ∞ (fun y => lam * ϱ (repr.symm y)) Ω' :=
+    contDiffOn_const.mul (hϱ.comp hcoord hmaps)
+  have hforce : ContDiffOn ℝ ∞ (fun y => ϱ (repr.symm y) * g (repr.symm y)) Ω' :=
+    (hϱ.comp hcoord hmaps).mul (hg.comp hcoord hmaps)
+  obtain ⟨vSmooth, hsmooth, haew⟩ := smooth_of_coordinate_weakEquation hΩ' hK hUK hrΩ
+    (hell.mono_set hUK) ha hmass hforce v hv hv' (coordinate_equation b hW hweak)
+  refine ⟨W, W.isOpen.mem_nhds (mem_ball_self hr), vSmooth ∘ repr,
+    hsmooth.comp repr.toContinuousLinearEquiv.contDiff.contDiffOn
+      (mapsTo_preimage repr (U : Set V)), ?_⟩
+  have hm := b.measurePreserving_repr.restrict_preimage U.isOpen.measurableSet
+  filter_upwards [hm.quasiMeasurePreserving.ae haew] with y hy
+  simpa only [Function.comp_apply, LinearIsometryEquiv.symm_apply_apply, repr] using hy
 
 end CutoffRigidity.Riemann.Diff
