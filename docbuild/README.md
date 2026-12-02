@@ -1,9 +1,11 @@
 # Daily documentation
 
 API documentation and exposition publish through
-[Daily documentation](../.github/workflows/docs-publish.yml) scheduled for **20:23 UTC daily**.
-GitHub has been starting this repository's schedules 6 to 12 hours late, so the run
-usually begins between 02:45 and 08:30 UTC.
+[Daily documentation](../.github/workflows/docs-publish.yml), which runs only when
+it is dispatched. A timer on the automation VM (`lean-pool-documentation.timer`)
+dispatches it **daily at 18:15 America/Los_Angeles**. The workflow has no schedule
+of its own, because GitHub starts this repository's scheduled workflows many hours
+late (20 hours on December 2, 2026).
 Maintainers can also dispatch that workflow manually. Publication never runs on a
 PR, merge group or ordinary push. The independent `Documentation preflight`
 check still validates workspace compatibility and generated indexes.

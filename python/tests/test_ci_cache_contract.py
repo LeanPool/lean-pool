@@ -47,8 +47,8 @@ def test_shared_cache_paths_and_keys_match() -> None:
     assert contracts["build"][1] == (".lake/build",)
 
 
-def test_documentation_publishing_is_scheduled_and_independent() -> None:
-    """PRs retain preflight while generation runs only on schedule or dispatch."""
+def test_documentation_publishing_is_dispatched_and_independent() -> None:
+    """PRs retain preflight while generation runs only when it is dispatched."""
     preflight = yaml.safe_load((WORKFLOWS / "docs.yml").read_text())
     assert set(preflight.get("on", preflight.get(True))) == {
         "pull_request",
@@ -57,10 +57,10 @@ def test_documentation_publishing_is_scheduled_and_independent() -> None:
     assert set(preflight["jobs"]) == {"scope", "preflight"}
     assert preflight["jobs"]["preflight"]["name"] == "Documentation preflight"
     publishing = yaml.safe_load((WORKFLOWS / "docs-publish.yml").read_text())
-    assert set(publishing.get("on", publishing.get(True))) == {
-        "schedule",
-        "workflow_dispatch",
-    }
+    # The automation VM's timer is the daily clock: GitHub started this
+    # repository's own schedule up to 20 hours late, after the announcement job
+    # had read the site. A schedule here would add a second, late run each day.
+    assert set(publishing.get("on", publishing.get(True))) == {"workflow_dispatch"}
     assert publishing["concurrency"]["cancel-in-progress"] is False
     assert publishing["jobs"]["build"]["needs"] == ["prepare", "analysis_complete"]
     stages = yaml.safe_load((WORKFLOWS / "docs-build.yml").read_text())
