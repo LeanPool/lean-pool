@@ -1,0 +1,39 @@
+slug: gisin-theorem
+title: Gisin's theorem for bipartite pure states
+summary: A unit pure state of two finite-dimensional quantum systems admits a CHSH
+  violation by local projective observables exactly when it is nonproduct. The proof
+  isolates two Schmidt terms and constructs observables on their spans that act as
+  the identity on the orthogonal complements.
+branch: mathematical physics
+entry_module: LeanPool.Gisin
+authors:
+- Zayn Blore
+source:
+  title: Bell's inequality holds for all non-product states
+  doi: 10.1016/0375-9601(91)90805-I
+  url: https://github.com/zblore/gisin-lean/tree/1bd2e4d38109dae927af9aff626856e4b62177b7
+  github_repo: zblore/gisin-lean
+  commit: 1bd2e4d38109dae927af9aff626856e4b62177b7
+  announcement_url: https://github.com/zblore/gisin-lean/commit/1bd2e4d38109dae927af9aff626856e4b62177b7
+  announcement_date: "2026-11-27"
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream formalization metadata credits Claude Code for
+  drafting the Lean under Zayn Blore's direction.
+main_declarations:
+- Gisin.gisin
+main_results:
+- declaration: Gisin.gisin
+  informal: A unit vector on a bipartite finite-dimensional space fails to factor
+    as a product vector exactly when some four local Hermitian involutions have
+    CHSH value strictly greater than two.
+  source_ref: Gisin (1991), as stated for general bipartite pure states in
+    Brunner et al., Bell nonlocality, Section III.A (DOI 10.1103/RevModPhys.86.419).
+tags:
+- quantum-information
+- bell-inequalities
+- entanglement
+msc:
+- 81P40
+- 81P45
