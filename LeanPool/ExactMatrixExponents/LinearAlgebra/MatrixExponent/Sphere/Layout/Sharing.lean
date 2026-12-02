@@ -1075,6 +1075,15 @@ theorem edges (i : H.route.Hop) : H.linked (H.route.src i) (H.route.dst i) := by
       have := k.isLt
       omega
 
+open Classical in
+/-- The endpoints of a route hop remain linked when traversed in either direction. -/
+theorem oriented_edges (i : H.route.Hop) (direction : Bool) :
+    H.linked (cond direction H.route.dst H.route.src i)
+      (cond (!direction) H.route.dst H.route.src i) := by
+  cases direction
+  · exact H.edges i
+  · exact H.reverse (H.edges i)
+
 end Fanout
 end MatrixMultiplicationAllFields.MatrixExponent.Sphere.Layout
 end

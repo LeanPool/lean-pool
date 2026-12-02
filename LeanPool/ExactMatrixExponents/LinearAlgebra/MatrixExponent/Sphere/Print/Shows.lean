@@ -729,13 +729,8 @@ def frame : Frame U.engine (rows).1 (B.labels.names p j u H B.idx) ((H).routed (
     let x := (H).place (side ((H).pad u).route.net t i)
     let y := (H).place (side ((H).pad u).route.net (!t) i)
     have he : x.2 = y.2 ∧ y.1 ∈ (tree).adj x.1 := by
-      have hi := ((H).pad u).edges i
       have hp (v : V) : ((H).pad u).place v = (H).place v := by cases v <;> rfl
-      simp only [Layout.Fanout.linked, hp] at hi
-      unfold x y
-      cases t
-      · exact hi
-      · exact ⟨hi.1.symm, (tree).adj_symm hi.2⟩
+      simpa only [x, y, side, Layout.Fanout.linked, hp] using ((H).pad u).oriented_edges i t
     change ((A).nav rows (B.host x.1) (B.idx x.1 y.1), cellIndex h x.2, (0 : Coloring.B 0)) =
       (B.host y.1, cellIndex h y.2, 0)
     rw [B.nav_at p _ _ he.2, he.1]
