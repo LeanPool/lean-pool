@@ -56,33 +56,19 @@ and have primitive transfer maps.
 * [Cirac–Pérez-García–Schuch–Verstraete, arXiv:1606.00608, Section 2.3 + Appendix A]
 * [Cirac–Pérez-García–Schuch–Verstraete, arXiv:2011.12127, Section IV]
 
-### External inputs
+### Quantum Wielandt context
 
-This file is the main integration point for the Quantum Wielandt machinery in the
-canonical-form reduction.  It imports four Wielandt modules:
+Sanz, Pérez-García, Wolf, and Cirac, arXiv:0909.5347, Proposition 3(c)⇒(b),
+derive full Kraus word span at some positive length from strong irreducibility.
+The Lean theorem `Kraus.isNormal_of_isIrreducibleMap_of_isPrimitive` uses trace
+preservation, irreducibility, and peripheral spectrum `{1}`. It gives `IsNormal`,
+so blocking at a witnessing length yields a one-site injective family.
 
-1. **`Wielandt.SpanGrowth.VectorToMatrixSpan`** — the vector-to-matrix spanning step
-   (arXiv:0909.5347, Lemma 2(a)/Wolf Chapter 6): if a vector-valued linear image of the
-   Kraus word products spans the full vector space, then the matrix-valued word products
-   span the full matrix algebra.
-
-2. **`Wielandt.SpanGrowth.CumulativeSpan`** — the cumulative span growth machinery
-   (arXiv:0909.5347, Lemma 1): the cumulative span `S_n(A)` grows strictly until it
-   reaches the full matrix algebra, with an explicit bound on the stopping time.
-
-3. **`Wielandt.RectangularSpan.Basic`** — the rectangular span theory for Wielandt
-   Lemma 2(b): `Kraus.wielandt_lemma2b_conditional` reduces the full-rank conclusion
-   to finding a rank-one element in the word span.
-
-4. **`TNLean.MPS.Transfer.Primitivity.Definitions`** — the hardest direction
-   of the primitivity equivalence (Proposition 3(a)→(c) of arXiv:0909.5347): strong
-   irreducibility of the transfer map implies `krausRank A = D`.
-
-Together, these inputs supply the fact that a TP-primitive block (after the
-Perron-Frobenius gauge and periodicity blocking) is injective — its Kraus operators
-span the full matrix algebra at length 1, and therefore block-injective at every
-positive length.  This is the mathematical content that justifies the
-"primitive ⇒ injective" implication used in the blocked canonical-form decomposition.
+In the same paper, Lemma 1 applies dimension growth to the cumulative span
+`T_n(A)` to find an exact-length span `S_m(A)` containing a matrix of nonzero trace.
+Lemma 2(a) proves vector spanning from a Kraus eigenvector with nonzero eigenvalue.
+For a singular witness, Lemma 2(b) supplies rank-one matrices at a fixed length.
+The proof of Theorem 1 uses both spanning steps to obtain a full matrix span.
 
 ### Tags
 

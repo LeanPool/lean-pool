@@ -5,6 +5,7 @@ Authors: TNLean contributors
 -/
 module  -- Adapted for Lean Pool from upstream.
 
+public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Algebra.Matrix.MatrixKernelRigidity
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Spectral.Radius.PowerDecay
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Channel.Irreducible.FixedPointUniqueness
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Kraus.MixedMap.GaugeRigidity
@@ -69,42 +70,6 @@ private lemma exists_eigenvalue_nnnorm_eq_spectralRadius [NeZero D₁] [NeZero D
   have h_spec_eq := AlgEquiv.spectrum_eq Φ F
   have hμ_spec_end : μ ∈ spectrum ℂ F := h_spec_eq ▸ hμ_spec
   exact ⟨μ, Module.End.hasEigenvalue_iff_mem_spectrum.mpr hμ_spec_end, hμ_norm⟩
-
-private lemma ungauge_scalar_of_conjugated_scalar
-    (S σ : Matrix (Fin D) (Fin D) ℂ) (c : ℂ)
-    (hS : IsUnit S.det)
-    (hσ : S * σ * Sᴴ = c • (S * Sᴴ)) :
-    σ = c • (1 : Matrix (Fin D) (Fin D) ℂ) := by
-  have hS_inv_mul : S⁻¹ * S = (1 : Matrix (Fin D) (Fin D) ℂ) :=
-    Matrix.nonsing_inv_mul S hS
-  have hSh_det : (Sᴴ).det ≠ 0 := by
-    simpa [Matrix.det_conjTranspose] using star_ne_zero.mpr hS.ne_zero
-  have hSh_u : IsUnit (Sᴴ).det := Ne.isUnit hSh_det
-  have hSh_mul_inv : Sᴴ * (Sᴴ)⁻¹ = (1 : Matrix (Fin D) (Fin D) ℂ) :=
-    Matrix.mul_nonsing_inv Sᴴ hSh_u
-  have hcancel := congrArg (fun T => S⁻¹ * T * (Sᴴ)⁻¹) hσ
-  calc
-    σ = (S⁻¹ * S) * σ := by simp only [hS_inv_mul, one_mul]
-    _ = S⁻¹ * (S * σ) := by simp only [Matrix.mul_assoc]
-    _ = S⁻¹ * (S * σ * Sᴴ) * (Sᴴ)⁻¹ := by
-      simp only [Matrix.mul_assoc, hSh_mul_inv, mul_one]
-    _ = S⁻¹ * (c • (S * Sᴴ)) * (Sᴴ)⁻¹ := hcancel
-    _ = c • (S⁻¹ * (S * Sᴴ) * (Sᴴ)⁻¹) := by
-      simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_assoc]
-    _ = c • (1 : Matrix (Fin D) (Fin D) ℂ) := by
-      simp only [Matrix.mul_assoc, hS_inv_mul, hSh_mul_inv, mul_one]
-
-private lemma isUnit_det_of_self_mul_conjTranspose_scalar
-    (X : Matrix (Fin D) (Fin D) ℂ) {c : ℂ}
-    (hc : c ≠ 0)
-    (hXXh : X * Xᴴ = c • (1 : Matrix (Fin D) (Fin D) ℂ)) :
-    IsUnit X.det := by
-  have hX_right_inv : X * (c⁻¹ • Xᴴ) = 1 := by
-    calc
-      X * (c⁻¹ • Xᴴ) = c⁻¹ • (X * Xᴴ) := by simp only [Matrix.mul_smul]
-      _ = c⁻¹ • (c • (1 : Matrix (Fin D) (Fin D) ℂ)) := by rw [hXXh]
-      _ = 1 := by simp only [smul_smul, inv_mul_cancel₀ hc, one_smul]
-  exact Matrix.isUnit_det_of_right_inverse hX_right_inv
 
 omit [Fintype ι] in
 private theorem gaugePhaseEquiv_of_gauged_intertwining
@@ -235,14 +200,14 @@ private lemma isUnit_det_of_gauged_intertwining
   have hXXh_scalar : XXh = c • (1 : Matrix (Fin D) (Fin D) ℂ) := by
     have hQ_scalar' : SA * XXh * SAᴴ = c • (SA * SAᴴ) := by
       simpa only [hSA_mul] using hQ_scalar
-    exact ungauge_scalar_of_conjugated_scalar SA XXh c hSA_u hQ_scalar'
+    exact Matrix.ungauge_scalar_of_conjugated_scalar SA XXh c hSA_u hQ_scalar'
   have hc_ne0 : c ≠ 0 := by
     intro hc0
     apply hXXh_ne
     simp only [hXXh_scalar, hc0, zero_smul]
   have hXXh_scalar' : X' * X'ᴴ = c • (1 : Matrix (Fin D) (Fin D) ℂ) := by
     simpa only using hXXh_scalar
-  exact isUnit_det_of_self_mul_conjTranspose_scalar X' hc_ne0 hXXh_scalar'
+  exact Matrix.isUnit_det_of_self_mul_conjTranspose_scalar X' hc_ne0 hXXh_scalar'
 
 /-- A nonzero modulus-one mixed-map eigenvector forces gauge-phase equivalence of two
 irreducible trace-preserving square families. -/
@@ -583,11 +548,11 @@ private lemma dim_eq_of_gram_fixedPoints_of_irreducible_TP
   have hσA_scalar : σA = cA • (1 : Matrix (Fin D₁) (Fin D₁) ℂ) := by
     have hYA_scalar' : SA * σA * SAᴴ = cA • (SA * SAᴴ) := by
       simpa only [hSA_mul] using hYA_eq
-    exact ungauge_scalar_of_conjugated_scalar SA σA cA hSA_u hYA_scalar'
+    exact Matrix.ungauge_scalar_of_conjugated_scalar SA σA cA hSA_u hYA_scalar'
   have hσB_scalar : σB = cB • (1 : Matrix (Fin D₂) (Fin D₂) ℂ) := by
     have hYB_scalar' : SB * σB * SBᴴ = cB • (SB * SBᴴ) := by
       simpa only [hSB_mul] using hYB_eq
-    exact ungauge_scalar_of_conjugated_scalar SB σB cB hSB_u hYB_scalar'
+    exact Matrix.ungauge_scalar_of_conjugated_scalar SB σB cB hSB_u hYB_scalar'
   have hcA_ne : cA ≠ 0 := by
     intro hcA
     apply hσA_ne

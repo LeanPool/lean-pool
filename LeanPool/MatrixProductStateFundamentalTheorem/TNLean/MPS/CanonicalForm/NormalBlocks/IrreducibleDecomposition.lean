@@ -47,13 +47,11 @@ blocking, and normal/BNT predicates--are subsequent consequences of the
 canonical-form outputs, not missing conclusions of PGVWC07 Theorem
 Th:TIcanonical.
 
-Maintainer note: the blueprint cites
-`MPSTensor.exists_pgvwc07_normalized_exact_form_after_rescaling_allow_empty` in
-`TNLean.MPS.CanonicalForm.NormalReduction.WeightNormalization`.  The
-positive-length bond-dimension bound is recorded by
-`MPSTensor.exists_pgvwc07_unital_dualDiag_from_arbitrary` in
-`TNLean.MPS.CanonicalForm.NormalReduction.TPGauge`.  The audit boundary is
-recorded in `docs/paper-gaps/pgvwc07_ti_canonical_form_scope.tex`.
+The upstream TNLean blueprint records the positive-length rescaling and bond-dimension
+bounds. The upstream paper-gap note gives the scope of its comparison with the printed
+canonical-form theorem.
+<https://github.com/LionSR/TNLean/blob/ba3f53dd916e8a038b9b45bacd15c1a9e1c16ae2/docs/paper-gaps/pgvwc07_ti_canonical_form_scope.tex>
+
 For Pérez-García, Verstraete, Wolf, and Cirac, the faithful proof order is the
 one in `Papers/quant-ph_0608197/MPSarchive.tex`: lines 765–770 for
 spectral-radius normalization and the full-rank fixed-point gauge, lines
@@ -61,61 +59,31 @@ spectral-radius normalization and the full-rank fixed-point gauge, lines
 and then splitting the trace, lines 816–826 for iteration and non-scalar
 fixed-point splitting, and lines 827–832 for dual fixed-point diagonalization.
 
-## External input — Quantum Wielandt strong irreducibility ⇒ full Kraus rank
+## Eventual Kraus word spanning
 
-This file imports `TNLean.MPS.Transfer.Primitivity.Definitions`,
-which supplies the hardest direction of the Quantum Wielandt primitivity equivalence:
+Sanz, Pérez-García, Wolf, and Cirac, arXiv:0909.5347, Proposition 3(c)⇒(b),
+derive eventual full Kraus rank from strong irreducibility.
+`Kraus.isNormal_of_isIrreducibleMap_of_isPrimitive` treats trace-preserving families
+with an irreducible transfer map and peripheral spectrum `{1}`. Its conclusion
+`IsNormal K` gives a positive length at which the words span the whole matrix algebra.
+The corresponding blocked tensor is one-site injective at that length.
 
-> **Proposition 3(c)→(b) of arXiv:0909.5347 / Wolf Theorem 6.7 case (iii).**
-> If `E_A` is **strongly irreducible** — the Kraus operators' word products
-> eventually span the full matrix algebra `M_D(ℂ)` — then the fixed-point
-> space of `E_A` has full Kraus rank: `dim S_1(A) = D` (the Kraus operators
-> themselves span `M_D(ℂ)` at word-length `1`).
+## Invariant subspace decomposition
 
-In MPS notation after blocking: `IsStronglyIrreducible A` (Kraus word products
-eventually span `M_D(ℂ)`) implies `IsInjective A` (the single-site
-Kraus operators `{A_i}` already span `M_D(ℂ)`).  This is a
-step in the canonical-form existence argument: it upgrades the cumulative word
-span to single-site injectivity, which then yields block injectivity at every
-positive length.
-
-The formal statement:
-
-> `TNLean.MPS.Transfer.Primitivity.Definitions` proves
-> `Kraus.isNormal_of_isIrreducibleMap_of_isPrimitive`: a left-canonical tensor whose
-> transfer map is irreducible with peripheral spectrum `{1}` is normal.  This
-> is the hardest direction in the Sanz–Pérez-García–Wolf–Cirac primitivity
-> equivalence.
-
-## External input — invariant subspace decomposition in the canonical-form proof
-
-The iterated invariant-projection splitting in arXiv:1606.00608, lines
-201–219, is formalized in
-`TNLean.MPS.Structure.InvariantSubspaceDecomp`.
-This external input provides:
-
-> **Pérez-García, Verstraete, Wolf, and Cirac, proof of Theorem
-> Th:TIcanonical, lines 765–833.**
-> An invariant orthogonal projection `P` on the bond space (satisfying
-> `(1-P) A_i P = 0` for all `i`) yields an MPV-equivalent two-block direct-sum
-> tensor with strictly smaller block dimensions.
-
-The formal statement:
-
-> `MPSTensor.exists_twoBlock_decomp_of_lowerZero` produces a two-block
-> block-diagonal tensor MPV-equivalent to the original, with a strict dimension
-> decrease (`exists_twoBlock_decomp_of_lowerZero_strict`).
+The proof of Theorem 4 of Pérez-García, Verstraete, Wolf, and Cirac
+(arXiv:quant-ph/0608197, §3.2.3) splits along the support of a nonzero singular
+positive fixed point. For a given invariant orthogonal projection `P`, satisfying
+`(1 - P) * A i * P = 0` for each `i`, `exists_twoBlock_decomp_of_lowerZero`
+constructs the direct sum with the same matrix product vectors. The strict version,
+`exists_twoBlock_decomp_of_lowerZero_strict`, uses `P ≠ 0` and `P ≠ 1` to show that
+both bond dimensions decrease.
 
 ## External input — Wolf spectral theory: Perron-Frobenius fixed point
 
-The Appendix A PF/TP gauge step uses the Perron-Frobenius theorem for
-completely positive maps (Wolf Chapter 6), formalized in
-`QICLean.Channel.PerronFrobenius.Existence`:
-
-> An irreducible CP map on `M_D(ℂ)` with spectral radius `1` has a
-> positive-definite fixed point `ρ > 0`.  This provides the TP gauge
-> transformation `A_i ↦ ρ^{1/2} A_i ρ^{-1/2}` that makes the
-> tensor left-canonical.
+The trace-preserving gauge of Appendix A of arXiv:1606.00608 uses a
+positive-definite fixed point of the adjoint transfer map after spectral
+radius normalization. With that fixed point `ρ`, the similarity
+`A_i ↦ ρ^{1/2} A_i ρ^{-1/2}` gives a left-canonical tensor.
 
 The complementary transfer-map gap connection to peripheral primitivity is supplied by
 `QICLean.Kraus.PrimitiveFixedPoint.FromPeripheral` (Wolf Proposition 6.8).

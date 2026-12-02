@@ -5,16 +5,14 @@ Authors: QICLean contributors
 -/
 module  -- Adapted for Lean Pool from upstream.
 
-public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.ManyBody.Sites.RegionState
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.ManyBody.Sites.RegionExpectation
 
 /-!
-# Regional states under bijections of tensor factors
+# Relabelling configurations and supported operators
 
 A bijection of sites, together with bijections of the corresponding basis labels,
 identifies the full configuration spaces and the configurations on any preserved
-region. The regional state is covariant under this identification. Its entropy
-is therefore invariant by `vonNeumannEntropy_submatrix_equiv`.
+region.
 
 The statement includes pure site relabelling: for a basis family `X'` on the
 target sites, take the source family to be `fun v ↦ X' (e v)` and every basis
@@ -68,52 +66,7 @@ Euclidean norm. -/
     ‖relabelVector e f Ω‖ = ‖Ω‖ :=
   (LinearIsometryEquiv.piLpCongrLeft 2 ℂ ℂ (siteConfigurationEquiv e f)).norm_map Ω
 
-/-- Covariance of a regional pure-state matrix under site and basis-label
-bijections. The vector need not be normalized. -/
-theorem regionState_relabel (D : Finset V) (D' : Finset V') (e : V ≃ V')
-    (hD : ∀ v, v ∈ D ↔ e v ∈ D')
-    (f : ∀ v, X v ≃ X' (e v))
-    (Ω : EuclideanSpace ℂ (Config X)) :
-    regionState (relabelVector e f Ω) D' =
-      (regionState Ω D).submatrix
-        (regionConfigurationEquiv D D' e hD f).symm
-        (regionConfigurationEquiv D D' e hD f).symm := by
-  rw [regionState_eq_partialTraceRight_cutVector, regionState_eq_partialTraceRight_cutVector]
-  refine Eq.trans ?_ (Matrix.partialTraceRight_submatrix_prod_equiv
-    (regionConfigurationEquiv D D' e hD f)
-    (complementConfigurationEquiv D D' e hD f)
-    (Matrix.vecMulVec (WithLp.ofLp (cutVector D Ω))
-      (star (WithLp.ofLp (cutVector D Ω)))))
-  have hcut (σ : Config X') :
-      cutEquiv X D ((siteConfigurationEquiv e f).symm σ) =
-        ((regionConfigurationEquiv D D' e hD f).prodCongr
-          (complementConfigurationEquiv D D' e hD f)).symm (cutEquiv X' D' σ) := by
-    rfl
-  have hinv (a : RegionConfig X' D' × ((v : {v // v ∉ D'}) → X' v)) :
-      (siteConfigurationEquiv e f).symm ((cutEquiv X' D').symm a) =
-        (cutEquiv X D).symm
-          (((regionConfigurationEquiv D D' e hD f).prodCongr
-            (complementConfigurationEquiv D D' e hD f)).symm a) := by
-    apply (cutEquiv X D).injective
-    simpa only [Equiv.apply_symm_apply] using hcut ((cutEquiv X' D').symm a)
-  refine congrArg Matrix.partialTraceRight ?_
-  ext a b
-  simp only [Matrix.vecMulVec_apply, Matrix.submatrix_apply, Pi.star_apply,
-    relabelVector, WithLp.ofLp_toLp, hinv]
-
 variable [∀ v, DecidableEq (X v)] [∀ v, DecidableEq (X' v)]
-
-/-- Regional entropy is invariant under site and basis-label bijections,
-including for unnormalized vectors. -/
-theorem regionEntropy_relabel (D : Finset V) (D' : Finset V') (e : V ≃ V')
-    (hD : ∀ v, v ∈ D ↔ e v ∈ D')
-    (f : ∀ v, X v ≃ X' (e v))
-    (Ω : EuclideanSpace ℂ (Config X)) :
-    regionEntropy (relabelVector e f Ω) D' = regionEntropy Ω D := by
-  simp only [regionEntropy, regionState_relabel D D' e hD f Ω]
-  exact vonNeumannEntropy_submatrix_equiv
-    (regionConfigurationEquiv D D' e hD f).symm (regionState Ω D)
-    (regionState_isHermitian D Ω)
 
 /-! ### Supported operators and the region expectation -/
 

@@ -17,10 +17,8 @@ This file connects the generic projection-triangular word-trace theorem to
 
 ## Basic lemmas for invariant subspace decompositions
 
-This module provides the explicit two-block tensor constructor and the elementary
-matrix-evaluation lemmas used in the invariant-subspace decomposition theorem.
-
-The main decomposition theorem is in `TNLean.MPS.Structure.InvariantSubspaceDecomp`.
+This module constructs the two-block tensor and proves that it preserves the
+matrix product vectors of the original tensor.
 
 ## Invariant subspace decomposition for MPS tensors
 
@@ -31,7 +29,8 @@ This module formalizes the standard Wolf/Cirac/Verstraete canonical-form reducti
 
 Concretely, if an MPS tensor `A : MPTensor α (Fin D)` admits an invariant orthogonal projection `P`
 (in the sense that `(1 - P) * A i * P = 0` for every physical index `i`), then `A` is MPV-
-equivalent to a block-diagonal tensor with two smaller bond dimensions.
+equivalent to a block-diagonal tensor. If `P ≠ 0` and `P ≠ 1`, both bond dimensions
+are strictly smaller than `D`.
 
 This is the "invariant subspace ⇒ direct sum decomposition" step used in canonical-form existence
 arguments before blocking/normalization.
@@ -46,8 +45,8 @@ fixed-point step that produces the projection:
 
 > **Pérez-García, Verstraete, Wolf, and Cirac, Theorem Th:TIcanonical,
 > proof lines 771–815.**
-> The source first derives the invariant support projection from a singular
-> positive fixed point in lines 771–783.  The results below take such an
+> The source first derives the invariant support projection from a nonzero
+> singular positive fixed point in lines 771–783. The results below take such an
 > invariant projection as an input and formalize the finite-ring trace split of
 > lines 785–815, where the tensor is replaced by a direct sum of smaller blocks.
 > The strict dimension decrease
@@ -64,9 +63,8 @@ The formal statements:
 
 * `exists_twoBlock_decomp_of_lowerZero` — invariant projection ⇒ two-block direct sum
   with MPV equivalence (`SameMPV₂`)
-* `exists_twoBlock_decomp_of_lowerZero_strict` — the strict dimension decrease variant
-  (both block dimensions strictly smaller than `D`), which is the key ingredient for
-  proving termination of the canonical-form recursion
+* `exists_twoBlock_decomp_of_lowerZero_strict` — if `P ≠ 0` and `P ≠ 1`, both bond
+  dimensions decrease, providing the dimension-induction step
 -/
 
 @[expose] public section

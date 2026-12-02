@@ -9,7 +9,6 @@ public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Algebra.Matr
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Analysis.Isometry.CoisometricCompression
 public import LeanPool.MatrixProductStateFundamentalTheorem.TNLean.MPS.Tensor.Words.Basic
 public import LeanPool.MatrixProductStateFundamentalTheorem.TNLean.MPS.Tensor.Overlap
-public import LeanPool.MatrixProductStateFundamentalTheorem.TNLean.MPS.Tensor.Tactic
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Algebra.Unitary.MatrixUnitaryBetween
 
 /-!
@@ -273,7 +272,7 @@ theorem sameMPV₂Pos_of_coisometry_reconstruction
     (hU : U * Uᴴ = 1)
     (hReconstruct : ∀ v, T v = Uᴴ * B v * U) :
     SameMPV₂Pos T B := by
-  mpv_ext
+  intro N hN σ
   have hEval : ∀ (v : κ) (w : List κ),
       Kraus.evalWord T (v :: w) = Uᴴ * Kraus.evalWord B (v :: w) * U := by
     intro v w

@@ -6,6 +6,8 @@ Authors: QICLean contributors
 module  -- Adapted for Lean Pool from upstream.
 
 
+public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Analysis.Norm.L2OpNormReindex
+public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.ManyBody.Sites.RegionUnion
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.ManyBody.Sites.Relabel
 
 /-!
