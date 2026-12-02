@@ -18,17 +18,40 @@ def _workflow() -> dict:
 
 
 def _run(
-    tmp_path: Path, toolchain: str, releases: str, list_status: int = 0
+    tmp_path: Path,
+    toolchain: str,
+    releases: str,
+    *,
+    drafts: str = "",
+    tags: str = "",
+    list_status: int = 0,
+    tags_status: int = 0,
 ) -> tuple[int, str]:
-    """Run the release step with a fake ``gh`` and return its status and create call."""
+    """Run the release step with a fake ``gh`` and return its status and create call.
+
+    The fake lists ``drafts`` too unless the step asks for them to be left out,
+    as the real listing does for a token that may write.
+    """
     (tmp_path / "lean-toolchain").write_text(toolchain + "\n")
     (tmp_path / "releases").write_text(releases)
+    (tmp_path / "drafts").write_text(drafts)
+    (tmp_path / "tags").write_text(tags)
     binaries = tmp_path / "bin"
     binaries.mkdir()
     fake = binaries / "gh"
     fake.write_text(
         "#!/bin/sh\n"
-        'if [ "$2" = list ]; then cat releases; exit "$LIST_STATUS"; fi\n'
+        'case "$1 $2" in\n'
+        '  "release list")\n'
+        '    case " $* " in *" --exclude-drafts "*) ;; *) cat drafts ;; esac\n'
+        '    cat releases; exit "$LIST_STATUS" ;;\n'
+        '  "api --paginate")\n'
+        '    case "$3" in\n'
+        "      repos/LeanPool/lean-pool/git/matching-refs/tags/*) ;;\n"
+        "      *) exit 2 ;;\n"
+        "    esac\n"
+        '    cat tags; exit "$TAGS_STATUS" ;;\n'
+        "esac\n"
         'echo "$@" > created\n'
     )
     fake.chmod(0o755)
@@ -40,7 +63,9 @@ def _run(
         | {
             "PATH": f"{binaries}:{os.environ['PATH']}",
             "GITHUB_SHA": "abc123",
+            "GH_REPO": "LeanPool/lean-pool",
             "LIST_STATUS": str(list_status),
+            "TAGS_STATUS": str(tags_status),
         },
         check=False,
     )
@@ -77,5 +102,47 @@ def test_nothing_to_release(tmp_path: Path, toolchain: str, releases: str) -> No
 def test_failed_lookup_creates_nothing(tmp_path: Path) -> None:
     """A failed request must not look like a missing release."""
     status, created = _run(tmp_path, "leanprover/lean4:v4.36.0", "", list_status=1)
+    assert status != 0
+    assert created == ""
+
+
+def test_a_draft_is_not_a_release(tmp_path: Path) -> None:
+    """A draft has no tag yet, so the version is still unpublished."""
+    status, created = _run(
+        tmp_path, "leanprover/lean4:v4.36.0", "v4.35.0\n", drafts="v4.36.0\n"
+    )
+    assert status == 0
+    assert created.startswith("release create v4.36.0 --target abc123 ")
+
+
+def test_an_existing_tag_without_a_release_stops(tmp_path: Path) -> None:
+    """GitHub would publish the commit that tag names, not the pushed one."""
+    status, created = _run(
+        tmp_path,
+        "leanprover/lean4:v4.36.0",
+        "v4.35.0\n",
+        tags="refs/tags/v4.36.0\nrefs/tags/v4.36.0-rc2\n",
+    )
+    assert status != 0
+    assert created == ""
+
+
+def test_a_tag_with_the_same_prefix_does_not_stop_the_release(tmp_path: Path) -> None:
+    """The tag lookup matches by prefix: the final version also finds its rc tags."""
+    status, created = _run(
+        tmp_path,
+        "leanprover/lean4:v4.36.0",
+        "v4.36.0-rc2\n",
+        tags="refs/tags/v4.36.0-rc2\n",
+    )
+    assert status == 0
+    assert created.startswith("release create v4.36.0 --target abc123 ")
+
+
+def test_failed_tag_lookup_creates_nothing(tmp_path: Path) -> None:
+    """A failed request must not look like a missing tag."""
+    status, created = _run(
+        tmp_path, "leanprover/lean4:v4.36.0", "v4.35.0\n", tags_status=1
+    )
     assert status != 0
     assert created == ""

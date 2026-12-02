@@ -4,6 +4,10 @@ name: Create Release
 # changed files, and `lean-toolchain` sorts after `LeanPool/`, so a large version
 # bump would skip its own release (v4.36.0 did). Each push instead checks whether
 # the current toolchain has a release, so a later push also makes up a missed one.
+#
+# Only the pushed commit's toolchain is released. A version that `main` held for
+# less than one run of this job gets no release; the pool adopts one stable Lean
+# release at a time, weeks apart, so that is accepted.
 on:
   push:
     branches:
@@ -42,11 +46,19 @@ jobs:
             exit 0
           fi
           # Assigned first so that a failed request stops the job instead of
-          # looking like a missing release.
-          releases="$(gh release list --limit 1000 --json tagName --jq '.[].tagName')"
+          # looking like a missing release. A draft is not a release: its tag
+          # does not exist yet.
+          releases="$(gh release list --limit 1000 --exclude-drafts --json tagName --jq '.[].tagName')"
           if grep -Fxq -- "$version" <<< "$releases"; then
             echo "$version is already released."
             exit 0
+          fi
+          # GitHub ignores the target when the tag exists and would publish the
+          # commit that tag names, whichever it is. A person decides that case.
+          tags="$(gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/$version" --jq '.[].ref')"
+          if grep -Fxq -- "refs/tags/$version" <<< "$tags"; then
+            echo "::error::Tag $version exists without a release. Check which commit it names, then publish that release or delete the tag by hand."
+            exit 1
           fi
           gh release create "$version" --target "$GITHUB_SHA" --title "$version" \
             --notes "Automated release for Lean version $version"
