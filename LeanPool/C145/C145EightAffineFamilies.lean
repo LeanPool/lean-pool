@@ -477,7 +477,13 @@ theorem physical_member_fiber_constraints (μ : ℝ) (rates : Fin n → ℝ)
 remaining ground output. No finite residual index is chosen. -/
 theorem eight_n0 (a : Fin 1 → ℝ) (rates : Fin 0 → ℝ)
     (S : Tensor 1) (f : Fin 8) (t : ℕ) : eight a rates S f t = 0 := by
-  fin_cases f <;> simp [eight, eightWith, fixedProducts, fullPower, C145PhysicalFrame.Pair]
+  have power_zero (p q : ℕ) : fullPower rates S p q = 0 := by
+    funext r
+    exact Fin.sum_univ_zero _
+  have pair_zero (u : Fin 1 → ℝ) : C145PhysicalFrame.Pair a u 0 = 0 := by
+    simp only [C145PhysicalFrame.Pair, Pi.zero_apply, mul_zero, zero_div, Finset.sum_const_zero]
+  simp only [eight, eightWith, power_zero, pair_zero, zero_add, mul_zero, sub_self]
+  fin_cases f <;> rfl
 
 end C145.H2
 

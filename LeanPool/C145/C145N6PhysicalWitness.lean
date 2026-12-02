@@ -27,41 +27,51 @@ theorem physical_tensor_feature_sum (i j k : Fin 6) :
   rw [← overlap_frame_feature, ← overlap_frame_feature, ← overlap_frame_feature]
   ring
 
+-- The modal scale does not depend on the vertex. Evaluate the integer Helmert
+-- products before multiplying by the common scale of the tensor entry.
+private theorem feature_tensor_factor (i j k : Fin 6) :
+    (∑ v, feature v i * feature v j * feature v k) =
+      (∑ v, helmert v i * helmert v j * helmert v k) *
+        (numerator i / (101 * gramWeight i) * (numerator j / (101 * gramWeight j)) *
+          (numerator k / (101 * gramWeight k))) := by
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro v _
+  simp only [feature, div_eq_mul_inv]
+  ring
+
+private theorem helmert_tensor_entry (i j k : Fin 6) :
+    C145PhysicalFrame.T frame overlap i j k = C145N6Literal.baseTensor i j k := by
+  rw [physical_tensor_feature_sum, feature_tensor_factor]
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero]
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp only [helmert, numerator, gramWeight, C145N6Literal.baseTensor, Matrix.of_apply,
+      Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val_zero',
+      Matrix.cons_val_succ'] <;> norm_num1
+
 theorem actual_tensor_slice_0 (j k : Fin 6) :
-    C145PhysicalFrame.T frame overlap 0 j k = C145N6Literal.baseTensor 0 j k := by
-  rw [physical_tensor_feature_sum]
-  fin_cases j <;> fin_cases k <;>
-    norm_num [feature, helmert, numerator, gramWeight, C145N6Literal.baseTensor, Fin.sum_univ_succ]
+    C145PhysicalFrame.T frame overlap 0 j k = C145N6Literal.baseTensor 0 j k :=
+  helmert_tensor_entry 0 j k
 
 theorem actual_tensor_slice_1 (j k : Fin 6) :
-    C145PhysicalFrame.T frame overlap 1 j k = C145N6Literal.baseTensor 1 j k := by
-  rw [physical_tensor_feature_sum]
-  fin_cases j <;> fin_cases k <;>
-    norm_num [feature, helmert, numerator, gramWeight, C145N6Literal.baseTensor, Fin.sum_univ_succ]
+    C145PhysicalFrame.T frame overlap 1 j k = C145N6Literal.baseTensor 1 j k :=
+  helmert_tensor_entry 1 j k
 
 theorem actual_tensor_slice_2 (j k : Fin 6) :
-    C145PhysicalFrame.T frame overlap 2 j k = C145N6Literal.baseTensor 2 j k := by
-  rw [physical_tensor_feature_sum]
-  fin_cases j <;> fin_cases k <;>
-    norm_num [feature, helmert, numerator, gramWeight, C145N6Literal.baseTensor, Fin.sum_univ_succ]
+    C145PhysicalFrame.T frame overlap 2 j k = C145N6Literal.baseTensor 2 j k :=
+  helmert_tensor_entry 2 j k
 
 theorem actual_tensor_slice_3 (j k : Fin 6) :
-    C145PhysicalFrame.T frame overlap 3 j k = C145N6Literal.baseTensor 3 j k := by
-  rw [physical_tensor_feature_sum]
-  fin_cases j <;> fin_cases k <;>
-    norm_num [feature, helmert, numerator, gramWeight, C145N6Literal.baseTensor, Fin.sum_univ_succ]
+    C145PhysicalFrame.T frame overlap 3 j k = C145N6Literal.baseTensor 3 j k :=
+  helmert_tensor_entry 3 j k
 
 theorem actual_tensor_slice_4 (j k : Fin 6) :
-    C145PhysicalFrame.T frame overlap 4 j k = C145N6Literal.baseTensor 4 j k := by
-  rw [physical_tensor_feature_sum]
-  fin_cases j <;> fin_cases k <;>
-    norm_num [feature, helmert, numerator, gramWeight, C145N6Literal.baseTensor, Fin.sum_univ_succ]
+    C145PhysicalFrame.T frame overlap 4 j k = C145N6Literal.baseTensor 4 j k :=
+  helmert_tensor_entry 4 j k
 
 theorem actual_tensor_slice_5 (j k : Fin 6) :
-    C145PhysicalFrame.T frame overlap 5 j k = C145N6Literal.baseTensor 5 j k := by
-  rw [physical_tensor_feature_sum]
-  fin_cases j <;> fin_cases k <;>
-    norm_num [feature, helmert, numerator, gramWeight, C145N6Literal.baseTensor, Fin.sum_univ_succ]
+    C145PhysicalFrame.T frame overlap 5 j k = C145N6Literal.baseTensor 5 j k :=
+  helmert_tensor_entry 5 j k
 
 theorem actual_tensor_saved_base : C145PhysicalFrame.T frame overlap = C145N6Literal.baseTensor :=
   by
