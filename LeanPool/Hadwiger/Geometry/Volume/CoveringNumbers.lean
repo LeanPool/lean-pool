@@ -46,9 +46,9 @@ real normed space `E` equipped with an additive Haar measure `μ`.
 
 * [R. Vershynin, *High-Dimensional Probability*, first edition](https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-1.pdf),
   §4.2, Proposition 4.2.12 and Corollary 4.2.13.
-* [K. Ball, *An Elementary Introduction to Modern Convex Geometry*][ball1997], Lecture 2
-* [S. Artstein-Avidan, A. Giannopoulos, V. D. Milman, *Asymptotic Geometric Analysis,
-  Part I*][agm2015], §4.1
+* K. Ball, [*An Elementary Introduction to Modern Convex Geometry*, Lecture 2](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Ball/ball.pdf#page=12).
+* S. Artstein-Avidan, A. Giannopoulos, and V. D. Milman,
+  [*Asymptotic Geometric Analysis, Part I*, §4.1](https://njayakumar3.github.io/PersonalWebsite/documents/AsymptoticGeometryAnalysisPt1.pdf#page=154).
 -/
 
 open MeasureTheory Set Metric
@@ -719,9 +719,9 @@ theorem measure_le_translativeCoveringNumber_mul (μ : Measure E) [μ.IsAddHaarM
 /-- The difference-body covering bound `N(A, B - B) * μ B ≤ μ (A + B)` holds for
 an arbitrary target `A ⊆ E` and a nonempty measurable packing tile `B ⊆ E`.
 
-The proof adapts the packing argument for spherical nets in [Ball, Lecture 2][ball1997]
+The proof adapts the packing argument for spherical nets in Ball, Lecture 2,
 and the volumetric argument for convex bodies with centrally symmetric covering tiles in
-[Artstein-Avidan, Giannopoulos, and Milman, Theorem 4.1.13][agm2015]. -/
+Artstein-Avidan, Giannopoulos, and Milman, Theorem 4.1.13. -/
 theorem translativeCoveringNumber_sub_mul_le (μ : Measure E) [μ.IsAddHaarMeasure]
     (A : Set E) {B : Set E} (hBne : B.Nonempty) (hBm : MeasurableSet B) :
     (translativeCoveringNumber A (B - B) : ℝ≥0∞) * μ B ≤ μ (A + B) := by
