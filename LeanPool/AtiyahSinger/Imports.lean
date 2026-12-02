@@ -461,7 +461,15 @@ public import LeanPool.AtiyahSinger.Topology.SupportedComplexProjectionFormula
 public import LeanPool.AtiyahSinger.Topology.SupportedComplexThomOpenNaturality
 public import LeanPool.AtiyahSinger.Topology.SupportedNormalThomCharacter
 public import LeanPool.AtiyahSinger.Topology.SupportedThomAction
+public import LeanPool.AtiyahSinger.Topology.SupportedThomAdditivity
+public import LeanPool.AtiyahSinger.Topology.SupportedThomBoundaryInvariance
 public import LeanPool.AtiyahSinger.Topology.SupportedThomCharacterCompactification
+public import LeanPool.AtiyahSinger.Topology.SupportedThomCutoffIndependence
+public import LeanPool.AtiyahSinger.Topology.SupportedThomDescent
+public import LeanPool.AtiyahSinger.Topology.SupportedThomForwardSymbol
+public import LeanPool.AtiyahSinger.Topology.SupportedThomRepresentative
+public import LeanPool.AtiyahSinger.Topology.SupportedThomSymbol
+public import LeanPool.AtiyahSinger.Topology.SupportedThomSymbolComponents
 public import LeanPool.AtiyahSinger.Topology.ThomNaturality
 public import LeanPool.AtiyahSinger.Topology.ThomOpenExtension
 public import LeanPool.AtiyahSinger.Topology.ThomPullbackBundles
