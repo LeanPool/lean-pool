@@ -9,6 +9,7 @@ Authors: Eonwoo Yoo
 module
 
 public import LeanPool.EvensVenkov.SignedTensor
+import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-! # Contracting homotopies and slot operators on tensor powers -/
 

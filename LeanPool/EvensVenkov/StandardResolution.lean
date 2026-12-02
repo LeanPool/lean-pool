@@ -9,6 +9,10 @@ Authors: Eonwoo Yoo
 module
 
 public import LeanPool.EvensVenkov.TensorContraction
+public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.RepresentationTheory.Homological.Resolution
+public import Mathlib.GroupTheory.Complement
 
 /-! # Bar resolution and chain comparison -/
 

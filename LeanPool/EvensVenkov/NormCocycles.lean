@@ -9,6 +9,7 @@ Authors: Eonwoo Yoo
 module
 
 public import LeanPool.EvensVenkov.EvenCentrality
+import Mathlib.Tactic.Group
 
 /-! # Norm cocycles on tensor powers indexed by subgroup cosets -/
 
@@ -312,7 +313,7 @@ noncomputable section NormB
 
 local instance normHasExt (k' G' : Type u) [Field k'] [Group G'] :
     HasExt.{u} (Rep.{u} k' G') :=
-  repHasExt k' G'
+  hasExt_of_enoughProjectives.{u} (Rep.{u} k' G')
 
 variable {k G : Type u} [Field k] [Group G] (H : Subgroup G)
 

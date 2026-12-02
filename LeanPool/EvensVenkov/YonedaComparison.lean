@@ -10,6 +10,9 @@ module
 
 public import LeanPool.EvensVenkov.StandardResolution
 public import LeanPool.EvensVenkov.SyzygyTower
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives
+public import Mathlib.RepresentationTheory.Rep.Res
+import Mathlib.RepresentationTheory.FiniteIndex
 
 /-! # Comparison of invariant cocycles and Yoneda classes -/
 
@@ -191,7 +194,7 @@ universe u
 noncomputable section Bridge
 
 local instance bridgeHasExt (k' G' : Type u) [Field k'] [Group G'] : HasExt.{u} (Rep.{u} k' G') :=
-  repHasExt k' G'
+  hasExt_of_enoughProjectives.{u} (Rep.{u} k' G')
 
 variable (k G : Type u) [Field k] [Group G]
 

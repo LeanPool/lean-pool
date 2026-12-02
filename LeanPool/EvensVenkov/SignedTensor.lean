@@ -8,7 +8,10 @@ Authors: Eonwoo Yoo
 
 module
 
-public import LeanPool.EvensVenkov.CyclicCohomology
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.LinearCombination
 
 /-! # Koszul signs and signed tensor powers -/
 

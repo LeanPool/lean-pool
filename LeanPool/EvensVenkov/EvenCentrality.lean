@@ -9,6 +9,7 @@ Authors: Eonwoo Yoo
 module
 
 public import LeanPool.EvensVenkov.YonedaComparison
+import Mathlib.Tactic.LinearCombination
 
 /-! # Even cohomology classes are central -/
 
@@ -159,7 +160,7 @@ noncomputable section Central
 
 local instance centralHasExt (k' G' : Type u) [Field k'] [Group G'] :
     HasExt.{u} (Rep.{u} k' G') :=
-  repHasExt k' G'
+  hasExt_of_enoughProjectives.{u} (Rep.{u} k' G')
 
 namespace Triv
 

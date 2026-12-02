@@ -32,7 +32,9 @@ main_declarations:
 main_results:
   - declaration: HopfAlgebraCohomology.cohomologyRing_finiteType_monoidAlgebra
     informal: The graded Yoneda cohomology ring of a finite group over any field is a finitely generated algebra.
-    source_ref: Evens (1961), Corollary 6.2, p. 236. For arbitrary field coefficients, see Iyengar (2004), Theorem 7.1.
+    source_ref: >-
+      Evens (1961), Corollary 6.2, p. 236, specialized to field coefficients.
+      See also Iyengar (2004), Theorem 7.1.
   - declaration: OMA.EV.groupEvenCentral
     informal: Classes of even degree commute with every class in the Yoneda cohomology ring.
     source_ref: The even-degree case of graded commutativity in Iyengar (2004), Section 6.

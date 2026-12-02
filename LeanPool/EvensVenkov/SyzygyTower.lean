@@ -8,7 +8,9 @@ Authors: Eonwoo Yoo
 
 module
 
-public import LeanPool.EvensVenkov.CyclicCohomology
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
+import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives
+import Mathlib.CategoryTheory.Abelian.Exact
 
 /-! # Yoneda classes of cocycles of a projective resolution -/
 
@@ -257,17 +259,10 @@ theorem comp_aux {X A B Z' Y : C} {a b : ℕ} (κa : Ext.{w} X A a) (m0 : A ⟶ 
 noncomputable def homOfChain (a : ℕ) (r : ∀ n, T.R (a + n) ⟶ T.R n)
     (hr : ∀ n, (T.d (a + n) ≫ r n) = (r (n + 1) ≫ T.d n)) : Hom (T.shift a) T where
   z n := T.desc (a + n) (r n ≫ T.p n) (by
-    cases n with
-    | zero =>
-      rw [← cancel_epi (T.p (a + 0 + 1)), comp_zero, ← Category.assoc, ← Category.assoc]
-      have := hr 0
-      rw [d] at this
-      rw [this, Category.assoc, d, Category.assoc, T.w, comp_zero, comp_zero]
-    | succ m =>
-      rw [← cancel_epi (T.p (a + (m + 1) + 1)), comp_zero, ← Category.assoc, ← Category.assoc]
-      have := hr (m + 1)
-      rw [d] at this
-      rw [this, Category.assoc, d, Category.assoc, T.w, comp_zero, comp_zero])
+    rw [← cancel_epi (T.p (a + n + 1)), comp_zero, ← Category.assoc, ← Category.assoc]
+    have h := hr n
+    rw [d] at h
+    rw [h, Category.assoc, d, Category.assoc, T.w, comp_zero, comp_zero])
   r := r
   comm_i n := by
     change (T.i (a + n) ≫ r n) = (T.desc (a + (n + 1)) _ _ ≫ T.i n)
@@ -287,10 +282,8 @@ theorem ofCocycle_comp (a b : ℕ) (r : ∀ n, T.R (a + n) ⟶ T.R n)
     (T.ofCocycle a (r 0 ≫ T.p 0) h₁).comp (T.ofCocycle b g hg) rfl =
       T.ofCocycle (a + b) (r b ≫ g) h₂ := by
   let Φ := T.homOfChain a r hr
-  obtain ⟨zb, hz⟩ : ∃ zb : T.Z (a + b) ⟶ T.Z b, zb = Φ.z b := ⟨_, rfl⟩
-  have h : (T.p (a + b) ≫ zb) = (r b ≫ T.p b) := by
-    rw [hz]
-    exact Φ.comm_p b
+  let zb : T.Z (a + b) ⟶ T.Z b := Φ.z b
+  have h : (T.p (a + b) ≫ zb) = (r b ≫ T.p b) := Φ.comm_p b
   have hzb : T.desc (a + b) (r b ≫ g) h₂ = (zb ≫ T.desc b g hg) := by
     apply desc_unique
     rw [← Category.assoc, h, Category.assoc, p_desc]
@@ -298,7 +291,6 @@ theorem ofCocycle_comp (a b : ℕ) (r : ∀ n, T.R (a + n) ⟶ T.R n)
       ((T.cls b).comp (Ext.mk₀ (T.desc b g hg)) (add_zero b)) rfl =
     (T.cls (a + b)).comp (Ext.mk₀ (T.desc (a + b) (r b ≫ g) h₂)) (add_zero (a + b))
   rw [hzb, cls_add]
-  subst hz
   exact comp_aux (T.cls a) (Φ.z 0) (T.cls b) (T.desc b g hg) ((T.shift a).cls b) (Φ.z b)
     (Φ.cls_comp b)
 
