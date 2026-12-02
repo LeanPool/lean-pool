@@ -17,8 +17,9 @@ construction depends only on a finite family of square matrices.
 
 The exact-length spaces `Kraus.wordSpan` are the spaces denoted by $S_n$ in
 Sanz, Pérez-García, Wolf, and Cirac, arXiv:0909.5347, equation (1). The spaces
-`Kraus.cumulativeSpan` are the cumulative spaces $T_n$ used in the proof of
-Lemma 1.
+`Kraus.cumulativeSpan` include the identity at length zero. The cumulative
+space $T_n$ in the proof of Lemma 1 of arXiv:0909.5347v2 sums the spaces
+$S_1, \ldots, S_n$.
 -/
 
 @[expose] public section

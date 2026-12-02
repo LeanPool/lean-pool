@@ -17,9 +17,9 @@ For tensors $A$ and $B$, a mixed-transfer eigenvector with $|\lambda|=1$
 can be transported through left-canonical gauges.  After embedding the
 transported matrix into a block Kraus map, equality in the weighted
 Kadison--Schwarz inequality gives intertwining relations between the
-gauged Kraus operators.  This is the common argument in Wolf Theorem 6.6
-(peripheral spectrum of irreducible Schwarz maps) and PerezGarcia2007
-Lemma 5 (strict mixed-transfer-operator gap for distinct MPS blocks).
+gauged Kraus operators. The finite-family proof adapts the mixed-map
+eigenvector argument for normalized normal tensors in Cirac, Pérez-García,
+Schuch, and Verstraete, arXiv:1606.00608v4, proof of Lemma A.2.
 -/
 
 @[expose] public section

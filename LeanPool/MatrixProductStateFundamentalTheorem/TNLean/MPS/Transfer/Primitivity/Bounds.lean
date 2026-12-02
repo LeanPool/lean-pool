@@ -128,9 +128,8 @@ when it is normal, and the statements below need only normality.
 ### Main results
 
 * `exists_nonzero_trace_word_of_isNormal_sharp`:
-  (sharp) if `A` is normal, then there
-  exists a word product of length ≤ D² − krausRank(A) + 1 with nonzero trace.
-  This is the exact bound from Lemma 1 of arXiv:0909.5347.
+  if `A` is normal, there exists a word product of length ≤ D² − krausRank(A) + 1
+  with nonzero trace. This auxiliary form allows the empty word.
 
 * `exists_nonzero_trace_word_of_isNormal_sharp_pos`:
   for positive `D`, there is a positive-length word of length
@@ -144,8 +143,9 @@ when it is normal, and the statements below need only normality.
 Apply the nonzero-trace result from `NonzeroTraceProduct.lean` at a length
 witnessing normality.
 
-These statements record Lemma 1 of arXiv:0909.5347 / Wolf Section 6.9
-in the notation of the source; the FT/BNT formalization does not use them.
+The positive-length statement below adapts Lemma 1 of arXiv:0909.5347v2
+to normal tensors. The first statement is an auxiliary bound that also
+allows the empty word.
 -/
 
 open scoped Matrix ComplexOrder BigOperators
@@ -155,22 +155,11 @@ namespace MPSTensor
 
 variable {α : Type*} {D : ℕ}
 
-/-- **Lemma 1, sharp version**.
-
-If `A` is normal, then there exists a
-word `w` with `|w| ≤ D² − krausRank(A) + 1` such that `tr (Kraus.evalWord A w) ≠ 0`.
-
-This is the exact quantitative bound from Lemma 1 of arXiv:0909.5347:
-"If E_A is primitive, then there exists A^(n) ∈ S_n(A) with
-n ≤ D² − d + 1 such that tr(A^(n)) ≠ 0."
-
-The paper uses the explicit parameter `d` (number of Kraus operators), but
-dim(S₁(A)) ≤ d in general, and `krausRank A = dim(S₁(A))` is the
-tight quantity. When `{A₁,…,Aₐ}` is a minimal Kraus family (linearly
-independent), `krausRank A = d` and the bounds coincide.
-
-Paper: arXiv:0909.5347, Lemma 1; Wolf, Chapter 6.
--/
+/-- Auxiliary form of the nonzero-trace bound for normal tensors.
+The witness can be the empty word. The bound uses `krausRank A`, the dimension
+of the one-step span and the number of linearly independent Kraus operators.
+The positive-length version below supplies the witness for the blocking argument
+in arXiv:0909.5347v2, Lemma 1 and Theorem 1. -/
 theorem exists_nonzero_trace_word_of_isNormal_sharp [NeZero D]
     (A : MPTensor α (Fin D))
     (hN : Kraus.IsNormal A) :
@@ -193,7 +182,8 @@ span of positive-length words reaches `⊤` by this sharp bound, so `1` is a
 linear combination of positive-length word products; since `tr(1) = D ≠ 0`,
 one of those products has nonzero trace.
 
-Paper: arXiv:0909.5347, Lemma 1 (positive-length strengthening).
+Source: arXiv:0909.5347v2, Lemma 1, with normality supplying the full
+positive exact-length span in place of channel primitivity.
 -/
 theorem exists_nonzero_trace_word_of_isNormal_sharp_pos [NeZero D]
     (A : MPTensor α (Fin D))

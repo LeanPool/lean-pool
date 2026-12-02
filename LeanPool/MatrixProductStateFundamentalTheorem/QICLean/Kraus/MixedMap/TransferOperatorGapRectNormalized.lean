@@ -25,11 +25,9 @@ normalized estimate.
 
 ## References
 
-* [PerezGarcia2007String] Pérez-García, Verstraete, Wolf, Cirac,
-  *Matrix Product State Representations*, 2007, Lemma 5.
-* CPSV16: Cirac, Pérez-García, Schuch, Verstraete,
-  *Matrix Product Density Operators: Renormalization Fixed Points and Boundary
-  Theories*, arXiv:1606.00608, Appendix B, equations `EasEkk`--`Ekk`.
+* Cirac, Pérez-García, Schuch, and Verstraete, arXiv:1606.00608v4, proof of
+  Lemma A.2. The estimates here use finite trace-preserving Kraus families.
+  The paper applies its mixed-transfer estimate to normal tensors.
 -/
 
 @[expose] public section

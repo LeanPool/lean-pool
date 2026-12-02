@@ -85,8 +85,10 @@ positive-definite fixed point of the adjoint transfer map after spectral
 radius normalization. With that fixed point `ρ`, the similarity
 `A_i ↦ ρ^{1/2} A_i ρ^{-1/2}` gives a left-canonical tensor.
 
-The complementary transfer-map gap connection to peripheral primitivity is supplied by
-`QICLean.Kraus.PrimitiveFixedPoint.FromPeripheral` (Wolf Proposition 6.8).
+Wolf, *Quantum Channels & Operations: Guided Tour*, Theorem 6.7, characterizes
+primitive positive trace-preserving maps by their peripheral spectrum. In the
+Lean formulation, `QICLean.Kraus.PrimitiveFixedPoint.FromPeripheral` gives a
+strict spectral-radius bound for the map after subtracting the fixed-point projection.
 -/
 
 @[expose] public section

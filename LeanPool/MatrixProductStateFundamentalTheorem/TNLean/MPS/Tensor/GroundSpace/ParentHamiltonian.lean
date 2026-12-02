@@ -45,6 +45,8 @@ ring.
 
 open scoped BigOperators Matrix
 
+attribute [local instance] Submodule.hasOrthogonalProjection_of_finiteDimensional
+
 namespace MPSTensor
 
 variable {α : Type*} [Fintype α] [DecidableEq α] {D : ℕ}

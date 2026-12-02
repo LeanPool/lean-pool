@@ -6,9 +6,11 @@ Authors: QICLean contributors
 module  -- Adapted for Lean Pool from upstream.
 
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Algebra.Combinatorics.ZModDisplacement
+public import Mathlib.Basic.Real.ENatENNReal
 public import Mathlib.Combinatorics.SimpleGraph.Metric
-public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.ManyBody.Sites.Cut
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.EMetricSpace.Defs
 
 /-!
 # Graph balls and neighbourhoods as regions
@@ -27,16 +29,9 @@ the extended distance, so sites of other components never enter a ball, although
 distance has the value zero. The extended graph distance, read in `ℝ≥0∞`, is an extended
 pseudometric on the sites, `ManyBody.graphPseudoEMetricSpace G`.
 
-If two outer regions are disjoint and every ball of radius `ℓ + R` about either of two cores
-lies in its outer region, then the radius-`ℓ` neighbourhood of the remaining sites and of the
-supports crossing the first outer region avoids both cores, for supports of graph diameter at
-most `R`.
-
 Moved from TNLean, `TNLean/Circuit/LiebRobinson/GraphLocalization.lean` (the definition) and
 `GraphBallStabilization.lean` at commit `71c1185e9352a3b5237b37a6840640751da6ca2d`. Changes:
-the ball is defined from `SimpleGraph.ball` instead of as a filter of the sites. The
-separation lemmas are moved from `TNLean/Circuit/LiebRobinson/SupportSeparation.lean` at the
-same commit, with `ManyBody.crossingTerms` in place of `Entropy.crossingTerms`.
+the ball is defined from `SimpleGraph.ball` instead of as a filter of the sites.
 
 The neighbourhood of a region, the distance to a region and the extended pseudometric are moved
 from TNLean, `TNLean/Lattice/FiniteDomain.lean` (`graphNeighborhood`),
@@ -67,8 +62,6 @@ in the plane domain graph; the distance to a region is renamed `setEdist`.
   neighbourhood of radius `1` of the neighbourhood of radius `l`.
 * `ManyBody.IsGraphSeparated.disjoint_graphNeighborhood` — regions separated by `2l` have
   disjoint neighbourhoods of radius `l`.
-* `ManyBody.reset_graphNeighborhood_disjoint_cores` — neighbourhoods of crossing supports avoid
-  interior cores.
 -/
 
 @[expose] public section
@@ -406,44 +399,6 @@ theorem graphPseudoEMetricSpace_edist_toReal (G : SimpleGraph V) (x y : V) :
     (edist x y).toReal = (G.dist x y : ℝ) := by
   change (G.edist x y : ENNReal).toReal = ((G.edist x y).toNat : ℝ)
   induction G.edist x y using ENat.recTopCoe <;> simp
-
-/-- The radius-`ℓ` neighbourhood of the sites outside `D ∪ C` and of the supports crossing `D`
-avoids both cores when their radius-`ℓ + R` balls lie in the disjoint outer regions `D` and `C`
-and every support has graph diameter at most `R`.
-TNLean one-dimensional note, `part2a_mps_information.tex`, lines 419–425. -/
-theorem reset_graphNeighborhood_disjoint_cores {κ : Type*} [DecidableEq V] [Fintype κ]
-    (G : SimpleGraph V) (X : κ → Finset V) (R ℓ : ℕ)
-    (hDiam : ∀ k, ∀ x ∈ X k, ∀ y ∈ X k, G.edist x y ≤ (R : ℕ∞))
-    (D C R₀ C₀ : Finset V) (hDC : Disjoint D C)
-    (hR : ∀ r ∈ R₀, graphBall G r (ℓ + R) ⊆ D)
-    (hC : ∀ c ∈ C₀, graphBall G c (ℓ + R) ⊆ C) :
-    let Q := (D ∪ C)ᶜ
-    let crossing := crossingTerms X D
-    let Z := crossing.biUnion X
-    Disjoint (graphNeighborhood G (Q ∪ Z) ℓ) (R₀ ∪ C₀) := by
-  intro Q crossing Z
-  apply Finset.disjoint_left.mpr
-  intro a ha hcore
-  obtain ⟨z, hz, hza⟩ := mem_graphNeighborhood.mp ha
-  have haz : G.edist a z ≤ (ℓ : ℕ∞) := by
-    simpa only [SimpleGraph.edist_comm] using hza
-  have hNear (y : V) (hzy : G.edist z y ≤ (R : ℕ∞)) : y ∈ graphBall G a (ℓ + R) :=
-    mem_graphBall.mpr (by
-      simpa only [Nat.cast_add] using
-        (G.edist_triangle (u := a) (v := z) (w := y)).trans (add_le_add haz hzy))
-  rcases Finset.mem_union.mp hz with hQ | hZ
-  · rcases Finset.mem_union.mp hcore with haR | haC
-    · exact Finset.mem_compl.mp hQ
-        (Finset.mem_union_left C (hR a haR (hNear z (by simp))))
-    · exact Finset.mem_compl.mp hQ
-        (Finset.mem_union_right D (hC a haC (hNear z (by simp))))
-  · obtain ⟨k, hk, hzX⟩ := Finset.mem_biUnion.mp hZ
-    obtain ⟨⟨x, hx, hxD⟩, y, hy, hyD⟩ : (∃ x ∈ X k, x ∈ D) ∧ ∃ y ∈ X k, y ∉ D := by
-      simpa only [crossing, crossingTerms, Finset.mem_filter, Finset.mem_univ, true_and]
-        using hk
-    rcases Finset.mem_union.mp hcore with haR | haC
-    · exact hyD (hR a haR (hNear y (hDiam k z hzX y hy)))
-    · exact Finset.disjoint_left.mp hDC hxD (hC a haC (hNear x (hDiam k z hzX x hx)))
 
 end ManyBody
 

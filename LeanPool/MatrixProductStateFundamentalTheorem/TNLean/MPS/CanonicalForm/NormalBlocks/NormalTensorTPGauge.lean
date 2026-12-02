@@ -38,7 +38,7 @@ The physical alphabet is an arbitrary finite type.
 
 * Cirac--Pérez-García--Schuch--Verstraete, arXiv:1606.00608, lines 219--235
   and 264--268.
-* Pérez-García--Verstraete--Wolf--Cirac, arXiv:1708.00029, lines 313--332.
+* De las Cuevas, Cirac, Schuch, and Pérez-García, arXiv:1708.00029, §II.A, equation (5).
 * Wolf, *Quantum Channels & Operations*, Theorem 6.3.
 -/
 
@@ -181,7 +181,8 @@ spectral-radius-one hypothesis forces this eigenvalue to be one, so the left Per
 an adjoint fixed point of the original transfer map.  Gauging by its positive square root is
 therefore a pure similarity, is left-canonical, and preserves irreducibility.
 
-Source: arXiv:1708.00029, lines 313--332; Wolf, *Quantum Channels & Operations*, Theorem 6.3. -/
+Source: De las Cuevas, Cirac, Schuch, and Pérez-García, arXiv:1708.00029, §II.A,
+equation (5), and Wolf, *Quantum Channels & Operations*, Theorem 6.3. -/
 theorem exists_tpGauge_of_irreducible_spectralRadius_one
     {A : MPTensor α (Fin D)}
     (hIrr : Kraus.IsIrreducibleFamily A)

@@ -25,8 +25,9 @@ This file specializes the mixed-map spectral bounds in
   Rev. Mod. Phys. 93 (2021), arXiv:2011.12127, Sections 2.3 and 4.
 * [Wolf2012Quantum] Wolf, *Quantum Channels & Operations: Guided Tour*,
   Proposition 6.1, Theorem 6.6, Section 6.2.
-* [PerezGarcia2007String] Pérez-García, Verstraete, Wolf, Cirac,
-  *Matrix Product State Representations*, 2007, Lemma 5.
+* Cirac, Pérez-García, Schuch, and Verstraete, arXiv:1606.00608v4, proof of
+  Lemma A.2. The estimates here use finite trace-preserving Kraus families.
+  The paper applies its mixed-transfer estimate to normal tensors.
 -/
 
 @[expose] public section

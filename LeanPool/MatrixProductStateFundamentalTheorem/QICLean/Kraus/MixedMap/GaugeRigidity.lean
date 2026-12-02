@@ -14,9 +14,10 @@ public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Kraus.MixedM
 
 An invertible gauge sends a modulus-one eigenvector of a mixed Kraus map to an eigenvector of
 the gauged map. Weighted Kadison--Schwarz equality gives intertwining relations for the gauged
-matrix families. This is the common argument in Wolf Theorem 6.6 on peripheral spectra of
-irreducible Schwarz maps and Pérez-García et al. (2007), Lemma 5, on mixed-transfer-operator
-gaps. The resulting intertwining also produces fixed points by matrix congruence.
+matrix families. The normal-tensor case is the equality argument in the proof of Lemma A.2
+of Cirac, Pérez-García, Schuch, and Verstraete (arXiv:1606.00608v4, equations (A.5)–(A.6)).
+Here the argument is adapted to finite matrix families through a block Kraus map. The resulting
+intertwining also produces fixed points by matrix congruence.
 -/
 
 @[expose] public section
@@ -71,8 +72,8 @@ private lemma gaugeMixedEigenvector_ne_zero
 
 /-- A modulus-one mixed-map eigenvector yields intertwining relations after canonical gauges.
 
-This is the finite-family form of `Kraus.gauged_intertwining_core` and uses the argument
-from Wolf Theorem 6.6 and Pérez-García et al. (2007), Lemma 5. -/
+This is the finite-family form of `Kraus.gauged_intertwining_core`. Its mixed-map
+intertwining step adapts the proof of Lemma A.2 of arXiv:1606.00608v4. -/
 theorem gauged_intertwining_of_mixedMapLM_eigenvector
     (A : ι → Matrix (Fin D₁) (Fin D₁) ℂ)
     (B : ι → Matrix (Fin D₂) (Fin D₂) ℂ)

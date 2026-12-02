@@ -39,7 +39,7 @@ complements form the canonical parent interactions of Schuch, Cirac, and Pérez-
   coordinate equivalence, idempotence, orthogonal-complement decomposition, and uniqueness of
   the coordinate linear map from Euclidean symmetry and range.
 
-The instance `Submodule.hasOrthogonalProjection_of_finiteDimensional` was moved from TNLean,
+The helper `Submodule.hasOrthogonalProjection_of_finiteDimensional` was moved from TNLean,
 `TNLean/MPS/Tensor/GroundSpace/ParentHamiltonian.lean` at commit `fd7e3b7d7c` (Apache-2.0).
 -/
 
@@ -48,14 +48,16 @@ The instance `Submodule.hasOrthogonalProjection_of_finiteDimensional` was moved 
 open scoped Matrix
 
 /-- Every subspace of a finite-dimensional inner product space has an orthogonal projection.
-The instance is stated for every subspace at once, so that rewriting a subspace under
+The helper applies to every subspace, so that rewriting a subspace under
 `Submodule.starProjection`, such as the image of a local ground space, keeps the instance argument
 well typed. -/
-instance (priority := high) Submodule.hasOrthogonalProjection_of_finiteDimensional
+theorem Submodule.hasOrthogonalProjection_of_finiteDimensional
     {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     [FiniteDimensional 𝕜 E] (K : Submodule 𝕜 E) : K.HasOrthogonalProjection :=
   haveI : CompleteSpace K := FiniteDimensional.completeSpace 𝕜 K
   Submodule.HasOrthogonalProjection.ofCompleteSpace K
+
+attribute [local instance] Submodule.hasOrthogonalProjection_of_finiteDimensional
 
 namespace Matrix
 

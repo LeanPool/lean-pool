@@ -8,31 +8,17 @@ module  -- Adapted for Lean Pool from upstream.
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Kraus.Wielandt.SpanGrowth.CumulativeToWordSpan
 
 /-!
-# Nonzero Trace Product at Bounded Word Length (Lemma 1)
+# Nonzero trace products at bounded word length
 
-This file formalizes **Lemma 1** of arXiv:0909.5347
-(Sanz, Pérez-García, Wolf, Cirac).
+Lemma 1 of Sanz, Pérez-García, Wolf, and Cirac (arXiv:0909.5347v2) finds a
+positive-length product with nonzero trace for a primitive channel. The bound
+uses the number of linearly independent Kraus operators, the dimension of the
+one-step span. The proof of Theorem 1 uses that product to block the channel.
 
-**Paper statement**: "If E_A is primitive, then there exists
-K^(n) ∈ S_n(K) with n ≤ D² − d + 1 such that tr(K^(n)) ≠ 0."
-
-We prove both the coarse and sharp versions:
-
-### Coarse results (bound D²):
-1. `cumulativeSpan_eq_top_of_wordSpan_eq_top_bound`: Assuming some exact word span is full,
-   the cumulative span T_n reaches ⊤ by step D².
-2. `exists_nonzero_trace_word`: There exists a word product of
-   length ≤ D² with nonzero trace.
-
-### Sharp results (bound D² − dim(S₁) + 1):
-3. `cumulativeSpan_eq_top_of_wordSpan_eq_top_sharp`: Assuming some exact word span is full,
-   T_{D²−dim(S₁)+1} = M_D(ℂ), where dim(S₁) = krausRank(K).
-4. `exists_nonzero_trace_word_sharp`: There exists a word product of
-   length ≤ D² − dim(S₁) + 1 with nonzero trace.
-
-The sharp bound uses `dim(S₁(K))` instead of the ambient alphabet size `d`
-since `dim(S₁(K)) ≤ d` in general. When the Kraus operators are
-linearly independent, `dim(S₁(K)) = d` and the bounds coincide.
+`exists_nonzero_trace_word_sharp_pos` proves this bound assuming a full positive
+exact-length span. The two auxiliary word-existence statements here permit the
+empty product. The auxiliary cumulative-span bounds likewise use the span that
+includes length zero.
 
 ## References
 
@@ -86,12 +72,9 @@ private theorem cumulativeSpan_dim_growth
         have := cumulativeSpan_finrank_strict_mono K hlt
         omega
 
-/-- If some exact word span is full, then `cumulativeSpan K (D ^ 2) = ⊤`.
-
-Paper: The dimension-counting argument in Lemma 1 shows that
-T_{D²−d+1}(K) = M_D(ℂ). We use the coarser bound D² to avoid
-natural number subtraction.
-(arXiv:0909.5347, Lemma 1 proof, paragraphs 1-3) -/
+/-- If some exact word span is full, then the cumulative span including length
+zero is full by step `D ^ 2`. This adapts the dimension-growth argument in
+the proof of Lemma 1 of arXiv:0909.5347v2 to the larger cumulative span. -/
 theorem cumulativeSpan_eq_top_of_wordSpan_eq_top_bound
     (K : ι → Matrix (Fin D) (Fin D) ℂ) {N : ℕ}
     (hN : wordSpan K N = ⊤) :
@@ -125,28 +108,18 @@ theorem cumulativeSpan_eq_top_of_wordSpan_eq_top_bound
 /-! ### Nonzero trace product exists -/
 
 
-/-- **Lemma 1** (arXiv:0909.5347), part (a):
-Assuming some exact word span is full (eventually full word span), the cumulative span
-T_n must reach ⊤ = M_D(ℂ) by step D².
-
-Paper: "If E_A is primitive, then T_{D²−d+1}(K) = M_D(ℂ)."
-We use the coarser bound D² instead of D²−d+1. -/
+/-- If an exact word span is full, the cumulative span including length zero is
+full by step `D ^ 2`. This coarser bound uses the dimension-growth argument
+from the proof of Lemma 1 of arXiv:0909.5347v2. -/
 theorem cumulativeSpan_eq_top
     (K : ι → Matrix (Fin D) (Fin D) ℂ) {N : ℕ}
     (hN : wordSpan K N = ⊤) :
     cumulativeSpan K (D ^ 2) = ⊤ :=
   cumulativeSpan_eq_top_of_wordSpan_eq_top_bound K hN
 
-/-- **Lemma 1** (arXiv:0909.5347), main statement:
-Assuming some exact word span is full, there exists a word `w` of length ≤ D² such
-that `tr(Kraus.evalWord K w) ≠ 0`.
-
-Paper: "If E_A is primitive, then there exists K^(n) ∈ S_n(K)
-with n ≤ D²−d+1 such that tr(K^(n)) ≠ 0."
-
-Deviation: We use the coarser bound D² instead of D²−d+1 to
-simplify natural number arithmetic. We assume directly that one exact word span is full.
-(arXiv:0909.5347, Lemma 1) -/
+/-- Auxiliary bound for a nonzero-trace word of length at most `D ^ 2`.
+The witness may be empty. The blocking argument of arXiv:0909.5347v2 uses a
+positive-length witness, as in `exists_nonzero_trace_word_sharp_pos`. -/
 theorem exists_nonzero_trace_word [NeZero D]
     (K : ι → Matrix (Fin D) (Fin D) ℂ) {N : ℕ}
     (hN : wordSpan K N = ⊤) :
@@ -220,14 +193,9 @@ private theorem cumulativeSpan_dim_growth_from_one
 /-- The key step for the sharp bound: if an exact word span is full and
 `dim(S₁) = r`, then `cumulativeSpan K (D² − r + 1) = ⊤`.
 
-This is the argument from arXiv:0909.5347, Lemma 1: the dimension of T_n
-starts at ≥ r at step 1, and strictly increases at each step until
-stabilization. If it doesn't stabilize for D²−r+1 steps past step 0,
-the dimension would exceed D².
-
-Paper: "If E_A is primitive, then T_{D²−d+1}(K) = M_D(ℂ)."
-We use `dim(S₁)` instead of `d` since in general `dim(S₁) ≤ d` but
-`dim(S₁)` is the tight quantity. -/
+The dimension of the cumulative span including length zero is at least `r`
+at step 1 and strictly increases until stabilization. The proof of
+Lemma 1 of arXiv:0909.5347v2 uses this argument for positive-length products. -/
 theorem cumulativeSpan_eq_top_of_wordSpan_eq_top_sharp
     (K : ι → Matrix (Fin D) (Fin D) ℂ) {N : ℕ}
     (hN : wordSpan K N = ⊤) :
@@ -317,17 +285,9 @@ theorem cumulativeSpan_eq_top_of_wordSpan_eq_top_sharp
                 Module.finrank_self, mul_one]; ring)
       exact hne this
 
-/-- **Lemma 1, sharp version** (arXiv:0909.5347):
-Assuming some exact word span is full, there exists a word `w` of length
-≤ D² − dim(S₁(K)) + 1 such that `tr(Kraus.evalWord K w) ≠ 0`.
-
-Paper: "If E_A is primitive, then there exists K^(n) ∈ S_n(K)
-with n ≤ D²−d+1 such that tr(K^(n)) ≠ 0."
-
-We use `dim(S₁(K))` (which equals `krausRank K` in the Wielandt inequality
-notation) instead of the ambient alphabet size `d`, since in general
-`dim(S₁(K)) ≤ d` and `dim(S₁(K))` is the tight quantity.
-(arXiv:0909.5347, Lemma 1) -/
+/-- Auxiliary version of the bound in Lemma 1 of arXiv:0909.5347v2.
+The witness can be the empty word. For the positive-length witness used in
+the paper's blocking argument, see `exists_nonzero_trace_word_sharp_pos`. -/
 theorem exists_nonzero_trace_word_sharp [NeZero D]
     (K : ι → Matrix (Fin D) (Fin D) ℂ) {N : ℕ}
     (hN : wordSpan K N = ⊤) :
@@ -345,7 +305,7 @@ needed for the blocking argument in Theorem 1 case (1).
 
 The key insight is that the positive-level cumulative span
 `V_n = span{Kraus.evalWord K w : 1 ≤ |w| ≤ n}` satisfies the same growth and
-stabilization properties as the full cumulative span `T_n`, so
+stabilization properties as `Kraus.cumulativeSpan K n`, which includes the empty word, so
 `V_{D²−d'+1} = M_D(ℂ)` for positive `D`. -/
 
 /-- **Lemma 1, sharp positive-length version** (arXiv:0909.5347):

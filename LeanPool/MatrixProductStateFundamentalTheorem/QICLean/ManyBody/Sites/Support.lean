@@ -6,7 +6,6 @@ Authors: QICLean contributors
 module  -- Adapted for Lean Pool from upstream.
 
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.ManyBody.Sites.Config
-public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Analysis.Projection.DetectabilityLemma
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 
 /-!
@@ -40,7 +39,6 @@ and every operator is supported on every region.
   supported on `D`.
 * `ManyBody.reindex_kronecker_mem_supportedOperators`: two systems on the same sites, paired at
   every site.
-* `QuantumCircuit.mem_supportedOperators_complementProd`: support of ordered complementary products.
 
 ## Implementation notes
 
@@ -345,50 +343,3 @@ theorem reindex_kronecker_mem_supportedOperators {S T : Finset V}
 end ManyBody
 
 end SitewiseProduct
-
-section SupportedComplementProduct
-
-/-!
-## Support of ordered complementary products
-
-For operators `h_k`, the ordered product `(1 - h_{n-1}) ⋯ (1 - h_0)` of their complements
-(`ContinuousLinearMap.complementProd`) is supported on every region on which all the `h_k` are
-supported. No commutativity, projection or positivity assumption is needed. This is the support
-argument for the regional parity products in ALVV, arXiv:1602.08828v2, `thm:FF-tH`,
-lines 1543–1568.
-
-Moved from TNLean, `TNLean/Circuit/SupportedComplementProduct.lean` at commit `49b78ed821`
-(Apache-2.0). Changes: any finite set of sites with any basis at every site, in place of one
-local dimension `q`.
--/
-
-open ManyBody
-
-namespace QuantumCircuit
-
-variable {V : Type*} [Fintype V] [DecidableEq V] {X : V → Type*} [∀ v, Fintype (X v)]
-  [∀ v, DecidableEq (X v)]
-
-local notation "T" => Matrix.toEuclideanCLM (𝕜 := ℂ) (n := Config X)
-
-/-- An ordered complementary product belongs to the same supported-operator algebra as each
-selected term. ALVV, arXiv:1602.08828v2, `def:FF-tH` and `thm:FF-tH`, lines 1467–1487 and
-1543–1568. -/
-theorem mem_supportedOperators_complementProd
-    (h : ℕ → EuclideanSpace ℂ (Config X) →L[ℂ] EuclideanSpace ℂ (Config X))
-    (S : Finset V) (n : ℕ)
-    (hh : ∀ k, k < n → (T).symm (h k) ∈ supportedOperators X S) :
-    (T).symm (ContinuousLinearMap.complementProd h n) ∈ supportedOperators X S := by
-  induction n with
-  | zero =>
-    simpa only [ContinuousLinearMap.complementProd_zero, map_one] using
-      (one_mem (supportedOperators X S))
-  | succ n ih =>
-    rw [ContinuousLinearMap.complementProd_succ, map_mul, map_sub, map_one]
-    exact mul_mem
-      (sub_mem (one_mem (supportedOperators X S))
-        (hh n (Nat.lt_succ_self n))) (ih fun k hk ↦ hh k (Nat.lt_succ_of_lt hk))
-
-end QuantumCircuit
-
-end SupportedComplementProduct

@@ -302,8 +302,9 @@ omit [Fintype α] in
 
 Given two finite families of normal tensors with the same physical dimension, there is a
 single positive blocking length at which every block on both sides is one-site injective.
-This is the common blocking used for the two canonical forms compared in
-arXiv:1606.00608, Theorem 2.10, lines 318--344 and 1170--1192. -/
+This is a two-family refinement of the blocking construction in
+arXiv:1606.00608v4, Proposition 2.9. The proof takes a common multiple of the
+one-site injective lengths supplied by normality on each side. -/
 theorem exists_common_block_isInjective_two_of_isNormal [Finite α]
     {rA rB : ℕ}
     {dimA : Fin rA → ℕ} {dimB : Fin rB → ℕ}
