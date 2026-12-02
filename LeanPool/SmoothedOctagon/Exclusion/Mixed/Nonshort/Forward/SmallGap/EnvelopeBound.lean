@@ -362,55 +362,55 @@ private theorem envBase_coeffs_nonneg {h : ℝ} (hh : 0 ≤ h) (hh1 : h ≤ 1 / 
   have hstep : 0 ≤ h * (1 / 3 - h) := mul_nonneg hh (sub_nonneg.mpr hh1)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have hb : -5200 * h ^ 2 + 1116 * h + 144 ≤ envBaseCoeff2 h := by
-      dsimp [envBaseCoeff2]
+      simp only [envBaseCoeff2]
       linarith only [hh, sq_nonneg h, h3, h4, pow_nonneg hh 5, pow_nonneg hh 6, h7, h8, h9, h10,
         h11, h12]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -13201 * h ^ 2 + 2766 * h + 774 ≤ envBaseCoeff3 h := by
-      dsimp [envBaseCoeff3]
+      simp only [envBaseCoeff3]
       linarith only [hh, sq_nonneg h, h3, pow_nonneg hh 4, pow_nonneg hh 5, pow_nonneg hh 6, h7,
         h8, h9, h10, h11]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -180492 * h ^ 2 + 39100 * h + 14448 ≤ envBaseCoeff4 h := by
-      dsimp [envBaseCoeff4]
+      simp only [envBaseCoeff4]
       linarith only [hh, sq_nonneg h, h3, pow_nonneg hh 4, pow_nonneg hh 5, pow_nonneg hh 6, h7,
         h8, h9, h10, h11]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -91961 * h ^ 2 + 15922 * h + 10247 ≤ envBaseCoeff5 h := by
-      dsimp [envBaseCoeff5]
+      simp only [envBaseCoeff5]
       linarith only [hh, sq_nonneg h, h3, pow_nonneg hh 4, pow_nonneg hh 5, h6, h7, h8, h9, h10]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -279547 * h ^ 2 + 73262 * h + 41137 ≤ envBaseCoeff6 h := by
-      dsimp [envBaseCoeff6]
+      simp only [envBaseCoeff6]
       linarith only [hh, sq_nonneg h, h3, pow_nonneg hh 4, pow_nonneg hh 5, pow_nonneg hh 6, h7,
         h8, h9, h10]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -150351 * h ^ 2 + 35845 * h + 31065 ≤ envBaseCoeff7 h := by
-      dsimp [envBaseCoeff7]
+      simp only [envBaseCoeff7]
       linarith only [hh, sq_nonneg h, h3, pow_nonneg hh 4, pow_nonneg hh 5, h6, h7, h8, h9]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -482838 * h ^ 2 + 69716 * h + 140262 ≤ envBaseCoeff8 h := by
-      dsimp [envBaseCoeff8]
+      simp only [envBaseCoeff8]
       linarith only [hh, sq_nonneg h, h3, pow_nonneg hh 4, pow_nonneg hh 5, h6, h7, h8]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -51168 * h ^ 2 + 49846 * h + 28408 ≤ envBaseCoeff9 h := by
-      dsimp [envBaseCoeff9]
+      simp only [envBaseCoeff9]
       linarith only [hh, sq_nonneg h, h3, h4, pow_nonneg hh 5, pow_nonneg hh 6, pow_nonneg hh 7]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -54598 * h ^ 2 + 29824 * h + 31383 ≤ envBaseCoeff10 h := by
-      dsimp [envBaseCoeff10]
+      simp only [envBaseCoeff10]
       linarith only [hh, sq_nonneg h, h3, pow_nonneg hh 4, pow_nonneg hh 5, pow_nonneg hh 6]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -553 * h ^ 2 + 3126 * h + 2765 ≤ envBaseCoeff11 h := by
-      dsimp [envBaseCoeff11]
+      simp only [envBaseCoeff11]
       linarith only [hh, sq_nonneg h, h3, h4]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -145 * h ^ 2 + 193 * h + 555 ≤ envBaseCoeff12 h := by
-      dsimp [envBaseCoeff12]
+      simp only [envBaseCoeff12]
       linarith only [hh, sq_nonneg h, h3]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -h + 3 ≤ envBaseCoeff13 h := by
-      dsimp [envBaseCoeff13]
+      simp only [envBaseCoeff13]
       linarith only [hh, sq_nonneg h]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
 
@@ -442,54 +442,54 @@ private theorem envShape_coeffs_nonneg {h : ℝ} (hh : 0 ≤ h) (hh1 : h ≤ 1 /
   have hstep : 0 ≤ h * (1 / 3 - h) := mul_nonneg hh (sub_nonneg.mpr hh1)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have hb : -1139 * h ^ 2 + 354 * h + 252 ≤ envShapeCoeff0 h := by
-      dsimp [envShapeCoeff0]
+      simp only [envShapeCoeff0]
       linarith only [hh, sq_nonneg h, h3, h4, pow_nonneg hh 5, pow_nonneg hh 6, h7, h8, h9]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : 564 * h ^ 2 + 3858 * h + 396 ≤ envShapeCoeff1 h := by
-      dsimp [envShapeCoeff1]
+      simp only [envShapeCoeff1]
       linarith only [hh, sq_nonneg h, h3, h4, h5, pow_nonneg hh 6, pow_nonneg hh 7, h8, h9, h10]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : 19016 * h ^ 2 + 5646 * h + 360 ≤ envShapeCoeff2 h := by
-      dsimp [envShapeCoeff2]
+      simp only [envShapeCoeff2]
       linarith only [hh, sq_nonneg h, pow_nonneg hh 3, h4, h5, h6, pow_nonneg hh 7, pow_nonneg hh
         8, h9, h10, h11]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : 57812 * h ^ 2 + 29328 * h + 3618 ≤ envShapeCoeff3 h := by
-      dsimp [envShapeCoeff3]
+      simp only [envShapeCoeff3]
       linarith only [hh, sq_nonneg h, pow_nonneg hh 3, h4, h5, h6, pow_nonneg hh 7, pow_nonneg hh
         8, h9, h10]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : 138087 * h ^ 2 + 90627 * h + 15054 ≤ envShapeCoeff4 h := by
-      dsimp [envShapeCoeff4]
+      simp only [envShapeCoeff4]
       linarith only [hh, sq_nonneg h, pow_nonneg hh 3, h4, h5, pow_nonneg hh 6, pow_nonneg hh 7,
         pow_nonneg hh 8, h9, h10]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : 50452 * h ^ 2 + 138376 * h + 34577 ≤ envShapeCoeff5 h := by
-      dsimp [envShapeCoeff5]
+      simp only [envShapeCoeff5]
       linarith only [hh, sq_nonneg h, h3, h4, h5, pow_nonneg hh 6, pow_nonneg hh 7, h8, h9]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : 16762 * h ^ 2 + 164889 * h + 48609 ≤ envShapeCoeff6 h := by
-      dsimp [envShapeCoeff6]
+      simp only [envShapeCoeff6]
       linarith only [hh, sq_nonneg h, h3, h4, h5, pow_nonneg hh 6, pow_nonneg hh 7, h8, h9]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -80491 * h ^ 2 + 86309 * h + 43682 ≤ envShapeCoeff7 h := by
-      dsimp [envShapeCoeff7]
+      simp only [envShapeCoeff7]
       linarith only [hh, sq_nonneg h, h3, h4, pow_nonneg hh 5, pow_nonneg hh 6, h7, h8]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -54510 * h ^ 2 + 17095 * h + 25309 ≤ envShapeCoeff8 h := by
-      dsimp [envShapeCoeff8]
+      simp only [envShapeCoeff8]
       linarith only [hh, sq_nonneg h, h3, pow_nonneg hh 4, pow_nonneg hh 5, h6, h7]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -4813 * h ^ 2 + 2227 * h + 4607 ≤ envShapeCoeff9 h := by
-      dsimp [envShapeCoeff9]
+      simp only [envShapeCoeff9]
       linarith only [hh, sq_nonneg h, h3, pow_nonneg hh 4, h5]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -274 * h ^ 2 - 268 * h + 485 ≤ envShapeCoeff10 h := by
-      dsimp [envShapeCoeff10]
+      simp only [envShapeCoeff10]
       linarith only [hh, sq_nonneg h, pow_nonneg hh 3, h4]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : h ^ 2 - 8 * h + 23 ≤ envShapeCoeff11 h := by
-      dsimp [envShapeCoeff11]
+      simp only [envShapeCoeff11]
       linarith only [hh, sq_nonneg h]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
 
@@ -521,59 +521,59 @@ private theorem envMid_coeffs_nonneg {h : ℝ} (hh : 0 ≤ h) (hh1 : h ≤ 1 / 3
   have hstep : 0 ≤ h * (1 / 3 - h) := mul_nonneg hh (sub_nonneg.mpr hh1)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have hb : -7741 * h ^ 2 + 1272 * h + 912 ≤ envMidCoeff0 h := by
-      dsimp [envMidCoeff0]
+      simp only [envMidCoeff0]
       linarith only [hh, sq_nonneg h, h3, h4, h5, pow_nonneg hh 6, pow_nonneg hh 7, h8, h9, h10]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -3171 * h ^ 2 + 7068 * h + 696 ≤ envMidCoeff1 h := by
-      dsimp [envMidCoeff1]
+      simp only [envMidCoeff1]
       linarith only [hh, sq_nonneg h, h3, h4, h5, h6, pow_nonneg hh 7, pow_nonneg hh 8, h9, h10,
         h11]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : 66072 * h ^ 2 + 22200 * h + 1632 ≤ envMidCoeff2 h := by
-      dsimp [envMidCoeff2]
+      simp only [envMidCoeff2]
       linarith only [hh, sq_nonneg h, pow_nonneg hh 3, h4, h5, h6, h7, pow_nonneg hh 8, pow_nonneg
         hh 9, h10, h11, h12]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : 63370 * h ^ 2 + 30938 * h + 4026 ≤ envMidCoeff3 h := by
-      dsimp [envMidCoeff3]
+      simp only [envMidCoeff3]
       linarith only [hh, sq_nonneg h, pow_nonneg hh 3, h4, h5, h6, pow_nonneg hh 7, pow_nonneg hh
         8, pow_nonneg hh 9, h10, h11]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : 734292 * h ^ 2 + 409120 * h + 65864 ≤ envMidCoeff4 h := by
-      dsimp [envMidCoeff4]
+      simp only [envMidCoeff4]
       linarith only [hh, sq_nonneg h, pow_nonneg hh 3, h4, h5, h6, pow_nonneg hh 7, pow_nonneg hh
         8, pow_nonneg hh 9, h10, h11]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : 338827 * h ^ 2 + 337061 * h + 74638 ≤ envMidCoeff5 h := by
-      dsimp [envMidCoeff5]
+      simp only [envMidCoeff5]
       linarith only [hh, sq_nonneg h, h3, h4, h5, pow_nonneg hh 6, pow_nonneg hh 7, pow_nonneg hh
         8, h9, h10]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : 653224 * h ^ 2 + 850420 * h + 207267 ≤ envMidCoeff6 h := by
-      dsimp [envMidCoeff6]
+      simp only [envMidCoeff6]
       linarith only [hh, sq_nonneg h, h3, h4, h5, pow_nonneg hh 6, pow_nonneg hh 7, pow_nonneg hh
         8, h9, h10]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -27206 * h ^ 2 + 129365 * h + 45944 ≤ envMidCoeff7 h := by
-      dsimp [envMidCoeff7]
+      simp only [envMidCoeff7]
       linarith only [hh, sq_nonneg h, h3, h4, pow_nonneg hh 5, pow_nonneg hh 6, pow_nonneg hh 7,
         h8, h9]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -54409 * h ^ 2 + 41948 * h + 26223 ≤ envMidCoeff8 h := by
-      dsimp [envMidCoeff8]
+      simp only [envMidCoeff8]
       linarith only [hh, sq_nonneg h, h3, pow_nonneg hh 4, pow_nonneg hh 5, pow_nonneg hh 6, h7,
         h8]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -4199 * h ^ 2 + 6846 * h + 4699 ≤ envMidCoeff9 h := by
-      dsimp [envMidCoeff9]
+      simp only [envMidCoeff9]
       linarith only [hh, sq_nonneg h, h3, h4, pow_nonneg hh 5, h6]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : -600 * h ^ 2 + 216 * h + 488 ≤ envMidCoeff10 h := by
-      dsimp [envMidCoeff10]
+      simp only [envMidCoeff10]
       linarith only [hh, sq_nonneg h, h3, pow_nonneg hh 4, h5]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
   · have hb : h ^ 2 - 8 * h + 23 ≤ envMidCoeff11 h := by
-      dsimp [envMidCoeff11]
+      simp only [envMidCoeff11]
       linarith only [hh, sq_nonneg h]
     linarith only [hb, hh, hh1, hstep, sq_nonneg h]
 
@@ -582,7 +582,7 @@ private theorem envBaseTail_nonneg {h j : ℝ} (hh : 0 ≤ h) (hh1 : h ≤ 1 / 3
   obtain ⟨hc2, hc3, hc4, hc5, hc6, hc7, hc8, hc9, hc10, hc11, hc12, hc13⟩
     := envBase_coeffs_nonneg hh hh1
   have hgap : 0 ≤ 1 - h := by linarith only [hh1]
-  unfold envBaseTail
+  simp only [envBaseTail]
   positivity
 
 private theorem envShape_nonneg {h j : ℝ} (hh : 0 ≤ h) (hh1 : h ≤ 1 / 3) (hj : 0 ≤ j) :
@@ -590,7 +590,7 @@ private theorem envShape_nonneg {h j : ℝ} (hh : 0 ≤ h) (hh1 : h ≤ 1 / 3) (
   obtain ⟨hc0, hc1, hc2, hc3, hc4, hc5, hc6, hc7, hc8, hc9, hc10, hc11⟩
     := envShape_coeffs_nonneg hh hh1
   have hgap : 0 ≤ 1 - h := by linarith only [hh1]
-  unfold envShape
+  simp only [envShape]
   positivity
 
 private theorem envMid_nonneg {h j : ℝ} (hh : 0 ≤ h) (hh1 : h ≤ 1 / 3) (hj : 0 ≤ j) :
@@ -598,7 +598,7 @@ private theorem envMid_nonneg {h j : ℝ} (hh : 0 ≤ h) (hh1 : h ≤ 1 / 3) (hj
   obtain ⟨hc0, hc1, hc2, hc3, hc4, hc5, hc6, hc7, hc8, hc9, hc10, hc11⟩
     := envMid_coeffs_nonneg hh hh1
   have hgap : 0 ≤ 1 - h := by linarith only [hh1]
-  unfold envMid
+  simp only [envMid]
   positivity
 
 private theorem envBase_lower {h j : ℝ} (hh : 1 / 5 ≤ h) (hh1 : h ≤ 1 / 3) (hj : 0 ≤ j) :
@@ -636,7 +636,7 @@ private theorem envBase_lower {h j : ℝ} (hh : 1 / 5 ≤ h) (hh1 : h ≤ 1 / 3)
   have hj1 := mul_le_mul_of_nonneg_right hc1 hj
   have hj2 := mul_le_mul_of_nonneg_right hc2 (sq_nonneg j)
   have ht := envBaseTail_nonneg hh0 hh1 hj
-  unfold envBase
+  simp only [envBase]
   linarith only [hc0, hj1, hj2, ht]
 
 private def envVNum (t x : ℝ) : ℝ :=
@@ -698,7 +698,7 @@ private theorem env_decompose (t x k : ℝ) :
     envBase (1 - 2 * t) (2 * t + x - 1) + (k - 1) *
       ((1 - 2 * (k - 1)) * envShape (1 - 2 * t) (2 * t + x - 1) +
         2 * (k - 1) * envMid (1 - 2 * t) (2 * t + x - 1)) = envCleared t x k := by
-  simp only [envBase, envBaseTail, envShape, envMid,
+  dsimp only [envBase, envBaseTail, envShape, envMid,
     envBaseCoeff0, envBaseCoeff1, envBaseCoeff2, envBaseCoeff3, envBaseCoeff4, envBaseCoeff5,
       envBaseCoeff6,
       envBaseCoeff7, envBaseCoeff8, envBaseCoeff9, envBaseCoeff10, envBaseCoeff11, envBaseCoeff12,
@@ -708,9 +708,9 @@ private theorem env_decompose (t x k : ℝ) :
         envShapeCoeff10,
       envShapeCoeff11, envMidCoeff0, envMidCoeff1, envMidCoeff2, envMidCoeff3, envMidCoeff4,
         envMidCoeff5,
-      envMidCoeff6, envMidCoeff7, envMidCoeff8, envMidCoeff9, envMidCoeff10, envMidCoeff11,
-    envCleared, envVNum, envKNum, envPNum, envD0Num, envD1Num]
-  ring
+      envMidCoeff6, envMidCoeff7, envMidCoeff8, envMidCoeff9, envMidCoeff10, envMidCoeff11]
+  simp only [envCleared, envVNum, envKNum, envPNum, envD0Num, envD1Num]
+  ring1
 
 private theorem env_clearing {t x k : ℝ} (ht : 0 < t) (hx : 0 < x) :
     envBase (1 - 2 * t) (2 * t + x - 1) + (k - 1) *

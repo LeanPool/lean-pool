@@ -35,8 +35,12 @@ theorem slope_h_coefficient0 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow0, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow0, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [lo 7 0, lo 6 1, hi 6 0, lo 5 2, hi 5 1, hi 5 0, lo 4 3, hi 4 2, hi 4 1, hi 4 0,
     lo 3 4, hi 3 3, hi 3 2, hi 3 1, hi 3 0, hi 2 5, hi 2 4, hi 2 3, hi 2 2, hi 2 1,
     lo 2 0, hi 1 6, hi 1 5, hi 1 4, hi 1 3, lo 1 2, lo 1 1, lo 1 0, hi 0 6, hi 0 5,
@@ -56,8 +60,12 @@ theorem slope_h_coefficient1 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow1, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow1, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [lo 8 0, lo 7 1, lo 7 0, lo 6 2, lo 6 1, hi 6 0, lo 5 3, lo 5 2, hi 5 1, hi 5 0,
     lo 4 4, lo 4 3, hi 4 2, hi 4 1, hi 4 0, lo 3 5, hi 3 4, hi 3 3, hi 3 2, hi 3 1,
     hi 3 0, hi 2 6, hi 2 5, hi 2 4, hi 2 3, hi 2 2, hi 2 1, lo 2 0, hi 1 7, hi 1 6,
@@ -78,8 +86,12 @@ theorem slope_h_coefficient2 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow2, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow2, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [lo 8 0, lo 7 1, lo 7 0, lo 6 2, lo 6 1, hi 6 0, lo 5 3, lo 5 2, hi 5 1, hi 5 0,
     lo 4 4, lo 4 3, hi 4 2, hi 4 1, hi 4 0, lo 3 5, hi 3 4, hi 3 3, hi 3 2, hi 3 1,
     hi 3 0, hi 2 6, hi 2 5, hi 2 4, hi 2 3, hi 2 2, hi 2 1, lo 2 0, hi 1 7, hi 1 6,
@@ -100,8 +112,12 @@ theorem slope_h_coefficient3 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow3, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow3, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [lo 8 0, lo 7 1, lo 7 0, lo 6 2, lo 6 1, hi 6 0, lo 5 3, lo 5 2, hi 5 1, hi 5 0,
     lo 4 4, hi 4 3, hi 4 2, hi 4 1, hi 4 0, lo 3 5, hi 3 4, hi 3 3, hi 3 2, hi 3 1,
     hi 3 0, hi 2 6, hi 2 5, hi 2 4, hi 2 3, hi 2 2, hi 2 1, lo 2 0, hi 1 7, hi 1 6,
@@ -122,8 +138,12 @@ theorem slope_h_coefficient4 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow4, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow4, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [lo 8 0, lo 7 1, lo 7 0, lo 6 2, lo 6 1, hi 6 0, lo 5 3, hi 5 2, hi 5 1, hi 5 0,
     lo 4 4, hi 4 3, hi 4 2, hi 4 1, hi 4 0, lo 3 5, hi 3 4, hi 3 3, hi 3 2, hi 3 1,
     hi 3 0, hi 2 6, hi 2 5, hi 2 4, hi 2 3, hi 2 2, hi 2 1, hi 2 0, hi 1 7, hi 1 6,
@@ -144,8 +164,12 @@ theorem slope_h_coefficient5 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow5, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow5, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [lo 8 0, lo 7 1, hi 7 0, lo 6 2, hi 6 1, hi 6 0, lo 5 3, hi 5 2, hi 5 1, hi 5 0,
     lo 4 4, hi 4 3, hi 4 2, hi 4 1, hi 4 0, hi 3 5, hi 3 4, hi 3 3, hi 3 2, hi 3 1,
     hi 3 0, hi 2 6, hi 2 5, hi 2 4, hi 2 3, hi 2 2, hi 2 1, hi 2 0, hi 1 6, hi 1 5,
@@ -166,8 +190,12 @@ theorem slope_h_coefficient6 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow6, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow6, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [hi 7 0, hi 6 1, hi 6 0, hi 5 2, hi 5 1, lo 5 0, hi 4 3, hi 4 2, lo 4 1, lo 4 0,
     hi 3 4, hi 3 3, lo 3 2, lo 3 1, hi 3 0, hi 2 5, hi 2 4, lo 2 3, lo 2 2, hi 2 1,
     hi 2 0, hi 1 6, hi 1 5, lo 1 4, lo 1 3, lo 1 2, lo 1 1, lo 1 0, hi 0 7, hi 0 6,
@@ -187,8 +215,12 @@ theorem slope_j_coefficient0 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow0, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow0, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [lo 7 0, lo 6 1, hi 6 0, lo 5 2, hi 5 1, hi 5 0, lo 4 3, hi 4 2, hi 4 1, hi 4 0,
     hi 3 4, hi 3 3, hi 3 2, hi 3 1, hi 3 0, hi 2 5, hi 2 4, hi 2 3, hi 2 2, lo 2 1,
     lo 2 0, hi 1 5, hi 1 4, lo 1 3, lo 1 2, lo 1 1, lo 1 0, lo 0 5, lo 0 4, lo 0 3,
@@ -208,8 +240,12 @@ theorem slope_j_coefficient1 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow1, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow1, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [lo 8 0, lo 7 1, lo 7 0, lo 6 2, lo 6 1, hi 6 0, lo 5 3, lo 5 2, hi 5 1, hi 5 0,
     lo 4 4, hi 4 3, hi 4 2, hi 4 1, hi 4 0, hi 3 5, hi 3 4, hi 3 3, hi 3 2, hi 3 1,
     hi 3 0, hi 2 6, hi 2 5, hi 2 4, hi 2 3, hi 2 2, lo 2 1, lo 2 0, hi 1 6, hi 1 5,
@@ -230,8 +266,12 @@ theorem slope_j_coefficient2 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow2, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow2, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [lo 8 0, lo 7 1, lo 7 0, lo 6 2, lo 6 1, hi 6 0, lo 5 3, lo 5 2, hi 5 1, hi 5 0,
     lo 4 4, hi 4 3, hi 4 2, hi 4 1, hi 4 0, hi 3 5, hi 3 4, hi 3 3, hi 3 2, hi 3 1,
     hi 3 0, hi 2 6, hi 2 5, hi 2 4, hi 2 3, hi 2 2, lo 2 1, lo 2 0, hi 1 6, hi 1 5,
@@ -252,8 +292,12 @@ theorem slope_j_coefficient3 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow3, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow3, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [lo 8 0, lo 7 1, lo 7 0, lo 6 2, lo 6 1, hi 6 0, lo 5 3, hi 5 2, hi 5 1, hi 5 0,
     lo 4 4, hi 4 3, hi 4 2, hi 4 1, hi 4 0, hi 3 5, hi 3 4, hi 3 3, hi 3 2, hi 3 1,
     hi 3 0, hi 2 6, hi 2 5, hi 2 4, hi 2 3, hi 2 2, hi 2 1, lo 2 0, hi 1 6, hi 1 5,
@@ -274,8 +318,12 @@ theorem slope_j_coefficient4 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow4, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow4, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [lo 8 0, lo 7 1, lo 7 0, lo 6 2, hi 6 1, hi 6 0, lo 5 3, hi 5 2, hi 5 1, hi 5 0,
     lo 4 4, hi 4 3, hi 4 2, hi 4 1, hi 4 0, hi 3 5, hi 3 4, hi 3 3, hi 3 2, hi 3 1,
     hi 3 0, hi 2 6, hi 2 5, hi 2 4, hi 2 3, hi 2 2, hi 2 1, lo 2 0, hi 1 6, hi 1 5,
@@ -296,8 +344,12 @@ theorem slope_j_coefficient5 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow5, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow5, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [lo 8 0, lo 7 1, hi 7 0, lo 6 2, hi 6 1, hi 6 0, lo 5 3, hi 5 2, hi 5 1, hi 5 0,
     hi 4 4, hi 4 3, hi 4 2, hi 4 1, hi 4 0, hi 3 5, hi 3 4, hi 3 3, hi 3 2, hi 3 1,
     hi 3 0, hi 2 5, hi 2 4, hi 2 3, hi 2 2, hi 2 1, lo 2 0, hi 1 6, hi 1 5, hi 1 4,
@@ -318,8 +370,12 @@ theorem slope_j_coefficient6 {h j : ℝ} (h0 : 1 / 5 ≤ h) (h1 : h ≤ 1 / 4)
   have hi (a b : ℕ) : u ^ a * v ^ b ≤ (1 / 20 : ℝ) ^ a * (1 / 6 : ℝ) ^ b :=
     mul_le_mul (pow_le_pow_left₀ hu hu1 a) (pow_le_pow_left₀ hv hv1 b)
       (pow_nonneg hv b) (by positivity)
-  norm_num [slopeRow6, Polynomial.derivative_mul, Polynomial.derivative_pow]
-  ring_nf
+  simp only [slopeRow6, Polynomial.derivative_add, Polynomial.derivative_sub,
+    Polynomial.derivative_mul, Polynomial.derivative_C, Polynomial.derivative_X,
+    Polynomial.derivative_ofNat, Polynomial.derivative_neg, Polynomial.derivative_pow,
+    zero_mul, mul_zero, add_zero, zero_add, sub_zero, neg_zero, Polynomial.eval_add,
+    Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_neg, Polynomial.eval_one]
   linarith only [hi 7 0, hi 6 1, hi 6 0, hi 5 2, hi 5 1, lo 5 0, hi 4 3, hi 4 2, lo 4 1, lo 4 0,
     hi 3 4, hi 3 3, lo 3 2, lo 3 1, hi 3 0, hi 2 5, hi 2 4, lo 2 3, lo 2 2, lo 2 1,
     lo 2 0, hi 1 6, hi 1 5, lo 1 4, lo 1 3, lo 1 2, lo 1 1, lo 1 0, hi 0 7, hi 0 6,

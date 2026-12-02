@@ -122,10 +122,13 @@ def value2 {R : Type*} [CommRing R] (u e : R) : R :=
 theorem value2_eq (u e : ℝ) :
     normalization * numerator2 (12 / 5 + u) (1 + e / 12 * (5 * (12 / 5 + u) - 8)) =
       value2 u e := by
-  norm_num only [value2, Finset.sum_range_succ, Finset.sum_range_zero, coefficient2]
+  simp only [value2]
+  change _ = ((List.range _).map (fun i ↦ coefficient2 i e * u ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficient2]
   unfold normalization numerator2 cleared betaNumerator gapDenominator
   dsimp only
-  ring
+  ring1
 
 /-- The expression `coefficientT` used in the duration-free central numerators. -/
 def coefficientT {R : Type*} [CommRing R] (n : ℕ) (e : R) : R :=
@@ -217,10 +220,13 @@ def valueT {R : Type*} [CommRing R] (u e : R) : R :=
 theorem valueT_eq (u e : ℝ) :
     normalization * numeratorT (12 / 5 + u) (1 + e / 12 * (5 * (12 / 5 + u) - 8)) =
       valueT u e := by
-  norm_num only [valueT, Finset.sum_range_succ, Finset.sum_range_zero, coefficientT]
+  simp only [valueT]
+  change _ = ((List.range _).map (fun i ↦ coefficientT i e * u ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientT]
   unfold normalization numeratorT cleared betaNumerator gapDenominator
   dsimp only
-  ring
+  ring1
 
 /-- The expression `coefficient8` used in the duration-free central numerators. -/
 def coefficient8 {R : Type*} [CommRing R] (n : ℕ) (e : R) : R :=
@@ -317,9 +323,12 @@ def value8 {R : Type*} [CommRing R] (u e : R) : R :=
 theorem value8_eq (u e : ℝ) :
     normalization * numerator8 (12 / 5 + u) (1 + e / 12 * (5 * (12 / 5 + u) - 8)) =
       value8 u e := by
-  norm_num only [value8, Finset.sum_range_succ, Finset.sum_range_zero, coefficient8]
+  simp only [value8]
+  change _ = ((List.range _).map (fun i ↦ coefficient8 i e * u ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficient8]
   unfold normalization numerator8 cleared betaNumerator gapDenominator
   dsimp only
-  ring
+  ring1
 
 end SmoothedOctagon.S0Central

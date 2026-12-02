@@ -390,6 +390,12 @@ private lemma str_costateRHS_eq (lam m0 m1 m2 a b c x y p q : ℝ)
   fin_cases i <;> fin_cases j <;>
     simp [traceForm, J, Φ, Matrix.trace_fin_two] <;> ring
 
+/-- Assemble a matrix derivative from its three independent entries. -/
+private lemma str_hasDerivAtEntrywise_neg_diagonal {f g h : ℝ → ℝ} {a b c t : ℝ}
+    (first : HasDerivAt f a t) (upper : HasDerivAt g b t) (lower : HasDerivAt h c t) :
+    HasDerivAtEntrywise (fun s ↦ !![f s, g s; h s, -f s]) !![a, b; c, -a] t :=
+  Matrix.hasDerivAtEntrywise_fin_two_iff.2 ⟨first, upper, lower, first.neg⟩
+
 /-- `costateΛR` solves the costate equation for `Λ_R` with control `e₃` along the `e₃`-trajectory,
 with `Λ₁(t) = g(t)⁻¹ (l1 Λ₁₀) g(t)`, and has the initial value `lR [[0, y₀²], [1, 0]]`. -/
 theorem costateΛR_solution (y0 l1 lR lam : ℝ) (hy0 : 0 < y0) (t : ℝ) :
@@ -404,34 +410,21 @@ theorem costateΛR_solution (y0 l1 lR lam : ℝ) (hy0 : 0 < y0) (t : ℝ) :
   · rw [str_Λ₁_eq y0 l1 t hy0, segX_eq y0 t hy0, costateΛR, strΛ₁W,
       str_costateRHS_eq _ _ _ _ _ _ _ _ _ _ _ hP]
     have hW := Real.exp_pos (√3 * y0 * t)
-    refine Matrix.hasDerivAtEntrywise_fin_two_iff.2 ⟨?_, ?_, ?_, ?_⟩
+    apply str_hasDerivAtEntrywise_neg_diagonal
     · refine (str_00_hasDerivAt y0 l1 lR lam t hy0).congr_deriv ?_
-      simp only [strGenDeriv, costateΛR₀₀, costateΛR₀₁, costateΛR₁₀, Matrix.of_apply,
-        Matrix.cons_val', Matrix.cons_val_zero, Matrix.empty_val', Matrix.cons_val_fin_one]
+      simp only [strGenDeriv, costateΛR₀₀, costateΛR₁₀]
       generalize Real.exp (√3 * y0 * t) = W at hW ⊢
       field_simp
       ring_nf
       simp only [str_sqrt3_sq, str_sqrt3_pow3, str_sqrt3_pow4]
       ring_nf
     · refine (str_01_hasDerivAt y0 l1 lR lam t hy0).congr_deriv ?_
-      simp only [strGenDeriv, costateΛR₀₀, costateΛR₀₁, costateΛR₁₀, Matrix.of_apply,
-        Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-        Matrix.cons_val_fin_one]
+      simp only [strGenDeriv, costateΛR₀₀, costateΛR₀₁, costateΛR₁₀]
       generalize Real.exp (√3 * y0 * t) = W at hW ⊢
       field_simp
       grind only [str_sqrt3_sq]
     · refine (str_10_hasDerivAt y0 l1 lR lam t hy0).congr_deriv ?_
-      simp only [strGenDeriv, costateΛR₀₀, costateΛR₀₁, costateΛR₁₀, Matrix.of_apply,
-        Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-        Matrix.cons_val_fin_one]
-      generalize Real.exp (√3 * y0 * t) = W at hW ⊢
-      field_simp
-      ring_nf
-      simp only [str_sqrt3_sq, str_sqrt3_pow3, str_sqrt3_pow4]
-      ring_nf
-    · refine (str_00_hasDerivAt y0 l1 lR lam t hy0).neg.congr_deriv ?_
-      simp only [strGenDeriv, costateΛR₀₀, costateΛR₀₁, costateΛR₁₀, Matrix.of_apply,
-        Matrix.cons_val', Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+      simp only [strGenDeriv, costateΛR₀₀, costateΛR₁₀]
       generalize Real.exp (√3 * y0 * t) = W at hW ⊢
       field_simp
       ring_nf

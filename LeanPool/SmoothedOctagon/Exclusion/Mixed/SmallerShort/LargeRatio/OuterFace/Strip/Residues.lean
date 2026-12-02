@@ -77,7 +77,10 @@ def valueQT {R : Type*} [CommRing R] (X e : R) : R :=
 theorem valueQT_eq (X e : ℝ) :
     normalization * lgrQTf (12 / 5 + X) ((22 * (12 / 5 + X) + 20 + 13 * e) / 55) =
       valueQT X e := by
-  norm_num only [valueQT, Finset.sum_range_succ, Finset.sum_range_zero, coefficientQT]
+  simp only [valueQT]
+  change _ = ((List.range _).map (fun i ↦ coefficientQT i e * X ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientQT]
   unfold normalization lgrQTf
   ring
 
@@ -143,7 +146,10 @@ def valueQ2 {R : Type*} [CommRing R] (X e : R) : R :=
 theorem valueQ2_eq (X e : ℝ) :
     normalization * lgrQ2f (12 / 5 + X) ((22 * (12 / 5 + X) + 20 + 13 * e) / 55) =
       valueQ2 X e := by
-  norm_num only [valueQ2, Finset.sum_range_succ, Finset.sum_range_zero, coefficientQ2]
+  simp only [valueQ2]
+  change _ = ((List.range _).map (fun i ↦ coefficientQ2 i e * X ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientQ2]
   unfold normalization lgrQ2f
   ring
 
@@ -205,7 +211,10 @@ def valueSR {R : Type*} [CommRing R] (X e : R) : R :=
 theorem valueSR_eq (X e : ℝ) :
     normalization * lgrSRf (12 / 5 + X) ((22 * (12 / 5 + X) + 20 + 13 * e) / 55) =
       valueSR X e := by
-  norm_num only [valueSR, Finset.sum_range_succ, Finset.sum_range_zero, coefficientSR]
+  simp only [valueSR]
+  change _ = ((List.range _).map (fun i ↦ coefficientSR i e * X ^ i)).sum
+  dsimp only [List.range, List.range.loop, List.map]
+  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientSR]
   unfold normalization lgrSRf
   ring
 
