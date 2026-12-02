@@ -27,6 +27,9 @@ summary: >-
   The Friedrichs resolvent is the Laplace transform of the semigroup. Under
   the same continuous-representative input, the transition kernel formula
   gives a continuous representative of the resolvent on test functions.
+  The Euclidean interior regularity development constructs smooth
+  representatives for local H¹ weak solutions of weighted divergence-form
+  elliptic equations with smooth coefficients and smooth forcing.
 branch: probability theory
 entry_module: LeanPool.CutoffRigidity
 authors:
@@ -38,7 +41,7 @@ source:
   github_repo: djalilchafai/cutoff-rigidity-diffusions
   commit: f3bf3663cfe743aaf74cd76bb2a7076c816a176f
   announcement_url: https://github.com/djalilchafai/cutoff-rigidity-diffusions/commit/16c54f9fbcc7b8b82b29fce9cf7cef66f34abc99
-  announcement_date: '2026-10-25'
+  announcement_date: '2026-10-25T07:59:31Z'
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -73,6 +76,7 @@ main_declarations:
 - CutoffRigidity.Riemann.Diff.diffusionTransitionKernel_dynkin
 - CutoffRigidity.Riemann.Diff.FormData.resolvent_eq_laplace
 - CutoffRigidity.Riemann.Diff.diffusion_resolvent_laplace
+- CutoffRigidity.Riemann.Diff.weak_solution_smooth
 main_results:
 - declaration: CutoffRigidity.normalized_convexInteraction_theorem
   informal: >-
@@ -207,6 +211,11 @@ main_results:
   source_ref: >-
     Continuous-representative version of the Laplace argument in
     CutoffRigidity/Riemann/DiffKer11.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.weak_solution_smooth
+  informal: >-
+    A local H¹ weak solution of a divergence-form elliptic equation with a
+    smooth symmetric pointwise elliptic coefficient, positive smooth density,
+    and smooth forcing has a smooth almost-everywhere representative.
 tags:
 - curvature
 - spectral-gap
