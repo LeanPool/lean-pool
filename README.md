@@ -51,7 +51,7 @@ git = "https://github.com/LeanPool/lean-pool"
 rev = "<commit>"
 ```
 
-Run `lake update`, then import the project you need, for example `import LeanPool.RowlandPrimes.Imports`. If you prefer a tag to a commit, the [releases](https://github.com/LeanPool/lean-pool/releases) tag one commit for each Lean version.
+Run `lake update`, then import the project you need, for example `import LeanPool.RowlandPrimes.Imports`. If a [release](https://github.com/LeanPool/lean-pool/releases) matches your Lean version, you can pin its tag instead of a commit.
 
 - **Dependencies.** Lake takes Mathlib, Tau Ceti and their dependencies at the revisions in Lean Pool's manifest, the ones CI checked the pool against. `lake update` also downloads Mathlib's prebuilt cache.
 - **Build.** Lake compiles only the pool modules you import, plus the pool's small linter plugin. Pool modules have no prebuilt cache.
