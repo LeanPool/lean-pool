@@ -42,6 +42,24 @@ make setup    # pull Mathlib oleans, build the whole pool (~1.5h), install Pytho
 To work on a single project you don't need the whole pool built — see the
 [fast per-project build](CONTRIBUTING.md#dev-setup) in `CONTRIBUTING.md`.
 
+### Using a project in your own work
+
+Add Lean Pool to your `lakefile.toml` at a fixed commit, and use that commit's [`lean-toolchain`](lean-toolchain):
+
+```toml
+[[require]]
+name = "lean-pool"
+git = "https://github.com/LeanPool/lean-pool"
+rev = "<commit>"
+```
+
+Run `lake update`, then import the project you need, for example `import LeanPool.RowlandPrimes.Imports`. If a [release](https://github.com/LeanPool/lean-pool/releases) matches your Lean version, you can pin its tag instead of a commit.
+
+- **Dependencies.** Lake takes Mathlib, Tau Ceti and their dependencies at the revisions in Lean Pool's manifest, the ones CI checked the pool against. `lake update` also downloads Mathlib's prebuilt cache.
+- **Build.** Lake compiles only the pool modules you import, plus the pool's small linter plugin. Pool modules have no prebuilt cache.
+- **Your own Mathlib pin.** If your project also requires Mathlib directly, Lake uses your revision for the whole workspace. Pool modules are then compiled against a Mathlib they were not checked with. They treat every warning as an error, so a newer Mathlib can break them.
+- **Module system.** Pool files use Lean's module system. Lake prints a warning for an importing file that does not start with `module`.
+
 ### Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md).
