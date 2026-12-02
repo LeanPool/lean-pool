@@ -1,0 +1,47 @@
+slug: matrix-product-state-fundamental-theorem
+title: The after-blocking fundamental theorem for matrix product states
+summary: >
+  Matrix product tensors that agree on all positive-length vectors, or whose vectors
+  are eventually proportional with nonzero scalars, admit compatible block
+  decompositions after a common blocking. Nonempty decompositions are left-canonical. In the
+  equality case the decompositions have matching sector dimensions and copy multiplicities.
+  Sector phases compensate the corresponding copy weights, and a global unitary
+  conjugates the assembled decompositions. The project includes the matrix, spectral
+  and quantum channel lemmas used to construct the decomposition.
+branch: mathematical physics
+entry_module: LeanPool.MatrixProductStateFundamentalTheorem
+authors:
+- Sirui Lu
+- TNLean contributors
+- QICLean contributors
+source:
+  title: Multi-agent Autoformalization of Tensor Network Theory
+  arxiv: "2607.07857"
+  url: https://github.com/LionSR/TNLean/pull/11172
+  github_repo: LionSR/TNLean
+  commit: ba3f53dd916e8a038b9b45bacd15c1a9e1c16ae2
+status: verified
+license: Apache-2.0
+provenance: AI
+main_declarations:
+- MPSTensor.fundamentalTheorem_equal_afterBlocking_unconditional
+- MPSTensor.fundamentalTheorem_proportional_afterBlocking_unconditional
+- MPSTensor.exists_common_blockInjective_bnt_presentations_pair
+main_results:
+- declaration: MPSTensor.fundamentalTheorem_equal_afterBlocking_unconditional
+  informal: Tensors with equal positive-length matrix product vectors admit canonical decompositions after a common blocking, with matched copy weights up to sector phases and a global unitary gauge.
+  source_ref: "arXiv:2011.12127, Section IV, Corollary IV.5, combined with the after-blocking construction of arXiv:1606.00608, Proposition 2.4"
+- declaration: MPSTensor.fundamentalTheorem_proportional_afterBlocking_unconditional
+  informal: Eventual proportionality with nonzero scalars gives common-blocked decompositions with unitary sector matching and eventually proportional coefficients.
+  source_ref: "arXiv:2011.12127, Section IV, Theorem IV.4, extended to eventual proportionality with canonical forms constructed after blocking"
+- declaration: MPSTensor.exists_common_blockInjective_bnt_presentations_pair
+  informal: Arbitrary pairs of tensors admit a common blocking length with simultaneous one-site block injectivity and pairwise trace separation.
+  source_ref: "arXiv:1606.00608, Propositions 2.4, 2.7 and 2.9, adapted to a common blocking for two tensors"
+msc:
+- 81P45
+- 15B48
+tags:
+- tensor-networks
+- matrix-product-states
+- quantum-channels
+- canonical-form
