@@ -44,7 +44,8 @@ real normed space `E` equipped with an additive Haar measure `μ`.
 
 ## References
 
-* [R. Vershynin, *High-Dimensional Probability*][vershynin2018], §4.2
+* [R. Vershynin, *High-Dimensional Probability*, first edition](https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-1.pdf),
+  §4.2, Proposition 4.2.12 and Corollary 4.2.13.
 * [K. Ball, *An Elementary Introduction to Modern Convex Geometry*][ball1997], Lecture 2
 * [S. Artstein-Avidan, A. Giannopoulos, V. D. Milman, *Asymptotic Geometric Analysis,
   Part I*][agm2015], §4.1
@@ -269,9 +270,12 @@ theorem coveringNumber_mul_ball_le_measure_add_ball
 
 /-! ### 3. Sharp Covering & Packing Bounds for the Unit Ball in ANY Norm on `ℝ^d` -/
 
-/-- **Volumetric Lower Bound for the Unit Ball (Vershynin Cor. 4.2.13):**
+/-- **Volumetric lower bound for external covers of the unit ball.**
 For any `0 < ε` and any norm on a finite-dimensional real space `E` of dimension `d`,
-`(1 / ε)^d ≤ externalCoveringNumber ε (closedBall 0 1)`. -/
+`(1 / ε)^d ≤ externalCoveringNumber ε (closedBall 0 1)`.
+
+The volume comparison in Vershynin, Proposition 4.2.12 and Corollary 4.2.13, applies
+to arbitrary norms and allows the covering centers to lie outside the unit ball. -/
 theorem inv_pow_le_externalCoveringNumber_closedBall
     (μ : Measure E) [μ.IsAddHaarMeasure] {ε : ℝ≥0} (hε : 0 < ε) :
     ENNReal.ofReal ((1 / (ε : ℝ)) ^ Module.finrank ℝ E) ≤
@@ -308,9 +312,12 @@ theorem inv_pow_le_externalCoveringNumber_closedBall
     _ = (Metric.externalCoveringNumber ε (Metric.closedBall (0 : E) 1) : ℝ≥0∞) := by
           rw [hinv, mul_one]
 
-/-- **Volumetric Upper Bound for Packing Number of the Unit Ball (Vershynin Cor. 4.2.13):**
+/-- **Volumetric upper bound for packings of the unit ball.**
 For any `0 < ε` and any norm on a finite-dimensional real space `E` of dimension `d`,
-`packingNumber ε (closedBall 0 1) ≤ (2 / ε + 1)^d`. -/
+`packingNumber ε (closedBall 0 1) ≤ (2 / ε + 1)^d`.
+
+This adapts the disjoint-ball step in the proof of Vershynin, Proposition 4.2.12,
+to an arbitrary norm. -/
 theorem packingNumber_closedBall_le
     (μ : Measure E) [μ.IsAddHaarMeasure] {ε : ℝ≥0} (hε : 0 < ε) :
     (Metric.packingNumber ε (Metric.closedBall (0 : E) 1) : ℝ≥0∞) ≤
@@ -484,9 +491,12 @@ theorem exists_finset_isCover_sphere_zero (μ : Measure E) [μ.IsAddHaarMeasure]
   rw [hrad] at hbound
   exact ⟨C, hC, hcov, hbound⟩
 
-/-- **Vershynin's Classic `(3 / ε)^d` Covering Bound for the Unit Ball:**
+/-- **The `(3 / ε)^d` upper bound for internal covers of the unit ball.**
 For `0 < ε ≤ 1` and any norm on a `d`-dimensional real space `E`,
-`coveringNumber ε (closedBall 0 1) ≤ (3 / ε)^d`. -/
+`coveringNumber ε (closedBall 0 1) ≤ (3 / ε)^d`.
+
+This is the arbitrary-norm variant of the simplified Euclidean covering bound
+following Vershynin, Corollary 4.2.13. -/
 theorem coveringNumber_closedBall_le_three_div
     (μ : Measure E) [μ.IsAddHaarMeasure] {ε : ℝ≥0} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     (Metric.coveringNumber ε (Metric.closedBall (0 : E) 1) : ℝ≥0∞) ≤

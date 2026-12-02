@@ -43,12 +43,14 @@ inequality, the central intersection lemma, and asymmetric covering bounds.
   Inequality** `2^d * vol(K) ≤ vol(K - K) ≤ C(2d, d) * vol(K)`.
 * `ConvexGeom.exists_reflectedCovariogram_ge`,
   `ConvexGeom.translativeCoveringNumber_mul_volume_le_four_pow`,
-  `ConvexGeom.translativeCoveringNumber_convex_smul_le`: central intersection lemma and asymmetric
-  translative covering bounds.
+  `ConvexGeom.translativeCoveringNumber_convex_smul_le`: Stein's reflected intersection bound
+  and its applications to asymmetric translative covering.
 
 ## References
 
 * [C. A. Rogers and G. C. Shephard, *The difference body of a convex body*][rogersshephard1957].
+* [S. K. Stein, *The Symmetry Function in a Convex Body*](https://doi.org/10.2140/pjm.1956.6.145),
+  Theorem 4 and its corollary.
 * [K. Ball, *An Elementary Introduction to Modern Convex Geometry*][ball1997], Lecture 5.
 * [S. Artstein-Avidan, A. Giannopoulos, and V. D. Milman, *Asymptotic Geometric Analysis,
   Part I*][agm2015], Ch. 1–2 & §4.1.
@@ -702,7 +704,7 @@ theorem rogers_shephard {K : Set E} (hKconv : Convex ℝ K) (hKc : IsCompact K) 
 
 end CovariogramAndRogersShephard
 
-/-! ### 5. Central Intersection Lemma and Asymmetric Covering Bounds -/
+/-! ### 5. Stein’s Reflected Intersection Bound and Asymmetric Covering -/
 
 section CentralIntersectionAndCovering
 
@@ -782,9 +784,13 @@ theorem reflectedCovariogram_lintegral (μ : Measure E) [μ.IsAddHaarMeasure]
   simp_rw [hslice_y]
   rw [lintegral_indicator hKm, lintegral_const, Measure.restrict_apply_univ, mul_comm]
 
-/-- **Central Intersection Lemma (Milman / Rogers–Zong):**
-for every measurable convex set `K ⊆ E` with finite Haar measure in dimension `d = finrank ℝ E`,
-there exists a center `z : E` such that `μ K ≤ 2 ^ d * μ (K ∩ (z - K))`. -/
+/-- **Stein's reflected intersection bound for measurable convex sets.**
+For a measurable convex set `K ⊆ E` of finite Haar measure in dimension `d = finrank ℝ E`,
+some `z : E` satisfies `μ K ≤ 2 ^ d * μ (K ∩ (z - K))`. The reflection has center `z / 2`.
+
+This extends the averaging argument for convex bodies in
+[Stein, Theorem 4 and its corollary](https://doi.org/10.2140/pjm.1956.6.145).
+[Gorodzha, Section 4](https://arxiv.org/html/2609.23913v1#S4) uses the same argument. -/
 theorem exists_reflectedCovariogram_ge (μ : Measure E) [μ.IsAddHaarMeasure]
     {K : Set E} (hKconv : Convex ℝ K) (hKm : MeasurableSet K) (hKfin : μ K ≠ ⊤) :
     ∃ z : E, μ K ≤ (2 : ℝ≥0∞) ^ Module.finrank ℝ E * reflectedCovariogram μ K z := by
