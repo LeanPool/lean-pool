@@ -10,6 +10,14 @@ Maintainers can also dispatch that workflow manually. Publication never runs on 
 PR, merge group or ordinary push. The independent `Documentation preflight`
 check still validates workspace compatibility and generated indexes.
 
+A missed dispatch creates no workflow run, so it does not show under Actions. It
+shows in three places: `lean-pool-documentation.service` is in the failed state on
+the VM (after six attempts), the newest
+[Daily documentation run](https://github.com/LeanPool/lean-pool/actions/workflows/docs-publish.yml)
+is more than a day old, and [`/SOURCE_SHA`](https://leanpool.github.io/lean-pool/SOURCE_SHA)
+names an old commit. To recover, dispatch the workflow on `main` from that Actions
+page or with `gh workflow run docs-publish.yml --ref main`.
+
 Each run uses one fixed Git revision. The previously published site stays online
 until API documentation and exposition both pass validation. `/SOURCE_SHA` and
 `/deployments/<commit>.txt` identify the published revision. A manual dispatch
