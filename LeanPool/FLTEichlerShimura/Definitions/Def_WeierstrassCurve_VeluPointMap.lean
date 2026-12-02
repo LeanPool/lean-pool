@@ -90,6 +90,20 @@ def veluYNum (x₀ y₀ x y : R) : R :=
     + W.veluT x₀ y₀ * (W.a₁ * (x - x₀) + y - y₀) * (x - x₀)
     + (W.a₁ * W.veluU x₀ y₀ - W.veluGx x₀ y₀ * W.veluGy x₀ y₀) * (x - x₀))
 
+/-- Compute the residual of the quotient equation in coordinates centred at the kernel point. -/
+private lemma velu_singleton_shifted_deficit (a b c g t u d e X Y : R)
+    (ht : t = 2 * g + a * b) (hu : u = b ^ 2)
+    (hX : X = d ^ 3 + t * d + u)
+    (hY : Y = e * (d ^ 3 - t * d - 2 * u) - a * t * d ^ 2
+      - (2 * a * u + g * b) * d - b * u)
+    (hcurve : e ^ 2 + a * d * e + b * e - d ^ 3 - c * d ^ 2 - g * d = 0) :
+    Y ^ 2 + a * X * Y * d + b * Y * d ^ 3 - X ^ 3 - c * X ^ 2 * d ^ 2
+      - (g - 5 * t) * X * d ^ 4 + ((a ^ 2 + 4 * c) * t + 7 * u) * d ^ 6 =
+      d ^ 2 * (3 * u + 2 * t * d - 6 * d ^ 3) * (c * b ^ 2 - a * b * g - g ^ 2) := by
+  rw [hY, hX, ht, hu]
+  linear_combination
+    (d ^ 3 - (2 * g + a * b) * d - 2 * b ^ 2) ^ 2 * hcurve
+
 /-- Keep the curve equation and three-division relation in translated coordinates. -/
 private lemma velu_singleton_shifted_certificate (a b c g t u d e X Y : R)
     (ht : t = 2 * g + a * b) (hu : u = b ^ 2)
@@ -100,10 +114,7 @@ private lemma velu_singleton_shifted_certificate (a b c g t u d e X Y : R)
     (hΨ : c * b ^ 2 - a * b * g - g ^ 2 = 0) :
     Y ^ 2 + a * X * Y * d + b * Y * d ^ 3 - X ^ 3 - c * X ^ 2 * d ^ 2
       - (g - 5 * t) * X * d ^ 4 + ((a ^ 2 + 4 * c) * t + 7 * u) * d ^ 6 = 0 := by
-  rw [hY, hX, ht, hu]
-  linear_combination
-    (d ^ 3 - (2 * g + a * b) * d - 2 * b ^ 2) ^ 2 * hcurve
-      + d ^ 2 * (3 * b ^ 2 + 2 * (2 * g + a * b) * d - 6 * d ^ 3) * hΨ
+  rw [velu_singleton_shifted_deficit a b c g t u d e X Y ht hu hX hY hcurve, hΨ, mul_zero]
 
 /-- Translate the target equation while keeping its numerator coordinates abstract. -/
 private lemma velu_singleton_equation_translate {x₀ y₀ : R}
@@ -123,6 +134,55 @@ private lemma velu_singleton_equation_translate {x₀ y₀ : R}
   simp only [veluGx, veluGy, veluW, b₂]
   linear_combination d ^ 6 * hQ
 
+private theorem velu_singleton_curve_translate {x₀ y₀ x y : R}
+    (hP : W.toAffine.Equation x y) (hQ : W.toAffine.Equation x₀ y₀) :
+    (y - y₀) ^ 2 + W.a₁ * (x - x₀) * (y - y₀) + (-W.veluGy x₀ y₀) * (y - y₀)
+      - (x - x₀) ^ 3 - (W.a₂ + 3 * x₀) * (x - x₀) ^ 2
+      - W.veluGx x₀ y₀ * (x - x₀) = 0 := by
+  rw [Affine.equation_iff] at hP hQ
+  simp only [veluGx, veluGy]
+  linear_combination hP - hQ
+
+private theorem velu_singleton_numerators_translate (x₀ y₀ x y : R) :
+    W.veluT x₀ y₀ = 2 * W.veluGx x₀ y₀ + W.a₁ * (-W.veluGy x₀ y₀) ∧
+    W.veluU x₀ y₀ = (-W.veluGy x₀ y₀) ^ 2 ∧
+    (W.veluXNum x₀ y₀ x - x₀ * (x - x₀) ^ 2 =
+      (x - x₀) ^ 3 + W.veluT x₀ y₀ * (x - x₀) + W.veluU x₀ y₀) ∧
+    W.veluYNum x₀ y₀ x y - y₀ * (x - x₀) ^ 3 =
+      (y - y₀) * ((x - x₀) ^ 3 - W.veluT x₀ y₀ * (x - x₀) - 2 * W.veluU x₀ y₀)
+        - W.a₁ * W.veluT x₀ y₀ * (x - x₀) ^ 2
+        - (2 * W.a₁ * W.veluU x₀ y₀ + W.veluGx x₀ y₀ * (-W.veluGy x₀ y₀)) * (x - x₀)
+        - (-W.veluGy x₀ y₀) * W.veluU x₀ y₀ := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [veluT]
+    ring
+  · simp only [veluU, neg_sq]
+  · simp only [veluXNum]
+    ring
+  · simp only [veluYNum, veluGy]
+    ring
+
+/-- Factor the denominator-cleared Vélu equation through the translated three-division
+relation at the kernel point. -/
+theorem velu_singleton_deficit_cleared_factored {x₀ y₀ x y : R}
+    (hP : W.toAffine.Equation x y) (hQ : W.toAffine.Equation x₀ y₀) :
+    W.veluYNum x₀ y₀ x y ^ 2 + W.a₁ * W.veluXNum x₀ y₀ x * W.veluYNum x₀ y₀ x y * (x - x₀)
+        + W.a₃ * W.veluYNum x₀ y₀ x y * (x - x₀) ^ 3
+      - (W.veluXNum x₀ y₀ x ^ 3 + W.a₂ * W.veluXNum x₀ y₀ x ^ 2 * (x - x₀) ^ 2
+        + (W.a₄ - 5 * W.veluT x₀ y₀) * W.veluXNum x₀ y₀ x * (x - x₀) ^ 4
+        + (W.a₆ - W.b₂ * W.veluT x₀ y₀ - 7 * W.veluW x₀ y₀) * (x - x₀) ^ 6)
+      = (x - x₀) ^ 2 * (3 * W.veluU x₀ y₀ + 2 * W.veluT x₀ y₀ * (x - x₀)
+          - 6 * (x - x₀) ^ 3) *
+        ((W.a₂ + 3 * x₀) * (-W.veluGy x₀ y₀) ^ 2
+          - W.a₁ * (-W.veluGy x₀ y₀) * W.veluGx x₀ y₀ - W.veluGx x₀ y₀ ^ 2) := by
+  obtain ⟨ht, hu, hX, hY⟩ := velu_singleton_numerators_translate W x₀ y₀ x y
+  rw [velu_singleton_equation_translate W hQ]
+  exact velu_singleton_shifted_deficit W.a₁ (-W.veluGy x₀ y₀) (W.a₂ + 3 * x₀)
+    (W.veluGx x₀ y₀) (W.veluT x₀ y₀) (W.veluU x₀ y₀) (x - x₀) (y - y₀)
+    (W.veluXNum x₀ y₀ x - x₀ * (x - x₀) ^ 2)
+    (W.veluYNum x₀ y₀ x y - y₀ * (x - x₀) ^ 3) ht hu hX hY
+    (velu_singleton_curve_translate W hP hQ)
+
 theorem velu_singleton_equation_cleared {x₀ y₀ x y : R}
     (hP : W.toAffine.Equation x y) (hQ : W.toAffine.Equation x₀ y₀)
     (hΨ : (W.Ψ₃).eval x₀ = 0) :
@@ -131,13 +191,6 @@ theorem velu_singleton_equation_cleared {x₀ y₀ x y : R}
       = W.veluXNum x₀ y₀ x ^ 3 + W.a₂ * W.veluXNum x₀ y₀ x ^ 2 * (x - x₀) ^ 2
         + (W.a₄ - 5 * W.veluT x₀ y₀) * W.veluXNum x₀ y₀ x * (x - x₀) ^ 4
         + (W.a₆ - W.b₂ * W.veluT x₀ y₀ - 7 * W.veluW x₀ y₀) * (x - x₀) ^ 6 := by
-  have hcurve :
-      (y - y₀) ^ 2 + W.a₁ * (x - x₀) * (y - y₀) + (-W.veluGy x₀ y₀) * (y - y₀)
-        - (x - x₀) ^ 3 - (W.a₂ + 3 * x₀) * (x - x₀) ^ 2
-        - W.veluGx x₀ y₀ * (x - x₀) = 0 := by
-    rw [Affine.equation_iff] at hP hQ
-    simp only [veluGx, veluGy]
-    linear_combination hP - hQ
   have hdivision :
       (W.a₂ + 3 * x₀) * (-W.veluGy x₀ y₀) ^ 2
         - W.a₁ * (-W.veluGy x₀ y₀) * W.veluGx x₀ y₀ - W.veluGx x₀ y₀ ^ 2 = 0 := by
@@ -146,28 +199,14 @@ theorem velu_singleton_equation_cleared {x₀ y₀ x y : R}
     simp only [b₂, b₄, b₆, b₈] at hΨ
     simp only [veluGx, veluGy]
     linear_combination hΨ + (W.a₁ ^ 2 + 4 * (W.a₂ + 3 * x₀)) * hQ
-  have ht : W.veluT x₀ y₀ = 2 * W.veluGx x₀ y₀ + W.a₁ * (-W.veluGy x₀ y₀) := by
-    simp only [veluT]
-    ring
-  have hu : W.veluU x₀ y₀ = (-W.veluGy x₀ y₀) ^ 2 := by
-    simp only [veluU, neg_sq]
-  have hX : W.veluXNum x₀ y₀ x - x₀ * (x - x₀) ^ 2 =
-      (x - x₀) ^ 3 + W.veluT x₀ y₀ * (x - x₀) + W.veluU x₀ y₀ := by
-    simp only [veluXNum]
-    ring
-  have hY : W.veluYNum x₀ y₀ x y - y₀ * (x - x₀) ^ 3 =
-      (y - y₀) * ((x - x₀) ^ 3 - W.veluT x₀ y₀ * (x - x₀) - 2 * W.veluU x₀ y₀)
-        - W.a₁ * W.veluT x₀ y₀ * (x - x₀) ^ 2
-        - (2 * W.a₁ * W.veluU x₀ y₀ + W.veluGx x₀ y₀ * (-W.veluGy x₀ y₀)) * (x - x₀)
-        - (-W.veluGy x₀ y₀) * W.veluU x₀ y₀ := by
-    simp only [veluYNum, veluGy]
-    ring
+  obtain ⟨ht, hu, hX, hY⟩ := velu_singleton_numerators_translate W x₀ y₀ x y
   apply sub_eq_zero.mp
   rw [velu_singleton_equation_translate W hQ]
   exact velu_singleton_shifted_certificate W.a₁ (-W.veluGy x₀ y₀) (W.a₂ + 3 * x₀)
     (W.veluGx x₀ y₀) (W.veluT x₀ y₀) (W.veluU x₀ y₀) (x - x₀) (y - y₀)
     (W.veluXNum x₀ y₀ x - x₀ * (x - x₀) ^ 2)
-    (W.veluYNum x₀ y₀ x y - y₀ * (x - x₀) ^ 3) ht hu hX hY hcurve hdivision
+    (W.veluYNum x₀ y₀ x y - y₀ * (x - x₀) ^ 3) ht hu hX hY
+    (velu_singleton_curve_translate W hP hQ) hdivision
 
 end CommRing
 
