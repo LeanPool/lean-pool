@@ -1,0 +1,53 @@
+slug: evens-venkov
+title: The Evens–Venkov finite-generation theorem
+summary: >-
+  For every field and finite group in a common universe, the direct sum of Ext
+  groups of the trivial group-algebra module is a finitely generated algebra
+  under the Yoneda product. The proof uses Sylow restriction, Shapiro
+  compatibility, centrality of the even-degree classes, and the Evens norm
+  polynomial. The supporting construction compares projective resolutions
+  and uses signed tensor powers indexed by subgroup cosets.
+branch: algebra
+entry_module: LeanPool.EvensVenkov
+authors:
+  - Eonwoo Yoo
+source:
+  title: The cohomology ring of a finite group
+  doi: 10.1090/S0002-9947-1961-0137742-1
+  url: https://github.com/yooeonwoo/evens-venkov-lean/tree/66e90da94a6b07c72b3741b8aa45448816694ddb
+  github_repo: yooeonwoo/evens-venkov-lean
+  commit: 66e90da94a6b07c72b3741b8aa45448816694ddb
+  announcement_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000031&version=1
+  announcement_date: '2026-11-29T05:11:13Z'
+  exposition_url: https://library.slmath.org/books/Book51/files/02iyengar.pdf#page=29
+  statement_url: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Arxiv/math.0301027/FiniteGenerationOfCohomology.lean
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Eonwoo Yoo reports AI-generated Lean proofs under his direction and review in issue 1115.
+main_declarations:
+  - HopfAlgebraCohomology.cohomologyRing_finiteType_monoidAlgebra
+  - OMA.EV.groupEvenCentral
+  - OMA.EV.fixedCosetFactors
+main_results:
+  - declaration: HopfAlgebraCohomology.cohomologyRing_finiteType_monoidAlgebra
+    informal: The graded Yoneda cohomology ring of a finite group over any field is a finitely generated algebra.
+    source_ref: >-
+      Evens (1961), Corollary 6.2, p. 236, specialized to field coefficients.
+      See also Iyengar (2004), Theorem 7.1.
+  - declaration: OMA.EV.groupEvenCentral
+    informal: Classes of even degree commute with every class in the Yoneda cohomology ring.
+    source_ref: The even-degree case of graded commutativity in Iyengar (2004), Section 6.
+  - declaration: OMA.EV.fixedCosetFactors
+    informal: >-
+      Each homogeneous even-degree class of a subgroup of a finite group is a root
+      up to sign of a monic polynomial whose coefficients are restrictions of even-degree classes.
+    source_ref: The fixed-coset norm polynomial proved in the pinned upstream Proof.lean.
+tags:
+  - group-cohomology
+  - finite-groups
+  - homological-algebra
+msc:
+  - 20J06
+  - 18G15
+  - 16E40
