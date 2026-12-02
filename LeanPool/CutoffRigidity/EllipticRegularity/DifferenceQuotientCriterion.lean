@@ -9,6 +9,7 @@ Authors: Djalil Chafaï
 module
 
 public import LeanPool.CutoffRigidity.EllipticRegularity.DifferenceQuotientBound
+import LeanPool.CutoffRigidity.RealL2Identities
 import TauCeti.Analysis.Sobolev.DifferenceQuotient
 
 /-! # Bounded difference quotients give a weak derivative
@@ -24,28 +25,14 @@ namespace CutoffRigidity.Riemann.Diff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-theorem Lp_inner_eq_integral (y z : Lp ℝ 2 (volume : Measure E)) :
-    inner ℝ y z = ∫ x, y x * z x := by
-  rw [L2.inner_def]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  simp [mul_comm]
-
-theorem Lp_norm_sq_eq (y : Lp ℝ 2 (volume : Measure E)) : ‖y‖ ^ 2 = ∫ x, y x ^ 2 := by
-  rw [← real_inner_self_eq_norm_sq, Lp_inner_eq_integral]
-  congr 1; funext x; ring
-
 theorem Lp_norm_eq_l2 (y : Lp ℝ 2 (volume : Measure E)) : ‖y‖ = l2 (fun x => y x) := by
   unfold l2
-  have := Lp_norm_sq_eq y
-  rw [← this, Real.sqrt_sq (norm_nonneg _)]
+  rw [← CutoffRigidity.lp_real_norm_sq_eq_integral (Filter.EventuallyEq.rfl : y =ᵐ[volume] y),
+    Real.sqrt_sq (norm_nonneg _)]
 
 theorem norm_toLp_eq_l2 {g : E → ℝ} (hg : MemLp g 2 volume) : ‖hg.toLp g‖ = l2 g := by
-  rw [Lp_norm_eq_l2]
   unfold l2
-  congr 1
-  refine integral_congr_ae ?_
-  filter_upwards [hg.coeFn_toLp] with x hx
-  simp [hx]
+  rw [← CutoffRigidity.norm_toLp_sq hg, Real.sqrt_sq (norm_nonneg _)]
 
 /-- Tau Ceti's difference-quotient criterion applied on the sequence `1 / (n + 1)`. -/
 theorem exists_hasWDeriv_of_bdd_dq {v : E} {f : E → ℝ} (hf : MemLp f 2 volume) {M : ℝ}

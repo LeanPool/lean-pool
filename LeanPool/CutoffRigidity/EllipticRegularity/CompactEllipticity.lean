@@ -112,8 +112,10 @@ theorem uniformlyEllipticOn_of_isCompact [DecidableEq ι] {Ω K : Set (Euclidean
   obtain ⟨lower, hlower, hquad⟩ := exists_uniform_ellipticity ha hell hK hKΩ
   have hmatrix : ContinuousOn a K :=
     continuousOn_pi.2 fun i => continuousOn_pi.2 fun j => (ha i j).mono hKΩ
-  obtain ⟨upper, hupper⟩ := hK.exists_bound_of_continuousOn
-    (continuous_matrixBilinearForm.comp_continuousOn hmatrix)
+  let form : EuclideanSpace ℝ ι → (EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι →L[ℝ] ℝ) :=
+    fun x => matrixBilinearForm (a x)
+  have hform : ContinuousOn form K := hmatrix.matrixBilinearForm
+  obtain ⟨upper, hupper⟩ := hK.exists_bound_of_continuousOn (f := form) hform
   refine ⟨lower, max lower upper, uniformlyEllipticOn_iff.mpr
     ⟨hlower, le_max_left _ _, fun x hx => ⟨?_, ?_⟩⟩⟩
   · intro ξ

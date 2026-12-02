@@ -42,7 +42,6 @@ public import LeanPool.CutoffRigidity.Eigenmap
 public import LeanPool.CutoffRigidity.EllipticRegularity.BallRegularity
 public import LeanPool.CutoffRigidity.EllipticRegularity.CompactEllipticity
 public import LeanPool.CutoffRigidity.EllipticRegularity.CoordinateChange
-public import LeanPool.CutoffRigidity.EllipticRegularity.CutoffSupport
 public import LeanPool.CutoffRigidity.EllipticRegularity.DifferenceQuotient
 public import LeanPool.CutoffRigidity.EllipticRegularity.DifferenceQuotientBound
 public import LeanPool.CutoffRigidity.EllipticRegularity.DifferenceQuotientCriterion

@@ -92,4 +92,16 @@ theorem AESupp.neg {f : E → ℝ} (hf : AESupp f) : AESupp (fun x => -f x) := b
   obtain ⟨R, hR⟩ := hf
   exact ⟨R, by filter_upwards [hR] with x hx h; simp [hx h]⟩
 
+/-- Taking a weak directional derivative preserves almost-everywhere compact support. -/
+theorem aesupp_of_hasWDeriv {v : E} {w w' : E → ℝ} (hs : AESupp w)
+    (h : HasWDeriv Set.univ v w w') : AESupp w' := by
+  obtain ⟨R, hR⟩ := hs
+  have hweak := h.restrictTo (U := (⊤ : Opens E)) (Set.subset_univ _)
+  have hzero : ∀ᵐ x ∂(volume : Measure E).restrict (⊤ : Opens E),
+      x ∈ {x : E | R < ‖x‖} → w x = 0 := by
+    simpa only [Opens.coe_top, Measure.restrict_univ, Set.mem_ofPred_eq] using hR
+  refine ⟨R, ?_⟩
+  simpa only [Opens.coe_top, Measure.restrict_univ, Set.mem_ofPred_eq] using
+    hweak.ae_eq_zero_of_isOpen (isOpen_lt continuous_const continuous_norm) hzero
+
 end CutoffRigidity.Riemann.Diff

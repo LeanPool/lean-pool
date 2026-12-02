@@ -105,11 +105,13 @@ theorem smooth_of_coordinate_weakEquation [DecidableEq ι] {Ω K : Set V} {U : O
   have hcK : ContinuousOn c K := (hc.mono hKΩ).continuousOn
   have hmatrix : ContinuousOn a K :=
     continuousOn_pi.2 fun i => continuousOn_pi.2 (haK i)
-  have hcoeff : MemLp (fun x => energyIntegrand (a x) 0 (c x)) ⊤
-      (volume.restrict (U : Set V)) :=
-    (continuous_energyIntegrand.comp_continuousOn
-      (hmatrix.prodMk (continuousOn_const.prodMk hcK))).memLp_restrict_of_subset_isCompact
-        hK U.isOpen.measurableSet hUK ⊤
+  let coefficient : V → ((ℝ × V) →L[ℝ] (ℝ × V) →L[ℝ] ℝ) :=
+    fun x => energyIntegrand (a x) 0 (c x)
+  have hcontinuous : ContinuousOn coefficient K :=
+    hmatrix.energyIntegrand (b := fun _ => (0 : V)) continuousOn_const hcK
+  have hcoeff : MemLp coefficient ⊤ (volume.restrict (U : Set V)) :=
+    ContinuousOn.memLp_restrict_of_subset_isCompact (μ := (volume : Measure V))
+      (f := coefficient) hcontinuous hK U.isOpen.measurableSet hUK ⊤
   have hfLp : MemLp f 2 (volume.restrict (U : Set V)) :=
     (hf.continuousOn.mono hKΩ).memLp_restrict_of_subset_isCompact hK U.isOpen.measurableSet hUK 2
   have hforce (v : W1p volume U 2) :
