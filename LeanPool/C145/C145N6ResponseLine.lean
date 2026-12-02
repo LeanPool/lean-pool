@@ -24,10 +24,17 @@ open scoped BigOperators
 theorem saved_residue_entries (t : ℝ) (i j k : Fin 5) :
     Res rates (fourForm (fun h => t * savedQ h)) i j k =
       t * C145N6Literal.directionTensor i.succ j.succ k.succ := by
-  rw [res_entry, eval_fourForm, xi_negative_node_factors]
-  simp only [rates_di]
+  have scale : Res rates (fourForm (fun h => t * savedQ h)) i j k =
+      t * Res rates (fourForm savedQ) i j k := by
+    simp only [res_entry, eval_fourForm, div_eq_mul_inv]
+    ring
+  rw [scale]
+  congr 1
+  simp only [res_entry, eval_fourForm, xi_negative_node_factors, rates_di,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    norm_num [rates, savedQ, C145N6Literal.directionTensor] <;> ring
+    simp only [rates, savedQ, C145N6Literal.directionTensor, Matrix.cons_val,
+      Matrix.cons_val_zero', Matrix.cons_val_succ', Matrix.cons_val_succ] <;> norm_num1
 
 theorem ground_saved_residue (t : ℝ) :
     groundZero (Res rates (fourForm (fun h => t * savedQ h))) =
