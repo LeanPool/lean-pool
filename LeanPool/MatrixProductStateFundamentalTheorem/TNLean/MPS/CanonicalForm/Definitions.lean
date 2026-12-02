@@ -25,10 +25,8 @@ The literal canonical-form (CF) decomposition of arXiv:1606.00608 eq. `II_CF1`
 is recorded by `MPTensor.CanonicalFormData` and
 `MPTensor.IsCanonicalForm`.  A coisometry embeds the retained weighted
 direct sum into the original bond space, whose remaining coordinates are zero.
-The line-246 normalization convention is the separate predicate
-`MPTensor.CanonicalFormData.IsWeightNormalized`; it is not part of literal
-CF membership.  None of these definitions adds weight ordering or BNT
-separation.
+The defining data record the weighted reconstruction. Additional normalization
+and sector separation are expressed in the results that use them.
 
 The predicates in this file are the CPSV formulations; statements needing left-canonical
 normalization or gauge-phase separated blocks take those as separate hypotheses.
@@ -310,18 +308,6 @@ theorem _root_.MPTensor.CanonicalFormData.mpv_eq_sum_weight_pow (data : Canonica
   rw [data.sameMPV₂Pos_toTensorFromBlocks N hN σ]
   simpa [smul_eq_mul] using
     mpv_toTensorFromBlocks_eq_sum data.weights data.blocks σ
-
-/-- CPSV16 line 246's weight convention, separated from literal canonical-form
-membership.  The unit weight is required exactly when the ambient tensor is
-nonzero.
-
-Source: arXiv:1606.00608, Section 2.3, line 246. -/
-structure _root_.MPTensor.CanonicalFormData.IsWeightNormalized {α : Type*} [Fintype α]
-    {A : MPTensor α (Fin D)} (data : CanonicalFormData A) : Prop where
-  /-- Every retained weight has modulus at most one (CPSV16, line 246). -/
-  weight_norm_le_one : ∀ k, ‖data.weights k‖ ≤ 1
-  /-- A nonzero ambient tensor has a retained unit-modulus weight (CPSV16, line 246). -/
-  weight_unit_exists : A ≠ 0 → ∃ k, ‖data.weights k‖ = 1
 
 end CanonicalFormData
 

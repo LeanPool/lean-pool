@@ -18,15 +18,6 @@ positive-on-abelian Schwarz argument, together with the diagonal-family
 Schwarz inequality that treats commuting families after simultaneous
 diagonalization has reduced them to a scalar problem.
 
-## Main definitions
-
-* `BlockPositive` — block-matrix positivity phrased through quadratic forms.
-* `PairwiseCommuteImages` — pairwise commutativity of the block images of a
-  linear map.
-* `blockQuadraticForm` — the quadratic form obtained after applying a linear
-  map blockwise.
-* `IsPositiveOnCommuting` — positivity on commuting block families.
-
 ## Main statements
 
 * `diagonal_family_schwarz_le` — the diagonal / finite-spectrum Schwarz
@@ -65,43 +56,6 @@ lemma toEuclideanLin_mul (A B : Matrix (Fin D) (Fin D) ℂ) :
   simpa only [Module.End.mul_eq_comp] using (Matrix.toEuclideanLin_mul A B).symm
 
 end Internal
-
-/-- Quadratic-form positivity for a block matrix with matrix entries.
-
-This is the concrete finite-dimensional formulation of positivity used in the
-current file: for every block vector `ψ`, the quadratic form of the block matrix
-is nonnegative. -/
-def BlockPositive {n D : ℕ}
-    (a : Matrix (Fin n) (Fin n) (Matrix (Fin D) (Fin D) ℂ)) : Prop :=
-  ∀ ψ : Fin n → Fin D → ℂ,
-    0 ≤ ∑ i : Fin n, ∑ j : Fin n, star (ψ i) ⬝ᵥ (a i j).mulVec (ψ j)
-
-/-- The block images of `a` under `T` commute pairwise. -/
-def PairwiseCommuteImages {n D : ℕ}
-    (T : Matrix (Fin D) (Fin D) ℂ →ₗ[ℂ] Matrix (Fin D) (Fin D) ℂ)
-    (a : Matrix (Fin n) (Fin n) (Matrix (Fin D) (Fin D) ℂ)) : Prop :=
-  ∀ i j k l, Commute (T (a i j)) (T (a k l))
-
-/-- The quadratic form obtained after applying a linear map `T` blockwise. -/
-noncomputable def blockQuadraticForm {n D : ℕ}
-    (T : Matrix (Fin D) (Fin D) ℂ →ₗ[ℂ] Matrix (Fin D) (Fin D) ℂ)
-    (a : Matrix (Fin n) (Fin n) (Matrix (Fin D) (Fin D) ℂ))
-    (ψ : Fin n → Fin D → ℂ) : ℂ :=
-  ∑ i : Fin n, ∑ j : Fin n, star (ψ i) ⬝ᵥ (T (a i j)).mulVec (ψ j)
-
-/-- A map is **positive on commuting block families** if it preserves
-block-quadratic-form positivity whenever the image family is pairwise commuting.
-
-This formulation records the exact condition used by the normal-input Schwarz
-argument: after applying the map to each block, the resulting family commutes
-pairwise, and positivity of the original block quadratic form remains
-positivity of the transformed form. -/
-def IsPositiveOnCommuting
-    (T : Matrix (Fin D) (Fin D) ℂ →ₗ[ℂ] Matrix (Fin D) (Fin D) ℂ) : Prop :=
-  ∀ {n : ℕ} (a : Matrix (Fin n) (Fin n) (Matrix (Fin D) (Fin D) ℂ)),
-    BlockPositive a →
-    PairwiseCommuteImages T a →
-    ∀ ψ : Fin n → Fin D → ℂ, 0 ≤ blockQuadraticForm T a ψ
 
 section DiagonalFamily
 

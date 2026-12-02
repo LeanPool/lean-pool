@@ -20,15 +20,15 @@ bond spaces,
   (M \cdot N)^{i k} = \sum_{j} M^{i j} \otimes N^{j k}.
 \]
 This file defines that product tensor and proves the multiplicativity of the
-operator family, together with two word-product lemmas used by the fusion
-identity of Theorem IV.13(iii): products of isometrically conjugated letters
-telescope, and products of block-diagonal Kronecker letters with a fixed
-left factor per block accumulate the fixed factor into a matrix power.
+operator family, together with two word-product lemmas underlying the fusion
+identity of arXiv:1606.00608v4, Theorem 4.14(iii), equation (89). Products of
+isometrically conjugated letters telescope. In products of block-diagonal Kronecker letters,
+a fixed left factor in each block accumulates into a matrix power.
 
 In the fusion identity the product tensor is applied to the vertically read
-tensors of arXiv:1606.00608, Proposition IV.12: there the physical dimension
+tensors of arXiv:1606.00608v4, Proposition 4.13. There the physical dimension
 is the original bond dimension, and the tensor product of physical spaces in
-the isometry statement of Theorem IV.13(iii) (lines 986--993) is the
+the isometry statement of Theorem 4.14(iii) is the
 Kronecker product of the bond spaces in the vertical reading.
 
 Finally, this file records that the trace of a nonempty word of the
@@ -226,8 +226,7 @@ nonempty word of square matrices and `Uᴴ * U = 1`, the product of the
 conjugated letters is the conjugated product.
 
 This carries the isometry invariance of the operator family used in the
-fusion identity of arXiv:1606.00608, Theorem IV.13(iii), lines 986--993 of
-`Papers/1606.00608/MPDO-22-12-17-2.tex`. -/
+fusion identity of arXiv:1606.00608v4, Theorem 4.14(iii), equation (89). -/
 theorem listProd_conj_of_conjTranspose_mul_self {S T : Type*} [Fintype S]
     [Fintype T] [DecidableEq S] [DecidableEq T]
     (U : Matrix S T ℂ) (hU : Uᴴ * U = 1)
@@ -251,8 +250,7 @@ factor per block: the fixed factors accumulate into a matrix power,
 \]
 This carries the word evaluation of the fused tensor
 $\oplus_\gamma \chi_{\alpha,\beta,\gamma} \otimes M_\gamma$ of
-arXiv:1606.00608, Theorem IV.13(iii), lines 986--993 of
-`Papers/1606.00608/MPDO-22-12-17-2.tex`. -/
+arXiv:1606.00608v4, Theorem 4.14(iii), equation (89). -/
 theorem listProd_blockDiagonal'_kronecker {ι : Type*} [Fintype ι]
     [DecidableEq ι] {m n : ι → ℕ}
     (X : ∀ γ, Matrix (Fin (m γ)) (Fin (m γ)) ℂ)

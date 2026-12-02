@@ -465,8 +465,9 @@ column counts sum to the ambient dimension concatenates to a unitary matrix.
 If each column matrix intertwines a tensor with one block, this unitary identifies
 the tensor with the direct sum of those blocks while retaining every inclusion.
 
-This is the change of bond coordinates implicit in arXiv:1708.00029,
-`lem:blocking-arbitrary`, lines 432–456, used before Theorem 4.1's phase construction.
+This is the change of bond coordinates used when assembling blocked irreducible
+sectors. For the application to phase matching in refinement, see
+arXiv:1708.00029, §IV.1, Theorem 17.
 -/
 
 variable {D r : ℕ} {dim : Fin r → ℕ}

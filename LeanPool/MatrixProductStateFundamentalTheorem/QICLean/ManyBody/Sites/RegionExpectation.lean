@@ -6,7 +6,6 @@ Authors: QICLean contributors
 module  -- Adapted for Lean Pool from upstream.
 
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.ManyBody.Sites.Placement.Basic
-public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Analysis.Norm.RootChannel
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Channel.KrausMap.KrausCPTP
 
 /-!
@@ -16,8 +15,7 @@ For a region `D` of a system of sites `X`, the region expectation
 `E_D(A) = |X_{V∖D}|⁻¹ Tr_{V∖D}(A) ⊗ 1` is the normalized partial trace over the sites
 outside `D`, placed back as an operator on all sites. It is the trace-preserving conditional
 expectation onto the operators supported on `D`: its values are supported on `D`, it fixes
-every operator supported on `D`, it is a bimodule map over them, and it is positive, unital
-and contractive in operator norm.
+every operator supported on `D`, it is a bimodule map over them, and it is positive and unital.
 
 These properties follow from one identity: `E_D(A) = ∑_p W_pᴴ A W_p`, where the `W_p` are
 the operators `c^{-1/2} (1 ⊗ |y⟩⟨y'|)` for the configurations `y, y'` outside `D` and
@@ -39,8 +37,6 @@ in the proofs of `ManyBody.regionExpectation_one` and `ManyBody.trace_regionExpe
 
 * `ManyBody.regionExpectation_apply` — the entries of the region expectation.
 * `ManyBody.regionExpectationLM_isKrausCPTP` — it is a trace-preserving completely positive map.
-* `ManyBody.norm_sub_regionExpectation_le_two_mul_norm_sub` — `‖A - E_D A‖ ≤ 2 ‖A - A₀‖` for
-  `A₀` supported on `D`.
 * `ManyBody.regionExpectation_mem_supportedOperators` — its values are supported on the
   region.
 * `ManyBody.regionExpectation_mul_mul` — `E_D(B A C) = B E_D(A) C` for `B` and `C`
@@ -49,8 +45,7 @@ in the proofs of `ManyBody.regionExpectation_one` and `ManyBody.trace_regionExpe
   `ManyBody.regionExpectation_regionExpectation` — unitality, and idempotence onto the
   supported operators.
 * `ManyBody.trace_regionExpectation`, `ManyBody.regionExpectation_conjTranspose`,
-  `ManyBody.posSemidef_regionExpectation`, `ManyBody.regionExpectation_mono`,
-  `ManyBody.norm_regionExpectation_le`.
+  `ManyBody.posSemidef_regionExpectation`, `ManyBody.regionExpectation_mono`.
 
 ## References
 
@@ -316,30 +311,6 @@ theorem regionExpectation_mono {A B : Matrix (Config X) (Config X) ℂ} (h : A �
     regionExpectation D A ≤ regionExpectation D B := by
   rw [Matrix.le_iff, ← regionExpectation_sub]
   exact posSemidef_regionExpectation (Matrix.le_iff.mp h)
-
-/-- The region expectation is a contraction in operator norm. -/
-theorem norm_regionExpectation_le (A : Matrix (Config X) (Config X) ℂ) :
-    ‖regionExpectation D A‖ ≤ ‖A‖ := by
-  have hW : ∑ p, (conjOp (X := X) D p)ᴴ * conjOp D p = 1 := by
-    simpa only [Matrix.mul_one] using
-      (regionExpectation_eq_sum_conj (X := X) (D := D) 1).symm.trans
-        regionExpectation_one
-  rw [regionExpectation_eq_sum_conj]
-  exact norm_sum_conjTranspose_mul_mul_le _ hW A
-
-/-- **Best approximation up to a factor two.** For any `A₀` supported on `D`,
-`‖A - E_D(A)‖ ≤ 2 ‖A - A₀‖`. -/
-theorem norm_sub_regionExpectation_le_two_mul_norm_sub (D : Finset V)
-    (A A₀ : Matrix (Config X) (Config X) ℂ) (hA₀ : A₀ ∈ supportedOperators X D) :
-    ‖A - regionExpectation D A‖ ≤ 2 * ‖A - A₀‖ := by
-  have h : A - regionExpectation D A = (A - A₀) - regionExpectation D (A - A₀) := by
-    rw [regionExpectation_sub, regionExpectation_of_mem_supportedOperators hA₀]
-    abel
-  rw [h]
-  calc
-    _ ≤ ‖A - A₀‖ + ‖regionExpectation D (A - A₀)‖ := norm_sub_le _ _
-    _ ≤ ‖A - A₀‖ + ‖A - A₀‖ := add_le_add le_rfl (norm_regionExpectation_le _)
-    _ = 2 * ‖A - A₀‖ := by ring
 
 /-- **The region expectation is a trace-preserving completely positive map.** Its Kraus
 operators are the adjoints of the operators `c^{-1/2} (1 ⊗ |y⟩⟨y'|)` of the conjugation formula,

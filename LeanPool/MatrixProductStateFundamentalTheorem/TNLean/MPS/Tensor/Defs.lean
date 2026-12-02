@@ -211,10 +211,9 @@ theorem EventuallyNonzeroProportionalMPV₂.symm {A : MPTensor α β₁} {B : MP
 
 /-- MPV equality gives nonzero MPV proportionality with scalar `1`.
 
-Source: arXiv:1606.00608, Corollary `II_cor2`, lines 1205--1217, supplies an
-equal-MPV hypothesis. This lemma only re-states that hypothesis as the
-corresponding instance of the proportional hypothesis in Theorem `thm1`, lines
-1167--1170. It is not a formalization of Corollary `II_cor2` itself. -/
+The equality hypothesis in arXiv:1606.00608v4, Corollary 2.11, is a special case
+of the proportional hypothesis in Theorem 2.10. This lemma records that
+implication for the positive-length hypotheses. -/
 theorem SameMPV₂Pos.toNonzeroProportionalMPV₂ {A : MPTensor α β₁} {B : MPTensor α β₂}
     (h : SameMPV₂Pos A B) :
     NonzeroProportionalMPV₂ A B := by

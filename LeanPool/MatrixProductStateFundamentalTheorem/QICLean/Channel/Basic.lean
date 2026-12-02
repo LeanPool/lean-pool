@@ -31,7 +31,6 @@ Wolf's lecture notes.
   with input transposition is CP
 * `IsDecomposablePositiveMap`: a possibly rectangular sum of a CP map and a
   completely copositive map
-* `IsIndecomposablePositiveMap`: a positive map that is not decomposable
 * `IsKrausCP.isPositiveMap`: rectangular Kraus CP maps are positive
 * `IsKrausCP.map_posSemidef`: a rectangular Kraus CP map preserves positive
   semidefiniteness
@@ -193,10 +192,6 @@ completely copositive map. This is Wolf Equation (3.2),
 def IsDecomposablePositiveMap (E : Matrix n n ℂ →ₗ[ℂ] Matrix m m ℂ) : Prop :=
   ∃ Ecp Eccp : Matrix n n ℂ →ₗ[ℂ] Matrix m m ℂ,
     IsKrausCP Ecp ∧ IsCompletelyCopositiveMap Eccp ∧ E = Ecp + Eccp
-
-/-- An **indecomposable positive map** is positive but not decomposable. -/
-def IsIndecomposablePositiveMap (E : Matrix n n ℂ →ₗ[ℂ] Matrix m m ℂ) : Prop :=
-  IsPositiveMap E ∧ ¬ IsDecomposablePositiveMap E
 
 omit [DecidableEq m] [DecidableEq n] [Fintype m] in
 /-- A completely positive map in rectangular Kraus form is positive. -/

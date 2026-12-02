@@ -22,7 +22,7 @@ convex. This is used for the fixed-point theorems of Wolf, Chapter 6.
 * `densityMatrices_isCompact`: the set of density matrices is compact
 * `densityMatrices_isConvex`: the set of density matrices is convex
 * `Matrix.pureStateProj`: the rank-one projector $|\psi\rangle\langle\psi|$ of a vector, and
-  `Matrix.IsUnitVector`, `Matrix.AreOrthogonal`: unit and orthogonal vectors
+  `Matrix.IsUnitVector`: the unit vector condition
 * `Matrix.PosSemidef.l2_opNorm_le_trace_re`: the operator norm of a positive semidefinite
   matrix is at most its trace
 
@@ -205,10 +205,6 @@ theorem continuous_pureStateProj :
 /-- A vector has unit Euclidean norm, in the unbundled matrix-vector form. -/
 def IsUnitVector (ψ : Fin D → ℂ) : Prop :=
   (fun p => star (ψ p)) ⬝ᵥ ψ = 1
-
-/-- Two vectors are orthogonal, in the unbundled matrix-vector form. -/
-def AreOrthogonal (ψ φ : Fin D → ℂ) : Prop :=
-  (fun p => star (ψ p)) ⬝ᵥ φ = 0
 
 /-- The trace of a pure-state projector is the squared Euclidean norm of its vector. -/
 @[simp] lemma trace_pureStateProj (ψ : Fin D → ℂ) :

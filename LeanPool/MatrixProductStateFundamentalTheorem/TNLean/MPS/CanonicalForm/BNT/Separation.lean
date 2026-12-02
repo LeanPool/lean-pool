@@ -59,27 +59,6 @@ theorem BlocksNotGaugePhaseEquiv.reindexPhysical {α α' : Type*} {r : ℕ} {dim
   rw [← gaugePhaseEquiv_reindexPhysical_equiv e, reindexPhysical_cast_dim e h]
   exact hG
 
-/-- Block-permutation gauge-phase matching between two block families.
-
-Source: arXiv:1606.00608, Theorem `thm1`, statement lines 1167--1170 and proof
-line 1182. The source proves this block-matching conclusion from canonical-form
-BNT data and proportional MPV families. This abbreviation records only the
-conclusion, not a theorem asserting it from extra coefficient-array hypotheses;
-the copy-weight comparison and global gauge in lines 1184--1192 belong to the
-equal-MPV corollary. -/
-abbrev BlockPermutationGaugePhaseConclusion
-    {rA rB : ℕ}
-    {dimA : Fin rA → ℕ} {dimB : Fin rB → ℕ}
-    (A : (j : Fin rA) → MPSTensor d (dimA j))
-    (B : (k : Fin rB) → MPSTensor d (dimB k)) : Prop :=
-  ∃ _h : rA = rB,
-    ∃ perm : Fin rA ≃ Fin rB,
-      ∀ j : Fin rA,
-        ∃ hdim : dimA j = dimB (perm j),
-          GaugePhaseEquiv (α := Fin d)
-            (cast (congr_arg (MPSTensor d) hdim) (A j))
-            (B (perm j))
-
 end Separation
 
 section GaugePhaseSeparationTransport

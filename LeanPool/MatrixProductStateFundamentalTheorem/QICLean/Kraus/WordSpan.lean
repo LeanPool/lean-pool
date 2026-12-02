@@ -120,7 +120,8 @@ variable {ι : Type*} {D : ℕ}
 
 /-- If the length-\(p-1\) word span contains an invertible matrix, then the
 length-\(p\) word span has dimension at least the one-letter Kraus span.
-Source context: arXiv:1708.00029, Theorem 4.1, converse, lines 812--818. -/
+This dimension estimate is an auxiliary step for the comparison of Kraus
+families in the converse of arXiv:1708.00029, Theorem 17, §IV.1. -/
 theorem wordSpan_one_finrank_le_of_isUnit_mem_wordSpan_pred
     (A : ι → Matrix (Fin D) (Fin D) ℂ) {p : ℕ} (hp : 0 < p)
     {X : Matrix (Fin D) (Fin D) ℂ} (hX : X ∈ wordSpan A (p - 1))
@@ -146,7 +147,8 @@ theorem wordSpan_one_finrank_le_of_isUnit_mem_wordSpan_pred
 
 /-- An invertible element of the one-letter Kraus span supplies the
 length-\(p-1\) invertible element needed above, for every positive \(p\).
-Source context: arXiv:1708.00029, Theorem 4.1, converse, lines 812--818. -/
+The same comparison of Kraus families appears in arXiv:1708.00029,
+Theorem 17, §IV.1. -/
 theorem wordSpan_one_finrank_le_of_isUnit_mem_wordSpan_one
     (A : ι → Matrix (Fin D) (Fin D) ℂ) {p : ℕ} (hp : 0 < p)
     {X : Matrix (Fin D) (Fin D) ℂ} (hX : X ∈ wordSpan A 1)

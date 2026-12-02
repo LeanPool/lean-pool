@@ -5,7 +5,6 @@ Authors: TNLean contributors
 -/
 module  -- Adapted for Lean Pool from upstream.
 
-public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Algebra.Unitary.IsometricFrameEmbedding
 public import LeanPool.MatrixProductStateFundamentalTheorem.TNLean.MPS.CanonicalForm.BNTPresentation.PreparedBlocks
 public import LeanPool.MatrixProductStateFundamentalTheorem.TNLean.MPS.CanonicalForm.BlockSeparation.SimultaneousBlocking
 public import LeanPool.MatrixProductStateFundamentalTheorem.TNLean.MPS.FundamentalTheorem.Sectors.FundamentalCoord
@@ -293,7 +292,12 @@ private lemma equal_unitary_global_gauge_via_equiv [Fintype α] {m : ℕ} (e : F
           Matrix (Fin P.totalDim) (Fin P.totalDim) ℂ =
           Matrix (Fin Q.totalDim) (Fin Q.totalDim) ℂ) (P.toTensor (e (e.symm w))) *
         ((Y⁻¹ : GL (Fin Q.totalDim) ℂ) : Matrix _ _ ℂ) := hGlobalGL (e.symm w)
-  rw [Matrix.coe_gl_inv_eq_conjTranspose_of_mem_unitaryGroup Y hYunit] at hg
+  have hYinv :
+      ((Y⁻¹ : GL (Fin Q.totalDim) ℂ) : Matrix (Fin Q.totalDim) (Fin Q.totalDim) ℂ) =
+        (Y : Matrix (Fin Q.totalDim) (Fin Q.totalDim) ℂ)ᴴ := by
+    rw [Matrix.coe_units_inv, ← Matrix.star_eq_conjTranspose]
+    exact Matrix.inv_eq_left_inv (Matrix.mem_unitaryGroup_iff'.mp hYunit)
+  rw [hYinv] at hg
   simpa only [Equiv.apply_symm_apply] using hg
 
 end TransportAndTraceSeparation
