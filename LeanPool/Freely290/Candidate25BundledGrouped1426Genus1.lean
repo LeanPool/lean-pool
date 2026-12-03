@@ -16,6 +16,7 @@ public import LeanPool.Freely290.Candidate25BundledGrouped1426Genus1ExceptionalS
 
 public import LeanPool.Freely290.Candidate25BundledGrouped1426Genus1Part0
 public import LeanPool.Freely290.GroupedCosetCommonMask
+public import LeanPool.Freely290.TiledFiniteBool
 public import LeanPool.Freely290.Candidate25BundledGrouped1426Genus1Part1
 public import LeanPool.Freely290.Candidate25BundledGrouped1426Genus1Part2
 
@@ -230,6 +231,261 @@ certificate.
 def candidate25BundledGrouped1426Genus1Sig (r : Fin 1426) : Fin 4 :=
   ⟨candidate25BundledGrouped1426Genus1SigIndex r.val % 4, Nat.mod_lt _ (by decide)⟩
 
+private def candidate25BundledGrouped1426Genus1MatchCheck (r : Fin 1426) : Bool :=
+  decide (
+      ([0, 5, 7, 10, 14, 19, 20, 28, 33, 38, 40, 45, 51, 56, 63, 66, 67, 69, 76, 80, 90,
+                  97, 102, 103, 107, 109, 111, 112, 113, 125, 126, 129, 132, 134, 138,
+                  143, 149, 152, 155, 157, 159, 160, 171, 175, 180, 183, 191, 194, 195,
+                  204, 205, 206, 214, 217, 218, 221, 222, 224, 226, 227, 235, 237, 245,
+                  249, 250, 252, 253, 258, 264, 267, 268, 273, 276, 281, 283, 286, 287,
+                  293, 295, 297, 298, 299, 304, 310, 314, 318, 319, 320, 329, 341, 342,
+                  343, 345, 350, 355, 359, 360, 366, 373, 379, 382, 388, 390, 391, 405,
+                  408, 410, 411, 412, 413, 419, 421, 428, 431, 434, 435, 436, 442, 444,
+                  448, 452, 454, 459, 465, 467, 470, 474, 475, 479, 481, 483, 490, 493,
+                  497, 498, 500, 503, 504, 505, 506, 516, 521, 527, 528, 529, 534, 536,
+                  543, 546, 552, 559, 562, 563, 566, 567, 572, 574, 586, 589, 590, 594,
+                  596, 597, 598, 603, 605, 608, 609, 617, 620, 621, 628, 636, 638, 640,
+                  651, 655, 658, 659, 661, 665, 667, 682, 684, 686, 687, 689, 690, 700,
+                  701, 707, 710] :
+                List ℕ).contains
+            (r.val % 713) =
+          true →
+        (candidate25BundledGrouped1426Genus1Q2Code (r.val % 2),
+            candidate25BundledGrouped1426Genus1Q23Code (r.val % 23),
+            candidate25BundledGrouped1426Genus1Q31Code (r.val % 31)) =
+          candidate25BundledGrouped1426Genus1Sigs
+            (candidate25BundledGrouped1426Genus1Sig r)
+  )
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile00 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 0 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile01 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 32 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile02 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 64 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile03 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 96 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile04 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 128 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile05 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 160 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile06 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 192 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile07 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 224 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile08 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 256 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile09 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 288 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile10 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 320 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile11 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 352 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile12 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 384 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile13 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 416 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile14 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 448 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile15 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 480 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile16 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 512 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile17 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 544 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile18 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 576 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile19 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 608 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile20 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 640 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile21 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 672 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile22 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 704 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile23 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 736 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile24 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 768 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile25 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 800 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile26 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 832 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile27 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 864 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile28 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 896 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile29 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 928 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile30 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 960 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile31 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 992 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile32 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1024 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile33 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1056 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile34 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1088 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile35 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1120 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile36 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1152 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile37 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1184 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile38 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1216 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile39 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1248 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile40 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1280 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile41 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1312 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile42 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1344 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile43 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1376 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTile44 :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 1408 = true := by
+  decide +kernel
+
+private theorem candidate25BundledGrouped1426Genus1MatchTiles (i : Fin 45) :
+    finiteBoolTile candidate25BundledGrouped1426Genus1MatchCheck 5 (32 * i.val) = true := by
+  fin_cases i
+  · exact candidate25BundledGrouped1426Genus1MatchTile00
+  · exact candidate25BundledGrouped1426Genus1MatchTile01
+  · exact candidate25BundledGrouped1426Genus1MatchTile02
+  · exact candidate25BundledGrouped1426Genus1MatchTile03
+  · exact candidate25BundledGrouped1426Genus1MatchTile04
+  · exact candidate25BundledGrouped1426Genus1MatchTile05
+  · exact candidate25BundledGrouped1426Genus1MatchTile06
+  · exact candidate25BundledGrouped1426Genus1MatchTile07
+  · exact candidate25BundledGrouped1426Genus1MatchTile08
+  · exact candidate25BundledGrouped1426Genus1MatchTile09
+  · exact candidate25BundledGrouped1426Genus1MatchTile10
+  · exact candidate25BundledGrouped1426Genus1MatchTile11
+  · exact candidate25BundledGrouped1426Genus1MatchTile12
+  · exact candidate25BundledGrouped1426Genus1MatchTile13
+  · exact candidate25BundledGrouped1426Genus1MatchTile14
+  · exact candidate25BundledGrouped1426Genus1MatchTile15
+  · exact candidate25BundledGrouped1426Genus1MatchTile16
+  · exact candidate25BundledGrouped1426Genus1MatchTile17
+  · exact candidate25BundledGrouped1426Genus1MatchTile18
+  · exact candidate25BundledGrouped1426Genus1MatchTile19
+  · exact candidate25BundledGrouped1426Genus1MatchTile20
+  · exact candidate25BundledGrouped1426Genus1MatchTile21
+  · exact candidate25BundledGrouped1426Genus1MatchTile22
+  · exact candidate25BundledGrouped1426Genus1MatchTile23
+  · exact candidate25BundledGrouped1426Genus1MatchTile24
+  · exact candidate25BundledGrouped1426Genus1MatchTile25
+  · exact candidate25BundledGrouped1426Genus1MatchTile26
+  · exact candidate25BundledGrouped1426Genus1MatchTile27
+  · exact candidate25BundledGrouped1426Genus1MatchTile28
+  · exact candidate25BundledGrouped1426Genus1MatchTile29
+  · exact candidate25BundledGrouped1426Genus1MatchTile30
+  · exact candidate25BundledGrouped1426Genus1MatchTile31
+  · exact candidate25BundledGrouped1426Genus1MatchTile32
+  · exact candidate25BundledGrouped1426Genus1MatchTile33
+  · exact candidate25BundledGrouped1426Genus1MatchTile34
+  · exact candidate25BundledGrouped1426Genus1MatchTile35
+  · exact candidate25BundledGrouped1426Genus1MatchTile36
+  · exact candidate25BundledGrouped1426Genus1MatchTile37
+  · exact candidate25BundledGrouped1426Genus1MatchTile38
+  · exact candidate25BundledGrouped1426Genus1MatchTile39
+  · exact candidate25BundledGrouped1426Genus1MatchTile40
+  · exact candidate25BundledGrouped1426Genus1MatchTile41
+  · exact candidate25BundledGrouped1426Genus1MatchTile42
+  · exact candidate25BundledGrouped1426Genus1MatchTile43
+  · exact candidate25BundledGrouped1426Genus1MatchTile44
+
 theorem candidate25BundledGrouped1426Genus1Matches :
     ∀ r : Fin 1426,
       ([0, 5, 7, 10, 14, 19, 20, 28, 33, 38, 40, 45, 51, 56, 63, 66, 67, 69, 76, 80, 90,
@@ -253,8 +509,11 @@ theorem candidate25BundledGrouped1426Genus1Matches :
             candidate25BundledGrouped1426Genus1Q23Code (r.val % 23),
             candidate25BundledGrouped1426Genus1Q31Code (r.val % 31)) =
           candidate25BundledGrouped1426Genus1Sigs
-            (candidate25BundledGrouped1426Genus1Sig r) :=
-  by decide +kernel
+            (candidate25BundledGrouped1426Genus1Sig r) := by
+  intro r
+  exact of_decide_eq_true (forall_fin_of_bool_tiles (depth := 5) (by decide)
+    candidate25BundledGrouped1426Genus1MatchCheck candidate25BundledGrouped1426Genus1MatchTiles r)
+
 
 theorem candidate25BundledGrouped1426Genus1Joint0 :
     (candidate25BundledGrouped1426Genus1Q2Set 0).all

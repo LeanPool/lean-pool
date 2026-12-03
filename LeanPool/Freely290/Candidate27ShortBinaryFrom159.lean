@@ -50,13 +50,12 @@ private def candidate27ShortBinary159Tail :
       rw [candidate27RadicalWord260D130D4Guard]
       have h2 : r.val % 4 ≠ 0 :=
         prime_square_not_dvd_row (p := 2) (by decide) (by decide) hs
-      simp only [decide_eq_true h2, Bool.and_self])
+      simp only [decide_eq_true h2])
     candidate27ShortBinary159Option0
     (by
       intro w n
       simp only [candidate27ShortBinary159Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 5, 2, 3, 10, 15, 6, 25] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary159_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -103,13 +102,12 @@ private def candidate27ShortBinary161Tail :
       rw [candidate27RadicalWord260D130D4Guard]
       have h2 : r.val % 4 ≠ 0 :=
         prime_square_not_dvd_row (p := 2) (by decide) (by decide) hs
-      simp only [decide_eq_true h2, Bool.and_self])
+      simp only [decide_eq_true h2])
     candidate27ShortBinary161Option0
     (by
       intro w n
       simp only [candidate27ShortBinary161Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 10, 2, 5, 3, 15, 6, 25] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary161_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -154,13 +152,12 @@ private def candidate27ShortBinary164Tail :
       rw [candidate27RadicalWord260D130D4Guard]
       have h2 : r.val % 4 ≠ 0 :=
         prime_square_not_dvd_row (p := 2) (by decide) (by decide) hs
-      simp only [decide_eq_true h2, Bool.and_self])
+      simp only [decide_eq_true h2])
     candidate27ShortBinary164Option0
     (by
       intro w n
       simp only [candidate27ShortBinary164Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 3, 2, 4, 5, 12, 6, 11] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary164_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -205,13 +202,12 @@ private def candidate27ShortBinary166Tail :
       rw [candidate27RadicalWord260D130D4Guard]
       have h2 : r.val % 4 ≠ 0 :=
         prime_square_not_dvd_row (p := 2) (by decide) (by decide) hs
-      simp only [decide_eq_true h2, Bool.and_self])
+      simp only [decide_eq_true h2])
     candidate27ShortBinary166Option0
     (by
       intro w n
       simp only [candidate27ShortBinary166Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 10, 2, 5, 3, 15, 6, 25] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary166_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -256,13 +252,12 @@ private def candidate27ShortBinary168Tail :
       rw [candidate27RadicalWord260D130D4Guard]
       have h2 : r.val % 4 ≠ 0 :=
         prime_square_not_dvd_row (p := 2) (by decide) (by decide) hs
-      simp only [decide_eq_true h2, Bool.and_self])
+      simp only [decide_eq_true h2])
     candidate27ShortBinary168Option0
     (by
       intro w n
       simp only [candidate27ShortBinary168Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 2, 5, 26, 7, 3, 6, 65, 13] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary168_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -307,13 +302,12 @@ private def candidate27ShortBinary169Tail :
       rw [candidate27RadicalWord260D130D4Guard]
       have h2 : r.val % 4 ≠ 0 :=
         prime_square_not_dvd_row (p := 2) (by decide) (by decide) hs
-      simp only [decide_eq_true h2, Bool.and_self])
+      simp only [decide_eq_true h2])
     candidate27ShortBinary169Option0
     (by
       intro w n
       simp only [candidate27ShortBinary169Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 2, 5, 26, 7, 3, 6, 65, 13] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary169_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -358,13 +352,12 @@ private def candidate27ShortBinary173Tail :
       rw [candidate27RadicalWord260D130D4Guard]
       have h2 : r.val % 4 ≠ 0 :=
         prime_square_not_dvd_row (p := 2) (by decide) (by decide) hs
-      simp only [decide_eq_true h2, Bool.and_self])
+      simp only [decide_eq_true h2])
     candidate27ShortBinary173Option0
     (by
       intro w n
       simp only [candidate27ShortBinary173Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 5, 2, 3, 10, 15, 6, 25] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary173_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -411,13 +404,12 @@ private def candidate27ShortBinary177Tail :
       rw [candidate27RadicalWord260D130D4Guard]
       have h2 : r.val % 4 ≠ 0 :=
         prime_square_not_dvd_row (p := 2) (by decide) (by decide) hs
-      simp only [decide_eq_true h2, Bool.and_self])
+      simp only [decide_eq_true h2])
     candidate27ShortBinary177Option0
     (by
       intro w n
       simp only [candidate27ShortBinary177Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 2, 5, 26, 7, 3, 6, 65, 13] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary177_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -462,13 +454,12 @@ private def candidate27ShortBinary182Tail :
       rw [candidate27RadicalWord260D130D4Guard]
       have h2 : r.val % 4 ≠ 0 :=
         prime_square_not_dvd_row (p := 2) (by decide) (by decide) hs
-      simp only [decide_eq_true h2, Bool.and_self])
+      simp only [decide_eq_true h2])
     candidate27ShortBinary182Option0
     (by
       intro w n
       simp only [candidate27ShortBinary182Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 2, 5, 26, 7, 3, 6, 65, 13] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary182_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -515,13 +506,12 @@ private def candidate27ShortBinary189Tail :
       rw [candidate27RadicalWord260D130D4Guard]
       have h2 : r.val % 4 ≠ 0 :=
         prime_square_not_dvd_row (p := 2) (by decide) (by decide) hs
-      simp only [decide_eq_true h2, Bool.and_self])
+      simp only [decide_eq_true h2])
     candidate27ShortBinary189Option0
     (by
       intro w n
       simp only [candidate27ShortBinary189Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 10, 2, 5, 3, 15, 6, 25] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary189_universal_of_comp {M : Type*} [AddCommGroup M]

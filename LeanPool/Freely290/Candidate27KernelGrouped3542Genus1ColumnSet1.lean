@@ -32,24 +32,24 @@ abbrev candidate27KernelGrouped3542Genus1ColumnSet1Cols :=
 private theorem candidate27KernelGrouped3542Genus1ColumnSet1Partition :
     (candidate27KernelGrouped3542Genus1Factor23ClassesGroup 1) =
       candidate27Grouped3542Genus1ColumnBasis1MergedW0 ++
-                                        candidate27Grouped3542Genus1ColumnBasis1MergedW16 ++
-                                      candidate27Grouped3542Genus1ColumnBasis1MergedW32 ++
-                                    candidate27Grouped3542Genus1ColumnBasis1MergedW48 ++
-                                  candidate27Grouped3542Genus1ColumnBasis1MergedW64 ++
-                                candidate27Grouped3542Genus1ColumnBasis1MergedW80 ++
-                              candidate27Grouped3542Genus1ColumnBasis1MergedW96 ++
-                            candidate27Grouped3542Genus1ColumnBasis1MergedW112 ++
-                          candidate27Grouped3542Genus1ColumnBasis1MergedW128 ++
-                        candidate27Grouped3542Genus1ColumnBasis1MergedW144 ++
-                      candidate27Grouped3542Genus1ColumnBasis1MergedW160 ++
-                    candidate27Grouped3542Genus1ColumnBasis1MergedW176 ++
-                  candidate27Grouped3542Genus1ColumnBasis1MergedW192 ++
-                candidate27Grouped3542Genus1ColumnBasis1MergedW208 ++
-              candidate27Grouped3542Genus1ColumnBasis1MergedW224 ++
-            candidate27Grouped3542Genus1ColumnBasis1MergedW240 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW16 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW32 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW48 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW64 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW80 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW96 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW112 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW128 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW144 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW160 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW176 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW192 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW208 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW224 ++
+      candidate27Grouped3542Genus1ColumnBasis1MergedW240 ++
           candidate27Grouped3542Genus1ColumnBasis1MergedW256 ++
         candidate27Grouped3542Genus1ColumnBasis1MergedW272 :=
-  by rfl
+  by decide +kernel
 theorem candidate27KernelGrouped3542Genus1ColumnSet1Common :
     (candidate27KernelGrouped3542Genus1Factor23ClassesGroup 1).all
         (fun c ↦

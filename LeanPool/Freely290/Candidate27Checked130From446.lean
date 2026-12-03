@@ -61,7 +61,7 @@ private def candidate27Checked130Leaf446Tail :=
       have hr : candidate27RadicalWord260D130D4Required.testBit r.val = true :=
         by
         rw [candidate27RadicalWord260D130D4Guard r]
-        simp only [decide_eq_true h2, Bool.and_self]
+        simp only [decide_eq_true h2]
       have hg :=
         detSeventyFourRadicalShiftMasks (by decide)
           candidate27RadicalWord260D130D4Criterion 2201 253 (by decide)
@@ -136,7 +136,7 @@ private def candidate27Checked130Leaf466Tail :=
       have hr : candidate27RadicalWord260D130D4Required.testBit r.val = true :=
         by
         rw [candidate27RadicalWord260D130D4Guard r]
-        simp only [decide_eq_true h2, Bool.and_self]
+        simp only [decide_eq_true h2]
       have hg :=
         detSeventyFourRadicalShiftMasks (by decide)
           candidate27RadicalWord260D130D4Criterion 2289 253 (by decide)
@@ -211,7 +211,7 @@ private def candidate27Checked130Leaf473Tail :=
       have hr : candidate27RadicalWord260D130D4Required.testBit r.val = true :=
         by
         rw [candidate27RadicalWord260D130D4Guard r]
-        simp only [decide_eq_true h2, Bool.and_self]
+        simp only [decide_eq_true h2]
       have hg :=
         detSeventyFourRadicalShiftMasks (by decide)
           candidate27RadicalWord260D130D4Criterion 2313 253 (by decide)
@@ -286,7 +286,7 @@ private def candidate27Checked130Leaf545Tail :=
       have hr : candidate27RadicalWord260D130D4Required.testBit r.val = true :=
         by
         rw [candidate27RadicalWord260D130D4Guard r]
-        simp only [decide_eq_true h2, Bool.and_self]
+        simp only [decide_eq_true h2]
       have hg :=
         detSeventyFourRadicalShiftMasks (by decide)
           candidate27RadicalWord260D130D4Criterion 2609 253 (by decide)
@@ -361,7 +361,7 @@ private def candidate27Checked130Leaf557Tail :=
       have hr : candidate27RadicalWord260D130D4Required.testBit r.val = true :=
         by
         rw [candidate27RadicalWord260D130D4Guard r]
-        simp only [decide_eq_true h2, Bool.and_self]
+        simp only [decide_eq_true h2]
       have hg :=
         detSeventyFourRadicalShiftMasks (by decide)
           candidate27RadicalWord260D130D4Criterion 2649 253 (by decide)
@@ -435,7 +435,7 @@ private def candidate27Checked130Leaf563Tail :=
       have hr : candidate27RadicalWord260D130D4Required.testBit r.val = true :=
         by
         rw [candidate27RadicalWord260D130D4Guard r]
-        simp only [decide_eq_true h2, Bool.and_self]
+        simp only [decide_eq_true h2]
       have hg :=
         detSeventyFourRadicalShiftMasks (by decide)
           candidate27RadicalWord260D130D4Criterion 2681 253 (by decide)

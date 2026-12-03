@@ -73,7 +73,6 @@ theorem affineFive_normalize_unit (x y z : ℤ) (h : ℕ) (hu : (h : ZMod 5) ≠
     revert u
     decide +kernel
   · refine ⟨x, z, y, by ring, Or.inl ?_⟩
-    push_cast
     rw [eqv x, eqv y, eqv z, hx, hy, hz]
     generalize (h : ZMod 5) = u
     revert u
@@ -85,7 +84,6 @@ theorem affineFive_normalize_unit (x y z : ℤ) (h : ℕ) (hu : (h : ZMod 5) ≠
     revert u
     decide +kernel
   · refine ⟨x, y, z, by ring, Or.inl ?_⟩
-    push_cast
     rw [eqv x, eqv y, eqv z, hx, hy, hz]
     generalize (h : ZMod 5) = u
     revert u
@@ -97,7 +95,6 @@ theorem affineFive_normalize_unit (x y z : ℤ) (h : ℕ) (hu : (h : ZMod 5) ≠
     revert u
     decide +kernel
   · refine ⟨x, y, z, by ring, Or.inr ?_⟩
-    push_cast
     rw [eqv x, eqv y, eqv z, hx, hy, hz]
     generalize (h : ZMod 5) = u
     revert u

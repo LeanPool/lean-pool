@@ -32,11 +32,23 @@ theorem candidate25CompactCosetDispatch01 {M : Type*} [AddCommGroup M]
   · exact candidate25ClosedTernarySubforms_universal_of_comp 34 hQ hc f hf
   · exact candidate25ClosedTernarySubforms_universal_of_comp 35 hQ hc f hf
   · exact candidate25ClosedTernarySubforms_universal_of_comp 36 hQ hc f hf
-  · exact candidate25IndexedFive_universal_of_comp 12 hc f hf
+  · apply candidate25IndexedFive_universal_of_comp 12 hc f
+    have targetMatches : (candidate25IndexedFiveEntry 12).target = ⟨32 + 5, hl⟩ := by
+      apply Fin.ext
+      change (candidate25IndexedFiveEntry 12).target.val = 37
+      decide +kernel
+    rw [targetMatches]
+    exact hf
   · exact candidate25ClosedTernarySubforms_universal_of_comp 37 hQ hc f hf
   · exact candidate25ClosedTernarySubforms_universal_of_comp 38 hQ hc f hf
   · exact candidate25ClosedTernarySubforms_universal_of_comp 39 hQ hc f hf
-  · exact candidate25IndexedGrouped030Micro_universal_of_comp 11 hc f hf
+  · apply candidate25IndexedGrouped030Micro_universal_of_comp 11 hc f
+    have targetMatches : (candidate25IndexedGrouped030MicroEntry 11).target = ⟨32 + 9, hl⟩ := by
+      apply Fin.ext
+      change (candidate25IndexedGrouped030MicroEntry 11).target.val = 41
+      decide +kernel
+    rw [targetMatches]
+    exact hf
   · exact candidate25ClosedTernarySubforms_universal_of_comp 40 hQ hc f hf
   · exact candidate25ClosedTernarySubforms_universal_of_comp 41 hQ hc f hf
   · exact candidate25ClosedTernarySubforms_universal_of_comp 42 hQ hc f hf
@@ -57,7 +69,13 @@ theorem candidate25CompactCosetDispatch01 {M : Type*} [AddCommGroup M]
   · exact candidate25ClosedTernarySubforms_universal_of_comp 57 hQ hc f hf
   · exact candidate25CyclicGrouped238Small_universal_of_comp 1 hc f hf
   · exact candidate25ClosedTernarySubforms_universal_of_comp 58 hQ hc f hf
-  · exact candidate25IndexedFive_universal_of_comp 22 hc f hf
+  · apply candidate25IndexedFive_universal_of_comp 22 hc f
+    have targetMatches : (candidate25IndexedFiveEntry 22).target = ⟨32 + 30, hl⟩ := by
+      apply Fin.ext
+      change (candidate25IndexedFiveEntry 22).target.val = 62
+      decide +kernel
+    rw [targetMatches]
+    exact hf
   · exact candidate25ClosedTernarySubforms_universal_of_comp 59 hQ hc f hf
 
 end Freely290

@@ -59,8 +59,7 @@ private def candidate27ShortBinary754Tail :
     (by
       intro w n
       simp only [candidate27ShortBinary754Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 2, 3, 13, 6, 39] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary754_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -114,8 +113,7 @@ private def candidate27ShortBinary771Tail :
     (by
       intro w n
       simp only [candidate27ShortBinary771Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 2, 3, 13, 6, 39] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary771_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -167,8 +165,7 @@ private def candidate27ShortBinary772Tail :
     (by
       intro w n
       simp only [candidate27ShortBinary772Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 3, 4, 2, 9, 6, 5] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary772_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -222,8 +219,7 @@ private def candidate27ShortBinary814Tail :
     (by
       intro w n
       simp only [candidate27ShortBinary814Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 2, 3, 13, 6, 39] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary814_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -277,8 +273,7 @@ private def candidate27ShortBinary852Tail :
     (by
       intro w n
       simp only [candidate27ShortBinary852Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 2, 3, 13, 6, 39] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary852_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -330,8 +325,7 @@ private def candidate27ShortBinary856Tail :
     (by
       intro w n
       simp only [candidate27ShortBinary856Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 2, 3, 13, 6, 39] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary856_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -383,8 +377,7 @@ private def candidate27ShortBinary872Tail :
     (by
       intro w n
       simp only [candidate27ShortBinary872Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 4, 3, 2, 9, 6, 5] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary872_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -438,8 +431,7 @@ private def candidate27ShortBinary882Tail :
     (by
       intro w n
       simp only [candidate27ShortBinary882Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 2, 3, 13, 6, 39] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary882_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -491,8 +483,7 @@ private def candidate27ShortBinary895Tail :
     (by
       intro w n
       simp only [candidate27ShortBinary895Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 2, 3, 13, 6, 39] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary895_universal_of_comp {M : Type*} [AddCommGroup M]
@@ -546,8 +537,7 @@ private def candidate27ShortBinary908Tail :
     (by
       intro w n
       simp only [candidate27ShortBinary908Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 2, 3, 13, 6, 39] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary908_universal_of_comp {M : Type*} [AddCommGroup M]

@@ -80,7 +80,7 @@ theorem candidate27NaturalWord1092D546D4Values (r : Fin 2184) :
           candidate27NaturalWord1092D546D4Part0 ||| candidate27NaturalWord1092D546D4Part1
         by decide +kernel,
       Nat.testBit_or, candidate27NaturalWord1092D546D4Part0Valid r,
-      candidate27NaturalWord1092D546D4Part1Valid r] <;>
+      candidate27NaturalWord1092D546D4Part1Valid r];
     rfl
 private def candidate27NaturalWord1092D546D4Except4 :=
   freelyPackedNat%[

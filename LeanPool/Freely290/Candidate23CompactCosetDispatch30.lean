@@ -20,7 +20,7 @@ Finite checks and representation data for escalation candidate 23.
 namespace Freely290
 
 theorem candidate23CompactCosetDispatch30 {M : Type*} [AddCommGroup M]
-    {Q : QuadraticForm ℤ M} (hQ : ∀ x, 0 ≤ Q x) (hc : Checks Q critical) (t : Fin 32)
+    {Q : QuadraticForm ℤ M} (_ : ∀ x, 0 ≤ Q x) (hc : Checks Q critical) (t : Fin 32)
     (hl : 960 + t.val < 963) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf :
       Q.comp f = (candidate23FullUpgradeQuadTarget ⟨960 + t.val, hl⟩).toQuadraticForm') :

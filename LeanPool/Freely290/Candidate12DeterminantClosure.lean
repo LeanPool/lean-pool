@@ -30,8 +30,7 @@ theorem candidate12DeterminantCodeValue (c : Candidate12UpgradeCode) :
   by
   unfold candidate12UpgradeDelta candidate12UpgradeAdjugateCross candidate12CrossNorm
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one,
-    Fin.succ_one_eq_two]
+    Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one]
   ring
 
 theorem candidate12DeterminantClosure {M : Type*} [AddCommGroup M] {Q : QuadraticForm ℤ M}

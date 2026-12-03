@@ -43,8 +43,8 @@ Finite checks and representation data for escalation candidate 21.
 @[expose] public section
 namespace Freely290
 
-theorem candidate21EmbeddedBlock11 (t : Fin 32) (h : 352+t.val < 540) :
-    Universal (candidate21FullUpgradeQuadTarget ⟨352+t.val,h⟩).toQuadraticForm' := by
+theorem candidate21EmbeddedBlock11 (t : Fin 32) (h : 352 + t.val < 540) :
+    Universal (candidate21FullUpgradeQuadTarget ⟨352 + t.val, h⟩).toQuadraticForm' := by
   fin_cases t
   · exact candidate21GroupedFastMask352_target_universal
   · exact candidate21GroupedFastMask353_target_universal

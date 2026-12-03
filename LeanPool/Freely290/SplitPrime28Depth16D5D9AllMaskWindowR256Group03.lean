@@ -142,7 +142,7 @@ private theorem splitPrime28Depth16D5D9AllMaskWindowR256Group03Valid :
   by decide +kernel
 
 private theorem splitPrime28Depth16D5D9AllMaskWindowR256Group03Guard (n : ℕ)
-    (hs : Squarefree n) (hz : false = true → n % 16 = 14) :
+    (hs : Squarefree n) (_ : false = true → n % 16 = 14) :
     splitPrime28Depth16D5D9AllMaskRequired.testBit (n % 720) = true :=
   by
   let r : Fin 720 := ⟨n % 720, Nat.mod_lt _ (by decide)⟩

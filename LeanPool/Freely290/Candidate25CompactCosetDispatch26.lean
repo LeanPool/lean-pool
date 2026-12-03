@@ -30,21 +30,61 @@ theorem candidate25CompactCosetDispatch26 {M : Type*} [AddCommGroup M]
       Q.comp f = (candidate25FullUpgradeQuadTarget ⟨832 + t.val, hl⟩).toQuadraticForm') :
     Universal Q := by
   fin_cases t
-  · exact candidate25IndexedGrouped030Micro_universal_of_comp 234 hc f hf
-  · exact candidate25IndexedGrouped030Micro_universal_of_comp 235 hc f hf
-  · exact candidate25IndexedGrouped030Micro_universal_of_comp 236 hc f hf
+  · apply candidate25IndexedGrouped030Micro_universal_of_comp 234 hc f
+    have indexMatches : (candidate25IndexedGrouped030MicroEntry 234).target.val = 832 := by
+      decide +kernel
+    rw [show (candidate25IndexedGrouped030MicroEntry 234).target = ⟨832 + 0, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
+  · apply candidate25IndexedGrouped030Micro_universal_of_comp 235 hc f
+    have indexMatches : (candidate25IndexedGrouped030MicroEntry 235).target.val = 833 := by
+      decide +kernel
+    rw [show (candidate25IndexedGrouped030MicroEntry 235).target = ⟨832 + 1, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
+  · apply candidate25IndexedGrouped030Micro_universal_of_comp 236 hc f
+    have indexMatches : (candidate25IndexedGrouped030MicroEntry 236).target.val = 834 := by
+      decide +kernel
+    rw [show (candidate25IndexedGrouped030MicroEntry 236).target = ⟨832 + 2, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate25IndexedGrouped030Medium_universal_of_comp 48 hc f hf
-  · exact candidate25IndexedGrouped030Micro_universal_of_comp 237 hc f hf
-  · exact candidate25IndexedGrouped030Micro_universal_of_comp 238 hc f hf
+  · apply candidate25IndexedGrouped030Micro_universal_of_comp 237 hc f
+    have indexMatches : (candidate25IndexedGrouped030MicroEntry 237).target.val = 836 := by
+      decide +kernel
+    rw [show (candidate25IndexedGrouped030MicroEntry 237).target = ⟨832 + 4, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
+  · apply candidate25IndexedGrouped030Micro_universal_of_comp 238 hc f
+    have indexMatches : (candidate25IndexedGrouped030MicroEntry 238).target.val = 837 := by
+      decide +kernel
+    rw [show (candidate25IndexedGrouped030MicroEntry 238).target = ⟨832 + 5, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate25IndexedGrouped030Medium_universal_of_comp 49 hc f hf
   · exact candidate25IndexedGrouped066Medium_universal_of_comp 62 hc f hf
   · exact candidate25IndexedGrouped066Micro_universal_of_comp 41 hc f hf
   · exact candidate25IndexedGrouped030Medium_universal_of_comp 50 hc f hf
   · exact candidate25CyclicGrouped170Small_universal_of_comp 50 hc f hf
-  · exact candidate25IndexedGrouped030Micro_universal_of_comp 239 hc f hf
+  · apply candidate25IndexedGrouped030Micro_universal_of_comp 239 hc f
+    have indexMatches : (candidate25IndexedGrouped030MicroEntry 239).target.val = 843 := by
+      decide +kernel
+    rw [show (candidate25IndexedGrouped030MicroEntry 239).target = ⟨832 + 11, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate25CyclicGrouped442Small_universal_of_comp 14 hc f hf
-  · exact candidate25IndexedGrouped030Micro_universal_of_comp 240 hc f hf
-  · exact candidate25IndexedGrouped030Micro_universal_of_comp 241 hc f hf
+  · apply candidate25IndexedGrouped030Micro_universal_of_comp 240 hc f
+    have indexMatches : (candidate25IndexedGrouped030MicroEntry 240).target.val = 845 := by
+      decide +kernel
+    rw [show (candidate25IndexedGrouped030MicroEntry 240).target = ⟨832 + 13, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
+  · apply candidate25IndexedGrouped030Micro_universal_of_comp 241 hc f
+    have indexMatches : (candidate25IndexedGrouped030MicroEntry 241).target.val = 846 := by
+      decide +kernel
+    rw [show (candidate25IndexedGrouped030MicroEntry 241).target = ⟨832 + 14, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate25SharedWindow847_universal_of_comp hc f hf
   · exact False.elim ((by decide : ¬848 < 848) hl)
   · exact False.elim ((by decide : ¬849 < 848) hl)

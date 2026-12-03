@@ -134,7 +134,7 @@ private def candidate27GroupedRadical943Tail :=
       have hr : candidate27RadicalWord780D390D4Required.testBit r.val = true :=
         by
         rw [candidate27RadicalWord780D390D4Guard r]
-        simp only [decide_eq_true h2, Bool.and_self]
+        simp only [decide_eq_true h2]
       have hg :=
         detSeventyFourRadicalShiftMasks (by decide)
           candidate27RadicalWord780D390D4Criterion 4253 253 (by decide)
@@ -1941,7 +1941,7 @@ theorem candidate27GroupedRadical943_universal_of_comp {M : Type*} [AddCommGroup
   intro _ e h
   simp only [candidate27GroupedRadical943B, List.mem_cons, List.not_mem_nil,
     or_false] at h
-  rcases h with rfl <;> decide +kernel
+  rcases h with rfl; decide +kernel
 
 private def candidate27GroupedRadical405Code : OneTwoFiveNeighborTwentySevenUpgradeCode :=
   (3, 12, 34)
@@ -2059,7 +2059,7 @@ private def candidate27GroupedRadical405Tail :=
       have hr : candidate27RadicalWord780D390D4Required.testBit r.val = true :=
         by
         rw [candidate27RadicalWord780D390D4Guard r]
-        simp only [decide_eq_true h2, Bool.and_self]
+        simp only [decide_eq_true h2]
       have hg :=
         detSeventyFourRadicalShiftMasks (by decide)
           candidate27RadicalWord780D390D4Criterion 512 253 (by decide)

@@ -33,34 +33,34 @@ abbrev candidate27KernelGrouped4930Genus1ColumnSet2Cols :=
 private theorem candidate27KernelGrouped4930Genus1ColumnSet2Partition :
     (candidate27KernelGrouped4930Genus1Factor29ClassesGroup 2) =
       candidate27Grouped4930Genus1ColumnBasis2MergedW0 ++
-                                                            candidate27Grouped4930Genus1ColumnBasis2MergedW16 ++
-                                                          candidate27Grouped4930Genus1ColumnBasis2MergedW32 ++
-                                                        candidate27Grouped4930Genus1ColumnBasis2MergedW48 ++
-                                                      candidate27Grouped4930Genus1ColumnBasis2MergedW64 ++
-                                                    candidate27Grouped4930Genus1ColumnBasis2MergedW80 ++
-                                                  candidate27Grouped4930Genus1ColumnBasis2MergedW96 ++
-                                                candidate27Grouped4930Genus1ColumnBasis2MergedW112 ++
-                                              candidate27Grouped4930Genus1ColumnBasis2MergedW128 ++
-                                            candidate27Grouped4930Genus1ColumnBasis2MergedW144 ++
-                                          candidate27Grouped4930Genus1ColumnBasis2MergedW160 ++
-                                        candidate27Grouped4930Genus1ColumnBasis2MergedW176 ++
-                                      candidate27Grouped4930Genus1ColumnBasis2MergedW192 ++
-                                    candidate27Grouped4930Genus1ColumnBasis2MergedW208 ++
-                                  candidate27Grouped4930Genus1ColumnBasis2MergedW224 ++
-                                candidate27Grouped4930Genus1ColumnBasis2MergedW240 ++
-                              candidate27Grouped4930Genus1ColumnBasis2MergedW256 ++
-                            candidate27Grouped4930Genus1ColumnBasis2MergedW272 ++
-                          candidate27Grouped4930Genus1ColumnBasis2MergedW288 ++
-                        candidate27Grouped4930Genus1ColumnBasis2MergedW304 ++
-                      candidate27Grouped4930Genus1ColumnBasis2MergedW320 ++
-                    candidate27Grouped4930Genus1ColumnBasis2MergedW336 ++
-                  candidate27Grouped4930Genus1ColumnBasis2MergedW352 ++
-                candidate27Grouped4930Genus1ColumnBasis2MergedW368 ++
-              candidate27Grouped4930Genus1ColumnBasis2MergedW384 ++
-            candidate27Grouped4930Genus1ColumnBasis2MergedW400 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW16 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW32 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW48 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW64 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW80 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW96 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW112 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW128 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW144 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW160 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW176 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW192 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW208 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW224 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW240 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW256 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW272 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW288 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW304 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW320 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW336 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW352 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW368 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW384 ++
+      candidate27Grouped4930Genus1ColumnBasis2MergedW400 ++
           candidate27Grouped4930Genus1ColumnBasis2MergedW416 ++
         candidate27Grouped4930Genus1ColumnBasis2MergedW432 :=
-  by rfl
+  by decide +kernel
 theorem candidate27KernelGrouped4930Genus1ColumnSet2Common :
     (candidate27KernelGrouped4930Genus1Factor29ClassesGroup 2).all
         (fun c ↦

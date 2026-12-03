@@ -46,7 +46,12 @@ theorem candidate23ViaChecked25_084_universal_of_comp {M : Type*} [AddCommGroup 
             hf).trans
         (congrArg (fun H : QuadraticForm ℤ (Fin 4 → ℤ) ↦ H x)
           (matrixSubformCheck_sound chk))
-  exact candidate25IndexedGrouped030Micro_universal_of_comp 19 hc _ transfer
+  apply candidate25IndexedGrouped030Micro_universal_of_comp 19 hc
+    (f.comp candidate23ViaChecked25At084Map.toLin')
+  have targetMatches : (candidate25IndexedGrouped030MicroEntry 19).target = 86 := by
+    decide +kernel
+  rw [targetMatches]
+  exact transfer
 
 /-- The candidate 23 via checked 25 097 map data used in the quadratic-form certificates. -/
 def candidate23ViaChecked25At097Map : Matrix (Fin 4) (Fin 4) ℤ :=
@@ -75,7 +80,12 @@ theorem candidate23ViaChecked25_097_universal_of_comp {M : Type*} [AddCommGroup 
             hf).trans
         (congrArg (fun H : QuadraticForm ℤ (Fin 4 → ℤ) ↦ H x)
           (matrixSubformCheck_sound chk))
-  exact candidate25IndexedFive_universal_of_comp 35 hc _ transfer
+  apply candidate25IndexedFive_universal_of_comp 35 hc
+    (f.comp candidate23ViaChecked25At097Map.toLin')
+  have targetMatches : (candidate25IndexedFiveEntry 35).target = 98 := by
+    decide +kernel
+  rw [targetMatches]
+  exact transfer
 
 /-- The candidate 23 via checked 25 101 map data used in the quadratic-form certificates. -/
 def candidate23ViaChecked25At101Map : Matrix (Fin 4) (Fin 4) ℤ :=
@@ -104,7 +114,12 @@ theorem candidate23ViaChecked25_101_universal_of_comp {M : Type*} [AddCommGroup 
             hf).trans
         (congrArg (fun H : QuadraticForm ℤ (Fin 4 → ℤ) ↦ H x)
           (matrixSubformCheck_sound chk))
-  exact candidate25IndexedFive_universal_of_comp 38 hc _ transfer
+  apply candidate25IndexedFive_universal_of_comp 38 hc
+    (f.comp candidate23ViaChecked25At101Map.toLin')
+  have targetMatches : (candidate25IndexedFiveEntry 38).target = 103 := by
+    decide +kernel
+  rw [targetMatches]
+  exact transfer
 
 /-- The candidate 23 via checked 25 109 map data used in the quadratic-form certificates. -/
 def candidate23ViaChecked25At109Map : Matrix (Fin 4) (Fin 4) ℤ :=
@@ -133,7 +148,12 @@ theorem candidate23ViaChecked25_109_universal_of_comp {M : Type*} [AddCommGroup 
             hf).trans
         (congrArg (fun H : QuadraticForm ℤ (Fin 4 → ℤ) ↦ H x)
           (matrixSubformCheck_sound chk))
-  exact candidate25IndexedGrouped030Micro_universal_of_comp 23 hc _ transfer
+  apply candidate25IndexedGrouped030Micro_universal_of_comp 23 hc
+    (f.comp candidate23ViaChecked25At109Map.toLin')
+  have targetMatches : (candidate25IndexedGrouped030MicroEntry 23).target = 111 := by
+    decide +kernel
+  rw [targetMatches]
+  exact transfer
 
 /-- The candidate 23 via checked 25 112 map data used in the quadratic-form certificates. -/
 def candidate23ViaChecked25At112Map : Matrix (Fin 4) (Fin 4) ℤ :=
@@ -162,6 +182,11 @@ theorem candidate23ViaChecked25_112_universal_of_comp {M : Type*} [AddCommGroup 
             hf).trans
         (congrArg (fun H : QuadraticForm ℤ (Fin 4 → ℤ) ↦ H x)
           (matrixSubformCheck_sound chk))
-  exact candidate25IndexedFive_universal_of_comp 42 hc _ transfer
+  apply candidate25IndexedFive_universal_of_comp 42 hc
+    (f.comp candidate23ViaChecked25At112Map.toLin')
+  have targetMatches : (candidate25IndexedFiveEntry 42).target = 113 := by
+    decide +kernel
+  rw [targetMatches]
+  exact transfer
 
 end Freely290

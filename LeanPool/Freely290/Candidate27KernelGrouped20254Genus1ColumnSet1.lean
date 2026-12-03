@@ -101,7 +101,7 @@ private theorem candidate27KernelGrouped20254Genus1ColumnSet1Partition :
             candidate27Grouped20254Genus1ColumnBasis1W816 ++
           candidate27Grouped20254Genus1ColumnBasis1W832 ++
         candidate27Grouped20254Genus1ColumnBasis1W848 :=
-  by rfl
+  by decide +kernel
 theorem candidate27KernelGrouped20254Genus1ColumnSet1Common :
     (candidate27KernelGrouped20254Genus1Factor41ClassesGroup 1).all
         (fun c ↦

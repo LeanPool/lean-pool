@@ -75,7 +75,8 @@ private theorem candidate26Aux14SharedWindow237Result {n : ℕ} (hs : Squarefree
   have hb := ShiftMaskRow.cost_bound_of_cover candidate26Aux14SharedWindow237Rows candidate26Aux14SharedWindow237Cover candidate26Aux14SharedWindow237Cost 2259096 (by decide +kernel) hr
   apply splitPrimeSharedWindow (r:=r.val) (z:=z) splitPrime26Depth64D3D7 11526 2259096 ![![1, 0, 0, 62], ![0, 1, 0, 11], ![0, 0, 1, 22], ![0, 0, 0, 34]] (by decide +kernel) hs rfl hb hg
   intro hn
-  exact splitPrimeSlices_cover candidate26Aux14SharedWindow237C true 1048576 2259096 3 (by decide) (by decide) candidate26Aux14SharedWindow237Finite hn hs (fun _ ↦ hz) hc
+  exact splitPrimeSlices_cover candidate26Aux14SharedWindow237C true 1048576 2259096 3
+    (by decide) (by decide) candidate26Aux14SharedWindow237Finite hn hs (fun _ ↦ hz) hc
 
 theorem candidate26Aux14SharedWindow237_represents {n : ℕ} (hs : Squarefree n)
     (hz : n % 16 = 14) (hc : n ∉ critical) :

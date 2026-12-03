@@ -21,7 +21,7 @@ namespace Freely290
 variable {M : Type*} [AddCommGroup M]
 
 theorem candidate23FullUpgradeQuadTarget644_universal_of_comp {Q : QuadraticForm ℤ M}
-    (hQ : ∀ x, 0 ≤ Q x) (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    (_ : ∀ x, 0 ≤ Q x) (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (candidate23FullUpgradeQuadTarget 644).toQuadraticForm') :
     Universal Q :=
   by

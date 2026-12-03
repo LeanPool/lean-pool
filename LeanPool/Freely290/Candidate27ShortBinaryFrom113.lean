@@ -52,8 +52,7 @@ private def candidate27ShortBinary113Tail :
     (by
       intro w n
       simp only [candidate27ShortBinary113Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 3, 2, 4, 5, 12, 6, 11] (by decide +kernel) (by decide +kernel)
 
 theorem candidate27ShortBinary113_universal_of_comp {M : Type*} [AddCommGroup M]

@@ -178,7 +178,7 @@ private def candidate27GroupedRadical253Tail :=
       have hr : candidate27RadicalWord1092D546D4Required.testBit r.val = true :=
         by
         rw [candidate27RadicalWord1092D546D4Guard r]
-        simp only [decide_eq_true h2, Bool.and_self]
+        simp only [decide_eq_true h2]
       have hg :=
         detSeventyFourRadicalShiftMasks (by decide)
           candidate27RadicalWord1092D546D4Criterion 1445 1033 (by decide)
@@ -1604,7 +1604,7 @@ private def candidate27GroupedRadical643Tail :=
       have hr : candidate27RadicalWord1092D546D4Required.testBit r.val = true :=
         by
         rw [candidate27RadicalWord1092D546D4Guard r]
-        simp only [decide_eq_true h2, Bool.and_self]
+        simp only [decide_eq_true h2]
       have hg :=
         detSeventyFourRadicalShiftMasks (by decide)
           candidate27RadicalWord1092D546D4Criterion 3005 1033 (by decide)
@@ -2782,7 +2782,7 @@ private def candidate27GroupedRadical812Tail :=
       have hr : candidate27RadicalWord1092D546D4Required.testBit r.val = true :=
         by
         rw [candidate27RadicalWord1092D546D4Guard r]
-        simp only [decide_eq_true h2, Bool.and_self]
+        simp only [decide_eq_true h2]
       have hg :=
         detSeventyFourRadicalShiftMasks (by decide)
           candidate27RadicalWord1092D546D4Criterion 920 1033 (by decide)
