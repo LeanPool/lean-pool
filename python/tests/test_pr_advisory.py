@@ -232,11 +232,12 @@ def test_update_pr_advisory_skips_pr_without_project_changes(
     assert not posted
 
 
-def test_main_treats_comment_post_failure_as_nonblocking(
+def test_main_reports_a_refused_comment_after_trying_every_pull_request(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """GitHub comment-write failures should not fail the advisory workflow."""
+    """A run whose comments are refused must fail, after the other pull requests."""
+    updated: list[int] = []
 
     def fake_update(
         repo_full_name: str,
@@ -247,22 +248,26 @@ def test_main_treats_comment_post_failure_as_nonblocking(
         expected_head: str | None = None,
     ) -> str:
         assert repo_full_name == "acme/pool"
-        assert pr_number == 7
         assert not dry_run
         assert expected_head is None
-        raise subprocess.CalledProcessError(
-            1,
-            ["gh", "api"],
-            stderr="Resource not accessible by integration\n",
-        )
+        updated.append(pr_number)
+        if pr_number == 7:
+            raise subprocess.CalledProcessError(
+                1,
+                ["gh", "api"],
+                stderr="Resource not accessible by integration\n",
+            )
+        return "updated"
 
     monkeypatch.setattr(pr_advisory, "update_pr_advisory", fake_update)
 
-    assert main(["--repo", "acme/pool", "--pr-number", "7"]) == 0
+    arguments = ["--repo", "acme/pool", "--pr-number", "7", "--pr-number", "8"]
+    assert main(arguments) == 1
 
+    assert updated == [7, 8]
     captured = capsys.readouterr()
     assert "PR #7: comment-failed" in captured.out
-    assert "continuing because this workflow is non-blocking" in captured.err
+    assert "PR #8: updated" in captured.out
     assert "Resource not accessible by integration" in captured.err
 
 

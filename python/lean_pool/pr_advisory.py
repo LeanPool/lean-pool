@@ -505,6 +505,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     metadata_cache: dict[str, UpstreamMetadata] = {}
+    failed = False
     for pr_number in pr_numbers:
         try:
             action = update_pr_advisory(
@@ -515,16 +516,19 @@ def main(argv: list[str] | None = None) -> int:
                 expected_head=args.head_sha or args.expected_head,
             )
         except subprocess.CalledProcessError as error:
+            # The other pull requests still get theirs, and the run then fails:
+            # a refusal that only printed went unnoticed for five months.
             print(
                 f"PR #{pr_number}: advisory comment failed; "
-                "continuing because this workflow is non-blocking.",
+                "continuing with the other pull requests.",
                 file=sys.stderr,
             )
             if error.stderr:
                 print(error.stderr, file=sys.stderr)
             action = "comment-failed"
+            failed = True
         print(f"PR #{pr_number}: {action}")
-    return 0
+    return 1 if failed else 0
 
 
 def _resolve_pr_numbers(
