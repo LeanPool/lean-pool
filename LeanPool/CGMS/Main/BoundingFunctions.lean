@@ -11,10 +11,11 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
-# Lemma 11.1 and the calculus of the bounding functions
+# Paulson's `From_11_1` and the calculus of the bounding functions
 
-This file proves `From_11_1`, Lemma 11.1 of the paper, which turns the book algorithm of the
-previous sections into the bound `log₂ (RN k k) / k ≤ ffGGSup μ η`. The proof first builds a `Book`
+This file proves Paulson's `From_11_1`, an Isabelle variant of the paper's Theorem 11.1.
+It yields `log₂ (RN k k) / k ≤ ffGGSup μ η` for `0 < μ ≤ 2/5` with the inner supremum
+of the `ffGG` envelope over `0 ≤ y ≤ 3/4`. The proof first builds a `Book`
 from a colouring with no monochromatic `k`-clique (`from_11_1_setup`), then bounds the number of
 density-boost steps (`from_11_1_s_le_34`), and combines these with the bounds `from_11_1_DD` and
 `from_11_1_le_bigG` into `from_11_1_body`. The theorem `logb_ramseyNumber_div_le_ffGGSup` removes
@@ -34,7 +35,8 @@ Paulson's AFP entry *An Exponential Improvement for Diagonal Ramsey*.
 
 ## Main declarations
 
-* `CGMS.logb_ramseyNumber_div_le_ffGGSup`: Lemma 11.1, `log₂ (RN k k) / k ≤ ffGGSup μ η`.
+* `CGMS.logb_ramseyNumber_div_le_ffGGSup`: Paulson's `From_11_1`,
+  `log₂ (RN k k) / k ≤ ffGGSup μ η`.
 * `CGMS.from_11_1_body`: the same conclusion for a given colouring with red density at least `1/2`.
 * `CGMS.from_11_1_setup`: the construction of a `Book` from such a colouring.
 * `CGMS.Book.from_11_1_s_le_34`: the number of density-boost steps is at most `3k/4`.
@@ -174,11 +176,10 @@ namespace CGMS
 
 open SimpleGraph
 
-/-- **The size conditions of Lemma 11.1.** The numerical hypotheses, all of which hold for every
-large `k`, under which `logb_ramseyNumber_div_le_ffGGSup` bounds `logb 2 R(k, k) / k`: one field
-per hypothesis of
-Isabelle's `From_11_1` (`The_Proof.thy` lines 493–558). For `μ = 2/5` and `η' = 1/2^19` they are
-proved for all large `k` by `CGMS.eventually_sizeConditions`. -/
+/-- **The size conditions of Paulson's `From_11_1`.** Each field gives a numerical hypothesis
+used by `logb_ramseyNumber_div_le_ffGGSup` to bound `logb 2 R(k, k) / k`.
+For `μ = 2/5` and `η' = 1/2^19`, `CGMS.eventually_sizeConditions` proves these hypotheses for
+all sufficiently large `k`. -/
 structure SizeConditions (basis : BookBasis) (μ η' : ℝ) (k : ℕ) : Prop where
   hp0min12 : basis.p0Min ≤ 1 / 2
   bigX71 : BigX71 μ k

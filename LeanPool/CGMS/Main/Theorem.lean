@@ -18,7 +18,7 @@ and all large `k`; here `ε = 1/2000`. It first proves the numerical inequalitie
 `appendixA4` of the paper's appendix A (the "monster calculation"), by a concavity argument that
 replaces
 Isabelle's interval arithmetic. These give the bound `ffGGSup (2/5) 0 ≤ 2 - δ` (`lemma_123`).
-Combined with Lemma 11.1 (`logb_ramseyNumber_div_le_ffGGSup`), this yields
+Combined with Paulson's `From_11_1` (`logb_ramseyNumber_div_le_ffGGSup`), this yields
 `logb_ramseyNumber_div_le_of_sizeConditions` and the conditional form
 `ramseyNumber_diag_le_of_sizeConditions`
 of the theorem, which takes the long list of size conditions on `k` as hypotheses. The last section
@@ -994,8 +994,9 @@ theorem far91_of {γ₀ : ℝ} (hγ₀ : 0 < γ₀) : ∃ L : ℕ, ∀ k l : ℕ
     · rw [hBμ, hBl]; exact (hU _ a _ b c).2.2.1
     · rw [hBk, basisHalf_p0Min]; exact b11
 
-/-- **The size conditions of Theorem 10.1, uniformly.** For every `γ₀ > 0` there is `L` such that
-`BigCloser101 basisHalf l k` holds for all `l ≥ L` and all `k` with `γ₀ ≤ l/(k+l) ≤ 1/5`. -/
+/-- **The uniform size conditions for Paulson's `Closer_10_1`.** For every `γ₀ > 0` there is `L`
+such that `BigCloser101 basisHalf l k` holds for all `l ≥ L` and all `k) with
+`γ₀ ≤ l/(k+l) ≤ 1/5`. -/
 theorem closer101_of_ge {γ₀ : ℝ} (hγ₀ : 0 < γ₀) : ∃ L : ℕ, ∀ k l : ℕ, L ≤ l →
     γ₀ ≤ (l : ℝ) / ((k : ℝ) + l) → (l : ℝ) / ((k : ℝ) + l) ≤ 1 / 5 →
     BigCloser101 basisHalf l k := by

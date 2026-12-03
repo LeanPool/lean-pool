@@ -18,10 +18,10 @@ import LeanPool.CGMS.ForMathlib.SimpleGraph
 /-!
 # Paulson's `Closer_10_2` and its use in `Closer_10_1`
 
-Paulson's `Closer_10_2` is the Isabelle version of Lemma 10.2. It is the analogue of
-`Far_9_2` for the colouring
-"closer to the diagonal": a colouring with no Red `k`-clique and no Blue `l`-clique cannot have
-Red density at least `1-γ` when `γ ≤ 1/5`. Its proof (`Closer_10_2_aux`) builds a `Book` with
+Paulson's `Closer_10_2` is the Isabelle version of Lemma 10.2. With the stated size conditions,
+a colouring with at least `exp(-k / 200) · C(k+l, l)` vertices and red density at least `1-γ`
+has a red `k`-clique or a blue `l`-clique, where `1/10 ≤ γ := l/(k+l) ≤ 1/5`.
+Its proof (`Closer_10_2_aux`) builds a `Book` with
 `toBook` and combines the bound on the number of red steps (`card_redSteps_ge_far`), the lower
 bound on
 `card (ySeq halted_point)` (`card_ySeq_halted_ge_far`) and `off_diagonal_conclusion`, with a case

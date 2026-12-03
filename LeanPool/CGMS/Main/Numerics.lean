@@ -11,16 +11,16 @@ import LeanPool.CGMS.Ramsey.Bounds
 import LeanPool.CGMS.ForMathlib.Analysis
 
 /-!
-# Numerical lemmas for Lemma 11.1 and the size conditions `hok111_le` and `hxsmall`
+# Numerical lemmas for Paulson's `From_11_1` and its later use
 
-This file contains the numerical and real-analytic ingredients of the final step of the proof,
-Lemma 11.1, on the way to Theorem 1.1. It first shows that the `o(k)` error terms combine to give
+This file contains the numerical and real-analytic ingredients of Paulson's `From_11_1`,
+his variant of Theorem 11.1. It first shows that the `o(k)` error terms combine to give
 the hypothesis `hok111_le` of `ramseyNumber_diag_le_of_sizeConditions` for all large `k`, and
-proves the numerical facts that the
-size condition `BigCloser101` (Theorem 10.1) assumes, uniformly in the parameter `γ`; these are the
-ingredients of the remaining hypothesis `hxsmall`. It then proves the finite inequalities
+proves Paulson's size conditions for `Closer_10_1`, expressed as `BigCloser101`, uniformly in
+the parameter `γ`. These give the remaining hypothesis `hxsmall`. It then proves the inequalities
 `FF k x y ≤ f1 x y`, `f1 x y ≤ 1.9` for `x ∈ [0.99, 1]`, and `bigF k x y ≤ f2 x y + ...` for
-`x ∈ [3/4, 1]` (the latter from Theorem 10.1), and assembles them with the bounds of the previous
+`x ∈ [3/4, 1]`. The last inequality uses Paulson's `Closer_10_1_unconditional` and its correction
+function. The file assembles these inequalities with the bounds of the previous
 file into the core inequality `log₂ (n + 1) / k ≤ ffGGSup μ η` of `From_11_1_Body`.
 
 This file translates part of the Isabelle theory `The_Proof.thy` (lines 136–496) from L. C.

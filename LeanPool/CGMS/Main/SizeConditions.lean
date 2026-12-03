@@ -25,7 +25,8 @@ function `binEntropyTwo` in base `2` and its basic properties, the bound `log₂
 binEntropyTwo (b / a)`
 (`logb_choose_le_mul_binEntropy`), the auxiliary functions `gg`, `f1`, `f2`, `ff`, `ffGG`, and the
 two consequences
-`from_11_1_DD` and `from_11_1_le_bigG` of Lemmas 11.2 and 11.3 used in the proof of Lemma 11.1.
+`from_11_1_DD` and `from_11_1_le_bigG` used to prove Paulson's `From_11_1`, his variant of
+Theorem 11.1.
 
 This file translates part of the Isabelle theory `The_Proof.thy` (lines 10–558) from L. C.
 Paulson's AFP entry *An Exponential Improvement for Diagonal Ramsey*.

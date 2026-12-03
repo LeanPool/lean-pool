@@ -12,9 +12,10 @@ import Mathlib.Tactic.Positivity.Finset
 /-!
 # Lemma 9.2: far from the diagonal
 
-Lemma 9.2 of the paper (`Far_9_2` in Isabelle) says that a colouring with no Red `k`-clique and no
-Blue `l`-clique cannot have Red density at least `1-γ-η` (with `γ := l/(k+l) ≤ 1/10` and
-`η ≤ γ/15`). The proof builds a `Book` inside the colouring (`toBook`) and then derives a
+Paulson's Isabelle version of Lemma 9.2 is `Far_9_2`. With the stated size conditions, a colouring
+with at least `exp(-γ k / 20) · C(k+l, l)` vertices and red density at least `1-γ-η` has a red
+`k`-clique or a blue `l`-clique, where `γ := l/(k+l) ≤ 1/10` and `0 ≤ η ≤ γ/15`.
+The proof builds a `Book` inside the colouring (`toBook`) and then derives a
 contradiction by combining the bound on the number of red steps (`card_redSteps_ge_far`), the lower
 bound on
 `card (ySeq halted_point)` (`card_ySeq_halted_ge_far`, which uses the binomial estimate

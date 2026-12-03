@@ -22,6 +22,10 @@ Main declarations: `SimpleGraph.ramseyNumber_le_four_sub_pow`,
   `SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_fifth`
 Tags: Ramsey-theory, extremal-combinatorics, simple-graphs
 MSC: 05C55, 05D10
+
+In `CGMS.Asymptotics`, the real root-sequence and limsup formulations were added in Lean.
+The two off-diagonal corollaries there use Lawrence C. Paulson's `Closer_10_1` from the
+Archive of Formal Proofs. The upstream notice is reproduced below.
 -/
 
 /-

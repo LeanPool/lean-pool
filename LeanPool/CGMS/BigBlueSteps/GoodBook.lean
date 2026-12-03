@@ -21,7 +21,7 @@ uniformly for `μ` in a compact interval (`eventually_bigBlue41`).
 The proof of `Blue_4_1` then proceeds as in the paper. One extracts a seed blue clique `U` of size
 `m` (see `CGMS.BigBlueSteps.BlueBook`), bounds the density `σ` of blue edges between `U` and
 `X ∖ U` from below, applies the exponential estimate `fact_D1_73` and Jensen's inequality for the
-convex function `mbinomial` to obtain inequality `(11)` of the paper, and finally finds, by an
+convex function `mbinomial` to obtain inequality `(11)` in arXiv v1 (`(13)` in v2), and finds, by an
 averaging argument, a `b`-subset `A` of `U` whose common blue neighbourhood in `X ∖ U` is large
 enough for `(A, Int_NB A)` to be a good blue book.
 
@@ -34,7 +34,7 @@ Paulson's AFP entry *An Exponential Improvement for Diagonal Ramsey*.
 * `CGMS.eventually_bigBlue41`: `BigBlue41 μ l` holds eventually, uniformly for `μ ∈ [μ0, μ1]`.
 * `CGMS.Book.blue41_ble`: the inequality `b ≤ σ m / 2`.
 * `CGMS.Book.blue41_phi_ge`: the Jensen bound for the sum `Φ`.
-* `CGMS.Book.blue41_eq11`: inequality `(11)` of the paper.
+* `CGMS.Book.blue41_eq11`: inequality `(11)` in arXiv v1 (`(13)` in v2).
 * `CGMS.Book.blue41_exists_intNB_ge`: the averaging step.
 * `CGMS.Book.exists_goodBlueBook_card_ge`: **Lemma 4.1**, the existence of a good blue book.
 
@@ -42,6 +42,7 @@ Paulson's AFP entry *An Exponential Improvement for Diagonal Ramsey*.
 
 * [M. Campos, S. Griffiths, R. Morris and J. Sahasrabudhe, *An exponential improvement for
   diagonal Ramsey*](https://doi.org/10.4007/annals.2026.203.3.4)
+* [CGMS, arXiv v1](https://arxiv.org/pdf/2303.09521v1) for the equation numbers in this file.
 * [L. C. Paulson, *An Exponential Improvement for Diagonal Ramsey*, Archive of Formal Proofs,
   2024](https://isa-afp.org/entries/Diagonal_Ramsey.html)
 -/
@@ -580,12 +581,12 @@ end CGMS
 end Blue41Phi
 
 /-!
-### `Blue_4_1`, part 8: inequality `(11)`
+### `Blue_4_1`, part 8: inequality `(11)` in arXiv v1
 
 Lean counterpart of assembling Isabelle's `mult_mono` block
 (`blue41_mult_mono`), `Fact_D1_73`'s lower bound
 (`fact_D1_73_lower`), and the `Φ`-sum convexity bound
-(`blue41_phi_ge`) into inequality `(11)`:
+(`blue41_phi_ge`) into inequality `(11)` in arXiv v1:
 `μ^b/2 · card X ≤ Φ / (m choose b)`
 (`Big_Blue_Steps.thy` lines 553–577).
 -/
@@ -755,7 +756,7 @@ end Blue41Existence
 Lean counterpart of the final assembly step inside Isabelle's `Blue_4_1`
 (`Big_Blue_Steps.thy` lines 630–692): given a witness `A ∈ nsets U b`
 with `Φ/(m choose b) ≤ card(Int_NB A)` (`blue41_exists_intNB_ge`) and
-inequality `(11)` (`blue41_eq11`), `(A, Int_NB A)` is a good blue book
+inequality `(11)` in arXiv v1 (`blue41_eq11`), `(A, Int_NB A)` is a good blue book
 for `X`.
 -/
 
@@ -770,7 +771,7 @@ namespace Book
 variable (B : Book)
 
 /-- **Assembling a good blue book from an averaging witness.** Given `A ⊆
-U` of size `b` with `card(Int_NB A)` above inequality `(11)`'s bound,
+U` of size `b` with `card(Int_NB A)` above the bound in inequality `(11)` of arXiv v1,
 `(A, Int_NB A)` is a good blue book for `X`. Lean counterpart of the
 final assembly inside Isabelle's `Blue_4_1` (`Big_Blue_Steps.thy` lines
 630–670). -/

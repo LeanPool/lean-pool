@@ -673,11 +673,12 @@ end CGMS
 end Blue41CardBound
 
 /-!
-### Fact D1, equation (73): the exponential sandwich
+### Fact D1 of arXiv v1: the exponential bounds
 
-Lean counterpart of Isabelle's `Fact_D1_73` (`Big_Blue_Steps.thy` lines
-147–210; "fact 4.2 (page 11) as well as equation (73), page 55" of the paper):
-for `0 < σ ≤ 1` and `b ≤ σm/2`,
+Lean counterpart of Isabelle's `Fact_D1_73` (`Big_Blue_Steps.thy`, lines 147–210).
+This is the exponential estimate in Fact 4.2 and equation (73) of
+[CGMS, arXiv v1](https://arxiv.org/pdf/2303.09521v1), numbered (77) in v2.
+The hypotheses below are `0 < σ ≤ 1` and `b ≤ σm/2`.
 -/
 
 section FactD173
@@ -721,7 +722,7 @@ private lemma fact_D1_73_eq {σ : ℝ} {m b : ℕ} (hσ0 : 0 < σ) (hbm : (b : �
   rw [← fact_D1_73_aux hσ0 hbm]
   field_simp
 
-/-- **The upper bound half of Fact D1, equation (73).** Lean counterpart of
+/-- **The upper bound half of Fact D1, equation (73) in arXiv v1.** Lean counterpart of
 the `upper` fact inside Isabelle's `Fact_D1_73` (`Big_Blue_Steps.thy` lines
 165–172). -/
 private theorem fact_D1_73_upper {σ : ℝ} {m b : ℕ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1)
@@ -741,7 +742,7 @@ private theorem fact_D1_73_upper {σ : ℝ} {m b : ℕ} (hσ0 : 0 < σ) (hσ1 : 
       ≤ σ ^ b * 1 * (m.choose b : ℝ) := by gcongr
     _ = σ ^ b * (m.choose b : ℝ) := by rw [mul_one]
 
-/-- **The lower bound half of Fact D1, equation (73).** Lean counterpart of
+/-- **The lower bound half of Fact D1, equation (73) in arXiv v1.** Lean counterpart of
 the `lower` fact inside Isabelle's `Fact_D1_73` (`Big_Blue_Steps.thy` lines
 193–207). -/
 theorem fact_D1_73_lower {σ : ℝ} {m b : ℕ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1)
@@ -765,7 +766,7 @@ theorem fact_D1_73_lower {σ : ℝ} {m b : ℕ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1
       = σ ^ b * Real.exp (-(b : ℝ) ^ 2 / (σ * m)) * (m.choose b : ℝ) := by ring
     _ ≤ _ := by gcongr
 
-/-- **Fact D1, equation (73).** Lean counterpart of Isabelle's `Fact_D1_73`
+/-- **Fact D1, equation (73) in arXiv v1.** Lean counterpart of Isabelle's `Fact_D1_73`
 (`Big_Blue_Steps.thy` lines 147–210), combining `fact_D1_73_upper` and
 `fact_D1_73_lower`. -/
 private theorem fact_D1_73 {σ : ℝ} {m b : ℕ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1)
