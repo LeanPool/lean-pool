@@ -60,7 +60,7 @@ def packedCandidate27OrdinaryCriterion20254Mask : ℕ :=
       0x0030500010003020040800040520000202040082a40014890042001840008c00,
       0x40a0001400e44228085002081000000028880040000902000200208000100020
     ]
-private theorem packedCandidate27OrdinaryCriterion20254Checked :
+theorem packedCandidate27OrdinaryCriterion20254Checked :
     packedCandidate27OrdinaryCriterion20254Mask =
       normResidueBits
         candidate27KernelGrouped20254Genus1AcceptedResidues :=

@@ -318,7 +318,7 @@ theorem candidate27RadicalWord10556D5278D4Values (r : Fin 21112) :
             candidate27RadicalWord10556D5278D4Part1
         by decide +kernel,
       Nat.testBit_or, candidate27RadicalWord10556D5278D4Part0Valid r,
-      candidate27RadicalWord10556D5278D4Part1Valid r] <;>
+      candidate27RadicalWord10556D5278D4Part1Valid r];
     rfl
 private def candidate27RadicalWord10556D5278D4Except4 :=
   freelyPackedNat%[

@@ -118,6 +118,6 @@ theorem candidate27NaturalNorm20254Valid (x : ℕ) :
     change (((((1 : ℕ) : ℤ) * (x : ℤ)) % ((10127 : ℕ) : ℤ)).toNat) = _
     rw [← Nat.cast_mul]
     exact Int.toNat_emod (Int.natCast_nonneg _) (by decide)
-  rw [he] <;> simp only [one_mul, candidate27NaturalNorm20254Word]
+  rw [he]; simp only [one_mul, candidate27NaturalNorm20254Word]
 
 end Freely290
