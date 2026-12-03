@@ -91,7 +91,6 @@ def candidate23BundledGrouped286CosetTail (c : Candidate23FullUpgradeCode) (d : 
     apply candidate23_represents_of_prime_coset c (h : ℤ) y
     rw [hy, hd, Nat.cast_mul, Nat.cast_sub ht]
     dsimp [t]
-
     ring
 
 end Freely290

@@ -20,7 +20,7 @@ namespace Freely290
 short list whose intersections with the third factor have been checked. -/
 theorem groupedJointSet_of_exception_masks {count : ℕ} (base : ℕ) (exceptions as bs cs : List ℕ)
     (hbase : cs.all (fun c ↦ (base &&& c) == base) = true)
-    (bounded : as.all (fun a ↦ decide (a < 2^count)) = true)
+    (bounded : as.all (fun a ↦ decide (a < 2 ^ count)) = true)
     (pairs : as.all (fun a ↦ bs.all fun b ↦ (a &&& b &&& base != 0) ||
       exceptions.contains (a &&& b)) = true)
     (covered : exceptions.all (fun e ↦ cs.all fun c ↦ (e &&& c != 0)) = true) :

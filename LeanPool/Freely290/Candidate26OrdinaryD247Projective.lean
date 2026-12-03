@@ -24,7 +24,7 @@ theorem candidate26OrdinaryD247Projective_represents {n : ℕ}
     (hg : (((17 * n : ℕ) : ℤ) % 247) ∈ candidate26OrdinaryD247Good)
     (hn : Represents oneOneTwo (17 * n)) : Represents candidate26FullSeed n :=
   by
-  letI : Fact (Nat.Prime 17) := ⟨by decide⟩
+  let : Fact (Nat.Prime 17) := ⟨by decide⟩
   apply
     splitPrimeOrdinary_orbit_transfer (p := 17) (d := 247) candidate26FullSeedMatrix
       candidate26OrdinaryD247Good candidate26OrdinaryD247Size

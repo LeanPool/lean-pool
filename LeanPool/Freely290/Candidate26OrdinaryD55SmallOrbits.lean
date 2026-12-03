@@ -24,7 +24,7 @@ theorem candidate26OrdinaryD55SmallOrbits_represents {n : ℕ}
     (hg : (((17 * n : ℕ) : ℤ) % 55) ∈ candidate26OrdinaryD55SmallOrbitsGood)
     (hn : Represents oneOneTwo (17 * n)) : Represents candidate26FullSeed n :=
   by
-  letI : Fact (Nat.Prime 17) := ⟨by decide⟩
+  let : Fact (Nat.Prime 17) := ⟨by decide⟩
   apply
     splitPrimeOrdinary_orbit_transfer (p := 17) (d := 55) candidate26FullSeedMatrix
       candidate26OrdinaryD55SmallOrbitsGood candidate26OrdinaryD55SmallOrbitsSize

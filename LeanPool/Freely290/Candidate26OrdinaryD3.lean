@@ -39,7 +39,7 @@ theorem candidate26OrdinaryD3_represents {n : ℕ}
     (hg : (((17 * n : ℕ) : ℤ) % 3) ∈ ([0, 1] : List ℤ))
     (hn : Represents oneOneTwo (17 * n)) : Represents candidate26FullSeed n :=
   by
-  letI : Fact (Nat.Prime 17) := ⟨by decide⟩
+  let : Fact (Nat.Prime 17) := ⟨by decide⟩
   apply
     splitPrimeOrdinary_transfer (p := 17) (d := 3) (by decide) (by intros; omega)
       candidate26FullSeedMatrix [0, 1] candidate26OrdinaryD3Frames

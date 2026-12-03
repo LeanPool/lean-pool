@@ -20,8 +20,8 @@ Finite checks and representation data for escalation candidate 28.
 namespace Freely290
 
 theorem candidate28OrdinaryD5SmallOrbitsLine1Div {m : ℕ} (x : Fin 3 → ℤ)
-    (hx : splitPrimeOrdinaryMatrix.toQuadraticForm' x = (m : ℤ))
-    (hg : (m : ℤ) % 5 ∈ candidate28OrdinaryD5SmallOrbitsGood) :
+    (_ : splitPrimeOrdinaryMatrix.toQuadraticForm' x = (m : ℤ))
+    (_ : (m : ℤ) % 5 ∈ candidate28OrdinaryD5SmallOrbitsGood) :
     ∃ j, residueDivisibilityCheck (candidate28OrdinaryD5SmallOrbitsF1 j) 5 x = true :=
   by
   refine ⟨0, decide_eq_true ?_⟩

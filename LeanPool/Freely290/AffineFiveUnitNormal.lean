@@ -50,7 +50,6 @@ theorem affineFive_normalize_unit (x y z : ℤ) (h : ℕ) (hu : (h : ZMod 5) ≠
     ⟨hx, hy, hz⟩ | ⟨hx, hy, hz⟩ | ⟨hx, hy, hz⟩ | ⟨hx, hy, hz⟩ | ⟨hx, hy, hz⟩ |
     ⟨hx, hy, hz⟩ | ⟨hx, hy, hz⟩ | ⟨hx, hy, hz⟩ | ⟨hx, hy, hz⟩ | ⟨hx, hy, hz⟩ := mem
   · refine ⟨y, z, x, by ring, Or.inl ?_⟩
-
     rw [eqv x, eqv y, eqv z, hx, hy, hz]
     generalize (h : ZMod 5) = u
     revert u

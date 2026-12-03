@@ -27,7 +27,7 @@ variable {M : Type*} [AddCommGroup M]
 
 theorem candidate32FullUpgradeDispatchBlock00 {Q : QuadraticForm ℤ M} (hQ : ∀ x, 0 ≤ Q x)
     (hchecks : Checks Q critical)
-    (openCases :
+    (_ :
       ∀ i : Fin 481,
         candidate32FullUpgradeRemainingTarget i = true → Candidate32TargetConclusion Q i)
     (j : Fin 16) (hj : 0 + j.val < 481) : Candidate32TargetConclusion Q ⟨0 + j.val, hj⟩ :=

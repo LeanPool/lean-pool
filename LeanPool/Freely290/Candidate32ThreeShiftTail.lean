@@ -130,7 +130,7 @@ theorem candidate32ThreeRow {c : OneTwoFiveNeighborThirtyTwoUpgradeCode} {e t : 
     by
     dsimp only [m]
     rw [Nat.cast_sub hv]
-    push_cast <;> rfl
+    push_cast; rfl
   obtain ⟨hl, hprime⟩ := hg
   change (-(v : ℤ)) % 3 = 2 ∨ (3 ∣ P ∧ (3 * ((n % P : ℕ) : ℤ) - (v : ℤ)) % 9 = 0) at hl
   have hloc : m % 3 = 2 ∨ m % 9 = 0 := by rcases hP with rfl | rfl <;> omega

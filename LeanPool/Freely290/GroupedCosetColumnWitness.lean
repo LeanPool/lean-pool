@@ -18,12 +18,12 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 namespace Freely290
 
 private theorem grouped_two_entries {xs : List ℕ} {a b : ℕ}
-    (ha : a ∈ xs) (hb : b ∈ xs) (hne : a≠b) : 2≤xs.length := by
+    (ha : a ∈ xs) (hb : b ∈ xs) (hne : a ≠ b) : 2 ≤ xs.length := by
   cases xs with
   | nil => simp at ha
   | cons z tail =>
     cases tail with
-    | nil => simp only [List.mem_cons,List.not_mem_nil,or_false] at ha hb; exact (hne (ha.trans
+    | nil => simp only [List.mem_cons, List.not_mem_nil, or_false] at ha hb; exact (hne (ha.trans
       hb.symm)).elim
     | cons y ys => simp
 

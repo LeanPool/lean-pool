@@ -30,7 +30,7 @@ private theorem groupedPairNonzero_of_subset {a b u : ℕ}
 filtered lists only retain masks that can miss the other factor's common bits. -/
 theorem groupedPairCheck_of_pruned {count : ℕ} (commonA commonB : ℕ)
     (as bs restA restB : List ℕ)
-    (ha : as.all (fun a ↦ decide (a < 2^count)) = true)
+    (ha : as.all (fun a ↦ decide (a < 2 ^ count)) = true)
     (ca : as.all (fun a ↦ (commonA &&& a) == commonA) = true)
     (cb : bs.all (fun b ↦ (commonB &&& b) == commonB) = true)
     (ea : restA = as.filter (fun a ↦ (a &&& commonB) == 0))

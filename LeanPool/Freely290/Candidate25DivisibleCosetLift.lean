@@ -20,7 +20,7 @@ Finite checks and representation data for escalation candidate 25.
 namespace Freely290
 
 theorem candidate25DivisibleSeedBridge : matrixSubformCheck candidate25FullSeedMatrix
-    (detFiftyEightFamilySources 0) ![![1, 0, 0], ![0, 1, 0], ![0, 0, 1]] = true := by decide + kernel
+    (detFiftyEightFamilySources 0) ![![1, 0, 0], ![0, 1, 0], ![0, 0, 1]] = true := by decide +kernel
 
 theorem candidate25DivisibleCosetLift (c : Candidate25FullUpgradeCode) (D : ℕ)
     (hd : candidate25FullUpgradeDelta c = 29 * (D : ℤ))

@@ -23,12 +23,12 @@ theorem candidate23DivisibleSeedBridge : matrixSubformCheck candidate23FullSeedM
     (detSixtyTwoFamilySources 0) ![![1, 0, 1], ![0, -1, 0], ![0, 0, 1]] = true := by decide +kernel
 
 theorem candidate23DivisibleCosetLift (c : Candidate23FullUpgradeCode) (D : ℕ)
-    (hd : candidate23FullUpgradeDelta c = 31*(D : ℤ))
-    {n h : ℕ} (ht : D*h^2 ≤ n) (hn : Represents candidate23FullSeed (n-D*h^2)) :
+    (hd : candidate23FullUpgradeDelta c = 31 * (D : ℤ))
+    {n h : ℕ} (ht : D * h ^ 2 ≤ n) (hn : Represents candidate23FullSeed (n - D * h ^ 2)) :
     Represents (candidate23FullUpgradeForm c) n := by
-  obtain ⟨x,hx⟩ := hn
+  obtain ⟨x, hx⟩ := hn
   apply candidate23_represents_of_prime_coset c (h : ℤ) ((31 : ℤ) • x)
-  rw [QuadraticMap.map_smul,hx,hd,Nat.cast_sub ht]
+  rw [QuadraticMap.map_smul, hx, hd, Nat.cast_sub ht]
   simp only [smul_eq_mul]
   push_cast
   ring

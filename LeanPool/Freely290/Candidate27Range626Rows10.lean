@@ -41,7 +41,6 @@ theorem candidate27Range626ActivePart30Valid :
     candidate27Range626ActivePart30.all candidate27Range626ActiveTest = true :=
   by
   change (candidate27Range626ActivePart30Values0).all candidate27Range626ActiveTest = true
-  simp only [List.all_append, candidate27Range626ActivePart30Values0Checked,
-    Bool.and_self]
+  exact candidate27Range626ActivePart30Values0Checked
 
 end Freely290

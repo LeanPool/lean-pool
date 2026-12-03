@@ -119,13 +119,8 @@ private theorem candidate25BinaryWindow847Cost
     (r : Fin candidate25TwentyNineCritical847Tail.toPeriodicShiftTail.period) :
     candidate25TwentyNineCritical847Tail.toPeriodicShiftTail.cost r ≤ 11600 :=
   by
-  change
-    29 * 1 *
-        (twentyNineNaturalShift candidate25TwentyNineCritical847UnitRows
-            candidate25TwentyNineCritical847MultipleRows r.val) ^
-          2 ≤
-      11600
-  exact
+  simpa only [TwentyNineMultipleNaturalTailCertificate.toPeriodicShiftTail,
+    candidate25TwentyNineCritical847Tail] using
     Nat.mul_le_mul_left (29 * 1)
       (Nat.pow_le_pow_left (candidate25BinaryWindow847ShiftBound r.val) 2)
 

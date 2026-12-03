@@ -47,7 +47,6 @@ private theorem plus (k h : ℕ) (hr : Represents candidate23FullSeed k) :
   rw [← matrixValue_eq_form]
   simp [target, matrixValue, Fin.sum_univ_succ]
   rw [candidate23FullSeed_apply] at hx
-
   linear_combination hx
 
 private def candidate23FullWindow962Shape : SplitBinaryQuartic :=
@@ -80,6 +79,10 @@ private theorem finite (n : ℕ) (h : n < 40176) : Represents target.toQuadratic
     sharedBinaryWindowBasisR256Via512 candidate23FullWindow962Pairs 40176
     candidate23FullWindow962Check h
 
+private theorem localGood_congr {x y : ℤ} (congruent : x % 21 = y % 21) :
+    PrimeCosetLocalGood good 21 x = PrimeCosetLocalGood good 21 y :=
+  congrArg (fun residue : ℤ ↦ good.contains residue.toNat) congruent
+
 private theorem unitRep {n : ℕ} (hn : n % 31 ≠ 0) :
     Represents target.toQuadraticForm' n :=
   by
@@ -107,7 +110,7 @@ private theorem unitRep {n : ℕ} (hn : n % 31 ≠ 0) :
         (seed _ hgood (detSixtyTwo_represents_in_family_of_unit hnt))
   · exact finite n (by nlinarith [Nat.pow_le_pow_left hh 2, lt_of_not_ge ht])
 
-private theorem ramifiedRep {k : ℕ} (hk : k%31 ≠ 0) : Represents target.toQuadraticForm' (31*k)
+private theorem ramifiedRep {k : ℕ} (hk : k % 31 ≠ 0) : Represents target.toQuadraticForm' (31*k)
   := by
   let r : Fin 651 := ⟨k%651,by omega⟩
   let h := hr r.val
@@ -122,10 +125,8 @@ private theorem ramifiedRep {k : ℕ} (hk : k%31 ≠ 0) : Represents target.toQu
       rwa [hmod]
     have hres : ((31*(k-h^2) : ℕ) : ℤ)%21 = (31*((r.val : ℤ)-(h : ℤ)^2))%21 := by
       push_cast [Nat.cast_sub ht]; dsimp [r]; omega
-    have hgood : PrimeCosetLocalGood good 21 ((31*(k-h^2) : ℕ):ℤ) = true := by
-      change good.contains ((((31*(k-h^2) : ℕ) : ℤ) % 21).toNat) = true
-      rw [hres]
-      exact hg
+    have hgood : PrimeCosetLocalGood good 21 ((31 * (k - h ^ 2) : ℕ) : ℤ) = true := by
+      exact (localGood_congr hres).trans hg
     have hn := plus (31*(k-h^2)) h (seed _ hgood
       (detSixtyTwo_represents_in_family_of_thirty_one_mul hq'))
     rwa [← Nat.mul_add, Nat.sub_add_cancel ht] at hn

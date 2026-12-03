@@ -23,7 +23,7 @@ namespace Freely290
 variable {M : Type*} [AddCommGroup M]
 
 theorem candidate32GroupedQuadTarget298_universal_of_comp {Q : QuadraticForm ℤ M}
-    (hQ : ∀ x, 0 ≤ Q x) (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    (_ : ∀ x, 0 ≤ Q x) (_ : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (candidate32FullUpgradeQuadTarget 298).toQuadraticForm') :
     Universal Q :=
   by
@@ -44,7 +44,7 @@ theorem candidate32GroupedQuadTarget298_universal_of_comp {Q : QuadraticForm ℤ
       candidate32RationalExample11Chamber_universal
 
 theorem candidate32GroupedQuadTarget299_universal_of_comp {Q : QuadraticForm ℤ M}
-    (hQ : ∀ x, 0 ≤ Q x) (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    (_ : ∀ x, 0 ≤ Q x) (_ : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (candidate32FullUpgradeQuadTarget 299).toQuadraticForm') :
     Universal Q :=
   by

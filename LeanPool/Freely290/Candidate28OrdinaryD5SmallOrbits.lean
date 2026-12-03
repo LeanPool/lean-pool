@@ -23,7 +23,7 @@ theorem candidate28OrdinaryD5SmallOrbits_represents {n : ℕ}
     (hg : (((19 * n : ℕ) : ℤ) % 5) ∈ candidate28OrdinaryD5SmallOrbitsGood)
     (hn : Represents oneOneTwo (19 * n)) : Represents candidate28FullSeed n :=
   by
-  letI : Fact (Nat.Prime 19) := ⟨by decide⟩
+  let : Fact (Nat.Prime 19) := ⟨by decide⟩
   apply
     splitPrimeOrdinary_orbit_transfer (p := 19) (d := 5) candidate28FullSeedMatrix
       candidate28OrdinaryD5SmallOrbitsGood candidate28OrdinaryD5SmallOrbitsSize

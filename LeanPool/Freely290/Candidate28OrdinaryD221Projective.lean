@@ -23,7 +23,7 @@ theorem candidate28OrdinaryD221Projective_represents {n : ℕ}
     (hg : (((19 * n : ℕ) : ℤ) % 221) ∈ candidate28OrdinaryD221Good)
     (hn : Represents oneOneTwo (19 * n)) : Represents candidate28FullSeed n :=
   by
-  letI : Fact (Nat.Prime 19) := ⟨by decide⟩
+  let : Fact (Nat.Prime 19) := ⟨by decide⟩
   apply
     splitPrimeOrdinary_orbit_transfer (p := 19) (d := 221) candidate28FullSeedMatrix
       candidate28OrdinaryD221Good candidate28OrdinaryD221Size

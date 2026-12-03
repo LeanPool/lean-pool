@@ -21,7 +21,7 @@ namespace Freely290
 variable {M : Type*} [AddCommGroup M]
 
 theorem candidate32GroupedQuadTarget134_universal_of_comp {Q : QuadraticForm ℤ M}
-    (hQ : ∀ x, 0 ≤ Q x) (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    (_ : ∀ x, 0 ≤ Q x) (_ : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (candidate32FullUpgradeQuadTarget 134).toQuadraticForm') : Universal Q := by
   have hh : Q.comp f = oneTwoFiveNeighborThirtyTwoUpgradeForm (2, 9, 24) := hf.trans
     (matrixQuadraticEqCheck_sound (A := candidate32FullUpgradeQuadTarget 134)
@@ -31,7 +31,7 @@ theorem candidate32GroupedQuadTarget134_universal_of_comp {Q : QuadraticForm ℤ
   exact candidate32CosetParity014_universal
 
 theorem candidate32GroupedQuadTarget140_universal_of_comp {Q : QuadraticForm ℤ M}
-    (hQ : ∀ x, 0 ≤ Q x) (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    (_ : ∀ x, 0 ≤ Q x) (_ : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (candidate32FullUpgradeQuadTarget 140).toQuadraticForm') : Universal Q := by
   have hh : Q.comp f = oneTwoFiveNeighborThirtyTwoUpgradeForm (4, 5, 26) := hf.trans
     (matrixQuadraticEqCheck_sound (A := candidate32FullUpgradeQuadTarget 140)

@@ -68,7 +68,7 @@ theorem candidate27NaturalWord260D130D4Values (r : Fin 520) :
           candidate27NaturalWord260D130D4Part0 ||| candidate27NaturalWord260D130D4Part1
         by decide +kernel,
       Nat.testBit_or, candidate27NaturalWord260D130D4Part0Valid r,
-      candidate27NaturalWord260D130D4Part1Valid r] <;>
+      candidate27NaturalWord260D130D4Part1Valid r];
     rfl
 private def candidate27NaturalWord260D130D4Except4 :=
   0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee

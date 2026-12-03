@@ -36,11 +36,11 @@ def candidate32PairCoset150Tail :
       intro n hs hb hn
       cases hc : candidate32PairCoset150Choice n
       · apply candidate32PairCoset150LeftRep n hs
-        · simpa only [candidate32PairCoset150Choice_mod, hc, Bool.false_eq_true, if_false,
-            if_true] using hb
+        · simpa only [candidate32PairCoset150Choice_mod, hc, Bool.false_eq_true, ite_false,
+            ite_true] using hb
         · simp [candidate32PairCoset150LeftEligible, hn, hc]
       · apply candidate32PairCoset150RightRep n hs
-        · simpa only [candidate32PairCoset150Choice_mod, hc, Bool.false_eq_true, if_false,
-            if_true] using hb
+        · simpa only [candidate32PairCoset150Choice_mod, hc, Bool.false_eq_true, ite_false,
+            ite_true] using hb
         · simp [candidate32PairCoset150RightEligible, hn, hc])
 end Freely290
