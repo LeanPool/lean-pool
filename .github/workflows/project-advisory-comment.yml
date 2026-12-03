@@ -32,8 +32,12 @@ permissions:
   pull-requests: read
 
 concurrency:
+  # One writer at a time per pull request, manual runs included. A guard run
+  # names its pull request only for branches of this repository; runs for a
+  # fork's branch are serialized by that branch instead.
   group: >-
     project-advisory-comment-${{ inputs.pr_number ||
+      github.event.workflow_run.pull_requests[0].number ||
       github.event.workflow_run.head_branch && format('{0}:{1}',
       github.event.workflow_run.head_repository.full_name,
       github.event.workflow_run.head_branch) || github.run_id }}

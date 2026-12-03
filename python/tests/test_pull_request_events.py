@@ -77,3 +77,12 @@ def test_advisory_passes_the_guarded_head_to_the_worker_as_data() -> None:
     # Expressions are expanded into the script text before the shell reads it.
     for step in steps:
         assert "${{" not in step.get("run", ""), step.get("name")
+
+
+def test_advisory_writers_share_a_group_per_pull_request() -> None:
+    """Two runs that both find no sticky comment would each create one."""
+    group = _workflow("project-advisory-comment.yml")["concurrency"]["group"]
+    manual = group.index("inputs.pr_number")
+    automatic = group.index("github.event.workflow_run.pull_requests[0].number")
+    by_branch = group.index("github.event.workflow_run.head_branch")
+    assert manual < automatic < by_branch

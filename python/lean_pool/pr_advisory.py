@@ -69,6 +69,7 @@ class PullRequestRef:
     base_sha: str
     head_repo: str
     head_sha: str
+    state: str = "open"
 
 
 @dataclass(frozen=True)
@@ -88,6 +89,10 @@ class AdvisoryRow:
     project: ProjectEntry
     change_kind: str
     metadata: UpstreamMetadata
+
+
+class StalePullRequestError(Exception):
+    """A pull request is closed or no longer at the commit an advisory is for."""
 
 
 def run_gh(*args: str, stdin: str | None = None) -> str:
@@ -237,9 +242,26 @@ def advisory_rows_for_pr(
     pr_number: int,
     *,
     metadata_cache: dict[str, UpstreamMetadata] | None = None,
+    expected_head: str | None = None,
 ) -> list[AdvisoryRow]:
-    """Build advisory rows for a pull request."""
+    """Build advisory rows for a pull request.
+
+    Args:
+        repo_full_name: Repository of the pull request.
+        pr_number: The pull request.
+        metadata_cache: Upstream metadata already fetched in this run.
+        expected_head: Commit the rows must describe.
+
+    Returns:
+        One row per project entry the pull request adds or changes.
+
+    Raises:
+        StalePullRequestError: The pull request read for the rows is closed or at
+            another commit than ``expected_head``.
+    """
     pr_ref = _fetch_pr_ref(repo_full_name, pr_number)
+    if expected_head and (pr_ref.state, pr_ref.head_sha) != ("open", expected_head):
+        raise StalePullRequestError(pr_number)
     base_projects = remote_text(pr_ref.base_repo, pr_ref.base_sha, _fetch_file_text)
     head_projects = remote_text(pr_ref.head_repo, pr_ref.head_sha, _fetch_file_text)
     if base_projects is None or head_projects is None:
@@ -321,6 +343,7 @@ def post_sticky_comment(
     body: str,
     *,
     dry_run: bool = False,
+    expected_head: str | None = None,
 ) -> str:
     """Create or update the advisory comment on one PR.
 
@@ -329,9 +352,12 @@ def post_sticky_comment(
         pr_number: Pull request number.
         body: Full Markdown comment body.
         dry_run: Print intended action without writing to GitHub.
+        expected_head: Commit the body is for. The pull request is read once
+            more after the comment lookup, and nothing is written if it is
+            closed or at another commit by then.
 
     Returns:
-        ``created``, ``updated``, ``unchanged``, or ``dry-run``.
+        ``created``, ``updated``, ``unchanged``, ``stale`` or ``dry-run``.
     """
     existing = _find_existing_comment(repo_full_name, pr_number)
     if dry_run:
@@ -340,9 +366,11 @@ def post_sticky_comment(
         print(body)
         return "dry-run"
 
+    if existing is not None and existing.get("body") == body:
+        return "unchanged"
+    if expected_head and not is_open_at(repo_full_name, pr_number, expected_head):
+        return "stale"
     if existing is not None:
-        if existing.get("body") == body:
-            return "unchanged"
         run_gh(
             "api",
             "-X",
@@ -382,17 +410,22 @@ def update_pr_advisory(
         metadata_cache: Upstream metadata already fetched in this run.
         dry_run: Print the action instead of writing the comment.
         expected_head: Commit the advisory is for. A pull request that is
-            closed or at another commit, before rendering or just before
-            posting, gets nothing: its newer push starts its own run.
+            closed or at another commit, in the read the rows come from or
+            just before the write, gets nothing: its newer push starts its
+            own run.
 
     Returns:
-        ``created``, ``updated``, ``skipped`` or ``stale``.
+        ``created``, ``updated``, ``unchanged``, ``skipped`` or ``stale``.
     """
-    if expected_head and not is_open_at(repo_full_name, pr_number, expected_head):
+    try:
+        rows = advisory_rows_for_pr(
+            repo_full_name,
+            pr_number,
+            metadata_cache=metadata_cache,
+            expected_head=expected_head,
+        )
+    except StalePullRequestError:
         return "stale"
-    rows = advisory_rows_for_pr(
-        repo_full_name, pr_number, metadata_cache=metadata_cache
-    )
     if not rows:
         if dry_run:
             print(
@@ -400,13 +433,12 @@ def update_pr_advisory(
                 f"PR #{pr_number}: no project metadata changes"
             )
         return "skipped"
-    if expected_head and not is_open_at(repo_full_name, pr_number, expected_head):
-        return "stale"
     return post_sticky_comment(
         repo_full_name,
         pr_number,
         render_comment(rows),
         dry_run=dry_run,
+        expected_head=expected_head,
     )
 
 
@@ -530,6 +562,7 @@ def _fetch_pr_ref(repo_full_name: str, pr_number: int) -> PullRequestRef:
         base_sha=base["sha"],
         head_repo=head_repo["full_name"],
         head_sha=head["sha"],
+        state=pr["state"],
     )
 
 

@@ -13,7 +13,10 @@ from lean_pool.pr_advisory import (
     ADVISORY_MARKER,
     AdvisoryRow,
     ProjectEntry,
+    PullRequestRef,
+    StalePullRequestError,
     UpstreamMetadata,
+    advisory_rows_for_pr,
     fetch_upstream_metadata,
     list_open_pr_numbers,
     main,
@@ -209,6 +212,7 @@ def test_update_pr_advisory_skips_pr_without_project_changes(
         pr_number: int,
         *,
         metadata_cache: dict[str, UpstreamMetadata] | None = None,
+        expected_head: str | None = None,
     ) -> list[AdvisoryRow]:
         assert repo_full_name == "acme/pool"
         assert pr_number == 7
@@ -284,67 +288,153 @@ def test_pull_requests_at_head_keeps_every_open_one_at_the_commit(
     assert "state=open" in call
 
 
-def _advisory_with_states(
-    monkeypatch: pytest.MonkeyPatch, states: list[bool]
+def _pull_request(state: str, head_sha: str) -> PullRequestRef:
+    """A pull request as the worker reads it."""
+    return PullRequestRef(7, "acme/pool", "base", "fork/pool", head_sha, state)
+
+
+@pytest.mark.parametrize(
+    ("state", "head_sha"), [("closed", "abc"), ("open", "new"), ("closed", "new")]
+)
+def test_rows_are_not_built_from_a_pull_request_that_left_the_commit(
+    monkeypatch: pytest.MonkeyPatch, state: str, head_sha: str
+) -> None:
+    """The read that the rows come from is the one that is checked."""
+
+    def fail(*args: object, **kwargs: object) -> str:
+        raise AssertionError("must not read the files of a stale pull request")
+
+    monkeypatch.setattr(
+        pr_advisory, "_fetch_pr_ref", lambda *_: _pull_request(state, head_sha)
+    )
+    monkeypatch.setattr(pr_advisory, "remote_text", fail)
+
+    with pytest.raises(StalePullRequestError):
+        advisory_rows_for_pr("acme/pool", 7, expected_head="abc")
+
+
+def test_rows_are_built_from_the_pull_request_at_the_commit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An open pull request at the expected commit is rendered from that read."""
+    read: list[tuple[str, str]] = []
+
+    def fake_remote_text(repo: str, sha: str, fetch: object) -> str:
+        read.append((repo, sha))
+        return _projects_yaml()
+
+    monkeypatch.setattr(
+        pr_advisory, "_fetch_pr_ref", lambda *_: _pull_request("open", "abc")
+    )
+    monkeypatch.setattr(pr_advisory, "remote_text", fake_remote_text)
+
+    assert advisory_rows_for_pr("acme/pool", 7, expected_head="abc") == []
+    assert read == [("acme/pool", "base"), ("fork/pool", "abc")]
+
+
+def _post_for_commit(
+    monkeypatch: pytest.MonkeyPatch, existing: dict | None, still_there: bool
 ) -> tuple[str, list[str]]:
-    """Update pull request 7 for commit ``abc`` while its state changes.
+    """Post a body for commit ``abc`` and record the order of the requests.
 
     Args:
         monkeypatch: Fixture that replaces the worker's GitHub calls.
-        states: Whether the pull request is open at ``abc`` at each check.
+        existing: The sticky comment already on the pull request, if any.
+        still_there: Whether the pull request is open at ``abc`` when asked.
 
     Returns:
-        The reported action and the steps the worker took, in order.
+        The reported action and the requests, in order.
     """
     steps: list[str] = []
-    answers = iter(states)
+
+    def fake_find(repo_full_name: str, pr_number: int) -> dict | None:
+        steps.append("find comment")
+        return existing
 
     def fake_is_open_at(repo_full_name: str, pr_number: int, head_sha: str) -> bool:
         assert (repo_full_name, pr_number, head_sha) == ("acme/pool", 7, "abc")
-        steps.append("check")
-        return next(answers)
+        steps.append("read pull request")
+        return still_there
+
+    def fake_run_gh(*args: str, stdin: str | None = None) -> str:
+        steps.append(f"write {args[2]}")
+        return "{}"
+
+    monkeypatch.setattr(pr_advisory, "_find_existing_comment", fake_find)
+    monkeypatch.setattr(pr_advisory, "is_open_at", fake_is_open_at)
+    monkeypatch.setattr(pr_advisory, "run_gh", fake_run_gh)
+    body = f"{ADVISORY_MARKER}\nnew"
+    return post_sticky_comment("acme/pool", 7, body, expected_head="abc"), steps
+
+
+@pytest.mark.parametrize(
+    ("existing", "action", "write"),
+    [
+        (None, "created", "write POST"),
+        ({"id": 99, "body": f"{ADVISORY_MARKER}\nold"}, "updated", "write PATCH"),
+    ],
+)
+def test_the_pull_request_is_read_between_the_comment_lookup_and_the_write(
+    monkeypatch: pytest.MonkeyPatch, existing: dict | None, action: str, write: str
+) -> None:
+    """Nothing but the write follows the last look at the pull request."""
+    assert _post_for_commit(monkeypatch, existing, still_there=True) == (
+        action,
+        ["find comment", "read pull request", write],
+    )
+
+
+@pytest.mark.parametrize(
+    "existing", [None, {"id": 99, "body": f"{ADVISORY_MARKER}\nold"}]
+)
+def test_nothing_is_written_once_the_pull_request_left_the_commit(
+    monkeypatch: pytest.MonkeyPatch, existing: dict | None
+) -> None:
+    """The newer push starts its own run, which writes for the new commit."""
+    assert _post_for_commit(monkeypatch, existing, still_there=False) == (
+        "stale",
+        ["find comment", "read pull request"],
+    )
+
+
+def test_update_carries_the_commit_into_the_rows_and_the_write(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Both halves of the worker hold the advisory to the same commit."""
+    seen: dict[str, object] = {}
 
     def fake_rows(*args: object, **kwargs: object) -> list[AdvisoryRow]:
-        steps.append("render")
+        seen["rows"] = kwargs["expected_head"]
         project = ProjectEntry("demo", "Demo", "MIT", "acme/demo")
         metadata = UpstreamMetadata("MIT", "2026-12-01", "v4.36.0")
         return [AdvisoryRow(project, "added", metadata)]
 
     def fake_post(*args: object, **kwargs: object) -> str:
-        steps.append("post")
+        seen["post"] = kwargs["expected_head"]
         return "created"
 
-    monkeypatch.setattr(pr_advisory, "is_open_at", fake_is_open_at)
     monkeypatch.setattr(pr_advisory, "advisory_rows_for_pr", fake_rows)
     monkeypatch.setattr(pr_advisory, "post_sticky_comment", fake_post)
-    return update_pr_advisory("acme/pool", 7, expected_head="abc"), steps
+
+    assert update_pr_advisory("acme/pool", 7, expected_head="abc") == "created"
+    assert seen == {"rows": "abc", "post": "abc"}
 
 
-def test_advisory_for_a_commit_is_checked_before_rendering_and_before_posting(
+def test_update_reports_a_stale_pull_request_without_posting(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """The pull request stayed open at the commit throughout."""
-    action, steps = _advisory_with_states(monkeypatch, [True, True])
-    assert action == "created"
-    assert steps == ["check", "render", "check", "post"]
+    """A pull request that left the commit is not an error."""
 
+    def stale(*args: object, **kwargs: object) -> list[AdvisoryRow]:
+        raise StalePullRequestError(7)
 
-def test_advisory_skips_a_pull_request_that_left_the_commit(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """It was closed or pushed to before the worker started."""
-    action, steps = _advisory_with_states(monkeypatch, [False])
-    assert action == "stale"
-    assert steps == ["check"]
+    def fail(*args: object, **kwargs: object) -> str:
+        raise AssertionError("must not post for a stale pull request")
 
+    monkeypatch.setattr(pr_advisory, "advisory_rows_for_pr", stale)
+    monkeypatch.setattr(pr_advisory, "post_sticky_comment", fail)
 
-def test_advisory_is_not_posted_when_the_commit_changes_while_rendering(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """The newer push starts its own run, which posts for the new commit."""
-    action, steps = _advisory_with_states(monkeypatch, [True, False])
-    assert action == "stale"
-    assert steps == ["check", "render", "check"]
+    assert update_pr_advisory("acme/pool", 7, expected_head="abc") == "stale"
 
 
 def test_main_updates_every_pull_request_at_the_head(
