@@ -22,10 +22,34 @@ open FarkasPackedCheck
 /-- Proposed summary for subtree 1 of case 13. -/
 noncomputable def case13Summary1 : PackedSummary := s4_summary% 13, case13Rows1
 
+-- Check the two branches independently to bound the kernel's working memory.
+private noncomputable def leftRows : WTree Tag := s4_subtree% case13Rows1 1 0
+
+private noncomputable def rightRows : WTree Tag := s4_subtree% case13Rows1 1 1
+
+private noncomputable def leftSummary : PackedSummary := s4_summary% 13, leftRows
+
+private noncomputable def rightSummary : PackedSummary := s4_summary% 13, rightRows
+
+private theorem leftReplay :
+    replaySummaryWithCachedRows (caseY.get 13) (caseY.get 14)
+      leftRows = leftSummary := by
+  s4_check_equality
+
+private theorem rightReplay :
+    replaySummaryWithCachedRows (caseY.get 13) (caseY.get 14)
+      rightRows = rightSummary := by
+  s4_check_equality
+
+private theorem combinedSummary : leftSummary.combine rightSummary = case13Summary1 := by
+  s4_check_equality
+
 private theorem cachedReplay :
     replaySummaryWithCachedRows (caseY.get 13) (caseY.get 14)
       case13Rows1 = case13Summary1 := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithCachedRows_of_children (rfl : case13Rows1 = .node leftRows rightRows)
+      leftReplay rightReplay combinedSummary
 
 private theorem certificateReplay :
     SummaryValid 256 params.box case13Build case13Rows1 case13Summary1 :=
