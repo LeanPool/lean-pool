@@ -7,7 +7,8 @@ summary: >-
   less than twice the reciprocal of time. The construction includes existence
   and uniqueness of trajectories, bijectivity of the resulting permutation,
   the multiscale estimates for the cyclic walk, and strong approximation
-  results for Poisson increments and bounded sign-symmetric vectors.
+  results for Poisson increments and sums of independent, identically
+  distributed sign-symmetric vectors with normalized second moments.
 branch: probability theory
 entry_module: LeanPool.ElboimSly
 authors:
@@ -50,25 +51,30 @@ main_results:
 - declaration: ElboimSly.ind_main
   source_ref: Elboim and Sly, Theorem 3.2 with coupling exponent 41/100
   informal: >-
-    The five multiscale estimates for the cyclic random walk hold at every
-    sufficiently large scale, with exponent 41/100 in the Brownian coupling.
+    In dimension at least five and at sufficiently large interchange time,
+    the five estimates for the cyclic random walk hold at every sufficiently
+    large scale t₀ 4^n for 1 < t₀ ≤ 4. The Brownian coupling uses exponent 41/100.
 - declaration: ElboimSly.existsUnique_trajectories
   source_ref: 'Upstream README, "The model", and Elboim and Sly, Section 2'
   informal: Every good clock configuration determines unique particle trajectories.
 - declaration: ElboimSly.interchangePi_bijective
   source_ref: 'Upstream README, "The model", and Elboim and Sly, Section 2'
-  informal: For a good clock configuration the interchange map at every time is bijective.
+  informal: For a good clock configuration the interchange map at every nonnegative time is bijective.
 - declaration: ElboimSly.poisson_kmt_coupling
   source_ref: 'Komlós, Major and Tusnády, Theorem 1 specialized to Poisson increments'
   informal: >-
-    Centered Poisson increments admit a Gaussian strong approximation with
-    logarithmic error and exponentially decaying tails.
+    Independent Poisson(1) increments, after centering, admit a coupling
+    to independent standard Gaussian increments with logarithmic error and
+    exponentially decaying tails.
 - declaration: ElboimSly.x1theta_coupling
   source_ref: 'Upstream errata, Deviation 11, substitute for Elboim and Sly, Theorem 7.5'
   informal: >-
-    Partial sums of bounded sign-symmetric vectors admit a coupling to
-    independent standard Gaussian increments with the approximation bound
-    used in the multiscale induction.
+    In positive dimension and for sufficiently large sample size ℓ, partial
+    sums of independent, identically distributed sign-symmetric vectors admit
+    a coupling to independent standard Gaussian increments. Each input
+    coordinate has unit second moment. The input sup norm is almost surely
+    bounded by M with 1 ≤ M ≤ (log ℓ)^3. The coupling gives the approximation
+    bound used in the multiscale induction.
 tags:
 - probability
 - interacting-particle-systems

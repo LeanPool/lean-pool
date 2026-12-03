@@ -64,7 +64,7 @@ theorem ae_kerSet_rev {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {N : Ω
     have := hB u hu
     rw [← hue]
     rw [← hA'] at this
-    convert this using 1; abel
+    convert this using 1; abel_nf
 
 theorem measurable_negPath : Measurable fun γ : PathSpace d => fun u => -γ u :=
   measurable_pi_iff.2 fun u => (measurable_pi_apply u).neg

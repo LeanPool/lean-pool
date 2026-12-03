@@ -64,7 +64,7 @@ theorem kernel_translate (Q : Set (Fin d → ℤ)) (y : Fin d → ℤ) (r : ℝ�
             rw [e']; abel
           exact add_right_cancel this
         rwa [← this]
-      · intro h; exact ⟨_, h, by abel⟩
+      · intro h; exact ⟨_, h, by abel_nf⟩
   unfold kernel
   rw [h]
 
