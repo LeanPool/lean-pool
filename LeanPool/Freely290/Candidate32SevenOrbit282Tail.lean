@@ -27,9 +27,21 @@ abbrev candidate32SevenOrbit282Matrix :=
 
 /-- The candidate 32 seven orbit 282 shift entry in the finite verification table. -/
 def candidate32SevenOrbit282Shift : Fin 84 → ℕ :=
-  ![1, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1,
-    1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 3, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1,
-    1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 3, 2, 1, 1, 3, 1, 1, 1, 1, 2, 1, 1, 1]
+  Fin.append
+    (Fin.append
+      (Fin.append
+        (![1, 1, 1, 2, 1, 1, 1, 1, 2, 1])
+        (![1, 1, 2, 1, 1, 3, 1, 1, 1, 1, 1]))
+      (Fin.append
+        (![1, 1, 2, 2, 1, 1, 1, 1, 1, 1])
+        (![1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1])))
+    (Fin.append
+      (Fin.append
+        (![1, 1, 2, 1, 1, 3, 1, 1, 1, 2])
+        (![1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1]))
+      (Fin.append
+        (![1, 1, 1, 1, 1, 2, 1, 1, 3, 2])
+        (![1, 1, 3, 1, 1, 1, 1, 2, 1, 1, 1])))
 
 /-- The candidate 32 seven orbit 282 tail entry in the finite verification table. -/
 def candidate32SevenOrbit282Tail :

@@ -26,7 +26,7 @@ namespace Freely290
 
 theorem candidate22Delta348_residue_cover (w a b c : Fin 13)
     (hgood : candidate22Delta348Good w
-      ((a.val : ℤ)^2 + (b.val : ℤ)^2 + (c.val : ℤ)^2 + 87 * (w.val : ℤ)^2) = true) :
+      ((a.val : ℤ) ^ 2 + (b.val : ℤ) ^ 2 + (c.val : ℤ) ^ 2 + 87 * (w.val : ℤ) ^ 2) = true) :
     ∃ i : Fin 54, residueDivisibilityCheck (candidate22Delta348Change i) 13
       ![(a.val : ℤ), (b.val : ℤ), (c.val : ℤ), (w.val : ℤ) % 13] = true := by
   fin_cases w

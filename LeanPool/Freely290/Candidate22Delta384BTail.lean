@@ -20,7 +20,7 @@ namespace Freely290
 
 theorem candidate22Delta384B_residue_cover (w a b c : Fin 8)
     (hgood : candidate22Delta384BGood w
-      ((a.val : ℤ)^2 + (b.val : ℤ)^2 + (c.val : ℤ)^2 + 6 * (w.val : ℤ)^2) = true) :
+      ((a.val : ℤ) ^ 2 + (b.val : ℤ) ^ 2 + (c.val : ℤ) ^ 2 + 6 * (w.val : ℤ) ^ 2) = true) :
     ∃ i : Fin 17, residueDivisibilityCheck (candidate22Delta384BChange i) 8
       ![(a.val : ℤ), (b.val : ℤ), (c.val : ℤ), (w.val : ℤ) % 8] = true := by
   fin_cases w

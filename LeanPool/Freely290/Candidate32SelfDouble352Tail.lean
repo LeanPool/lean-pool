@@ -27,9 +27,21 @@ abbrev candidate32SelfDouble352Matrix :=
 
 /-- The candidate 32 self double 352 shifts data used in the quadratic-form certificates. -/
 def candidate32SelfDouble352Shifts : Fin 84 → ℕ :=
-  ![1, 2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2, 1, 1, 1,
-    2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2, 0, 1, 1, 2, 1, 1, 1, 1,
-    0, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 2, 1, 1, 1, 1, 1, 1]
+  Fin.append
+    (Fin.append
+      (Fin.append
+        (![1, 2, 0, 1, 1, 1, 1, 1, 1, 1])
+        (![1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1]))
+      (Fin.append
+        (![1, 0, 1, 1, 2, 1, 1, 1, 2, 1])
+        (![1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1])))
+    (Fin.append
+      (Fin.append
+        (![1, 1, 1, 1, 0, 1, 1, 2, 0, 1])
+        (![1, 2, 1, 1, 1, 1, 0, 1, 1, 1, 1]))
+      (Fin.append
+        (![1, 1, 2, 1, 1, 1, 1, 0, 1, 1])
+        (![1, 0, 1, 1, 2, 1, 1, 1, 1, 1, 1])))
 
 /-- The candidate 32 self double 352 tail data used to prove representability. -/
 def candidate32SelfDouble352Tail :

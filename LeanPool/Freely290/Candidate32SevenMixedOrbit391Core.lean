@@ -154,8 +154,20 @@ def candidate32SevenMixedOrbit391Code : OneTwoFiveNeighborThirtyTwoUpgradeCode :
 
 /-- The candidate 32 seven mixed orbit 391 shifts entry in the finite verification table. -/
 def candidate32SevenMixedOrbit391Shifts : Fin 84 → ℕ :=
-  ![1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 2, 0, 1, 1, 2, 1, 1, 1,
-    1, 3, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 3, 1, 1, 1, 0, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2,
-    0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 2, 1, 1]
+  Fin.append
+    (Fin.append
+      (Fin.append
+        (![1, 2, 1, 1, 1, 1, 1, 1, 1, 2])
+        (![1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1]))
+      (Fin.append
+        (![2, 0, 1, 1, 2, 1, 1, 1, 1, 3])
+        (![1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1])))
+    (Fin.append
+      (Fin.append
+        (![3, 1, 1, 1, 0, 1, 1, 2, 1, 1])
+        (![1, 1, 1, 1, 1, 2, 0, 1, 1, 1, 1]))
+      (Fin.append
+        (![1, 1, 1, 1, 1, 1, 1, 0, 1, 1])
+        (![1, 1, 1, 1, 1, 3, 1, 1, 2, 1, 1])))
 
 end Freely290

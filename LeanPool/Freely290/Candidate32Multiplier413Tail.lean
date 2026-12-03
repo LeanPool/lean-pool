@@ -29,9 +29,21 @@ abbrev candidate32Multiplier413Matrix :=
 
 /-- The candidate 32 multiplier 413 shifts data used in the quadratic-form certificates. -/
 def candidate32Multiplier413Shifts : Fin 84 → ℕ :=
-  ![1, 2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2, 1, 1, 1,
-    2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2, 0, 1, 1, 2, 1, 1, 1, 1,
-    0, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 2, 1, 1, 1, 1, 1, 1]
+  Fin.append
+    (Fin.append
+      (Fin.append
+        (![1, 2, 0, 1, 1, 1, 1, 1, 1, 1])
+        (![1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1]))
+      (Fin.append
+        (![1, 0, 1, 1, 2, 1, 1, 1, 2, 1])
+        (![1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1])))
+    (Fin.append
+      (Fin.append
+        (![1, 1, 1, 1, 0, 1, 1, 2, 0, 1])
+        (![1, 2, 1, 1, 1, 1, 0, 1, 1, 1, 1]))
+      (Fin.append
+        (![1, 1, 2, 1, 1, 1, 1, 0, 1, 1])
+        (![1, 0, 1, 1, 2, 1, 1, 1, 1, 1, 1])))
 
 /-- The finite residue data for candidate 32 multiplier 413. -/
 def candidate32Multiplier413Rows (r : Fin 336) : Fin 19 :=

@@ -18,9 +18,10 @@ Finite checks and representation data for escalation candidate 22.
 @[expose] public section
 namespace Freely290
 
-theorem candidate22Delta720B_all_blocks (b : Fin 355) (r : Fin 32)
-    (hr : 32 * b.val + r.val ≤ 11340) :
-    Represents candidate22Delta720BMatrix.toQuadraticForm' (32 * b.val + r.val) := by
+private theorem candidate22Delta720BBlockCasesLeftLeft (b : Fin 88) (r : Fin 32)
+    (hr : 32 * (Fin.castAdd 178 (Fin.castAdd 89 b)).val + r.val ≤ 11340) :
+    Represents candidate22Delta720BMatrix.toQuadraticForm'
+      (32 * (Fin.castAdd 178 (Fin.castAdd 89 b)).val + r.val) := by
   fin_cases b
   · exact candidate22Delta720BBlock000_represents r hr
   · exact candidate22Delta720BBlock001_represents r hr
@@ -110,6 +111,12 @@ theorem candidate22Delta720B_all_blocks (b : Fin 355) (r : Fin 32)
   · exact candidate22Delta720BBlock085_represents r hr
   · exact candidate22Delta720BBlock086_represents r hr
   · exact candidate22Delta720BBlock087_represents r hr
+
+private theorem candidate22Delta720BBlockCasesLeftRight (b : Fin 89) (r : Fin 32)
+    (hr : 32 * (Fin.castAdd 178 (Fin.natAdd 88 b)).val + r.val ≤ 11340) :
+    Represents candidate22Delta720BMatrix.toQuadraticForm'
+      (32 * (Fin.castAdd 178 (Fin.natAdd 88 b)).val + r.val) := by
+  fin_cases b
   · exact candidate22Delta720BBlock088_represents r hr
   · exact candidate22Delta720BBlock089_represents r hr
   · exact candidate22Delta720BBlock090_represents r hr
@@ -199,6 +206,21 @@ theorem candidate22Delta720B_all_blocks (b : Fin 355) (r : Fin 32)
   · exact candidate22Delta720BBlock174_represents r hr
   · exact candidate22Delta720BBlock175_represents r hr
   · exact candidate22Delta720BBlock176_represents r hr
+
+private theorem candidate22Delta720BBlockCasesLeft (b : Fin 177) (r : Fin 32)
+    (hr : 32 * (Fin.castAdd 178 b).val + r.val ≤ 11340) :
+    Represents candidate22Delta720BMatrix.toQuadraticForm'
+      (32 * (Fin.castAdd 178 b).val + r.val) := by
+  revert r
+  refine Fin.addCases (m := 88) (n := 89) ?_ ?_ b
+  · exact candidate22Delta720BBlockCasesLeftLeft
+  · exact candidate22Delta720BBlockCasesLeftRight
+
+private theorem candidate22Delta720BBlockCasesRightLeft (b : Fin 89) (r : Fin 32)
+    (hr : 32 * (Fin.natAdd 177 (Fin.castAdd 89 b)).val + r.val ≤ 11340) :
+    Represents candidate22Delta720BMatrix.toQuadraticForm'
+      (32 * (Fin.natAdd 177 (Fin.castAdd 89 b)).val + r.val) := by
+  fin_cases b
   · exact candidate22Delta720BBlock177_represents r hr
   · exact candidate22Delta720BBlock178_represents r hr
   · exact candidate22Delta720BBlock179_represents r hr
@@ -288,6 +310,12 @@ theorem candidate22Delta720B_all_blocks (b : Fin 355) (r : Fin 32)
   · exact candidate22Delta720BBlock263_represents r hr
   · exact candidate22Delta720BBlock264_represents r hr
   · exact candidate22Delta720BBlock265_represents r hr
+
+private theorem candidate22Delta720BBlockCasesRightRight (b : Fin 89) (r : Fin 32)
+    (hr : 32 * (Fin.natAdd 177 (Fin.natAdd 89 b)).val + r.val ≤ 11340) :
+    Represents candidate22Delta720BMatrix.toQuadraticForm'
+      (32 * (Fin.natAdd 177 (Fin.natAdd 89 b)).val + r.val) := by
+  fin_cases b
   · exact candidate22Delta720BBlock266_represents r hr
   · exact candidate22Delta720BBlock267_represents r hr
   · exact candidate22Delta720BBlock268_represents r hr
@@ -377,6 +405,23 @@ theorem candidate22Delta720B_all_blocks (b : Fin 355) (r : Fin 32)
   · exact candidate22Delta720BBlock352_represents r hr
   · exact candidate22Delta720BBlock353_represents r hr
   · exact candidate22Delta720BBlock354_represents r hr
+
+private theorem candidate22Delta720BBlockCasesRight (b : Fin 178) (r : Fin 32)
+    (hr : 32 * (Fin.natAdd 177 b).val + r.val ≤ 11340) :
+    Represents candidate22Delta720BMatrix.toQuadraticForm'
+      (32 * (Fin.natAdd 177 b).val + r.val) := by
+  revert r
+  refine Fin.addCases (m := 89) (n := 89) ?_ ?_ b
+  · exact candidate22Delta720BBlockCasesRightLeft
+  · exact candidate22Delta720BBlockCasesRightRight
+
+theorem candidate22Delta720B_all_blocks (b : Fin 355) (r : Fin 32)
+    (hr : 32 * b.val + r.val ≤ 11340) :
+    Represents candidate22Delta720BMatrix.toQuadraticForm' (32 * b.val + r.val) := by
+  revert r
+  refine Fin.addCases (m := 177) (n := 178) ?_ ?_ b
+  · exact candidate22Delta720BBlockCasesLeft
+  · exact candidate22Delta720BBlockCasesRight
 
 theorem candidate22Delta720B_represents_initial {n : ℕ} (hn : n ≤ 11340) :
     Represents candidate22Delta720BMatrix.toQuadraticForm' n := by

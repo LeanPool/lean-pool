@@ -22,7 +22,7 @@ namespace Freely290
 
 theorem candidate22Delta444_residue_cover (w a b c : Fin 11)
     (hgood : candidate22Delta444Good w
-      ((a.val : ℤ)^2 + (b.val : ℤ)^2 + (c.val : ℤ)^2 + 111 * (w.val : ℤ)^2) = true) :
+      ((a.val : ℤ) ^ 2 + (b.val : ℤ) ^ 2 + (c.val : ℤ) ^ 2 + 111 * (w.val : ℤ) ^ 2) = true) :
     ∃ i : Fin 40, residueDivisibilityCheck (candidate22Delta444Change i) 11
       ![(a.val : ℤ), (b.val : ℤ), (c.val : ℤ), (w.val : ℤ) % 11] = true := by
   fin_cases w

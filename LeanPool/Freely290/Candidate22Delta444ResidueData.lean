@@ -33,10 +33,21 @@ theorem candidate22Delta444Good_periodic (w : Fin 11) (n : ℤ) :
 
 /-- The finite residue data for candidate 22 delta 444. -/
 def candidate22Delta444Rows : Fin 88 → Fin 11 :=
-  ![0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0,
-    0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0,
-    0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0,
-    0, 2]
+  Fin.append
+    (Fin.append
+      (Fin.append
+        (![0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0])
+        (![0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0]))
+      (Fin.append
+        (![0, 2, 0, 0, 0, 0, 0, 0, 0, 6, 0])
+        (![0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0])))
+    (Fin.append
+      (Fin.append
+        (![0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0])
+        (![2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0]))
+      (Fin.append
+        (![0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0])
+        (![0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 2])))
 
 theorem candidate22Delta444Rows_checked :
     rationalThreeSquaresTailRowCheck 111 11100 candidate22Delta444Rows

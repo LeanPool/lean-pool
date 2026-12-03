@@ -17,9 +17,10 @@ Finite checks and representation data for escalation candidate 22.
 @[expose] public section
 namespace Freely290
 
-theorem candidate22Delta432_all_blocks (b : Fin 213) (r : Fin 32)
-    (hr : 32 * b.val + r.val ≤ 6804) :
-    Represents candidate22Delta432Matrix.toQuadraticForm' (32 * b.val + r.val) := by
+private theorem candidate22Delta432BlockCasesLeft (b : Fin 106) (r : Fin 32)
+    (hr : 32 * (Fin.castAdd 107 b).val + r.val ≤ 6804) :
+    Represents candidate22Delta432Matrix.toQuadraticForm'
+      (32 * (Fin.castAdd 107 b).val + r.val) := by
   fin_cases b
   · exact candidate22Delta432Block000_represents r hr
   · exact candidate22Delta432Block001_represents r hr
@@ -127,6 +128,12 @@ theorem candidate22Delta432_all_blocks (b : Fin 213) (r : Fin 32)
   · exact candidate22Delta432Block103_represents r hr
   · exact candidate22Delta432Block104_represents r hr
   · exact candidate22Delta432Block105_represents r hr
+
+private theorem candidate22Delta432BlockCasesRight (b : Fin 107) (r : Fin 32)
+    (hr : 32 * (Fin.natAdd 106 b).val + r.val ≤ 6804) :
+    Represents candidate22Delta432Matrix.toQuadraticForm'
+      (32 * (Fin.natAdd 106 b).val + r.val) := by
+  fin_cases b
   · exact candidate22Delta432Block106_represents r hr
   · exact candidate22Delta432Block107_represents r hr
   · exact candidate22Delta432Block108_represents r hr
@@ -234,6 +241,14 @@ theorem candidate22Delta432_all_blocks (b : Fin 213) (r : Fin 32)
   · exact candidate22Delta432Block210_represents r hr
   · exact candidate22Delta432Block211_represents r hr
   · exact candidate22Delta432Block212_represents r hr
+
+theorem candidate22Delta432_all_blocks (b : Fin 213) (r : Fin 32)
+    (hr : 32 * b.val + r.val ≤ 6804) :
+    Represents candidate22Delta432Matrix.toQuadraticForm' (32 * b.val + r.val) := by
+  revert r
+  refine Fin.addCases (m := 106) (n := 107) ?_ ?_ b
+  · exact candidate22Delta432BlockCasesLeft
+  · exact candidate22Delta432BlockCasesRight
 
 theorem candidate22Delta432_represents_initial {n : ℕ} (hn : n ≤ 6804) :
     Represents candidate22Delta432Matrix.toQuadraticForm' n := by

@@ -34,10 +34,21 @@ theorem candidate22Delta348Good_periodic (w : Fin 13) (n : ℤ) :
 
 /-- The finite residue data for candidate 22 delta 348. -/
 def candidate22Delta348Rows : Fin 104 → Fin 13 :=
-  ![0, 1, 0, 4, 0, 0, 0, 2, 0, 2, 3, 0, 0, 0, 6, 2, 0, 1, 0, 0, 0, 0, 2, 6, 0, 1, 0, 8, 0,
-    1, 2, 2, 0, 0, 0, 4, 0, 0, 2, 2, 0, 0, 1, 12, 0, 0, 0, 2, 0, 3, 0, 4, 0, 1, 0, 2, 0,
-    0, 0, 0, 0, 2, 4, 2, 0, 0, 1, 0, 0, 1, 0, 6, 0, 0, 2, 4, 0, 1, 0, 6, 0, 1, 1, 0, 0, 0,
-    0, 2, 0, 0, 1, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 3, 0, 2]
+  Fin.append
+    (Fin.append
+      (Fin.append
+        (![0, 1, 0, 4, 0, 0, 0, 2, 0, 2, 3, 0, 0])
+        (![0, 6, 2, 0, 1, 0, 0, 0, 0, 2, 6, 0, 1]))
+      (Fin.append
+        (![0, 8, 0, 1, 2, 2, 0, 0, 0, 4, 0, 0, 2])
+        (![2, 0, 0, 1, 12, 0, 0, 0, 2, 0, 3, 0, 4])))
+    (Fin.append
+      (Fin.append
+        (![0, 1, 0, 2, 0, 0, 0, 0, 0, 2, 4, 2, 0])
+        (![0, 1, 0, 0, 1, 0, 6, 0, 0, 2, 4, 0, 1]))
+      (Fin.append
+        (![0, 6, 0, 1, 1, 0, 0, 0, 0, 2, 0, 0, 1])
+        (![0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 3, 0, 2])))
 
 theorem candidate22Delta348Rows_checked :
     rationalThreeSquaresTailRowCheck 87 12528 candidate22Delta348Rows
