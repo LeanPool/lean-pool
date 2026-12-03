@@ -10,6 +10,8 @@ module
 
 public import LeanPool.CutoffRigidity.RiemannianSplitting.Riemann.WeightedSigmaCompact
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import TauCeti.Geometry.Manifold.ContMDiff.LocalRepresentative
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 
 /-! # Local representatives in the coordinates of a weighted manifold -/
 
@@ -125,58 +127,24 @@ theorem exists_smooth_of_chart_smooth [IsFiniteMeasure μ]
       ContDiffOn ℝ ∞ localRep (chartAt F center).target ∧
       (u ∘ (chartAt F center).symm) =ᵐ[volume.restrict (chartAt F center).target] localRep) :
     ∃ smoothRep : M → ℝ, ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, ℝ) ∞ smoothRep ∧ u =ᵐ[μ] smoothRep := by
-  classical
   let : μ.IsOpenPosMeasure := isOpenPosMeasure_of_weighted F hV hμ
   let : SigmaCompactSpace M := sigmaCompactSpace_of_finite_weightedVolume F hV hμ
-  choose representative hsmooth hae using hloc
-  have hlocal (center : M) : u =ᵐ[μ.restrict (chartAt F center).source]
-      representative center ∘ chartAt F center := by
-    let chart := chartAt F center
-    have hac : (μ.restrict chart.source).map chart ≪ volume.restrict chart.target := by
+  refine TauCeti.exists_contMDiff_ae_eq_of_locally (I := 𝓘(ℝ, F)) (I' := 𝓘(ℝ, ℝ)) ?_
+  intro center
+  let chart := chartAt F center
+  obtain ⟨representative, hsmooth, hae⟩ := hloc center
+  refine ⟨chart.source, chart.open_source.mem_nhds (mem_chart_source F center),
+    representative ∘ chart, ?_, ?_⟩
+  · have hchart : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ chart chart.source := by
+      simpa [chart, extChartAt, OpenPartialHomeomorph.extend] using
+        (contMDiffOn_extChartAt (I := 𝓘(ℝ, F)) (n := ∞) (x := center))
+    exact hsmooth.contMDiffOn.comp hchart chart.mapsTo
+  · have hac : (μ.restrict chart.source).map chart ≪ volume.restrict chart.target := by
       rw [show (μ.restrict chart.source).map chart = _ from hμ center]
       exact withDensity_absolutelyContinuous _ _
     have hcomp := ae_of_ae_map (chart.continuousOn.aemeasurable chart.open_source.measurableSet)
-      (hac.ae_le (hae center))
+      (hac.ae_le hae)
     filter_upwards [hcomp, ae_restrict_mem chart.open_source.measurableSet] with x hx hxsource
     exact (congrArg u (chart.left_inv hxsource)).symm.trans hx
-  let smoothRep := fun x ↦ representative x (chartAt F x x)
-  have hcontinuous (center : M) :
-      ContinuousOn (representative center ∘ chartAt F center) (chartAt F center).source :=
-    (hsmooth center).continuousOn.comp (chartAt F center).continuousOn (chartAt F center).mapsTo
-  have hagree (center : M) : EqOn smoothRep (representative center ∘ chartAt F center)
-      (chartAt F center).source := by
-    intro x hx
-    let overlap := (chartAt F center).source ∩ (chartAt F x).source
-    have hopen : IsOpen overlap := (chartAt F center).open_source.inter (chartAt F x).open_source
-    have hfirst := ae_restrict_of_ae_restrict_of_subset
-      (show overlap ⊆ (chartAt F center).source from inter_subset_left) (hlocal center)
-    have hsecond := ae_restrict_of_ae_restrict_of_subset
-      (show overlap ⊆ (chartAt F x).source from inter_subset_right) (hlocal x)
-    have hequal : (representative center ∘ chartAt F center) =ᵐ[μ.restrict overlap]
-        representative x ∘ chartAt F x := by
-      filter_upwards [hfirst, hsecond] with y h₁ h₂
-      exact h₁.symm.trans h₂
-    exact (Measure.eqOn_open_of_ae_eq hequal hopen
-      ((hcontinuous center).mono inter_subset_left) ((hcontinuous x).mono inter_subset_right)
-      ⟨hx, mem_chart_source F x⟩).symm
-  refine ⟨smoothRep, ?_, ?_⟩
-  · intro x
-    have hvalue := (hsmooth x).contDiffAt
-      ((chartAt F x).open_target.mem_nhds (mem_chart_target F x))
-    have hchart : ContMDiffAt 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ (extChartAt 𝓘(ℝ, F) x) x :=
-      contMDiffAt_extChartAt
-    refine (hvalue.contMDiffAt.comp x hchart).congr_of_eventuallyEq ?_
-    filter_upwards [(chartAt F x).open_source.mem_nhds (mem_chart_source F x)] with y hy
-    simpa [extChartAt, OpenPartialHomeomorph.extend] using hagree x hy
-  · obtain ⟨cover, countable, hcover⟩ := countable_cover_nhds_of_sigmaCompact
-      (f := fun x : M ↦ (chartAt F x).source)
-      (fun x ↦ (chartAt F x).open_source.mem_nhds (mem_chart_source F x))
-    have hall : u =ᵐ[μ.restrict (⋃ x ∈ cover, (chartAt F x).source)] smoothRep := by
-      rw [Filter.EventuallyEq, ae_restrict_biUnion_iff _ countable]
-      intro center _
-      filter_upwards [hlocal center, ae_restrict_mem (chartAt F center).open_source.measurableSet]
-        with x hx hxsource
-      exact hx.trans (hagree center hxsource).symm
-    rwa [hcover, Measure.restrict_univ] at hall
 
 end CutoffRigidity.Riemann.Diff
