@@ -67,6 +67,7 @@ public import LeanPool.CutoffRigidity.EuclideanMollificationStrongLimit
 public import LeanPool.CutoffRigidity.EuclideanMollifiedCompactness
 public import LeanPool.CutoffRigidity.EuclideanWeakHessianEstimates
 public import LeanPool.CutoffRigidity.FirstEigenspaceAffineCoordinates
+public import LeanPool.CutoffRigidity.Friedrichs.ChartRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.ContinuousRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionConservativity
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionDynkin

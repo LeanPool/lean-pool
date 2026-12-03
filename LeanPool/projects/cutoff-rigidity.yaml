@@ -31,6 +31,8 @@ summary: >-
   bounds for essentially compactly supported whole-space weak solutions. It
   constructs smooth representatives for local H¹ weak solutions of weighted
   divergence-form elliptic equations with smooth coefficients and forcing.
+  Weighted L² data are locally square-integrable in preferred charts, and
+  chart-wise smooth representatives glue to a global representative.
 branch: probability theory
 entry_module: LeanPool.CutoffRigidity
 authors:
@@ -79,6 +81,8 @@ main_declarations:
 - CutoffRigidity.Riemann.Diff.diffusion_resolvent_laplace
 - CutoffRigidity.Riemann.Diff.global_regularity
 - CutoffRigidity.Riemann.Diff.weak_solution_smooth
+- CutoffRigidity.Riemann.Diff.locL2_chart
+- CutoffRigidity.Riemann.Diff.exists_smooth_of_chart_smooth
 main_results:
 - declaration: CutoffRigidity.normalized_convexInteraction_theorem
   informal: >-
@@ -227,6 +231,12 @@ main_results:
     smooth pointwise elliptic coefficient, positive smooth density,
     and smooth forcing has a smooth almost-everywhere representative.
   source_ref: CutoffRigidity/Riemann/DiffEllipticRn12.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.locL2_chart
+  informal: An L² function for the weighted volume becomes locally square integrable in each preferred chart for Euclidean volume.
+  source_ref: CutoffRigidity/Riemann/DiffReg2.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.exists_smooth_of_chart_smooth
+  informal: Almost-everywhere smooth representatives on the preferred charts glue to a globally smooth representative for the weighted volume.
+  source_ref: CutoffRigidity/Riemann/DiffReg2.lean in the pinned upstream revision.
 tags:
 - curvature
 - spectral-gap
