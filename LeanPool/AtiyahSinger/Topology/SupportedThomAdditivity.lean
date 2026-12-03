@@ -235,15 +235,30 @@ theorem supportedThomProductClass_sum
   have hab_formula (z : (Kᶜ : Set Z)) (w : (p *ᵖ (source (a.sum b))) z.val) :
       Aab.boundary.linearEquiv ⟨z.val, fun hz ↦ z.property (habK hz)⟩ w =
         thomTensorSymbol ((a.sum b).datum.cutoffLinearMap ρ z.val.proj)
-          ((a.sum b).datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd w := by rfl
+          ((a.sum b).datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd w := by
+    change thomTensorSymbol ((a.sum b).datum.cutoffLinearMap ρ z.val.proj)
+      ((a.sum b).datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd w =
+        thomTensorSymbol ((a.sum b).datum.cutoffLinearMap ρ z.val.proj)
+          ((a.sum b).datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd w
+    rfl
   have ha_formula (z : (Kᶜ : Set Z)) (w : (p *ᵖ (source a)) z.val) :
       Aa.boundary.linearEquiv ⟨z.val, fun hz ↦ z.property (haK hz)⟩ w =
         thomTensorSymbol (a.datum.cutoffLinearMap ρ z.val.proj)
-          (a.datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd w := by rfl
+          (a.datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd w := by
+    change thomTensorSymbol (a.datum.cutoffLinearMap ρ z.val.proj)
+      (a.datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd w =
+        thomTensorSymbol (a.datum.cutoffLinearMap ρ z.val.proj)
+          (a.datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd w
+    rfl
   have hb_formula (z : (Kᶜ : Set Z)) (w : (p *ᵖ (source b)) z.val) :
       Ab.boundary.linearEquiv ⟨z.val, fun hz ↦ z.property (hbK hz)⟩ w =
         thomTensorSymbol (b.datum.cutoffLinearMap ρ z.val.proj)
-          (b.datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd w := by rfl
+          (b.datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd w := by
+    change thomTensorSymbol (b.datum.cutoffLinearMap ρ z.val.proj)
+      (b.datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd w =
+        thomTensorSymbol (b.datum.cutoffLinearMap ρ z.val.proj)
+          (b.datum.inverse.cutoffLinearMap ρ z.val.proj) z.val.snd w
+    rfl
   clear_value Aab Aa Ab
   rw [← Aa.compactSupportClass_sum Ab]
   have hsubset : (Aa.sum Ab).control ⊆ K := fun _ hz ↦ hz.elim (fun h ↦ haK h) (fun h ↦ hbK h)

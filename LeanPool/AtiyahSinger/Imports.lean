@@ -464,6 +464,7 @@ public import LeanPool.AtiyahSinger.Topology.SupportedThomAction
 public import LeanPool.AtiyahSinger.Topology.SupportedThomAdditivity
 public import LeanPool.AtiyahSinger.Topology.SupportedThomBoundaryInvariance
 public import LeanPool.AtiyahSinger.Topology.SupportedThomCharacterCompactification
+public import LeanPool.AtiyahSinger.Topology.SupportedThomCutoffHomotopy
 public import LeanPool.AtiyahSinger.Topology.SupportedThomCutoffIndependence
 public import LeanPool.AtiyahSinger.Topology.SupportedThomDescent
 public import LeanPool.AtiyahSinger.Topology.SupportedThomForwardSymbol

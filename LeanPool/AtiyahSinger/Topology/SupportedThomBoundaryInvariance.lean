@@ -86,17 +86,30 @@ private theorem supportedThomProductClass_eq_of_intertwining
   let : IsFiniteRank PullTarget := isFiniteRank_pullback (E := Target) p
   let : IsFiniteRank (p *ᵖ S) := isFiniteRank_pullback (E := S) p
   let : IsFiniteRank (p *ᵖ T) := isFiniteRank_pullback (E := T) p
-  let A₀ := supportedThomTriple E hinner a c₀.val.1 c₀.val.2.1
-    c₀.property.1 c₀.property.2.1 c₀.property.2.2.1
-    c₀.val.2.2 c₀.property.2.2.2.1 c₀.property.2.2.2.2
-  let A₁ := supportedThomTriple E hinner b c₁.val.1 c₁.val.2.1
-    c₁.property.1 c₁.property.2.1 c₁.property.2.2.1
-    c₁.val.2.2 c₁.property.2.2.2.1 c₁.property.2.2.2.2
+  let representative₀ :=
+    supportedThomTripleData E hinner a c₀.val.1 c₀.val.2.1
+      c₀.property.1 c₀.property.2.1 c₀.property.2.2.1
+      c₀.val.2.2 c₀.property.2.2.2.1 c₀.property.2.2.2.2
+  let representative₁ :=
+    supportedThomTripleData E hinner b c₁.val.1 c₁.val.2.1
+      c₁.property.1 c₁.property.2.1 c₁.property.2.2.1
+      c₁.val.2.2 c₁.property.2.2.2.1 c₁.property.2.2.2.2
   let U : Iso PullSource (p *ᵖ S) :=
     ((u.tensor (Iso.refl Even)).sum (v.tensor (Iso.refl Odd))).pullback p
   let V : Iso PullTarget (p *ᵖ T) :=
     ((v.tensor (Iso.refl Even)).sum (u.tensor (Iso.refl Odd))).pullback p
-  change A₀.compactSupportClass = A₁.compactSupportClass
+  have hu (z : Z) (w : PullSource z) :
+      U.linearEquiv z w =
+        ((TensorProduct.map (u.linearEquiv z.proj).toLinearMap LinearMap.id).prodMap
+          (TensorProduct.map (v.linearEquiv z.proj).toLinearMap LinearMap.id)) w := rfl
+  have hv (z : Z) (w : PullTarget z) :
+      V.linearEquiv z w =
+        ((TensorProduct.map (v.linearEquiv z.proj).toLinearMap LinearMap.id).prodMap
+          (TensorProduct.map (u.linearEquiv z.proj).toLinearMap LinearMap.id)) w := rfl
+  change representative₀.val.compactSupportClass = representative₁.val.compactSupportClass
+  clear_value representative₀ representative₁ U V
+  obtain ⟨A₀, _, hboundary₀⟩ := representative₀
+  obtain ⟨A₁, _, hboundary₁⟩ := representative₁
   let K := A₀.control ∪ A₁.control
   have hK : IsCompact K := A₀.isCompact_control.union A₁.isCompact_control
   refine A₀.compactSupportClass_eq_of_boundary_restrictions A₁ U V K hK
@@ -109,7 +122,13 @@ private theorem supportedThomProductClass_eq_of_intertwining
     (b.datum.inverse.cutoffLinearMap c₁.val.1 z.val.proj)
     (u.linearEquiv z.val.proj).toLinearMap (v.linearEquiv z.val.proj).toLinearMap
     z.val.snd (hD z.val.proj) (hD' z.val.proj)
-  exact LinearMap.congr_fun hsquare w
+  let z₀ : (A₀.controlᶜ : Set Z) := ⟨z.val, fun hz ↦ z.property (Set.subset_union_left hz)⟩
+  let z₁ : (A₁.controlᶜ : Set Z) := ⟨z.val, fun hz ↦ z.property (Set.subset_union_right hz)⟩
+  have hleft := (hv z.val _).trans (congrArg _ (hboundary₀ z₀ w))
+  have hright := (congrArg (A₁.boundary.linearEquiv z₁) (hu z.val w)).trans (hboundary₁ z₁ _)
+  refine Eq.trans hleft ?_
+  refine Eq.trans (LinearMap.congr_fun hsquare w) ?_
+  exact hright.symm
 
 omit a in
 /-- A common cutoff carries an actual boundary isomorphism to the same Thom class. -/

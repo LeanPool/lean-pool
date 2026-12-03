@@ -88,4 +88,19 @@ def supportedThomProductClass : CompactSupportKZero (TotalSpace Unit E) :=
   letI := isFiniteRank_pullback (E := Target) proj
   (supportedThomTriple E hinner a ρ U hU hcontrol hzero L hL hone).compactSupportClass
 
+/-- The supported Thom triple together with its control and its boundary evaluation. -/
+def supportedThomTripleData :
+    { T : CompactSupportTriple PullSource PullTarget //
+      T.control = Control ∧
+      ∀ (z : (T.controlᶜ : Set (TotalSpace Unit E))) (w : PullSource z.val),
+        T.boundary.linearEquiv z w =
+          thomTensorSymbol (d z.val.proj) (d' z.val.proj) z.val.snd w } := by
+  let T := supportedThomTriple E hinner a ρ U hU hcontrol hzero L hL hone
+  have hcontrolT : T.control = Control := rfl
+  have hboundary (z : (T.controlᶜ : Set (TotalSpace Unit E))) (w : PullSource z.val) :
+      T.boundary.linearEquiv z w =
+        thomTensorSymbol (d z.val.proj) (d' z.val.proj) z.val.snd w := rfl
+  clear_value T
+  exact ⟨T, hcontrolT, hboundary⟩
+
 end AtiyahSinger.ComplexBundle
