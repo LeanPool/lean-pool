@@ -1,0 +1,49 @@
+slug: hilbert-invariant-subspace
+title: A counterexample to the invariant subspace problem on ℓ²
+summary: >-
+  Constructs a bounded complex-linear operator on ℓ²(ℕ, ℂ) whose only
+  closed invariant subspaces are zero and the whole space. The construction
+  uses cyclic nilpotent operators on finite-dimensional blocks, polynomial
+  multiplier estimates, and a tower of compatible isometric embeddings.
+  The result gives a negative answer to the invariant subspace problem for
+  separable infinite-dimensional complex Hilbert spaces.
+branch: functional analysis
+entry_module: LeanPool.HilbertInvariantSubspace
+authors:
+  - Claude (Anthropic)
+source:
+  title: A counterexample to the invariant subspace problem on ℓ²
+  url: https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf
+  github_repo: anthropics/formal-math
+  commit: 6bb031d7ecd6f25331359cd20e5d4333f389da9b
+  project_path: isp-hilbert-spaces
+  announcement_url: https://github.com/anthropics/formal-math/pull/72
+  announcement_date: '2026-12-02T18:10:48Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Anthropic's upstream README credits an internal Claude research model with
+  discovering the result and writing the Lean formalization. Anthropic
+  researchers checked the paper and helped improve its presentation.
+main_declarations:
+  - HilbertInvariantSubspace.exists_no_invariant_subspace
+  - HilbertInvariantSubspace.not_ISP
+  - HilbertInvariantSubspace.exists_on_separable_hilbert_space
+main_results:
+  - declaration: HilbertInvariantSubspace.exists_no_invariant_subspace
+    source_ref: 'Theorem 1.1 on ℓ²(ℕ, ℂ).'
+    informal: Some bounded complex-linear operator on the space of square-summable complex sequences leaves only the zero and full closed subspaces invariant.
+  - declaration: HilbertInvariantSubspace.not_ISP
+    source_ref: 'Negative answer described in the introduction, obtained by applying Theorem 1.1 to the separable infinite-dimensional Hilbert space ℓ²(ℕ, ℂ).'
+    informal: It is false that every bounded operator on every separable infinite-dimensional complex Hilbert space has a nontrivial proper closed invariant subspace.
+  - declaration: HilbertInvariantSubspace.exists_on_separable_hilbert_space
+    source_ref: 'Existential restatement of Theorem 1.1 from Section 6.'
+    informal: There is a separable infinite-dimensional complex Hilbert space and a bounded operator on it with only trivial closed invariant subspaces.
+tags:
+  - hilbert-spaces
+  - operator-theory
+  - invariant-subspaces
+msc:
+  - 47A15
+  - 46C05
