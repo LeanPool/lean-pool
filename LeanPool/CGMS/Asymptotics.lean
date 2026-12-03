@@ -14,12 +14,14 @@ import LeanPool.CGMS.Main.Theorem
 
 This file packages the diagonal two-colour Ramsey sequence `k ↦ R(k, k)` and its root sequence
 `R(k, k) ^ (1/k)`, together with reusable lemmas that turn an eventual bound `R(k, k) ≤ c ^ k` into
-the bound `limsup R(k, k) ^ (1/k) ≤ c`. It applies these to the classical bound `c = 4` and to the
-exponential improvement `c = 4 - 1/2000` of Theorem 1.1 (`ramsey_diagonal_exp_improvement`). It also
-derives the unconditional close-to-diagonal bound of Theorem 10.1 (`ramseyNumber_le_exp_closer`,
-`ramseyNumber_le_exp_closer_of_ge`).
+the bound `limsup R(k, k) ^ (1/k) ≤ c`. The Lean development adds these sequence and limsup
+formulations for the classical bound `c = 4` and the exponential improvement
+`c = 4 - 1/2000` of Theorem 1.1 (`ramsey_diagonal_exp_improvement`).
 
-This file is original work, not part of the Isabelle development.
+The two off-diagonal corollaries use Lawrence C. Paulson's `Closer_10_1` from the
+Archive of Formal Proofs. His variant of Theorem 10.1 has an additive `+3` in the exponent.
+The Lean corollaries discharge the Isabelle size conditions on a fixed range of clique sizes
+and, more generally, uniformly for the density bounded away from zero.
 
 ## Main declarations
 
@@ -29,8 +31,10 @@ This file is original work, not part of the Isabelle development.
   `R(k, k) ≤ c ^ k` gives `limsup R(k, k) ^ (1/k) ≤ c`.
 * `CGMS.limsup_diagonalRamseyRootSequence_le_four`: the classical bound `limsup ≤ 4`.
 * `CGMS.limsup_diagonalRamseyRootSequence_le_cgms`: `limsup R(k, k) ^ (1/k) ≤ 4 - 1/2000`.
-* `CGMS.ramseyNumber_le_exp_closer`, `CGMS.ramseyNumber_le_exp_closer_of_ge`: the
-  close-to-diagonal bound of Theorem 10.1, unconditional.
+* `CGMS.ramseyNumber_le_exp_closer`: Paulson's bound eventually in `k` for `k/100 < l`
+  and `4 l ≤ k`.
+* `CGMS.ramseyNumber_le_exp_closer_of_ge`: Paulson's bound eventually in `l` for
+  `γ₀ ≤ l/(k+l) ≤ 1/5` at a fixed `γ₀ > 0`.
 
 ## References
 
@@ -38,6 +42,8 @@ This file is original work, not part of the Isabelle development.
   diagonal Ramsey*](https://doi.org/10.4007/annals.2026.203.3.4)
 * [L. C. Paulson, *An Exponential Improvement for Diagonal Ramsey*, Archive of Formal Proofs,
   2024](https://isa-afp.org/entries/Diagonal_Ramsey.html)
+* [Paulson, the Isabelle theory `Closer_To_Diagonal`](
+  https://isa-afp.org/browser_info/current/AFP/Diagonal_Ramsey/Closer_To_Diagonal.html)
 -/
 
 public section
@@ -256,9 +262,10 @@ theorem limsup_diagonalRamseyRootSequence_le_cgms :
   rw [diagonalRamseySequence_apply]
   exact hN k hk
 
-/-! ### 2. The close-to-diagonal bound, error term discharged -/
+/-! ### 2. Corollaries of Paulson's close-to-diagonal bound -/
 
-/-- **Theorem 10.1, unconditional.** For large `k` and `k/100 < l`, `4 l ≤ k`:
+/-- **Fixed-range corollary of Paulson's `Closer_10_1`.** For all sufficiently large `k` and all
+`l` with `k/100 < l` and `4 l ≤ k`, the bound is
 `R(k,l) ≤ exp(-(l/(k+l))/40 · k + 3) · C(k+l, l)`. -/
 theorem ramseyNumber_le_exp_closer : ∃ K0 : ℕ, ∀ k l : ℕ, K0 ≤ k → (k : ℝ) / 100 < l → 4 * l ≤ k →
     (ramseyNumber ![k, l] : ℝ) ≤
@@ -286,8 +293,9 @@ theorem ramseyNumber_le_exp_closer : ∃ K0 : ℕ, ∀ k l : ℕ, K0 ≤ k → (
     rw [hceil, ite_eq_left (hK k l hk0 hl hl4)]
   rwa [hok] at h
 
-/-- **Theorem 10.1, uniformly in the density.** For every `γ₀ > 0` there is `L` such that for all
-`l ≥ L` and all `k` with `γ₀ ≤ γ ≤ 1/5`, `γ = l/(k+l)`, `R(k,l) ≤ exp(-γk/40 + 3)·C(k+l,l)`. -/
+/-- **Uniform-density corollary of Paulson's `Closer_10_1`.** For every `γ₀ > 0` there is `L`
+such that for all `l ≥ L` and all `k` with `γ₀ ≤ γ ≤ 1/5` and `γ = l/(k+l)`,
+the bound is `R(k,l) ≤ exp(-γk/40 + 3) · C(k+l,l)`. -/
 theorem ramseyNumber_le_exp_closer_of_ge {γ₀ : ℝ} (hγ₀ : 0 < γ₀) : ∃ L : ℕ, ∀ k l : ℕ, L ≤ l →
     γ₀ ≤ (l : ℝ) / ((k : ℝ) + l) → (l : ℝ) / ((k : ℝ) + l) ≤ 1 / 5 →
     (ramseyNumber ![k, l] : ℝ) ≤

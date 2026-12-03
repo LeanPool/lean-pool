@@ -10,10 +10,10 @@ import LeanPool.CGMS.Ramsey.Pullback
 import LeanPool.CGMS.ForMathlib.SimpleGraph
 
 /-!
-# The setup for Theorem 9.1: good cliques and the `q`-induction
+# The setup for Paulson's `Far_9_1`: good cliques and the `q`-induction
 
-Theorem 9.1 of the paper (`Far_9_1` in Isabelle) is the first of the "far from the diagonal"
-lemmas: it handles the case where the colouring has no Red `k`-clique and no Blue `l`-clique and
+Paulson's `Far_9_1` is the Isabelle variant of Theorem 9.1. It handles the case where the
+colouring has no Red `k`-clique and no Blue `l`-clique and
 `l` is much smaller than `k`. Its proof starts by growing a cardinality-maximal *good* Blue
 clique `W` and then recursing into the common Blue neighbourhood `U` of `W`. This file collects
 the supporting facts for that argument that do not depend on the book machinery: the

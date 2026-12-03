@@ -11,17 +11,17 @@ import LeanPool.CGMS.Ramsey.Bounds
 import Mathlib.Tactic.Positivity.Finset
 
 /-!
-# Theorem 10.1: the main theorem closer to the diagonal
+# Paulson's `Closer_10_1`: the main theorem closer to the diagonal
 
 Paulson's variant of Theorem 10.1 (`Closer_10_1` in Isabelle) bounds the Ramsey number `R(k,l)` by
 `exp(-δk+3)·(k+l choose l)` with `δ := γ/40`, `γ := l/(k+l) ≤ 1/5`. The proof is by cases on
-`γ ≤ 1/10`. For `γ ≤ 1/10` the bound follows from Theorem 9.1
+`γ ≤ 1/10`. For `γ ≤ 1/10` the bound follows from Paulson's `Far_9_1`
 (`ramseyNumber_le_exp_mul_choose_far`).
 For `γ > 1/10` the proof is
 by contradiction and uses a cardinality-capped maximal good Blue clique `W` (see
 `CGMS.CloserToDiagonal.Preliminaries`) and its common Blue neighbourhood `U`, with a split on
 `m := card W` against `max_m`: either it recurses into Lemma 10.2 (`closer101_case1`, in
-`CGMS.CloserToDiagonal.HighDensity`) or into Theorem 9.1 (`closer101_case2`). This file proves the
+`CGMS.CloserToDiagonal.HighDensity`) or into `Far_9_1` (`closer101_case2`). This file proves the
 cases `closer101_case2` and `closer101_case_le_tenth`, the top-level assembly
 `ramseyNumber_le_exp_mul_choose_closer`, and the
 removal of its `Big`-type hypotheses, `closer101_unconditional`.
@@ -33,14 +33,14 @@ L. C. Paulson's AFP entry *An Exponential Improvement for Diagonal Ramsey*.
 
 * `CGMS.ramseyNumber_le_exp_mul_choose_closer`: Paulson's bound, `RN k l ≤ exp(-δk+3)·(k+l choose
 l)`.
-* `CGMS.NoCliques.closer101_case2`: the recursion of Theorem 10.1 into Theorem 9.1 (case
+* `CGMS.NoCliques.closer101_case2`: the recursion of `Closer_10_1` into `Far_9_1` (case
   `m = max_m`).
-* `CGMS.closer101_case_le_tenth`: Theorem 10.1 in the case `γ ≤ 1/10`.
+* `CGMS.closer101_case_le_tenth`: `Closer_10_1` in the case `γ ≤ 1/10`.
 * `CGMS.ramseyNumber_le_add_choose`: the classical bound `RN k l ≤ (k+l choose l)`.
 * `CGMS.BigCloser101`: the conjunction of the `Big`-type hypotheses of
   `ramseyNumber_le_exp_mul_choose_closer`.
 * `CGMS.okFun101`: the correction function `ok_fun_10_1`.
-* `CGMS.closer101_unconditional`: Theorem 10.1 without the `Big`-type hypotheses.
+* `CGMS.closer101_unconditional`: `Closer_10_1` without the `Big`-type hypotheses.
 
 ## References
 

@@ -16,9 +16,10 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import LeanPool.CGMS.ForMathlib.SimpleGraph
 
 /-!
-# Lemma 10.2 and the recursion of Theorem 10.1 into it
+# Paulson's `Closer_10_2` and its use in `Closer_10_1`
 
-Lemma 10.2 of the paper (`Closer_10_2` in Isabelle) is the analogue of Lemma 9.2 for the colouring
+Paulson's `Closer_10_2` is the Isabelle version of Lemma 10.2. It is the analogue of
+`Far_9_2` for the colouring
 "closer to the diagonal": a colouring with no Red `k`-clique and no Blue `l`-clique cannot have
 Red density at least `1-γ` when `γ ≤ 1/5`. Its proof (`Closer_10_2_aux`) builds a `Book` with
 `toBook` and combines the bound on the number of red steps (`card_redSteps_ge_far`), the lower
@@ -27,8 +28,7 @@ bound on
 split on
 `γ > x320` that compares `gamf γ := (1-γ)^(1/(1-γ))` to its values at `1/5` and `x320`. This file
 proves `closer_10_2_aux` and `false_of_graphDensity_ge_closer`, together with the recursion of
-Theorem 10.1 into
-Lemma 10.2 (`closer101_case1`) and the preamble of Theorem 10.1 in the case `γ > 1/10`
+`Closer_10_1` into `Closer_10_2` (`closer101_case1`) and the preamble for `γ > 1/10`
 (`closer101_preamble_gt_tenth`).
 
 This file translates part of the Isabelle theory `Closer_To_Diagonal.thy` (lines 33–757) from
@@ -40,10 +40,10 @@ L. C. Paulson's AFP entry *An Exponential Improvement for Diagonal Ramsey*.
 * `CGMS.gamf_strictAntiOn`: `gamf` is strictly antitone on `[1/10, 1/5]`.
 * `CGMS.Book.closer_10_2_aux`: the assembly of Lemmas 9.3 and 9.5 for Lemma 10.2.
 * `CGMS.NoCliques.false_of_graphDensity_ge_closer`: Lemma 10.2.
-* `CGMS.NoCliques.closer101_case1`: the recursion of Theorem 10.1 into Lemma 10.2
+* `CGMS.NoCliques.closer101_case1`: the recursion of `Closer_10_1` into `Closer_10_2`
   (case `m < max_m`).
-* `CGMS.closer101_preamble_gt_tenth`: the arithmetic preamble of Theorem 10.1 for `γ > 1/10`.
-* `CGMS.closer101_hnv_le`: the numeric chain needed to apply Lemma 10.2 inside Theorem 10.1.
+* `CGMS.closer101_preamble_gt_tenth`: the arithmetic preamble of `Closer_10_1` for `γ > 1/10`.
+* `CGMS.closer101_hnv_le`: the numeric chain needed to apply `Closer_10_2` inside `Closer_10_1`.
 
 ## References
 

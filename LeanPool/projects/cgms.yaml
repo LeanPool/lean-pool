@@ -37,10 +37,14 @@ main_results:
   informal: A tighter numerical evaluation in the Lean upstream gives the eventual base 4 - 1/519.
   source_ref: CGMS/Sharp.lean in the pinned Lean upstream.
 - declaration: SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_tenth
-  informal: For any fixed positive lower bound on l/(k+l), bounds R(k,l) by exp(-lk/(20(k+l)) + 1) times the classical binomial bound when l/(k+l) is at most 1/10 and l is large enough.
+  informal: >-
+    For any fixed positive lower bound on l/(k+l), bounds R(k,l) by
+    exp(-lk/(20(k+l)) + 1) times C(k+l, l) when l/(k+l) is at most 1/10 and l is large enough.
   source_ref: Paulson, Far_From_Diagonal.Far_9_1, a variant of Campos–Griffiths–Morris–Sahasrabudhe Theorem 9.1.
 - declaration: SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_fifth
-  informal: For any fixed positive lower bound on l/(k+l), bounds R(k,l) by exp(-lk/(40(k+l)) + 3) times the classical binomial bound when l/(k+l) is at most 1/5 and l is large enough.
+  informal: >-
+    For any fixed positive lower bound on l/(k+l), bounds R(k,l) by
+    exp(-lk/(40(k+l)) + 3) times C(k+l, l) when l/(k+l) is at most 1/5 and l is large enough.
   source_ref: Paulson, Closer_To_Diagonal.Closer_10_1, a variant of Campos–Griffiths–Morris–Sahasrabudhe Theorem 10.1.
 tags:
 - Ramsey-theory

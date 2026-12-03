@@ -12,7 +12,7 @@ import LeanPool.CGMS.ForMathlib.Combinatorics
 import LeanPool.CGMS.ForMathlib.SimpleGraph
 
 /-!
-# Theorem 9.1: the main theorem far from the diagonal
+# Paulson's `Far_9_1`: the main theorem far from the diagonal
 
 Paulson's variant of Theorem 9.1 (`Far_9_1` in Isabelle) bounds the Ramsey number `R(k,l)` by
 `exp(-δk+1)·(k+l choose l)` with `δ := γ/20`, `γ := l/(k+l)`, provided `γ ≤ 1/10` and `l` is large

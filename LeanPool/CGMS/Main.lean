@@ -18,11 +18,10 @@ proves it (`Main_1_1` in `The_Proof.thy`) with `ε = 0.00134`. The headline belo
 constant `ε = 1/2000`, which the same argument gives with a coarser final estimate;
 `ramseyNumber_le_four_sub_pow_paulson` states Paulson's constant exactly.
 
-This file is the stable, public interface of the library. Every statement here uses only
-Mathlib vocabulary and `SimpleGraph.ramseyNumber` from the pool's FiniteRamsey project
-(defined from Mathlib's edge labellings), takes no hypotheses beyond the obvious ones, and is
-stated with `Filter.atTop`. Everything in the namespace `CGMS` is the proof itself: its names
-follow the Isabelle development for traceability and carry no stability promise.
+This file is the public interface of the library. The bounds use Mathlib vocabulary and
+`SimpleGraph.ramseyNumber` from FiniteRamsey, defined using Mathlib's edge labellings.
+The hypotheses state the eventual size and, for the off-diagonal estimates, the density range.
+The proofs in the namespace `CGMS` follow the Isabelle development.
 
 The theorem was first formalised by Bhavik Mehta in Lean 3 (2023); this library is an independent
 Lean 4 translation of Paulson's Isabelle proof.
@@ -37,11 +36,11 @@ Lean 4 translation of Paulson's Isabelle proof.
 * `SimpleGraph.ramseyNumber_le_iff_forall_graph`, `SimpleGraph.ramseyNumber_eq_sInf_graph`: the
   Ramsey number in textbook form (graphs and their complements), for users who bring their own
   definition of the Ramsey number.
-* `SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_tenth`: Theorem 9.1 (far from the diagonal),
-  in the form proved by Paulson, for `γ₀ ≤ l/(k+l) ≤ 1/10`.
-* `SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_fifth`: Theorem 10.1 (closer to the diagonal),
-  in the form proved by Paulson, for `γ₀ ≤ l/(k+l) ≤ 1/5`;
-  `SimpleGraph.ramseyNumber_le_exp_mul_choose` is the special case
+* `SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_tenth`: Paulson's variant `Far_9_1`
+  for `γ₀ ≤ l/(k+l) ≤ 1/10`.
+* `SimpleGraph.ramseyNumber_le_exp_mul_choose_of_le_fifth`: Paulson's variant `Closer_10_1`
+  for `γ₀ ≤ l/(k+l) ≤ 1/5`.
+  `SimpleGraph.ramseyNumber_le_exp_mul_choose` gives the fixed range
   `k/100 < l ≤ k/4`, eventually in `k`.
 * `SimpleGraph.ramseyNumber_le_four_sub_pow_paulson`: `R(k, k) ≤ (4 - 0.00134)^k` eventually,
   Paulson's `Main_1_1` with his constant.

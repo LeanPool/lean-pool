@@ -11,12 +11,12 @@ import LeanPool.CGMS.ForMathlib.Combinatorics
 import LeanPool.CGMS.ForMathlib.SimpleGraph
 
 /-!
-# The setup for Theorem 10.1: binomial bounds, the case split on `γ'` and the central vertex
+# The setup for Paulson's `Closer_10_1`
 
-Theorem 10.1 of the paper (`Closer_10_1` in Isabelle) is the lemma for the colouring "closer to the
-diagonal", where `γ := l/(k+l) > 1/10`. As in Theorem 9.1, the proof grows a cardinality-maximal
+Paulson's `Closer_10_1` is the Isabelle variant of Theorem 10.1. Its close-to-diagonal case
+has `γ := l/(k+l) > 1/10`. As in Paulson's `Far_9_1`, the proof grows a cardinality-maximal
 good Blue clique `W` (here capped at `max_m`), lets `U` be its common Blue neighbourhood, and
-then recurses either into Lemma 10.2 or into Theorem 9.1 according to the size of
+then recurses either into `Closer_10_2` or into `Far_9_1` according to the size of
 `γ' := (l-m)/(k+l-m)`. This file collects the supporting facts for that argument that do not
 depend on the book machinery: the binomial bound `choose_ge_div_pow`, the bound `card U > l+1`
 (`closer101_cardU_gt`), the quantity `maxM` and the case split `closer101_gammaPrime_cases`, the
