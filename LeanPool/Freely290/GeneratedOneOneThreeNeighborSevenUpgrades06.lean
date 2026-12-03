@@ -3739,16 +3739,19 @@ theorem oneOneThreeNeighborSevenUpgradeRepresentative098Block67_checked :
 
 /-- Finite witness vectors for representative 098. -/
 def oneOneThreeNeighborSevenUpgradeRepresentative098Witnesses :
-    Fin 68 → Fin 32 → (Fin 4 → ℤ) := fun b ↦
-  (#[oneOneThreeNeighborSevenUpgradeRepresentative098Block00Witnesses,
+    Fin 68 → Fin 32 → (Fin 4 → ℤ) :=
+  Fin.append
+    (Fin.append
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative098Block00Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block01Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block02Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block03Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block04Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block05Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block06Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block07Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block08Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative098Block07Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative098Block08Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block09Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block10Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block11Witnesses,
@@ -3756,16 +3759,17 @@ def oneOneThreeNeighborSevenUpgradeRepresentative098Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative098Block13Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block14Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block15Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block16Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block17Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative098Block16Witnesses]))
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative098Block17Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block18Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block19Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block20Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block21Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block22Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block23Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block24Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block25Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative098Block24Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative098Block25Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block26Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block27Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block28Witnesses,
@@ -3773,16 +3777,18 @@ def oneOneThreeNeighborSevenUpgradeRepresentative098Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative098Block30Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block31Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block32Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block33Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block34Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative098Block33Witnesses])))
+    (Fin.append
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative098Block34Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block35Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block36Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block37Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block38Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block39Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block40Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block41Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block42Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative098Block41Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative098Block42Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block43Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block44Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block45Witnesses,
@@ -3790,16 +3796,17 @@ def oneOneThreeNeighborSevenUpgradeRepresentative098Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative098Block47Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block48Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block49Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block50Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block51Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative098Block50Witnesses]))
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative098Block51Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block52Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block53Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block54Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block55Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block56Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block57Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block58Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block59Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative098Block58Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative098Block59Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block60Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block61Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block62Witnesses,
@@ -3807,9 +3814,7 @@ def oneOneThreeNeighborSevenUpgradeRepresentative098Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative098Block64Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block65Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative098Block66Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative098Block67Witnesses] :
-        Array (Fin 32 → (Fin 4 → ℤ))).getD
-    b.val (fun _ ↦ ![0, 0, 0, 0])
+          oneOneThreeNeighborSevenUpgradeRepresentative098Block67Witnesses])))
 
 theorem oneOneThreeNeighborSevenUpgradeRepresentative098_checked :
     ∀ b : Fin 68,
@@ -6370,16 +6375,19 @@ theorem oneOneThreeNeighborSevenUpgradeRepresentative109Block67_checked :
 
 /-- Finite witness vectors for representative 109. -/
 def oneOneThreeNeighborSevenUpgradeRepresentative109Witnesses :
-    Fin 68 → Fin 32 → (Fin 4 → ℤ) := fun b ↦
-  (#[oneOneThreeNeighborSevenUpgradeRepresentative109Block00Witnesses,
+    Fin 68 → Fin 32 → (Fin 4 → ℤ) :=
+  Fin.append
+    (Fin.append
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative109Block00Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block01Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block02Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block03Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block04Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block05Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block06Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block07Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block08Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative109Block07Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative109Block08Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block09Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block10Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block11Witnesses,
@@ -6387,16 +6395,17 @@ def oneOneThreeNeighborSevenUpgradeRepresentative109Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative109Block13Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block14Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block15Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block16Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block17Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative109Block16Witnesses]))
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative109Block17Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block18Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block19Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block20Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block21Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block22Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block23Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block24Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block25Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative109Block24Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative109Block25Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block26Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block27Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block28Witnesses,
@@ -6404,16 +6413,18 @@ def oneOneThreeNeighborSevenUpgradeRepresentative109Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative109Block30Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block31Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block32Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block33Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block34Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative109Block33Witnesses])))
+    (Fin.append
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative109Block34Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block35Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block36Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block37Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block38Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block39Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block40Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block41Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block42Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative109Block41Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative109Block42Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block43Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block44Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block45Witnesses,
@@ -6421,16 +6432,17 @@ def oneOneThreeNeighborSevenUpgradeRepresentative109Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative109Block47Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block48Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block49Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block50Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block51Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative109Block50Witnesses]))
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative109Block51Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block52Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block53Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block54Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block55Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block56Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block57Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block58Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block59Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative109Block58Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative109Block59Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block60Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block61Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block62Witnesses,
@@ -6438,9 +6450,7 @@ def oneOneThreeNeighborSevenUpgradeRepresentative109Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative109Block64Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block65Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative109Block66Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative109Block67Witnesses] :
-        Array (Fin 32 → (Fin 4 → ℤ))).getD
-    b.val (fun _ ↦ ![0, 0, 0, 0])
+          oneOneThreeNeighborSevenUpgradeRepresentative109Block67Witnesses])))
 
 theorem oneOneThreeNeighborSevenUpgradeRepresentative109_checked :
     ∀ b : Fin 68,

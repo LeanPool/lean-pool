@@ -1985,8 +1985,11 @@ theorem oneOneThreeNeighborSevenUpgradeRepresentative170Block92_checked :
 
 /-- Finite witness vectors for representative 170. -/
 def oneOneThreeNeighborSevenUpgradeRepresentative170Witnesses :
-    Fin 93 → Fin 32 → (Fin 4 → ℤ) := fun b ↦
-  (#[oneOneThreeNeighborSevenUpgradeRepresentative170Block00Witnesses,
+    Fin 93 → Fin 32 → (Fin 4 → ℤ) :=
+  Fin.append
+    (Fin.append
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative170Block00Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block01Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block02Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block03Witnesses,
@@ -1996,8 +1999,8 @@ def oneOneThreeNeighborSevenUpgradeRepresentative170Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative170Block07Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block08Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block09Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block10Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block11Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative170Block10Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative170Block11Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block12Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block13Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block14Witnesses,
@@ -2008,8 +2011,9 @@ def oneOneThreeNeighborSevenUpgradeRepresentative170Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative170Block19Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block20Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block21Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block22Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block23Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative170Block22Witnesses]))
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative170Block23Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block24Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block25Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block26Witnesses,
@@ -2019,8 +2023,8 @@ def oneOneThreeNeighborSevenUpgradeRepresentative170Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative170Block30Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block31Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block32Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block33Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block34Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative170Block33Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative170Block34Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block35Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block36Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block37Witnesses,
@@ -2031,8 +2035,10 @@ def oneOneThreeNeighborSevenUpgradeRepresentative170Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative170Block42Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block43Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block44Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block45Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block46Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative170Block45Witnesses])))
+    (Fin.append
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative170Block46Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block47Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block48Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block49Witnesses,
@@ -2042,8 +2048,8 @@ def oneOneThreeNeighborSevenUpgradeRepresentative170Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative170Block53Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block54Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block55Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block56Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block57Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative170Block56Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative170Block57Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block58Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block59Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block60Witnesses,
@@ -2054,8 +2060,9 @@ def oneOneThreeNeighborSevenUpgradeRepresentative170Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative170Block65Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block66Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block67Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block68Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block69Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative170Block68Witnesses]))
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative170Block69Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block70Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block71Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block72Witnesses,
@@ -2066,8 +2073,8 @@ def oneOneThreeNeighborSevenUpgradeRepresentative170Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative170Block77Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block78Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block79Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block80Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block81Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative170Block80Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative170Block81Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block82Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block83Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block84Witnesses,
@@ -2078,9 +2085,7 @@ def oneOneThreeNeighborSevenUpgradeRepresentative170Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative170Block89Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block90Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative170Block91Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative170Block92Witnesses] :
-        Array (Fin 32 → (Fin 4 → ℤ))).getD
-    b.val (fun _ ↦ ![0, 0, 0, 0])
+          oneOneThreeNeighborSevenUpgradeRepresentative170Block92Witnesses])))
 
 theorem oneOneThreeNeighborSevenUpgradeRepresentative170_checked :
     ∀ b : Fin 93,

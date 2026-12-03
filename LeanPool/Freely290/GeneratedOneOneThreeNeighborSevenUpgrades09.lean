@@ -2804,8 +2804,11 @@ theorem oneOneThreeNeighborSevenUpgradeRepresentative122Block130_checked :
 
 /-- Finite witness vectors for representative 122. -/
 def oneOneThreeNeighborSevenUpgradeRepresentative122Witnesses :
-    Fin 131 → Fin 32 → (Fin 4 → ℤ) := fun b ↦
-  (#[oneOneThreeNeighborSevenUpgradeRepresentative122Block00Witnesses,
+    Fin 131 → Fin 32 → (Fin 4 → ℤ) :=
+  Fin.append
+    (Fin.append
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative122Block00Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block01Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block02Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block03Witnesses,
@@ -2820,8 +2823,8 @@ def oneOneThreeNeighborSevenUpgradeRepresentative122Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative122Block12Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block13Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block14Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block15Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block16Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative122Block15Witnesses])
+        (![oneOneThreeNeighborSevenUpgradeRepresentative122Block16Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block17Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block18Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block19Witnesses,
@@ -2836,8 +2839,9 @@ def oneOneThreeNeighborSevenUpgradeRepresentative122Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative122Block28Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block29Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block30Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block31Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block32Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative122Block31Witnesses]))
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative122Block32Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block33Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block34Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block35Witnesses,
@@ -2852,25 +2856,28 @@ def oneOneThreeNeighborSevenUpgradeRepresentative122Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative122Block44Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block45Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block46Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block47Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block48Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block49Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block50Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block51Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block52Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block53Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block54Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block55Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block56Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block57Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block58Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block59Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block60Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block61Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block62Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block63Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block64Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block65Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative122Block47Witnesses])
+        (Fin.append
+          (![oneOneThreeNeighborSevenUpgradeRepresentative122Block48Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block49Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block50Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block51Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block52Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block53Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block54Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block55Witnesses])
+          (![oneOneThreeNeighborSevenUpgradeRepresentative122Block56Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block57Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block58Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block59Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block60Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block61Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block62Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block63Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block64Witnesses]))))
+    (Fin.append
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative122Block65Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block66Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block67Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block68Witnesses,
@@ -2885,25 +2892,27 @@ def oneOneThreeNeighborSevenUpgradeRepresentative122Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative122Block77Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block78Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block79Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block80Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block81Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block82Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block83Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block84Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block85Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block86Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block87Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block88Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block89Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block90Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block91Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block92Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block93Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block94Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block95Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block96Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block97Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block98Witnesses,
+          oneOneThreeNeighborSevenUpgradeRepresentative122Block80Witnesses])
+        (Fin.append
+          (![oneOneThreeNeighborSevenUpgradeRepresentative122Block81Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block82Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block83Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block84Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block85Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block86Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block87Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block88Witnesses])
+          (![oneOneThreeNeighborSevenUpgradeRepresentative122Block89Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block90Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block91Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block92Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block93Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block94Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block95Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block96Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block97Witnesses])))
+      (Fin.append
+        (![oneOneThreeNeighborSevenUpgradeRepresentative122Block98Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block99Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block100Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block101Witnesses,
@@ -2918,26 +2927,25 @@ def oneOneThreeNeighborSevenUpgradeRepresentative122Witnesses :
           oneOneThreeNeighborSevenUpgradeRepresentative122Block110Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block111Witnesses,
           oneOneThreeNeighborSevenUpgradeRepresentative122Block112Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block113Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block114Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block115Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block116Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block117Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block118Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block119Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block120Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block121Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block122Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block123Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block124Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block125Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block126Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block127Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block128Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block129Witnesses,
-          oneOneThreeNeighborSevenUpgradeRepresentative122Block130Witnesses] :
-        Array (Fin 32 → (Fin 4 → ℤ))).getD
-    b.val (fun _ ↦ ![0, 0, 0, 0])
+          oneOneThreeNeighborSevenUpgradeRepresentative122Block113Witnesses])
+        (Fin.append
+          (![oneOneThreeNeighborSevenUpgradeRepresentative122Block114Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block115Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block116Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block117Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block118Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block119Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block120Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block121Witnesses])
+          (![oneOneThreeNeighborSevenUpgradeRepresentative122Block122Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block123Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block124Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block125Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block126Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block127Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block128Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block129Witnesses,
+            oneOneThreeNeighborSevenUpgradeRepresentative122Block130Witnesses]))))
 
 theorem oneOneThreeNeighborSevenUpgradeRepresentative122_checked :
     ∀ b : Fin 131,

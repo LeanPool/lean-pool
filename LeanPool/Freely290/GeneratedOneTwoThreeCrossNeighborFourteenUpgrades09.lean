@@ -5523,8 +5523,11 @@ theorem oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block075_checked
 
 /-- Finite witness vectors for representative 165. -/
 def oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Witnesses :
-    Fin 76 → Fin 32 → OneTwoThreeCrossNeighborFourteenUpgradeWitness := fun b ↦
-  (#[oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block000Witnesses,
+    Fin 76 → Fin 32 → OneTwoThreeCrossNeighborFourteenUpgradeWitness :=
+  Fin.append
+    (Fin.append
+      (Fin.append
+        (![oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block000Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block001Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block002Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block003Witnesses,
@@ -5532,8 +5535,8 @@ def oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Witnesses :
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block005Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block006Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block007Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block008Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block009Witnesses,
+          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block008Witnesses])
+        (![oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block009Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block010Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block011Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block012Witnesses,
@@ -5542,8 +5545,9 @@ def oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Witnesses :
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block015Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block016Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block017Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block018Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block019Witnesses,
+          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block018Witnesses]))
+      (Fin.append
+        (![oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block019Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block020Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block021Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block022Witnesses,
@@ -5551,8 +5555,8 @@ def oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Witnesses :
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block024Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block025Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block026Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block027Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block028Witnesses,
+          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block027Witnesses])
+        (![oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block028Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block029Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block030Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block031Witnesses,
@@ -5561,8 +5565,10 @@ def oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Witnesses :
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block034Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block035Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block036Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block037Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block038Witnesses,
+          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block037Witnesses])))
+    (Fin.append
+      (Fin.append
+        (![oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block038Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block039Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block040Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block041Witnesses,
@@ -5570,8 +5576,8 @@ def oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Witnesses :
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block043Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block044Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block045Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block046Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block047Witnesses,
+          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block046Witnesses])
+        (![oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block047Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block048Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block049Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block050Witnesses,
@@ -5580,8 +5586,9 @@ def oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Witnesses :
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block053Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block054Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block055Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block056Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block057Witnesses,
+          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block056Witnesses]))
+      (Fin.append
+        (![oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block057Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block058Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block059Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block060Witnesses,
@@ -5589,8 +5596,8 @@ def oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Witnesses :
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block062Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block063Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block064Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block065Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block066Witnesses,
+          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block065Witnesses])
+        (![oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block066Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block067Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block068Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block069Witnesses,
@@ -5599,9 +5606,7 @@ def oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Witnesses :
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block072Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block073Witnesses,
           oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block074Witnesses,
-          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block075Witnesses] :
-        Array (Fin 32 → OneTwoThreeCrossNeighborFourteenUpgradeWitness)).getD
-    b.val (fun _ ↦ ![0, 0, 0, 0])
+          oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165Block075Witnesses])))
 
 theorem oneTwoThreeCrossNeighborFourteenUpgradeRepresentative165_checked :
     ∀ b : Fin 76,
