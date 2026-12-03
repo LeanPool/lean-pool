@@ -23,9 +23,9 @@ theorem strong290_of_freely_seeds : Strong290 := by
 
 /-- The original conditional formulation is a corollary of the unconditional seed proof. -/
 theorem strong290_of_candidate32_orbits
-    (orbit333 : ∀ d : ℕ, ∀ Q : QuadraticForm ℤ (Fin d → ℤ), Q.PosDef → Checks Q critical →
+    (_ : ∀ d : ℕ, ∀ Q : QuadraticForm ℤ (Fin d → ℤ), Q.PosDef → Checks Q critical →
       Candidate32TargetConclusion Q 333)
-    (orbit462 : ∀ d : ℕ, ∀ Q : QuadraticForm ℤ (Fin d → ℤ), Q.PosDef → Checks Q critical →
+    (_ : ∀ d : ℕ, ∀ Q : QuadraticForm ℤ (Fin d → ℤ), Q.PosDef → Checks Q critical →
       Candidate32TargetConclusion Q 462) : Strong290 := strong290_of_freely_seeds
 
 end Freely290
