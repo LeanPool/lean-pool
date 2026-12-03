@@ -1,0 +1,81 @@
+slug: elboim-sly
+title: Infinite cycles in the interchange process in five dimensions
+summary: >-
+  For sufficiently large time, the interchange process on the integer lattice
+  in dimension at least five produces a permutation with an infinite cycle
+  almost surely. The probability that the origin lies on a finite cycle is
+  less than twice the reciprocal of time. The construction includes existence
+  and uniqueness of trajectories, bijectivity of the resulting permutation,
+  the multiscale estimates for the cyclic walk, and strong approximation
+  results for Poisson increments and bounded sign-symmetric vectors.
+branch: probability theory
+entry_module: LeanPool.ElboimSly
+authors:
+- Scott Armstrong
+- Ahmed Bou-Rabee
+source:
+  title: Infinite cycles in the interchange process in five dimensions
+  arxiv: 2211.17023v3
+  url: https://github.com/scottnarmstrong/elboim-sly/tree/3191c5f9c55c0662ee0bc92b8c79ff27f22f7d46
+  github_repo: scottnarmstrong/elboim-sly
+  commit: 3191c5f9c55c0662ee0bc92b8c79ff27f22f7d46
+  announcement_url: https://github.com/scottnarmstrong/elboim-sly/actions/runs/41704595326
+  announcement_date: '2026-11-03T19:34:59Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The authors directed Claude Code agents, with most Lean proofs written by
+  Claude Sonnet 5.5 agents. The authors approved the seven headline statements
+  and their supporting definitions.
+main_declarations:
+- ElboimSly.root_R2
+- ElboimSly.root_R1
+- ElboimSly.ind_main
+- ElboimSly.existsUnique_trajectories
+- ElboimSly.interchangePi_bijective
+- ElboimSly.poisson_kmt_coupling
+- ElboimSly.x1theta_coupling
+main_results:
+- declaration: ElboimSly.root_R2
+  source_ref: Elboim and Sly, Theorem 1
+  informal: >-
+    In dimension at least five, for all sufficiently large times the
+    interchange process on the integer lattice has an infinite cycle almost surely.
+- declaration: ElboimSly.root_R1
+  source_ref: Elboim and Sly, proof of Theorem 1
+  informal: >-
+    In the same regime, the probability that the origin lies on a finite cycle
+    is bounded by twice the reciprocal of time.
+- declaration: ElboimSly.ind_main
+  source_ref: Elboim and Sly, Theorem 3.2 with coupling exponent 41/100
+  informal: >-
+    The five multiscale estimates for the cyclic random walk hold at every
+    sufficiently large scale, with exponent 41/100 in the Brownian coupling.
+- declaration: ElboimSly.existsUnique_trajectories
+  source_ref: 'Upstream README, "The model", and Elboim and Sly, Section 2'
+  informal: Every good clock configuration determines unique particle trajectories.
+- declaration: ElboimSly.interchangePi_bijective
+  source_ref: 'Upstream README, "The model", and Elboim and Sly, Section 2'
+  informal: For a good clock configuration the interchange map at every time is bijective.
+- declaration: ElboimSly.poisson_kmt_coupling
+  source_ref: 'Komlós, Major and Tusnády, Theorem 1 specialized to Poisson increments'
+  informal: >-
+    Centered Poisson increments admit a Gaussian strong approximation with
+    logarithmic error and exponentially decaying tails.
+- declaration: ElboimSly.x1theta_coupling
+  source_ref: 'Upstream errata, Deviation 11, substitute for Elboim and Sly, Theorem 7.5'
+  informal: >-
+    Partial sums of bounded sign-symmetric vectors admit a coupling to
+    independent standard Gaussian increments with the approximation bound
+    used in the multiscale induction.
+tags:
+- probability
+- interacting-particle-systems
+- random-permutations
+- brownian-motion
+msc:
+- 60K35
+- 82B20
+- 60G50
+- 60J65
