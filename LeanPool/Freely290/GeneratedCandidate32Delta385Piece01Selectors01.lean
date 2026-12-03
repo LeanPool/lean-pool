@@ -1,0 +1,77 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+module
+
+public import LeanPool.Freely290.Candidate32Delta385Core
+
+/-! # Generated candidate 32 delta 385 piece 01 selectors 01
+
+Integer data and soundness lemmas for the quadratic-form representation checks.
+-/
+
+
+@[expose] public section
+
+namespace Freely290
+
+/-- The finite choice of a certified representation in the candidate 32 delta 385 piece 01 selector
+1 a 00 table.
+-/
+def candidate32Delta385Piece01Selector1A00 (b c : Fin 4) : Fin 5 :=
+  (#[0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3] : Array (Fin 5)).getD
+    (4 * b.val + c.val) 0
+
+theorem candidate32Delta385Piece01Selector1A00_checked :
+    rationalPeriodicResidueBlockCheck oneTwoFiveNeighborEighteenMatrix 4 165
+        candidate32Delta385Piece01Changes (candidate32Delta385Piece01Good 1) 1 0
+        candidate32Delta385Piece01Selector1A00 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 32 delta 385 piece 01 selector
+1 a 01 table.
+-/
+def candidate32Delta385Piece01Selector1A01 (b c : Fin 4) : Fin 5 :=
+  (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 2] : Array (Fin 5)).getD
+    (4 * b.val + c.val) 0
+
+theorem candidate32Delta385Piece01Selector1A01_checked :
+    rationalPeriodicResidueBlockCheck oneTwoFiveNeighborEighteenMatrix 4 165
+        candidate32Delta385Piece01Changes (candidate32Delta385Piece01Good 1) 1 1
+        candidate32Delta385Piece01Selector1A01 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 32 delta 385 piece 01 selector
+1 a 02 table.
+-/
+def candidate32Delta385Piece01Selector1A02 (b c : Fin 4) : Fin 5 :=
+  (#[0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 3, 0, 0] : Array (Fin 5)).getD
+    (4 * b.val + c.val) 0
+
+theorem candidate32Delta385Piece01Selector1A02_checked :
+    rationalPeriodicResidueBlockCheck oneTwoFiveNeighborEighteenMatrix 4 165
+        candidate32Delta385Piece01Changes (candidate32Delta385Piece01Good 1) 1 2
+        candidate32Delta385Piece01Selector1A02 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 32 delta 385 piece 01 selector
+1 a 03 table.
+-/
+def candidate32Delta385Piece01Selector1A03 (b c : Fin 4) : Fin 5 :=
+  (#[0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0] : Array (Fin 5)).getD
+    (4 * b.val + c.val) 0
+
+theorem candidate32Delta385Piece01Selector1A03_checked :
+    rationalPeriodicResidueBlockCheck oneTwoFiveNeighborEighteenMatrix 4 165
+        candidate32Delta385Piece01Changes (candidate32Delta385Piece01Good 1) 1 3
+        candidate32Delta385Piece01Selector1A03 =
+      true :=
+  by decide +kernel
+
+end Freely290

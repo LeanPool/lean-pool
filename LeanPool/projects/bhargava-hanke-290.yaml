@@ -1,0 +1,50 @@
+slug: bhargava-hanke-290
+title: The Bhargava–Hanke 290 theorem
+summary: >-
+  Proves that a positive-definite integral quadratic form of arbitrary finite
+  rank is universal if it represents each of the 29 Bhargava–Hanke test integers.
+  The proof uses escalation to reduce to 34 ternary models, followed by explicit
+  lattice maps, representation theorems and kernel-checked finite residue
+  certificates. A corollary gives the criterion using all positive integers at
+  most 290.
+branch: number theory
+entry_module: LeanPool.Freely290
+authors:
+- Chang Su
+source:
+  title: A Lean 4 formalization of the Bhargava–Hanke 290 theorem
+  doi: 10.5281/zenodo.24570786
+  url: https://github.com/vchangv520-lgtm/freely290/tree/cd6e1c9a6b54465d2c59592d71950abd1332ff4b
+  github_repo: vchangv520-lgtm/freely290
+  commit: cd6e1c9a6b54465d2c59592d71950abd1332ff4b
+  announcement_url: https://github.com/vchangv520-lgtm/freely290/releases/tag/v1.0.0
+  announcement_date: '2026-11-26'
+license: Apache-2.0
+status: verified
+provenance: mix
+provenance_evidence: >-
+  Chang Su's accompanying preprint credits OpenAI Codex with assistance in
+  developing the Lean proofs and generating certificates.
+main_declarations:
+- Freely290.strong290
+- Freely290.weak290
+main_results:
+- declaration: Freely290.strong290
+  informal: >-
+    A positive-definite integral quadratic form on a finite-rank integer lattice
+    represents every positive integer if it represents each of the 29 integers
+    in the Bhargava–Hanke test set.
+- declaration: Freely290.weak290
+  informal: >-
+    A positive-definite integral quadratic form on a finite-rank integer lattice
+    represents every positive integer if it represents each positive integer
+    at most 290.
+tags:
+- quadratic forms
+- universal quadratic forms
+- lattices
+- escalator lattices
+- certified computation
+msc:
+- '11E12'
+- '11E20'

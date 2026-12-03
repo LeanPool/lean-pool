@@ -1,0 +1,32 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+module
+
+public import LeanPool.Freely290.DetSeventyFourShiftOptions
+public import LeanPool.Freely290.PrimeCosetRefinedTransfer
+public import LeanPool.Freely290.Candidate27KernelParityGrouped048Genus0
+public import LeanPool.Freely290.Candidate27KernelParityGrouped048Genus1
+
+/-! # Candidate 27 odd criterion 024
+
+Finite checks and representation data for escalation candidate 27.
+-/
+
+@[expose] public section
+
+namespace Freely290
+
+/-- The candidate 27 odd criterion 024 data used in the quadratic-form certificates. -/
+def candidate27OddCriterion024 : DetSeventyFourLocalCriterion candidate27ParityMatrix 24 where
+  good := PrimeCosetLocalGood [11] 24
+  congr x y h := by simp only [PrimeCosetLocalGood,h]
+  family hg h := by
+    rcases h with h | h
+    · exact candidate27KernelParityGrouped048Genus0_represents hg h
+    · exact candidate27KernelParityGrouped048Genus1_represents hg h
+
+end Freely290

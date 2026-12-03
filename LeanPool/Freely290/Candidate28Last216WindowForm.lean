@@ -1,0 +1,23 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+module
+
+public import LeanPool.Freely290.SplitPrimeBinarySlices
+public import LeanPool.Freely290.SharedBinaryWindowBasisR1024
+
+/-! # Candidate 28 last 216 window form
+
+Finite checks and representation data for escalation candidate 28.
+-/
+
+@[expose] public section
+namespace Freely290
+
+/-- The candidate 28 last 216 window c data used in the quadratic-form certificates. -/
+def candidate28Last216WindowC : SplitBinaryQuartic := ⟨-1,-2,0,-2,5,-1,10⟩
+
+end Freely290

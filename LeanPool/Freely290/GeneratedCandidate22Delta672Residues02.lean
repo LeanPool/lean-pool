@@ -1,0 +1,185 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+module
+
+public import LeanPool.Freely290.Candidate22Delta672ResidueData
+
+/-! # Generated candidate 22 delta 672 residues 02
+
+Integer data and soundness lemmas for the quadratic-form representation checks.
+-/
+
+
+@[expose] public section
+namespace Freely290
+
+/-- The finite choice of a certified representation in the candidate 22 delta 672 choose 2 0 table.
+-/
+def candidate22Delta672Choose2At0 (b c : Fin 8) : Fin 6 :=
+  (#[0, 2, 0, 2, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 4, 0, 4, 0, 4, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 2, 0, 2, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 3, 0, 3, 0,
+          3, 0, 0, 0, 0, 0, 0, 0, 0] :
+        Array (Fin 6)).getD
+    (8 * b.val + c.val) 0
+
+theorem candidate22Delta672Residue2_0_checked :
+    rationalPeriodicResidueBlockCheck oneTwoSixMatrix 8 14 candidate22Delta672Change
+        (candidate22Delta672Good 2) 2 0 candidate22Delta672Choose2At0 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 22 delta 672 choose 2 1 table.
+-/
+def candidate22Delta672Choose2At1 (b c : Fin 8) : Fin 6 :=
+  (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0] :
+        Array (Fin 6)).getD
+    (8 * b.val + c.val) 0
+
+theorem candidate22Delta672Residue2_1_checked :
+    rationalPeriodicResidueBlockCheck oneTwoSixMatrix 8 14 candidate22Delta672Change
+        (candidate22Delta672Good 2) 2 1 candidate22Delta672Choose2At1 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 22 delta 672 choose 2 2 table.
+-/
+def candidate22Delta672Choose2At2 (b c : Fin 8) : Fin 6 :=
+  (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0] :
+        Array (Fin 6)).getD
+    (8 * b.val + c.val) 0
+
+theorem candidate22Delta672Residue2_2_checked :
+    rationalPeriodicResidueBlockCheck oneTwoSixMatrix 8 14 candidate22Delta672Change
+        (candidate22Delta672Good 2) 2 2 candidate22Delta672Choose2At2 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 22 delta 672 choose 2 3 table.
+-/
+def candidate22Delta672Choose2At3 (b c : Fin 8) : Fin 6 :=
+  (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0] :
+        Array (Fin 6)).getD
+    (8 * b.val + c.val) 0
+
+theorem candidate22Delta672Residue2_3_checked :
+    rationalPeriodicResidueBlockCheck oneTwoSixMatrix 8 14 candidate22Delta672Change
+        (candidate22Delta672Good 2) 2 3 candidate22Delta672Choose2At3 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 22 delta 672 choose 2 4 table.
+-/
+def candidate22Delta672Choose2At4 (b c : Fin 8) : Fin 6 :=
+  (#[0, 2, 0, 2, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 4, 0, 4, 0, 4, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 2, 0, 2, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 3, 0, 3, 0,
+          3, 0, 0, 0, 0, 0, 0, 0, 0] :
+        Array (Fin 6)).getD
+    (8 * b.val + c.val) 0
+
+theorem candidate22Delta672Residue2_4_checked :
+    rationalPeriodicResidueBlockCheck oneTwoSixMatrix 8 14 candidate22Delta672Change
+        (candidate22Delta672Good 2) 2 4 candidate22Delta672Choose2At4 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 22 delta 672 choose 2 5 table.
+-/
+def candidate22Delta672Choose2At5 (b c : Fin 8) : Fin 6 :=
+  (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0] :
+        Array (Fin 6)).getD
+    (8 * b.val + c.val) 0
+
+theorem candidate22Delta672Residue2_5_checked :
+    rationalPeriodicResidueBlockCheck oneTwoSixMatrix 8 14 candidate22Delta672Change
+        (candidate22Delta672Good 2) 2 5 candidate22Delta672Choose2At5 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 22 delta 672 choose 2 6 table.
+-/
+def candidate22Delta672Choose2At6 (b c : Fin 8) : Fin 6 :=
+  (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0] :
+        Array (Fin 6)).getD
+    (8 * b.val + c.val) 0
+
+theorem candidate22Delta672Residue2_6_checked :
+    rationalPeriodicResidueBlockCheck oneTwoSixMatrix 8 14 candidate22Delta672Change
+        (candidate22Delta672Good 2) 2 6 candidate22Delta672Choose2At6 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 22 delta 672 choose 2 7 table.
+-/
+def candidate22Delta672Choose2At7 (b c : Fin 8) : Fin 6 :=
+  (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0] :
+        Array (Fin 6)).getD
+    (8 * b.val + c.val) 0
+
+theorem candidate22Delta672Residue2_7_checked :
+    rationalPeriodicResidueBlockCheck oneTwoSixMatrix 8 14 candidate22Delta672Change
+        (candidate22Delta672Good 2) 2 7 candidate22Delta672Choose2At7 =
+      true :=
+  by decide +kernel
+
+theorem candidate22Delta672Residues2_cover (a b c : Fin 8)
+    (hgood :
+      candidate22Delta672Good 2
+          (matrixValue oneTwoSixMatrix ![(a.val : ℤ), (b.val : ℤ), (c.val : ℤ)] +
+            14 * (2 : ℤ) ^ 2) =
+        true) :
+    ∃ i : Fin 6,
+      residueDivisibilityCheck (candidate22Delta672Change i) 8
+          ![(a.val : ℤ), (b.val : ℤ), (c.val : ℤ), (2 : ℤ) % 8] =
+        true :=
+  by
+  fin_cases a
+  · exact
+      ⟨candidate22Delta672Choose2At0 b c,
+        rationalPeriodicResidueBlockCheck_sound candidate22Delta672Residue2_0_checked b c
+          hgood⟩
+  · exact
+      ⟨candidate22Delta672Choose2At1 b c,
+        rationalPeriodicResidueBlockCheck_sound candidate22Delta672Residue2_1_checked b c
+          hgood⟩
+  · exact
+      ⟨candidate22Delta672Choose2At2 b c,
+        rationalPeriodicResidueBlockCheck_sound candidate22Delta672Residue2_2_checked b c
+          hgood⟩
+  · exact
+      ⟨candidate22Delta672Choose2At3 b c,
+        rationalPeriodicResidueBlockCheck_sound candidate22Delta672Residue2_3_checked b c
+          hgood⟩
+  · exact
+      ⟨candidate22Delta672Choose2At4 b c,
+        rationalPeriodicResidueBlockCheck_sound candidate22Delta672Residue2_4_checked b c
+          hgood⟩
+  · exact
+      ⟨candidate22Delta672Choose2At5 b c,
+        rationalPeriodicResidueBlockCheck_sound candidate22Delta672Residue2_5_checked b c
+          hgood⟩
+  · exact
+      ⟨candidate22Delta672Choose2At6 b c,
+        rationalPeriodicResidueBlockCheck_sound candidate22Delta672Residue2_6_checked b c
+          hgood⟩
+  · exact
+      ⟨candidate22Delta672Choose2At7 b c,
+        rationalPeriodicResidueBlockCheck_sound candidate22Delta672Residue2_7_checked b c
+          hgood⟩
+
+end Freely290

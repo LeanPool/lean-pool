@@ -1,0 +1,85 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+module
+
+public import LeanPool.Freely290.Candidate27Rational631Core
+
+/-! # Generated candidate 27 rational 631 selectors 00
+
+Integer data and soundness lemmas for the quadratic-form representation checks.
+-/
+
+
+@[expose] public section
+
+namespace Freely290
+
+/-- The finite choice of a certified representation in the candidate 27 rational 631 selector 0 a 00
+table.
+-/
+def candidate27Rational631Selector0A00 (b c : Fin 7) : Fin 15 :=
+  (#[0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 6, 0, 0, 9, 0, 0, 6, 0, 0, 0, 0, 9, 6, 0, 0,
+          0, 0, 0, 6, 9, 0, 0, 0, 0, 6, 0, 0, 9, 0, 0, 6, 0, 0, 0, 0, 9] :
+        Array (Fin 15)).getD
+    (7 * b.val + c.val) 0
+
+theorem candidate27Rational631Selector0A00_checked :
+    rationalPeriodicResidueBlockCheck (twoTwoThreeMatrix) 7 105
+        candidate27Rational631Changes (candidate27Rational631Good 0) 0 0
+        candidate27Rational631Selector0A00 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 27 rational 631 selector 0 a 01
+table.
+-/
+def candidate27Rational631Selector0A01 (b c : Fin 7) : Fin 15 :=
+  (#[0, 0, 0, 0, 0, 6, 2, 1, 0, 0, 0, 2, 0, 0, 0, 9, 0, 6, 0, 0, 0, 2, 1, 0, 10, 10, 10,
+          10, 0, 6, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 1] :
+        Array (Fin 15)).getD
+    (7 * b.val + c.val) 0
+
+theorem candidate27Rational631Selector0A01_checked :
+    rationalPeriodicResidueBlockCheck (twoTwoThreeMatrix) 7 105
+        candidate27Rational631Changes (candidate27Rational631Good 0) 0 1
+        candidate27Rational631Selector0A01 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 27 rational 631 selector 0 a 02
+table.
+-/
+def candidate27Rational631Selector0A02 (b c : Fin 7) : Fin 15 :=
+  (#[0, 0, 0, 6, 0, 2, 0, 0, 0, 6, 0, 0, 0, 9, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 9, 0, 0, 0, 6, 0, 0, 0, 9, 0, 1, 0, 2, 10, 1, 10, 0, 10, 10] :
+        Array (Fin 15)).getD
+    (7 * b.val + c.val) 0
+
+theorem candidate27Rational631Selector0A02_checked :
+    rationalPeriodicResidueBlockCheck (twoTwoThreeMatrix) 7 105
+        candidate27Rational631Changes (candidate27Rational631Good 0) 0 2
+        candidate27Rational631Selector0A02 =
+      true :=
+  by decide +kernel
+
+/-- The finite choice of a certified representation in the candidate 27 rational 631 selector 0 a 03
+table.
+-/
+def candidate27Rational631Selector0A03 (b c : Fin 7) : Fin 15 :=
+  (#[0, 6, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 10, 10, 1, 10, 10, 0, 1, 0, 0, 0, 0, 2,
+          0, 0, 9, 0, 0, 1, 0, 0, 0, 0, 9, 6, 0, 0, 0, 0, 0, 6, 9, 0, 0, 0] :
+        Array (Fin 15)).getD
+    (7 * b.val + c.val) 0
+
+theorem candidate27Rational631Selector0A03_checked :
+    rationalPeriodicResidueBlockCheck (twoTwoThreeMatrix) 7 105
+        candidate27Rational631Changes (candidate27Rational631Good 0) 0 3
+        candidate27Rational631Selector0A03 =
+      true :=
+  by decide +kernel
+
+end Freely290

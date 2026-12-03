@@ -1,0 +1,43 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+module
+
+public import LeanPool.Freely290.SplitPrime26Depth16D3D7AllMaskData
+
+/-! # Split prime 26 depth 16 d3 d7 all mask words 000
+
+Integer data and soundness lemmas for the quadratic-form representation checks.
+-/
+
+
+@[expose] public section
+namespace Freely290
+
+theorem splitPrime26Depth16D3D7AllMaskT0 :
+    finiteBoolTile splitPrime26Depth16D3D7AllMaskTest 6 0 = true := by decide +kernel
+theorem splitPrime26Depth16D3D7AllMaskT1 :
+    finiteBoolTile splitPrime26Depth16D3D7AllMaskTest 6 64 = true := by decide +kernel
+theorem splitPrime26Depth16D3D7AllMaskT2 :
+    finiteBoolTile splitPrime26Depth16D3D7AllMaskTest 6 128 = true := by decide +kernel
+theorem splitPrime26Depth16D3D7AllMaskT3 :
+    finiteBoolTile splitPrime26Depth16D3D7AllMaskTest 6 192 = true := by decide +kernel
+theorem splitPrime26Depth16D3D7AllMaskT4 :
+    finiteBoolTile splitPrime26Depth16D3D7AllMaskTest 6 256 = true := by decide +kernel
+theorem splitPrime26Depth16D3D7AllMaskT5 :
+    finiteBoolTile splitPrime26Depth16D3D7AllMaskTest 6 320 = true := by decide +kernel
+theorem splitPrime26Depth16D3D7AllMaskT6 :
+    finiteBoolTile splitPrime26Depth16D3D7AllMaskTest 6 384 = true := by decide +kernel
+theorem splitPrime26Depth16D3D7AllMaskT7 :
+    finiteBoolTile splitPrime26Depth16D3D7AllMaskTest 6 448 = true := by decide +kernel
+theorem splitPrime26Depth16D3D7AllMaskT8 :
+    finiteBoolTile splitPrime26Depth16D3D7AllMaskTest 6 512 = true := by decide +kernel
+theorem splitPrime26Depth16D3D7AllMaskT9 :
+    finiteBoolTile splitPrime26Depth16D3D7AllMaskTest 6 576 = true := by decide +kernel
+theorem splitPrime26Depth16D3D7AllMaskT10 :
+    finiteBoolTile splitPrime26Depth16D3D7AllMaskTest 6 640 = true := by decide +kernel
+
+end Freely290

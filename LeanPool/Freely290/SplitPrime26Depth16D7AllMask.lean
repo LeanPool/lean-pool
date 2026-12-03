@@ -1,0 +1,47 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+module
+
+public import LeanPool.Freely290.SplitPrime26Depth16D7AllMaskWords000
+
+/-! # Split prime 26 depth 16 d7 all mask
+
+Integer data and soundness lemmas for the quadratic-form representation checks.
+-/
+
+
+@[expose] public section
+namespace Freely290
+
+private theorem splitPrime26Depth16D7AllMaskChecked :
+    ∀ j : Fin 224, splitPrime26Depth16D7AllMaskTest j = true :=
+  by
+  apply
+    forall_fin_of_bool_tiles (p := splitPrime26Depth16D7AllMaskTest) (depth := 6)
+      (count := 4) (by decide)
+  intro t
+  fin_cases t
+  · exact splitPrime26Depth16D7AllMaskT0
+  · exact splitPrime26Depth16D7AllMaskT1
+  · exact splitPrime26Depth16D7AllMaskT2
+  · exact splitPrime26Depth16D7AllMaskT3
+
+theorem splitPrime26Depth16D7AllMaskValues (j : Fin 224) :
+    splitPrime26Depth16D7AllMaskDoubled.testBit j.val =
+      splitPrime26Depth16D7AllMaskGood (j.val : ℤ) :=
+  beq_iff_eq.mp (Bool.and_eq_true_iff.mp (splitPrime26Depth16D7AllMaskChecked j)).1
+
+theorem splitPrime26Depth16D7AllMaskGuardValid (r : Fin 112) :
+    splitPrime26Depth16D7AllMaskRequired.testBit r.val =
+      splitPrime26Depth16D7AllMaskGuard r.val :=
+  by
+  have h :=
+    beq_iff_eq.mp
+      (Bool.and_eq_true_iff.mp (splitPrime26Depth16D7AllMaskChecked ⟨r.val, by omega⟩)).2
+  simpa only [Nat.mod_eq_of_lt r.isLt] using h
+
+end Freely290

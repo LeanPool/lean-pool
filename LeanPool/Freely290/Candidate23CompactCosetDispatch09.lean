@@ -1,0 +1,71 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+module
+
+public import LeanPool.Freely290.Candidate23IndexedGrouped110SmallPublic
+public import LeanPool.Freely290.Candidate23CyclicGrouped182SmallPublic
+public import LeanPool.Freely290.Candidate23IndexedGrouped042MicroPublic
+public import LeanPool.Freely290.Candidate23IndexedGrouped054MicroPublic
+public import LeanPool.Freely290.Candidate23IndexedGrouped042MediumPublic
+public import LeanPool.Freely290.Candidate23IndexedGrouped070MicroPublic
+public import LeanPool.Freely290.Candidate23IndexedGrouped070MediumPublic
+public import LeanPool.Freely290.Candidate23CyclicGrouped286SmallPublic
+public import LeanPool.Freely290.Candidate23IndexedDivisible070SmallPublic
+public import LeanPool.Freely290.Candidate23IndexedGrouped138SmallPublic
+public import LeanPool.Freely290.Candidate23CompactSmallNaturalTargets
+public import LeanPool.Freely290.Candidate23IndexedGrouped110LargePublic
+
+/-! # Candidate 23 compact coset dispatch 09
+
+Finite checks and representation data for escalation candidate 23.
+-/
+
+
+@[expose] public section
+namespace Freely290
+
+theorem candidate23CompactCosetDispatch09 {M : Type*} [AddCommGroup M]
+    {Q : QuadraticForm ℤ M} (hQ : ∀ x, 0 ≤ Q x) (hc : Checks Q critical) (t : Fin 32)
+    (hl : 288 + t.val < 963) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    (hf :
+      Q.comp f = (candidate23FullUpgradeQuadTarget ⟨288 + t.val, hl⟩).toQuadraticForm') :
+    Universal Q := by
+  fin_cases t
+  · exact candidate23IndexedGrouped110Small_universal_of_comp 11 hc f hf
+  · exact candidate23CyclicGrouped182Small_universal_of_comp 7 hc f hf
+  · exact candidate23IndexedGrouped042Micro_universal_of_comp 34 hc f hf
+  · exact candidate23IndexedGrouped054Micro_universal_of_comp 88 hc f hf
+  · exact candidate23IndexedGrouped042Medium_universal_of_comp 18 hc f hf
+  · exact candidate23IndexedGrouped070Micro_universal_of_comp 54 hc f hf
+  · exact candidate23IndexedGrouped054Micro_universal_of_comp 89 hc f hf
+  · exact candidate23IndexedGrouped110Small_universal_of_comp 12 hc f hf
+  · exact candidate23IndexedGrouped070Medium_universal_of_comp 36 hc f hf
+  · exact candidate23IndexedGrouped110Small_universal_of_comp 13 hc f hf
+  · exact candidate23IndexedGrouped054Micro_universal_of_comp 90 hc f hf
+  · exact candidate23IndexedGrouped070Medium_universal_of_comp 37 hc f hf
+  · exact candidate23IndexedGrouped070Micro_universal_of_comp 55 hc f hf
+  · exact candidate23IndexedGrouped054Micro_universal_of_comp 91 hc f hf
+  · exact candidate23IndexedGrouped042Medium_universal_of_comp 19 hc f hf
+  · exact candidate23CyclicGrouped286Small_universal_of_comp 9 hc f hf
+  · exact candidate23IndexedGrouped054Micro_universal_of_comp 92 hc f hf
+  · exact candidate23IndexedGrouped054Micro_universal_of_comp 93 hc f hf
+  · exact candidate23IndexedGrouped042Micro_universal_of_comp 35 hc f hf
+  · exact candidate23IndexedGrouped042Micro_universal_of_comp 36 hc f hf
+  · exact candidate23IndexedDivisible070Small_universal_of_comp 5 hc f hf
+  · exact candidate23IndexedGrouped070Medium_universal_of_comp 38 hc f hf
+  · exact candidate23IndexedGrouped042Micro_universal_of_comp 37 hc f hf
+  · exact candidate23IndexedGrouped070Medium_universal_of_comp 39 hc f hf
+  · exact candidate23IndexedGrouped070Medium_universal_of_comp 40 hc f hf
+  · exact candidate23IndexedGrouped138Small_universal_of_comp 2 hc f hf
+  · exact candidate23IndexedGrouped070Medium_universal_of_comp 41 hc f hf
+  · exact candidate23IndexedGrouped070Micro_universal_of_comp 56 hc f hf
+  · exact candidate23CompactNatural316_universal_of_comp hc f hf
+  · exact candidate23IndexedGrouped054Micro_universal_of_comp 94 hc f hf
+  · exact candidate23IndexedGrouped110Large_universal_of_comp 1 hc f hf
+  · exact candidate23IndexedGrouped070Medium_universal_of_comp 42 hc f hf
+
+end Freely290
