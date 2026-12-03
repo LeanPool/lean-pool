@@ -32,7 +32,7 @@ summary: >-
   constructs smooth representatives for local H¹ weak solutions of weighted
   divergence-form elliptic equations with smooth coefficients and forcing.
   Weighted L² data are locally square-integrable in preferred charts, and
-  chart-wise smooth representatives glue to a global representative.
+  chart-wise smooth representatives for finite weighted volume glue to a global representative.
 branch: probability theory
 entry_module: LeanPool.CutoffRigidity
 authors:
@@ -235,7 +235,9 @@ main_results:
   informal: An L² function for the weighted volume becomes locally square integrable in each preferred chart for Euclidean volume.
   source_ref: CutoffRigidity/Riemann/DiffReg2.lean in the pinned upstream revision.
 - declaration: CutoffRigidity.Riemann.Diff.exists_smooth_of_chart_smooth
-  informal: Almost-everywhere smooth representatives on the preferred charts glue to a globally smooth representative for the weighted volume.
+  informal: >-
+    For finite weighted volume, almost-everywhere smooth representatives on the preferred charts
+    glue to a globally smooth representative.
   source_ref: CutoffRigidity/Riemann/DiffReg2.lean in the pinned upstream revision.
 tags:
 - curvature
