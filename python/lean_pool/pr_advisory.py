@@ -35,6 +35,9 @@ import yaml
 from lean_pool.registry import remote_text
 
 ADVISORY_MARKER = "<!-- lean-pool-project-advisory -->"
+# The account the workflow's token comments as. Anyone can write the marker
+# into a comment of their own, so the marker alone does not make a comment ours.
+ADVISORY_AUTHOR = "github-actions[bot]"
 PROJECTS_PATH = "LeanPool/projects.yml"
 TOOLCHAIN_PATH = "lean-toolchain"
 UNKNOWN = "unknown"
@@ -649,7 +652,9 @@ def _find_existing_comment(
         if not line.strip():
             continue
         comment = json.loads(line)
-        if str(comment.get("body") or "").startswith(ADVISORY_MARKER):
+        author = (comment.get("user") or {}).get("login")
+        body = str(comment.get("body") or "")
+        if author == ADVISORY_AUTHOR and body.startswith(ADVISORY_MARKER):
             return comment
     return None
 
