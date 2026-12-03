@@ -215,7 +215,6 @@ theorem splitPrime26Depth64D3D7AllMaskGuardValid (r : Fin 1344) :
       splitPrime26Depth64D3D7AllMaskRequired = splitPrime26Depth64D3D7AllMaskAtom3Word by
       decide +kernel]
   simp only [splitPrime26Depth64D3D7AllMaskAtom3Bit r.isLt,
-    splitPrime26Depth64D3D7AllMaskAtom3, splitPrime26Depth64D3D7AllMaskGuard,
-    Bool.and_assoc]
+    splitPrime26Depth64D3D7AllMaskAtom3, splitPrime26Depth64D3D7AllMaskGuard]
 
 end Freely290

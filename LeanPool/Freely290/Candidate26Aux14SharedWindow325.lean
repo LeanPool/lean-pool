@@ -384,18 +384,18 @@ private theorem candidate26Aux14SharedWindow325Cover :
   by decide +kernel
 
 private theorem candidate26Aux14SharedWindow325Result {n : ℕ} (hs : Squarefree n) (hz :
-  n%16=14) (hc : n∉critical) :
+  n % 16 = 14) (hc : n ∉ critical) :
     Represents candidate26Aux14SharedWindow325C.matrix.toQuadraticForm' n := by
-  let r : Fin 11856 := ⟨n%11856,Nat.mod_lt _ (by decide)⟩
+  let r : Fin 11856 := ⟨n % 11856, Nat.mod_lt _ (by decide)⟩
   let z := ShiftMaskRow.select candidate26Aux14SharedWindow325Rows r.val
   have hsf : Squarefree (Nat.gcd r.val 11856) := by
     dsimp [r]
     rw [← Nat.gcd_rec]
     exact hs.squarefree_of_dvd (Nat.gcd_dvd_right 11856 n)
-  have hzone : r.val%16=14 := by dsimp [r]; rwa [Nat.mod_mod_of_dvd n (by decide : 16 ∣ 11856)]
+  have hzone : r.val % 16 = 14 := by dsimp [r]; rwa [Nat.mod_mod_of_dvd n (by decide : 16 ∣ 11856)]
   have hr := (splitPrime26Depth16D3D247FourteenMaskGuardValid r).trans
     (splitPrime26Depth16D3D247FourteenMaskGuard_of_squarefree r hsf hzone)
-  have hg := ShiftMaskRow.periodic_good (by decide : 0<11856)
+  have hg := ShiftMaskRow.periodic_good (by decide : 0 < 11856)
     splitPrime26Depth16D3D247FourteenMaskGood splitPrime26Depth16D3D247FourteenMaskPeriod
     splitPrime26Depth16D3D247FourteenMaskValues
     candidate26Aux14SharedWindow325Cost candidate26Aux14SharedWindow325Rows

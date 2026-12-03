@@ -169,7 +169,7 @@ def candidate32CyclicDeepAuxTail (c : OneTwoFiveNeighborThirtyTwoUpgradeCode) (e
       by
       dsimp only [k]
       rw [Nat.cast_sub hv]
-      push_cast <;> rfl
+      push_cast; rfl
     have hg : Candidate32PrimeSource (k : ℤ) :=
       by
       unfold Candidate32PrimeSource at hp ⊢

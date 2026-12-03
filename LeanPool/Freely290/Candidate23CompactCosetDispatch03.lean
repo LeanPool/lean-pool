@@ -83,13 +83,18 @@ theorem candidate23CompactCosetDispatch03 {M : Type*} [AddCommGroup M]
   · have indexMatches : (candidate23ProperQuaternaryInclusionsSource 35).val = 118 := by
       decide +kernel
     have transferred : Q.comp f =
-        (candidate23FullUpgradeQuadTarget (candidate23ProperQuaternaryInclusionsSource 35)).toQuadraticForm' := by
+        (candidate23FullUpgradeQuadTarget
+          (candidate23ProperQuaternaryInclusionsSource 35)).toQuadraticForm' := by
       rw [show candidate23ProperQuaternaryInclusionsSource 35 = ⟨96 + 22, hl⟩
         from Fin.ext indexMatches]
       exact hf
     apply candidate23ProperQuaternaryInclusions_of_anchor 35 _ f transferred
     intro g hg
-    exact candidate23CyclicDivisible182Large_universal_of_comp 0 hc g hg
+    apply candidate23CyclicDivisible182Large_universal_of_comp 0 hc g
+    have destinationMatches : (candidate23IndexedDivisible182LargeEntry 0).target =
+        candidate23ProperQuaternaryInclusionsDest 35 := by decide +kernel
+    rw [destinationMatches]
+    exact hg
   · apply candidate23IndexedGrouped070Medium_universal_of_comp 6 hc f
     have indexMatches : (candidate23IndexedGrouped070MediumEntry 6).target.val = 119 := by
       decide +kernel

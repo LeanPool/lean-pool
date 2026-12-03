@@ -381,7 +381,8 @@ private theorem candidate26Aux14SharedWindow306Cover :
       splitPrime26Depth16D3D247FourteenMaskRequired :=
   by decide +kernel
 
-private theorem candidate26Aux14SharedWindow306Result {n : ℕ} (hs : Squarefree n) (hz : n%16=14) (hc : n∉critical) :
+private theorem candidate26Aux14SharedWindow306Result {n : ℕ}
+    (hs : Squarefree n) (hz : n%16=14) (hc : n∉critical) :
     Represents candidate26Aux14SharedWindow306C.matrix.toQuadraticForm' n := by
   let r : Fin 11856 := ⟨n%11856,Nat.mod_lt _ (by decide)⟩
   let z := ShiftMaskRow.select candidate26Aux14SharedWindow306Rows r.val
@@ -389,12 +390,22 @@ private theorem candidate26Aux14SharedWindow306Result {n : ℕ} (hs : Squarefree
     dsimp [r]
     rw [← Nat.gcd_rec]
     exact hs.squarefree_of_dvd (Nat.gcd_dvd_right 11856 n)
-  have hzone : r.val%16=14 := by dsimp [r]; rwa [Nat.mod_mod_of_dvd n (by decide : 16 ∣ 11856)]
-  have hr := (splitPrime26Depth16D3D247FourteenMaskGuardValid r).trans (splitPrime26Depth16D3D247FourteenMaskGuard_of_squarefree r hsf hzone)
-  have hg := ShiftMaskRow.periodic_good (by decide : 0<11856) splitPrime26Depth16D3D247FourteenMaskGood splitPrime26Depth16D3D247FourteenMaskPeriod splitPrime26Depth16D3D247FourteenMaskValues
-    candidate26Aux14SharedWindow306Cost candidate26Aux14SharedWindow306Rows candidate26Aux14SharedWindow306Cover (by decide +kernel) r hr
-  have hb := ShiftMaskRow.cost_bound_of_cover candidate26Aux14SharedWindow306Rows candidate26Aux14SharedWindow306Cover candidate26Aux14SharedWindow306Cost 9371250 (by decide +kernel) hr
-  apply splitPrimeSharedWindow (r:=r.val) (z:=z) splitPrime26Depth16D3D247 14994 9371250 ![![1, 0, 0, 6], ![0, 1, 0, 23], ![0, 0, 1, 12], ![0, 0, 0, 34]] (by decide +kernel) hs rfl hb hg
+  have hzone : r.val%16=14 := by
+    dsimp [r]
+    rwa [Nat.mod_mod_of_dvd n (by decide : 16 ∣ 11856)]
+  have hr := (splitPrime26Depth16D3D247FourteenMaskGuardValid r).trans
+    (splitPrime26Depth16D3D247FourteenMaskGuard_of_squarefree r hsf hzone)
+  have hg := ShiftMaskRow.periodic_good (by decide : 0<11856)
+    splitPrime26Depth16D3D247FourteenMaskGood splitPrime26Depth16D3D247FourteenMaskPeriod
+    splitPrime26Depth16D3D247FourteenMaskValues
+    candidate26Aux14SharedWindow306Cost candidate26Aux14SharedWindow306Rows
+    candidate26Aux14SharedWindow306Cover (by decide +kernel) r hr
+  have hb := ShiftMaskRow.cost_bound_of_cover candidate26Aux14SharedWindow306Rows
+    candidate26Aux14SharedWindow306Cover candidate26Aux14SharedWindow306Cost
+    9371250 (by decide +kernel) hr
+  apply splitPrimeSharedWindow (r:=r.val) (z:=z) splitPrime26Depth16D3D247 14994 9371250
+    ![![1, 0, 0, 6], ![0, 1, 0, 23], ![0, 0, 1, 12], ![0, 0, 0, 34]]
+    (by decide +kernel) hs rfl hb hg
   intro hn
   exact splitPrimeSlices_cover candidate26Aux14SharedWindow306C true 1048576 9371250 9
     (by decide) (by decide) candidate26Aux14SharedWindow306Finite hn hs (fun _ ↦ hz) hc

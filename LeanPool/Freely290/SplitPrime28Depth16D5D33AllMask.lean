@@ -248,7 +248,6 @@ theorem splitPrime28Depth16D5D33AllMaskGuardValid (r : Fin 2640) :
       splitPrime28Depth16D5D33AllMaskRequired = splitPrime28Depth16D5D33AllMaskAtom3Word
       by decide +kernel]
   simp only [splitPrime28Depth16D5D33AllMaskAtom3Bit r.isLt,
-    splitPrime28Depth16D5D33AllMaskAtom3, splitPrime28Depth16D5D33AllMaskGuard,
-    Bool.and_assoc]
+    splitPrime28Depth16D5D33AllMaskAtom3, splitPrime28Depth16D5D33AllMaskGuard]
 
 end Freely290

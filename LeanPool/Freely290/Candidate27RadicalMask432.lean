@@ -3108,7 +3108,7 @@ private theorem candidate27RadicalMask432ActiveWord :
       candidate27RadicalMask432ActivePart6Word, candidate27RadicalMask432ActivePart7Word,
       candidate27RadicalMask432ActivePart8Word, candidate27RadicalMask432ActivePart9Word,
       candidate27RadicalMask432ActivePart10Word,
-      candidate27RadicalMask432ActivePart11Word] <;>
+      candidate27RadicalMask432ActivePart11Word];
     decide +kernel
 private def candidate27RadicalMask432ActiveTest (i : ℕ) : Bool :=
   if h : i < 7084 then candidate27RadicalMask432I ⟨i, h⟩ else true
