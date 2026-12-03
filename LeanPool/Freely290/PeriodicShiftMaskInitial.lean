@@ -25,8 +25,8 @@ theorem initial_sparse {P required : ℕ} (cost : ℕ → ℕ) (rows : List Shif
     (cover : required &&& union rows = required) (active : List ℕ) (mask : ℕ)
     (hmask : mask = normResidueBits active)
     (checks : rows.all (initialSubsetCheck P mask cost) = true) (test : Fin P → Bool)
-    (empty : ∀ r, cost (select rows r.val)=0 ∨ cost (select rows r.val)<r.val → test r = true)
-    (checked : active.all (fun i ↦ if h : i<P then test ⟨i,h⟩ else true) = true)
+    (empty : ∀ r, cost (select rows r.val) = 0 ∨ cost (select rows r.val) < r.val → test r = true)
+    (checked : active.all (fun i ↦ if h : i < P then test ⟨i, h⟩ else true) = true)
     (r : Fin P) (hr : required.testBit r.val = true) : test r = true := by
   obtain ⟨g,hg,hm,hs⟩ := selected (bit_of_subset cover hr)
   by_cases he : cost (select rows r.val)=0 ∨ cost (select rows r.val)<r.val

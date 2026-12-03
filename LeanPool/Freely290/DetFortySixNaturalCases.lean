@@ -41,7 +41,7 @@ def unitGood (D : DetFortySixTransferAt q) (x : ℤ) : Bool :=
 
 /-- The quotient good data used in the quadratic-form certificates. -/
 def quotientGood (D : DetFortySixTransferAt q) (x : ℤ) : Bool :=
-  decide (TwentyThreePositiveQuadraticResidue ((x % 23).toNat)) && D.localGood (23*x)
+  decide (TwentyThreePositiveQuadraticResidue ((x % 23).toNat)) && D.localGood (23 * x)
 
 private theorem emod_of_dvd {d P u v : ℤ} (h : u % P = v % P) (hd : d ∣ P) :
     u % d = v % d := by
@@ -62,7 +62,7 @@ theorem quotientGood_mod (D : DetFortySixTransferAt q)
     (h12 : (12 : ℤ) ∣ (P : ℤ)) (hq : (q : ℤ) ∣ (P : ℤ))
     (h23 : (23 : ℤ) ∣ (P : ℤ)) (x y : ℤ) (h : x % (P : ℤ) = y % (P : ℤ)) :
     D.quotientGood x = D.quotientGood y := by
-  have hmul : 23*x % (P : ℤ) = 23*y % (P : ℤ) := by
+  have hmul : 23 * x % (P : ℤ) = 23 * y % (P : ℤ) := by
     rw [Int.mul_emod, h, ← Int.mul_emod]
   simp only [quotientGood, emod_of_dvd h h23, D.localGood_mod h12 hq _ _ hmul]
 
@@ -93,16 +93,16 @@ theorem represents_unit (D : DetFortySixTransferAt q) {n : ℕ}
     (detFortySix_represents_in_one_class_of_unit (fun hd ↦ hn (Nat.mod_eq_zero_of_dvd hd))) hl
 
 theorem represents_unit_of_multiple_shift (D : DetFortySixTransferAt q) {c k w : ℕ}
-    (hc : 23 ∣ c) (hu : (k+c*w^2) % 23 ≠ 0) (hg : D.localGood (k : ℤ) = true) :
+    (hc : 23 ∣ c) (hu : (k + c * w ^ 2) % 23 ≠ 0) (hg : D.localGood (k : ℤ) = true) :
     Represents oneTwoThreeCrossTwentyThree k := by
-  have hc0 : (c*w^2) % 23 = 0 := Nat.mod_eq_zero_of_dvd (dvd_mul_of_dvd_left hc _)
+  have hc0 : (c * w ^ 2) % 23 = 0 := Nat.mod_eq_zero_of_dvd (dvd_mul_of_dvd_left hc _)
   have hk : k % 23 ≠ 0 := by
-    simpa only [Nat.add_mod k (c*w^2), hc0, Nat.add_zero, Nat.mod_mod] using hu
+    simpa only [Nat.add_mod k (c * w ^ 2), hc0, Nat.add_zero, Nat.mod_mod] using hu
   exact D.represents_of_family
     (detFortySix_represents_in_one_class_of_unit (fun hd ↦ hk (Nat.mod_eq_zero_of_dvd hd))) hg
 
 theorem represents_quotient (D : DetFortySixTransferAt q) {k : ℕ}
-    (hg : D.quotientGood (k : ℤ) = true) : Represents oneTwoThreeCrossTwentyThree (23*k) := by
+    (hg : D.quotientGood (k : ℤ) = true) : Represents oneTwoThreeCrossTwentyThree (23 * k) := by
   obtain ⟨hu, hl⟩ := Bool.and_eq_true_iff.mp hg
   have hk : TwentyThreePositiveQuadraticResidue k := by
     have hm : (k : ℤ) % 23 = ((k % 23 : ℕ) : ℤ) := by norm_cast

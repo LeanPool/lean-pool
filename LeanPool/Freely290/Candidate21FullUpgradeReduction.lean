@@ -50,7 +50,7 @@ theorem candidate21FullSeed_quaternary_code_eq_upgrade (k : QuaternaryCode candi
   apply QuadraticMap.ext
   intro x
   rw [quaternaryForm_apply, candidate21FullSeed_apply, candidate21FullUpgradeForm_apply]
-  simp only [quaternaryPrefix, LinearMap.coe_mk, AddHom.coe_mk, hc] <;> rfl
+  simp only [quaternaryPrefix, LinearMap.coe_mk, AddHom.coe_mk, hc]; rfl
 
 variable {M : Type*} [AddCommGroup M]
 

@@ -124,12 +124,12 @@ theorem candidate2ShortLookup_sound (c : OneOneTwoCrossUpgradeCode)
     unfold candidate2ShortLookup at checked
     simp only [← heq] at checked
     change (if d ≤ 0 ∨ candidate2ShortBound d < 70 then true else _) = true at checked
-    rw [ite_eq_right (by change ¬(d ≤ 0 ∨ candidate2ShortBound d < 70); omega)] at checked
+    rw [ite_eq_right (by omega)] at checked
     exact checked
   have h := List.all_eq_true.mp h' (n, ws) hrow
   simp only [Bool.or_eq_true, decide_eq_true_eq] at h
   obtain ⟨v, _, hv⟩ :=
-    List.any_eq_true.mp (h.resolve_left (by change ¬candidate2ShortBound d < n; omega))
+    List.any_eq_true.mp (h.resolve_left (by omega))
   have heq := of_decide_eq_true hv
   refine ⟨v.toFin, ?_⟩
   rw [oneOneTwoCrossUpgradeForm_apply]

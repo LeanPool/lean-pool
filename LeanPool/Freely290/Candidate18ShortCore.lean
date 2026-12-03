@@ -28,7 +28,9 @@ def candidate18ShortLocal (d : ℤ) : Prop :=
   if d % 7 = 0 then ¬49 ∣ ((3 * d).toNat / 7)
   else (-3 * d) % 7 ≠ 0 ∧ (-3 * d) % 7 ≠ 1 ∧ (-3 * d) % 7 ≠ 2 ∧ (-3 * d) % 7 ≠ 4
 
-instance (d : ℤ) : Decidable (candidate18ShortLocal d) := by unfold candidate18ShortLocal; infer_instance
+instance (d : ℤ) : Decidable (candidate18ShortLocal d) := by
+  unfold candidate18ShortLocal
+  infer_instance
 
 /-- The candidate 18 short eval data used in the quadratic-form certificates. -/
 def candidate18ShortEval (c : OneTwoFiveNeighborEighteenUpgradeCode)
@@ -43,7 +45,7 @@ theorem candidate18ShortEval_eq (c : OneTwoFiveNeighborEighteenUpgradeCode)
     (w : CompactQuaternaryVector) :
     candidate18ShortEval c w = oneTwoFiveNeighborEighteenUpgradeForm c w.toFin := by
   rw [oneTwoFiveNeighborEighteenUpgradeForm_apply];
-  simp [candidate18ShortEval, CompactQuaternaryVector.toFin] <;> ring
+  simp [candidate18ShortEval, CompactQuaternaryVector.toFin]; ring
 
 /-- The candidate 18 short nums data used in the quadratic-form certificates. -/
 def candidate18ShortNums : List ℕ :=

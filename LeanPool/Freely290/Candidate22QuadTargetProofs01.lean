@@ -28,7 +28,7 @@ namespace Freely290
 variable {M : Type*} [AddCommGroup M]
 
 theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget08_universal_of_comp
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget 8).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -36,7 +36,7 @@ theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget08_universal_of_comp
   exact candidate22Delta516_universal
 
 theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget09_universal_of_comp
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget 9).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -44,7 +44,7 @@ theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget09_universal_of_comp
   exact candidate22Delta768_universal
 
 theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget10_universal_of_comp
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget 10).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -52,7 +52,7 @@ theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget10_universal_of_comp
   exact candidate22Delta468B_universal
 
 theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget11_universal_of_comp
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget 11).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -60,7 +60,7 @@ theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget11_universal_of_comp
   exact candidate22Delta528_universal
 
 theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget12_universal_of_comp
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget 12).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -68,7 +68,7 @@ theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget12_universal_of_comp
   exact candidate22Delta336_universal
 
 theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget13_universal_of_comp
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget 13).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -76,7 +76,7 @@ theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget13_universal_of_comp
   exact candidate22Delta612_universal
 
 theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget14_universal_of_comp
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget 14).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -84,7 +84,7 @@ theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget14_universal_of_comp
   exact candidate22Delta420_universal
 
 theorem oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget15_universal_of_comp
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (oneTwoFiveNeighborTwentyTwoUpgradeQuadTarget 15).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f

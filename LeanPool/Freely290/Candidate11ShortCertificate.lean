@@ -50,15 +50,18 @@ private theorem candidate11_diagonal (c : OneTwoThreeNeighborSeventeenUpgradeCod
   have h0 := congrFun hz 0
   have h1 := congrFun hz 1
   have h2 := congrFun hz 2
-  simp [oneTwoThreeNeighborSeventeenUpgradeAdjugateCross] at h0 h1 h2
+  let a := oneTwoThreeNeighborSeventeenUpgradeA c
+  change 20 * a 0 - 4 * a 1 + 2 * a 2 = 0 at h0
+  change - 4 * a 0 + 11 * a 1 + 3 * a 2 = 0 at h1
+  change 2 * a 0 + 3 * a 1 + 7 * a 2 = 0 at h2
   have ha (i : Fin 3) : oneTwoThreeNeighborSeventeenUpgradeA c i = 0 :=
     by
     fin_cases i
-    · change oneTwoThreeNeighborSeventeenUpgradeA c 0 = 0
+    · change a 0 = 0
       linarith only [h0, h1, h2]
-    · change oneTwoThreeNeighborSeventeenUpgradeA c 1 = 0
+    · change a 1 = 0
       linarith only [h0, h1, h2]
-    · change oneTwoThreeNeighborSeventeenUpgradeA c 2 = 0
+    · change a 2 = 0
       linarith only [h0, h1, h2]
   ext x
   rw [oneTwoThreeNeighborSeventeenUpgradeForm_apply,
@@ -66,25 +69,31 @@ private theorem candidate11_diagonal (c : OneTwoThreeNeighborSeventeenUpgradeCod
   simp [ha]
 
 private theorem candidate11_no_middle_multiple (c : OneTwoThreeNeighborSeventeenUpgradeCode)
-    (m : ℕ) (hd : oneTwoThreeNeighborSeventeenUpgradeDelta c = 17*(m : ℤ)) :
+    (m : ℕ) (hd : oneTwoThreeNeighborSeventeenUpgradeDelta c = 17 * (m : ℤ)) :
     m ≠ 34 ∧ m ≠ 51 := by
   let j := oneTwoThreeNeighborSeventeenUpgradeAdjugateCross c
-  have hnorm : oneTwoThreeNeighborSeventeen j = 289*(68-(m : ℤ)) := by
-    dsimp [j]; rw [candidate11_jnorm,hd]; ring
+  have hnorm : oneTwoThreeNeighborSeventeen j = 289 * (68 - (m : ℤ)) := by
+    dsimp [j]; rw [candidate11_jnorm, hd]; ring
   have h := oneTwoThreeNeighborSeventeen_two_eighty_nine_coordinates hnorm
   choose u hu using h
   have he : (17 : ℤ) • u = j := by
     funext i; exact (hu i).symm
-  rw [← he,QuadraticMap.map_smul,smul_eq_mul] at hnorm
+  rw [← he, QuadraticMap.map_smul, smul_eq_mul] at hnorm
   constructor
   · rintro rfl
-    have hx : Represents oneTwoThreeNeighborSeventeen 34 := ⟨u,by push_cast at hnorm ⊢; linarith only [hnorm]⟩
+    have hx : Represents oneTwoThreeNeighborSeventeen 34 := by
+      refine ⟨u, ?_⟩
+      push_cast at hnorm ⊢
+      linarith only [hnorm]
     exact (oneTwoThreeNeighborSeventeen_represents_iff_not_forbidden 34).mp hx
-      ⟨0,0,2,by decide,Or.inr (Or.inl rfl)⟩
+      ⟨0, 0, 2, by decide, Or.inr (Or.inl rfl)⟩
   · rintro rfl
-    have hx : Represents oneTwoThreeNeighborSeventeen 17 := ⟨u,by push_cast at hnorm ⊢; linarith only [hnorm]⟩
+    have hx : Represents oneTwoThreeNeighborSeventeen 17 := by
+      refine ⟨u, ?_⟩
+      push_cast at hnorm ⊢
+      linarith only [hnorm]
     exact (oneTwoThreeNeighborSeventeen_represents_iff_not_forbidden 17).mp hx
-      ⟨0,0,1,by decide,Or.inl rfl⟩
+      ⟨0, 0, 1, by decide, Or.inl rfl⟩
 
 theorem candidate11_short_represents (c : OneTwoThreeNeighborSeventeenUpgradeCode)
     (hc : OneTwoThreeNeighborSeventeenUpgradeValid c) {n : ℕ} (hs : Squarefree n)

@@ -32,7 +32,9 @@ def candidate9ShortLocal (d : ℤ) : Prop :=
         (-1 * d) % 13 ≠ 3 ∧
           (-1 * d) % 13 ≠ 4 ∧ (-1 * d) % 13 ≠ 9 ∧ (-1 * d) % 13 ≠ 10 ∧ (-1 * d) % 13 ≠ 12
 
-instance (d : ℤ) : Decidable (candidate9ShortLocal d) := by unfold candidate9ShortLocal; infer_instance
+instance (d : ℤ) : Decidable (candidate9ShortLocal d) := by
+  unfold candidate9ShortLocal
+  infer_instance
 
 /-- The candidate 9 short eval data used in the quadratic-form certificates. -/
 def candidate9ShortEval (c : OneTwoTwoCrossUpgradeCode) (w : CompactQuaternaryVector) :
@@ -47,7 +49,7 @@ theorem candidate9ShortEval_eq (c : OneTwoTwoCrossUpgradeCode)
     (w : CompactQuaternaryVector) :
     candidate9ShortEval c w = oneTwoTwoCrossUpgradeForm c w.toFin := by
   rw [oneTwoTwoCrossUpgradeForm_apply];
-  simp [candidate9ShortEval, CompactQuaternaryVector.toFin] <;> ring
+  simp [candidate9ShortEval, CompactQuaternaryVector.toFin]; ring
 
 /-- The candidate 9 short nums data used in the quadratic-form certificates. -/
 def candidate9ShortNums : List ℕ :=
