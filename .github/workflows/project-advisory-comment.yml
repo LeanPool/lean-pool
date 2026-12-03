@@ -94,10 +94,12 @@ jobs:
       cancel-in-progress: false
     runs-on: ubuntu-latest
     name: Project metadata advisory
+    # A comment on a pull request needs `pull-requests: write`. With
+    # `issues: write` alone GitHub refused every comment (HTTP 403) from
+    # June 26 to December 3, 2026.
     permissions:
       contents: read
-      issues: write
-      pull-requests: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:

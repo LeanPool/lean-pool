@@ -27,9 +27,15 @@ noncomputable section
     [DyadicCell cell] : Decidable (cell.rejected = true) :=
   decideWithRectangleCover cover coverChecked cell
 
+-- Reuse the integer endpoints in both the lookup and its containment check.
+@[instance_reducible] private def chooseSharedRectangle (cell : GerverSofa.PartE.AngleCell)
+    [DyadicCell cell] : Decidable (cell.rejected = true) :=
+  decideWithSharedCover cover coverChecked cell
+
 end
 
 attribute [local instance 1100] chooseRectangle
+attribute [local instance 1200] chooseSharedRectangle
 
 @[expose] public section
 
