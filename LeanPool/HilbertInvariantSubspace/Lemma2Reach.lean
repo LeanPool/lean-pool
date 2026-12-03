@@ -56,7 +56,17 @@ theorem qual_reach (T : K →L[ℂ] K) (q : ℕ) (hT0 : T ^ q = 0) (hq : 1 ≤ q
     (hpow : S ^ q = ε • yOp T u η) (ξ ζ : Pw d K) (hξ : ξ 0 ≠ 0) (hζ : ζ (Fin.last d) ≠ 0) :
     ∃ A ∈ Alg2 S, ⟪ζ, A ξ⟫_ℂ ≠ 0 := by
   have hk : S ^ (q * q) = ε ^ q • yOp T u η ^ q := by
-    rw [pow_mul, hpow, _root_.smul_pow]
+    rw [pow_mul, hpow]
+    let B := yOp T u η
+    have scalar_pow (n : ℕ) : (ε • B) ^ n = ε ^ n • B ^ n := by
+      induction n with
+      | zero => simp
+      | succ n ih =>
+        rw [pow_succ, ih]
+        change ((ε ^ n • B ^ n) ∘L (ε • B)) = ε ^ (n + 1) • (B ^ n * B)
+        rw [ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_smul, smul_smul, ← pow_succ]
+        rfl
+    exact scalar_pow q
   have hqd : 2 * (q * q) + 1 ≤ q * (d + 1) := by
     have := Nat.mul_le_mul_left q hd
     nlinarith

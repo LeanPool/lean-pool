@@ -202,10 +202,11 @@ theorem norm_yDiag_le (t : K →L[ℂ] K) (ht : ‖t‖ ≤ 1) (u : Fin (d + 1) 
 theorem norm_yOp_le_two (t : K →L[ℂ] K) (ht : ‖t‖ ≤ 1) (u : Fin (d + 1) → ℂ)
     (hu : ∀ j, ‖u j‖ ≤ 1) (η : ℂ) (hη : ‖η‖ ≤ 1) : ‖yOp t u η‖ ≤ 2 := by
   unfold yOp
-  refine (norm_add_le _ _).trans ?_
+  refine (norm_add_le (yDiag t u) (η • shift d K)).trans ?_
   have h1 := norm_yDiag_le t ht u hu
   have h2 : ‖η • shift d K‖ ≤ 1 :=
-    (norm_smul_le η (shift d K)).trans ((mul_le_mul hη norm_shift_le (norm_nonneg _)
+    (ContinuousLinearMap.opNorm_smul_le η (shift d K)).trans
+      ((mul_le_mul hη norm_shift_le (ContinuousLinearMap.opNorm_nonneg (shift d K))
       zero_le_one).trans (by norm_num))
   linarith
 
@@ -221,7 +222,7 @@ theorem norm_y_sub_Z_le (hd : 1 ≤ d) (t : K →L[ℂ] K) (ht : ‖t‖ ≤ 1) 
     congr 1
     exact coord_congr fun j => (sub_smul _ _ _).symm
   rw [e1]
-  refine (norm_add_le _ _).trans ?_
+  refine (norm_add_le (coord fun j => (u j - sigma d j) • t) (η • shift d K)).trans ?_
   have h1 : ‖coord (fun j => (u j - sigma d j) • t)‖ ≤ τ := by
     refine norm_coord_le _ _ fun j => ?_
     rw [norm_smul]
@@ -232,7 +233,8 @@ theorem norm_y_sub_Z_le (hd : 1 ≤ d) (t : K →L[ℂ] K) (ht : ‖t‖ ≤ 1) 
       · subst h0; rw [sigma_zero hd, hu0, sub_self, norm_zero]; exact hτ
       · rw [sigma_other hl h0, sub_zero]; exact hu j h0 hl
   have h2 : ‖η • shift d K‖ ≤ τ :=
-    (norm_smul_le η (shift d K)).trans ((mul_le_mul hη norm_shift_le (norm_nonneg _) hτ).trans
+    (ContinuousLinearMap.opNorm_smul_le η (shift d K)).trans
+      ((mul_le_mul hη norm_shift_le (ContinuousLinearMap.opNorm_nonneg (shift d K)) hτ).trans
       (by simp))
   linarith
 
@@ -244,9 +246,17 @@ theorem Wop_mem {S y : Pw d K →L[ℂ] Pw d K} {q : ℕ} (hq : 1 ≤ q) {ε : �
   obtain ⟨r, rfl⟩ : ∃ r, q = r + 1 := ⟨q - 1, by omega⟩
   unfold Wop
   refine smul_mem_Alg2 _ (add_mem_Alg2 ?_ (smul_mem_Alg2 _ ?_))
-  · rw [hy, smul_mul_smul_comm, ← pow_add, show r + 1 + (r + 1) = 2 * r + 2 by ring]
+  · rw [hy]
+    change ((ε⁻¹ • S ^ (r + 1)) ∘L (ε⁻¹ • S ^ (r + 1))) ∈ Alg2 S
+    rw [ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_smul, smul_smul]
+    change (ε⁻¹ * ε⁻¹) • (S ^ (r + 1) * S ^ (r + 1)) ∈ Alg2 S
+    rw [← pow_add, show r + 1 + (r + 1) = 2 * r + 2 by omega]
     exact smul_mem_Alg2 _ (pow_mem_Alg2 S _)
-  · rw [hy, mul_smul_comm, ← pow_succ', show r + 1 + 1 = r + 2 by ring]
+  · rw [hy]
+    change (S ∘L (ε⁻¹ • S ^ (r + 1))) ∈ Alg2 S
+    rw [ContinuousLinearMap.comp_smul]
+    change ε⁻¹ • (S * S ^ (r + 1)) ∈ Alg2 S
+    rw [← pow_succ']
     exact smul_mem_Alg2 _ (pow_mem_Alg2 S _)
 
 /-- `x²E_s = ½ (Z² + e xZ)`. -/
@@ -354,7 +364,7 @@ theorem split (hd : 1 ≤ d) (t : K →L[ℂ] K) (ht : ‖t‖ ≤ 1) (u : Fin (
   have hG0C : ‖(Gp + Gm) - C‖ ≤ β := by
     have : Gp + Gm - C = (Gp - Cp) + (Gm - Cm) := by rw [hC]; abel
     rw [this]
-    refine (norm_add_le _ _).trans ?_
+    refine (norm_add_le (Gp - Cp) (Gm - Cm)).trans ?_
     change _ ≤ 12 * L * τ
     nlinarith
   -- Paper: "As ‖C‖ ≤ 1, G = G₀/(1+β) ∈ I₁(S) and ‖G − C‖ ≤ β‖G‖ + β ≤ 24Lτ."

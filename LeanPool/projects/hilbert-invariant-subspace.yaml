@@ -17,6 +17,7 @@ source:
   github_repo: anthropics/formal-math
   commit: 6bb031d7ecd6f25331359cd20e5d4333f389da9b
   project_path: isp-hilbert-spaces
+  lean_solution_url: https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Solution.lean#L31-L33
   announcement_url: https://github.com/anthropics/formal-math/pull/72
   announcement_date: '2026-12-02T18:10:48Z'
 license: Apache-2.0
@@ -38,7 +39,7 @@ main_results:
     source_ref: 'Negative answer described in the introduction, obtained by applying Theorem 1.1 to the separable infinite-dimensional Hilbert space ℓ²(ℕ, ℂ).'
     informal: It is false that every bounded operator on every separable infinite-dimensional complex Hilbert space has a nontrivial proper closed invariant subspace.
   - declaration: HilbertInvariantSubspace.exists_on_separable_hilbert_space
-    source_ref: 'Existential restatement of Theorem 1.1 from Section 6.'
+    source_ref: 'Theorem 1.1 provides the witness on ℓ². The upstream Solution.lean declaration hilbert_space_form gives the explicit existential formulation.'
     informal: There is a separable infinite-dimensional complex Hilbert space and a bounded operator on it with only trivial closed invariant subspaces.
 tags:
   - hilbert-spaces
