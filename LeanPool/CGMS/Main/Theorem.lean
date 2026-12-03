@@ -835,21 +835,22 @@ theorem closer101_of : ∃ K0 : ℕ, ∀ k l : ℕ, K0 ≤ k → (k : ℝ) / 100
   have hkR : (30000 * (Nu:ℝ) + 30000) ≤ k := by exact_mod_cast hk1
   have hk400 : (1000 : ℝ) ≤ k := by exact_mod_cast hk5
   have hl4R : 4 * (l:ℝ) ≤ k := by exact_mod_cast hl4
-  have hlR : (k:ℝ) < 100 * l := by linarith
+  have hlR : (k:ℝ) < 100 * l := by linarith only [hl]
   obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19,
     b20, b21, b22, b23⟩ := hB k hk4
   have hguard : (k:ℝ) / 30000 ≤ CloserGuard l k := by
     unfold CloserGuard
     have hg : (1 : ℝ) / 101 ≤ (l:ℝ) / ((k:ℝ) + l) := by
-      rw [div_le_div_iff₀ (by norm_num) (by positivity)]; nlinarith
+      rw [div_le_div_iff₀ (by norm_num) (by positivity)]
+      linarith only [hlR]
     have hm : (1 : ℝ) / 101 ≤ min ((l:ℝ) / ((k:ℝ) + l)) (7 / 100) := le_min hg (by norm_num)
     have : (4 / 11 : ℝ) * (1 / 101) * ((k:ℝ) / 100) ≤ 4 / 11 * min ((l:ℝ) / ((k:ℝ) + l)) (7 / 100)
         * l := by
-      apply mul_le_mul (mul_le_mul_of_nonneg_left hm (by norm_num)) (by linarith)
+      apply mul_le_mul (mul_le_mul_of_nonneg_left hm (by norm_num)) hl.le
         (by positivity) (by positivity)
-    linarith
+    linarith only [this, hk400]
   have h9 : 9 ≤ l := by
-    have : (9 : ℝ) ≤ l := by nlinarith
+    have : (9 : ℝ) ≤ l := by linarith only [hlR, hk400]
     exact_mod_cast this
   refine ⟨h9, numericExpOneTwentieth, numericLogBound, monoLogstir, b15, b17, b7, b18, b19, b20,
     b8, b9, b10, b2, big101a_of (by omega), big101b_of (by omega), numericLog10,
@@ -858,15 +859,17 @@ theorem closer101_of : ∃ K0 : ℕ, ∀ k l : ℕ, K0 ≤ k → (k : ℝ) / 100
   have key : ∀ m, m < l → CloserGuard l k ≤ ((l - m : ℕ) : ℝ) →
       Nu ≤ l - m ∧ (1 / 40000 : ℝ) ≤ ((l - m : ℕ) : ℝ) / ((k : ℝ) + ((l - m : ℕ) : ℝ)) ∧
         ((l - m : ℕ) : ℝ) / ((k : ℝ) + ((l - m : ℕ) : ℝ)) ≤ 1 / 5 := by
-    intro m hm hg
+    intro m _ hg
     have hg' : (k:ℝ) / 30000 ≤ ((l - m : ℕ) : ℝ) := hguard.trans hg
     have hle : ((l - m : ℕ) : ℝ) ≤ l := by exact_mod_cast Nat.sub_le l m
-    have hpos : (0 : ℝ) < ((l - m : ℕ) : ℝ) := by linarith
+    have hpos : (0 : ℝ) < ((l - m : ℕ) : ℝ) := by linarith only [hg', hk400]
     refine ⟨?_, ?_, ?_⟩
-    · have : (Nu:ℝ) ≤ ((l - m : ℕ) : ℝ) := by nlinarith
+    · have : (Nu:ℝ) ≤ ((l - m : ℕ) : ℝ) := by linarith only [hkR, hg']
       exact_mod_cast this
-    · rw [div_le_div_iff₀ (by norm_num) (by positivity)]; nlinarith
-    · rw [div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
+    · rw [div_le_div_iff₀ (by norm_num) (by positivity)]
+      linarith only [hg', hpos]
+    · rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+      linarith only [hle, hl4R]
   have U : ∀ m, m < l → CloserGuard l k ≤ ((l - m : ℕ) : ℝ) →
       BigBlue41 (((l - m : ℕ) : ℝ) / ((k : ℝ) + ((l - m : ℕ) : ℝ))) (l - m) ∧
       BigRed51 (((l - m : ℕ) : ℝ) / ((k : ℝ) + ((l - m : ℕ) : ℝ))) (l - m) ∧
@@ -888,14 +891,14 @@ theorem closer101_of : ∃ K0 : ℕ, ∀ k l : ℕ, K0 ≤ k → (k : ℝ) / 100
   · intro m hm hg; exact (U m hm hg).2.2.2.1
   · intro m hm hg; exact (U m hm hg).2.2.2.2.2.2.1
   · intro m hm hg
-    obtain ⟨a, b, c⟩ := key m hm hg
-    exact hF k hk2 _ (by linarith) c
+    obtain ⟨-, b, c⟩ := key m hm hg
+    exact hF k hk2 _ b c
   · intro m hm hg
-    obtain ⟨a, b, c⟩ := key m hm hg
-    exact (hO k hk3 _ (by linarith)).1
+    obtain ⟨-, b, -⟩ := key m hm hg
+    exact (hO k hk3 _ b).1
   · intro m hm hg h10
-    obtain ⟨a, b, c⟩ := key m hm hg
-    exact (hO k hk3 _ (by linarith)).2 h10
+    obtain ⟨-, b, -⟩ := key m hm hg
+    exact (hO k hk3 _ b).2 h10
   · intro m hm hg B hb hBk hBl hBμ
     refine book_clause basisHalf B hb ?_ ?_
     · rw [hBμ, hBl]; exact (U m hm hg).2.2.1
@@ -914,7 +917,8 @@ theorem far91_of {γ₀ : ℝ} (hγ₀ : 0 < γ₀) : ∃ L : ℕ, ∀ k l : ℕ
   have hg0 : 0 < g := lt_min hγ₀ (by norm_num)
   have hg10 : g ≤ 1 / 10 := min_le_right _ _
   have hμ0 : 0 < g ^ 2 / 2 := by positivity
-  obtain ⟨Nu, hU⟩ := eventually_uniform_big hμ0 (μ1 := 1 / 5) (by nlinarith) (by norm_num)
+  obtain ⟨Nu, hU⟩ := eventually_uniform_big hμ0 (μ1 := 1 / 5)
+    (by nlinarith only [hg0, hg10]) (by norm_num)
   obtain ⟨Nf, hF⟩ := eventually_bigFar93Numeric hμ0
   obtain ⟨No, hO⟩ := eventually_ok95 hμ0
   obtain ⟨Nb, hB⟩ := eventually_main11_all_but_hxsmall
@@ -925,9 +929,10 @@ theorem far91_of {γ₀ : ℝ} (hγ₀ : 0 < γ₀) : ∃ L : ℕ, ∀ k l : ℕ
   -- `γ ≤ 1/10` forces `9 l ≤ k`, so `k` is as large as `l`.
   have hlpos : (0 : ℝ) < l := by exact_mod_cast (by omega : 0 < l)
   have hkl : 9 * (l : ℝ) ≤ k := by
-    rw [div_le_div_iff₀ (by positivity) (by norm_num)] at hγ10; linarith
+    rw [div_le_div_iff₀ (by positivity) (by norm_num)] at hγ10
+    linarith only [hγ10]
   have hlk : l ≤ k := by
-    have : (l : ℝ) ≤ k := by linarith
+    have : (l : ℝ) ≤ k := by linarith only [hkl, hlpos]
     exact_mod_cast this
   have hγg : g ≤ (l : ℝ) / ((k : ℝ) + l) := (min_le_left _ _).trans hγ
   have hlc' : 2 * (Nu : ℝ) / g ≤ l := (Nat.le_ceil _).trans (by exact_mod_cast hlc)
@@ -945,27 +950,29 @@ theorem far91_of {γ₀ : ℝ} (hγ₀ : 0 < γ₀) : ∃ L : ℕ, ∀ k l : ℕ
     have hl'le : l' ≤ l := Nat.cast_le.mpr (Nat.sub_le l m)
     have hguard' : 10 / 11 * γ * l ≤ l' := hguard
     have hγl : g * l ≤ γ * l := mul_le_mul_of_nonneg_right hγg hlpos.le
-    have hl'pos : 0 < l' := by
-      have : 0 < g * l := by positivity
-      nlinarith
+    have hgl : 0 < g * l := mul_pos hg0 hlpos
+    have hl'pos : 0 < l' := by linarith only [hguard', hγl, hgl]
     refine ⟨?_, ?_, ?_⟩
     · have hNu : (Nu : ℝ) ≤ l' := by
         have h2 : 2 * (Nu : ℝ) ≤ g * l := by
-          rw [div_le_iff₀ hg0] at hlc'; linarith
-        nlinarith
+          rw [div_le_iff₀ hg0] at hlc'
+          linarith only [hlc']
+        linarith only [h2, hguard', hγl, hgl]
       exact Nat.cast_le.mp hNu
     · -- `l' / (k + l') ≥ l' / (k + l) ≥ (10/11) γ² ≥ g² / 2`.
       have h1 : l' / ((k : ℝ) + l) ≤ l' / ((k : ℝ) + l') :=
-        div_le_div_of_nonneg_left hl'pos.le (by positivity) (by linarith)
+        div_le_div_of_nonneg_left hl'pos.le (by positivity) (add_le_add_right hl'le _)
+      have hdenominator : γ * ((k : ℝ) + l) = l := by rw [hγdef]; field_simp
       have h2 : 10 / 11 * γ * γ ≤ l' / ((k : ℝ) + l) := by
-        rw [le_div_iff₀ hkpos]
-        have : γ * ((k : ℝ) + l) = l := by rw [hγdef]; field_simp
-        nlinarith
-      have h3 : g ^ 2 / 2 ≤ 10 / 11 * γ * γ := by nlinarith
-      linarith
+        rwa [le_div_iff₀ hkpos, mul_assoc, hdenominator]
+      have h3 : g ^ 2 / 2 ≤ 10 / 11 * γ * γ := by
+        have hsquare := (sq_le_sq₀ hg0.le (hg0.le.trans hγg)).2 hγg
+        linarith only [hsquare, sq_nonneg γ]
+      exact h3.trans (h2.trans h1)
     · have h1 : l' / ((k : ℝ) + l') ≤ γ := by
-        rw [hγdef, div_le_div_iff₀ (by positivity) hkpos]; nlinarith
-      linarith
+        rw [hγdef, div_le_div_iff₀ (by positivity) hkpos]
+        linarith only [mul_le_mul_of_nonneg_right hl'le (Nat.cast_nonneg k)]
+      linarith only [h1, hγ10]
   have hp0min91 : basisHalf.p0Min ≤ 1 - (1 / 10) * (1 + 1 / 15) := by
     rw [basisHalf_p0Min]; norm_num
   refine ramseyNumber_le_exp_mul_choose_far l k (by omega) hγ10 basisHalf hp0min91
@@ -996,7 +1003,8 @@ theorem closer101_of_ge {γ₀ : ℝ} (hγ₀ : 0 < γ₀) : ∃ L : ℕ, ∀ k 
   have hg0 : 0 < g := lt_min hγ₀ (by norm_num)
   have hg07 : g ≤ 7 / 100 := min_le_right _ _
   have hμ0 : 0 < g ^ 2 / 3 := by positivity
-  obtain ⟨Nu, hU⟩ := eventually_uniform_big hμ0 (μ1 := 1 / 5) (by nlinarith) (by norm_num)
+  obtain ⟨Nu, hU⟩ := eventually_uniform_big hμ0 (μ1 := 1 / 5)
+    (by nlinarith only [hg0, hg07]) (by norm_num)
   obtain ⟨Nf, hF⟩ := eventually_bigFar93Numeric hμ0
   obtain ⟨No, hO⟩ := eventually_ok95 hμ0
   obtain ⟨Nb, hB⟩ := eventually_main11_all_but_hxsmall
@@ -1006,9 +1014,10 @@ theorem closer101_of_ge {γ₀ : ℝ} (hγ₀ : 0 < γ₀) : ∃ L : ℕ, ∀ k 
   obtain ⟨⟨⟨hlf, hlo⟩, hlb, hl400⟩, hl9, hlc⟩ := hl
   have hlpos : (0 : ℝ) < l := by exact_mod_cast (by omega : 0 < l)
   have hkl : 4 * (l : ℝ) ≤ k := by
-    rw [div_le_div_iff₀ (by positivity) (by norm_num)] at hγ5; linarith
+    rw [div_le_div_iff₀ (by positivity) (by norm_num)] at hγ5
+    linarith only [hγ5]
   have hlk : l ≤ k := by
-    have : (l : ℝ) ≤ k := by linarith
+    have : (l : ℝ) ≤ k := by linarith only [hkl, hlpos]
     exact_mod_cast this
   have hγg : g ≤ (l : ℝ) / ((k : ℝ) + l) := (min_le_left _ _).trans hγ
   have hlc' : 3 * (Nu : ℝ) / g ≤ l := (Nat.le_ceil _).trans (by exact_mod_cast hlc)
@@ -1019,10 +1028,7 @@ theorem closer101_of_ge {γ₀ : ℝ} (hγ₀ : 0 < γ₀) : ∃ L : ℕ, ∀ k 
   have hguard : 4 / 11 * g * l ≤ CloserGuard l k := by
     unfold CloserGuard
     have hm : g ≤ min ((l : ℝ) / ((k : ℝ) + l)) (7 / 100) := le_min hγg hg07
-    have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hm (by norm_num : (0 : ℝ) ≤ 4 /
-        11))
-      hlpos.le
-    linarith
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hm (by norm_num)) hlpos.le
   have key : ∀ m, m < l → CloserGuard l k ≤ ((l - m : ℕ) : ℝ) →
       Nu ≤ l - m ∧ g ^ 2 / 3 ≤ ((l - m : ℕ) : ℝ) / ((k : ℝ) + ((l - m : ℕ) : ℝ)) ∧
         ((l - m : ℕ) : ℝ) / ((k : ℝ) + ((l - m : ℕ) : ℝ)) ≤ 1 / 5 := by
@@ -1034,24 +1040,26 @@ theorem closer101_of_ge {γ₀ : ℝ} (hγ₀ : 0 < γ₀) : ∃ L : ℕ, ∀ k 
     have hg' : 4 / 11 * g * l ≤ l' := hguard.trans hg
     have hl'pos : 0 < l' := by
       have : 0 < 4 / 11 * g * l := by positivity
-      linarith
+      exact this.trans_le hg'
     refine ⟨?_, ?_, ?_⟩
     · have hNu : (Nu : ℝ) ≤ l' := by
         have h2 : 3 * (Nu : ℝ) ≤ g * l := by
-          rw [div_le_iff₀ hg0] at hlc'; linarith
-        nlinarith
+          rw [div_le_iff₀ hg0] at hlc'
+          linarith only [hlc']
+        linarith only [h2, hg', mul_nonneg hg0.le hlpos.le]
       exact Nat.cast_le.mp hNu
     · have h1 : l' / ((k : ℝ) + l) ≤ l' / ((k : ℝ) + l') :=
-        div_le_div_of_nonneg_left hl'pos.le (by positivity) (by linarith)
+        div_le_div_of_nonneg_left hl'pos.le (by positivity) (add_le_add_right hl'le _)
+      have hdenominator : γ * ((k : ℝ) + l) = l := by rw [hγdef]; field_simp
       have h2 : 4 / 11 * g * γ ≤ l' / ((k : ℝ) + l) := by
-        rw [le_div_iff₀ hkpos]
-        have : γ * ((k : ℝ) + l) = l := by rw [hγdef]; field_simp
-        nlinarith
-      have h3 : g ^ 2 / 3 ≤ 4 / 11 * g * γ := by nlinarith
-      linarith
+        rwa [le_div_iff₀ hkpos, mul_assoc, hdenominator]
+      have h3 : g ^ 2 / 3 ≤ 4 / 11 * g * γ := by
+        linarith only [mul_le_mul_of_nonneg_left hγg hg0.le, sq_nonneg g]
+      exact h3.trans (h2.trans h1)
     · have h1 : l' / ((k : ℝ) + l') ≤ γ := by
-        rw [hγdef, div_le_div_iff₀ (by positivity) hkpos]; nlinarith
-      linarith
+        rw [hγdef, div_le_div_iff₀ (by positivity) hkpos]
+        linarith only [mul_le_mul_of_nonneg_right hl'le (Nat.cast_nonneg k)]
+      exact h1.trans hγ5
   refine ⟨hl9, numericExpOneTwentieth, numericLogBound, monoLogstir, b15, b17, b7, b18, b19, b20,
     b8, b9, b10, hb2, big101a_of (by omega), big101b_of (by omega), numericLog10,
     numericGamfOneFifth, numericGamfX320, ?_⟩

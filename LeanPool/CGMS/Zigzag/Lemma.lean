@@ -327,8 +327,6 @@ theorem sum_dboostStar_ratio_le (hbig41 : BigBlue41 B.μ B.l) (big : BigZZ81 B.�
     ∑ i ∈ B.finite_dboostStar.toFinset, (1 - B.beta i) / B.beta i ≤
       (B.redSteps B.haltedPoint).card + (B.k : ℝ) ^ ((19 : ℝ) / 20) := by
   classical
-  have hepspos : 0 < eps B.k := eps_pos B.toNoCliques.k_pos
-  have hkpos : (0 : ℝ) < (B.k : ℝ) := by exact_mod_cast B.toNoCliques.k_pos
   set Rfs := B.redSteps B.haltedPoint with hRfsdef
   set Sfs := B.stepClass_dboostStep_finite.toFinset with hSfsdef
   set Bfs := B.stepClass_bblueStep_finite.toFinset with hBfsdef
@@ -373,7 +371,7 @@ theorem sum_dboostStar_ratio_le (hbig41 : BigBlue41 B.μ B.l) (big : BigZZ81 B.�
   have h41 : B.zzOneMinus * ∑ i ∈ B.finite_dboostStar.toFinset, (1 - B.beta i) / B.beta i -
       (1 + eps B.k) ^ 2 * (Rfs.card : ℝ) - 2 * (B.k : ℝ) ^ ((7 : ℝ) / 8) ≤
       1 + 2 * Real.log B.k / eps B.k := by
-    linarith [h82, h83, h84, h34, hsumeq]
+    linarith only [h82, h83, h84, h34, hsumeq]
   -- `oneminus > 0` (unfolded form, to match `Big42a`/`Big42b`'s literal denominator).
   have hOMeq : B.zzOneMinus = 1 - eps B.k ^ ((1 : ℝ) / 2) := rfl
   rw [hOMeq] at h41
@@ -382,7 +380,7 @@ theorem sum_dboostStar_ratio_le (hbig41 : BigBlue41 B.μ B.l) (big : BigZZ81 B.�
     have heps01 : eps B.k < 1 := eps_lt_one hk1
     have heps12lt1 : eps B.k ^ ((1 : ℝ) / 2) < 1 :=
       Real.rpow_lt_one (eps_nonneg B.k) heps01 (by norm_num)
-    linarith [heps12lt1]
+    exact sub_pos.mpr heps12lt1
   -- `card R < k`.
   have hcardRlt : (Rfs.card : ℝ) < (B.k : ℝ) := by
     have h := B.red_step_limit
@@ -391,9 +389,8 @@ theorem sum_dboostStar_ratio_le (hbig41 : BigBlue41 B.μ B.l) (big : BigZZ81 B.�
   have hcardRnn : (0 : ℝ) ≤ (Rfs.card : ℝ) := by exact_mod_cast Nat.zero_le _
   -- Clear `Big42a`'s denominator.
   have hbig42a' : (1 + eps B.k) ^ 2 ≤
-      (1 + 2 * (B.k : ℝ) ^ ((-1 : ℝ) / 16)) * (1 - eps B.k ^ ((1 : ℝ) / 2)) := by
-    have h := (div_le_iff₀ honeminuspos).mp big42a
-    linarith [h]
+      (1 + 2 * (B.k : ℝ) ^ ((-1 : ℝ) / 16)) * (1 - eps B.k ^ ((1 : ℝ) / 2)) :=
+    (div_le_iff₀ honeminuspos).mp big42a
   -- Clear `Big42b`'s denominator.
   have hbig42b' : 2 * (B.k : ℝ) ^ ((-1 : ℝ) / 16) * B.k * (1 - eps B.k ^ ((1 : ℝ) / 2)) +
       (1 + 2 * Real.log B.k / eps B.k + 2 * (B.k : ℝ) ^ ((7 : ℝ) / 8)) ≤
@@ -404,23 +401,25 @@ theorem sum_dboostStar_ratio_le (hbig41 : BigBlue41 B.μ B.l) (big : BigZZ81 B.�
     have hrearr : (1 + 2 * Real.log B.k / eps B.k + 2 * (B.k : ℝ) ^ ((7 : ℝ) / 8)) /
         (1 - eps B.k ^ ((1 : ℝ) / 2)) ≤
         (B.k : ℝ) ^ ((19 : ℝ) / 20) - 2 * (B.k : ℝ) ^ ((-1 : ℝ) / 16) * B.k := by
-      linarith [big42b']
+      exact le_sub_iff_add_le'.mpr big42b'
     have h := (div_le_iff₀ honeminuspos).mp hrearr
-    nlinarith [h]
+    rw [sub_mul] at h
+    exact le_sub_iff_add_le'.mp h
   -- Combine `h41`, `hbig42a'`, `hbig42b'`, `hcardRlt`, `hcardRnn` into the final bound.
   have hkey1 : (1 + eps B.k) ^ 2 * (Rfs.card : ℝ) ≤
       (1 - eps B.k ^ ((1 : ℝ) / 2)) * (Rfs.card : ℝ) +
         2 * (B.k : ℝ) ^ ((-1 : ℝ) / 16) * (1 - eps B.k ^ ((1 : ℝ) / 2)) * (Rfs.card : ℝ) := by
-    nlinarith [mul_le_mul_of_nonneg_right hbig42a' hcardRnn]
+    linarith only [mul_le_mul_of_nonneg_right hbig42a' hcardRnn]
   have hkey2 : 2 * (B.k : ℝ) ^ ((-1 : ℝ) / 16) * (1 - eps B.k ^ ((1 : ℝ) / 2)) * (Rfs.card : ℝ) ≤
       2 * (B.k : ℝ) ^ ((-1 : ℝ) / 16) * B.k * (1 - eps B.k ^ ((1 : ℝ) / 2)) := by
     have hcoefnn : 0 ≤ 2 * (B.k : ℝ) ^ ((-1 : ℝ) / 16) * (1 - eps B.k ^ ((1 : ℝ) / 2)) :=
       mul_nonneg (by positivity) honeminuspos.le
-    nlinarith [mul_le_mul_of_nonneg_left hcardRlt.le hcoefnn]
+    exact (mul_right_comm (2 * (B.k : ℝ) ^ ((-1 : ℝ) / 16))
+      (1 - eps B.k ^ ((1 : ℝ) / 2)) (B.k : ℝ)) ▸ mul_le_mul_of_nonneg_left hcardRlt.le hcoefnn
   have hfinal : (1 - eps B.k ^ ((1 : ℝ) / 2)) *
       ∑ i ∈ B.finite_dboostStar.toFinset, (1 - B.beta i) / B.beta i ≤
       (1 - eps B.k ^ ((1 : ℝ) / 2)) * ((Rfs.card : ℝ) + (B.k : ℝ) ^ ((19 : ℝ) / 20)) := by
-    nlinarith [h41, hkey1, hkey2, hbig42b']
+    linarith only [h41, hkey1, hkey2, hbig42b']
   exact le_of_mul_le_mul_left hfinal honeminuspos
 
 end Book
