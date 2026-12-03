@@ -28,8 +28,8 @@ Finite checks and representation data for escalation candidate 26.
 namespace Freely290
 
 theorem candidate26FullUpgradeDispatchBlock11 {M : Type*} [AddCommGroup M] {Q : QuadraticForm ℤ M}
-    (other : SplitPrimeOtherSeeds Q) (hchecks : Checks Q critical)
-    (rest : ∀ i ∈ candidate26FullUpgradeRemainingTargets, Candidate26TargetConclusion Q i)
+    (_ : SplitPrimeOtherSeeds Q) (hchecks : Checks Q critical)
+    (_ : ∀ i ∈ candidate26FullUpgradeRemainingTargets, Candidate26TargetConclusion Q i)
     (j : Fin 12) (hj : 132 + j.val < 236) :
     Candidate26TargetConclusion Q ⟨132 + j.val,hj⟩ := by
   fin_cases j

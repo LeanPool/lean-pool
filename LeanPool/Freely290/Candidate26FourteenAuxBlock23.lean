@@ -29,7 +29,7 @@ Finite checks and representation data for escalation candidate 26.
 namespace Freely290
 
 theorem candidate26FourteenAuxBlock23 {M : Type*} [AddCommGroup M] {Q : QuadraticForm ℤ M}
-    (other : SplitPrimeOtherSeeds Q) (hchecks : Checks Q critical) (k : Fin 10)
+    (_ : SplitPrimeOtherSeeds Q) (hchecks : Checks Q critical) (k : Fin 10)
     (hk : 230 + k.val < 330) : Candidate26FourteenAuxTarget Q ⟨230 + k.val, hk⟩ :=
   by
   fin_cases k
