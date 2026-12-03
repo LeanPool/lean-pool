@@ -274,6 +274,8 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/MathFin                   https://github.com/formal-applied-math/formal-mathfin
   LeanPool/MatrixMultiplicationAllFields
                                      https://github.com/jzuiddam/omega-nine-quarters-all-fields
+  LeanPool/MatrixProductStateFundamentalTheorem
+                                     https://github.com/LionSR/TNLean
   LeanPool/MaxFlowMinCut             https://github.com/jtraverso/erdos-81-chordal-clique-partitions
   LeanPool/MetricCodes               https://github.com/openai/ten-proofs
   LeanPool/MicrowaveNetworks         https://github.com/matteonerini/formalizing-analog-computing
