@@ -17,11 +17,11 @@ source:
   github_repo: TaifengYi/Bol-loops-are-not-quadratic
   commit: 12fb717a2e8781e420aae4b922775b3fb3872cc8
   question_url: https://web.archive.org/web/20070610010538/http://www.karlin.mff.cuni.cz/~loops99/problems.ps
-  announcement_url: https://leanprover.zulipchat.com/#narrow/channel/583339/near/645702024
+  announcement_url: https://data.palomar-registry.org/entries/PALOMAR-2026-12-03-000018-v1.json
+  zulip_announcement_url: https://leanprover.zulipchat.com/#narrow/channel/583339/near/645702024
   completed_at: '2026-12-02T11:39:22Z'
   completion_url: https://github.com/TaifengYi/Bol-loops-are-not-quadratic/commit/824372fa0f9ff68ab95c73048d958b4f139bbc56
-  announcement_date: '2026-12-03T08:00:55Z'
-  palomar_registered_at: '2026-12-03T07:38:15Z'
+  announcement_date: '2026-12-03T07:38:15Z'
   palomar_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000018&version=1
 license: Apache-2.0
 status: verified
@@ -50,7 +50,7 @@ main_results:
     source_ref: 'Theorem 1 and Section 2.'
     informal: Distinct left Bol tables on the same finite carrier differ in at least as many entries as the carrier has elements.
   - declaration: BolDistance.rightBol_distance_lower_bound
-    source_ref: 'Theorem 1 and the opposite-operation argument at the end of Section 2.'
+    source_ref: 'Theorem 1. Section 2 proves the left Bol bound, and the opposite-operation argument is in Section 3, page 4.'
     informal: The same lower bound holds for right Bol tables.
   - declaration: BolDistance.inflexible_leftBol_exact_distance
     source_ref: 'Theorem 1 and Section 3.'
@@ -63,7 +63,7 @@ main_results:
     informal: Two Moufang tables on a finite carrier of size n are isomorphic if they differ in d cells and 28d < n².
   - declaration: MoufangDistance.moufang_quadratic
     source_ref: 'Theorem 2 and its discussion.'
-    informal: The constant 1/28 gives a positive quadratic isomorphism threshold for finite Moufang loops.
+    informal: Finite Moufang loops admit a universal positive quadratic isomorphism threshold.
 tags:
   - loops
   - nonassociative-algebra
