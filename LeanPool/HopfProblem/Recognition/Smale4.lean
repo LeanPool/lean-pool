@@ -13,6 +13,7 @@ import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Foundations.TwoAffineCharts
+public import LeanPool.HopfProblem.Recognition.ForwardFlowLimits
 import all LeanPool.HopfProblem.Recognition.Smale1
 import all LeanPool.HopfProblem.Recognition.Smale2
 import all LeanPool.HopfProblem.Recognition.Smale3
@@ -2603,15 +2604,14 @@ private theorem
   rw [hbase, ← F.map_add, sub_add_cancel] at hh
   exact hh.symm
 
-public
-theorem MorseCancel.flow_time_atTop_limit_iff {M : Type*} [TopologicalSpace M] (F : Flow ℝ M)
+/-- Shifting a flow does not change a limit along a filter preserved by time translations. -/
+public theorem MorseCancel.flow_time_limit_iff_of_translation {M : Type*} [TopologicalSpace M]
+    (F : Flow ℝ M) (l : Filter ℝ) (hl : ∀ a, Filter.Tendsto (fun t => t + a) l l)
     (d : ℝ) (x p : M) :
-    Filter.Tendsto (fun t => F t (F d x)) Filter.atTop (𝓝 p) ↔
-      Filter.Tendsto (fun t => F t x) Filter.atTop (𝓝 p) := by
-  have hshift {x p : M} (d : ℝ) (h : Filter.Tendsto (fun t => F t x) Filter.atTop (𝓝 p)) :
-    Filter.Tendsto (fun t => F t (F d x)) Filter.atTop (𝓝 p) := by
-    simpa only [Function.comp_def, id_eq, F.map_add] using
-      h.comp (Filter.tendsto_atTop_add_const_right Filter.atTop d Filter.tendsto_id)
+    Filter.Tendsto (fun t => F t (F d x)) l (𝓝 p) ↔ Filter.Tendsto (fun t => F t x) l (𝓝 p) := by
+  have hshift {x p : M} (a : ℝ) (h : Filter.Tendsto (fun t => F t x) l (𝓝 p)) :
+      Filter.Tendsto (fun t => F t (F a x)) l (𝓝 p) := by
+    simpa only [Function.comp_def, F.map_add] using h.comp (hl a)
   constructor
   · intro h
     simpa only [← F.map_add, neg_add_cancel, F.map_zero_apply] using hshift (-d) h
@@ -2622,14 +2622,8 @@ private theorem
     (d : ℝ) (x p : M) :
     Filter.Tendsto (fun t => F t (F d x)) Filter.atBot (𝓝 p) ↔
       Filter.Tendsto (fun t => F t x) Filter.atBot (𝓝 p) := by
-  have hshift {x p : M} (d : ℝ) (h : Filter.Tendsto (fun t => F t x) Filter.atBot (𝓝 p)) :
-    Filter.Tendsto (fun t => F t (F d x)) Filter.atBot (𝓝 p) := by
-    simpa only [Function.comp_def, id_eq, F.map_add] using
-      h.comp (Filter.tendsto_atBot_add_const_right Filter.atBot d Filter.tendsto_id)
-  constructor
-  · intro h
-    simpa only [← F.map_add, neg_add_cancel, F.map_zero_apply] using hshift (-d) h
-  · exact hshift d
+  exact flow_time_limit_iff_of_translation F Filter.atBot
+    (fun a => Filter.tendsto_atBot_add_const_right Filter.atBot a Filter.tendsto_id) d x p
 
 private theorem MorseCancel.exists_basin_preserving_endpoint_clock {M : Type*} [TopologicalSpace M]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

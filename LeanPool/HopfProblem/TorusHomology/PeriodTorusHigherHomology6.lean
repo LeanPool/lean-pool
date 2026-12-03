@@ -9,7 +9,7 @@ public import Mathlib.Topology.Algebra.ProperAction.Basic
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.PeriodFamily.PeriodDomain
-public import LeanPool.HopfProblem.Recognition.Smale4
+public import LeanPool.HopfProblem.Recognition.ForwardFlowLimits
 import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1

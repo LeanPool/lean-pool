@@ -8,7 +8,7 @@ public import LeanPool.HopfProblem.Uniformization.SpecialPeriods2
 public import LeanPool.HopfProblem.Lattice.Core1
 
 public import LeanPool.HopfProblem.InternalPrelude
-public import LeanPool.HopfProblem.Threefold.SpecialPeriods9
+public import LeanPool.HopfProblem.Threefold.IntervalCoefficientNorm
 public import LeanPool.HopfProblem.Toric.DiagonalQuotient2
 import LeanPool.HopfProblem.Lattice.Core1
 import LeanPool.HopfProblem.Foundations.Core2

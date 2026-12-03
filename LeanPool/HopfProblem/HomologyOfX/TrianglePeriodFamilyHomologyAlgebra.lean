@@ -7,7 +7,7 @@ module
 public import Mathlib.Tactic.NormNum.Parity
 
 public import LeanPool.HopfProblem.InternalPrelude
-public import LeanPool.HopfProblem.Threefold.SpecialPeriods10
+public import LeanPool.HopfProblem.Threefold.MeridianConjugacy
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology2
 import all LeanPool.HopfProblem.HomologyOfX.CuspCoinvariants
 

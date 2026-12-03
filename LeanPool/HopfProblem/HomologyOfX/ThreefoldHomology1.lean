@@ -8,7 +8,7 @@ public import Mathlib.Tactic.NormNum.Parity
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Threefold.SpecialPeriods8
-public import LeanPool.HopfProblem.Recognition.Smale6
+public import LeanPool.HopfProblem.Recognition.VerticalSliceDerivative
 import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import LeanPool.HopfProblem.Foundations.Core2

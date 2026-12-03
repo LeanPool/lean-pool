@@ -7,7 +7,8 @@ module
 public import Mathlib.Tactic.NormNum.Parity
 
 public import LeanPool.HopfProblem.InternalPrelude
-public import LeanPool.HopfProblem.PeriodFamily.Core6
+public import LeanPool.HopfProblem.PeriodFamily.CoverColumns
+public import LeanPool.HopfProblem.Recognition.HomologyEquivalenceExactness
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
 import all LeanPool.HopfProblem.Recognition.Smale1
@@ -1889,33 +1890,6 @@ private theorem Smale.ManifoldMorse.MorseSurgeryData.morseConnecting_compare {E 
         ((d.cellTotalHomologyEquiv hf (k + 1)).symm (d.cellTotalHomologyEquiv hf (k + 1) a)) =
       _
   rw [LinearEquiv.symm_apply_apply]
-
-public
-theorem Smale.HomologyTransport.exact_of_equivalences {R A B C A' B' C' : Type*} [Ring R]
-    [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [AddCommGroup C] [Module R C]
-    [AddCommGroup A'] [Module R A'] [AddCommGroup B'] [Module R B'] [AddCommGroup C']
-    [Module R C'] (eA : A ≃ₗ[R] A') (eB : B ≃ₗ[R] B') (eC : C ≃ₗ[R] C') (f : A →ₗ[R] B)
-    (g : B →ₗ[R] C) (f' : A' →ₗ[R] B') (g' : B' →ₗ[R] C') (hf : ∀ a, f' (eA a) = eB (f a))
-    (hg : ∀ b, g' (eB b) = eC (g b)) (hexact : LinearMap.range f = LinearMap.ker g) :
-    LinearMap.range f' = LinearMap.ker g' := by
-  ext b'
-  constructor
-  · rintro ⟨a', rfl⟩
-    obtain ⟨a, rfl⟩ := eA.surjective a'
-    have hfa : g (f a) = 0 := by
-      have hmem : f a ∈ LinearMap.range f := ⟨a, rfl⟩
-      rw [hexact] at hmem
-      exact hmem
-    change g' (f' (eA a)) = 0
-    rw [hf, hg, hfa, map_zero]
-  · intro hb'
-    obtain ⟨b, rfl⟩ := eB.surjective b'
-    have hgb : g b = 0 := eC.injective ((hg b).symm.trans (hb'.trans (map_zero eC).symm))
-    have hb : b ∈ LinearMap.range f := by
-      rw [hexact]
-      exact hgb
-    obtain ⟨a, ha⟩ := hb
-    exact ⟨eA a, (hf a).trans (congrArg eB ha)⟩
 
 attribute [local instance 100] Classical.propDecidable in
 private theorem Smale.ManifoldMorse.MorseSurgeryData.morse_exact_at_lower {E M : Type}
@@ -5607,6 +5581,14 @@ private theorem
   filter_upwards [(isClosed_tsupport φ).isOpen_compl.mem_nhds hp] with q hq
   exact cancelled_eq_off_support σ φ t hq
 
+/-- Fixing the parameter of a smooth family gives a smooth slice. -/
+public theorem MorseCancel.contDiff_fixed_parameter {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {n : ℕ∞ω} {g : ℝ × E → F} (hg : ContDiff ℝ n g) (t : ℝ) :
+    ContDiff ℝ n (fun p => g (t, p)) := by
+  have hslice : ContDiff ℝ n (fun p : E => (t, p)) := contDiff_const.prodMk contDiff_id
+  exact hg.comp hslice
+
 private theorem MorseCancel.exists_exact_cubic_birth {m : ℕ} (σ : Fin m → ℝ) (hσ : ∀ i, σ i ≠ 0)
     {φ : Model m → ℝ} (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) {U : Set (Model m)}
     (hU : IsOpen U) (h0 : (0 : Model m) ∈ U) (hφU : Set.EqOn φ (fun _ => 1) U) :
@@ -5645,9 +5627,10 @@ private theorem MorseCancel.exists_exact_cubic_birth {m : ℕ} (σ : Fin m → �
   have hq : (-a, (0 : Fin m → ℝ)) ∈ U := by
     apply hrball
     simpa [mem_ball_zero_iff, abs_of_pos ha] using And.intro (lt_min_iff.mp har).1 hr
+  have hcancelled : ContDiff ℝ ∞ (cancelled σ φ (-(a ^ 2))) :=
+    contDiff_fixed_parameter (contDiff_cancelled_family σ hφ) (-(a ^ 2))
   refine
-    ⟨a, ha, hp, hq, cancelled σ φ (-(a ^ 2)),
-      (contDiff_cancelled_family σ hφ).comp (contDiff_const.prodMk contDiff_id), ?_,
+    ⟨a, ha, hp, hq, cancelled σ φ (-(a ^ 2)), hcancelled, ?_,
       (fun p hpU => cancelled_germ_plateau σ hU hφU _ hpU), ?_⟩
   · intro p
     by_cases hpU : p ∈ U

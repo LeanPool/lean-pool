@@ -10,7 +10,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.MainTheorem.Core1
-public import LeanPool.HopfProblem.Recognition.Smale10
+public import LeanPool.HopfProblem.Recognition.HomologyEquivalenceExactness
 import LeanPool.HopfProblem.Foundations.Core1
 import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1

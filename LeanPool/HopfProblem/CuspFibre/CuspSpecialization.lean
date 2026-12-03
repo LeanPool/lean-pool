@@ -9,6 +9,7 @@ import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.CuspFibre.CuspCentralHomology3
+public import LeanPool.HopfProblem.CuspFibre.CoordinateProjection
 import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1
@@ -3004,36 +3005,27 @@ private theorem
   rw [sourceBaseMarking_deck]
   rfl
 
-public
-theorem CuspSpecialization.sourceCoordinateProjection_isOpenQuotientMap :
-    IsOpenQuotientMap (PeriodTorusHigherHomology.coordinateProjection 2) := by
-  exact
-    IsOpenQuotientMap.piMap
-      (fun _ : Fin 2 =>
-        (QuotientAddGroup.isOpenQuotientMap_mk : IsOpenQuotientMap ((↑) : ℝ → AddCircle (1 : ℝ))))
+/-- Two real coordinate vectors have the same torus image exactly when their difference is
+integral. -/
+public theorem CuspSpecialization.coordinateProjection_eq_iff_sub (n : ℕ) (y z : Fin n → ℝ) :
+    PeriodTorusHigherHomology.coordinateProjection n y =
+        PeriodTorusHigherHomology.coordinateProjection n z ↔
+      ∃ v : Fin n → ℤ, y - z = fun i => (v i : ℝ) := by
+  rw [← sub_eq_zero, ← map_sub]
+  exact PeriodTorusHigherHomology.coordinateProjection_eq_zero_iff n (y - z)
 
 private theorem
     CuspSpecialization.sourceCoordinateProjection_eq_iff (y z : (CuspHoneycombTiling.Plane)) :
     PeriodTorusHigherHomology.coordinateProjection 2 y =
         PeriodTorusHigherHomology.coordinateProjection 2 z ↔
       ∃ v : Fin 2 → ℤ, y = z + CuspHoneycombTiling.latticePoint v := by
+  rw [coordinateProjection_eq_iff_sub]
   constructor
-  · intro h
-    have hz : PeriodTorusHigherHomology.coordinateProjection 2 (y - z) = 0 := by
-      rw [map_sub, h, sub_self]
-    obtain ⟨v, hv⟩ := (PeriodTorusHigherHomology.coordinateProjection_eq_zero_iff 2 _).mp hz
-    refine ⟨v, ?_⟩
+  · rintro ⟨v, hv⟩
     change y - z = CuspHoneycombTiling.latticePoint v at hv
-    calc
-      y = (y - z) + z := (sub_add_cancel y z).symm
-      _ = z + CuspHoneycombTiling.latticePoint v := by rw [hv, add_comm]
+    exact ⟨v, (eq_add_of_sub_eq hv).trans (add_comm _ _)⟩
   · rintro ⟨v, rfl⟩
-    have hz :
-      PeriodTorusHigherHomology.coordinateProjection 2 (CuspHoneycombTiling.latticePoint v) = 0 :=
-      (PeriodTorusHigherHomology.coordinateProjection_eq_zero_iff 2
-            (CuspHoneycombTiling.latticePoint v)).mpr
-        ⟨v, rfl⟩
-    rw [map_add, hz, add_zero]
+    exact ⟨v, add_sub_cancel_left _ _⟩
 
 private def CuspSpecialization.sourceProductCoordinates (C₀ : Matrix (Fin 2) (Fin 2) ℂ) :
     CuspHoneycomb.PhasePlane →
