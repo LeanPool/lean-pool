@@ -1,6 +1,6 @@
 """Merge the build shards' Lake staging directories into one publication.
 
-Used by the `Lake cache` workflow before the upload key is in reach. Each
+Used by the `Lake cache` workflow before it signs in to the cache. Each
 shard ran `lake cache stage`, which writes `outputs.jsonl` (a format-version
 line, then one `[input hash, artifact file]` row per build output) next to
 the artifact files it names. This script accepts only that shape, so the
