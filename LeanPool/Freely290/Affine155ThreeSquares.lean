@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chang Su
 -/
 
+/- Adapted for Lean Pool from Freely290 v1.0.0. -/
+
 module
 
 public import LeanPool.Freely290.ScaledResidueTransfer
@@ -28,7 +30,7 @@ def affine155Good (t : ZMod 31) : Prop :=
 instance (t : ZMod 31) : Decidable (affine155Good t) := by unfold affine155Good; infer_instance
 
 /-- A projectively proportional residue vector lies in the same matrix kernel. -/
-theorem affineFour_divisible {p : ℕ} [NeZero p] (T : Matrix (Fin 4) (Fin 4) ℤ)
+theorem affineFour_divisible {p : ℕ} (T : Matrix (Fin 4) (Fin 4) ℤ)
     {v w : Fin 4 → ℤ} {a : ZMod p} (h : ∀ i, (v i : ZMod p) = a * (w i : ZMod p))
     (hw : residueDivisibilityCheck T p w = true) (j : Fin 4) : (p : ℤ) ∣ T.toLin' v j :=
   by

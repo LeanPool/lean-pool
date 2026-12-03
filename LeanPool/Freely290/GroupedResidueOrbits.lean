@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chang Su
 -/
 
+/- Adapted for Lean Pool from Freely290 v1.0.0. -/
+
 module
 
 public import LeanPool.Freely290.CompactGroupedCosetTransfer
@@ -45,7 +47,7 @@ private theorem grouped_orbit_divisible {q : ℕ} (F : Matrix (Fin 3) (Fin 3) �
   linear_combination a * hz
 
 /-- The condition checked during replay of the grouped orbit certificate. -/
-def groupedOrbitCheck {q N count : ℕ} [NeZero q] (O : GroupedResidueOrbits q N)
+def groupedOrbitCheck {q N count : ℕ} (O : GroupedResidueOrbits q N)
     (B : Matrix (Fin 3) (Fin 3) ℤ) (F : GroupedCosetFrames count) (classes : ℕ → List ℕ)
     (m : ℕ) (s : Fin N) : Bool :=
   let v := residueVector (O.representative s)

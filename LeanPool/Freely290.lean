@@ -4,6 +4,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chang Su
 -/
 
+/-
+Upstream notice from Freely290 v1.0.0
+
+The 290 theorem in Lean 4 (freely edition)
+Copyright 2026 Chang Su
+
+Chang Su licenses the project-authored Lean proof sources, embedded
+certificate code, and project-authored reproduction and packaging software
+under the Apache License, Version 2.0. See LICENSE.
+
+The Lean Pool port adapts the project-authored Lean sources and certificates.
+-/
+
 module
 
 public import LeanPool.Freely290.Completed290
