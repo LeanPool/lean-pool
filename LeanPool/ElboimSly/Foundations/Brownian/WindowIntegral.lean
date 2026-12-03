@@ -190,7 +190,7 @@ lemma measurable_bmDensity (d : ℕ) (t : ℝ≥0) : Measurable (bmDensity d t) 
 
 /-- One time window (d). For `a > 0`,
 `E g_{r,r²}(‖y + B(a)‖) ≤ (2π a)^{-d/2} C_win r^d`. -/
-theorem lintegral_winG_brownian_le [IsProbabilityMeasure P] {B : ℝ≥0 → Ω → (Fin d → ℝ)}
+theorem lintegral_winG_brownian_le {B : ℝ≥0 → Ω → (Fin d → ℝ)}
     (hB : IsStandardBrownianMotion d B P) {a : ℝ≥0} (ha : a ≠ 0) (y : Fin d → ℝ) {r : ℝ}
     (hr : 0 < r) :
     ∫⁻ ω, winG d r (r ^ 2) ‖y + B a ω‖ ∂P ≤

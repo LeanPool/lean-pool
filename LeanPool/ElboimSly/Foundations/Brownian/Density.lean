@@ -90,7 +90,7 @@ lemma pi_gaussianReal_eq_withDensity (t : ℝ≥0) (ht : t ≠ 0) :
 
 /-- Density bounds (a). For `t > 0`, `B(t)` has density `p_t` with respect to
 Lebesgue measure. -/
-theorem _root_.ElboimSly.IsStandardBrownianMotion.hasLaw_eval_density [IsProbabilityMeasure P]
+theorem _root_.ElboimSly.IsStandardBrownianMotion.hasLaw_eval_density
     {B : ℝ≥0 → Ω → (Fin d → ℝ)} (hB : IsStandardBrownianMotion d B P) {t : ℝ≥0} (ht : t ≠ 0) :
     HasLaw (B t) ((volume : Measure (Fin d → ℝ)).withDensity
       (fun z => ENNReal.ofReal (bmDensity d t z))) P := by
@@ -119,7 +119,7 @@ lemma bmDensity_le_const (t : ℝ≥0) (z : Fin d → ℝ) :
 
 /-- Density bounds (b). For `σ > 0`, `t ≠ 0` and measurable `A`:
 `P(x + σ B(t) ∈ A) ≤ (2π σ² t)^{-d/2} Leb(A)`. -/
-theorem _root_.ElboimSly.IsStandardBrownianMotion.measure_affine_le [IsProbabilityMeasure P]
+theorem _root_.ElboimSly.IsStandardBrownianMotion.measure_affine_le
     {B : ℝ≥0 → Ω → (Fin d → ℝ)} (hB : IsStandardBrownianMotion d B P) {t : ℝ≥0} (ht : t ≠ 0)
     (x : Fin d → ℝ) {σ : ℝ} (hσ : 0 < σ) {A : Set (Fin d → ℝ)} (hA : MeasurableSet A) :
     P {ω | x + σ • B t ω ∈ A} ≤
@@ -160,7 +160,7 @@ theorem _root_.ElboimSly.IsStandardBrownianMotion.measure_affine_le [IsProbabili
         ring
 
 /-- Density bounds (c). `P(‖x + σ B(t) - v‖ ≤ r) ≤ (2r)^d (2π σ² t)^{-d/2}`. -/
-theorem _root_.ElboimSly.IsStandardBrownianMotion.measure_closedBall_le [IsProbabilityMeasure P]
+theorem _root_.ElboimSly.IsStandardBrownianMotion.measure_closedBall_le
     {B : ℝ≥0 → Ω → (Fin d → ℝ)} (hB : IsStandardBrownianMotion d B P) {t : ℝ≥0} (ht : t ≠ 0)
     (x v : Fin d → ℝ) {σ : ℝ} (hσ : 0 < σ) {r : ℝ} (hr : 0 ≤ r) :
     P {ω | ‖x + σ • B t ω - v‖ ≤ r} ≤

@@ -9,7 +9,7 @@ public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
 public import Mathlib.Probability.Independence.InfinitePi
-public import LeanPool.ElboimSly.Foundations.Brownian.Defs
+public import LeanPool.ElboimSly.Foundations.Brownian.GaussChar
 public import LeanPool.ElboimSly.Foundations.Brownian.Process
 import LeanPool.ElboimSly.Foundations.ProbabilityImports
 
@@ -43,23 +43,12 @@ theorem isStandardBrownianMotion_of_gaussian
     (hcov : ∀ p q : Σ _ : Fin d, ℝ≥0,
       cov[fun ω => B p.2 ω p.1, fun ω => B q.2 ω q.1; P] =
         if p.1 = q.1 then ((min p.2 q.2 : ℝ≥0) : ℝ) else 0) :
-    IsStandardBrownianMotion d B P where
-  measurable := h0
-  continuous_zero := h1
-  isPreBrownianReal i := by
-    refine (hG.comp_right (fun t : ℝ≥0 => (⟨i, t⟩ : Σ _ : Fin d,
-      ℝ≥0))).isPreBrownianReal_of_covariance
-      (fun t => hmean ⟨i, t⟩) fun s t hst => ?_
-    have := hcov ⟨i, s⟩ ⟨i, t⟩
-    simp only [ite_true, min_eq_left hst] at this
-    exact this
-  iIndepFun := by
-    refine IsGaussianProcess.iIndepFun_of_covariance_eq_zero
-      (X := fun (i : Fin d) (t : ℝ≥0) ω => B t ω i) (S := fun _ => ℝ≥0) hG
-      (fun i t => ((measurable_pi_apply i).comp (h0 t)).aemeasurable) ?_
-    intro i j hij s t
-    have := hcov ⟨i, s⟩ ⟨j, t⟩
-    simpa [hij] using this
+    IsStandardBrownianMotion d B P := by
+  have hcoordinates : IsGaussianProcess (fun (p : Fin d × ℝ≥0) ω => B p.2 ω p.1) P :=
+    hG.comp_right fun (p : Fin d × ℝ≥0) => ⟨p.1, p.2⟩
+  exact IsStandardBrownianMotion.of_preBrownianVector
+    (hcoordinates.isPreBrownianVector_of_covariance (fun i t => hmean ⟨i, t⟩)
+      (fun i j s t => hcov ⟨i, s⟩ ⟨j, t⟩)) h0 h1
 
 section LC
 

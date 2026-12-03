@@ -71,7 +71,7 @@ lemma real_ball_bound {r : ℝ} (hr : 0 < r) {h : ℝ} (hh : h = 16 * r ^ 2) :
   linarith
 
 /-- `P(|β(t+h) - β(t)| ≤ 2r) ≤ 2/5` for `h = 16 r²`. -/
-lemma gaussian_small_increment [IsProbabilityMeasure P] (hβ : IsStandardRealBM β P)
+lemma gaussian_small_increment (hβ : IsStandardRealBM β P)
     {r : ℝ} (hr : 0 < r) (t : ℝ≥0) :
     P {ω | |β (t + (16 * r ^ 2).toNNReal) ω - β t ω| ≤ 2 * r} ≤ 2 / 5 := by
   set h : ℝ≥0 := (16 * r ^ 2).toNNReal with hh

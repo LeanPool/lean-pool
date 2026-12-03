@@ -76,7 +76,7 @@ theorem isStandardRealBM_iff [IsProbabilityMeasure P] {β : ℝ≥0 → Ω → �
 /-- Real-valued Brownian motion and crefdef:bm with d=1 (a): each coordinate of a standard `d`
 -dimensional Brownian motion
 is a standard real Brownian motion. -/
-theorem _root_.ElboimSly.IsStandardBrownianMotion.isStandardRealBM_coord [IsProbabilityMeasure P]
+theorem _root_.ElboimSly.IsStandardBrownianMotion.isStandardRealBM_coord
     {d : ℕ} {B : ℝ≥0 → Ω → (Fin d → ℝ)} (hB : IsStandardBrownianMotion d B P) (i : Fin d) :
     IsStandardRealBM (fun t ω => B t ω i) P :=
   hB.coord i
@@ -150,7 +150,7 @@ theorem IsStandardRealBM.hasLaw_increment [IsProbabilityMeasure P] {β : ℝ≥0
 
 /-- Real-valued Brownian motion and crefdef:bm with d=1 (d1): the increment is independent of
 `ℱ_s` . -/
-theorem IsStandardRealBM.indep_increment [IsProbabilityMeasure P] {β : ℝ≥0 → Ω → ℝ}
+theorem IsStandardRealBM.indep_increment {β : ℝ≥0 → Ω → ℝ}
     (h : IsStandardRealBM β P) {s t : ℝ≥0} (hst : s ≤ t) :
     Indep (MeasurableSpace.comap (fun ω => β t ω - β s ω) inferInstance)
       (realFiltration β s) P := by
@@ -163,18 +163,18 @@ theorem IsStandardRealBM.indep_increment [IsProbabilityMeasure P] {β : ℝ≥0 
   exact MeasurableSpace.comap_mono (measurable_pi_apply 0).comap_le
 
 /-- Real-valued Brownian motion and crefdef:bm with d=1 (d2): `-β`. -/
-theorem IsStandardRealBM.neg [IsProbabilityMeasure P] {β : ℝ≥0 → Ω → ℝ}
+theorem IsStandardRealBM.neg {β : ℝ≥0 → Ω → ℝ}
     (h : IsStandardRealBM β P) : IsStandardRealBM (fun t ω => -β t ω) P :=
   IsStandardBrownianMotion.neg h
 
 /-- Real-valued Brownian motion and crefdef:bm with d=1 (d2): the shift `sh_a β`. -/
-theorem IsStandardRealBM.shift [IsProbabilityMeasure P] {β : ℝ≥0 → Ω → ℝ}
+theorem IsStandardRealBM.shift {β : ℝ≥0 → Ω → ℝ}
     (h : IsStandardRealBM β P) (a : ℝ≥0) :
     IsStandardRealBM (fun t ω => β (a + t) ω - β a ω) P :=
   IsStandardBrownianMotion.shift h a
 
 /-- Real-valued Brownian motion and crefdef:bm with d=1 (d2): scaling `t ↦ c^{-1/2} β(c t)`. -/
-theorem IsStandardRealBM.scaling [IsProbabilityMeasure P] {β : ℝ≥0 → Ω → ℝ}
+theorem IsStandardRealBM.scaling {β : ℝ≥0 → Ω → ℝ}
     (h : IsStandardRealBM β P) {c : ℝ≥0} (hc : c ≠ 0) :
     IsStandardRealBM (fun t ω => (Real.sqrt c)⁻¹ * β (c * t) ω) P := by
   have hc' : (0 : ℝ) < c := by positivity

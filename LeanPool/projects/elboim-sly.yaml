@@ -53,7 +53,9 @@ main_results:
   informal: >-
     In dimension at least five and at sufficiently large interchange time,
     the five estimates for the cyclic random walk hold at every sufficiently
-    large scale t₀ 4^n for 1 < t₀ ≤ 4. The Brownian coupling uses exponent 41/100.
+    large scale t₀ 4^n for 1 < t₀ ≤ 4. The Brownian coupling uses exponent
+    41/100. The fifth estimate compares two walks in the same environment
+    over the reduced time horizon.
 - declaration: ElboimSly.existsUnique_trajectories
   source_ref: 'Upstream README, "The model", and Elboim and Sly, Section 2'
   informal: Every good clock configuration determines unique particle trajectories.
@@ -70,8 +72,9 @@ main_results:
   source_ref: 'Upstream errata, Deviation 11, substitute for Elboim and Sly, Theorem 7.5'
   informal: >-
     In positive dimension and for sufficiently large sample size ℓ, partial
-    sums of independent, identically distributed sign-symmetric vectors admit
-    a coupling to independent standard Gaussian increments. Each input
+    sums of independent, identically distributed vectors admit a coupling to
+    independent standard Gaussian increments. The input law is invariant under
+    every coordinatewise choice of signs. Each input
     coordinate has unit second moment. The input sup norm is almost surely
     bounded by M with 1 ≤ M ≤ (log ℓ)^3. The coupling gives the approximation
     bound used in the multiscale induction.

@@ -40,7 +40,7 @@ noncomputable def h1Scaled {Ω : Type*} (b : ℝ) (B : ℝ≥0 → Ω → Fin d 
     ℝ≥0 → Ω → Fin d → ℝ :=
   fun u ω => (1 / (Real.sqrt 2 * b)) • B ((2 * b ^ 2).toNNReal * u) ω
 
-theorem h1Scaled_isBM {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+theorem h1Scaled_isBM {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {B : ℝ≥0 → Ω → Fin d → ℝ} (hB : IsStandardBrownianMotion d B P) {b : ℝ} (hb : 0 < b) :
     IsStandardBrownianMotion d (h1Scaled b B) P := by
   have hc : (2 * b ^ 2).toNNReal ≠ 0 := by
