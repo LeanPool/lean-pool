@@ -1046,7 +1046,7 @@ theorem candidate27NaturalWord40508D20254D4Values (r : Fin 81016) :
             candidate27NaturalWord40508D20254D4Part1
         by decide +kernel,
       Nat.testBit_or, candidate27NaturalWord40508D20254D4Part0Valid r,
-      candidate27NaturalWord40508D20254D4Part1Valid r] <;>
+      candidate27NaturalWord40508D20254D4Part1Valid r];
     rfl
 private def candidate27NaturalWord40508D20254D4Except4 :=
   (packedWordAppend 20252

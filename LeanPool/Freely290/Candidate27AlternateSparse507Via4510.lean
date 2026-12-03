@@ -1535,7 +1535,7 @@ private theorem candidate27AlternateSparse507Via4510ActiveWord :
       candidate27AlternateSparse507Via4510ActivePart6Word,
       candidate27AlternateSparse507Via4510ActivePart7Word,
       candidate27AlternateSparse507Via4510ActivePart8Word,
-      candidate27AlternateSparse507Via4510ActivePart9Word] <;>
+      candidate27AlternateSparse507Via4510ActivePart9Word];
     decide +kernel
 private def candidate27AlternateSparse507Via4510ActiveTest (i : ℕ) : Bool :=
   if h : i < 9020 then candidate27AlternateSparse507Via4510I ⟨i, h⟩ else true

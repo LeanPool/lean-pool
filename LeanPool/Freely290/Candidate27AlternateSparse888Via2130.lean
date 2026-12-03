@@ -633,7 +633,7 @@ theorem candidate27AlternateSparse888Via2130_universal_of_comp {M : Type*}
         (List.mem_range.mpr (Nat.lt_succ_of_le hj))
   · intro b e he
     have h : (candidate27AlternateSparse888Via2130B b).exceptions = [] := by
-      fin_cases b <;> rfl
+      fin_cases b; rfl
     rw [h] at he
     contradiction
 
