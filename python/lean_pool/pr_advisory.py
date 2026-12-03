@@ -35,6 +35,9 @@ import yaml
 from lean_pool.registry import remote_text
 
 ADVISORY_MARKER = "<!-- lean-pool-project-advisory -->"
+# The account the workflow's token comments as. Anyone can write the marker
+# into a comment of their own, so the marker alone does not make a comment ours.
+ADVISORY_AUTHOR = "github-actions[bot]"
 PROJECTS_PATH = "LeanPool/projects.yml"
 TOOLCHAIN_PATH = "lean-toolchain"
 UNKNOWN = "unknown"
@@ -505,6 +508,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     metadata_cache: dict[str, UpstreamMetadata] = {}
+    failed = False
     for pr_number in pr_numbers:
         try:
             action = update_pr_advisory(
@@ -515,16 +519,19 @@ def main(argv: list[str] | None = None) -> int:
                 expected_head=args.head_sha or args.expected_head,
             )
         except subprocess.CalledProcessError as error:
+            # The other pull requests still get theirs, and the run then fails:
+            # a refusal that only printed went unnoticed for five months.
             print(
                 f"PR #{pr_number}: advisory comment failed; "
-                "continuing because this workflow is non-blocking.",
+                "continuing with the other pull requests.",
                 file=sys.stderr,
             )
             if error.stderr:
                 print(error.stderr, file=sys.stderr)
             action = "comment-failed"
+            failed = True
         print(f"PR #{pr_number}: {action}")
-    return 0
+    return 1 if failed else 0
 
 
 def _resolve_pr_numbers(
@@ -645,7 +652,9 @@ def _find_existing_comment(
         if not line.strip():
             continue
         comment = json.loads(line)
-        if str(comment.get("body") or "").startswith(ADVISORY_MARKER):
+        author = (comment.get("user") or {}).get("login")
+        body = str(comment.get("body") or "")
+        if author == ADVISORY_AUTHOR and body.startswith(ADVISORY_MARKER):
             return comment
     return None
 

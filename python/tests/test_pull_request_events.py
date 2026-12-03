@@ -109,10 +109,11 @@ def test_advisory_comment_runs_only_the_default_branch_code() -> None:
         "contents": "read",
         "pull-requests": "read",
     }
+    # GitHub refuses a comment on a pull request without this permission,
+    # whatever `issues` allows.
     assert jobs["comment"]["permissions"] == {
         "contents": "read",
-        "issues": "write",
-        "pull-requests": "read",
+        "pull-requests": "write",
     }
     for job in jobs.values():
         checkouts = [

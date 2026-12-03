@@ -10,6 +10,7 @@ import pytest
 
 from lean_pool import pr_advisory
 from lean_pool.pr_advisory import (
+    ADVISORY_AUTHOR,
     ADVISORY_MARKER,
     AdvisoryRow,
     ProjectEntry,
@@ -184,7 +185,11 @@ def test_post_sticky_comment_updates_existing_comment(
 ) -> None:
     """A rerun updates the existing marker comment instead of posting a new one."""
     calls: list[tuple[tuple[str, ...], str | None]] = []
-    existing = {"id": 99, "body": f"{ADVISORY_MARKER}\nold"}
+    existing = {
+        "id": 99,
+        "body": f"{ADVISORY_MARKER}\nold",
+        "user": {"login": ADVISORY_AUTHOR},
+    }
 
     def fake_run_gh(*args: str, stdin: str | None = None) -> str:
         calls.append((args, stdin))
@@ -232,11 +237,12 @@ def test_update_pr_advisory_skips_pr_without_project_changes(
     assert not posted
 
 
-def test_main_treats_comment_post_failure_as_nonblocking(
+def test_main_reports_a_refused_comment_after_trying_every_pull_request(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """GitHub comment-write failures should not fail the advisory workflow."""
+    """A run whose comments are refused must fail, after the other pull requests."""
+    updated: list[int] = []
 
     def fake_update(
         repo_full_name: str,
@@ -247,22 +253,26 @@ def test_main_treats_comment_post_failure_as_nonblocking(
         expected_head: str | None = None,
     ) -> str:
         assert repo_full_name == "acme/pool"
-        assert pr_number == 7
         assert not dry_run
         assert expected_head is None
-        raise subprocess.CalledProcessError(
-            1,
-            ["gh", "api"],
-            stderr="Resource not accessible by integration\n",
-        )
+        updated.append(pr_number)
+        if pr_number == 7:
+            raise subprocess.CalledProcessError(
+                1,
+                ["gh", "api"],
+                stderr="Resource not accessible by integration\n",
+            )
+        return "updated"
 
     monkeypatch.setattr(pr_advisory, "update_pr_advisory", fake_update)
 
-    assert main(["--repo", "acme/pool", "--pr-number", "7"]) == 0
+    arguments = ["--repo", "acme/pool", "--pr-number", "7", "--pr-number", "8"]
+    assert main(arguments) == 1
 
+    assert updated == [7, 8]
     captured = capsys.readouterr()
     assert "PR #7: comment-failed" in captured.out
-    assert "continuing because this workflow is non-blocking" in captured.err
+    assert "PR #8: updated" in captured.out
     assert "Resource not accessible by integration" in captured.err
 
 
@@ -560,3 +570,58 @@ def test_main_holds_a_numbered_pull_request_to_the_expected_head(
     assert seen == [(7, "abc")]
     with pytest.raises(SystemExit):
         main(["--repo", "acme/pool", "--expected-head", "abc"])
+
+
+@pytest.mark.parametrize("author", ["someone", "Vilin97", None])
+def test_a_marker_in_someone_elses_comment_is_not_the_sticky_comment(
+    monkeypatch: pytest.MonkeyPatch, author: str | None
+) -> None:
+    """The writer must neither edit that comment nor be kept from posting by it."""
+    calls: list[tuple[str, ...]] = []
+    foreign = {
+        "id": 98,
+        "body": f"{ADVISORY_MARKER}\ntheirs",
+        "user": {"login": author} if author else None,
+    }
+
+    def fake_run_gh(*args: str, stdin: str | None = None) -> str:
+        calls.append(args)
+        if "comments?per_page=100" in args[1]:
+            return json.dumps(foreign) + "\n"
+        return "{}"
+
+    monkeypatch.setattr(pr_advisory, "run_gh", fake_run_gh)
+
+    action = post_sticky_comment("acme/pool", 7, f"{ADVISORY_MARKER}\nnew")
+
+    assert action == "created"
+    assert calls[1][:4] == ("api", "-X", "POST", "repos/acme/pool/issues/7/comments")
+    assert not any(
+        "issues/comments/98" in argument for call in calls for argument in call
+    )
+
+
+def test_the_writers_own_comment_is_found_after_someone_elses(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An earlier comment with the marker does not hide the sticky one."""
+    comments = [
+        {"id": 98, "body": f"{ADVISORY_MARKER}\ntheirs", "user": {"login": "x"}},
+        {
+            "id": 99,
+            "body": f"{ADVISORY_MARKER}\nold",
+            "user": {"login": ADVISORY_AUTHOR},
+        },
+    ]
+    calls: list[tuple[str, ...]] = []
+
+    def fake_run_gh(*args: str, stdin: str | None = None) -> str:
+        calls.append(args)
+        if "comments?per_page=100" in args[1]:
+            return "\n".join(json.dumps(comment) for comment in comments) + "\n"
+        return "{}"
+
+    monkeypatch.setattr(pr_advisory, "run_gh", fake_run_gh)
+
+    assert post_sticky_comment("acme/pool", 7, f"{ADVISORY_MARKER}\nnew") == "updated"
+    assert calls[1][:4] == ("api", "-X", "PATCH", "repos/acme/pool/issues/comments/99")
