@@ -117,6 +117,16 @@ theorem d_pos {s ρ : ℝ} (hs : 0 < s) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) :
   unfold d
   positivity
 
+private theorem rates_eq_common
+    {s ρ k : ℝ} (hs : 0 < s) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) :
+    hPlus s ρ (ρ * k) = 1 - ρ * (1 - ρ) * J s ρ k ∧
+      hMinus s ρ (ρ * k) = 1 + ρ * (1 + ρ) * J s ρ k := by
+  have hA := (A_pos hs hρ0 hρ1).ne'
+  have hplus : 1 + ρ ≠ 0 := ne_of_gt (by linarith)
+  have hminus : 1 - ρ ≠ 0 := sub_ne_zero.mpr hρ1.ne'
+  unfold hPlus hMinus J
+  constructor <;> field_simp [hs.ne', hA, hplus, hminus] <;> unfold A lambda <;> ring
+
 theorem residual_eq_common
     {s r ρ k : ℝ}
     (hs : 0 < s) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) :
@@ -125,25 +135,40 @@ theorem residual_eq_common
         g s r * (1 / 2 - r) * (s + 1) /
           (2 * d s ρ * (s + 1 / 2)) +
         lambda ρ * g s r / d s ρ * bracket s r ρ k := by
-  have hs0 : s ≠ 0 := hs.ne'
-  have hA : A s ρ ≠ 0 := (A_pos hs hρ0 hρ1).ne'
-  have hd : d s ρ ≠ 0 := (d_pos hs hρ0 hρ1).ne'
-  have hsHalf : s + 1 / 2 ≠ 0 := by linarith
-  have hρp : 1 + ρ ≠ 0 := by
-    have := lambda_lt_one hρ0 hρ1
-    nlinarith [sq_nonneg ρ]
-  have hρm : 1 - ρ ≠ 0 := by linarith
-  have hp : s * (1 + ρ) + 1 ≠ 0 := by
-    have : 0 < s * (1 + ρ) + 1 := by positivity
-    exact this.ne'
-  have hm : s * (1 - ρ) + 1 ≠ 0 := by
-    have : 0 < s * (1 - ρ) + 1 := by positivity
-    exact this.ne'
-  unfold residual tPlus tMinus hPlus hMinus
-    ZPlus ZMinus ZParent bellman bracket J
-  field_simp [hs0, hA, hd, hsHalf, hρp, hρm, hp, hm]
-  unfold d A lambda g
-  ring
+  obtain ⟨hplus, hminus⟩ := rates_eq_common (k := k) hs hρ0 hρ1
+  have hd := (d_pos hs hρ0 hρ1).ne'
+  have hparentDenominator : s + 1 / 2 ≠ 0 := ne_of_gt (by linarith)
+  have hplusDenominator : s * (1 + ρ) + 1 ≠ 0 := ne_of_gt (by positivity)
+  have hminusDenominator : s * (1 - ρ) + 1 ≠ 0 := ne_of_gt (by positivity)
+  have hfactor : d s ρ = (s * (1 + ρ) + 1) * (s * (1 - ρ) + 1) := by
+    unfold d A lambda
+    ring
+  have hZPlus : ZPlus s r ρ = g s r * (s * (1 - ρ) + 1) / d s ρ := by
+    unfold ZPlus
+    rw [hfactor]
+    field_simp [hplusDenominator, hminusDenominator]
+  have hZMinus : ZMinus s r ρ = g s r * (s * (1 + ρ) + 1) / d s ρ := by
+    unfold ZMinus
+    rw [hfactor]
+    field_simp [hplusDenominator, hminusDenominator]
+  have hparent :
+      (r - 1 / 2) * (g s r * (s + 1) / d s ρ - g s r / (s + 1 / 2)) =
+        g s r * (1 / 2 - r) * (s + 1) / (2 * d s ρ * (s + 1 / 2)) -
+          lambda ρ * g s r / d s ρ * ((1 / 2 - r) * s ^ 2 / (s + 1 / 2)) := by
+    field_simp [hd, hparentDenominator]
+    unfold d A lambda
+    ring
+  calc
+    _ = r ^ 2 / 8 - lambda ρ * k ^ 2 / 24 +
+        (r - 1 / 2) * (g s r * (s + 1) / d s ρ - g s r / (s + 1 / 2)) +
+        lambda ρ * g s r / d s ρ * (s * k - J s ρ k * (s + 1 / 2)) := by
+      unfold residual bellman tPlus tMinus ZParent lambda
+      rw [hplus, hminus, hZPlus, hZMinus]
+      ring
+    _ = _ := by
+      rw [hparent]
+      unfold bracket
+      ring
 
 theorem rateIncrement_eq_common
     {s ρ k : ℝ}
@@ -151,15 +176,9 @@ theorem rateIncrement_eq_common
     rateIncrement s ρ (ρ * k) =
       2 * lambda ρ * J s ρ k +
         (1 + lambda ρ) * lambda ρ * J s ρ k ^ 2 := by
-  have hs0 : s ≠ 0 := hs.ne'
-  have hA : A s ρ ≠ 0 := (A_pos hs hρ0 hρ1).ne'
-  have hρp : 1 + ρ ≠ 0 := by
-    have := lambda_lt_one hρ0 hρ1
-    nlinarith [sq_nonneg ρ]
-  have hρm : 1 - ρ ≠ 0 := by linarith
-  unfold rateIncrement hPlus hMinus J
-  field_simp [hs0, hA, hρp, hρm]
-  unfold A lambda
+  obtain ⟨hplus, hminus⟩ := rates_eq_common (k := k) hs hρ0 hρ1
+  rw [rateIncrement, hplus, hminus]
+  unfold lambda
   ring
 
 theorem uniform_hPlus {s ρ : ℝ}
@@ -195,22 +214,14 @@ theorem uniform_residual_eq
           (d s ρ * (s + 1 / 2)) +
         g s r * (1 / 2 - r) * (s + 1) /
           (2 * d s ρ * (s + 1 / 2)) := by
-  have hs0 : s ≠ 0 := hs.ne'
-  have hsHalf : s + 1 / 2 ≠ 0 := by linarith
-  have hp : s * (1 + ρ) + 1 ≠ 0 := by
-    have : 0 < s * (1 + ρ) + 1 := by positivity
-    exact this.ne'
-  have hm : s * (1 - ρ) + 1 ≠ 0 := by
-    have : 0 < s * (1 - ρ) + 1 := by
-      have := lambda_lt_one hρ0 hρ1
-      nlinarith [sq_nonneg ρ]
-    exact this.ne'
-  have hd : d s ρ ≠ 0 := (d_pos hs hρ0 hρ1).ne'
-  unfold residual tPlus tMinus ZPlus ZMinus ZParent
-  rw [uniform_hPlus hs (by linarith), uniform_hMinus hs (by linarith)]
-  unfold bellman uniform g
-  field_simp [hs0, hsHalf, hp, hm, hd]
-  unfold d A lambda
+  have hbracket : bracket s r ρ s = g s r * s ^ 2 / (s + 1 / 2) := by
+    have hparentDenominator : s + 1 / 2 ≠ 0 := ne_of_gt (by linarith)
+    unfold bracket J g
+    simp only [sub_self, zero_div, zero_mul, sub_zero]
+    field_simp [hparentDenominator]
+    ring
+  rw [uniform, mul_comm s ρ, residual_eq_common hs hρ0 hρ1, hbracket]
+  simp only [lambda, div_mul_eq_div_div]
   ring
 
 private theorem denominator_ratio_identity
@@ -305,6 +316,26 @@ private theorem weighted_square_bound
     nlinarith [sq_nonneg (2 * C * r + 336 * lam * s)]
   nlinarith
 
+private theorem uniform_small_scale_coefficient
+    {s denominator : ℝ} (hs : 0 < s) (hsHalf : s ≤ 1 / 2)
+    (hden : 0 < denominator) (hupper : denominator ≤ (s + 1) ^ 2) :
+    1 / 3 ≤ (s + 1) / (2 * denominator * (s + 1 / 2)) := by
+  apply (le_div_iff₀ (by positivity)).2
+  have hproduct := mul_le_mul_of_nonneg_right hupper
+    (by positivity : 0 ≤ 2 * (s + 1 / 2))
+  have hshift : 0 ≤ (s + 1) * (1 - 2 * s) * (s + 2) :=
+    mul_nonneg (mul_nonneg (by positivity) (by linarith only [hsHalf])) (by positivity)
+  have hbound : 2 * (s + 1) ^ 2 * (s + 1 / 2) ≤ 3 * (s + 1) := by
+    nlinarith only [hshift]
+  linarith only [hproduct, hbound]
+
+private theorem uniform_small_scale_quadratic
+    {s r : ℝ} (hsHalf : s ≤ 1 / 2) (hr0 : -s < r) (hr1 : r ≤ 1 / 2) :
+    s ^ 2 / 12 ≤ r ^ 2 / 8 - s ^ 2 / 24 + (s + r) * (1 / 2 - r) / 3 := by
+  have hsum : 0 ≤ r + s := by linarith only [hr0]
+  have hslack : 0 ≤ 4 - 5 * r - 3 * s := by linarith only [hsHalf, hr1]
+  nlinarith only [mul_nonneg hsum hslack]
+
 theorem uniform_case
     {s r ρ : ℝ}
     (hs : 0 < s) (hr0 : -s < r) (hr1 : r ≤ 1 / 2)
@@ -324,7 +355,6 @@ theorem uniform_case
   · have hden := uniform_denominator_le hsHalf hρ0 hρ1 hactive
     have hdpos : 0 < d s ρ * (s + 1 / 2) := by
       exact mul_pos (d_pos hs hρ0 hρ1) (by linarith)
-    have hsSq : 0 < s ^ 2 := sq_pos_of_pos hs
     have hsquare :
         lambda ρ * g s r ^ 2 / 13 ≤
           g s r ^ 2 * uniform s ρ ^ 2 /
@@ -332,7 +362,7 @@ theorem uniform_case
       rw [hzsq]
       have hnum : 0 ≤ lambda ρ * g s r ^ 2 := by positivity
       apply (div_le_div_iff₀ (by norm_num : (0 : ℝ) < 13) hdpos).2
-      nlinarith
+      linarith only [mul_le_mul_of_nonneg_left hden hnum]
     have hcauchy :=
       weighted_square_bound (s := s) (r := r) hlam0 hlam1
     have hlast :
@@ -345,7 +375,7 @@ theorem uniform_case
       exact div_nonneg
         (mul_nonneg (mul_nonneg hg.le hhalf) hsone) hden.le
     simp only [g] at hsquare hlast ⊢
-    nlinarith
+    linarith only [hzsq, hcauchy, hsquare, hlast, sq_nonneg (uniform s ρ)]
   · have hsUpper : s ≤ 1 / 2 := le_of_not_ge hsHalf
     have hAleS : A s ρ ≤ s := by
       unfold A lambda
@@ -353,18 +383,8 @@ theorem uniform_case
     have hdUpper : d s ρ ≤ (s + 1) ^ 2 := by
       unfold d
       nlinarith [mul_nonneg hs.le (sub_nonneg.mpr hAleS)]
-    have hcoef :
-        1 / 3 ≤ (s + 1) / (2 * d s ρ * (s + 1 / 2)) := by
-      have hdpos := d_pos hs hρ0 hρ1
-      have hden : 0 < 2 * d s ρ * (s + 1 / 2) := by positivity
-      apply (le_div_iff₀ hden).2
-      have hbound :
-          2 * (s + 1) ^ 2 * (s + 1 / 2) ≤ 3 * (s + 1) := by
-        have hfac : 0 ≤ s + 1 := by positivity
-        nlinarith [mul_nonneg hfac
-          (mul_nonneg (sub_nonneg.mpr hs.le) (by linarith : 0 ≤ 1 - s))]
-      nlinarith [mul_le_mul_of_nonneg_right hdUpper
-        (by linarith : 0 ≤ 2 * (s + 1 / 2))]
+    have hcoef :=
+      uniform_small_scale_coefficient hs hsUpper (d_pos hs hρ0 hρ1) hdUpper
     have hlast :
         g s r * (1 / 2 - r) / 3 ≤
           g s r * (1 / 2 - r) * (s + 1) /
@@ -381,12 +401,7 @@ theorem uniform_case
     have hzle : uniform s ρ ^ 2 ≤ s ^ 2 := by
       rw [hzsq]
       nlinarith [mul_le_mul_of_nonneg_right hlam1 (sq_nonneg s)]
-    have hcore :
-        s ^ 2 / 12 ≤ r ^ 2 / 8 - s ^ 2 / 24 +
-          (s + r) * (1 / 2 - r) / 3 := by
-      have hleft : 0 ≤ r + s := by linarith
-      have hright : 0 ≤ 4 - 5 * r - 3 * s := by linarith
-      nlinarith [mul_nonneg hleft hright]
+    have hcore := uniform_small_scale_quadratic hsUpper hr0 hr1
     have hsquare :
         0 ≤ g s r ^ 2 * uniform s ρ ^ 2 /
           (d s ρ * (s + 1 / 2)) := by
@@ -394,7 +409,7 @@ theorem uniform_case
         mul_pos (d_pos hs hρ0 hρ1) (by linarith)
       exact div_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)) hden.le
     simp only [g] at hlast hsquare ⊢
-    nlinarith
+    linarith only [hcore, hzle, hlast, hsquare, sq_nonneg (uniform s ρ)]
 
 private theorem feedback_bracket_bound
     {s r ρ : ℝ}
@@ -785,7 +800,7 @@ theorem feedback_case
         div_nonneg (mul_nonneg hlam0 hg.le)
           (d_pos hs hρnonneg hρ1).le
       exact mul_le_mul_of_nonneg_left hbracket hcoef
-    nlinarith
+    linarith only [hquadScaled, hlast, hthird]
   have hfeedbackSq :
       feedback s ρ ^ 2 = 64 * lambda ρ * ω ^ 2 := by
     dsimp [ω]
@@ -797,7 +812,7 @@ theorem feedback_case
         lambda ρ * ω ^ 2 / 12 := by
     rw [hfeedbackSq]
     have henergyNonneg : 0 ≤ lambda ρ * ω ^ 2 := by positivity
-    nlinarith
+    linarith only [hrate, henergyNonneg]
   exact htarget.trans hres
 
 /-- Auxiliary floor coordinate obtained from the normalized child scales. -/
@@ -1330,11 +1345,19 @@ private theorem floor_residual_algebra
       bellman 1 r
         ((K + 1) * (u + 1) / (u + v + 1)) =
       floorR K e u v := by
-  subst r
-  subst v
-  unfold floorR bellman floorEta floorW floorEll
-  field_simp [hu.ne', hv.ne']
+  have hparent :
+      (K + 1) * (u + 1) / (u + v + 1) =
+        floorW u v K * (1 + floorEta u v) := by
+    have hplus : v + 1 ≠ 0 := ne_of_gt (by positivity)
+    have hsum : u + v + 1 ≠ 0 := ne_of_gt (by positivity)
+    subst v
+    unfold floorW floorEta
+    field_simp [hplus, hsum]
+    ring
+  rw [hr, hparent]
+  unfold floorR bellman
   ring
+
 private theorem floor_residual_eq
     {s r ρ : ℝ}
     (hs : 0 < s) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) :
@@ -1598,9 +1621,7 @@ private theorem empty_uniform_case
           g s r ^ 2 * s ^ 2 /
             ((2 * s + 1) * (s + 1 / 2)) := by
       apply (div_le_div_iff₀ (by norm_num : (0 : ℝ) < 13) hdenpos).2
-      have hmul :=
-        mul_le_mul_of_nonneg_left hden (sq_nonneg (g s r))
-      nlinarith
+      linarith only [mul_le_mul_of_nonneg_left hden (sq_nonneg (g s r))]
     have hcauchy :=
       weighted_square_bound
         (s := s) (r := r) (lam := 1) (by norm_num) (by norm_num)
@@ -1609,27 +1630,12 @@ private theorem empty_uniform_case
           (2 * (2 * s + 1) * (s + 1 / 2)) := by
       positivity
     simp only [g, one_mul] at hcauchy hsquare hlast ⊢
-    nlinarith
+    linarith only [hcauchy, hsquare, hlast, sq_nonneg s]
   · have hsUpper : s ≤ 1 / 2 := le_of_not_ge hsHalf
     have hdUpper : 2 * s + 1 ≤ (s + 1) ^ 2 := by
       nlinarith [sq_nonneg s]
-    have hcoef :
-        1 / 3 ≤
-          (s + 1) / (2 * (2 * s + 1) * (s + 1 / 2)) := by
-      have hdenpos :
-          0 < 2 * (2 * s + 1) * (s + 1 / 2) := by
-        positivity
-      apply (le_div_iff₀ hdenpos).2
-      have hbound :
-          2 * (s + 1) ^ 2 * (s + 1 / 2) ≤ 3 * (s + 1) := by
-        have hfac : 0 ≤ s + 1 := by positivity
-        nlinarith [mul_nonneg hfac
-          (mul_nonneg (sub_nonneg.mpr hs.le)
-            (by linarith : 0 ≤ 1 - s))]
-      have hmul :=
-        mul_le_mul_of_nonneg_right hdUpper
-          (by linarith : 0 ≤ 2 * (s + 1 / 2))
-      nlinarith
+    have hcoef :=
+      uniform_small_scale_coefficient hs hsUpper (by positivity) hdUpper
     have hlast :
         g s r * (1 / 2 - r) / 3 ≤
           g s r * (1 / 2 - r) * (s + 1) /
@@ -1644,18 +1650,13 @@ private theorem empty_uniform_case
           mul_le_mul_of_nonneg_left hcoef hfactor
         _ = g s r * (1 / 2 - r) * (s + 1) /
               (2 * (2 * s + 1) * (s + 1 / 2)) := by ring
-    have hcore :
-        s ^ 2 / 12 ≤ r ^ 2 / 8 - s ^ 2 / 24 +
-          (s + r) * (1 / 2 - r) / 3 := by
-      have hleft : 0 ≤ r + s := by linarith
-      have hright : 0 ≤ 4 - 5 * r - 3 * s := by linarith
-      nlinarith [mul_nonneg hleft hright]
+    have hcore := uniform_small_scale_quadratic hsUpper hr0 hr1
     have hsquare :
         0 ≤ g s r ^ 2 * s ^ 2 /
           ((2 * s + 1) * (s + 1 / 2)) := by
       positivity
     simp only [g] at hlast hsquare ⊢
-    nlinarith
+    linarith only [hcore, hlast, hsquare, sq_nonneg s]
 
 private theorem empty_floor_residual_eq
     {s r : ℝ} (hs : 0 < s) :

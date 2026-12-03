@@ -75,8 +75,15 @@ theorem normalizedResidual_mul_denominator
     (hM : s + 2 + 2 * v ≠ 0) :
     normalizedResidual s r v * bellmanDenominator s v =
       bellmanPolynomial s r v := by
-  dsimp [normalizedResidual, normalizedW, bellmanDenominator,
+  dsimp only [normalizedResidual, normalizedW, bellmanDenominator,
     bellmanPolynomial, BellmanCertificate.bellmanRealAt, d]
+  -- The identity only uses the denominators and numerators as factors.
+  generalize s + 2 + 2 * v = shifted at hM ⊢
+  generalize s + 2 = scale at hs2 ⊢
+  generalize s + 1 = base at hs1 ⊢
+  generalize s + r = numerator
+  generalize 1 + v = adjustment
+  generalize s * adjustment * v = weight
   field_simp
   ring
 
