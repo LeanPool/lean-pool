@@ -29,9 +29,7 @@ def candidate9RegularRadical : PrimeNormRadicalLine oneTwoTwoCross 13
   polar
     u := by
     refine ⟨(0) * u 0 + (-1) * u 1 + (0) * u 2, ?_⟩
-    simp [QuadraticMap.polar, oneTwoTwoCross_apply, Matrix.vecHead, Matrix.vecTail,
-        Pi.add_apply] <;>
-      ring
+    simp [QuadraticMap.polar, oneTwoTwoCross_apply, Matrix.vecHead, Matrix.vecTail]; ring
   line x
     hx := by
     obtain ⟨t, ht⟩ := hx

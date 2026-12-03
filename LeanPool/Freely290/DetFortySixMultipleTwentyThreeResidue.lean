@@ -195,7 +195,7 @@ theorem oneTwoThreeCrossTwentyThree_represents_twenty_three_mul_of_quadratic_res
   apply
     oneTwoThreeCrossTwentyThree_of_integral_parameters (s := 23) (by exact_mod_cast he)
       (by exact_mod_cast hp) h _ hmod
-
+  push_cast
   nlinarith only [hparameter]
 
 end Freely290

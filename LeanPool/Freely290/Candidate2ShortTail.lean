@@ -30,7 +30,7 @@ private theorem candidate2_short_jnorm (c : OneOneTwoCrossUpgradeCode) :
   simp [oneOneTwoCrossUpgradeDelta, oneOneTwoCrossUpgradeAdjugateCross]; ring
 
 private theorem candidate2_short_orthogonal (c : OneOneTwoCrossUpgradeCode) {m n : ℕ}
-    (hd : oneOneTwoCrossUpgradeDelta c = 7*(m : ℤ)) (h : Represents (oneOneTwoCrossPlus m) n) :
+    (hd : oneOneTwoCrossUpgradeDelta c = 7 * (m : ℤ)) (h : Represents (oneOneTwoCrossPlus m) n) :
     Represents (oneOneTwoCrossUpgradeForm c) n := by
   let j := oneOneTwoCrossUpgradeAdjugateCross c
   have hdiv := oneOneTwoCross_forty_nine_coordinates (x:=j) (n:=84-(m : ℤ))

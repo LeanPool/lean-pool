@@ -19,7 +19,7 @@ def balancedNatCheck (p : ℕ → Bool) : ℕ → ℕ → Bool
   | d+1, start => balancedNatCheck p d start && balancedNatCheck p d (start+2^d)
 
 theorem balancedNatCheck_sound (p : ℕ → Bool) {d start j : ℕ}
-    (h : balancedNatCheck p d start = true) (hj : j < 2^d) : p (start+j) = true := by
+    (h : balancedNatCheck p d start = true) (hj : j < 2 ^ d) : p (start+j) = true := by
   induction d generalizing start j with
   | zero =>
     have hzero : j=0 := by simpa using hj
@@ -38,7 +38,7 @@ theorem balancedNatCheck_sound (p : ℕ → Bool) {d start j : ℕ}
 def balancedFinCheck {N : ℕ} (f : Fin N → Bool) (depth : ℕ) : Bool :=
   balancedNatCheck (fun n ↦ if h : n<N then f ⟨n,h⟩ else true) depth 0
 
-theorem forall_fin_of_balanced_check {N depth : ℕ} (hN : N ≤ 2^depth) (f : Fin N → Bool)
+theorem forall_fin_of_balanced_check {N depth : ℕ} (hN : N ≤ 2 ^ depth) (f : Fin N → Bool)
     (checked : balancedFinCheck f depth = true) (r : Fin N) : f r = true := by
   have h := balancedNatCheck_sound (fun n ↦ if h : n<N then f ⟨n,h⟩ else true)
     (start := 0) (j := r.val) checked (lt_of_lt_of_le r.isLt hN)

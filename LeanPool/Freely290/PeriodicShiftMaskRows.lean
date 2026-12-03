@@ -55,7 +55,7 @@ theorem bit_of_subset {a b i : ℕ} (h : a &&& b = a) (ha : a.testBit i = true) 
 def shiftedCheck (P doubled : ℕ) (cost : ℕ → ℕ) (g : ShiftMaskRow) : Bool :=
   (g.mask &&& (doubled >>> (P-cost g.shift%P))) == g.mask
 
-private theorem displaced_congr {P i s : ℕ} (hp : 0<P) :
+private theorem displaced_congr {P i s : ℕ} (hp : 0 < P) :
     (((P-s%P+i : ℕ) : ℤ)) ≡ (i : ℤ)-(s : ℤ) [ZMOD (P : ℤ)] := by
   have hm : ((s%P : ℕ) : ℤ) ≡ (s : ℤ) [ZMOD (P : ℤ)] := by
     simp only [Int.ModEq,Int.natCast_mod,Int.emod_emod]
@@ -65,7 +65,7 @@ private theorem displaced_congr {P i s : ℕ} (hp : 0<P) :
   convert h using 1 <;> ring
 
 /-- Simultaneous certification of the periodic local criterion for every chosen shift. -/
-theorem periodic_good {P required doubled : ℕ} (hp : 0<P) (good : ℤ → Bool)
+theorem periodic_good {P required doubled : ℕ} (hp : 0 < P) (good : ℤ → Bool)
     (periodic : ∀ x y : ℤ, x % (P : ℤ) = y % (P : ℤ) → good x = good y)
     (values : ∀ j : Fin (2*P), doubled.testBit j.val = good (j.val : ℤ))
     (cost : ℕ → ℕ) (rows : List ShiftMaskRow) (cover : required &&& union rows = required)

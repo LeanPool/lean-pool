@@ -383,15 +383,14 @@ def oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes :
               oneTwoFiveNeighborTwentyNineUpgradeRepresentative315Code,
               oneTwoFiveNeighborTwentyNineUpgradeRepresentative316Code])))))
 
-theorem
-  oneTwoFiveNeighborTwentyNineUpgradeRepresentative_represents_squarefree_or_fifteen_square
-    (i : Fin 317) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftLeftLeft
+    (i : Fin 39) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
     Represents
         (oneTwoFiveNeighborTwentyNineUpgradeForm
-          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes i))
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes
+      (Fin.castAdd 159 (Fin.castAdd 79 (Fin.castAdd 40 i)))))
         n ∨
-      ∃ d : ℕ, n = 15 * d ^ 2 :=
-  by
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
   fin_cases i
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative000.represents_squarefree_or_fifteen_square
@@ -510,6 +509,16 @@ theorem
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative038.represents_squarefree_or_fifteen_square
         hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftLeftRight
+    (i : Fin 40) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes
+      (Fin.castAdd 159 (Fin.castAdd 79 (Fin.natAdd 39 i)))))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  fin_cases i
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative039.represents_squarefree_or_fifteen_square
         hn hs
@@ -630,6 +639,30 @@ theorem
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative078.represents_squarefree_or_fifteen_square
         hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftLeft
+    (i : Fin 79) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes
+      (Fin.castAdd 159 (Fin.castAdd 79 i))))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  refine Fin.addCases (m := 39) (n := 40) ?_ ?_ i
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftLeftLeft index hn hs
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftLeftRight index hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftRightLeft
+    (i : Fin 39) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes
+      (Fin.castAdd 159 (Fin.natAdd 79 (Fin.castAdd 40 i)))))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  fin_cases i
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative079.represents_squarefree_or_fifteen_square
         hn hs
@@ -747,6 +780,16 @@ theorem
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative117.represents_squarefree_or_fifteen_square
         hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftRightRight
+    (i : Fin 40) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes
+      (Fin.castAdd 159 (Fin.natAdd 79 (Fin.natAdd 39 i)))))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  fin_cases i
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative118.represents_squarefree_or_fifteen_square
         hn hs
@@ -867,6 +910,43 @@ theorem
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative157.represents_squarefree_or_fifteen_square
         hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftRight
+    (i : Fin 79) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes
+      (Fin.castAdd 159 (Fin.natAdd 79 i))))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  refine Fin.addCases (m := 39) (n := 40) ?_ ?_ i
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftRightLeft index hn hs
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftRightRight index hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeft
+    (i : Fin 158) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes (Fin.castAdd 159 i)))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  refine Fin.addCases (m := 79) (n := 79) ?_ ?_ i
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftLeft index hn hs
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeftRight index hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRightLeftLeft
+    (i : Fin 39) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes
+      (Fin.natAdd 158 (Fin.castAdd 80 (Fin.castAdd 40 i)))))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  fin_cases i
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative158.represents_squarefree_or_fifteen_square
         hn hs
@@ -984,6 +1064,16 @@ theorem
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative196.represents_squarefree_or_fifteen_square
         hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRightLeftRight
+    (i : Fin 40) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes
+      (Fin.natAdd 158 (Fin.castAdd 80 (Fin.natAdd 39 i)))))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  fin_cases i
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative197.represents_squarefree_or_fifteen_square
         hn hs
@@ -1104,6 +1194,30 @@ theorem
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative236.represents_squarefree_or_fifteen_square
         hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRightLeft
+    (i : Fin 79) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes
+      (Fin.natAdd 158 (Fin.castAdd 80 i))))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  refine Fin.addCases (m := 39) (n := 40) ?_ ?_ i
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRightLeftLeft index hn hs
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRightLeftRight index hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRightRightLeft
+    (i : Fin 40) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes
+      (Fin.natAdd 158 (Fin.natAdd 79 (Fin.castAdd 40 i)))))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  fin_cases i
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative237.represents_squarefree_or_fifteen_square
         hn hs
@@ -1224,6 +1338,16 @@ theorem
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative276.represents_squarefree_or_fifteen_square
         hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRightRightRight
+    (i : Fin 40) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes
+      (Fin.natAdd 158 (Fin.natAdd 79 (Fin.natAdd 40 i)))))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  fin_cases i
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative277.represents_squarefree_or_fifteen_square
         hn hs
@@ -1344,6 +1468,46 @@ theorem
   · exact
       oneTwoFiveNeighborTwentyNineUpgradeRepresentative316.represents_squarefree_or_fifteen_square
         hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRightRight
+    (i : Fin 80) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes
+      (Fin.natAdd 158 (Fin.natAdd 79 i))))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  refine Fin.addCases (m := 40) (n := 40) ?_ ?_ i
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRightRightLeft index hn hs
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRightRightRight index hn hs
+
+private theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRight
+    (i : Fin 159) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes (Fin.natAdd 158 i)))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  refine Fin.addCases (m := 79) (n := 80) ?_ ?_ i
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRightLeft index hn hs
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRightRight index hn hs
+
+theorem oneTwoFiveNeighborTwentyNineUpgradeRepresentative_represents_squarefree_or_fifteen_square
+    (i : Fin 317) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :
+    Represents
+        (oneTwoFiveNeighborTwentyNineUpgradeForm
+          (oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCodes i))
+        n ∨
+      ∃ d : ℕ, n = 15 * d ^ 2 := by
+  refine Fin.addCases (m := 158) (n := 159) ?_ ?_ i
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesLeft index hn hs
+  · intro index
+    exact oneTwoFiveNeighborTwentyNineUpgradeRepresentativeCasesRight index hn hs
 
 /-- The one two five neighbor twenty nine upgrade automorphisms data used in the quadratic-form
 certificates.

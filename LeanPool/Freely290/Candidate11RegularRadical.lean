@@ -30,7 +30,7 @@ def candidate11RegularRadical : PrimeNormRadicalLine oneTwoThreeNeighborSeventee
     u := by
     refine ⟨(1) * u 0 + (0) * u 1 + (0) * u 2, ?_⟩
     simp [QuadraticMap.polar, oneTwoThreeNeighborSeventeen_apply, Matrix.vecHead,
-        Matrix.vecTail, Pi.add_apply] <;>
+        Matrix.vecTail];
       ring
   line x
     hx := by

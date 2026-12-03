@@ -164,12 +164,14 @@ def value (i : Fin 540) : ℕ :=
       (12 * i.val)) %
     4096
 
-/-- The proposition expressing numeric for the 290 theorem. -/
+/-- The indexed catalogue returns the upgrade parameter when it is nonnegative. -/
 def numeric (c : Candidate21FullUpgradeCode) : Prop :=
   let d := candidate21FullUpgradeDelta c
   0 ≤ d → (value (index d.toNat) : ℤ) = d
 
-instance (c : Candidate21FullUpgradeCode) : Decidable (numeric c) := by unfold numeric; infer_instance
+instance (c : Candidate21FullUpgradeCode) : Decidable (numeric c) := by
+  unfold numeric
+  infer_instance
 
 theorem source_norm (c : Candidate21FullUpgradeCode) :
     2116 - candidate21DiscriminantShearNorm (candidate21FullUpgradeA c) =

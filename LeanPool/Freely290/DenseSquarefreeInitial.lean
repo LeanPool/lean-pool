@@ -17,10 +17,10 @@ open BitPlane
 /-- A packed interval and a squarefree tail give universality in every ambient form
 that represents the explicitly checked critical exceptions. -/
 theorem universal_of_dense_squarefree_initial {A : Matrix (Fin 4) (Fin 4) ℤ}
-    {C : CompactQuaternaryCoefficients} (hC : compactQuaternaryCoefficients A=C)
-    (B : InitialBatch) (N : ℕ) (check : B.check C [true]=true)
-    (range : rangeCheck 1 1 N 0 0 B.edges B.target=true)
-    (exceptions : B.admissibleExceptions=true)
+    {C : CompactQuaternaryCoefficients} (hC : compactQuaternaryCoefficients A = C)
+    (B : InitialBatch) (N : ℕ) (check : B.check C [true] = true)
+    (range : rangeCheck 1 1 N 0 0 B.edges B.target = true)
+    (exceptions : B.admissibleExceptions = true)
     (tail : ∀ n : ℕ, Squarefree n → N<n → Represents A.toQuadraticForm' n)
     {M : Type*} [AddCommGroup M] {Q : QuadraticForm ℤ M} (hc : Checks Q critical)
     (f : (Fin 4 → ℤ) →ₗ[ℤ] M) (hf : Q.comp f=A.toQuadraticForm') : Universal Q := by
