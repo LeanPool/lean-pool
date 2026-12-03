@@ -78,11 +78,7 @@ jobs:
           DocsState-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'docbuild/lakefile.toml', 'docbuild/lake-manifest.json') }}-${{ hashFiles('lakefile.toml') }}-
           DocsState-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'docbuild/lakefile.toml', 'docbuild/lake-manifest.json') }}-
     - name: Install Lean
-      uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
-      with:
-        auto-config: false
-        use-github-cache: false
-        use-mathlib-cache: false
+      uses: ./.github/actions/install-lean
     - name: Install Mathlib cache
       run: |
         set -euo pipefail

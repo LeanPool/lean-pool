@@ -155,11 +155,7 @@ jobs:
 
       - name: Install Lean
         if: steps.scope.outputs.readme_only != 'true' && steps.rebase.outputs.rebase_only != 'true'
-        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
-        with:
-          auto-config: false
-          use-github-cache: false
-          use-mathlib-cache: false
+        uses: ./.github/actions/install-lean
 
       # A package directory from a restored cache does not prove that its
       # oleans match the current manifest. `cache get` is incremental, so run it

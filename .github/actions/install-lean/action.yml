@@ -1,0 +1,34 @@
+name: Install Lean
+description: >-
+  Install elan and the toolchain that `lean-toolchain` pins, trying up to
+  three times. The downloads (elan from GitHub, the toolchain from
+  releases.lean-lang.org) fail now and then: HTTP 500 on December 1, 2026, and
+  a connection reset on December 3, which failed one shard of a cold merge
+  group. Run it after the checkout, from the repository root.
+runs:
+  using: composite
+  steps:
+    - name: Install elan and the pinned toolchain
+      shell: bash
+      run: |
+        set -uo pipefail
+        install() {
+          # elan-init fetches elan; the two version commands make elan fetch
+          # the pinned toolchain, so a retry covers both downloads.
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh |
+            sh -s -- -y --default-toolchain none &&
+            "$HOME/.elan/bin/lean" --version &&
+            "$HOME/.elan/bin/lake" --version
+        }
+        for attempt in 1 2 3; do
+          if install; then
+            echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+            exit 0
+          fi
+          echo "::warning::Installing Lean failed (attempt $attempt of 3)."
+          if [ "$attempt" != 3 ]; then
+            sleep $((attempt * 30))
+          fi
+        done
+        echo "::error::Installing Lean failed three times."
+        exit 1
