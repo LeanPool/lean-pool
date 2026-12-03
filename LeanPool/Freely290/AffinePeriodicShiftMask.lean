@@ -39,7 +39,7 @@ theorem affine_good {P doubled : ℕ} (hp : 0 < P) (good : ℤ → Bool)
       (P : ℤ)] :=
     calc
       _ ≡ slope * (r.val : ℤ) - (slope * (offset : ℤ) + origin) [ZMOD (P : ℤ)] := by
-        ring_nf ; rfl
+        ring_nf; rfl
       _ ≡ _ [ZMOD (P : ℤ)] := (Int.ModEq.refl _).sub displaced
   exact (periodic _ _ he) ▸ hg
 

@@ -202,15 +202,23 @@ private theorem candidate21FastShiftMask443AllRanges (r : Fin 1932)
       candidate21FastShiftMask443All.cost v < v.val at hv
   simp only [candidate21FastShiftMask443AllR, BitPlane.rangeCheck, ite_eq_left hv]
 
-theorem candidate21FastShiftMask443_universal : Universal candidate21FastShiftMask443Matrix.toQuadraticForm' := by
+theorem candidate21FastShiftMask443_universal :
+    Universal candidate21FastShiftMask443Matrix.toQuadraticForm' := by
   apply universal_iff_squarefree_representation.mpr
   intro n hn hs
   have hn4 : n % 4 ≠ 0 := by
     have hd := Nat.squarefree_iff_prime_squarefree.mp hs 2 Nat.prime_two
     exact fun h ↦ hd (by simpa using Nat.dvd_of_mod_eq_zero h)
-  have hRep := candidate21FastShiftMask443All.represents_of_bitplane_initials candidate21FastShiftMask443Coeffs (by decide +kernel)
-      candidate21FastShiftMask443AllPoints candidate21FastShiftMask443AllValues candidate21FastShiftMask443AllEdges candidate21FastShiftMask443AllStep candidate21FastShiftMask443AllStart candidate21FastShiftMask443AllNumbers candidate21FastShiftMask443AllSteps (by decide +kernel)
-      candidate21FastShiftMask443AllRanges (n := n) hn (by trivial) (by apply decide_eq_true; change (n % 1932) % 4 ≠ 0; simpa only [Nat.mod_mod_of_dvd n (by decide : 4 ∣ 1932)] using hn4)
+  have hRep := candidate21FastShiftMask443All.represents_of_bitplane_initials
+        candidate21FastShiftMask443Coeffs (by decide +kernel)
+      candidate21FastShiftMask443AllPoints candidate21FastShiftMask443AllValues
+      candidate21FastShiftMask443AllEdges candidate21FastShiftMask443AllStep
+      candidate21FastShiftMask443AllStart candidate21FastShiftMask443AllNumbers
+      candidate21FastShiftMask443AllSteps (by decide +kernel)
+      candidate21FastShiftMask443AllRanges (n := n) hn (by trivial) (by
+        apply decide_eq_true
+        change (n % 1932) % 4 ≠ 0
+        simpa only [Nat.mod_mod_of_dvd n (by decide : 4 ∣ 1932)] using hn4)
   simpa only [one_mul] using hRep
 
 theorem candidate21FastShiftMask443_target_universal :

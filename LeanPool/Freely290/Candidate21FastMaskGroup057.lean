@@ -1107,7 +1107,8 @@ private theorem candidate21GroupedFastMask385MultipleRanges (r : Fin 1932)
       candidate21GroupedFastMask385Multiple.cost v < v.val at hv
   simp only [candidate21GroupedFastMask385MultipleR, BitPlane.rangeCheck, ite_eq_left hv]
 
-theorem candidate21GroupedFastMask385_universal : Universal candidate21GroupedFastMask385Matrix.toQuadraticForm' := by
+theorem candidate21GroupedFastMask385_universal :
+    Universal candidate21GroupedFastMask385Matrix.toQuadraticForm' := by
   apply universal_iff_squarefree_representation.mpr
   intro n hn hs
   have hn4 : n % 4 ≠ 0 := by
@@ -1123,13 +1124,28 @@ theorem candidate21GroupedFastMask385_universal : Universal candidate21GroupedFa
       intro hz; apply hd
       obtain ⟨j, hj⟩ := Nat.dvd_of_mod_eq_zero hz
       exact ⟨j, by rw [← heq, hj]; ring⟩
-    have hRep := candidate21GroupedFastMask385Multiple.represents_of_bitplane_initials candidate21GroupedFastMask385Coeffs (by decide +kernel)
-        candidate21GroupedFastMask385MultiplePoints candidate21GroupedFastMask385MultipleValues candidate21GroupedFastMask385MultipleEdges candidate21GroupedFastMask385MultipleStep candidate21GroupedFastMask385MultipleStart candidate21GroupedFastMask385MultipleNumbers candidate21GroupedFastMask385MultipleSteps (by decide +kernel)
-        candidate21GroupedFastMask385MultipleRanges (n := k) hk (by trivial) (by apply decide_eq_true; change (k % 1932) % 4 ≠ 0 ∧ (k % 1932) % 23 ≠ 0; simpa only [Nat.mod_mod_of_dvd k (by decide : 4 ∣ 1932), Nat.mod_mod_of_dvd k (by decide : 23 ∣ 1932)] using And.intro hk4 hk23)
+    have hRep := candidate21GroupedFastMask385Multiple.represents_of_bitplane_initials
+        candidate21GroupedFastMask385Coeffs (by decide +kernel)
+        candidate21GroupedFastMask385MultiplePoints candidate21GroupedFastMask385MultipleValues
+        candidate21GroupedFastMask385MultipleEdges candidate21GroupedFastMask385MultipleStep
+        candidate21GroupedFastMask385MultipleStart candidate21GroupedFastMask385MultipleNumbers
+        candidate21GroupedFastMask385MultipleSteps (by decide +kernel)
+        candidate21GroupedFastMask385MultipleRanges (n := k) hk (by trivial) (by
+          apply decide_eq_true
+          change (k % 1932) % 4 ≠ 0 ∧ (k % 1932) % 23 ≠ 0
+          simpa only [Nat.mod_mod_of_dvd k (by decide : 4 ∣ 1932),
+            Nat.mod_mod_of_dvd k (by decide : 23 ∣ 1932)] using And.intro hk4 hk23)
     simpa only [heq] using hRep
-  · have hRep := candidate21GroupedFastMask385Unit.represents_of_bitplane_initials candidate21GroupedFastMask385Coeffs (by decide +kernel)
-        candidate21GroupedFastMask385UnitPoints candidate21GroupedFastMask385UnitValues candidate21GroupedFastMask385UnitEdges candidate21GroupedFastMask385UnitStep candidate21GroupedFastMask385UnitStart candidate21GroupedFastMask385UnitNumbers candidate21GroupedFastMask385UnitSteps (by decide +kernel)
-        candidate21GroupedFastMask385UnitRanges (n := n) hn (p) (by apply decide_eq_true; change (n % 84) % 4 ≠ 0; simpa only [Nat.mod_mod_of_dvd n (by decide : 4 ∣ 84)] using hn4)
+  · have hRep := candidate21GroupedFastMask385Unit.represents_of_bitplane_initials
+        candidate21GroupedFastMask385Coeffs (by decide +kernel)
+        candidate21GroupedFastMask385UnitPoints candidate21GroupedFastMask385UnitValues
+        candidate21GroupedFastMask385UnitEdges candidate21GroupedFastMask385UnitStep
+        candidate21GroupedFastMask385UnitStart candidate21GroupedFastMask385UnitNumbers
+        candidate21GroupedFastMask385UnitSteps (by decide +kernel)
+        candidate21GroupedFastMask385UnitRanges (n := n) hn (p) (by
+          apply decide_eq_true
+          change (n % 84) % 4 ≠ 0
+          simpa only [Nat.mod_mod_of_dvd n (by decide : 4 ∣ 84)] using hn4)
     simpa only [one_mul] using hRep
 
 theorem candidate21GroupedFastMask385_target_universal :
@@ -2189,7 +2205,8 @@ private theorem candidate21GroupedFastMask494MultipleRanges (r : Fin 1932)
       candidate21GroupedFastMask494Multiple.cost v < v.val at hv
   simp only [candidate21GroupedFastMask494MultipleR, BitPlane.rangeCheck, ite_eq_left hv]
 
-theorem candidate21GroupedFastMask494_universal : Universal candidate21GroupedFastMask494Matrix.toQuadraticForm' := by
+theorem candidate21GroupedFastMask494_universal :
+    Universal candidate21GroupedFastMask494Matrix.toQuadraticForm' := by
   apply universal_iff_squarefree_representation.mpr
   intro n hn hs
   have hn4 : n % 4 ≠ 0 := by
@@ -2205,13 +2222,28 @@ theorem candidate21GroupedFastMask494_universal : Universal candidate21GroupedFa
       intro hz; apply hd
       obtain ⟨j, hj⟩ := Nat.dvd_of_mod_eq_zero hz
       exact ⟨j, by rw [← heq, hj]; ring⟩
-    have hRep := candidate21GroupedFastMask494Multiple.represents_of_bitplane_initials candidate21GroupedFastMask494Coeffs (by decide +kernel)
-        candidate21GroupedFastMask494MultiplePoints candidate21GroupedFastMask494MultipleValues candidate21GroupedFastMask494MultipleEdges candidate21GroupedFastMask494MultipleStep candidate21GroupedFastMask494MultipleStart candidate21GroupedFastMask494MultipleNumbers candidate21GroupedFastMask494MultipleSteps (by decide +kernel)
-        candidate21GroupedFastMask494MultipleRanges (n := k) hk (by trivial) (by apply decide_eq_true; change (k % 1932) % 4 ≠ 0 ∧ (k % 1932) % 23 ≠ 0; simpa only [Nat.mod_mod_of_dvd k (by decide : 4 ∣ 1932), Nat.mod_mod_of_dvd k (by decide : 23 ∣ 1932)] using And.intro hk4 hk23)
+    have hRep := candidate21GroupedFastMask494Multiple.represents_of_bitplane_initials
+        candidate21GroupedFastMask494Coeffs (by decide +kernel)
+        candidate21GroupedFastMask494MultiplePoints candidate21GroupedFastMask494MultipleValues
+        candidate21GroupedFastMask494MultipleEdges candidate21GroupedFastMask494MultipleStep
+        candidate21GroupedFastMask494MultipleStart candidate21GroupedFastMask494MultipleNumbers
+        candidate21GroupedFastMask494MultipleSteps (by decide +kernel)
+        candidate21GroupedFastMask494MultipleRanges (n := k) hk (by trivial) (by
+          apply decide_eq_true
+          change (k % 1932) % 4 ≠ 0 ∧ (k % 1932) % 23 ≠ 0
+          simpa only [Nat.mod_mod_of_dvd k (by decide : 4 ∣ 1932),
+            Nat.mod_mod_of_dvd k (by decide : 23 ∣ 1932)] using And.intro hk4 hk23)
     simpa only [heq] using hRep
-  · have hRep := candidate21GroupedFastMask494Unit.represents_of_bitplane_initials candidate21GroupedFastMask494Coeffs (by decide +kernel)
-        candidate21GroupedFastMask494UnitPoints candidate21GroupedFastMask494UnitValues candidate21GroupedFastMask494UnitEdges candidate21GroupedFastMask494UnitStep candidate21GroupedFastMask494UnitStart candidate21GroupedFastMask494UnitNumbers candidate21GroupedFastMask494UnitSteps (by decide +kernel)
-        candidate21GroupedFastMask494UnitRanges (n := n) hn (p) (by apply decide_eq_true; change (n % 84) % 4 ≠ 0; simpa only [Nat.mod_mod_of_dvd n (by decide : 4 ∣ 84)] using hn4)
+  · have hRep := candidate21GroupedFastMask494Unit.represents_of_bitplane_initials
+        candidate21GroupedFastMask494Coeffs (by decide +kernel)
+        candidate21GroupedFastMask494UnitPoints candidate21GroupedFastMask494UnitValues
+        candidate21GroupedFastMask494UnitEdges candidate21GroupedFastMask494UnitStep
+        candidate21GroupedFastMask494UnitStart candidate21GroupedFastMask494UnitNumbers
+        candidate21GroupedFastMask494UnitSteps (by decide +kernel)
+        candidate21GroupedFastMask494UnitRanges (n := n) hn (p) (by
+          apply decide_eq_true
+          change (n % 84) % 4 ≠ 0
+          simpa only [Nat.mod_mod_of_dvd n (by decide : 4 ∣ 84)] using hn4)
     simpa only [one_mul] using hRep
 
 theorem candidate21GroupedFastMask494_target_universal :
