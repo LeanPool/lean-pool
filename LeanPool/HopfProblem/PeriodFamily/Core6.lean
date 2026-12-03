@@ -11,6 +11,7 @@ import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.PeriodFamily.Core5
 public import LeanPool.HopfProblem.Foundations.PeriodTorusTypeOneOne
+public import LeanPool.HopfProblem.PeriodFamily.CoverColumns
 import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import LeanPool.HopfProblem.Lattice.Core1
@@ -3949,21 +3950,17 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.cover_columns_smul {
     [AddCommGroup A] [Module ℤ A] (e : A ≃ₗ[ℤ] (Fin 2 → ℤ)) (u v a : A) (c d : ℤ)
     (hu : e u = ![1, 0]) (hv : e v = ![c, d]) : d • a = (d * e a 0 - c * e a 1) • u + e a 1 • v :=
   by
-  apply e.injective
-  rw [map_add, map_zsmul, map_zsmul, map_zsmul, hu, hv]
-  ext i
-  fin_cases i
-  · change d * e a 0 = (d * e a 0 - c * e a 1) * 1 + e a 1 * c
-    ring
-  · change d * e a 1 = (d * e a 0 - c * e a 1) * 0 + e a 1 * d
-    ring
+  simpa only [LinearMap.id_apply] using
+    map_cover_columns e (LinearMap.id : A →ₗ[ℤ] A) u v a c d hu hv
 
-public
-theorem PeriodFamily.Boundary.EllipticCapKernelWang.map_cover_columns {A B : Type*}
-    [AddCommGroup A] [Module ℤ A] [AddCommGroup B] [Module ℤ B] (e : A ≃ₗ[ℤ] (Fin 2 → ℤ))
-    (L : A →ₗ[ℤ] B) (u v a : A) (c d : ℤ) (hu : e u = ![1, 0]) (hv : e v = ![c, d]) :
-    d • L a = (d * e a 0 - c * e a 1) • L u + e a 1 • L v := by
-  simpa only [map_add, map_zsmul] using congrArg L (cover_columns_smul e u v a c d hu hv)
+/-- The cover-column formula with the two column images supplied separately. -/
+public theorem PeriodFamily.Boundary.EllipticCapKernelWang.map_cover_columns_of_images
+    {A B : Type*} [AddCommGroup A] [Module ℤ A] [AddCommGroup B] [Module ℤ B]
+    (e : A ≃ₗ[ℤ] (Fin 2 → ℤ)) (L : A →ₗ[ℤ] B) (u v a : A) (c d : ℤ)
+    (hu : e u = ![1, 0]) (hv : e v = ![c, d]) {uImage vImage : B}
+    (hLu : L u = uImage) (hLv : L v = vImage) :
+    d • L a = (d * e a 0 - c * e a 1) • uImage + e a 1 • vImage := by
+  rw [map_cover_columns e L u v a c d hu hv, hLu, hLv]
 
 private def PeriodFamily.Boundary.EllipticCapKernelWang.h1Coordinates (j : Elliptic.Kind) :
     SingularMayerVietoris.SingularHomology
@@ -4024,8 +4021,8 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.h1Coordinates_cover_
             (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod a 1 •
           PeriodFamily.FlatTorus.singularH1Equiv
             (originalAffineNorm j 1 (splitCircleClassOne j)) := by
-  have h :=
-    map_cover_columns
+  exact
+    map_cover_columns_of_images
       (Elliptic.HigherHomology.surfaceH1Equiv j
         (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod)
       (h1Coordinates j)
@@ -4033,7 +4030,8 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.h1Coordinates_cover_
       (SingularMayerVietoris.singularHomologyMap (surfaceCover j) 1 (splitCircleClassOne j)) a
       (sourceShearOne j) (j.order : ℤ) (surfaceCover_splitFibreClassOne j)
       (surfaceCover_splitCircleClassOne j)
-  simpa only [h1Coordinates_surfaceCover] using h
+      (h1Coordinates_surfaceCover j (splitFibreClassOne j))
+      (h1Coordinates_surfaceCover j (splitCircleClassOne j))
 
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.h2Coordinates_cover_columns
     (j : Elliptic.Kind)
@@ -4053,8 +4051,8 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.h2Coordinates_cover_
             (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod a 1 •
           PeriodFamily.FlatTorus.singularH2Coordinates
             (originalAffineNorm j 2 (splitCircleClassTwo j)) := by
-  have h :=
-    map_cover_columns
+  exact
+    map_cover_columns_of_images
       (Elliptic.HigherHomology.surfaceH2Equiv j
         (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod)
       (h2Coordinates j)
@@ -4062,7 +4060,8 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.h2Coordinates_cover_
       (SingularMayerVietoris.singularHomologyMap (surfaceCover j) 2 (splitCircleClassTwo j)) a
       (sourceShearTwo j) (Elliptic.HigherHomology.fibreNormIndex j : ℤ)
       (surfaceCover_splitFibreClassTwo j) (surfaceCover_splitCircleClassTwo j)
-  simpa only [h2Coordinates_surfaceCover] using h
+      (h2Coordinates_surfaceCover j (splitFibreClassTwo j))
+      (h2Coordinates_surfaceCover j (splitCircleClassTwo j))
 
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.splitFlat_inverse_circle_comp
     (j : Elliptic.Kind) :
@@ -5604,8 +5603,8 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.h3Coordinates_cover_
             (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod a 1 •
           PeriodFamily.FlatTorus.singularH3Coordinates
             (originalAffineNorm j 3 (splitCircleClassThree j)) := by
-  have h :=
-    map_cover_columns
+  exact
+    map_cover_columns_of_images
       (Elliptic.HigherHomology.surfaceH3Equiv j
         (SpecialPeriods.EllipticFilling.specialLocalData j).centralPeriod)
       (h3Coordinates j)
@@ -5613,7 +5612,8 @@ private theorem PeriodFamily.Boundary.EllipticCapKernelWang.h3Coordinates_cover_
       (SingularMayerVietoris.singularHomologyMap (surfaceCover j) 3 (splitCircleClassThree j)) a
       (sourceShearThree j) (Elliptic.HigherHomology.fibreNormIndex j : ℤ)
       (surfaceCover_splitFibreClassThree j) (surfaceCover_splitCircleClassThree j)
-  simpa only [h3Coordinates_surfaceCover] using h
+      (h3Coordinates_surfaceCover j (splitFibreClassThree j))
+      (h3Coordinates_surfaceCover j (splitCircleClassThree j))
 
 private theorem PeriodFamily.Boundary.EllipticCapKernelWang.h3Coordinates_three
     (a :

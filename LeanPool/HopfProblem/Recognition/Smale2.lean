@@ -8,15 +8,15 @@ public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Geometry.Manifold.WhitneyEmbedding
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
+import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2 -- shake: keep
 
 public import LeanPool.HopfProblem.InternalPrelude
-public import LeanPool.HopfProblem.CuspFibre.CuspPositiveRetraction
+public import LeanPool.HopfProblem.CuspFibre.OpenSublevel
 import all LeanPool.HopfProblem.Foundations.LineBundleTransport
 import all LeanPool.HopfProblem.Recognition.Smale1
-import all Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import all Mathlib.Geometry.Manifold.SmoothApprox
+import Mathlib.Geometry.Manifold.SmoothApprox
 
 /-!
 # Hopf problem: recognition · smale 2

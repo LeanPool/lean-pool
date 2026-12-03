@@ -9,7 +9,8 @@ public import Mathlib.Dynamics.Flow
 import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
-public import LeanPool.HopfProblem.CuspFibre.CuspSpecialization
+public import LeanPool.HopfProblem.CuspFibre.CoordinateProjection
+public import LeanPool.HopfProblem.Recognition.FlowEndpointLimits
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Foundations.LineBundleTransport
 import all LeanPool.HopfProblem.TorusHomology.PeriodTorusHigherHomology1
@@ -2183,21 +2184,35 @@ private theorem Degree.FlowCancellation.native_flow_eq_on_negative_halfline {E M
   · subst t
     rw [G.map_zero_apply, F.map_zero_apply]
 
-public
-theorem Degree.FlowCancellation.exists_level_crossing_of_endpoint_limits {X : Type*}
-    [TopologicalSpace X] (F : Flow ℝ X) {f : X → ℝ} (hf : Continuous f) {x p q : X}
-    (hp : Filter.Tendsto (fun t => F t x) Filter.atBot (𝓝 p))
-    (hq : Filter.Tendsto (fun t => F t x) Filter.atTop (𝓝 q)) {c : ℝ} (hpc : c < f p)
-    (hqc : f q < c) : ∃ t, f (F t x) = c := by
-  have htop : Filter.Tendsto (fun t => f (F t x)) Filter.atTop (𝓝 (f q)) :=
-    hf.continuousAt.tendsto.comp hq
-  have hbot : Filter.Tendsto (fun t => f (F t x)) Filter.atBot (𝓝 (f p)) :=
-    hf.continuousAt.tendsto.comp hp
-  obtain ⟨s, hs⟩ := (htop.eventually (eventually_lt_nhds hqc)).exists
-  obtain ⟨t, ht⟩ := (hbot.eventually (eventually_gt_nhds hpc)).exists
-  exact
-    mem_range_of_exists_le_of_exists_ge (hf.comp (F.continuous continuous_id continuous_const))
-      ⟨s, hs.le⟩ ⟨t, ht.le⟩
+/-- An increasing change of time preserves the range and both endpoint limits of a trajectory. -/
+public theorem Degree.FlowCancellation.range_and_limits_of_time_change {M : Type*}
+    [TopologicalSpace M] {unscaled scaled : ℝ → M}
+    (c : ℝ ≃o ℝ) (heq : ∀ t, scaled t = unscaled (c.symm t)) :
+    Set.range scaled = Set.range unscaled ∧
+      (∀ p, Filter.Tendsto scaled Filter.atTop (𝓝 p) ↔
+        Filter.Tendsto unscaled Filter.atTop (𝓝 p)) ∧
+      ∀ p, Filter.Tendsto scaled Filter.atBot (𝓝 p) ↔
+        Filter.Tendsto unscaled Filter.atBot (𝓝 p) := by
+  have heq' (t : ℝ) : unscaled t = scaled (c t) := by rw [heq, c.symm_apply_apply]
+  refine ⟨?_, ?_, ?_⟩
+  · ext y
+    constructor
+    · rintro ⟨t, rfl⟩
+      exact ⟨c.symm t, (heq t).symm⟩
+    · rintro ⟨t, rfl⟩
+      exact ⟨c t, (heq' t).symm⟩
+  · intro p
+    constructor
+    · intro h
+      exact (h.comp c.tendsto_atTop).congr (fun t => (heq' t).symm)
+    · intro h
+      exact (h.comp c.symm.tendsto_atTop).congr (fun t => (heq t).symm)
+  · intro p
+    constructor
+    · intro h
+      exact (h.comp c.tendsto_atBot).congr (fun t => (heq' t).symm)
+    · intro h
+      exact (h.comp c.symm.tendsto_atBot).congr (fun t => (heq t).symm)
 
 private def MorseCancel.forwardHighBasins {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] {f : M → ℝ}

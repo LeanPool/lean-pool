@@ -9,6 +9,7 @@ import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Uniformization.SpecialPeriods8
+public import LeanPool.HopfProblem.Threefold.IntervalCoefficientNorm
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import LeanPool.HopfProblem.Foundations.Core2
@@ -588,12 +589,17 @@ private theorem SpecialPeriods.EllipticAttachingMeridians.interpolate_zero (f : 
 private theorem SpecialPeriods.EllipticAttachingMeridians.interpolate_one (f : ℂ → ℂ) (z : ℂ) :
     interpolate f 1 z = f 0 + deriv f 0 * z := by simp [interpolate]
 
+/-- An affine interpolation scales the error relative to its second endpoint. -/
+public theorem SpecialPeriods.EllipticAttachingMeridians.affine_interpolation_error
+    (s a b c : ℂ) : (1 - s) * a + s * (b + c) - b - c = (1 - s) * (a - b - c) := by
+  ring
+
 private theorem SpecialPeriods.EllipticAttachingMeridians.interpolate_sub_linear (f : ℂ → ℂ)
     (s : unitInterval) (z : ℂ) :
     interpolate f s z - f 0 - deriv f 0 * z =
       (((1 - (s : ℝ) : ℝ) : ℂ) * (f z - f 0 - deriv f 0 * z)) := by
-  simp only [interpolate, Complex.ofReal_sub, Complex.ofReal_one]
-  ring
+  simpa only [interpolate, Complex.ofReal_sub, Complex.ofReal_one] using
+    affine_interpolation_error (s : ℝ) (f z) (f 0) (deriv f 0 * z)
 
 private theorem SpecialPeriods.EllipticAttachingMeridians.interpolate_sub_center (f : ℂ → ℂ)
     (s : unitInterval) (z : ℂ) :
@@ -605,11 +611,6 @@ private theorem SpecialPeriods.EllipticAttachingMeridians.interpolate_sub_center
 private theorem SpecialPeriods.EllipticAttachingMeridians.norm_coe_interval_mo1973_23380
     (s : unitInterval) : ‖((s : ℝ) : ℂ)‖ = (s : ℝ) := by
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg s.property.1]
-
-public
-theorem SpecialPeriods.EllipticAttachingMeridians.norm_one_sub_coe_interval_mo1973_23381
-    (s : unitInterval) : ‖(((1 - (s : ℝ) : ℝ) : ℂ))‖ = 1 - (s : ℝ) := by
-  rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr s.property.2)]
 
 private theorem SpecialPeriods.EllipticAttachingMeridians.LinearizationControl.interpolate_error
     {f : ℂ → ℂ} (D : SpecialPeriods.EllipticAttachingMeridians.LinearizationControl f)

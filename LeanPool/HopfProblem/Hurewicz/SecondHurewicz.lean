@@ -12,6 +12,7 @@ import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Foundations.InvariantSubsetQuotient
+public import LeanPool.HopfProblem.Hurewicz.SubdivisionSubtraction
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Foundations.TriangleRegularBaseFundamentalGroup
 import all LeanPool.HopfProblem.HomologyTheory.FirstHurewicz1
@@ -5703,11 +5704,6 @@ private theorem SecondHurewicz.SimplyConnected.subdivisionUpperOrientation_addit
         (Additive.ofMul (⟦subdivisionUpperNegativeLoop p hd⟧ : π_ 2 X x)) :=
   congrArg Additive.ofMul (subdivisionUpperOrientation_class p hd)
 
-public
-theorem SecondHurewicz.SimplyConnected.subdivision_eq_sub_of_eq_add {A : Type*} [AddGroup A]
-    {a b c d : A} (h : a = b + c) (hc : c = -d) : a = b - d :=
-  h.trans ((congrArg (fun z => b + z) hc).trans (sub_eq_add_neg b d).symm)
-
 private theorem SecondHurewicz.SimplyConnected.subdivisionUpperNegativeLoop_eq_basedTriangleLoop
     {X : Type} [TopologicalSpace X] {x : X} (p : GenLoop (Fin 2) X x)
     (hd : ∀ t : (unitInterval), p ![t, t] = x) :
@@ -5754,6 +5750,12 @@ private theorem
     Subtype.ext (basedTrianglesLoop_upper τ υ)
   simpa only [hl, hu] using subdivision_basedTriangleClass_sub (basedTrianglesLoop τ υ) hd
 
+/-- Based homotopy preserves the additive representative of a two-dimensional loop class. -/
+public theorem SecondHurewicz.SimplyConnected.additiveClass_eq_of_homotopic {X : Type}
+    [TopologicalSpace X] {x : X} {p q : GenLoop (Fin 2) X x} (h : GenLoop.Homotopic p q) :
+    Additive.ofMul (⟦p⟧ : π_ 2 X x) = Additive.ofMul (⟦q⟧ : π_ 2 X x) :=
+  congrArg Additive.ofMul (Quotient.sound h)
+
 private theorem SecondHurewicz.SimplyConnected.squareNormalization_quotient {X : Type}
     [TopologicalSpace X] [SimplyConnectedSpace X] {x : X} (p : GenLoop (Fin 2) X x) :
     (⟦p⟧ : π_ 2 X x) =
@@ -5766,7 +5768,7 @@ private theorem
     basedTriangleClass (squareNormalizedLowerTriangle p) -
         basedTriangleClass (squareNormalizedUpperTriangle p) =
       Additive.ofMul (⟦p⟧ : π_ 2 X x) := by
-  have h := congrArg Additive.ofMul (squareNormalization_quotient p)
+  have h := additiveClass_eq_of_homotopic (squareNormalization_homotopic p)
   exact
     (basedTrianglesLoop_class (squareNormalizedLowerTriangle p)
           (squareNormalizedUpperTriangle p)).symm.trans

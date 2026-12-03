@@ -9,6 +9,7 @@ public import Mathlib.Tactic.NormNum.Parity
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Foundations.Core3
 public import LeanPool.HopfProblem.Uniformization.CuspUniformization1
+public import LeanPool.HopfProblem.CuspFibre.OpenSublevel
 import all LeanPool.HopfProblem.Toric.ToricSpace1
 import all LeanPool.HopfProblem.Foundations.InvariantSubsetQuotient
 import all LeanPool.HopfProblem.Toric.ToricSpace2
@@ -219,29 +220,29 @@ private theorem CuspRetraction.complexEntryNorm_nonneg (A : Matrix (Fin 2) (Fin 
     0 ≤ complexEntryNorm A :=
   norm_nonneg _
 
-private theorem
-    CuspRetraction.norm_complex_mulVec_le (A : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 → ℂ) :
-    ‖A *ᵥ v‖ ≤ 2 * complexEntryNorm A * ‖v‖ := by
-  apply
-    (pi_norm_le_iff_of_nonneg
-        (by
-          have := complexEntryNorm_nonneg A
-          positivity)).mpr
+/-- A uniform bound on the entries bounds the two-dimensional matrix action. -/
+public theorem CuspRetraction.norm_complex_mulVec_le_of_entry_bound
+    (A : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 → ℂ) {bound : ℝ}
+    (hb : 0 ≤ bound) (hentry : ∀ i j, ‖A i j‖ ≤ bound) :
+    ‖A *ᵥ v‖ ≤ 2 * bound * ‖v‖ := by
+  apply (pi_norm_le_iff_of_nonneg (mul_nonneg (mul_nonneg (by norm_num) hb) (norm_nonneg _))).mpr
   intro i
   calc
     ‖(A *ᵥ v) i‖ ≤ ∑ j, ‖A i j * v j‖ := by
       change ‖∑ j, A i j * v j‖ ≤ _
       exact norm_sum_le _ _
-    _ ≤ ∑ _j : Fin 2, complexEntryNorm A * ‖v‖ := by
+    _ ≤ ∑ _j : Fin 2, bound * ‖v‖ := by
       apply Finset.sum_le_sum
       intro j _
       rw [norm_mul]
-      exact
-        mul_le_mul
-          ((norm_le_pi_norm (A i) j).trans
-            (norm_le_pi_norm (fun k : Fin 2 => fun l : Fin 2 => A k l) i))
-          (norm_le_pi_norm v j) (norm_nonneg _) (norm_nonneg _)
-    _ = 2 * complexEntryNorm A * ‖v‖ := by simp; ring
+      exact mul_le_mul (hentry i j) (norm_le_pi_norm v j) (norm_nonneg _) hb
+    _ = 2 * bound * ‖v‖ := by simp; ring
+
+private theorem
+    CuspRetraction.norm_complex_mulVec_le (A : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 → ℂ) :
+    ‖A *ᵥ v‖ ≤ 2 * complexEntryNorm A * ‖v‖ := by
+  exact norm_complex_mulVec_le_of_entry_bound A v (complexEntryNorm_nonneg A) fun i j =>
+    (norm_le_pi_norm (A i) j).trans (norm_le_pi_norm (fun k : Fin 2 => fun l : Fin 2 => A k l) i)
 
 private theorem CuspRetraction.correction_norm_le (C D : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     {x : ToricSpace.Space} (ht : Real.log ‖ToricSpace.time x‖ < 0)
@@ -1389,25 +1390,6 @@ private theorem
   change f x ≤ r
   rw [show f x = 0 from hx]
   exact hr.le
-
-public
-theorem CuspRetraction.Patching.exists_positive_sublevel_subset_open {X : Type*}
-    [TopologicalSpace X] (f : C(X, ℝ)) (hf : ∀ x, 0 ≤ f x) {r : ℝ} (hr : 0 < r)
-    (hc : IsCompact {x : X | f x ≤ r}) {U : Set X} (hU : IsOpen U) (hS : {x : X | f x = 0} ⊆ U) :
-    ∃ η : ℝ, 0 < η ∧ η ≤ r ∧ {x : X | f x ≤ η} ⊆ U := by
-  have hK : IsCompact (f '' ({x : X | f x ≤ r} \ U)) := (hc.diff hU).image f.continuous
-  have hzero : (0 : ℝ) ∈ (f '' ({x : X | f x ≤ r} \ U))ᶜ := by
-    rintro ⟨x, hx, hfx⟩
-    exact hx.2 (hS hfx)
-  obtain ⟨a, b, hab, hsub⟩ :=
-    mem_nhds_iff_exists_Ioo_subset.mp (hK.isClosed.isOpen_compl.mem_nhds hzero)
-  refine ⟨Min.min r (b / 2), lt_min hr (half_pos hab.2), min_le_left _ _, ?_⟩
-  intro x hx
-  change f x ≤ Min.min r (b / 2) at hx
-  by_contra hxu
-  have hfx : f x < b := (hx.trans (min_le_right r (b / 2))).trans_lt (half_lt_self hab.2)
-  apply hsub ⟨hab.1.trans_le (hf x), hfx⟩
-  exact ⟨x, ⟨hx.trans (min_le_left r (b / 2)), hxu⟩, rfl⟩
 
 private structure CuspRetraction.Patching.LocalCollapse {X : Type*} [TopologicalSpace X]
     (f : C(X, ℝ)) where

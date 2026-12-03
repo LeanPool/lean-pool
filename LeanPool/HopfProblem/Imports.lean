@@ -7,6 +7,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.HopfProblem
+public import LeanPool.HopfProblem.CuspFibre.CoordinateProjection
 public import LeanPool.HopfProblem.CuspFibre.CuspBoundaryTopVanishing
 public import LeanPool.HopfProblem.CuspFibre.CuspCentralHomology1
 public import LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
@@ -15,6 +16,8 @@ public import LeanPool.HopfProblem.CuspFibre.CuspCentralHomology4
 public import LeanPool.HopfProblem.CuspFibre.CuspNegation
 public import LeanPool.HopfProblem.CuspFibre.CuspPositiveRetraction
 public import LeanPool.HopfProblem.CuspFibre.CuspSpecialization
+public import LeanPool.HopfProblem.CuspFibre.OpenSublevel
+public import LeanPool.HopfProblem.Elliptic.BoundaryKernel
 public import LeanPool.HopfProblem.Elliptic.Core1
 public import LeanPool.HopfProblem.Elliptic.Core2
 public import LeanPool.HopfProblem.Elliptic.Core3
@@ -42,6 +45,7 @@ public import LeanPool.HopfProblem.Foundations.TriangleRegularBaseFundamentalGro
 public import LeanPool.HopfProblem.Foundations.TwoAffineCharts
 public import LeanPool.HopfProblem.Foundations.TwoOpenTransition
 public import LeanPool.HopfProblem.HomologyOfX.CuspCoinvariants
+public import LeanPool.HopfProblem.HomologyOfX.IntegerProductRank
 public import LeanPool.HopfProblem.HomologyOfX.SmallChainBiprod
 public import LeanPool.HopfProblem.HomologyOfX.ThreefoldGluing1
 public import LeanPool.HopfProblem.HomologyOfX.ThreefoldGluing2
@@ -63,6 +67,7 @@ public import LeanPool.HopfProblem.Hurewicz.HigherHurewicz1
 public import LeanPool.HopfProblem.Hurewicz.HigherHurewicz2
 public import LeanPool.HopfProblem.Hurewicz.SecondHurewicz
 public import LeanPool.HopfProblem.Hurewicz.SixthHurewicz
+public import LeanPool.HopfProblem.Hurewicz.SubdivisionSubtraction
 public import LeanPool.HopfProblem.Hurewicz.ThirdHurewicz
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Lattice.Core1
@@ -82,10 +87,12 @@ public import LeanPool.HopfProblem.PeriodFamily.Core6
 public import LeanPool.HopfProblem.PeriodFamily.Core7
 public import LeanPool.HopfProblem.PeriodFamily.Core8
 public import LeanPool.HopfProblem.PeriodFamily.Core9
+public import LeanPool.HopfProblem.PeriodFamily.CoverColumns
 public import LeanPool.HopfProblem.PeriodFamily.HolomorphicPeriodMap1
 public import LeanPool.HopfProblem.PeriodFamily.HolomorphicPeriodMap2
 public import LeanPool.HopfProblem.PeriodFamily.PeriodDomain
 public import LeanPool.HopfProblem.PeriodFamily.PeriodPoint
+public import LeanPool.HopfProblem.PeriodFamily.SemidirectGenerators
 public import LeanPool.HopfProblem.Pi1.FundamentalGroupVanKampen1
 public import LeanPool.HopfProblem.Pi1.FundamentalGroupVanKampen2
 public import LeanPool.HopfProblem.Pi1.MappingTorus
@@ -97,6 +104,9 @@ public import LeanPool.HopfProblem.Prelude
 public import LeanPool.HopfProblem.Recognition.Degree1
 public import LeanPool.HopfProblem.Recognition.Degree2
 public import LeanPool.HopfProblem.Recognition.Degree3
+public import LeanPool.HopfProblem.Recognition.FlowEndpointLimits
+public import LeanPool.HopfProblem.Recognition.ForwardFlowLimits
+public import LeanPool.HopfProblem.Recognition.HomologyEquivalenceExactness
 public import LeanPool.HopfProblem.Recognition.Smale1
 public import LeanPool.HopfProblem.Recognition.Smale10
 public import LeanPool.HopfProblem.Recognition.Smale11
@@ -110,6 +120,9 @@ public import LeanPool.HopfProblem.Recognition.Smale6
 public import LeanPool.HopfProblem.Recognition.Smale7
 public import LeanPool.HopfProblem.Recognition.Smale8
 public import LeanPool.HopfProblem.Recognition.Smale9
+public import LeanPool.HopfProblem.Recognition.VerticalSliceDerivative
+public import LeanPool.HopfProblem.Threefold.IntervalCoefficientNorm
+public import LeanPool.HopfProblem.Threefold.MeridianConjugacy
 public import LeanPool.HopfProblem.Threefold.SixSphereComplexAtlas
 public import LeanPool.HopfProblem.Threefold.SpecialPeriods1
 public import LeanPool.HopfProblem.Threefold.SpecialPeriods10
@@ -153,4 +166,6 @@ public import LeanPool.HopfProblem.Uniformization.SpecialPeriods6
 public import LeanPool.HopfProblem.Uniformization.SpecialPeriods7
 public import LeanPool.HopfProblem.Uniformization.SpecialPeriods8
 public import LeanPool.HopfProblem.Uniformization.SpecialPeriods9
+public import LeanPool.HopfProblem.Uniformization.TrianglePointUniqueness
 public import LeanPool.HopfProblem.Uniformization.TriangleUniformizationGluing
+public import LeanPool.HopfProblem.Uniformization.UpperHalfPlaneDenominator

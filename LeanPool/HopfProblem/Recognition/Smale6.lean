@@ -10,6 +10,7 @@ import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Recognition.Degree2
 public import LeanPool.HopfProblem.PeriodFamily.HolomorphicPeriodMap2
+public import LeanPool.HopfProblem.Recognition.VerticalSliceDerivative
 import all LeanPool.HopfProblem.Recognition.Smale1
 import all LeanPool.HopfProblem.Recognition.Smale2
 import all LeanPool.HopfProblem.Recognition.Smale3
@@ -4785,20 +4786,19 @@ private theorem Smale.TransverseCoordinates.normalDerivative_comp_sheet_eq_zero 
         not_false_eq_true]))] at hzero
   exact hzero
 
-public
-theorem Smale.StripCoordinates.hasDerivAt_verticalSlice {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {F : (ℝ × ℝ) → E} {t s : ℝ} (hF : DifferentiableAt ℝ F (t, s)) :
-    HasDerivAt (fun u : ℝ => F (t, u)) (fderiv ℝ F (t, s) (0, 1)) s := by
-  have hi : HasDerivAt (fun u : ℝ => (t, u)) (0, 1) s :=
-    (hasDerivAt_const s t).prodMk (hasDerivAt_id s)
-  exact hF.hasFDerivAt.comp_hasDerivAt s hi
-
 private theorem Smale.StripCoordinates.hasDerivAt_horizontalSlice {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {F : (ℝ × ℝ) → E} {t s : ℝ} (hF : DifferentiableAt ℝ F (t, s)) :
     HasDerivAt (fun u : ℝ => F (u, s)) (fderiv ℝ F (t, s) (1, 0)) t := by
   have hi : HasDerivAt (fun u : ℝ => (u, s)) (1, 0) t :=
     (hasDerivAt_id t).prodMk (hasDerivAt_const t s)
   exact hF.hasFDerivAt.comp_hasDerivAt t hi
+
+/-- A horizontal slice germ with derivative `d` determines the horizontal derivative. -/
+public theorem Smale.StripCoordinates.horizontal_fderiv_of_eventuallyEq {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : ℝ × ℝ → E} {t s : ℝ}
+    (hF : DifferentiableAt ℝ F (t, s)) {g : ℝ → E} {d : E} (hg : HasDerivAt g d t)
+    (heq : (fun u => F (u, s)) =ᶠ[𝓝 t] g) : fderiv ℝ F (t, s) (1, 0) = d :=
+  (hasDerivAt_horizontalSlice hF).unique (hg.congr_of_eventuallyEq heq)
 
 private abbrev Smale.StripCoordinates.Space (A B : Type*) :=
   (ℝ × A) × B
@@ -4928,26 +4928,22 @@ private theorem Smale.StripCoordinates.horizontal_derivative_of_center {A B : Ty
     {F : (ℝ × ℝ) → Space A B} {t : ℝ} (hF : DifferentiableAt ℝ F (t, 0))
     (hc : ∀ s, F (s, 0) = Smale.StripCoordinates.center s) :
     fderiv ℝ F (t, 0) (1, 0) = Smale.StripCoordinates.center 1 := by
-  have hd := hasDerivAt_horizontalSlice hF
-  have heq : (fun s : ℝ => F (s, 0)) = Smale.StripCoordinates.center := funext hc
-  rw [heq] at hd
   have hcenter :
     HasDerivAt (Smale.StripCoordinates.center : ℝ → Space A B) (Smale.StripCoordinates.center 1)
       t :=
     ((hasDerivAt_id t).prodMk (hasDerivAt_const t (0 : A))).prodMk (hasDerivAt_const t (0 : B))
-  exact hd.unique hcenter
+  exact horizontal_fderiv_of_eventuallyEq hF hcenter (Filter.Eventually.of_forall hc)
 
 private theorem Smale.StripCoordinates.horizontal_derivative_of_center_germ {A B : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
     {F : (ℝ × ℝ) → Space A B} {t : ℝ} (hF : DifferentiableAt ℝ F (t, 0))
     (hc : (fun s : ℝ => F (s, 0)) =ᶠ[𝓝 t] Smale.StripCoordinates.center) :
     fderiv ℝ F (t, 0) (1, 0) = Smale.StripCoordinates.center 1 := by
-  have hd := hasDerivAt_horizontalSlice hF
   have hcenter :
     HasDerivAt (Smale.StripCoordinates.center : ℝ → Space A B) (Smale.StripCoordinates.center 1)
       t :=
     ((hasDerivAt_id t).prodMk (hasDerivAt_const t (0 : A))).prodMk (hasDerivAt_const t (0 : B))
-  exact hd.unique (hcenter.congr_of_eventuallyEq hc)
+  exact horizontal_fderiv_of_eventuallyEq hF hcenter hc
 
 private theorem
     Smale.StripCoordinates.normalDerivative_eq_snd_fderiv {A B : Type*} [NormedAddCommGroup A]

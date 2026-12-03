@@ -10,7 +10,7 @@ import all Mathlib.Topology.Homotopy.Lifting
 import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
-public import LeanPool.HopfProblem.HomologyOfX.TrianglePeriodFamilyHomologyLattice
+public import LeanPool.HopfProblem.HomologyOfX.IntegerProductRank
 import LeanPool.HopfProblem.Foundations.TriangleRegularBaseFundamentalGroup
 import all LeanPool.HopfProblem.Pi1.FundamentalGroupVanKampen1
 import all LeanPool.HopfProblem.Foundations.TwoOpenTransition

@@ -10,6 +10,7 @@ import all Mathlib.Topology.Homotopy.Lifting
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Foundations.TrianglePeriodFamilyHomologySplitting
 public import LeanPool.HopfProblem.PeriodFamily.Core4
+public import LeanPool.HopfProblem.HomologyOfX.IntegerProductRank
 import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1
@@ -290,10 +291,16 @@ private theorem ThreefoldHomology.Finiteness.finite_pi_int {ι : Type*} [Finite 
   cases h
   exact Module.Finite.pi
 
+/-- The product module structure over the integers is independent of its presentation. -/
+public theorem ThreefoldHomologyFreeProducts.prod_module_eq_canonical {M N : Type*}
+    [AddCommGroup M] [AddCommGroup N] [Module ℤ M] [Module ℤ N]
+    (presentation : Module ℤ (M × N)) : presentation = (Prod.instModule : Module ℤ (M × N)) :=
+  Subsingleton.elim _ _
+
 private theorem ThreefoldHomology.Finiteness.finite_prod_int (M N : Type*) [AddCommGroup M]
     [AddCommGroup N] [Module ℤ M] [Module ℤ N] [Module.Finite ℤ M] [Module.Finite ℤ N]
     [prodModule : Module ℤ (M × N)] : Module.Finite ℤ (M × N) := by
-  have h : prodModule = (Prod.instModule : Module ℤ (M × N)) := Subsingleton.elim _ _
+  have h := ThreefoldHomologyFreeProducts.prod_module_eq_canonical prodModule
   cases h
   exact Module.Finite.prod
 
@@ -307,24 +314,15 @@ private theorem ThreefoldHomologyFreeProducts.free_pi_int {ι : Type*} [Finite �
 private theorem ThreefoldHomologyFreeProducts.free_prod_int (M N : Type*) [AddCommGroup M]
     [AddCommGroup N] [Module ℤ M] [Module ℤ N] [Module.Free ℤ M] [Module.Free ℤ N]
     [prodModule : Module ℤ (M × N)] : Module.Free ℤ (M × N) := by
-  have h : prodModule = (Prod.instModule : Module ℤ (M × N)) := Subsingleton.elim _ _
+  have h := ThreefoldHomologyFreeProducts.prod_module_eq_canonical prodModule
   cases h
   infer_instance
-
-public
-theorem ThreefoldHomologyFreeProducts.finrank_pi_int {ι : Type*} [Fintype ι] (M : ι → Type*)
-    [∀ i, AddCommGroup (M i)] [∀ i, Module ℤ (M i)] [∀ i, Module.Free ℤ (M i)]
-    [∀ i, Module.Finite ℤ (M i)] [piModule : Module ℤ (∀ i, M i)] :
-    Module.finrank ℤ (∀ i, M i) = ∑ i, Module.finrank ℤ (M i) := by
-  have h : piModule = Pi.module ι M ℤ := Subsingleton.elim _ _
-  cases h
-  exact Module.finrank_pi_fintype ℤ
 
 private theorem ThreefoldHomologyFreeProducts.finrank_prod_int (M N : Type*) [AddCommGroup M]
     [AddCommGroup N] [Module ℤ M] [Module ℤ N] [Module.Free ℤ M] [Module.Free ℤ N]
     [Module.Finite ℤ M] [Module.Finite ℤ N] [prodModule : Module ℤ (M × N)] :
     Module.finrank ℤ (M × N) = Module.finrank ℤ M + Module.finrank ℤ N := by
-  have h : prodModule = (Prod.instModule : Module ℤ (M × N)) := Subsingleton.elim _ _
+  have h := ThreefoldHomologyFreeProducts.prod_module_eq_canonical prodModule
   cases h
   exact Module.finrank_prod
 

@@ -11,7 +11,7 @@ import all Mathlib.Topology.Homotopy.Lifting
 import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
-public import LeanPool.HopfProblem.PeriodFamily.Core3
+public import LeanPool.HopfProblem.PeriodFamily.SemidirectGenerators
 import LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.PeriodFamily.PeriodPoint

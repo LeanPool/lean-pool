@@ -56,26 +56,7 @@ private theorem
           Filter.Tendsto (fun t => G t x) Filter.atBot (𝓝 p) ↔
             Filter.Tendsto (fun t => F t x) Filter.atBot (𝓝 p) := by
   obtain ⟨c, -, -, -, heq⟩ := exists_native_flow_time_change hρ hρpos hW F G hF hG x
-  have heq' (t : ℝ) : F t x = G (c t) x := by rw [heq, c.symm_apply_apply]
-  refine ⟨?_, ?_, ?_⟩
-  · ext y
-    constructor
-    · rintro ⟨t, rfl⟩
-      exact ⟨c.symm t, (heq t).symm⟩
-    · rintro ⟨t, rfl⟩
-      exact ⟨c t, (heq' t).symm⟩
-  · intro p
-    constructor
-    · intro h
-      exact (h.comp c.tendsto_atTop).congr (fun t => (heq' t).symm)
-    · intro h
-      exact (h.comp c.symm.tendsto_atTop).congr (fun t => (heq t).symm)
-  · intro p
-    constructor
-    · intro h
-      exact (h.comp c.tendsto_atBot).congr (fun t => (heq' t).symm)
-    · intro h
-      exact (h.comp c.symm.tendsto_atBot).congr (fun t => (heq t).symm)
+  exact Degree.FlowCancellation.range_and_limits_of_time_change c heq
 
 private theorem Degree.FlowTimeChange.exists_orbit_preserving_band_normalization {E M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M]

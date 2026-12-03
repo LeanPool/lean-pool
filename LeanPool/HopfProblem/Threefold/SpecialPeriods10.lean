@@ -9,6 +9,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Elliptic.Core6
+public import LeanPool.HopfProblem.Threefold.MeridianConjugacy
 import all LeanPool.HopfProblem.Lattice.Core1
 import LeanPool.HopfProblem.Foundations.Core2
 import LeanPool.HopfProblem.Pi1.FundamentalGroupVanKampen1
@@ -385,11 +386,12 @@ private theorem SpecialPeriods.Threefold.EllipticGeometry.attaching_log_paramete
   field_simp
   ring
 
-public
-theorem SpecialPeriods.EllipticAttachingMeridians.homotopic_conjugate_map_eq {X : Type*}
-    [TopologicalSpace X] {b : X} {G : Type*} [Group G] {p q : Path b b} (K : Path b b)
+/-- A single commutation relation suffices to identify the images of conjugate loops. -/
+public theorem SpecialPeriods.EllipticAttachingMeridians.homotopic_conjugate_map_eq_of_commute
+    {X : Type*} [TopologicalSpace X] {b : X} {G : Type*} [Group G] {p q : Path b b} (K : Path b b)
     (h : p.Homotopic (K.trans (q.trans K.symm))) (φ : FundamentalGroup X b →* G)
-    (hcomm : ∀ g h : G, Commute g h) :
+    (hcomm : Commute (φ (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk K)))
+      (φ (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk q)))) :
     φ (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) =
       φ (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk q)) := by
   have hclass :
@@ -399,7 +401,7 @@ theorem SpecialPeriods.EllipticAttachingMeridians.homotopic_conjugate_map_eq {X 
         FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk K) :=
     CategoryTheory.End.ext (Path.Homotopic.Quotient.eq.mpr h)
   rw [hclass, map_mul, map_mul, map_inv]
-  exact (hcomm _ _).inv_mul_cancel
+  exact hcomm.inv_mul_cancel
 
 private theorem SpecialPeriods.EllipticAttachingMeridians.LoopSquare.map_whisker_eq {X : Type*}
     [TopologicalSpace X] {a b : X} {G : Type*} [Group G] {p : Path a a} {q : Path b b}
@@ -407,8 +409,8 @@ private theorem SpecialPeriods.EllipticAttachingMeridians.LoopSquare.map_whisker
     (φ : FundamentalGroup X b →* G) (hcomm : ∀ g h : G, Commute g h) :
     φ (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (τ.trans (p.trans τ.symm)))) =
       φ (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk q)) :=
-  SpecialPeriods.EllipticAttachingMeridians.homotopic_conjugate_map_eq (τ.trans S.tail)
-    (S.homotopic_whisker_conjugate τ) φ hcomm
+  SpecialPeriods.EllipticAttachingMeridians.homotopic_conjugate_map_eq_of_commute (τ.trans S.tail)
+    (S.homotopic_whisker_conjugate τ) φ (hcomm _ _)
 
 private abbrev
     SpecialPeriods.Threefold.EllipticGeometry.attachingFullLoop (j : Elliptic.Kind) (s₀ : ℂ)

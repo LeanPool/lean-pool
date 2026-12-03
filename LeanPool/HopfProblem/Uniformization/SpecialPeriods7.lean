@@ -12,6 +12,7 @@ import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.PeriodFamily.Core2
+public import LeanPool.HopfProblem.Uniformization.TrianglePointUniqueness
 import all LeanPool.HopfProblem.Foundations.Core2
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods1
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods2
@@ -692,36 +693,25 @@ private theorem SpecialPeriods.Triangle.centerTwo_norm_add_one : ‖(centerTwo :
   rw [Complex.normSq_eq_norm_sq] at hsq
   nlinarith only [hsq, norm_nonneg ((centerTwo : ℂ) + 1)]
 
-public
-theorem SpecialPeriods.Triangle.complex_eq_of_re_eq_norm_add_one_eq {z w : ℂ} (hr : z.re = w.re)
-    (hz : 0 < z.im) (hw : 0 < w.im) (hn : ‖z + 1‖ = ‖w + 1‖) : z = w := by
-  apply Complex.ext hr
-  apply (sq_eq_sq₀ hz.le hw.le).mp
-  have hsq : Complex.normSq (z + 1) = Complex.normSq (w + 1) := by
-    rw [Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq, hn]
-  simp only [Complex.normSq_apply, Complex.add_re, Complex.one_re, Complex.add_im, Complex.one_im,
-    add_zero, hr] at hsq
-  linarith only [hsq]
+/-- A positive-height point on the circle is determined by its real coordinate. -/
+public theorem SpecialPeriods.Triangle.circle_endpoint_iff (a : ℍ)
+    (ha : ‖(a : ℂ) + 1‖ = 1) (z : ℂ) :
+    (z.re = (a : ℂ).re ∧ 0 < z.im ∧ ‖z + 1‖ = 1) ↔ z = (a : ℂ) := by
+  constructor
+  · rintro ⟨hr, hi, hn⟩
+    exact complex_eq_of_re_eq_norm_add_one_eq hr hi a.im_pos (hn.trans ha.symm)
+  · rintro rfl
+    exact ⟨rfl, a.im_pos, ha⟩
 
 private theorem SpecialPeriods.Triangle.right_circle_endpoint_iff (z : ℂ) :
     (z.re = -1 / 2 ∧ 0 < z.im ∧ ‖z + 1‖ = 1) ↔ z = (centerOne : ℂ) := by
-  constructor
-  · rintro ⟨hr, hi, hn⟩
-    exact
-      complex_eq_of_re_eq_norm_add_one_eq (hr.trans centerOne_coe_re.symm) hi centerOne.im_pos
-        (hn.trans centerOne_norm_add_one.symm)
-  · rintro rfl
-    exact ⟨centerOne_coe_re, centerOne.im_pos, centerOne_norm_add_one⟩
+  rw [← centerOne_coe_re]
+  exact circle_endpoint_iff centerOne centerOne_norm_add_one z
 
 private theorem SpecialPeriods.Triangle.left_circle_endpoint_iff (z : ℂ) :
     (z.re = stripLeft ∧ 0 < z.im ∧ ‖z + 1‖ = 1) ↔ z = (centerTwo : ℂ) := by
-  constructor
-  · rintro ⟨hr, hi, hn⟩
-    exact
-      complex_eq_of_re_eq_norm_add_one_eq (hr.trans centerTwo_coe_re.symm) hi centerTwo.im_pos
-        (hn.trans centerTwo_norm_add_one.symm)
-  · rintro rfl
-    exact ⟨centerTwo_coe_re, centerTwo.im_pos, centerTwo_norm_add_one⟩
+  rw [← centerTwo_coe_re]
+  exact circle_endpoint_iff centerTwo centerTwo_norm_add_one z
 
 private theorem SpecialPeriods.Triangle.mem_frontier_triangleInterior_iff_closedRegion {z : ℂ} :
     z ∈ frontier triangleInterior ↔ z ∈ triangleClosedRegion ∧ z ∉ triangleInterior := by

@@ -13,6 +13,7 @@ import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Threefold.SpecialPeriods5
 public import LeanPool.HopfProblem.CuspFibre.CuspCentralHomology1
+public import LeanPool.HopfProblem.Uniformization.UpperHalfPlaneDenominator
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
 import LeanPool.HopfProblem.Uniformization.HolomorphicCousin
 import all LeanPool.HopfProblem.Foundations.Core2
@@ -5336,15 +5337,15 @@ private def SpecialPeriods.BetaTorsor.primitiveOne (τ : ℍ → ℍ) (μ : ℍ 
 private def SpecialPeriods.BetaTorsor.primitiveTwo (τ : ℍ → ℍ) (μ : ℍ → ℂ) (z : ℍ) : ℂ :=
   SpecialPeriods.betaPrimitiveFour (τ z) (μ z)
 
-public
-theorem SpecialPeriods.BetaTorsor.tau_sub_one_ne_zero_mo1973_17984 (τ : ℍ → ℍ) (z : ℍ) :
-    (τ z : ℂ) - 1 ≠ 0 :=
-  sub_ne_zero.mpr (by simpa only [Complex.ofReal_one] using (τ z).ne_ofReal 1)
+/-- A complex-valued coefficient of a holomorphic upper-half-plane parameter is holomorphic. -/
+public theorem SpecialPeriods.BetaTorsor.holomorphic_coe_parameter {τ : ℍ → ℍ}
+    (hτ : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω τ) : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun z => (τ z : ℂ)) :=
+  UpperHalfPlane.contMDiff_coe.comp hτ
 
 private theorem SpecialPeriods.BetaTorsor.phiOne_holomorphic {τ : ℍ → ℍ} {μ : ℍ → ℂ}
     (hτ : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω τ) (hμ : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω μ) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (phiOne τ μ) := by
-  have ht : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun z => (τ z : ℂ)) := UpperHalfPlane.contMDiff_coe.comp hτ
+  have ht := holomorphic_coe_parameter hτ
   exact
     contMDiff_const.sub
       ((contMDiff_const.mul ((contMDiff_const.sub hμ).pow 2)).div₀ ht (fun z => (τ z).ne_zero))
@@ -5352,13 +5353,13 @@ private theorem SpecialPeriods.BetaTorsor.phiOne_holomorphic {τ : ℍ → ℍ} 
 private theorem SpecialPeriods.BetaTorsor.phiTwo_holomorphic {τ : ℍ → ℍ} {μ : ℍ → ℂ}
     (hτ : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω τ) (hμ : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω μ) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (phiTwo τ μ) := by
-  have ht : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun z => (τ z : ℂ)) := UpperHalfPlane.contMDiff_coe.comp hτ
+  have ht := holomorphic_coe_parameter hτ
   exact contMDiff_const.sub ((contMDiff_const.mul (hμ.pow 2)).div₀ ht (fun z => (τ z).ne_zero))
 
 private theorem SpecialPeriods.BetaTorsor.primitiveOne_holomorphic {τ : ℍ → ℍ} {μ : ℍ → ℂ}
     (hτ : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω τ) (hμ : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω μ) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (primitiveOne τ μ) := by
-  have ht : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun z => (τ z : ℂ)) := UpperHalfPlane.contMDiff_coe.comp hτ
+  have ht := holomorphic_coe_parameter hτ
   have ha :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω
       (fun z => 6 * ((τ z : ℂ) - 1 + μ z) ^ 2 / ((τ z : ℂ) * ((τ z : ℂ) - 1))) :=
@@ -5373,7 +5374,7 @@ private theorem SpecialPeriods.BetaTorsor.primitiveOne_holomorphic {τ : ℍ →
 private theorem SpecialPeriods.BetaTorsor.primitiveTwo_holomorphic {τ : ℍ → ℍ} {μ : ℍ → ℂ}
     (hτ : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω τ) (hμ : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω μ) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (primitiveTwo τ μ) := by
-  have ht : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun z => (τ z : ℂ)) := UpperHalfPlane.contMDiff_coe.comp hτ
+  have ht := holomorphic_coe_parameter hτ
   have ha : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun z => 6 * ((τ z : ℂ) + μ z) ^ 2 / (τ z : ℂ)) :=
     (contMDiff_const.mul ((ht.add hμ).pow 2)).div₀ ht (fun z => (τ z).ne_zero)
   have hb : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun z => 6 * (1 - (τ z : ℂ) - μ z) ^ 2 / (τ z : ℂ)) :=

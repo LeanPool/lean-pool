@@ -12,6 +12,7 @@ import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Pi1.ThreefoldOverlapMappingTorus2
 public import LeanPool.HopfProblem.HomologyOfX.ThreefoldHomology2
+public import LeanPool.HopfProblem.PeriodFamily.SemidirectGenerators
 import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1
@@ -3135,23 +3136,6 @@ private theorem
             (Meridians.compatibleRegularFundamentalGroupEquiv_meridianClass b)).trans
         (markedSemidirectReparametrization_inr P h₁ h₂ (FreeGroup.of b)))
 
-public
-theorem PeriodFamily.freeSemidirect_subgroup_eq_top {N α : Type*} [Group N]
-    (φ : FreeGroup α →* MulAut N) (S : Subgroup (N ⋊[φ] FreeGroup α))
-    (hN : ∀ n, SemidirectProduct.inl n ∈ S)
-    (hG : ∀ a, SemidirectProduct.inr (FreeGroup.of a) ∈ S) : S = ⊤ := by
-  have hc :
-    (⊤ : Subgroup (FreeGroup α)) ≤
-      S.comap (SemidirectProduct.inr : FreeGroup α →* N ⋊[φ] FreeGroup α) := by
-    rw [← FreeGroup.closure_range_of α]
-    apply (Subgroup.closure_le _).mpr
-    rintro _ ⟨a, rfl⟩
-    exact hG a
-  apply top_unique
-  intro x _
-  rw [← SemidirectProduct.inl_left_mul_inr_right x]
-  exact S.mul_mem (hN x.left) (hc (Subgroup.mem_top x.right))
-
 private def PeriodFamily.markedRegularFundamentalGroupGenerators (P : HolomorphicPeriodMap ℂ ℍ)
     (h₁ : ∀ z : ℍ, P.point (SpecialPeriods.Triangle.generatorOneSL • z) = (P.point z).step₁)
     (h₂ : ∀ z : ℍ, P.point (SpecialPeriods.Triangle.generatorTwoSL • z) = (P.point z).step₂) :
@@ -3167,6 +3151,18 @@ private def PeriodFamily.markedRegularFundamentalGroupGenerators (P : Holomorphi
         ((regularData P h₁ h₂)).sectionFundamentalGroupHom
           (PeriodFamily.Meridians.normalizedRegularMeridianBasepoint)
           (Meridians.compatibleRegularMeridianClass b))
+
+/-- Transport the lattice-and-free-generator criterion along a multiplicative equivalence. -/
+public theorem PeriodFamily.subgroup_eq_top_of_freeSemidirect_image {Γ N α : Type*}
+    [Group Γ] [Group N] {φ : FreeGroup α →* MulAut N} (e : Γ ≃* (N ⋊[φ] FreeGroup α))
+    (S : Subgroup Γ) (hN : ∀ n, SemidirectProduct.inl n ∈ S.map e.toMonoidHom)
+    (hG : ∀ a, SemidirectProduct.inr (FreeGroup.of a) ∈ S.map e.toMonoidHom) : S = ⊤ := by
+  have hmap := freeSemidirect_subgroup_eq_top φ (S.map e.toMonoidHom) hN hG
+  apply top_unique
+  intro γ _
+  have hγ : e γ ∈ S.map e.toMonoidHom := by rw [hmap]; trivial
+  obtain ⟨δ, hδ, he⟩ := hγ
+  exact e.injective he ▸ hδ
 
 private theorem
     PeriodFamily.markedRegularFundamentalGroup_subgroup_eq_top (P : HolomorphicPeriodMap ℂ ℍ)
@@ -3190,26 +3186,18 @@ private theorem
           S) :
     S = ⊤ := by
   let e := markedRegularFundamentalGroupEquiv P h₁ h₂
-  have hmap : S.map e.toMonoidHom = ⊤ := by
-    apply freeSemidirect_subgroup_eq_top
-    · intro v
-      exact
-        ⟨((regularData P h₁ h₂)).latticeFundamentalGroupHom
-            (PeriodFamily.Meridians.normalizedRegularMeridianBasepoint) v,
-          hL v, markedRegularFundamentalGroupEquiv_lattice P h₁ h₂ v⟩
-    · intro b
-      exact
-        ⟨((regularData P h₁ h₂)).sectionFundamentalGroupHom
-            (PeriodFamily.Meridians.normalizedRegularMeridianBasepoint)
-            (Meridians.compatibleRegularMeridianClass b),
-          hM b, markedRegularFundamentalGroupEquiv_meridian P h₁ h₂ b⟩
-  apply top_unique
-  intro γ _
-  have hγ : e γ ∈ S.map e.toMonoidHom := by
-    rw [hmap]
-    trivial
-  obtain ⟨δ, hδ, he⟩ := hγ
-  exact e.injective he ▸ hδ
+  apply subgroup_eq_top_of_freeSemidirect_image e S
+  · intro v
+    exact
+      ⟨((regularData P h₁ h₂)).latticeFundamentalGroupHom
+          (PeriodFamily.Meridians.normalizedRegularMeridianBasepoint) v,
+        hL v, markedRegularFundamentalGroupEquiv_lattice P h₁ h₂ v⟩
+  · intro b
+    exact
+      ⟨((regularData P h₁ h₂)).sectionFundamentalGroupHom
+          (PeriodFamily.Meridians.normalizedRegularMeridianBasepoint)
+          (Meridians.compatibleRegularMeridianClass b),
+        hM b, markedRegularFundamentalGroupEquiv_meridian P h₁ h₂ b⟩
 
 private theorem PeriodFamily.markedRegularFundamentalGroup_generators_closure
     (P : HolomorphicPeriodMap ℂ ℍ)

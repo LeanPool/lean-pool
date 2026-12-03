@@ -10,7 +10,7 @@ import all Mathlib.Topology.Homotopy.Lifting
 import all LeanPool.HopfProblem.CuspFibre.CuspCentralHomology2
 
 public import LeanPool.HopfProblem.InternalPrelude
-public import LeanPool.HopfProblem.Elliptic.Core5
+public import LeanPool.HopfProblem.Elliptic.BoundaryKernel
 import all LeanPool.HopfProblem.Foundations.TriangleRegularBaseFundamentalGroup
 import all LeanPool.HopfProblem.Uniformization.SpecialPeriods2
 import all LeanPool.HopfProblem.Uniformization.TriangleUniformizationGluing
