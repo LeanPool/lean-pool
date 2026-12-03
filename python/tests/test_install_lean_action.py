@@ -52,14 +52,19 @@ def _script() -> str:
 
 
 def _run(
-    tmp_path: Path, curl_failures: int = 0, lean_failures: int = 0
+    tmp_path: Path,
+    curl_failures: int = 0,
+    lean_failures: int = 0,
+    *,
+    manifest: bool = True,
 ) -> tuple[int, str, str, list[str]]:
     """Run the action's script with fake downloads.
 
     Args:
-        tmp_path: Directory for the fake home, tools and state.
+        tmp_path: Directory for the checkout, the fake home, tools and state.
         curl_failures: How many installer downloads fail before one succeeds.
         lean_failures: How many toolchain downloads fail before one succeeds.
+        manifest: Whether the checkout has a ``lake-manifest.json``.
 
     Returns:
         The exit status, the output, the content of ``GITHUB_PATH`` and the
@@ -72,6 +77,8 @@ def _run(
         (binaries / name).chmod(0o755)
     (tmp_path / "curl_failures").write_text(str(curl_failures))
     (tmp_path / "lean_failures").write_text(str(lean_failures))
+    if manifest:
+        (tmp_path / "lake-manifest.json").write_text("{}")
     home = tmp_path / "home"
     home.mkdir()
     github_path = tmp_path / "github_path"
@@ -138,6 +145,16 @@ def test_three_failures_fail_the_step(
     assert path == ""
     assert waited == ["30", "60"]
     assert "::error::" in output
+
+
+def test_a_checkout_without_a_manifest_installs_nothing(tmp_path: Path) -> None:
+    """Lake would resolve the dependencies afresh and build against other pins."""
+    status, output, path, waited = _run(tmp_path, manifest=False)
+    assert status != 0
+    assert "lake-manifest.json" in output
+    assert path == ""
+    assert waited == []
+    assert not (tmp_path / "home/.elan").exists()
 
 
 def _jobs() -> list[tuple[str, str, list[dict]]]:

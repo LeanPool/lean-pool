@@ -12,6 +12,12 @@ runs:
       shell: bash
       run: |
         set -uo pipefail
+        # Without the manifest Lake resolves the dependencies afresh and
+        # writes one, so the job would build against unpinned revisions.
+        if [ ! -f lake-manifest.json ]; then
+          echo "::error::No lake-manifest.json found; run lake update to generate it."
+          exit 1
+        fi
         install() {
           # elan-init fetches elan; the two version commands make elan fetch
           # the pinned toolchain, so a retry covers both downloads.
