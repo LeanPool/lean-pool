@@ -9,6 +9,7 @@ module
 public import LeanPool.CutoffRigidity.ConvexInteractionTheorem
 public import LeanPool.CutoffRigidity.EuclideanGaussianSplitting
 public import LeanPool.CutoffRigidity.Friedrichs.FormContraction
+public import LeanPool.CutoffRigidity.Friedrichs.ChartRepresentatives
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionConservativity
 public import LeanPool.CutoffRigidity.Friedrichs.DiffusionResolventLaplace
 public import LeanPool.CutoffRigidity.EllipticRegularity.GlobalHigherRegularity
@@ -51,7 +52,8 @@ Main declarations: `CutoffRigidity.normalized_convexInteraction_theorem`,
   `CutoffRigidity.Riemann.Diff.FormData.resolvent_eq_laplace`,
   `CutoffRigidity.Riemann.Diff.diffusion_resolvent_laplace`,
   `CutoffRigidity.Riemann.Diff.global_regularity`,
-  `CutoffRigidity.Riemann.Diff.weak_solution_smooth`
+  `CutoffRigidity.Riemann.Diff.weak_solution_smooth`, `CutoffRigidity.Riemann.Diff.locL2_chart`,
+  `CutoffRigidity.Riemann.Diff.exists_smooth_of_chart_smooth`
 Tags: curvature, spectral-gap, gaussian-factorization, gibbs-measures
 MSC: 60J60, 47D07, 53C21
 -/
