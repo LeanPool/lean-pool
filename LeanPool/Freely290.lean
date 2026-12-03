@@ -15,6 +15,6 @@ Source: doi:10.5281/zenodo.24570786, url:https://github.com/vchangv520-lgtm/free
 Authors: Chang Su
 Status: verified
 Main declarations: `Freely290.strong290`, `Freely290.weak290`
-Tags: quadratic forms, universal quadratic forms, lattices, escalator lattices, certified computation
+Tags: quadratic forms, universal quadratic forms, lattices, escalator lattices, certificates
 MSC: 11E12, 11E20
 -/

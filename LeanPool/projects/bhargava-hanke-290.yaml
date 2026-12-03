@@ -44,7 +44,7 @@ tags:
 - universal quadratic forms
 - lattices
 - escalator lattices
-- certified computation
+- certificates
 msc:
 - '11E12'
 - '11E20'
