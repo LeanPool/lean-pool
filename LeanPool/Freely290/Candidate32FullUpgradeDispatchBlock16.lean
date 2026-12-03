@@ -32,7 +32,7 @@ variable {M : Type*} [AddCommGroup M]
 
 theorem candidate32FullUpgradeDispatchBlock16 {Q : QuadraticForm ℤ M} (hQ : ∀ x, 0 ≤ Q x)
     (hchecks : Checks Q critical)
-    (openCases :
+    (_ :
       ∀ i : Fin 481,
         candidate32FullUpgradeRemainingTarget i = true → Candidate32TargetConclusion Q i)
     (j : Fin 16) (hj : 256 + j.val < 481) :

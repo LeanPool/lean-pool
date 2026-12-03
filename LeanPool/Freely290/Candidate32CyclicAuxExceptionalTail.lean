@@ -28,7 +28,8 @@ def candidate32CyclicAuxExceptionalTail (c : OneTwoFiveNeighborThirtyTwoUpgradeC
     (largeCost : long.all (fun h ↦ decide (Candidate32PrimeSource (-((t*h^2:ℕ):ℤ)) ∧
       (t*h^2+168)/169≤big))=true)
     (largeCover : cyclicNormShiftCover 2436 candidate32CyclicAuxWord (fun h ↦ t*h^2) long=2^2436-1)
-    (sparse : ∀ n, n<big → n%31668=5278 ∨ n%31668=26390 → Represents (oneTwoFiveNeighborThirtyTwoUpgradeForm c) n) :
+    (sparse : ∀ n, n < big → n % 31668 = 5278 ∨ n % 31668 = 26390 →
+      Represents (oneTwoFiveNeighborThirtyTwoUpgradeForm c) n) :
     PeriodicShiftTailRepresentation (oneTwoFiveNeighborThirtyTwoUpgradeMatrix c) where
   period := 1
   period_pos := by decide
@@ -55,7 +56,9 @@ def candidate32CyclicAuxExceptionalTail (c : OneTwoFiveNeighborThirtyTwoUpgradeC
         have hzero := Nat.mod_eq_zero_of_dvd h13
         omega
       · apply oneTwoFiveNeighborThirtyTwoUpgrade_represents_of_seed
-        have h3 : ¬13∣3*n := by intro hd;exact (Nat.Prime.dvd_mul (by decide : Nat.Prime 13)).mp hd |>.elim (by decide) h13
+        have h3 : ¬13 ∣ 3 * n := by
+          intro hd
+          exact (Nat.Prime.dvd_mul (by decide : Nat.Prime 13)).mp hd |>.elim (by decide) h13
         apply candidate32Auxiliary_rep (oneTwoTwoCross_represents_of_not_dvd_thirteen h3)
         unfold candidate32AuxiliaryGood PrimeCosetLocalGood
         have good : (3*(n:ℤ))%609=0 := by omega

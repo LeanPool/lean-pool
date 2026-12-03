@@ -287,16 +287,16 @@ private theorem splitPrime26Depth64D3D7FourteenMaskWindowR1024Group00Valid :
   by decide +kernel
 
 private theorem splitPrime26Depth64D3D7FourteenMaskWindowR1024Group00Guard
-    (n : ℕ) (hs : Squarefree n) (hz : true=true → n%16=14) :
-    splitPrime26Depth64D3D7FourteenMaskRequired.testBit (n%1344)=true := by
-  let r : Fin 1344 := ⟨n%1344,Nat.mod_lt _ (by decide)⟩
+    (n : ℕ) (hs : Squarefree n) (hz : true = true → n % 16 = 14) :
+    splitPrime26Depth64D3D7FourteenMaskRequired.testBit (n % 1344) = true := by
+  let r : Fin 1344 := ⟨n % 1344, Nat.mod_lt _ (by decide)⟩
   have hsf : Squarefree (Nat.gcd r.val 1344) := by
     dsimp [r]
     rw [← Nat.gcd_rec]
     exact hs.squarefree_of_dvd (Nat.gcd_dvd_right 1344 n)
-  have hzone : r.val%16=14 := by
+  have hzone : r.val % 16 = 14 := by
     dsimp [r]
-    rw [Nat.mod_mod_of_dvd n (by decide : 16∣1344)]
+    rw [Nat.mod_mod_of_dvd n (by decide : 16 ∣ 1344)]
     exact hz rfl
   exact (splitPrime26Depth64D3D7FourteenMaskGuardValid r).trans
     (splitPrime26Depth64D3D7FourteenMaskGuard_of_squarefree r hsf hzone)

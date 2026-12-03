@@ -82,7 +82,7 @@ def candidate32CyclicNaturalExceptionalTail {A T : Matrix (Fin 4) (Fin 4) ℤ} (
     · cases he : extra (which s) with
       | false => simp [he] at h
       | true =>
-        simp only [he, if_true] at h
+        simp only [he, ite_true] at h
         have hz := smallExceptionMask_mem [203] h
         simp only [List.mem_singleton] at hz
         have hm := exceptional s he

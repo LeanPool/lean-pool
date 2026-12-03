@@ -65,7 +65,7 @@ private theorem candidate26Aux14SharedWindow292Cover :
   by decide +kernel
 
 private theorem candidate26Aux14SharedWindow292Result {n : ℕ}
-    (hs : Squarefree n) (hz : n%16=14) (hc : n∉critical) :
+    (hs : Squarefree n) (hz : n % 16 = 14) (hc : n ∉ critical) :
     Represents candidate26Aux14SharedWindow292C.matrix.toQuadraticForm' n := by
   let r : Fin 1344 := ⟨n%1344,Nat.mod_lt _ (by decide)⟩
   let z := ShiftMaskRow.select candidate26Aux14SharedWindow292Rows r.val

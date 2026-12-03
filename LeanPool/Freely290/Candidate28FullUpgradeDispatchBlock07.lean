@@ -22,7 +22,7 @@ namespace Freely290
 
 theorem candidate28FullUpgradeDispatchBlock07 {M : Type*} [AddCommGroup M]
     {Q : QuadraticForm ℤ M} (other : SplitPrimeOtherSeeds Q) (hchecks : Checks Q critical)
-    (rest : ∀ i ∈ candidate28FullUpgradeRemainingTargets, Candidate28TargetConclusion Q i)
+    (_ : ∀ i ∈ candidate28FullUpgradeRemainingTargets, Candidate28TargetConclusion Q i)
     (j : Fin 12) (hj : 84 + j.val < 259) :
     Candidate28TargetConclusion Q ⟨84 + j.val, hj⟩ :=
   by
