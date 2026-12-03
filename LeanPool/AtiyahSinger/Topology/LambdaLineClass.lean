@@ -19,7 +19,9 @@ with the given line. Their continuity is checked in the original finite
 wedge-sum topology. Thus the alternating class of the line is one minus
 its original K class, with the exterior convention used by the Thom symbol.
 
-Source: SG III.12, Lemma 12.3 and the line calculation underlying (12.11).
+This is the rank-one specialization of the alternating class in *Spin Geometry*,
+III.12, Lemma 12.3, carried out over a compact Hausdorff base. The formal proof
+of the inverse Todd formula uses this calculation.
 -/
 
 @[expose] public noncomputable section
@@ -35,7 +37,8 @@ variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]
   (E : X → Type*) [∀ x, AddCommGroup (E x)] [∀ x, Module ℂ (E x)]
   [TopologicalSpace (TotalSpace Unit E)] [IsFiniteRank E]
 
-/-- The alternating exterior class of a line is the unit minus the class of that same line. -/
+/-- Over a compact Hausdorff base, the alternating exterior class of a line bundle is the unit
+minus the class of the line bundle. -/
 theorem lambdaMinusOne_eq_one_sub_of_finrank_eq_one
     (hline : ∀ x, Module.finrank ℂ (E x) = 1) :
     lambdaMinusOne E =

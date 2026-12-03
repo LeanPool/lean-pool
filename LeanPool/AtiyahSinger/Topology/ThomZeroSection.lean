@@ -22,9 +22,11 @@ class of the even and odd exterior bundles of E itself. Using exterior
 powers of the dual would give a different formula; the present definition
 retains SG's wedge-minus-contraction convention.
 
-The base is compact Hausdorff, as in the source lemma. Its zero section is
-proper, so compact-support pullback is defined. Exterior direct-sum
-isomorphisms also give multiplicativity of the alternating class.
+The Lean formula extends the lemma from fixed-rank complex bundles over
+compact manifolds to compact Hausdorff bases and bundles of possibly
+varying finite rank. The zero section is proper, so compact-support pullback
+is defined. Exterior direct-sum isomorphisms also give multiplicativity of
+the alternating class.
 -/
 
 @[expose] public noncomputable section
@@ -69,7 +71,9 @@ theorem lambdaMinusOne_sum
   simp only [map_sub, AddMonoidHom.sub_apply]
   abel
 
-/-- SG Lemma 12.3: the actual zero-section pullback of the Thom image is the exterior product. -/
+/-- The zero-section pullback of the Thom image is multiplication by the alternating exterior
+class. This extends *Spin Geometry*, III.12, Lemma 12.3, from fixed-rank bundles over compact
+manifolds to bundles of possibly varying finite rank over compact Hausdorff bases. -/
 theorem zeroSectionPullback_supportedThomHom (h : ContinuousHermitianMetric E)
     (a : CompactSupportKZero X) :
     let i : C(X, TotalSpace Unit E) := ⟨fun x ↦ ⟨x, 0⟩, continuous_zero_section E⟩

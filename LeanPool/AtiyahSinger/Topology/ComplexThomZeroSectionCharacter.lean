@@ -19,7 +19,9 @@ alternating exterior class. This uses the same zero section in supported K-theor
 and in singular cohomology; it does not cancel the Euler class or infer supported
 equality from ordinary equality.
 
-Source: SG III.12, Lemma 12.3 and the zero-section part of the Thom character argument.
+The character argument in *Spin Geometry*, III.12, uses Lemma 12.3 over
+compact manifolds. This formula uses the extension of that zero-section
+identity to compact Hausdorff bases, with fixed complex rank for the character.
 -/
 
 @[expose] public noncomputable section
@@ -32,7 +34,9 @@ universe u
 
 attribute [local instance] t2Space_totalSpace locallyCompactSpace_totalSpace
 
-/-- Restriction of the original supported Thom character is the character of its exterior class. -/
+/-- Restriction of the supported Thom character is the character of the alternating exterior
+class for a fixed-rank bundle over a compact Hausdorff base. This uses the extension of
+*Spin Geometry*, III.12, Lemma 12.3, from compact manifolds to compact Hausdorff bases. -/
 theorem zeroSectionPullback_compactSupportChernCharacter_supportedThom_unit
     {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X]
     {E : X → Type u} [∀ x, AddCommGroup (E x)] [∀ x, Module ℂ (E x)]
