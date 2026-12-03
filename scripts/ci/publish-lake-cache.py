@@ -72,8 +72,13 @@ class Container:
         name: str = "",
         query: dict[str, str] | None = None,
         upload: tuple[Path, str] | None = None,
+        missing_ok: bool = False,
     ) -> bytes:
-        """Send one request, retrying throttling, server errors and lost connections."""
+        """Send one request, retrying throttling, server errors and lost connections.
+
+        With `missing_ok`, a 404 counts as success: a retried deletion finds
+        the blob gone when the first attempt's reply was lost.
+        """
         url = f"{self.url}/{urllib.parse.quote(name)}" if name else self.url
         if query:
             url += "?" + urllib.parse.urlencode(query)
@@ -81,6 +86,8 @@ class Container:
             try:
                 return self.attempt(method, url, upload)
             except urllib.error.HTTPError as error:
+                if error.code == 404 and missing_ok:
+                    return b""
                 if error.code not in RETRIED_STATUSES or attempt == ATTEMPTS:
                     detail = error.read()[:500].decode(errors="replace")
                     message = f"{method} {name or '(container)'}: HTTP {error.code}"
@@ -138,8 +145,8 @@ class Container:
         return self.send("GET", name)
 
     def delete(self, name: str) -> None:
-        """Delete the blob `name`."""
-        self.send("DELETE", name)
+        """Delete the blob `name`, if it still exists."""
+        self.send("DELETE", name, missing_ok=True)
 
 
 def run_parallel(action: Callable[..., object], items: Iterable[object]) -> None:

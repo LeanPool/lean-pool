@@ -55,6 +55,8 @@ class FakeContainer:
     requests: list[tuple[str, str]] = field(default_factory=list)
     failures: dict[tuple[str, str], list[int]] = field(default_factory=dict)
     page_size: int = 2
+    # Requests carried out whose reply is lost: the client sees a 503.
+    lost_replies: set[tuple[str, str]] = field(default_factory=set)
 
 
 def make_handler(state: FakeContainer) -> type[BaseHTTPRequestHandler]:
@@ -108,8 +110,14 @@ def make_handler(state: FakeContainer) -> type[BaseHTTPRequestHandler]:
 
         def do_DELETE(self) -> None:
             name, _ = self.blob_name()
-            if self.admit("DELETE", name):
-                self.reply(202 if state.blobs.pop(name, None) else 404)
+            if not self.admit("DELETE", name):
+                return
+            deleted = state.blobs.pop(name, None)
+            if ("DELETE", name) in state.lost_replies:
+                state.lost_replies.discard(("DELETE", name))
+                self.reply(503)
+            else:
+                self.reply(202 if deleted else 404)
 
     return Handler
 
@@ -268,6 +276,22 @@ def test_collects_expired_maps_and_unused_artifacts(
         ["recent.jsonl", "newest.jsonl"]
         + [blob(name).split("/")[-1] for name in (shared, current, fresh)]
     )
+
+
+def test_a_deletion_whose_reply_was_lost_succeeds(
+    publisher: ModuleType, served: tuple[FakeContainer, str]
+) -> None:
+    """The retry finds the blob already gone, which is what was asked."""
+    state, url = served
+    put_map(state, "newest", 0, artifact(1))
+    put_artifacts(state, timedelta(days=40), artifact(1), artifact(2))
+    state.lost_replies.add(("DELETE", blob(artifact(2))))
+
+    publisher.collect_garbage(publisher.Container(url, TOKEN), SCOPE, 30, NOW)
+
+    assert state.requests.count(("DELETE", blob(artifact(2)))) == 2
+    assert blob(artifact(2)) not in state.blobs
+    assert blob(artifact(1)) in state.blobs
 
 
 def test_keeps_the_newest_map_however_old(

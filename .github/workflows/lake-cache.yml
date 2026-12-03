@@ -106,10 +106,11 @@ jobs:
       fail-fast: true
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
+      # The workflow's own commit, which is the planned revision: the plan job
+      # read it from the same default checkout.
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          ref: ${{ needs.plan.outputs.revision }}
           # `lake cache get` walks back through history to the last publication.
           fetch-depth: 0
           persist-credentials: false
@@ -118,11 +119,7 @@ jobs:
         uses: ./.github/actions/free-disk-space
 
       - name: Install Lean
-        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
-        with:
-          auto-config: false
-          use-github-cache: false
-          use-mathlib-cache: false
+        uses: ./.github/actions/install-lean
 
       - name: Configure the cache services
         env:
