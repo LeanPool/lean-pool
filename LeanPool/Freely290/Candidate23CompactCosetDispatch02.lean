@@ -37,7 +37,12 @@ theorem candidate23CompactCosetDispatch02 {M : Type*} [AddCommGroup M]
   · exact candidate23ClosedSeedQuadTarget067_universal_of_comp hQ hc f hf
   · exact candidate23ClosedTernarySubforms_universal_of_comp 61 hQ hc f hf
   · exact candidate23ClosedTernarySubforms_universal_of_comp 62 hQ hc f hf
-  · exact candidate23IndexedGrouped054Micro_universal_of_comp 19 hc f hf
+  · apply candidate23IndexedGrouped054Micro_universal_of_comp 19 hc f
+    have indexMatches : (candidate23IndexedGrouped054MicroEntry 19).target.val = 70 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped054MicroEntry 19).target = ⟨64 + 6, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate23ClosedTernarySubforms_universal_of_comp 63 hQ hc f hf
   · exact candidate23ClosedTernarySubforms_universal_of_comp 64 hQ hc f hf
   · exact candidate23ClosedTernarySubforms_universal_of_comp 65 hQ hc f hf

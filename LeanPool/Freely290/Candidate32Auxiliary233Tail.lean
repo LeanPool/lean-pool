@@ -33,7 +33,7 @@ def candidate32Auxiliary233Tail : PeriodicShiftTailRepresentation candidate32Aux
     have h4 : r.val%4 ≠ 0 := by change (n%5124)%4 ≠ 0;omega
     obtain ⟨hp,hl⟩ := candidate32Auxiliary233Checked r h4
     have hv : v ≤ 169*n := by change (v+168)/169 ≤ n at hb;omega
-    have he : (k:ℤ) = 169*(n:ℤ)-(v:ℤ) := by dsimp only [k];rw [Nat.cast_sub hv];push_cast <;> rfl
+    have he : (k:ℤ) = 169*(n:ℤ)-(v:ℤ) := by dsimp only [k];rw [Nat.cast_sub hv];push_cast; rfl
     have hg : Candidate32PrimeSource (k:ℤ) := by
       unfold Candidate32PrimeSource at hp ⊢
       have hd : (3*(k:ℤ))%169=(3*(-(v:ℤ)))%169 := by omega

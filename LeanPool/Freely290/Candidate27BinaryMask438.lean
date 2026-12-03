@@ -123,7 +123,7 @@ private theorem candidate27BinaryMask438Mask0Valid (r : Fin 520)
   have he :
     37 * ((37 * (1 : ℤ)) * (r.val : ℤ) - ((2177 * 1 ^ 2 : ℕ) : ℤ)) =
       1369 * (r.val : ℤ) - 80549 :=
-    by norm_num <;> ring
+    by norm_num; ring
   rw [he]
   exact h
 
@@ -153,7 +153,7 @@ private theorem candidate27BinaryMask438Mask1Valid (r : Fin 520)
   have he :
     37 * ((37 * (4 : ℤ)) * (r.val : ℤ) - ((2177 * 1 ^ 2 : ℕ) : ℤ)) =
       5476 * (r.val : ℤ) - 80549 :=
-    by norm_num <;> ring
+    by norm_num; ring
   rw [he]
   exact h
 
@@ -182,7 +182,7 @@ private theorem candidate27BinaryMask438Mask2Valid (r : Fin 520)
   have he :
     37 * ((37 * (1 : ℤ)) * (r.val : ℤ) - ((2177 * 2 ^ 2 : ℕ) : ℤ)) =
       1369 * (r.val : ℤ) - 322196 :=
-    by norm_num <;> ring
+    by norm_num; ring
   rw [he]
   exact h
 
@@ -211,7 +211,7 @@ private theorem candidate27BinaryMask438Mask3Valid (r : Fin 520)
   have he :
     37 * ((37 * (4 : ℤ)) * (r.val : ℤ) - ((2177 * 3 ^ 2 : ℕ) : ℤ)) =
       5476 * (r.val : ℤ) - 724941 :=
-    by norm_num <;> ring
+    by norm_num; ring
   rw [he]
   exact h
 
@@ -240,7 +240,7 @@ private theorem candidate27BinaryMask438Mask4Valid (r : Fin 520)
   have he :
     37 * ((37 * (4 : ℤ)) * (r.val : ℤ) - ((2177 * 5 ^ 2 : ℕ) : ℤ)) =
       5476 * (r.val : ℤ) - 2013725 :=
-    by norm_num <;> ring
+    by norm_num; ring
   rw [he]
   exact h
 
@@ -269,7 +269,7 @@ private theorem candidate27BinaryMask438Mask5Valid (r : Fin 520)
   have he :
     37 * ((37 * (4 : ℤ)) * (r.val : ℤ) - ((2177 * 13 ^ 2 : ℕ) : ℤ)) =
       5476 * (r.val : ℤ) - 13612781 :=
-    by norm_num <;> ring
+    by norm_num; ring
   rw [he]
   exact h
 

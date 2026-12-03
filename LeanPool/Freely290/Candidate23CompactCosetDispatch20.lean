@@ -37,35 +37,100 @@ theorem candidate23CompactCosetDispatch20 {M : Type*} [AddCommGroup M]
     Universal Q := by
   fin_cases t
   · exact candidate23CyclicGrouped494Small_universal_of_comp 8 hc f hf
-  · exact candidate23IndexedGrouped054Medium_universal_of_comp 45 hc f hf
+  · apply candidate23IndexedGrouped054Medium_universal_of_comp 45 hc f
+    have indexMatches : (candidate23IndexedGrouped054MediumEntry 45).target.val = 641 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped054MediumEntry 45).target = ⟨640 + 1, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate23IndexedGrouped042Medium_universal_of_comp 58 hc f hf
   · exact candidate23IndexedGrouped042Medium_universal_of_comp 59 hc f hf
   · exact candidate23FullUpgradeQuadTarget644_universal_of_comp hQ hc f hf
-  · exact candidate23IndexedGrouped054Medium_universal_of_comp 46 hc f hf
-  · exact candidate23IndexedGrouped054Medium_universal_of_comp 47 hc f hf
+  · apply candidate23IndexedGrouped054Medium_universal_of_comp 46 hc f
+    have indexMatches : (candidate23IndexedGrouped054MediumEntry 46).target.val = 645 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped054MediumEntry 46).target = ⟨640 + 5, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
+  · apply candidate23IndexedGrouped054Medium_universal_of_comp 47 hc f
+    have indexMatches : (candidate23IndexedGrouped054MediumEntry 47).target.val = 646 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped054MediumEntry 47).target = ⟨640 + 6, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate23IndexedGrouped110Small_universal_of_comp 26 hc f hf
-  · exact candidate23IndexedGrouped054Medium_universal_of_comp 48 hc f hf
-  · exact candidate23IndexedGrouped070Medium_universal_of_comp 124 hc f hf
+  · apply candidate23IndexedGrouped054Medium_universal_of_comp 48 hc f
+    have indexMatches : (candidate23IndexedGrouped054MediumEntry 48).target.val = 648 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped054MediumEntry 48).target = ⟨640 + 8, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
+  · apply candidate23IndexedGrouped070Medium_universal_of_comp 124 hc f
+    have indexMatches : (candidate23IndexedGrouped070MediumEntry 124).target.val = 649 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped070MediumEntry 124).target = ⟨640 + 9, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate23CyclicGrouped182Small_universal_of_comp 12 hc f hf
   · exact candidate23IndexedGrouped110Small_universal_of_comp 27 hc f hf
-  · exact candidate23IndexedGrouped054Medium_universal_of_comp 49 hc f hf
-  · exact candidate23IndexedGrouped054Medium_universal_of_comp 50 hc f hf
+  · apply candidate23IndexedGrouped054Medium_universal_of_comp 49 hc f
+    have indexMatches : (candidate23IndexedGrouped054MediumEntry 49).target.val = 652 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped054MediumEntry 49).target = ⟨640 + 12, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
+  · apply candidate23IndexedGrouped054Medium_universal_of_comp 50 hc f
+    have indexMatches : (candidate23IndexedGrouped054MediumEntry 50).target.val = 653 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped054MediumEntry 50).target = ⟨640 + 13, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate23IndexedDivisible042Small_universal_of_comp 16 hc f hf
   · exact candidate23IndexedGrouped110Small_universal_of_comp 28 hc f hf
-  · exact candidate23IndexedGrouped054Medium_universal_of_comp 51 hc f hf
+  · apply candidate23IndexedGrouped054Medium_universal_of_comp 51 hc f
+    have indexMatches : (candidate23IndexedGrouped054MediumEntry 51).target.val = 656 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped054MediumEntry 51).target = ⟨640 + 16, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate23IndexedGrouped042Medium_universal_of_comp 60 hc f hf
   · exact candidate23CyclicGrouped286Small_universal_of_comp 22 hc f hf
-  · exact candidate23IndexedGrouped054Medium_universal_of_comp 52 hc f hf
+  · apply candidate23IndexedGrouped054Medium_universal_of_comp 52 hc f
+    have indexMatches : (candidate23IndexedGrouped054MediumEntry 52).target.val = 659 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped054MediumEntry 52).target = ⟨640 + 19, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate23CyclicGrouped286Small_universal_of_comp 23 hc f hf
   · exact candidate23IndexedGrouped066Small_universal_of_comp 5 hc f hf
   · exact candidate23IndexedDivisible110Large_universal_of_comp 0 hc f hf
-  · exact candidate23IndexedGrouped070Medium_universal_of_comp 125 hc f hf
-  · exact candidate23IndexedGrouped054Medium_universal_of_comp 53 hc f hf
-  · exact candidate23IndexedGrouped070Medium_universal_of_comp 126 hc f hf
+  · apply candidate23IndexedGrouped070Medium_universal_of_comp 125 hc f
+    have indexMatches : (candidate23IndexedGrouped070MediumEntry 125).target.val = 663 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped070MediumEntry 125).target = ⟨640 + 23, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
+  · apply candidate23IndexedGrouped054Medium_universal_of_comp 53 hc f
+    have indexMatches : (candidate23IndexedGrouped054MediumEntry 53).target.val = 664 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped054MediumEntry 53).target = ⟨640 + 24, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
+  · apply candidate23IndexedGrouped070Medium_universal_of_comp 126 hc f
+    have indexMatches : (candidate23IndexedGrouped070MediumEntry 126).target.val = 665 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped070MediumEntry 126).target = ⟨640 + 25, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate23CyclicGrouped286Large_universal_of_comp 4 hc f hf
   · exact candidate23IndexedGrouped070Large_universal_of_comp 1 hc f hf
   · exact candidate23IndexedGrouped042Medium_universal_of_comp 61 hc f hf
-  · exact candidate23IndexedGrouped054Medium_universal_of_comp 54 hc f hf
+  · apply candidate23IndexedGrouped054Medium_universal_of_comp 54 hc f
+    have indexMatches : (candidate23IndexedGrouped054MediumEntry 54).target.val = 669 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped054MediumEntry 54).target = ⟨640 + 29, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate23IndexedGrouped042Medium_universal_of_comp 62 hc f hf
   · exact candidate23IndexedGrouped110Small_universal_of_comp 29 hc f hf
 

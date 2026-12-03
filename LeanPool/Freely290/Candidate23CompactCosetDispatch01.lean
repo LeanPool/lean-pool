@@ -43,7 +43,12 @@ theorem candidate23CompactCosetDispatch01 {M : Type*} [AddCommGroup M]
   · exact candidate23ClosedTernarySubforms_universal_of_comp 42 hQ hc f hf
   · exact candidate23ClosedTernarySubforms_universal_of_comp 43 hQ hc f hf
   · exact candidate23ClosedTernarySubforms_universal_of_comp 44 hQ hc f hf
-  · exact candidate23IndexedGrouped070Medium_universal_of_comp 3 hc f hf
+  · apply candidate23IndexedGrouped070Medium_universal_of_comp 3 hc f
+    have indexMatches : (candidate23IndexedGrouped070MediumEntry 3).target.val = 47 := by
+      decide +kernel
+    rw [show (candidate23IndexedGrouped070MediumEntry 3).target = ⟨32 + 15, hl⟩
+      from Fin.ext indexMatches]
+    exact hf
   · exact candidate23ClosedTernarySubforms_universal_of_comp 45 hQ hc f hf
   · exact candidate23ClosedTernarySubforms_universal_of_comp 46 hQ hc f hf
   · exact candidate23ClosedSeedQuadTarget050_universal_of_comp hQ hc f hf

@@ -511,6 +511,6 @@ theorem splitPrime26Depth16D3D247FourteenMaskGuardValid (r : Fin 11856) :
     splitPrime26Depth16D3D247FourteenMaskAtom4Bit r.isLt,
     splitPrime26Depth16D3D247FourteenMaskAtom3,
     splitPrime26Depth16D3D247FourteenMaskAtom4,
-    splitPrime26Depth16D3D247FourteenMaskGuard, Bool.decide_and, Bool.and_assoc]
+    splitPrime26Depth16D3D247FourteenMaskGuard, Bool.decide_and]
 
 end Freely290

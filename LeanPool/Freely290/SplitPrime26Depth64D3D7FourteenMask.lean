@@ -258,6 +258,6 @@ theorem splitPrime26Depth64D3D7FourteenMaskGuardValid (r : Fin 1344) :
   simp only [Nat.testBit_and, splitPrime26Depth64D3D7FourteenMaskAtom3Bit r.isLt,
     splitPrime26Depth64D3D7FourteenMaskAtom4Bit r.isLt,
     splitPrime26Depth64D3D7FourteenMaskAtom3, splitPrime26Depth64D3D7FourteenMaskAtom4,
-    splitPrime26Depth64D3D7FourteenMaskGuard, Bool.decide_and, Bool.and_assoc]
+    splitPrime26Depth64D3D7FourteenMaskGuard, Bool.decide_and]
 
 end Freely290
