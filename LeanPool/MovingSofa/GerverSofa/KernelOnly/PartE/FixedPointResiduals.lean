@@ -1737,6 +1737,31 @@ def decideWithRectangleCover (cover : RectangleCover) (valid : cover.check = tru
     if contained : rectangle.contains cell = true then isTrue (by exact rectangle.rejects contained)
     else decidableDyadicRejected cell
 
+/-- Force the signed numeral before using it in a certificate while retaining its equality. -/
+def withCheckedInteger {α : Type*} (value : ℤ) (use : (literal : ℤ) → literal = value → α) : α :=
+  match value with
+  | .ofNat magnitude => use (.ofNat magnitude) rfl
+  | .negSucc magnitude => use (.negSucc magnitude) rfl
+
+/-- Pass the two evaluated grid endpoints to the remainder of a certificate. -/
+def withCheckedInterval {α : Type*} (value : SI) (use : (literal : SI) → literal = value → α) : α :=
+  withCheckedInteger value.lo fun lower lower_eq =>
+  withCheckedInteger value.hi fun upper upper_eq =>
+    use ⟨lower, upper⟩ (by cases value; cases lower_eq; cases upper_eq; rfl)
+
+/-- Share the grid conversion between rectangle lookup and containment. -/
+def decideWithSharedCover (cover : RectangleCover) (valid : cover.check = true)
+    (cell : AngleCell) [data : DyadicCell cell] : Decidable (cell.rejected = true) :=
+  withCheckedInterval (ofNumerators data.scale data.phi.endpoints) fun phi phi_eq =>
+  withCheckedInterval (ofNumerators data.scale data.theta.endpoints) fun theta theta_eq =>
+    match cover.find valid phi.lo theta.lo with
+    | none => decidableDyadicRejected cell
+    | some rectangle =>
+      if contained : (coversGrid rectangle.phi phi && coversGrid rectangle.theta theta) = true then
+        isTrue (rectangle.rejects (by simpa only [CheckedRectangle.contains, phi_eq, theta_eq]
+          using contained))
+      else decidableDyadicRejected cell
+
 end DyadicReplay
 
 end ShortTaylor
