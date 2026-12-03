@@ -21,7 +21,7 @@ theorem strong290_of_freely_seeds : Strong290 := by
   intro d Q hQ hc
   exact ⟨universal_of_candidate27_embedded_seed hQ hc, universal_of_candidate32_freely hQ hc⟩
 
-/-- The two explicitly named C32 orbit obligations suffice for the original statement. -/
+/-- The original conditional formulation is a corollary of the unconditional seed proof. -/
 theorem strong290_of_candidate32_orbits
     (orbit333 : ∀ d : ℕ, ∀ Q : QuadraticForm ℤ (Fin d → ℤ), Q.PosDef → Checks Q critical →
       Candidate32TargetConclusion Q 333)

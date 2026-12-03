@@ -62,8 +62,9 @@ private theorem shearCoordinates (a b : Fin 3 → ℤ) (s : ℤ)
   let y := b 1 - s * a 1
   let z := b 2 - s * a 2
   have hd : 38 ∣ 23 * x - 5 * y + 3 * z := by
-    convert Int.modEq_iff_dvd.mp h using 1 <;> dsimp [x, y, z, discriminantCharacter] <;>
-      ring
+    convert Int.modEq_iff_dvd.mp h using 1
+    dsimp [x, y, z, discriminantCharacter]
+    ring
   obtain ⟨u, hu⟩ := hd
   refine ⟨u, 13 * u - 8 * x + 2 * y - z, 15 * u - 9 * x + 2 * y - z, ?_, ?_, ?_⟩ <;>
       dsimp [x, y, z] at * <;>

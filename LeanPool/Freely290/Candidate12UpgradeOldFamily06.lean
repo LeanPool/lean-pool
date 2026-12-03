@@ -45,7 +45,7 @@ theorem candidate12UpgradeOldFamily06Matrix_eq (j : Fin 4) :
 variable {M : Type*} [AddCommGroup M]
 
 theorem candidate12UpgradeOldFamily06_universal_of_comp (j : Fin 4)
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_ : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf :
       Q.comp f =
         (candidate12UpgradeOldTarget

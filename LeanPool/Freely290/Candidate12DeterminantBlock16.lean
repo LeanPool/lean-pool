@@ -23,7 +23,7 @@ Finite checks and representation data for escalation candidate 12.
 namespace Freely290
 
 theorem candidate12DeterminantBlock16 {M : Type*} [AddCommGroup M] {Q : QuadraticForm ℤ M}
-    (hQ : ∀ x, 0 ≤ Q x) (hc : Checks Q critical) (j : Fin 5) :
+    (_ : ∀ x, 0 ≤ Q x) (hc : Checks Q critical) (j : Fin 5) :
     Candidate12DeterminantConclusion Q ⟨192 + j.val, by omega⟩ :=
   by
   fin_cases j
