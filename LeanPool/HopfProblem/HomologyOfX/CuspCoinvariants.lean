@@ -8,7 +8,7 @@ public import Mathlib.Tactic.NormNum.Parity
 import all Mathlib.Topology.Homotopy.Lifting
 
 public import LeanPool.HopfProblem.InternalPrelude
-public import LeanPool.HopfProblem.Recognition.Degree1
+public import LeanPool.HopfProblem.Recognition.FlowEndpointLimits
 import LeanPool.HopfProblem.Foundations.Core1
 import LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1

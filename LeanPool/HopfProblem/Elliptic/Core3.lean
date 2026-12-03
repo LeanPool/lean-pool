@@ -7,7 +7,7 @@ module
 public import LeanPool.HopfProblem.Uniformization.SpecialPeriods1
 
 public import LeanPool.HopfProblem.InternalPrelude
-public import LeanPool.HopfProblem.Uniformization.SpecialPeriods7
+public import LeanPool.HopfProblem.Uniformization.TrianglePointUniqueness
 import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.Lattice.Core1
 import all LeanPool.HopfProblem.Foundations.Core2

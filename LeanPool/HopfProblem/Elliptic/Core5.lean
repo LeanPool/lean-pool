@@ -10,6 +10,7 @@ import all Mathlib.Topology.Homotopy.Lifting
 public import LeanPool.HopfProblem.InternalPrelude
 public import LeanPool.HopfProblem.Foundations.TwoOpenTransition
 public import LeanPool.HopfProblem.Pi1.FundamentalGroupVanKampen2
+public import LeanPool.HopfProblem.Elliptic.BoundaryKernel
 import LeanPool.HopfProblem.Foundations.Core1
 import all LeanPool.HopfProblem.HomologyTheory.SingularMayerVietoris
 import all LeanPool.HopfProblem.Lattice.Core1
@@ -2196,13 +2197,13 @@ private def Elliptic.HigherHomology.shortExtensionEndpointCoordinates {A : Type*
   map_add' x y := by ext k; fin_cases k <;> simp
   map_smul' n x := by ext k; fin_cases k <;> simp
 
-public
-theorem Elliptic.HigherHomology.shortExtension_normalized_boundary_ker {M : Type*}
-    [AddCommGroup M] [modM : Module ℤ M] {B : Type*} [AddCommGroup B] [Module ℤ B] (d : M →ₗ[ℤ] B)
-    (eB : B ≃ₗ[ℤ] ℤ) : LinearMap.ker (eB.toLinearMap.comp d) = LinearMap.ker d := by
-  ext x
-  change eB (d x) = 0 ↔ d x = 0
-  exact eB.map_eq_zero_iff
+/-- Exactness at the middle module is preserved by normalizing the boundary target. -/
+public theorem Elliptic.HigherHomology.shortExtension_exact_after_normalization {A M B : Type*}
+    [AddCommGroup A] [Module ℤ A] [AddCommGroup M] [Module ℤ M] [AddCommGroup B] [Module ℤ B]
+    (i : A →ₗ[ℤ] M) (d : M →ₗ[ℤ] B) (eB : B ≃ₗ[ℤ] ℤ)
+    (hexact : LinearMap.range i = LinearMap.ker d) :
+    LinearMap.range i = LinearMap.ker (eB.toLinearMap.comp d) :=
+  hexact.trans (shortExtension_normalized_boundary_ker d eB).symm
 
 private def
     Elliptic.HigherHomology.shortExtensionFinTwoEquivOfEndpoints {A M : Type*} [AddCommGroup A]
@@ -2222,7 +2223,7 @@ private theorem Elliptic.HigherHomology.shortExtensionFinTwoEquivOfEndpoints_one
     (hexact : LinearMap.range i = LinearMap.ker d) (x : M) :
     shortExtensionFinTwoEquivOfEndpoints i d eA eB hi hd hexact x 1 = eB (d x) :=
   shortExtensionProductEquiv_snd i (eB.toLinearMap.comp d) hi (eB.surjective.comp hd)
-    (hexact.trans (shortExtension_normalized_boundary_ker d eB).symm) x
+    (shortExtension_exact_after_normalization i d eB hexact) x
 
 @[simp]
 private theorem Elliptic.HigherHomology.shortExtensionFinTwoEquivOfEndpoints_inclusion {A M : Type*}
@@ -2234,7 +2235,7 @@ private theorem Elliptic.HigherHomology.shortExtensionFinTwoEquivOfEndpoints_inc
   change
     shortExtensionEndpointCoordinates eA
         (shortExtensionProductEquiv i (eB.toLinearMap.comp d) hi (eB.surjective.comp hd)
-          (hexact.trans (shortExtension_normalized_boundary_ker d eB).symm) (i a)) =
+          (shortExtension_exact_after_normalization i d eB hexact) (i a)) =
       _
   rw [shortExtensionProductEquiv_inclusion]
   rfl

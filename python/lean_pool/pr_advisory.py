@@ -69,6 +69,7 @@ class PullRequestRef:
     base_sha: str
     head_repo: str
     head_sha: str
+    state: str = "open"
 
 
 @dataclass(frozen=True)
@@ -88,6 +89,10 @@ class AdvisoryRow:
     project: ProjectEntry
     change_kind: str
     metadata: UpstreamMetadata
+
+
+class StalePullRequestError(Exception):
+    """A pull request is closed or no longer at the commit an advisory is for."""
 
 
 def run_gh(*args: str, stdin: str | None = None) -> str:
@@ -145,6 +150,43 @@ def list_open_pr_numbers(repo_full_name: str) -> list[int]:
     return [int(line) for line in raw.splitlines() if line.strip()]
 
 
+def pull_requests_at_head(repo_full_name: str, head: str, head_sha: str) -> list[int]:
+    """Return the open pull requests from one branch that are at one commit.
+
+    A branch may have a pull request against each of several bases. Each of
+    them is at the commit and gets its own advisory, so none is singled out.
+
+    Args:
+        repo_full_name: Repository that receives the pull requests.
+        head: The source branch as ``owner:branch``.
+        head_sha: The commit the pull requests must be at.
+
+    Returns:
+        The matching pull request numbers.
+    """
+    raw = run_gh(
+        "api",
+        "--method",
+        "GET",
+        f"repos/{repo_full_name}/pulls",
+        "-f",
+        "state=open",
+        "-f",
+        f"head={head}",
+        "--paginate",
+        "--jq",
+        '.[] | "\\(.number) \\(.head.sha)"',
+    )
+    rows = [line.split() for line in raw.splitlines() if line.strip()]
+    return [int(number) for number, sha in rows if sha == head_sha]
+
+
+def is_open_at(repo_full_name: str, pr_number: int, head_sha: str) -> bool:
+    """Report whether a pull request is open and still at the given commit."""
+    pull = _gh_json(f"repos/{repo_full_name}/pulls/{pr_number}")
+    return pull["state"] == "open" and pull["head"]["sha"] == head_sha
+
+
 def project_changes(
     base_projects_text: str, head_projects_text: str
 ) -> list[ProjectChange]:
@@ -200,9 +242,26 @@ def advisory_rows_for_pr(
     pr_number: int,
     *,
     metadata_cache: dict[str, UpstreamMetadata] | None = None,
+    expected_head: str | None = None,
 ) -> list[AdvisoryRow]:
-    """Build advisory rows for a pull request."""
+    """Build advisory rows for a pull request.
+
+    Args:
+        repo_full_name: Repository of the pull request.
+        pr_number: The pull request.
+        metadata_cache: Upstream metadata already fetched in this run.
+        expected_head: Commit the rows must describe.
+
+    Returns:
+        One row per project entry the pull request adds or changes.
+
+    Raises:
+        StalePullRequestError: The pull request read for the rows is closed or at
+            another commit than ``expected_head``.
+    """
     pr_ref = _fetch_pr_ref(repo_full_name, pr_number)
+    if expected_head and (pr_ref.state, pr_ref.head_sha) != ("open", expected_head):
+        raise StalePullRequestError(pr_number)
     base_projects = remote_text(pr_ref.base_repo, pr_ref.base_sha, _fetch_file_text)
     head_projects = remote_text(pr_ref.head_repo, pr_ref.head_sha, _fetch_file_text)
     if base_projects is None or head_projects is None:
@@ -284,6 +343,7 @@ def post_sticky_comment(
     body: str,
     *,
     dry_run: bool = False,
+    expected_head: str | None = None,
 ) -> str:
     """Create or update the advisory comment on one PR.
 
@@ -292,9 +352,12 @@ def post_sticky_comment(
         pr_number: Pull request number.
         body: Full Markdown comment body.
         dry_run: Print intended action without writing to GitHub.
+        expected_head: Commit the body is for. The pull request is read once
+            more after the comment lookup, and nothing is written if it is
+            closed or at another commit by then.
 
     Returns:
-        ``created``, ``updated``, ``unchanged``, or ``dry-run``.
+        ``created``, ``updated``, ``unchanged``, ``stale`` or ``dry-run``.
     """
     existing = _find_existing_comment(repo_full_name, pr_number)
     if dry_run:
@@ -303,9 +366,11 @@ def post_sticky_comment(
         print(body)
         return "dry-run"
 
+    if existing is not None and existing.get("body") == body:
+        return "unchanged"
+    if expected_head and not is_open_at(repo_full_name, pr_number, expected_head):
+        return "stale"
     if existing is not None:
-        if existing.get("body") == body:
-            return "unchanged"
         run_gh(
             "api",
             "-X",
@@ -335,11 +400,32 @@ def update_pr_advisory(
     *,
     metadata_cache: dict[str, UpstreamMetadata] | None = None,
     dry_run: bool = False,
+    expected_head: str | None = None,
 ) -> str:
-    """Render and post the advisory for one PR."""
-    rows = advisory_rows_for_pr(
-        repo_full_name, pr_number, metadata_cache=metadata_cache
-    )
+    """Render and post the advisory for one PR.
+
+    Args:
+        repo_full_name: Repository of the pull request.
+        pr_number: The pull request.
+        metadata_cache: Upstream metadata already fetched in this run.
+        dry_run: Print the action instead of writing the comment.
+        expected_head: Commit the advisory is for. A pull request that is
+            closed or at another commit, in the read the rows come from or
+            just before the write, gets nothing: its newer push starts its
+            own run.
+
+    Returns:
+        ``created``, ``updated``, ``unchanged``, ``skipped`` or ``stale``.
+    """
+    try:
+        rows = advisory_rows_for_pr(
+            repo_full_name,
+            pr_number,
+            metadata_cache=metadata_cache,
+            expected_head=expected_head,
+        )
+    except StalePullRequestError:
+        return "stale"
     if not rows:
         if dry_run:
             print(
@@ -352,6 +438,7 @@ def update_pr_advisory(
         pr_number,
         render_comment(rows),
         dry_run=dry_run,
+        expected_head=expected_head,
     )
 
 
@@ -370,14 +457,49 @@ def main(argv: list[str] | None = None) -> int:
         help="PR number to update. May be passed more than once.",
     )
     parser.add_argument(
+        "--head",
+        help=(
+            "Source branch as owner:branch. Selects every open PR from it "
+            "that is at --head-sha, instead of the PRs named by --pr-number."
+        ),
+    )
+    parser.add_argument(
+        "--head-sha",
+        help="Commit the PRs of --head must be at, and still be at when posting.",
+    )
+    parser.add_argument(
+        "--expected-head",
+        help="With --pr-number: post only while the PR is open at this commit.",
+    )
+    parser.add_argument(
+        "--list",
+        action="store_true",
+        help="Print the selected PR numbers as a JSON list and post nothing.",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Render actions without creating or updating comments.",
     )
     args = parser.parse_args(argv)
+    if bool(args.head) != bool(args.head_sha):
+        parser.error("--head and --head-sha must be given together")
+    if args.head and args.pr_number:
+        parser.error("--head cannot be combined with --pr-number")
+    if args.expected_head and not args.pr_number:
+        parser.error("--expected-head needs --pr-number")
 
     repo_full_name = (args.repo or resolve_repo_full_name()).strip()
-    pr_numbers = _resolve_pr_numbers(repo_full_name, args.pr_number)
+    if args.head:
+        pr_numbers = pull_requests_at_head(repo_full_name, args.head, args.head_sha)
+    else:
+        pr_numbers = _resolve_pr_numbers(repo_full_name, args.pr_number)
+    if args.list:
+        print(json.dumps(pr_numbers))
+        return 0
+    if not pr_numbers and args.head:
+        print(f"No open PR from {args.head} is at {args.head_sha}.")
+        return 0
     if not pr_numbers:
         print("No open PRs found.")
         return 0
@@ -390,6 +512,7 @@ def main(argv: list[str] | None = None) -> int:
                 pr_number,
                 metadata_cache=metadata_cache,
                 dry_run=args.dry_run,
+                expected_head=args.head_sha or args.expected_head,
             )
         except subprocess.CalledProcessError as error:
             print(
@@ -453,6 +576,7 @@ def _fetch_pr_ref(repo_full_name: str, pr_number: int) -> PullRequestRef:
         base_sha=base["sha"],
         head_repo=head_repo["full_name"],
         head_sha=head["sha"],
+        state=pr["state"],
     )
 
 

@@ -10,8 +10,10 @@ on:
       - 'python/**'
       - 'NOTICE'
       - 'NOTICE.extra.yml'
-      # The tests also read every workflow and the agent instructions' sources.
+      # The tests also read every workflow, the local actions and the agent
+      # instructions' sources.
       - '.github/workflows/**'
+      - '.github/actions/**'
       - 'README.md'
       - 'CONTRIBUTING.md'
       - 'AGENTS.md'
@@ -53,7 +55,7 @@ jobs:
             else
               files=$(git diff --name-only "$BASE"..HEAD)
             fi
-            if printf '%s\n' "$files" | grep -Eq '^(python/|NOTICE$|NOTICE\.extra\.yml$|\.github/workflows/|(README|CONTRIBUTING|AGENTS|CLAUDE)\.md$|Makefile$)'; then
+            if printf '%s\n' "$files" | grep -Eq '^(python/|NOTICE$|NOTICE\.extra\.yml$|\.github/(workflows|actions)/|(README|CONTRIBUTING|AGENTS|CLAUDE)\.md$|Makefile$)'; then
               applicable=true
             fi
           fi

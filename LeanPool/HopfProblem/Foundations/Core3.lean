@@ -8,7 +8,7 @@ public import LeanPool.HopfProblem.Foundations.Core2
 public import Mathlib.Algebra.Module.ZLattice.Basic
 
 public import LeanPool.HopfProblem.InternalPrelude
-public import LeanPool.HopfProblem.Hurewicz.SecondHurewicz
+public import LeanPool.HopfProblem.Hurewicz.SubdivisionSubtraction
 import LeanPool.HopfProblem.Foundations.Core2
 
 /-!

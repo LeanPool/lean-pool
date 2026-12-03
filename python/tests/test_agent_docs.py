@@ -20,6 +20,10 @@ TEST_INPUTS = (
     "CLAUDE.md",
     "Makefile",
     *(f".github/workflows/{path.name}" for path in sorted(WORKFLOWS.glob("*.yml"))),
+    *(
+        str(path.relative_to(ROOT))
+        for path in sorted((ROOT / ".github/actions").glob("*/action.yml"))
+    ),
 )
 
 
