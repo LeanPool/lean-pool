@@ -10,6 +10,9 @@ name: Project Advisory Comment
 # follows the guard instead. The guard runs without privileges on every pull
 # request event, forks included. This workflow then runs the default branch's
 # code with a token that may comment, and treats the pull request as data.
+# GitHub runs no `pull_request` workflow while a pull request has merge
+# conflicts, so the guard and this advisory wait until they are resolved; the
+# daily run below still refreshes every open pull request.
 on:
   workflow_run:
     workflows: [PR Separation Guard]
@@ -57,41 +60,25 @@ jobs:
         working-directory: python
         run: uv sync
 
-      # A run of the guard names its pull request only for branches of this
-      # repository, so the open pull request is looked up by its head, and it
-      # must still be at the commit the guard ran on.
-      - name: Find the pull request of the guard run
-        id: pull
-        if: github.event_name == 'workflow_run'
+      # A guard run names its pull request only for branches of this repository,
+      # so the worker finds the open pull requests by their head and requires
+      # them to be at the commit the guard ran on, also when it posts.
+      - name: Post project advisory comment
+        working-directory: python
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER_FROM_INPUT: ${{ inputs.pr_number }}
           HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
           HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          number=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
-            -f state=open -f head="$HEAD_OWNER:$HEAD_BRANCH" \
-            --jq '[.[] | select(.head.sha == env.HEAD_SHA)][0].number // empty')
-          if ! [[ "$number" =~ ^[0-9]+$ ]]; then
-            echo "No open pull request is at $HEAD_SHA; nothing to post."
-            exit 0
-          fi
-          echo "number=$number" >> "$GITHUB_OUTPUT"
-
-      - name: Post project advisory comment
-        if: github.event_name != 'workflow_run' || steps.pull.outputs.number != ''
-        working-directory: python
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          PR_NUMBER_FROM_EVENT: ${{ steps.pull.outputs.number }}
-          PR_NUMBER_FROM_INPUT: ${{ inputs.pr_number }}
-        run: |
-          set -euo pipefail
-          pr_number="${PR_NUMBER_FROM_EVENT:-$PR_NUMBER_FROM_INPUT}"
-          if [ -n "$pr_number" ]; then
-            uv run python -m lean_pool.pr_advisory --pr-number "$pr_number"
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            uv run python -m lean_pool.pr_advisory \
+              --head "$HEAD_OWNER:$HEAD_BRANCH" --head-sha "$HEAD_SHA"
+          elif [ -n "$PR_NUMBER_FROM_INPUT" ]; then
+            uv run python -m lean_pool.pr_advisory --pr-number "$PR_NUMBER_FROM_INPUT"
           else
             uv run python -m lean_pool.pr_advisory
           fi

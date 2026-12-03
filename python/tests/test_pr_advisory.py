@@ -19,6 +19,7 @@ from lean_pool.pr_advisory import (
     main,
     post_sticky_comment,
     project_changes,
+    pull_requests_at_head,
     render_comment,
     update_pr_advisory,
 )
@@ -239,10 +240,12 @@ def test_main_treats_comment_post_failure_as_nonblocking(
         *,
         metadata_cache: dict[str, UpstreamMetadata] | None = None,
         dry_run: bool = False,
+        expected_head: str | None = None,
     ) -> str:
         assert repo_full_name == "acme/pool"
         assert pr_number == 7
         assert not dry_run
+        assert expected_head is None
         raise subprocess.CalledProcessError(
             1,
             ["gh", "api"],
@@ -257,3 +260,154 @@ def test_main_treats_comment_post_failure_as_nonblocking(
     assert "PR #7: comment-failed" in captured.out
     assert "continuing because this workflow is non-blocking" in captured.err
     assert "Resource not accessible by integration" in captured.err
+
+
+def test_pull_requests_at_head_keeps_every_open_one_at_the_commit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """One branch can have a pull request per base; each gets its own advisory."""
+    calls: list[tuple[str, ...]] = []
+
+    def fake_run_gh(*args: str, stdin: str | None = None) -> str:
+        calls.append(args)
+        return "12 abc\n13 old\n14 abc\n"
+
+    monkeypatch.setattr(pr_advisory, "run_gh", fake_run_gh)
+
+    numbers = pull_requests_at_head("acme/pool", "fork:feature/x&state=closed", "abc")
+
+    assert numbers == [12, 14]
+    (call,) = calls
+    assert call[:4] == ("api", "--method", "GET", "repos/acme/pool/pulls")
+    # The branch name is one field of the query, never part of the address.
+    assert "head=fork:feature/x&state=closed" in call
+    assert "state=open" in call
+
+
+def _advisory_with_states(
+    monkeypatch: pytest.MonkeyPatch, states: list[bool]
+) -> tuple[str, list[str]]:
+    """Update pull request 7 for commit ``abc`` while its state changes.
+
+    Args:
+        monkeypatch: Fixture that replaces the worker's GitHub calls.
+        states: Whether the pull request is open at ``abc`` at each check.
+
+    Returns:
+        The reported action and the steps the worker took, in order.
+    """
+    steps: list[str] = []
+    answers = iter(states)
+
+    def fake_is_open_at(repo_full_name: str, pr_number: int, head_sha: str) -> bool:
+        assert (repo_full_name, pr_number, head_sha) == ("acme/pool", 7, "abc")
+        steps.append("check")
+        return next(answers)
+
+    def fake_rows(*args: object, **kwargs: object) -> list[AdvisoryRow]:
+        steps.append("render")
+        project = ProjectEntry("demo", "Demo", "MIT", "acme/demo")
+        metadata = UpstreamMetadata("MIT", "2026-12-01", "v4.36.0")
+        return [AdvisoryRow(project, "added", metadata)]
+
+    def fake_post(*args: object, **kwargs: object) -> str:
+        steps.append("post")
+        return "created"
+
+    monkeypatch.setattr(pr_advisory, "is_open_at", fake_is_open_at)
+    monkeypatch.setattr(pr_advisory, "advisory_rows_for_pr", fake_rows)
+    monkeypatch.setattr(pr_advisory, "post_sticky_comment", fake_post)
+    return update_pr_advisory("acme/pool", 7, expected_head="abc"), steps
+
+
+def test_advisory_for_a_commit_is_checked_before_rendering_and_before_posting(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The pull request stayed open at the commit throughout."""
+    action, steps = _advisory_with_states(monkeypatch, [True, True])
+    assert action == "created"
+    assert steps == ["check", "render", "check", "post"]
+
+
+def test_advisory_skips_a_pull_request_that_left_the_commit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """It was closed or pushed to before the worker started."""
+    action, steps = _advisory_with_states(monkeypatch, [False])
+    assert action == "stale"
+    assert steps == ["check"]
+
+
+def test_advisory_is_not_posted_when_the_commit_changes_while_rendering(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The newer push starts its own run, which posts for the new commit."""
+    action, steps = _advisory_with_states(monkeypatch, [True, False])
+    assert action == "stale"
+    assert steps == ["check", "render", "check"]
+
+
+def test_main_updates_every_pull_request_at_the_head(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The run of one pull request's guard covers its siblings on other bases."""
+    updated: list[tuple[int, str | None]] = []
+
+    def fake_at_head(repo_full_name: str, head: str, head_sha: str) -> list[int]:
+        assert (repo_full_name, head, head_sha) == ("acme/pool", "fork:x", "abc")
+        return [12, 14]
+
+    def fake_update(
+        repo_full_name: str,
+        pr_number: int,
+        *,
+        metadata_cache: dict[str, UpstreamMetadata] | None = None,
+        dry_run: bool = False,
+        expected_head: str | None = None,
+    ) -> str:
+        updated.append((pr_number, expected_head))
+        return "updated"
+
+    monkeypatch.setattr(pr_advisory, "pull_requests_at_head", fake_at_head)
+    monkeypatch.setattr(pr_advisory, "update_pr_advisory", fake_update)
+
+    arguments = ["--repo", "acme/pool", "--head", "fork:x", "--head-sha", "abc"]
+    assert main(arguments) == 0
+
+    assert updated == [(12, "abc"), (14, "abc")]
+    assert "PR #14: updated" in capsys.readouterr().out
+
+
+def test_main_posts_nothing_when_no_pull_request_is_at_the_head(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A closed pull request or a newer push must not fall back to every open PR."""
+
+    def fail(*args: object, **kwargs: object) -> list[int]:
+        raise AssertionError("must not list or update other pull requests")
+
+    monkeypatch.setattr(pr_advisory, "pull_requests_at_head", lambda *_: [])
+    monkeypatch.setattr(pr_advisory, "list_open_pr_numbers", fail)
+    monkeypatch.setattr(pr_advisory, "update_pr_advisory", fail)
+
+    arguments = ["--repo", "acme/pool", "--head", "fork:x", "--head-sha", "abc"]
+    assert main(arguments) == 0
+    assert "No open PR from fork:x is at abc." in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        ["--head", "fork:x"],
+        ["--head-sha", "abc"],
+        ["--head", "fork:x", "--head-sha", "abc", "--pr-number", "7"],
+    ],
+)
+def test_main_rejects_half_a_head_or_a_head_with_numbers(
+    arguments: list[str],
+) -> None:
+    """Either form alone would update pull requests the caller did not mean."""
+    with pytest.raises(SystemExit):
+        main(["--repo", "acme/pool", *arguments])

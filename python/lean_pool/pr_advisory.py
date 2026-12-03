@@ -145,6 +145,43 @@ def list_open_pr_numbers(repo_full_name: str) -> list[int]:
     return [int(line) for line in raw.splitlines() if line.strip()]
 
 
+def pull_requests_at_head(repo_full_name: str, head: str, head_sha: str) -> list[int]:
+    """Return the open pull requests from one branch that are at one commit.
+
+    A branch may have a pull request against each of several bases. Each of
+    them is at the commit and gets its own advisory, so none is singled out.
+
+    Args:
+        repo_full_name: Repository that receives the pull requests.
+        head: The source branch as ``owner:branch``.
+        head_sha: The commit the pull requests must be at.
+
+    Returns:
+        The matching pull request numbers.
+    """
+    raw = run_gh(
+        "api",
+        "--method",
+        "GET",
+        f"repos/{repo_full_name}/pulls",
+        "-f",
+        "state=open",
+        "-f",
+        f"head={head}",
+        "--paginate",
+        "--jq",
+        '.[] | "\\(.number) \\(.head.sha)"',
+    )
+    rows = [line.split() for line in raw.splitlines() if line.strip()]
+    return [int(number) for number, sha in rows if sha == head_sha]
+
+
+def is_open_at(repo_full_name: str, pr_number: int, head_sha: str) -> bool:
+    """Report whether a pull request is open and still at the given commit."""
+    pull = _gh_json(f"repos/{repo_full_name}/pulls/{pr_number}")
+    return pull["state"] == "open" and pull["head"]["sha"] == head_sha
+
+
 def project_changes(
     base_projects_text: str, head_projects_text: str
 ) -> list[ProjectChange]:
@@ -335,8 +372,24 @@ def update_pr_advisory(
     *,
     metadata_cache: dict[str, UpstreamMetadata] | None = None,
     dry_run: bool = False,
+    expected_head: str | None = None,
 ) -> str:
-    """Render and post the advisory for one PR."""
+    """Render and post the advisory for one PR.
+
+    Args:
+        repo_full_name: Repository of the pull request.
+        pr_number: The pull request.
+        metadata_cache: Upstream metadata already fetched in this run.
+        dry_run: Print the action instead of writing the comment.
+        expected_head: Commit the advisory is for. A pull request that is
+            closed or at another commit, before rendering or just before
+            posting, gets nothing: its newer push starts its own run.
+
+    Returns:
+        ``created``, ``updated``, ``skipped`` or ``stale``.
+    """
+    if expected_head and not is_open_at(repo_full_name, pr_number, expected_head):
+        return "stale"
     rows = advisory_rows_for_pr(
         repo_full_name, pr_number, metadata_cache=metadata_cache
     )
@@ -347,6 +400,8 @@ def update_pr_advisory(
                 f"PR #{pr_number}: no project metadata changes"
             )
         return "skipped"
+    if expected_head and not is_open_at(repo_full_name, pr_number, expected_head):
+        return "stale"
     return post_sticky_comment(
         repo_full_name,
         pr_number,
@@ -370,14 +425,35 @@ def main(argv: list[str] | None = None) -> int:
         help="PR number to update. May be passed more than once.",
     )
     parser.add_argument(
+        "--head",
+        help=(
+            "Source branch as owner:branch. Updates every open PR from it "
+            "that is at --head-sha, instead of the PRs named by --pr-number."
+        ),
+    )
+    parser.add_argument(
+        "--head-sha",
+        help="Commit the PRs of --head must be at, and still be at when posting.",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Render actions without creating or updating comments.",
     )
     args = parser.parse_args(argv)
+    if bool(args.head) != bool(args.head_sha):
+        parser.error("--head and --head-sha must be given together")
+    if args.head and args.pr_number:
+        parser.error("--head cannot be combined with --pr-number")
 
     repo_full_name = (args.repo or resolve_repo_full_name()).strip()
-    pr_numbers = _resolve_pr_numbers(repo_full_name, args.pr_number)
+    if args.head:
+        pr_numbers = pull_requests_at_head(repo_full_name, args.head, args.head_sha)
+        if not pr_numbers:
+            print(f"No open PR from {args.head} is at {args.head_sha}.")
+            return 0
+    else:
+        pr_numbers = _resolve_pr_numbers(repo_full_name, args.pr_number)
     if not pr_numbers:
         print("No open PRs found.")
         return 0
@@ -390,6 +466,7 @@ def main(argv: list[str] | None = None) -> int:
                 pr_number,
                 metadata_cache=metadata_cache,
                 dry_run=args.dry_run,
+                expected_head=args.head_sha,
             )
         except subprocess.CalledProcessError as error:
             print(
