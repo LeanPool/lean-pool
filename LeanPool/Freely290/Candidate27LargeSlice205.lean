@@ -54,8 +54,7 @@ private def candidate27LargeSlice205Tail :
     (by
       intro w n
       simp only [candidate27LargeSlice205Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 3, 9, 164, 2, 6, 34, 24, 19, 27, 30, 205, 18, 41, 10, 25, 45, 17, 123, 5, 15, 287,
       44, 23, 451, 31, 20, 12, 246, 8, 369, 21, 7, 36, 410, 14, 35, 82, 11, 22, 53, 328]
     (by decide +kernel) (by decide +kernel)

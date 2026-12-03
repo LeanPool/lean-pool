@@ -54,8 +54,7 @@ private def candidate27LargeSlice834Tail :
     (by
       intro w n
       simp only [candidate27LargeSlice834Option0, candidate27OrdinaryOption,
-        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one,
-        one_mul])
+        DetSeventyFourLocalCriterion.radical, Bool.true_and, Nat.cast_one, mul_one])
     [1, 4, 114, 33, 2, 31, 29, 22, 27, 171, 44, 6, 228, 5, 28, 20, 16, 152, 30, 285, 23,
       12, 133, 9, 190, 7, 24, 76, 8, 11, 17, 34, 209, 14, 57, 10, 3, 19, 32, 40, 15, 35,
       38]

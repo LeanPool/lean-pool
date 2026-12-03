@@ -6545,34 +6545,34 @@ private def candidate27AlternateSparse681Via20254ActivePart28 : List ℕ :=
   [40118, 40202, 40222, 40274, 40378, 40430]
 private def candidate27AlternateSparse681Via20254Active : List ℕ :=
   candidate27AlternateSparse681Via20254ActivePart0 ++
-                                                          candidate27AlternateSparse681Via20254ActivePart1 ++
-                                                        candidate27AlternateSparse681Via20254ActivePart2 ++
-                                                      candidate27AlternateSparse681Via20254ActivePart3 ++
-                                                    candidate27AlternateSparse681Via20254ActivePart4 ++
-                                                  candidate27AlternateSparse681Via20254ActivePart5 ++
-                                                candidate27AlternateSparse681Via20254ActivePart6 ++
-                                              candidate27AlternateSparse681Via20254ActivePart7 ++
-                                            candidate27AlternateSparse681Via20254ActivePart8 ++
-                                          candidate27AlternateSparse681Via20254ActivePart9 ++
-                                        candidate27AlternateSparse681Via20254ActivePart10 ++
-                                      candidate27AlternateSparse681Via20254ActivePart11 ++
-                                    candidate27AlternateSparse681Via20254ActivePart12 ++
-                                  candidate27AlternateSparse681Via20254ActivePart13 ++
-                                candidate27AlternateSparse681Via20254ActivePart14 ++
-                              candidate27AlternateSparse681Via20254ActivePart15 ++
-                            candidate27AlternateSparse681Via20254ActivePart16 ++
-                          candidate27AlternateSparse681Via20254ActivePart17 ++
-                        candidate27AlternateSparse681Via20254ActivePart18 ++
-                      candidate27AlternateSparse681Via20254ActivePart19 ++
-                    candidate27AlternateSparse681Via20254ActivePart20 ++
-                  candidate27AlternateSparse681Via20254ActivePart21 ++
-                candidate27AlternateSparse681Via20254ActivePart22 ++
-              candidate27AlternateSparse681Via20254ActivePart23 ++
-            candidate27AlternateSparse681Via20254ActivePart24 ++
-          candidate27AlternateSparse681Via20254ActivePart25 ++
-        candidate27AlternateSparse681Via20254ActivePart26 ++
-      candidate27AlternateSparse681Via20254ActivePart27 ++
-    candidate27AlternateSparse681Via20254ActivePart28
+  candidate27AlternateSparse681Via20254ActivePart1 ++
+  candidate27AlternateSparse681Via20254ActivePart2 ++
+  candidate27AlternateSparse681Via20254ActivePart3 ++
+  candidate27AlternateSparse681Via20254ActivePart4 ++
+  candidate27AlternateSparse681Via20254ActivePart5 ++
+  candidate27AlternateSparse681Via20254ActivePart6 ++
+  candidate27AlternateSparse681Via20254ActivePart7 ++
+  candidate27AlternateSparse681Via20254ActivePart8 ++
+  candidate27AlternateSparse681Via20254ActivePart9 ++
+  candidate27AlternateSparse681Via20254ActivePart10 ++
+  candidate27AlternateSparse681Via20254ActivePart11 ++
+  candidate27AlternateSparse681Via20254ActivePart12 ++
+  candidate27AlternateSparse681Via20254ActivePart13 ++
+  candidate27AlternateSparse681Via20254ActivePart14 ++
+  candidate27AlternateSparse681Via20254ActivePart15 ++
+  candidate27AlternateSparse681Via20254ActivePart16 ++
+  candidate27AlternateSparse681Via20254ActivePart17 ++
+  candidate27AlternateSparse681Via20254ActivePart18 ++
+  candidate27AlternateSparse681Via20254ActivePart19 ++
+  candidate27AlternateSparse681Via20254ActivePart20 ++
+  candidate27AlternateSparse681Via20254ActivePart21 ++
+  candidate27AlternateSparse681Via20254ActivePart22 ++
+  candidate27AlternateSparse681Via20254ActivePart23 ++
+  candidate27AlternateSparse681Via20254ActivePart24 ++
+  candidate27AlternateSparse681Via20254ActivePart25 ++
+  candidate27AlternateSparse681Via20254ActivePart26 ++
+  candidate27AlternateSparse681Via20254ActivePart27 ++
+  candidate27AlternateSparse681Via20254ActivePart28
 private theorem candidate27AlternateSparse681Via20254ActivePart0Word :
     normResidueBits candidate27AlternateSparse681Via20254ActivePart0 =
       ((0x1777777777777777777777 : ℕ) <<< 1) :=
@@ -7089,8 +7089,8 @@ private theorem candidate27AlternateSparse681Via20254ActiveWord :
       candidate27AlternateSparse681Via20254ActivePart25Word,
       candidate27AlternateSparse681Via20254ActivePart26Word,
       candidate27AlternateSparse681Via20254ActivePart27Word,
-      candidate27AlternateSparse681Via20254ActivePart28Word] <;>
-    decide +kernel
+      candidate27AlternateSparse681Via20254ActivePart28Word]
+  decide +kernel
 private def candidate27AlternateSparse681Via20254ActiveTest (i : ℕ) : Bool :=
   if h : i < 40508 then candidate27AlternateSparse681Via20254I ⟨i, h⟩ else true
 private theorem candidate27AlternateSparse681Via20254ActivePart0Valid :
