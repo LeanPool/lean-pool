@@ -39,12 +39,17 @@ main_results:
     p. 255 before (13.20). This degreewise formula uses the exterior-symbol sign.
 - declaration: AtiyahSinger.supportedIntegral_chernCharacter_of_compactification
   informal: >-
-    A compatible bundle compactification and an injective comparison on supported
-    cohomology transfer the compact-base Thom–Chern formula to an open base.
+    The degreewise Thom–Chern formula transfers across an open embedding into a
+    compact Hausdorff base, with the given Hermitian bundle identified with the
+    pullback of a Hermitian bundle of the same constant rank. This requires
+    compactly supported lifts of the reduced rational Chern characters on the
+    open base and its bundle total space in every even degree for every
+    supported K-class, and injectivity of extension to ordinary cohomology of
+    the compact base in the output degree.
   source_ref: >-
-    A transfer lemma supporting the compact-support passage discussed in Spin
-    Geometry, III.13, p. 255. The Lean statement gives its compatibility and
-    detection hypotheses explicitly.
+    A formal transfer lemma motivated by the compact-support passage in Spin
+    Geometry, III.13, p. 255. The Lean statement specifies the bundle
+    extension, character lifts, and cohomological detection hypotheses.
 - declaration: AtiyahSinger.compactSupportCohomologyToOnePoint_normal_bijective
   informal: >-
     For the total space of the original complexified normal pullback, the

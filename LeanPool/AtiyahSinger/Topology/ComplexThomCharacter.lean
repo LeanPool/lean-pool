@@ -35,7 +35,8 @@ the formal Chern roots and the component is homogeneous of weight j. Thus the
 formula keeps the actual original E and never presupposes an unconstructed
 conjugate bundle. This convention differs from a dual-exterior Thom symbol.
 
-The base is compact Hausdorff and the complex rank is fixed, including zero.
+The rational singular cohomology formulas extend the book's compact-manifold
+setting to compact Hausdorff bases. The complex rank is fixed, including zero.
 Under the second-countable manifold and integral homological-orientation
 hypotheses of ThomGysinComparison, the independent Poincare-duality Gysin
 is compared with the rational Thom inverse, with the prescribed cap sign.
@@ -82,7 +83,10 @@ theorem compactSupportChernCharacter_supportedThom_eq_zero_of_lt
   exact (h.compactSupportCohomology_subsingleton_below_complex_rank r hr
     (2 * k) hdegree).elim _ _
 
-/-- SG (12.11), expressed on the original bundle by the homogeneous conjugation sign. -/
+/-- The inverse Todd formula of Lawson and Michelsohn (*Spin Geometry*, III.12, (12.11)),
+expressed with the homogeneous conjugation sign on the original bundle. This version
+extends the book's compact-manifold setting to compact Hausdorff bases in rational
+singular cohomology. -/
 theorem complexThomDefectComponent_eq_inverseTodd (j : ℕ) :
     h.complexThomDefectComponent r hr j =
       (-1 : ℚ) ^ (r + j) • inverseToddClassComponent E h j := by
@@ -312,7 +316,9 @@ private theorem thomCharacterIntegralTerm_eq_zero (u : ComplexKZero X) (j : ℕ)
   simp only [map_zero]
 
 -- Normalize the original supported Thom graph action and its fiber-integral character.
-/-- SG (12.9): fiber integration of the actual Thom character is multiplication by its defect. -/
+/-- Fiber integration of the Thom character is multiplication by its defect.
+This is the formula in Lawson and Michelsohn (*Spin Geometry*, III.12, (12.9)),
+extended from compact manifolds to compact Hausdorff bases in rational singular cohomology. -/
 theorem fiberIntegral_chernCharacter_supportedThom (u : ComplexKZero X) (j : ℕ) :
     h.complexCohomologyFiberIntegral r hr (2 * j)
         ((eqToIso (by congr 1; omega) :

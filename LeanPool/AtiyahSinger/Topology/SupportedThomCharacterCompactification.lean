@@ -27,7 +27,9 @@ support class, the compact-base Thom formula therefore returns the original
 supported formula. This explicitly retains the support comparison required
 when the original base is noncompact.
 
-Sources: SG III.12, (12.9)--(12.11), and p.255, their compact-support extension.
+Lawson and Michelsohn (*Spin Geometry*, III.12, (12.9)–(12.11)) give the
+compact-manifold formula. Their passage to supported classes on p. 255
+motivates this transfer via a specified compactification.
 -/
 
 @[expose] public noncomputable section
@@ -41,7 +43,10 @@ universe u
 attribute [local instance] t2Space_totalSpace locallyCompactSpace_totalSpace isFiniteRank_pullback
 
 
-/-- The original supported formula follows from an actual compact bundle extension and detector. -/
+/-- The supported Thom–Chern formula transfers along a same-rank Hermitian bundle extension
+over a compact Hausdorff base. Assume compactly supported lifts of the reduced Chern characters
+on the open base and its bundle total space in every even degree for every supported K-class,
+and injectivity of extension to ordinary cohomology of the compact base in the output degree. -/
 theorem supportedIntegral_chernCharacter_of_compactification
     {X Y : Type u} [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X]
     [TopologicalSpace Y] [CompactSpace Y] [T2Space Y]

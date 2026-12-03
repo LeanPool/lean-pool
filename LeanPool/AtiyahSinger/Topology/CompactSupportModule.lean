@@ -15,21 +15,19 @@ public import LeanPool.AtiyahSinger.Topology.CompactSupportProductNaturality
 
 Public module ID: M1679.
 
-SG Appendix C.1: a continuous map f : Y → X between locally compact Hausdorff
-spaces defines Kc(X) × Kc(Y) → Kc(Y). The actual construction takes the existing
-external product and pulls it back along y ↦ (f(y), y). This graph map is proper
-even when f is not proper; no pullback of a compact-support class along f alone
-is used. For compact X, the original compact-to-absolute comparison makes this
-the usual unital K(X)-module action on Kc(Y).
+Karoubi (*K-Theory*, IV.1.2, p. 180) constructs the action
+`Kc(X) × Kc(Y) → Kc(Y)` for a continuous map `f : Y → X` between locally
+compact Hausdorff spaces by pulling back the external product along the proper
+graph `y ↦ (f(y), y)`. Lawson and Michelsohn (*Spin Geometry*, Appendix C,
+Proposition C.1) give the vector-bundle projection case. For compact `X`, the
+compact-to-absolute comparison gives the usual unital `K(X)`-module action
+on `Kc(Y)`.
 
 The graph's properness is a direct application of mathlib's proper-composite
 criterion: projection to Y retracts the graph, and the product is Hausdorff.
 Associativity, proper-pullback naturality, and the compact-base unit and product
 laws are the standard module properties needed for the Thom homomorphism.
 All four laws are proved below.
-
-Sources: Lawson--Michelsohn, Spin Geometry, Appendix C.1; Karoubi, K-Theory,
-IV.1.2. The module action does not itself assert a Thom isomorphism.
 -/
 
 @[expose] public noncomputable section
@@ -41,7 +39,8 @@ variable {X Y Z : Type*}
   [TopologicalSpace Y] [LocallyCompactSpace Y] [T2Space Y]
   [TopologicalSpace Z] [LocallyCompactSpace Z] [T2Space Z]
 
-/-- SG C.1: pull back the external product along the proper graph of a continuous map. -/
+/-- Karoubi's proper-graph pullback of the external product (*K-Theory*, IV.1.2).
+Proposition C.1 of *Spin Geometry* gives the vector-bundle projection case. -/
 def compactSupportKZeroAction (f : C(Y, X)) :
     CompactSupportKZero X →+ CompactSupportKZero Y →+ CompactSupportKZero Y :=
   compactSupportKZeroExternalProduct.compr₂
