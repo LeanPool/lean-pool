@@ -54,7 +54,9 @@ theorem candidate32AffineFiveSelect_checked (w : Fin 11) (a b c : Fin 5)
   simp [candidate32AffineFiveGood, e0, e2, e6] at he
 
 /-- The candidate 32 affine five sub data used in the quadratic-form certificates. -/
-def candidate32AffineFiveSub : RationalPeriodicSubstitutionCertificate candidate32AffineFiveMatrix (regularDiagonalMatrix .threeSquares) where
+def candidate32AffineFiveSub :
+    RationalPeriodicSubstitutionCertificate candidate32AffineFiveMatrix
+      (regularDiagonalMatrix .threeSquares) where
   denominator := 5
   denominator_pos := by decide
   coefficient := 483
@@ -63,11 +65,13 @@ def candidate32AffineFiveSub : RationalPeriodicSubstitutionCertificate candidate
   changes_checked := candidate32AffineFiveFrames_checked
   shifts := 11
   good := candidate32AffineFiveGood
-  good_periodic w n := by change candidate32AffineFiveGood w (n%5)=candidate32AffineFiveGood w n;simp only [candidate32AffineFiveGood,Int.emod_emod]
+  good_periodic w n := by
+    change candidate32AffineFiveGood w (n % 5) = candidate32AffineFiveGood w n
+    simp only [candidate32AffineFiveGood, Int.emod_emod]
   canonical := fun _ ↦ True
-  normalizes x := ⟨x,rfl,trivial⟩
+  normalizes x := ⟨x, rfl, trivial⟩
   residue_cover w a b c _ h :=
-    ⟨candidate32AffineFiveSelector w a b c,candidate32AffineFiveSelect_checked w a b c h⟩
+    ⟨candidate32AffineFiveSelector w a b c, candidate32AffineFiveSelect_checked w a b c h⟩
 
 /-- The candidate 32 affine five shift data used in the quadratic-form certificates. -/
 def candidate32AffineFiveShift : Fin 40 → Fin 11 :=

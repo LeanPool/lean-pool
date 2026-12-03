@@ -44,8 +44,7 @@ theorem candidate32_represents_coset_row (c : OneTwoFiveNeighborThirtyTwoUpgrade
   have hlocal : k % 4 = 0 ∨ k % 4 = 1 ∨ k % 3 = 0 := by dsimp [k]; omega
   have hmod : (((3 * k : ℕ) : ℤ) % 169) = (-(117 * (t : ℤ))) % 169 :=
     by
-
-    rw [hk]
+    rw [Nat.cast_mul, hk]
     omega
   have hg :
     (3 * k) % 169 ≠ 0 ∧

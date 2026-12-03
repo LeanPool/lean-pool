@@ -24,7 +24,7 @@ open scoped Matrix
 theorem c32det140Scalar (groups : ∀ i j, candidate32Det140Group i j) {a b c r s t : ℤ} (ha : 0
   < a) (hab : a ≤ b)
     (hae : a % 2 = 0) (hbe : b % 2 = 0) (hce : c % 2 = 0) (hr : 2 * |r| ≤ a) (hs : 2 * |s| ≤ a)
-    (hu : 0 < a * b - r ^ 2) (hk : 2 * |a * t - r * s|≤a * b - r ^ 2) (hj : a * b - r ^ 2 ≤ a *
+    (hu : 0 < a * b - r ^ 2) (hk : 2 * |a * t - r * s| ≤ a * b - r ^ 2) (hj : a * b - r ^ 2 ≤ a *
       c - s ^ 2)
     (hd : (a * b - r ^ 2) * (a * c - s ^ 2) - (a * t - r * s) ^ 2 = a * 140) (hb : 3 * (a * b -
       r ^ 2) ^ 2 ≤ 4 * a * 140)

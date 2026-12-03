@@ -24,6 +24,10 @@ theorem oneTwoFiveNeighborTwentySevenUpgradeQuadTarget631_universal_of_comp
     {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf :
       Q.comp f = (oneTwoFiveNeighborTwentySevenUpgradeQuadTarget 631).toQuadraticForm') :
-    Universal Q := by exact candidate27Rational631Packed_universal_of_comp hchecks f hf
+    Universal Q := by
+  apply candidate27Rational631Packed_universal_of_comp hchecks f
+  exact hf.trans (matrixQuadraticEqCheck_sound
+    (A := oneTwoFiveNeighborTwentySevenUpgradeQuadTarget 631)
+    (B := candidate27Rational631Matrix) (by decide +kernel))
 
 end Freely290
