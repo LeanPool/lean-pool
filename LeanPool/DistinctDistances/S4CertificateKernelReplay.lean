@@ -42,6 +42,18 @@ noncomputable def replaySummary {T : Type} (width : Nat) (box : Box)
     rows.sumTrie (leafPack width length 4 build Row.pos),
     rows.sumTrie (leafPack width length 4 build Row.neg)⟩
 
+/-- Assemble the replay of a node from the checked summaries of its children. -/
+theorem replaySummary_of_children {T : Type} {width : Nat} {box : Box}
+    {build : T → Option Row} {rows left right : WTree T}
+    {summary leftSummary rightSummary : PackedSummary}
+    (split : rows = .node left right)
+    (leftChecked : replaySummary width box build left = leftSummary)
+    (rightChecked : replaySummary width box build right = rightSummary)
+    (combined : leftSummary.combine rightSummary = summary) :
+    replaySummary width box build rows = summary := by
+  subst rows
+  exact (congrArg₂ PackedSummary.combine leftChecked rightChecked).trans combined
+
 /-- A replay equality certifies the four projected quantities. -/
 theorem summaryValidOfReplay {T : Type} {width : Nat} {box : Box} {build : T → Option Row}
     {rows : WTree T} {summary : PackedSummary}
@@ -83,6 +95,15 @@ theorem summaryValidOfSharedDenominatorReplay (parameters : Params) (lower upper
     SummaryValid width parameters.box (parameters.buildInt lower upper) rows summary := by
   rw [← buildIntWithSharedDenominator_eq]
   exact summaryValidOfReplay verified
+
+/-- Translate an exact replay using shared denominators to the original row builder. -/
+theorem replaySummary_eq_of_sharedDenominator (parameters : Params) (lower upper : ℚ)
+    {width : Nat} {rows : WTree Tag} {summary : PackedSummary}
+    (verified : replaySummary width parameters.box (buildIntWithSharedDenominator parameters
+      lower upper) rows = summary) :
+    replaySummary width parameters.box (parameters.buildInt lower upper) rows = summary := by
+  rw [← buildIntWithSharedDenominator_eq]
+  exact verified
 
 end
 

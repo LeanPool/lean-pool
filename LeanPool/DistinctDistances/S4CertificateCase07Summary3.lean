@@ -21,7 +21,7 @@ open FarkasPackedCheck
 /-- Proposed summary for subtree 3 of case 7. -/
 noncomputable def case07Summary3 : PackedSummary := s4_summary% 7, case07Rows3
 
--- Replay each half separately so the kernel can release memory between checks.
+-- Replay each quarter separately so the kernel can release memory between checks.
 private noncomputable def leftRows : WTree Tag := s4_subtree% case07Rows3 1 0
 
 private noncomputable def rightRows : WTree Tag := s4_subtree% case07Rows3 1 1
@@ -30,17 +30,75 @@ private noncomputable def leftSummary : PackedSummary := s4_summary% 7, leftRows
 
 private noncomputable def rightSummary : PackedSummary := s4_summary% 7, rightRows
 
+private noncomputable def leftFirstRows : WTree Tag := s4_subtree% leftRows 1 0
+
+private noncomputable def leftSecondRows : WTree Tag := s4_subtree% leftRows 1 1
+
+private noncomputable def leftFirstSummary : PackedSummary :=
+  s4_summary% 7, leftFirstRows
+
+private noncomputable def leftSecondSummary : PackedSummary :=
+  s4_summary% 7, leftSecondRows
+
+private theorem leftFirstReplay :
+    replaySummary 256 params.box
+      (buildIntWithSharedDenominator params (caseY.get 7) (caseY.get 8))
+      leftFirstRows = leftFirstSummary := by
+  s4_check_equality
+
+private theorem leftSecondReplay :
+    replaySummary 256 params.box
+      (buildIntWithSharedDenominator params (caseY.get 7) (caseY.get 8))
+      leftSecondRows = leftSecondSummary := by
+  s4_check_equality
+
+private theorem leftCombinedSummary :
+    leftFirstSummary.combine leftSecondSummary = leftSummary := by
+  s4_check_equality
+
 private theorem leftReplay :
     replaySummary 256 params.box
       (buildIntWithSharedDenominator params (caseY.get 7) (caseY.get 8))
       leftRows = leftSummary := by
+  as_aux_lemma =>
+    exact replaySummary_of_children
+      (rfl : leftRows = .node leftFirstRows leftSecondRows)
+      leftFirstReplay leftSecondReplay leftCombinedSummary
+
+private noncomputable def rightFirstRows : WTree Tag := s4_subtree% rightRows 1 0
+
+private noncomputable def rightSecondRows : WTree Tag := s4_subtree% rightRows 1 1
+
+private noncomputable def rightFirstSummary : PackedSummary :=
+  s4_summary% 7, rightFirstRows
+
+private noncomputable def rightSecondSummary : PackedSummary :=
+  s4_summary% 7, rightSecondRows
+
+private theorem rightFirstReplay :
+    replaySummary 256 params.box
+      (buildIntWithSharedDenominator params (caseY.get 7) (caseY.get 8))
+      rightFirstRows = rightFirstSummary := by
+  s4_check_equality
+
+private theorem rightSecondReplay :
+    replaySummary 256 params.box
+      (buildIntWithSharedDenominator params (caseY.get 7) (caseY.get 8))
+      rightSecondRows = rightSecondSummary := by
+  s4_check_equality
+
+private theorem rightCombinedSummary :
+    rightFirstSummary.combine rightSecondSummary = rightSummary := by
   s4_check_equality
 
 private theorem rightReplay :
     replaySummary 256 params.box
       (buildIntWithSharedDenominator params (caseY.get 7) (caseY.get 8))
       rightRows = rightSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummary_of_children
+      (rfl : rightRows = .node rightFirstRows rightSecondRows)
+      rightFirstReplay rightSecondReplay rightCombinedSummary
 
 private theorem rowsSplit : case07Rows3 = .node leftRows rightRows := rfl
 

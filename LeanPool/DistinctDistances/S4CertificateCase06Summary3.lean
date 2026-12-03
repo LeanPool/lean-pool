@@ -22,7 +22,7 @@ open FarkasPackedCheck
 /-- Proposed summary for subtree 3 of case 6. -/
 noncomputable def case06Summary3 : PackedSummary := s4_summary% 6, case06Rows3
 
--- Replay each half separately so the kernel can release memory between checks.
+-- Replay each quarter separately so the kernel can release memory between checks.
 private noncomputable def leftRows : WTree Tag := s4_subtree% case06Rows3 1 0
 
 private noncomputable def rightRows : WTree Tag := s4_subtree% case06Rows3 1 1
@@ -31,13 +31,67 @@ private noncomputable def leftSummary : PackedSummary := s4_summary% 6, leftRows
 
 private noncomputable def rightSummary : PackedSummary := s4_summary% 6, rightRows
 
+private noncomputable def leftFirstRows : WTree Tag := s4_subtree% leftRows 1 0
+
+private noncomputable def leftSecondRows : WTree Tag := s4_subtree% leftRows 1 1
+
+private noncomputable def leftFirstSummary : PackedSummary :=
+  s4_summary% 6, leftFirstRows
+
+private noncomputable def leftSecondSummary : PackedSummary :=
+  s4_summary% 6, leftSecondRows
+
+private theorem leftFirstReplay :
+    replaySummaryWithCachedRows (caseY.get 6) (caseY.get 7)
+      leftFirstRows = leftFirstSummary := by
+  s4_check_equality
+
+private theorem leftSecondReplay :
+    replaySummaryWithCachedRows (caseY.get 6) (caseY.get 7)
+      leftSecondRows = leftSecondSummary := by
+  s4_check_equality
+
+private theorem leftCombinedSummary :
+    leftFirstSummary.combine leftSecondSummary = leftSummary := by
+  s4_check_equality
+
 private theorem leftReplay :
     replaySummaryWithCachedRows (caseY.get 6) (caseY.get 7) leftRows = leftSummary := by
+  as_aux_lemma =>
+    exact replaySummaryWithCachedRows_of_children
+      (rfl : leftRows = .node leftFirstRows leftSecondRows)
+      leftFirstReplay leftSecondReplay leftCombinedSummary
+
+private noncomputable def rightFirstRows : WTree Tag := s4_subtree% rightRows 1 0
+
+private noncomputable def rightSecondRows : WTree Tag := s4_subtree% rightRows 1 1
+
+private noncomputable def rightFirstSummary : PackedSummary :=
+  s4_summary% 6, rightFirstRows
+
+private noncomputable def rightSecondSummary : PackedSummary :=
+  s4_summary% 6, rightSecondRows
+
+private theorem rightFirstReplay :
+    replaySummaryWithCachedRows (caseY.get 6) (caseY.get 7)
+      rightFirstRows = rightFirstSummary := by
+  s4_check_equality
+
+private theorem rightSecondReplay :
+    replaySummaryWithCachedRows (caseY.get 6) (caseY.get 7)
+      rightSecondRows = rightSecondSummary := by
+  s4_check_equality
+
+private theorem rightCombinedSummary :
+    rightFirstSummary.combine rightSecondSummary = rightSummary := by
   s4_check_equality
 
 private theorem rightReplay :
     replaySummaryWithCachedRows (caseY.get 6) (caseY.get 7) rightRows = rightSummary := by
-  s4_check_equality
+  as_aux_lemma =>
+    exact replaySummaryWithCachedRows_of_children
+      (rfl : rightRows = .node rightFirstRows rightSecondRows)
+      rightFirstReplay rightSecondReplay rightCombinedSummary
 
 private theorem cachedReplay :
     replaySummaryWithCachedRows (caseY.get 6) (caseY.get 7)

@@ -6,6 +6,7 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.DistinctDistances.S4CertificateKernelReplay
+meta import Lean.Meta.Closure
 
 /-!
 # Reused summaries of the long geometric rows
@@ -349,6 +350,17 @@ private theorem cachedLeaf_eq (lower upper : ℚ) (weight : Nat) (tag : Tag) :
         (fun _ ↦ QRow.scaleNumerator gridCoefficientDenominator (upper - wid - 4))
     · rfl
 
+/-- Assemble a cached replay from the two checked child summaries of a node. -/
+theorem replaySummaryWithCachedRows_of_children {lower upper : ℚ} {rows left right : WTree Tag}
+    {summary leftSummary rightSummary : PackedSummary}
+    (split : rows = .node left right)
+    (leftChecked : replaySummaryWithCachedRows lower upper left = leftSummary)
+    (rightChecked : replaySummaryWithCachedRows lower upper right = rightSummary)
+    (combined : leftSummary.combine rightSummary = summary) :
+    replaySummaryWithCachedRows lower upper rows = summary := by
+  subst rows
+  exact (congrArg₂ PackedSummary.combine leftChecked rightChecked).trans combined
+
 /-- Cached replay gives exactly the same result as the original packed checker. -/
 theorem replaySummary_eq_of_cached {lower upper : ℚ} {rows : WTree Tag}
     {summary : PackedSummary} (verified : replaySummaryWithCachedRows lower upper rows = summary) :
@@ -361,5 +373,37 @@ theorem replaySummary_eq_of_cached {lower upper : ℚ} {rows : WTree Tag}
     | node left right ihLeft ihRight =>
       exact congrArg₂ PackedSummary.combine ihLeft ihRight
   exact (same rows).symm.trans verified
+
+/-- Reuse the long-row summaries to verify a quarter with the original row builder. -/
+theorem replaySummary_eq_of_cachedQuarter (lower upper : ℚ) (rows : WTree Tag)
+    (summary : PackedSummary) (verified : replaySummaryWithCachedRows lower upper rows = summary) :
+    replaySummary 256 params.box (params.buildInt lower upper) rows = summary :=
+  replaySummary_eq_of_sharedDenominator params lower upper (replaySummary_eq_of_cached verified)
+
+namespace CachedQuarterReplay
+
+open Lean Elab Tactic
+
+/-- Check the cached evaluation inside the generated quarter proofs. The scope lets the
+quarter commands retain their source text and the hygienic names derived from it. -/
+scoped elab_rules : tactic
+  | `(tactic| s4_check_equality) => withMainContext do
+    let goal ← getMainGoal
+    let target ← instantiateMVars (← goal.getType)
+    let some (_, replay, summary) := target.eq? | throwUnsupportedSyntax
+    unless replay.isAppOfArity ``replaySummary 5 do throwUnsupportedSyntax
+    let arguments := replay.getAppArgs
+    let .const builderName _ := arguments[3]! | throwUnsupportedSyntax
+    let some (.defnInfo definition) := (← getEnv).find? builderName | throwUnsupportedSyntax
+    let builder := definition.value
+    unless builder.isAppOfArity ``Params.buildInt 3 do throwUnsupportedSyntax
+    let bounds := builder.getAppArgs
+    unless bounds[0]!.isConstOf ``params do throwUnsupportedSyntax
+    let proof := mkApp5 (Lean.mkConst ``replaySummary_eq_of_cachedQuarter)
+      bounds[1]! bounds[2]! arguments[4]! summary (← Meta.mkEqRefl summary)
+    goal.assign (← Meta.mkAuxTheorem target proof)
+    replaceMainGoal []
+
+end CachedQuarterReplay
 
 end Esgk.S4

@@ -6,7 +6,7 @@ Authors: Adam McKenna
 module
 
 public import LeanPool.DistinctDistances.S4CertificateParams
-import LeanPool.DistinctDistances.S4CertificateKernelReplay -- shake: keep
+import LeanPool.DistinctDistances.S4CertificateCachedRows -- shake: keep
 
 /-!
 # Case 49 of the `1/40` certificate
@@ -1373,6 +1373,8 @@ noncomputable def rows49 : FarkasPackedCheck.WTree Tag :=
 106013933847636122398898741217935631169522172460333473438 jj 1060 1233 706 162684567361 \
 200000000000
 4814467026939516535905251339112882544239858 caselo"
+
+open scoped CachedQuarterReplay
 
 s4_verify_quarters certificateVerified, 49, rows49
 
