@@ -1,0 +1,72 @@
+slug: bol-moufang-distance
+title: Table distances for finite Bol and Moufang loops
+summary: >-
+  Answers Drápal's quadraticity question for finite Bol and Moufang loops.
+  Distinct tables on n labels for either Bol convention differ in at least n
+  cells, and nonisomorphic examples of unbounded order attain n, including pairs
+  in which neither loop is flexible. Two Moufang tables differing in d cells
+  are isomorphic whenever 28d < n². The proof uses Hamming distances between
+  translations, averaging over factorizations, and rounding to a bijection.
+branch: nonassociative algebra
+entry_module: LeanPool.BolMoufangDistance
+authors:
+  - Yi Taifeng
+source:
+  title: Table distances for Bol and Moufang loops
+  url: https://github.com/TaifengYi/Bol-loops-are-not-quadratic/blob/12fb717a2e8781e420aae4b922775b3fb3872cc8/manuscript/bol-moufang-distance.pdf
+  github_repo: TaifengYi/Bol-loops-are-not-quadratic
+  commit: 12fb717a2e8781e420aae4b922775b3fb3872cc8
+  question_url: https://web.archive.org/web/20070610010538/http://www.karlin.mff.cuni.cz/~loops99/problems.ps
+  announcement_url: https://leanprover.zulipchat.com/#narrow/channel/583339/near/645702024
+  completed_at: '2026-12-02T11:39:22Z'
+  completion_url: https://github.com/TaifengYi/Bol-loops-are-not-quadratic/commit/824372fa0f9ff68ab95c73048d958b4f139bbc56
+  announcement_date: '2026-12-03T08:00:55Z'
+  palomar_registered_at: '2026-12-03T07:38:15Z'
+  palomar_url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000018&version=1
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream formalization metadata credits GPT-6.2 Astra with the Lean
+  formalization. Yi Taifeng supplied the original Bol construction and
+  checked it and the Moufang argument by hand.
+main_declarations:
+  - BolDistance.leftBol_not_quadratic
+  - BolDistance.rightBol_not_quadratic
+  - BolDistance.leftBol_distance_lower_bound
+  - BolDistance.rightBol_distance_lower_bound
+  - BolDistance.inflexible_leftBol_exact_distance
+  - BolDistance.inflexible_rightBol_exact_distance
+  - MoufangDistance.moufang_isomorphic_of_close_tables
+  - MoufangDistance.moufang_quadratic
+main_results:
+  - declaration: BolDistance.leftBol_not_quadratic
+    source_ref: 'Corollary after Theorem 2, covering the nonassociative subclass via the inflexible examples.'
+    informal: No universal positive quadratic isomorphism threshold exists for finite left Bol loops or for their nonassociative subclass.
+  - declaration: BolDistance.rightBol_not_quadratic
+    source_ref: 'Corollary after Theorem 2, applying Theorem 1 to right Bol loops.'
+    informal: No universal positive quadratic isomorphism threshold exists for finite right Bol loops or for their nonassociative subclass.
+  - declaration: BolDistance.leftBol_distance_lower_bound
+    source_ref: 'Theorem 1 and Section 2.'
+    informal: Distinct left Bol tables on the same finite carrier differ in at least as many entries as the carrier has elements.
+  - declaration: BolDistance.rightBol_distance_lower_bound
+    source_ref: 'Theorem 1 and the opposite-operation argument at the end of Section 2.'
+    informal: The same lower bound holds for right Bol tables.
+  - declaration: BolDistance.inflexible_leftBol_exact_distance
+    source_ref: 'Theorem 1 and Section 3.'
+    informal: At each order n = 2^(m+1) for m ≥ 3, some nonisomorphic left Bol pair differs in exactly n cells and neither operation is flexible or Moufang.
+  - declaration: BolDistance.inflexible_rightBol_exact_distance
+    source_ref: 'Theorem 1 and the opposite-operation argument at the end of Section 3.'
+    informal: The same sharp inflexible pairs exist for right Bol loops.
+  - declaration: MoufangDistance.moufang_isomorphic_of_close_tables
+    source_ref: 'Theorem 2 and Sections 4–5.'
+    informal: Two Moufang tables on a finite carrier of size n are isomorphic if they differ in d cells and 28d < n².
+  - declaration: MoufangDistance.moufang_quadratic
+    source_ref: 'Theorem 2 and its discussion.'
+    informal: The constant 1/28 gives a positive quadratic isomorphism threshold for finite Moufang loops.
+tags:
+  - loops
+  - nonassociative-algebra
+  - hamming-distance
+msc:
+  - 20N05
