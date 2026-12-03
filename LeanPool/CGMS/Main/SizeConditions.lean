@@ -57,25 +57,6 @@ Paulson's AFP entry *An Exponential Improvement for Diagonal Ramsey*.
 
 public section
 
-/-!
-### The entropy–binomial bound
-
-This section proves `Real.log (a.choose b) ≤ a * Real.binEntropy (b / a)` for `b ≤ a`.
--/
-
-section BinaryEntropy
-
-namespace CGMS
-
-
-open Real Finset
-
-
-end CGMS
-
-end BinaryEntropy
-
-
 section Main11ExplicitEventually
 
 /-!
@@ -906,67 +887,9 @@ own proof to Fedor Petrov (mathoverflow). Lean counterpart of
 `The_Proof.thy` lines 69–92. -/
 theorem logb_choose_le_mul_binEntropy {a b : ℕ} (hab : b ≤ a) :
     Real.logb 2 (a.choose b : ℝ) ≤ (a : ℝ) * binEntropyTwo ((b : ℝ) / a) := by
-  by_cases htrivial : a = b ∨ b = 0
-  · rcases htrivial with heq | hb0
-    · rw [heq]
-      rcases Nat.eq_zero_or_pos b with hb0 | hbpos
-      · subst hb0; simp [binEntropyTwo]
-      · have hbb : (b : ℝ) / b = 1 := div_self (by exact_mod_cast hbpos.ne')
-        rw [hbb]; simp [Nat.choose_self, binEntropyTwo]
-    · subst hb0; simp [Nat.choose_zero_right, binEntropyTwo]
-  · push Not at htrivial
-    obtain ⟨hane, hb0⟩ := htrivial
-    have hb_lt_a : b < a := lt_of_le_of_ne hab (Ne.symm hane)
-    have ha0 : 0 < a := lt_of_le_of_lt (Nat.zero_le b) hb_lt_a
-    have haR : (0 : ℝ) < (a : ℝ) := by exact_mod_cast ha0
-    set p : ℝ := (b : ℝ) / a with hpdef
-    have hp0 : 0 < p := by rw [hpdef]; positivity
-    have hp1 : p < 1 := by
-      rw [hpdef, div_lt_one haR]; exact_mod_cast hb_lt_a
-    have h1mppos : (0 : ℝ) < 1 - p := by linarith
-    -- binomial bound: `(a choose b)·p^b·(1-p)^(a-b) ≤ 1`.
-    have hbin : (a.choose b : ℝ) * p ^ b * (1 - p) ^ (a - b) ≤ 1 := by
-      have hterm_eq : (a.choose b : ℝ) * p ^ b * (1 - p) ^ (a - b) =
-          p ^ b * (1 - p) ^ (a - b) * (a.choose b : ℝ) := by ring
-      rw [hterm_eq]
-      have hmem : b ∈ Finset.range (a + 1) := Finset.mem_range.mpr (by omega)
-      have hle : p ^ b * (1 - p) ^ (a - b) * (a.choose b : ℝ) ≤
-          ∑ m ∈ Finset.range (a + 1), p ^ m * (1 - p) ^ (a - m) * (a.choose m : ℝ) :=
-        Finset.single_le_sum
-          (f := fun m => p ^ m * (1 - p) ^ (a - m) * (a.choose m : ℝ))
-          (fun i _ => by positivity) hmem
-      have hsum_eq : ∑ m ∈ Finset.range (a + 1), p ^ m * (1 - p) ^ (a - m) * (a.choose m : ℝ) =
-          (p + (1 - p)) ^ a := (add_pow p (1 - p) a).symm
-      have hone : p + (1 - p) = (1 : ℝ) := by ring
-      rw [hsum_eq, hone, one_pow] at hle
-      exact hle
-    -- take `log₂` of both sides.
-    have hprodpos : (0 : ℝ) < (a.choose b : ℝ) * p ^ b * (1 - p) ^ (a - b) := by
-      have hchoosepos : (0 : ℝ) < (a.choose b : ℝ) := by
-        exact_mod_cast Nat.choose_pos hab
-      positivity
-    have hlogle : Real.logb 2 ((a.choose b : ℝ) * p ^ b * (1 - p) ^ (a - b)) ≤ Real.logb 2 1 :=
-      Real.logb_le_logb_of_le (by norm_num) hprodpos hbin
-    rw [Real.logb_one] at hlogle
-    have hchoosepos : (0 : ℝ) < (a.choose b : ℝ) := by exact_mod_cast Nat.choose_pos hab
-    have hne1 : (a.choose b : ℝ) * p ^ b ≠ 0 := mul_ne_zero hchoosepos.ne' (by positivity)
-    have hne2 : (1 - p) ^ (a - b) ≠ 0 := by positivity
-    have hlogeq : Real.logb 2 ((a.choose b : ℝ) * p ^ b * (1 - p) ^ (a - b)) =
-        Real.logb 2 (a.choose b : ℝ) + (b : ℝ) * Real.logb 2 p +
-          ((a - b : ℕ) : ℝ) * Real.logb 2 (1 - p) := by
-      rw [Real.logb_mul hne1 hne2, Real.logb_mul hchoosepos.ne' (by positivity),
-        Real.logb_pow, Real.logb_pow]
-    rw [hlogeq] at hlogle
-    have hab_cast : ((a - b : ℕ) : ℝ) = (a : ℝ) - b := Nat.cast_sub hb_lt_a.le
-    rw [hab_cast] at hlogle
-    unfold binEntropyTwo
-    rw [hpdef]
-    have hfield : (a : ℝ) * (-((b : ℝ) / a) * Real.logb 2 ((b : ℝ) / a) -
-        (1 - (b : ℝ) / a) * Real.logb 2 (1 - (b : ℝ) / a)) =
-        -(b : ℝ) * Real.logb 2 ((b : ℝ) / a) - ((a : ℝ) - b) * Real.logb 2 (1 - (b : ℝ) / a) := by
-      field_simp
-    rw [hfield, ← hpdef]
-    linarith [hlogle]
+  rw [Real.logb, binEntropyTwo_eq_binEntropy_div_log2, ← mul_div_assoc]
+  exact div_le_div_of_nonneg_right (log_choose_le_mul_binEntropy hab)
+    (Real.log_nonneg (by norm_num))
 
 end CGMS
 
