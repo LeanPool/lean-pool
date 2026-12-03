@@ -79,11 +79,6 @@ theorem cycSeq_isDissecting : (cycSeq I d β).IsDissecting (cycIntensity I d β)
   SepPartSeq.prodCount_isDissecting (ringSeq (Edge d) β) (ringIntensity d β)
     (ringSeq_isDissecting (Edge d) β)
 
-instance sigmaFinite_cycIntensity : SigmaFinite (cycIntensity I d β) := by
-  unfold cycIntensity
-  have : SigmaFinite (ringIntensity d β) := inferInstance
-  infer_instance
-
 omit [Countable I] [MeasurableSingletonClass I] in
 theorem cycIntensity_singleton (x : CycS I d β) : cycIntensity I d β {x} = 0 := by
   have : ({x} : Set (CycS I d β)) = ({x.1} : Set I) ×ˢ ({x.2} : Set (RingSpace d β)) := by

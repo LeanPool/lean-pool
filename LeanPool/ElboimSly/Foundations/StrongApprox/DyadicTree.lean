@@ -44,9 +44,6 @@ noncomputable def muDT : (n : ℕ) → Measure (DT n)
   | 0 => Measure.dirac ()
   | n + 1 => saN.prod ((muDT n).prod (muDT n))
 
-instance isProbabilityMeasure_saN : IsProbabilityMeasure saN := by
-  unfold saN; infer_instance
-
 theorem isProbabilityMeasure_muDT : (n : ℕ) → IsProbabilityMeasure (muDT n)
   | 0 => by
     change IsProbabilityMeasure (Measure.dirac ())

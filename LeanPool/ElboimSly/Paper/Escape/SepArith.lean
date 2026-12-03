@@ -5,7 +5,8 @@ Authors: Scott Armstrong, Ahmed Bou-Rabee
 -/
 module
 
-public import LeanPool.ElboimSly.Foundations.ProbabilityImports
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
 # Real-number inequalities for old history is far

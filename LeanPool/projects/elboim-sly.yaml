@@ -6,7 +6,7 @@ summary: >-
   almost surely. The probability that the origin lies on a finite cycle is
   less than twice the reciprocal of time. The construction includes existence
   and uniqueness of trajectories, bijectivity of the resulting permutation,
-  the multiscale estimates for the cyclic walk, and strong approximation
+  multiscale estimates for cyclic walks and their regeneration, and strong approximation
   results for Poisson increments and sums of independent, identically
   distributed sign-symmetric vectors with normalized second moments.
 branch: probability theory
@@ -52,10 +52,10 @@ main_results:
   source_ref: Elboim and Sly, Theorem 3.2 with coupling exponent 41/100
   informal: >-
     In dimension at least five and at sufficiently large interchange time,
-    the five estimates for the cyclic random walk hold at every sufficiently
-    large scale t₀ 4^n for 1 < t₀ ≤ 4. The Brownian coupling uses exponent
-    41/100. The fifth estimate compares two walks in the same environment
-    over the reduced time horizon.
+    the five estimates hold at scales t₀ 4^n for n ≥ n₀ with n₀ ≥ 10 and
+    1 < t₀ ≤ 4. H1–H4 concern the regenerated cyclic walk, with exponent
+    41/100 in the Brownian coupling in H4. H5 compares two cyclic walks in
+    one shared environment over the reduced time horizon.
 - declaration: ElboimSly.existsUnique_trajectories
   source_ref: 'Upstream README, "The model", and Elboim and Sly, Section 2'
   informal: Every good clock configuration determines unique particle trajectories.
@@ -65,9 +65,11 @@ main_results:
 - declaration: ElboimSly.poisson_kmt_coupling
   source_ref: 'Komlós, Major and Tusnády, Theorem 1 specialized to Poisson increments'
   informal: >-
-    Independent Poisson(1) increments, after centering, admit a coupling
-    to independent standard Gaussian increments with logarithmic error and
-    exponentially decaying tails.
+    For each finite horizon N, independent Poisson(1) increments, after
+    centering, admit a joint law with independent standard Gaussian increments.
+    For positive constants C, K and λ uniform in N, the probability that the
+    maximum absolute partial-sum error reaches C log N + x is at most
+    K exp(-λx) for x ≥ 0.
 - declaration: ElboimSly.x1theta_coupling
   source_ref: 'Upstream errata, Deviation 11, substitute for Elboim and Sly, Theorem 7.5'
   informal: >-

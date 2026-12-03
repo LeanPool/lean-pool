@@ -43,6 +43,11 @@ noncomputable def cycIntensity (I : Type*) [MeasurableSpace I] (d : ℕ) (β : �
     Measure (CycS I d β) :=
   (Measure.count : Measure I).prod (ringIntensity d β)
 
+instance sigmaFinite_cycIntensity [Countable I] [MeasurableSingletonClass I] :
+    SigmaFinite (cycIntensity I d β) := by
+  unfold cycIntensity
+  infer_instance
+
 /-- The associativity equivalence `I × (Ed × 𝕋) ≃ᵐ (I × Ed) × 𝕋`. -/
 def cycEquiv : CycS I d β ≃ᵐ (I × Edge d) × AddCircle β :=
   MeasurableEquiv.prodAssoc.symm

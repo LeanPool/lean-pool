@@ -61,9 +61,6 @@ theorem measurableSet_shiftDom (z : ShiftPar d) :
 
 variable [Fact (0 < β)]
 
-instance : SigmaFinite (cycIntensity ℕ d β) := by
-  unfold cycIntensity; infer_instance
-
 /-- `Sh_z ν = (Sh_z)_* (τ(ν)|_{copies ≥ k})`. -/
 noncomputable def cycShift (z : ShiftPar d) (ν : Measure (ℕ × RingSpace d β)) :
     Measure (ℕ × RingSpace d β) :=

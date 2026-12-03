@@ -81,9 +81,10 @@ theorem pow_le_exp_mul {c : ℝ} (hc : 0 < c) (d k : ℕ) :
       ≤ (4 / c) ^ d * (Real.exp (c / 4) * Real.exp (c * k / 2) * d.factorial) := by gcongr
     _ = _ := by ring
 
-/-- Exponential lattice sums. -/
-theorem lattice_sum (d : ℕ) {c R : ℝ} (hc : 0 < c) (_hR : 0 ≤ R) :
-    ∑' v : Fin d → ℤ, (if R ≤ ‖v‖ then Real.exp (-c * ‖v‖) else 0) ≤
+/-- The exponential lattice bound on a finite set. -/
+theorem lattice_sum_finset (d : ℕ) {c R : ℝ} (hc : 0 < c) (_hR : 0 ≤ R)
+    (S : Finset (Fin d → ℤ)) :
+    ∑ v ∈ S, (if R ≤ ‖v‖ then Real.exp (-c * ‖v‖) else 0) ≤
       latConst c d * Real.exp (-c * R / 2) := by
   set q : ℝ := Real.exp (-c / 2) with hq
   have hq0 : 0 < q := Real.exp_pos _
@@ -99,8 +100,6 @@ theorem lattice_sum (d : ℕ) {c R : ℝ} (hc : 0 < c) (_hR : 0 ≤ R) :
     apply Real.exp_le_exp.2
     have : R ≤ N := Nat.le_ceil R
     nlinarith
-  refine tsum_le_of_sum_le' (mul_nonneg (by rw [hlat]; exact div_nonneg hC0pos (by linarith))
-    (Real.exp_pos _).le) fun S => ?_
   set K : ℕ := S.sup nrm with hK
   have hmaps : ∀ v ∈ S, nrm v ∈ Finset.range (K + 1) := fun v hv =>
     Finset.mem_range.2 (Nat.lt_succ_of_le (Finset.le_sup (f := nrm) hv))
@@ -149,6 +148,14 @@ theorem lattice_sum (d : ℕ) {c R : ℝ} (hc : 0 < c) (_hR : 0 ≤ R) :
     _ = C0 / (1 - q) * q ^ N := by ring
     _ ≤ C0 / (1 - q) * Real.exp (-c * R / 2) := by
         gcongr
+
+
+/-- Exponential lattice sums. -/
+theorem lattice_sum (d : ℕ) {c R : ℝ} (hc : 0 < c) (hR : 0 ≤ R) :
+    ∑' v : Fin d → ℤ, (if R ≤ ‖v‖ then Real.exp (-c * ‖v‖) else 0) ≤
+      latConst c d * Real.exp (-c * R / 2) := by
+  refine tsum_le_of_sum_le' ?_ (lattice_sum_finset d hc hR)
+  simpa using lattice_sum_finset d hc hR (∅ : Finset (Fin d → ℤ))
 
 end SRW
 end ElboimSly
