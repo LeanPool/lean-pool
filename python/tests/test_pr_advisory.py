@@ -501,3 +501,62 @@ def test_main_rejects_half_a_head_or_a_head_with_numbers(
     """Either form alone would update pull requests the caller did not mean."""
     with pytest.raises(SystemExit):
         main(["--repo", "acme/pool", *arguments])
+
+
+@pytest.mark.parametrize(
+    ("arguments", "numbers"),
+    [
+        (["--head", "fork:x", "--head-sha", "abc"], [12, 14]),
+        (["--pr-number", "7"], [7]),
+        ([], [3, 5]),
+    ],
+)
+def test_list_prints_the_targets_and_posts_nothing(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    arguments: list[str],
+    numbers: list[int],
+) -> None:
+    """The workflow gives each listed pull request its own serialized writer."""
+
+    def fail(*args: object, **kwargs: object) -> str:
+        raise AssertionError("listing must not post")
+
+    monkeypatch.delenv("PR_NUMBER", raising=False)
+    monkeypatch.setattr(pr_advisory, "pull_requests_at_head", lambda *_: [12, 14])
+    monkeypatch.setattr(pr_advisory, "list_open_pr_numbers", lambda _: [3, 5])
+    monkeypatch.setattr(pr_advisory, "update_pr_advisory", fail)
+
+    assert main(["--repo", "acme/pool", "--list", *arguments]) == 0
+    assert json.loads(capsys.readouterr().out) == numbers
+
+
+def test_list_prints_an_empty_list_when_nothing_matches(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The workflow compares the output with ``[]`` to skip the writers."""
+    monkeypatch.setattr(pr_advisory, "pull_requests_at_head", lambda *_: [])
+
+    arguments = ["--list", "--head", "fork:x", "--head-sha", "abc"]
+    assert main(["--repo", "acme/pool", *arguments]) == 0
+    assert capsys.readouterr().out == "[]\n"
+
+
+def test_main_holds_a_numbered_pull_request_to_the_expected_head(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A writer started after a guard run posts only for the guarded commit."""
+    seen: list[tuple[int, str | None]] = []
+
+    def fake_update(repo_full_name: str, pr_number: int, **kwargs: object) -> str:
+        seen.append((pr_number, kwargs["expected_head"]))
+        return "stale"
+
+    monkeypatch.setattr(pr_advisory, "update_pr_advisory", fake_update)
+
+    arguments = ["--pr-number", "7", "--expected-head", "abc"]
+    assert main(["--repo", "acme/pool", *arguments]) == 0
+    assert seen == [(7, "abc")]
+    with pytest.raises(SystemExit):
+        main(["--repo", "acme/pool", "--expected-head", "abc"])

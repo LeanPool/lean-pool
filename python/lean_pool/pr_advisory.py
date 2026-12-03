@@ -459,13 +459,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--head",
         help=(
-            "Source branch as owner:branch. Updates every open PR from it "
+            "Source branch as owner:branch. Selects every open PR from it "
             "that is at --head-sha, instead of the PRs named by --pr-number."
         ),
     )
     parser.add_argument(
         "--head-sha",
         help="Commit the PRs of --head must be at, and still be at when posting.",
+    )
+    parser.add_argument(
+        "--expected-head",
+        help="With --pr-number: post only while the PR is open at this commit.",
+    )
+    parser.add_argument(
+        "--list",
+        action="store_true",
+        help="Print the selected PR numbers as a JSON list and post nothing.",
     )
     parser.add_argument(
         "--dry-run",
@@ -477,15 +486,20 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--head and --head-sha must be given together")
     if args.head and args.pr_number:
         parser.error("--head cannot be combined with --pr-number")
+    if args.expected_head and not args.pr_number:
+        parser.error("--expected-head needs --pr-number")
 
     repo_full_name = (args.repo or resolve_repo_full_name()).strip()
     if args.head:
         pr_numbers = pull_requests_at_head(repo_full_name, args.head, args.head_sha)
-        if not pr_numbers:
-            print(f"No open PR from {args.head} is at {args.head_sha}.")
-            return 0
     else:
         pr_numbers = _resolve_pr_numbers(repo_full_name, args.pr_number)
+    if args.list:
+        print(json.dumps(pr_numbers))
+        return 0
+    if not pr_numbers and args.head:
+        print(f"No open PR from {args.head} is at {args.head_sha}.")
+        return 0
     if not pr_numbers:
         print("No open PRs found.")
         return 0
@@ -498,7 +512,7 @@ def main(argv: list[str] | None = None) -> int:
                 pr_number,
                 metadata_cache=metadata_cache,
                 dry_run=args.dry_run,
-                expected_head=args.head_sha,
+                expected_head=args.head_sha or args.expected_head,
             )
         except subprocess.CalledProcessError as error:
             print(

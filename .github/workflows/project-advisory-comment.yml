@@ -28,28 +28,19 @@ on:
 
 permissions:
   contents: read
-  issues: write
-  pull-requests: read
-
-concurrency:
-  # One writer at a time per pull request, manual runs included. A guard run
-  # names its pull request only for branches of this repository; runs for a
-  # fork's branch are serialized by that branch instead.
-  group: >-
-    project-advisory-comment-${{ inputs.pr_number ||
-      github.event.workflow_run.pull_requests[0].number ||
-      github.event.workflow_run.head_branch && format('{0}:{1}',
-      github.event.workflow_run.head_repository.full_name,
-      github.event.workflow_run.head_branch) || github.run_id }}
-  cancel-in-progress: false
 
 jobs:
-  comment:
+  targets:
     # The guard also runs for merge groups and manual requests, which are not
     # pull request events.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
-    name: Project metadata advisory
+    name: Find the pull requests to refresh
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      numbers: ${{ steps.find.outputs.numbers }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -65,13 +56,13 @@ jobs:
         run: uv sync
 
       # A guard run names its pull request only for branches of this repository,
-      # so the worker finds the open pull requests by their head and requires
-      # them to be at the commit the guard ran on, also when it posts.
-      - name: Post project advisory comment
+      # so the open pull requests are found by their head and must be at the
+      # commit the guard ran on.
+      - name: List the pull requests
+        id: find
         working-directory: python
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
           PR_NUMBER_FROM_INPUT: ${{ inputs.pr_number }}
           HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
           HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
@@ -79,10 +70,61 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
-            uv run python -m lean_pool.pr_advisory \
-              --head "$HEAD_OWNER:$HEAD_BRANCH" --head-sha "$HEAD_SHA"
+            numbers=$(uv run python -m lean_pool.pr_advisory --list \
+              --head "$HEAD_OWNER:$HEAD_BRANCH" --head-sha "$HEAD_SHA")
           elif [ -n "$PR_NUMBER_FROM_INPUT" ]; then
-            uv run python -m lean_pool.pr_advisory --pr-number "$PR_NUMBER_FROM_INPUT"
+            numbers=$(uv run python -m lean_pool.pr_advisory --list \
+              --pr-number "$PR_NUMBER_FROM_INPUT")
           else
-            uv run python -m lean_pool.pr_advisory
+            numbers=$(uv run python -m lean_pool.pr_advisory --list)
+          fi
+          echo "numbers=$numbers" >> "$GITHUB_OUTPUT"
+
+  comment:
+    needs: targets
+    if: needs.targets.outputs.numbers != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        number: ${{ fromJSON(needs.targets.outputs.numbers) }}
+    # One writer at a time for each pull request, whatever started the run:
+    # two writers that both find no sticky comment would each create one.
+    concurrency:
+      group: project-advisory-comment-${{ matrix.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    name: Project metadata advisory
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
+        with:
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        working-directory: python
+        run: uv sync
+
+      # After a guard run the advisory is for the guarded commit: the worker
+      # posts nothing once the pull request is closed or at another commit.
+      - name: Post project advisory comment
+        working-directory: python
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMBER: ${{ matrix.number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            uv run python -m lean_pool.pr_advisory --pr-number "$NUMBER" \
+              --expected-head "$HEAD_SHA"
+          else
+            uv run python -m lean_pool.pr_advisory --pr-number "$NUMBER"
           fi
