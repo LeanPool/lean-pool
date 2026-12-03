@@ -41,7 +41,7 @@ private theorem candidate26Aux14Rational326R000Finite (t : ℕ) (ht : t < 5) :
     (by decide +kernel) (by decide) (by decide +kernel) t ht
 
 private theorem candidate26Aux14Rational326R000 {n : ℕ} (hr : n % 48 = 14)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational326Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 234 ≤ n
@@ -54,7 +54,7 @@ private theorem candidate26Aux14Rational326R000 {n : ℕ} (hr : n % 48 = 14)
     exact he ▸ candidate26Aux14Rational326R000Finite (n / 48) (by omega)
 
 private theorem candidate26Aux14Rational326R001 {n : ℕ} (hr : n % 48 = 30)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational326Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 26 ≤ n
@@ -67,7 +67,7 @@ private theorem candidate26Aux14Rational326R001 {n : ℕ} (hr : n % 48 = 30)
     omega
 
 private theorem candidate26Aux14Rational326R002 {n : ℕ} (hr : n % 48 = 46)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational326Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n

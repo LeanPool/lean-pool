@@ -199,7 +199,7 @@ theorem oneTwoFourCrossThirtyOne_represents_thirty_one_mul_of_quadratic_residue 
   apply
     oneTwoFourCrossThirtyOne_of_integral_parameters (s := 31) (by exact_mod_cast he)
       (by exact_mod_cast hp) h _ hmod
-
-  nlinarith only [hparameter]
+  push_cast
+  linear_combination 31 * hparameter
 
 end Freely290

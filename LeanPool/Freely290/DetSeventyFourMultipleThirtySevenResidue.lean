@@ -202,8 +202,8 @@ theorem detSeventyFour_represents_in_one_class_of_thirty_seven_mul {k : ℕ}
   apply
     detSeventyFour_represents_in_one_class_of_integral_parameters (s := 37)
       (by exact_mod_cast he) (by exact_mod_cast hp) h
-
-  nlinarith only [hparameter]
+  push_cast
+  linear_combination 37 * hparameter
 
 theorem oneTwoFiveNeighborThirtySeven_represents_thirty_seven_mul {k : ℕ}
     (hk37 : ThirtySevenPositiveQuadraticNonresidue k)

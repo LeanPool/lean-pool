@@ -117,7 +117,7 @@ theorem detFortySixShiftWord19FastAllValues (j : Fin 10488) :
   rw [detFortySixShiftWord19FastAllBuild, Nat.testBit_and, Nat.testBit_or,
       detFortySixShiftWord19FastAllTwelveValid j,
       detFortySixShiftWord19FastAllPrimeValid j,
-      detFortySixShiftWord19FastAllGateValid j] <;>
+      detFortySixShiftWord19FastAllGateValid j];
     rfl
 /-- The packed integer data used for det forty six shift word 19 fast all required. -/
 def detFortySixShiftWord19FastAllRequired : ℕ :=
@@ -144,7 +144,7 @@ theorem detFortySixShiftWord19FastAllGuardValid (r : Fin 5244) :
   by
   rw [show detFortySixShiftWord19FastAllRequired = detFortySixShiftWord19FastAllGuard4Word
         by decide +kernel,
-      detFortySixShiftWord19FastAllGuard4Valid r] <;>
+      detFortySixShiftWord19FastAllGuard4Valid r];
     rfl
 
 end Freely290

@@ -29,7 +29,7 @@ private theorem candidate26Aux14Rational294Coeff_eq :
   by decide +kernel
 
 private theorem candidate26Aux14Rational294R000 {n : ℕ} (hr : n % 80 = 14)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational294Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n
@@ -42,7 +42,7 @@ private theorem candidate26Aux14Rational294R000 {n : ℕ} (hr : n % 80 = 14)
     omega
 
 private theorem candidate26Aux14Rational294R001 {n : ℕ} (hr : n % 80 = 30)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational294Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 17 ≤ n
@@ -55,7 +55,7 @@ private theorem candidate26Aux14Rational294R001 {n : ℕ} (hr : n % 80 = 30)
     omega
 
 private theorem candidate26Aux14Rational294R002 {n : ℕ} (hr : n % 80 = 46)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational294Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n
@@ -68,7 +68,7 @@ private theorem candidate26Aux14Rational294R002 {n : ℕ} (hr : n % 80 = 46)
     omega
 
 private theorem candidate26Aux14Rational294R003 {n : ℕ} (hr : n % 80 = 62)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational294Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n
@@ -81,7 +81,7 @@ private theorem candidate26Aux14Rational294R003 {n : ℕ} (hr : n % 80 = 62)
     omega
 
 private theorem candidate26Aux14Rational294R004 {n : ℕ} (hr : n % 80 = 78)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational294Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n

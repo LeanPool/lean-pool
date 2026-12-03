@@ -120,7 +120,7 @@ theorem detFortySixShiftWord19FastMultipleValues (j : Fin 10488) :
   rw [detFortySixShiftWord19FastMultipleBuild, Nat.testBit_and, Nat.testBit_or,
       detFortySixShiftWord19FastMultipleTwelveValid j,
       detFortySixShiftWord19FastMultiplePrimeValid j,
-      detFortySixShiftWord19FastMultipleGateValid j] <;>
+      detFortySixShiftWord19FastMultipleGateValid j];
     rfl
 /-- The packed integer data used for det forty six shift word 19 fast multiple required. -/
 def detFortySixShiftWord19FastMultipleRequired : ℕ :=
@@ -183,7 +183,7 @@ theorem detFortySixShiftWord19FastMultipleGuardValid (r : Fin 5244) :
             detFortySixShiftWord19FastMultipleGuard23Word
         by decide +kernel,
       Nat.testBit_and, detFortySixShiftWord19FastMultipleGuard4Valid r,
-      detFortySixShiftWord19FastMultipleGuard23Valid r] <;>
+      detFortySixShiftWord19FastMultipleGuard23Valid r];
     simp only [detFortySixShiftWord19FastMultipleGuard, Bool.decide_and]
 
 end Freely290

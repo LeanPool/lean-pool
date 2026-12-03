@@ -29,7 +29,7 @@ private theorem candidate26Aux14Rational226Coeff_eq :
   by decide +kernel
 
 private theorem candidate26Aux14Rational226R000 {n : ℕ} (hr : n % 16 = 14)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational226Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n

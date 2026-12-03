@@ -93,7 +93,7 @@ private theorem candidate23CompactNatural189Cover :
   by decide +kernel
 
 theorem candidate23CompactNatural189_universal_of_comp {M : Type*} [AddCommGroup M]
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_ : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (candidate23FullUpgradeQuadTarget 189).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -184,7 +184,7 @@ private theorem candidate23CompactNatural316Cover :
   by decide +kernel
 
 theorem candidate23CompactNatural316_universal_of_comp {M : Type*} [AddCommGroup M]
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_ : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (candidate23FullUpgradeQuadTarget 316).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -280,7 +280,7 @@ private theorem candidate23CompactNatural443Cover :
   by decide +kernel
 
 theorem candidate23CompactNatural443_universal_of_comp {M : Type*} [AddCommGroup M]
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_ : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (candidate23FullUpgradeQuadTarget 443).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -386,7 +386,7 @@ private theorem candidate23CompactNatural569Cover :
   by decide +kernel
 
 theorem candidate23CompactNatural569_universal_of_comp {M : Type*} [AddCommGroup M]
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_ : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (candidate23FullUpgradeQuadTarget 569).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -493,7 +493,7 @@ private theorem candidate23CompactNatural694Cover :
   by decide +kernel
 
 theorem candidate23CompactNatural694_universal_of_comp {M : Type*} [AddCommGroup M]
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_ : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (candidate23FullUpgradeQuadTarget 694).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -601,7 +601,7 @@ private theorem candidate23CompactNatural818Cover :
   by decide +kernel
 
 theorem candidate23CompactNatural818_universal_of_comp {M : Type*} [AddCommGroup M]
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_ : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (candidate23FullUpgradeQuadTarget 818).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f
@@ -711,7 +711,7 @@ private theorem candidate23CompactNatural936Cover :
   by decide +kernel
 
 theorem candidate23CompactNatural936_universal_of_comp {M : Type*} [AddCommGroup M]
-    {Q : QuadraticForm ℤ M} (hchecks : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    {Q : QuadraticForm ℤ M} (_ : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
     (hf : Q.comp f = (candidate23FullUpgradeQuadTarget 936).toQuadraticForm') :
     Universal Q := by
   apply universal_of_comp f

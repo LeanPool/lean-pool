@@ -195,7 +195,7 @@ theorem oneTwoFiveNeighborTwentyFive_represents_twenty_nine_mul {k : ℕ}
   apply
     oneTwoFiveNeighborTwentyFive_of_integral_parameters (s := 29) (by exact_mod_cast he)
       (by exact_mod_cast hp) h _ hmod
-
-  nlinarith only [hparameter]
+  push_cast
+  linear_combination 29 * hparameter
 
 end Freely290

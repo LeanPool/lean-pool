@@ -37,7 +37,7 @@ private theorem groupedHitLanes_sound (m : ℕ) (ws : BitPlane.Words) (i : ℕ)
       refine ⟨j + 1, (Nat.testBit_succ m j).trans h₁, ?_⟩
       rw [Nat.testBit_succ, BitPlane.read]
       have hh : ((w.testBit i).toNat + 2 * BitPlane.read i ws) / 2 = BitPlane.read i ws :=
-        by cases w.testBit i <;> simp <;> omega
+        by cases w.testBit i <;> simp; omega
       rwa [hh]
 
 theorem groupedCosetCommonCheck_of_hit {count a b c : ℕ} (bound : a < 2 ^ count)

@@ -18,8 +18,8 @@ Finite checks and representation data for escalation candidate 28.
 namespace Freely290
 
 theorem candidate28OrdinaryD221Orbit1Div {m : ℕ} (x : Fin 3 → ℤ)
-    (hx : splitPrimeOrdinaryMatrix.toQuadraticForm' x = (m : ℤ))
-    (hg : (m : ℤ) % 221 ∈ candidate28OrdinaryD221Good) :
+    (_ : splitPrimeOrdinaryMatrix.toQuadraticForm' x = (m : ℤ))
+    (_ : (m : ℤ) % 221 ∈ candidate28OrdinaryD221Good) :
     ∃ j, residueDivisibilityCheck (candidate28OrdinaryD221F1 j) 221 x = true :=
   by
   refine ⟨0, decide_eq_true ?_⟩

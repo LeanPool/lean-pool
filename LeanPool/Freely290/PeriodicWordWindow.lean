@@ -21,7 +21,7 @@ theorem periodicWordWindow {word small width limit : ℕ} (hw : 0 < width)
     (overlap : word >>> width = word % 2 ^ (limit - width)) (i : ℕ) (hi : i < limit) :
     word.testBit i = small.testBit (i % width) := by
   induction i using Nat.strong_induction_on with
-  | h i ih =>
+  | ind i ih =>
     by_cases hl : i < width
     · have h := congrArg (fun z : ℕ ↦ z.testBit i) head
       rw [Nat.testBit_mod_two_pow, decide_eq_true hl, Bool.true_and] at h
@@ -31,7 +31,7 @@ theorem periodicWordWindow {word small width limit : ℕ} (hw : 0 < width)
       have ha : width + (i - width) = i := by omega
       have hc : i - width + width = i := by omega
       simp only [Nat.testBit_shiftRight, Nat.testBit_mod_two_pow, decide_eq_true hb,
-        Bool.true_and, ha, hc] at h
+        Bool.true_and, ha] at h
       have hm : (i - width) % width = i % width := by
         simpa only [Nat.add_mod_right] using congrArg (fun n ↦ n % width) hc
       exact

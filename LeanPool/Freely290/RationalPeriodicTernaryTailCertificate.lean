@@ -6,6 +6,7 @@ Authors: Chang Su
 
 module
 
+public import LeanPool.Freely290.FiniteCoordinateCheck
 public import LeanPool.Freely290.FinitePeriodicTernaryTail
 public import LeanPool.Freely290.ScaledResidueTransfer
 
@@ -24,15 +25,13 @@ def rationalPeriodicResidueBlockCheck {d count : ℕ} (B : Matrix (Fin 3) (Fin 3
     (denominator coefficient : ℕ) (changes : Fin count → Matrix (Fin d) (Fin 4) ℤ)
     (good : ℤ → Bool) (w : ℕ) (a : Fin denominator)
     (choose : Fin denominator → Fin denominator → Fin count) : Bool :=
-  decide
-    (∀ b c : Fin denominator,
-      good
-            (matrixValue B ![(a.val : ℤ), (b.val : ℤ), (c.val : ℤ)] +
-              (coefficient : ℤ) * (w : ℤ) ^ 2) =
-          true →
-        residueDivisibilityCheck (changes (choose b c)) (denominator : ℤ)
-            ![(a.val : ℤ), (b.val : ℤ), (c.val : ℤ), (w : ℤ) % (denominator : ℤ)] =
-          true)
+  coordinateAllDecision fun b : Fin denominator ↦
+    coordinateAllDecision fun c : Fin denominator ↦
+      !(good
+        (matrixValue B ![(a.val : ℤ), (b.val : ℤ), (c.val : ℤ)] +
+          (coefficient : ℤ) * (w : ℤ) ^ 2)) ||
+      residueDivisibilityCheck (changes (choose b c)) (denominator : ℤ)
+        ![(a.val : ℤ), (b.val : ℤ), (c.val : ℤ), (w : ℤ) % (denominator : ℤ)]
 
 theorem rationalPeriodicResidueBlockCheck_sound {d count denominator coefficient : ℕ}
     {B : Matrix (Fin 3) (Fin 3) ℤ} {changes : Fin count → Matrix (Fin d) (Fin 4) ℤ}
@@ -49,10 +48,11 @@ theorem rationalPeriodicResidueBlockCheck_sound {d count denominator coefficient
           true →
         residueDivisibilityCheck (changes (choose b c)) (denominator : ℤ)
             ![(a.val : ℤ), (b.val : ℤ), (c.val : ℤ), (w : ℤ) % (denominator : ℤ)] =
-          true :=
-  by
-  unfold rationalPeriodicResidueBlockCheck at h
-  exact of_decide_eq_true h
+          true := by
+  intro b c goodAtCoordinate
+  have rowChecked := (coordinateAllDecision_eq_true _).mp h b
+  have coordinateChecked := (coordinateAllDecision_eq_true _).mp rowChecked c
+  simpa only [goodAtCoordinate, Bool.not_true, Bool.false_or] using coordinateChecked
 
 /-- The condition checked during replay of the rational periodic tail row certificate. -/
 def rationalPeriodicTailRowCheck {period shifts : ℕ} {B : Matrix (Fin 3) (Fin 3) ℤ}

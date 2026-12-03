@@ -61,7 +61,7 @@ theorem detFortySixShiftWord19FastUnitValues (j : Fin 456) :
   by
   rw [detFortySixShiftWord19FastUnitBuild, Nat.testBit_or,
       detFortySixShiftWord19FastUnitTwelveValid j,
-      detFortySixShiftWord19FastUnitPrimeValid j] <;>
+      detFortySixShiftWord19FastUnitPrimeValid j];
     rfl
 /-- The packed integer data used for det forty six shift word 19 fast unit required. -/
 def detFortySixShiftWord19FastUnitRequired : ℕ :=
@@ -85,7 +85,7 @@ theorem detFortySixShiftWord19FastUnitGuardValid (r : Fin 228) :
   rw [show
         detFortySixShiftWord19FastUnitRequired = detFortySixShiftWord19FastUnitGuard4Word
         by decide +kernel,
-      detFortySixShiftWord19FastUnitGuard4Valid r] <;>
+      detFortySixShiftWord19FastUnitGuard4Valid r];
     rfl
 
 end Freely290

@@ -29,7 +29,7 @@ private theorem candidate26Aux14Rational206Coeff_eq :
   by decide +kernel
 
 private theorem candidate26Aux14Rational206R000 {n : ℕ} (hr : n % 48 = 14)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational206Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n
@@ -42,7 +42,7 @@ private theorem candidate26Aux14Rational206R000 {n : ℕ} (hr : n % 48 = 14)
     omega
 
 private theorem candidate26Aux14Rational206R001 {n : ℕ} (hr : n % 48 = 30)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational206Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n
@@ -55,7 +55,7 @@ private theorem candidate26Aux14Rational206R001 {n : ℕ} (hr : n % 48 = 30)
     omega
 
 private theorem candidate26Aux14Rational206R002 {n : ℕ} (hr : n % 48 = 46)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational206Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 11 ≤ n

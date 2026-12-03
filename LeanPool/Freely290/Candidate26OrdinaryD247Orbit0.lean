@@ -18,8 +18,8 @@ Finite checks and representation data for escalation candidate 26.
 namespace Freely290
 
 theorem candidate26OrdinaryD247Orbit0Div {m : ℕ} (x : Fin 3 → ℤ)
-    (hx : splitPrimeOrdinaryMatrix.toQuadraticForm' x = (m : ℤ))
-    (hg : (m : ℤ) % 247 ∈ candidate26OrdinaryD247Good) :
+    (_ : splitPrimeOrdinaryMatrix.toQuadraticForm' x = (m : ℤ))
+    (_ : (m : ℤ) % 247 ∈ candidate26OrdinaryD247Good) :
     ∃ j, residueDivisibilityCheck (candidate26OrdinaryD247F0 j) 247 x = true :=
   by
   refine ⟨0, decide_eq_true ?_⟩

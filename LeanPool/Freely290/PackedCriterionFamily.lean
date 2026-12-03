@@ -29,10 +29,12 @@ def packedCriterionFromFamily (B : ShiftTernary) (m mask : ℕ)
   congr x y he := by simp only [packedNormResidueGood,he]
   family := h.family
 
-/-- The packed criterion family of data used in the quadratic-form certificates. -/
-def packedCriterionFamilyOf {B : ShiftTernary} {m mask : ℕ}
+/-- A representation criterion supplies the family implication at its packed predicate. -/
+theorem packedCriterionFamilyOf {B : ShiftTernary} {m mask : ℕ}
     (D : DetSeventyFourLocalCriterion B m)
-    (hg : D.good = packedNormResidueGood mask m) : PackedCriterionFamily B m mask where
-  family {n} hn hr := D.family (by simpa only [hg] using hn) hr
+    (hg : D.good = packedNormResidueGood mask m) : PackedCriterionFamily B m mask := by
+  refine ⟨?_⟩
+  intro n hn hr
+  exact D.family (by simpa only [hg] using hn) hr
 
 end Freely290

@@ -29,7 +29,7 @@ private theorem candidate26Aux14Rational313Coeff_eq :
   by decide +kernel
 
 private theorem candidate26Aux14Rational313R000 {n : ℕ} (hr : n % 80 = 14)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational313Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n
@@ -53,7 +53,7 @@ private theorem candidate26Aux14Rational313R001Finite (t : ℕ) (ht : t < 1) :
     (by decide +kernel) (by decide +kernel) (by decide) (by decide +kernel) t ht
 
 private theorem candidate26Aux14Rational313R001 {n : ℕ} (hr : n % 80 = 30)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational313Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 72 ≤ n
@@ -66,7 +66,7 @@ private theorem candidate26Aux14Rational313R001 {n : ℕ} (hr : n % 80 = 30)
     exact he ▸ candidate26Aux14Rational313R001Finite (n / 80) (by omega)
 
 private theorem candidate26Aux14Rational313R002 {n : ℕ} (hr : n % 80 = 46)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational313Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n
@@ -90,7 +90,7 @@ private theorem candidate26Aux14Rational313R003Finite (t : ℕ) (ht : t < 1) :
     (by decide +kernel) (by decide +kernel) (by decide) (by decide +kernel) t ht
 
 private theorem candidate26Aux14Rational313R003 {n : ℕ} (hr : n % 80 = 62)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational313Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 72 ≤ n
@@ -103,7 +103,7 @@ private theorem candidate26Aux14Rational313R003 {n : ℕ} (hr : n % 80 = 62)
     exact he ▸ candidate26Aux14Rational313R003Finite (n / 80) (by omega)
 
 private theorem candidate26Aux14Rational313R004 {n : ℕ} (hr : n % 80 = 78)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational313Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 72 ≤ n

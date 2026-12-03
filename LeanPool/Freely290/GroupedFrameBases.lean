@@ -47,13 +47,13 @@ theorem GroupedFrameBases.divisible {q K count : ℕ} {F : GroupedCosetFrames co
   intro a
   let W := J.weight i a
   let B := J.basis (J.kind i)
-  have hin : ∀ k, (q : ℤ) ∣ (B * ᵥ x) k := of_decide_eq_true h
+  have hin : ∀ k, (q : ℤ) ∣ (B *ᵥ x) k := of_decide_eq_true h
   have hg (b : Fin 3) : F i a b * x b ≡ (W 0 * B 0 b + (W 1 * B 1 b + W 2 * B 2 b)) * x b [ZMOD
     (q : ℤ)] :=
     (show F i a b ≡ W 0 * B 0 b + (W 1 * B 1 b + W 2 * B 2 b) [ZMOD (q : ℤ)]
       from J.factor i a b).mul_right _
   have he := ((hg 0).add (hg 1)).add (hg 2)
-  change (q : ℤ) ∣ (F i * ᵥ x) a
+  change (q : ℤ) ∣ (F i *ᵥ x) a
   simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_three]
   apply Int.dvd_of_emod_eq_zero
   apply Eq.trans (show _ % (q : ℤ) = _ % (q : ℤ) from he)

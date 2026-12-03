@@ -19,7 +19,7 @@ namespace Freely290
 period. A cyclic cover supplies both the shift and a uniform tail bound. -/
 def detSeventyFourCyclicOrdinaryTail {A : ShiftQuaternary} {B : ShiftTernary} {P : ℕ}
     (hp : 0 < P) (D : DetSeventyFourLocalCriterion B P) (d inv bound base required : ℕ)
-    (hinv : 37*(inv : ℤ) ≡ 1 [ZMOD (P : ℤ)])
+    (hinv : 37 * (inv : ℤ) ≡ 1 [ZMOD (P : ℤ)])
     (values : ∀ r : Fin P, base.testBit r.val = D.good (1369*(r.val : ℤ)))
     (guard : ∀ r : Fin P, Squarefree (r.val.gcd P) → required.testBit r.val = true)
     (O : PeriodicSquarefreeOption A P)
@@ -58,14 +58,14 @@ def detSeventyFourCyclicOrdinaryTail {A : ShiftQuaternary} {B : ShiftTernary} {P
     change D.good (1369*(j.toNat : ℤ)) = true at hlocal
     rw [Int.toNat_of_nonneg hj] at hlocal
     have hx : j ≡ x [ZMOD (P : ℤ)] := by
-      show (x % (P : ℤ)) % (P : ℤ) = x % (P : ℤ)
+      change (x % (P : ℤ)) % (P : ℤ) = x % (P : ℤ)
       exact Int.emod_emod _ _
     have he : 1369*j ≡ 37*(37*(n : ℤ)-t) [ZMOD (P : ℤ)] := calc
       _ ≡ 1369*x [ZMOD (P : ℤ)] := hx.mul_left 1369
-      _ ≡ 1369*(n : ℤ)-(37*(37*(inv : ℤ)))*t [ZMOD (P : ℤ)] := by dsimp [x]; ring_nf <;> rfl
+      _ ≡ 1369*(n : ℤ)-(37*(37 * (inv : ℤ)))*t [ZMOD (P : ℤ)] := by dsimp [x]; ring_nf; rfl
       _ ≡ 1369*(n : ℤ)-(37*1)*t [ZMOD (P : ℤ)] :=
         (Int.ModEq.refl _).sub ((hinv.mul_left 37).mul_right t)
-      _ ≡ _ [ZMOD (P : ℤ)] := by ring_nf <;> rfl
+      _ ≡ _ [ZMOD (P : ℤ)] := by ring_nf; rfl
     exact (D.congr _ _ he) ▸ hlocal
 
 end Freely290

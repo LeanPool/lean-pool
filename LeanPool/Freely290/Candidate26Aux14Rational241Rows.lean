@@ -40,7 +40,7 @@ private theorem candidate26Aux14Rational241R000Finite (t : ℕ) (ht : t < 2) :
     (by decide +kernel) (by decide) (by decide +kernel) t ht
 
 private theorem candidate26Aux14Rational241R000 {n : ℕ} (hr : n % 16 = 14)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational241Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 43 ≤ n

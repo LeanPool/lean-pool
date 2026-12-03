@@ -61,7 +61,7 @@ theorem universal_of_oneTwoThreeTenKnownSeed_subform {Q : QuadraticForm ℤ M}
       apply QuadraticMap.ext
       intro x
       rw [← matrixValue_eq_form, oneTwoFive_apply]
-      simp [matrixValue, oneTwoThreeTenKnownSeedMatrix, Fin.sum_univ_succ, pow_two] <;>
+      simp [matrixValue, oneTwoThreeTenKnownSeedMatrix, Fin.sum_univ_succ, pow_two];
         ring
     exact
       universal_of_oneTwoFive_subform_and_ten_and_fifteen_and_thirty_five hQ f
@@ -72,7 +72,7 @@ theorem universal_of_oneTwoThreeTenKnownSeed_subform {Q : QuadraticForm ℤ M}
       apply QuadraticMap.ext
       intro x
       rw [← matrixValue_eq_form, oneTwoFour_apply]
-      simp [matrixValue, oneTwoThreeTenKnownSeedMatrix, Fin.sum_univ_succ, pow_two] <;>
+      simp [matrixValue, oneTwoThreeTenKnownSeedMatrix, Fin.sum_univ_succ, pow_two];
         ring
     exact
       universal_of_oneTwoFour_subform_and_fourteen_and_thirty hQ f (hf.trans hform)
@@ -82,7 +82,7 @@ theorem universal_of_oneTwoThreeTenKnownSeed_subform {Q : QuadraticForm ℤ M}
       apply QuadraticMap.ext
       intro x
       rw [← matrixValue_eq_form, oneTwoThree_apply]
-      simp [matrixValue, oneTwoThreeTenKnownSeedMatrix, Fin.sum_univ_succ, pow_two] <;>
+      simp [matrixValue, oneTwoThreeTenKnownSeedMatrix, Fin.sum_univ_succ, pow_two];
         ring
     exact
       universal_of_oneTwoThree_subform_and_ten_and_critical hQ f (hf.trans hform)
@@ -92,7 +92,7 @@ theorem universal_of_oneTwoThreeTenKnownSeed_subform {Q : QuadraticForm ℤ M}
       apply QuadraticMap.ext
       intro x
       rw [← matrixValue_eq_form, oneTwoTwo_apply]
-      simp [matrixValue, oneTwoThreeTenKnownSeedMatrix, Fin.sum_univ_succ, pow_two] <;>
+      simp [matrixValue, oneTwoThreeTenKnownSeedMatrix, Fin.sum_univ_succ, pow_two];
         ring
     exact
       universal_of_oneTwoTwo_subform_and_seven hQ f (hf.trans hform)
@@ -102,7 +102,7 @@ theorem universal_of_oneTwoThreeTenKnownSeed_subform {Q : QuadraticForm ℤ M}
       apply QuadraticMap.ext
       intro x
       rw [← matrixValue_eq_form, oneOneThree_apply]
-      simp [matrixValue, oneTwoThreeTenKnownSeedMatrix, Fin.sum_univ_succ, pow_two] <;>
+      simp [matrixValue, oneTwoThreeTenKnownSeedMatrix, Fin.sum_univ_succ, pow_two];
         ring
     exact
       universal_of_oneOneThree_subform_and_six_and_fifteen hQ f (hf.trans hform)

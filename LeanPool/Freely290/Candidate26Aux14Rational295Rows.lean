@@ -29,7 +29,7 @@ private theorem candidate26Aux14Rational295Coeff_eq :
   by decide +kernel
 
 private theorem candidate26Aux14Rational295R000 {n : ℕ} (hr : n % 144 = 14)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational295Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n
@@ -42,7 +42,7 @@ private theorem candidate26Aux14Rational295R000 {n : ℕ} (hr : n % 144 = 14)
     omega
 
 private theorem candidate26Aux14Rational295R001 {n : ℕ} (hr : n % 144 = 30)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational295Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n
@@ -70,7 +70,7 @@ private theorem candidate26Aux14Rational295R002Finite (t : ℕ) (ht : t < 24) :
     (by decide +kernel) (by decide +kernel) (by decide) (by decide +kernel) t ht
 
 private theorem candidate26Aux14Rational295R002 {n : ℕ} (hr : n % 144 = 46)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational295Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 3360 ≤ n
@@ -83,7 +83,7 @@ private theorem candidate26Aux14Rational295R002 {n : ℕ} (hr : n % 144 = 46)
     exact he ▸ candidate26Aux14Rational295R002Finite (n / 144) (by omega)
 
 private theorem candidate26Aux14Rational295R003 {n : ℕ} (hr : n % 144 = 62)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational295Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n
@@ -96,7 +96,7 @@ private theorem candidate26Aux14Rational295R003 {n : ℕ} (hr : n % 144 = 62)
     omega
 
 private theorem candidate26Aux14Rational295R004 {n : ℕ} (hr : n % 144 = 78)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational295Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n
@@ -135,7 +135,7 @@ private theorem candidate26Aux14Rational295R005Finite (t : ℕ) (ht : t < 93) :
     (by decide +kernel) (by decide +kernel) (by decide) (by decide +kernel) t ht
 
 private theorem candidate26Aux14Rational295R005 {n : ℕ} (hr : n % 144 = 94)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational295Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 13440 ≤ n
@@ -148,7 +148,7 @@ private theorem candidate26Aux14Rational295R005 {n : ℕ} (hr : n % 144 = 94)
     exact he ▸ candidate26Aux14Rational295R005Finite (n / 144) (by omega)
 
 private theorem candidate26Aux14Rational295R006 {n : ℕ} (hr : n % 144 = 110)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational295Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 0 ≤ n
@@ -189,7 +189,7 @@ private theorem candidate26Aux14Rational295R008Finite (t : ℕ) (ht : t < 23) :
     (by decide +kernel) (by decide +kernel) (by decide) (by decide +kernel) t ht
 
 private theorem candidate26Aux14Rational295R008 {n : ℕ} (hr : n % 144 = 142)
-    (hs : Squarefree n) :
+    (_ : Squarefree n) :
     Represents candidate26Aux14Rational295Matrix.toQuadraticForm' n :=
   by
   by_cases hc : 3360 ≤ n

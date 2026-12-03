@@ -969,7 +969,8 @@ private theorem candidate21BitPlane458MultipleRanges (r : Fin 3036)
   simpa only [candidate21BitPlane458MultipleR, hg, Bool.not_true, Bool.false_or] using
     allRows
 
-theorem candidate21BitPlane458_universal : Universal candidate21BitPlane458Matrix.toQuadraticForm' := by
+theorem candidate21BitPlane458_universal :
+    Universal candidate21BitPlane458Matrix.toQuadraticForm' := by
   apply universal_iff_squarefree_representation.mpr
   intro n hn hs
   have hn4 : n % 4 ≠ 0 := by
@@ -977,7 +978,7 @@ theorem candidate21BitPlane458_universal : Universal candidate21BitPlane458Matri
     exact fun h ↦ hd (by simpa using Nat.dvd_of_mod_eq_zero h)
   by_cases p : n % 23 = 0
   · let k := n / 23
-    have heq : 23*k = n := Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero p)
+    have heq : 23 * k = n := Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero p)
     have hk : 0 < k := by omega
     have hk4 : k % 4 ≠ 0 := by omega
     have hk23 : k % 23 ≠ 0 := by
@@ -985,13 +986,28 @@ theorem candidate21BitPlane458_universal : Universal candidate21BitPlane458Matri
       intro hz; apply hd
       obtain ⟨j, hj⟩ := Nat.dvd_of_mod_eq_zero hz
       exact ⟨j, by rw [← heq, hj]; ring⟩
-    have hRep := candidate21BitPlane458Multiple.represents_of_bitplane_initials candidate21BitPlane458Coeffs (by decide +kernel)
-        candidate21BitPlane458MultiplePoints candidate21BitPlane458MultipleValues candidate21BitPlane458MultipleEdges candidate21BitPlane458MultipleStep candidate21BitPlane458MultipleStart candidate21BitPlane458MultipleNumbers candidate21BitPlane458MultipleSteps (by decide +kernel)
-        candidate21BitPlane458MultipleRanges (n := k) hk (by trivial) (by apply decide_eq_true; change (k % 3036) % 4 ≠ 0 ∧ (k % 3036) % 23 ≠ 0; simpa only [Nat.mod_mod_of_dvd k (by decide : 4 ∣ 3036), Nat.mod_mod_of_dvd k (by decide : 23 ∣ 3036)] using And.intro hk4 hk23)
+    have hRep := candidate21BitPlane458Multiple.represents_of_bitplane_initials
+        candidate21BitPlane458Coeffs (by decide +kernel)
+        candidate21BitPlane458MultiplePoints candidate21BitPlane458MultipleValues
+        candidate21BitPlane458MultipleEdges candidate21BitPlane458MultipleStep
+        candidate21BitPlane458MultipleStart candidate21BitPlane458MultipleNumbers
+        candidate21BitPlane458MultipleSteps (by decide +kernel)
+        candidate21BitPlane458MultipleRanges (n := k) hk (by trivial) (by
+          apply decide_eq_true
+          change (k % 3036) % 4 ≠ 0 ∧ (k % 3036) % 23 ≠ 0
+          simpa only [Nat.mod_mod_of_dvd k (by decide : 4 ∣ 3036),
+            Nat.mod_mod_of_dvd k (by decide : 23 ∣ 3036)] using And.intro hk4 hk23)
     simpa only [heq] using hRep
-  · have hRep := candidate21BitPlane458Unit.represents_of_bitplane_initials candidate21BitPlane458Coeffs (by decide +kernel)
-        candidate21BitPlane458UnitPoints candidate21BitPlane458UnitValues candidate21BitPlane458UnitEdges candidate21BitPlane458UnitStep candidate21BitPlane458UnitStart candidate21BitPlane458UnitNumbers candidate21BitPlane458UnitSteps (by decide +kernel)
-        candidate21BitPlane458UnitRanges (n := n) hn (p) (by apply decide_eq_true; change (n % 132) % 4 ≠ 0; simpa only [Nat.mod_mod_of_dvd n (by decide : 4 ∣ 132)] using hn4)
+  · have hRep := candidate21BitPlane458Unit.represents_of_bitplane_initials
+        candidate21BitPlane458Coeffs (by decide +kernel)
+        candidate21BitPlane458UnitPoints candidate21BitPlane458UnitValues
+        candidate21BitPlane458UnitEdges candidate21BitPlane458UnitStep
+        candidate21BitPlane458UnitStart candidate21BitPlane458UnitNumbers
+        candidate21BitPlane458UnitSteps (by decide +kernel)
+        candidate21BitPlane458UnitRanges (n := n) hn (p) (by
+          apply decide_eq_true
+          change (n % 132) % 4 ≠ 0
+          simpa only [Nat.mod_mod_of_dvd n (by decide : 4 ∣ 132)] using hn4)
     simpa only [one_mul] using hRep
 
 theorem candidate21BitPlane458_target_universal :
