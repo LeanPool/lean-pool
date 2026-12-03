@@ -70,8 +70,8 @@ theorem candidate27NormalizedNorm17794Valid (x : ℕ) :
     rw [← Nat.cast_mul]
     exact Int.toNat_emod (Int.natCast_nonneg _) (by decide)
   rw [castResidue, packedCandidate27OrdinaryCriterion17794Checked, normResidueBits_testBit]
-  have bounded :
-      candidate27KernelGrouped17794Genus1AcceptedResidues.all (fun z ↦ decide (z < 8897)) = true := by
+  have bounded : candidate27KernelGrouped17794Genus1AcceptedResidues.all
+      (fun z ↦ decide (z < 8897)) = true := by
     decide +kernel
   apply unitPullback_testBit (a := 1369) (b := 2970) (by decide)
     candidate27KernelGrouped17794Genus1AcceptedResidues _ (by decide +kernel)
