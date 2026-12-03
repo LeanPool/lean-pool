@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Lean Pool contributors
 -/
 
-/- Adapted for Lean Pool from Freely290 v1.0.0. -/
+/- Added for the Lean Pool port of Freely290 v1.0.0. -/
 
 module
 
