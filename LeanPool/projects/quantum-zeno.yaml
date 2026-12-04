@@ -1,0 +1,62 @@
+slug: quantum-zeno
+title: Quantum Zeno dynamics for bounded generators
+summary: Repeated compression of small exponential steps converges in a complete
+  normed algebra for any idempotent. Contractive idempotents admit an explicit
+  inverse-step-count error bound. The product formula gives bounded Hilbert-space
+  operator dynamics and finite-dimensional pure- and mixed-state survival limits.
+branch: mathematical physics
+entry_module: LeanPool.QuantumZeno
+authors:
+- Zayn Blore
+source:
+  title: "Quantum Zeno dynamics: mathematical and physical aspects"
+  arxiv: "0903.3297"
+  doi: 10.1088/1751-8113/41/49/493001
+  url: https://github.com/zblore/zeno-lean/tree/4f322e63688fef0597a8f5c0e4cb7118b093e704
+  github_repo: zblore/zeno-lean
+  commit: 4f322e63688fef0597a8f5c0e4cb7118b093e704
+  announcement_url: https://github.com/zblore/zeno-lean/commit/61becbab0e1f1cb51cfa479f95600e0cf4eb81c4
+  announcement_date: "2026-11-28"
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Zayn Blore credits Claude Code with drafting the Lean in the pinned upstream README.
+main_declarations:
+- Zeno.zeno_limit
+- Zeno.norm_zeno_operator_sub_le
+- Zeno.tendsto_zeno_operator
+- Zeno.quantum_zeno
+- Zeno.tendsto_survival_density
+main_results:
+- declaration: Zeno.zeno_limit
+  informal: In a complete real normed algebra with unit of norm one, the nth power
+    of the step obtained by compressing exp(A/n) by an idempotent P converges to
+    exp(PAP)P.
+  source_ref: The upstream algebraic generalization of Facchi and Pascazio (2008), Sec. 5, Eq. (80).
+- declaration: Zeno.norm_zeno_operator_sub_le
+  informal: For a bounded operator H and an orthogonal projection P, at any real
+    time t and positive step count n the operator-norm error is at most
+    2 (|t| ‖H‖)² exp(|t| ‖H‖) / n.
+  source_ref: The pinned upstream formalization derives this explicit constant for the product in Facchi and Pascazio (2008), Sec. 5, Eq. (80).
+- declaration: Zeno.tendsto_zeno_operator
+  informal: At fixed time, repeated orthogonal compressions of the exponential
+    of a bounded Hilbert-space operator converge in operator norm to the projected
+    exponential.
+  source_ref: Facchi and Pascazio (2008), Sec. 5, Eqs. (76)–(81), for bounded self-adjoint Hamiltonians. The upstream argument also treats general bounded operators.
+- declaration: Zeno.quantum_zeno
+  informal: For a finite-dimensional Hermitian Hamiltonian and a unit vector,
+    the survival probability after n equally spaced tests of that vector tends to one.
+  source_ref: Facchi and Pascazio (2008), Eq. (8).
+- declaration: Zeno.tendsto_survival_density
+  informal: For a finite-dimensional density matrix supported on an orthogonal
+    projection, the survival trace lies in the unit interval and tends to one
+    under repeated selective measurements with a Hermitian Hamiltonian.
+  source_ref: Facchi and Pascazio (2008), Sec. 3, Eqs. (27)–(33).
+tags:
+- quantum-mechanics
+- operator-theory
+- Banach-algebras
+msc:
+- 81P15
+- 47D06
+- 46H30
