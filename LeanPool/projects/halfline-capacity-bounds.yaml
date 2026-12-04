@@ -4,7 +4,7 @@ entry_module: LeanPool.HalflineCapacityBounds
 authors:
 - Mark Gladden
 source:
-  title: Finite capacity and resource-dependent particle-number advantage in fermionic quantum backflow (C112 v0.6)
+  title: Lean formalization and claim map for C112 v0.6
   url: https://github.com/VanGogh7777/c112-lean/tree/81c21310b23b52b3f4a05489ff29a821690d97ef
   github_repo: VanGogh7777/c112-lean
   commit: 81c21310b23b52b3f4a05489ff29a821690d97ef
@@ -40,21 +40,37 @@ main_results:
     sign.
   source_ref: C112 v0.6, Proposition 1, p. 3, Appendix B.1.
 - declaration: C112PhysicalDomain.physical_form_domain
-  informal: C112 v0.6, §2.2 p. 2 Eqs. (7)–(8), Appendix B.2 and §7 p. 7
+  informal: The weighted half-line Sobolev graph has exactly the orbitals with finite physical
+    momentum and position second moments. The position moment equals the squared norm
+    of the graph derivative.
+  source_ref: C112 v0.6, §2.2 p. 2 Eqs. (7)–(8), Appendix B.2 and §7 p. 7
 - declaration: C112Pilot.Feasibility.normalized_orbital_uncertainty
-  informal: C112 v0.6, §7 p. 7 and Appendix B.2
+  informal: The finite uncentered momentum and position second moments of every normalized
+    half-line orbital have product at least 9/4.
+  source_ref: C112 v0.6, §7 p. 7 and Appendix B.2
 - declaration: C112Pilot.Feasibility.normalized_orbital_attains
-  informal: C112 v0.6, §7 p. 7 and Appendix B.2
+  informal: A normalized half-line orbital with both moments finite attains the product 9/4.
+  source_ref: C112 v0.6, §7 p. 7 and Appendix B.2
 - declaration: C112Pilot.Feasibility.positive_density_budget_iff
-  informal: C112 v0.6, §7 p. 7 and Appendix B.2
+  informal: For any Hilbert basis, a trace-one positive Pauli density meets a positive energy
+    cap and a nonnegative position cap exactly when the cap product is at least 9/4.
+  source_ref: C112 v0.6, §7 p. 7 and Appendix B.2
 - declaration: C112DRE11.uniform_exact_lower_sub_upper
-  informal: C112 v0.6, Theorem 2, §4.1 p. 4 Eq. (18), Appendix E.2 pp. 15–16 Eq. (E7)
+  informal: The difference between the specified affine envelopes is at least the exact scalar
+    minimum gap throughout the real interval [10, 30].
+  source_ref: C112 v0.6, Theorem 2, §4.1 p. 4 Eq. (18), Appendix E.2 pp. 15–16 Eq. (E7)
 - declaration: C112DRE11.endpoint_30_exact_gap
-  informal: C112 v0.6, Theorem 2, §4.1 p. 4 Eq. (18), Appendix E.2 pp. 15–16 Eq. (E7)
+  informal: The specified affine-envelope difference attains the exact scalar minimum at R = 30.
+  source_ref: C112 v0.6, Theorem 2, §4.1 p. 4 Eq. (18), Appendix E.2 pp. 15–16 Eq. (E7)
 - declaration: C112DRE11.uniform_lower_sub_upper
-  informal: C112 v0.6, Theorem 2, §4.1 p. 4 Eq. (18), Appendix E.2 pp. 15–16 Eq. (E7)
+  informal: The specified affine-envelope difference is at least the exact rational
+    23249657352383 / 10^18 throughout [10, 30].
+  source_ref: C112 v0.6, Theorem 2, §4.1 p. 4 Eq. (18), Appendix E.2 pp. 15–16 Eq. (E7)
 - declaration: C112DRE11.exact_capacity_gap_from_native_bounds
-  informal: C112 v0.6, Theorem 2, §4.1 p. 4 Eq. (18), Appendix E.2 pp. 15–16 Eq. (E7)
+  informal: If the lower chords bound the one-particle capacity from below and all four upper
+    lines bound the two-particle capacity from above, their capacity difference on
+    [10, 30] is at least the exact scalar minimum gap.
+  source_ref: C112 v0.6, Theorem 2, §4.1 p. 4 Eq. (18), Appendix E.2 pp. 15–16 Eq. (E7)
 tags:
 - functional-analysis
 - fourier-analysis
