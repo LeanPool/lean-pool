@@ -51,8 +51,8 @@ vacuously in the zero ring: its ideal lattice is a singleton, so `P104` is trivi
 elementwise form is satisfied since every element is `0`. So the zero ring is a genuine
 counterexample to the unrestricted implication. This is a convention mismatch rather than a
 substantive DART error — the textbook definition of a prime ring requires the zero ideal to be a
-*proper* prime ideal, which excludes the zero ring — and `P9/Def.lean` is a shared, reviewed
-definition, so the nontriviality is carried as an explicit hypothesis here instead. -/
+*proper* prime ideal, which excludes the zero ring. The explicit nontriviality hypothesis
+accounts for this difference. -/
 @[dart_ring_theorem]
 theorem T225 [Nontrivial R] : P104.left R ∧ P9 R → P105.left R := by
   dsimp [P9, P104, P105]

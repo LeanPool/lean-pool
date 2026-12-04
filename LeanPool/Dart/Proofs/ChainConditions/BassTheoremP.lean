@@ -898,8 +898,8 @@ theorem IsLeftPerfectRing.isDCCPrincipalRight (h : IsLeftPerfectRing R) :
     obtain ⟨t', ht'⟩ := hstep m hm
     exact ⟨t' * t, by rw [ht, ht', mul_assoc]⟩
 
-/-- **A left perfect ring is strongly π-regular** — the powers case `xR ⊇ x²R ⊇ ⋯` of Bass's
-(1) ⟹ (3).  This is exactly DART's `PROP_000045` for `R`, and closes `LOG_000104`. -/
+/-- **A left perfect ring is strongly π-regular.** Apply the implication (1) ⟹ (6) of Bass's
+Theorem P to the powers chain `xR ⊇ x²R ⊇ ⋯`. This supplies `PROP_000045` for `LOG_000104`. -/
 theorem IsLeftPerfectRing.exists_pow_eq_pow_succ_mul (h : IsLeftPerfectRing R) (x : R) :
     ∃ (n : ℕ) (y : R), 0 < n ∧ x ^ n = x ^ (n + 1) * y := by
   obtain ⟨n, hn⟩ := h.isDCCPrincipalRight (fun k => x ^ (k + 1))
@@ -915,8 +915,7 @@ section DCCSemisimple
 variable {R : Type u} [Ring R]
 
 /-- **DCC on principal right ideals ⟹ strongly π-regular.**  Apply the chain condition to
-`xR ⊇ x²R ⊇ ⋯`.  (This is `IsLeftPerfectRing.exists_pow_eq_pow_succ_mul` with the perfectness
-hypothesis weakened to condition (3) of Theorem P alone.) -/
+`xR ⊇ x²R ⊇ ⋯`, using condition (6) of Bass's Theorem P. -/
 theorem IsDCCPrincipalRight.exists_pow_eq_pow_succ_mul (h : IsDCCPrincipalRight R) (x : R) :
     ∃ (n : ℕ) (y : R), 0 < n ∧ x ^ n = x ^ (n + 1) * y := by
   obtain ⟨n, hn⟩ := h (fun k => x ^ (k + 1)) fun k => ⟨x, by rw [pow_succ]⟩

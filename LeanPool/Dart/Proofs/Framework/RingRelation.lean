@@ -9,37 +9,17 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.RingTheory.Idempotents
-public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Localization.Basic
 public import Mathlib.RingTheory.Morita.Basic
 public import Mathlib.RingTheory.PowerSeries.Basic
-public import Mathlib.RingTheory.FiniteType
-public import LeanPool.Dart.Proofs.NCAdicCompletion.Algebra
+public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 
 /-!
 # DaRT's ring relations
 
-DaRT's `relation/data.yaml` records facts `RINGRELATION_<n> : first <relation_type> second`
-between two DaRT rings. This file gives one `Prop`-valued predicate per relation type that
-actually occurs in that table, read as "`A` *relation* `B`" with `A = first`, `B = second`
-(e.g. `SubringOf R6 R101` for `RINGRELATION_000001: RING_000006 SUBRING_OF RING_000101`).
-
-Every predicate is up to ring isomorphism, matching DaRT (`RING_000007` "is" the polynomial
-ring over `RING_000002` even though the two Lean types are only isomorphic, or here even
-definitionally equal).
-
-Each individual relation is formalized as `theorem RR_<n>` in
-`DartLean/Slop/RingRelations/RR_<n>.lean`.
-
-The meanings follow RingApp's `RingRelation.RelationType` labels (`ringapp/models.py`):
-`SUBRING_OF` "is a subring of", `IMAGE_OF` "is a homomorphic image of", `MORITA_EQ_TO`
-"is Morita equivalent to", `CORNER_OF` "is a corner ring of", `FULL_CORNER_OF` "is a full corner
-ring of", `MATRIX_RING_OF` "is a matrix ring of", `POLYNOMIAL_RING_OF` "is the polynomial ring
-of", `POWER_SERIES_OF` "is the power series ring of", `LOCALIZATION_OF` "is a localization of",
-`RING_OF_QUOTIENTS_OF` "is the full ring of quotients of", `CENTER_OF` "is the center of".
-RingApp has three further types that DaRT's table does not use yet. Two are defined here, for
-this repository's own relations (`RR1000nn`): `FG_ALGEBRA_OVER` "is a finitely generated algebra
-over" and `COMPLETION_OF` "is the completion of". The third, `INTEGRAL_CLOSURE_OF` "is the
-integral closure of", has no predicate here.
+The predicates below describe ring relations used by the metaproperty transport lemmas in
+`RingRelationMeta`. A relation `Relation A B` reads with `A` as the first ring and `B` as the
+second. The definitions express the relationships up to ring isomorphism.
 -/
 
 @[expose] public section
@@ -87,28 +67,8 @@ def PowerSeriesOf (A : Type u) (B : Type v) [Ring A] [Ring B] : Prop :=
 def LocalizationOf (A : Type u) (B : Type v) [Ring A] [CommRing B] : Prop :=
   ∃ S : Submonoid B, Nonempty (A ≃+* Localization S)
 
-/-- DaRT `RING_OF_QUOTIENTS_OF`: `A` is the full (classical) ring of quotients of the commutative
-ring `B`, i.e. `A ≅ B[(nonzerodivisors)⁻¹]`. -/
-def RingOfQuotientsOf (A : Type u) (B : Type v) [Ring A] [CommRing B] : Prop :=
-  Nonempty (A ≃+* FractionRing B)
-
 /-- DaRT `CENTER_OF` ("is the center of", the range of `MP10`): `A ≅ Z(B)`. -/
 def CenterOf (A : Type u) (B : Type v) [Ring A] [Ring B] : Prop :=
   Nonempty (A ≃+* Subring.center B)
-
-/-- DaRT `FG_ALGEBRA_OVER` ("is a finitely generated algebra over", commutative rings only, the
-range of `MP15`): `A` is a finitely generated `B`-algebra for some `B`-algebra structure. Not
-(yet) used by any row of DaRT's relation table, only by this repository's own relations; the
-closure has no relation kind for it. -/
-def FgAlgebraOver (A : Type u) (B : Type v) [CommRing A] [CommRing B] : Prop :=
-  ∃ _ : Algebra B A, Algebra.FiniteType B A
-
-/-- DaRT `COMPLETION_OF` ("is the completion of"): `A ≅ B̂_I`, the `I`-adic completion of `B` at
-a proper two-sided ideal `I` — the range of `MP13`. DaRT's `METAPROP_000013` says only "an
-ideal": two-sided is the reading under which `lim B/Iⁿ` is a ring, and `I ≠ ⊤` only rules out the
-zero ring. Not (yet) used by any row of DaRT's relation
-table, only by this repository's own relations, which the closure moves properties along. -/
-def CompletionOf (A : Type u) (B : Type v) [Ring A] [Ring B] : Prop :=
-  ∃ (I : Ideal B) (_ : I.IsTwoSided), I ≠ ⊤ ∧ Nonempty (A ≃+* NCAdicCompletion I B)
 
 end DartLean

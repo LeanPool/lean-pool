@@ -15,8 +15,9 @@ public import LeanPool.Dart.Proofs.Socle.Socle
 
 Nicholson–Yousif, *Quasi-Frobenius Rings*, CUP 2003:
 
-* **Lemma 6.11**, p. 137 — a simple quasi-injective module with local endomorphism ring has
-  simple essential socle;
+* **Lemma 6.11**, pp. 137–138 — the socle of a simple quasi-injective module with local
+  endomorphism ring is zero or is simple and essential. The proof below starts with a
+  simple submodule and establishes the essentiality conclusion;
 * **Lemma 6.46 (Baba–Oshiro)**, p. 156 — if `e` is a local idempotent of a semiprimary ring and
   `eR` is simple-`fR`-injective for every local idempotent `f`, then `eR` is injective;
 * **Theorem 6.47**, p. 156 — *a semiprimary ring is right self-injective if and only if it is

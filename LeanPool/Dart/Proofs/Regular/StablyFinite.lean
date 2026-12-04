@@ -19,9 +19,9 @@ This file proves the module-theoretic core of DART's `LOG_000113`
 * `isDedekindFiniteMonoid_moduleEnd` — **a module of finite uniform (Goldie) dimension has a
   Dedekind-finite endomorphism ring**.  If `f ∘ g = id` but `g ∘ f ≠ id`, then `ker f ≠ 0` and the
   submodules `gᵏ (ker f)` (`k : ℕ`) form an infinite independent family of nonzero submodules.
-  (Lam, *Lectures on Modules and Rings*, (6.35): "a module of finite uniform dimension is
-  Dedekind finite"; Goodearl–Warfield, *An Introduction to Noncommutative Noetherian Rings*,
-  Ch. 5.)
+  The result follows from Lam's infinite direct sum criterion (*Lectures on Modules and Rings*,
+  Proposition 6.4) and his characterization of Dedekind-finite endomorphism rings
+  (§1, Exercise 8).
 * `isStablyFiniteRing_of_hasFiniteUniformDimension` — the ring-level corollary, obtained from
   `GoldieDimension.lean`'s additivity `hasFiniteUniformDimension_pi_fin` (`Rⁿ` again has finite
   uniform dimension) plus Mathlib's
@@ -66,7 +66,8 @@ family `Nₖ := gᵏ(K)` consists of nonzero submodules (`gᵏ` is injective bec
 it is independent: `fᵏ` kills `N₀ ⊔ ⋯ ⊔ Nₖ₋₁` (since `f^(a+j) g^j = f^a` and `f (K) = 0`) while
 `fᵏ` is injective on `Nₖ` (`fᵏ gᵏ = 1`).  That contradicts finite uniform dimension.
 
-Reference: Lam, *Lectures on Modules and Rings*, §6C (6.35). -/
+See Lam, *Lectures on Modules and Rings*, Proposition 6.4 for the infinite direct sum
+criterion and §1, Exercise 8 for Dedekind finiteness of the endomorphism ring. -/
 theorem isDedekindFiniteMonoid_moduleEnd (h : HasFiniteUniformDimension R M) :
     IsDedekindFiniteMonoid (Module.End R M) := by
   refine ⟨fun {f g} hfg => ?_⟩
@@ -134,18 +135,15 @@ end StablyFinite
 /-! # Stable finiteness of power series rings (Montgomery's theorem)
 
 This section proves DART's `MP14_P42` (`PROP_000042`, stably finite, is preserved by forming
-power series rings): if `R` is stably finite then so is `R⟦X⟧`. This is a classical theorem of
-Susan Montgomery (*Von Neumann finiteness of tensor products of algebras*, Comm. Algebra 11
-(1983), 595–610, Thm 0.4, stated there for skew power series rings, of which plain `R⟦X⟧` is the
-untwisted case), with no analogue in Mathlib (`grep`ping `IsStablyFiniteRing`/`InvariantBasisNumber`
-against `Mathlib/RingTheory/PowerSeries` and `Mathlib/RingTheory/Polynomial` turns up nothing).
+power series rings): if `R` is stably finite then so is `R⟦X⟧`. Susan Montgomery proved the
+ordinary power series result in *Von Neumann finiteness of tensor products of algebras*,
+Comm. Algebra **11** (1983), 595–610, Corollary 2.
 
-We follow the elementary "alternative proof" given in Chen–Xu–... [placeholder], reproduced
-concretely at arXiv:2505.21030 (*The rank condition and strong rank conditions for Ore
-extensions*), built from a single lemma ("Proposition 0.5" there): **the only idempotent power
-series with constant term `1` is `1` itself** (`PowerSeries.eq_one_of_isIdempotentElem_of_
-constantCoeff_eq_one` below) — a bare computation with the coefficient-convolution formula for
-`e * e = e`, needing no hypothesis on `S` beyond being a ring (not even commutativity).
+The proof here specializes Lorensen and Öinert's alternative argument for skew power series
+(*The rank condition and strong rank conditions for Ore extensions*, arXiv:2505.21030v1,
+Theorem 0.4 and Proposition 0.5). In the ordinary power series ring, coefficient convolution
+shows that an idempotent series with constant coefficient one equals one. The proof works over
+any coefficient ring `S`.
 Direct finiteness of `S` then lifts to `S⟦X⟧` (`PowerSeries.isDedekindFiniteMonoid`): `p * q = 1`
 forces `constantCoeff p * constantCoeff q = 1` in `S`, hence (by `S` Dedekind finite)
 `constantCoeff q * constantCoeff p = 1`, i.e. `q * p` is an idempotent with constant term `1`,
@@ -164,8 +162,8 @@ or Dedekind-finiteness hypothesis on `S` is needed: expanding `coeff (n+1) (e * 
 via the convolution formula and peeling the two boundary terms `(0, n+1)`/`(n+1, 0)` of the
 antidiagonal (both equal to `coeff (n+1) e` since `coeff 0 e = 1`) gives
 `coeff (n+1) e = coeff (n+1) e + coeff (n+1) e`, i.e. `coeff (n+1) e = 0`, once every interior term
-vanishes by strong induction on the lower coefficients. This is "Proposition 0.5" in the
-arXiv:2505.21030 write-up of Montgomery's theorem (see the section docstring above). -/
+vanishes by strong induction on the lower coefficients. This is the ordinary power series case
+of Lorensen and Öinert, arXiv:2505.21030v1, Proposition 0.5. -/
 theorem PowerSeries.eq_one_of_isIdempotentElem_of_constantCoeff_eq_one {S : Type*} [Ring S]
     {e : PowerSeries S} (he : IsIdempotentElem e) (h0 : PowerSeries.constantCoeff e = 1) :
     e = 1 := by

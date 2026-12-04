@@ -42,9 +42,8 @@ Rings*, §10) says `R` is prime iff the zero ideal is a *prime ideal*, and prime
 required to be proper, which rules the zero ring out. DART's own phrasing of `PROP_000009`
 ("the product of nonzero right ideals is nonzero") is vacuously true for the zero ring, and
 this repo's `P9` follows that phrasing; DART's rule `LOG_000064`
-("domain ↔ 2-primal AND prime") likewise only holds under the properness reading. Since
-`P9/Def.lean` is a shared, reviewed definition it is left untouched here and the
-nontriviality is carried as an explicit hypothesis instead.
+("domain ↔ 2-primal AND prime") likewise needs properness. The explicit `[Nontrivial R]` hypothesis
+excludes the zero ring.
 
 Sidedness: DART records the conclusion as "on the left and right" (`side = 1`). `P69` is a
 plain `RingProperty`, so per this repo's convention the statement is the left-handed reading;

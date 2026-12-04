@@ -23,13 +23,12 @@ variable {R : Type*} [Ring R]
 finite.
 
 `P85.left R` is definitionally `HasFiniteUniformDimension R R`, so this is
-`StablyFinite.isStablyFiniteRing_of_hasFiniteUniformDimension`
-    (`DartLean/Slop/Regular/StablyFinite.lean`): `Rⁿ` again
-has finite uniform dimension by additivity over finite direct sums
-(`hasFiniteUniformDimension_pi_fin`), a module of finite uniform dimension has a Dedekind-finite
-endomorphism ring (`StablyFinite.isDedekindFiniteMonoid_moduleEnd`, Lam, *Lectures on Modules and
-    Rings*,
-§6C), and `Mₙ(R)` is Dedekind finite iff `End_R(Rⁿ)` is. -/
+`StablyFinite.isStablyFiniteRing_of_hasFiniteUniformDimension` applies. Finite direct sums
+preserve finite uniform dimension (`hasFiniteUniformDimension_pi_fin`), so `Rⁿ` has finite uniform
+dimension. Its endomorphism ring is Dedekind finite by
+`StablyFinite.isDedekindFiniteMonoid_moduleEnd`, using the consequence of Lam,
+*Lectures on Modules and Rings*, Proposition 6.4 and §1, Exercise 8. This gives Dedekind
+finiteness of `Mₙ(R)`. -/
 theorem T113_core (h : P85.left R) : P42 R :=
   StablyFinite.isStablyFiniteRing_of_hasFiniteUniformDimension h
 

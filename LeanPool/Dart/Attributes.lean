@@ -318,12 +318,14 @@ structure DartRingTheoremEntry where
   filename : String
   /-- Line number of the declaration, if available. -/
   line : Option Nat
-  /-- The hypothesis clause: the `AND`-conjunction on the left of `→`, or the left of `↔`. -/
+  /-- The clause on the left of `→` or `↔`. Check `requiresNontrivial` separately. -/
   hyps : Array DartTheoremAtom
   /-- The conclusion clause: the `AND`-conjunction on the right of `→`, or the right of `↔`. -/
   concl : Array DartTheoremAtom
   /-- `true` for a `↔` (DART `variety = 1`), `false` for a `→` (DART `variety = 0`). -/
   isIff : Bool
+  /-- A consumer must establish `Nontrivial R` before using this rule in either direction. -/
+  requiresNontrivial : Bool
   /-- Whether left/right swapping preserves the statement's two multisets of atoms.
   DaRT can also register a separate mirror for a rule with a different atom multiset. -/
   symmetric : Bool
@@ -604,11 +606,10 @@ private def isNontrivialDomain (Rfv : Expr) (dom : Expr) : MetaM Bool := do
     return false
 
 /-- Parses a `@[dart_ring_theorem]` declaration's type into its hypothesis/conclusion clauses and
-whether it's an implication or an iff. Expects `∀ {R} [Ring R], hyps → concl`, `∀ {R} [Ring R],
-hyps ↔ concl`, or either of those with a `[Nontrivial R]` inserted right after `[Ring R]` (as
-`T225` does) — that binder, if present, is simply consumed and not otherwise recorded. -/
+records whether it's an equivalence and whether it requires `Nontrivial R`. The optional
+nontriviality binder must follow `[Ring R]`. -/
 private def parseTheoremStatement (declName : Name) (ty : Expr) :
-    MetaM (Array DartTheoremAtom × Array DartTheoremAtom × Bool) :=
+    MetaM (Array DartTheoremAtom × Array DartTheoremAtom × Bool × Bool) :=
   forallBoundedTelescope ty (some 2) fun xs body0 => do
     unless xs.size == 2 do
       throwError "@[dart_ring_theorem] declaration `{declName}` must generalize over a ring \
@@ -623,19 +624,15 @@ private def parseTheoremStatement (declName : Name) (ty : Expr) :
     unless rty matches .sort (.succ (.param _)) do
       throwError "@[dart_ring_theorem] declaration `{declName}` must state its rule for rings in \
         every universe (`R : Type u` for a universe variable `u`), got `R : {rty}`"
-    -- `body0.bindingDomain!` panics if `body0` isn't a `forallE`, so the nontriviality check must
-    -- be gated by `body0.isForall` in a *separate* nested `if`, not combined via `&&` (a `do`-block
-    -- hoists a `←`-bind out of a boolean expression unconditionally, losing `&&`'s
-    -- short-circuiting — the same pitfall as the `DFunLike.coe` arity check above).
-    let body ←
-      if body0.isForall then
-        if ← isNontrivialDomain Rfv body0.bindingDomain! then
-          forallBoundedTelescope body0 (some 1) fun _ys body => pure body
-        else
-          pure body0
-      else
-        pure body0
-    parseImpliesOrIff declName Rfv body
+    let requiresNontrivial ← match body0 with
+      | .forallE _ domain _ _ => isNontrivialDomain Rfv domain
+      | _ => pure false
+    let body ← if requiresNontrivial then
+      forallBoundedTelescope body0 (some 1) fun _ body => pure body
+    else
+      pure body0
+    let (hyps, concl, isIff) ← parseImpliesOrIff declName Rfv body
+    return (hyps, concl, isIff, requiresNontrivial)
 
 private def sortedAtomKeys (a : Array DartTheoremAtom) : Array String :=
   (a.map fun atom =>
@@ -670,7 +667,8 @@ initialize dartRingTheoremAttr : Unit ←
         throwError "@[dart_ring_theorem] may only be applied to a `theorem`, `{declName}` is not \
           one"
       ensureDartAttrSorryFree "@[dart_ring_theorem]" declName
-      let (hyps, concl, isIff) ← MetaM.run' (parseTheoremStatement declName info.type)
+      let (hyps, concl, isIff, requiresNontrivial) ←
+        MetaM.run' (parseTheoremStatement declName info.type)
       let propertyNames := (← extractDartProperties).map (·.name)
       for atom in hyps ++ concl do
         unless atom.kind != .property || propertyNames.contains atom.propName do
@@ -682,7 +680,7 @@ initialize dartRingTheoremAttr : Unit ←
       let symmetric := computeSymmetric hyps concl
       modifyEnv fun env =>
         dartRingTheoremExtension.addEntry env
-          ⟨declName, filename, line, hyps, concl, isIff, symmetric⟩
+          { name := declName, filename, line, hyps, concl, isIff, requiresNontrivial, symmetric }
     erase := fun _declName =>
       throwError "can't remove the `dart_ring_theorem` attribute"
   }
