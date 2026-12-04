@@ -63,12 +63,12 @@ noncomputable def studentTVec (ν : ι → ℕ) : Measure (ι → ℝ) :=
 The two-sided fiducial interval for `θ = ∑ a_i μ_i` is `∑ a_i xbar_i ± d*(S)`,
 `S_i = |a_i| s_i / √n_i`. -/
 noncomputable def fiducialHalfWidth (ν : ι → ℕ) (ε : ℝ) (s : ι → ℝ) : ℝ :=
-  sInf {t : ℝ | 0 ≤ t ∧ ENNReal.ofReal (1 - ε) ≤ studentTVec ν {T | |∑ i, s i * T i| ≤ t}}
+  threshold (fun x => |x|) (studentTVec ν) (ENNReal.ofReal (1 - ε)) s
 
 /-- The one-sided fiducial width: the `(1-ε)`-quantile of `∑ s_i T_i`, truncated at `0`.
 For `0 < ε ≤ 1/2` the quantile is nonnegative, so the truncation has no effect.
 Then `∑ a_i xbar_i - d₊(S)` is the one-sided fiducial lower bound for `θ`. -/
 noncomputable def fiducialUpperWidth (ν : ι → ℕ) (ε : ℝ) (s : ι → ℝ) : ℝ :=
-  sInf {t : ℝ | 0 ≤ t ∧ ENNReal.ofReal (1 - ε) ≤ studentTVec ν {T | ∑ i, s i * T i ≤ t}}
+  threshold id (studentTVec ν) (ENNReal.ofReal (1 - ε)) s
 
 end BehrensFisher

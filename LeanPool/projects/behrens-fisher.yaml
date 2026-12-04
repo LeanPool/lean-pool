@@ -11,7 +11,7 @@ authors:
 source:
   title: Validity of the Behrens–Fisher solution
   arxiv: 2611.06987v2
-  doi: 10.5281/zenodo.24693173
+  formalization_doi: 10.5281/zenodo.24693173
   url: https://github.com/koolkao/behrens-fisher-lean/tree/1cc65889907703b391fe052ab126e3da07f2360c
   github_repo: koolkao/behrens-fisher-lean
   commit: 1cc65889907703b391fe052ab126e3da07f2360c
@@ -23,24 +23,24 @@ provenance: AI
 provenance_evidence: The pinned upstream README credits Claude Code agents with writing the Lean under Ming-Chih Kao's direction.
 main_declarations:
 - BehrensFisher.plugin_inequality_measurable
-- BehrensFisher.measurable_fiducialHalfWidth
 - BehrensFisher.behrensFisher_interval_samples
 - BehrensFisher.behrensFisher_lowerBound_samples
 main_results:
 - declaration: BehrensFisher.plugin_inequality_measurable
-  informal: A measurable threshold that achieves prescribed coverage for each
-    deterministic positive plug-in scale retains that coverage at the random scale,
-    under independence and the peakedness condition on the real location errors.
-  source_ref: Taraldsen (2026), arXiv:2611.06987v2, Theorem 1, specialized to real location errors.
-- declaration: BehrensFisher.measurable_fiducialHalfWidth
-  informal: The two-sided fiducial half-width is a measurable function of the scale
-    vector for positive degrees of freedom in every group.
-  source_ref: Taraldsen (2026), arXiv:2611.06987v2, Lemma 1 for the fiducial threshold.
+  informal: For a vector of real location errors and an independent random scale
+    vector whose coordinates are strictly positive almost surely, assume peakedness
+    for a measurable nonnegative positively homogeneous loss. If a measurable
+    threshold gives coverage at least max(0, 1 − ε) at every deterministic positive
+    scale vector, the event using the observed scale vector is measurable and has
+    probability at least the same bound. The parameter ε is any real number.
+  source_ref: Taraldsen (2026), arXiv:2611.06987v2, Theorem 1. The pinned Lean formulation
+    specializes the errors to real values and extends the allowed level parameter
+    from 0 < ε < 1 to arbitrary real ε.
 - declaration: BehrensFisher.behrensFisher_interval_samples
   informal: For finitely many independent normal samples with at least two
     observations and positive variance per group, the two-sided fiducial interval
     for any linear combination of population means has measurable coverage event
-    and coverage probability at least 1 − ε.
+    and coverage probability at least 1 − ε for every ε > 0.
   source_ref: Taraldsen (2026), arXiv:2611.06987v2, normal-sample application of Theorem 1 and Proposition 1.
 - declaration: BehrensFisher.behrensFisher_lowerBound_samples
   informal: In the same sample model the one-sided lower fiducial bound has

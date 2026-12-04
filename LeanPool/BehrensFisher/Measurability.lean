@@ -145,8 +145,9 @@ theorem fiducialHalfWidth_le_iff {ν : ι → ℕ} (hν : ∀ i, 0 < ν i) {ε :
   exact threshold_le_iff_of_lt_one (N := fun x => |x|) continuous_abs.measurable
     (by rw [ENNReal.ofReal_lt_one]; linarith) s t
 
-/-- **Theorem 1 for a measurable threshold**, as Taraldsen states it: the event in display (2) is
-measurable and has probability at least `1 - ε`. -/
+/-- **Measurable plug-in coverage.** This is the real-valued form of Taraldsen’s Theorem 1,
+extended from `0 < ε < 1` to arbitrary real `ε`. The event in display (2) is measurable and
+has probability at least `1 - ε`. -/
 theorem plugin_inequality_measurable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {N : ℝ → ℝ} (hN : PosHom N) {X S : ι → Ω → ℝ}
     (hX : ∀ i, Measurable (X i)) (hS : ∀ i, Measurable (S i))
