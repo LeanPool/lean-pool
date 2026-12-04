@@ -13,10 +13,10 @@ public import TauCeti.Probability.Distributions.StudentT.Basic
 /-!
 # Definitions for Taraldsen's plug-in inequality and the Behrens–Fisher fiducial interval
 
-We work with real-valued location errors (Taraldsen's `E = ℝ`).  Taraldsen's norm `|·|` is
-replaced by any measurable, nonnegative, positively homogeneous `N : ℝ → ℝ`; this covers the
-two-sided case `N = |·|` and the one-sided case `N x = max x 0`, as Taraldsen remarks after
-Theorem 1.
+We work with real-valued location errors (Taraldsen's `E = ℝ`). The remark after Theorem 1
+allows any measurable, nonnegative, positively homogeneous loss `N`, including asymmetric
+losses. The two-sided case uses `N = |·|`. Kao's Lean formalization applies the theorem to
+`N x = max x 0` to obtain the one-sided lower bound with a threshold truncated at zero.
 -/
 
 @[expose] public section
@@ -66,7 +66,8 @@ The two-sided fiducial interval for `θ = ∑ a_i μ_i` is `∑ a_i xbar_i ± d*
 noncomputable def fiducialHalfWidth (ν : ι → ℕ) (ε : ℝ) (s : ι → ℝ) : ℝ :=
   threshold (fun x => |x|) (studentTVec ν) (ENNReal.ofReal (1 - ε)) s
 
-/-- The one-sided fiducial width: the `(1-ε)`-quantile of `∑ s_i T_i`, truncated at `0`.
+/-- The one-sided width used in Kao's Lean formalization. For `0 < ε < 1`, it is the
+`(1-ε)`-quantile of `∑ s_i T_i`, truncated at `0`.
 For `0 < ε ≤ 1/2` the quantile is nonnegative, so the truncation has no effect.
 Then `∑ a_i xbar_i - d₊(S)` is the one-sided fiducial lower bound for `θ`. -/
 noncomputable def fiducialUpperWidth (ν : ι → ℕ) (ε : ℝ) (s : ι → ℝ) : ℝ :=

@@ -295,8 +295,10 @@ theorem behrensFisher_interval_samples (hn : ∀ i, 2 ≤ n i) (hσ : ∀ i, σ 
   rw [hset]
   exact behrensFisher_conservative_samples hn hσ a hYm hindep hY ε hε
 
-/-- **One-sided fiducial bound, from the raw samples.**  The event
-`θ ∈ [∑ a_i xbar_i - d₊(S), ∞)` is measurable and has probability at least `1 - ε`. -/
+/-- **Kao's one-sided lower bound, from the raw samples.** The event
+`θ ∈ [∑ a_i xbar_i - d₊(S), ∞)` is measurable and has probability at least `1 - ε`.
+This is the fiducial lower bound for `0 < ε ≤ 1/2`. The formal statement uses the width
+truncated at zero for all positive `ε`. -/
 theorem behrensFisher_lowerBound_samples (hn : ∀ i, 2 ≤ n i) (hσ : ∀ i, σ i ≠ 0) (a : ι → ℝ)
     (hYm : ∀ i, Measurable (Y i)) (hindep : iIndepFun Y P)
     (hY : ∀ i, HasLaw (Y i) (Measure.pi fun _ => gaussianReal (μ i) (σ i ^ 2)) P)

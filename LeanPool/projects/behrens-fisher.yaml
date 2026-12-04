@@ -48,7 +48,9 @@ main_results:
   informal: In the same sample model the one-sided lower fiducial bound has
     coverage at least 1 − ε for 0 < ε ≤ 1/2. The Lean statement uses a quantile
     truncated at zero for all positive ε and proves measurability as well.
-  source_ref: The upstream one-sided specialization of Taraldsen (2026), arXiv:2611.06987v2, Theorem 1 with N(x) = max(x, 0).
+  source_ref: Kao's Lean release v1.1.0, one-sided lower bound. It applies
+    Taraldsen (2026), arXiv:2611.06987v2, Theorem 1 and its remark on asymmetric
+    losses, with N(x) = max(x, 0).
 tags:
 - mathematical-statistics
 - probability
