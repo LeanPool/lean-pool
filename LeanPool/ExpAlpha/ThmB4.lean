@@ -129,23 +129,8 @@ theorem exp_indep {ι : Type*} [Fintype ι] (b : ι → ℂ) (hb : Function.Inje
 /-- rational vectors independent over `ℚ` are independent over `ℂ` -/
 theorem indep_over_C {𝔅 : Type*} {n : ℕ}
     (w : Fin n → 𝔅 → ℚ) (hw : LinearIndependent ℚ w) (t : Fin n → ℂ)
-    (ht : ∀ β, ∑ i, t i * ((w i β : ℚ) : ℂ) = 0) : t = 0 := by
-  classical
-  rw [Fintype.linearIndependent_iff] at hw
-  have key : ∀ (ψ : ℂ →ₗ[ℚ] ℚ), ∀ i, ψ (t i) = 0 := by
-    intro ψ
-    apply hw (fun i => ψ (t i))
-    funext β
-    have h1 := congrArg ψ (ht β)
-    rw [map_sum, map_zero] at h1
-    rw [Finset.sum_apply]
-    refine Eq.trans ?_ h1
-    apply Finset.sum_congr rfl
-    intro i _
-    have e : t i * ((w i β : ℚ) : ℂ) = (w i β) • t i := by rw [Rat.smul_def, mul_comm]
-    rw [e, map_smul, Pi.smul_apply, smul_eq_mul, smul_eq_mul, mul_comm]
-  funext i
-  exact (Module.forall_dual_apply_eq_zero_iff ℚ (t i)).mp (fun ψ => key ψ i)
+    (ht : ∀ β, ∑ i, t i * ((w i β : ℚ) : ℂ) = 0) : t = 0 :=
+  rational_independent_after_extension w hw t ht
 
 /-- the span of the functions `E_k` over `ℂ` has the same dimension as the span of the
 coefficient vectors over `ℚ` -/

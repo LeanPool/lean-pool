@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.Henselian
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Theorem A, part 3: linear algebra over ℚ.
@@ -61,8 +62,9 @@ theorem exists_indep_subfamily {V : Type*} [AddCommGroup V] [Module ℚ V] {m : 
     change c i • ((e i : b) : V) = c i • v (kk (e i))
     rw [hkk]
 
-/-- rational vectors independent over ℚ are independent over a number field -/
-theorem indep_over_field {K : Type*} [Field K] [NumberField K] {𝔅 : Type*} {n : ℕ}
+/-- Rational vectors that are linearly independent over `ℚ` remain independent over a
+characteristic-zero field. -/
+theorem rational_independent_after_extension {K : Type*} [Field K] [CharZero K] {𝔅 : Type*} {n : ℕ}
     (w : Fin n → 𝔅 → ℚ) (hw : LinearIndependent ℚ w) (t : Fin n → K)
     (ht : ∀ β, ∑ i, t i * ((w i β : ℚ) : K) = 0) : t = 0 := by
   classical
@@ -80,12 +82,13 @@ theorem indep_over_field {K : Type*} [Field K] [NumberField K] {𝔅 : Type*} {n
     have e : t i * ((w i β : ℚ) : K) = (w i β) • t i := by rw [Rat.smul_def, mul_comm]
     rw [e, map_smul, Pi.smul_apply, smul_eq_mul, smul_eq_mul, mul_comm]
   funext i
-  have hrepr : (Module.finBasis ℚ K).repr (t i) = 0 := by
-    apply Finsupp.ext
-    intro l
-    exact key ((Finsupp.lapply l : (Fin (finrank ℚ K) →₀ ℚ) →ₗ[ℚ] ℚ).comp
-      (Module.finBasis ℚ K).repr.toLinearMap) i
-  exact (LinearEquiv.map_eq_zero_iff _).mp hrepr
+  exact (Module.forall_dual_apply_eq_zero_iff ℚ (t i)).mp (fun ψ ↦ key ψ i)
+
+/-- Rational vectors independent over `ℚ` are independent over a number field. -/
+theorem indep_over_field {K : Type*} [Field K] [NumberField K] {𝔅 : Type*} {n : ℕ}
+    (w : Fin n → 𝔅 → ℚ) (hw : LinearIndependent ℚ w) (t : Fin n → K)
+    (ht : ∀ β, ∑ i, t i * ((w i β : ℚ) : K) = 0) : t = 0 :=
+  rational_independent_after_extension w hw t ht
 
 /-- a common denominator for a finite array of rationals -/
 theorem exists_common_den {m n : ℕ} (lam : Fin m → Fin n → ℚ) :

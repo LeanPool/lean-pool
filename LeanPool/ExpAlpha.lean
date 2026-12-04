@@ -10,6 +10,7 @@ module
 
 public import LeanPool.ExpAlpha.ThmA5b
 public import LeanPool.ExpAlpha.ThmB2
+public import LeanPool.ExpAlpha.ThmB3
 public import LeanPool.ExpAlpha.ThmB4
 
 /-!
