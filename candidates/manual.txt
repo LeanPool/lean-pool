@@ -1157,3 +1157,5 @@ https://github.com/dududuguo/HighDimProb
 https://github.com/FormalFrontier/TauCeti
 # Erdos 97 convex-octagon case (PR #278, closed as-shaped 2026-07-23: cert-blob maintenance; revisit if restructured)
 https://github.com/lyfar/erdos-97-octagon-lean
+https://github.com/linhle123/huang-jafari-semigroup-algebras
+https://github.com/linhle123/garcia-marco-knauer-generalized-petersen
