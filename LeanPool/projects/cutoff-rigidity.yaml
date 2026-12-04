@@ -33,6 +33,9 @@ summary: >-
   divergence-form elliptic equations with smooth coefficients and forcing.
   Weighted L² data are locally square-integrable in preferred charts, and
   chart-wise smooth representatives for finite weighted volume glue to a global representative.
+  The inverse metric in preferred coordinates is smooth and represents the manifold
+  gradient pairing. With the weighted volume density it gives a uniformly elliptic
+  coefficient on compact subsets of the chart.
 branch: probability theory
 entry_module: LeanPool.CutoffRigidity
 authors:
@@ -83,6 +86,9 @@ main_declarations:
 - CutoffRigidity.Riemann.Diff.weak_solution_smooth
 - CutoffRigidity.Riemann.Diff.locL2_chart
 - CutoffRigidity.Riemann.Diff.exists_smooth_of_chart_smooth
+- CutoffRigidity.Riemann.Diff.contDiffOn_chartCoeff
+- CutoffRigidity.Riemann.Diff.carre_chart_formula
+- CutoffRigidity.Riemann.Diff.weightedChartCoeff_uniform_ellipticity
 main_results:
 - declaration: CutoffRigidity.normalized_convexInteraction_theorem
   informal: >-
@@ -239,6 +245,24 @@ main_results:
     For finite weighted volume, almost-everywhere smooth representatives on the preferred charts
     glue to a globally smooth representative.
   source_ref: CutoffRigidity/Riemann/DiffReg2.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.contDiffOn_chartCoeff
+  informal: The inverse metric as an endomorphism is smooth on the chart target.
+  source_ref: CutoffRigidity/Riemann/DiffChart.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.carre_chart_formula
+  informal: >-
+    The manifold inner product of two gradients equals the inverse-metric pairing
+    of their coordinate gradients at any point of differentiability in the chart.
+  source_ref: CutoffRigidity/Riemann/DiffChart.lean in the pinned upstream revision.
+- declaration: CutoffRigidity.Riemann.Diff.weightedChartCoeff_uniform_ellipticity
+  informal: >-
+    Multiplying the inverse chart metric by the weighted volume density gives a
+    uniform positive lower bound on the quadratic form on each compact subset
+    of the chart target.
+  source_ref: >-
+    The inverse metric and density come from CutoffRigidity/Riemann/DiffChart.lean.
+    CutoffRigidity/Riemann/DiffReg1.lean uses the pointwise weighted lower bound.
+    The Lean Pool port adds the uniform estimate by minimizing a positive continuous
+    lower bound on each compact subset.
 tags:
 - curvature
 - spectral-gap

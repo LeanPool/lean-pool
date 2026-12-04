@@ -32,41 +32,27 @@ variable (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
   [MeasurableSpace M] [BorelSpace M]
   {V : M → ℝ} {μ : Measure M}
 
-private noncomputable def chartWeight (V : M → ℝ) (center : M) (z : F) : ℝ :=
-  Real.exp (-V ((chartAt F center).symm z)) * chartVolumeDensity F center z
-
-omit [MeasurableSpace F] [BorelSpace F] [MeasurableSpace M] [BorelSpace M] in
-private theorem continuousOn_chartWeight (hV : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, ℝ) ∞ V) (center : M) :
-    ContinuousOn (chartWeight F V center) (chartAt F center).target := by
-  have h := hV.continuous.comp_continuousOn (chartAt F center).continuousOn_symm
-  exact h.neg.rexp.mul (continuousOn_chartVolumeDensity F center)
-
-omit [MeasurableSpace F] [BorelSpace F] [MeasurableSpace M] [BorelSpace M]
-  [IsContMDiffRiemannianBundle 𝓘(ℝ, F) ∞ F (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)] in
-private theorem chartWeight_pos (center : M) {z : F} (hz : z ∈ (chartAt F center).target) :
-    0 < chartWeight F V center z :=
-  mul_pos (Real.exp_pos _) (chartVolumeDensity_pos F center hz)
-
 omit [MeasurableSpace M] [BorelSpace M] in
 private theorem chart_target_measure_le (hV : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, ℝ) ∞ V) (center : M)
     {K : Set F} (hK : IsCompact K) (hKt : K ⊆ (chartAt F center).target) :
     ∃ scale : ℝ≥0∞, scale ≠ ⊤ ∧
       volume.restrict K ≤ scale •
         ((volume.restrict (chartAt F center).target).withDensity
-          fun z ↦ ENNReal.ofReal (chartWeight F V center z)) := by
+          fun z ↦ ENNReal.ofReal (weightedChartDensity F V center z)) := by
   rcases K.eq_empty_or_nonempty with rfl | hne
   · exact ⟨1, ENNReal.one_ne_top, by simp only [Measure.restrict_empty, one_smul]; exact bot_le⟩
   obtain ⟨z, hz, hmin⟩ := hK.exists_isMinOn hne
-    ((continuousOn_chartWeight F hV center).mono hKt)
-  let lower := ENNReal.ofReal (chartWeight F V center z)
-  have hlower : lower ≠ 0 := (ENNReal.ofReal_pos.mpr (chartWeight_pos F center (hKt hz))).ne'
+    ((continuousOn_weightedChartDensity F hV.continuous center).mono hKt)
+  let lower := ENNReal.ofReal (weightedChartDensity F V center z)
+  have hlower : lower ≠ 0 :=
+    (ENNReal.ofReal_pos.mpr (weightedChartDensity_pos F V center (hKt hz))).ne'
   have htop : lower ≠ ⊤ := ENNReal.ofReal_ne_top
   refine ⟨lower⁻¹, ENNReal.inv_ne_top.mpr hlower, ?_⟩
   have hcompare : lower • volume.restrict K ≤
       (volume.restrict (chartAt F center).target).withDensity
-        (fun y ↦ ENNReal.ofReal (chartWeight F V center y)) := by
+        (fun y ↦ ENNReal.ofReal (weightedChartDensity F V center y)) := by
     rw [← withDensity_const]
-    let density := fun y ↦ ENNReal.ofReal (chartWeight F V center y)
+    let density := fun y ↦ ENNReal.ofReal (weightedChartDensity F V center y)
     calc
       _ ≤ (volume.restrict K).withDensity density := by
         refine withDensity_mono ?_
@@ -95,7 +81,7 @@ theorem memLp_inverse_chart (hV : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, ℝ) ∞ V)
   let chart := chartAt F center
   let transported := (μ.restrict chart.source).map chart
   have hmap : transported = (volume.restrict chart.target).withDensity
-      (fun z ↦ ENNReal.ofReal (chartWeight F V center z)) := hμ center
+      (fun z ↦ ENNReal.ofReal (weightedChartDensity F V center z)) := hμ center
   have hforward : AEMeasurable chart (μ.restrict chart.source) :=
     chart.continuousOn.aemeasurable chart.open_source.measurableSet
   have hinverse : AEMeasurable chart.symm transported := by

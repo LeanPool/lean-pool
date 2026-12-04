@@ -60,8 +60,7 @@ theorem measure_pos_of_isWeightedVolume {μ : Measure M} {V : M → ℝ}
     have : y' = y := φ.injOn hy'.2 hy2 hyy
     exact this ▸ hy'
   rw [h] at hL
-  set d : F → ℝ≥0∞ := fun z =>
-    ENNReal.ofReal (Real.exp (-V (φ.symm z)) * chartVolumeDensity F x₀ z) with hd
+  set d : F → ℝ≥0∞ := fun z => ENNReal.ofReal (weightedChartDensity F V x₀ z) with hd
   rw [withDensity_apply' _ A, Measure.restrict_restrict hAo.measurableSet,
     inter_eq_left.mpr hAt] at hL
   have hdc : ContinuousOn d A := by
@@ -78,7 +77,7 @@ theorem measure_pos_of_isWeightedVolume {μ : Measure M} {V : M → ℝ}
     simp only [Set.mem_ofPred_eq, not_imp]
     refine ⟨hz, ?_⟩
     have := hpd x₀ z (hAt hz)
-    simp only [Pi.zero_apply, hd]
+    simp only [Pi.zero_apply, hd, weightedChartDensity]
     exact (ENNReal.ofReal_pos.mpr (mul_pos (Real.exp_pos _) this)).ne'
   exact absurd this hvol.ne'
 
