@@ -947,9 +947,69 @@ private def residualTable (n : ℕ) : ParamTable :=
   CentralBinaryWordTable.collect (tableLog n ++ CoeffWordTable.smul (-60) (targetTable n) ++
     CoeffWordTable.smul (-60) (CoeffWordTable.mul relationTable (suzukiQuotientTable n)))
 
+private lemma tablePower_one_succ (n : ℕ) :
+    tablePower 1 (n + 1) = CentralBinaryWordTable.collect (argumentExpTable (n + 1)) := by
+  rw [tablePower, Nat.sub_zero, List.range_succ, List.flatMap_append, List.flatMap_singleton]
+  have earlier : ((List.range n).flatMap fun i ↦
+      CoeffWordTable.mul (argumentExpTable (i + 1)) (tablePower 0 (n + 1 - (i + 1)))) = [] := by
+    apply List.flatMap_eq_nil_iff.mpr
+    intro i hi
+    have hsub : n + 1 - (i + 1) ≠ 0 := by
+      have := List.mem_range.mp hi
+      omega
+    rw [tablePower, ite_eq_right hsub]
+    simp [CoeffWordTable.mul]
+  rw [earlier, List.nil_append]
+  simp [tablePower, CoeffWordTable.mul, CoeffWordTable.unit]
+
+private lemma collect_argumentExpTable (n : ℕ) :
+    CentralBinaryWordTable.collect (argumentExpTable n) = argumentExpTable n := by
+  by_cases hn : n ≤ 5
+  · interval_cases n <;> apply eq_of_beq <;> decide +kernel
+  · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le (show 6 ≤ n by omega)
+    rw [Nat.add_comm]
+    rfl
+
+-- The positive linear power is already collected. Use its stored row directly
+-- in the higher products, where the same lower-degree rows occur repeatedly.
+@[no_expose] private def replayPower : ℕ → ℕ → ParamTable
+  | 0, n => tablePower 0 n
+  | 1, 0 => []
+  | 1, n + 1 => argumentExpTable (n + 1)
+  | k + 2, n => CentralBinaryWordTable.collect ((List.range (n - (k + 1))).flatMap fun i ↦
+      CoeffWordTable.mul (argumentExpTable (i + 1)) (replayPower (k + 1) (n - (i + 1))))
+
+private lemma replayPower_eq (k n : ℕ) : replayPower k n = tablePower k n := by
+  induction k generalizing n with
+  | zero => rfl
+  | succ k ih =>
+    cases k with
+    | zero =>
+      cases n with
+      | zero => rfl
+      | succ n => rw [replayPower, tablePower_one_succ, collect_argumentExpTable]
+    | succ k =>
+      simp only [replayPower, ih, tablePower]
+
+@[no_expose] private def replayResidual (n : ℕ) : ParamTable :=
+  CentralBinaryWordTable.collect
+    (CentralBinaryWordTable.collect ((List.range (n + 1)).flatMap fun k ↦
+      CoeffWordTable.smul (logWeights k) (replayPower k n)) ++
+    CoeffWordTable.smul (-60) (targetTable n) ++
+    CoeffWordTable.smul (-60) (CoeffWordTable.mul relationTable (suzukiQuotientTable n)))
+
+private lemma replayResidual_eq (n : ℕ) : replayResidual n = residualTable n := by
+  simp only [replayResidual, residualTable, tableLog, replayPower_eq]
+
+private lemma replayResidual_all (n : Fin 6) :
+    (replayResidual n).all (fun row ↦ row.2 == 0) = true := by
+  fin_cases n <;> decide +kernel
+
 private lemma coefficients_match (n : Fin 6) :
     (residualTable n).all (fun row ↦ row.2 == 0) = true := by
-  fin_cases n <;> decide +kernel
+  fin_cases n <;> as_aux_lemma =>
+    rw [← replayResidual_eq]
+    exact replayResidual_all _
 
 section Semantics
 
