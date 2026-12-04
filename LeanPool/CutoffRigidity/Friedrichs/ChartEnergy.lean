@@ -104,29 +104,28 @@ theorem carre_chart_formula (center : M) {z : F}
 
 /-- The principal coefficient multiplied by the density of the weighted volume in the chart. -/
 noncomputable def weightedChartCoeff (V : M → ℝ) (center : M) (z : F) : F →L[ℝ] F :=
-  (Real.exp (-V ((chartAt F center).symm z)) * CutCur.chartVolumeDensity F center z) •
-    chartCoeff F center z
+  CutCur.weightedChartDensity F V center z • chartCoeff F center z
 
 /-- The weighted principal coefficient is uniformly elliptic on compact parts of the chart. -/
 theorem weightedChartCoeff_uniform_ellipticity {V : M → ℝ} (hV : Continuous V) (center : M)
     {K : Set F} (hK : IsCompact K) (hsub : K ⊆ (chartAt F center).target) :
     ∃ c > 0, ∀ z ∈ K, ∀ v : F, c * ‖v‖ ^ 2 ≤ inner ℝ (weightedChartCoeff F V center z v) v := by
-  let rho := fun z ↦
-    Real.exp (-V ((chartAt F center).symm z)) * CutCur.chartVolumeDensity F center z
+  let rho := CutCur.weightedChartDensity F V center
   let bound := fun z ↦ rho z / (‖diffusionChartMetric F center z‖ + 1)
   have htarget : (extChartAt 𝓘(ℝ, F) center).target = (chartAt F center).target := by
     simp [extChartAt, OpenPartialHomeomorph.extend]
   have hrho : ContinuousOn rho (chartAt F center).target :=
-    (hV.comp_continuousOn (chartAt F center).continuousOn_symm).neg.rexp.mul
-      (CutCur.continuousOn_chartVolumeDensity F center)
+    CutCur.continuousOn_weightedChartDensity F hV center
   let g := ContMDiffNondegenerateMetric.ofRiemannianBundle 𝓘(ℝ, F) M
   have hmetric : ContinuousOn (diffusionChartMetric F center) (chartAt F center).target := by
     rw [← htarget]
     exact (g.contDiffOn_chartMetric center).continuousOn
-  have hbound : ContinuousOn bound (chartAt F center).target :=
-    hrho.div (hmetric.norm.add continuousOn_const) (fun z _ ↦ by positivity)
+  have hbound : ContinuousOn bound (chartAt F center).target := by
+    let : SeminormedAddCommGroup (F →L[ℝ] F →L[ℝ] ℝ) :=
+      ContinuousLinearMap.toSeminormedAddCommGroup
+    exact hrho.div (hmetric.norm.add continuousOn_const) (fun z _ ↦ by positivity)
   have hpos : ∀ z ∈ (chartAt F center).target, 0 < rho z := fun z hz ↦
-    mul_pos (Real.exp_pos _) (CutCur.chartVolumeDensity_pos F center hz)
+    CutCur.weightedChartDensity_pos F V center hz
   obtain ⟨c, hc, hmin⟩ := hK.exists_forall_le' (hbound.mono hsub)
     (fun z hz ↦ div_pos (hpos z (hsub hz)) (by positivity))
   refine ⟨c, hc, fun z hz v ↦ (mul_le_mul_of_nonneg_right (hmin z hz) (sq_nonneg _)).trans ?_⟩

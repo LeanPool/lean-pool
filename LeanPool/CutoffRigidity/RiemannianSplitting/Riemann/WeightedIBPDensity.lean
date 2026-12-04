@@ -64,6 +64,11 @@ theorem chartVolumeDensity_pos (x₀ : M) {z : F} (hz : z ∈ (chartAt F x₀).t
   rw [chartVolumeDensity_eq_jacobian, TauCeti.riemannianJacobian_eq_sqrt_det_gram]
   exact Real.sqrt_pos.mpr (Matrix.posDef_gram_of_linearIndependent hIndependent).det_pos
 
+/-- The weighted volume density is positive on the preferred chart's target. -/
+theorem weightedChartDensity_pos (V : M → ℝ) (center : M) {z : F}
+    (hz : z ∈ (chartAt F center).target) : 0 < weightedChartDensity F V center z :=
+  mul_pos (Real.exp_pos _) (chartVolumeDensity_pos F center hz)
+
 variable [IsContMDiffRiemannianBundle 𝓘(ℝ, F) ∞ F (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)]
 
 theorem continuousOn_chartVolumeDensity (x₀ : M) :
@@ -78,5 +83,11 @@ theorem continuousOn_chartVolumeDensity (x₀ : M) :
   refine (TauCeti.continuousOn_riemannianJacobian (stdOrthonormalBasis ℝ F).toBasis
     hchart (chartAt F x₀).open_target).congr ?_
   exact fun z _ ↦ chartVolumeDensity_eq_jacobian F x₀ z
+
+/-- A continuous weight gives a continuous density on the preferred chart's target. -/
+theorem continuousOn_weightedChartDensity {V : M → ℝ} (hV : Continuous V) (center : M) :
+    ContinuousOn (weightedChartDensity F V center) (chartAt F center).target :=
+  (hV.comp_continuousOn (chartAt F center).continuousOn_symm).neg.rexp.mul
+    (continuousOn_chartVolumeDensity F center)
 
 end CutCur

@@ -101,7 +101,7 @@ private theorem weightedVolume_restrict_chart [LindelofSpace M] {μ : Measure M}
     rw [show (ν.restrict e.source).map e = _ from map_canonical_weighted_volume_chart F V e hchart]
     change (μ.restrict (chartAt F α).source).map (chartAt F α) = _
     rw [hμ α]
-    simp only [chartVolumeDensity_eq_jacobian, e]
+    simp only [weightedChartDensity, chartVolumeDensity_eq_jacobian, e]
   exact chart_map_restrict_injective e hmap
 
 omit [IsContMDiffRiemannianBundle 𝓘(ℝ, F) ∞ F (fun x : M ↦ TangentSpace 𝓘(ℝ, F) x)] in

@@ -259,8 +259,10 @@ main_results:
     uniform positive lower bound on the quadratic form on each compact subset
     of the chart target.
   source_ref: >-
-    Combines the inverse metric and density of CutoffRigidity/Riemann/DiffChart.lean
-    with the compact ellipticity argument used in CutoffRigidity/Riemann/DiffReg1.lean.
+    The inverse metric and density come from CutoffRigidity/Riemann/DiffChart.lean.
+    CutoffRigidity/Riemann/DiffReg1.lean uses the pointwise weighted lower bound.
+    The Lean Pool port adds the uniform estimate by minimizing a positive continuous
+    lower bound on each compact subset.
 tags:
 - curvature
 - spectral-gap

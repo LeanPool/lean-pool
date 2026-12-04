@@ -68,12 +68,16 @@ def CD (ρ : ℝ) (V : M → ℝ) : Prop := ∀ f : M → ℝ, ContMDiff 𝓘(�
 def chartVolumeDensity (x₀ : M) (z : F) : ℝ :=
   chartDensity (chartAt F x₀) z
 
+/-- The density of `e^{-V} vol_g` in the preferred chart at `center`. -/
+def weightedChartDensity (V : M → ℝ) (center : M) (z : F) : ℝ :=
+  Real.exp (-V ((chartAt F center).symm z)) * chartVolumeDensity F center z
+
 /-- `μ = e^{-V} vol_g`: in every chart, `μ` has density `e^{-V} √det(gᵢⱼ)` with respect to
   Lebesgue measure. -/
 def IsWeightedVolume [MeasurableSpace M] (μ : Measure M) (V : M → ℝ) : Prop := ∀ x₀ : M,
   (μ.restrict (chartAt F x₀).source).map (chartAt F x₀) =
-  (volume.restrict (chartAt F x₀).target).withDensity fun z => ENNReal.ofReal (Real.exp (-V
-    ((chartAt F x₀).symm z)) * chartVolumeDensity F x₀ z)
+  (volume.restrict (chartAt F x₀).target).withDensity fun z =>
+    ENNReal.ofReal (weightedChartDensity F V x₀ z)
 
 /-- The spectral gap of `-𝓛` in `L²(μ)` (optimal Poincaré constant over smooth compactly supported
   test functions). -/
