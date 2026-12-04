@@ -54,9 +54,9 @@ theorem evol_corner (P H : Matrix ι ι ℂ) (t : ℝ) :
   rw [mul_smul_comm, smul_mul_assoc]
 
 open scoped Matrix.Norms.Operator in
-/-- **Quantum Zeno dynamics** (Facchi–Pascazio eqs. (29)–(31)), as a product formula: for any
-idempotent matrix `P` and any matrix `H`, `(P U(t/n) P)ⁿ → e^{−it PHP} P`. The physical case is
-a Hermitian `H` and an orthogonal projection `P`. -/
+/-- **Quantum Zeno dynamics** (Facchi–Pascazio eqs. (27), (30), and (31)), as a product formula:
+for any idempotent matrix `P` and any matrix `H`, `(P U(t/n) P)ⁿ → e^{−it PHP} P`.
+The physical case is a Hermitian `H` and an orthogonal projection `P`. -/
 theorem zeno_dynamics (P H : Matrix ι ι ℂ) (hP : IsIdempotentElem P) (t : ℝ) :
     Tendsto (fun n : ℕ => (P * evol H (t / n) * P) ^ n) atTop (𝓝 (evol (P * H * P) t * P)) := by
   rcases isEmpty_or_nonempty ι with hι | hι
