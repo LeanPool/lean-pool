@@ -47,6 +47,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/BalancedEdgeColourings    https://github.com/jtraverso/balanced-edge-colourings
   LeanPool/BannaiBannaiStanton       https://github.com/AntoineduFresne/Bannai-Bannai-Stanton_Theorem
   LeanPool/BeckFialaMatrix           https://github.com/jtraverso/lean-pool
+  LeanPool/BehrensFisher             https://github.com/koolkao/behrens-fisher-lean
   LeanPool/Besicovitch               https://github.com/CoolRmal/Besicovitchs-1-2
   LeanPool/BeyondBethe               https://github.com/nimaanari/formalization-beyond-bethe
   LeanPool/BicausalOT                https://github.com/maxwellapexlab/bicausalot-palomar
@@ -107,6 +108,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Cutfast                   https://github.com/djalilchafai/cutoff-fastdiff
   LeanPool/CutoffRigidity            https://github.com/djalilchafai/cutoff-rigidity-diffusions
   LeanPool/DFT                       https://github.com/hyllios/lean_dft
+  LeanPool/Dart                      https://github.com/vlad902/dart-lean
   LeanPool/DavisKahan                https://github.com/aiq-kitware/aiq-davis-kahan-1970-rotation-eigenvectgors-perturbation-formalization
   LeanPool/DeciSigma1                https://github.com/noti0na1/deci-sigma1
   LeanPool/DehnInvariant             https://github.com/DICTOR-Master/dehn-canon-lean
@@ -157,6 +159,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/EvensVenkov               https://github.com/yooeonwoo/evens-venkov-lean
   LeanPool/EventStructures           https://github.com/vikraman/event-structures
   LeanPool/ExactMatrixExponents      https://github.com/openai/math
+  LeanPool/ExpAlpha                  https://github.com/gvconly/efunctions-lean
   LeanPool/ExpChaotic                https://github.com/LR-UK/exp-chaotic
   LeanPool/ExtriangulatedRealization https://github.com/haruhisa-enomoto/extriangulated-triangulated-embedding
   LeanPool/FBLOrderContinuity        https://github.com/pedrotradacete/FBLOrderContinuousLH
@@ -206,6 +209,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Hadwiger                  https://github.com/egor1729/hadwiger-lean
   LeanPool/HadwigerNelsonBounds      https://github.com/lyfar/hadwiger-nelson-bounds-lean
   LeanPool/HajnalSzemeredi           https://github.com/jtraverso/hajnal-szemeredi
+  LeanPool/HalflineCapacityBounds    https://github.com/VanGogh7777/c112-lean
   LeanPool/HansonWright              https://github.com/Lean-MoDS/StatsMLlib
   LeanPool/HardSphereNBC             https://github.com/ukiyois/hs-virial-nbc-identity
   LeanPool/HasseMinkowski            https://github.com/jayyswan/hasse-minkowski
@@ -357,6 +361,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/QuadraticIterates         https://github.com/MichaelStollBayreuth/QuadraticIterates
   LeanPool/QuantumParallelRepetition https://github.com/openai/ten-proofs
   LeanPool/QuantumQuery              https://github.com/troyjlee/quantum-query-complexity
+  LeanPool/QuantumZeno               https://github.com/zblore/zeno-lean
   LeanPool/QuillenSuslin             https://github.com/mycaule/lean-pool
   LeanPool/Rado                      https://github.com/rkirov/jordan_pick
   LeanPool/RadoNumbersLastException  https://github.com/mathdiscoveries/rado-numbers-last-exception
