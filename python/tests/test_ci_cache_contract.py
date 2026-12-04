@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import shlex
 import subprocess
 from pathlib import Path
@@ -79,6 +80,48 @@ def test_documentation_publishing_is_dispatched_and_independent() -> None:
     assert "lakefile.toml'" not in fallback.replace("docbuild/lakefile.toml", "")
     assert "lean-toolchain" in fallback
     assert "lake-manifest.json" in fallback
+
+
+def test_documentation_analysis_stages_form_one_chain() -> None:
+    """Each stage resumes the one before it, and rendering waits for the last.
+
+    A stage analyzes about 15,000 modules. The cold analysis of 2026-12-03
+    needed all four stages there were for 55,778 modules, and a day later the
+    pool had 63,668.
+    """
+    jobs = yaml.safe_load((WORKFLOWS / "docs-publish.yml").read_text())["jobs"]
+    stages = sorted(
+        (name for name in jobs if re.fullmatch(r"analysis_\d+", name)),
+        key=lambda name: int(name.removeprefix("analysis_")),
+    )
+    assert stages == [f"analysis_{number}" for number in range(1, len(stages) + 1)]
+    assert len(stages) >= 8
+    revision = "${{ needs.prepare.outputs.build_revision }}"
+
+    def complete(stage: str) -> str:
+        return f"${{{{ needs.{stage}.outputs.complete }}}}"
+
+    for number, name in enumerate(stages, start=1):
+        job = jobs[name]
+        expected = {"phase": "analysis", "stage": str(number)}
+        expected["build_revision"] = revision
+        needs = ["prepare"]
+        if number > 1:
+            previous = stages[number - 2]
+            needs.append(previous)
+            expected["previous_complete"] = complete(previous)
+        assert job["uses"] == "./.github/workflows/docs-build.yml", name
+        assert job["needs"] == needs, name
+        assert job["with"] == expected, name
+    gate = jobs["analysis_complete"]
+    assert gate["needs"] == stages[-1]
+    (check,) = gate["steps"]
+    assert check["env"] == {"COMPLETE": complete(stages[-1])}
+    # The guide tells a maintainer when a run has used every stage.
+    count = {8: "eight"}[len(stages)]
+    guide = (WORKFLOWS.parents[1] / "docbuild/README.md").read_text()
+    assert f"{count.capitalize()} sequential analysis stages" in guide
+    assert f"If all {count} allowances are used" in guide
 
 
 def test_single_and_sharded_builds_use_validation_cache() -> None:
