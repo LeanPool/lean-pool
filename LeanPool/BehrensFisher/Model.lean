@@ -3,6 +3,8 @@ Copyright (c) 2026 Ming-Chih Kao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ming-Chih Kao
 -/
+-- Modified for Lean Pool to use the pool module system and pinned dependencies.
+
 module
 
 public import LeanPool.BehrensFisher.Gaussian
