@@ -48,8 +48,8 @@ compose other `T_<m>` theorems:
   (the join of the atoms) equals it exactly.
 
 `isSimpleModule_socle_of_chain` needs `[Nontrivial R]` (the zero ring has no simple submodule at
-all, since its socle is `⊥`); we take that hypothesis on `Rᵐᵒᵖ`, equivalently on `R`, and do not
-flag it per this repo's convention that `Nontrivial` additions are never flagged. -/
+all, since its socle is `⊥`). The theorem assumes `Nontrivial R`, which also gives
+`Nontrivial Rᵐᵒᵖ`. -/
 @[dart_ring_theorem]
 theorem T250 [Nontrivial R] : P63.right R ∧ P76.right R → P101.right R ∧ P98.right R := by
   rintro ⟨hart, hchain⟩

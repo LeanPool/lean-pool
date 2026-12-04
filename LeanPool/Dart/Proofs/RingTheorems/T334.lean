@@ -41,7 +41,7 @@ on the left and right `<==>` ring is valuation ring."*
 formalized as `P77.left R ∧ P77.right R`; `PROP_000173` (valuation ring) carries side code `0`
 and is symmetric.
 
-**Extra hypothesis `[Nontrivial R]`, not flagged per this repo's policy for it.** Every step below
+**Extra hypothesis `[Nontrivial R]`.** Every step below
 that produces or consumes locality (`P23`, Mathlib's `IsLocalRing`, which extends `Nontrivial`)
 needs it; `T71`/`T380` already carry the same side condition. DART's rule is not exercised
 against the zero ring in its data.

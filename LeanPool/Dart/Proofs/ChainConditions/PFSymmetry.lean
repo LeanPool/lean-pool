@@ -59,9 +59,10 @@ theorem idempotentsLiftModJacobson_op (h : IdempotentsLiftModJacobson R) :
   · refine TauCeti.Ring.op_mem_jacobson_mulOpposite_iff.mpr ?_
     simpa using hex
 
-/-- **`IsSemiperfectRing` is left/right symmetric.**  Lam, *FCNR*, (23.20): both defining
-conditions — semisimplicity of the radical quotient and lifting of idempotents modulo the radical
-— are two-sided. -/
+/-- **`IsSemiperfectRing` is left/right symmetric.** Both defining conditions are two-sided:
+semisimplicity of the radical quotient and lifting of idempotents modulo the radical.
+See Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+Theorem 2.1, conditions (a), (a′) and (b). -/
 theorem isSemiperfectRing_op (h : IsSemiperfectRing R) : IsSemiperfectRing Rᵐᵒᵖ := by
   refine ⟨?_, idempotentsLiftModJacobson_op h.2⟩
   refine isSemisimpleRing_quotient_jacobson_iff_isArtinianRing.mpr ?_

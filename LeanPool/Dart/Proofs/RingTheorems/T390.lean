@@ -59,8 +59,7 @@ below (DART's literal sentence) is the left-handed core `T390_mirror` instantiat
 **Status: fully proved.**  The four implications are:
 
 * `perfect ⟹ π-regular` — `IsLeftPerfectRing.exists_pow_eq_pow_succ_mul`
-  (`DartLean/Slop/ChainConditions/BassTheoremP.lean`, the powers case of Bass's (1) ⟹ (3)) gives
-    *strong*
+  (the powers case of (1) ⟹ (6) in Bass's Theorem P) gives *strong*
   π-regularity, and `isPiRegular_of_exists_pow_eq_pow_succ_mul`
     (`DartLean/Slop/Regular/PiRegular.lean`)
   converts that to π-regularity via Dischinger's hard step, `P45.exists_regular_witness`.

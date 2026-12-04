@@ -26,8 +26,7 @@ sidedness question arises.
 
 **Chain.** `T131` (`LOG_000131`) gives semiregular `⟹` exchange (`P47`); `T380`
 (`LOG_000380`) gives exchange AND strongly connected `↔` local, under `[Nontrivial R]` (DART's
-rule is false for the zero ring, exactly as flagged in `T380`'s own docstring — a `Nontrivial`
-gap, which per this repo's convention needs no separate surfacing). Composing: semiregular gives
+rule is false for the zero ring, as explained in `T380`). Semiregular gives
 exchange via `T131`, and exchange together with the given strongly-connected hypothesis gives
 local via `T380.mp`. -/
 @[dart_ring_theorem]

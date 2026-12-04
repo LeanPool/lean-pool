@@ -29,10 +29,10 @@ Per this repo's left-handed convention (see `DartLean/RingProperty.lean`) we for
 statement DART literally writes is the instantiation of this at `R := Rᵐᵒᵖ`, since `P.right R`
 is *by definition* `P.left Rᵐᵒᵖ` and `P24` is symmetric (`P24.symmetric_iff`).
 
-Mathematically this rule is not Bass's Theorem P — it is Bass's *definition* of a (one-sided)
-perfect ring, and `DartLean/Slop/RingProperties/P82/Def.lean` formalizes `P82` in exactly that
-way, as the conjunction of the `P24` and `P97` predicates. So the equivalence holds
-definitionally and the proof is just commuting the two conjuncts into DART's stated order.
+Bass defines left perfectness by the existence of projective covers for all left modules.
+His Theorem P, (1) ↔ (2), characterizes it by semilocality and left T-nilpotence of the
+Jacobson radical. Lean defines `P82` by this criterion, using the conjunction of the `P24`
+and `P97` predicates, so this proof commutes the conjuncts into DART's stated order.
 
 For the descending-chain consequence of perfectness, see
 `DartLean.IsLeftPerfectRing.isDCCPrincipalRight` and `DartLean.T104`. -/

@@ -21,19 +21,19 @@ variable {R : Type*} [Ring R]
 
 /-- Core (left-handed) half of DART `LOG_000104`: a **left perfect** ring is strongly π-regular.
 
-`P82.left R` unfolds to Bass's definition of left perfect used in `P82/Def.lean`:
+Lean defines `P82.left R` by Bass's criterion, Theorem P, condition (1):
 `IsArtinianRing (R ⧸ Ring.jacobson R)` (semilocal) together with left T-nilpotence of `J(R)`
 (every sequence `f : ℕ → J(R)` has some initial product `f 0 * f 1 * ⋯ * f n = 0`).
+Bass defines left perfectness by projective covers of all left modules (condition (2)).
 
 `P45 R` asks that for every `x` some power satisfies `xⁿ = xⁿ⁺¹ * y`, i.e. that the
 descending chain of principal **right** ideals `xR ⊇ x²R ⊇ ⋯` stabilizes.
 
-This is the powers-chain special case of **Bass's Theorem P**, (1) ⟹ (3) — a left perfect ring
-satisfies DCC on principal right ideals — which is proved in
-    `DartLean/Slop/ChainConditions/BassTheoremP.lean`
-(`IsLeftPerfectRing.isDCCPrincipalRight`, specialised here as
-`IsLeftPerfectRing.exists_pow_eq_pow_succ_mul`).  Lam, *A First Course in Noncommutative Rings*
-(2nd ed.), (23.20)/(24.25). -/
+The implication (1) ⟹ (6) of **Bass's Theorem P** gives DCC on principal right ideals.
+`IsLeftPerfectRing.isDCCPrincipalRight` proves that implication, and
+`IsLeftPerfectRing.exists_pow_eq_pow_succ_mul` applies it to the powers chain.
+See also Lam, *A First Course in Noncommutative Rings* (2nd ed.), (23.20) and (24.25),
+(1) ⟹ (2) in both, with the sides reversed. -/
 private theorem T104_of_left (h : P82.left R) : P45 R := by
   dsimp [P82, P45] at h ⊢
   obtain ⟨hsemilocal, hTnil⟩ := h

@@ -17,8 +17,10 @@ public import LeanPool.Dart.Proofs.Modules.ProjectiveCover
 **Bass's Theorem P** (H. Bass, *Finitistic dimension and a homological generalization of
 semi-primary rings*, Trans. AMS 95 (1960); Lam, *A First Course in Noncommutative Rings* (2nd ed.,
 GTM 131), (23.20) and (24.25)) characterises left perfect rings.  Lam works with right perfect
-rings; everything below is mirrored to this repo's left-handed convention, under which the
-conditions read:
+rings. The list below uses the left-handed versions and local numbering for this file.
+Items (1), (3), (4) and (5) below are conditions (1), (6), (2) and (7) in Bass's Theorem P,
+respectively. Bass defines left perfectness by projective covers of all left modules, and
+Lean defines it by the equivalent condition (1).
 
 1. `IsLeftPerfectRing R` — `R ⧸ J(R)` semisimple and `J(R)` left T-nilpotent (DART's `P82.left`);
 2. every flat left `R`-module is projective;
@@ -39,7 +41,8 @@ What this file proves:
   `isLeftTNilpotent_jacobson_of_hasEnoughProjectiveCovers` and
   `isSemisimpleRing_quotient_jacobson_of_hasEnoughProjectiveCovers`;
 * **(1) ⟹ (3)**: `IsLeftPerfectRing.isDCCPrincipalRight`, and its powers-chain corollary
-  `IsLeftPerfectRing.exists_pow_eq_pow_succ_mul` (strong π-regularity, DART's `P45`);
+  `IsLeftPerfectRing.exists_pow_eq_pow_succ_mul` (strong π-regularity, DART's `P45`).
+  Lam's versions of the DCC implication are (1) ⟹ (2) in both (23.20) and (24.25);
 * the easy half of **(3) ⟹ (1)**: `isLeftTNilpotent_jacobson_of_isDCCPrincipalRight`.
 
 Supporting material developed here: Lam (24.7) — for a projective module
@@ -175,7 +178,8 @@ section MainCovers
 
 variable {R : Type u} [Ring R]
 
-/-- **Bass, (1) ⟹ (4): over a left perfect ring every left module has a projective cover.**
+/-- **Conditions (1) ⟹ (4) above.** Every left module over a left perfect ring has a
+projective cover.
 
 Lam, *A First Course in Noncommutative Rings* (2nd ed.), (24.12), second half, mirrored to left
 modules.  The cover is explicit: it is a direct sum `⨁ᵢ R eᵢ` of corner modules of idempotents,
@@ -208,8 +212,8 @@ theorem IsLeftPerfectRing.exists_isProjectiveCover_dfinsupp (h : IsLeftPerfectRi
     exists_isProjectiveCover_lift (isSuperfluous_smul_top_of_isLeftTNilpotent (M := M) h.2) hcover
   exact ⟨s, e, he, f, hf, hfker.trans hgker⟩
 
-/-- **Bass, (1) ⟹ (4)**, in the form the statement is usually quoted: every left module over a
-left perfect ring has a projective cover. -/
+/-- **Conditions (1) ⟹ (4) above.** Every left module over a left perfect ring has a
+projective cover. -/
 theorem IsLeftPerfectRing.exists_isProjectiveCover (h : IsLeftPerfectRing R)
     (M : Type v) [AddCommGroup M] [Module R M] :
     ∃ (P : Type (max u v)) (_ : AddCommGroup P) (_ : Module R P) (f : P →ₗ[R] M),
@@ -435,7 +439,7 @@ section EnoughCovers
 
 variable (R : Type u) [Ring R]
 
-/-- **Condition (4) of Bass's Theorem P**: every left `R`-module has a projective cover.
+/-- **Condition (4) above**: every left `R`-module has a projective cover.
 
 The covering module is required to live in the same universe as `R`; by
 `IsLeftPerfectRing.exists_isProjectiveCover_dfinsupp` that costs nothing, since the cover produced
@@ -447,11 +451,11 @@ def HasEnoughProjectiveCovers : Prop :=
 
 variable {R}
 
-/-- **Bass's Theorem P, (1) ⟹ (4)**. -/
+/-- **Conditions (1) ⟹ (4) above**. -/
 theorem IsLeftPerfectRing.hasEnoughProjectiveCovers (h : IsLeftPerfectRing R) :
     HasEnoughProjectiveCovers R := fun M _ _ => h.exists_isProjectiveCover M
 
-/-- **Bass's Theorem P, (4) ⟹ the T-nilpotency half of (1)**: if every left `R`-module has a
+/-- **Condition (4) above ⟹ the T-nilpotency half of (1)**: if every left `R`-module has a
 projective cover then `J(R)` is left T-nilpotent.  Lam, *FCNR*, (24.18).
 
 Given `M ≠ 0` with `J • M = M`, a projective cover `f : P ↠ M` has `J • P + ker f = P`, hence
@@ -481,7 +485,7 @@ section DCC
 
 variable (R : Type u) [Ring R]
 
-/-- **Condition (3) of Bass's Theorem P**: the descending chain condition on principal **right**
+/-- **Condition (3) above**: the descending chain condition on principal **right**
 ideals of `R`.
 
 A descending chain of principal right ideals can always be written `b₀R ⊇ b₁R ⊇ ⋯` with
@@ -495,7 +499,7 @@ def IsDCCPrincipalRight : Prop :=
 
 variable {R}
 
-/-- **Bass's Theorem P, (3) ⟹ the T-nilpotency half of (1)**: DCC on principal right ideals makes
+/-- **Condition (3) above ⟹ the T-nilpotency half of (1)**: DCC on principal right ideals makes
 `J(R)` left T-nilpotent.  Lam, *FCNR*, (24.25), (2) ⟹ (1), first half, mirrored.
 
 The chain `a₀R ⊇ a₀a₁R ⊇ ⋯` stabilises, so `a₀⋯aₙ = a₀⋯aₙ₊₁ r = a₀⋯aₙ (aₙ₊₁ r)`, and
@@ -529,8 +533,8 @@ section SemisimpleFromCovers
 
 variable {R : Type u} [Ring R]
 
-/-- The key step of Bass's (4) ⟹ (1) for the *semisimplicity* conjunct: if every left `R`-module
-has a projective cover, then every left ideal `I ⊇ J(R)` has a complement modulo `J(R)`.
+/-- The semisimplicity step of (4) ⟹ (1) in the list above. If every left `R`-module has a
+projective cover, every left ideal `I ⊇ J(R)` has a complement modulo `J(R)`.
 
 Let `θ : P ↠ R ⧸ I` be a projective cover.  Its kernel is superfluous, hence inside
 `rad P = J • P` (Lam (24.7), `jacobson_eq_jacobson_smul_top_of_projective`); conversely `J` kills
@@ -587,7 +591,7 @@ theorem exists_sup_eq_top_inf_le_jacobson_of_hasEnoughProjectiveCovers
     rw [Submodule.map_smul''] at this
     exact Submodule.smul_le.mpr (fun a ha y _ => Ideal.mul_mem_right _ _ ha) this
 
-/-- **Bass's Theorem P, (4) ⟹ the semisimplicity half of (1)**: if every left `R`-module has a
+/-- **Condition (4) above ⟹ the semisimplicity half of (1)**: if every left `R`-module has a
 projective cover then `R ⧸ J(R)` is semisimple.  Lam, *FCNR*, (24.16) (1) ← (3), in the form
 needed for (24.18). -/
 theorem isSemisimpleRing_quotient_jacobson_of_hasEnoughProjectiveCovers
@@ -617,7 +621,7 @@ theorem isSemisimpleRing_quotient_jacobson_of_hasEnoughProjectiveCovers
     ⟨AddHom.id _, fun _ _ => rfl⟩
   exact (f.isSemisimpleModule_iff_of_bijective Function.bijective_id).mp hmod
 
-/-- **Bass's Theorem P, (1) ↔ (4)** (Lam, *FCNR*, (24.18), mirrored to left modules):
+/-- **Conditions (1) ↔ (4) above** (Lam, *FCNR*, (24.18), mirrored to left modules):
 a ring is left perfect **iff** every left module has a projective cover. -/
 theorem isLeftPerfectRing_iff_hasEnoughProjectiveCovers :
     IsLeftPerfectRing R ↔ HasEnoughProjectiveCovers R :=
@@ -817,7 +821,7 @@ theorem exists_bound_linearCombination_suffixProd_eq_zero (a : ℕ → R) {x : �
   have hiN : i ≤ N := le_trans (Finset.le_sup (f := id) hi) hN
   rw [map_smul, linearCombination_suffixProd_bassRel a hiN, smul_zero]
 
-/-- **Bass's Theorem P, (1) ⟹ (3), in the "products" form**: over a left perfect ring the
+/-- **Conditions (1) ⟹ (3) above, in the "products" form**: over a left perfect ring the
 descending chain `a₀R ⊇ a₀a₁R ⊇ ⋯` is eventually stationary.
 
 This is Lam, *FCNR*, (24.24)+(24.25), mirrored.  With `F ⧸ K` projective
@@ -867,7 +871,7 @@ theorem exists_initProd_mem_of_isLeftPerfectRing (h : IsLeftPerfectRing R) (a : 
     (s ((bassKer a).mkQ (Finsupp.single (N + 2) 1))), ?_⟩
   rw [← h1, h2, map_smul, smul_eq_mul]
 
-/-- **Bass's Theorem P, (1) ⟹ (3)**: a left perfect ring satisfies the descending chain condition
+/-- **Conditions (1) ⟹ (3) above**: a left perfect ring satisfies the descending chain condition
 on principal right ideals. -/
 theorem IsLeftPerfectRing.isDCCPrincipalRight (h : IsLeftPerfectRing R) :
     IsDCCPrincipalRight R := by
@@ -919,7 +923,8 @@ theorem IsDCCPrincipalRight.exists_pow_eq_pow_succ_mul (h : IsDCCPrincipalRight 
   obtain ⟨r, hr⟩ := hn (n + 1) (Nat.le_succ n)
   exact ⟨n + 1, r, Nat.succ_pos n, hr⟩
 
-/-- **DCC on principal right ideals ⟹ orthogonally finite** (Lam, *FCNR*, (23.20) (3) ⟹ (5)).
+/-- **DCC on principal right ideals ⟹ orthogonally finite** (Lam, *FCNR*, (23.20),
+the orthogonal-idempotent part of (2) ⟹ (4), mirrored).
 
 For an orthogonal family `g₀, g₁, …` of idempotents put `fₙ = g₀ + ⋯ + gₙ₋₁`.  Then
 `(1 - fₙ)(1 - fₙ₊₁) = 1 - fₙ₊₁`, so `(1-f₀)R ⊇ (1-f₁)R ⊇ ⋯` is a descending chain of principal
@@ -954,7 +959,7 @@ theorem IsDCCPrincipalRight.orthogonallyFinite (h : IsDCCPrincipalRight R) :
     _ = g n * (1 - f (n + 1)) * r := by rw [hr, mul_assoc]
     _ = 0 := by rw [h2, zero_mul]
 
-/-- **Bass's Theorem P, (3) ⟹ the semisimplicity half of (1)**: DCC on principal right ideals
+/-- **Condition (3) above ⟹ the semisimplicity half of (1)**: DCC on principal right ideals
 makes `R ⧸ J(R)` semisimple.
 
 This was the one arrow of Theorem P missing from this file.  Rather than Lam's route through
@@ -967,7 +972,7 @@ theorem IsDCCPrincipalRight.isSemisimpleRing_quotient_jacobson (h : IsDCCPrincip
     (isPiRegular_of_exists_pow_eq_pow_succ_mul h.exists_pow_eq_pow_succ_mul)
     h.orthogonallyFinite
 
-/-- **Bass's Theorem P, (3) ⟹ (1)**: a ring with DCC on principal right ideals is left perfect.
+/-- **Conditions (3) ⟹ (1) above**: a ring with DCC on principal right ideals is left perfect.
 With `IsLeftPerfectRing.isDCCPrincipalRight` this closes the loop (1) ↔ (3) ↔ (4). -/
 theorem IsDCCPrincipalRight.isLeftPerfectRing (h : IsDCCPrincipalRight R) :
     IsLeftPerfectRing R :=

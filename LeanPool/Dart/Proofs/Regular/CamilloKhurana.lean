@@ -12,9 +12,10 @@ public import LeanPool.Dart.Proofs.Regular.StableRange
 /-!
 # Camillo–Khurana: a unit-regular ring is clean
 
-This file closes DART's `LOG_000048` (`RingTheorems/T48`), *unit regular ⟹ clean*, proved by
-V. P. Camillo and D. Khurana, *A characterization of unit regular rings*, Comm. Algebra **29**
-(2001), 2293–2295.
+This file closes DART's `LOG_000048` (`RingTheorems/T48`), *unit regular ⟹ clean*, the clean-ring
+corollary of V. P. Camillo and D. Khurana, *A characterization of unit regular rings*, Comm.
+Algebra **29** (2001), 2293–2295, Theorem 1. Their characterization requires `aR ∩ eR = 0`
+as well as the decomposition `a = e + u`.
 
 Everything lives in the namespace `DartLean.CamilloKhurana` so that it cannot collide
 with the shared helper modules.
@@ -299,7 +300,7 @@ theorem isClean_mul_isIdempotentElem_of_isStableRange1 (h : IsStableRange1 R) {e
             + -(y * (e * v' * (1 - e) * v * e)) + (1 - e) * v * e := by rw [hxr]
       _ = v * e := by noncomm_ring
 
-/-- **The Camillo–Khurana theorem**: a unit-regular ring is clean.
+/-- **Clean-ring corollary of Camillo–Khurana, Theorem 1**: a unit-regular ring is clean.
 
 V. P. Camillo, D. Khurana, *A characterization of unit regular rings*, Comm. Algebra **29**
 (2001), 2293–2295. -/

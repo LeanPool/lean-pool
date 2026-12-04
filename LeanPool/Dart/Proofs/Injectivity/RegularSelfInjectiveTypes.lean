@@ -9,12 +9,8 @@ module
 
 public import LeanPool.Dart.Proofs.CSContinuous.CSHalving
 public import Mathlib.CategoryTheory.Category.Init
-public import Mathlib.Data.Nat.Totient
-public import Mathlib.Data.Rat.Floor
-public import Mathlib.Data.Sym.Sym2.Init
 public import Mathlib.Logic.Equiv.PartialEquiv
 public import Mathlib.Tactic.Continuity.Init
-public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity.Finset
 
 /-! # Abelian idempotents and the type-II halving of a regular left CS ring

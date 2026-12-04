@@ -603,7 +603,7 @@ theorem ker_inf_smul_le_smul_ker (hR : IsLeftSemihereditaryRing R)
 
 /-- **Left perfect + left semihereditary ⟹ left hereditary.**
 
-A left perfect ring has enough projective covers (Bass's Theorem P, (1) ⟹ (4)), so a left ideal
+A left perfect ring has enough projective covers (Bass's Theorem P, (1) ⟹ (2)), so a left ideal
 `I` has a projective cover `f : P ↠ I`.  Its kernel `K` is superfluous, hence contained in
 `rad P = J(R) • P` (`jacobson_eq_jacobson_smul_top_of_projective`); the semihereditary hypothesis
 then forces `K ≤ J(R) • K` (`ker_inf_smul_le_smul_ker`, the equational criterion for flatness

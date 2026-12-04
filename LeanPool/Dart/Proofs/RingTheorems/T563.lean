@@ -57,7 +57,7 @@ the semi-Artinian ring `A = R ⧸ I` (`p177_quotient`):
   `isNilpotent_of_mem_jacobson_of_semiArtinian`), and idempotents lift modulo a nil ideal in the
   strong sense by the Newton step `z ↦ 3z² - 2z³` (`isSuitableElem_of_isNilpotent`);
 * if `J(A) = 0`, take the socle, which is nonzero by semi-Artinianness
-  (`socle_ne_bot_of_semiArtinian`) and two-sided (`isTwoSided_socle`).  `A` is then semiprime, so
+  (`socle_ne_bot_of_semiArtinian`) and two-sided (`socle_isTwoSided`).  `A` is then semiprime, so
   Brauer's lemma makes every element of the socle von Neumann regular
   (`exists_mul_mul_self_of_mem_socle`), and if `z - z²` is regular then `z` is suitable
   (`isSuitableElem_of_regular`).

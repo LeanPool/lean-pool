@@ -31,8 +31,8 @@ so no suffix. The rule is `P82.right R ↔ P148.right R ∧ P24 R`.
 
 * `⟹`: `T390` (Tuganbaev's π-regular/orthogonally-finite/max-ring characterization of right
   perfect rings, *Rings Close to Regular*, Remark 26.5) supplies the `P148.right R` conjunct
-  directly out of `P82.right R`; `T105`'s right-handed form `T105_right` (Bass's *definition*
-  of a perfect ring, unfolded) supplies the `P24 R` conjunct.
+  directly out of `P82.right R`; `T105_right` unfolds Lean's definition of perfectness by
+  the right-handed version of Bass's criterion and supplies the `P24 R` conjunct.
 * `←`: `T388` (Hamsher's theorem) upgrades the max-ring hypothesis `P148.right R` to
   `P97.right R` (right T-nilpotence of `J(R)`), and `T105_right` repackages
   `P97.right R ∧ P24 R` as `P82.right R`. -/

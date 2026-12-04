@@ -38,7 +38,7 @@ This repo already *defines* `P19` (quasi-Frobenius) as the **left**-handed conju
 * **All** of DART's content in `LOG_000077` is therefore the left/right *symmetry* of the
   quasi-Frobenius condition: "left Noetherian + left self-injective ↔ right Noetherian + right
   self-injective". That is the classical two-sidedness of QF rings (Lam, *Lectures on Modules and
-  Rings*, §15, Thm. 15.9; Anderson–Fuller §25), and in this repo it is precisely the field
+  Rings*, Theorem 15.1, p. 409, and Anderson–Fuller, §25). The formal counterpart is
   `P19.symmetric`.
 
 `P19.symmetric` is proved — Faith's theorem plus the Nakayama permutation in

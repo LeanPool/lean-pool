@@ -339,8 +339,8 @@ theorem isClean_of_isExchange_of_isAbelianRing (hex : IsExchange R) (hab : IsAbe
 *central* idempotent and `w` a unit, then `a - (1 - e) = w * e - (1 - e)` is a unit with inverse
 `w⁻¹ * e - (1 - e)`.
 
-(The general "unit regular ⟹ clean" is the Camillo–Khurana theorem, `RingTheorems/T48`; this is
-the easy abelian case.) -/
+(The general "unit regular ⟹ clean" follows from Camillo–Khurana, Theorem 1, as in `DartLean.T48`.
+This proof treats the abelian case.) -/
 theorem isClean_of_isUnitRegular_of_isAbelianRing (hur : IsUnitRegular R) (hab : IsAbelianRing R) :
     IsClean R := by
   have hdf := isDedekindFiniteMonoid_of_isAbelianRing hab

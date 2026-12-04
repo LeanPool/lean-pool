@@ -12,11 +12,7 @@ public import Mathlib.RingTheory.Jacobson.Radical
 public import Mathlib.Algebra.Group.Pi.Units
 
 public import Mathlib.CategoryTheory.Category.Init
-public import Mathlib.Data.Nat.Totient
-public import Mathlib.Data.Rat.Floor
-public import Mathlib.Data.Sym.Sym2.Init
 public import Mathlib.RingTheory.Ideal.BigOperators
-public import Mathlib.Tactic.NormNum.GCD
 import Mathlib.Tactic.Continuity.Init
 import Mathlib.Tactic.Positivity.Finset
 import TauCeti.RingTheory.Jacobson.Basic

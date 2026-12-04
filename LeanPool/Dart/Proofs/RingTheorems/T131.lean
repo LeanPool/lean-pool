@@ -18,41 +18,6 @@ namespace DartLean
 
 variable {R : Type*} [Ring R]
 
-namespace T131Aux
-
-/-- The elementary core of "exchange" (same lemma as `T126Aux.exchange_core`, repeated here to
-keep the two theorem files independent).
-
-Given an idempotent `f` lying in `b * R` (witnessed by `b * u = f`) such that `1 - f` is
-"invertible against `a` on the right" (`(1 - f) * (a * s) = 1 - f`), the element
-`g := a * s * (1 - f)` is an idempotent of `a * R` whose complement `1 - g` lies in
-`f * R ⊆ b * R`. That is exactly DART's exchange condition for the pair `(a, b)`. -/
-theorem exchange_core {a b f s u : R}
-    (hf : IsIdempotentElem f) (hu : b * u = f) (key : (1 - f) * (a * s) = 1 - f) :
-    ∃ r w : R, IsIdempotentElem (a * r) ∧ IsIdempotentElem (b * w) ∧ a * r + b * w = 1 := by
-  have hff : IsIdempotentElem (1 - f) := IsIdempotentElem.one_sub hf
-  have hg : IsIdempotentElem (a * (s * (1 - f))) := by
-    change a * (s * (1 - f)) * (a * (s * (1 - f))) = a * (s * (1 - f))
-    have hre : a * (s * (1 - f)) * (a * (s * (1 - f)))
-        = a * s * ((1 - f) * (a * s)) * (1 - f) := by
-      simp only [mul_assoc]
-    rw [hre, key, mul_assoc (a * s), hff, mul_assoc]
-  have h1 : (1 - f) * (a * (s * (1 - f))) = 1 - f := by
-    rw [show a * (s * (1 - f)) = a * s * (1 - f) by rw [mul_assoc], ← mul_assoc, key, hff]
-  have hgf : f * (1 - a * (s * (1 - f))) = 1 - a * (s * (1 - f)) := by
-    have hz : (1 - f) * (1 - a * (s * (1 - f))) = 0 := by
-      rw [mul_sub, mul_one, h1, sub_self]
-    rw [sub_mul, one_mul, sub_eq_zero] at hz
-    exact hz.symm
-  have hbw : b * (u * (1 - a * (s * (1 - f)))) = 1 - a * (s * (1 - f)) := by
-    rw [← mul_assoc, hu, hgf]
-  refine ⟨s * (1 - f), u * (1 - a * (s * (1 - f))), hg, ?_, ?_⟩
-  · rw [hbw]
-    exact IsIdempotentElem.one_sub hg
-  · rw [hbw, add_sub_cancel]
-
-end T131Aux
-
 /-- DART `LOG_000131`: "ring is semiregular `===>` ring is exchange".
 
 `P50` ("semiregular") is `lift/rad` together with von Neumann regularity of `R ⧸ J(R)`. Given
@@ -66,7 +31,7 @@ end T131Aux
   `f := v e v⁻¹ = b * (y e v⁻¹)` is an idempotent of `bR` with `f - x₀ ∈ J(R)`;
 * consequently `j := (1 - f) b ∈ J(R)` and `(1 - f) a = (1 - f)(1 - j)`, so with
   `s := (1 - j)⁻¹` we get `(1 - f)(a s) = 1 - f`;
-* `T131Aux.exchange_core` then yields the idempotent `g = a s (1 - f) ∈ aR` with
+* `P47.right_exchange_of_complement` then yields the idempotent `g = a s (1 - f) ∈ aR` with
   `1 - g ∈ fR ⊆ bR`, i.e. DART's exchange condition. -/
 @[dart_ring_theorem]
 theorem T131 : P50 R → P47 R := by
@@ -140,6 +105,6 @@ theorem T131 : P50 R → P47 R := by
     noncomm_ring
   have hkey : (1 - f) * (a * (↑W⁻¹ : R)) = 1 - f := by
     rw [← mul_assoc, h1, ← hW, mul_assoc, W.mul_inv, mul_one]
-  exact T131Aux.exchange_core hfidem hfb hkey
+  exact P47.right_exchange_of_complement hfidem hfb hkey
 
 end DartLean

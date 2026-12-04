@@ -8,6 +8,7 @@ Authors: Vlad Tsyrklevich
 module
 
 public import LeanPool.Dart.Proofs.Socle.Brauer
+public import LeanPool.Dart.Proofs.Socle.ModuleSocle
 
 public import LeanPool.Dart.Proofs.RingProperties.P177.Def
 import Mathlib.CategoryTheory.Category.Init
@@ -27,7 +28,7 @@ principle that every transfinite Loewy induction is really using:
 two ways of moving up one layer out of a proper two-sided ideal `I` — after passing to `R ⧸ I`,
 either the Jacobson radical is nonzero (and it is nil, `T555`), or it is zero and then the socle
 is a nonzero two-sided ideal all of whose elements are von Neumann regular (Brauer's lemma).
-Those are `socle_ne_bot_of_semiArtinian`, `isTwoSided_socle`,
+Those are `socle_ne_bot_of_semiArtinian`, `socle_isTwoSided`,
 `DartLean.Goldie.semiprime_of_jacobson_eq_bot` and `exists_mul_mul_self_of_mem_socle` below.
 
 The same machinery is what `T563` runs on, and it is the gap recorded for `T557`/`T553`.
@@ -44,20 +45,6 @@ namespace DartLean
 section Socle
 
 variable {R : Type u} [Ring R]
-
-/-- **The socle is a two-sided ideal.**  Right multiplication by `b` is an endomorphism of `R` as
-a left module, and it maps atoms to atoms or to `⊥` (`IsAtom.map_of_ne_bot`). -/
-instance isTwoSided_socle : (Ring.socle R).IsTwoSided := by
-  refine ⟨fun b hx => ?_⟩
-  have key : Ring.socle R ≤ Submodule.comap (LinearMap.toSpanSingleton R R b) (Ring.socle R) := by
-    conv_lhs => rw [socle_eq_sSup_atoms]
-    refine sSup_le fun p hp => ?_
-    rw [← Submodule.map_le_iff_le_comap]
-    by_cases hb : Submodule.map (LinearMap.toSpanSingleton R R b) p = ⊥
-    · rw [hb]; exact bot_le
-    · rw [socle_eq_sSup_atoms]
-      exact le_sSup (IsAtom.map_of_ne_bot hp _ hb)
-  simpa [toSpanSingleton_apply_mul] using key hx
 
 /-- **A nontrivial semi-Artinian ring has nonzero socle**: `P177` applied to `N = ⊥` produces an
 atom of the ideal lattice. -/

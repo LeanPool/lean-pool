@@ -155,6 +155,38 @@ theorem left_exchange_of_right {a b : R} (hab : a + b = 1)
   subst hb
   exact left_exchange_of_right_witnesses he hsum
 
+/-- Construct right exchange witnesses from an idempotent in `bR`.
+
+Given an idempotent `f` lying in `b * R` (witnessed by `b * u = f`) such that
+`1 - f` is "invertible against `a` on the right" (`(1 - f) * (a * s) = 1 - f`), the element
+`g := a * s * (1 - f)` is an idempotent of `a * R` whose complement `1 - g` lies in
+`f * R ⊆ b * R`. That is exactly DART's exchange condition for the pair `(a, b)`. -/
+theorem right_exchange_of_complement {a b f s u : R}
+    (hf : IsIdempotentElem f) (hu : b * u = f) (key : (1 - f) * (a * s) = 1 - f) :
+    ∃ r w : R, IsIdempotentElem (a * r) ∧ IsIdempotentElem (b * w) ∧ a * r + b * w = 1 := by
+  have hff : IsIdempotentElem (1 - f) := IsIdempotentElem.one_sub hf
+  -- `g = a * (s * (1 - f))` is idempotent.
+  have hg : IsIdempotentElem (a * (s * (1 - f))) := by
+    change a * (s * (1 - f)) * (a * (s * (1 - f))) = a * (s * (1 - f))
+    have hre : a * (s * (1 - f)) * (a * (s * (1 - f)))
+        = a * s * ((1 - f) * (a * s)) * (1 - f) := by
+      simp only [mul_assoc]
+    rw [hre, key, mul_assoc (a * s), hff, mul_assoc]
+  -- `(1 - f) * (1 - g) = 0`, i.e. `1 - g = f * (1 - g)`.
+  have h1 : (1 - f) * (a * (s * (1 - f))) = 1 - f := by
+    rw [show a * (s * (1 - f)) = a * s * (1 - f) by rw [mul_assoc], ← mul_assoc, key, hff]
+  have hgf : f * (1 - a * (s * (1 - f))) = 1 - a * (s * (1 - f)) := by
+    have hz : (1 - f) * (1 - a * (s * (1 - f))) = 0 := by
+      rw [mul_sub, mul_one, h1, sub_self]
+    rw [sub_mul, one_mul, sub_eq_zero] at hz
+    exact hz.symm
+  have hbw : b * (u * (1 - a * (s * (1 - f)))) = 1 - a * (s * (1 - f)) := by
+    rw [← mul_assoc, hu, hgf]
+  refine ⟨s * (1 - f), u * (1 - a * (s * (1 - f))), hg, ?_, ?_⟩
+  · rw [hbw]
+    exact IsIdempotentElem.one_sub hg
+  · rw [hbw, add_sub_cancel]
+
 end P47
 
 /-- DART `PROP_000047` ("exchange"): if `a + b = 1` then there are `r` and `s` such that `a * r`

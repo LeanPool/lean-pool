@@ -19,7 +19,8 @@ namespace DartLean
 
 variable {R : Type*} [Ring R]
 
-/-- **Ara's Theorem 2**: *every regular nilpotent element of every corner `fRf` of a strongly
+/-- **Strongly π-regular specialization of Ara's Theorem 2**:
+*every regular nilpotent element of every corner `fRf` of a strongly
 π-regular ring is unit-regular in that corner.*
 
 Proved in `DartLean/Slop/Regular/AraLemma1.lean`, by Ara's Lemma 1 — the ladder of left-ideal
@@ -59,9 +60,8 @@ This is P. Ara, *Strongly π-regular rings have stable range one*, Proc. Amer. M
 * Ara's Theorem 3 (Fitting) reduces that to the regular nilpotent elements of the corners —
   `AraStableRange.exists_unit_of_regular`.
 
-Ara's Theorem 2 itself — the one genuinely hard input, needing his Lemma 1 — is
-`AraLemma1.nilpotentRegularCornerUnitRegular`, quoted here as
-`T123_nilpotent_regular_corner`. -/
+The specialization of Ara's Theorem 2 to corners of strongly π-regular rings is
+`AraLemma1.nilpotentRegularCornerUnitRegular`, used here as `T123_nilpotent_regular_corner`. -/
 private theorem T123_ara (h : ∀ x : R, ∃ (n : ℕ) (y : R), 0 < n ∧ x ^ n = x ^ (n + 1) * y)
     (a b x : R) (hx : x * a + b = 1) : ∃ y : R, IsUnit (a + y * b) :=
   AraStableRange.isStableRange1_of_nilpotentRegularCorner h

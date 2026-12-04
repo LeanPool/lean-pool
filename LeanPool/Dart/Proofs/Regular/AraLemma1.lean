@@ -11,7 +11,7 @@ public import LeanPool.Dart.Proofs.Regular.AraExchange
 
 
 /-!
-# Ara's Lemma 1 and Theorem 2
+# Ara's Lemma 1 and the strongly π-regular case of Theorem 2
 
 P. Ara, *Strongly π-regular rings have stable range one*, Proc. AMS **124** (1996), 3293–3298.
 
@@ -972,11 +972,6 @@ private theorem refined_summands {p t₁ t₂ t₃ q₁ q₂ q₃ : R}
     rw [add_mul, hpB, hAB]; simp
   have hBpA : (t₁ - q₁ + (t₂ - q₂)) * (p + (q₁ + q₂)) = 0 := by
     rw [mul_add, hBp, hBA]; simp
-  have hQ : (q₁ + q₂ + q₃) * (q₁ + q₂ + q₃) = q₁ + q₂ + q₃ := add_idem_of_ortho hA hq₃ hAq₃ hq₃A
-  have hpQ : p * (q₁ + q₂ + q₃) = 0 := by rw [mul_add, hpA, hpq₃]; simp
-  have hQp : (q₁ + q₂ + q₃) * p = 0 := by rw [add_mul, hAp, hq₃p]; simp
-  have hspanA : (Ideal.span {q₁} : Ideal R) ⊔ Ideal.span {q₂} = Ideal.span {q₁ + q₂} :=
-    sup_span_of_ortho hq₁ hq₂ hq₁q₂ hq₂q₁
   have hspanQ : (Ideal.span {q₁ + q₂} : Ideal R) ⊔ Ideal.span {q₃} = Ideal.span {q₁ + q₂ + q₃} :=
     sup_span_of_ortho hA hq₃ hAq₃ hq₃A
   exact ⟨hq₃', hq₃q₃', hq₃'q₃, hpq₃, hq₃p, hpq₃', hq₃'p, hq₁q₃', hq₃'q₁, hq₁'q₃, hq₃q₁', hq₂q₃',
@@ -1124,8 +1119,6 @@ theorem step (H : ∀ x : R, ∃ (m : ℕ) (y : R), 0 < m ∧ x ^ m = x ^ (m + 1
   have hpw : p * (t₁ + t₂ + t₃) = 0 := by rw [mul_add, mul_add, hpt₁, hpt₂, hpt₃]; simp
   have hwp : (t₁ + t₂ + t₃) * p = 0 := by rw [add_mul, add_mul, ht₁p, ht₂p, ht₃p]; simp
   have hpwsum : p + (t₁ + t₂ + t₃) = f := by rw [← hpsum]; abel
-  have hfp : f * p = p := by rw [← hpwsum, add_mul, hwp, hp, add_zero]
-  have hpf : p * f = p := by rw [← hpwsum, mul_add, hpw, hp, add_zero]
   -- `H = R ∙ p`
   have hgdidem : (g + d) * (g + d) = g + d := add_idem_of_ortho hg hd hgd hdg
   have hgdspan : (Ideal.span {g} : Ideal R) ⊔ Ideal.span {d} = Ideal.span {g + d} :=
@@ -1323,10 +1316,10 @@ theorem SEquiv.toIEquiv {e e' : R} (he : e * e = e) (he' : e' * e' = e')
   exact ((IEquiv.of_span_eq he hxy.left_idem hX).trans hxy).trans
     (IEquiv.of_span_eq hxy.right_idem he' hY.symm)
 
-/-- **Ara's Theorem 2**, in the corner `fRf` and in the form `κ ≈ ε`: for a regular nilpotent
-`a` of `fRf` with inner inverse `b`, the idempotents `f - a b` (the annihilator) and `f - b a`
-(the cokernel) are equivalent.  This is precisely the statement that `a` is unit-regular in
-`fRf`. -/
+/-- **Strongly π-regular specialization of Ara's Theorem 2** in the form `κ ≈ ε`.
+For a regular nilpotent `a` of the corner `fRf` with inner inverse `b`, the annihilator
+idempotent `f - a b` and the cokernel idempotent `f - b a` are equivalent. Equivalence of
+these idempotents means that `a` is unit-regular in `fRf`. -/
 theorem ieq_of_nilpotent (H : ∀ x : R, ∃ (m : ℕ) (y : R), 0 < m ∧ x ^ m = x ^ (m + 1) * y)
     (hf : f * f = f) (hfa : f * a = a) (haf : a * f = a)
     (hfb : f * b = b) (hbf : b * f = b) (haba : a * b * a = a) (hbab : b * a * b = b)
@@ -1368,9 +1361,9 @@ theorem ieq_of_nilpotent (H : ∀ x : R, ∃ (m : ℕ) (y : R), 0 < m ∧ x ^ m 
 
 end Ladder
 
-/-! ## Ara's Theorem 2, in the form `T123` needs it -/
+/-! ## The corner result for strongly π-regular rings -/
 
-/-- **Ara's Theorem 2** [Proc. AMS **124** (1996), Theorem 2] for strongly π-regular rings:
+/-- **Strongly π-regular specialization of Ara's Theorem 2** [Proc. AMS **124** (1996)]:
 *every regular nilpotent element of every corner `fRf` is unit-regular in that corner.*
 
 This is the residual hypothesis `AraStableRange.NilpotentRegularCornerUnitRegular` of

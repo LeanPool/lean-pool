@@ -38,8 +38,9 @@ Everything in *this* file is part 1. Part 2 is isolated here as a predicate on `
 Fitting decomposition `exists_fitting` and the Peirce block-triangular unit
 `isUnit_of_peirce_lower_triangular`.
 
-* `NilpotentRegularCornerUnitRegular` — **Ara's Theorem 2** verbatim: every *regular* nilpotent
-  of a corner is unit-regular there.  This is the hypothesis `T123` uses:
+* `NilpotentRegularCornerUnitRegular` — the corner form of **Ara's Theorem 2**. Every regular
+  nilpotent element of a corner is unit-regular there. The proof in `AraLemma1` specializes Ara's
+  exchange-ring theorem to corners of strongly π-regular rings. This is the hypothesis `T123` uses:
   `isStableRange1_of_nilpotentRegularCorner` turns it into `IsStableRange1 R`
   through Camillo–Yu's Lemma 2 and Theorem 3 (`isStableRange1_of_idempotent`,
   `isStableRange1_of_forall_regular_unitRegular`) and Ara's Theorem 3
@@ -570,7 +571,7 @@ theorem isStableRange1_of_forall_regular_unitRegular
 
 /-! ## Ara's Theorem 3, and the residual Theorem 2 -/
 
-/-- **Ara's Theorem 2, as a predicate on `R`**: every *regular* nilpotent element of every corner
+/-- **The corner form of Ara's Theorem 2**: every *regular* nilpotent element of every corner
 `fRf` of `R` is unit-regular *in that corner*.
 
 Stated `R`-internally: `f` is an idempotent, `A` and `B` lie in `fRf`, `A` is nilpotent and

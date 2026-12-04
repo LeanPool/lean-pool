@@ -9,9 +9,7 @@ module
 
 public import LeanPool.Dart.Proofs.Annihilators.CentralCover
 public import LeanPool.Dart.Proofs.Injectivity.InjectiveHull
-public import Mathlib.Data.Sym.Sym2.Init
 public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity.Finset
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
