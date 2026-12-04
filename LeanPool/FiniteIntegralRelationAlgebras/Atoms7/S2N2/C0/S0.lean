@@ -10,6 +10,7 @@ module
 
 public import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.Columns
 import LeanPool.FiniteIntegralRelationAlgebras.Atoms7.S2N2.C0.OrbitReplay
+import LeanPool.FiniteIntegralRelationAlgebras.Cert.ChunkReplay
 
 /-! The values of the generated certificate are paired with kernel checks. -/
 
@@ -181,6 +182,12 @@ private noncomputable def ev0 : List ℕ :=
   130, 130, 130, 130, 51, 51, 51, 51, 0, 0, 0, 0, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78,
   130, 130, 130, 130, 81, 81, 81, 81, 0, 0, 0, 0, 130, 130, 130, 130, 51, 51, 51, 51, 0, 0, 0, 0,
   78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 130, 130, 130, 130, 81, 81, 81, 81]
+
+-- Replay both sides of each checkpoint separately to bound the kernel's table cache.
+private noncomputable local instance (priority := high) replayCount0 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg0 ev0 0 149564 = true) :=
+  P.decideSumEvESplit (middle := 69084) 661 (by decide +kernel)
+    (by decide +kernel)
 
 private def checkedCount0 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg0 ev0 0 total = true } :=
@@ -455,6 +462,11 @@ private noncomputable def ev1 : List ℕ :=
   110, 110, 57, 133, 110, 56, 133, 110, 110, 130, 133, 110, 64, 64, 64, 64, 38, 38, 38, 38, 64, 64,
   64, 64, 127, 130, 110, 110, 64, 64, 64, 64, 79, 79, 79, 79, 64, 64, 64, 64, 56, 56, 110, 110, 38,
   38, 38, 38, 38, 38, 38, 38, 79, 79, 79, 79, 56, 56, 110, 110, 127, 133, 110, 110, 79, 79, 79]
+
+private noncomputable local instance (priority := high) replayCount1 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg1 ev1 0 750957 = true) :=
+  P.decideSumEvESplit (middle := 174453) 889 (by decide +kernel)
+    (by decide +kernel)
 
 private def checkedCount1 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg1 ev1 0 total = true } :=
@@ -755,6 +767,11 @@ private noncomputable def ev2 : List ℕ :=
   108, 108, 110, 110, 128, 128, 110, 110, 128, 128, 110, 110, 128, 128, 110, 110, 128, 128, 110,
   110, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
   110, 110, 128, 128, 110, 110, 128, 128, 110, 110, 128, 128, 110]
+
+private noncomputable local instance (priority := high) replayCount2 :
+    Decidable (P.sumEvE 20 2 qt ow qmFlat seg2 ev2 0 2912 = true) :=
+  P.decideSumEvESplit (middle := 1648) 170 (by decide +kernel)
+    (by decide +kernel)
 
 private def checkedCount2 :
     { total : ℕ // P.sumEvE 20 2 qt ow qmFlat seg2 ev2 0 total = true } :=
