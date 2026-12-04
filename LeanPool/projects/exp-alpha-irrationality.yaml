@@ -1,0 +1,61 @@
+slug: exp-alpha-irrationality
+title: Rational approximations to exponentials of algebraic numbers
+summary: >-
+  Formalizes the norm-form argument bounding how well the exponential of a nonzero real
+  algebraic number is approximated by rationals. The bound uses the rank of the conjugate
+  subset-sum count vectors and improves in the trace-zero and even-minimal-polynomial cases.
+  The proof develops Wronskian zero estimates for exponential polynomials and a graded
+  approximation argument over the ring of integers of a number field.
+branch: number theory
+entry_module: LeanPool.ExpAlpha
+authors:
+- G. V. Chudnovsky
+source:
+  title: 'Rational approximations to e^α, α algebraic: the norm-form method revisited'
+  url: https://github.com/gvconly/efunctions-lean/tree/fb06aa4171459cd7ba8cc5e76a6dcaf610cffa09
+  github_repo: gvconly/efunctions-lean
+  commit: fb06aa4171459cd7ba8cc5e76a6dcaf610cffa09
+  announcement_url: https://github.com/gvconly/efunctions-lean/commit/5cfb39a02764f3ebbdb4f8422fc508241f70c189
+  announcement_date: '2026-11-12T18:54:42Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream README credits Claude for writing the Lean source.
+main_declarations:
+- ExpAlpha.theoremA
+- ExpAlpha.theoremA_cor
+- ExpAlpha.theoremA_trace_zero
+- ExpAlpha.theoremA_even
+- ExpAlpha.nA_eq_of_trace_ne_zero
+- ExpAlpha.nA_eq_finrank_Ekfun
+main_results:
+- declaration: ExpAlpha.theoremA
+  informal: >-
+    If α is a nonzero real algebraic number of degree d and ε is positive, the
+    error of approximating exp(α) by p/q is bounded below by a positive constant
+    times q to the power −(d nA(α) + ε), uniformly in the integer numerator and positive denominator.
+  source_ref: Theorem A, ClaudeLean/ThmA5b.lean at the pinned upstream revision.
+- declaration: ExpAlpha.theoremA_cor
+  informal: The same bound holds with d(d+1) in place of d nA(α).
+  source_ref: Corollary to Theorem A, ClaudeLean/ThmA5b.lean at the pinned upstream revision.
+- declaration: ExpAlpha.theoremA_trace_zero
+  informal: When the trace coefficient of the minimal polynomial vanishes, the bound improves to d².
+  source_ref: ClaudeLean/ThmB1.lean at the pinned upstream revision.
+- declaration: ExpAlpha.theoremA_even
+  informal: When the minimal polynomial is even, the bound improves to d(floor(d/2)+1).
+  source_ref: ClaudeLean/ThmB3.lean at the pinned upstream revision.
+- declaration: ExpAlpha.nA_eq_of_trace_ne_zero
+  informal: The conjugate subset-sum count vectors have rank d+1 when the trace coefficient is nonzero.
+  source_ref: ClaudeLean/ThmB2.lean at the pinned upstream revision.
+- declaration: ExpAlpha.nA_eq_finrank_Ekfun
+  informal: >-
+    The rational rank of the count vectors equals the complex dimension of the span of
+    the elementary symmetric functions of the exponentiated conjugates, viewed as functions.
+  source_ref: ClaudeLean/ThmB4.lean at the pinned upstream revision.
+msc:
+- '11J82'
+- '11J91'
+tags:
+- irrationality measures
+- exponential polynomials
+- Diophantine approximation
