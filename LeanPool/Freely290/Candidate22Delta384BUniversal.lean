@@ -1,0 +1,28 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+/- Adapted for Lean Pool from Freely290 v1.0.0. -/
+
+module
+
+public import LeanPool.Freely290.Candidate22Delta384BTail
+public import LeanPool.Freely290.Candidate22Delta384BInitial
+
+/-! # Candidate 22 delta 384 buniversal
+
+Finite checks and representation data for escalation candidate 22.
+-/
+
+@[expose] public section
+namespace Freely290
+
+theorem candidate22Delta384B_universal :
+    Universal candidate22Delta384BMatrix.toQuadraticForm' := by
+  apply candidate22Delta384BTailCertificate.universal_of_initial_checks
+  intro n hn
+  exact candidate22Delta384B_represents_initial (Finset.mem_Icc.mp hn).2
+
+end Freely290

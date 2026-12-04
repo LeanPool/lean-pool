@@ -1,0 +1,184 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+/- Adapted for Lean Pool from Freely290 v1.0.0. -/
+
+module
+
+meta import LeanPool.Freely290.PackedNumeral
+
+public import LeanPool.Freely290.SplitPrime28Depth16D5D33AllMask
+public import LeanPool.Freely290.Candidate28FullUpgradeTargets
+public import LeanPool.Freely290.SplitPrimeBinaryWindow
+public import LeanPool.Freely290.SharedBinaryWindowBasisR512
+
+/-! # Candidate 28 ordinary shared window 089
+
+Finite checks and representation data for escalation candidate 28.
+-/
+
+@[expose] public section
+namespace Freely290
+
+private def candidate28OrdinarySharedWindow089C : SplitBinaryQuartic :=
+  ⟨-1, -5, 0, 0, 5, 0, 10⟩
+private def candidate28OrdinarySharedWindow089Pairs : List (ℤ × ℤ) :=
+  [(0, 0), (0, 1), (1, 0), (1, 1), (-1, 1), (0, 2), (1, 2), (2, 1), (2, 0), (2, 2),
+    (-1, 2), (-2, 1), (1, 3), (0, 3), (2, 3), (3, 1), (3, 0), (-2, 2), (-1, 3), (-3, 1),
+    (1, 4), (2, 4), (0, 4), (4, 1), (4, 2), (-3, 2), (-1, 4), (4, 0), (4, 3), (-4, 1),
+    (-3, 3), (5, 2), (5, 3), (5, 0)]
+private def candidate28OrdinarySharedWindow089Rows : List ShiftMaskRow :=
+  [⟨0,
+      freelyPackedNat%[
+          0x6aeec2eca8ea4ae6eaec,
+          0xeacaeaa6ea6e6acee8aeea4ee2a6e8eecacea2ee6a6ec2ecaaea6ae6eaec6aca,
+          0xeaa4aa6e6ac6e8aeea6ae2aee8eecacea2ee6aeec2eca8ea6ae6a2eceacacaa4,
+          0xea6eeacee8aeea4ee2aee86ecacea0ae6aeecaecaaea6ae6e2eceacaeaa4ea6a,
+          0x6acee8acea6ee2e6e86ecaeea2ae6aeec2ecaaea4ae6e2ec6acaeaa6aa6aeace,
+          0xe8acea6ee2aee86ecacea2ae6a6ecaeca8ea4ae6eaeceacaeaa4ea6aeac6e8ac,
+          0xea4ae2eee8eecaeea2ee6a6ecaecaaea4ae6a2eceacacaa6ea6e6ac6e8aeea6a,
+          0xe2eee86ecaeea0ae6a6ec2ecaaea6ae6aaeceacacaa6ea6aeac6e8acea6ae2a6,
+          0xe8eecacea0ee6aeecaecaaea4ae6aaec6acacaa4aa6eeacee8aeea6ee2e6e8ee,
+          0xcaeea0ee6a6ecaeca8ea6ae6e2ec6acaeaa6aa6eeac6e8aeea4ae2e6e86ecaee,
+          0xa2ae6aeecaeca8ea6ae6aaec6acacaa6aa6a6acee8acea4ee2eee8eecaeea0ee
+        ]⟩,
+    ⟨1,
+      freelyPackedNat%[
+          0x84000402460404000402,
+          0x0004040004808000064004200440060000204400048004000404040004028020,
+          0x0402448080000640008404400400002004008400040046048400440200040402,
+          0x04000000040004a0044006800420464084000400440004000400002404420404,
+          0x8020060204800400068000004440040004020400840004008024040044040000,
+          0x0602000004400480042044408480040046008400040000000442048400200642,
+          0x0424040006000400040084800402440404004402002004400400802004000404,
+          0x0400068000000640848004024400840044000020040004840000044204840440,
+          0x0600042006000400040004048400440280240442448000200440000004000400,
+          0x04004600048004020604840004028000044044000020060000a4040004800400,
+          0x0440040004020600040044008004044044848020044200a00400040000004600
+        ]⟩,
+    ⟨2,
+      freelyPackedNat%[
+          0x2800000020000000,
+          0x0020000800000000000000800008000020000000800008004000800800000004,
+          0x0008000000080000040008000200240040000000280000000008080000202000,
+          0x0000002002000000000000000000000000002002000080080800000000080000,
+          0x0000000000000808000004000800800028004000200008000000000800800020,
+          0x0000040008000200000000000000000200042000000200200008000000080000,
+          0x00000000000020000800000000000000a0000800000020000080000800000080,
+          0x0800000004000800000008000004000800020004200000000028000000000808,
+          0x0000200040000000200200002000000000002000000000000200008008080000,
+          0x2000080000000000000000080800000400080080000800000000000800000000,
+          0x4800800020004004000800020000200000000000020004000000020020000800
+        ]⟩,
+    ⟨3,
+      freelyPackedNat%[
+          0x400000000000400000000000000000000000000000000000000000000000400,
+          0x0000000004000000000000000000000000000000000000000000000004000000,
+          0x0000040000000000000000000000000000000000000000000000040000000000,
+          0x0400000000000000000000000000000000000000000000000400000000000400,
+          0x0000000000000000000000000000000000000000000004000000000004000000,
+          0x0000000000000000000000000000000000000000040000000000040000000000,
+          0x0000000000000000000000000000000000000400000000000400000000000000,
+          0x0000000000000000000000000000000004000000000004000000000000000000,
+          0x0000000000000000000000000000040000000000040000000000000000000000,
+          0x0000000000000000000000000400000000000400000000000000000000000000
+        ]⟩,
+    ⟨4,
+      freelyPackedNat%[
+          0x80000000,
+          0x0000004000000020000000000800000000000000000000020000000000000000,
+          0x0040000000200000000000000000000008000000000200000000000000000000,
+          0x0080000000400000080000000000080000000000000400000002000000000080,
+          0x0000004000000000000020000000000000000004000000020000004000000000,
+          0x0000008000000000200008000000000000000008000000040000000000000000,
+          0x0080000000000000400000002000000000080000000400000000000002400000,
+          0x0000000020004000000020000000000000000000000800000000020000000000,
+          0x0000000000008000000040000008000000000008000000000000000000000200,
+          0x0000000080002000400000000000002000000000000000000000000002000000,
+          0x0000000000000000800000000020000800000000000000000800000000000000
+        ]⟩,
+    ⟨5,
+      freelyPackedNat%[
+          0x4000000000020000000000000000000,
+          0x0000000000000000000000000000000000000000000000000000000000000040,
+          2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
+          0x0040000000000000000000000000000000000000000000000000000000000000,
+          2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
+          0x0000000000000000000000000000000000000000000000000000040000000000,
+          0x0000000000000000000000000000000000000000000000000400000000002000,
+          0x0000000000000000000000000000000000000000000000000000000004000000
+        ]⟩,
+    ⟨8,
+      freelyPackedNat%[
+          0x80000,
+          0x0000000000000000000000000000000000000800000000000000000000000000,
+          0x0000000000000000000000000000000000000000000000000000000000000008,
+          0x0000000000000000000000002000000000000000000000000000000000000000,
+          0x0000000000000000000000000000000000000000000800000000000000000000,
+          0x0000000000000000000000000000200000000000000000000000000000000000,
+          0x0000080000000000000000000000000000000000000000080000000000000000,
+          0x0000000000000000000000000000000000000000004000000000000000000000,
+          0x0000000008000000000000000000000000000000000000000000000000000000,
+          0x0000000000000000000000000000000000000000000000400000080000000000,
+          0x0000000000000000000000000000000000000000000000000000000000000000
+        ]⟩]
+private def candidate28OrdinarySharedWindow089Cost (z : ℕ) :=
+  1235 * z ^ 2
+private theorem candidate28OrdinarySharedWindow089Cover :
+    splitPrime28Depth16D5D33AllMaskRequired &&&
+        ShiftMaskRow.union candidate28OrdinarySharedWindow089Rows =
+      splitPrime28Depth16D5D33AllMaskRequired :=
+  by decide +kernel
+
+private theorem candidate28OrdinarySharedWindow089Result {n : ℕ} (hs : Squarefree n)
+    (hc : n ∉ critical) :
+    Represents candidate28OrdinarySharedWindow089C.matrix.toQuadraticForm' n :=
+  by
+  let r : Fin 2640 := ⟨n % 2640, Nat.mod_lt _ (by decide)⟩
+  let z := ShiftMaskRow.select candidate28OrdinarySharedWindow089Rows r.val
+  have hsf : Squarefree (Nat.gcd r.val 2640) :=
+    by
+    dsimp [r]
+    rw [← Nat.gcd_rec]
+    exact hs.squarefree_of_dvd (Nat.gcd_dvd_right 2640 n)
+  have hr :=
+    (splitPrime28Depth16D5D33AllMaskGuardValid r).trans
+      (splitPrime28Depth16D5D33AllMaskGuard_of_squarefree r hsf)
+  have hg :=
+    ShiftMaskRow.periodic_good (by decide : 0 < 2640) splitPrime28Depth16D5D33AllMaskGood
+      splitPrime28Depth16D5D33AllMaskPeriod splitPrime28Depth16D5D33AllMaskValues
+      candidate28OrdinarySharedWindow089Cost candidate28OrdinarySharedWindow089Rows
+      candidate28OrdinarySharedWindow089Cover (by decide +kernel) r hr
+  have hb :=
+    ShiftMaskRow.cost_bound_of_cover candidate28OrdinarySharedWindow089Rows
+      candidate28OrdinarySharedWindow089Cover candidate28OrdinarySharedWindow089Cost 79040
+      (by decide +kernel) hr
+  apply
+    splitPrimeSharedWindow (r := r.val) (z := z) splitPrime28Depth16D5D33 1235 79040
+      ![![1, 0, 0, 50], ![0, 1, 0, 0], ![0, 0, 1, 5], ![0, 0, 0, 19]] (by decide +kernel)
+      hs rfl hb hg
+  intro hn
+  exact
+    candidate28OrdinarySharedWindow089C.represents_initial_of_shared_binary_window
+      sharedBinaryWindowBasisR512 79040 15 candidate28OrdinarySharedWindow089Pairs
+      splitPrimeWindowExceptions (fun e he _ ↦ splitPrimeWindowException_mem e he)
+      (by decide +kernel) hn hs hc
+
+theorem candidate28OrdinarySharedWindow089_universal_of_comp {M : Type*} [AddCommGroup M]
+    {Q : QuadraticForm ℤ M} (hc : Checks Q critical) (f : (Fin 4 → ℤ) →ₗ[ℤ] M)
+    (hf : Q.comp f = (candidate28FullUpgradeQuadTarget 89).toQuadraticForm') :
+    Universal Q := by
+  apply universal_iff_squarefree_representation.mpr
+  intro n _ hs
+  by_cases he : n ∈ critical
+  · exact hc n he
+  · apply represents_of_comp f
+    rw [hf,
+      matrixQuadraticEqCheck_sound (A := candidate28FullUpgradeQuadTarget 89) (B :=
+        candidate28OrdinarySharedWindow089C.matrix) (by decide +kernel)]
+    exact candidate28OrdinarySharedWindow089Result hs he
+
+end Freely290

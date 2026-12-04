@@ -1,0 +1,980 @@
+/-
+Copyright (c) 2026 Chang Su. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chang Su
+-/
+
+/- Adapted for Lean Pool from Freely290 v1.0.0. -/
+
+module
+
+public import LeanPool.Freely290.Candidate27Grouped2130Genus1ColumnBasis2
+
+/-! # Candidate 27 grouped 2130 genus 1 column basis 2 merged windows 1728
+
+Finite checks and representation data for escalation candidate 27.
+-/
+
+
+@[expose] public section
+namespace Freely290
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1728
+in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1728 : List ℕ :=
+  [0x2000000000200000000000010e1000c000000000000200001ff,
+    0x2000000000200000000000010e1000c000000000008000001ff,
+    0x2000000000200000000000010e1000c000000000800000001ff,
+    0x2000000000200000000000010e1000c000000001000000001ff,
+    0x2000000000200000000000010e1000c000000008000000001ff,
+    0x2000000000200000000000010e1000c000000100000000001ff,
+    0x2000000000200000000000010e1000c000000800000000001ff,
+    0x2000000000200000000000010e1000c000400000000000001ff,
+    0x2000000000200000000000010e1000c000800000000000001ff,
+    0x2000000000200000000000010e1000c001000000000000001ff,
+    0x4000020000000000000001010e00000200000000400000801ff,
+    0x4000020000000000000002010e00000200000000000800801ff,
+    0x4000020000000000000004010e00000200000004000000801ff,
+    0x4000020000000000000008010e00000200000000000000c01ff,
+    0x4000020000000000000010010e00000200200000000000801ff,
+    0x4000020000000000000100010e00000200000000000000881ff]
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1728
+c in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1728C (i : Fin 16) : ℕ :=
+  (#[0x2000000000200000000000010e1000c000000000000200001ff,
+          0x2000000000200000000000010e1000c000000000008000001ff,
+          0x2000000000200000000000010e1000c000000000800000001ff,
+          0x2000000000200000000000010e1000c000000001000000001ff,
+          0x2000000000200000000000010e1000c000000008000000001ff,
+          0x2000000000200000000000010e1000c000000100000000001ff,
+          0x2000000000200000000000010e1000c000000800000000001ff,
+          0x2000000000200000000000010e1000c000400000000000001ff,
+          0x2000000000200000000000010e1000c000800000000000001ff,
+          0x2000000000200000000000010e1000c001000000000000001ff,
+          0x4000020000000000000001010e00000200000000400000801ff,
+          0x4000020000000000000002010e00000200000000000800801ff,
+          0x4000020000000000000004010e00000200000004000000801ff,
+          0x4000020000000000000008010e00000200000000000000c01ff,
+          0x4000020000000000000010010e00000200200000000000801ff,
+          0x4000020000000000000100010e00000200000000000000881ff] :
+        Array (ℕ)).getD
+    i.val 0
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1728
+code in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1728Code (i : Fin 16) : ℕ :=
+  (#[1507, 1939, 2515, 2587, 2803, 3163, 3379, 4171, 4243, 4315, 753, 742, 757, 658, 776,
+          442] :
+        Array (ℕ)).getD
+    i.val 0
+
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1728L (i : Fin 16) : Fin 72 :=
+  ⟨(candidate27Grouped2130Genus1ColumnBasis2MergedW1728Code i / 72) % 72,
+    Nat.mod_lt _ (by decide)⟩
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1728R (i : Fin 16) : Fin 72 :=
+  ⟨candidate27Grouped2130Genus1ColumnBasis2MergedW1728Code i % 72,
+    Nat.mod_lt _ (by decide)⟩
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1728Common :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1728.all
+        (fun c ↦
+          (candidate27Grouped2130Genus1ColumnBasis2Base &&& c) ==
+            candidate27Grouped2130Genus1ColumnBasis2Base) =
+      true :=
+  by decide +kernel
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1728Enough :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1728.all
+        (fun c ↦
+          decide
+            (2 ≤
+              groupedContainedColumns candidate27Grouped2130Genus1ColumnBasis2Cols c)) =
+      true :=
+  groupedColumnCount_of_witnesses (by decide)
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1728
+    candidate27Grouped2130Genus1ColumnBasis2Cols
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1728C
+    candidate27Grouped2130Genus1ColumnBasis2V (by decide +kernel)
+    candidate27Grouped2130Genus1ColumnBasis2Coords
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1728L
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1728R (by decide +kernel)
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1744
+in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1744 : List ℕ :=
+  [0x4000020000000000000400010e00000200000000040000801ff,
+    0x4000020000000000002000010e00000200000000020000801ff,
+    0x4000020000000000008000010e00000200000000000040801ff,
+    0x4000020000000000040000010e00000200000000000100801ff,
+    0x4000020000000000100000010e00000200000000200000801ff,
+    0x4000020000000000200000010e00000200004000000000801ff,
+    0x4000020000000000400000010e00000200020000000000801ff,
+    0x4000020000000000800000010e00000200000020000000801ff,
+    0x4000020000000002000000010e00000200000000100000801ff,
+    0x8000000000000010010000090e00000000000400004000001ff,
+    0x8000000000000100010000110e00000000000000004008001ff,
+    0x8000000000012000010000010e00000000000000004020001ff,
+    0x8000000000020200010000010e00000000000000004400001ff,
+    0x8000000000040000010000210e00000000002000004000001ff,
+    0x8000000000100000010000010e00000800010000004000001ff,
+    0x8000000000400000010000810e00000000000000005000001ff]
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1744
+c in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1744C (i : Fin 16) : ℕ :=
+  (#[0x4000020000000000000400010e00000200000000040000801ff,
+          0x4000020000000000002000010e00000200000000020000801ff,
+          0x4000020000000000008000010e00000200000000000040801ff,
+          0x4000020000000000040000010e00000200000000000100801ff,
+          0x4000020000000000100000010e00000200000000200000801ff,
+          0x4000020000000000200000010e00000200004000000000801ff,
+          0x4000020000000000400000010e00000200020000000000801ff,
+          0x4000020000000000800000010e00000200000020000000801ff,
+          0x4000020000000002000000010e00000200000000100000801ff,
+          0x8000000000000010010000090e00000000000400004000001ff,
+          0x8000000000000100010000110e00000000000000004008001ff,
+          0x8000000000012000010000010e00000000000000004020001ff,
+          0x8000000000020200010000010e00000000000000004400001ff,
+          0x8000000000040000010000210e00000000002000004000001ff,
+          0x8000000000100000010000010e00000800010000004000001ff,
+          0x8000000000400000010000810e00000000000000005000001ff] :
+        Array (ℕ)).getD
+    i.val 0
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1744
+code in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1744Code (i : Fin 16) : ℕ :=
+  (#[749, 748, 737, 739, 752, 769, 772, 760, 751, 1845, 1033, 1177, 1537, 1848, 1851,
+          1681] :
+        Array (ℕ)).getD
+    i.val 0
+
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1744L (i : Fin 16) : Fin 72 :=
+  ⟨(candidate27Grouped2130Genus1ColumnBasis2MergedW1744Code i / 72) % 72,
+    Nat.mod_lt _ (by decide)⟩
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1744R (i : Fin 16) : Fin 72 :=
+  ⟨candidate27Grouped2130Genus1ColumnBasis2MergedW1744Code i % 72,
+    Nat.mod_lt _ (by decide)⟩
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1744Common :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1744.all
+        (fun c ↦
+          (candidate27Grouped2130Genus1ColumnBasis2Base &&& c) ==
+            candidate27Grouped2130Genus1ColumnBasis2Base) =
+      true :=
+  by decide +kernel
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1744Enough :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1744.all
+        (fun c ↦
+          decide
+            (2 ≤
+              groupedContainedColumns candidate27Grouped2130Genus1ColumnBasis2Cols c)) =
+      true :=
+  groupedColumnCount_of_witnesses (by decide)
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1744
+    candidate27Grouped2130Genus1ColumnBasis2Cols
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1744C
+    candidate27Grouped2130Genus1ColumnBasis2V (by decide +kernel)
+    candidate27Grouped2130Genus1ColumnBasis2Coords
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1744L
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1744R (by decide +kernel)
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1760
+in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1760 : List ℕ :=
+  [0x8000000000800040010000010e00000000000000084000001ff,
+    0x8000000001000004010000010e00000000000000004000011ff,
+    0x8000000002080000010000010e00000000000002004000001ff,
+    0x8000000004000020010000010e00000000000080004000001ff,
+    0x8000000008000000010000050e00000000008000004000001ff,
+    0x8000000010000000010000010e01000000000000004000021ff,
+    0x8000000080000400010000010e00000000000200004000001ff,
+    0x8000008000000000010000014e00000000100000004000001ff,
+    0x8000010000001000010000010e00000000000000004010001ff,
+    0x8000040000000000010000018e00000000000010004000001ff,
+    0x8000080000000000014000010e00000000000000004000101ff,
+    0x8001000000000000030000010e00000000000000014000001ff,
+    0x8010000000000000011000010e00000000000040004000001ff,
+    0x10000000020000000000001010e00000080000000402000001ff,
+    0x10000000020000000000002010e00000080000000002800001ff,
+    0x10000000020000000000004010e00000080000004002000001ff]
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1760
+c in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1760C (i : Fin 16) : ℕ :=
+  (#[0x8000000000800040010000010e00000000000000084000001ff,
+          0x8000000001000004010000010e00000000000000004000011ff,
+          0x8000000002080000010000010e00000000000002004000001ff,
+          0x8000000004000020010000010e00000000000080004000001ff,
+          0x8000000008000000010000050e00000000008000004000001ff,
+          0x8000000010000000010000010e01000000000000004000021ff,
+          0x8000000080000400010000010e00000000000200004000001ff,
+          0x8000008000000000010000014e00000000100000004000001ff,
+          0x8000010000001000010000010e00000000000000004010001ff,
+          0x8000040000000000010000018e00000000000010004000001ff,
+          0x8000080000000000014000010e00000000000000004000101ff,
+          0x8001000000000000030000010e00000000000000014000001ff,
+          0x8010000000000000011000010e00000000000040004000001ff,
+          0x10000000020000000000001010e00000080000000402000001ff,
+          0x10000000020000000000002010e00000080000000002800001ff,
+          0x10000000020000000000004010e00000080000004002000001ff] :
+        Array (ℕ)).getD
+    i.val 0
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1760
+code in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1760Code (i : Fin 16) : ℕ :=
+  (#[1830, 241, 1836, 1842, 1850, 313, 1844, 1855, 1105, 1839, 529, 1827, 1841, 1761,
+          1608, 1765] :
+        Array (ℕ)).getD
+    i.val 0
+
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1760L (i : Fin 16) : Fin 72 :=
+  ⟨(candidate27Grouped2130Genus1ColumnBasis2MergedW1760Code i / 72) % 72,
+    Nat.mod_lt _ (by decide)⟩
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1760R (i : Fin 16) : Fin 72 :=
+  ⟨candidate27Grouped2130Genus1ColumnBasis2MergedW1760Code i % 72,
+    Nat.mod_lt _ (by decide)⟩
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1760Common :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1760.all
+        (fun c ↦
+          (candidate27Grouped2130Genus1ColumnBasis2Base &&& c) ==
+            candidate27Grouped2130Genus1ColumnBasis2Base) =
+      true :=
+  by decide +kernel
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1760Enough :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1760.all
+        (fun c ↦
+          decide
+            (2 ≤
+              groupedContainedColumns candidate27Grouped2130Genus1ColumnBasis2Cols c)) =
+      true :=
+  groupedColumnCount_of_witnesses (by decide)
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1760
+    candidate27Grouped2130Genus1ColumnBasis2Cols
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1760C
+    candidate27Grouped2130Genus1ColumnBasis2V (by decide +kernel)
+    candidate27Grouped2130Genus1ColumnBasis2Coords
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1760L
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1760R (by decide +kernel)
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1776
+in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1776 : List ℕ :=
+  [0x10000000020000000000008010e00000080000000002000401ff,
+    0x10000000020000000000010010e00000080200000002000001ff,
+    0x10000000020000000000100010e00000080000000002000081ff,
+    0x10000000020000000000400010e00000080000000042000001ff,
+    0x10000000020000000002000010e00000080000000022000001ff,
+    0x10000000020000000008000010e00000080000000002040001ff,
+    0x10000000020000000040000010e00000080000000002100001ff,
+    0x10000000020000000100000010e00000080000000202000001ff,
+    0x10000000020000000200000010e00000080004000002000001ff,
+    0x10000000020000000400000010e00000080020000002000001ff,
+    0x10000000020000000800000010e00000080000020002000001ff,
+    0x10000000020000002000000010e00000080000000102000001ff,
+    0x20200000000000000000001010e00000040000000400004001ff,
+    0x20200000000000000000002010e00000040000000000804001ff,
+    0x20200000000000000000004010e00000040000004000004001ff,
+    0x20200000000000000000008010e00000040000000000004401ff]
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1776
+c in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1776C (i : Fin 16) : ℕ :=
+  (#[0x10000000020000000000008010e00000080000000002000401ff,
+          0x10000000020000000000010010e00000080200000002000001ff,
+          0x10000000020000000000100010e00000080000000002000081ff,
+          0x10000000020000000000400010e00000080000000042000001ff,
+          0x10000000020000000002000010e00000080000000022000001ff,
+          0x10000000020000000008000010e00000080000000002040001ff,
+          0x10000000020000000040000010e00000080000000002100001ff,
+          0x10000000020000000100000010e00000080000000202000001ff,
+          0x10000000020000000200000010e00000080004000002000001ff,
+          0x10000000020000000400000010e00000080020000002000001ff,
+          0x10000000020000000800000010e00000080000020002000001ff,
+          0x10000000020000002000000010e00000080000000102000001ff,
+          0x20200000000000000000001010e00000040000000400004001ff,
+          0x20200000000000000000002010e00000040000000000804001ff,
+          0x20200000000000000000004010e00000040000004000004001ff,
+          0x20200000000000000000008010e00000040000000000004401ff] :
+        Array (ℕ)).getD
+    i.val 0
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1776
+code in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1776Code (i : Fin 16) : ℕ :=
+  (#[672, 1784, 456, 1757, 1756, 1248, 1392, 1760, 1777, 1780, 1768, 1759, 969, 958, 973,
+          661] :
+        Array (ℕ)).getD
+    i.val 0
+
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1776L (i : Fin 16) : Fin 72 :=
+  ⟨(candidate27Grouped2130Genus1ColumnBasis2MergedW1776Code i / 72) % 72,
+    Nat.mod_lt _ (by decide)⟩
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1776R (i : Fin 16) : Fin 72 :=
+  ⟨candidate27Grouped2130Genus1ColumnBasis2MergedW1776Code i % 72,
+    Nat.mod_lt _ (by decide)⟩
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1776Common :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1776.all
+        (fun c ↦
+          (candidate27Grouped2130Genus1ColumnBasis2Base &&& c) ==
+            candidate27Grouped2130Genus1ColumnBasis2Base) =
+      true :=
+  by decide +kernel
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1776Enough :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1776.all
+        (fun c ↦
+          decide
+            (2 ≤
+              groupedContainedColumns candidate27Grouped2130Genus1ColumnBasis2Cols c)) =
+      true :=
+  groupedColumnCount_of_witnesses (by decide)
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1776
+    candidate27Grouped2130Genus1ColumnBasis2Cols
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1776C
+    candidate27Grouped2130Genus1ColumnBasis2V (by decide +kernel)
+    candidate27Grouped2130Genus1ColumnBasis2Coords
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1776L
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1776R (by decide +kernel)
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1792
+in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1792 : List ℕ :=
+  [0x20200000000000000000010010e00000040200000000004001ff,
+    0x20200000000000000000100010e00000040000000000004081ff,
+    0x20200000000000000000400010e00000040000000040004001ff,
+    0x20200000000000000002000010e00000040000000020004001ff,
+    0x20200000000000000008000010e00000040000000000044001ff,
+    0x20200000000000000040000010e00000040000000000104001ff,
+    0x20200000000000000100000010e00000040000000200004001ff,
+    0x20200000000000000200000010e00000040004000000004001ff,
+    0x20200000000000000400000010e00000040020000000004001ff,
+    0x20200000000000000800000010e00000040000020000004001ff,
+    0x20200000000000002000000010e00000040000000100004001ff,
+    0x40100000000000008000001010e00000000000000400000201ff,
+    0x40100000000000008000002010e00000000000000000800201ff,
+    0x40100000000000008000004010e00000000000004000000201ff,
+    0x40100000000000008000008010e00000000000000000000601ff,
+    0x40100000000000008000010010e00000000200000000000201ff]
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1792
+c in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1792C (i : Fin 16) : ℕ :=
+  (#[0x20200000000000000000010010e00000040200000000004001ff,
+          0x20200000000000000000100010e00000040000000000004081ff,
+          0x20200000000000000000400010e00000040000000040004001ff,
+          0x20200000000000000002000010e00000040000000020004001ff,
+          0x20200000000000000008000010e00000040000000000044001ff,
+          0x20200000000000000040000010e00000040000000000104001ff,
+          0x20200000000000000100000010e00000040000000200004001ff,
+          0x20200000000000000200000010e00000040004000000004001ff,
+          0x20200000000000000400000010e00000040020000000004001ff,
+          0x20200000000000000800000010e00000040000020000004001ff,
+          0x20200000000000002000000010e00000040000000100004001ff,
+          0x40100000000000008000001010e00000000000000400000201ff,
+          0x40100000000000008000002010e00000000000000000800201ff,
+          0x40100000000000008000004010e00000000000004000000201ff,
+          0x40100000000000008000008010e00000000000000000000601ff,
+          0x40100000000000008000010010e00000000200000000000201ff] :
+        Array (ℕ)).getD
+    i.val 0
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1792
+code in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1792Code (i : Fin 16) : ℕ :=
+  (#[992, 445, 965, 964, 953, 955, 968, 985, 988, 976, 967, 609, 598, 613, 585, 632] :
+        Array (ℕ)).getD
+    i.val 0
+
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1792L (i : Fin 16) : Fin 72 :=
+  ⟨(candidate27Grouped2130Genus1ColumnBasis2MergedW1792Code i / 72) % 72,
+    Nat.mod_lt _ (by decide)⟩
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1792R (i : Fin 16) : Fin 72 :=
+  ⟨candidate27Grouped2130Genus1ColumnBasis2MergedW1792Code i % 72,
+    Nat.mod_lt _ (by decide)⟩
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1792Common :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1792.all
+        (fun c ↦
+          (candidate27Grouped2130Genus1ColumnBasis2Base &&& c) ==
+            candidate27Grouped2130Genus1ColumnBasis2Base) =
+      true :=
+  by decide +kernel
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1792Enough :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1792.all
+        (fun c ↦
+          decide
+            (2 ≤
+              groupedContainedColumns candidate27Grouped2130Genus1ColumnBasis2Cols c)) =
+      true :=
+  groupedColumnCount_of_witnesses (by decide)
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1792
+    candidate27Grouped2130Genus1ColumnBasis2Cols
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1792C
+    candidate27Grouped2130Genus1ColumnBasis2V (by decide +kernel)
+    candidate27Grouped2130Genus1ColumnBasis2Coords
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1792L
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1792R (by decide +kernel)
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1808
+in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1808 : List ℕ :=
+  [0x40100000000000008000100010e00000000000000000000281ff,
+    0x40100000000000008000400010e00000000000000040000201ff,
+    0x40100000000000008002000010e00000000000000020000201ff,
+    0x40100000000000008008000010e00000000000000000040201ff,
+    0x40100000000000008040000010e00000000000000000100201ff,
+    0x40100000000000008100000010e00000000000000200000201ff,
+    0x40100000000000008200000010e00000000004000000000201ff,
+    0x40100000000000008400000010e00000000020000000000201ff,
+    0x40100000000000008800000010e00000000000020000000201ff,
+    0x4010000000000000a000000010e00000000000000100000201ff,
+    0x80000000040000000000081010e00000000000000400002001ff,
+    0x80000000040000000000082010e00000000000000000802001ff,
+    0x80000000040000000000084010e00000000000004000002001ff,
+    0x80000000040000000000088010e00000000000000000002401ff,
+    0x80000000040000000000090010e00000000200000000002001ff,
+    0x80000000040000000000180010e00000000000000000002081ff]
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1808
+c in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1808C (i : Fin 16) : ℕ :=
+  (#[0x40100000000000008000100010e00000000000000000000281ff,
+          0x40100000000000008000400010e00000000000000040000201ff,
+          0x40100000000000008002000010e00000000000000020000201ff,
+          0x40100000000000008008000010e00000000000000000040201ff,
+          0x40100000000000008040000010e00000000000000000100201ff,
+          0x40100000000000008100000010e00000000000000200000201ff,
+          0x40100000000000008200000010e00000000004000000000201ff,
+          0x40100000000000008400000010e00000000020000000000201ff,
+          0x40100000000000008800000010e00000000000020000000201ff,
+          0x4010000000000000a000000010e00000000000000100000201ff,
+          0x80000000040000000000081010e00000000000000400002001ff,
+          0x80000000040000000000082010e00000000000000000802001ff,
+          0x80000000040000000000084010e00000000000004000002001ff,
+          0x80000000040000000000088010e00000000000000000002401ff,
+          0x80000000040000000000090010e00000000200000000002001ff,
+          0x80000000040000000000180010e00000000000000000002081ff] :
+        Array (ℕ)).getD
+    i.val 0
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1808
+code in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1808Code (i : Fin 16) : ℕ :=
+  (#[440, 605, 604, 593, 595, 608, 625, 628, 616, 607, 897, 886, 901, 660, 920, 444] :
+        Array (ℕ)).getD
+    i.val 0
+
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1808L (i : Fin 16) : Fin 72 :=
+  ⟨(candidate27Grouped2130Genus1ColumnBasis2MergedW1808Code i / 72) % 72,
+    Nat.mod_lt _ (by decide)⟩
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1808R (i : Fin 16) : Fin 72 :=
+  ⟨candidate27Grouped2130Genus1ColumnBasis2MergedW1808Code i % 72,
+    Nat.mod_lt _ (by decide)⟩
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1808Common :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1808.all
+        (fun c ↦
+          (candidate27Grouped2130Genus1ColumnBasis2Base &&& c) ==
+            candidate27Grouped2130Genus1ColumnBasis2Base) =
+      true :=
+  by decide +kernel
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1808Enough :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1808.all
+        (fun c ↦
+          decide
+            (2 ≤
+              groupedContainedColumns candidate27Grouped2130Genus1ColumnBasis2Cols c)) =
+      true :=
+  groupedColumnCount_of_witnesses (by decide)
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1808
+    candidate27Grouped2130Genus1ColumnBasis2Cols
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1808C
+    candidate27Grouped2130Genus1ColumnBasis2V (by decide +kernel)
+    candidate27Grouped2130Genus1ColumnBasis2Coords
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1808L
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1808R (by decide +kernel)
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1824
+in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1824 : List ℕ :=
+  [0x80000000040000000000480010e00000000000000040002001ff,
+    0x80000000040000000002080010e00000000000000020002001ff,
+    0x80000000040000000008080010e00000000000000000042001ff,
+    0x80000000040000000040080010e00000000000000000102001ff,
+    0x80000000040000000100080010e00000000000000200002001ff,
+    0x80000000040000000200080010e00000000004000000002001ff,
+    0x80000000040000000400080010e00000000020000000002001ff,
+    0x80000000040000000800080010e00000000000020000002001ff,
+    0x80000000040000002000080010e00000000000000100002001ff,
+    0x100000000000000000000021010e00400008000000400000001ff,
+    0x100000000000000000000022010e00400008000000000800001ff,
+    0x100000000000000000000024010e00400008000004000000001ff,
+    0x100000000000000000000028010e00400008000000000000401ff,
+    0x100000000000000000000030010e00400008200000000000001ff,
+    0x100000000000000000000120010e00400008000000000000081ff,
+    0x100000000000000000000420010e00400008000000040000001ff]
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1824
+c in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1824C (i : Fin 16) : ℕ :=
+  (#[0x80000000040000000000480010e00000000000000040002001ff,
+          0x80000000040000000002080010e00000000000000020002001ff,
+          0x80000000040000000008080010e00000000000000000042001ff,
+          0x80000000040000000040080010e00000000000000000102001ff,
+          0x80000000040000000100080010e00000000000000200002001ff,
+          0x80000000040000000200080010e00000000004000000002001ff,
+          0x80000000040000000400080010e00000000020000000002001ff,
+          0x80000000040000000800080010e00000000000020000002001ff,
+          0x80000000040000002000080010e00000000000000100002001ff,
+          0x100000000000000000000021010e00400008000000400000001ff,
+          0x100000000000000000000022010e00400008000000000800001ff,
+          0x100000000000000000000024010e00400008000004000000001ff,
+          0x100000000000000000000028010e00400008000000000000401ff,
+          0x100000000000000000000030010e00400008200000000000001ff,
+          0x100000000000000000000120010e00400008000000000000081ff,
+          0x100000000000000000000420010e00400008000000040000001ff] :
+        Array (ℕ)).getD
+    i.val 0
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1824
+code in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1824Code (i : Fin 16) : ℕ :=
+  (#[893, 892, 881, 883, 896, 913, 916, 904, 895, 2438, 1646, 2726, 710, 4094, 494,
+          2150] :
+        Array (ℕ)).getD
+    i.val 0
+
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1824L (i : Fin 16) : Fin 72 :=
+  ⟨(candidate27Grouped2130Genus1ColumnBasis2MergedW1824Code i / 72) % 72,
+    Nat.mod_lt _ (by decide)⟩
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1824R (i : Fin 16) : Fin 72 :=
+  ⟨candidate27Grouped2130Genus1ColumnBasis2MergedW1824Code i % 72,
+    Nat.mod_lt _ (by decide)⟩
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1824Common :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1824.all
+        (fun c ↦
+          (candidate27Grouped2130Genus1ColumnBasis2Base &&& c) ==
+            candidate27Grouped2130Genus1ColumnBasis2Base) =
+      true :=
+  by decide +kernel
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1824Enough :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1824.all
+        (fun c ↦
+          decide
+            (2 ≤
+              groupedContainedColumns candidate27Grouped2130Genus1ColumnBasis2Cols c)) =
+      true :=
+  groupedColumnCount_of_witnesses (by decide)
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1824
+    candidate27Grouped2130Genus1ColumnBasis2Cols
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1824C
+    candidate27Grouped2130Genus1ColumnBasis2V (by decide +kernel)
+    candidate27Grouped2130Genus1ColumnBasis2Coords
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1824L
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1824R (by decide +kernel)
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1840
+in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1840 : List ℕ :=
+  [0x100000000000000000002020010e00400008000000020000001ff,
+    0x100000000000000000008020010e00400008000000000040001ff,
+    0x100000000000000000040020010e00400008000000000100001ff,
+    0x100000000000000000100020010e00400008000000200000001ff,
+    0x100000000000000000200020010e00400008004000000000001ff,
+    0x100000000000000000400020010e00400008020000000000001ff,
+    0x100000000000000000800020010e00400008000020000000001ff,
+    0x100000000000000002000020010e00400008000000100000001ff,
+    0x900000000b0e00030000000400000000001ff, 0x180000000130e00030000000000000008001ff,
+    0x810000000490e00000014000400000000001ff, 0x900000000510e00000014000000000008001ff,
+    0x8010000000090e88001000000400000000001ff, 0x8100000000110e88001000000000000008001ff,
+    0x12080000000030e00030000000000000020001ff,
+    0x12800000000410e00000014000000000020001ff]
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1840
+c in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1840C (i : Fin 16) : ℕ :=
+  (#[0x100000000000000000002020010e00400008000000020000001ff,
+          0x100000000000000000008020010e00400008000000000040001ff,
+          0x100000000000000000040020010e00400008000000000100001ff,
+          0x100000000000000000100020010e00400008000000200000001ff,
+          0x100000000000000000200020010e00400008004000000000001ff,
+          0x100000000000000000400020010e00400008020000000000001ff,
+          0x100000000000000000800020010e00400008000020000000001ff,
+          0x100000000000000002000020010e00400008000000100000001ff,
+          0x900000000b0e00030000000400000000001ff,
+          0x180000000130e00030000000000000008001ff,
+          0x810000000490e00000014000400000000001ff,
+          0x900000000510e00000014000000000008001ff,
+          0x8010000000090e88001000000400000000001ff,
+          0x8100000000110e88001000000000000008001ff,
+          0x12080000000030e00030000000000000020001ff,
+          0x12800000000410e00000014000000000020001ff] :
+        Array (ℕ)).getD
+    i.val 0
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1840
+code in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1840Code (i : Fin 16) : ℕ :=
+  (#[2078, 1286, 1430, 2366, 3590, 3806, 2942, 2294, 3308, 1076, 3301, 1069, 3306, 1074,
+          1220, 1213] :
+        Array (ℕ)).getD
+    i.val 0
+
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1840L (i : Fin 16) : Fin 72 :=
+  ⟨(candidate27Grouped2130Genus1ColumnBasis2MergedW1840Code i / 72) % 72,
+    Nat.mod_lt _ (by decide)⟩
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1840R (i : Fin 16) : Fin 72 :=
+  ⟨candidate27Grouped2130Genus1ColumnBasis2MergedW1840Code i % 72,
+    Nat.mod_lt _ (by decide)⟩
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1840Common :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1840.all
+        (fun c ↦
+          (candidate27Grouped2130Genus1ColumnBasis2Base &&& c) ==
+            candidate27Grouped2130Genus1ColumnBasis2Base) =
+      true :=
+  by decide +kernel
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1840Enough :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1840.all
+        (fun c ↦
+          decide
+            (2 ≤
+              groupedContainedColumns candidate27Grouped2130Genus1ColumnBasis2Cols c)) =
+      true :=
+  groupedColumnCount_of_witnesses (by decide)
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1840
+    candidate27Grouped2130Genus1ColumnBasis2Cols
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1840C
+    candidate27Grouped2130Genus1ColumnBasis2V (by decide +kernel)
+    candidate27Grouped2130Genus1ColumnBasis2Coords
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1840L
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1840R (by decide +kernel)
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1856
+in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1856 : List ℕ :=
+  [0x1a000000000010e88001000000000000020001ff, 0x20280000000030e00030000000000000400001ff,
+    0x20a00000000410e00000014000000000400001ff,
+    0x28200000000010e88001000000000000400001ff,
+    0x40080000000230e00030000002000000000001ff,
+    0x40800000000610e00000014002000000000001ff,
+    0x48000000000210e88001000002000000000001ff,
+    0x100080000000030e00030800010000000000001ff,
+    0x100800000000410e00000814010000000000001ff,
+    0x108000000000010e88001800010000000000001ff,
+    0x400080000000830e00030000000000001000001ff,
+    0x400800000000c10e00000014000000001000001ff,
+    0x408000000000810e88001000000000001000001ff,
+    0x8000c0000000030e00030000000000080000001ff,
+    0x800840000000410e00000014000000080000001ff,
+    0x808040000000010e88001000000000080000001ff]
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1856
+c in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1856C (i : Fin 16) : ℕ :=
+  (#[0x1a000000000010e88001000000000000020001ff,
+          0x20280000000030e00030000000000000400001ff,
+          0x20a00000000410e00000014000000000400001ff,
+          0x28200000000010e88001000000000000400001ff,
+          0x40080000000230e00030000002000000000001ff,
+          0x40800000000610e00000014002000000000001ff,
+          0x48000000000210e88001000002000000000001ff,
+          0x100080000000030e00030800010000000000001ff,
+          0x100800000000410e00000814010000000000001ff,
+          0x108000000000010e88001800010000000000001ff,
+          0x400080000000830e00030000000000001000001ff,
+          0x400800000000c10e00000014000000001000001ff,
+          0x408000000000810e88001000000000001000001ff,
+          0x8000c0000000030e00030000000000080000001ff,
+          0x800840000000410e00000014000000080000001ff,
+          0x808040000000010e88001000000000080000001ff] :
+        Array (ℕ)).getD
+    i.val 0
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1856
+code in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1856Code (i : Fin 16) : ℕ :=
+  (#[1218, 1580, 1573, 1578, 3524, 3517, 3522, 3740, 3733, 3738, 1724, 1717, 1722, 2228,
+          2221, 2226] :
+        Array (ℕ)).getD
+    i.val 0
+
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1856L (i : Fin 16) : Fin 72 :=
+  ⟨(candidate27Grouped2130Genus1ColumnBasis2MergedW1856Code i / 72) % 72,
+    Nat.mod_lt _ (by decide)⟩
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1856R (i : Fin 16) : Fin 72 :=
+  ⟨candidate27Grouped2130Genus1ColumnBasis2MergedW1856Code i % 72,
+    Nat.mod_lt _ (by decide)⟩
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1856Common :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1856.all
+        (fun c ↦
+          (candidate27Grouped2130Genus1ColumnBasis2Base &&& c) ==
+            candidate27Grouped2130Genus1ColumnBasis2Base) =
+      true :=
+  by decide +kernel
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1856Enough :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1856.all
+        (fun c ↦
+          decide
+            (2 ≤
+              groupedContainedColumns candidate27Grouped2130Genus1ColumnBasis2Cols c)) =
+      true :=
+  groupedColumnCount_of_witnesses (by decide)
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1856
+    candidate27Grouped2130Genus1ColumnBasis2Cols
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1856C
+    candidate27Grouped2130Genus1ColumnBasis2V (by decide +kernel)
+    candidate27Grouped2130Genus1ColumnBasis2Coords
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1856L
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1856R (by decide +kernel)
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1872
+in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1872 : List ℕ :=
+  [0x1000084000000030e00030000000000000000011ff,
+    0x1000804000000410e00000014000000000000011ff,
+    0x1008004000000010e88001000000000000000011ff,
+    0x2080080000000030e00030000000002000000001ff,
+    0x2080800000000410e00000014000002000000001ff,
+    0x2088000000000010e88001000000002000000001ff,
+    0x40000a0000000030e00030000000080000000001ff,
+    0x4000820000000410e00000014000080000000001ff,
+    0x4008020000000010e88001000000080000000001ff,
+    0x8000080000000070e00030000008000000000001ff,
+    0x8000800000000450e00000014008000000000001ff,
+    0x8008000000000050e88001000008000000000001ff,
+    0x10000080000000030e01030000000000000000021ff,
+    0x10000800000000410e01000014000000000000021ff,
+    0x10008000000000010e89001000000000000000021ff,
+    0x80000480000000030e00030000000200000000001ff]
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1872
+c in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1872C (i : Fin 16) : ℕ :=
+  (#[0x1000084000000030e00030000000000000000011ff,
+          0x1000804000000410e00000014000000000000011ff,
+          0x1008004000000010e88001000000000000000011ff,
+          0x2080080000000030e00030000000002000000001ff,
+          0x2080800000000410e00000014000002000000001ff,
+          0x2088000000000010e88001000000002000000001ff,
+          0x40000a0000000030e00030000000080000000001ff,
+          0x4000820000000410e00000014000080000000001ff,
+          0x4008020000000010e88001000000080000000001ff,
+          0x8000080000000070e00030000008000000000001ff,
+          0x8000800000000450e00000014008000000000001ff,
+          0x8008000000000050e88001000008000000000001ff,
+          0x10000080000000030e01030000000000000000021ff,
+          0x10000800000000410e01000014000000000000021ff,
+          0x10008000000000010e89001000000000000000021ff,
+          0x80000480000000030e00030000000200000000001ff] :
+        Array (ℕ)).getD
+    i.val 0
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1872
+code in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1872Code (i : Fin 16) : ℕ :=
+  (#[284, 277, 282, 2660, 2653, 2658, 3092, 3085, 3090, 3668, 3661, 3666, 356, 349, 354,
+          3236] :
+        Array (ℕ)).getD
+    i.val 0
+
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1872L (i : Fin 16) : Fin 72 :=
+  ⟨(candidate27Grouped2130Genus1ColumnBasis2MergedW1872Code i / 72) % 72,
+    Nat.mod_lt _ (by decide)⟩
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1872R (i : Fin 16) : Fin 72 :=
+  ⟨candidate27Grouped2130Genus1ColumnBasis2MergedW1872Code i % 72,
+    Nat.mod_lt _ (by decide)⟩
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1872Common :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1872.all
+        (fun c ↦
+          (candidate27Grouped2130Genus1ColumnBasis2Base &&& c) ==
+            candidate27Grouped2130Genus1ColumnBasis2Base) =
+      true :=
+  by decide +kernel
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1872Enough :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1872.all
+        (fun c ↦
+          decide
+            (2 ≤
+              groupedContainedColumns candidate27Grouped2130Genus1ColumnBasis2Cols c)) =
+      true :=
+  groupedColumnCount_of_witnesses (by decide)
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1872
+    candidate27Grouped2130Genus1ColumnBasis2Cols
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1872C
+    candidate27Grouped2130Genus1ColumnBasis2V (by decide +kernel)
+    candidate27Grouped2130Genus1ColumnBasis2Coords
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1872L
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1872R (by decide +kernel)
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1888
+in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1888 : List ℕ :=
+  [0x80000c00000000410e00000014000200000000001ff,
+    0x80008400000000010e88001000000200000000001ff,
+    0x100000010000000091e00002002000400000000001ff,
+    0x100000100000000111e00002002000000000008001ff,
+    0x100012000000000011e00002002000000000020001ff,
+    0x100020200000000011e00002002000000000400001ff,
+    0x100040000000000211e00002002002000000000001ff,
+    0x100100000000000011e00002802010000000000001ff,
+    0x100400000000000811e00002002000000001000001ff,
+    0x100800040000000011e00002002000000080000001ff,
+    0x101000004000000011e00002002000000000000011ff,
+    0x102080000000000011e00002002000002000000001ff,
+    0x104000020000000011e00002002000080000000001ff,
+    0x108000000000000051e00002002008000000000001ff,
+    0x110000000000000011e01002002000000000000021ff,
+    0x180000400000000011e00002002000200000000001ff]
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1888
+c in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1888C (i : Fin 16) : ℕ :=
+  (#[0x80000c00000000410e00000014000200000000001ff,
+          0x80008400000000010e88001000000200000000001ff,
+          0x100000010000000091e00002002000400000000001ff,
+          0x100000100000000111e00002002000000000008001ff,
+          0x100012000000000011e00002002000000000020001ff,
+          0x100020200000000011e00002002000000000400001ff,
+          0x100040000000000211e00002002002000000000001ff,
+          0x100100000000000011e00002802010000000000001ff,
+          0x100400000000000811e00002002000000001000001ff,
+          0x100800040000000011e00002002000000080000001ff,
+          0x101000004000000011e00002002000000000000011ff,
+          0x102080000000000011e00002002000002000000001ff,
+          0x104000020000000011e00002002000080000000001ff,
+          0x108000000000000051e00002002008000000000001ff,
+          0x110000000000000011e01002002000000000000021ff,
+          0x180000400000000011e00002002000200000000001ff] :
+        Array (ℕ)).getD
+    i.val 0
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1888
+code in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1888Code (i : Fin 16) : ℕ :=
+  (#[3229, 3234, 3300, 1068, 1212, 1572, 3516, 3732, 1716, 2220, 276, 2652, 3084, 3660,
+          348, 3228] :
+        Array (ℕ)).getD
+    i.val 0
+
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1888L (i : Fin 16) : Fin 72 :=
+  ⟨(candidate27Grouped2130Genus1ColumnBasis2MergedW1888Code i / 72) % 72,
+    Nat.mod_lt _ (by decide)⟩
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1888R (i : Fin 16) : Fin 72 :=
+  ⟨candidate27Grouped2130Genus1ColumnBasis2MergedW1888Code i % 72,
+    Nat.mod_lt _ (by decide)⟩
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1888Common :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1888.all
+        (fun c ↦
+          (candidate27Grouped2130Genus1ColumnBasis2Base &&& c) ==
+            candidate27Grouped2130Genus1ColumnBasis2Base) =
+      true :=
+  by decide +kernel
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1888Enough :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1888.all
+        (fun c ↦
+          decide
+            (2 ≤
+              groupedContainedColumns candidate27Grouped2130Genus1ColumnBasis2Cols c)) =
+      true :=
+  groupedColumnCount_of_witnesses (by decide)
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1888
+    candidate27Grouped2130Genus1ColumnBasis2Cols
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1888C
+    candidate27Grouped2130Genus1ColumnBasis2V (by decide +kernel)
+    candidate27Grouped2130Genus1ColumnBasis2Coords
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1888L
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1888R (by decide +kernel)
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1904
+in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1904 : List ℕ :=
+  [0x2000000010080000090e00080400000400000000001ff,
+    0x2000000100080000110e00080400000000000008001ff,
+    0x2000012000080000010e00080400000000000020001ff,
+    0x2000020200080000010e00080400000000000400001ff,
+    0x2000040000080000210e00080400002000000000001ff,
+    0x2000100000080000010e00080c00010000000000001ff,
+    0x2000400000080000810e00080400000000001000001ff,
+    0x2000800040080000010e00080400000000080000001ff,
+    0x2001000004080000010e00080400000000000000011ff,
+    0x2002080000080000010e00080400000002000000001ff,
+    0x2004000020080000010e00080400000080000000001ff,
+    0x2008000000080000050e00080400008000000000001ff,
+    0x2010000000080000010e01080400000000000000021ff,
+    0x2080000400080000010e00080400000200000000001ff,
+    0x4000000010000200090e60000000000400000000001ff,
+    0x4000000100000200110e60000000000000000008001ff]
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1904
+c in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1904C (i : Fin 16) : ℕ :=
+  (#[0x2000000010080000090e00080400000400000000001ff,
+          0x2000000100080000110e00080400000000000008001ff,
+          0x2000012000080000010e00080400000000000020001ff,
+          0x2000020200080000010e00080400000000000400001ff,
+          0x2000040000080000210e00080400002000000000001ff,
+          0x2000100000080000010e00080c00010000000000001ff,
+          0x2000400000080000810e00080400000000001000001ff,
+          0x2000800040080000010e00080400000000080000001ff,
+          0x2001000004080000010e00080400000000000000011ff,
+          0x2002080000080000010e00080400000002000000001ff,
+          0x2004000020080000010e00080400000080000000001ff,
+          0x2008000000080000050e00080400008000000000001ff,
+          0x2010000000080000010e01080400000000000000021ff,
+          0x2080000400080000010e00080400000200000000001ff,
+          0x4000000010000200090e60000000000400000000001ff,
+          0x4000000100000200110e60000000000000000008001ff] :
+        Array (ℕ)).getD
+    i.val 0
+
+/-- The basis or coefficient data for candidate 27 grouped 2130 genus 1 column basis 2 merged w 1904
+code in the genus calculation.
+-/
+def candidate27Grouped2130Genus1ColumnBasis2MergedW1904Code (i : Fin 16) : ℕ :=
+  (#[3305, 1073, 1217, 1577, 3521, 3737, 1721, 2225, 281, 2657, 3089, 3665, 353, 3233,
+          3311, 1079] :
+        Array (ℕ)).getD
+    i.val 0
+
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1904L (i : Fin 16) : Fin 72 :=
+  ⟨(candidate27Grouped2130Genus1ColumnBasis2MergedW1904Code i / 72) % 72,
+    Nat.mod_lt _ (by decide)⟩
+private def candidate27Grouped2130Genus1ColumnBasis2MergedW1904R (i : Fin 16) : Fin 72 :=
+  ⟨candidate27Grouped2130Genus1ColumnBasis2MergedW1904Code i % 72,
+    Nat.mod_lt _ (by decide)⟩
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1904Common :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1904.all
+        (fun c ↦
+          (candidate27Grouped2130Genus1ColumnBasis2Base &&& c) ==
+            candidate27Grouped2130Genus1ColumnBasis2Base) =
+      true :=
+  by decide +kernel
+theorem candidate27Grouped2130Genus1ColumnBasis2MergedW1904Enough :
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1904.all
+        (fun c ↦
+          decide
+            (2 ≤
+              groupedContainedColumns candidate27Grouped2130Genus1ColumnBasis2Cols c)) =
+      true :=
+  groupedColumnCount_of_witnesses (by decide)
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1904
+    candidate27Grouped2130Genus1ColumnBasis2Cols
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1904C
+    candidate27Grouped2130Genus1ColumnBasis2V (by decide +kernel)
+    candidate27Grouped2130Genus1ColumnBasis2Coords
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1904L
+    candidate27Grouped2130Genus1ColumnBasis2MergedW1904R (by decide +kernel)
+
+end Freely290
