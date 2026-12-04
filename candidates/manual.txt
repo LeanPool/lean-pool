@@ -7,7 +7,6 @@
 # formalisations sometimes fail one of those — list them here.
 #
 # One GitHub URL per line. Blank lines and `#` comments are ignored.
-
 https://github.com/frenzymath/Archon-FirstProof-Results
 https://github.com/facebookresearch/algebraic-combinatorics
 https://github.com/optpku/ReasBook
@@ -1012,7 +1011,6 @@ https://github.com/Zetetic-Dhruv/formal-learning-theory-kernel
 https://github.com/zksecurity/simple-rbr-fri
 https://github.com/znssong/SetTheory
 https://github.com/zqy1018/compilation-vs-evalExpr
-
 # Added 2026-06-07 (June refresh: new/eligible projects since the early-May sweep).
 https://github.com/abenenson/cencov-petz
 https://github.com/abenenson/channel-capacity
@@ -1114,7 +1112,6 @@ https://github.com/YssnBkd/mathlib4-computable-analysis
 https://github.com/YuanheZ/Erdos1196
 https://github.com/YuanheZ/ErdosGraham
 https://github.com/YuanheZ/Prim
-
 # Added 2026-06-22 from post-2026-06-07 discovery sweep
 https://github.com/scottnarmstrong/CoarseGraining
 https://github.com/kim-em/erdos-unit-distance
@@ -1162,3 +1159,4 @@ https://github.com/linhle123/bellitto-temporal-graphs-mincrs
 https://github.com/linhle123/puleo-multithreshold-graphs
 https://github.com/linhle123/huang-jafari-semigroup-algebras
 https://github.com/linhle123/garcia-marco-knauer-generalized-petersen
+https://github.com/linh-math-proofs/krapivin-2cnf-at-most-one
