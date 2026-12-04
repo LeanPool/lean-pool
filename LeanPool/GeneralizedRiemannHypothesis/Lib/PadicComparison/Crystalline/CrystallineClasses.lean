@@ -51,9 +51,10 @@ lemma Comparison.IsBijective.isBijectiveOn_of_rootSystems {n U T} (l : RootSyste
     have line {D} [Category D] {G : AbFunctor D} {χ} (h : RootSystemsAreLines G χ) :
         IsLine G ((χ.prod _).whiskerLeft a) :=
       isBijective_of_fibres (χ.whiskerLeft _) (isPullback_fibreProd.map (restrictAlong _))
-        (by tauto)
+        (fun A y ↦ h A (t 0 (χ.obj A) y) (u 0 (χ.obj A) y))
     have comparison : c.IsBijectiveOn η (incl _ ⋙ Y) := by
-      refine ih ((incl _).whiskerLeft a ≫ t ·.succ) ⟨(_, _), e 0⟩ _ (by bound) (tail e) ?_
+      refine ih ((incl _).whiskerLeft a ≫ t ·.succ) ⟨(_, _), e 0⟩ _
+        (fun i A y ↦ u i.succ A y.1.2) (tail e) ?_
       rintro A ⟨⟨⟨a⟩, y⟩, k⟩ s l
       convert H A y (cons a s) (cases k l) using 2
       erw [Subtype.ext_iff, Prod.mk_inj, up_inj, forall_fin_succ]
@@ -181,6 +182,28 @@ lemma FP.pdReduction_reprBy [CommRing S] G :
       change (aeval assignment f : B ⧸ pdIdeal B) = 0
       rw [evaluation, show projection f = 0 from h, map_zero]
 
+/-- Separating coordinate projections on the tensor scalars show that an independent
+family stays independent under a comparison whose kernel all the projections annihilate. -/
+private lemma linearIndependent_of_tensor_coordinates
+    {R A M L T ι κ : Type*} [CommRing R] [CommRing A] [Algebra R A]
+    [AddCommGroup M] [Module R M] [AddCommGroup L] [Module A L] [AddCommGroup T] [Module A T]
+    {vectors : κ → M} (independent : LinearIndependent R vectors)
+    (baseChange : A ⊗[R] M ≃ₗ[A] L) (comparison : L →ₗ[A] T)
+    (coord : ι → Module.Dual R A)
+    (separate : ∀ {a}, (∀ j, coord j a = 0) → a = 0)
+    (vanishes : ∀ j (x : comparison.ker),
+      TensorProduct.lift (.lsmul R M ∘ₗ coord j) (baseChange.symm x.1) = 0) :
+    LinearIndependent A (fun d ↦ comparison (baseChange (1 ⊗ₜ[R] vectors d))) := by
+  refine linearIndependent_iff'.2 fun indices coefficients sumEq index mem ↦ ?_
+  let vector : comparison.ker :=
+    ⟨∑ d ∈ indices, coefficients d • baseChange (1 ⊗ₜ[R] vectors d),
+      by
+        simpa only [LinearMap.mem_ker, _root_.map_sum, _root_.map_smul] using sumEq⟩
+  apply separate
+  intro j
+  refine linearIndependent_iff'.1 independent indices (coord j ∘ coefficients) ?_ index mem
+  simpa [vector, smul_tmul'] using vanishes j vector
+
 variable {R} [CommRing S] [CommRing R] {r : R →+* _ ⧸ pdIdeal S} {X : CommAlg R ⥤ Type 1} (V :
   Subfunctor X) [h : CrysPeriodAlgebra] [Algebra R OC] [Algebra S Amax] (i :
   pdReduction ocToAmaxModPd ⋙ restrictAlg R OC ⟶ CrysTest.restrictScalars S ⋙ pdReduction r)
@@ -239,17 +262,34 @@ lemma span_range_crysComparison_pull_eq_top (_ : IsIso i) [IsDomain S] [IsDiscre
   let t n := ofBijective _ (hN _ Amax Amax (asModules (ι _)) n)
   let u := pullₗ (φ := 𝟭 _) (Φ := asModules (ι _) ⋙ tensorWith ..) (N :=
     N) (whiskerRight o (asModules (𝟭 _))) (𝟙 N)
-  refine (orderIsoMapComap ((t n ≪≫ₗ ofBijective (u n)
-    (hN.isBijective_of_isReductionMod hS h.isCompleteTorsionFree (·.2) hp _
-    (fun n v ↦ (exists_set_linearIndependent ..).elim fun s ⟨e, c⟩ ↦ have := (F n).equiv (θ n).symm
-    e.ge.trans_lt (linearIndependent_one_tmul (S := Bcris) (linearIndependent_iff'.2 fun w a e d k ↦
-    l.eq_zero_of_coord fun i ↦ linearIndependent_iff'.1 c w _ (((IsDerivedComplete.cohomology
-      (·.2.isDerivedComplete) ..).exists_eq_of_approx hS.isDerivedComplete 0 (TensorProduct.lift
-    (.lsmul .. ∘ₗ l.coord i) <| (t n).symm <| (u n).ker.subtype ·) (⟨0, v · |>.imp fun y e ↦ by
-    simp [← e, Nat.cast_smul_eq_nsmul]⟩) ⟨∑ d ∈ w, a d • t n (1 ⊗ₜ d), by simpa⟩).elim fun _ e ↦ by
-    simpa [smul_tmul'] using e.symm) d k)).lt_aleph0_of_finite) (L · |>.2) (fun _ _ _ _ ↦
-    .comp_algebraMap)
-    n)).baseChange .. ≪≫ₗ θ n)).symm.injective ((ker_mkQ _).symm.trans (LinearMap.ker_eq_top.2 ?_))
+  have vanishes n (divisible : Function.Surjective ((p : Amax) • · : (u n).ker → _))
+      j (x : (u n).ker) :
+      TensorProduct.lift
+        (LinearMap.lsmul S (H N (moduleCoeff (asModules (ι _))) n) ∘ₗ l.coord j)
+        ((t n).symm x.1) = 0 := by
+    let coordinate := TensorProduct.lift
+      (LinearMap.lsmul S (H N (moduleCoeff (asModules (ι _))) n) ∘ₗ l.coord j)
+    have complete : IsDerivedComplete (p : S) (H N (moduleCoeff (asModules (ι _))) n) :=
+      IsDerivedComplete.cohomology (fun D ↦ D.2.isDerivedComplete) N n
+    -- A divisible kernel maps to zero in derived-complete cohomology.
+    obtain ⟨_, equality⟩ := complete.exists_eq_of_approx hS.isDerivedComplete 0
+      (fun z : (u n).ker ↦ coordinate ((t n).symm z.1))
+      (fun z ↦ ⟨0, (divisible z).imp (fun y equation ↦ by
+        simp [← equation, Nat.cast_smul_eq_nsmul, coordinate])⟩) x
+    simpa only [LinearMap.zero_apply, coordinate] using equality.symm
+  have finiteRank n (divisible : Function.Surjective ((p : Amax) • · : (u n).ker → _)) :
+      Module.rank S (H N (moduleCoeff (asModules (ι _))) n) < Cardinal.aleph0 :=
+    (exists_set_linearIndependent ..).elim fun s ⟨e, c⟩ ↦
+      have := (F n).equiv (θ n).symm
+      have independent : LinearIndependent Amax (fun d : s ↦ u n (t n (1 ⊗ₜ[S] d.1))) :=
+        linearIndependent_of_tensor_coordinates c (t n) (u n) l.coord l.eq_zero_of_coord
+          (vanishes n divisible)
+      e.ge.trans_lt (linearIndependent_one_tmul (S := Bcris) independent).lt_aleph0_of_finite
+  have bijective := hN.isBijective_of_isReductionMod hS h.isCompleteTorsionFree (·.2) hp
+    (whiskerRight o (asModules (𝟭 _))) finiteRank (L · |>.2) (fun _ _ _ _ ↦ .comp_algebraMap) n
+  refine (orderIsoMapComap
+    ((t n ≪≫ₗ ofBijective (u n) bijective).baseChange .. ≪≫ₗ θ n)).symm.injective
+    ((ker_mkQ _).symm.trans (LinearMap.ker_eq_top.2 ?_))
   ext z; exact (Quotient.mk_eq_zero _).2 (subset_span ⟨z, .symm (by
     simp only [pullₗ, pull_id_eq_push, ZeroHom.toFun_eq_coe, AddMonoidHom.toZeroHom_coe, mk_apply,
       LinearEquiv.coe_coe, trans_apply, baseChange_tmul, ofBijective_apply, baseChangeMap_tmul,
