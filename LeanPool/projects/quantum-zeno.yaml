@@ -1,0 +1,68 @@
+slug: quantum-zeno
+title: Quantum Zeno dynamics for bounded generators
+summary: Repeated compression of small exponential steps converges in a complete
+  normed algebra for any idempotent. Contractive idempotents admit an explicit
+  inverse-step-count error bound. The product formula gives bounded operator
+  dynamics on nonzero complex Hilbert spaces and finite-dimensional pure- and
+  mixed-state survival limits at fixed total time.
+branch: mathematical physics
+entry_module: LeanPool.QuantumZeno
+authors:
+- Zayn Blore
+source:
+  title: "Quantum Zeno dynamics: mathematical and physical aspects"
+  arxiv: "0903.3297"
+  doi: 10.1088/1751-8113/41/49/493001
+  url: https://github.com/zblore/zeno-lean/tree/4f322e63688fef0597a8f5c0e4cb7118b093e704
+  github_repo: zblore/zeno-lean
+  commit: 4f322e63688fef0597a8f5c0e4cb7118b093e704
+  announcement_url: https://github.com/zblore/zeno-lean/commit/61becbab0e1f1cb51cfa479f95600e0cf4eb81c4
+  announcement_date: "2026-11-28"
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Zayn Blore credits Claude Code with drafting the Lean in the pinned upstream README.
+main_declarations:
+- Zeno.zeno_limit
+- Zeno.norm_zeno_operator_sub_le
+- Zeno.tendsto_zeno_operator
+- Zeno.quantum_zeno
+- Zeno.tendsto_survival_density
+main_results:
+- declaration: Zeno.zeno_limit
+  informal: In a complete real normed algebra with unit of norm one, the nth power
+    of the step obtained by compressing exp(A/n) by an idempotent P converges to
+    exp(PAP)P.
+  source_ref: The pinned Zeno development generalizes the product and limit in
+    Facchi and Pascazio (2008), Sec. 5, Eqs. (77) and (81).
+- declaration: Zeno.norm_zeno_operator_sub_le
+  informal: On a nonzero complex Hilbert space, for a bounded operator H and
+    an orthogonal projection P, at any real time t and positive step count n
+    the operator-norm difference between (P exp(-itH/n)P)^n and exp(-itPHP)P
+    is at most 2 (|t| ‖H‖)² exp(|t| ‖H‖) / n.
+  source_ref: The pinned Zeno development derives this explicit constant for the
+    product and limit in Facchi and Pascazio (2008), Sec. 5, Eqs. (77) and (81).
+- declaration: Zeno.tendsto_zeno_operator
+  informal: On a nonzero complex Hilbert space, for fixed real time t, bounded
+    operator H and orthogonal projection P, (P exp(-itH/n)P)^n converges
+    in operator norm to exp(-itPHP)P as n tends to infinity.
+  source_ref: Facchi and Pascazio (2008), Sec. 5, Eqs. (76)–(81), for bounded self-adjoint Hamiltonians. The upstream argument also treats general bounded operators.
+- declaration: Zeno.quantum_zeno
+  informal: For a finite-dimensional Hermitian Hamiltonian and a unit vector,
+    at each fixed total time t the survival probability after n tests spaced
+    t/n apart tends to one as n tends to infinity.
+  source_ref: Facchi and Pascazio (2008), Eq. (8).
+- declaration: Zeno.tendsto_survival_density
+  informal: For a finite-dimensional density matrix supported on an orthogonal
+    projection, at each fixed total time t and with a Hermitian Hamiltonian,
+    the survival trace for n tests spaced t/n apart lies in the unit interval
+    and tends to one as n tends to infinity.
+  source_ref: Facchi and Pascazio (2008), Sec. 3, Eqs. (27)–(33).
+tags:
+- quantum-mechanics
+- operator-theory
+- Banach-algebras
+msc:
+- 81P15
+- 47D06
+- 46H30
