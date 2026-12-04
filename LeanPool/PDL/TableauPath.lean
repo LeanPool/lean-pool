@@ -11,6 +11,7 @@ public import Mathlib.Logic.Relation
 public import Mathlib.Tactic.DepRewrite
 
 public import LeanPool.PDL.Tableau
+import Mathlib.Tactic.Linarith
 
 /-! # Navigating through tableaux with PathIn
 
@@ -737,28 +738,19 @@ def PathIn.prefix {Hist} {tab : Tableau Hist X} : (t : PathIn tab) → (k : Fin 
 theorem PathIn.prefix_toList_eq_toList_take {Hist} {tab : Tableau Hist X}
     (t : PathIn tab) (k : Fin (t.length + 1))
     : (t.prefix k).toList = (t.toList).take (k + 1) := by
-  induction tab
-  case loc rest Y lt next IH =>
-    cases t
-    case nil =>
-      simp [PathIn.toList, PathIn.prefix]
-    case loc Z Z_in tail =>
-      simp only [«prefix», length, toList, List.take_succ_cons]
-      induction k using Fin.inductionOn
-      case zero => rfl
-      case succ => simp_all [PathIn.toList]
-  case pdl =>
-    cases t
-    case nil =>
-      simp_all [PathIn.toList, PathIn.prefix]
-    case pdl rest Y Z r tab IH tail =>
-      simp only [«prefix», length, toList, List.take_succ_cons]
-      induction k using Fin.inductionOn
-      case zero => rfl
-      case succ => simp_all [PathIn.toList]
-  case lrep =>
-    cases t
-    simp_all [PathIn.toList, PathIn.prefix]
+  induction t with
+  | nil =>
+    have equal : k.val = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ k.isLt)
+    simp only [PathIn.prefix, PathIn.toList, equal, Nat.zero_add, List.take_succ_cons,
+      List.take_zero]
+  | loc _ _ ih =>
+    refine Fin.cases rfl (fun index => ?_) k
+    simpa only [PathIn.prefix, Fin.cases_succ, PathIn.toList, Fin.val_succ, List.take_succ_cons]
+      using congrArg (List.cons _) (ih index)
+  | pdl _ ih =>
+    refine Fin.cases rfl (fun index => ?_) k
+    simpa only [PathIn.prefix, Fin.cases_succ, PathIn.toList, Fin.val_succ, List.take_succ_cons]
+      using congrArg (List.cons _) (ih index)
 
 /-! ## Path Rewinding -/
 
@@ -779,28 +771,18 @@ def PathIn.rewind {Hist : History} {X : Sequent} {tab : Tableau Hist X} : (t : P
 
 /-- Rewinding 0 steps does nothing. -/
 theorem PathIn.rewind_zero {Hist} {tab : Tableau Hist X} {p : PathIn tab} : p.rewind 0 = p := by
-  induction p <;> simp only [rewind]
-  case loc Hist0 X0 nrep nbas lt next Y Y_in tail IH =>
-    -- TODO
-    -- The rest here would be nice as a lemma, a variant of `Fin.lastCases_castSucc`
-    -- and maybe it could be called `Fin.lastCases_castSucc_of_ne_last`.
-    have : 0 ≠ Fin.last (.loc Y_in tail : PathIn (.loc nrep nbas lt next)).toHistory.length := by
-      simp_all
-    rw [← Fin.exists_castSucc_eq] at this
-    rcases this with ⟨k,kdef⟩
-    simp only [← kdef, Fin.lastCases_castSucc, Function.comp_apply, loc.injEq, heq_eq_eq, true_and]
-    convert IH
-    cases k
-    simp_all
-  case pdl Y Z X0 nrep bas r next tail IH =>
-    have : 0 ≠ Fin.last (.pdl tail : PathIn (.pdl nrep bas r next)).toHistory.length := by
-      simp_all
-    rw [← Fin.exists_castSucc_eq] at this
-    rcases this with ⟨k,kdef⟩
-    simp only [← kdef, Fin.lastCases_castSucc, Function.comp_apply, pdl.injEq]
-    convert IH
-    cases k
-    simp_all
+  induction p
+  case nil => rfl
+  case loc Hist0 X0 nrep nbas lt next Y membership tail ih =>
+    let index := Fin.cast (loc_length_eq (nrep := nrep) (nbas := nbas) membership tail).symm 0
+    have zero : Fin.castSucc index = 0 := Fin.ext rfl
+    rw [rewind, ← zero, Fin.lastCases_castSucc]
+    simp only [Function.comp_apply, index, Fin.cast_cast, Fin.cast_eq_self, ih]
+  case pdl Y Z X0 nrep bas r next tail ih =>
+    let index := Fin.cast (pdl_length_eq (nrep := nrep) (bas := bas) (r := r) tail).symm 0
+    have zero : Fin.castSucc index = 0 := Fin.ext rfl
+    rw [rewind, ← zero, Fin.lastCases_castSucc]
+    simp only [Function.comp_apply, index, Fin.cast_cast, Fin.cast_eq_self, ih]
 
 theorem PathIn.rewind_le {Hist X} {tab : Tableau Hist X} (t : PathIn tab) (k : Fin
   (t.toHistory.length + 1)) : t.rewind k ≤ t := by
@@ -879,46 +861,27 @@ theorem PathIn.rewind_lt_of_gt_zero {Hist X} {tab : Tableau Hist X}
 theorem PathIn.nodeAt_rewind_eq_toHistory_get {Hist} {tab : Tableau Hist X}
     (t : PathIn tab) (k : Fin (t.toHistory.length + 1))
     : nodeAt (t.rewind k) = (nodeAt t :: t.toHistory).get k := by
-  induction tab
-  case loc rest Y nrep nbas lt next IH =>
-    cases t
-    case nil =>
-      simp [PathIn.toHistory, PathIn.rewind]
-    case loc Z nbas nrep Z_in tail =>
-      cases k using Fin.lastCases
-      · simp [PathIn.toHistory, PathIn.rewind] at *
-      case cast j =>
-        specialize IH Z Z_in tail
-        simp_all only [List.get_eq_getElem, List.length_cons, rewind, toHistory,
-          Fin.lastCases_castSucc, Function.comp_apply, nodeAt_loc, Fin.val_cast, Fin.val_castSucc]
-        rcases j with ⟨j,j_lt⟩
-        rw [loc_length_eq] at j_lt
-        have := @List.getElem_append _ (nodeAt tail :: tail.toHistory) [Y] j ?_
-        · simp only [List.cons_append, List.length_cons, List.getElem_singleton] at this
-          simp_all only [dite_true]
-        · simp only [List.cons_append, List.length_cons, List.length_append]
-          exact Nat.lt_add_right 1 j_lt
-  case pdl =>
-    cases t
-    case nil =>
-      simp_all [PathIn.toHistory, PathIn.rewind]
-    case pdl rest Z Y _ _ r tab IH bas nrep tail =>
-      cases k using Fin.lastCases
-      · simp [PathIn.toHistory, PathIn.rewind] at *
-      case cast j =>
-        specialize IH tail
-        simp_all only [List.get_eq_getElem, List.length_cons, rewind, toHistory,
-          Fin.lastCases_castSucc, Function.comp_apply, nodeAt_pdl, Fin.val_cast, Fin.val_castSucc]
-        rcases j with ⟨j,j_lt⟩
-        rw [pdl_length_eq] at j_lt
-        have := @List.getElem_append _ (nodeAt tail :: tail.toHistory) [Z] j ?_
-        · simp only [List.cons_append, List.length_cons, List.getElem_singleton] at this
-          simp_all only [dite_true]
-        · simp only [List.cons_append, List.length_cons, List.length_append]
-          exact Nat.lt_add_right 1 j_lt
-  case lrep =>
-    cases t
-    simp_all [PathIn.toHistory, PathIn.rewind]
+  induction t
+  case nil =>
+    simp [PathIn.toHistory, PathIn.rewind]
+  case loc _ _ _ _ _ _ _ membership tail ih =>
+    cases k using Fin.lastCases
+    · simp [PathIn.toHistory, PathIn.rewind]
+    case cast index =>
+      have bound : index.val < (nodeAt tail :: tail.toHistory).length := by
+        simpa only [loc_length_eq, List.length_cons] using index.isLt
+      simp only [rewind, Fin.lastCases_castSucc, Function.comp_apply, nodeAt_loc, ih,
+        List.get_eq_getElem, Fin.val_cast, Fin.val_castSucc, toHistory]
+      exact List.getElem_append_left' bound [_]
+  case pdl _ _ _ _ _ _ _ tail ih =>
+    cases k using Fin.lastCases
+    · simp [PathIn.toHistory, PathIn.rewind]
+    case cast index =>
+      have bound : index.val < (nodeAt tail :: tail.toHistory).length := by
+        simpa only [pdl_length_eq, List.length_cons] using index.isLt
+      simp only [rewind, Fin.lastCases_castSucc, Function.comp_apply, nodeAt_pdl, ih,
+        List.get_eq_getElem, Fin.val_cast, Fin.val_castSucc, toHistory]
+      exact List.getElem_append_left' bound [_]
 
 theorem nil_iff_length_zero {Hist X} {tab : Tableau Hist X} {a : PathIn tab} :
     a = PathIn.nil ↔ a.toHistory = [] := by

@@ -103,7 +103,7 @@ lemma fvoc_subset_of_mem_voc {L L' : Finset Formula}
   exact ⟨g, hg, hsub hxf⟩
 
 theorem Vocab.fromList_append : Vocab.fromList (L ++ R) = Vocab.fromList L ∪ Vocab.fromList R := by
-  induction L <;> induction R <;> simp_all
+  simp only [Vocab.fromList, List.toFinset_append, Finset.sup_union]
 
 theorem Vocab.fromList_map_iff n (L : List α) f :
     n ∈ Vocab.fromList (L.map f)

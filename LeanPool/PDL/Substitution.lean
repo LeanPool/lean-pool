@@ -156,6 +156,21 @@ theorem repl_in_list_non_occ_eq (F : List Formula) :
       clear IH
       simp_all [Vocab.fromList]
 
+private theorem replacement_vocab_union {α : Type*} [DecidableEq α]
+    (proposition : α) (replacement left right : Finset α) :
+    ((left \ {proposition}) ∪ (if proposition ∈ left then replacement else ∅)) ∪
+        ((right \ {proposition}) ∪ (if proposition ∈ right then replacement else ∅)) =
+      ((left ∪ right) \ {proposition}) ∪
+        (if proposition ∈ left ∪ right then replacement else ∅) := by
+  rw [Finset.union_sdiff_distrib]
+  by_cases inLeft : proposition ∈ left <;> by_cases inRight : proposition ∈ right <;>
+    simp only [Finset.mem_union, inLeft, inRight, true_or, false_or, ite_true, ite_false,
+      Finset.union_empty]
+  · rw [← Finset.union_assoc, Finset.union_right_comm (left \ {proposition}) replacement,
+      Finset.union_assoc, Finset.union_idempotent]
+  · rw [Finset.union_right_comm (left \ {proposition}) replacement]
+  · rw [Finset.union_assoc]
+
 mutual
 lemma repl_in_F_voc_def p φ ψ :
     (replInF p φ ψ).voc = (ψ.voc \ {Sum.inl p}) ∪ (if Sum.inl p ∈ ψ.voc then φ.voc else {}) := by
@@ -165,15 +180,11 @@ lemma repl_in_F_voc_def p φ ψ :
   case atom_prop q => by_cases q = p <;> aesop (rule_sets := [-default])
   case neg => apply repl_in_F_voc_def
   case and ψ1 ψ2 =>
-    ext x
-    have := repl_in_F_voc_def p φ ψ1
-    have := repl_in_F_voc_def p φ ψ2
-    aesop (rule_sets := [-default])
+    rw [repl_in_F_voc_def p φ ψ1, repl_in_F_voc_def p φ ψ2]
+    simpa only [Finset.mem_union] using replacement_vocab_union (.inl p) φ.voc ψ1.voc ψ2.voc
   case box α ψ =>
-    ext x
-    have := repl_in_F_voc_def p φ ψ
-    have := repl_in_P_voc_def p φ α
-    aesop (rule_sets := [-default])
+    rw [repl_in_P_voc_def p φ α, repl_in_F_voc_def p φ ψ]
+    simpa only [Finset.mem_union] using replacement_vocab_union (.inl p) φ.voc α.voc ψ.voc
 
 lemma repl_in_P_voc_def p φ α :
     (replInP p φ α).voc = (α.voc \ {Sum.inl p}) ∪ (if Sum.inl p ∈ α.voc then φ.voc else {}) := by
@@ -182,25 +193,25 @@ lemma repl_in_P_voc_def p φ α :
   case atom_prog =>
     rfl
   case sequence α β =>
-    ext x
-    have := repl_in_P_voc_def p φ α
-    have := repl_in_P_voc_def p φ β
-    aesop (rule_sets := [-default])
+    rw [repl_in_P_voc_def p φ α, repl_in_P_voc_def p φ β]
+    as_aux_lemma =>
+      simpa only [Finset.mem_union] using replacement_vocab_union (.inl p) φ.voc α.voc β.voc
   case union α β =>
-    ext x
-    have := repl_in_P_voc_def p φ α
-    have := repl_in_P_voc_def p φ β
-    aesop (rule_sets := [-default])
+    rw [repl_in_P_voc_def p φ α, repl_in_P_voc_def p φ β]
+    ext member
+    as_aux_lemma =>
+      have equality := replacement_vocab_union (.inl p) φ.voc α.voc β.voc
+      simpa only [Finset.mem_union] using Finset.ext_iff.mp equality member
   case test τ =>
     ext x
     have := repl_in_F_voc_def p φ τ
     simp_all only [Finset.mem_union, Finset.mem_sdiff, Finset.mem_singleton]
-    grind
+    grind only [← Finset.notMem_empty]
   case star α =>
     ext x
     have := repl_in_P_voc_def p φ α
     simp_all only [Finset.mem_union, Finset.mem_sdiff, Finset.mem_singleton]
-    grind
+    grind only [← Finset.notMem_empty]
 end
 
 end PDL

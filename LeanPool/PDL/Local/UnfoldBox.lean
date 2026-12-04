@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.List.Sublists
-public import Mathlib.Tactic.Linarith
+public import Mathlib.Data.Nat.Cast.Order.Ring -- shake: keep-downstream
 
 public import LeanPool.PDL.Substitution
 public import LeanPool.PDL.Star
@@ -179,6 +179,22 @@ def Bset (α : Program) (ℓ : TP α) (ψ : Formula) : List Formula :=
 def unfoldBox (α : Program) (φ : Formula) : List (List Formula) :=
   (allTP α).map (fun ℓ => Bset α ℓ φ)
 
+private theorem negated_test_mem_append {left right : List Formula}
+    (formula : Formula) (profile : {test // test ∈ left ++ right} → Bool) :
+    ((∃ test, ∃ member : test ∈ left,
+      formula = (~test) ∧ profile ⟨test, List.mem_append_left _ member⟩ = false) ∨
+    (∃ test, ∃ member : test ∈ right,
+      formula = (~test) ∧ profile ⟨test, List.mem_append_right _ member⟩ = false)) ↔
+    ∃ test, formula = (~test) ∧ ∃ member : test ∈ left ∨ test ∈ right,
+      profile ⟨test, List.mem_append.mpr member⟩ = false := by
+  constructor
+  · rintro (⟨test, member, equal, value⟩ | ⟨test, member, equal, value⟩)
+    · exact ⟨test, equal, Or.inl member, value⟩
+    · exact ⟨test, equal, Or.inr member, value⟩
+  · rintro ⟨test, equal, inLeft | inRight, value⟩
+    · exact Or.inl ⟨test, inLeft, equal, value⟩
+    · exact Or.inr ⟨test, inRight, equal, value⟩
+
 theorem F_mem_iff_neg α (ℓ : TP α) φ :
     φ ∈ F α ℓ ↔ ∃ τ, ∃ (h : τ ∈ testsOfProgram α), φ = (~τ) ∧ ℓ ⟨τ,h⟩ = false := by
   simp_all only [exists_and_left]
@@ -188,13 +204,11 @@ theorem F_mem_iff_neg α (ℓ : TP α) φ :
       and_false, exists_const, List.mem_union_iff, List.mem_append, List.mem_ite_nil_left,
       Bool.not_eq_true, List.mem_cons, or_false]
   case sequence α β =>
-    have := F_mem_iff_neg α ℓ φ
-    have := F_mem_iff_neg β ℓ φ
-    aesop
+    rw [F_mem_iff_neg α ℓ φ, F_mem_iff_neg β ℓ φ]
+    exact negated_test_mem_append φ ℓ
   case union α β =>
-    have := F_mem_iff_neg α ℓ φ
-    have := F_mem_iff_neg β ℓ φ
-    aesop
+    rw [F_mem_iff_neg α ℓ φ, F_mem_iff_neg β ℓ φ]
+    exact negated_test_mem_append φ ℓ
   case star α =>
     have := F_mem_iff_neg α ℓ φ
     aesop
@@ -253,21 +267,21 @@ theorem F_goes_down : φ ∈ F α ℓ → lengthOfFormula φ < lengthOfProgram �
     cases φ_in
     case inl φ_in_Fα =>
       have IHα := F_goes_down φ_in_Fα
-      linarith
+      exact Nat.lt_of_lt_of_le IHα (Nat.le_trans (Nat.le_add_left _ _) (Nat.le_add_right _ _))
     case inr φ_in_Fβ =>
       have IHβ := F_goes_down φ_in_Fβ
-      linarith
+      exact Nat.lt_of_lt_of_le IHβ (Nat.le_add_left _ _)
   case union α β =>
     cases φ_in
     case inl φ_in_Fα =>
       have IHα := F_goes_down φ_in_Fα
-      linarith
+      exact Nat.lt_of_lt_of_le IHα (Nat.le_trans (Nat.le_add_left _ _) (Nat.le_add_right _ _))
     case inr φ_in_Fβ =>
       have IHβ := F_goes_down φ_in_Fβ
-      linarith
+      exact Nat.lt_of_lt_of_le IHβ (Nat.le_add_left _ _)
   case star α =>
     have IHα := F_goes_down φ_in
-    linarith
+    exact Nat.lt_of_lt_of_le IHα (Nat.le_add_left _ _)
   case test τ =>
     cases em (ℓ ⟨τ, by simp [testsOfProgram]⟩)
     · simp_all

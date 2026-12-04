@@ -12,6 +12,7 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Multiset.DershowitzManna
 
 public import LeanPool.PDL.Local.Rules
+import Mathlib.Tactic.Linarith
 
 /-! # Local Tableaux (Section 3) -/
 
@@ -61,17 +62,19 @@ theorem testsOfProgram_sizeOf_lt α : ∀ τ ∈ testsOfProgram α, sizeOf τ < 
       Program.test.sizeOf_spec] at *
   case sequence α β =>
     rcases τ_in with τ_in | τ_in
-    · have := testsOfProgram_sizeOf_lt α _ τ_in; linarith
-    · have := testsOfProgram_sizeOf_lt β _ τ_in; linarith
+    · exact Nat.lt_of_lt_of_le (testsOfProgram_sizeOf_lt α _ τ_in)
+        (Nat.le_trans (Nat.le_add_left _ _) (Nat.le_add_right _ _))
+    · exact Nat.lt_of_lt_of_le (testsOfProgram_sizeOf_lt β _ τ_in) (Nat.le_add_left _ _)
   case union α β =>
     rcases τ_in with τ_in | τ_in
-    · have := testsOfProgram_sizeOf_lt α _ τ_in; linarith
-    · have := testsOfProgram_sizeOf_lt β _ τ_in; linarith
+    · exact Nat.lt_of_lt_of_le (testsOfProgram_sizeOf_lt α _ τ_in)
+        (Nat.le_trans (Nat.le_add_left _ _) (Nat.le_add_right _ _))
+    · exact Nat.lt_of_lt_of_le (testsOfProgram_sizeOf_lt β _ τ_in) (Nat.le_add_left _ _)
   case star β =>
-    have := testsOfProgram_sizeOf_lt β _ τ_in; linarith
+    exact Nat.lt_of_lt_of_le (testsOfProgram_sizeOf_lt β _ τ_in) (Nat.le_add_left _ _)
   case test τ =>
     subst_eqs
-    linarith
+    exact Nat.lt_add_of_pos_left Nat.zero_lt_one
 
 open LocalTableau
 
