@@ -917,9 +917,8 @@ polynomial-time function of the model is Mathlib-computable on computably encode
 
 /-- The compression lemma, repackaged against Mathlib's halting problem, in the abstract form
 of `rem:compression-abstract`: `A` and `f` stand for normal-form-verifier games and the
-entanglement requirement (blueprint `thm:halting`). The headline
-`HaltingGameValue.halting_reduces_to_gameValue` is proved through `GapCompression` instead
-(`MIPRE/MainTheorem.lean`). -/
+entanglement requirement (blueprint `thm:halting`). The generic reduction
+`MIPRE.Halting.halting_reduces_to_gameValue_of` uses `GapCompression`. -/
 theorem recursive_compression_halting
     (f : BitStr → ℕ∞) (A : Set BitStr)
     (y₀ : BitStr) (hy₀ : y₀ ∈ A)
@@ -941,9 +940,8 @@ theorem recursive_compression_halting
 
 /-- The compressibility criterion, repackaged against Mathlib's halting problem, in the
 abstract form of `rem:compression-abstract`: `A` and `B` stand for normal-form-verifier games
-having a perfect PCC strategy, respectively value at most `1/2` (blueprint `thm:halting`). The
-headline `HaltingGameValue.halting_reduces_to_gameValue` is proved through `GapCompression`
-instead (`MIPRE/MainTheorem.lean`). -/
+having a perfect PCC strategy, respectively value at most `1/2` (blueprint `thm:halting`).
+The generic reduction `MIPRE.Halting.halting_reduces_to_gameValue_of` uses `GapCompression`. -/
 theorem compressibility_criterion_halting
     (A B : Set BitStr)
     (yYes : BitStr) (hyes : yYes ∈ A) (yNo : BitStr) (hno : yNo ∈ B)

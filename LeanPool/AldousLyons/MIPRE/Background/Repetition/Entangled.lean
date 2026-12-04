@@ -26,16 +26,11 @@ A game of this repository is literally a game of that module (same question
 weights, same `Bool` predicate), and so is its direct repetition. The values differ in
 their strategy classes: `MIPRE.quantumValue` ranges over pure states and projective
 measurements on `ℂ^dA ⊗ ℂ^dB`, its `entangledValue` over density matrices and
-POVMs on arbitrary finite-dimensional spaces. That they agree (purification and Naimark
-dilation) is `quantumValue_eq_entangledValue` (blueprint `lem:povm-value-eq`), the one
-statement here whose proof is still open.
+POVMs on arbitrary finite-dimensional spaces. The theorem `quantumValue_eq_entangledValue`
+(blueprint `lem:povm-value-eq`) proves that they agree by purification and Naimark dilation.
 
-The Naimark dilation itself, and the Born-rule transport lemmas that go with it, used to be
-written out in this file; they now live in `MIPRE/Foundations/Dilation.lean`. They are generic
-matrix mathematics that reach none of the vendored trees, and a second consumer appeared
-(blueprint `lem:ms-direct-anticomm`, in `MIPRE/LCS/`, which may not import
-`MIPRE/Background/`) for which being behind this file's 71k-line vendored import made them
-unusable.
+The Naimark dilation and Born-rule transport lemmas are in `MIPRE/Foundations/Dilation.lean`
+as reusable finite-dimensional matrix lemmas.
 -/
 
 @[expose] public section
@@ -49,7 +44,7 @@ section Bridge
 
 variable {X Y A B : Type} [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
 
-/-- A game of this repository as a game of the vendored module. -/
+/-- A game of this repository in the quantum parallel repetition library. -/
 def toTP (G : Game X Y A B) : QuantumParallelRepetition.Game X Y A B where
   questionWeight := G.μ
   weight_nonneg := G.μ_nonneg
@@ -61,7 +56,7 @@ theorem toTP_repeat (G : Game X Y A B) (n : ℕ) :
     toTP (G.repeat n) = (toTP G).repeat n :=
   rfl
 
-/-! ### From a tensor-product strategy to a strategy of the vendored kind
+/-! ### From a tensor-product strategy to a density-matrix strategy
 
 The embedding direction of `lem:povm-value-eq`: a pure state is a density matrix, a
 projective measurement is a POVM, and the two index conventions already agree (both sides
@@ -83,9 +78,8 @@ theorem trace_vecMulVec_star_mul {d : Type} [Fintype d] (ψ : d → ℂ) (E : Ma
   rw [Matrix.trace_mul_comm, Matrix.mul_vecMulVec, Matrix.trace_vecMulVec,
     dotProduct_comm]
 
-/-- A tensor-product strategy of this repository, as a strategy of the vendored module:
-the state is the rank-one density matrix `|ψ⟩⟨ψ|`, and each projective measurement is a
-POVM. -/
+/-- Embed a tensor-product strategy in the quantum parallel repetition library.
+Its state is the rank-one density matrix `|ψ⟩⟨ψ|`, and each projective measurement is a POVM. -/
 noncomputable def ofTensorProductStrategy {G : Game X Y A B}
     (S : TensorProductStrategy G) : QuantumParallelRepetition.Strategy (toTP G) where
   Alice := Fin S.dA
@@ -135,8 +129,7 @@ theorem ofTensorProductStrategy_winProbability {G : Game X Y A B}
   · simp [toTP, h]
 
 /-- **The embedding direction of `lem:povm-value-eq`**: every tensor-product strategy is a
-strategy of the vendored kind with the same value, so the quantum value of this repository
-is at most the vendored entangled value. -/
+density-matrix strategy with the same value, so the quantum value is at most the entangled value. -/
 theorem quantumValue_le_entangledValue (G : Game X Y A B) :
     quantumValue G ≤ QuantumParallelRepetition.entangledValue (toTP G) := by
   refine Real.iSup_le (fun S => ?_)
@@ -280,13 +273,13 @@ theorem exists_purification_bipartite {dA dB : Type} [Fintype dA] [DecidableEq d
       rw [← Matrix.kronecker_assoc, Matrix.reindex_apply]
     rw [h, dotProduct_mulVec_submatrix, hborn]
 
-/-- **The dilation direction of `lem:povm-value-eq`**: mixed states and POVMs do not help.
-Given a vendored strategy — a density matrix `ρ` on `Alice × Bob` and POVMs `{E^x_a}`,
-`{F^y_b}` — purify `ρ` into a pure state on `Alice × (Bob × R)`, dilate each POVM family to a
-projective family on one extra register (`exists_projective_dilation`, whose compressing
-isometry is the same for every question), and reindex the two local spaces to `Fin` types
-(`projective_value_le_quantumValue`). No outcome probability changes along the way, so the
-winning probability is the value of a tensor-product strategy. -/
+/-- The dilation direction of `lem:povm-value-eq` converts a mixed-state strategy to a
+projective pure-state strategy. Purify the density matrix `ρ` on `Alice × Bob` into a pure state
+on `Alice × (Bob × R)`, dilate each POVM family to a projective family on one extra register
+(`exists_projective_dilation`), and reindex the local spaces to `Fin` types
+(`projective_value_le_quantumValue`). The dilation uses a common compressing isometry for
+all questions. The transport preserves every outcome probability and therefore the strategy
+value. -/
 theorem entangledValue_le_quantumValue (G : Game X Y A B) :
     QuantumParallelRepetition.entangledValue (toTP G) ≤ quantumValue G := by
   classical
@@ -409,9 +402,9 @@ theorem entangledValue_le_quantumValue (G : Game X Y A B) :
     { M := PB, selfAdjoint := hPBself, projective := hPBproj, normalized := hPBnorm }
 
 /-- The quantum value of this repository (pure states, projective measurements) equals
-the entangled value of the vendored module (density matrices, POVMs): purification and
-Naimark dilation (blueprint `lem:povm-value-eq`). The embedding direction is proved; the
-dilation direction is `entangledValue_le_quantumValue` (issue #28). -/
+the entangled value with density matrices and POVMs. The forward inequality embeds the
+pure-state strategy, and the reverse uses purification and Naimark dilation
+(blueprint `lem:povm-value-eq`). -/
 theorem quantumValue_eq_entangledValue (G : Game X Y A B) :
     quantumValue G = QuantumParallelRepetition.entangledValue (toTP G) :=
   le_antisymm (quantumValue_le_entangledValue G) (entangledValue_le_quantumValue G)
@@ -419,7 +412,7 @@ theorem quantumValue_eq_entangledValue (G : Game X Y A B) :
 end Bridge
 
 /-- **Uniform exponential parallel repetition for entangled strategies** (blueprint
-`thm:direct-repetition-q`; OpenAI 2026, Chapter 6, via the vendored root
+`thm:direct-repetition-q`; OpenAI 2026, Chapter 6, via the Lean Pool theorem
 `QuantumParallelRepetition.distributionUniformExponential`): there is a universal constant
 `c > 0` such that for every game `G` with nonempty answer alphabets and
 `ε = 1 - val*(G) > 0`, and every `n ≥ 1`,

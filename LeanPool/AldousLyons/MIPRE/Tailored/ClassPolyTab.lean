@@ -13,7 +13,7 @@ public import LeanPool.AldousLyons.MIPRE.Tailored.Halting.Tabulate
 public import LeanPool.AldousLyons.MIPRE.Foundations.ClassMIPStarTab
 
 /-!
-# The paper's class `TMIP*` is contained in the computable one: tabulation
+# Tabulation from polynomial-time tailored verifiers to computable game maps
 
 `TMIPStar L → TMIPStarComputable L`, hence `TMIPStar ⊆ RE` through `TMIPStarComputable.isRE`, as
 `Foundations/ClassMIPStarTab.lean` gives it for `MIP*`. On the input `z`, run the three programs
@@ -351,7 +351,7 @@ theorem TMIPStar.toComputable {L : Set BitStr} (h : TMIPStar L) : TMIPStarComput
       TailoredGame.quantumValue_doubled_eq_valStar]
     exact (hgap z).2 hz
 
-/-- **`TMIP* ⊆ RE`** (II:1838), for the paper's class. -/
+/-- The polynomial-time tailored class with tensor-product soundness is contained in `RE`. -/
 theorem TMIPStar.isRE {L : Set BitStr} (h : TMIPStar L) : IsRE L :=
   h.toComputable.isRE
 

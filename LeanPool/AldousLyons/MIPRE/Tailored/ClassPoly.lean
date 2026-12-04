@@ -11,15 +11,14 @@ public import LeanPool.AldousLyons.MIPRE.Foundations.ClassMIPStar
 public import LeanPool.AldousLyons.MIPRE.Tailored.Verifier
 
 /-!
-# The class `TMIP*` as the paper defines it: polynomial-time tailored verifiers
+# Polynomial-time tailored verifiers with tensor-product soundness
 
-Paper II, II:787 and II:1505 (clause (1) of `thm:tailored_MIP*=RE`): a language is in `TMIP*` when
-a polynomial-time procedure presents, on every input `z`, a tailored game `G_z`, sampling a
-question pair and evaluating the canonical decider in time `poly(|z|)`, with a perfect ZPC strategy
-on the members and value at most `1/2` off them. `MIPRE.Tailored.TMIPStarComputable`
-(`Tailored/Class.lean`) is the computable version, with `G_z` an explicit description computed
-with no time bound; this file is the class itself, as `Foundations/ClassMIPStar.lean` is for
-`MIP*`.
+Paper II (arXiv:2501.00173, Theorem 2.31) specifies polynomial-time question
+sampling and canonical decision for tailored games. Its soundness uses the
+synchronous quantum value (Definition 2.21). The Lean variant bounds the value
+over all finite-dimensional tensor-product strategies for nonmembers.
+`MIPRE.Tailored.TMIPStarComputable` in `Tailored/Class.lean` uses the same soundness
+clause with a computable map to explicit game descriptions.
 
 ## The reading
 
@@ -43,7 +42,8 @@ for tailored normal form verifiers, is `Tailored/CanonicalCost.lean`'s; no state
 it.
 
 `TMIPStar L`: some polynomial-time tailored verifier is efficient on every input, its doubled game
-has a perfect ZPC strategy on the members of `L`, and its game has value at most `1/2` off them.
+has a perfect ZPC strategy on the members of `L`, and its full tensor-product quantum value is
+at most `1/2` for nonmembers.
 The completeness clause is read on the doubled game, as `TailoredVerifier.HasPerfectZPC` reads
 the paper's for tailored normal form verifiers and `TailoredGapCompression.completeness`
 transports it. `Tailored/ClassPolyTab.lean` puts the class inside the computable one, hence in
@@ -167,9 +167,10 @@ theorem consOf_eq {z x y aR bR : BitStr} (hx : V.LenDefined z x) (hy : V.LenDefi
 
 end TPolyVerifier
 
-/-- **`TMIP*`, the paper's class** (II:787). A language `L` is in it if some polynomial-time
-tailored verifier is efficient on every input, its doubled game has a perfect ZPC strategy on the
-members of `L`, and its game has value at most `1/2` off them. -/
+/-- The polynomial-time tailored class with full tensor-product soundness. An efficient
+verifier provides a perfect ZPC strategy in the doubled game for members of `L` and value at most
+`1/2` over all finite-dimensional tensor-product strategies for nonmembers. Paper II uses
+synchronous soundness in Definition 2.21 and Theorem 2.31 (arXiv:2501.00173). -/
 def TMIPStar (L : Set BitStr) : Prop :=
   ∃ V : TPolyVerifier, (∀ z, V.Efficient z) ∧
     ∀ z, (z ∈ L → (V.tgame z).doubled.HasPerfectZPC) ∧ (z ∉ L → (V.tgame z).valStar ≤ 1 / 2)

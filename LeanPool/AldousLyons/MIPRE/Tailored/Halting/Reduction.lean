@@ -15,9 +15,9 @@ public import LeanPool.AldousLyons.MIPRE.Foundations.Cost.Universal
 /-!
 # The halting problem reduces to tailored games
 
-Paper II, II:1505 (`thm:tailored_MIP*=RE`), from a tailored gap compression: the statement
-`TailoredGameValue.TailoredHaltingReduction` of `MIPRE/TailoredGameValue.lean`, which mentions
-Mathlib alone.
+Tailored gap compression gives the computable synchronous-value formulation
+`TailoredGameValue.TailoredHaltingReduction` of Paper II's reduction (arXiv:2501.00173,
+Theorems 1.1 and 2.31). The bound here is the non-strict one-half bound of Theorem 1.1.
 
 The reduction sends a machine `M` to the tabulation, at the level `C`, of the tailored halting
 verifier `V^{M,λ}` with the search program of `Tailored/Halting/Search.lean` and
@@ -156,9 +156,8 @@ theorem tailored_halting_reduction_quantum_of (TG : TailoredGapCompression ℓ) 
     fun c => ⟨fun h => Halting.hasPerfectZPC_gameOf TG U UT _ ((hspec c).2 h),
       fun h => Halting.quantumValue_gameOf_le TG U UT _ fun h' => h ((hspec c).1 h')⟩⟩
 
-/-- **`thm:tailored_MIP*=RE` from tailored compression** (II:1505): a tailored gap compression
-gives `TailoredGameValue.TailoredHaltingReduction`, the synchronous value being at most the
-quantum value. -/
+/-- A tailored gap compression proves the computable synchronous-value formulation of the
+halting reduction. The soundness bound follows from the bound on the full tensor-product value. -/
 theorem tailored_halting_reduction_of (TG : TailoredGapCompression ℓ) :
     TailoredHaltingReduction := by
   obtain ⟨g, hg, hgap⟩ := tailored_halting_reduction_quantum_of TG

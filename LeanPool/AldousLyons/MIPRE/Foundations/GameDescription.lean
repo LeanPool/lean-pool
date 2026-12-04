@@ -134,9 +134,9 @@ theorem bddAbove_range_strategyValue (g : GameData) :
 theorem gameValue_nonneg (g : GameData) : 0 ≤ gameValue g.toGame :=
   Real.iSup_nonneg fun S => g.strategyValue_nonneg S
 
-/-- **The two synchronous values agree.** `HaltingGameValue.gameValue`, the value in which the
-headline `HaltingGameValue.halting_reduces_to_gameValue` is stated, is `MIPRE.syncValue` of the
-same description read in the foundations. -/
+/-- `HaltingGameValue.gameValue`, used by the specification
+`HaltingGameValue.HaltingReducesToGameValue`, agrees with `MIPRE.syncValue` for the same
+description read in the foundations. -/
 theorem gameValue_eq_syncValue (g : GameData) :
     gameValue g.toGame = MIPRE.syncValue g.syncGame := by
   apply le_antisymm

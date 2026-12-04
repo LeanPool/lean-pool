@@ -28,9 +28,9 @@ Blueprint `def:re`, `def:core`, `def:mipstar-computable`, `def:mipco`, and the e
   descriptions. The paper's definition asks for a polynomial-time verifier (a sampler and a
   decider running in time polynomial in `|x|`); the class it defines is contained in this one,
   since a polynomial-time verifier is in particular a computable map to the finite game it
-  describes (`MIPStar.toComputable`, `ClassMIPStarTab.lean`). The computable version is the
-  one the Lean main statement uses (`HaltingGameValue.halting_reduces_to_gameValue`), and the
-  inclusion in `RE` proved here for the larger class implies it for the smaller.
+  describes (`MIPStar.toComputable`, `ClassMIPStarTab.lean`). The specification
+  `HaltingGameValue.HaltingReducesToGameValue` also uses a computable map. The inclusion
+  in `RE` proved here for the larger class implies it for the smaller.
 * `MIPClass.isRE`: `MIPClass ω ⊆ RE` when the value is r.e. from below (`ValueModel.LowerRE`),
   at the threshold `1/2`: under the promise, `x ∈ L ↔ val(G_x) > 1/2`. At `tensor`
   (`ValueModel.tensor_lowerRE`, from `lem:value-lower-approx`) this is `MIP* ⊆ RE`.

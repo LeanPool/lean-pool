@@ -86,15 +86,14 @@ transfer from those fields alone, in any model in which compression is sound
 (`GapCompression.Sound ω`), so that the construction (`Halting/CompressorProgram.lean`) owes the
 fields and nothing that would come out in a proof later.
 
-## What this is not
+## Quantum and synchronous values
 
 `halting_reduction` concludes in `val*`: the quantum value of the game is `1`, respectively at
 most `1/2`. The blueprint's item 1 says more — the witness is a value-`1` *PCC* strategy, so
-`synval = val* = 1` — and the headline `HaltingGameValue.halting_reduces_to_gameValue` is
-stated in `synval`. The two steps that carry the conclusion there are in Lean and neither is
-part of this assembly: a synchronous strategy transports along a relabeling of the alphabets
-(`MIPRE.syncValue_eq_of_equiv`), and `MIPRE.syncValue` and `HaltingGameValue.gameValue` are the
-same number on the same description (`HaltingGameValue.GameData.gameValue_eq_syncValue`).
+`synval = val* = 1`. The specification `HaltingGameValue.HaltingReducesToGameValue` uses
+`synval`. The theorem `MIPRE.syncValue_eq_of_equiv` transports synchronous strategies
+under alphabet relabeling. The theorem `HaltingGameValue.GameData.gameValue_eq_syncValue`
+identifies the two synchronous values for the same description.
 `MIPRE.Verifier.gameValue_toGame_eq_one` is the two composed, in `Foundations/SyncTransport.lean`.
 
 Both take the tabulation's agreement with `𝒱_n` as the *matching data* — the two alphabet

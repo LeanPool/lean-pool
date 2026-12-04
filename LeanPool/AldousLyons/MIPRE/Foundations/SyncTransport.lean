@@ -18,8 +18,8 @@ public import LeanPool.AldousLyons.MIPRE.Foundations.VerifierValue
 `MIPRE.Verifier.quantumValue_toGame_eq_valStar` (`Foundations/Halting/Enumerate.lean`) carries
 `val*` from `𝒱_n` to a game description tabulating it. This file is its synchronous counterpart,
 which is what blueprint `thm:halting` item 1 needs: the witness there is a value-`1` *PCC*
-strategy, so the conclusion is about the synchronous value, and the headline
-`HaltingGameValue.halting_reduces_to_gameValue` is stated in `HaltingGameValue.gameValue`.
+strategy, so the conclusion uses the synchronous value `HaltingGameValue.gameValue`.
+This is the value in the specification `HaltingGameValue.HaltingReducesToGameValue`.
 
 A game description denotes a *synchronous* game by construction, so it can match `V.game n T`
 itself only where `𝒱_n` is synchronous (`MIPRE.Verifier.isSynchronousAt_of_game_matches`) —

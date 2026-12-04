@@ -11,15 +11,15 @@ public import LeanPool.AldousLyons.MIPRE.Tailored.Halting.Reduction
 public import LeanPool.AldousLyons.MIPRE.Foundations.Halting.Corollaries
 
 /-!
-# The class `TMIP*`, and `TMIP* = RE` from tailored compression
+# The computable tailored class with tensor-product soundness
 
-Paper II, II:787 and II:6997: the class reading of `thm:tailored_MIP*=RE`, as
-`Foundations/ClassMIPStarComputable.lean` and `Halting/Corollaries.lean` give it for `MIP*`.
+Bowen, Chapman and Vidick's Paper II (arXiv:2501.00173, Definition 2.21 and
+Theorem 2.31) uses the synchronous quantum value. Here soundness bounds the
+supremum over all finite-dimensional tensor-product strategies, as in `MIPStarComputable`.
 
-* `TMIPStarComputable L`: there is a computable map from strings to tailored game descriptions
-  with a perfect ZPC strategy on the members of `L` and quantum value at most `1/2` on the
-  others. This is the computable version of the class, with soundness in the quantum value, as
-  the paper's (II:1505) and `MIPStarComputable`'s are.
+* `TMIPStarComputable L` requires a computable map from strings to tailored game descriptions.
+  The game has a perfect ZPC strategy for members of `L` and full tensor-product quantum value
+  at most `1/2` for nonmembers.
 * `TMIPStarComputable.mipStar`: `TMIP* ⊆ MIP*`. A perfect ZPC strategy gives quantum value `1`
   (`TailoredGameData.HasPerfectZPC.quantumValue_eq_one`), and the conversion to a game
   description keeps the quantum value (`TailoredGameData.quantumValue_toGameData`). Hence
@@ -41,9 +41,10 @@ namespace MIPRE.Tailored
 
 open Cost TailoredGameValue
 
-/-- **`TMIP*`, computable version** (II:787): a language `L` is in `TMIPStarComputable` if there
-is a computable map from strings to tailored game descriptions whose game has a perfect ZPC
-strategy when `x ∈ L` and quantum value at most `1/2` when `x ∉ L`. -/
+/-- The computable tailored class with full tensor-product soundness. The map gives a
+perfect ZPC strategy when `x ∈ L` and quantum value at most `1/2` over all finite-dimensional
+tensor-product strategies when `x ∉ L`. Paper II uses synchronous soundness in Definition 2.21
+and Theorem 2.31 (arXiv:2501.00173). -/
 def TMIPStarComputable (L : Set BitStr) : Prop :=
   ∃ g : BitStr → TailoredGameData, Computable g ∧
     ∀ x, (x ∈ L → (g x).HasPerfectZPC) ∧ (x ∉ L → quantumValue (g x).game ≤ 1 / 2)
@@ -77,8 +78,8 @@ theorem re_subset_tmipStarComputable_of (TG : TailoredGapCompression ℓ) {L : S
   · exact (hgap (r x)).1 ((hrL x).2 hx)
   · exact (hgap (r x)).2 fun hd => hx ((hrL x).1 hd)
 
-/-- **`TMIP* = RE`** (II:787, II:6997), from a tailored gap compression: the two classes
-coincide, as predicates on languages. -/
+/-- A tailored gap compression gives `RE` for the computable tailored class with
+full tensor-product soundness. This is a class variant of Paper II, Theorem 2.31. -/
 theorem tmipStarComputable_eq_re_of (TG : TailoredGapCompression ℓ) :
     TMIPStarComputable = IsRE :=
   funext fun _ => propext ⟨TMIPStarComputable.isRE, re_subset_tmipStarComputable_of TG⟩

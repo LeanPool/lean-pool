@@ -17,7 +17,8 @@ public import LeanPool.AldousLyons.MIPRE.Foundations.Cost.ManyOne
 # `RE ⊆ TMIP*`, and `TMIP* = RE`, for the polynomial-time class
 
 The polynomial-time tailored verifier (`TPolyVerifier`, `Tailored/ClassPoly.lean`) that puts an
-r.e. language `L` in the paper's class `TMIP*` (II:787), for a polynomial-time reduction `R` of
+r.e. language `L` in `TMIPStar`, the class with full tensor-product soundness, given a
+polynomial-time reduction `R` of
 `L` to halting on the empty input (`Cost.exists_polyTime_reduction`): on the input `z` it plays
 the game of the tailored halting verifier `V^{R z, λ(z)}` (`Halting.VT`) at the fixed level `C`,
 with `λ(z) = Λ₀ + 4|R z|` and `Λ₀` the threshold of `lem:lambda` (`Halting.lamThreshold`).
@@ -418,8 +419,8 @@ theorem re_subset_tmipStar_of (TG : TailoredGapCompression ℓ) {L : Set BitStr}
   obtain ⟨h1, h2⟩ := Halting.classTV_values TG U UT R z
   exact ⟨fun hz => h1 ((hR z).2 hz), fun hz => h2 fun h => hz ((hR z).1 h)⟩
 
-/-- **`TMIP* = RE`** (II:787, `thm:tailored_MIP*=RE`), for the paper's polynomial-time class,
-from a tailored gap compression. -/
+/-- A tailored gap compression gives `RE` for the polynomial-time tailored class with
+full tensor-product soundness. This is a class variant of Paper II, Theorem 2.31. -/
 theorem tmipStar_eq_re_of (TG : TailoredGapCompression ℓ) : TMIPStar = IsRE :=
   funext fun _ => propext ⟨TMIPStar.isRE, re_subset_tmipStar_of TG⟩
 

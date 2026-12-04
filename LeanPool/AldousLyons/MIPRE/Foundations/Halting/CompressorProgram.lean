@@ -290,9 +290,8 @@ include G U in
 /-- **The headline, conditionally** (blueprint `thm:main` from `thm:compression`): from a
 `GapCompression`, a computable map from machines to game descriptions whose *synchronous* game
 value is `1` when the machine halts on the empty input and at most `1/2` when it does not.
-This is `HaltingGameValue.halting_reduces_to_gameValue` with the compression theorem as a
-hypothesis; `MIPRE/MainTheorem.lean` supplies the compression and proves the unconditional
-statement. -/
+This derives the specification `HaltingGameValue.HaltingReducesToGameValue` from
+the compression and machine data. The tailored reduction is proved in `TailoredMIP.lean`. -/
 theorem halting_reduces_to_gameValue_of :
     ∃ g : Nat.Partrec.Code → HaltingGameValue.GameData, Computable g ∧
       ∀ pc : Nat.Partrec.Code,

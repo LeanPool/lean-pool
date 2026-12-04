@@ -12,12 +12,13 @@ public import Mathlib.Computability.PartrecCode
 public import LeanPool.AldousLyons.MIPRE.Tactics
 
 /-!
-# A self-contained statement of Theorem 12.2 of "MIP* = RE"
+# A computable synchronous-game variant of the "MIP* = RE" halting reduction
 
-This file states the main result of the paper "MIP* = RE" (Ji, Natarajan,
-Vidick, Wright, Yuen, arXiv:2001.04383), Theorem 12.2: there is a computable
-map from Turing machines to nonlocal games that sends halting machines to
-games of value 1 and non-halting machines to games of value at most 1/2.
+Theorem 12.6 of Ji, Natarajan, Vidick, Wright and Yuen's "MIP* = RE"
+(arXiv:2001.04383v4) gives a polynomial-time halting reduction with a
+perfect PCC strategy in the halting case and a quantum-value bound of
+`1/2` otherwise. This file defines the computable synchronous-game variant.
+It uses synchronous values and requires a computable map.
 
 All definitions are given from scratch on top of Mathlib only:
 
@@ -192,7 +193,7 @@ noncomputable def toGame (g : GameData) :
 
 end GameData
 
-/-! ## The halting problem and Theorem 12.2 -/
+/-! ## The halting problem and the synchronous variant of Theorem 12.6 -/
 
 /-- The program `c` halts on the empty input. (`Nat.Partrec.Code` is
 Mathlib's Gödel numbering of partial recursive functions, an equivalent
@@ -200,19 +201,18 @@ model of computation to Turing machines; the empty input is encoded by
 `0`.) -/
 def HaltsOnEmptyInput (c : Nat.Partrec.Code) : Prop := (c.eval 0).Dom
 
-/-- **Theorem 12.2 of "MIP* = RE"** (arXiv:2001.04383), stated with respect
-to the synchronous game value and with "polynomial-time" relaxed to
-"computable": there is a computable map from Turing machines to nonlocal
-games such that
+/-- **Computable synchronous-game variant of "MIP* = RE", Theorem 12.6**
+(arXiv:2001.04383v4). The reduction is a computable map from Turing
+machines to nonlocal games with these properties.
 
 1. (completeness) if the machine halts on the empty input then the game has
    synchronous value `1`, and
 2. (soundness) if the machine does not halt on the empty input then the
    synchronous value of the game is at most `1/2`.
 
-This is the statement. Its proof, `HaltingGameValue.halting_reduces_to_gameValue` in
-`MIPRE/MainTheorem.lean`, needs the whole formalization, so it cannot live in this file, which
-imports Mathlib only; that file proves exactly this proposition. -/
+The generic reduction in `Foundations/Halting/CompressorProgram.lean` derives this
+specification from gap compression. The public import proves the tailored halting reduction in
+`TailoredMIP.lean`. -/
 def HaltingReducesToGameValue : Prop :=
   ∃ g : Nat.Partrec.Code → GameData, Computable g ∧
     ∀ c : Nat.Partrec.Code,
