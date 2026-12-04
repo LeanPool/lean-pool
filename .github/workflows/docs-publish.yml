@@ -251,13 +251,53 @@ jobs:
       stage: '4'
       build_revision: ${{ needs.prepare.outputs.build_revision }}
       previous_complete: ${{ needs.analysis_3.outputs.complete }}
+  analysis_5:
+    needs:
+    - prepare
+    - analysis_4
+    uses: ./.github/workflows/docs-build.yml
+    with:
+      phase: analysis
+      stage: '5'
+      build_revision: ${{ needs.prepare.outputs.build_revision }}
+      previous_complete: ${{ needs.analysis_4.outputs.complete }}
+  analysis_6:
+    needs:
+    - prepare
+    - analysis_5
+    uses: ./.github/workflows/docs-build.yml
+    with:
+      phase: analysis
+      stage: '6'
+      build_revision: ${{ needs.prepare.outputs.build_revision }}
+      previous_complete: ${{ needs.analysis_5.outputs.complete }}
+  analysis_7:
+    needs:
+    - prepare
+    - analysis_6
+    uses: ./.github/workflows/docs-build.yml
+    with:
+      phase: analysis
+      stage: '7'
+      build_revision: ${{ needs.prepare.outputs.build_revision }}
+      previous_complete: ${{ needs.analysis_6.outputs.complete }}
+  analysis_8:
+    needs:
+    - prepare
+    - analysis_7
+    uses: ./.github/workflows/docs-build.yml
+    with:
+      phase: analysis
+      stage: '8'
+      build_revision: ${{ needs.prepare.outputs.build_revision }}
+      previous_complete: ${{ needs.analysis_7.outputs.complete }}
   analysis_complete:
-    needs: analysis_4
+    needs: analysis_8
     runs-on: ubuntu-latest
     steps:
     - name: Require complete analysis before rendering
       env:
-        COMPLETE: ${{ needs.analysis_4.outputs.complete }}
+        COMPLETE: ${{ needs.analysis_8.outputs.complete }}
       run: |
         if [ "$COMPLETE" != true ]; then
           echo "::error::Documentation analysis remains incomplete; verified progress is saved for the next run."

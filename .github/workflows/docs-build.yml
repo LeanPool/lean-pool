@@ -104,9 +104,10 @@ jobs:
       id: analysis
       if: inputs.phase == 'analysis'
       # Complete stages are skipped, so a long allowance only costs time when a
-      # toolchain or dependency change restarts every project. Hosted runners
-      # analyze 60 to 75 modules a minute, so four stages of 210 minutes cover
-      # about 55,000 modules; progress is saved after each.
+      # toolchain or dependency change restarts every project. A stage of 210
+      # minutes analyzes about 15,000 modules (20,198, 14,841 and 15,998 on
+      # 2026-12-03), so the eight stages of docs-publish.yml cover about 120,000;
+      # the pool had 63,668 on 2026-12-04. Progress is saved after each.
       run: PYTHONPATH=python python3 -m lean_pool.documentation batch --seconds 12600 --lake /home/runner/.elan/bin/lake
     # A stage that fails on one module still saves the batches that finished
     # (`resumable`), so the next run does not analyze the whole pool again.
