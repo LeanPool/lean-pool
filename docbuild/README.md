@@ -69,7 +69,7 @@ the stage, which then saves no checkpoint. Every saved database passes SQLite
 integrity and WAL checks. Checkpoint keys include the run, attempt and stage;
 cache maintenance retains the latest saved main checkpoint.
 
-If all four allowances are used, the run reports failure and leaves the site
+If all eight allowances are used, the run reports failure and leaves the site
 unchanged. The next daily or manually dispatched run resumes saved progress.
 Repeated no-progress failures require diagnosis rather than repeated retries.
 

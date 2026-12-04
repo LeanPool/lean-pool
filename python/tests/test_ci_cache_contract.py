@@ -117,6 +117,11 @@ def test_documentation_analysis_stages_form_one_chain() -> None:
     assert gate["needs"] == stages[-1]
     (check,) = gate["steps"]
     assert check["env"] == {"COMPLETE": complete(stages[-1])}
+    # The guide tells a maintainer when a run has used every stage.
+    count = {8: "eight"}[len(stages)]
+    guide = (WORKFLOWS.parents[1] / "docbuild/README.md").read_text()
+    assert f"{count.capitalize()} sequential analysis stages" in guide
+    assert f"If all {count} allowances are used" in guide
 
 
 def test_single_and_sharded_builds_use_validation_cache() -> None:
