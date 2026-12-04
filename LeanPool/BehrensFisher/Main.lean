@@ -25,12 +25,10 @@ public import LeanPool.BehrensFisher.Student
   measurability of `d*`, by Taraldsen's argument (Tonelli and sections).
 * `BehrensFisher.behrensFisher_conservative_samples` — **the main result**: for independent
   normal samples `Y_i = (Y_{i1}, …, Y_{in_i})`, `n_i ≥ 2`, from `N(μ_i, σ_i²)`, the fiducial
-  interval `∑ a_i xbar_i ± d*(S)` for `θ = ∑ a_i μ_i` has coverage at least `1 - ε`, for every
-  finite
-  number of groups, every linear combination `a`, all `σ_i > 0` and all `ε > 0`.
-  The conclusion is `MeasurableSet E ∧ ENNReal.ofReal (1 - ε) ≤ P E` for the coverage event `E`:
-  the event is measurable, so `P E` is its probability (not an outer measure) and coverage is
-  stated directly.
+  interval `∑ a_i xbar_i ± d*(S)` for `θ = ∑ a_i μ_i` has measurable coverage event `E`.
+  For any finite collection of groups, coefficients `a` and positive `σ_i`, Taraldsen's
+  normal-sample result gives `1 - ε` as a lower bound for coverage when `0 < ε < 1`.
+  The Lean bound `ENNReal.ofReal (1 - ε) ≤ P E` also covers `ε ≥ 1`, where its left side is zero.
 * `BehrensFisher.behrensFisher_interval_samples`, `BehrensFisher.behrensFisher_lowerBound_samples`
   — the same with the event written as `θ ∈ [∑ a_i xbar_i - d*(S), ∑ a_i xbar_i + d*(S)]` and
   `θ ∈ [∑ a_i xbar_i - d₊(S), ∞)`.
@@ -141,8 +139,9 @@ lemma threshold_max_eq (ν : ι → ℕ) (ε : ℝ) (s : ι → ℝ) :
 For independent groups with sample means `xbar_i ~ N(μ_i, σ_i²/n_i)` and sample standard deviations
 `s_i ≥ 0`, `(n_i-1) s_i²/σ_i² ~ χ²_{n_i-1}`, `xbar_i ⊥ s_i`, `n_i ≥ 2`, `σ_i > 0`, and any
 coefficients `a_i`, the fiducial interval `∑ a_i xbar_i ± d*(S)`, `S_i = |a_i| s_i / √n_i`, covers
-`θ = ∑ a_i μ_i` with probability at least `1 - ε`, for every `ε > 0`: the coverage event is
-measurable (Lemma 1) and its probability is at least `1 - ε`. -/
+`θ = ∑ a_i μ_i` with probability at least `1 - ε` for the published range `0 < ε < 1`.
+The coverage event is measurable, and the Lean statement also covers `ε ≥ 1`, in which case
+`ENNReal.ofReal (1 - ε)` is zero. -/
 theorem behrensFisher_conservative {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P]
     (n : ι → ℕ) (hn : ∀ i, 2 ≤ n i)
@@ -225,11 +224,10 @@ lemma sufficient_of_samples (hn : ∀ i, 2 ≤ n i) (hσ : ∀ i, σ i ≠ 0)
 be independent samples, `Y_{ij}` i.i.d. `N(μ_i, σ_i²)` with `σ_i > 0` and `n_i ≥ 2`, with sample
 means `xbar_i` and sample standard deviations `s_i` (divisor `n_i - 1`).  For any linear combination
 `θ = ∑ a_i μ_i`, the fiducial interval `∑ a_i xbar_i ± d*(S)`, `S_i = |a_i| s_i / √n_i`, where
-`d*` is
-the `(1-ε)`-quantile of `|∑ S_i T_i|` for independent `T_i ~ t_{n_i-1}`, covers `θ` with
-probability at least `1 - ε`, for every `ε > 0` and every value of the unknown variances.
-The coverage event is measurable (first part), so the second part is a statement about its
-probability, `pr(|∑ a_i xbar_i - θ| ≤ d*(S)) ≥ 1 - ε`, as in Taraldsen's paper. -/
+`d*` is the `(1-ε)`-quantile of `|∑ S_i T_i|` for independent `T_i ~ t_{n_i-1}`, covers `θ`
+with probability at least `1 - ε` for `0 < ε < 1` and every value of the unknown variances, as
+in Taraldsen's paper. The coverage event is measurable. The Lean statement also covers
+`ε ≥ 1`, where `ENNReal.ofReal (1 - ε)` is zero. -/
 theorem behrensFisher_conservative_samples (hn : ∀ i, 2 ≤ n i) (hσ : ∀ i, σ i ≠ 0) (a : ι → ℝ)
     (hYm : ∀ i, Measurable (Y i)) (hindep : iIndepFun Y P)
     (hY : ∀ i, HasLaw (Y i) (Measure.pi fun _ => gaussianReal (μ i) (σ i ^ 2)) P)
@@ -267,8 +265,8 @@ theorem behrensFisher_conservative_oneSided_samples (hn : ∀ i, 2 ≤ n i) (hσ
 
 /-- **Coverage of the fiducial interval, from the raw samples.**  The event
 `θ ∈ [∑ a_i xbar_i - d*(S), ∑ a_i xbar_i + d*(S)]`, `θ = ∑ a_i μ_i`, is measurable and has
-probability
-at least `1 - ε`. -/
+probability at least `1 - ε` for `0 < ε < 1`, the range of Taraldsen's normal-sample result.
+For `ε ≥ 1` the formal lower bound `ENNReal.ofReal (1 - ε)` is zero. -/
 theorem behrensFisher_interval_samples (hn : ∀ i, 2 ≤ n i) (hσ : ∀ i, σ i ≠ 0) (a : ι → ℝ)
     (hYm : ∀ i, Measurable (Y i)) (hindep : iIndepFun Y P)
     (hY : ∀ i, HasLaw (Y i) (Measure.pi fun _ => gaussianReal (μ i) (σ i ^ 2)) P)

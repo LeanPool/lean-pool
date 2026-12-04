@@ -58,8 +58,9 @@ noncomputable def threshold (N : ℝ → ℝ) (ν : Measure (ι → ℝ)) (a : �
 noncomputable def studentTVec (ν : ι → ℕ) : Measure (ι → ℝ) :=
   Measure.pi fun i => TauCeti.Probability.studentTMeasure (ν i)
 
-/-- **The fiducial half-width** `d*(s)`: the `(1-ε)`-quantile of `|∑ s_i T_i|`, with
-`T_i ~ t_{ν_i}` independent (Taraldsen (3) with `X_i/S_i` the Student pivots).
+/-- **The fiducial half-width** `d*(s)`: for `0 < ε < 1`, the `(1-ε)`-quantile of
+`|∑ s_i T_i|`, with `T_i ~ t_{ν_i}` independent (Taraldsen (3) with `X_i/S_i` the Student pivots).
+For `ε ≥ 1` the half-width is zero, since every nonnegative threshold qualifies.
 The two-sided fiducial interval for `θ = ∑ a_i μ_i` is `∑ a_i xbar_i ± d*(S)`,
 `S_i = |a_i| s_i / √n_i`. -/
 noncomputable def fiducialHalfWidth (ν : ι → ℕ) (ε : ℝ) (s : ι → ℝ) : ℝ :=

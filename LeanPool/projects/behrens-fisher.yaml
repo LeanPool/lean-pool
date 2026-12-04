@@ -40,8 +40,10 @@ main_results:
   informal: For finitely many independent normal samples with at least two
     observations and positive variance per group, the two-sided fiducial interval
     for any linear combination of population means has measurable coverage event
-    and coverage probability at least 1 − ε for every ε > 0.
-  source_ref: Taraldsen (2026), arXiv:2611.06987v2, normal-sample application of Theorem 1 and Proposition 1.
+    and coverage probability at least max(0, 1 − ε) for every ε > 0.
+  source_ref: Taraldsen (2026), arXiv:2611.06987v2, normal-sample application of
+    Theorem 1 and Proposition 1 for 0 < ε < 1. The Lean declaration extends
+    coverage to ε ≥ 1 with a zero lower bound.
 - declaration: BehrensFisher.behrensFisher_lowerBound_samples
   informal: In the same sample model the one-sided lower fiducial bound has
     coverage at least 1 − ε for 0 < ε ≤ 1/2. The Lean statement uses a quantile
