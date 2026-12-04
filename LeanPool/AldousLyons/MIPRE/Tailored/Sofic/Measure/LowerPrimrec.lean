@@ -12,9 +12,10 @@ public import LeanPool.AldousLyons.MIPRE.Tailored.Sofic.Measure.Lower
 /-!
 # The lower approximation is primitive recursive
 
-`primrec_lowerSeq`: the numerators `lowerSeq T t` of Main Theorem I (1) are a primitive recursive
-function of the test and the stage. `mainTheoremI_one` packages clause (1) of Main Theorem I
-(I:592): a primitive recursive dyadic sequence, non-decreasing and tending to the sofic value.
+Paper I (arXiv:2408.00110), Theorem 1.10(1), gives a computable non-decreasing
+approximation to the sofic value. For the test encoding used here, `primrec_lowerSeq`
+gives primitive-recursive dyadic numerators as a function of the test and stage.
+`mainTheoremI_one` combines that bound with monotonicity and convergence.
 -/
 
 @[expose] public section
@@ -180,8 +181,9 @@ theorem primrec_lowerSeq : Primrec₂ lowerSeq := by
   exact (list_foldr (list_map (list_range.comp (succ.comp snd)) hm) (const 0)
     (nat_max.comp (fst.comp snd) (snd.comp snd)).to₂).to₂
 
-/-- **Main Theorem I (1)** (I:592): a primitive recursive sequence of dyadic numbers
-`α T t / 2^t`, non-decreasing in `t`, at most the sofic value and tending to it. -/
+/-- A strengthening of Paper I, Theorem 1.10(1), for this encoding of subgroup tests.
+The dyadic numerators are primitive recursive in the test and stage. The values
+`α T t / 2^t` are non-decreasing and converge to the sofic value from below. -/
 theorem mainTheoremI_one : ∃ α : SubgroupTestData → ℕ → ℕ, Primrec₂ α ∧ ∀ T : SubgroupTestData,
     Monotone (fun t => dyadic (α T t) t) ∧ (∀ t, dyadic (α T t) t ≤ T.valSof) ∧
       Tendsto (fun t => dyadic (α T t) t) atTop (𝓝 T.valSof) :=

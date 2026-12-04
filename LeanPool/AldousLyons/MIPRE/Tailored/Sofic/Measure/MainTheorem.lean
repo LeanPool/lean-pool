@@ -10,14 +10,15 @@ module
 public import LeanPool.AldousLyons.MIPRE.Tailored.Sofic.Measure.UpperPrimrec
 
 /-!
-# Main Theorem I (2), and the refutation of the Aldous–Lyons conjecture
+# The upper ergodic-value approximation and the Aldous–Lyons refutation
 
-`mainTheoremI_two`: a primitive recursive, non-increasing dyadic sequence tending to the ergodic
-value — the running minimum `upperMin` of the upper approximation `upperSeq`, which is at least the
-ergodic value (`valErg_le_upperSeq`) and tends to it (`tendsto_upperSeq`). With Main Theorem I (1)
-and the conjecture this makes the sofic value approximable (`sofValueApproximable_of_aldousLyons`,
-Corollary I:605), and with Main Theorem II and a halting reduction to tailored games it refutes the
-conjecture (`aldous_lyons_false_of`, Corollary I:2144).
+Paper I (arXiv:2408.00110), Theorem 1.10(2), gives a computable non-increasing
+approximation to the ergodic value. For this encoding of subgroup tests, `mainTheoremI_two`
+strengthens it with primitive-recursive dyadic numerators. The running minimum `upperMin`
+uses `upperSeq`, which is at least the ergodic value and tends to it.
+`sofValueApproximable_of_aldousLyons` uses the conjecture to approximate the sofic value
+(Corollary 1.12). `aldous_lyons_false_of` combines the subgroup-test bound with the tailored
+halting reduction to refute the conjecture (Corollary 7.5).
 -/
 
 @[expose] public section
@@ -72,8 +73,9 @@ theorem antitone_upperMin (T : SubgroupTestData) : Antitone fun t => dyadic (upp
     rw [upperMin, dyadic_min_succ]
     exact min_le_left _ _
 
-/-- **Main Theorem I (2)** (I:594): a primitive recursive, non-increasing sequence of dyadic numbers
-`β T t / 2^t` tending to the ergodic value. -/
+/-- A strengthening of Paper I, Theorem 1.10(2), for this encoding of subgroup tests.
+The dyadic numerators are primitive recursive in the test and stage. The values
+`β T t / 2^t` are non-increasing and converge to the ergodic value from above. -/
 theorem mainTheoremI_two : ∃ β : SubgroupTestData → ℕ → ℕ, Primrec₂ β ∧ ∀ T : SubgroupTestData,
     Antitone (fun t => dyadic (β T t) t) ∧ (∀ t, T.valErg ≤ dyadic (β T t) t) ∧
       Tendsto (fun t => dyadic (β T t) t) atTop (𝓝 T.valErg) :=

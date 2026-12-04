@@ -14,8 +14,9 @@ public import LeanPool.AldousLyons.MIPRE.Tactics
 /-!
 # The sofic value is approximable from below (Main Theorem I (1))
 
-Paper I, Main Theorem I clause (1) (I:592) and its proof (I:1148–1168): enumerate the finite
-actions and take the running maximum of their values.
+Theorem 1.10(1) of Paper I (arXiv:2408.00110) computes a lower approximation by enumerating
+finite actions and taking the running maximum of their values. The construction here
+uses a fixed encoding of tests and dyadic approximations.
 
 A finite action is coded by `(N, P)`, `P` the list of the rows `[σ_i(0), …, σ_i(N − 1)]` of its
 permutations (`ActCode`). `ValidC s c` is the decidable condition that a code is one (each row a

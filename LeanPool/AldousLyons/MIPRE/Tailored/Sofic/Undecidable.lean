@@ -33,9 +33,9 @@ namespace MIPRE.Tailored.Sofic
 
 open SubgroupTestValue TailoredGameValue HaltingGameValue
 
-/-- **The two clauses of Main Theorem II** (Theorem I:2126) in the form the corollary uses, for a
-gap function `K` of the answer length: perfect ZPC games have tests of sofic value `1`, and games
-of synchronous value at most `1/2` have tests of sofic value at most `1 − 1/(2K(Λ))`. -/
+/-- The value consequences of Paper I, Theorem 7.3, for a gap function `K` of the
+maximum answer length. Perfect ZPC games have tests of sofic value `1`. A game with
+synchronous value at most `1/2` has a test of sofic value at most `1 − 1/(2K(Λ))`. -/
 structure MainTheoremII (K : ℕ → ℕ) : Prop where
   one_le : ∀ Λ, 1 ≤ K Λ
   complete : ∀ g : TailoredGameData, g.HasPerfectZPC → (assocTest g).valSof = 1

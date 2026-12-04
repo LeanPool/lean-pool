@@ -28,8 +28,17 @@ construction. On `((S_bar, D_bar, λ, τ, β), (n, x, y, a, b))` it
    (`Data.parse`, `Data.toBitsPost`), the four verdicts combined by `andExpr`;
 4. runs `coordBody` on `(k, x, y, parse a, parse b, (D_bar, n, s, B))`.
 
-`prepProg` is steps 1–3, returning the state of the loop or `nil`; its run lemma
-`prepProg_runs` is a straight line of deterministic steps, generated mechanically.
+`prepProg` implements steps 1–3, returning the loop state or `nil`. The pinned upstream
+snapshot contains the Lean program and its evaluation certificate. A standalone generator
+for this fragment was unavailable in that snapshot.
+
+To recreate the prefix, start the ordered environment with `decInput` at index zero.
+Follow the steps above, prepending the head and tail at each `elim` cons arm and the result
+of each `let_` to its body environment. Recompute the zero-based variable indices and
+record the final environment in `prepEnv`. In the current environment the four checks
+use indices `11, 8, 4, 0` in `andExpr` and in its evaluation certificate. Rebuild the
+evaluation steps in `prepProg_prefix` and `prepProg_runs` from this same environment
+trace, then check those lemmas and `prepProg_wellScoped` in Lean.
 -/
 
 @[expose] public section

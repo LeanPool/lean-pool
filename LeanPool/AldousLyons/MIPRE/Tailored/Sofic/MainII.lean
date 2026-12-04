@@ -15,15 +15,17 @@ public import LeanPool.AldousLyons.MIPRE.Tailored.Sofic.Undecidable
 /-!
 # Main Theorem II, and the sofic value is not approximable from a halting reduction
 
-Theorem I:2126 for the tailored games of `MIPRE/TailoredGameValue.lean`, assembled from its two
-halves:
+This file gives a value-level formulation of Paper I, Theorem 7.3
+(arXiv:2408.00110), for the tailored games of `MIPRE/TailoredGameValue.lean`.
 
-* completeness (`valSof_eq_one_of_hasPerfectZPC`): a perfect ZPC strategy lifts to an action of
-  value `1` (`exists_value_one_of_hasPerfectZPC`), and no action has value above `1`;
-* soundness (`gameValue_ge_of_valSof`): an action of value `1 − ε` is perturbed into one passing
-  Checks 1–3 (`exists_checks_of_value`), whose quotient by `J` is a strategy for the game
-  (`gameValue_ge_of_checks`), so the game's synchronous value is at least
-  `1 − 600 (Λ+1)^4 2^{6(Λ+1)} ε`, `Λ` the answer length.
+* A perfect ZPC strategy gives a finite action of value `1`
+  (`exists_value_one_of_hasPerfectZPC`), so the associated test has sofic value `1`.
+* The paper starts from an individual finite action for positive answer length and returns a
+  quantum strategy. The Lean soundness statement `gameValue_ge_of_valSof` starts from the
+  supremum over finite actions and bounds the supremum over synchronous strategies.
+  Perturbation and quotienting give the estimate with positive slack. Passing to the limit
+  gives the loss `600 (Λ+1)^4 2^{6(Λ+1)} ε` for every maximum answer length `Λ`,
+  including zero.
 
 So `MainTheoremII` holds with the gap function `gapK Λ = 600 (Λ+1)^4 2^{6(Λ+1)}`, which is
 primitive recursive, and `not_sofValueApproximable_of` gives `not_sofValueApproximable`: a halting
@@ -71,7 +73,7 @@ theorem valSof_le_one (T : SubgroupTestData) : T.valSof ≤ 1 :=
 
 /-! ## Main Theorem II -/
 
-/-- **Completeness of Main Theorem II** (Theorem I:2126 (1)). -/
+/-- Value consequence of Paper I, Theorem 7.3(1), for the associated subgroup test. -/
 theorem valSof_eq_one_of_hasPerfectZPC (g : TailoredGameData) (h : g.HasPerfectZPC) :
     (assocTest g).valSof = 1 := by
   obtain ⟨σ, hσ⟩ := exists_value_one_of_hasPerfectZPC g h
@@ -81,11 +83,12 @@ theorem valSof_eq_one_of_hasPerfectZPC (g : TailoredGameData) (h : g.HasPerfectZ
   rw [hσ] at this
   exact this
 
-/-- The constant of Main Theorem II's soundness. -/
+/-- The constant in the formalized supremum-level soundness bound. -/
 def CII : ℝ := 600
 
-/-- **Soundness of Main Theorem II** (Theorem I:2126 (2)): a sofic value of at least `1 − ε` gives
-a synchronous value of at least `1 − 600 (Λ+1)^4 2^{6(Λ+1)} ε`. -/
+/-- Supremum formulation of Paper I, Theorem 7.3(2). The hypothesis bounds the sofic value
+from below, and the conclusion bounds the synchronous game value from below. The adjusted loss
+`600 (Λ+1)^4 2^{6(Λ+1)} ε` applies also when the maximum answer length `Λ` is zero. -/
 theorem gameValue_ge_of_valSof (g : TailoredGameData) (ε : ℝ)
     (h : 1 - ε ≤ (assocTest g).valSof) :
     1 - CII * ((g.ansLen : ℝ) + 1) ^ 4 * 2 ^ (6 * (g.ansLen + 1)) * ε ≤ gameValue g.toGame := by
@@ -126,7 +129,7 @@ theorem gameValue_ge_of_valSof (g : TailoredGameData) (ε : ℝ)
 
 /-! ## The gap function -/
 
-/-- The gap function of Main Theorem II: `600 (Λ+1)^4 2^{6(Λ+1)}`. -/
+/-- The gap function in the supremum formulation of Paper I, Theorem 7.3. -/
 def gapK (Λ : ℕ) : ℕ := 600 * (Λ + 1) ^ 4 * 2 ^ (6 * (Λ + 1))
 
 theorem primrec_gapK : Primrec gapK :=
@@ -135,7 +138,7 @@ theorem primrec_gapK : Primrec gapK :=
     (Cost.primrec_nat_pow.comp (Primrec.const 2)
       (Primrec.nat_mul.comp (Primrec.const 6) Primrec.succ))).of_eq fun _ => rfl
 
-/-- **Main Theorem II** (Theorem I:2126), in the form the corollary uses. -/
+/-- The value-gap formulation of Paper I, Theorem 7.3, used in the refutation. -/
 theorem mainTheoremII : MainTheoremII gapK where
   one_le Λ := by
     have : 0 < gapK Λ := by unfold gapK; positivity

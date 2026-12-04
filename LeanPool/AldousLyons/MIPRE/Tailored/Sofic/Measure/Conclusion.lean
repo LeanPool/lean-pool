@@ -13,17 +13,18 @@ public import LeanPool.AldousLyons.MIPRE.Tailored.Sofic.Undecidable
 /-!
 # The Aldous–Lyons conjecture makes the sofic value approximable
 
-Paper I, Corollary I:605 and the deduction of Corollary I:2144. Main Theorem I gives a computable
-sequence increasing to the sofic value (clause (1), `mainTheoremI_one`) and one decreasing to the
-ergodic value (clause (2)). Under the Aldous–Lyons conjecture the two values coincide
+Paper I (arXiv:2408.00110), Corollaries 1.12 and 7.5. Theorem 1.10 gives computable
+sequences increasing to the sofic value (clause (1)) and decreasing to the ergodic value
+(clause (2)). The Lean proofs use dyadic approximations for the project's encoding. Under the
+Aldous–Lyons conjecture the two values coincide
 (`SubgroupTestData.valSof_eq_valErg`), so a search for a stage where the bounds are within
 `1/(k+1)` terminates, and rounding the lower bound up to the grid of step `1/(k+1)` approximates
 the sofic value to within `1/(k+1)` (`sofValueApproximable_of`). With
 `not_sofValueApproximable_of` this refutes the conjecture (`aldous_lyons_false_of_upper`).
 
 Clause (2) enters through `ErgUpperApprox`, the part of it the argument uses: a computable dyadic
-sequence at least the ergodic value and tending to it. `MainTheoremITwo` is clause (2) as the
-paper states it, with the sequence non-increasing.
+sequence at least the ergodic value and tending to it. `MainTheoremITwo` is the computable
+dyadic formulation of Theorem 1.10(2), with monotone decrease to the ergodic value.
 -/
 
 @[expose] public section
@@ -38,8 +39,8 @@ def ErgUpperApprox : Prop :=
   ∃ β : SubgroupTestData → ℕ → ℕ, Computable₂ β ∧ ∀ T : SubgroupTestData,
     (∀ t, T.valErg ≤ dyadic (β T t) t) ∧ Tendsto (fun t => dyadic (β T t) t) atTop (𝓝 T.valErg)
 
-/-- **Main Theorem I (2)** (I:594): a computable non-increasing sequence of dyadic numbers tending
-to the ergodic value. -/
+/-- The computable dyadic formulation of Paper I, Theorem 1.10(2), for the test encoding
+used here. The dyadic values decrease to the ergodic value. -/
 def MainTheoremITwo : Prop :=
   ∃ β : SubgroupTestData → ℕ → ℕ, Computable₂ β ∧ ∀ T : SubgroupTestData,
     Antitone (fun t => dyadic (β T t) t) ∧ Tendsto (fun t => dyadic (β T t) t) atTop (𝓝 T.valErg)
