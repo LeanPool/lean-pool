@@ -17,9 +17,9 @@ public import LeanPool.AldousLyons.MIPRE.Foundations.Introspection.VerifierSourc
 /-!
 # Question reduction for tailored verifiers
 
-`TailoredIntrospection 7` inhabited (blueprint `thm:tailored-qr`, paper II's
-`thm:h_level_question_reduciton`, II:5712, in value form), on Route A of
-`planning/aldous-lyons-track.md`: the tailored presentation of `Introspection.seven`.
+The tailored presentation of `Introspection.seven` supplies `TailoredIntrospection 7`.
+It adapts question reduction (Paper II, Theorem 4.36) with a soundness guarantee for
+the full tensor-product value.
 
 The input's normal form verifier is `C₀ λ`-bounded for a `λ`-bounded input
 (`TailoredVerifier.ofTNFVT_isBounded`), so the output at `λ` is the output tailored verifier

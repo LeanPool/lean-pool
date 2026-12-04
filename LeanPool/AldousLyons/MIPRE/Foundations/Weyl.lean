@@ -151,10 +151,9 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ## The operators
 
-The section's variables are what `Matrix (n → F) (n → F) ℂ` needs in order to exist at all ---
-`DecidableEq (n → F)` for the diagonal and the identity, `Fintype (n → F)` for a matrix product ---
-so the `rfl`-level lemmas below do not each use all of them. The linter is silenced for the
-section rather than `omit`-ed a dozen times. -/
+The matrix diagonal and identity use `DecidableEq (n → F)`, and multiplication uses
+`Fintype (n → F)`. The entrywise lemmas omit instances locally where their statements
+and proofs require fewer assumptions. -/
 
 /-- **The `X`-type Weyl operator**: the shift of the computational basis by `a`. -/
 def wX (a : n → F) : Matrix (n → F) (n → F) ℂ :=

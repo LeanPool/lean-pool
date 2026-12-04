@@ -10,17 +10,16 @@ module
 public import LeanPool.AldousLyons.MIPRE.Tailored.Verifier
 
 /-!
-# Gap-preserving compression of tailored verifiers, as a hypothesis
+# Tailored compression with a tensor-product value gap
 
-Paper II of the Aldous–Lyons track (Bowen–Chapman–Vidick, arXiv:2501.00173), Theorem
-`thm:compression` (II:1852), proved as `thm:h_level_compression` (II:5643), in the value form
-that the paper's Remark II:1876 calls the content of its proofs; the plan is
-`planning/aldous-lyons-track.md`, §4.1 and §4.4. The structure `TailoredGapCompression ℓ` is
-the data the theorem provides, as `MIPRE.GapCompression` is for the existing pipeline; its
-inhabitation is the theorem (Phase 5 of the plan, from the three stage contracts of
-`MIPRE.Tailored.Stages`), and the halting reduction is to consume it (Phase 1).
+`TailoredGapCompression ℓ` is the compression contract used by the formalized halting reduction.
+Soundness preserves a non-strict one-half bound on `valStar`, the supremum over all
+finite-dimensional tensor-product strategies. In Paper II (Bowen, Chapman and Vidick,
+arXiv:2501.00173), Theorems 2.53 and 4.34 bound the entanglement requirements of synchronous
+strategies. Remark 2.55 describes preservation of a strict one-half gap for the synchronous
+quantum value of Definition 2.21. Definition 3.61 defines the paper's non-synchronous value.
 
-What differs from `MIPRE.GapCompression`:
+The contract records the following tailored verifier data and guarantees.
 
 * the verifiers are tailored, so the output has two components depending on `λ` only — the
   sampler `S^λ` and the answer-length calculator `L^λ` — and the compression procedure computes
@@ -30,13 +29,11 @@ What differs from `MIPRE.GapCompression`:
   when the machine has halted, the game accepts every well-formatted answer);
 * the lengths it outputs are bounded (`len_bound`), in place of `output_rejects_long`: the
   canonical decider rejects every answer of another length;
-* completeness is read in perfect Z-aligned permutation strategies commuting along edges
-  (`TailoredVerifier.HasPerfectZPC`), not in PCC strategies;
-* soundness is the value form, as there: `val*(𝒱_{2^n}) ≤ 1/2` gives `val*(𝒱'_n) ≤ 1/2`. The
-  paper states it in entanglement form, `Ent(𝒱'_n, 1/2) ≥ max{Ent(𝒱_{2^n}, 1/2), 2^{2^{λn}-1}}`,
-  which needs the anchored parallel repetition theorem and the almost-synchronous rounding; the
-  plan's §4.1 records why the value form is taken, and how the halting argument then gets its
-  base case from Lin's search branch instead.
+* completeness transports perfect Z-aligned permutation strategies commuting along edges
+  (`TailoredVerifier.HasPerfectZPC`);
+* a tensor-product value at most `1/2` for the input game at index `2^n` gives the same bound
+  for the output game at index `n`. The halting argument uses the search verifier in
+  `Tailored/Halting/Search.lean` for its base case.
 
 The level `ℓ` is a parameter: the fixed point of the halting protocol has input and output at
 the same level, that of `S^λ`.
@@ -48,9 +45,8 @@ namespace MIPRE.Tailored
 
 open Cost
 
-/-- **Gap-preserving compression of tailored verifiers** (II:1852, value form): the data of a
-compression procedure together with the guarantees of the theorem. An instance of this
-structure is the theorem. -/
+/-- Tailored compression preserving a non-strict one-half gap in the full tensor-product
+value. Paper II's Theorems 2.53 and 4.34 give the synchronous entanglement guarantees. -/
 structure TailoredGapCompression (ℓ : ℕ) where
   /-- The universal constant above which the guarantees hold. -/
   C₀ : ℕ
@@ -91,8 +87,9 @@ structure TailoredGapCompression (ℓ : ℕ) where
   strategy commuting along edges for `𝒱_{2^n}` gives one for `𝒱'_n`. -/
   completeness : ∀ (V : TailoredVerifier ℓ) (lam n : ℕ), V.IsBounded lam → C₀ ≤ n →
     V.HasPerfectZPC (2 ^ n) → (output V.progs lam).HasPerfectZPC n
-  /-- **Soundness**, value form. For a `λ`-bounded input and `n ≥ C₀`: `val*(𝒱_{2^n}) ≤ 1/2`
-  implies `val*(𝒱'_n) ≤ 1/2`. -/
+  /-- For a `λ`-bounded input and `n ≥ C₀`, preserve the non-strict one-half bound from
+  index `2^n` to index `n`. Both values range over all finite-dimensional tensor-product
+  strategies. -/
   soundness : ∀ (V : TailoredVerifier ℓ) (lam n : ℕ), V.IsBounded lam → C₀ ≤ n →
     V.valStar (2 ^ n) ≤ 1 / 2 → (output V.progs lam).valStar n ≤ 1 / 2
 

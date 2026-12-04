@@ -13,14 +13,14 @@ public import LeanPool.AldousLyons.MIPRE.Foundations.Pipeline.Compress
 /-!
 # Tailored compression from its three stages
 
-Phase 5 of `planning/aldous-lyons-track.md`; paper II, `thm:h_level_compression` (II:5643), in
-value form. `TailoredGapCompression.ofTailoredPipeline` composes question reduction
-(`TailoredIntrospection 7`), answer reduction (`TailoredAnswerReduction 5`) and parallel
-repetition (`TailoredRepetition 7`) into a `TailoredGapCompression 7`, along the route of the
-existing pipeline's `GapCompression.ofPipeline` (`MIPRE/Foundations/Pipeline/Compress.lean`),
-whose margins (`MIPRE/Foundations/Pipeline/Margin.lean`) it reuses.
+`TailoredGapCompression.ofTailoredPipeline` composes question reduction, answer reduction
+and repetition to preserve a non-strict one-half bound on the full tensor-product value.
+Paper II (arXiv:2501.00173, Theorem 4.34) composes its stages to bound the entanglement
+requirements of synchronous strategies and outputs a level-five verifier. The Lean pipeline
+uses successive levels five and seven and gives the compression contract at level seven.
+It reuses the margins of `GapCompression.ofPipeline` from the general game pipeline.
 
-What differs from the existing composition:
+The parameter accounting also tracks the three tailored verifier programs.
 
 * every verifier has three programs, so the size parameter `σ(λ)` dominates the sizes of the
   introspective sampler, answer-length calculator and linear-constraints processor, and the
@@ -572,9 +572,9 @@ theorem output_valStar_le (V : TailoredVerifier 7) (lam n : ℕ) (hB : V.IsBound
 end Compose
 
 open Compose in
-/-- **Tailored compression from its stages** (paper II, `thm:h_level_compression`, II:5643,
-value form): a `TailoredIntrospection 7`, a `TailoredAnswerReduction 5` and a
-`TailoredRepetition 7` give a `TailoredGapCompression 7`. -/
+/-- Compose question reduction, answer reduction and repetition to preserve a non-strict
+one-half gap in the full tensor-product quantum value. Paper II, Theorem 4.34 compares
+synchronous entanglement requirements. -/
 noncomputable def TailoredGapCompression.ofTailoredPipeline (I : TailoredIntrospection 7)
     (A : TailoredAnswerReduction 5) (R : TailoredRepetition 7) : TailoredGapCompression 7 where
   C₀ := Compose.C₀ I A R

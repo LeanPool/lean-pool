@@ -15,12 +15,12 @@ public import LeanPool.AldousLyons.MIPRE.Foundations.Pipeline.Repetition
 /-!
 # The three stages of tailored compression, as hypotheses
 
-Paper II of the Aldous–Lyons track (Bowen–Chapman–Vidick, arXiv:2501.00173): question reduction
-(`thm:h_level_question_reduciton`, II:5712), answer reduction (`thm:main_ans_red`, II:6883) and
-parallel repetition (`thm:repetition`, II:11103), each in value form; the plan is
-`planning/aldous-lyons-track.md`, §4 and §5. Each structure is the data its theorem provides,
-in the vocabulary of `MIPRE.Introspection`, `MIPRE.AnswerReduction` and `MIPRE.Repetition` —
-the same parameters, budgets and soundness losses — with tailored verifiers in and out:
+The three tailored verifier contracts adapt Paper II (Bowen, Chapman and Vidick,
+arXiv:2501.00173, Theorems 4.36, 5.1 and 6.1). The paper's stage conclusions use
+synchronous entanglement requirements. The Lean contracts express soundness using
+`valStar`, the supremum over all finite-dimensional tensor-product strategies. The
+pipeline uses the parameters, budgets and soundness losses in `MIPRE.Introspection`,
+`MIPRE.AnswerReduction` and `MIPRE.Repetition`.
 
 * the output's answer-length calculator is part of the data, as a function of the parameters
   (the paper's `A^λ_qr` and `A_ar` depend on `λ` only, II:5712 and II:6883) or, for repetition,
@@ -34,9 +34,7 @@ the same parameters, budgets and soundness losses — with tailored verifiers in
   linear-constraints processor reads the coordinates' lengths from the input's calculator
   (II:11464–11516).
 
-These are the Phase 0 contracts, written before any construction; the stages that inhabit
-them (Phases 2–4) may revise them, as the existing contracts were revised when theirs were
-built. `TailoredGapCompression.ofTailoredPipeline`, their composition, is Phase 5.
+The composition `TailoredGapCompression.ofTailoredPipeline` combines the three contracts.
 -/
 
 @[expose] public section
@@ -45,12 +43,10 @@ namespace MIPRE.Tailored
 
 open Cost
 
-/-- **Question reduction** (II:5712) for `ℓ`-level tailored inputs, in value form. On the
-plan's Route A its inhabitant is a tailored presentation of the repository's introspection
-verifier (`MIPRE.Introspection.seven`), applied to the input padded to constant lengths
-(II:6219): the same sampler, an answer-length calculator reading the question's type, and a
-linear-constraints processor whose constraints accept exactly what the introspective decider
-accepts. -/
+/-- Question reduction for `ℓ`-level tailored inputs with tensor-product soundness.
+It adapts Paper II, Theorem 4.36. The construction presents `MIPRE.Introspection.seven`
+with an answer-length calculator and a linear-constraints processor that implements the
+introspective decider. -/
 structure TailoredIntrospection (ℓ : ℕ) where
   /-- The constant `a` of the soundness loss, normalized to `a ≥ 1`. -/
   a : ℝ
@@ -88,16 +84,15 @@ structure TailoredIntrospection (ℓ : ℕ) where
   /-- **Completeness.** For a `λ`-bounded input. -/
   completeness : ∀ (V : TailoredVerifier ℓ) (lam n : ℕ), V.IsBounded lam →
     V.HasPerfectZPC (2 ^ n) → (output V.progs lam).HasPerfectZPC n
-  /-- **Soundness.** For a `λ`-bounded input and `n ≥ 1`: `val*(𝒱^intro_n) > 1 - ε` gives
-  `val*(𝒱_{2^n}) ≥ 1 - δ(ε, n)`. -/
+  /-- For a `λ`-bounded input and `n ≥ 1`, transfer a tensor-product value above
+  `1 - ε` in the output game to a value at least `1 - δ(ε, n)` in the input game. -/
   soundness : ∀ (V : TailoredVerifier ℓ) (lam n : ℕ) (ε : ℝ), V.IsBounded lam → 1 ≤ n →
     0 < ε → 1 - ε < (output V.progs lam).valStar n →
     1 - Introspection.delta a b lam n ε ≤ V.valStar (2 ^ n)
 
-/-- **Answer reduction** (II:6883) for `ℓ`-level tailored inputs, in value form: the paper's
-tailored PCP (purification, oracularization, triangulation, decoupling, the output indicator
-and its decoupled Cook–Levin description, the low-degree test), with the parameters
-`(λ, μ, σ)` and the budgets of `MIPRE.AnswerReduction`. -/
+/-- Answer reduction for `ℓ`-level tailored inputs with tensor-product soundness. It
+adapts the tailored PCP construction of Paper II, Theorem 5.1, with the parameters and
+budgets of `MIPRE.AnswerReduction`. -/
 structure TailoredAnswerReduction (ℓ : ℕ) where
   /-- The constant `a` of the soundness loss, normalized to `a ≥ 1`. -/
   a : ℝ
@@ -146,8 +141,8 @@ structure TailoredAnswerReduction (ℓ : ℕ) where
   completeness : ∀ (V : TailoredVerifier ℓ) (lam mu sigma n : ℕ), C ≤ n → 1 ≤ lam → 1 ≤ mu →
     V.Within n (AnswerReduction.inBudget lam mu n) → V.size ≤ sigma →
     V.HasPerfectZPC n → (output V lam mu sigma).HasPerfectZPC n
-  /-- **Soundness**, for `n ≥ max C 2` and `λ ≥ 1`: `val*(𝒱^ans_n) > 1 - ε` gives
-  `val*(𝒱_n) ≥ 1 - δ(ε, n)`. -/
+  /-- For `n ≥ max C 2` and `λ ≥ 1`, transfer a tensor-product value above
+  `1 - ε` in the answer-reduced game to a value at least `1 - δ(ε, n)` in the input game. -/
   soundness : ∀ (V : TailoredVerifier ℓ) (lam mu sigma n : ℕ) (ε : ℝ), C ≤ n → 2 ≤ n →
     1 ≤ lam → V.Within n (AnswerReduction.inBudget lam mu n) → V.size ≤ sigma → 0 < ε →
     1 - ε < (output V lam mu sigma).valStar n →
@@ -164,12 +159,10 @@ abbrev arg (lam tau n : ℕ) (R : Budget) (s : ℕ) : ℕ :=
 
 end TailoredRepetition
 
-/-- **Parallel repetition** (II:11103) of `ℓ`-level tailored verifiers, in value form and
-direct rather than anchored: `k(n) = Repetition.reps λ τ n` independent copies, the lengths
-added coordinate by coordinate, the constraints of each coordinate padded with zeros to the
-whole answer (II:11464–11516), and the soundness of the vendored direct repetition theorem
-(`MIPRE.Repetition.quantumValue_repeat_le`). The paper's anchored, entanglement-preserving
-form is not needed on the plan's route (§4.1). -/
+/-- Direct parallel repetition of `ℓ`-level tailored verifiers with tensor-product
+soundness. The contract uses `Repetition.reps λ τ n` independent copies and
+`MIPRE.Repetition.quantumValue_repeat_le`. Paper II's analogous construction uses
+anchoring and bounds synchronous entanglement in Theorem 6.1. -/
 structure TailoredRepetition (ℓ : ℕ) where
   /-- The constant of the soundness exponent. -/
   c : ℝ
@@ -217,9 +210,10 @@ structure TailoredRepetition (ℓ : ℕ) where
   /-- **Completeness.** -/
   completeness : ∀ (V : TailoredVerifier ℓ) (lam tau n : ℕ),
     V.HasPerfectZPC n → (output V lam tau).HasPerfectZPC n
-  /-- **Soundness.** For an input whose lengths are at most `B`, `val*(𝒱_n) ≤ 1 - ε` gives
-  `val*(𝒱^rep_n) ≤ exp(-c ε^13 k(n) / (B + 1))`; the constant absorbs the factor between the
-  bound on each kind of variable and the bound on the answers. -/
+  /-- If the answer lengths are at most `B` and the tensor-product value is at most
+  `1 - ε`, the repeated game's tensor-product value is at most
+  `exp(-c ε^13 k(n) / (B + 1))`. The constant absorbs the factor converting the length
+  bound on each kind of variable to an answer length bound. -/
   soundness : ∀ (V : TailoredVerifier ℓ) (lam tau n B : ℕ) (ε : ℝ), 0 < ε → ε ≤ 1 →
     LenBound V.len n B → V.valStar n ≤ 1 - ε →
     (output V lam tau).valStar n ≤ Repetition.soundBound c ε (Repetition.reps lam tau n) B

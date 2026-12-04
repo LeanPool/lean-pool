@@ -15,12 +15,11 @@ public import LeanPool.AldousLyons.MIPRE.Background.Tailored.Repetition.Stage
 /-!
 # `TMIP* = RE` from tailored answer reduction
 
-Phase 5 of `planning/aldous-lyons-track.md`. Question reduction (`TailoredIntrospection 7`,
-`Intro.Inhabit.tailoredIntrospection`) and parallel repetition (`TailoredRepetition 7`,
-`tailoredRepetition`) are inhabited, so `TailoredGapCompression.ofTailoredPipeline` turns a
-`TailoredAnswerReduction 5` into a tailored gap compression, and the halting reduction of
-`MIPRE/Tailored/Halting/` and the class theorem of `MIPRE/Tailored/Class.lean` follow from it:
-paper II's main theorem `thm:tailored_MIP*=RE` (II:1505) rests on answer reduction alone.
+The proved question-reduction and repetition stages combine with a
+`TailoredAnswerReduction 5` to give compression with a non-strict tensor-product value gap.
+This gives the computable synchronous-value halting reduction and the equivalence with
+`RE` for the computable tailored class with full tensor-product soundness. These
+formulations adapt the result of Paper II, Theorems 1.1 and 2.31.
 -/
 
 @[expose] public section
@@ -35,13 +34,14 @@ noncomputable def TailoredGapCompression.ofAnswerReduction (A : TailoredAnswerRe
     TailoredGapCompression 7 :=
   .ofTailoredPipeline Intro.Inhabit.tailoredIntrospection A (tailoredRepetition 7)
 
-/-- **`thm:tailored_MIP*=RE` from tailored answer reduction** (II:1505): a
-`TailoredAnswerReduction 5` gives the halting reduction to tailored games. -/
+/-- Tailored answer reduction gives the computable synchronous-value halting reduction
+with the non-strict bound of Paper II, Theorem 1.1. -/
 theorem tailored_halting_reduction_of_answerReduction (A : TailoredAnswerReduction 5) :
     TailoredHaltingReduction :=
   tailored_halting_reduction_of (TailoredGapCompression.ofAnswerReduction A)
 
-/-- **`TMIP* = RE` from tailored answer reduction** (II:787, II:6997). -/
+/-- Tailored answer reduction gives the equivalence with `RE` for the computable
+tailored class with full tensor-product soundness. -/
 theorem tmipStarComputable_eq_re_of_answerReduction (A : TailoredAnswerReduction 5) :
     TMIPStarComputable = IsRE :=
   tmipStarComputable_eq_re_of (TailoredGapCompression.ofAnswerReduction A)
