@@ -1,0 +1,57 @@
+slug: behrens-fisher
+title: Conservative Behrens–Fisher fiducial intervals
+summary: Taraldsen's plug-in inequality gives conservative coverage for linear
+  combinations of means of independent normal samples with unknown variances.
+  The development proves Student's theorem, constructs the required product
+  Student laws and proves measurability of the quantile and coverage events.
+branch: probability and statistics
+entry_module: LeanPool.BehrensFisher
+authors:
+- Ming-Chih Kao
+source:
+  title: Validity of the Behrens–Fisher solution
+  arxiv: 2611.06987v2
+  doi: 10.5281/zenodo.24693173
+  url: https://github.com/koolkao/behrens-fisher-lean/tree/1cc65889907703b391fe052ab126e3da07f2360c
+  github_repo: koolkao/behrens-fisher-lean
+  commit: 1cc65889907703b391fe052ab126e3da07f2360c
+  announcement_url: https://github.com/koolkao/behrens-fisher-lean/releases/tag/v1.1.0
+  announcement_date: "2026-11-30"
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The pinned upstream README credits Claude Code agents with writing the Lean under Ming-Chih Kao's direction.
+main_declarations:
+- BehrensFisher.plugin_inequality_measurable
+- BehrensFisher.measurable_fiducialHalfWidth
+- BehrensFisher.behrensFisher_interval_samples
+- BehrensFisher.behrensFisher_lowerBound_samples
+main_results:
+- declaration: BehrensFisher.plugin_inequality_measurable
+  informal: A measurable threshold that achieves prescribed coverage for each
+    deterministic positive plug-in scale retains that coverage at the random scale,
+    under independence and the peakedness condition on the real location errors.
+  source_ref: Taraldsen (2026), arXiv:2611.06987v2, Theorem 1, specialized to real location errors.
+- declaration: BehrensFisher.measurable_fiducialHalfWidth
+  informal: The two-sided fiducial half-width is a measurable function of the scale
+    vector for positive degrees of freedom in every group.
+  source_ref: Taraldsen (2026), arXiv:2611.06987v2, Lemma 1 for the fiducial threshold.
+- declaration: BehrensFisher.behrensFisher_interval_samples
+  informal: For finitely many independent normal samples with at least two
+    observations and positive variance per group, the two-sided fiducial interval
+    for any linear combination of population means has measurable coverage event
+    and coverage probability at least 1 − ε.
+  source_ref: Taraldsen (2026), arXiv:2611.06987v2, normal-sample application of Theorem 1 and Proposition 1.
+- declaration: BehrensFisher.behrensFisher_lowerBound_samples
+  informal: In the same sample model the one-sided lower fiducial bound has
+    coverage at least 1 − ε for 0 < ε ≤ 1/2. The Lean statement uses a quantile
+    truncated at zero for all positive ε and proves measurability as well.
+  source_ref: The upstream one-sided specialization of Taraldsen (2026), arXiv:2611.06987v2, Theorem 1 with N(x) = max(x, 0).
+tags:
+- mathematical-statistics
+- probability
+- confidence-intervals
+msc:
+- 62F25
+- 62E15
+- 60E05
