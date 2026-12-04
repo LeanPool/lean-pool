@@ -8,8 +8,6 @@ Authors: G. V. Chudnovsky
 
 module
 
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.ReduceModChar
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Tactic.Linarith

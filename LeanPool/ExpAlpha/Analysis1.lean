@@ -8,11 +8,7 @@ Authors: G. V. Chudnovsky
 
 module
 
-public import Mathlib.Algebra.Order.Star.Real
-public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.ENatToNat
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith

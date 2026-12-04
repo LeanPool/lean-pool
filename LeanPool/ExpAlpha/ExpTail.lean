@@ -8,7 +8,6 @@ Authors: G. V. Chudnovsky
 
 module
 
-public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 

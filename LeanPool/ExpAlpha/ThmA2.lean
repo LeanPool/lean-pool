@@ -8,12 +8,6 @@ Authors: G. V. Chudnovsky
 
 module
 
-public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.ReduceModChar
-public import Mathlib.Tactic.TypeStar
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset

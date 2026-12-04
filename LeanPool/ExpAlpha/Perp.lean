@@ -9,10 +9,8 @@ Authors: G. V. Chudnovsky
 module
 
 public import LeanPool.ExpAlpha.SlopeCore
-public import Mathlib.RingTheory.PiTensorProduct
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Polynomial.Basic
-public import Mathlib.Tactic.ReduceModChar
+public import Mathlib.LinearAlgebra.Pi
+import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # Orthogonal complements in K^ι for the dot product, and the slope identity in that language.

@@ -11,6 +11,7 @@ module
 public import LeanPool.ExpAlpha.Prop311
 public import LeanPool.ExpAlpha.Growth
 public import Mathlib.Tactic.Linter.Style
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Paper, Proposition 3.11 (final form): the polynomials Q_i are linearly independent.

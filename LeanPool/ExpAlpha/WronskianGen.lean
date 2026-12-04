@@ -11,6 +11,7 @@ module
 public import LeanPool.ExpAlpha.Complement
 public import LeanPool.ExpAlpha.Family
 public import LeanPool.ExpAlpha.WronskianSub
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # The Wronskian lemma for families that may be linearly dependent.

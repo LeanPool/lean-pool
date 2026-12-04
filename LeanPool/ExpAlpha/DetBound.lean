@@ -8,8 +8,7 @@ Authors: G. V. Chudnovsky
 
 module
 
-public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.Tactic.TypeStar
+public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
@@ -22,19 +21,8 @@ namespace ExpAlpha
 
 theorem prod_le_prod_aux {ι : Type*} (f g : ι → ℝ) :
     ∀ s : Finset ι, (∀ i ∈ s, 0 ≤ f i) → (∀ i ∈ s, f i ≤ g i) →
-      ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i := by
-  classical
-  intro s
-  refine Finset.induction_on s ?_ ?_
-  · intro _ _
-    simp
-  · intro a s ha ih h0 h1
-    rw [Finset.prod_insert ha, Finset.prod_insert ha]
-    exact mul_le_mul (h1 a (Finset.mem_insert_self a s))
-      (ih (fun i hi => h0 i (Finset.mem_insert_of_mem hi))
-        (fun i hi => h1 i (Finset.mem_insert_of_mem hi)))
-      (Finset.prod_nonneg (fun i hi => h0 i (Finset.mem_insert_of_mem hi)))
-      ((h0 a (Finset.mem_insert_self a s)).trans (h1 a (Finset.mem_insert_self a s)))
+      ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i :=
+  fun _ ↦ Finset.prod_le_prod₀
 
 theorem norm_det_le_rank_one {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (ρ κ : Fin n → ℝ)
     (h : ∀ r i, ‖M r i‖ ≤ ρ r * κ i) :

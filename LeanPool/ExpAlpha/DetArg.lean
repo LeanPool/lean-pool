@@ -11,11 +11,6 @@ module
 public import LeanPool.ExpAlpha.DetBound
 public import LeanPool.ExpAlpha.RowSelect
 public import Mathlib.NumberTheory.NumberField.House
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.Polynomial.Basic
-public import Mathlib.Tactic.ReduceModChar
 
 /-!
 # The determinant argument of the measure theorem.

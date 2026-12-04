@@ -9,13 +9,9 @@ Authors: G. V. Chudnovsky
 module
 
 public import LeanPool.ExpAlpha.PolyLemmas
-public import Mathlib.Algebra.AffineMonoid.UniqueSums
 public import Mathlib.RingTheory.Polynomial.Wronskian
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.ReduceModChar
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Batch 5: nonvanishing of the Wronskian determinant of exponential polynomials (paper, Lemma

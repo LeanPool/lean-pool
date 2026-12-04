@@ -11,6 +11,7 @@ module
 public import LeanPool.ExpAlpha.Prop311
 public import LeanPool.ExpAlpha.FinrankPos
 public import Mathlib.Algebra.BigOperators.Field
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # The concrete graded system (paper, Section 3.3) and Proposition 3.12.

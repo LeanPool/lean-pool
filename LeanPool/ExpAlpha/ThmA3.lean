@@ -9,9 +9,6 @@ Authors: G. V. Chudnovsky
 module
 
 public import LeanPool.ExpAlpha.ThmA2
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 

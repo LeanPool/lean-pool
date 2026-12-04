@@ -9,8 +9,7 @@ Authors: G. V. Chudnovsky
 module
 
 public import LeanPool.ExpAlpha.WronskianOrder
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-!
 # Paper, Lemma 3.4, final form (algebraic version).

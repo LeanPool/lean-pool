@@ -404,31 +404,41 @@ theorem theoremA (hα : IsIntegral ℚ α) (hα0 : α ≠ 0) (ε : ℝ) (hε : 0
   rw [e5] at hfinal
   exact (div_le_div₀ hc2.le ((min_le_left _ _).trans (min_le_left _ _)) hQe0 le_rfl).trans hfinal
 
+/-- Theorem A with any upper bound `m ≥ n(α)` in the exponent -/
+theorem theoremA_of_le (α : ℝ) (hα : IsIntegral ℚ α) (hα0 : α ≠ 0) (m : ℕ) (hm : nA α ≤ m)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ c : ℝ, 0 < c ∧ ∀ (p : ℤ) (q : ℕ), 0 < q →
+      c / (q : ℝ) ^ (((((minpoly ℚ α).natDegree * m : ℕ)) : ℝ) + ε)
+        ≤ |Real.exp α - (p : ℝ) / (q : ℝ)| := by
+  classical
+  obtain ⟨c, hc, h⟩ := theoremA α hα hα0 ε hε
+  refine ⟨c, hc, ?_⟩
+  intro p q hq
+  have hQ1 : (1 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
+  have h1 : (minpoly ℚ α).natDegree * nA α ≤ (minpoly ℚ α).natDegree * m :=
+    Nat.mul_le_mul_left _ hm
+  have h2 : ((((minpoly ℚ α).natDegree * nA α : ℕ)) : ℝ)
+      ≤ ((((minpoly ℚ α).natDegree * m : ℕ)) : ℝ) := by exact_mod_cast h1
+  have hle : ((((minpoly ℚ α).natDegree * nA α : ℕ)) : ℝ) + ε
+      ≤ ((((minpoly ℚ α).natDegree * m : ℕ)) : ℝ) + ε := by linarith
+  have hpow : (q : ℝ) ^ (((((minpoly ℚ α).natDegree * nA α : ℕ)) : ℝ) + ε)
+      ≤ (q : ℝ) ^ (((((minpoly ℚ α).natDegree * m : ℕ)) : ℝ) + ε) :=
+    Real.rpow_le_rpow_of_exponent_le hQ1 hle
+  have hpos : 0 < (q : ℝ) ^ (((((minpoly ℚ α).natDegree * nA α : ℕ)) : ℝ) + ε) :=
+    Real.rpow_pos_of_pos (by linarith) _
+  exact (div_le_div₀ hc.le le_rfl hpos hpow).trans (h p q hq)
+
 theorem nA_le : nA α ≤ dα + 1 := by
   classical
   have h := finrank_range_le_card (R := ℚ) (fun k : Fin (dα + 1) => cvec Pα k)
   rw [Fintype.card_fin] at h
   exact h
 
-/-- **Corollary (the 1984 bound).**  `μ(e^α) ≤ d (d+1)`. -/
+/-- The degree-only corollary of Theorem A gives `μ(e^α) ≤ d (d+1)`. -/
 theorem theoremA_cor (hα : IsIntegral ℚ α) (hα0 : α ≠ 0) (ε : ℝ) (hε : 0 < ε) :
     ∃ c : ℝ, 0 < c ∧ ∀ (p : ℤ) (q : ℕ), 0 < q →
-      c / (q : ℝ) ^ ((((dα * (dα + 1) : ℕ)) : ℝ) + ε) ≤ |Real.exp α - (p : ℝ) / (q : ℝ)| := by
-  classical
-  obtain ⟨c, hc, h⟩ := theoremA α hα hα0 ε hε
-  refine ⟨c, hc, ?_⟩
-  intro p q hq
-  have hQ1 : (1 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
-  have hle : (((dα * nA α : ℕ)) : ℝ) + ε ≤ (((dα * (dα + 1) : ℕ)) : ℝ) + ε := by
-    have h1 : dα * nA α ≤ dα * (dα + 1) := Nat.mul_le_mul_left _ (nA_le α)
-    have h2 : (((dα * nA α : ℕ)) : ℝ) ≤ (((dα * (dα + 1) : ℕ)) : ℝ) := by exact_mod_cast h1
-    linarith
-  have hpow : (q : ℝ) ^ ((((dα * nA α : ℕ)) : ℝ) + ε)
-      ≤ (q : ℝ) ^ ((((dα * (dα + 1) : ℕ)) : ℝ) + ε) :=
-    Real.rpow_le_rpow_of_exponent_le hQ1 hle
-  have hpos : 0 < (q : ℝ) ^ ((((dα * nA α : ℕ)) : ℝ) + ε) :=
-    Real.rpow_pos_of_pos (by linarith) _
-  exact (div_le_div₀ hc.le le_rfl hpos hpow).trans (h p q hq)
+      c / (q : ℝ) ^ ((((dα * (dα + 1) : ℕ)) : ℝ) + ε) ≤ |Real.exp α - (p : ℝ) / (q : ℝ)| :=
+  theoremA_of_le α hα hα0 _ (nA_le α) ε hε
 
 end main
 

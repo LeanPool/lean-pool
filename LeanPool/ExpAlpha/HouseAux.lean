@@ -8,12 +8,7 @@ Authors: G. V. Chudnovsky
 
 module
 
-public import Mathlib.Algebra.Order.Star.Int
-public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.NumberTheory.NumberField.House
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.TypeStar
 import Mathlib.Tactic.FieldSimp
 
 /-!

@@ -8,6 +8,7 @@ Authors: G. V. Chudnovsky
 
 module
 
+public import Mathlib.Algebra.Algebra.Rat
 public import LeanPool.ExpAlpha.WronskianOrder
 public import LeanPool.ExpAlpha.Family
 public import Mathlib.RingTheory.PowerSeries.Exp

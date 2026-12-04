@@ -9,8 +9,6 @@ Authors: G. V. Chudnovsky
 module
 
 public import LeanPool.ExpAlpha.Wronskian
-public import Mathlib.RingTheory.PiTensorProduct
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 /-!
 # Families of functions P_a exp(ω_a x) indexed by an arbitrary finite type; relations among them.

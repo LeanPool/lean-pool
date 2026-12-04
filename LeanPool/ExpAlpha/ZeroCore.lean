@@ -125,14 +125,11 @@ theorem zero_estimate_core (ω : ι → K) (P : ι → K[X]) (H : ℕ) (hdeg : �
     mul_nonneg (mul_nonneg hε (Nat.cast_nonneg eL)) (Nat.cast_nonneg H)
   have P2 : (0 : ℚ) ≤ eL * ((d - 1 : ℕ) : ℚ) := mul_nonneg (Nat.cast_nonneg eL) (Nat.cast_nonneg _)
   have hXq : (X : ℚ) ≤ ε * eL * H + eL * ((d - 1 : ℕ) : ℚ) := by
-    by_cases hc : e * t ≤ d * H
-    · have hXc : (X : ℚ) = d * H - e * t := by
-        rw [hX, Nat.cast_sub hc, Nat.cast_mul, Nat.cast_mul]
-      rw [hXc]
-      linarith
-    · have hX0 : X = 0 := by omega
-      rw [hX0, Nat.cast_zero]
-      linarith
+    have hc : e * t ≤ d * H := by simpa only [ht] using hgen.1
+    have hXc : (X : ℚ) = d * H - e * t := by
+      rw [hX, Nat.cast_sub hc, Nat.cast_mul, Nat.cast_mul]
+    rw [hXc]
+    linarith
   have heLγ : (eL : ℚ) ≤ Fintype.card γ := by exact_mod_cast h5
   have B1 : ε * eL * H ≤ ε * Fintype.card γ * H :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left heLγ hε) (Nat.cast_nonneg H)

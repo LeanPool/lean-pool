@@ -9,6 +9,7 @@ Authors: G. V. Chudnovsky
 module
 
 public import LeanPool.ExpAlpha.PSRel
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Paper, Proposition 3.11: the counting inequality behind the independence of the Q_i.
@@ -42,7 +43,7 @@ def c1 (c : Fin n → 𝔅 → K) : Fin n × 𝔅 → K := fun p => c p.1 p.2
 /-- family 2: the functions `Q_i exp(s x)`, `s ∈ S2` -/
 def om2 (n : ℕ) (S2 : Finset K) : Fin n × S2 → K := fun p => (p.2 : K)
 /-- The polynomial attached to each pair in the family indexed by the sumset. -/
-def P2 (Qp : Fin n → K[X]) (S2 : Finset K) : Fin n × S2 → K[X] := fun p => Qp p.1
+def P2 (Qp : Fin n → K[X]) (S2 : Finset K) : Fin n × S2 → K[X] := P1 S2 Qp
 
 open Classical in
 /-- the coefficients of `R exp(s x)` in family 2 -/

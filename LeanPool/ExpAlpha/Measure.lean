@@ -266,9 +266,9 @@ variable {K : Type*} [Field K] [NumberField K] {𝔅 : Type*} [Fintype 𝔅]
 
 local notation "φ" => algebraMap (𝓞 K) K
 
-/-- **The measure theorem** (Theorem 3.13 of the 1984 book, for `n ≥ 2` numbers
+/-- The linear independence measure for `n ≥ 2` numbers
 `θ_i = ∑_β c_{iβ} exp(b_β)` with `D b_β` and `c_{iβ}` algebraic integers of `K`, the functions
-`f_i` linearly independent, and `θ_i` invariant under all embeddings of `K`). -/
+`f_i` linearly independent, and `θ_i` invariant under all embeddings of `K`. -/
 theorem measure_theorem {n : ℕ} (hn : 2 ≤ n) (bI : 𝔅 → 𝓞 K) (D : ℕ) (hD : 1 ≤ D) (b : 𝔅 → K)
     (hbI : ∀ β, (D : K) * b β = φ (bI β)) (hb : Function.Injective b)
     (cI : Fin n → 𝔅 → 𝓞 K)

@@ -8,10 +8,6 @@ Authors: G. V. Chudnovsky
 
 module
 
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic.TypeStar
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.FieldTheory.SplittingField.IsSplittingField
 public import Mathlib.NumberTheory.NumberField.Basic

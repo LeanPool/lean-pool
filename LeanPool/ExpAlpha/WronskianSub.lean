@@ -8,12 +8,10 @@ Authors: G. V. Chudnovsky
 
 module
 
+public import LeanPool.ExpAlpha.Family
 public import LeanPool.ExpAlpha.WronskianPoint
-public import Mathlib.RingTheory.Coalgebra.IsFrobenius
-public import Mathlib.RingTheory.Etale.Weakly
-public import Mathlib.RingTheory.HopfAlgebra.Basic
-public import Mathlib.RingTheory.PiTensorProduct
-public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.LinearAlgebra.Matrix.Basis
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Paper, Lemma 3.4, stated with the subspace of combinations vanishing to order T.
@@ -64,19 +62,8 @@ theorem exists_matrix_of_subspace {d : ℕ} (W : Submodule K (Fin d → K)) :
 
 /-- combinations `lam` with `∑ lam_α φ_α` vanishing to order `T` at `x0` -/
 def vanishSub {d : ℕ} (ω : Fin d → K) (P : Fin d → K[X]) (x0 : K) (T : ℕ) :
-    Submodule K (Fin d → K) where
-  carrier := {lam | ∀ m < T, ∑ α, lam α * (Q ω P m α).eval x0 = 0}
-  add_mem' := by
-    intro a b ha hb m hm
-    simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]
-    rw [ha m hm, hb m hm, add_zero]
-  zero_mem' := by
-    intro m _
-    simp
-  smul_mem' := by
-    intro c a ha m hm
-    simp only [Pi.smul_apply, smul_eq_mul, mul_assoc]
-    rw [← Finset.mul_sum, ha m hm, mul_zero]
+    Submodule K (Fin d → K) :=
+  vanishG ω P x0 T
 
 omit [CharZero K] in
 theorem mem_vanishSub {d : ℕ} (ω : Fin d → K) (P : Fin d → K[X]) (x0 : K) (T : ℕ)

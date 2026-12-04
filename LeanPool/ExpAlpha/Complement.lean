@@ -8,12 +8,9 @@ Authors: G. V. Chudnovsky
 
 module
 
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.TypeStar
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Data.Finset.Max
+import Mathlib.Tactic.Choose
 import Mathlib.Tactic.FieldSimp
 
 /-!

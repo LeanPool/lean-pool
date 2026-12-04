@@ -25,11 +25,8 @@ variable {K : Type*} [Field K] [NumberField K] {n : ℕ} {𝔅 : Type*} [Fintype
 
 local notation "φ" => algebraMap (𝓞 K) K
 
-theorem norm_exp_le_exp_norm' (z : ℂ) : ‖Complex.exp z‖ ≤ Real.exp ‖z‖ := by
-  classical
-  rw [Complex.norm_exp]
-  apply Real.exp_le_exp.mpr
-  exact Complex.re_le_norm z
+theorem norm_exp_le_exp_norm' (z : ℂ) : ‖Complex.exp z‖ ≤ Real.exp ‖z‖ :=
+  Complex.norm_exp_le_exp_norm z
 
 theorem forms_qI_le (τ : K →+* ℂ) (b : 𝔅 → K) (cI : Fin n → 𝔅 → 𝓞 K) (Ω Γ : Finset K)
     (hΩ : ∀ w ∈ Ω, ∀ β, b β + w ∈ Γ) (D : ℕ) (hD1 : 1 ≤ D) (ωI : Fin n × Ω → 𝓞 K)

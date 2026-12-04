@@ -10,6 +10,7 @@ module
 
 public import LeanPool.ExpAlpha.PSOrder
 public import LeanPool.ExpAlpha.WronskianGen
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 /-!
 # Relations among the functions <-> vanishing of the power series; exponentials are independent.
