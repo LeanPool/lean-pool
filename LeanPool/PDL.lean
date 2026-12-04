@@ -7,6 +7,7 @@ Authors: PDL formalization contributors (see project card)
 module
 
 public import LeanPool.PDL.Beth
+public import Mathlib.Tactic.Linarith -- shake: keep
 
 /-!
 # Craig interpolation and Beth definability for propositional dynamic logic

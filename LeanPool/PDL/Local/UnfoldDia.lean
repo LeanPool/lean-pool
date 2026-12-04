@@ -6,7 +6,8 @@ Authors: PDL formalization contributors (see project card)
 
 module
 
-public import Mathlib.Tactic.Linarith
+public import Mathlib.Data.Nat.Cast.Order.Ring -- shake: keep-downstream
+import Mathlib.Tactic.Linarith
 
 public import LeanPool.PDL.Substitution
 public import LeanPool.PDL.Star

@@ -225,12 +225,11 @@ instance loadRuleSubsingleton (χ B) : Subsingleton (LoadRule χ B) :=
 theorem LocalRule.heq_of_index_eq : ∀ {X X' YS YS'}
     (a : LocalRule X YS) (b : LocalRule X' YS'), X = X' → YS = YS' → HEq a b := by
   intro X X' YS YS' a b hX hYS
-  cases a <;> cases b <;>
-    (have hL := congrArg Sequent.L hX
-     have hR := congrArg Sequent.R hX
-     have hO := congrArg Sequent.O hX
-     simp only [Sequent.L_eq, Sequent.R_eq, Sequent.O_eq] at hL hR hO
-     clear hX)
+  have hL := congrArg Sequent.L hX
+  have hR := congrArg Sequent.R hX
+  have hO := congrArg Sequent.O hX
+  clear hX
+  cases a <;> cases b <;> simp only [Sequent.L_eq, Sequent.R_eq, Sequent.O_eq] at hL hR hO
   case oneSidedL.oneSidedL precond ress orule YS_def precond' ress' orule' YS_def' =>
     subst YS_def; subst YS_def'
     have hress : ress = ress' := by
@@ -288,10 +287,8 @@ theorem LocalRule.heq_of_index_eq : ∀ {X X' YS YS'}
     have hress : ress = ress' := by
       refine Finset.image_injective ?_ hYS
       rintro ⟨A, o⟩ ⟨A', o'⟩ hab
-      have h1 := congrArg Sequent.L hab
-      have h3 := congrArg Sequent.O hab
-      simp only [Sequent.L_eq, Sequent.O_eq] at h1 h3
-      cases o <;> cases o' <;> simp_all
+      exact Prod.ext (congrArg Sequent.L hab)
+        (Option.map_injective Sum.inl_injective (congrArg Sequent.O hab))
     subst hress
     have : lrule = lrule' := Subsingleton.elim _ _
     subst this; rfl
@@ -308,10 +305,8 @@ theorem LocalRule.heq_of_index_eq : ∀ {X X' YS YS'}
     have hress : ress = ress' := by
       refine Finset.image_injective ?_ hYS
       rintro ⟨A, o⟩ ⟨A', o'⟩ hab
-      have h1 := congrArg Sequent.R hab
-      have h3 := congrArg Sequent.O hab
-      simp only [Sequent.R_eq, Sequent.O_eq] at h1 h3
-      cases o <;> cases o' <;> simp_all
+      exact Prod.ext (congrArg Sequent.R hab)
+        (Option.map_injective Sum.inr_injective (congrArg Sequent.O hab))
     subst hress
     have : lrule = lrule' := Subsingleton.elim _ _
     subst this; rfl
