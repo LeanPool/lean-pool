@@ -9,6 +9,8 @@ Authors: The-Anh Vu-Le
 module
 
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.SmallGap.NormDerivative
+import LeanPool.SmoothedOctagon.Exclusion.Mixed.PolynomialGrid
+import Mathlib.Tactic.ComputeDegree -- shake: keep
 
 /-!
 # The envelope bound from the order imbalance
@@ -694,23 +696,277 @@ private theorem env_clear_norm {t x k : ℝ} (ht : 0 < t) (hx : 0 < x) :
   unfold nsfNen
   ring
 
+/-! ## Polynomial certificate for the envelope expansion
+
+The following expressions are evaluated over the rationals for the grid check
+and over polynomial rings for the degree bounds. They use the coefficient
+functions from the sign proofs above.
+-/
+
+private def envelopeBaseTail {R : Type*} [CommRing R] (rational : ℚ →+* R) (h j : R) : R :=
+  (rational (1 / 128)) * (h + 1) ^ 4 * envBaseCoeff3 h * j ^ 3 +
+  (rational (1 / 512)) * (h + 1) ^ 3 * envBaseCoeff4 h * j ^ 4 +
+  (rational (1 / 128)) * (h + 1) ^ 3 * envBaseCoeff5 h * j ^ 5 +
+  (rational (1 / 256)) * (h + 1) ^ 2 * envBaseCoeff6 h * j ^ 6 +
+  (rational (1 / 128)) * (h + 1) ^ 2 * envBaseCoeff7 h * j ^ 7 +
+  (rational (1 / 512)) * (h + 1) ^ 2 * envBaseCoeff8 h * j ^ 8 +
+  (rational (1 / 128)) * (1 - h) * (h + 1) * envBaseCoeff9 h * j ^ 9 +
+  (rational (1 / 256)) * (1 - h) * (h + 1) * envBaseCoeff10 h * j ^ 10 +
+  (rational (1 / 64)) * (h + 1) * (1 - h) ^ 2 * envBaseCoeff11 h * j ^ 11 +
+  (rational (1 / 64)) * (h + 1) * (1 - h) ^ 2 * envBaseCoeff12 h * j ^ 12 +
+  (rational (1 / 4)) * (h + 1) * (1 - h) ^ 2 * envBaseCoeff13 h * j ^ 13
+
+private def envelopeBase {R : Type*} [CommRing R] (rational : ℚ →+* R) (h j : R) : R :=
+  h ^ 2 * (h + 1) ^ 6 * (rational (1 / 512)) * envBaseCoeff0 h +
+  h * (h + 1) ^ 5 * (rational (1 / 128)) * envBaseCoeff1 h * j +
+  (h + 1) ^ 4 * (rational (1 / 256)) * envBaseCoeff2 h * j ^ 2 + envelopeBaseTail rational h j
+
+private def envelopeShape {R : Type*} [CommRing R] (rational : ℚ →+* R) (h j : R) : R :=
+  (rational (1 / 128)) * (h) ^ 2 * (h + 1) ^ 5 * envShapeCoeff0 h +
+  (rational (1 / 128)) * (h) * (h + 1) ^ 4 * envShapeCoeff1 h * j ^ 1 +
+  (rational (1 / 128)) * (h + 1) ^ 3 * envShapeCoeff2 h * j ^ 2 +
+  (rational (1 / 128)) * (h + 1) ^ 3 * envShapeCoeff3 h * j ^ 3 +
+  (rational (1 / 128)) * (h + 1) ^ 2 * envShapeCoeff4 h * j ^ 4 +
+  (rational (1 / 128)) * (h + 1) ^ 2 * envShapeCoeff5 h * j ^ 5 +
+  (rational (1 / 128)) * (h + 1) * envShapeCoeff6 h * j ^ 6 +
+  (rational (1 / 128)) * (h + 1) * envShapeCoeff7 h * j ^ 7 +
+  (rational (1 / 128)) * (h + 1) * envShapeCoeff8 h * j ^ 8 +
+  (rational (1 / 64)) * (1 - h) * (h + 1) * envShapeCoeff9 h * j ^ 9 +
+  (rational (1 / 32)) * (1 - h) * (h + 1) * envShapeCoeff10 h * j ^ 10 +
+  (rational (1 / 16)) * (h + 1) * (1 - h) ^ 2 * envShapeCoeff11 h * j ^ 11
+
+private def envelopeMid {R : Type*} [CommRing R] (rational : ℚ →+* R) (h j : R) : R :=
+  (rational (1 / 512)) * (h) ^ 2 * (h + 1) ^ 4 * envMidCoeff0 h +
+  (rational (1 / 256)) * (h) * (h + 1) ^ 3 * envMidCoeff1 h * j ^ 1 +
+  (rational (1 / 512)) * (h + 1) ^ 2 * envMidCoeff2 h * j ^ 2 +
+  (rational (1 / 128)) * (h + 1) ^ 2 * envMidCoeff3 h * j ^ 3 +
+  (rational (1 / 512)) * (h + 1) * envMidCoeff4 h * j ^ 4 +
+  (rational (1 / 256)) * (h + 1) * envMidCoeff5 h * j ^ 5 +
+  (rational (1 / 512)) * envMidCoeff6 h * j ^ 6 +
+  (rational (1 / 128)) * envMidCoeff7 h * j ^ 7 +
+  (rational (1 / 128)) * envMidCoeff8 h * j ^ 8 +
+  (rational (1 / 64)) * (1 - h) * envMidCoeff9 h * j ^ 9 +
+  (rational (1 / 32)) * (1 - h) * envMidCoeff10 h * j ^ 10 +
+  (rational (1 / 16)) * (h + 1) * (1 - h) ^ 2 * envMidCoeff11 h * j ^ 11
+
+private def envelopeVNum {R : Type*} [CommRing R] (t x : R) : R :=
+  (1 + x) * (x ^ 2 + 6 * x + 6) + (1 - t) ^ 2 * (x ^ 2 + 6 * x + 6) -
+    3 * (1 - t) * (1 + x) * (x + 2)
+
+private def envelopeKNum {R : Type*} [CommRing R] (t x k : R) : R :=
+  t * (k ^ 2 - k * t + t ^ 2) +
+    (k * (-1 + t ^ 2) + t ^ 2 * (2 - t)) * (x * (x + 2))
+
+private def envelopePNum {R : Type*} [CommRing R] (t x k : R) : R :=
+  x * (x + 2) * (k + t * x * (x + 2))
+
+private def envelopeD0Num {R : Type*} [CommRing R] (t x k : R) : R :=
+  t * (k + 2 * t * x + x ^ 2) * (1 + x) * ((t + x) ^ 2 - (1 - t) * (1 + x)) +
+    (1 + x) * (envelopeKNum t x k - t * (k + 2 * t * x + x ^ 2) ^ 2) +
+    t * (t + x) * (1 + x) ^ 2 * ((t + x) * (1 - t) - (k + 2 * t * x + x ^ 2)) +
+    t * (k + 2 * t * x + x ^ 2) * (1 - t) * (t + x) ^ 2
+
+private def envelopeD1Num {R : Type*} [CommRing R] (t x k : R) : R :=
+  t * (k + 2 * t * x + x ^ 2) * (1 + x) * (t + x + (1 + x)) + envelopePNum t x k
+
+private def envelopeResidual {R : Type*} [CommRing R] (rational : ℚ →+* R) (t x k : R) : R :=
+  4 * envelopeVNum t x * envelopeKNum t x k *
+      (t * (t + x) ^ 2 * (1 + x) ^ 3 * (x ^ 2 + 6 * x + 6)) +
+    4 * (envelopeVNum t x) ^ 2 * envelopePNum t x k * (t * (t + x) ^ 2 * (1 + x) ^ 2) -
+    ((x ^ 2 + 6 * x + 6) * envelopeD0Num t x k + envelopeD1Num t x k * envelopeVNum t x) ^ 2 -
+    t ^ 2 * (t + x) ^ 2 * (1 + x) ^ 4 * (x ^ 2 + 6 * x + 6) ^ 2 *
+      (16 * (k - t ^ 2) ^ 2 * (3 * (rational (1 / 16)) - (1 - 2 * t) ^ 2 * (rational (1 / 32))))
+
+/-- The quadratic written in the coordinates used for the sign bounds. -/
+private def envelopeExpansion {R : Type*} [CommRing R] (rational : ℚ →+* R) (h j u : R) : R :=
+  envelopeBase rational h j + u *
+    ((1 - 2 * u) * envelopeShape rational h j + 2 * u * envelopeMid rational h j)
+
+/-- The same residual in the geometric coordinates. -/
+private def envelopeNormalizedResidual {R : Type*} [CommRing R]
+    (rational : ℚ →+* R) (h j u : R) : R :=
+  envelopeResidual rational ((1 - h) * rational (1 / 2)) (h + j) (1 + u)
+
+private theorem map_envelope_expansion {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (rational : ℚ →+* R) (h j u : R) :
+    f (envelopeExpansion rational h j u) =
+      envelopeExpansion (f.comp rational) (f h) (f j) (f u) := by
+  simp only [envelopeExpansion, envelopeBase, envelopeBaseTail, envelopeShape, envelopeMid,
+    map_add, map_sub, map_mul, map_neg, map_pow, map_one, map_ofNat,
+    RingHom.comp_apply, envBaseCoeff0, envBaseCoeff1, envBaseCoeff2, envBaseCoeff3,
+    envBaseCoeff4, envBaseCoeff5, envBaseCoeff6, envBaseCoeff7, envBaseCoeff8,
+    envBaseCoeff9, envBaseCoeff10, envBaseCoeff11, envBaseCoeff12, envBaseCoeff13,
+    envShapeCoeff0, envShapeCoeff1, envShapeCoeff2, envShapeCoeff3, envShapeCoeff4,
+    envShapeCoeff5, envShapeCoeff6, envShapeCoeff7, envShapeCoeff8, envShapeCoeff9,
+    envShapeCoeff10, envShapeCoeff11, envMidCoeff0, envMidCoeff1, envMidCoeff2,
+    envMidCoeff3, envMidCoeff4, envMidCoeff5, envMidCoeff6, envMidCoeff7,
+    envMidCoeff8, envMidCoeff9, envMidCoeff10, envMidCoeff11]
+
+private theorem map_envelope_residual {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (rational : ℚ →+* R) (h j u : R) :
+    f (envelopeNormalizedResidual rational h j u) =
+      envelopeNormalizedResidual (f.comp rational) (f h) (f j) (f u) := by
+  simp only [envelopeNormalizedResidual, envelopeResidual, envelopeVNum, envelopeKNum,
+    envelopePNum, envelopeD0Num, envelopeD1Num, map_add, map_sub, map_mul, map_neg,
+    map_pow, map_one, map_ofNat, RingHom.comp_apply]
+
+private theorem evaluate_rational_coefficients (z : ℝ) :
+    (Polynomial.evalRingHom z).comp (Polynomial.C.comp (Rat.castHom ℝ)) = Rat.castHom ℝ := by
+  apply RingHom.ext
+  intro q
+  simp only [RingHom.comp_apply, Polynomial.coe_evalRingHom, Polynomial.eval_C]
+
+private theorem envelope_rational_grid : ∀ (i : Fin 19) (j : Fin 15) (k : Fin 5),
+    envelopeExpansion (RingHom.id ℚ) (i.val : ℚ) (j.val : ℚ) (k.val : ℚ) =
+      envelopeNormalizedResidual (RingHom.id ℚ) (i.val : ℚ) (j.val : ℚ) (k.val : ℚ) := by
+  intro i
+  fin_cases i <;> (as_aux_lemma => decide +kernel)
+
+private theorem envelope_expansion_degree_h (j u : ℝ) :
+    PolynomialGrid.HasDegreeBelow 19
+      (fun h ↦ envelopeExpansion (Rat.castHom ℝ) h j u) := by
+  refine ⟨envelopeExpansion (Polynomial.C.comp (Rat.castHom ℝ))
+    Polynomial.X (Polynomial.C j) (Polynomial.C u), ?_, ?_⟩
+  · dsimp only [envelopeExpansion, envelopeBase, envelopeBaseTail, envelopeShape, envelopeMid,
+      RingHom.comp_apply, envBaseCoeff0, envBaseCoeff1, envBaseCoeff2,
+      envBaseCoeff3, envBaseCoeff4, envBaseCoeff5, envBaseCoeff6, envBaseCoeff7,
+      envBaseCoeff8, envBaseCoeff9, envBaseCoeff10, envBaseCoeff11, envBaseCoeff12,
+      envBaseCoeff13, envShapeCoeff0, envShapeCoeff1, envShapeCoeff2,
+      envShapeCoeff3, envShapeCoeff4, envShapeCoeff5, envShapeCoeff6,
+      envShapeCoeff7, envShapeCoeff8, envShapeCoeff9, envShapeCoeff10,
+      envShapeCoeff11, envMidCoeff0, envMidCoeff1, envMidCoeff2, envMidCoeff3,
+      envMidCoeff4, envMidCoeff5, envMidCoeff6, envMidCoeff7, envMidCoeff8,
+      envMidCoeff9, envMidCoeff10, envMidCoeff11]
+    compute_degree!
+  · intro z
+    change (Polynomial.evalRingHom z) _ = _
+    rw [map_envelope_expansion, evaluate_rational_coefficients]
+    simp only [Polynomial.coe_evalRingHom, Polynomial.eval_C, Polynomial.eval_X]
+
+private theorem envelope_residual_degree_h (j u : ℝ) :
+    PolynomialGrid.HasDegreeBelow 19
+      (fun h ↦ envelopeNormalizedResidual (Rat.castHom ℝ) h j u) := by
+  refine ⟨envelopeNormalizedResidual (Polynomial.C.comp (Rat.castHom ℝ))
+    Polynomial.X (Polynomial.C j) (Polynomial.C u), ?_, ?_⟩
+  · dsimp only [envelopeNormalizedResidual, envelopeResidual, envelopeVNum, envelopeKNum,
+      envelopePNum, envelopeD0Num, envelopeD1Num, RingHom.comp_apply]
+    compute_degree!
+  · intro z
+    change (Polynomial.evalRingHom z) _ = _
+    rw [map_envelope_residual, evaluate_rational_coefficients]
+    simp only [Polynomial.coe_evalRingHom, Polynomial.eval_C, Polynomial.eval_X]
+
+private theorem envelope_expansion_degree_j (h u : ℝ) :
+    PolynomialGrid.HasDegreeBelow 15
+      (fun j ↦ envelopeExpansion (Rat.castHom ℝ) h j u) := by
+  refine ⟨envelopeExpansion (Polynomial.C.comp (Rat.castHom ℝ))
+    (Polynomial.C h) Polynomial.X (Polynomial.C u), ?_, ?_⟩
+  · dsimp only [envelopeExpansion, envelopeBase, envelopeBaseTail, envelopeShape, envelopeMid,
+      RingHom.comp_apply, envBaseCoeff0, envBaseCoeff1, envBaseCoeff2,
+      envBaseCoeff3, envBaseCoeff4, envBaseCoeff5, envBaseCoeff6, envBaseCoeff7,
+      envBaseCoeff8, envBaseCoeff9, envBaseCoeff10, envBaseCoeff11, envBaseCoeff12,
+      envBaseCoeff13, envShapeCoeff0, envShapeCoeff1, envShapeCoeff2,
+      envShapeCoeff3, envShapeCoeff4, envShapeCoeff5, envShapeCoeff6,
+      envShapeCoeff7, envShapeCoeff8, envShapeCoeff9, envShapeCoeff10,
+      envShapeCoeff11, envMidCoeff0, envMidCoeff1, envMidCoeff2, envMidCoeff3,
+      envMidCoeff4, envMidCoeff5, envMidCoeff6, envMidCoeff7, envMidCoeff8,
+      envMidCoeff9, envMidCoeff10, envMidCoeff11]
+    compute_degree!
+  · intro z
+    change (Polynomial.evalRingHom z) _ = _
+    rw [map_envelope_expansion, evaluate_rational_coefficients]
+    simp only [Polynomial.coe_evalRingHom, Polynomial.eval_C, Polynomial.eval_X]
+
+private theorem envelope_residual_degree_j (h u : ℝ) :
+    PolynomialGrid.HasDegreeBelow 15
+      (fun j ↦ envelopeNormalizedResidual (Rat.castHom ℝ) h j u) := by
+  refine ⟨envelopeNormalizedResidual (Polynomial.C.comp (Rat.castHom ℝ))
+    (Polynomial.C h) Polynomial.X (Polynomial.C u), ?_, ?_⟩
+  · dsimp only [envelopeNormalizedResidual, envelopeResidual, envelopeVNum, envelopeKNum,
+      envelopePNum, envelopeD0Num, envelopeD1Num, RingHom.comp_apply]
+    compute_degree!
+  · intro z
+    change (Polynomial.evalRingHom z) _ = _
+    rw [map_envelope_residual, evaluate_rational_coefficients]
+    simp only [Polynomial.coe_evalRingHom, Polynomial.eval_C, Polynomial.eval_X]
+
+private theorem envelope_expansion_degree_u (h j : ℝ) :
+    PolynomialGrid.HasDegreeBelow 5
+      (fun u ↦ envelopeExpansion (Rat.castHom ℝ) h j u) := by
+  refine ⟨envelopeExpansion (Polynomial.C.comp (Rat.castHom ℝ))
+    (Polynomial.C h) (Polynomial.C j) Polynomial.X, ?_, ?_⟩
+  · dsimp only [envelopeExpansion, envelopeBase, envelopeBaseTail, envelopeShape, envelopeMid,
+      RingHom.comp_apply, envBaseCoeff0, envBaseCoeff1, envBaseCoeff2,
+      envBaseCoeff3, envBaseCoeff4, envBaseCoeff5, envBaseCoeff6, envBaseCoeff7,
+      envBaseCoeff8, envBaseCoeff9, envBaseCoeff10, envBaseCoeff11, envBaseCoeff12,
+      envBaseCoeff13, envShapeCoeff0, envShapeCoeff1, envShapeCoeff2,
+      envShapeCoeff3, envShapeCoeff4, envShapeCoeff5, envShapeCoeff6,
+      envShapeCoeff7, envShapeCoeff8, envShapeCoeff9, envShapeCoeff10,
+      envShapeCoeff11, envMidCoeff0, envMidCoeff1, envMidCoeff2, envMidCoeff3,
+      envMidCoeff4, envMidCoeff5, envMidCoeff6, envMidCoeff7, envMidCoeff8,
+      envMidCoeff9, envMidCoeff10, envMidCoeff11]
+    compute_degree!
+  · intro z
+    change (Polynomial.evalRingHom z) _ = _
+    rw [map_envelope_expansion, evaluate_rational_coefficients]
+    simp only [Polynomial.coe_evalRingHom, Polynomial.eval_C, Polynomial.eval_X]
+
+private theorem envelope_residual_degree_u (h j : ℝ) :
+    PolynomialGrid.HasDegreeBelow 5
+      (fun u ↦ envelopeNormalizedResidual (Rat.castHom ℝ) h j u) := by
+  refine ⟨envelopeNormalizedResidual (Polynomial.C.comp (Rat.castHom ℝ))
+    (Polynomial.C h) (Polynomial.C j) Polynomial.X, ?_, ?_⟩
+  · dsimp only [envelopeNormalizedResidual, envelopeResidual, envelopeVNum, envelopeKNum,
+      envelopePNum, envelopeD0Num, envelopeD1Num, RingHom.comp_apply]
+    compute_degree!
+  · intro z
+    change (Polynomial.evalRingHom z) _ = _
+    rw [map_envelope_residual, evaluate_rational_coefficients]
+    simp only [Polynomial.coe_evalRingHom, Polynomial.eval_C, Polynomial.eval_X]
+
+private theorem envelope_expansion_matches (h j u : ℝ) :
+    envelopeExpansion (Rat.castHom ℝ) h j u =
+      envelopeNormalizedResidual (Rat.castHom ℝ) h j u := by
+  apply PolynomialGrid.eq_of_nat_grid (first := 19) (second := 15)
+    (f := fun h j ↦ envelopeExpansion (Rat.castHom ℝ) h j u)
+    (g := fun h j ↦ envelopeNormalizedResidual (Rat.castHom ℝ) h j u)
+  · intro j
+    exact envelope_expansion_degree_h j u
+  · intro j
+    exact envelope_residual_degree_h j u
+  · intro h
+    exact envelope_expansion_degree_j h u
+  · intro h
+    exact envelope_residual_degree_j h u
+  · intro i j
+    apply PolynomialGrid.eq_of_nat_points (bound := 5)
+      (envelope_expansion_degree_u i.val j.val) (envelope_residual_degree_u i.val j.val)
+    intro k
+    have check := congrArg (Rat.castHom ℝ) (envelope_rational_grid i j k)
+    rw [map_envelope_expansion, map_envelope_residual] at check
+    simpa only [RingHom.comp_id, map_natCast] using check
+
 private theorem env_decompose (t x k : ℝ) :
     envBase (1 - 2 * t) (2 * t + x - 1) + (k - 1) *
       ((1 - 2 * (k - 1)) * envShape (1 - 2 * t) (2 * t + x - 1) +
         2 * (k - 1) * envMid (1 - 2 * t) (2 * t + x - 1)) = envCleared t x k := by
-  dsimp only [envBase, envBaseTail, envShape, envMid,
-    envBaseCoeff0, envBaseCoeff1, envBaseCoeff2, envBaseCoeff3, envBaseCoeff4, envBaseCoeff5,
-      envBaseCoeff6,
-      envBaseCoeff7, envBaseCoeff8, envBaseCoeff9, envBaseCoeff10, envBaseCoeff11, envBaseCoeff12,
-      envBaseCoeff13, envShapeCoeff0, envShapeCoeff1, envShapeCoeff2, envShapeCoeff3,
-        envShapeCoeff4,
-      envShapeCoeff5, envShapeCoeff6, envShapeCoeff7, envShapeCoeff8, envShapeCoeff9,
-        envShapeCoeff10,
-      envShapeCoeff11, envMidCoeff0, envMidCoeff1, envMidCoeff2, envMidCoeff3, envMidCoeff4,
-        envMidCoeff5,
-      envMidCoeff6, envMidCoeff7, envMidCoeff8, envMidCoeff9, envMidCoeff10, envMidCoeff11]
-  simp only [envCleared, envVNum, envKNum, envPNum, envD0Num, envD1Num]
-  ring1
+  let h := 1 - 2 * t
+  let j := 2 * t + x - 1
+  have ht : (1 - h) * (Rat.castHom ℝ) (1 / 2) = t := by
+    simp only [h, map_div₀, map_one, map_ofNat]
+    ring
+  have hx : h + j = x := by dsimp [h, j]; ring
+  have hk : 1 + (k - 1) = k := by ring
+  have he := envelope_expansion_matches h j (k - 1)
+  unfold envelopeNormalizedResidual at he
+  rw [ht, hx, hk] at he
+  change envBase h j + (k - 1) *
+      ((1 - 2 * (k - 1)) * envShape h j + 2 * (k - 1) * envMid h j) = envCleared t x k
+  simpa only [envelopeExpansion, envelopeBase, envelopeBaseTail, envelopeShape, envelopeMid,
+    envelopeResidual, envelopeVNum, envelopeKNum, envelopePNum, envelopeD0Num, envelopeD1Num,
+    envBase, envBaseTail, envShape, envMid, envCleared,
+    envVNum, envKNum, envPNum, envD0Num, envD1Num,
+    map_div₀, map_inv₀, map_one, map_ofNat, div_eq_mul_inv, one_mul] using he
 
 private theorem env_clearing {t x k : ℝ} (ht : 0 < t) (hx : 0 < x) :
     envBase (1 - 2 * t) (2 * t + x - 1) + (k - 1) *

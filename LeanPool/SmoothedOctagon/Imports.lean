@@ -191,6 +191,7 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.UnitShape.Remain
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.UnitShape.Slope
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.OrderBounds
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.PolyDeriv
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.PolynomialGrid
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Reflection
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Residual
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.RootCurve

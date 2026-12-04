@@ -396,6 +396,12 @@ private lemma str_hasDerivAtEntrywise_neg_diagonal {f g h : ℝ → ℝ} {a b c 
     HasDerivAtEntrywise (fun s ↦ !![f s, g s; h s, -f s]) !![a, b; c, -a] t :=
   Matrix.hasDerivAtEntrywise_fin_two_iff.2 ⟨first, upper, lower, first.neg⟩
 
+-- Match the factored denominator of the conjugated initial matrix before clearing fractions.
+private lemma str_costate_common_denominators (y w : ℝ) :
+    (18 * w ^ 2 * y ^ 4 + 6 * w ^ 2 * y ^ 2 = 6 * w ^ 2 * y ^ 2 * (3 * y ^ 2 + 1)) ∧
+    ((18 * y ^ 4 + 6 * y ^ 2) * w ^ 2 = 6 * w ^ 2 * y ^ 2 * (3 * y ^ 2 + 1)) := by
+  exact ⟨by ring, by ring⟩
+
 /-- `costateΛR` solves the costate equation for `Λ_R` with control `e₃` along the `e₃`-trajectory,
 with `Λ₁(t) = g(t)⁻¹ (l1 Λ₁₀) g(t)`, and has the initial value `lR [[0, y₀²], [1, 0]]`. -/
 theorem costateΛR_solution (y0 l1 lR lam : ℝ) (hy0 : 0 < y0) (t : ℝ) :
@@ -414,6 +420,8 @@ theorem costateΛR_solution (y0 l1 lR lam : ℝ) (hy0 : 0 < y0) (t : ℝ) :
     · refine (str_00_hasDerivAt y0 l1 lR lam t hy0).congr_deriv ?_
       simp only [strGenDeriv, costateΛR₀₀, costateΛR₁₀]
       generalize Real.exp (√3 * y0 * t) = W at hW ⊢
+      obtain ⟨diagonal, diagonalDerivative⟩ := str_costate_common_denominators y0 W
+      simp only [diagonal, diagonalDerivative]
       field_simp
       ring_nf
       simp only [str_sqrt3_sq, str_sqrt3_pow3, str_sqrt3_pow4]
@@ -426,10 +434,10 @@ theorem costateΛR_solution (y0 l1 lR lam : ℝ) (hy0 : 0 < y0) (t : ℝ) :
     · refine (str_10_hasDerivAt y0 l1 lR lam t hy0).congr_deriv ?_
       simp only [strGenDeriv, costateΛR₀₀, costateΛR₁₀]
       generalize Real.exp (√3 * y0 * t) = W at hW ⊢
+      obtain ⟨diagonal, diagonalDerivative⟩ := str_costate_common_denominators y0 W
+      simp only [diagonal, diagonalDerivative]
       field_simp
-      ring_nf
-      simp only [str_sqrt3_sq, str_sqrt3_pow3, str_sqrt3_pow4]
-      ring_nf
+      grobner [str_sqrt3_sq]
   · have h0 : Real.exp (√3 * y0 * 0) = 1 := by simp
     simp only [costateΛR, costateΛR₀₀, costateΛR₀₁, costateΛR₁₀, h0]
     ext i j

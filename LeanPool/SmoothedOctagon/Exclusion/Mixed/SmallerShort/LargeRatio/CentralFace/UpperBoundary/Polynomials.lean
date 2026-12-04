@@ -9,6 +9,8 @@ Authors: The-Anh Vu-Le
 module
 
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.LargeRatio.CentralFace.UpperBoundary.Circuit
+import LeanPool.SmoothedOctagon.Exclusion.Mixed.PolynomialGrid
+import Mathlib.Tactic.ComputeDegree -- shake: keep
 
 /-!
 # Duration-free central numerators in the normalized shape
@@ -25,6 +27,73 @@ namespace SmoothedOctagon.S0Central
 
 /-- The quantity `12 ^ 7 * 5 ^ 18` in the duration-free central numerators. -/
 noncomputable def normalization : ℝ := 12 ^ 7 * 5 ^ 18
+
+/-- Check a boundary expansion on 19 horizontal and eight vertical integer points.
+The degree bounds follow from the factored numerator and each coefficient row. -/
+private theorem value_eq_of_grid (e1 e2 e3 e4 c1 c2 c3 c4 c5 c6 : ℝ)
+    (coefficient : ℕ → ℝ → ℝ) (polynomial : ℕ → Polynomial ℝ)
+    (degreeCoefficient : ∀ i, (polynomial i).natDegree ≤ 7)
+    (evalCoefficient : ∀ i z, (polynomial i).eval z = coefficient i z)
+    (checkSamples : ∀ (i : Fin 19) (j : Fin 8),
+      normalization * cleared e1 e2 e3 e4 c1 c2 c3 c4 c5 c6 (12 / 5 + (i.val : ℝ))
+        (1 + (j.val : ℝ) / 12 * (5 * (12 / 5 + (i.val : ℝ)) - 8)) =
+          ∑ n ∈ Finset.range 19, coefficient n (j.val : ℝ) * (i.val : ℝ) ^ n)
+    (u e : ℝ) :
+    normalization * cleared e1 e2 e3 e4 c1 c2 c3 c4 c5 c6 (12 / 5 + u)
+      (1 + e / 12 * (5 * (12 / 5 + u) - 8)) =
+        ∑ n ∈ Finset.range 19, coefficient n e * u ^ n := by
+  apply PolynomialGrid.eq_of_nat_grid (first := 19) (second := 8) _ _ _ _ checkSamples u e
+  · intro e
+    let x : Polynomial ℝ := Polynomial.C (12 / 5) + Polynomial.X
+    let a : Polynomial ℝ := 1 + Polynomial.C (e / 12) * (5 * x - 8)
+    refine ⟨Polynomial.C normalization * cleared (Polynomial.C e1) (Polynomial.C e2)
+      (Polynomial.C e3) (Polynomial.C e4) (Polynomial.C c1) (Polynomial.C c2)
+      (Polynomial.C c3) (Polynomial.C c4) (Polynomial.C c5) (Polynomial.C c6) x a, ?_, ?_⟩
+    · dsimp only [x, a, cleared, betaNumerator, gapDenominator]
+      compute_degree!
+    · intro z
+      simp only [x, a, cleared, betaNumerator, gapDenominator, Polynomial.eval_add,
+        Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+        Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_ofNat]
+  · intro e
+    refine ⟨∑ i ∈ Finset.range 19, Polynomial.C (coefficient i e) * Polynomial.X ^ i, ?_, ?_⟩
+    · apply Nat.lt_succ_of_le
+      refine Polynomial.natDegree_sum_le_of_forall_le _ _ ?_
+      intro i hi
+      exact (Polynomial.natDegree_C_mul_X_pow_le _ _).trans
+        (Nat.le_of_lt_succ (Finset.mem_range.mp hi))
+    · intro z
+      simp only [Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_C,
+        Polynomial.eval_pow, Polynomial.eval_X]
+  · intro u
+    let x : Polynomial ℝ := Polynomial.C (12 / 5 + u)
+    let a : Polynomial ℝ := 1 + Polynomial.X * Polynomial.C ((5 * (12 / 5 + u) - 8) / 12)
+    refine ⟨Polynomial.C normalization * cleared (Polynomial.C e1) (Polynomial.C e2)
+      (Polynomial.C e3) (Polynomial.C e4) (Polynomial.C c1) (Polynomial.C c2)
+      (Polynomial.C c3) (Polynomial.C c4) (Polynomial.C c5) (Polynomial.C c6) x a, ?_, ?_⟩
+    · dsimp only [x, a, cleared, betaNumerator, gapDenominator]
+      compute_degree!
+    · intro z
+      have h : 1 + z * ((5 * (12 / 5 + u) - 8) / 12) =
+          1 + z / 12 * (5 * (12 / 5 + u) - 8) := by ring
+      simp only [x, a, cleared, betaNumerator, gapDenominator, Polynomial.eval_add,
+        Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
+        Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_ofNat, h]
+  · intro u
+    refine ⟨∑ i ∈ Finset.range 19,
+      polynomial i * Polynomial.C (u ^ i), ?_, ?_⟩
+    · apply Nat.lt_succ_of_le
+      refine Polynomial.natDegree_sum_le_of_forall_le _ _ ?_
+      intro i _
+      apply (Polynomial.natDegree_mul_le_of_le _ ((Polynomial.natDegree_C _).le)).trans
+        (by norm_num : 7 + 0 ≤ 7)
+      exact degreeCoefficient i
+    · intro z
+      simp only [Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_C]
+      apply Finset.sum_congr rfl
+      intro i _
+      congr 1
+      exact evalCoefficient i z
 
 /-- The expression `coefficient2` used in the duration-free central numerators. -/
 def coefficient2 {R : Type*} [CommRing R] (n : ℕ) (e : R) : R :=
@@ -119,16 +188,40 @@ numerators. -/
 def value2 {R : Type*} [CommRing R] (u e : R) : R :=
   ∑ i ∈ Finset.range 19, coefficient2 i e * u ^ i
 
+private theorem map_coefficient2 {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (n : ℕ) (e : R) :
+    f (coefficient2 n e) = coefficient2 n (f e) := by
+  cases n with
+  | zero => simp only [coefficient2, map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat]
+  | succ n =>
+    unfold coefficient2
+    split <;> simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_zero]
+
+private theorem value2_rational_samples : ∀ (i : Fin 19) (j : Fin 8),
+    (12 ^ 7 * 5 ^ 18 : ℚ) * numerator2 (12 / 5 + (i.val : ℚ))
+      (1 + (j.val : ℚ) / 12 * (5 * (12 / 5 + (i.val : ℚ)) - 8)) =
+        value2 (i.val : ℚ) (j.val : ℚ) := by
+  decide +kernel
+
 theorem value2_eq (u e : ℝ) :
     normalization * numerator2 (12 / 5 + u) (1 + e / 12 * (5 * (12 / 5 + u) - 8)) =
       value2 u e := by
-  simp only [value2]
-  change _ = ((List.range _).map (fun i ↦ coefficient2 i e * u ^ i)).sum
-  dsimp only [List.range, List.range.loop, List.map]
-  simp only [List.sum_cons, List.sum_nil, add_zero, coefficient2]
-  unfold normalization numerator2 cleared betaNumerator gapDenominator
-  dsimp only
-  ring1
+  unfold numerator2 value2
+  refine value_eq_of_grid 72 180 0 72 72 (-180) 151 72 0 (-72) coefficient2
+    (fun i ↦ coefficient2 i Polynomial.X) ?_ ?_ ?_ u e
+  · intro i
+    unfold coefficient2
+    split <;> compute_degree!
+  · intro i z
+    have h := map_coefficient2 (Polynomial.evalRingHom z) i Polynomial.X
+    change (coefficient2 i Polynomial.X).eval z = coefficient2 i (Polynomial.X.eval z) at h
+    simpa only [Polynomial.eval_X] using h
+  · intro i j
+    unfold normalization
+    have hs := congrArg (Rat.castHom ℝ) (value2_rational_samples i j)
+    simpa only [numerator2, cleared, betaNumerator, gapDenominator, value2,
+      map_sum, map_mul, map_add, map_sub, map_pow, map_neg, map_natCast, map_ofNat,
+      map_one, map_zero, map_div₀, map_coefficient2] using hs
 
 /-- The expression `coefficientT` used in the duration-free central numerators. -/
 def coefficientT {R : Type*} [CommRing R] (n : ℕ) (e : R) : R :=
@@ -217,16 +310,40 @@ numerators. -/
 def valueT {R : Type*} [CommRing R] (u e : R) : R :=
   ∑ i ∈ Finset.range 19, coefficientT i e * u ^ i
 
+private theorem map_coefficientT {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (n : ℕ) (e : R) :
+    f (coefficientT n e) = coefficientT n (f e) := by
+  cases n with
+  | zero => simp only [coefficientT, map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat]
+  | succ n =>
+    unfold coefficientT
+    split <;> simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_zero]
+
+private theorem valueT_rational_samples : ∀ (i : Fin 19) (j : Fin 8),
+    (12 ^ 7 * 5 ^ 18 : ℚ) * numeratorT (12 / 5 + (i.val : ℚ))
+      (1 + (j.val : ℚ) / 12 * (5 * (12 / 5 + (i.val : ℚ)) - 8)) =
+        valueT (i.val : ℚ) (j.val : ℚ) := by
+  decide +kernel
+
 theorem valueT_eq (u e : ℝ) :
     normalization * numeratorT (12 / 5 + u) (1 + e / 12 * (5 * (12 / 5 + u) - 8)) =
       valueT u e := by
-  simp only [valueT]
-  change _ = ((List.range _).map (fun i ↦ coefficientT i e * u ^ i)).sum
-  dsimp only [List.range, List.range.loop, List.map]
-  simp only [List.sum_cons, List.sum_nil, add_zero, coefficientT]
-  unfold normalization numeratorT cleared betaNumerator gapDenominator
-  dsimp only
-  ring1
+  unfold numeratorT valueT
+  refine value_eq_of_grid 8 4 8 8 8 (-8) (-5) 8 8 (-8) coefficientT
+    (fun i ↦ coefficientT i Polynomial.X) ?_ ?_ ?_ u e
+  · intro i
+    unfold coefficientT
+    split <;> compute_degree!
+  · intro i z
+    have h := map_coefficientT (Polynomial.evalRingHom z) i Polynomial.X
+    change (coefficientT i Polynomial.X).eval z = coefficientT i (Polynomial.X.eval z) at h
+    simpa only [Polynomial.eval_X] using h
+  · intro i j
+    unfold normalization
+    have hs := congrArg (Rat.castHom ℝ) (valueT_rational_samples i j)
+    simpa only [numeratorT, cleared, betaNumerator, gapDenominator, valueT,
+      map_sum, map_mul, map_add, map_sub, map_pow, map_neg, map_natCast, map_ofNat,
+      map_one, map_zero, map_div₀, map_coefficientT] using hs
 
 /-- The expression `coefficient8` used in the duration-free central numerators. -/
 def coefficient8 {R : Type*} [CommRing R] (n : ℕ) (e : R) : R :=
@@ -320,15 +437,39 @@ numerators. -/
 def value8 {R : Type*} [CommRing R] (u e : R) : R :=
   ∑ i ∈ Finset.range 19, coefficient8 i e * u ^ i
 
+private theorem map_coefficient8 {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (n : ℕ) (e : R) :
+    f (coefficient8 n e) = coefficient8 n (f e) := by
+  cases n with
+  | zero => simp only [coefficient8, map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat]
+  | succ n =>
+    unfold coefficient8
+    split <;> simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_zero]
+
+private theorem value8_rational_samples : ∀ (i : Fin 19) (j : Fin 8),
+    (12 ^ 7 * 5 ^ 18 : ℚ) * numerator8 (12 / 5 + (i.val : ℚ))
+      (1 + (j.val : ℚ) / 12 * (5 * (12 / 5 + (i.val : ℚ)) - 8)) =
+        value8 (i.val : ℚ) (j.val : ℚ) := by
+  decide +kernel
+
 theorem value8_eq (u e : ℝ) :
     normalization * numerator8 (12 / 5 + u) (1 + e / 12 * (5 * (12 / 5 + u) - 8)) =
       value8 u e := by
-  simp only [value8]
-  change _ = ((List.range _).map (fun i ↦ coefficient8 i e * u ^ i)).sum
-  dsimp only [List.range, List.range.loop, List.map]
-  simp only [List.sum_cons, List.sum_nil, add_zero, coefficient8]
-  unfold normalization numerator8 cleared betaNumerator gapDenominator
-  dsimp only
-  ring1
+  unfold numerator8 value8
+  refine value_eq_of_grid 72 36 64 72 72 (-81) (-37) 72 64 (-72) coefficient8
+    (fun i ↦ coefficient8 i Polynomial.X) ?_ ?_ ?_ u e
+  · intro i
+    unfold coefficient8
+    split <;> compute_degree!
+  · intro i z
+    have h := map_coefficient8 (Polynomial.evalRingHom z) i Polynomial.X
+    change (coefficient8 i Polynomial.X).eval z = coefficient8 i (Polynomial.X.eval z) at h
+    simpa only [Polynomial.eval_X] using h
+  · intro i j
+    unfold normalization
+    have hs := congrArg (Rat.castHom ℝ) (value8_rational_samples i j)
+    simpa only [numerator8, cleared, betaNumerator, gapDenominator, value8,
+      map_sum, map_mul, map_add, map_sub, map_pow, map_neg, map_natCast, map_ofNat,
+      map_one, map_zero, map_div₀, map_coefficient8] using hs
 
 end SmoothedOctagon.S0Central
