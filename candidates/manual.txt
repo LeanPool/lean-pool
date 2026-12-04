@@ -1162,3 +1162,4 @@ https://github.com/linhle123/bellitto-temporal-graphs-mincrs
 https://github.com/linhle123/puleo-multithreshold-graphs
 https://github.com/linhle123/huang-jafari-semigroup-algebras
 https://github.com/linhle123/garcia-marco-knauer-generalized-petersen
+https://github.com/linh-math-proofs/krapivin-2cnf-at-most-one
