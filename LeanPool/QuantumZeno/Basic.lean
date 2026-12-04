@@ -20,9 +20,10 @@ Tools for the Zeno product formula, in a complete normed algebra over `ℝ` with
   `Sⁿ − Tⁿ = Σₖ Sᵏ (S − T) T^{n−1−k}`, and the bound `n M² ‖S − T‖` when every power below `n`
   has norm at most `M`.
 
-The first three are copied, with their proofs, from Zayn Blore's lie-trotter-lean
+The exponential remainder estimate adapts Zayn Blore's Lie–Trotter development
 (`LieTrotter/Basic.lean`, commit `24e7c03`, https://github.com/zblore/lie-trotter-lean,
-Apache-2.0), so that this repository does not depend on it.
+Apache-2.0). That file also proves a related estimate, `norm_pow_sub_pow_le_of_norm_le`.
+The telescoping estimates here come from Blore's Zeno development (commit `4f322e6`).
 -/
 
 @[expose] public section

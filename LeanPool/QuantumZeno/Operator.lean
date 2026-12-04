@@ -34,15 +34,6 @@ universe u
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
   [Nontrivial E]
 
-omit [Nontrivial E] in
-/-- An orthogonal projection has norm at most `1`: `‖P‖² = ‖P*P‖ = ‖P‖`. -/
-theorem norm_le_one_of_isStarProjection {P : E →L[ℂ] E} (hP : IsStarProjection P) : ‖P‖ ≤ 1 := by
-  have h : ‖P‖ * ‖P‖ = ‖P‖ := by
-    rw [← CStarRing.norm_star_mul_self, hP.isSelfAdjoint.star_eq, hP.isIdempotentElem.eq]
-  by_contra hlt
-  have := not_le.mp hlt
-  nlinarith
-
 omit [CompleteSpace E] [Nontrivial E] in
 /-- `−i(t/n) H = n⁻¹ • (−it H)`, with the real scalar acting through `ℂ`. -/
 theorem smul_div_eq (H : E →L[ℂ] E) (t : ℝ) (n : ℕ) :
@@ -62,7 +53,7 @@ theorem norm_zeno_operator_sub_le (P H : E →L[ℂ] E) (hP : IsStarProjection P
         - exp ((-(t : ℂ) * Complex.I) • (P * H * P)) * P‖
       ≤ 2 * (|t| * ‖H‖) ^ 2 * Real.exp (|t| * ‖H‖) / n := by
   have h := norm_zeno_sub_le P ((-(t : ℂ) * Complex.I) • H) hP.isIdempotentElem
-    (norm_le_one_of_isStarProjection hP) n hn
+    (IsStarProjection.norm_le P hP) n hn
   have hnorm : ‖(-(t : ℂ) * Complex.I) • H‖ = |t| * ‖H‖ := by
     rw [norm_smul, norm_mul, norm_neg, Complex.norm_I, mul_one, Complex.norm_real,
       Real.norm_eq_abs]

@@ -250,16 +250,12 @@ theorem norm_zeno_sub_le (P A : 𝔸) (hP : IsIdempotentElem P) (hP1 : ‖P‖ �
   have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
   have hninv : (0 : ℝ) ≤ (n : ℝ)⁻¹ := by positivity
   have hp0 : 0 ≤ ‖P‖ := norm_nonneg _
-  have hBa : ‖B‖ ≤ a := by
-    calc ‖B‖ ≤ ‖P‖ * ‖A‖ * ‖P‖ :=
-          (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (norm_mul_le _ _) hp0)
-      _ ≤ 1 * a * 1 := by gcongr
-      _ = a := by ring
   have hcorner : ∀ X : 𝔸, ‖P * X * P‖ ≤ ‖X‖ := fun X =>
     calc ‖P * X * P‖ ≤ ‖P‖ * ‖X‖ * ‖P‖ :=
           (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (norm_mul_le _ _) hp0)
       _ ≤ 1 * ‖X‖ * 1 := by gcongr
       _ = ‖X‖ := by ring
+  have hBa : ‖B‖ ≤ a := hcorner A
   set C := Real.exp ((n : ℝ)⁻¹ * a) with hC
   have hexpn : ∀ X : 𝔸, ‖X‖ ≤ a → ‖P * exp ((n : ℝ)⁻¹ • X) * P‖ ≤ C := fun X hX =>
     (hcorner _).trans ((TauCeti.norm_exp_smul_le (by simp) X _).trans (Real.exp_le_exp.mpr (by
