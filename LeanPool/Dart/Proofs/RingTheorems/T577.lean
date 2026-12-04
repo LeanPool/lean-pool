@@ -57,14 +57,9 @@ question of Kaplansky in the countable case. Domanov (*A prime but not primitive
 Uspehi Mat. Nauk **32** (1977), 219–220) constructs a prime von Neumann regular ring that is not
 primitive; by this theorem it is necessarily uncountable. So `P149` cannot be dropped.
 
-**Extra hypothesis: `[Nontrivial R]` (DART discrepancy).** As literally formalized the rule is
-false for the zero ring: `P9` is phrased elementwise (`∀ a b, (∀ r, a * r * b = 0) → a = 0 ∨
-b = 0`), which the zero ring satisfies vacuously, and it is trivially countable and von Neumann
-regular — yet it has no simple module whatsoever, so `P74` fails. Under the usual ideal-theoretic
-definition of a prime ring ("`0` is a prime ideal", prime ideals being proper) the zero ring is
-not prime, so this is an artefact of the elementwise phrasing of `P9`, not an error in DART. The
-same `[Nontrivial R]` patch is used by `T182`, `T214` and `T225`, which have the same `P9`
-hypothesis. -/
+**DaRT's nontriviality convention.** The zero ring satisfies elementwise primeness,
+countability and von Neumann regularity. It has no simple modules, so it fails `P74`.
+The explicit hypothesis excludes this counterexample to the extension to all Lean rings. -/
 @[dart_ring_theorem]
 theorem T577 [Nontrivial R] : P149 R ∧ P9 R ∧ P14 R → P74.left R ∧ P74.right R := by
   rintro ⟨h149, h9, h14⟩

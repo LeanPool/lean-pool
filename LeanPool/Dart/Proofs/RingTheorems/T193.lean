@@ -71,15 +71,9 @@ Backward (`←`): reducedness makes idempotents central, so direct irreducibilit
 idempotents `a * x` and `x * a` produced by von Neumann regularity, and both must be `1`; hence
 every nonzero `a` is a unit (`T193_isUnit_of_directlyIrreducible_of_stronglyRegular`).
 
-**Extra hypothesis: `[Nontrivial R]`.** DART's rule as stated is false for the zero ring, and
-this is a genuine mismatch rather than a proof artifact: in `R = 0` there is a single element
-`0 = 1`, which is a central idempotent equal to `0`, so `P38` holds; `0 = 0 * 0 * 0` and there
-are no nonzero nilpotents, so `P12` holds; but `P2` fails, because DART's "division ring"
-(PROP_000002, "all nonzero elements are units") is universally read as excluding the zero ring,
-and this repo's `IsDivisionRing` bundles `Nontrivial R` accordingly (as does Mathlib's
-`DivisionRing`). DART's `PROP_000038` ("the only central idempotents are `0` and `1`") likewise
-carries no nonzeroness clause, and DART's ring list contains no zero ring, so the gap never
-surfaces on any DART example. Only the `←` direction needs `Nontrivial`; `⟹` gets it from `P2`.
+**DaRT's nontriviality convention.** The zero ring satisfies `P38` and `P12` because its only
+element is zero. The division-ring predicate `P2` includes `Nontrivial R`. The reverse implication
+needs the explicit binder, and the forward implication gets nontriviality from `P2`.
 
 Both `P2`, `P38` and `P12` are `SymmetricRingProperty`, so there is no sidedness caveat. No
 commutativity is needed. -/

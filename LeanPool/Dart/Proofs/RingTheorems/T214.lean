@@ -127,13 +127,9 @@ end T214Aux
 
 /-- DART's `LOG_000214`: a ring is simple Artinian iff it is Artinian and prime.
 
-**Extra hypothesis: `[Nontrivial R]`.** DART's rule does not mention nonzeroness, but the
-standard definition of a *prime ring* (the zero ideal is a prime ideal, and prime ideals are
-proper) rules out the zero ring, whereas this repo's elementwise `P9` holds vacuously in the
-zero ring (`a = 0` always). The zero ring is Artinian and satisfies `P9` but is not simple
-(`IsSimpleRing` requires two distinct two-sided ideals), so the `←` direction is false without
-`Nontrivial R`. This is a convention mismatch in the formalization of "prime", not an error in
-DART's rule.
+**DaRT's nontriviality convention.** The zero ring is Artinian and satisfies elementwise
+primeness. Simplicity needs distinct top and bottom two-sided ideals, so the explicit
+hypothesis excludes this counterexample to the extension to all Lean rings.
 
 Sidedness: DART states the Artinian side as "on the right"; following this repo's left-handed
 convention we use the left-Artinian `P63.left`. The `⟹` direction shows a simple left-Artinian

@@ -120,13 +120,10 @@ variable {R : Type u} [Ring R]
 /-- DART `LOG_000228`: "ring is commutative AND ring is directly irreducible AND ring is
 semiperfect ===> ring is local".
 
-**This rule is false as literally stated**, because of the zero ring: `R = 0` is commutative,
-its only central idempotent is `0 = 1` (so it is "directly irreducible" in DART's sense — see
-`PROP_000038`, "the only central idempotents are `0` and `1`"), and it is semiperfect
-(`0 ⧸ J(0) = 0` is Artinian and idempotents lift trivially).  But `0` is not local: DART's own
-`PROP_000023` says `R/J(R)` is a *division ring*, and the zero ring is not.  The `[Nontrivial R]`
-hypothesis is therefore ours, not DART's; everything else is proved unconditionally in
-`T228.isLocalRing_of`. -/
+**DaRT's nontriviality convention.** The extension to all Lean rings would include the zero
+ring, which is commutative, directly irreducible and semiperfect. Its radical quotient is the
+zero ring, which fails the division-ring condition for locality. The explicit `[Nontrivial R]`
+binder accounts for this in `T228.isLocalRing_of`. -/
 @[dart_ring_theorem]
 theorem T228 [Nontrivial R] : P1 R ∧ P38 R ∧ P25 R → P23 R := by
   dsimp [P1, P23, P25, P38]

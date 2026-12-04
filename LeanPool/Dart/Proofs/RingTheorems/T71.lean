@@ -51,17 +51,10 @@ instantiated at `R := Rᵐᵒᵖ`, since `P.right S` is by definition `P.left S�
   each `f i` is `⊥` or `⊤`; not all can be `⊥` (that would force `1 = 0`), so some `f i = ⊤` and
   the chain clause for that summand says exactly that *all* left ideals are comparable.
 
-## Extra hypothesis: `[Nontrivial R]` (DART does not state it)
+## Nontriviality
 
-The forward direction is **false for the zero ring** as the two sides are formalized here: `P76`
-("the ideals are linearly ordered") holds vacuously for `R = 0`, whose ideal lattice is a
-singleton, whereas `P23` is Mathlib's `IsLocalRing`, which *extends* `Nontrivial` (the zero ring
-is not local — it has no maximal ideal). So `R = 0` is a genuine counterexample to the
-unrestricted left-to-right implication, and `[Nontrivial R]` is assumed here and flagged rather
-than smuggled in silently. This is the same zero-ring boundary case already documented for
-`LOG_000072` in `DartLean/Slop/RingTheorems/T72.lean`; DART carries no zero-ring example,
-so this is a boundary case its data never exercises rather than a substantive error. The
-backward direction needs no such assumption of its own — `P23 R` supplies `Nontrivial R`. -/
+DaRT works with nontrivial rings. The zero ring satisfies the ideal chain condition but
+fails locality. The reverse implication obtains `Nontrivial R` from `P23 R`. -/
 @[dart_ring_theorem]
 theorem T71 [Nontrivial R] : P76.left R ↔ P23 R ∧ P77.left R := by
   dsimp [P76, P23, P77]

@@ -33,9 +33,9 @@ Handedness: both terms are DART-right, uniformly one-sided, so per this repo's s
 left-handed convention we state the `.left` version; the right-handed fact is the same theorem
 instantiated at `Rᵐᵒᵖ`.
 
-DART accuracy: unlike the closely related `LOG_000156` (false
-for the zero ring), this rule needs **no** extra hypothesis — the zero ring satisfies it, since
-`socle 0 = ⊥` and `P107.left 0` also holds vacuously. The rule is accurate but empty. -/
+The Lean implication also holds over the zero ring: its socle is zero and there are no
+maps into its regular module with simple range. This extends the DaRT statement to all Lean
+rings. -/
 @[dart_ring_theorem]
 theorem T575 : ¬ P100.left R → P107.left R := by
   dsimp [P100, P107]

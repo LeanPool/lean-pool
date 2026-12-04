@@ -23,15 +23,10 @@ variable {R : Type*} [Ring R]
 
 All three properties are `SymmetricRingProperty`s, so no `.left` is needed.
 
-**The `[Nontrivial R]` hypothesis is ours, not DART's, and it is genuinely needed: DART's rule
-as literally stated is false, refuted by the zero ring.** In `R = 0` both `P34` and `P9` hold
-vacuously — the zero ring's only two-sided ideal is `⊤ = ⊥`, so it has no *proper*, hence no
-prime, two-sided ideal at all and therefore no minimal primes; and every element is `0`, so the
-prime-ring condition `a = 0 ∨ b = 0` is immediate — while `P8` fails, since `IsDomain` extends
-`Nontrivial`, matching the universal convention that the zero ring is not a domain. Note that
-`Nontrivial R` is only an extra *hypothesis* for the `←` direction; the `→` direction gets it for
-    free from
-`IsDomain`, so nothing is lost there.
+**DaRT's nontriviality convention.** The zero ring has no minimal primes and satisfies the
+elementwise primeness predicate, so `P34` and `P9` both hold there. `P8` requires
+`Nontrivial R`. The explicit hypothesis is needed for the reverse implication, and the forward
+implication obtains it from `IsDomain R`.
 
 (The alternative repair is to build nonzero-ness into `PROP_000009` itself — Lam, *A First
 Course in Noncommutative Rings*, §10 defines a prime ring to be a nonzero ring in which `(0)`

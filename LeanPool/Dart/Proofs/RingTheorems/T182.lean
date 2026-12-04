@@ -31,19 +31,9 @@ or `b = 0`, i.e. `NoZeroDivisors R`. Commutativity then also supplies the Ore co
 free (`OreLocalization.oreSetComm`), since in a commutative monoid `r * s = s * r` already
 witnesses the required common multiple.
 
-**Extra hypothesis: `[Nontrivial R]`.** DART's rule as stated does not mention nonzeroness,
-but it is needed here. `P69` contains `IsDomain R`, which by Mathlib's definition includes
-`Nontrivial R`; the elementwise `P9` in this repo, on the other hand, holds vacuously in the
-zero ring (every element is `0`, so the disjunction is always satisfiable), and so does `P1`.
-So the trivial ring `R = PUnit` satisfies `P1 ∧ P9` but not `P69`, and the implication is
-literally false without `Nontrivial R`. This is a mismatch of conventions rather than a real
-error in DART: the usual textbook definition (e.g. Lam, *A First Course in Noncommutative
-Rings*, §10) says `R` is prime iff the zero ideal is a *prime ideal*, and prime ideals are
-required to be proper, which rules the zero ring out. DART's own phrasing of `PROP_000009`
-("the product of nonzero right ideals is nonzero") is vacuously true for the zero ring, and
-this repo's `P9` follows that phrasing; DART's rule `LOG_000064`
-("domain ↔ 2-primal AND prime") likewise needs properness. The explicit `[Nontrivial R]` hypothesis
-excludes the zero ring.
+**DaRT's nontriviality convention.** Mathlib's `IsDomain` includes `Nontrivial R`.
+The zero ring is commutative and satisfies elementwise primeness vacuously. The explicit
+hypothesis excludes this counterexample to the extension to all Lean rings.
 
 Sidedness: DART records the conclusion as "on the left and right" (`side = 1`). `P69` is a
 plain `RingProperty`, so per this repo's convention the statement is the left-handed reading;

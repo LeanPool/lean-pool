@@ -44,15 +44,9 @@ arbitrary, primeness forces `a = 0` or `b = 0` — a contradiction. So `I ⊓ J 
 uniform. (This is the standard argument; cf. Stephenson, *Modules whose lattice of submodules is
 distributive*, and Lam, *Lectures on Modules and Rings*, §3 on distributive/uniform rings.)
 
-**Extra hypothesis: `[Nontrivial R]`.** DART's rule as stated does not mention nonzeroness, but
-it is needed under these formalizations, exactly as in `T72`/`T182`. This repo's `P105` bundles
-`Nontrivial R` (a uniform module is by definition nonzero), whereas both hypotheses hold
-vacuously in the zero ring: its ideal lattice is a singleton, so `P104` is trivial, and `P9`'s
-elementwise form is satisfied since every element is `0`. So the zero ring is a genuine
-counterexample to the unrestricted implication. This is a convention mismatch rather than a
-substantive DART error — the textbook definition of a prime ring requires the zero ideal to be a
-*proper* prime ideal, which excludes the zero ring. The explicit nontriviality hypothesis
-accounts for this difference. -/
+**DaRT's nontriviality convention.** The zero ring satisfies distributivity and
+elementwise primeness. Uniformity requires a nonzero regular module, which is why the
+Lean implication has an explicit `[Nontrivial R]` hypothesis. -/
 @[dart_ring_theorem]
 theorem T225 [Nontrivial R] : P104.left R ∧ P9 R → P105.left R := by
   dsimp [P9, P104, P105]

@@ -14,8 +14,9 @@ public import LeanPool.Dart.Proofs.RingProperties.P19.Basic
 
 The classical development in `DartLean/Slop/RingProperties/P19/Def.lean` runs the chain condition
 and the injectivity on the *same* side.  This file runs them on *opposite* sides, which is what
-DART's `LOG_000078` asserts and what Lam, *Lectures on Modules and Rings*, Theorem (15.1), p. 409,
-condition (2) records:
+DaRT's `LOG_000078` asserts. Lam, *Lectures on Modules and Rings*, Theorem 15.1, p. 409,
+condition (2) states left Noetherianity and right self-injectivity. Applied to the opposite
+ring, it gives the characterization used here:
 
 > a **right** Noetherian, **left** self-injective ring is quasi-Frobenius,
 
@@ -226,7 +227,8 @@ theorem isSemisimpleRing_quotient_jacobson_of_injective (hN : IsNoetherianRing R
   exact h0
 
 /-- **A right Noetherian, left self-injective ring is semiprimary** — the mixed-handed form of
-Faith's theorem, Lam (15.1), Step 3.  This is the substitute for
+Faith's theorem, Lam (15.1), Step 3, applied to the opposite ring. This supplies the input in
+place of
 `P19.isSemiprimaryRing_of_injective`, which needs the chain condition on the same side as the
 injectivity. -/
 theorem isSemiprimaryRing_of_injective_of_isNoetherianRing_op (hN : IsNoetherianRing Rᵐᵒᵖ)
@@ -281,8 +283,9 @@ theorem isArtinianRing_of_isNoetherianRing_op_of_injective (hN : IsNoetherianRin
   isArtinianRing_of_P91_left hN (P91_left_of_isNoetherianRing_op_of_injective hN inj)
 
 /-- **Faith's mixed-handed theorem: a right Noetherian, left self-injective ring is left
-Noetherian.**  Lam, *Lectures on Modules and Rings*, Theorem (15.1), p. 409, (2) ⟹ (1) — DART's
-citation `CITE_000010` for `LOG_000078`.  Left Artinian-ness comes from the double-annihilator
+Noetherian.** Apply (2) ⟹ (1) of Lam, *Lectures on Modules and Rings*, Theorem 15.1, p. 409,
+to the opposite ring. This is DaRT's `CITE_000010` for `LOG_000078`. Left Artinianity
+comes from the double-annihilator
 condition, and Hopkins–Levitzki converts it back to left Noetherian-ness. -/
 theorem isNoetherianRing_of_isNoetherianRing_op_of_injective (hN : IsNoetherianRing Rᵐᵒᵖ)
     (inj : Module.Injective R R) : IsNoetherianRing R :=

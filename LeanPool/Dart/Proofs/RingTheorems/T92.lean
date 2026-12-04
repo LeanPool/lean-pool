@@ -36,20 +36,11 @@ maximal left ideal `m` (`Ideal.exists_maximal`); `R ⧸ m` is then a simple left
 (`Submodule.nontrivial_iff_ne_bot`); and `I ≤ sSup {p | IsSimpleModule R p}` forces that socle to
 be nonzero.
 
-## Extra hypothesis: `[Nontrivial R]` (DART does not state it)
+## Nontriviality
 
-**As DART states it, this rule is false for the zero ring.** Over `R = 0` every module is trivial,
-so there are *no* simple left `R`-modules at all and `P81`'s universally quantified statement holds
-**vacuously** — the zero ring is Kasch on both sides. But `Submodule R R` is then the one-element
-lattice `{⊥}`, `IsSimpleModule R ↥⊥` is false (simple modules are nontrivial), so
-`{p : Submodule R R | IsSimpleModule R p} = ∅` and the socle is `sSup ∅ = ⊥`: `P100` **fails**. So
-`R = 0` is a genuine counterexample to the unrestricted implication, and `[Nontrivial R]` is
-assumed here and flagged rather than smuggled in silently. Nontriviality is exactly what Krull's
-theorem needs, and it is the only place it is used.
-
-This is the same zero-ring boundary case already documented for `LOG_000071`/`LOG_000072` in
-`DartLean/Slop/RingTheorems/T71` and `T72`; DART carries no zero-ring example, so in practice this
-is a boundary case its data never exercises rather than a substantive error in the database. -/
+DaRT works with nontrivial rings. If the implication is extended to all Lean rings, the zero ring
+is Kasch because it has no simple modules, and its socle is zero for the same reason.
+The proof uses `[Nontrivial R]` to obtain a maximal left ideal and hence a simple quotient. -/
 @[dart_ring_theorem]
 theorem T92 [Nontrivial R] : P81.left R → P100.left R := by
   dsimp [P81, P100]

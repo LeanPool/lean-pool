@@ -36,11 +36,9 @@ ring_deduced("has",0,38)`,
 `concs = ring_deduced("has",0,23)`. Side `1` on `P63` is the two-sided conjunction; `P1`, `P38`,
 `P23` all carry side `0` and are `SymmetricRingProperty`s.
 
-**Extra hypothesis (flag).** `[Nontrivial R]` is required, and is not implied by DART's hypotheses:
-the zero ring is Artinian, commutative, and vacuously directly irreducible (its only idempotent is
-`0 = 1`, satisfying "only central idempotents are `0` and `1`"), but is not local (`IsLocalRing`
-extends `Nontrivial`). This is exactly the zero-ring gap already flagged on `T380`'s own docstring
-for `LOG_000380`/`LOG_000239`/`LOG_000462`.
+**DaRT's nontriviality convention.** The zero ring is Artinian, commutative and directly
+irreducible. Locality includes `Nontrivial R`, so the extension to all Lean rings needs
+the explicit nontriviality hypothesis here.
 
 **Chain**, composing the `derived_from` set:
 

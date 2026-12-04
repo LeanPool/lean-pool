@@ -93,7 +93,8 @@ theorems — no new mathematics:**
 
 Those two facts are *exactly* the right-hand side of `T78` (`LOG_000078`, Faith's mixed-handed
 characterization `QF ↔ right Noetherian ∧ left self-injective`; Lam, *Lectures on Modules and
-Rings*, §15, Thm. (15.1), condition (2), DART's `CITE_000010`), whose `mpr` closes the goal. The
+Rings*, Theorem 15.1, opposite-ring form of condition (2), DaRT's `CITE_000010`), whose `mpr`
+closes the goal. The
 one genuinely nontrivial ingredient — right Noetherian + left self-injective ⟹ **left**
 Noetherian — lives in `DartLean/Slop/Injectivity/FaithMixed.lean` and is reused here rather than
     redeveloped.

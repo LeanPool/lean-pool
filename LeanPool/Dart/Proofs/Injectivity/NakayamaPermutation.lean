@@ -24,7 +24,8 @@ for upper triangular `2 × 2` matrices over a field the "wrong" simple module do
 self-injectivity has to enter, and it enters through injective hulls.
 
 A left Artinian ring is semiprimary, so this covers the classical statement; the point of asking
-only for semiprimarity is `DartLean/Slop/Injectivity/FaithMixed.lean` (`T78`, Lam (15.1)(2)),
+only for semiprimarity is `DartLean/Slop/Injectivity/FaithMixed.lean` (`T78`, the opposite-ring
+form of Lam's Theorem 15.1, condition (2)),
     where a *right*
 Noetherian left self-injective ring is shown semiprimary long before either chain condition on
 the left is available.

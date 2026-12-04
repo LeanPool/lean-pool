@@ -30,14 +30,9 @@ Mathematically the implication is immediate: if the (left) ideals of `R` are lin
 and `I`, `J` are nonzero, then `I ⊓ J` is whichever of `I`, `J` is smaller, hence nonzero.
 So every nonzero ideal is essential, i.e. `R` is uniform over itself.
 
-**Extra hypothesis: `[Nontrivial R]`.** DART's rule as stated needs it and doesn't mention it.
-`P76` (the ideals are linearly ordered) is satisfied *vacuously* by the zero ring — its ideal
-lattice is a singleton — whereas `P105` bundles `Nontrivial R`, because a uniform module is by
-definition nonzero (the zero module satisfies the pairwise-intersection condition vacuously but
-is not uniform). So the zero ring is a genuine counterexample to the unrestricted implication
-under these two formalizations. DART carries no zero-ring example, so this is a boundary case
-its data never exercises rather than a substantive error; still, the implication is only true
-for nonzero rings. -/
+**DaRT's nontriviality convention.** The zero ring satisfies the ideal chain condition
+because its ideal lattice is a singleton. The uniformity predicate includes nontriviality
+of the regular module, so Lean states the hypothesis explicitly. -/
 @[dart_ring_theorem]
 theorem T72 [Nontrivial R] : P76.left R → P105.left R := by
   dsimp [P76, P105]

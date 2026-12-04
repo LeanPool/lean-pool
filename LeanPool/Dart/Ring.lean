@@ -19,7 +19,9 @@ namespace DartLean
 
 /-- The set of elements invertible in the ring. -/
 abbrev units (R) [Ring R] : Set R := { x : R | IsUnit x }
-/-- The set of zero divisors of the ring. -/
+/-- The complement of Mathlib's two-sided non-zero-divisors. In a commutative ring
+this is DaRT's subset 9, the elements with a nonzero right annihilator. The definition
+extends that subset to arbitrary rings by allowing a nonzero annihilator on either side. -/
 abbrev zeroDivisors (R) [Ring R] : Set R := { r : R | r ∉ nonZeroDivisors R }
 /-- The set of elements whose squares equal themselves. -/
 abbrev idempotents (R) [Ring R] : Set R := { r : R | IsIdempotentElem r }

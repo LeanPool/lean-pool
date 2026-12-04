@@ -25,10 +25,9 @@ variable {R : Type u} [Ring R]
 
 All three properties are symmetric (side code 0).
 
-**Extra hypothesis `[Nontrivial R]` (deviation from DART).**  For the zero ring
-`Spec R = ∅`, so `regularLocus R = ∅` is open (J-1 holds) and `R` is reduced, but J-0 asks for a
-*nonempty* open subset of the regular locus, which does not exist.  So `LOG_000355` as stated in
-DART is **false for `R = 0`**; it is true for every nonzero ring, which is what is proved here.
+**DaRT's nontriviality convention.** In the zero ring the spectrum and regular locus are
+empty, so the regular locus is open and the ring is reduced. J-0 requires a nonempty open
+subset of the regular locus, which fails in this extension to all Lean rings.
 
 Proof.  J-1 gives that `regularLocus R` is open, so it suffices to show it is nonempty — then
 `U := regularLocus R` itself witnesses J-0.  Pick a minimal prime `p` (one exists since

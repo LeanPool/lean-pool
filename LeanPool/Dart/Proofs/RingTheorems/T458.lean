@@ -61,11 +61,9 @@ docstring); `P37` (strongly connected — only trivial idempotents) is side code
 symmetric. Since hypothesis and conclusion carry the *same* side, no mixed-side issue arises, and
 `T458` below is the left-handed core `T458_mirror` instantiated at `Rᵐᵒᵖ`.
 
-**Extra hypothesis `[Nontrivial R]`, i.e. DART's rule is false for `R = 0`.** The zero ring is
-vacuously CS (its only ideal is `⊥`) and vacuously strongly connected (`0 = 1`), but `P105`
-requires the ring to be nonzero — a uniform module is by definition nonzero, and the zero ring
-satisfies the "any two nonzero ideals meet" clause only vacuously. The `←` direction needs no
-such hypothesis. This is the usual zero-ring gap and does not affect any nonzero ring.
+**DaRT's nontriviality convention.** The zero ring is CS and strongly connected, but its
+regular module is zero, so it fails the uniformity predicate `P105`. The reverse implication
+obtains nontriviality from uniformity.
 
 Mathematics, both directions being elementary:
 

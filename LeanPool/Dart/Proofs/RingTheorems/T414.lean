@@ -30,10 +30,9 @@ plain `RingProperty`s carrying DART side code `3` ("on the right"); per this rep
 convention they appear as `.left`, so `P76.left R` is the statement that the *left* ideals of `R`
 form a chain and `P67.left R` is `IsBezout R` for left ideals. `P23` (local) is symmetric.
 
-**Extra hypothesis (discrepancy with DART).** `[Nontrivial R]` is required. The zero ring
-vacuously satisfies `P76` (all ideals are equal) and is Bezout, but it is *not* local
-(`IsLocalRing` includes `Nontrivial`), so the `←` direction of DART's equivalence is false for
-`R = 0` as literally stated. With `Nontrivial` both directions hold.
+**DaRT's nontriviality convention.** All ideals of the zero ring are equal and principal,
+so it satisfies the chain and Bézout predicates. Locality requires `Nontrivial R`,
+which is explicit in the Lean equivalence.
 
 **Proof (`→`).** Let `a, b : R`. `span {a, b}` is finitely generated, hence `= span {d}` with
 `a = x * d`, `b = y * d` and `d = u * a + v * b`. Then `(1 - (u*x + v*y)) * d = 0`. Locality

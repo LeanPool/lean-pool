@@ -31,15 +31,11 @@ mirroring both are `.left`. `PROP_000037` (strongly connected = only trivial ide
 `PROP_000023` (local) have side `0` and are `SymmetricRingProperty`s. Both mirrored occurrences
 flip together, so this is DART's rule read at `Rᵐᵒᵖ`.
 
-**Extra hypothesis `[Nontrivial R]` (DART discrepancy).** As literally stated the rule is **false
-for the zero ring**: over `R = 0` every module is trivial, so `P102.left R` holds vacuously (its
-hypothesis `m ≠ 0` is never met) and `P37 R` holds because `0 = 1`; but `P23 R = IsLocalRing R`
-extends `Nontrivial`, so the conclusion fails. Exactly the same zero-ring gap was recorded for
-`LOG_000462`/`LOG_000414` in earlier batches. We therefore add `[Nontrivial R]`.
+**DaRT's nontriviality convention.** The zero ring satisfies `P102.left` vacuously because it
+has no nonzero modules, and satisfies `P37` because `0 = 1`. Locality requires a nontrivial ring.
 
-The rule is exactly Lam, *Lectures on Modules and Rings*, GTM 189,
-Exercise 19.16A(1), p. 538 — which is precisely what DART's own `CITE_000058` points at, so DART
-is right here (modulo the zero ring).
+DaRT cites Lam, *Lectures on Modules and Rings*, Exercise 19.16A(1), p. 538,
+as `CITE_000058`.
 
 **The proof.**  Both halves live in `DartLean/Slop/QuasiFrobenius/CogeneratorIndecomposable.lean`.
 

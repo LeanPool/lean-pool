@@ -79,11 +79,9 @@ All three properties are `SymmetricRingProperty`s (`P37` = "the only idempotents
 `P53` = weakly clean in Šter's sense, `P23` = `IsLocalRing`), and every occurrence in the rule
 carries DART side code `0`, so no sidedness question arises.
 
-**Extra hypothesis `[Nontrivial R]` — DART's rule is false as stated for the zero ring.**
-In `R = 0` the only idempotent is `0 = 1`, so `P37` holds vacuously, and every element is weakly
-clean (`e = u = r = 0` works since `0 = 1`), so `P53` holds; but `IsLocalRing` extends
-`Nontrivial`, so `P23` fails. This is the same zero-ring gap already recorded for `LOG_000380`,
-`LOG_000239` and `LOG_000462`, and it is a defect in the upstream rule, not in the mathematics.
+**DaRT's nontriviality convention.** The zero ring is strongly connected and weakly clean,
+using `e = u = r = 0` and `0 = 1`. Locality requires nontriviality, which is explicit in
+the Lean statement.
 
 **Proof.** Weak cleanness of `a` gives `a - e - u = (1 - e) * r * a` with `e` idempotent and `u`
 a unit; strong connectedness pins `e` to `0` or `1`. At `e = 1` the right-hand side vanishes, so

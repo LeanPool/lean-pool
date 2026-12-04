@@ -249,6 +249,7 @@ def dartFactSpecs : List DartFactSpec :=
    subset "singularIdeal_eq" 6 [qualName ["DartLean", "singularIdeal"]] false,
    subset "socle_op_eq" 7 [qualName ["Ring", "socle"]] true,
    subset "socle_eq" 8 [qualName ["Ring", "socle"]] false,
+   -- Subset 9 uses the two-sided extension described by `DartLean.zeroDivisors`.
    subset "zeroDivisors_eq" 9 [qualName ["DartLean", "zeroDivisors"]] false,
    -- `IsLocalRing.maximalIdeal` needs a `CommRing`; a noncommutative local ring's unique maximal
    -- ideal is `IsLocalRing.nonunitsIdeal`.
@@ -639,7 +640,10 @@ private def sortedAtomKeys (a : Array DartTheoremAtom) : Array String :=
     let sideCode : String := match atom.side with
       | .unspecified => "0" | .left => "2" | .right => "3" | .leftAndRight => "1"
       | .leftOrRight => "4"
-    s!"{atom.propName}#{repr atom.kind}#{sideCode}#{atom.negated}").qsort (· < ·)
+    let kind : DartAtomKind := match atom.kind with
+      | .factEq isDimension left right => .factEq isDimension (min left right) (max left right)
+      | kind => kind
+    s!"{atom.propName}#{repr kind}#{sideCode}#{atom.negated}").qsort (· < ·)
 
 /-- Whether swapping every atom (see `DartTheoremAtom.swap`) throughout `hyps` and `concl`
 reproduces the same clauses (as multisets — order doesn't matter). -/

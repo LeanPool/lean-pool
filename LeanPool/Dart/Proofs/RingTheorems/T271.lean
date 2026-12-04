@@ -24,11 +24,9 @@ variable {R : Type*} [Ring R]
 `P23` (`IsLocalRing`) are all `SymmetricRingProperty`s (side code `0` on every conjunct), so no
 sidedness question arises.
 
-**Chain.** `T131` (`LOG_000131`) gives semiregular `⟹` exchange (`P47`); `T380`
-(`LOG_000380`) gives exchange AND strongly connected `↔` local, under `[Nontrivial R]` (DART's
-rule is false for the zero ring, as explained in `T380`). Semiregular gives
-exchange via `T131`, and exchange together with the given strongly-connected hypothesis gives
-local via `T380.mp`. -/
+`T131` derives exchange from semiregularity, and `T380` derives locality from exchange
+and strong connectedness. The `[Nontrivial R]` hypothesis makes DaRT's convention explicit,
+as in `T380`. -/
 @[dart_ring_theorem]
 theorem T271 [Nontrivial R] : P50 R ∧ P37 R → P23 R := by
   rintro ⟨h50, h37⟩

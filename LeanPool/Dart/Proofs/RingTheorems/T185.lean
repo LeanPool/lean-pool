@@ -24,18 +24,10 @@ variable {R : Type*} [Ring R]
 
 All three properties are `SymmetricRingProperty`s, so they appear unsuffixed.
 
-**The `[Nontrivial R]` hypothesis is ours, not DART's, and it is genuinely needed: DART's rule
-as literally stated is false, refuted by the zero ring.** In `R = 0` both `P1` and `P17` hold —
-the zero ring is commutative, and "fully prime" (`∀ I, I ≠ ⊤ → R ⧸ I` prime) is *vacuous* there,
-since the zero ring's only two-sided ideal is `⊥ = ⊤` so the hypothesis `I ≠ ⊤` is never
-satisfiable — while `P2` fails, since `IsDivisionRing` extends `Nontrivial`, matching the
-universal convention that the zero ring is not a division ring.
-
-This is the same boundary defect as `LOG_000064` (`T64`, fixed the same way) and `LOG_000156`
-(`T156`). For a nonzero ring the rule is a theorem, and that content is what is proved here:
-`Nontrivial R` is used only for the first field of `IsDivisionRing`; the substantive second
-field, `∀ a ≠ 0, IsUnit a`, never needed it (it manufactures nontriviality locally from
-`a ≠ 0`). -/
+**DaRT's nontriviality convention.** The zero ring is commutative and satisfies `P17`
+vacuously because it has no proper ideals. The division-ring predicate `P2` includes
+nontriviality. The proof uses `[Nontrivial R]` for that field. A nonzero element in the
+substantive argument already supplies it locally. -/
 @[dart_ring_theorem]
 theorem T185 [Nontrivial R] : P1 R ∧ P17 R → P2 R := by
   dsimp [P1, P17, P2]

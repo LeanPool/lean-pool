@@ -46,7 +46,7 @@ to `Rᵐᵒᵖ`.  So both inputs are present.
 conjunct immediately. The right branch supplies only
 `IsNoetherianRing Rᵐᵒᵖ`, which does **not** give `IsNoetherianRing R` on its own — recovering it
 is part of the theorem, and is Faith's mixed-handed theorem (Lam, *Lectures on Modules and
-Rings*, (15.1), (2) `⟹` (1)): once self-injectivity is in hand, a *right* Noetherian, *left*
+Rings*, Theorem 15.1, (2) ⟹ (1) applied to the opposite ring): a *right* Noetherian, *left*
 self-injective ring is left Artinian by the double-annihilator argument, hence left Noetherian by
 Hopkins–Levitzki (`isNoetherianRing_of_isNoetherianRing_op_of_injective`,
 `DartLean/Slop/Injectivity/FaithMixed.lean`).

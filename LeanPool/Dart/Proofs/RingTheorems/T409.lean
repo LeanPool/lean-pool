@@ -73,12 +73,10 @@ G. Michler and O. Villamayor, *On rings whose simple modules are injective*, J. 
 right"), mirrored consistently to `.left`.  `P9` (prime) and `P3` (simple) are
 `SymmetricRingProperty`s.
 
-**Extra hypothesis `[Nontrivial R]` (DART discrepancy).**  The rule as stated in DART is *false
-for the zero ring*.  `P9` as formalized (`∀ a b, (∀ r, a * r * b = 0) → a = 0 ∨ b = 0`) holds
-vacuously in `R = 0`, as do `P64` and `P75`; but `P3 = IsSimpleRing R` requires
-`IsSimpleOrder (TwoSidedIdeal R)`, which entails `⊥ ≠ ⊤` and hence `Nontrivial R`.  The usual
-textbook definition of a *prime ring* excludes the zero ring, so the discrepancy is in DART's
-(and this repo's) `PROP_000009`, not in the rule's mathematics.
+**DaRT's nontriviality convention.** The elementwise primeness predicate `P9` holds
+vacuously in the zero ring, as do `P64` and `P75`. Simplicity requires distinct top and
+bottom two-sided ideals, so `[Nontrivial R]` excludes the counterexample to the extension
+to all Lean rings.
 
 `[Nontrivial R]` is the only added hypothesis (see above).
 The Goldie step is `DartLean/Slop/ChainConditions/Goldie.lean`; the V-ring input and the passage

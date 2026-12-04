@@ -85,8 +85,8 @@ theorem isArtinianRing_of_P91_left {R : Type u} [Ring R] (hn : IsNoetherianRing 
     exact (heq.ge (show MulOpposite.op y ∈ f L₁ from fun x hx => hy x hx)) b hbL₂
   exact hanti.wellFoundedLT
 
-/-- **Lam (15.1), (3) ⟹ (1)**: a left Noetherian ring that is dual on both sides is
-quasi-Frobenius. This is the backward half of both `LOG_000079` and `LOG_000080`; the work is
+/-- **Opposite-ring form of Lam (15.1), (3) ⟹ (1).** A left Noetherian ring that is dual on both
+sides is quasi-Frobenius. This is the backward half of `LOG_000079` and `LOG_000080`. It uses
 `P19.injective_of_dual`, which turns the two double-annihilator conditions into Baer's criterion
 for `_R R` with no chain condition beyond `hn` and no injectivity input at all.
 

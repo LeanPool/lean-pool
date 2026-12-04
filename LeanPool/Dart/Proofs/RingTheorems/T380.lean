@@ -28,11 +28,9 @@ variable {R : Type u} [Ring R]
 All three properties are `SymmetricRingProperty`s (`P47` = exchange, `P37` = "the only idempotents
 are `0` and `1`", `P23` = `IsLocalRing`), so no sidedness question arises.
 
-**Extra hypothesis `[Nontrivial R]` — DART's rule is false as stated for the zero ring.**
-In `R = 0` the exchange condition is vacuously satisfiable (`r = s = 0` works, as `0 = 1`) and the
-only idempotent is `0 = 1`, so the left-hand side holds; but `IsLocalRing` extends `Nontrivial`,
-so `P23` fails. This is exactly the same zero-ring gap already recorded for `LOG_000239` and
-`LOG_000462`, and it is a defect in the upstream rule, not in the mathematics.
+**DaRT's nontriviality convention.** In the zero ring, exchange holds with `r = s = 0`
+and the only idempotent is `0 = 1`; locality requires `Nontrivial R`. The explicit binder
+keeps this equivalence in DaRT's scope.
 
 **Proof.** (⟹) An exchange ring is `I₀`/semipotent (`T378.i0_of_exchange`, Nicholson Prop. 1.9),
 so `LOG_000239` (`T239`: `I₀` ∧ strongly connected ⟹ local) applies verbatim.

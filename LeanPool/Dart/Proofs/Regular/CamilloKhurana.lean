@@ -45,7 +45,10 @@ The ambient hypothesis used is **stable range 1**, which a unit-regular ring has
   `v * e` is clean for every idempotent `e` and every left-invertible `v`.
 * `CamilloKhurana.isClean_of_isUnitRegular` — unit regular ⟹ clean.
 
-## The proof
+## The stable-range proof used here
+
+Camillo and Khurana obtain the original decomposition from direct summands and right-module
+isomorphisms. The proof here uses stable range one in the corner and a Peirce factorization.
 
 Write `f = 1 - e`, and use the Peirce components of `v` at `e`:
 `p = e * v * e`, `r = f * v * e`, so that `v * e = p + r`.
@@ -80,7 +83,7 @@ variable {R : Type*} [Ring R]
 
 /-! ## Peirce algebra -/
 
-/-- The factorisation at the heart of Camillo–Khurana.
+/-- Peirce factorization for the stable-range proof of the clean-ring corollary.
 
 `x` lies in the corner `eRf`, `r` in `fRe` and `s` in `eRe` (`f = 1 - e`); nothing else is
 assumed. Both `1 + x` and `1 - r` are units (both square to zero), so this exhibits

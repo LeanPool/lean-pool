@@ -24,9 +24,9 @@ variable {R : Type*} [Ring R]
 This is the one genuinely new mathematical ingredient of `LOG_000078` over `LOG_000077` — it is
 *not* a consequence of `P19.symmetric` (which only supplies `left QF ⟹ right QF`, and so cannot
 be run backwards from the mixed pair `right Noetherian ∧ left self-injective`). It is classical:
-Lam, *Lectures on Modules and Rings*, §15, Thm. (15.1), p. 409, lists "right Noetherian + left
-self-injective" (condition (2)) among the equivalent characterizations of QF — DART's own
-citation `CITE_000010`.
+DaRT's `CITE_000010` refers to Lam, *Lectures on Modules and Rings*, Theorem 15.1, p. 409.
+Condition (2) is left Noetherianity and right self-injectivity. The equivalence here is
+its opposite-ring form, which Lam deduces from the symmetry of condition (4).
 
 The whole proof lives in this repo:
 `DartLean/Slop/Injectivity/FaithMixed.lean` mirrors Lam's (2) ⟹ (4) side for side. In outline,

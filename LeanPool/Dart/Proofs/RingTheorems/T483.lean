@@ -20,7 +20,10 @@ namespace DartLean
 
 variable {R : Type u} [Ring R]
 
-/-- DART `LOG_000483`: *"ring is domain `<==>` has Zero divisors $\{0\}$."* -/
+/-- Noncommutative extension of DaRT `LOG_000483`: a ring is a domain exactly when its
+set of zero divisors is `{0}`. DaRT defines subset 9 for commutative rings by nonzero right
+annihilators. Here `zeroDivisors R` is the complement of Mathlib's two-sided
+`nonZeroDivisors R`, which agrees with that definition in commutative rings. -/
 @[dart_ring_theorem]
 theorem T483 : P8 R ↔ zeroDivisors R = {0} := by
   have key : (∀ x : R, x ∈ nonZeroDivisors R ↔ x ≠ 0) ↔ zeroDivisors R = {0} := by

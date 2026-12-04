@@ -76,11 +76,9 @@ private theorem T239_core [Nontrivial R] (h48 : P48 R) (h37 : P37 R) :
 
 All three properties are symmetric (`side = 0`), so no `.left`/`.right` suffixes appear.
 
-**Accuracy note.** As literally stated this rule is *false for the zero ring*, and that is the
-only gap left below: `P48` and `P37` both hold vacuously in the trivial ring (`J(R) = ⊤`, so no
-ideal escapes it; and `0 = 1` is its only idempotent), while `IsLocalRing` — DART's `PROP_000023`
-— requires `Nontrivial`. The `[Nontrivial R]` hypothesis is therefore ours, not DART's;
-everything else in the rule is proved unconditionally in `T239_core`. -/
+**DaRT's nontriviality convention.** Both `P48` and `P37` hold in the zero ring because its
+radical is the entire ring and its only idempotent is zero. Locality includes nontriviality.
+The `[Nontrivial R]` hypothesis keeps the implication in DaRT's scope. -/
 @[dart_ring_theorem]
 theorem T239 [Nontrivial R] : P48 R ∧ P37 R → P23 R := by
   rintro ⟨h48, h37⟩

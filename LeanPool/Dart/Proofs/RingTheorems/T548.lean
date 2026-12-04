@@ -25,9 +25,9 @@ variable {R : Type u} [CommRing R]
 
 /-- `T548` over `[CommRing R]`, with Mathlib's `ringKrullDim`.
 
-**Added hypothesis `[Nontrivial R]`.** The trivial ring is (vacuously) `π`-regular and
-commutative, but `ringKrullDim` of the trivial ring is `⊥`, not `0`
-(`ringKrullDim_eq_bot_of_subsingleton`), so the rule as literally stated is false there.
+**DaRT's nontriviality convention.** The zero ring is commutative and π-regular, and
+its Krull dimension is `⊥` (`ringKrullDim_eq_bot_of_subsingleton`). The explicit hypothesis
+keeps the dimension-zero conclusion in the nontrivial setting.
 
 **Proof.** `ringKrullDim R ≤ 0` is `Ring.KrullDimLE 0 R`, i.e. every prime ideal `P` is maximal,
 i.e. `R ⧸ P` is a field (`Ideal.Quotient.maximal_of_isField`). `R ⧸ P` is already a domain
