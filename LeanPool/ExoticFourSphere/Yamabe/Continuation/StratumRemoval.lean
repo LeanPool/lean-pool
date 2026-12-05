@@ -169,7 +169,6 @@ public theorem InductionData.remove_stratum (G : InductionData) (s : StratifiedS
   intro b hbp he hd hb hr
   have : MetrizableSpace (s.regularStratum k) := IsEmbedding.subtypeVal.metrizableSpace
   have : MetrizableSpace (t.regularStratum k) := IsEmbedding.subtypeVal.metrizableSpace
-
   -- The cup product is compactly supported and closed.
   let T := cochainComplex.pull (fMap m k) (thom m.o 0)
   have hsT : supp T ⊆ (fMap m k) ⁻¹' {0} :=
@@ -185,7 +184,6 @@ public theorem InductionData.remove_stratum (G : InductionData) (s : StratifiedS
       rw [cochainComplex.d_pull, d_thom, map_zero]
     rw [cochainComplex.d_mul, hdT, mul_zero, add_zero, ← supp_eq_empty]
     exact subset_empty_iff.mp ((supp_mul _ T).trans (hd.mono_right hsT).inter_eq.subset)
-
   by_cases hw : 0 ≤ G.grading k
   · -- PD reduces to a trace test. Gysin evaluates it; selection kills it.
     apply (t.atlas k hw).pd hp hcp hclosed

@@ -38,7 +38,7 @@ variable {F : Type} [TopologicalSpace F]
 
 private theorem periodic_of_slice {B : Type} [Ring B] [Algebra ℚ B]
     (φ ψ : H F →ₐ[ℚ] B) {x : H F} {s : B} (hx : (cochainComplex F).ClassHasDegree 2 x)
-    (hslice : ψ x - φ x = s) (nil : s*s = 0) (comm : φ x * s = s * φ x)
+    (hslice : ψ x - φ x = s) (nil : s * s = 0) (comm : φ x * s = s * φ x)
     (hex : ∀ (k : ℤ) y, (cochainComplex F).ClassHasDegree k y →
       ∃ z, (cochainComplex F).ClassHasDegree (k - 2) z ∧ ψ y - φ y = s * φ z)
     (hinj : ∀ (k : ℤ), 0 < k → ∀ y, (cochainComplex F).ClassHasDegree k y → ψ y = φ y → y = 0)
@@ -55,7 +55,7 @@ private theorem periodic_of_slice {B : Type} [Ring B] [Algebra ℚ B]
       (hd : ψ y - φ y = s * φ z) :
       x*z = ((k : ℚ)/2) • y := by
     induction hk' : k.toNat using Nat.strong_induction_on generalizing k y z with
-    | h n ih =>
+    | ind n ih =>
       rcases lt_trichotomy k 0 with hk|rfl|hk
       · rw [H.Z_negative k hk y hy, H.Z_negative (k - 2) (by omega) z hz, mul_zero, smul_zero]
       · rw [H.Z_negative (0 - 2) (by decide) z hz]; simp

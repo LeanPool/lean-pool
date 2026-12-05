@@ -107,7 +107,7 @@ def symbol (j : Fin 4) : FourComponents E →L[ℝ] FourComponents E :=
       map_add' := by
         intro x y
         ext i
-        fin_cases j <;> fin_cases i <;> simp [cRaw] <;> exact add_comm ..
+        fin_cases j <;> fin_cases i <;> simp [cRaw, add_comm]
       map_smul' := by
         intro a x
         ext i

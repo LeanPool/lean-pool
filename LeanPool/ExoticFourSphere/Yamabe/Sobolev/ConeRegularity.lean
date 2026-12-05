@@ -231,9 +231,9 @@ public lemma gain
     (h : MixedRegularityWithin n m f s p x)
     (hd : ((tangentBundle X).hom (1 : VectorBundle X E)).MixedSectionWithin n m (fun q =>
       diff (f q)) s p x) :
-    MixedRegularityWithin n (m + 1) f s p x :=
-  step ((Module.finBasis ℝ D).equivFun.toContinuousLinearEquiv) (by simpa using
-    dimension_le_four D) h hd
+    MixedRegularityWithin n (m + 1) f s p x := by
+  exact step ((Module.finBasis ℝ D).equivFun.toContinuousLinearEquiv)
+    (by simpa using dimension_le_four D) h hd
 
 end Cone
 end Yamabe.Sobolev

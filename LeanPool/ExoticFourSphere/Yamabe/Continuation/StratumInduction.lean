@@ -92,7 +92,7 @@ private theorem RegularSupport.slice {b : cochainComplex s.X} {B : cochainComple
     have hxk : x ∈ supp b ∩ higherStrata s k := by
       refine ⟨he ?_, ?_⟩
       · rw [mem_preimage, hx]; exact supp_pull _ _ hy
-      · show k ≤ s.stratumIndex x
+      · change k ≤ s.stratumIndex x
         rw [← m.preserves_index, hx, y.property.1]
     obtain ⟨u, rfl⟩ := hb hxk
     exact ⟨u, hxk, Subtype.ext hx⟩
@@ -231,7 +231,7 @@ private theorem ExtendedCochain.miss {m : Stabilization s t} {b : cochainComplex
   · apply hB.safe_d
     rw [mem_preimage, hx]
     exact supp_pull _ _ hy
-  · show k + 1 ≤ s.stratumIndex x
+  · change k + 1 ≤ s.stratumIndex x
     rw [← m.preserves_index, hx, y.property.1]
 
 /-! ## Lowering the bound on support by a correction -/
@@ -335,7 +335,7 @@ private theorem stabilize_supportedClass {b : cochainComplex s.X} (hs : G.admiss
   refine ⟨t, ht, _, hb.susp hB, ?_⟩
   rintro y ⟨hy, hyk⟩
   obtain ⟨x, hx, rfl⟩ := supp_suspend hB.safe hy
-  have hxk : x ∈ K := ⟨hx, by show k ≤ s.stratumIndex x; rw [← m.preserves_index]; exact hyk⟩
+  have hxk : x ∈ K := ⟨hx, by change k ≤ s.stratumIndex x; rw [← m.preserves_index]; exact hyk⟩
   exact ⟨⟨_, (m.preserves_index _).trans (hK x hxk), hreg x hxk⟩, rfl⟩
 
 private theorem impossible {b : cochainComplex s.X} (hs : G.admissible s)

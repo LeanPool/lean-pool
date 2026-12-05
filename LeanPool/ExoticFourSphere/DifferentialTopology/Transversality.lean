@@ -31,7 +31,7 @@ structure TransverseAt (f : X → Z) (g : Y → Z) (x : X) (y : Y) : Prop where
  smoothRight : SmoothAt g y
  spansTangent : ∀ w ∈ tangentSpace (f x),∃ u v, differential f x u - differential g y v = w
 
-variable {f f': X → Z} {g g': Y → Z} {x : X} {y : Y}
+variable {f f' : X → Z} {g g' : Y → Z} {x : X} {y : Y}
 
 lemma TransverseAt.transverseCoincidence_prod (a : TransverseAt f g x y) :
     TransverseCoincidence (fun u : X×Y => f u.1) (fun u : X×Y => g u.2) (x, y) := by
@@ -82,7 +82,7 @@ lemma TransverseAt.congr_firstJet (a : TransverseAt f g x y) (b : SmoothAt f' x)
    TransverseAt f' g x y := by
  refine ⟨h.trans a.sameImage, b, a.smoothRight,?_⟩; rw [h, i]; exact a.spansTangent
 
-lemma TransverseAt.congrNear (a:TransverseAt f g x y)(u:f'=ᶠ[𝓝 x] f)(v:g'=ᶠ[𝓝 y] g):
+lemma TransverseAt.congrNear (a : TransverseAt f g x y) (u : f' =ᶠ[𝓝 x] f) (v : g' =ᶠ[𝓝 y] g) :
     TransverseAt f' g' x y :=
  ((a.congr_firstJet (a.smoothLeft.congrOfEqOnNhd u) u.eq_of_nhds (differential_congrNear
    u)).swap.congr_firstJet (a.smoothRight.congrOfEqOnNhd v) v.eq_of_nhds (differential_congrNear
@@ -90,9 +90,9 @@ lemma TransverseAt.congrNear (a:TransverseAt f g x y)(u:f'=ᶠ[𝓝 x] f)(v:g'=�
 
 lemma transverseAt_localDiffeoAt (a : TransverseAt f g x y)
     (n : localDim x + localDim y = localDim (f x))
-    {p : X×Y → Z} (b : SmoothAt p (x, y))
-    (u:(fun x=>p (x,y))=ᶠ[𝓝 x] f)
-    (v:(fun y=>p (x,y))=ᶠ[𝓝 y] g):
+    {p : X × Y → Z} (b : SmoothAt p (x, y))
+    (u : (fun x => p (x, y)) =ᶠ[𝓝 x] f)
+    (v : (fun y => p (x, y)) =ᶠ[𝓝 y] g) :
     LocalDiffeoAt p (x, y) := by
  have e : p (x, y) = f x := u.eq_of_nhds
  have d : SurjectiveDifferential p (x, y) := by
@@ -110,8 +110,8 @@ lemma TransverseAt.exists_product_chart (a : TransverseAt f g x y)
  have j : SmoothAt p (x, y) := by
     have h := a.smoothLeft
     have i := a.smoothRight
-    exact (show SmoothAt w (x, y) from by unfold w; fun_prop).thenComp (by simp
-      [w,←a.sameImage]; exact SmoothAt.smooth_retract _)
+    have hw : SmoothAt w (x, y) := by unfold w; fun_prop
+    exact hw.thenComp (by simpa [w, ← a.sameImage] using SmoothAt.smooth_retract (f x))
  have u (t) : p (t, y) = f t := by simp[p, w, a.sameImage]
  have v (t) : p (x, t) = g t := by simp[p, w]
  exact ⟨p, transverseAt_localDiffeoAt a (le_antisymm n a.size_le) j (Eventually.of_forall u)
@@ -130,39 +130,45 @@ lemma TransverseAt.sep (a : TransverseAt f g x y) (n : localDim x + localDim y �
  rw [h, K] at J
  have h := Prod.mk.inj J; exact Prod.ext h.1.symm h.2
 
-lemma LocalDiffeoAt.axes {p : X×Y → Z} (a : LocalDiffeoAt p (x, y)) :
+lemma LocalDiffeoAt.axes {p : X × Y → Z} (a : LocalDiffeoAt p (x, y)) :
    TransverseAt (fun u => p (u, y)) (fun v => p (x, v)) x y := by
  refine ⟨rfl, a.smoothAt.left, a.smoothAt.right, fun w m =>?_⟩
  obtain ⟨⟨u, v⟩, e⟩ := a.surjectiveDifferential w m
  rw [differential_apply_sum a.smoothAt] at e
  exact ⟨u,-v, by rw[map_neg, sub_neg_eq_add, e]⟩
 
-lemma transverseAt_axes {p : X×Y → Z} (a : LocalDiffeoAt p (x, y))
-    (u:f=ᶠ[𝓝 x] (fun t=>p (t,y)))(v:g=ᶠ[𝓝 y] (fun t=>p (x,t))):
+lemma transverseAt_axes {p : X × Y → Z} (a : LocalDiffeoAt p (x, y))
+    (u : f =ᶠ[𝓝 x] (fun t => p (t, y))) (v : g =ᶠ[𝓝 y] (fun t => p (x, t))) :
     TransverseAt f g x y := a.axes.congrNear u v
 
 lemma TransverseAt.surjective_normal_projection {p : Z → W} (a : TransverseAt f g x y)
-    (b:SmoothAt p (f x))(c:SurjectiveDifferential p (f x))(d:(p∘g)=ᶠ[𝓝 y] (fun _=>p (g y))):
+    (b : SmoothAt p (f x)) (c : SurjectiveDifferential p (f x))
+    (d : (p ∘ g) =ᶠ[𝓝 y] (fun _ => p (g y))) :
     SurjectiveDifferential (p ∘ f) x := by
  intro w m
  obtain ⟨u, v, t⟩ := (a.join b c).spansTangent _ m
  rw [differential_congrNear d, differential_apply_const, sub_zero] at t
  exact ⟨u, t⟩
 
-lemma _root_.ExoticFourSphere.DifferentialTopology.finite_of_locally_unique {X
-  : Type}[TopologicalSpace X] {K
-  : Set X}
-    (k : IsCompact K)
-    {p:X→Prop}(a:∀x∈K,∀ᶠw in 𝓝[K] x, p w→w = x):{x∈K|p x}.Finite:=by
- refine k.induction_on (p:=fun L=>{x∈L|p x}.Finite) (by simp) (fun _ _ h => fun d=> d.subset
-    (fun _ m => ⟨h m.1, m.2⟩)) (fun s t b c => (b.union c).subset (by rintro x; simp only
-      [mem_ofPred_eq, mem_union]; tauto)) ?_
- intro x m; exact ⟨_, a x m, (finite_singleton x).subset (fun _ h => h.1 h.2)⟩
+lemma _root_.ExoticFourSphere.DifferentialTopology.finite_of_locally_unique {X : Type}
+    [TopologicalSpace X] {K : Set X} (k : IsCompact K)
+    {p : X → Prop} (a : ∀ x ∈ K, ∀ᶠ w in 𝓝[K] x, p w → w = x) :
+    {x ∈ K | p x}.Finite := by
+  refine k.induction_on (p := fun L => {x ∈ L | p x}.Finite) (by simp)
+    (fun _ _ h d => d.subset (fun _ m => ⟨h m.1, m.2⟩)) ?_ ?_
+  · intro s t b c
+    apply (b.union c).subset
+    intro x
+    simp only [mem_ofPred_eq, mem_union]
+    tauto
+  · intro x m
+    exact ⟨_, a x m, (finite_singleton x).subset (fun _ h => h.1 h.2)⟩
 
 lemma transverseAt_finite {K : Set X} {L : Set Y} (k : IsCompact K) (l : IsCompact L)
-    (b:∀x∈K,SmoothAt f x)(c:∀y∈L,SmoothAt g y)
-    (a:∀x∈K,∀y∈L,f x = g y→localDim x + localDim y ≤ localDim (f x)∧TransverseAt f g x y):
-    {p ∈ K ×ˢ L|f p.1 = g p.2}.Finite := by
+    (b : ∀ x ∈ K, SmoothAt f x) (c : ∀ y ∈ L, SmoothAt g y)
+    (a : ∀ x ∈ K, ∀ y ∈ L, f x = g y →
+      localDim x + localDim y ≤ localDim (f x) ∧ TransverseAt f g x y) :
+    {p ∈ K ×ˢ L | f p.1 = g p.2}.Finite := by
  refine finite_of_locally_unique (k.prod l) ?_
  rintro ⟨x, y⟩ ⟨m, n⟩; apply Eventually.filter_mono nhdsWithin_le_nhds
  by_cases e : f x = g y
@@ -170,8 +176,8 @@ lemma transverseAt_finite {K : Set X} {L : Set Y} (k : IsCompact K) (l : IsCompa
  filter_upwards[(((b x m).continuousAt.comp continuousAt_fst).ne_iff_eventually_ne
     ((c y n).continuousAt.comp continuousAt_snd)).mp e] using fun _ d z => (d z).elim
 lemma transverseAt_self_finite {K : Set X} (k : IsCompact K)
-    (b :∀ x ∈ K, ImmersionAt f x)
-    (a :∀ x ∈ K,∀ y ∈ K, x ≠ y → f x = f y → localDim x + localDim y ≤ localDim (f x) ∧
+    (b : ∀ x ∈ K, ImmersionAt f x)
+    (a : ∀ x ∈ K, ∀ y ∈ K, x ≠ y → f x = f y → localDim x + localDim y ≤ localDim (f x) ∧
       TransverseAt f f x y) :
     {p ∈ K ×ˢ K|p.1 ≠ p.2 ∧ f p.1 = f p.2}.Finite := by
  refine finite_of_locally_unique (k.prod k) ?_

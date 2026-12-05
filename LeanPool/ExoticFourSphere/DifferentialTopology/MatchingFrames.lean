@@ -107,8 +107,8 @@ lemma cospan_orbit
     (k : IsCompact K) (m : InjOn f K) (u : U ∈ 𝓝ˢ (f '' K))
     (p : ∀ x ∈ K, RelativeChartCondition f x P)
     (d : ∀ t ∈ timeInterval, ∀ x ∈ K, ThickeningFamily J f t x)
-    (e : ∀x∈K, (fun v => J (0, v)) =ᶠ[𝓝 (x, 0)] j)
-    (r : ∀x∈K, (fun v => J (1, v)) =ᶠ[𝓝 (x, 0)] h):
+    (e : ∀ x ∈ K, (fun v => J (0, v)) =ᶠ[𝓝 (x, 0)] j)
+    (r : ∀ x ∈ K, (fun v => J (1, v)) =ᶠ[𝓝 (x, 0)] h) :
     AmbientIsotopicOn j h (K ×ˢ {0}) U P := by
  have a (t : ℝ) (n : t ∈ timeInterval) := thickeningAt_diffeoOn (fun x s =>
    (d t n x s).thickening) m

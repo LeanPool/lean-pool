@@ -80,8 +80,10 @@ private lemma op_sq {h y : ℝ} (v : Fin 4 → ℝ)
     (hv : ∀ i, 0 ≤ v i) (hy : 0 ≤ y)
     (hop : y ≤ h + hardySmall * ∑ i, v i) :
     y^2 ≤ 2*h^2 + 10^(-6:ℤ) * ∑ i, v i ^ 2 := by
-  have hy' : y ≤ h + 0.0001 * ∑ i, v i :=
-    hop.trans (by gcongr; exact Finset.sum_nonneg fun i _ => hv i; exact hardySmall_le)
+  have hy' : y ≤ h + 0.0001 * ∑ i, v i := hop.trans (by
+    gcongr
+    · exact Finset.sum_nonneg fun i _ => hv i
+    · exact hardySmall_le)
   have sqs : (∑ i, v i)^2 ≤ 4 * ∑ i, v i ^ 2 := by
     simpa using Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun _ => (1:ℝ)) v
   linear_combination

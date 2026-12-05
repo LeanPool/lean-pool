@@ -200,7 +200,7 @@ public theorem transverse (ha : a.Regular)
   · exact ⟨0, by rw [map_zero, fderiv_zero_of_not_differentiableAt d]; rfl⟩
 
 public theorem residual_neBot (p : P) : (𝓝 p ⊓ residual P).NeBot := by
-  have := FiniteDimensional.complete ℝ P
+  have := FiniteDimensional.completeSpace ℝ P
   exact inf_neBot_iff.mpr fun _ hs _ ht =>
     mem_closure_iff_nhds.mp (dense_of_mem_residual ht p) _ hs
 

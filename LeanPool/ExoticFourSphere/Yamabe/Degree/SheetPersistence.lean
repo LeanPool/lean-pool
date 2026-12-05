@@ -36,7 +36,7 @@ theorem card_persists {Z : Type*} [TopologicalSpace Z] [T2Space Z]
     {k : P → Set Z} {r : P → Prop} (hc : UpperCompact k p) (hf : (k p).Finite)
     (h : ∀ x ∈ k p, ∃ u : P → Z, Tendsto u (𝓝 p) (𝓝 x) ∧
       (∀ᶠ q in 𝓝 p, r q → u q ∈ k q) ∧
-      (∀ᶠ z in 𝓝 (p,x), r z.1 → z.2 ∈ k z.1 → u z.1 = z.2)) :
+      (∀ᶠ z in 𝓝 (p, x), r z.1 → z.2 ∈ k z.1 → u z.1 = z.2)) :
     ∀ᶠ q in 𝓝 p, r q → (k q).Finite ∧ (k q).ncard = (k p).ncard := by
   have : Finite (k p) := hf
   choose u hu hk he using fun x : k p => h x x.property
@@ -77,7 +77,7 @@ variable {a : AffineAction G X} {a' : AffineAction H X'}
 
 omit [LieGroup G] [CompleteSpace X] in
 theorem lift_eventually {x : X} {R : P × a.OrbitSpace → Prop}
-    (h : ∀ᶠ z in 𝓝 (p,x), R (z.1,a.orbitProjection z.2)) :
+    (h : ∀ᶠ z in 𝓝 (p, x), R (z.1, a.orbitProjection z.2)) :
     ∀ᶠ z in 𝓝 (p,a.orbitProjection x), R z :=
   (IsOpenMap.id.prodMap a.isOpenMap_q).nhds_le (p,x)
     (eventually_map.mpr h)
@@ -86,7 +86,7 @@ omit [LieGroup G] [CompleteSpace X] in
 /-- Quotient upper compactness plus stable local predicate. -/
 theorem widespread (hc : UpperCompact (fun q => a.orbitProjection '' K q) p)
     {R : P → X → Prop} (hs : ∀ᶠ q in 𝓝 p, a.Stable (K q))
-    (h : ∀ x ∈ K p, ∀ᶠ z in 𝓝 (p,x), z.2 ∈ K z.1 → ∀ g, R z.1 (a.act g z.2)) :
+    (h : ∀ x ∈ K p, ∀ᶠ z in 𝓝 (p, x), z.2 ∈ K z.1 → ∀ g, R z.1 (a.act g z.2)) :
     ∀ᶠ q in 𝓝 p, ∀ x ∈ K q, R q x := by
   have hr : ∀ᶠ q in 𝓝 p, ∀ u ∈ a.orbitProjection '' K q, ∀ x ∈ K q, a.orbitProjection x = u →
     R q x := by
@@ -140,7 +140,7 @@ private def fiber (a : AffineAction G X) (K : P → Set X) (a' : AffineAction H 
 omit [LieGroup H] [CompleteSpace X'] [LieGroup G] [CompleteSpace X] in
 private theorem upper_fiber [T2Space a'.OrbitSpace]
     (hc : UpperCompact (fun q => a.orbitProjection '' K q) p)
-    (hF : ∀ x ∈ K p, ContinuousAt (uncurry F) (p,x))
+    (hF : ∀ x ∈ K p, ContinuousAt (uncurry F) (p, x))
     (hd : ∀ᶠ q in 𝓝 p, Descends a a' (F q))
     (y : X') : UpperCompact (fiber a K a' F) (p,y) := by
   let S := fiber a K a' F
@@ -176,7 +176,7 @@ theorem covers_persists [T2Space a.OrbitSpace] [T2Space a'.OrbitSpace] {d : ℕ}
     (hc : UpperCompact (fun q => a.orbitProjection '' K q) p)
     (hc' : UpperCompact (fun q => a'.orbitProjection '' K' q) p)
     (hs : ∀ᶠ q in 𝓝 p, a.Stable (K q)) (hs' : ∀ᶠ q in 𝓝 p, a'.Stable (K' q))
-    (hF : ∀ x ∈ K p, ContinuousAt (uncurry F) (p,x))
+    (hF : ∀ x ∈ K p, ContinuousAt (uncurry F) (p, x))
     (hd : ∀ᶠ q in 𝓝 p, Descends a a' (F q))
     (hb : ∀ x ∈ K p, Branch a K a' K' F p x)
     (hcov : Covers a (K p) a' (K' p) (F p) d) :
@@ -417,7 +417,6 @@ private theorem sign (rule : GaugeRule a a' ρ) {x} (hx : x ∈ K 0) :
   have hr := ht.valid.linearization_free hy
   let L := 𝓝[{w : P × X | w.2 ∈ K w.1}] (0,x)
   have le : L ≤ 𝓝 (0,x) := nhdsWithin_le_nhds
-
   have hxL : ∀ᶠ w in L, w.2 ∈ K w.1 := self_mem_nhdsWithin
   have near := (h.nearby rule hx).filter_mono le
   have src := (continuousAt_fst.eventually h.source).filter_mono le
@@ -434,7 +433,8 @@ private theorem sign (rule : GaugeRule a a' ρ) {x} (hx : x ∈ K 0) :
   have lm := hq.pairOrientationLimit_quasiTransport hp hr (ls.mono le) (lt.mono le).tends
     (hm.2.2.tendsto.mono_left le) (ta.mono_left le) eve
   have aligned := lm.eventually_eq_iff (lt.mono le)
-  refine eventually_nhdsWithin_iff.mp ?_
+  refine (eventually_nhdsWithin_iff (s := {w : P × X | w.2 ∈ K w.1})
+    (a := ((0 : P), x))).mp ?_
   filter_upwards [eve, aligned, near, hxL, src] with w q eq nh xm s reg
   have sur := q.2.2.surjective_iff.mpr (reg _ (nh xm).1)
   refine ⟨(nh xm).1, sur, ?_⟩

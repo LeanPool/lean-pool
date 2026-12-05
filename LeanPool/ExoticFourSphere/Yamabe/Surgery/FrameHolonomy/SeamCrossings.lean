@@ -668,7 +668,7 @@ private theorem corridor_jump (x : ℝ × ℝ) (hx : x ∈ R.corridor e j a) :
   rw [hr, L.launch_jump, mul_div_cancel_right]
 
 theorem cornerSection_jump (q b : ℝ) (hq : q ∈ Icc 0 rotLo)
-    (hb : Slit e j → |b| < 1/2)
+    (hb : Slit e j → |b| < 1 / 2)
     (hs : R.proj e.block (source e a (cuffL j (q, b))) ∈ R.S) :
     (L.sections e.block).cornerSection e.cuff j (0, a) (q, b) =
       L.jump e j * (L.sections e.dst.block).cornerSection (e.perm j) e.dst.cuff

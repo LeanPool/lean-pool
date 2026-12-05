@@ -143,7 +143,7 @@ variable (p : IsOpen U) (q : IsOpen V) (c : U ∪ V = univ)
 open DirectSum
 -- U implicit maybe trouble
 /-- Abbreviation for `(subspaceMap R U).homologyEquiv (q_on R U) n`. -/
-abbrev homologyEquiv_subspace (n) := (subspaceMap R U).homologyEquiv (q_on R U) n
+abbrev homologyEquivSubspace (n) := (subspaceMap R U).homologyEquiv (q_on R U) n
 
 /--
 The small chain equiv is `(coverComplex R U V).inclusion.homologyEquiv (quasi_un R p q c) n`.
@@ -155,7 +155,7 @@ The disjoint union linear equivalence
 `(Homology R (↥U) n × Homology R (↥V) n) ≃ₗ[R] Homology R X n`.
 -/
 def disjointUnionEquiv (n) : (Homology R (↥U) n × Homology R (↥V) n) ≃ₗ[R] Homology R X n :=
-   ((LinearEquiv.prodCongr (homologyEquiv_subspace R (U := U) n) (homologyEquiv_subspace R (U :=
+   ((LinearEquiv.prodCongr (homologyEquivSubspace R (U := U) n) (homologyEquivSubspace R (U :=
      V) n)).trans ((homologyProdEquiv (subcomplexOf R U).complex (subcomplexOf R V).complex
      n).symm)).trans (((Subcomplex.addMap _ _).homologyEquiv (ChainMap.quasi_of_bij _
      (bijective_sum R h)) n).trans (smallChainEquiv R p q c n))

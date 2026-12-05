@@ -155,7 +155,6 @@ theorem Solves.frame (hz : q.Solves B ρ z y s) (hs : IsOpen s)
   have hb' := (hB' x hx).regularAt hn
   have ha := hk.smoothBundleMapAt hn
   let q' := q.frame B.rotationBundle B'.rotationBundle ρ (SpinGaugeGroup.rot ∘ k)
-
   -- Transform both sides separately.
   have eg : q'.metric = q.metric := Equation.metric_frameW
   have h := hz.zero x hx
@@ -164,10 +163,9 @@ theorem Solves.frame (hz : q.Solves B ρ z y s) (hs : IsOpen s)
   · change (_, (B'.push ρ).laplacian q'.metric _ _ _) = _
     rw [eg]
     refine Prod.ext ?_ ?_
-    · exact Equation.operator_frame_apply (hq.equation.prescription.eqv x hx) (hb.of_le le_top)
-      (hb'.of_le le_top)
-        (ha.of_le le_top) (((hz.conf x hx).of_le le_top).smoothConfigAt hn)
-
+    · exact Equation.operator_frame_apply (hq.equation.prescription.eqv x hx)
+        (hb.of_le le_top) (hb'.of_le le_top) (ha.of_le le_top)
+        (((hz.conf x hx).of_le le_top).smoothConfigAt hn)
     -- The coupled connection is gauge-covariant here.
     have ec : q'.conn (B.act B' k z).A =ᶠ[𝓝 x] B.gaugeWithin B' k (q.conn z.A) univ := by
       filter_upwards [hn] with t ht
@@ -178,7 +176,6 @@ theorem Solves.frame (hz : q.Solves B ρ z y s) (hs : IsOpen s)
       filter_upwards [ec] with t ht
       unfold Connection.push
       rw [ht]
-
     refine (Bundle.laplacian_congr .rfl ec' .rfl).trans ?_
     refine Bundle.laplacianWithin_gaugeWithin uniqueDiffOnLeaves_univ (mem_univ x) (hb.of_le le_top)
       (hb'.of_le le_top) ?_ (ha.of_le le_top) ((hz.aux.smoothSectionAt hn).of_le le_top)

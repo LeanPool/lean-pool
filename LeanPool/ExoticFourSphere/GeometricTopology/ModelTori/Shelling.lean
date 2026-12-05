@@ -116,8 +116,8 @@ theorem eastSlabPair : BallPair 3 (edgeSlab true).s (slabEnds true).s := by
  let a := a.add ((segmentBall ◁ᵒ negativeFace).inv ▷ᵒ (negativeEndpoint ⊠ᵒ segmentBall) ▷ᵒ
    (positiveEndpoint ⊠ᵒ negativeEndpoint)) (by decide +kernel) (by decide +kernel)
  let a := a.add ((tripleProductFace (segmentBall ⊠ᵒ negativeEndpoint) (negativeEndpoint ⊠ᵒ
-   segmentBall) ((positiveEndpoint ◁ᵒ negativeFace).inv)).inv) (by decide +kernel) (by decide
-   +kernel)
+   segmentBall) ((positiveEndpoint ◁ᵒ negativeFace).inv)).inv)
+   (by decide +kernel) (by decide +kernel)
  let a := a.add ((segmentBall ⊠ᵒ negativeEndpoint ◁ᵒ ((negativeFace ▷ᵒ
    positiveEndpoint).inv)).inv ▷ᵒ (positiveEndpoint ⊠ᵒ segmentBall)) (by decide +kernel) (by
    decide +kernel)
@@ -158,8 +158,8 @@ theorem westSlabPair : BallPair 3 (edgeSlab false).s (slabEnds false).s := by
  let a := a.add ((segmentBall ◁ᵒ negativeFace).inv ▷ᵒ (negativeEndpoint ⊠ᵒ segmentBall) ▷ᵒ
    (negativeEndpoint ⊠ᵒ negativeEndpoint)) (by decide +kernel) (by decide +kernel)
  let a := a.add ((tripleProductFace (segmentBall ⊠ᵒ negativeEndpoint) (negativeEndpoint ⊠ᵒ
-   segmentBall) ((negativeEndpoint ◁ᵒ negativeFace).inv)).inv) (by decide +kernel) (by decide
-   +kernel)
+   segmentBall) ((negativeEndpoint ◁ᵒ negativeFace).inv)).inv)
+   (by decide +kernel) (by decide +kernel)
  let a := a.add ((segmentBall ⊠ᵒ negativeEndpoint ◁ᵒ ((negativeFace ▷ᵒ
    positiveEndpoint).inv)).inv ▷ᵒ (negativeEndpoint ⊠ᵒ segmentBall)) (by decide +kernel) (by
    decide +kernel)
@@ -171,7 +171,10 @@ theorem westSlabPair : BallPair 3 (edgeSlab false).s (slabEnds false).s := by
  exact a.ballPair_of_eq (edgeSlab false) (slabEnds false) (by decide +kernel) (by decide +kernel)
 
 theorem slabPair (east) : BallPair 3 (edgeSlab east).s
-    (slabEnds east).s := by cases east; exact westSlabPair; exact eastSlabPair
+    (slabEnds east).s := by
+  cases east
+  · exact westSlabPair
+  · exact eastSlabPair
 
 theorem firstEndPair : BallPair 2 firstEndFace.s seam.s := by
  let a := positiveEndpoint ⊠ᵒ segmentBall ⊠ᵒ (segmentBall ⊠ᵒ positiveEndpoint)

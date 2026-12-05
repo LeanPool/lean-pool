@@ -26,8 +26,8 @@ variable {X Y Z S E F : Type}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-variable {R : E→L[ℝ] Ambient X} {M : Ambient Y →L[ℝ] F} {f :X→Y}
-    {n : X→S→L[ℝ] Ambient Y} {b : X→ℝ} {s : S}{x : X} {v :E}
+variable {R : E →L[ℝ] Ambient X} {M : Ambient Y →L[ℝ] F} {f : X → Y}
+    {n : X → S →L[ℝ] Ambient Y} {b : X → ℝ} {s : S} {x : X} {v : E}
 
 /-- Local dimension is locally constant. -/
 lemma eventually_dimension_eq (x : X):∀ᶠy in 𝓝 x, localDim y = localDim x:=by
@@ -40,7 +40,7 @@ lemma SurjectiveDifferential.of_slice {g : X × Y → Z} {u : X} {v : Y}
  intro w m; obtain ⟨l, d⟩ := h w m
  exact ⟨(l, 0), (differential_apply_left a _).symm.trans d⟩
 
-lemma SurjectiveDifferential.injective_of_dim_le {g : X→E→L[ℝ]F}
+lemma SurjectiveDifferential.injective_of_dim_le {g : X → E →L[ℝ] F}
     (a : SmoothAt (fun u : X×E => g u.1 u.2) (x, v))
     (h : SurjectiveDifferential (fun u : X×E => g u.1 u.2) (x, v))
     (k : localDim (x, v) ≤ finrank ℝ F)
@@ -52,12 +52,12 @@ lemma SurjectiveDifferential.injective_of_dim_le {g : X→E→L[ℝ]F}
  exact congrArg Prod.snd (L (0, v) (tangentSpace_split.mpr ⟨zero_mem _, mem_tangentSpace_vector ..⟩)
     ((differential_apply_right a _).symm.trans ((differential_apply_lin (g x) v v).trans i)))
 
-lemma generic_local_injectivity (R:E→L[ℝ]Ambient X)(v:E)
+lemma generic_local_injectivity (R : E →L[ℝ] Ambient X) (v : E)
     (p : RegularPerturbation f n b s x) (d : PerturbationFamily n) (l : b x ≠ 0)
     (r : localDim (x, v) ≤ finrank ℝ F)
     (e : tangentProjection x (R v) ≠ 0)
-    (M:Ambient Y→L[ℝ]F)
-    (i :∀ w : F,∃ z ∈ tangentSpace (perturbedMap f n b s x), M z = w) :
+    (M : Ambient Y →L[ℝ] F)
+    (i : ∀ w : F,∃ z ∈ tangentSpace (perturbedMap f n b s x), M z = w) :
     ∃U∈𝓝 (s,x,v),∀ᶠt in genericParameters S,∀y:X,∀w:E,
         (t, y, w) ∈ U → differential (perturbedMap f n b t) y (R w) = 0 → w = 0 := by
    let G (z : S×X×E) := M (differential (perturbedMap f n b z.1) z.2.1 (R z.2.2))
@@ -87,7 +87,8 @@ lemma generic_local_injectivity (R:E→L[ℝ]Ambient X)(v:E)
      M.comp ((differential (perturbedMap f n b t) x).comp R)) j.right e l Z
 
 /-- Generic injectivity along a prescribed subspace of perturbation directions. -/
-lemma generic_injectivity_on_subspace (f:X→Y)(d:PerturbationFamily n)(b:X→ℝ)(R:E→L[ℝ]Ambient X):
+lemma generic_injectivity_on_subspace (f : X → Y) (d : PerturbationFamily n)
+    (b : X → ℝ) (R : E →L[ℝ] Ambient X) :
     ∀ᶠs in genericParameters S,∀x:X,∀v:E,
       (RegularPerturbation f n b s x) → b x ≠ 0 →
         localDim x + finrank ℝ E ≤ localDim (perturbedMap f n b s x) →
@@ -109,10 +110,11 @@ lemma generic_injectivity_on_subspace (f:X→Y)(d:PerturbationFamily n)(b:X→�
  exact h.mono fun _ w x v m n l g => by_contra fun e => w (x, v)
     ⟨m, n, by rwa [localDim_split, localDim_eq_finrank], g, e⟩
 
-/-- Spans tangent defined by `∀w∈tangentSpace x,∃v:E,tangentProjection x (R v)=w`. -/
-def SpansTangent (x : X) (R : E→L[ℝ] Ambient X):Prop:= ∀w∈tangentSpace x,∃v:E,tangentProjection x (R v)=w
+/-- The projection of the range of a linear map spans the tangent space at `x`. -/
+def SpansTangent (x : X) (R : E →L[ℝ] Ambient X) : Prop :=
+  ∀ w ∈ tangentSpace x, ∃ v : E, tangentProjection x (R v) = w
 
-lemma spansTangent_near {x:X}(a:SpansTangent x R):∀ᶠy in 𝓝 x,SpansTangent y R:=by
+lemma spansTangent_near {x : X} (a : SpansTangent x R):∀ᶠy in 𝓝 x,SpansTangent y R:=by
  have : Nonempty X := ⟨x⟩
  let f (u : X×E) : X := retract (embed u.1 + R u.2)
  have h (y : X) : SmoothAt f (y, 0) := by
@@ -154,8 +156,9 @@ lemma genericParameters_immersionAt (f : X → Y) (d : PerturbationFamily n) (b 
  rw [Z]; exact i
 
 lemma genericParameters_track_immersionAt
-    (f : Z×X→Y) {n : Z×X→S→L[ℝ] Ambient Y} (d : PerturbationFamily n)(b:Z×X→ℝ):
-    ∀ᶠs in genericParameters S,∀m:Z×X, RegularPerturbation f n b s m→
+    (f : Z × X → Y) {n : Z × X → S →L[ℝ] Ambient Y} (d : PerturbationFamily n)
+    (b : Z × X → ℝ) :
+    ∀ᶠ s in genericParameters S, ∀ m : Z × X, RegularPerturbation f n b s m →
        localDim m + localDim m.2 ≤ localDim (perturbedMap f n b s m) →
        b m ≠ 0 → ImmersionAt (track (perturbedMap f n b s)) m := by
  apply genericParameters_local

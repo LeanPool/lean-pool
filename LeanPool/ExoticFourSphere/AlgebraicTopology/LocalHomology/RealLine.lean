@@ -114,11 +114,11 @@ def equivKernel_degreeZero : R≃ₗ[R] LinearMap.ker ((puncturedSubcomplex R).i
 /--
 The local homology one linear equivalence `relativeHomology R (puncturedSet (0:ℝ)) 1≃ₗ[R] R`.
 -/
-def localHomology_one_equiv : relativeHomology R (puncturedSet (0:ℝ)) 1≃ₗ[R] R :=
-    (Rank.equivKernel ((puncturedSubcomplex R).shortExact.exact_left 0) (by have
-      : Subsingleton ((singularComplex R ℝ).H 1):= vanishes_of_contractible ..; exact
-      Rank.injective_of_exact ((puncturedSubcomplex R).shortExact.exact_right 0))).trans
-      (equivKernel_degreeZero R).symm
+def localHomology_one_equiv : relativeHomology R (puncturedSet (0 : ℝ)) 1 ≃ₗ[R] R := by
+  have : Subsingleton ((singularComplex R ℝ).H 1) := vanishes_of_contractible ..
+  exact (Rank.equivKernel ((puncturedSubcomplex R).shortExact.exact_left 0)
+    (Rank.injective_of_exact ((puncturedSubcomplex R).shortExact.exact_right 0))).trans
+    (equivKernel_degreeZero R).symm
 lemma vanishes_elsewhere (n : ℕ) (h : n ≠ 1) : Subsingleton
     (relativeHomology R (puncturedSet (0 : ℝ)) n) := by
  cases n with
@@ -126,11 +126,13 @@ lemma vanishes_elsewhere (n : ℕ) (h : n ≠ 1) : Subsingleton
  | succ n =>
    cases n with
    | zero => exact False.elim (h rfl)
-   | succ n => have x := (connectingEquiv R (puncturedSet (0 : ℝ)) n).trans
-     (Excision.disjointUnionEquiv R disjoint_halfLines isOpen_neg isOpen_pos rays_cover
-     (n + 1)).symm; have : Subsingleton (Homology R (↥negativeRay) (n + 1)) :=
-     vanishes_of_contractible ..; have : Subsingleton (Homology R (↥positiveRay) (n + 1)) :=
-     vanishes_of_contractible ..; exact x.injective.subsingleton
+   | succ n =>
+     have x := (connectingEquiv R (puncturedSet (0 : ℝ)) n).trans
+       (Excision.disjointUnionEquiv R disjoint_halfLines isOpen_neg isOpen_pos rays_cover
+         (n + 1)).symm
+     have : Subsingleton (Homology R (↥negativeRay) (n + 1)) := vanishes_of_contractible ..
+     have : Subsingleton (Homology R (↥positiveRay) (n + 1)) := vanishes_of_contractible ..
+     exact x.injective.subsingleton
 end LineOne
 end
 end AlgebraicTopology.LocalHomology

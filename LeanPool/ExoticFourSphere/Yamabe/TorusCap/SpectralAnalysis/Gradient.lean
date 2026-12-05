@@ -52,13 +52,13 @@ lemma proj_intertwine {t₁ t₂ : TorusAngles} (A : TangentialTrace →L[ℝ] T
   classical
   have fixedPi (S : Set ℝ) : TangentialTrace.spectral t₂ S ∘L A ∘L TangentialTrace.spectral t₁ S =
       A ∘L TangentialTrace.spectral t₁ S := by
-    apply (tr_dec t₁).clm_ext
+    apply (tangentialDecomposition t₁).clm_ext
     intro x μ hx
-    simp only [tr_eq, ContinuousLinearMap.comp_apply, (tr_dec t₁).eigen hx]
+    simp only [tr_eq, ContinuousLinearMap.comp_apply, (tangentialDecomposition t₁).eigen hx]
     split
     · rename_i hμ
       have hy := (tr_eigen t₂ _ _).mp (hB x μ ((tr_eigen t₁ x μ).mpr hx))
-      rw [(tr_dec t₂).eigen hy, ite_eq_left hμ]
+      rw [(tangentialDecomposition t₂).eigen hy, ite_eq_left hμ]
     · rw [map_zero, map_zero]
   apply slots.intertwine
   intro r x

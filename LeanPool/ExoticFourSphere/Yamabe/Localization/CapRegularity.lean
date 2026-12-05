@@ -24,6 +24,9 @@ namespace Yamabe.Localization.Seam
 
 open Manifolds Monopole TorusCap Gauge
 
+/-- The Sobolev domain of the disk bundle, using its product model. -/
+instance : Sobolev.Domain DiskBundle := .intro (ℂ × ℝ × ℝ)
+
 /-- Proximity of the transmitted traces and cap to the model reference.
 torus cap proximity in configuration space is measured after a gauge identity
 on the seam. (Traces unaffected.) -/

@@ -248,7 +248,6 @@ theorem radial_match (b : Bool) {z : Params} (h : z.2.1 ∈ Ioo 0 c.r) :
   have hf := (sectorMap_mem_firstFace (site b) _ hw).mpr ⟨rfl, hp, h.1.le⟩
   have hy := (c.ray_zero (!b) true (z := across b z)
     (by rw [across_snd]; exact h)).2
-
   let φ := step (site b).edge
   have he : φ (patch b (ray false z 0)) = patch (!b) (ray true (across b z) 0) := by
     have he := (step_sectorMap (site b) hp hq).self_of_nhds

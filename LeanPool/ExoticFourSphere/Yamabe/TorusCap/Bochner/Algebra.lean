@@ -30,10 +30,9 @@ private lemma j_succ (i j : Fin 3) :
       ((if j = i + 2 then E4.basis (i + 1).succ else 0)
         - (if j = i + 1 then E4.basis (i + 2).succ else 0))
         - (if j = i then E4.e0 else 0) := by
-  fin_cases i <;> fin_cases j
-  all_goals simp [AntiSelfDual.complexStructure_zero, AntiSelfDual.complexStructure_one,
-    AntiSelfDual.complexStructure_two]
-  all_goals apply e4ext <;> simp
+  fin_cases i <;> fin_cases j <;> apply e4ext <;>
+    simp [AntiSelfDual.complexStructure_zero, AntiSelfDual.complexStructure_one,
+      AntiSelfDual.complexStructure_two]
 
 private lemma fst_succ {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
     (i : Fin 3) (a : E4 →L[ℝ] W) :

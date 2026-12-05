@@ -152,7 +152,10 @@ theorem prod {s' : Set F} {x' : F} (hs : IsWedgeAt s x) (hs' : IsWedgeAt s' x') 
   let R (i : F →L[ℝ] ℝ) := i.comp (ContinuousLinearMap.snd ℝ E F)
   refine ⟨I.image L ∪ I'.image R, (v,v'), ?_, ?_⟩
   · rw [Finset.forall_mem_union]
-    simp [L, R]
+    simp only [
+      Finset.mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂,
+      ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst',
+      ContinuousLinearMap.coe_snd', L, R]
     exact ⟨hv, hv'⟩
   · filter_upwards [continuous_fst.continuousAt.eventually h,
       continuous_snd.continuousAt.eventually h'] with z hz hz'

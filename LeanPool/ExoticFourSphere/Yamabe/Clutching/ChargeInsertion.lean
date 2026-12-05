@@ -213,8 +213,8 @@ private theorem gauge_congr {B C : Connection X AdjointGaugeGroup} {y : X}
   refine ⟨smooth_congr h ?_, fun i => (chernWeil_congr h i).trans ?_⟩
   · exact hB.gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ Bundle.regularWithin_one
       (hP.regularWithin.of_le le_top) (hf.smoothBundleMapWithin.of_le le_top)
-  · exact chernWeilWithin_gaugeW (mem_univ _) uniqueDiffOnLeaves_univ Bundle.regularWithin_one
-    hP.regularWithin
+  · exact chernWeilWithin_gaugeW (mem_univ _) uniqueDiffOnLeaves_univ
+      Bundle.regularWithin_one hP.regularWithin
       (hf.smoothBundleMapWithin.of_le le_top) (hB.of_le le_top) i
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -238,7 +238,8 @@ private theorem overlap {y : X}
   have hu : Bundle.SmoothBundleMapWithin 1 1 1 ((g ∘ e')⁻¹) univ y :=
     (Bundle.smoothFrameWithin_one.mpr ((hg.comp he (mapsTo_univ _ _)).ginv.of_le
       le_top)).smoothBundleMapWithin
-  refine (Bundle.gaugeWithin_congr_right (h1.trans h2)).trans ?_
+  refine (Bundle.gaugeWithin_congr_right (X := X) (E := E4)
+    (P := 1) (Q := P) (u := b) (s := univ) (h1.trans h2)).trans ?_
   refine (Bundle.gaugeWithin_gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ
     Bundle.regularWithin_one Bundle.regularWithin_one
     (hP.regularWithin.of_le le_top) hu (hb.smoothBundleMapWithin.of_le le_top) _).trans ?_
@@ -336,8 +337,11 @@ theorem Realized.insert {q : Weight} (hg : Realized g q)
     have eq : pullForm e (chernWeil P C i) = chernWeil 1 A i := by
       funext x
       exact transfer x hei he (inv (mem_range_self _)) hA i ((inside (mem_range_self _)).2 i)
-    rw [eq]
-    exact (hi i).2
+    calc
+      _ = ∫ x : E4, chernWeil 1 A i x E4.basis :=
+        integral_congr_ae (Eventually.of_forall fun x =>
+          congrArg (fun f : Alternating E4 ℝ 4 => f E4.basis) (congrFun eq x))
+      _ = _ := (hi i).2
 
 end Yamabe.Clutching.Normalize
 

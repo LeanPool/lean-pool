@@ -89,7 +89,6 @@ private lemma density [CompactSpace X]
   let GK y := regularOrbitDensity b q z y + q.kineticDensity B z y
   let D y := GK y + (P y + M y)
   have h := hr.regular
-
   have cp : Continuous P := (continuous_const.sub h.chi).mul (h.sd.pow _)
   have cm : Continuous M := h.asd.pow _
   have cg : Continuous GK := h.regularOrbitDensity.add h.kineticDensity
@@ -280,7 +279,6 @@ public theorem small_of_volume (vol : VolumeFacts) (L : ℝ) {η : ℝ} (hη : 0
   let T := expanded c k
   refine ⟨y, fun i hi => ?_⟩
   obtain ⟨hcost1, hcost2⟩ := hcost i hi
-
   let H s := dist (T.holonomy B z (latitude i y s)) 1
   have ha : H r ≤ η / 2 := by
     have hlat (u) : latitude i y r u ∈ c.outerBand := ⟨hr, mem_univ _⟩
@@ -302,7 +300,6 @@ public theorem small_of_volume (vol : VolumeFacts) (L : ℝ) {η : ℝ} (hη : 0
       exact hc.speed _ (hlat u) i hi
     · rw [latitude_zero]
       exact (hg.anchor (r, y) ⟨hr, mem_univ _⟩).1.trans (hpoint.trans hloop)
-
   have hs : |H r - H c.innerRadius| ≤ η / 2 := by
     have hlt := hc.innerRadius_le.trans_lt hr.1
     have hm : MapsTo (band i y) (Icc c.innerRadius r ×ˢ Icc 0 1) c.domain :=

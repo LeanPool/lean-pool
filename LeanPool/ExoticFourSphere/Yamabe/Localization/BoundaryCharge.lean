@@ -37,7 +37,7 @@ venues X E
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 public theorem trace_close {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup}
-    (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
+    (ht : t.Regular) (hw : 1 / 8 < t.width) (hB : B.Compatible t)
     {z : Configuration X} (hz : B.bundle.SmoothConfig ⊤ z) {u : TangentialTrace} (he : ⇑u
       = configurationPointwiseTrace t B z)
     {θ : TorusAngles} {ρ : ℝ} (hs : tubeSize t B θ z ≤ ρ) (y : Tor3) :

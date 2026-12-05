@@ -21,7 +21,7 @@ noncomputable section
 namespace GeometricTopology.CubicalShelling
 
 variable {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
- [T2Space X] [T2Space Y][T2Space Z]
+ [T2Space X] [T2Space Y] [T2Space Z]
  [CubicalPartition X] [CubicalPartition Y] [CubicalPartition Z]
  {n m k : ℕ}
 

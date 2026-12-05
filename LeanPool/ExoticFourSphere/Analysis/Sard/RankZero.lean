@@ -23,10 +23,9 @@ variable {E : Type u} {F : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] [F
 variable (μ : Measure F) [IsAddHaarMeasure μ]
 /-- Abbreviation for `U ∩ {x| ¬Surjective (fderiv ℝ f x)}`. -/
 abbrev criticalPoints (f : E → F) (U : Set E) := U ∩ {x| ¬Surjective (fderiv ℝ f x)}
+/-- Smooth maps on open sets send their critical points to Haar-null sets. -/
 def SardProperty (E : Type u) (F : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E]
- [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F]
-   [BorelSpace F] : Prop :=
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace F] : Prop :=
     ∀ (f : E → F) (U : Set E), IsOpen U → (∀ x ∈ U, ContDiffAt ℝ ∞ f x) → ∀ (μ
       : Measure F) [IsAddHaarMeasure μ], μ (f '' criticalPoints f U) = 0
 include μ in
@@ -73,6 +72,7 @@ lemma exists_regular_component (f : E → F) {m x}
    exact one_ne_zero (p.symm.trans h)
  intro s q; change Q (iteratedFDeriv ℝ m f s) = _; rw [q, map_zero]
 
+omit [FiniteDimensional ℝ F] [BorelSpace F] in
 lemma measure_image_flat_stratum [Nontrivial F] {U : Set E} (o : IsOpen U) (f : E → F)
     (c : ∀ x ∈ U, ContDiffAt ℝ ∞ f x)
     (H : ∀ (G : Type u) [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G],

@@ -33,11 +33,11 @@ def openSquareSet : Set Plane := square.s \ squareBoundary.s
 
 -- arithmetic simp
 namespace Tiny
-@[simp] lemma prod_s {X Y}[CubicalPartition X][CubicalPartition Y] (u : EncodedSet X) (v
+@[simp] lemma prod_s {X Y} [CubicalPartition X] [CubicalPartition Y] (u : EncodedSet X) (v
   : EncodedSet Y) :
     (u ×ⁿ v).s = u.s ×ˢ v.s := rfl
-@[simp] lemma minus_s {X}[CubicalPartition X] (u v : EncodedSet X) : (u\v).s = u.s\v.s := rfl
-@[simp] lemma union_s {X}[CubicalPartition X] (u v : EncodedSet X) : (u ∪ v).s = u.s ∪ v.s := rfl
+@[simp] lemma minus_s {X} [CubicalPartition X] (u v : EncodedSet X) : (u\v).s = u.s\v.s := rfl
+@[simp] lemma union_s {X} [CubicalPartition X] (u v : EncodedSet X) : (u ∪ v).s = u.s ∪ v.s := rfl
 end Tiny
 
 @[simp] lemma Sq_sphere : squareBoundary.s = unitSphereSet Plane := by
@@ -112,20 +112,20 @@ lemma outer_boundary_image : outerFaceMap '' squareBoundary.s = seam.s := by
  grind
 
 lemma first_face_image : firstFaceMap '' square.s = (leftEdge ×ⁿ bottomEdge).s := by
-
  ext ⟨⟨_, s⟩, ⟨v, r⟩⟩
  simp [mem_image, square, leftEdge, bottomEdge, wb_eq, wall_eq]
  grind
 
 lemma second_face_image : secondFaceMap '' square.s = (leftEdge ×ⁿ topEdge).s := by
-
  ext ⟨⟨_, s⟩, ⟨v, r⟩⟩
- simp [mem_image, square, leftEdge, topEdge, wb_eq, wt_eq, wall_eq]
+ simp only [
+   secondFaceMap, leftParam, topParam, square, Tiny.prod_s, wall_eq, Icc_prod_Icc, mem_image,
+   mem_Icc, Prod.mk.injEq, Prod.exists, Prod.mk_le_mk, ↓existsAndEq, and_true, leftEdge,
+   topEdge, wb_eq, wt_eq, mem_prod, mem_singleton_iff]
  constructor; grind
  intro z; exact ⟨-v, by grind⟩
 
 lemma outer_face_image : outerFaceMap '' square.s = (rightEdge ×ⁿ rightEdge).s := by
-
  ext ⟨⟨_, s⟩, ⟨v, r⟩⟩
  simp [mem_image, square, rightEdge, wt_eq, wall_eq]
  grind

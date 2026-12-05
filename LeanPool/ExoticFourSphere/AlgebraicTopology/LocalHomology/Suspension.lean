@@ -32,7 +32,7 @@ lemma isOpen_slitComplement (sign) : IsOpen (slitComplement V sign) :=
   (isOpen_lt continuous_const (continuous_const.mul (continuous_fst.comp
   continuous_subtype_val))).union ((isOpen_compl_singleton).preimage (continuous_snd.comp
   continuous_subtype_val))
-lemma mem_puncture_of_sign {V : Type*} [Zero V] {v : ℝ×V} (e : ℝ) (h : 0< e*v.1 ∨ v.2 ≠ 0) :
+lemma mem_puncture_of_sign {V : Type*} [Zero V] {v : ℝ × V} (e : ℝ) (h : 0 < e * v.1 ∨ v.2 ≠ 0) :
     v ∈ puncturedSet 0 := by rintro (rfl : v = 0); simp at h
 variable {V} {u : ℝ}
 lemma segment_mem (h : u ≠ 0) (a : I) (p : ↥(slitComplement V u)) :

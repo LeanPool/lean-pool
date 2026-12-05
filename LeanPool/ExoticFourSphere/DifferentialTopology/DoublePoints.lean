@@ -88,7 +88,7 @@ lemma TransverseCoincidence.size_le (d : TransverseCoincidence f g x) : localDim
    b).localDim_le (b.smoothLeft.sub b.smoothRight)
  rw[localDim_eq_finrank] at t; exact t
 
-lemma transverseCoincidence_loc (f g : S×X → Y) (p : Y → E) :
+lemma transverseCoincidence_loc (f g : S × X → Y) (p : Y → E) :
     ∀ᶠs in genericParameters S, ∀x:X, LocalDiffeoAt p (f (s,x))→
        localDim x ≤ localDim (f (s, x)) → TransverseCoincidence f g (s, x) →
        TransverseCoincidence (fun u => f (s, u)) (fun u => g (s, u)) x := by
@@ -103,7 +103,7 @@ lemma transverseCoincidence_loc (f g : S×X → Y) (p : Y → E) :
  exact ((transverseCoincidence_euclid e.smoothLeft.right e.smoothRight.right e.sameImage).2
    H).recover a.sameImage a.smoothLeft.right a.smoothRight.right i.toImmersionAt
 
-lemma generic_transverseCoincidence_slices (f g : S×X → Y) :
+lemma generic_transverseCoincidence_slices (f g : S × X → Y) :
     ∀ᶠs in genericParameters S, ∀x:X,
        localDim x ≤ localDim (f (s, x)) → TransverseCoincidence f g (s, x) →
        TransverseCoincidence (fun u => f (s, u)) (fun u => g (s, u)) x := by
@@ -119,7 +119,7 @@ lemma generic_transverseCoincidence_slices (f g : S×X → Y) :
     exact n (A _ l m c))
  exact h.mono fun s A x m c => by_contra fun n => A _ ⟨m, c, n⟩
 
-lemma transverseCoincidence_strict (f g : S×X → Y) :
+lemma transverseCoincidence_strict (f g : S × X → Y) :
     ∀ᶠs in genericParameters S, ∀x:X,
        localDim x < localDim (f (s, x)) →¬TransverseCoincidence f g (s, x) :=
  (generic_transverseCoincidence_slices f g).mono fun _ A x h n => h.not_ge (A x h.le n).size_le

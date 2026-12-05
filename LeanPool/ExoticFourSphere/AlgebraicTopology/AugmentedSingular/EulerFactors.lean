@@ -49,10 +49,10 @@ structure EulerFactor (k : Type u) [Field k] (X : Type) [TopologicalSpace X] (x 
 namespace EulerFactor
 theorem product_left (p : EulerFactor k X a) (q : HasEulerCharacteristic k Y b) :
     HasEulerCharacteristic k (X × Y) (a*b) := p.product_rule q
-lemma homotopyEquiv (f : X≃ₕ Y) (p : EulerFactor k X e) : EulerFactor k Y e :=
+lemma homotopyEquiv (f : X ≃ₕ Y) (p : EulerFactor k X e) : EulerFactor k Y e :=
  ⟨fun {Z} [_] {_} u => HasEulerCharacteristic.homotopyEquiv (f.prodCongr (HomotopyEquiv.refl Z))
    (p.product_left u)⟩
-lemma homeomorph (f : X≃ₜ Y) (p : EulerFactor k X e) : EulerFactor k Y e :=
+lemma homeomorph (f : X ≃ₜ Y) (p : EulerFactor k X e) : EulerFactor k Y e :=
     homotopyEquiv f.toHomotopyEquiv p
 lemma empty [IsEmpty X] : EulerFactor k X 0 := by constructor; intro Z _ y _; rw [zero_mul];
   exact HasEulerCharacteristic.empty

@@ -53,8 +53,10 @@ lemma panel_motion {v w : N → BasedSimplex x n} (p : ExtendsToSimplex v)
  let Q (i : N) := (class_eq_iff.1 (h i)).some; obtain ⟨g, a⟩ := p; let H (i : N) :=
    (Q i).toHomotopy.toContinuousMap; obtain ⟨u, f⟩ := BoundaryGluing.extend_family (Y :=↥I) univ
    H (by
-   intro i _ j _ t a b u; by_cases v' : i = j; subst j; rw [(Faces.isClosedEmbedding_facet
-     i).injective u]
+   intro i _ j _ t a b u
+   by_cases v' : i = j
+   · subst j
+     rw [(Faces.isClosedEmbedding_facet i).injective u]
    exact (((Q i).eq_fst t (mem_boundary_of_face_intersection v' u)).trans ((v i).front _
      (mem_boundary_of_face_intersection v' u))).trans (((Q j).eq_fst t
      (mem_boundary_of_face_intersection (Ne.symm v') u.symm)).trans ((v j).front _
@@ -86,9 +88,12 @@ lemma exists_unique_filler (x : X) (k : N → HomotopyClass x n) (i : N) : ∃! 
     HomotopyClass x n, FillableClasses x (update k i y) := by
  obtain ⟨v, p⟩ := exists_representatives k; let u (j : N) := (v j).act; obtain ⟨H, F⟩ :=
    Faces.exists_horn_filler i u (by
-   intro j q h t a b e; by_cases w : j = q; subst q; rw [(Faces.isClosedEmbedding_facet
-     j).injective e]; exact ((v j).front a (mem_boundary_of_face_intersection w e)).trans ((v
-     q).front b (mem_boundary_of_face_intersection (Ne.symm w) e.symm)).symm)
+   intro j q h t a b e
+   by_cases w : j = q
+   · subst q
+     rw [(Faces.isClosedEmbedding_facet j).injective e]
+   · exact ((v j).front a (mem_boundary_of_face_intersection w e)).trans
+       ((v q).front b (mem_boundary_of_face_intersection (Ne.symm w) e.symm)).symm)
  have l : ∀ y ∈ boundary n, (H.comp (facet i)) y = x := by
    rintro y ⟨j, t⟩; let s := i.succAbove j; obtain ⟨y', v₁⟩ := (Faces.mem_range_facet (facet i
      y) s).2 ((SingularChains.SimplexCone.facet_succAbove i y j).trans t);
@@ -97,10 +102,18 @@ lemma exists_unique_filler (x : X) (k : N → HomotopyClass x n) (i : N) : ∃! 
      ((v s).front y' (mem_boundary_of_face_intersection (Fin.succAbove_ne _ _) v₁)))
  let g : BasedSimplex x n := ⟨_, l⟩
  have a (x' : BasedSimplex x n) := fillable_iff_extends (update v i x') (f :=
-   update k i x'.toClass) (fun j => by by_cases t : j = i; subst j; simp; rw [update_of_ne t,
-   update_of_ne t, p])
- have h : ExtendsToSimplex (update v i g) := ⟨H, fun j => by by_cases t : j
-   = i; subst j; rw [update_self]; rw [update_of_ne t]; exact F j t⟩
+   update k i x'.toClass) (fun j => by
+     by_cases t : j = i
+     · subst j
+       simp
+     · rw [update_of_ne t, update_of_ne t, p])
+ have h : ExtendsToSimplex (update v i g) := by
+   refine ⟨H, fun j => ?_⟩
+   by_cases t : j = i
+   · subst j
+     rw [update_self]
+   · rw [update_of_ne t]
+     exact F j t
  refine ⟨toClass g, (a g).2 h,?_⟩; intro y t; obtain ⟨z, rfl⟩ :=
    Quotient.exists_rep y; obtain ⟨D, v'⟩ := (a z).mp t; refine class_eq_iff.2 ?_; have w :=
    Faces.homotopic_missing_face i D H (fun j t => by rw [v', update_of_ne t, F j t]); erw [v' i,
@@ -115,36 +128,52 @@ lemma rev (j : Fin (n + 1)) : i.predAbove (i.succ.succAbove j) = j := by
  -- check name
  apply Fin.succAbove_right_injective (p:=i.succ); rw [Fin.succ_succAbove_predAbove
    (Fin.succAbove_ne _ _)]
-lemma comp_face_castSucc : (degeneracyMap i).comp
-    (facet i.castSucc) =.id _ := by apply ContinuousMap.ext; intro x; change simplexSet.map _
-      (simplexSet.map _ x) = x; rw [simplexSet.map_comp_apply, show i.predAbove ∘
-      i.castSucc.succAbove = id from funext (Fin.predAbove_succAbove i), simplexSet.map_id_apply]
-lemma comp_face_succ : (degeneracyMap i).comp
-    (facet i.succ) =.id _ := by apply ContinuousMap.ext; intro x; change simplexSet.map _
-      (simplexSet.map _ x) = x; rw [simplexSet.map_comp_apply, show i.predAbove ∘
-      i.succ.succAbove = id from funext (rev i), simplexSet.map_id_apply]
+lemma comp_face_castSucc : (degeneracyMap i).comp (facet i.castSucc) = .id _ := by
+  apply ContinuousMap.ext
+  intro x
+  change simplexSet.map _ (simplexSet.map _ x) = x
+  rw [simplexSet.map_comp_apply, show i.predAbove ∘ i.castSucc.succAbove = id from
+    funext (Fin.predAbove_succAbove i), simplexSet.map_id_apply]
+
+lemma comp_face_succ : (degeneracyMap i).comp (facet i.succ) = .id _ := by
+  apply ContinuousMap.ext
+  intro x
+  change simplexSet.map _ (simplexSet.map _ x) = x
+  rw [simplexSet.map_comp_apply, show i.predAbove ∘ i.succ.succAbove = id from
+    funext (rev i), simplexSet.map_id_apply]
 lemma other_face_mem_boundary (j : N) (t : j ≠ i.castSucc) (h : j ≠ i.succ) (x) :
     degeneracyMap i (facet j x) ∈ boundary n := by
  -- since predAbove j sees only omitted j. if predAbove w = ... all => compare lifts via casts.
  have k (a : Fin (n + 1)) : i.predAbove (j.succAbove a) ≠ i.predAbove j := by
    -- rw mess
-   intro p; apply Fin.succAbove_ne j a; by_cases w : j.succAbove a = i.castSucc; swap; rw [←
-     Fin.succAbove_predAbove (p:=i) w,p,Fin.succAbove_predAbove t];
-   calc
-    _ = i.succ.succAbove (i.predAbove (j.succAbove a)) := (Fin.succ_succAbove_predAbove (p :=
-      i) (w ▸ (show i.castSucc ≠ i.succ from ne_of_lt (Fin.castSucc_lt_succ_iff.mpr le_rfl)))).symm
-    _ = _ := p ▸ Fin.succ_succAbove_predAbove h
+   intro p
+   apply Fin.succAbove_ne j a
+   by_cases w : j.succAbove a = i.castSucc
+   · calc
+       _ = i.succ.succAbove (i.predAbove (j.succAbove a)) :=
+         (Fin.succ_succAbove_predAbove (p := i) (w ▸
+           (show i.castSucc ≠ i.succ from ne_of_lt (Fin.castSucc_lt_succ_iff.mpr le_rfl)))).symm
+       _ = _ := p ▸ Fin.succ_succAbove_predAbove h
+   · rw [← Fin.succAbove_predAbove (p := i) w, p, Fin.succAbove_predAbove t]
  refine ⟨i.predAbove j,?_⟩; change simplexSet.map _ (simplexSet.map _ _) _
    = 0; rw [simplexSet.map_comp_apply]; simp [FunOnFinite.linearMap_apply_apply, k]
 -- exact panel from folding
 lemma extends_adjacent_pair (f : BasedSimplex x n) : ExtendsToSimplex
     (fun j : N => if j = i.castSucc ∨ j = i.succ then f else constValue x n) := by
- refine ⟨f.act.comp (degeneracyMap i), fun j =>?_⟩; dsimp only; by_cases t : j = i.castSucc ∨ j
-   = i.succ; rw [ite_eq_left t, ContinuousMap.comp_assoc]; rcases t with t|t; subst j; rw
-   [comp_face_castSucc i]; exact ContinuousMap.comp_id ..; subst j; rw [comp_face_succ i]; exact
-   ContinuousMap.comp_id ..
- rw [ite_eq_right t]; exact ContinuousMap.ext (fun x => f.front _ (other_face_mem_boundary i j
-   (fun v => t (.inl v)) (fun v => t (.inr v)) x))
+  refine ⟨f.act.comp (degeneracyMap i), fun j => ?_⟩
+  dsimp only
+  by_cases t : j = i.castSucc ∨ j = i.succ
+  · rw [ite_eq_left t, ContinuousMap.comp_assoc]
+    rcases t with t | t
+    · subst j
+      rw [comp_face_castSucc i]
+      exact ContinuousMap.comp_id ..
+    · subst j
+      rw [comp_face_succ i]
+      exact ContinuousMap.comp_id ..
+  · rw [ite_eq_right t]
+    exact ContinuousMap.ext fun x => f.front _
+      (other_face_mem_boundary i j (fun v => t (.inl v)) (fun v => t (.inr v)) x)
 end Degeneracy
 end BasedSimplex
 end

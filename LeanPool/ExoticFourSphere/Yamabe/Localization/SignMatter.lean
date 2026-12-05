@@ -48,7 +48,7 @@ lemma all_eq : CalibratedOrbit.all = regularOrbit.orbit ∪ plus.orbit ∪ minus
   · exact Or.inr hi
 
 public lemma of_tube
-    (htube : ∃ t > (0:ℝ), ∀ (i : CalibratedOrbit) (z : Spinor), infDist z i.orbit < t →
+    (htube : ∃ t > (0 : ℝ), ∀ (i : CalibratedOrbit) (z : Spinor), infDist z i.orbit < t →
       ContDiffAt ℝ ∞ (fun x => infDist x i.orbit ^ 2) z)
     (H C : ℝ) (hρ : 0 < ρ) :
     ∃ p L, 1 ≤ L ∧ OrbitProfiles p H C ρ L := by
@@ -92,7 +92,7 @@ lemma Stable.deriv_act {b} (hb : Stable b) (x : GaugeAlgebra) (v : Spinor) :
 lemma Stable.deriv_I {b} (hb : Stable b) (v : Spinor) :
     fderiv ℝ b v (I • v) = 0 := by
   have hd : HasDerivAt (fun t : ℝ => Complex.exp (t * I)) I 0 := by
-    simpa using ((Complex.ofRealCLM.hasDerivAt (x := 0)).mul_const I).cexp
+    simpa using ((Complex.ofRealCLM.hasFDerivAt (x := (0 : ℝ))).hasDerivAt.mul_const I).cexp
   apply deriv_zero b hb.smooth (fun t => Complex.exp (t * I) • v)
   · exact hd.smul_const v
   · simp

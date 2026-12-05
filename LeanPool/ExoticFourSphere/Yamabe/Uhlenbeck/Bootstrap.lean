@@ -226,11 +226,9 @@ private lemma BootstrapHypotheses.dirac_step (hb : b.BootstrapHypotheses e c) {u
     (h.covariantDeriv_comm hb.valid hb.grad hb.curvature hX (hb.base j)).lin b.symbol (c j)
       (hb.equiv j)
   refine ((hd.covariantDeriv hb.valid hb.grad hX.field).sub herr).congr ?_
-
   have hs (j : Fin 4) : ∀ᶠ i in b.filter, SmoothSection (b.bundle i) b.symbol (b.D b.symbol (e
     j) u i) b.dom :=
     (h.covariantDeriv hb.valid hb.grad (hb.base j).field).sec hb.valid
-
   filter_upwards [hb.valid, eventually_all.mpr hs] with i hi hsi x hx
   let a := X (.at i, x)
   have heq :

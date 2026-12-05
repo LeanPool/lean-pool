@@ -286,15 +286,21 @@ theorem phased_fixed (d : DiagonalTorus)
     apply mul_right_cancel₀ hne
     rw [Circle.coe_one, one_mul]
     exact congrFun h w
-  have hp := hw (.inr (0, 1, 0)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular,
-    CalibratedOrbit.kappa])
-  have hq := hw (.inr (0, 1, 1)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular,
-    CalibratedOrbit.kappa])
-  have hr := hw (.inr (1, 0, 0)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular])
-  have ht := hw (.inl (0, 0, 1)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular,
-    CalibratedOrbit.kappa])
-  simp [Weight.char, Weight.coeff, DiagonalTorus.pairing, Fin.prod_univ_four,
-    mul_inv_eq_one] at hp hq hr ht
+  have hp : d 0 * d 3 = 1 := by
+    simpa [Weight.char, Weight.coeff, DiagonalTorus.pairing, Fin.prod_univ_four] using
+      hw (.inr (0, 1, 0)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular,
+        CalibratedOrbit.kappa])
+  have hq : d 0 = d 3 := by
+    simpa [Weight.char, Weight.coeff, DiagonalTorus.pairing, Fin.prod_univ_four,
+      mul_inv_eq_one] using hw (.inr (0, 1, 1))
+      (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular, CalibratedOrbit.kappa])
+  have hr : (d 0)⁻¹ * d 1 ^ 2 * d 3 = 1 := by
+    simpa [Weight.char, Weight.coeff, DiagonalTorus.pairing, Fin.prod_univ_four] using
+      hw (.inr (1, 0, 0)) (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular])
+  have ht : d 0 * d 1 = d 2 := by
+    simpa [Weight.char, Weight.coeff, DiagonalTorus.pairing, Fin.prod_univ_four,
+      mul_inv_eq_one] using hw (.inl (0, 0, 1))
+      (by norm_num [CalibratedOrbit.coord, CalibratedOrbit.regular, CalibratedOrbit.kappa])
   rw [← hq] at hp hr
   have hb : d 1 ^ 2 = 1 := by
     rw [mul_comm (d 0)⁻¹, mul_assoc, inv_mul_cancel, mul_one] at hr

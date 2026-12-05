@@ -100,56 +100,59 @@ lemma ft_eigen (t) (u : FullTrace) (μ : ℝ) :
       ∀ k, BoundaryFiber.hessianBlock t k (Modes.block k u) = μ • Modes.block k u := by
   simp only [cf_eigen (continuous_D t u) (continuous_ft u) μ, cf_D, cf_ft]
 
-def tr_modes : ModeDescription TangentialTrace.block :=
+/-- Fourier-mode realization and inner-product identity for tangential traces. -/
+def tangentialModes : ModeDescription TangentialTrace.block :=
   ⟨_, TangentialTrace.coeTrace, TangentialTrace.inner_coeTrace, fun _ _ => rfl⟩
 
-/--
-The ft modes continuous linear map of type
-`ModeDescription (Modes.block : _ → FullTrace →L[ℝ] CoefficientPair BoundaryFiber)`.
--/
-def ft_modes : ModeDescription (Modes.block : _ → FullTrace →L[ℝ] CoefficientPair BoundaryFiber) :=
+/-- Fourier-mode realization and inner-product identity for full traces. -/
+def fullModes : ModeDescription (Modes.block : _ → FullTrace →L[ℝ] CoefficientPair BoundaryFiber) :=
   ⟨_, .refl .., fun _ _ => rfl, fun _ _ => rfl⟩
 
-def tr_dec (t) : Decomposition TangentialTrace.block (hessianBlock t) :=
-  Classical.choice (tr_modes.decomp (hessianBlock_symm t) (hessianBlock_swap t))
+/-- Spectral decomposition of the tangential Hessian into its Fourier blocks. -/
+def tangentialDecomposition (t) : Decomposition TangentialTrace.block (hessianBlock t) :=
+  Classical.choice (tangentialModes.decomp (hessianBlock_symm t) (hessianBlock_swap t))
 
-def ft_dec (t) : Decomposition (Modes.block : _ → FullTrace →L[ℝ] CoefficientPair BoundaryFiber)
+/-- Spectral decomposition of the full Hessian into its Fourier blocks. -/
+def fullDecomposition (t) :
+    Decomposition (Modes.block : _ → FullTrace →L[ℝ] CoefficientPair BoundaryFiber)
     (BoundaryFiber.hessianBlock t) :=
-  Classical.choice (ft_modes.decomp (BoundaryFiber.hessianBlock_symm t)
+  Classical.choice (fullModes.decomp (BoundaryFiber.hessianBlock_symm t)
     (BoundaryFiber.hessianBlock_swap t))
 
-lemma tr_eq (t s) : TangentialTrace.spectral t s = (tr_dec t).pi s := by
+lemma tr_eq (t s) : TangentialTrace.spectral t s = (tangentialDecomposition t).pi s := by
   unfold TangentialTrace.spectral
   simp_rw [tr_eigen]
-  exact (tr_dec t).intrinsic s
+  exact (tangentialDecomposition t).intrinsic s
 
-lemma ft_eq (t s) : FullTrace.spectral t s = (ft_dec t).pi s := by
+lemma ft_eq (t s) : FullTrace.spectral t s = (fullDecomposition t).pi s := by
   unfold FullTrace.spectral
   simp_rw [ft_eigen]
-  exact (ft_dec t).intrinsic s
+  exact (fullDecomposition t).intrinsic s
 
 lemma block_tr (t s k u) :
     TangentialTrace.block k (TangentialTrace.spectral t s u) = spectralProjection (hessianBlock
       t k) s (TangentialTrace.block k u) := by
-  rw [tr_eq, (tr_dec t).block]
+  rw [tr_eq, (tangentialDecomposition t).block]
 
 lemma block_ft (t s k u) :
     Modes.block k (FullTrace.spectral t s u) =
       spectralProjection (BoundaryFiber.hessianBlock t k) s (Modes.block k u) := by
-  rw [ft_eq, (ft_dec t).block]
+  rw [ft_eq, (fullDecomposition t).block]
 
 lemma proj_pos_eigen {t : TorusAngles} {u : TangentialTrace} {μ : ℝ}
     (hu : ∀ y, boundaryHessian t u y = μ • u y) :
     projection t .positive u = if 0 < μ then u else 0 := by
   classical
-  rw [TangentialTrace.projection_pos_def, tr_eq, (tr_dec t).eigen ((tr_eigen t u μ).mp hu)]
+  rw [TangentialTrace.projection_pos_def, tr_eq,
+    (tangentialDecomposition t).eigen ((tr_eigen t u μ).mp hu)]
   simp only [Set.mem_Ioi]
 
 lemma proj_neg_eigen {t : TorusAngles} {u : TangentialTrace} {μ : ℝ}
     (hu : ∀ y, boundaryHessian t u y = μ • u y) :
     projection t .negative u = if μ < 0 then u else 0 := by
   classical
-  rw [TangentialTrace.projection_neg_def, tr_eq, (tr_dec t).eigen ((tr_eigen t u μ).mp hu)]
+  rw [TangentialTrace.projection_neg_def, tr_eq,
+    (tangentialDecomposition t).eigen ((tr_eigen t u μ).mp hu)]
   simp only [Set.mem_Iio]
 
 end

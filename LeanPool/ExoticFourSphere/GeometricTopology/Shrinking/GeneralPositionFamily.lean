@@ -40,7 +40,9 @@ lemma modify_quotient (v : IsEmbedding f) (h : X → X) (c : Continuous h) {U : 
   refine ⟨e,?_, i, a⟩
   apply continuousOn_univ.mp
   rw [show (univ : Set Y) = range f ∪ (f '' U)ᶜ from (eq_univ_of_forall (fun x => by
-    by_cases w : x ∈ f '' U; exact Or.inl (image_subset_range _ _ w); exact Or.inr w)).symm]
+    by_cases w : x ∈ f '' U
+    · exact Or.inl (image_subset_range _ _ w)
+    · exact Or.inr w)).symm]
   refine ContinuousOn.union_of_isClosed ?_ (continuous_id.continuousOn.congr a)
     (v.continuous.isClosedEmbedding v.injective).isClosed_range o.isClosed_compl
   apply continuousOn_iff_continuous_domRestrict.mpr
@@ -106,11 +108,15 @@ theorem Collapsible.local_of (v : IsEmbedding f) (a : IsCompact A) (b : A.Nonemp
         simp_rw [v.injective.mem_set_image]
       have i : R y ∉ range f := mt (all y).1 d
       refine iff_of_false (fun g => i (g ▸ (all x).2 a)) ?_
-      rintro (rfl|p); exact d a; exact d (image_subset_range _ _ p.2)
+      rintro (rfl | p)
+      · exact d a
+      · exact d (image_subset_range _ _ p.2)
     by_cases d : y ∈ range f
     · have i : R x ∉ range f := mt (all x).1 a
       refine iff_of_false (fun g => i (g.symm ▸ (all y).2 d)) ?_
-      rintro (rfl|p); exact a d; exact a (image_subset_range _ _ p.1)
+      rintro (rfl | p)
+      · exact a d
+      · exact a (image_subset_range _ _ p.1)
     rw [f' (near _ a), f' (near _ d)]; exact (or_iff_left (fun t =>
       a (image_subset_range _ _ t.1))).symm
   · intro ε h
@@ -125,7 +131,8 @@ theorem Collapsible.local_of (v : IsEmbedding f) (a : IsCompact A) (b : A.Nonemp
     · obtain ⟨x, rfl⟩ := an; rw [m, i]; exact j (r x)
     rw [v x (W.symm ▸ near x an) 0, f' (near x an)]; simpa
   intro u h
-  by_cases d : Disjoint S u; exact Or.inr (f'.mono (fun x h => disjoint_right.mp d h))
+  by_cases d : Disjoint S u
+  · exact Or.inr (f'.mono (fun x h => disjoint_right.mp d h))
   obtain ⟨z, t, v⟩ := Set.not_disjoint_iff.mp d
   have l (x) (u' : x ∈ u) : x ∈ range f :=
     image_subset_range _ _ (Q ((mem_thickening_iff_infDist_lt (b.image f)).mpr

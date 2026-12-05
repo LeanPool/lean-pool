@@ -73,7 +73,7 @@ The subspace homology linear equivalence
 `Homology R (↥U) n ≃ₗ[R] (subcomplexOf R U).complex.H n`.
 -/
 abbrev subspaceHomologyEquiv (n) : Homology R (↥U) n ≃ₗ[R] (subcomplexOf R U).complex.H n :=
-    Excision.homologyEquiv_subspace ..
+    Excision.homologyEquivSubspace ..
 lemma inclusion_subspaceEquiv (n x) : (subcomplexOf R U).inclusion.homologyMap n
     (subspaceHomologyEquiv R U n x) = Homology.inducedLinearMap R
     (incl U) n x := by unfold Homology.inducedLinearMap; rw [← take_site,

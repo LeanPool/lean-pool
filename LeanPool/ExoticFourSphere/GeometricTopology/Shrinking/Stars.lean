@@ -82,8 +82,9 @@ theorem surjective_move (y : Ball E) : ∃ x, p.move x = y := by
   · exact ⟨center, p.move_center.trans (Subtype.ext m.symm)⟩
   let α := ‖y.val‖
   have h : 0 < α := norm_pos_iff.mpr m
-  have V : ‖α⁻¹ • y.val‖ = 1 := by rw [norm_smul_of_nonneg (inv_nonneg.mpr h.le)]; exact
-    inv_mul_cancel₀ h.ne'
+  have V : ‖α⁻¹ • y.val‖ = 1 := by
+    rw [norm_smul_of_nonneg (inv_nonneg.mpr h.le)]
+    exact inv_mul_cancel₀ h.ne'
   let x : Ball E := ⟨α⁻¹ • y.val, mem_closedBall_zero_iff.mpr V.le⟩
   let f (s : I) : ℝ := p.factor (movePoint x s) * s.val
   have W : f 0 = 0 := mul_zero ..
@@ -111,8 +112,9 @@ theorem positive_cancel (a : 0 < p.factor x) (b : 0 < p.factor y) (f : p.move x 
         inv_smul_smul₀ b.ne']
     obtain m : p.factor x = p.factor y := le_antisymm t (p.monotone_on_rays x y z u)
     rw [m] at k; exact Subtype.ext (smul_right_injective E b.ne' k)
-  rcases le_total (p.factor x) (p.factor y) with t|t; exact d _ _ a b f t; exact (d _ _ b a
-    f.symm t).symm
+  rcases le_total (p.factor x) (p.factor y) with t | t
+  · exact d _ _ a b f t
+  · exact (d _ _ b a f.symm t).symm
 end RadialFactor
 
 include s in
@@ -156,9 +158,12 @@ theorem collapsible (r : A ⊆ rimᶜ) : Collapsible A := by
     e (m t).1),?_⟩
   · intro x y; constructor
     · intro u; have v : x ∈ A ↔ y ∈ A := by rw [← N,← N, u]
-      by_cases t : y ∈ A; exact Or.inr ⟨v.mpr t, t⟩; exact Or.inl (p.positive_cancel (P0 _ (mt
-        v.mp t)) (P0 _ t) u)
-    rintro (rfl|h); rfl; rw [(N x).2 h.1, (N y).2 h.2]
+      by_cases t : y ∈ A
+      · exact Or.inr ⟨v.mpr t, t⟩
+      · exact Or.inl (p.positive_cancel (P0 _ (mt v.mp t)) (P0 _ t) u)
+    · rintro (rfl | h)
+      · rfl
+      · rw [(N x).2 h.1, (N y).2 h.2]
   · intro ε h
     let δ := min 1 (ε/2)
     have δ0 : 0 < δ := lt_min zero_lt_one (half_pos h)

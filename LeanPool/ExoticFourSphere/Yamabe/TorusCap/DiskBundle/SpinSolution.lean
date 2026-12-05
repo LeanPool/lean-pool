@@ -62,8 +62,8 @@ private theorem pot_formula {T : Tube X Tor3} {F : FramedBundle X Tor3 SpinGauge
       D z at e
     rw [h.equation_on_collar.alpha hz, Connection.push, SpinGaugeGroup.dLie_rot] at e
     exact DFunLike.congr_fun e.symm v
-  · have adj : Connection.push SpinGaugeGroup.adj A = Connection.pullWithin T.embedding T.domain
-    c.A := by
+  · have adj : Connection.push SpinGaugeGroup.adj A =
+        Connection.pullWithin T.embedding T.domain c.A := by
       unfold Connection.push
       rw [SpinGaugeGroup.dLie_adj]
       rfl

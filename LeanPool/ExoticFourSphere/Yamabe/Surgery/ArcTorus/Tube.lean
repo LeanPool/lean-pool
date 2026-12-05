@@ -190,7 +190,7 @@ private abbrev cap (i : Bool) (θ : UnitAddCircle) : CornerCoord :=
 
 private theorem cap_core (i : Bool) (θ : UnitAddCircle) : (cap i θ).OnCore := ⟨rfl, rfl⟩
 
-private theorem central_single (b : Bool) (θ : UnitAddCircle) {s : ℝ} (hs : |s| < 1/4) :
+private theorem central_single (b : Bool) (θ : UnitAddCircle) {s : ℝ} (hs : |s| < 1 / 4) :
     branch b (center s θ) ∈ Single b (Xseam b) := by
   have he : seamChart 0 (0, s) ∈ interior Pants.core :=
     (Pants.seamChart_interior 0 (Pants.mem_seamDomain zero_width hs.le)).mpr hs
@@ -198,18 +198,18 @@ private theorem central_single (b : Bool) (θ : UnitAddCircle) {s : ℝ} (hs : |
   · exact ⟨((0, θ), seamChart 0 (0, s)), ⟨rfl, he⟩, rfl⟩
   · exact ⟨((0, θ), seamChart 0 (0, s)), ⟨rfl, he⟩, rfl⟩
 
-private theorem central_agree (b : Bool) (θ : UnitAddCircle) {s : ℝ} (hs : |s| ≤ 1/4) :
+private theorem central_agree (b : Bool) (θ : UnitAddCircle) {s : ℝ} (hs : |s| ≤ 1 / 4) :
     tube (toTubeCoordinates b (center s θ)) = blockMap (branch b (center s θ)) := by
   obtain ⟨r, g⟩ := glue.exists
   have h : |(0:ℝ)| < r := by simpa only [abs_zero] using g.pos
   exact g.formula b h h hs
 
-private theorem central_hub (b : Bool) (θ : UnitAddCircle) {s : ℝ} (hs : |s| ≤ 1/4) :
+private theorem central_hub (b : Bool) (θ : UnitAddCircle) {s : ℝ} (hs : |s| ≤ 1 / 4) :
     blockMap (branch b (center s θ)) ∈ coreTorus :=
   ⟨_, (toTubeCoordinates_axis ..).mpr ⟨rfl, rfl⟩, central_agree b θ hs⟩
 
 private theorem central_injective (b : Bool) {s s' : ℝ} {θ θ' : UnitAddCircle}
-    (hs : |s| < 1/4) (hs' : |s'| < 1/4)
+    (hs : |s| < 1 / 4) (hs' : |s'| < 1 / 4)
     (he : branch b (center s θ) = branch b (center s' θ')) :
     center s θ = center s' θ' := by
   have hp : seamChart 0 (0, s) = seamChart 0 (0, s') ∧ cuff 0 (0, θ) = cuff 0 (0, θ') := by
@@ -268,7 +268,7 @@ private theorem X_unique {b : Bool} {x : BlockPoint} (hx : x ∈ Single b (Xseam
     exact ⟨s, θ, hs, hzy, he' rfl⟩
   · exact False.elim (q_single_corner hx _ (cap_core ..) (he.trans hy'))
 
-private theorem edge0 {s : ℝ} (hs : |s| < 1/4) : seamChart 0 (0, s) ∈ Pants.edge 0 :=
+private theorem edge0 {s : ℝ} (hs : |s| < 1 / 4) : seamChart 0 (0, s) ∈ Pants.edge 0 :=
   (Pants.seamChart_edge 0 0 (Pants.mem_seamDomain zero_width hs.le)).mpr ⟨rfl, rfl⟩
 
 theorem faceA {x : BlockPoint} (hx : x ∈ secondSingle ⟨false, 0⟩) :
@@ -361,8 +361,7 @@ theorem injective_small : ∀ᶠ r in 𝓝[>] (0 : ℝ), (tubeDomain r).InjOn tu
       continuous_snd.continuousAt.eventually h.left] with w h1 h2 he
     exact h1.symm.trans ((congrArg f he).trans h2)
   · filter_upwards [separate (localDiffeomorphismAt_axis hz).continuousAt
-    (localDiffeomorphismAt_axis hz').continuousAt he]
-      with _ h he
+        (localDiffeomorphismAt_axis hz').continuousAt he] with _ h he
     exact False.elim (h he)
 
 theorem exceptional_small : ∀ᶠ r in 𝓝[>] (0 : ℝ),
@@ -385,7 +384,7 @@ theorem exceptional_small : ∀ᶠ r in 𝓝[>] (0 : ℝ),
 
 private theorem branch_interior (b : Bool) {z : ChartDomain}
     (hp : |z.1.1| < width) (hu : |z.2.1| < width)
-    (hs : |z.1.2| < 1/4) (hu0 : 0 < z.2.1) :
+    (hs : |z.1.2| < 1 / 4) (hu0 : 0 < z.2.1) :
     branch b z ∈ interior core := by
   have he := (Pants.seamChart_interior 0 (Pants.mem_seamDomain hp hs.le)).mpr hs
   have hc := (Pants.cuff_interior 0 hu).mpr hu0

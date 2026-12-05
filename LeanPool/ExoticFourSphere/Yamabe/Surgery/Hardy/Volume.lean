@@ -126,7 +126,7 @@ theorem dim : Module.finrank ℝ E = 4 := by
     constructor
     intro h
     have := congrArg (fun ν ↦ ν univ) h
-    rw [← univ_prod_univ, Measure.prod_prod, μ_univ, Measure.coe_zero, Pi.zero_apply] at this
+    rw [← univ_prod_univ, Measure.prod_prod, μ_univ, Measure.FunLike.coe_zero, Pi.zero_apply] at this
     exact (by positivity : 0 < (ENNReal.ofReal (2 * Real.pi)) *
       ENNReal.ofReal (2 * Real.pi)).ne' this
   obtain ⟨z,hz⟩ := (c.ae_U false).exists

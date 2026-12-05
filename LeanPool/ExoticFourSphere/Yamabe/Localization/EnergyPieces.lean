@@ -154,7 +154,7 @@ public theorem rigid (h : EstimateHypotheses b o q B z A C t)
       (∫ x, f x ∂q.metric.volumeMeasure) ≤ 0 → ∀ x, f x = 0 := by
     intro f hc hn hi x
     by_contra hne
-    exact hi.not_gt (integral_pos_of_integrable_nonneg_nonzero hc (R.integrable hc) hn hne)
+    exact hi.not_gt (integral_pos_of_integrable_nonneg_ne_zero hc (R.integrable hc) hn hne)
   constructor
   · funext x
     have hi := (h.associatedEquation.good.solder x (mem_univ _)).2

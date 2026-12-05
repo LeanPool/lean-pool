@@ -169,9 +169,12 @@ private lemma diffOneW_change (A B : Connection X K) (g : Riemannian X) (d : X �
     (P.push ρ).derivativeOneFormWithin g (Connection.push ρ B) d s x i j =
       (P.push ρ).derivativeOneFormWithin g (Connection.push ρ A) d s x i j -
       ρ.dLie ((A x - B x) i) (d x j) := by
-  simp only [Bundle.derivativeOneFormWithin, Bundle.covariantDerivativeWithin, Connection.push,
-    add_apply, flip_apply,
-    VectorConnection.hom_apply, comp_apply, sub_apply, map_sub]
+  have hom_value (C : Connection X K) :
+      ((g.leviCivitaWithin s).hom (Connection.push ρ C) x i (d x)) j =
+        ρ.dLie (C x i) (d x j) - d x (g.leviCivitaWithin s x i j) := rfl
+  simp only [Bundle.derivativeOneFormWithin, Bundle.covariantDerivativeWithin, add_apply,
+    flip_apply, sub_apply, map_sub]
+  rw [hom_value B, hom_value A]
   abel
 
 /-- Mixed connections: inner Dirac with possibly non-Levi-Civita twist,

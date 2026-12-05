@@ -37,7 +37,7 @@ variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
-theorem trace_le (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
+theorem trace_le (ht : t.Regular) (hw : 1 / 8 < t.width) (hB : B.Compatible t)
     {z : Configuration X} (hz : ∀ x ∈ core t, B.bundle.SmoothConfigAt 6 z x) (θ
       : TorusAngles) (y : Tor3) :
     ‖configurationPointwiseTrace t B z y - flatReference θ‖ ≤ tubeSize t B θ z :=
@@ -45,7 +45,7 @@ theorem trace_le (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
-theorem tubeSize_eq_zero (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
+theorem tubeSize_eq_zero (ht : t.Regular) (hw : 1 / 8 < t.width) (hB : B.Compatible t)
     {z : Configuration X} {θ : TorusAngles}
     (hz : ∀ x ∈ core t, B.bundle.SmoothConfigAt 6 z x)
     (hv : ∀ x ∈ core t, z.v x = 0)
@@ -57,7 +57,7 @@ theorem tubeSize_eq_zero (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatibl
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
-theorem tubeSize_dir (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
+theorem tubeSize_dir (ht : t.Regular) (hw : 1 / 8 < t.width) (hB : B.Compatible t)
     {U : Set X} (hU : IsOpen U) (hcore : core t ⊆ U)
     {z : Configuration X} (hz : ∀ x ∈ core t, B.bundle.SmoothConfigAt 6 z x)
     {g : X → SpinGaugeGroup} (hg : B.bundle.GaugeOn B.bundle 7 g U)
@@ -71,7 +71,7 @@ theorem tubeSize_dir (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ E] in
-theorem tendsto_tubeSize (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
+theorem tendsto_tubeSize (ht : t.Regular) (hw : 1 / 8 < t.width) (hB : B.Compatible t)
     {U : Set X} (hU : IsOpen U) (hcore : core t ⊆ U)
     {I : Type} {l : Filter I} {θ : I → TorusAngles} {θ₀ : TorusAngles}
     {z : I → Configuration X} {z₀ : Configuration X}

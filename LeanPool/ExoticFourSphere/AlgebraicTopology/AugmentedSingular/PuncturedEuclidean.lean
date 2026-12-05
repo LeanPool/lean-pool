@@ -49,15 +49,18 @@ lemma cover_interiors [T2Space V] : Set.univ ⊆ interior (Side x 1) ∪ interio
  exact Or.inl (Or.inr p)
 
 variable {x}
-def mk' {e : ℝ} (a : ℝ) (y : V) (p : e*a>0 ∨ y ≠ x) : Side x e :=
+def mk' {e : ℝ} (a : ℝ) (y : V) (p : e * a > 0 ∨ y ≠ x) : Side x e :=
  ⟨⟨(a, y), fun h => by
    replace h : (a, y) = (0, x) := h
-   rw [Prod.mk.injEq] at h; rcases p with u|u; simp [h.1] at u; exact u h.2⟩, p⟩
+   rw [Prod.mk.injEq] at h
+   rcases p with u | u
+   · simp [h.1] at u
+   · exact u h.2⟩, p⟩
 variable (x)
 /-- The projection continuous map of type `C(Side x e, V)`. -/
 def projection (e : ℝ) : C(Side x e, V) :=
     ⟨fun z => z.val.val.2, (continuous_subtype_val.comp continuous_subtype_val).snd⟩
-variable {e : ℝ} (h : 0 < e*e)
+variable {e : ℝ} (h : 0 < e * e)
 /-- The constant section continuous map of type `C(V, Side x e)`. -/
 def constantSection : C(V, Side x e) where
  toFun y := mk' e y (Or.inl h)
@@ -72,9 +75,10 @@ lemma slide_mem (y : Side x e) (t : I) : 0 < e*slide t y ∨ y.val.val.2 ≠ x :
  rcases y.property with p|p
  · refine Or.inl ?_; rw [slide, mul_add, show e*((1-(t : ℝ))*e) = (1 - t.val)*(e*e) by ring,
    show e*(t.val*_) = t.val*(e*y.val.val.1) by ring]
-   by_cases u : t.val = 0; simp [u, h]
-   exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr t.2.2) h.le) (mul_pos
-     (lt_of_le_of_ne t.2.1 (Ne.symm u)) p)
+   by_cases u : t.val = 0
+   · simp [u, h]
+   · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr t.2.2) h.le)
+       (mul_pos (lt_of_le_of_ne t.2.1 (Ne.symm u)) p)
  exact Or.inr p
 
 -- Equivalences
@@ -155,12 +159,14 @@ theorem concentrated_at_origin : RankOneAt (chain k (Punct (0 : EuclideanSpaceMo
    apply (rankOneAt_iff_of_homotopyEquiv (puncturedHomeomorph splitCoordinates (x :=
      0) splitCoordinates_zero).toHomotopyEquiv).mpr
    apply suspension (PuncturedProduct.cover_interiors (0 : EuclideanSpaceModel n))
-   · intro i; exact (Hom.vanishes_iff _ (quasiIso_homotopyEquiv
-     (PuncturedProduct.homotopyEquiv_factor _ (by norm_num : (0 : ℝ)<1*1)) i)).mpr
-     contractible_vanishes
-   · intro i; exact (Hom.vanishes_iff _ (quasiIso_homotopyEquiv
-     (PuncturedProduct.homotopyEquiv_factor _ (by norm_num : (0 : ℝ)<(-1)*(-1))) i)).mpr
-     contractible_vanishes
+   · intro i
+     exact (Hom.vanishes_iff _ (quasiIso_homotopyEquiv
+       (PuncturedProduct.homotopyEquiv_factor _ (by norm_num : (0 : ℝ) < 1 * 1)) i)).mpr
+       contractible_vanishes
+   · intro i
+     exact (Hom.vanishes_iff _ (quasiIso_homotopyEquiv
+       (PuncturedProduct.homotopyEquiv_factor _ (by norm_num : (0 : ℝ) < (-1) * (-1))) i)).mpr
+       contractible_vanishes
    exact (rankOneAt_iff_of_homotopyEquiv ((PuncturedProduct.overlapHomeomorph
      _).toHomotopyEquiv.trans (contractible_factor _ ℝ))).mpr ih
 

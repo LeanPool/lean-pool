@@ -52,7 +52,7 @@ private theorem ord_seven : 7 + 3 ≤ gaugeOrder + 2 :=
   le_trans (by decide) (high_order _)
 
 omit [MeasurableSpace X] [BorelSpace X] in
-public theorem continuous_tubeSize (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t) :
+public theorem continuous_tubeSize (ht : t.Regular) (hw : 1 / 8 < t.width) (hB : B.Compatible t) :
     Continuous (fun z : TorusAngles × ConfigurationSpace B.bundle (gaugeOrder + 1) =>
       tubeSize t B z.1 (configuration z.2)) := by
   refine continuous_iff_continuousAt.mpr fun p => ?_
@@ -60,7 +60,7 @@ public theorem continuous_tubeSize (ht : t.Regular) (hw : 1/8 < t.width) (hB : B
     (continuous_fst.tendsto p) (configConverges_of_sobolev (continuous_snd.tendsto p) ord_six)
 
 omit [MeasurableSpace X] [BorelSpace X] in
-public theorem tubeSize_act (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
+public theorem tubeSize_act (ht : t.Regular) (hw : 1 / 8 < t.width) (hB : B.Compatible t)
     {θ : TorusAngles} {g : SobolevGaugeGroup B.bundle (gaugeOrder + 2)}
     (href : traceGaugeAction.act (gaugeTrace t B (gaugeOrder + 2) g) (referenceTrace θ)
       = referenceTrace θ)

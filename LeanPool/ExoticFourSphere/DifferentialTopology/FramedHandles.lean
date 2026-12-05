@@ -47,12 +47,12 @@ lemma HomotopicOn.disj
  exact EqOn.union (fun _ m => (A ⟨one_mem_timeInterval, m⟩).trans (w.final m))
        (fun _ m => (B ⟨one_mem_timeInterval, m⟩).trans (v.final m))
 
-variable {j h g : X×E → Y} {f : X → Y}
+variable {j h g : X × E → Y} {f : X → Y}
 
 lemma thickeningAt_handle
-    (k : IsCompact K) (a :∀ x ∈ K, ThickeningAt j f x)
-    (l:IsCompact L)(p:∀x∈L, ThickeningAt h f x)
-    {A:E→L[ℝ] E}(d:A.IsInvertible)
+    (k : IsCompact K) (a : ∀ x ∈ K, ThickeningAt j f x)
+    (l : IsCompact L)(p : ∀x∈L, ThickeningAt h f x)
+    {A : E →L[ℝ] E} (d : A.IsInvertible)
     (m : HomotopicOn (fun _ => A) (frameTransition h j) (L ∩ K) (isomorphismLocus E E)) :
     ∃ w, (∀ x ∈ K, ThickeningAt w f x) ∧
        (∀x∈L, w=ᶠ[𝓝 (x,0)] h)∧ HomotopicOn (fun _=>A) (frameTransition w j) K (isomorphismLocus
@@ -60,16 +60,17 @@ lemma thickeningAt_handle
  obtain ⟨r, u, v⟩ := HomotopicOn.extend k (l.inter k) (f := fun _ =>
    A) continuousOn_const isomorphismLocus_open
        (fun _ _ => d) (fun _ _ => rfl) m
- obtain ⟨w, n, z, i⟩ := thickeningAt_extend k l a p u.swap.cont u.swap.maps (by rw[inter_comm];
+ obtain ⟨w, n, z, i⟩ := thickeningAt_extend k l a p u.swap.cont u.swap.maps (by
+   rw [inter_comm]
    exact v)
  exact ⟨w, n, z, u.trans i.forget⟩
 
 variable {x y : X}
 lemma homotopicOn_frameTransition
-    (a:∀x∈L, ThickeningAt j f x)(p:∀x∈L, ThickeningAt h f x)
-    (b:x∈L)
+    (a : ∀ x ∈L, ThickeningAt j f x) (p : ∀ x ∈L, ThickeningAt h f x)
+    (b :x∈L)
     (q : HomotopicOn (fun _ => x) id L L)
-    {A:E→L[ℝ] E}(d:A.IsInvertible)
+    {A : E →L[ℝ] E} (d : A.IsInvertible)
     (t : detSign (frameTransition h j x) = detSign A) :
     HomotopicOn (fun _ => A) (frameTransition h j) L (isomorphismLocus E E) :=
  (detSign_homotopicOn d ((p _ b).invert (a _ b)) t).trans
@@ -77,11 +78,11 @@ lemma homotopicOn_frameTransition
       m)).continuousAt.continuousWithinAt)
           (fun _ m => (p _ m).invert (a _ m)))
 
-lemma extend_endpoint_frames (k : IsCompact K) (a :∀ x ∈ K, ThickeningAt j f x)
+lemma extend_endpoint_frames (k : IsCompact K) (a : ∀ x ∈ K, ThickeningAt j f x)
     (l : IsCompact L) (r : IsCompact R)
-    (i:L⊆K)(s:R⊆K)(u:x∈L)(v:y∈R)(z:Disjoint L R)
+    (i : L ⊆ K) (s : R ⊆ K) (u : x ∈ L) (v : y ∈ R) (z : Disjoint L R)
     (p : HomotopicOn (fun _ => x) id L L) (m : HomotopicOn (fun _ => y) id R R)
-    (c:∀x∈L, ThickeningAt h f x)(d:∀x∈R, ThickeningAt g f x)
+    (c : ∀ x ∈L, ThickeningAt h f x) (d : ∀ x ∈R, ThickeningAt g f x)
     (e : detSign (frameTransition g j y) = detSign (frameTransition h j x)) :
     ∃ w, (∀ x ∈ K, ThickeningAt w f x) ∧
        (∀x∈L, w=ᶠ[𝓝 (x,0)] h)∧(∀x∈R, w=ᶠ[𝓝 (x,0)] g):=by
@@ -106,12 +107,12 @@ lemma extend_endpoint_frames (k : IsCompact K) (a :∀ x ∈ K, ThickeningAt j f
     fun _ h => (r2 _ (Or.inr h)).trans (y2 _ h)⟩
 
 lemma extend_frames_of_orientationSign_eq (k : IsCompact K) (cK : IsPreconnected K)
-    (a :∀ x ∈ K, ThickeningAt j f x)
+    (a : ∀ x ∈ K, ThickeningAt j f x)
     (l : IsCompact L) (r : IsCompact R)
-    (i:L⊆K)(s:R⊆K)(u:x∈L)(v:y∈R)(z:Disjoint L R)
+    (i : L ⊆ K) (s : R ⊆ K) (u : x ∈ L) (v : y ∈ R) (z : Disjoint L R)
     (p : HomotopicOn (fun _ => x) id L L) (m : HomotopicOn (fun _ => y) id R R)
-    (c:∀x∈L, ThickeningAt h f x)(d:∀x∈R, ThickeningAt g f x)
-    (o : Orientation (X×E) (F×E)) (b : Orientation Y (F×E))
+    (c : ∀ x ∈L, ThickeningAt h f x)(d : ∀ x ∈R, ThickeningAt g f x)
+    (o : Orientation (X × E) (F × E)) (b : Orientation Y (F ×E))
     (e : orientationSign o b g (y, 0) = orientationSign o b h (x, 0)) :
     ∃ w, (∀ x ∈ K, ThickeningAt w f x) ∧
        (∀x∈L, w=ᶠ[𝓝 (x,0)] h)∧(∀x∈R, w=ᶠ[𝓝 (x,0)] g):=by
@@ -125,22 +126,21 @@ lemma extend_frames_of_orientationSign_eq (k : IsCompact K) (cK : IsPreconnected
        H] at e
  exact mul_left_cancel e
 
-lemma extend_frames_up_to_twist (k : IsCompact K) (a :∀ x ∈ K, ThickeningAt j f x)
+lemma extend_frames_up_to_twist (k : IsCompact K) (a : ∀ x ∈ K, ThickeningAt j f x)
     (l : IsCompact L) (r : IsCompact R)
-    (i:L⊆K)(s:R⊆K)(u:x∈L)(v:y∈R)(z:Disjoint L R)
+    (i : L⊆K) (s : R⊆K) (u : x∈L) (v : y∈R) (z : Disjoint L R)
     (p : HomotopicOn (fun _ => x) id L L) (m : HomotopicOn (fun _ => y) id R R)
-    (c:∀x∈L, ThickeningAt h f x)(d:∀x∈R, ThickeningAt g f x)
-    {M:E→L[ℝ] E}(me:M.det < 0):
-    ∃N∈({1,M}:Set (E→L[ℝ] E)), ∃w,(∀x∈K,ThickeningAt w f x) ∧
+    (c : ∀x∈L, ThickeningAt h f x) (d : ∀x∈R, ThickeningAt g f x)
+    {M : E →L[ℝ] E} (me : M.det < 0):
+    ∃N∈({1,M}:Set (E →L[ℝ] E)), ∃w,(∀x∈K,ThickeningAt w f x) ∧
        (∀x∈L, w=ᶠ[𝓝 (x,0)] h)∧(∀x∈R, w=ᶠ[𝓝 (x,0)] changeNormalFrame g (fun _=>N)):=by
- suffices e:∃N∈({1,M}:Set (E→L[ℝ] E)), N.IsInvertible ∧
+ suffices e:∃N∈({1,M}:Set (E →L[ℝ] E)), N.IsInvertible ∧
      detSign (frameTransition g j y)*detSign N = detSign (frameTransition h j x) by
    obtain ⟨N, U, V, W⟩ := e
    refine ⟨N, U, extend_endpoint_frames k a l r i s u v z p m c
       (fun t h => (d t h).tilt (SmoothAt.const _ N) V) ?_⟩
    rw [←(d y v).frameTransition_comp (a y (s v)), (d y v).frameTransition_changeNormalFrame]
    exact (detSign_comp ((d _ v).invert (a _ (s v))) V).trans W
-
  have w := Int.units_eq_one_or ((detSign (frameTransition g j y))⁻¹*detSign (frameTransition h j x))
  rcases w with w|w
  · exact ⟨1,.inl rfl, iso_one _, (inv_mul_eq_iff_eq_mul.mp (w.trans (detSign_one E).symm)).symm⟩

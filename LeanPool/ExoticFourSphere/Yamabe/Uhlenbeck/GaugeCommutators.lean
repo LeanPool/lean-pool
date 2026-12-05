@@ -38,10 +38,18 @@ omit [CompleteSpace V] in
 private theorem dr_of1 (f : E4 → E4 →L[ℝ] V) (x a b : E4) :
     exteriorDerivativeWithin (fun y => Alternating.of1 (f y)) univ x ![a, b] =
       fderiv ℝ f x a b - fderiv ℝ f x b a := by
-  unfold exteriorDerivativeWithin
-  simp_rw [tb]
-  rw [diffWithin_selfModel, fderivWithin_univ]
   let L : (E4 →L[ℝ] V) ≃L[ℝ] Alternating E4 V 1 := Alternating.equiv1.toContinuousLinearEquiv
+  change ContinuousAlternatingMap.alternatizeUncurryFin
+    (diffWithin (fun y : E4 =>
+      Alternating.pull ((tangentBundle E4 (E := E4)).frame x y).toContinuousLinearMap (L (f y)))
+      univ x) ![a, b] = _
+  rw [tb, diffWithin_selfModel, fderivWithin_univ]
+  have hfun : (fun y : E4 =>
+      Alternating.pull ((1 : VectorBundle E4 E4).frame x y).toContinuousLinearMap (L (f y))) =
+      L ∘ f := by
+    funext y
+    exact Alternating.pull_id (L (f y))
+  rw [hfun]
   change ContinuousAlternatingMap.alternatizeUncurryFin
     (fderiv ℝ (L ∘ f) x) ![a, b] = _
   rw [L.comp_fderiv, ContinuousAlternatingMap.alternatizeUncurryFin_apply, Fin.sum_univ_two]

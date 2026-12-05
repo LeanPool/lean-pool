@@ -99,7 +99,7 @@ lemma polar : Polar Modes.block BoundaryFiber.hessianBlock (fun k => (mu k)⁻¹
   pos k := inv_pos.mpr (mu_pos k)
   sym_q t x y := by
     change ⟪Q t x, y⟫ = ⟪x, Q t y⟫
-    exact ft_modes.inner_eq fun k => by
+    exact fullModes.inner_eq fun k => by
       rw [block_Q, block_Q, real_inner_smul_left, real_inner_smul_right,
         inner_move (BoundaryFiber.hessianBlock_symm t k)]
   sym_s t x y := inner_lowMode ..

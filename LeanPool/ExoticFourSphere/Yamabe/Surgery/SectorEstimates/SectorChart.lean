@@ -71,7 +71,7 @@ lemma smoothAt_plot (i) (hp : p ∈ CornerCoord.box Klein.width) : SmoothAt ⊤ 
   rcases i with ⟨s, _|_⟩
   · exact (BlockPoint.localDiffeomorphismAt_sectorMap s hp).smoothAt
   · exact (BlockPoint.localDiffeomorphismAt_sectorMap s (swap_box hp)).smoothAt.comp
-    LocalDiffeomorphismAt.swap.smoothAt
+      LocalDiffeomorphismAt.swap.smoothAt
 
 lemma diff_plot_true (s : Sector) (hp : p ∈ CornerCoord.box Klein.width) :
     diff (plot (s,true)) p =

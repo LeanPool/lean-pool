@@ -60,9 +60,10 @@ lemma dist_radialPush (E : 0 ≤ r) (t : I) (x : Punct p) : dist
   exact add_nonneg zero_le_one (div_nonneg (mul_nonneg t.2.1 E) (norm_nonneg _))
 lemma radial_start (x : Punct p) : radialPush r 0 x = x.val := by simp [radialPush, displacement]
 lemma radial_avoids_point {r : ℝ} (h : 0 ≤ r) (t : I) (x : Punct p) :
-    radialPush r t x ∈ punct p :=
-    dist_pos.mp (by rw [dist_radialPush r h]; exact add_pos_of_pos_of_nonneg
-      (norm_displacement_pos x) (mul_nonneg t.2.1 h))
+    radialPush r t x ∈ punct p := by
+  apply dist_pos.mp
+  rw [dist_radialPush r h]
+  exact add_pos_of_pos_of_nonneg (norm_displacement_pos x) (mul_nonneg t.2.1 h)
 
 variable {r} (G : 0 ≤ r) (v : S ⊆ closedBall p r) (K : Convex ℝ S)
 
@@ -72,7 +73,8 @@ abbrev complement_subset_puncture (P : p ∈ S) : Sᶜ ⊆ punct p :=
 include v G in
 lemma radialPush_one_mem_compl (x : Punct p) : radialPush r 1 x ∈ Sᶜ := fun s => by
   have u : dist (radialPush r (1 : I) x) p ≤ r := v s
-  rw [dist_radialPush r G] at u; simp at u; exact (norm_pos_iff.mp (norm_displacement_pos x)) u
+  rw [dist_radialPush r G] at u
+  exact (not_le_of_gt (norm_displacement_pos x)) (by simpa using u)
 
 /-- The retreat continuous map of type `C(Punct p,↥(Sᶜ))`. -/
 def retreat : C(Punct p,↥(Sᶜ)) := ⟨fun x => ⟨radialPush r 1 x, radialPush_one_mem_compl G v x⟩,
@@ -88,8 +90,9 @@ lemma radialPush_notMem (x : Punct p) (hx : x.val ∉ S) (t : I) : radialPush r 
   have W : x.val = (1 - a⁻¹) • p + a⁻¹ • radialPush r t x := by
     rw [show radialPush r t x = p + a • (x.val - p) from rfl, smul_add, smul_smul,
       inv_mul_cancel₀ A.ne', sub_smul, one_smul, one_smul]; abel
-  exact hx (by rw [W]; exact K P p1 (sub_nonneg.mpr (inv_le_one_of_one_le₀ E)) (inv_pos.mpr
-    A).le (sub_add_cancel ..))
+  apply hx
+  rw [W]
+  exact K P p1 (sub_nonneg.mpr (inv_le_one_of_one_le₀ E)) (inv_pos.mpr A).le (sub_add_cancel ..)
 
 include K in
 theorem quasiIso_complement_inclusion (H : Bornology.IsBounded S) :

@@ -96,7 +96,7 @@ omit [LieGroup G] [CompleteSpace X] [CompleteSpace Y] in
 private theorem empty_frame : Nonempty (Frame a b) := by
   refine ⟨0, fun _ => 0, contDiff_const, fun _ _ _ => (map_zero _).symm, ?_⟩
   intro p x
-  simp
+  simp only [zero_apply, fderiv_fun_const, Pi.zero_apply, FunLike.coe_zero]
   exact isCompactOperator_zero
 
 omit [CompleteSpace X] [CompleteSpace Y] in

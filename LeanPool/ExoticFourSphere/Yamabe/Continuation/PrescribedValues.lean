@@ -66,7 +66,7 @@ private theorem realize
     · have oky : (B.push ρ).SmoothFiberMapAt (B.push σ) ⊤ f₀ y := sb hy
       exact Bundle.SmoothFiberMapWithin.smul_left oky (db y)
     · apply Bundle.SmoothFiberMapWithin.congr_of_eventuallyEq_insert
-      Bundle.smoothFiberMapWithin_zero
+        Bundle.smoothFiberMapWithin_zero
       filter_upwards [mem_nhdsWithin_of_mem_nhds ((isClosed_tsupport b).isOpen_compl.mem_nhds hy)]
         with t ht
       simp only [image_eq_zero_of_notMem_tsupport ht, zero_smul]

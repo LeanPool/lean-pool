@@ -32,21 +32,22 @@ venues X E
 variable [DimensionLEFour E] [Boundaryless X] [CompactSpace X]
 
 section
-open scoped Classical
 variable (q : Equation X) (B : Bundle X SpinGaugeGroup) (S : GaugeCondition X) (W
   : Configuration X → Prop)
 
 /-- Elliptic index, subtracting infinitesimal gauge. -/
-@[expose] def monopoleIndex : ℤ :=
-  if h : Fact (B.Regular ⊤) then
+@[expose] def monopoleIndex : ℤ := by
+  classical
+  exact if h : Fact (B.Regular ⊤) then
     letI := h
     (Degree.linearization (configurationAction B (gaugeOrder + 1)) (monopoleMap B q gaugeOrder)
       0).index
   else 0
 
 /-- Determinant gauge character is positive. Use on smooth or Sobolev gauges. -/
-@[expose] def PreservesOrientation (h : X → SpinGaugeGroup) : Prop :=
-  if hB : Fact (B.Regular ⊤) then
+@[expose] def PreservesOrientation (h : X → SpinGaugeGroup) : Prop := by
+  classical
+  exact if hB : Fact (B.Regular ⊤) then
     letI := hB
     ∀ g : SobolevGaugeGroup B (gaugeOrder + 2), g.val = h →
       Degree.PreservesOrientation (configurationAction B (gaugeOrder + 1)) (outputRepresentation B
@@ -59,8 +60,9 @@ structure HasIntegralCount : Prop where
   pos : ∀ h : X → SpinGaugeGroup, B.Gauge B ⊤ h → h ∈ S → PreservesOrientation q B h
 
 /-- Absolute count on an isolated solution set W for the gauge cut S. Zero without integrality. -/
-@[expose] def count : ℕ :=
-  if HasIntegralCount q B S then
+@[expose] def count : ℕ := by
+  classical
+  exact if HasIntegralCount q B S then
     if h : Fact (B.Regular ⊤) then
       letI := h
       Degree.absoluteDegree (cutConfigurationAction B S) (cutOutputRepresentation B S)
@@ -69,8 +71,9 @@ structure HasIntegralCount : Prop where
   else 0
 
 /-- Absolute count; none without integrality. -/
-@[expose] def count? : Option ℕ :=
-  if HasIntegralCount q B S then some (count q B S W) else none
+@[expose] def count? : Option ℕ := by
+  classical
+  exact if HasIntegralCount q B S then some (count q B S W) else none
 
 end
 

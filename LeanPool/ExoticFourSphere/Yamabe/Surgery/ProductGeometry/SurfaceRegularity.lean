@@ -54,7 +54,7 @@ theorem area : (std a d q b).area = (a*d) • Cyl.area := by
   simp [std, SurfaceCalibration.ofFrame, complexArea, Cyl.area, smul_smul, mul_comm]
 
 theorem orient {σ : ℤ} (hσ : σ = 1 ∨ σ = -1) {s : ℝ} (hs : s = 1 ∨ s = -1)
-    {L : (B) →L[ℝ] (B)} (hL : ∀ v, L v = (s*v.1, s*(σ • v.2))) :
+    {L : (B) →L[ℝ] (B)} (hL : ∀ v, L v = (s * v.1, s * (σ • v.2))) :
     SurfaceCalibration.pull L (std a d q (s*b)) = SurfaceCalibration.signed σ (std a d q b) := by
   apply SurfaceCalibration.Flat.ext (flat.pull _) (flat.signed _) (rep.pull _) (rep.signed _)
   · refine ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun w => ?_
@@ -112,11 +112,11 @@ theorem hyper_std : hyper c p = std (hyperH c p)⁻¹ (hyperH c p) 1 0 := by
 theorem hyper_flat : (hyper c p).Flat := by rw [hyper_std]; exact flat
 theorem hyper_rep : (hyper c p).Representable := by rw [hyper_std]; exact rep
 
-theorem hyper_g (h : 0 < p^2 + c^2) (v w : B) :
+theorem hyper_g (h : 0 < p ^ 2 + c ^ 2) (v w : B) :
     (hyper c p).metric v w = (p^2 + c^2)⁻¹ * v.1 * w.1 + (p^2 + c^2) * v.2 * w.2 := by
   rw [hyper_std, g, inv_pow, hyperH, Real.sq_sqrt h.le]
 
-theorem hyper_area (h : 0 < p^2 + c^2) : (hyper c p).area = Cyl.area := by
+theorem hyper_area (h : 0 < p ^ 2 + c ^ 2) : (hyper c p).area = Cyl.area := by
   rw [hyper_std, area, hyperH, inv_mul_cancel₀ (Real.sqrt_pos.mpr h).ne', one_smul]
 
 theorem hyper_symm (p : ℝ)
@@ -261,7 +261,6 @@ private theorem log_diff (h : Profile.Valid U V x.1) :
   have slog : SmoothAt ⊤ Real.log (Profile.q U V x.1) := SmoothAt.of_contDiffOn
     (fun _ hy => (Real.contDiffAt_log.mpr hy).contDiffWithinAt)
     (eventually_ne_nhds (q_pos h).ne')
-
   have sa : SmoothAt 1 f x.1 := (slog.comp (smoothAt_q h)).of_le le_top
   have hd : HasDerivAt f _ x.1 := logq_deriv (diff_U h) h.deriv.self_of_nhds h.pos
   change Alternating.of1 (diff (f ∘ Prod.fst) x) = _
@@ -332,7 +331,7 @@ theorem pinchedCollar_regular {s : ℝ} (hs : 0 < s) (r : P) :
     SurfaceCalibration.RegularAt (fun _ (y : Cyl) => pinchedCollar s y.1) r x :=
   profile_regular (pinchedCollar_ok hs) r
 
-private theorem hyper_law {c : ℝ} (h : 0 < x.1^2 + c^2) :
+private theorem hyper_law {c : ℝ} (h : 0 < x.1 ^ 2 + c ^ 2) :
     SurfaceCalibration.FrameIdentities (fun y : Cyl => hyper c y.1)
       (fun y => Profile.frame (hyperU c) y.1) (fun y => y.1 • Cyl.dt) x where
   weight_pos := zero_lt_one
@@ -347,14 +346,13 @@ theorem hyper_shows {c : ℝ} (h : 0 < x.1^2 + c^2) (r : P) :
     SurfaceCalibration.LocalFrame (fun _ (y : Cyl) => hyper c y.1)
       (fun _ y => complexPair ((hyperH c y.1)⁻¹ • Cyl.dp) (hyperH c y.1 • Cyl.dt))
       (fun _ y => y.1 • Cyl.dt) r x := by
-  simp only [← hyper_frame]
   have s := profile_shows (hyper_ok h) r
   refine ⟨smoothAt_const,s.smoothFirst,s.smoothConnection,?_⟩
   filter_upwards [((continuousAt_snd.fst.pow 2).add continuousAt_const).eventually
     (lt_mem_nhds h)] with z hz
   exact hyper_law hz
 
-theorem hyper_regular {c : ℝ} (h : 0 < x.1^2 + c^2) (r : P) :
+theorem hyper_regular {c : ℝ} (h : 0 < x.1 ^ 2 + c ^ 2) (r : P) :
     SurfaceCalibration.RegularAt (fun _ (y : Cyl) => hyper c y.1) r x :=
   ⟨_,_,hyper_shows h r⟩
 

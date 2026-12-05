@@ -246,7 +246,7 @@ lemma near {X : Type} [TopologicalSpace X] [Space X] [Model X E4]
 lemma eventually_frameBounds
     {L : Type} [TopologicalSpace L] {p : Param L}
     {s : Set (Param L × E4)} {q : AugmentedEquation (Param L × E4) W}
-    (hs : s ∈ 𝓝 (p,0)) (hq : q.RegularBackgroundOn 1 ρ s) (hθ : q.solderForm (p,0) = .id ℝ E4)
+    (hs : s ∈ 𝓝 (p, 0)) (hq : q.RegularBackgroundOn 1 ρ s) (hθ : q.solderForm (p, 0) = .id ℝ E4)
     {d : ℝ} (hd : 0 < d) (C : ℝ) :
     ∃ K : ℝ, ∀ᶠ x in 𝓝 ((p,0) : Param L × E4), FrameBounds ρ (q.slice x.1) d C K x.2 := by
   have hm := mem_of_mem_nhds hs
@@ -440,14 +440,12 @@ theorem gain
   have hq' : q.RegularBackgroundOn 1 ρ (T ×ˢ ball 0 b) :=
     hq.mono ho (fun _ hx ↦ (hsub ⟨hx.1, hbu hx.2⟩).1)
   have hlate : ∀ᶠ i in l, FilterLimit.at i ∈ T := FilterLimit.tendsto_at hT
-
   have ho' := isOpen_region p b
   have ready : ∀ᶠ i in l, ∀ x ∈ region p b, FrameBounds ρ (q.slice (FilterLimit.at i)) d C K x :=
     hlate.mono fun i hi x hx ↦ (@hsub (.at i, x) ⟨hi, hbu (region_sub hx)⟩).2
   have cells : ∀ᶠ i in l,
       SmallEnergySolution ρ ε C (q.slice (FilterLimit.at i)) (B i) (z i) (y i) (region p b) :=
     inp.mono fun _ h ↦ h.mono ho' (region_mono hbr)
-
   /- Apply the DiracClosure theorem. -/
   have a : 0 < b / 2 := half_pos hb
   have ab := half_lt_self hb
@@ -531,7 +529,7 @@ theorem pair_xa
 theorem pair_xa_cloud
     {L : Type} [TopologicalSpace L] {p : Param L}
     {a : Connection (Param L × E4) GaugeGroup} {v : Param L × E4 → Spinor}
-    (ha : SmoothAt ⊤ a (p,0)) (hv : SmoothAt ⊤ v (p,0)) :
+    (ha : SmoothAt ⊤ a (p, 0)) (hv : SmoothAt ⊤ v (p, 0)) :
     (1 : Bundle (Param L × E4) SpinGaugeGroup).SmoothConfigAt ⊤ (Configuration.pair a v) (p,0) := by
   have ht : tangentBundle (Param L × E4) = 1 := by rw [tangentBundle_param, tangentBundle_self]; rfl
   exact (Bundle.smoothConfigWithin_one_iff ht).mpr (ha.prodMk hv)

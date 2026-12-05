@@ -142,7 +142,7 @@ theorem bochner_lap
     have := Riemannian.SmoothMetric.isLocallyFiniteMeasure hg
     have := Riemannian.SmoothMetric.isOpenPosMeasure hg
     exact of_not_not fun h => hs.not_gt
-      (hc.integral_pos_of_hasCompactSupport_nonneg_nonzero (.of_compactSpace _) hn h)
+      (hc.integral_pos_of_hasCompactSupport_nonneg_ne_zero (.of_compactSpace _) hn h)
   have hz' (x : X) : r.g (u x) (Ru x) = 0 ∧ dU x = 0 := by
     specialize hz x
     rw [lap_sq r hP hθ hA hlc hu hD, mul_eq_zero, or_iff_right two_ne_zero,

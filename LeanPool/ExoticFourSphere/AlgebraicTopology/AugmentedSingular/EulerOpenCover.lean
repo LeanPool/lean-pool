@@ -34,7 +34,7 @@ variable {A B : Set X} {e a b c d : ℤ}
 def HasEulerCharacteristic (k : Type u) [Field k] (X : Type v) [TopologicalSpace X] (e : ℤ) :=
     (chain k X).HasEulerCharacteristic (1 - e)
 namespace HasEulerCharacteristic
-lemma homotopyEquiv (f : X≃ₕ Y) (p : HasEulerCharacteristic k X e) :
+lemma homotopyEquiv (f : X ≃ₕ Y) (p : HasEulerCharacteristic k X e) :
     HasEulerCharacteristic k Y e :=
     (AugmentedComplex.HasEulerCharacteristic.iff_quasiIso (quasiIso_homotopyEquiv f)).mp p
 lemma homeomorph (f : X ≃ₜ Y) (p : HasEulerCharacteristic k X e) :
@@ -51,11 +51,15 @@ lemma empty [IsEmpty X] : HasEulerCharacteristic k X 0 := by
  have p := HasEulerCharacteristic.of_vanishing_above (n := 0) (fun i x =>
    h.vanishes_elsewhere i (by omega)) f
  change A.HasEulerCharacteristic (1 - 0)
- exact (show A.partialEulerSum 0 = 1-(0 : ℤ) by rw [partialEulerSum,
-   (Nonempty.some h.rank_one).finrank_eq]; simp) ▸ p
+ have hsum : A.partialEulerSum 0 = 1 - (0 : ℤ) := by
+   rw [partialEulerSum, (Nonempty.some h.rank_one).finrank_eq]
+   simp
+ exact hsum ▸ p
 lemma contractible [ContractibleSpace X] :
-    HasEulerCharacteristic k X 1 := by unfold HasEulerCharacteristic; rw [sub_self]; exact
-      HasEulerCharacteristic.of_acyclic (fun _ => Suspension.contractible_vanishes)
+    HasEulerCharacteristic k X 1 := by
+  unfold HasEulerCharacteristic
+  rw [sub_self]
+  exact HasEulerCharacteristic.of_acyclic (fun _ => Suspension.contractible_vanishes)
 lemma cell_cover (a : IsOpen A) (b : IsOpen B) (h : univ ⊆ A ∪ B) :
     (cellUnion k A B).inclusion.QuasiIso :=
  quasiIso_of_interior_cover (A := A) (B := B) (by rw [a.interior_eq, b.interior_eq]; exact h)

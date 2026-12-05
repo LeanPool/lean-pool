@@ -239,9 +239,9 @@ private theorem smooth_affine (A B : X → Y) {t : ℝ} (h :
 
 omit [TopologicalSpace P] [CompleteSpace X] [CompleteSpace Y] in
 private theorem interp_path {q : P} {k : ℝ → Set X}
-    {v : ∀ t, OrientationField a (interpolate f p (q,t))}
+    {v : ∀ t, OrientationField a (interpolate f p (q, t))}
     (h : ∀ t ∈ Icc (0 : ℝ) 1, ∀ᶠ s in 𝓝 t,
-      OrientedFamilyAt a b (fun r => interpolate f p (q,r)) k v s) :
+      OrientedFamilyAt a b (fun r => interpolate f p (q, r)) k v s) :
     SmoothPath a b (fun r => interpolate f p (q,r)) k v := by
   refine ⟨h, fun t ht y hy => ?_⟩
   filter_upwards [((h t ht).self_of_nhds.sound y hy).eventually_nhds] with z hz

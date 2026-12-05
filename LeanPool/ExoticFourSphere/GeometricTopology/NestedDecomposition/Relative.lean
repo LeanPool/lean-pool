@@ -63,8 +63,9 @@ theorem exists_fixed_homeomorph (n : ℕ) {s t R : Set X} (x : BallPair n s t) (
     rw [p.decomposition.fiber_eq t]; exact p.shrinkable j) C L.symm (ε/2) (half_pos j)
   have g (x) (i : x ∈ R) : a x = p.ambientQuotient x := (w x (mem_image_of_mem p.modelQuotient
     i)).trans (p.quotients_agree (f x i))
-  have z (x) (i : x ∈ R) : p.ambientQuotient x ∈ S := by rw [← p.quotients_agree (f x i)]; exact
-    mem_image_of_mem p.modelQuotient i
+  have z (x) (i : x ∈ R) : p.ambientQuotient x ∈ S := by
+    rw [← p.quotients_agree (f x i)]
+    exact mem_image_of_mem p.modelQuotient i
   have D : Disjoint (nonsingletonFibers p.ambientQuotient) S := L.symm.mono_left p.singular_subset
   have fc (T : Set X) (i : T ⊆ R) : p.ambientQuotient ⁻¹' (a '' T) = T := by
     ext x; constructor

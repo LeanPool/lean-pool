@@ -664,9 +664,9 @@ theorem sharp_lower (ξ : CoefficientSpace) :
       convert Eval.add (Eval.smul (Eval.add (dm_certified .reg ξ i) (tang_certified .reg ξ i))
         (EnclosesReal.cnat 256))
           (Eval.smul (dn_certified .reg ξ i) (weight_certified i)) using 1
-      rfl
-      push_cast
-      ring
+      · rfl
+      · push_cast
+        ring
     · exact Eval.smul (Eval.sumW_certified (Eval.xSq_certified ξ)) Eval.reserve_certified.neg
   have hw := Eval.lower he sharp_cert (coord_sq ξ)
   unfold pen at hw

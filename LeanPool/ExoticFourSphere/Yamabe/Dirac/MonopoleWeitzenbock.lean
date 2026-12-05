@@ -128,17 +128,14 @@ theorem solution_weitzenbock {q : Equation X} {B : Bundle X SpinGaugeGroup}
       (hz.1.of_le (by decide)) (mem_univ x) uniqueDiffOnLeaves_univ (hb.of_le (by decide))
   have he : EquivariantSymbol SpinGaugeGroup.rotRep SpinGaugeGroup.pos SpinGaugeGroup.neg
     Spinor.cliff := spinorCliffordPair.sym
-
   have h := weitzenbock_mixed he Spinor.cliff'_cliff (mem_univ x) uniqueDiffOnLeaves_univ hb ht'
     hc (hl x) hz.2
-
   have hd : operatorWithin Spinor.cliff q.solderForm SpinGaugeGroup.pos B (q.conn z.A) z.v univ
     =ᶠ[𝓝[univ] x] 0 := by
     rw [nhdsWithin_univ]
     exact hsol.mono fun y hy ↦ ((q.operatorWithin_eq_zero ..).mp hy).2
   rw [operatorWithin_congr (mem_univ x) hd, operatorWithin_zero, Pi.zero_apply,
     add_sub_assoc, eq_comm, neg_add_eq_zero, spin_twistTerm] at h
-
   rw [← ((q.operatorWithin_eq_zero ..).mp hsol.self_of_nhds).1, ← inner_curvatureTerm q z hb hc,
     ← inner_sub_left]
   exact congrArg (fun a ↦ ⟪a, z.v x⟫) h

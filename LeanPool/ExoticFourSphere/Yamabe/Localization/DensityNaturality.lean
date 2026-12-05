@@ -40,12 +40,12 @@ lemma mag_pull (a : DensityComponent) (bundle : B.Regular ⊤)
   have hA : B.adjointGaugeBundle.SmoothConnectionAt 1 z.A (f y) := (smooth.of_le le_top _).A
   cases a
   · rfl
-  · exact congrArg norm <| Equation.FplusWithin_pullW (q := q) (mem_univ y)
-    uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
-      (hf.of_le le_top _) (mapsTo_univ _ _) (hi y) hB hA
-  · exact congrArg norm <| Equation.FminusWithin_pullW (q := q) (mem_univ y)
-    uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
-      (hf.of_le le_top _) (mapsTo_univ _ _) (hi y) hB hA
+  · exact congrArg norm (Equation.FplusWithin_pullW (q := q) (mem_univ y)
+      uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+      (hf.of_le le_top _) (mapsTo_univ _ _) (hi y) hB hA)
+  · exact congrArg norm (Equation.FminusWithin_pullW (q := q) (mem_univ y)
+      uniqueDiffOnLeaves_univ uniqueDiffOnLeaves_univ
+      (hf.of_le le_top _) (mapsTo_univ _ _) (hi y) hB hA)
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ E] in

@@ -80,9 +80,15 @@ theorem dr_cyl {w : ℝ → Alternating (B) F 1} {v : Alternating (B) F 1}
   ext z
   rw [Alternating.scalarWedge_one_one, ContinuousAlternatingMap.alternatizeUncurryFin_apply,
     Fin.sum_univ_two]
-  simp [Cyl.dp, sub_eq_add_neg]
+  simp only [Int.reduceNeg, Nat.reduceAdd, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod,
+    pow_zero,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply, Fin.removeNth_zero,
+    ContinuousAlternatingMap.coe_smul, Pi.smul_apply, one_smul, Nat.mod_succ, pow_one, neg_smul,
+    Cyl.dp, Alternating.to1_of1, ContinuousLinearMap.coe_fst', Alternating.to1_apply,
+    sub_eq_add_neg]
   rw [show Fin.tail z = fun _ => z 1 by funext i; fin_cases i; rfl,
     show Fin.removeNth 1 z = fun _ => z 0 by funext i; fin_cases i; rfl]
+  rfl
 
 private theorem dr_const (a : Alternating (B) F 1) (x : Cyl) :
     exteriorDerivative (fun _ : Cyl => a) x = 0 := by

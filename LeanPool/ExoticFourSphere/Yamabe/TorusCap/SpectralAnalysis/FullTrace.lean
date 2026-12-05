@@ -25,12 +25,12 @@ open scoped RealInnerProductSpace Topology NormedInstances
 
 lemma ft_inner (t s u v) : ⟪FullTrace.spectral t s u, v⟫ = ⟪u, FullTrace.spectral t s v⟫ := by
   rw [ft_eq]
-  exact (ft_dec t).inner ..
+  exact (fullDecomposition t).inner ..
 
 lemma ft_twice (t s u) :
     FullTrace.spectral t s (FullTrace.spectral t s u) = FullTrace.spectral t s u := by
   rw [ft_eq]
-  exact (ft_dec t).idemp ..
+  exact (fullDecomposition t).idemp ..
 
 lemma ft_disjoint (t) {s r} (h : Disjoint s r) (u) :
     FullTrace.spectral t s (FullTrace.spectral t r u) = 0 :=

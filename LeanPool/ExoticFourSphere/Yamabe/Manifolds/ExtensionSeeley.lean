@@ -106,8 +106,9 @@ lemma exists_momentBlock (n : ℕ) (m : ℝ) : ∃ B : MomentBlock n, moment B n
           rw [pow_succ, ← mul_assoc]
           gcongr
         _ ≤ |w i / r^n| * |r * v i| ^ n := by
-          gcongr; exact le_trans (by linarith) hrv
-          exact hk
+          gcongr
+          · exact le_trans (by linarith) hrv
+          · exact hk
         _ = _ := by
           rw [abs_div, abs_pow, abs_mul, mul_pow, abs_of_pos hr]
           field_simp

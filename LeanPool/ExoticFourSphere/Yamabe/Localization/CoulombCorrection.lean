@@ -58,7 +58,7 @@ def HasGaugedTrace (s : Set Cyl) (ρ : ℝ) (t : TorusAngles) (w : Configuration
   ∃ g : BoundaryGauges, g ∈ connectedComponent 1 ∧
     ∀ a, GaugeOnCollar s 7 a → ExtendsBoundaryGauge a g → SmallCoulombTrace ρ t (adjust a w)
 
-variable {s : Set Cyl} (hs : IsOpen s) (hzero : ∀ y : Tor3, (0,y) ∈ s)
+variable {s : Set Cyl} (hs : IsOpen s) (hzero : ∀ y : Tor3, (0, y) ∈ s)
   (hneg : slab .neg ⊆ s) (hpos : slab .pos ⊆ s)
 variable {t : TorusAngles} {ρ : ℝ}
 

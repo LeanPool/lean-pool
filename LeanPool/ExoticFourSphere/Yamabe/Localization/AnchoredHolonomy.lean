@@ -179,7 +179,7 @@ theorem vector_deriv
   have he := covariantDerivativeWithin_potentialWithin (A := D) hx ud01 rfl (hu.smoothFrameOn x
     hx) (smoothSectionWithin_one.mpr (hv x hx))
   rw [one_covariantDerivativeWithin, hu.potential x hx] at he
-  simp at he
+  simp only [ContinuousLinearMap.flip_zero, zero_apply, add_zero] at he
   have hs := (smoothFrameOn_one.mp hu.smoothFrameOn).cle_symm.cle_apply hv
   have hd := (hs x hx).hasFDerivWithinAt_inChart
   rw [leafTargetOn_selfModel, he] at hd
@@ -300,7 +300,7 @@ theorem approx_loop
     (ha : ∀ t ∈ I, ‖SO4.posProj (q.rotationConnection (γ t) (diff γ t 1))‖ ≤ ε)
     {w : ℝ → ℝ} (hw : ContinuousOn w I)
     (hn : ∀ t ∈ I, ‖q.nablaW 1 z.A z.v s (γ t) (diff γ t 1)‖ ^ 2 ≤ w t)
-    (hi : (∫ t in (0:ℝ)..1, w t) ≤ ε) :
+    (hi : (∫ t in (0 : ℝ)..1, w t) ≤ ε) :
     dist (Spinor.gauge (holonomy z.A γ)⁻¹ (z.v (γ 0))) (z.v (γ 0)) ^ 2 ≤
       2 * ε + 2 * (ε * L) ^ 2 := by
   have hg : Smooth 1 γ := hγ.of_le le_top
@@ -351,7 +351,6 @@ private lemma stationary {k : X → SO4} (hk : SmoothAt 1 k x)
     filter_upwards [hc.isOpen_range.mem_nhds hf] with y hy
     obtain ⟨e,rfl⟩ := hy
     exact congrArg c (il e)
-
   have hf : SmoothAt 1 f x := SO4.sa_iff.mp hk
   apply SO4.injective_gl_dLie
   rw [map_zero, ← Lie.logDerivative_hom_apply SO4.gl hk,
@@ -376,7 +375,6 @@ theorem tiny_spin_bound {θ : Solder X E4} {a : X → TwistedAlmostKahler E} {ε
     rw [map_inv]
     exact ContinuousLinearEquiv.apply_symm_apply _ _
   rw [← diff_congr hm] at hd
-
   let C := TwistedAlmostKahler.conn 1 θ a
   have hv : (1 : Bundle X SO4).potential k C x v = Lie.Ad SO4 (k x)⁻¹ (C x v) := by
     rw [Bundle.potential, Bundle.potentialWithin_apply, add_apply,
@@ -451,7 +449,6 @@ theorem tiny_frame
   have hk : P.SmoothBundleMapAt 1 ⊤ R y := by
     rw [← Bundle.rotationBundle_one]
     exact ((ht.ho _ hd).push SpinGaugeGroup.rot).smoothBundleMapAt hm
-
   have ha : (testEqn T B q).rotationConnection y = TwistedAlmostKahler.conn 1 (σ.rotate R) a y := by
     change P.gaugeWithin (Bundle.rotationBundle 1) R (Connection.pullWithin T.f T.dom
       q.rotationConnection) T.dom y = _
@@ -485,7 +482,6 @@ theorem exists_frame_guard
   rw [Energy.regularOrbitDensity, HybridGeometry.energyCutoff_one (b := b) (x :=
     T.f y) (by rw [hb]; norm_num),
     one_mul, map_mul, map_inv SpinGaugeGroup.pos (T.k y)]
-
   change Spinor.distRegularOrbit (SpinGaugeGroup.pos _
     ((SpinGaugeGroup.pos (T.k y)).symm (SpinGaugeGroup.pos (T.k y) (z.v (T.f y))))) ^ 2 = _
   rw [ContinuousLinearEquiv.symm_apply_apply]

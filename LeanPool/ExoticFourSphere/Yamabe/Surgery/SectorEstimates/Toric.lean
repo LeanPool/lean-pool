@@ -159,7 +159,7 @@ private lemma plot_metric {g : Riemannian BlockPoint} {r D : ℝ} (hr : r ≤ Kl
   rfl
 
 private lemma radial_reprice {a q y : ℝ} (hC : 1 ≤ C)
-    (hy : 0 < y) (hq : y/2 ≤ q) (h : a * q^2 ≤ C) :
+    (hy : 0 < y) (hq : y / 2 ≤ q) (h : a * q ^ 2 ≤ C) :
     a * y^2 ≤ 4 * C := by
   rcases le_total a 0 with ha | ha
   · exact (mul_nonpos_of_nonpos_of_nonneg ha (sq_nonneg _)).trans (by linarith)
@@ -173,8 +173,8 @@ private lemma metric_bound (D : ℝ) (hC : 1 ≤ C)
     {t : ToricCorner.Sector} (hv : t.Valid)
     {w y : ℝ} (hy : 0 < y)
     {p : CornerCoord} (hp : p ∈ CornerCoord.box Klein.width)
-    (hq : p.InQuadrant) (hpy : y/2 ≤ p.2.1)
-    (hw : (f t D (ToricCorner.momentum p)).matrix 0 0 * w^2 ≤ C) :
+    (hq : p.InQuadrant) (hpy : y / 2 ≤ p.2.1)
+    (hw : (f t D (ToricCorner.momentum p)).matrix 0 0 * w ^ 2 ≤ C) :
     Costs (4*C) w y (ToricCorner.signedCalibration (f t D) (ToricCorner.momentum p)).metric := by
   have h := ht.point D (p := ToricCorner.momentum p) hv hq.1 hq.2
   have h' := ht.point D (p := ToricCorner.momentum p.swap) hv.swap hq.2 hq.1

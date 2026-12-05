@@ -116,7 +116,7 @@ variable {J : Type}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ H] in
 lemma _root_.ExoticFourSphere.DifferentialTopology.prodMap
-  {A : E →L[ℝ] F} {B : H →L[ℝ] J} (i : A.IsInvertible)(j : B.IsInvertible) :
+  {A : E →L[ℝ] F} {B : H →L[ℝ] J} (i : A.IsInvertible) (j : B.IsInvertible) :
     (A.prodMap B).IsInvertible :=
  by obtain ⟨a, rfl⟩ := i; obtain ⟨b, rfl⟩ := j; exact ⟨a.prodCongr b, rfl⟩
 

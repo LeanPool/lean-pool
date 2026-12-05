@@ -72,7 +72,7 @@ lemma proj_lowMode_eq (t) : projection t .low = tan ∘L lowMode t ∘L ofTan :=
   rw [TangentialTrace.projection_lowMode_def]
   apply span_proj
   · intro x y
-    exact tr_modes.inner_eq fun k => by rw [block_R, block_R, (slab k).inner_P]
+    exact tangentialModes.inner_eq fun k => by rw [block_R, block_R, (slab k).inner_P]
   · intro x hx; exact (fixed_R ..).mpr hx
   · intro x
     apply Submodule.le_topologicalClosure
@@ -123,7 +123,7 @@ lemma proj_comm_lowMode (t : TorusAngles) (s : SpectralComponent) (r : TorusAngl
 
 lemma inner_proj (t : TorusAngles) (s : SpectralComponent) (u v : TangentialTrace) :
     ⟪projection t s u, v⟫ = ⟪u, projection t s v⟫ :=
-  tr_modes.inner_eq fun k => by rw [block_proj, block_proj, (slab k).inner_P]
+  tangentialModes.inner_eq fun k => by rw [block_proj, block_proj, (slab k).inner_P]
 
 lemma norm_proj_le (t : TorusAngles) (s : SpectralComponent) : ‖projection t s‖ ≤ 1 :=
   norm_idem (inner_proj t s) (idem_proj t s)

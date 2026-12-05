@@ -183,7 +183,7 @@ private theorem finite_rule : FiniteRule a b := fun hv hr => hv.finite hr
 private theorem extend {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {l : P → X → Y} {o : OrientationField a (l 0)}
     (hv : OrientedEquation a b (l 0) K o) (he : ∀ p, Equivariant a b (l p))
-    (hs : ∀ x ∈ K, ∀ᶠ z in 𝓝 (0,x), ContDiffAt ℝ ∞ (uncurry l) z) :
+    (hs : ∀ x ∈ K, ∀ᶠ z in 𝓝 (0, x), ContDiffAt ℝ ∞ (uncurry l) z) :
     ∃ k : P → Set X, ∃ u : ∀ p, OrientationField a (l p),
       k 0 = K ∧ u 0 = o ∧ ∀ᶠ p in 𝓝 0, OrientedFamilyAt a b l k u p := by
   obtain ⟨k,hk,m⟩ := hv.deform (Eventually.of_forall he)

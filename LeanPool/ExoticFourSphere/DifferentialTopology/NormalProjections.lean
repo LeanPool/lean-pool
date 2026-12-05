@@ -105,7 +105,7 @@ def normalProjection (f : X → Y) (x : X) (m : Ambient Y →L[ℝ] Ambient X):A
  tangentProjection (f x)-differential f x ∘L m ∘L tangentProjection (f x)
 
 lemma normalProjection_leftInverses
-    (a : ImmersionAt f x) {m : Ambient Y →L[ℝ] Ambient X} (e : m ∈ leftInverses f x):
+    (a : ImmersionAt f x) {m : Ambient Y →L[ℝ] Ambient X} (e : m ∈ leftInverses f x) :
     NormalProjection (normalProjection f x m) f x := by
  have g (v) : normalProjection f x m v = tangentProjection (f x) v - differential f x (m
    (tangentProjection (f x) v)) := rfl
@@ -117,7 +117,7 @@ lemma normalProjection_leftInverses
 variable {K : Set X}
 
 lemma normalProjection_over (k : IsCompact K)
-    (a : ∀ x ∈ K, ImmersionAt f x): ∃m:X→Ambient Y→L[ℝ]Ambient Y,∀x∈K,
+    (a : ∀ x ∈ K, ImmersionAt f x) : ∃m:X→Ambient Y→L[ℝ]Ambient Y,∀x∈K,
       SmoothAt m x∧NormalProjection (m x) f x:=by
  obtain ⟨h, s, e⟩ := exists_smooth_selection k (P := fun x => leftInverses f x) (fun _ _ =>
    convex_leftInverses) (by
@@ -185,7 +185,7 @@ end
 
 section
 lemma immersionAt_thickening (a : ImmersionAt f x) (E : Type)
-    [NormedAddCommGroup E] [NormedSpace ℝ E][FiniteDimensional ℝ E]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (s : localDim x + finrank ℝ E = localDim (f x)) :
     ∃ j : X×E → Y, ThickeningAt j f x := by
  obtain ⟨l, d⟩ := a.injectiveDifferential.split a.smoothAt

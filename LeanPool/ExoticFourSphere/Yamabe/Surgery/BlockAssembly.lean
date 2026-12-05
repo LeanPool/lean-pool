@@ -151,7 +151,9 @@ public theorem construct : Nonempty BlockQuotient := by
   let := d.model
   let := d.reg
   let := d.full
-  let e : TangentFiber BlockPoint ≃L[ℝ] Rn 4 := ContinuousLinearEquiv.ofFinrankEq (by simp)
+  let e : TangentFiber BlockPoint ≃L[ℝ] Rn 4 := ContinuousLinearEquiv.ofFinrankEq (by
+    change Module.finrank ℝ ((ℝ × ℝ) × ℝ × ℝ) = Module.finrank ℝ (Rn 4)
+    simp)
   exact ⟨{
     manifold := glue.M
     t2 := g.t2
@@ -168,7 +170,10 @@ public theorem construct : Nonempty BlockQuotient := by
     blockMap_step {e} _ hx := g.step (l := plus e) hx
     blockMap_stepInv {e} _ hx := g.step (l := minus e) hx
     blockMap_transfer p trans refl fw bw _ hx :=
-      g.transfer p trans refl (by rintro (e | e); exact fw e; exact bw e) hx
+      g.transfer p trans refl (by
+        rintro (e | e)
+        · exact fw e
+        · exact bw e) hx
     blockMap_interior hx hy := g.eq_centers (interior_centers hx) rfl hy
     blockMap_firstSingle hx hy := g.eq_centers (first_centers hx) (Or.inl rfl) hy
     blockMap_secondSingle hx hy := g.eq_centers (second_centers hx) (Or.inl rfl) hy

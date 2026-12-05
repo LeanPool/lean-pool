@@ -114,7 +114,7 @@ private theorem Compatible.symm {r : ℝ} {b b' : Bool} (h : Compatible r b b') 
     Compatible r b' b :=
   fun x y hx hy he => (h y x hy hx he.symm).symm
 
-private theorem compatible_self {r : ℝ} (hr : r < 1/4) (b : Bool) : Compatible r b b := by
+private theorem compatible_self {r : ℝ} (hr : r < 1 / 4) (b : Bool) : Compatible r b b := by
   intro x y hx hy he
   rw [toTubeCoordinates_same hr b hx.s hy.s he]
 
@@ -163,7 +163,7 @@ theorem glue : ∀ᶠ r in 𝓝[>] (0 : ℝ), Glue r := by
 variable {r : ℝ}
 
 theorem Glue.formula (g : Glue r) (b : Bool) {x : ChartDomain}
-    (hp : |x.1.1| < r) (hu : |x.2.1| < r) (hs : |x.1.2| ≤ 1/4) :
+    (hp : |x.1.1| < r) (hu : |x.2.1| < r) (hs : |x.1.2| ≤ 1 / 4) :
     tube (toTubeCoordinates b x) = blockMap (branch b x) :=
   g.tube_toTubeCoordinates b hp hu (hs.trans (le_add_of_nonneg_right g.pos.le))
 
@@ -201,7 +201,7 @@ theorem localDiffeomorphismAt_branch (b : Bool) {x : ChartDomain}
   · exact (localDiffeomorphismAt_mk true _).comp (LocalDiffeomorphismAt.swap.comp h)
 
 theorem Glue.germ (g : Glue r) (b : Bool) {x : ChartDomain}
-    (hp : |x.1.1| < r) (hu : |x.2.1| < r) (hs : |x.1.2| ≤ 1/4) :
+    (hp : |x.1.1| < r) (hu : |x.2.1| < r) (hs : |x.1.2| ≤ 1 / 4) :
     tube ∘ toTubeCoordinates b =ᶠ[𝓝 x] blockMap ∘ branch b := by
   have hs' : |x.1.2| < 1/4 + r := hs.trans_lt (lt_add_of_pos_right _ g.pos)
   filter_upwards [continuous_fst.fst.abs.continuousAt.eventually (gt_mem_nhds hp),
@@ -212,7 +212,7 @@ theorem Glue.germ (g : Glue r) (b : Bool) {x : ChartDomain}
 
 private theorem branch_core (b : Bool) {x : ChartDomain}
     (hp : |x.1.1| < width) (hu : |x.2.1| < width)
-    (hs : |x.1.2| ≤ 1/4) (hu0 : 0 ≤ x.2.1) :
+    (hs : |x.1.2| ≤ 1 / 4) (hu0 : 0 ≤ x.2.1) :
     branch b x ∈ core := by
   have he : seamChart 0 x.1 ∈ Pants.core :=
     (Pants.seamChart_core 0 (Pants.mem_seamDomain hp hs)).mpr hs

@@ -202,8 +202,9 @@ private lemma fill (hK : IsCompact K) (hs : K ⊆ U)
   let p := (cochainComplex.pull (inc L)).toLinearMap
   suffices ℓ ∈ LinearMap.range ((p.comp (cochainComplex X).d).dualMap) by
     obtain ⟨g,hg⟩ := this
-    exact ⟨g.comp p, ⟨L,hL,hs,fun a ha => by change g (cochainComplex.pull _ _)
-      = _; rw [ha,map_zero]⟩, hg⟩
+    refine ⟨g.comp p, ⟨L, hL, hs, fun a ha => ?_⟩, hg⟩
+    change g (cochainComplex.pull (inc L) a) = 0
+    rw [ha, map_zero]
   rw [LinearMap.range_dualMap_eq_dualAnnihilator_ker, Submodule.mem_dualAnnihilator]
   intro a ha
   have ha' : (cochainComplex L).d (cochainComplex.pull (inc L) a) = 0

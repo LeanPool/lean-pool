@@ -69,8 +69,8 @@ theorem strictMono_radius (t) (p : 0 < t) (q : t ≤ 1) : StrictMono (collapsedR
 omit h in
 theorem injective_off_center {x y : ℝ} (p : r ≤ x) (q : r ≤ y)
     (u : collapsedRadius r 0 x = collapsedRadius r 0 y) : x = y := by
-  simp [collapsedRadius, max_eq_right (sub_nonneg.mpr p), max_eq_right (sub_nonneg.mpr q),
-    div_left_inj' (sub_pos.mpr d).ne'] at u; exact u
+  simpa [collapsedRadius, max_eq_right (sub_nonneg.mpr p), max_eq_right (sub_nonneg.mpr q),
+    div_left_inj₀ (sub_pos.mpr d).ne'] using u
 
 omit h in
 lemma collapsedRadius_one {t} : collapsedRadius r t 1 = 1 := by
@@ -93,8 +93,11 @@ lemma crush_cont : Continuous (collapseMap (E := E) (F := F) h d) := by
   -- push continuity
   refine (Continuous.comp (show Continuous (push r : E×F→ E×F) from ?_)
     continuous_subtype_val).subtype_mk _
-  unfold push radialScale; fun_prop (disch := first | exact sub_ne_zero.mpr d.ne' | intros;
-    exact (h.trans_le (le_max_left ..)).ne')
+  unfold push radialScale
+  fun_prop (disch :=
+    first
+    | exact sub_ne_zero.mpr d.ne'
+    | intros; exact (h.trans_le (le_max_left ..)).ne')
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
 lemma norm_first_coord (x : B) :
@@ -118,9 +121,11 @@ lemma from_range (x : B) (s : ℝ) (m : 0 < s) (u : s ≤ 1) (p : collapsedRadiu
     change radialScale r _ _ • _ = _; rw [c]
     exact smul_smul ..
   refine ⟨y, Subtype.ext (Prod.ext ?_ rfl), rfl, t, rfl⟩
-  have H : (f*b) * ‖x.val.1‖ = 1* ‖x.val.1‖ := by rw [one_mul, ← norm_smul_of_nonneg
+  have H : (f * b) * ‖x.val.1‖ = 1 * ‖x.val.1‖ := by
+    rw [one_mul, ← norm_smul_of_nonneg
       (mul_nonneg (scale_nonneg h d (norm_nonneg _) ((le_max_right ..).trans (ball_bound x)))
-        v.le), ← g, norm_first_coord, c]; exact p
+        v.le), ← g, norm_first_coord, c]
+    exact p
   rw [g, mul_right_cancel₀ a.ne' H, one_smul]
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
@@ -129,14 +134,18 @@ theorem surj : Surjective (collapseMap (E := E) (F := F) h d) := by
   rcases eq_or_ne x.val.1 0 with e|e
   · refine ⟨x, Subtype.ext (Prod.ext ?_ rfl)⟩; change radialScale _ _ _ • x.val.1 = _; rw [e,
     smul_zero]
-  obtain ⟨t, a, b⟩ := intermediate_value_Icc zero_le_one (show ContinuousOn (collapsedRadius r
-    ‖x.val.2‖) _ from (show Continuous _ from by unfold collapsedRadius; fun_prop).continuousOn)
+  have hc : Continuous (collapsedRadius r ‖x.val.2‖) := by
+    unfold collapsedRadius
+    fun_prop
+  obtain ⟨t, a, b⟩ := intermediate_value_Icc zero_le_one hc.continuousOn
     (show ‖x.val.1‖ ∈ _ from
     ⟨ (collapsedRadius_zero h).le.trans (norm_nonneg _), (le_max_left ‖x.val.1‖ _).trans
       ((ball_bound x).trans (collapsedRadius_one d).ge)⟩)
   refine (from_range h d x t ?_ a.2 b e).imp fun _ t => t.1
-  exact lt_of_le_of_ne a.1 (by intro l; rw [← l, collapsedRadius_zero h] at b; exact
-    (norm_pos_iff.mpr e).ne b)
+  exact lt_of_le_of_ne a.1 (by
+    intro l
+    rw [← l, collapsedRadius_zero h] at b
+    exact (norm_pos_iff.mpr e).ne b)
 
 /-- The subset of `x` satisfying `‖x.val.1‖ ≤ r ∧ x.val.2 = 0`. -/
 def centralDisk (r : ℝ) : Set B := {x | ‖x.val.1‖ ≤ r ∧ x.val.2 = 0}
@@ -185,7 +194,9 @@ theorem collapses_centralDisk : CollapsesExactly (centralDisk (E := E) (F := F) 
     apply smul_right_injective E H
     convert! congrArg (fun y : B => y.val.1) t using 1
     change _ = radialScale r _ _ • _; rw [s, v]
-  rintro (rfl|u); rfl; rw [(mem_centerFiber h d _).1 u.1, (mem_centerFiber h d _).1 u.2]
+  · rintro (rfl | u)
+    · rfl
+    · rw [(mem_centerFiber h d _).1 u.1, (mem_centerFiber h d _).1 u.2]
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
 theorem norm_le (x : B) : ‖(collapseMap h d x).val‖ ≤ ‖x.val‖ := by
   simp_rw [Prod.norm_def]; refine max_le_max ?_ le_rfl
@@ -260,9 +271,10 @@ lemma radiallyClosed_image : RadiallyClosed (collapseMap h d '' A) := by
     have a := norm_pos_iff.mpr b; have c := l.1; rw [g, norm_zero, collapsedRadius] at c
     simp only [sub_self, le_refl, max_eq_left, zero_div, mul_zero, add_zero] at c
     exact not_le_of_gt (mul_pos a h) c
-  obtain ⟨s, w, e⟩ := intermediate_value_Icc Y
-    (show ContinuousOn (collapsedRadius r ‖y.val.2‖) _ from (show Continuous _ from by unfold
-      collapsedRadius; fun_prop).continuousOn) l
+  have hc : Continuous (collapsedRadius r ‖y.val.2‖) := by
+    unfold collapsedRadius
+    fun_prop
+  obtain ⟨s, w, e⟩ := intermediate_value_Icc Y hc.continuousOn l
   obtain ⟨x, W, b, E, Z⟩ := from_range h d y s (h.trans_le w.1) ((w.2).trans ((le_max_left
     ..).trans (ball_bound u))) e g
   refine ⟨x, p.radial_closure u _ t ⟨s/‖u.val.1‖, div_nonneg (h.trans_le w.1).le (norm_nonneg _),
@@ -275,9 +287,10 @@ lemma radiallyClosed_image : RadiallyClosed (collapseMap h d '' A) := by
   rw [v]; apply congrArg (fun (s : ℝ) => s • u.val.1)
   change _ = s/‖u.val.1‖
   apply mul_right_cancel₀ i.ne'
-  rw [← norm_smul_of_nonneg (by have b : 0 ≤ f := scale_nonneg h d (norm_nonneg _) o; exact
-    mul_nonneg (div_nonneg (h.trans_le w.1).le (norm_nonneg _)) (mul_nonneg k.le b)), ← v, E,
-    div_mul_cancel₀ _ i.ne']
+  have hf : 0 ≤ f := scale_nonneg h d (norm_nonneg _) o
+  have hnonneg := mul_nonneg (div_nonneg (h.trans_le w.1).le (norm_nonneg y.val.1))
+    (mul_nonneg k.le hf)
+  rw [← norm_smul_of_nonneg hnonneg, ← v, E, div_mul_cancel₀ _ i.ne']
 
 /-- Plugged solid torus with the given annular profile: squeezable in a ball. -/
 theorem collapsible : Collapsible A := by
@@ -287,8 +300,8 @@ theorem collapsible : Collapsible A := by
     continuous_const).inter (isClosed_eq (continuous_snd.comp continuous_subtype_val)
       continuous_const)).isCompact,
     ⟨by simpa [center] using h.le, rfl⟩, fun x y t v a => ?_⟩
-  · apply Collapsible.layer e (collapses_centralDisk h d) (F.collapsible (e.trans p.avoids_rim))
-    ((p.radiallyClosed_image h d).collapsible ?_)
+  · apply Collapsible.layer e (collapses_centralDisk h d)
+      (F.collapsible (e.trans p.avoids_rim)) ((p.radiallyClosed_image h d).collapsible ?_)
     rintro _ ⟨x, a, rfl⟩; exact (within_ball _).2 ((norm_le h d x).trans_lt ((within_ball _).1
       (p.avoids_rim a)))
   change ‖y.val.1‖ ≤ r ∧ y.val.2 = 0

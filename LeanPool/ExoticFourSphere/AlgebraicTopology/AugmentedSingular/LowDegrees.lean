@@ -79,10 +79,15 @@ lemma boundary_after_pathContraction (b : X) (x : ChainGroup k X 2) : (chain k X
    asPath c; let A := chosenPath b (c 0)
  let W := (isBoundary_trans_sub A P (k := k)).add (isBoundary_sub_of_homotopic
    (SimplyConnectedSpace.paths_homotopic (A.trans P) (chosenPath b (c 1))))
- rw [show pathChain c-(basedPathChain (chosenPath b (c 1))-basedPathChain (chosenPath b (c 0)))
-   = basedPathChain A + basedPathChain P - basedPathChain (A.trans P)+(basedPathChain (A.trans P)-
-   (basedPathChain (chosenPath b (c 1)) : ChainGroup k X _)) by change basedPathChain
-   P-(basedPathChain (chosenPath b (c 1))-basedPathChain A) = _; abel]; exact W
+ have hrearrange :
+     pathChain c - (basedPathChain (chosenPath b (c 1)) - basedPathChain (chosenPath b (c 0))) =
+       basedPathChain A + basedPathChain P - basedPathChain (A.trans P) +
+         (basedPathChain (A.trans P) -
+           (basedPathChain (chosenPath b (c 1)) : ChainGroup k X _)) := by
+   change basedPathChain P - (basedPathChain (chosenPath b (c 1)) - basedPathChain A) = _
+   abel
+ rw [hrearrange]
+ exact W
 lemma vanishes_first_homology : (chain k X).Vanishes 2 := by
  intro x h; have Q := boundary_after_pathContraction (Classical.arbitrary X) x; rwa
    [(Cycle.iff_d_eq_zero _).mp h, map_zero, sub_zero] at Q

@@ -24,7 +24,7 @@ variable {Q X Y Z S : Type}
    Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z]
  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
-lemma transverseCoincidence_big {f g : Q×X → Y} {q : Q} {x : X}
+lemma transverseCoincidence_big {f g : Q × X → Y} {q : Q} {x : X}
     (a : SmoothAt f (q, x)) (b : SmoothAt g (q, x))
     (d : TransverseCoincidence (fun z => f (z, x)) (fun z => g (z, x)) q) :
     TransverseCoincidence f g (q, x) := by
@@ -32,11 +32,11 @@ lemma transverseCoincidence_big {f g : Q×X → Y} {q : Q} {x : X}
  obtain ⟨v, m⟩ := d.surjectiveDifference _ l
  exact ⟨(v, 0), by rwa[←differential_apply_left a,←differential_apply_left b]⟩
 
-variable {n:X→S→L[ℝ] Ambient Y}(f:X→Y)(d:PerturbationFamily n)(b:X→ℝ)
+variable {n : X → S →L[ℝ] Ambient Y} (f : X → Y) (d : PerturbationFamily n) (b : X → ℝ)
 
 include d in
 lemma genericParameters_in (i j : Q → X) :
-    ∀ᶠs in genericParameters S, ∀z:Q, SmoothAt i z→SmoothAt j z→
+    ∀ᶠs in genericParameters S, ∀z : Q, SmoothAt i z → SmoothAt j z→
         i z ≠ j z → (b (i z) ≠ 0 ∨ b (j z) ≠ 0) →
         RegularPerturbation f n b s (i z) → RegularPerturbation f n b s (j z) →
         perturbedMap f n b s (i z) = perturbedMap f n b s (j z) →
@@ -64,7 +64,7 @@ lemma genericParameters_in (i j : Q → X) :
 
 include d in
 lemma genericParameters_out (i : Q → X) (j : Q → Y) :
-    ∀ᶠs in genericParameters S,∀z:Q,SmoothAt i z→SmoothAt j z→
+    ∀ᶠs in genericParameters S,∀z : Q,SmoothAt i z → SmoothAt j z→
         b (i z) ≠ 0 → RegularPerturbation f n b s (i z) →
         perturbedMap f n b s (i z) = j z →
         localDim z ≤ localDim (perturbedMap f n b s (i z)) →
@@ -82,7 +82,7 @@ lemma genericParameters_out (i : Q → X) (j : Q → Y) :
 
 include d in
 lemma genericParameters_self :
-    ∀ᶠs in genericParameters S, ∀x y:X, x≠y→(b x≠0∨ b y≠0)→
+    ∀ᶠs in genericParameters S, ∀x y : X, x≠y→(b x≠0∨ b y≠0)→
        RegularPerturbation f n b s x → RegularPerturbation f n b s y →
        perturbedMap f n b s x = perturbedMap f n b s y →
        localDim x + localDim y ≤ localDim (perturbedMap f n b s x) →
@@ -93,17 +93,18 @@ lemma genericParameters_self :
 
 include d in
 lemma genericParameters_transverseAt (g : Z → Y) :
-    ∀ᶠs in genericParameters S,∀x,∀y:Z,b x≠0→RegularPerturbation f n b s x→SmoothAt g y→
+    ∀ᶠs in genericParameters S,∀x,∀y : Z,b x≠0→RegularPerturbation f n b s x → SmoothAt g y→
         perturbedMap f n b s x = g y → localDim x + localDim y ≤ localDim (perturbedMap f n b s
           x) → TransverseAt (perturbedMap f n b s) g x y := by
  filter_upwards[genericParameters_out f d b (Q := X×Z) Prod.fst (g ∘ Prod.snd)]
     using fun s h x y v c p l n => TransverseCoincidence.transverse
-      (h (x, y) (SmoothAt.fst _) ((SmoothAt.snd _).thenComp p) v c l (by rw [localDim_split];
+      (h (x, y) (SmoothAt.fst _) ((SmoothAt.snd _).thenComp p) v c l (by
+        rw [localDim_split]
         exact n))
 
-lemma genericParameters_time {n:Q×X→S→L[ℝ]Ambient Y}
-    (f : Q×X → Y) (d : PerturbationFamily n) (b : Q×X → ℝ) :
-    ∀ᶠs in genericParameters S,∀q:Q,∀x y:X,x≠y→
+lemma genericParameters_time {n : Q × X → S →L[ℝ] Ambient Y}
+    (f : Q × X → Y) (d : PerturbationFamily n) (b : Q × X → ℝ) :
+    ∀ᶠs in genericParameters S,∀q : Q,∀x y : X,x≠y→
         (b (q, x) ≠ 0 ∨ b (q, y) ≠ 0) → RegularPerturbation f n b s (q, x) →
           RegularPerturbation f n b s (q, y) →
         localDim (q, x)+localDim y < localDim (perturbedMap f n b s (q, x)) →

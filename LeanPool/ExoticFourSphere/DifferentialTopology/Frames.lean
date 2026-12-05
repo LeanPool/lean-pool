@@ -21,10 +21,10 @@ noncomputable section
 namespace DifferentialTopology
 
 lemma _root_.ExoticFourSphere.DifferentialTopology.clm_comp
-    {E F G : Type} [NormedAddCommGroup E] [NormedSpace ℝ E][NormedAddCommGroup F] [NormedSpace ℝ F]
+    {E F G : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {S : Type*} {m : Filter S}{p : S → F →L[ℝ] G} {q : S → E →L[ℝ] F}
-    {a : F →L[ℝ] G} {b : E →L[ℝ] F} (t : Tendsto p m (𝓝 a))(u : Tendsto q m (𝓝 b)):
+    {S : Type*} {m : Filter S} {p : S → F →L[ℝ] G} {q : S → E →L[ℝ] F}
+    {a : F →L[ℝ] G} {b : E →L[ℝ] F} (t : Tendsto p m (𝓝 a)) (u : Tendsto q m (𝓝 b)) :
     Tendsto (fun s=>p s ∘L q s) m (𝓝 (a ∘L b)):=
  (show ContinuousAt (fun r:(F→L[ℝ] G)× (E→L[ℝ] F)=>r.1 ∘L r.2) (a,b) by fun_prop).tendsto.comp
     (t.prodMk_nhds u)
@@ -48,7 +48,7 @@ variable (a : TangentFrame x A L)
 include a
 omit [FiniteDimensional ℝ E]
 
-lemma before (v : Ambient X): L
+lemma before (v : Ambient X) : L
     (tangentProjection x v)=L v:=by rw[←a.tangentProjection_eq,a.leftInverse]
 lemma after (v : E) : tangentProjection x (A v) = A v := by rw[←a.tangentProjection_eq,
   a.leftInverse]
@@ -139,14 +139,14 @@ lemma height : HasDimension X (finrank ℝ E) :=
  fun x => let ⟨_, _, r⟩ := b.exists_frame x; r.same
 
 lemma change_frame (a : TangentFrame x A L)
-    {B : E →L[ℝ] Ambient X} {M : Ambient X →L[ℝ] E} (r : TangentFrame x B M):
+    {B : E →L[ℝ] Ambient X} {M : Ambient X →L[ℝ] E} (r : TangentFrame x B M) :
     b.frameSign x B = b.frameSign x A * detSign (L ∘L B):=
  (congrArg (b.frameSign x) (a.leads r)).symm.trans (b.transformationRule a (a.link r))
 
 lemma orientation {S : Type*} {m : Filter S}
-    {a : S → E →L[ℝ] Ambient X} {l : S → Ambient X →L[ℝ] E} {f :S→X}
+    {a : S → E →L[ℝ] Ambient X} {l : S → Ambient X →L[ℝ] E} {f : S → X}
     (o : TangentFrame x A L) (e : Tendsto f m (𝓝 x)) (c : Tendsto a m (𝓝 A))
-    (r : ∀ᶠ s in m, TangentFrame (f s) (a s) (l s)):
+    (r : ∀ᶠ s in m, TangentFrame (f s) (a s) (l s)) :
     ∀ᶠs in m,b.frameSign (f s) (a s)=b.frameSign x A:=by
  obtain ⟨P, Q, _, d, i⟩ := b.localFrame x
  have z := i.self_of_nhds.1
@@ -206,7 +206,7 @@ lemma TangentFrame.glue {B : E →L[ℝ] Ambient X} {M : Ambient X →L[ℝ] E}
     rw[p.inv_left, a.after]
 
 lemma orientationSign_eq {A : E →L[ℝ] Ambient X} {L : Ambient X →L[ℝ] E} (m : LocalDiffeoAt f x)
-    (a : TangentFrame x A L):
+    (a : TangentFrame x A L) :
    orientationSign b c f x = b.frameSign x A * c.frameSign (f x) (differential f x ∘L A):=by
  have r := (b.exists_frame x).choose_spec.choose_spec
  rw[b.change_frame r a, c.change_frame (r.forward m) (a.forward m), a.glue r m, mul_mul_mul_comm,
@@ -239,7 +239,7 @@ lemma orientationSign_read {f : E → Y} {x : E} (m : LocalDiffeoAt f x) : orien
  change detSign 1 * _ = _
  rw[detSign_one, one_mul]; rfl
 
-lemma orientationSign_congrNear {g : X → Y} (e : f =ᶠ[𝓝 x] g):
+lemma orientationSign_congrNear {g : X → Y} (e : f =ᶠ[𝓝 x] g) :
     orientationSign b c f x = orientationSign b c g x := by
   unfold orientationSign
   rw [e.eq_of_nhds, differential_congrNear e]
@@ -265,7 +265,8 @@ lemma LocalDiffeoAt.orientationSign_near
  orientationSign_tendsto b c (j := fun _ => f) a a.near tendsto_id a.smoothAt.continuousAt
    a.smoothAt.differential_smooth.continuousAt
 
-lemma orientationSign_constant_on {K : Set X} (k : IsPreconnected K) (a : ∀ x ∈ K, LocalDiffeoAt f x)
+lemma orientationSign_constant_on {K : Set X} (k : IsPreconnected K)
+    (a : ∀ x ∈ K, LocalDiffeoAt f x)
     {x y : X} (u : x ∈ K) (v : y ∈ K) : orientationSign b c f x = orientationSign b c f y :=
  k.induction₂' (fun x y => orientationSign b c f x = orientationSign b c f y)
     (fun _ m => ((a _ m).orientationSign_near b c).mono (fun _ r => ⟨r.symm, r⟩)

@@ -27,7 +27,6 @@ variable {X Y Z : Type}
 variable {I J : Type} [Finite I] [Finite J] {k h : I → ℕ} {s t : J → ℕ}
   {f : AttachingMaps k h X} {g : AttachingMaps h k Y} {c : X → Y}
   {z : AttachingMaps s t X} {j : AttachingMaps s t Y}
-
   {o : AttachingMaps h k Z} {l : AttachingMaps t s Z} {d : Y → Z}
 variable {m : X → Z} {a : FramedSurgery f g c} [Nonempty X]
 
