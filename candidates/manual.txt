@@ -1176,3 +1176,6 @@ https://github.com/zblore/fc-banach-mazur
 https://github.com/zblore/fc-anning-erdos
 https://github.com/zblore/fc-ame-7
 https://github.com/zblore/fc-poisson-2
+https://github.com/linh-math-proofs/choe-jung-2502-20987-q71
+https://github.com/linh-math-proofs/okrasa-rzazewski-product-cores
+https://github.com/linh-math-proofs/marmor-path-intersecting-families
