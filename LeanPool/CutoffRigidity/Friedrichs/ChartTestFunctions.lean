@@ -99,4 +99,8 @@ noncomputable def chartTestFn {test : F → ℝ} (hsmooth : ContDiff ℝ ∞ tes
     testSub F M :=
   ⟨chartExtend F center test, (chartExtend_mem F center hsmooth hcompact hsupport).1⟩
 
+theorem coe_chartTestFn {test : F → ℝ} (hsmooth : ContDiff ℝ ∞ test)
+    (hcompact : HasCompactSupport test) (hsupport : tsupport test ⊆ (chartAt F center).target) :
+    (chartTestFn F center hsmooth hcompact hsupport : M → ℝ) = chartExtend F center test := rfl
+
 end CutoffRigidity.Riemann.Diff
