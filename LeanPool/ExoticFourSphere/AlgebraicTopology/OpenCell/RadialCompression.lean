@@ -8,7 +8,10 @@ module
 public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Tactic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Linarith
 
 /-!
 Radial compression with support control. This is one input to Brown engulfing.

@@ -296,9 +296,11 @@ private theorem assoc_aux (hl : L.IsFredholm) (o : DetOrientation L) (v : Linear
   rw [s.kOrientation t hl, s.qOrientation t hl, s.vOrientation t, SignEquiv.map_smul] at ht
   -- Two augmentations and map on LHS. Equality since signs match.
   apply smul_left_cancel ((-1 : ℤˣ) ^ (finrank ℝ U' * finrank ℝ D))
-  rw [ht, augment_pair hl s, SignEquiv.map_smul, SignEquiv.smul_apply, augment_pair (hl.coprod C) t,
-      SignEquiv.map_smul, SignEquiv.map_smul, map_pair' (H),
-      ← mul_smul, ← mul_smul, mul_assoc, ← uzpow_add, ← uzpow_add, s.signs t hl]
+  rw [ht]
+  conv_lhs =>
+    rw [augment_pair hl s, SignEquiv.map_smul, SignEquiv.smul_apply, augment_pair (hl.coprod C) t,
+      SignEquiv.map_smul, SignEquiv.map_smul, map_pair' (H)]
+  rw [← mul_smul, ← mul_smul, mul_assoc, ← uzpow_add, ← uzpow_add, s.signs t hl]
 
 /-- Adding two batches of columns successively agrees with adding the combined batch. -/
 public theorem augment_assoc (hl : L.IsFredholm) (C : V →L[ℝ] F) (C' : W →L[ℝ] F)

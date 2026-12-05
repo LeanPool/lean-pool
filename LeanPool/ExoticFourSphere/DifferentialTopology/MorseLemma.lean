@@ -210,7 +210,9 @@ lemma inducedBilinearForm_smoothAt : SmoothAt
 lemma inducedBilinearForm_diff (U : E →L[ℝ] E) : differential
     (inducedBilinearForm H) 0 U = H ∘L U := by
  unfold inducedBilinearForm
- simp [differentialProc, tangentProjection_eq_id]
+ simp only [differentialProc, tangentProjection_eq_id, ContinuousLinearMap.id_apply,
+   ContinuousLinearMap.comp_zero, add_zero, zero_add, map_zero, ContinuousLinearMap.zero_comp,
+   smul_zero]
 
 lemma inducedBilinearForm_localDiffeoAt (i : H.IsInvertible) : LocalDiffeoAt
     (inducedBilinearForm H) 0 := by

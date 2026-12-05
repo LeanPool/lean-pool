@@ -82,7 +82,7 @@ lemma Gram.contDiff_pull :
 variable [FiniteDimensional ℝ E]
 
 lemma IsGram.contDiffAt_adj (hg : IsGram g) (h : Gram F) :
-    ContDiffAt ℝ n (fun p ↦ Gram.adj p.1 p.2) (g, h) := by
+    ContDiffAt ℝ n (fun p : Gram E × Gram F ↦ Gram.adj p.1 p.2) (g, h) := by
   unfold Gram.adj precompR
   refine ContDiffAt.clm_comp ?_ (smooth_flip (contDiffAt_const.clm_comp contDiffAt_snd))
   exact contDiffAt_const.clm_apply (hg.contDiffAt_inverse.comp (g, h) contDiffAt_fst)
@@ -95,12 +95,16 @@ lemma IsGram.contDiffAt_trace (hg : IsGram g) :
   exact contDiffAt_const.clm_apply (hg.contDiffAt_inverse.clm_apply contDiffAt_const)
 
 lemma IsGram.contDiffAt_hom (hg : IsGram g) (h : Gram F) :
-    ContDiffAt ℝ n (fun p ↦ Gram.hom p.1 p.2) (g, h) := by
+    ContDiffAt ℝ n (fun p : Gram E × Gram F ↦ Gram.hom p.1 p.2) (g, h) := by
+  have trace_smooth : ContDiffAt ℝ n
+      (fun p : Gram E × Gram F ↦ Gram.trace (F := ℝ) p.1) (g, h) :=
+    hg.contDiffAt_trace.comp (g, h) contDiffAt_fst
+  have metric_smooth : ContDiffAt ℝ n (fun p : Gram E × Gram F ↦ p.2) (g, h) :=
+    contDiffAt_snd
   unfold Gram.hom precompL precompR
-  refine ContDiffAt.clm_comp ?_ ?_
-  · exact contDiffAt_const.clm_apply (hg.contDiffAt_trace.comp _ contDiffAt_fst)
-  · exact smooth_flip (contDiffAt_const.clm_comp
-      (smooth_flip (contDiffAt_const.clm_comp contDiffAt_snd)))
+  refine (contDiffAt_const.clm_apply trace_smooth).clm_comp ?_
+  exact smooth_flip (contDiffAt_const.clm_comp
+    (smooth_flip (contDiffAt_const.clm_comp metric_smooth)))
 
 private lemma smooth_inverse {x : E} {f : E → E} {f' : E →L[ℝ] E}
     (hf : ContDiffAt ℝ ω f x) (hd : HasFDerivAt f f' x)

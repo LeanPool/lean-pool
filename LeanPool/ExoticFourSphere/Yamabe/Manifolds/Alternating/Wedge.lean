@@ -420,12 +420,10 @@ lemma norm_wedgeL_le (B : U →L[ℝ] V →L[ℝ] W) :
       (m + n) :=
   LinearMap.mkContinuous
     { toFun := wedgeL
-      map_add' := by
-        intro B B'; ext1 a; ext1 b
-        exact wedge_add_coeff B B' a b
-      map_smul' := by
-        intro c B; ext1 a; ext1 b
-        exact wedge_smul_coeff c B a b }
+      map_add' := fun B B' => ContinuousLinearMap.ext fun a =>
+        ContinuousLinearMap.ext fun b => wedge_add_coeff B B' a b
+      map_smul' := fun c B => ContinuousLinearMap.ext fun a =>
+        ContinuousLinearMap.ext fun b => wedge_smul_coeff c B a b }
     _ norm_wedgeL_le
 
 /-- Wedge onto a fixed second factor. -/

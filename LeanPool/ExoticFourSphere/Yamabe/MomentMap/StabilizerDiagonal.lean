@@ -60,9 +60,16 @@ private theorem raw_act_charged (k : Fin 3) (g : SpecialUnitaryRotation)
     (T : LieCoordinates) (v : CoefficientSpace) (a : Fin 2) (b : Fin 3) (c : Fin 2) :
     act (raw k g T) (turn k g v) (.inr (a, b, c)) =
       ((g.a : ℂ) ^ 2 + g.b * conj g.b) * turn k g (act T v) (.inr (a, b, c)) := by
-  fin_cases k <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
-    simp [act, raw, conjugateBlock, turn, doublet, triplet, diagonalCoefficient, raise, lower,
-      circle, sign, spin2, spin3] <;> ring_nf <;> rw [sqrt2_sq] <;> ring
+  fin_cases k
+  -- Only the middle factor acts through the three-dimensional representation.
+  on_goal 2 =>
+    fin_cases a <;> fin_cases b <;> fin_cases c <;>
+      simp [act, raw, conjugateBlock, turn, doublet, triplet, diagonalCoefficient, raise, lower,
+        circle, sign, spin3] <;> ring_nf <;> rw [sqrt2_sq] <;> ring
+  all_goals
+    fin_cases a <;> fin_cases b <;> fin_cases c <;>
+      simp [act, raw, conjugateBlock, turn, doublet, triplet, diagonalCoefficient, raise, lower,
+        circle, sign, spin2] <;> ring
 
 theorem raw_act (k : Fin 3) (g : SpecialUnitaryRotation) (T : LieCoordinates)
     (v : CoefficientSpace) (w : Weight) :

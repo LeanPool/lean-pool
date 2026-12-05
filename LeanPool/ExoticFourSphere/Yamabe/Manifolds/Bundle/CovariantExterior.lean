@@ -364,9 +364,10 @@ lemma Alternating.wedge_action (A : E →L[ℝ] U →L[ℝ] U)
         Alternating.wedge_map_right L (B z) (L.flip.comp (B z)).flip (fun _ _ => rfl),
         ← Alternating.wedge_add_coeff]
     exact Alternating.map_wedge _ _ _ (h z) a b
-  rw [← Alternating.alternatingUncurry_map, e, ContinuousAlternatingMap.alternatizeUncurryFin_add,
-      Alternating.alternatingUncurry_wedge_left, Alternating.alternatingUncurry_wedge_right,
-        Alternating.alternatingUncurry_map, Alternating.alternatingUncurry_map]
+  rw [← Alternating.alternatingUncurry_map, e]
+  simp only [ContinuousAlternatingMap.alternatizeUncurryFin_add,
+    Alternating.alternatingUncurry_wedge_left, Alternating.alternatingUncurry_wedge_right,
+    Alternating.alternatingUncurry_map]
 
 namespace Bundle
 
