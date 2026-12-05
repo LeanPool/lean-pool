@@ -80,7 +80,7 @@ public theorem smooth_foliation_chart [CompleteSpace E] [CompleteSpace F]
   let L := fderiv ℝ f x
   let K := LinearMap.ker L.toLinearMap
   have : FiniteDimensional ℝ K := fin
-  have : CompleteSpace K := FiniteDimensional.complete ℝ K
+  have : CompleteSpace K := FiniteDimensional.completeSpace ℝ K
   obtain ⟨p, hp⟩ := Submodule.ClosedComplemented.of_finiteDimensional K
   use p
   apply smooth_inverse_chart
@@ -111,9 +111,9 @@ public theorem isOpen_surjective [CompleteSpace E] [CompleteSpace F] :
   apply isOpen_iff_mem_nhds.mpr
   intro L h
   let inv := L.nonlinearRightInverseOfSurjective (LinearMap.range_eq_top.mpr h)
-  have pos : 0 < inv.nnnorm := L.nonlinearRightInverseOfSurjective_nnnorm_pos _
-  have ev : ∀ᶠ B in 𝓝 L, ‖B - L‖₊ < inv.nnnorm⁻¹ :=
-    ((continuous_id.sub continuous_const).nnnorm.tendsto L)
+  have pos : 0 < inv.nnNorm := L.nonlinearRightInverseOfSurjective_nnNorm_pos _
+  have ev : ∀ᶠ B in 𝓝 L, ‖B - L‖₊ < inv.nnNorm⁻¹ :=
+    ((continuous_id.sub continuous_const).nnNorm.tendsto L)
       (gt_mem_nhds (by simpa using pos))
   filter_upwards [ev] with B hb
   have he : ApproximatesLinearOn B L univ ‖B - L‖₊ := by
@@ -132,8 +132,8 @@ public theorem residual_regular [FiniteDimensional ℝ E] [FiniteDimensional ℝ
     {f : E → F} {S : Set E} (op : IsOpen S)
     (h : ∀ x ∈ S, ContDiffAt ℝ ∞ f x) :
     ∀ᶠ y in residual F, ∀ x ∈ S, f x = y → Surjective (fderiv ℝ f x) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have : CompleteSpace F := FiniteDimensional.complete ℝ F
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  have : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   borelize F
   let μ := (Measure.addHaar : Measure F)
   let C := S ∩ {x | ¬ Surjective (fderiv ℝ f x)}
@@ -145,7 +145,12 @@ public theorem residual_regular [FiniteDimensional ℝ E] [FiniteDimensional ℝ
       refine inter_mem (op.mem_nhds hx.1) ?_
       exact ((h x hx.1).fderiv_right (m := ∞) (by simp)).continuousAt
         (isOpen_surjective.mem_nhds hx.2)
-    have eq : C = S ∩ Aᶜ := by ext; simp [C, A]; exact Or.inl
+    have eq : C = S ∩ Aᶜ := by
+      ext x
+      change (x ∈ S ∧ ¬Surjective (fderiv ℝ f x)) ↔
+        x ∈ S ∧ ¬(x ∈ S ∧ Surjective (fderiv ℝ f x))
+      exact ⟨fun h => ⟨h.1, fun hs => h.2 hs.2⟩,
+        fun h => ⟨h.1, fun hs => h.2 ⟨h.1, hs⟩⟩⟩
     exact ⟨_, _, op, oa.isClosed_compl, eq⟩
   have := loc.locallyCompactSpace
   have sc : IsSigmaCompact C := isSigmaCompact_iff_sigmaCompactSpace.mpr (by infer_instance)
@@ -165,7 +170,7 @@ public theorem transverse_parameters [CompleteSpace E] [CompleteSpace F]
     (fin : FiniteDimensional ℝ (LinearMap.ker (fderiv ℝ (uncurry f) z).toLinearMap)) :
     ∃ U ∈ 𝓝 z, ∀ᶠ p in residual P, ∀ x, (p, x) ∈ U → f p x = 0 →
       Surjective (fderiv ℝ (f p) x) := by
-  have := FiniteDimensional.complete ℝ P
+  have := FiniteDimensional.completeSpace ℝ P
   obtain ⟨q, e, he, hz, -, sm⟩ := smooth_foliation_chart h d fin
   have sur : ∀ᶠ y in 𝓝 z, Surjective (fderiv ℝ (uncurry f) y) :=
     ((h.self_of_nhds.fderiv_right (m := ∞) (by simp)).continuousAt)
@@ -287,7 +292,7 @@ public theorem sliced
     exact finite_extend _ (d₀.prod B) (fun v => Prod.ext (col v) rfl) fin
   have gs : ∀ᶠ y in 𝓝 r, ContDiffAt ℝ ∞ (uncurry g) y :=
     h.mono fun _ hy => hy.prodMk (Bs.contDiff.contDiffAt.sub contDiffAt_const)
-  have := FiniteDimensional.complete ℝ S
+  have := FiniteDimensional.completeSpace ℝ S
   obtain ⟨U, hU, t⟩ := transverse_parameters gs onto fg
   refine ⟨_, inter_mem hU gs, ?_⟩
   filter_upwards [t] with p hp

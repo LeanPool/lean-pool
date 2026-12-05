@@ -96,14 +96,12 @@ theorem upgrade
       (toConfigurationSpace B (n + 1) (configuration x₀))) := by
   have hB : B.Regular ⊤ := Fact.out
   have hq (p : P) : (f p).RegularBackground B.rotationBundle := hf.apply p hB.rotationBundle
-
   -- Smooth rows give smooth configurations by elliptic regularity.
   have hs : ∀ᶠ i in l, B.SmoothConfig ⊤ (configuration (x i)) := by
     filter_upwards [hz, hmem] with i hi hi'
     refine fun z => exact_boot (hq _) hA hi ?_ z (Boundaryless.inside z)
     have h₀ := row_mem (hq p₀) hA hs₀
     exact (smoothRows B m).sub_mem_iff_left h₀ |>.mp (hK hi')
-
   refine ⟨hs, ?_⟩
   intro n hn
   change Tendsto (fun i => up n (x i)) l (𝓝 (up n x₀))
@@ -113,7 +111,6 @@ theorem upgrade
   | succ n hn ih =>
     have : HighOrder n := ⟨(high_order m).trans hn⟩
     have hn' : m ≤ n + 1 := by omega
-
     -- Principal row converges in the next norm, being given on solutions
     -- by a zeroth-order map.
     have hp' : Tendsto (fun i => Principal B (f (p i)).solderForm A (n + 1) (up (n + 1) (x i))) l
@@ -124,7 +121,6 @@ theorem upgrade
       refine hr.neg.congr' ?_
       filter_upwards [hs, hz] with i hi hi'
       exact (principal_up (hq _) hA n hi hi').symm
-
     -- Gauge row converges too: it converges in a low norm by continuity, and runs
     -- in a fixed finite-dimensional direction.
     have hr : Tendsto (fun i => Row B (f (p i)).solderForm A (n + 1) (up (n + 1) (x i))) l
@@ -139,7 +135,6 @@ theorem upgrade
         exact (h.tendsto _).comp (hp.prodMk_nhds ht)
       · filter_upwards [hs] with i hi
         exact lower_row (hq _) hA (n + 1) hn' hi
-
     -- Augmented operator is Fredholm, so we can upgrade convergence.
     have hfred := fredholm_sobolevAugmentedOperator (m := n + 1) (solder (hq p₀)) hA
     refine converge_strong _ hfred.isClosed_range hfred.1

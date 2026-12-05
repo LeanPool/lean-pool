@@ -269,7 +269,7 @@ theorem intF_chernWeilWithin (hs : UniqueDiffOnLeaves s)
 omit [TopologicalSpace X] [Space X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace
     X] [BorelSpace X] [Unparameterized X] in
 private theorem sum_node_int (v : X → DualityComponents GaugeAlgebra) (μ : Measure X)
-    (hv : ∀ i, Integrable (fun x => ‖DualityComponents.node i (v x)‖^2) μ) :
+    (hv : ∀ i, Integrable (fun x => ‖DualityComponents.node i (v x)‖ ^ 2) μ) :
     ∑ i, (∫ x, ‖DualityComponents.node i (v x)‖^2 ∂μ) = ∫ x, ‖v x‖^2 ∂μ := by
   rw [← integral_finsetSum _ (fun i _ => hv i)]
   simp only [DualityComponents.sum_norm_node_sq]

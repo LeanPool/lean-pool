@@ -43,9 +43,11 @@ lemma measure_criticalValues_positive_rank (f : E → F) (U : Set E) (o : IsOpen
  obtain ⟨b⟩ := exists_submersionChart j V
  let K := Kernel (fderiv ℝ φ x)
  let G := Kernel (A : F →L[ℝ] ℝ)
- obtain ⟨e, r⟩ := exists_equiv_prod_kernel A (fun l => (show False from by rw [l] at T; exact
-   zero_ne_one T))
-
+ have nonzero : A ≠ 0 := by
+   intro hA
+   rw [hA] at T
+   exact zero_ne_one T
+ obtain ⟨e, r⟩ := exists_equiv_prod_kernel A nonzero
  let : MeasurableSpace (Kernel (A:F→L[ℝ]ℝ)) := borel _
  let : BorelSpace (Kernel (A:F→L[ℝ]ℝ)) := ⟨rfl⟩
  let m := b.chart
@@ -96,7 +98,7 @@ nonrec theorem sard_property : SardProperty E F := by
    [MeasurableSpace G] [BorelSpace G], finrank ℝ L = n → SardProperty L G from H _ E F rfl
  intro n
  induction n using Nat.strong_induction_on with
- | h n ih =>
+ | ind n ih =>
    intro L G _ _ _ _ _ _ _ _ r f U o h
    cases subsingleton_or_nontrivial G
    · intro μ m
@@ -110,8 +112,8 @@ nonrec theorem sard_property : SardProperty E F := by
    refine measure_mono_null ?_ (measure_union_null A B)
    rintro _ ⟨x, m, rfl⟩
    by_cases v : fderiv ℝ f x = 0
-   exact Or.inl ⟨x, ⟨m.1, v⟩, rfl⟩
-   exact Or.inr ⟨x, ⟨m, v⟩, rfl⟩
+   · exact Or.inl ⟨x, ⟨m.1, v⟩, rfl⟩
+   · exact Or.inr ⟨x, ⟨m, v⟩, rfl⟩
 /-- Morse-Sard, **arbitrary** finite dimensions, no measurability of the bad set assumed
 (f may be specified only on open chart). Parametric transversality generality back-end. -/
 theorem measure_criticalValues (f : E → F) (S : Set E) (o : IsOpen S)

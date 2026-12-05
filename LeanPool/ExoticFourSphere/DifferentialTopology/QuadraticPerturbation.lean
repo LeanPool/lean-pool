@@ -32,7 +32,7 @@ lemma dual_pick {v : E} (e : v ≠ 0) :
  exact ⟨l, (congrArg l (one_smul ℝ v).symm).trans (h 1)⟩
 
 /-- Data for perturbation family consisting of `smoothAt`, `prescribesValues`. -/
-structure PerturbationFamily (n : X→S→L[ℝ] E):Prop where
+structure PerturbationFamily (n : X → S →L[ℝ] E) : Prop where
  smoothAt (x : X) : SmoothAt n x
  prescribesValues (x y z : X) (w : E) :
     ∃ r : S, n x r = w ∧ (x ≠ y → n y r = 0) ∧ (x ≠ z → n z r = 0)
@@ -75,7 +75,7 @@ lemma exists_affine_separator (x y : X) :
                    (ContinuousLinearMap.fst ℝ _ _).smulRight (embed y))
  refine ⟨L, ?_, fun _ => ?_⟩
  · simpa [L, ← map_sub] using k
- · simp [L, ← map_sub]
+ · simp [L]
 lemma smoothAt_quadraticFamily
     (x : X) : SmoothAt (quadraticFamily E) x := by
  unfold quadraticFamily; fun_prop

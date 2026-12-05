@@ -320,7 +320,7 @@ theorem _root_.ExoticFourSphere.Yamabe.Manifolds.Bundle.AgreesWithin.principalW 
     (hx : x ∈ s) :
     principalWithin B θ A dz s x = principalWithin C θ A dz s x := by
   rw [principal_apply, principal_apply, h.dPlusW hx, h.diracW hx]
-  refine Prod.ext rfl (Equation.diracWithin_congr hx EventuallyEq.rfl ?_ ?_ rfl EventuallyEq.rfl)
+  refine Prod.ext rfl (Equation.diracWithin_congr hx EventuallyEqSet.rfl ?_ ?_ rfl EventuallyEq.rfl)
   · rfl
   · change θ.leviCivitaWithin B.rotationBundle s x = θ.leviCivitaWithin C.rotationBundle s x
     have hb : B.rotationBundle.AgreesWithin C.rotationBundle s x := h.push SpinGaugeGroup.rot
@@ -341,7 +341,7 @@ theorem principalWithin_mono (hx : x ∈ s) (hst : s ⊆ t) (hs : UniqueDiffOnLe
   rw [principal_apply, principal_apply, dPlusW_mono hx hst hs ht hB hA,
     Equation.diracWithin_mono hx hst hs ht hB hv]
   refine Prod.ext rfl
-    (Equation.diracWithin_congr (hst hx) EventuallyEq.rfl ?_ ?_ rfl EventuallyEq.rfl)
+    (Equation.diracWithin_congr (hst hx) EventuallyEqSet.rfl ?_ ?_ rfl EventuallyEq.rfl)
   · rfl
   · exact Solder.leviCivitaWithin_mono hx hs ht
       (mem_of_superset self_mem_nhdsWithin hst) (hθ.of_le le_top)

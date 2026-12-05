@@ -59,7 +59,8 @@ private theorem smoothOn_covIter {θ : P → TorusAngles} {v : P → Tor3 → Ta
       := by
       have h' : SmoothOn n θ s := hθ.of_le (le_self_add.trans le_self_add)
       simp_rw [← TangentialFiber.connectionComponent_apply]
-      exact ((h'.comp smoothOn_id.fst (fun _ hp => hp.1)).clm flatReference).clm
+      have hproj : MapsTo Prod.fst (s ×ˢ (univ : Set Tor3)) s := fun _ hp => hp.1
+      exact ((h'.comp smoothOn_id.fst hproj).clm flatReference).clm
         (TangentialFiber.connectionComponent i)
     simp_rw [covIter_succ]
     exact (smoothOn_sliceDerivative h i).add ((ht.clm TangentialFiber.adjoint).clm_apply

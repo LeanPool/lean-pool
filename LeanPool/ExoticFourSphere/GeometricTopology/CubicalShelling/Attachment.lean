@@ -20,20 +20,20 @@ open Set Function Filter Topology TopologicalSpace Metric Module
 noncomputable section
 namespace GeometricTopology.CubicalShelling
 
-variable {X Y Z : Type} [TopologicalSpace X][TopologicalSpace Y][TopologicalSpace Z]
- [T2Space X][T2Space Y][T2Space Z]
- [CubicalPartition X][CubicalPartition Y][CubicalPartition Z]
+variable {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+ [T2Space X] [T2Space Y][T2Space Z]
+ [CubicalPartition X] [CubicalPartition Y] [CubicalPartition Z]
  {n m k : ℕ}
 
 /-- Data for encoded ball consisting of `U`, `R`, `ballPair`. -/
-structure EncodedBall (X : Type)[TopologicalSpace X][CubicalPartition X] (d : ℕ) where
+structure EncodedBall (X : Type) [TopologicalSpace X] [CubicalPartition X] (d : ℕ) where
    /-- U of `EncodedBall`, of type `EncodedSet X`. -/
    U : EncodedSet X
    /-- R of `EncodedBall`, of type `EncodedSet X`. -/
    R : EncodedSet X
    ballPair : BallPair d U.s R.s
 /-- Data for encoded face consisting of `U`, `A`, `C`, `E`, `ballFace`. -/
-structure EncodedFace (X : Type)[TopologicalSpace X][CubicalPartition X] (n : ℕ) where
+structure EncodedFace (X : Type) [TopologicalSpace X] [CubicalPartition X] (n : ℕ) where
    /-- U of `EncodedFace`, of type `EncodedSet X`. -/
    U : EncodedSet X
    /-- A of `EncodedFace`, of type `EncodedSet X`. -/

@@ -83,9 +83,12 @@ lemma measure_image_flat_stratum [Nontrivial F] {U : Set E} (o : IsOpen U) (f : 
  rintro x ⟨p, h, nv⟩
  dsimp [flatPoints] at h nv
  have N : iteratedFDeriv ℝ (n + 1 + 1) f x ≠ 0 := by
-   intro v; apply nv; intro i w; rcases w.eq_or_lt with rfl | l
-   exact v
-   exact h _ (by omega)
+   intro v
+   apply nv
+   intro i w
+   rcases w.eq_or_lt with rfl | l
+   · exact v
+   · exact h _ (by omega)
  have R := (o.mem_nhds p)
  have S : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ f y := mem_of_superset R fun _ h=> c _ h
  obtain ⟨φ, k, j, l⟩ := exists_regular_component f S N
@@ -140,15 +143,15 @@ lemma measure_image_rank_zero [Nontrivial F] {f : E → F} {U : Set E} (o : IsOp
     exact (norm_iteratedFDeriv_one _).trans (norm_eq_zero.mpr p)
  suffices M : ∀ n, μ (f '' (U ∩ flatPoints f (n + 1))) = 0 → μ (f '' (U ∩ flatPoints f n)) = 0 by
    intro k h
-   refine Nat.decreasingInduction' (P := fun i => μ (f '' (U ∩ flatPoints f i)) = 0) ?_ h ?_
+   refine Nat.decreasingInduction' (motive := fun i => μ (f '' (U ∩ flatPoints f i)) = 0) ?_ h ?_
    · intros; apply M; assumption
    exact measure_image_flatPoints o s μ
  intro n m
  apply measure_mono_null _ (measure_union_null (measure_image_flat_stratum μ o f s H n) m)
  rintro _ ⟨x, ⟨u, c⟩, rfl⟩
  by_cases y : x ∈ flatPoints f (n + 1)
- exact Or.inr ⟨x, ⟨u, y⟩, rfl⟩
- exact Or.inl ⟨x, ⟨u, c, y⟩, rfl⟩
+ · exact Or.inr ⟨x, ⟨u, y⟩, rfl⟩
+ · exact Or.inl ⟨x, ⟨u, c, y⟩, rfl⟩
 end Analysis.Sard
 
 end

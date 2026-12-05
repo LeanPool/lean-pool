@@ -24,7 +24,6 @@ namespace DifferentialTopology
 lemma SmoothAt.descend_localDiffeoAt {X Y Z : Type}
  [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace
    Z] [SmoothRetract Z]
-
     {p : X → Y} {q : Y → Z} {x}
     (a : SmoothAt (q ∘ p) x) (b : LocalDiffeoAt p x) : SmoothAt q (p x) := by
   obtain ⟨g, h⟩ := b.inverseGerms
@@ -35,7 +34,6 @@ lemma SmoothAt.descend_localDiffeoAt {X Y Z : Type}
 lemma LocalDiffeoAt.descend_localDiffeoAt {X Y Z : Type}
  [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace
    Z] [SmoothRetract Z]
-
     {p : X → Y} {q : Y → Z} {x}
     (a : LocalDiffeoAt (q ∘ p) x) (b : LocalDiffeoAt p x) : LocalDiffeoAt q (p x) := by
   obtain ⟨g, h⟩ := b.inverseGerms
@@ -104,7 +102,7 @@ lemma FramedSurgery.resize_local (a : FramedSurgery f g c) :
   let q (s : ℝ × Y) :=
     if s.2 ∈ openExterior g then c (p (s.1, r s.2)) else s.2
   have qe (y) : q (1, y) = y := by
-    simp [q, l.initial]
+    simp only [l.initial, ite_eq_right_iff, q]
     exact fun t => iv' t
   have qw (t) (m : 0 < t) i (v : attachingChartDomain (h i) (k i)) (w : ‖v.2‖ ≤ 1)
       (e : t*‖v.2‖ ≤ 1 ∨ FramedSurgery (resized t f) (resized t g) c) :
@@ -128,7 +126,9 @@ lemma FramedSurgery.resize_local (a : FramedSurgery f g c) :
     by_cases t : y ∈ openExterior g
     · apply SmoothAt.congrOfEqOnNhd (f := fun z => c (p (z.1, r z.2)))
       · exact (((SmoothAt.id (1 : ℝ)).split (a'.diffeoOn.smoothAt y t)).thenComp
-          (l.smoothAt _)).thenComp (by simp [l.initial]; exact a.diffeoOn.smoothAt _ (a'.maps t))
+          (l.smoothAt _)).thenComp (by
+            simp only [comp_apply, Prod.map_apply, id_eq, l.initial]
+            exact a.diffeoOn.smoothAt _ (a'.maps t))
       filter_upwards [continuousAt_snd.eventually
         (a.targetAdmissible.isOpen_openExterior.mem_nhds t)]
         with z w using ite_eq_left w
@@ -141,10 +141,13 @@ lemma FramedSurgery.resize_local (a : FramedSurgery f g c) :
       : SmoothAt (g i) (rescaleNormal 1 (v, 0)))).congrOfEqOnNhd ?_
     have N : ∀ᶠ z : ℝ × attachingChartDomain (h i) (k i) in 𝓝 (1,v,0),
         0 < z.1 ∧ ‖z.2.2‖ < 1 ∧ z.1 * ‖z.2.2‖ < 1 := by
-      apply IsOpen.eventually_mem
-      · exact (isOpen_lt continuous_const continuous_fst).and
-           ((isOpen_lt (by fun_prop) continuous_const).and (isOpen_lt (by fun_prop)
-             continuous_const))
+      let domain : Set (ℝ × attachingChartDomain (h i) (k i)) :=
+        {z | 0 < z.1 ∧ ‖z.2.2‖ < 1 ∧ z.1 * ‖z.2.2‖ < 1}
+      change ∀ᶠ z in 𝓝 (1, v, 0), z ∈ domain
+      have hopen : IsOpen domain := (isOpen_lt continuous_const continuous_fst).and
+        ((isOpen_lt (by fun_prop) continuous_const).and
+          (isOpen_lt (by fun_prop) continuous_const))
+      apply hopen.eventually_mem
       change 0 < (1 : ℝ) ∧ ‖(0 : euclidean _)‖ < 1 ∧ 1 * ‖(0 : euclidean _)‖ < 1
       simp
     exact N.mono fun z w => qw _ w.1 _ _ w.2.1.le (.inl w.2.2.le)
@@ -177,7 +180,6 @@ lemma FramedSurgery.resize_withCylinder (a : FramedSurgery f g c) {s} (m : s ∈
       conv_rhs => rw [← div_self w.1.ne']
       apply ContinuousAt.tendsto; fun_prop
     filter_upwards [v.eventually (a.resize w).resize_local] with r h
-
     simp only [resized_mul, mul_div_cancel₀ _ w.1.ne'] at h
     exact ⟨fun b d => (h d).symm, fun b d => h b⟩
   have i := isPreconnected_Ioc.induction₂' P e

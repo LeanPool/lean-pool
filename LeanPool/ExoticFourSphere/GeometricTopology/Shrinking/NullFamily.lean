@@ -113,9 +113,12 @@ lemma paste_supported_homeomorphisms {p : ι → (X ≃ₜ X)} [Finite ι] {U : 
         intro n; apply a; obtain ⟨j, t⟩ := mem_iUnion.mp n; obtain ⟨v, z⟩ := mem_iUnion.mp t
         exact mem_iUnion.mpr ⟨j, mem_iUnion.mpr ⟨Finset.mem_insert_of_mem v, z⟩⟩
       rcases Finset.mem_insert.mp u with rfl|u
-      · rw [Homeomorph.trans_apply, k (show x ∉ ⋃ j ∈ s, U j from ?_)]; rfl
-        intro t; obtain ⟨u, t⟩ := mem_iUnion.mp t; obtain ⟨v, z⟩ := mem_iUnion.mp t
-        exact disjoint_left.mp (h (show j ≠ u by rintro rfl; contradiction)) a z
+      · rw [Homeomorph.trans_apply, k (show x ∉ ⋃ j ∈ s, U j from ?_)]
+        · rfl
+        · intro t
+          obtain ⟨u, t⟩ := mem_iUnion.mp t
+          obtain ⟨v, z⟩ := mem_iUnion.mp t
+          exact disjoint_left.mp (h (show j ≠ u by rintro rfl; contradiction)) a z
       rw [Homeomorph.trans_apply, d j u a]; apply b; intro t
       exact disjoint_left.mp (h (show i ≠ j by rintro rfl; contradiction)) t
         ((onto_self (p j) (b j) _).mpr a)

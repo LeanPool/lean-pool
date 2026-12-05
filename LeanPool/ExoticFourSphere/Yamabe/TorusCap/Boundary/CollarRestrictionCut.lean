@@ -103,7 +103,7 @@ theorem variationLocal_pullXC_left (x : ConfigurationSpace b.whole.bundle m) :
   have hd : ((leftRestriction g b).pullbackConfig m).contLinear x =
       (leftRestriction g b).pullbackConfig m x - (leftRestriction g b).pullbackConfig m 0 := by
     simpa only [vsub_eq_sub, sub_zero] using
-      ((leftRestriction g b).pullbackConfig m).contLinear_map_vsub x 0
+      ((leftRestriction g b).pullbackConfig m).contLinear_apply_vsub x 0
   rw [hd, variationLocal_diff, configurationLocal_pullXC_left hg hb x hp,
     configurationLocal_pullXC_left hg hb 0 hp,
     ← variationLocal_diff, sub_zero]
@@ -121,7 +121,7 @@ theorem variationLocal_pullXC_right (x : ConfigurationSpace b.whole.bundle m) :
   have hd : ((rightRestriction g b).pullbackConfig m).contLinear x =
       (rightRestriction g b).pullbackConfig m x - (rightRestriction g b).pullbackConfig m 0 := by
     simpa only [vsub_eq_sub, sub_zero] using
-      ((rightRestriction g b).pullbackConfig m).contLinear_map_vsub x 0
+      ((rightRestriction g b).pullbackConfig m).contLinear_apply_vsub x 0
   rw [hd, variationLocal_diff, configurationLocal_pullXC_right hg hb x hp,
     configurationLocal_pullXC_right hg hb 0 hp,
     ← variationLocal_diff, sub_zero]

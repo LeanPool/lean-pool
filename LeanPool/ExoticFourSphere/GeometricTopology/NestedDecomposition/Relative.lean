@@ -26,7 +26,7 @@ variable {X Y Z : Type*} [MetricSpace X] [CompactSpace X] [MetricSpace Y] [Compa
   [MetricSpace Z]
 
 lemma exists_uniform_margin (f : X → Z) (g : Y → Z) (c : Continuous f) (v : Continuous g)
-    {N : Set (X×Y)} (o : IsOpen N) (u : {z | f z.1 = g z.2} ⊆ N) :
+    {N : Set (X × Y)} (o : IsOpen N) (u : {z | f z.1 = g z.2} ⊆ N) :
     ∃ ε > (0 : ℝ), ∀ x y, dist (f x) (g y) < ε → (x, y) ∈ N := by
   let W (x : X × Y) := dist (f x.1) (g x.2)
   obtain ⟨ε, b, h⟩ := Metric.mem_nhds_iff.mp (((o.isClosed_compl.isCompact.image

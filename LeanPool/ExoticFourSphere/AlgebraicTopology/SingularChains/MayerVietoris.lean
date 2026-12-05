@@ -112,8 +112,10 @@ def intersectionChainMap : ChainMap (subcomplexOf R (U ∩ V)).complex
     ((subcomplexOf R U ⊓ subcomplexOf R V) : Subcomplex (singularComplex R X)).complex :=
     Subcomplex.inclusionOfLE subcomplex_inter.le
 lemma bijective_merge (n) : Bijective ((intersectionChainMap R U V).f n) := by
- constructor; intro x y e; exact Subtype.ext (congrArg (fun z : (subcomplexOf R U ⊓ subcomplexOf
-   R V : Subcomplex _).complex.M n => z.val) e)
+ constructor
+ · intro x y e
+   exact Subtype.ext (congrArg (fun z : (subcomplexOf R U ⊓ subcomplexOf R V :
+     Subcomplex _).complex.M n => z.val) e)
  rintro ⟨x, h⟩; exact ⟨⟨x, (show _ from (le_of_eq subcomplex_inter.symm) n h)⟩, rfl⟩
 lemma quasi_merge : (intersectionChainMap R U V).IsQuasiIso :=
     ChainMap.quasi_of_bij _ (bijective_merge R U V)
@@ -131,8 +133,10 @@ theorem bijective_sum (n : ℕ) : Bijective
      change carrier R _ =⊥; rw [show U ∩ V =∅ from disjoint_iff_inter_eq_empty.mp h,
        show simplicesIn (∅: Set X) n =∅ from eq_empty_of_forall_notMem (fun f w =>
        w (vertex 0)), carrier, Finsupp.supported_empty]
-   rw [← i]; exact (show y ∈ (subcomplexOf R (U ∩ V)).scope n from by rw [subcomplex_inter];
-     exact t)
+   rw [← i]
+   change y ∈ (subcomplexOf R (U ∩ V)).scope n
+   rw [subcomplex_inter]
+   exact t
  exact (Subcomplex.shortExact_union ..).sur n
 variable (p : IsOpen U) (q : IsOpen V) (c : U ∪ V = univ)
 -- geometry-facing equivalences for later

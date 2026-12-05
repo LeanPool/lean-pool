@@ -112,7 +112,7 @@ private theorem continuous_size {θ : Param P → TorusAngles}
 
 private theorem continuousAt_size {θ : Param P → TorusAngles} {a : Param P}
     (hθ : Continuous θ)
-    (hz : ∀ x ∈ slab side, SmoothWithin 6 (uncurry z) (Prod.snd ⁻¹' slab side) (a,x)) :
+    (hz : ∀ x ∈ slab side, SmoothWithin 6 (uncurry z) (Prod.snd ⁻¹' slab side) (a, x)) :
     ContinuousAt (fun p => size side (θ p) (z p)) a := by
   let R (p : Param P) (x : Cyl) :=
     x ∈ slab side → SmoothWithin 6 (uncurry z) (Prod.snd ⁻¹' slab side) (p,x)

@@ -47,15 +47,29 @@ theorem raw_eq (k) (g : SpecialUnitaryRotation) (T) : raw k g T = conjugate k g 
   funext i
   rcases i with ⟨l, h⟩ | ⟨⟩ <;> simp only [raw, conjugate, g.det_eq_one, one_mul]
 
+private theorem raw_act_doublets (k : Fin 3) (g : SpecialUnitaryRotation)
+    (T : LieCoordinates) (v : CoefficientSpace) (a b c : Fin 2) :
+    act (raw k g T) (turn k g v) (.inl (a, b, c)) =
+      ((g.a : ℂ) ^ 2 + g.b * conj g.b) * turn k g (act T v) (.inl (a, b, c)) := by
+  fin_cases k <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
+    simp [act, raw, conjugateBlock, turn, doublet, diagonalCoefficient, raise, lower, spin2] <;>
+    ring
+
+private theorem raw_act_charged (k : Fin 3) (g : SpecialUnitaryRotation)
+    (T : LieCoordinates) (v : CoefficientSpace) (a : Fin 2) (b : Fin 3) (c : Fin 2) :
+    act (raw k g T) (turn k g v) (.inr (a, b, c)) =
+      ((g.a : ℂ) ^ 2 + g.b * conj g.b) * turn k g (act T v) (.inr (a, b, c)) := by
+  fin_cases k <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
+    simp [act, raw, conjugateBlock, turn, doublet, triplet, diagonalCoefficient, raise, lower,
+      circle, sign, spin2, spin3] <;> ring_nf <;> rw [sqrt2_sq] <;> ring
+
 theorem raw_act (k : Fin 3) (g : SpecialUnitaryRotation) (T : LieCoordinates)
     (v : CoefficientSpace) (w : Weight) :
     act (raw k g T) (turn k g v) w =
       ((g.a : ℂ) ^ 2 + g.b * conj g.b) * turn k g (act T v) w := by
-  rcases w with ⟨a, b, c⟩ | ⟨a, b, c⟩ <;>
-    fin_cases k <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
-    simp [act, raw, conjugateBlock, turn, doublet, triplet, diagonalCoefficient, raise, lower,
-      circle, sign,
-      spin2, spin3] <;> ring_nf <;> rw [sqrt2_sq] <;> ring
+  rcases w with ⟨a, b, c⟩ | ⟨a, b, c⟩
+  · exact raw_act_doublets k g T v a b c
+  · exact raw_act_charged k g T v a b c
 
 theorem conjugate_act (k : Fin 3) (g : SpecialUnitaryRotation) (T : LieCoordinates)
     (v : CoefficientSpace) :

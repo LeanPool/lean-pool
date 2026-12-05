@@ -49,7 +49,7 @@ theorem standard_quadratic_form {n : ℕ} {w : Fin n → ℝ} (a : ∀ i, w i = 
    · exact congrArg (fun z : A × B => z.2 ⟨i, l⟩) e
  have h : finrank ℝ (Fin n → ℝ) = finrank ℝ (A × B) := by
    rw [finrank_pi, finrank_prod]
-   simp [A, B, Q]
+   simp only [Fintype.card_fin, finrank_euclideanSpace, Fintype.card_subtype_compl, A, B, Q]
    rw [Nat.add_sub_of_le (by simpa using Fintype.card_subtype_le P)]
  let e := LinearEquiv.ofInjectiveOfFinrankEq r d h
  let iA : A ≃ₗᵢ[ℝ] euclidean (finrank ℝ A) := linearIsometryOfDim (by rw [euclidean_rank])

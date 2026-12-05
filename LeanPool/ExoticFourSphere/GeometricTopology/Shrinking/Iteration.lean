@@ -63,14 +63,15 @@ lemma exists_monotone_cutoff {r w : ℝ} (t : r < w) :
     p) (sub_nonneg.mpr t.le)))
   · unfold f; rw [min_eq_left ((one_le_div (sub_pos.mpr t)).mpr (by linarith))]; simp
   · exact ⟨le_max_left .., max_le zero_le_one (min_le_left ..)⟩
-  · exact lt_of_lt_of_le (lt_min zero_lt_one (div_pos (sub_pos.mpr u) (sub_pos.mpr t)))
-    (le_max_right ..)
+  · have hpos := lt_min zero_lt_one (div_pos (sub_pos.mpr u) (sub_pos.mpr t))
+    exact hpos.trans_le (le_max_right ..)
 
 theorem exists_radialProfile (a : IsCompact A) (b : A.Nonempty) (v : DisjointNullFamily A C) {s : ℝ}
     (d : 0 < s) (n : ℕ) : Nonempty (RadialProfile A C 1 n s) := by
   induction n generalizing s with
-  | zero => exact ⟨⟨fun _ => 0, continuous_const, monotone_const, rfl, fun x h => by simp,
-    fun S u x y h k => by simp⟩⟩
+  | zero =>
+    exact ⟨⟨fun _ => 0, continuous_const, monotone_const, rfl,
+      fun _ _ => by simp, fun _ _ _ _ _ _ => by simp⟩⟩
   | succ n i =>
     obtain ⟨e, h, j⟩ := uniform_distance_bound a b v (half_pos d)
     obtain ⟨p⟩ := i (lt_min h (half_pos d))

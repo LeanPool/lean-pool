@@ -41,7 +41,7 @@ private def dLine (side : Side) (x : Cyl) (t : ℝ) :=
   diffWithin (Function.uncurry line) (slab side ×ˢ Icc 0 1) (x,t)
 
 private theorem dLine_towards (hx : x ∈ slab side)
-    {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) (v : TangentFiber Cyl) (w : ℝ) :
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (v : TangentFiber Cyl) (w : ℝ) :
     (dLine side x t (v,w)).2 = v.2 := by
   have ha : (x,t) ∈ slab side ×ˢ Icc (0:ℝ) 1 := ⟨hx,ht⟩
   have hd : UniqueDiffOnLeaves (slab side ×ˢ Icc (0:ℝ) 1) :=
@@ -80,7 +80,7 @@ does not contribute. -/
 private theorem component (hz : P0.SmoothConfigOn 6 z (slab side)) (hx : x ∈ slab side)
     (v : TangentFiber Cyl)
     (hcurv : ∀ t ∈ Icc 0 1, P0.adjointGaugeBundle.curvatureWithin z.A (slab side) (line x t)
-      ![dLine side x t (0,1), dLine side x t (v,0)] = 0) :
+      ![dLine side x t (0, 1), dLine side x t (v, 0)] = 0) :
     (temp side z).A x v = z.A (0,x.2) (0,v.2) := by
   let A₁ := Connection.pullWithin (fun y => line y 1) (slab side) z.A
   let A₀ := Connection.pullWithin (fun y => line y 0) (slab side) z.A
@@ -117,7 +117,7 @@ public theorem normal_temp (hz : P0.SmoothConfigOn 6 z (slab side)) (hx : x ∈ 
 public theorem size_zero {θ : TorusAngles} (hz : P0.SmoothConfigOn 6 z (slab side))
     (hv : ∀ x ∈ slab side, z.v x = 0)
     (hflat : ∀ x ∈ slab side, P0.adjointGaugeBundle.curvatureWithin z.A (slab side) x = 0)
-    (htrace : ∀ y, (pack (z (0,y))).tan = flatReference θ) :
+    (htrace : ∀ y, (pack (z (0, y))).tan = flatReference θ) :
     size side θ z = 0 := by
   rw [size_eq hz]
   refine amplitude_zero (fun x hx => ?_)

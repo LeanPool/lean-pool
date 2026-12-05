@@ -64,8 +64,9 @@ lemma tile_smaller (x : Simplex X n) (u v : Set (Δ n)) (uo : IsOpen u) (vo : Is
   (a : MapsTo x u A) (b : MapsTo x v B) : ∀ᶠ t in atTop, (iterateSubdivision t).f (basis x)∈
     ((supportedComplex k A).plus (supportedComplex k B)).S := by
  cases n with
- | zero => exact Eventually.of_forall fun t => (supportedComplex k A).left_le_sum
-   (supportedComplex k B) _ (supported_degree_zero _)
+ | zero =>
+   exact Eventually.of_forall fun _ =>
+     (supportedComplex k A).left_le_sum (supportedComplex k B) _ (supported_degree_zero _)
  | succ n =>
    let c : Bool → Set _ | false => u | true => v
    have P : ∀ i, IsOpen (c i) := Bool.rec uo vo
@@ -107,14 +108,17 @@ def eventuallySmall (A B : Set X) : Submodule k (ChainGroup k X n) where
  zero_mem' := Eventually.of_forall fun t => by rw [map_zero]; exact Submodule.zero_mem _
  add_mem' {x y} p q := (Filter.Eventually.and p q).mono fun t ⟨p, q⟩ =>
    by rw [map_add]; exact Submodule.add_mem _ p q
- smul_mem' a x p := Filter.Eventually.mono p fun t w => by rw [map_smul]; exact
-   Submodule.smul_mem _ a w
+ smul_mem' a _ p := Filter.Eventually.mono p fun _ w => by
+   rw [map_smul]
+   exact Submodule.smul_mem _ a w
 
 lemma eventually_small_chain {x : ChainGroup k X n}
     (p : SupportedIn (interior A ∪ interior B) x) : ∀ᶠ t in atTop,
-  (iterateSubdivision t).f x ∈ ((supportedComplex k A).plus (supportedComplex k B)).S :=
- (show x ∈ eventuallySmall A B from supported_le_of_generators _ (L :=
-   eventuallySmall ..) (fun y h => (eventually_small_basis y h)) p)
+  (iterateSubdivision t).f x ∈ ((supportedComplex k A).plus (supportedComplex k B)).S := by
+  change x ∈ eventuallySmall A B
+  apply supported_le_of_generators _ (L := eventuallySmall A B) _ p
+  intro y hy
+  exact eventually_small_basis y hy
 end SmallChains
 end AlgebraicTopology.AugmentedSingular.Subdivide
 

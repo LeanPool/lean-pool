@@ -23,12 +23,12 @@ variable {X Y : Type}
  [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y]
 
 /-- A diffeomorphism realized by a smooth isotopy with a common compact support. -/
-def IsAmbientIsotopyEnd (e:X≃ₜX)(U:Set X):Prop:=
+def IsAmbientIsotopyEnd (e : X ≃ₜ X) (U : Set X):Prop:=
  ∃ p : ℝ×X → X, IsDiffeomorphism (track p) ∧
            (∀ x, p (0, x) = x) ∧ (∀ x, p (1, x) = e x) ∧
            ∃ K, IsCompact K ∧ K ⊆ U ∧ ∀ t : ℝ,∀ x ∉ K, p (t, x) = x
 
-variable {e d:X≃ₜX}{U V:Set X}
+variable {e d : X ≃ₜ X} {U V : Set X}
 
 lemma IsAmbientIsotopyEnd.diffeo (a : IsAmbientIsotopyEnd e U) : IsDiffeomorphism ⇑e := by
  obtain ⟨p, h, _, r, _⟩ := a
@@ -82,9 +82,8 @@ lemma IsAmbientIsotopyEnd.fixed_outside (a : IsAmbientIsotopyEnd e U) :∀ x ∉
 lemma IsAmbientIsotopyEnd.mapsTo_support (a : IsAmbientIsotopyEnd e U) : MapsTo (⇑e) U U :=
  fun _ h => by_contra fun m => m (e.injective (a.fixed_outside _ m).symm ▸ h)
 
-lemma IsAmbientIsotopyEnd.germ (a:IsAmbientIsotopyEnd e U): (⇑e)=ᶠ[𝓝ˢ Uᶜ]id:=by
+lemma IsAmbientIsotopyEnd.germ (a : IsAmbientIsotopyEnd e U) : (⇑e)=ᶠ[𝓝ˢ Uᶜ]id:=by
  obtain ⟨K, k, i, w⟩ := a.trim
-
  exact mem_of_superset (k.isClosed.isOpen_compl.mem_nhdsSet.mpr (compl_subset_compl.mpr i)) w
 /-- An ambient isotopy whose final diffeomorphism carries the prescribed germs and fixes P. -/
 def AmbientIsotopicOn (f g : Y → X) (K : Set Y) (U P : Set X) : Prop :=
@@ -105,9 +104,9 @@ lemma AmbientIsotopicOn.trans (a : AmbientIsotopicOn f g K U P)
     ((w.fun_comp ⇑d).trans k)⟩
 
 lemma AmbientIsotopicOn.congrNear
-    (e:f=ᶠ[𝓝ˢ K]g):AmbientIsotopicOn f g K U P:=⟨_,IsAmbientIsotopyEnd.refl U,fun _ _=>rfl,e⟩
+    (e : f =ᶠ[𝓝ˢ K] g):AmbientIsotopicOn f g K U P:=⟨_,IsAmbientIsotopyEnd.refl U,fun _ _=>rfl,e⟩
 
-lemma AmbientIsotopicOn.weaken {L : Set Y} {P': Set X} (a : AmbientIsotopicOn f g K U P)
+lemma AmbientIsotopicOn.weaken {L : Set Y} {P' : Set X} (a : AmbientIsotopicOn f g K U P)
     (k : L ⊆ K) (i : U ⊆ V) (p : P' ⊆ P) : AmbientIsotopicOn f g L V P' :=
  let ⟨e, b, t, v⟩ := a; ⟨e, b.weaken i, t.mono p,
    v.filter_mono (nhdsSet_mono k)⟩

@@ -68,38 +68,60 @@ lemma expandedCoord_nonneg (x : expansionDomain (scaledRadius n)) (i) :
 The radial map continuous map of type `C(expansionDomain (scaledRadius n), DomainSimplex n)`.
 -/
 def radialMap (n) : C(expansionDomain (scaledRadius n), DomainSimplex n) := by
- refine ⟨fun x => ⟨expandedCoordinate x, expandedCoord_nonneg x,?_⟩,
-   Continuous.subtype_mk ?_ _⟩; unfold expandedCoordinate; simp_rw [Finset.sum_add_distrib,
-   ← Finset.mul_sum, Finset.sum_sub_distrib, simplexSet.sum_eq_one]; simp only
-   [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_add,
-   Nat.cast_one, mul_reciprocal_card, sub_self, mul_zero, add_zero]
- -- coercion V x i maybe complicated
- apply continuous_pi; intro i; exact continuous_const.add ((continuous_snd.comp
-   continuous_subtype_val).mul ((((continuous_apply i).comp continuous_subtype_val).comp
-   (continuous_fst.comp continuous_subtype_val)).sub continuous_const))
+  refine ⟨fun x => ⟨expandedCoordinate x, expandedCoord_nonneg x, ?_⟩,
+    Continuous.subtype_mk ?_ _⟩
+  · unfold expandedCoordinate
+    simp_rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib,
+      simplexSet.sum_eq_one]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_add,
+      Nat.cast_one, mul_reciprocal_card, sub_self, mul_zero, add_zero]
+  · apply continuous_pi
+    intro i
+    exact continuous_const.add ((continuous_snd.comp continuous_subtype_val).mul
+      ((((continuous_apply i).comp continuous_subtype_val).comp
+        (continuous_fst.comp continuous_subtype_val)).sub continuous_const))
 
 lemma core_eq {t : DomainSimplex n} : t ∈ Faces.boundary n ↔ minCoordinate t = 0 := by
- constructor; rintro ⟨i, v⟩; exact le_antisymm ((minCoordinate_le t i).trans_eq v)
-   (minCoordinate_nonneg t); intro k; obtain ⟨i,-, v⟩ := Finset.exists_mem_eq_inf'
-   Finset.univ_nonempty fun i => t i; exact ⟨i, v.symm.trans k⟩
-lemma minCoordinate_expand (x : expansionDomain (scaledRadius n)) : minCoordinate
-    (radialMap n x) = c + x.val.2*(minCoordinate x.val.1 - c) := by
- obtain ⟨i,-, t⟩ := Finset.exists_mem_eq_inf' Finset.univ_nonempty fun i =>
-   x.val.1 i; apply le_antisymm; exact (minCoordinate_le (radialMap n x) i).trans_eq (by rw
-   [show minCoordinate x.val.1 = x.val.1 i from t]; rfl)
- apply Finset.le_inf'; intro i _; change _ ≤ c+ _; apply add_le_add; exact le_rfl; exact
-   mul_le_mul_of_nonneg_left (sub_le_sub_right (minCoordinate_le x.val.1 i) _)
-   (zero_le_one.trans x.prop.1)
--- simplex with marked boundary
+  constructor
+  · rintro ⟨i, v⟩
+    exact le_antisymm ((minCoordinate_le t i).trans_eq v) (minCoordinate_nonneg t)
+  · intro h
+    obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_inf' Finset.univ_nonempty fun i => t i
+    exact ⟨i, hi.symm.trans h⟩
+
+lemma minCoordinate_expand (x : expansionDomain (scaledRadius n)) :
+    minCoordinate (radialMap n x) = c + x.val.2 * (minCoordinate x.val.1 - c) := by
+  obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_inf' Finset.univ_nonempty fun i => x.val.1 i
+  apply le_antisymm
+  · apply (minCoordinate_le (radialMap n x) i).trans_eq
+    rw [show minCoordinate x.val.1 = x.val.1 i from hi]
+    rfl
+  · apply Finset.le_inf'
+    intro i _
+    change _ ≤ c + _
+    exact add_le_add_right
+      (mul_le_mul_of_nonneg_left (sub_le_sub_right (minCoordinate_le x.val.1 i) _)
+        (zero_le_one.trans x.prop.1)) _
+
 variable (n) in
-def radialExpansion  : RadialExpansion (Faces.boundary n) := by
- refine ⟨scaledRadius n, scaledRadius_le, gauge_nonneg,?_, radialMap n,?_,?_⟩; ext x; rw
-   [core_eq]; change _ ↔ 1 - F*minCoordinate x = 1; exact ⟨fun y => by rw [y, mul_zero, sub_zero],
-   fun h => (mul_eq_zero.mp (sub_eq_self.mp h)).resolve_left vertex_count_pos.ne'⟩
- · intro x; apply DFunLike.ext; intro i; change c+ 1*(x i - c) = x i; ring
- intro x; change 1 - F*minCoordinate (radialMap n x) = _*(1 - F*minCoordinate x.val.1); rw
-   [minCoordinate_expand x, mul_add, mul_reciprocal_card (n := n), mul_left_comm F, mul_sub,
-   mul_reciprocal_card]; ring
+/-- Radial expansion from the barycenter, with the simplex boundary as the rim. -/
+def radialExpansion : RadialExpansion (Faces.boundary n) := by
+  refine ⟨scaledRadius n, scaledRadius_le, gauge_nonneg, ?_, radialMap n, ?_, ?_⟩
+  · ext x
+    rw [core_eq]
+    change _ ↔ 1 - F * minCoordinate x = 1
+    exact ⟨fun hy => by rw [hy, mul_zero, sub_zero],
+      fun h => (mul_eq_zero.mp (sub_eq_self.mp h)).resolve_left vertex_count_pos.ne'⟩
+  · intro x
+    apply DFunLike.ext
+    intro i
+    change c + 1 * (x i - c) = x i
+    ring
+  · intro x
+    change 1 - F * minCoordinate (radialMap n x) = _ * (1 - F * minCoordinate x.val.1)
+    rw [minCoordinate_expand x, mul_add, mul_reciprocal_card (n := n), mul_left_comm F, mul_sub,
+      mul_reciprocal_card]
+    ring
 end Simplex
 
 -- push a RadialExpansion via homeomorphism
@@ -120,34 +142,48 @@ abbrev endpoints : Set (↥I) := {0, 1}
 def interval : RadialExpansion endpoints :=
     RadialExpansion.pull SingularChains.Paths.intervalHomeomorph.symm (Simplex.radialExpansion
       1) (by
- ext x; obtain ⟨x, rfl⟩ := SingularChains.Paths.intervalHomeomorph.surjective x; simp only
-   [mem_insert_iff, mem_singleton_iff, Set.mem_preimage, Homeomorph.symm_apply_apply]; rw [show
-   (0 :↥I) = SingularChains.Paths.intervalHomeomorph (vertex 0) from rfl, show (1 :↥I)
-   = SingularChains.Paths.intervalHomeomorph (vertex 1) from rfl]; simp only
-   [EmbeddingLike.apply_eq_iff_eq]; constructor; rintro (rfl|rfl); exact ⟨1, rfl⟩; exact ⟨0, rfl⟩
- rintro ⟨i, v⟩; obtain ⟨y, q⟩ := (Faces.mem_range_facet x i).2 v; have
-   : Subsingleton (DomainSimplex 0) := inferInstanceAs (Subsingleton ↥(simplexSet (Fin 1))); rw
-   [← q, Subsingleton.elim y (vertex 0), face_vertex]; fin_cases i; exact Or.inr rfl; exact
-   Or.inl rfl)
+      ext x
+      obtain ⟨x, rfl⟩ := SingularChains.Paths.intervalHomeomorph.surjective x
+      simp only [mem_insert_iff, mem_singleton_iff, Set.mem_preimage, Homeomorph.symm_apply_apply]
+      rw [show (0 : ↥I) = SingularChains.Paths.intervalHomeomorph (vertex 0) from rfl,
+        show (1 : ↥I) = SingularChains.Paths.intervalHomeomorph (vertex 1) from rfl]
+      simp only [EmbeddingLike.apply_eq_iff_eq]
+      constructor
+      · rintro (rfl | rfl)
+        · exact ⟨1, rfl⟩
+        · exact ⟨0, rfl⟩
+      · rintro ⟨i, v⟩
+        obtain ⟨y, q⟩ := (Faces.mem_range_facet x i).2 v
+        have : Subsingleton (DomainSimplex 0) :=
+          inferInstanceAs (Subsingleton ↥(simplexSet (Fin 1)))
+        rw [← q, Subsingleton.elim y (vertex 0), face_vertex]
+        fin_cases i
+        · exact Or.inr rfl
+        · exact Or.inl rfl)
+
 lemma closed (p : RadialExpansion U) : IsClosed U :=
     p.rim ▸ isClosed_eq p.gauge.continuous continuous_const
 lemma extend_homotopy (p : RadialExpansion U) (f : C(X, Y)) (g : C(I × U, Y))
     (t : ∀ x : U, f x.val = g (0, x)) : ∃ H : C(I × X, Y), (∀ x : X, H (0, x) = f x) ∧ ∀ x :
     I× U, H (x.1, x.2.val) = g x := by
- let L : Set (relativeCylinder U) := {x| x.val.1 = 0}; let Z : Set (relativeCylinder U) :=
-   {x| x.val.2 ∈ U}; let y (x : L) := f x.val.val.2; let k (x : Z) := g (x.val.val.1,
-   (⟨x.val.val.2, x.prop⟩ : U)); let w (x : Z) := x.val.val; have C
-   : IsClosed (relativeCylinder U) := by unfold relativeCylinder; exact (isClosed_eq
-   continuous_fst continuous_const).union ((p.closed).preimage continuous_snd)
- obtain ⟨H,Y,W⟩:= paste_closed (U:=L) (V:=Z) (isClosed_eq (by fun_prop) continuous_const)
-   ((p.closed).preimage (continuous_snd.comp continuous_subtype_val)) (eq_univ_of_forall (fun
-   x=> x.prop)) (ContinuousMap.mk y (by unfold y; fun_prop)) ⟨k,by unfold k; fun_prop⟩ (by intro
-   x a b; exact (t (⟨x.val.2,b⟩:U)).trans (congrArg g (Prod.ext a.symm rfl)))
- refine ⟨H.comp p.retraction,?_ ,?_⟩; intro x; rw [ContinuousMap.comp_apply, p.retreat_rim (x :=
-   (0, x)) (Or.inl rfl)]; exact Y (⟨⟨(0, x), Or.inl rfl⟩, rfl⟩ : L)
- -- ordering trailing goals
- intro x; rw [ContinuousMap.comp_apply,p.retreat_rim (x:=(x.1,x.2.val)) (Or.inr x.2.prop)];
-   exact W (⟨⟨(x.1,x.2.val),Or.inr x.2.prop⟩,x.2.prop⟩:Z)
+  let L : Set (relativeCylinder U) := {x | x.val.1 = 0}
+  let Z : Set (relativeCylinder U) := {x | x.val.2 ∈ U}
+  let y (x : L) := f x.val.val.2
+  let k (x : Z) := g (x.val.val.1, (⟨x.val.val.2, x.prop⟩ : U))
+  have hL : IsClosed L := isClosed_eq (by fun_prop) continuous_const
+  have hZ : IsClosed Z := p.closed.preimage (continuous_snd.comp continuous_subtype_val)
+  have cover : L ∪ Z = univ := eq_univ_of_forall (fun x => x.prop)
+  obtain ⟨H, on_bottom, on_rim⟩ := paste_closed hL hZ cover
+    ⟨y, by unfold y; fun_prop⟩ ⟨k, by unfold k; fun_prop⟩ (by
+      intro x a b
+      exact (t (⟨x.val.2, b⟩ : U)).trans (congrArg g (Prod.ext a.symm rfl)))
+  refine ⟨H.comp p.retraction, ?_, ?_⟩
+  · intro x
+    rw [ContinuousMap.comp_apply, p.retreat_rim (x := (0, x)) (Or.inl rfl)]
+    exact on_bottom (⟨⟨(0, x), Or.inl rfl⟩, rfl⟩ : L)
+  · intro x
+    rw [ContinuousMap.comp_apply, p.retreat_rim (x := (x.1, x.2.val)) (Or.inr x.2.prop)]
+    exact on_rim (⟨⟨(x.1, x.2.val), Or.inr x.2.prop⟩, x.2.prop⟩ : Z)
 end RadialExpansion
 end
 end AlgebraicTopology.SimplexHomotopy

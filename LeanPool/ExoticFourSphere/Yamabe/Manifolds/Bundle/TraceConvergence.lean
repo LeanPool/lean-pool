@@ -38,7 +38,7 @@ variable {w : I → Configuration Cyl} {w₀ : Configuration Cyl} {s : Set Cyl}
 
 theorem ConfigConvergesOn.trace_cyl (h : (1 : Bundle Cyl SpinGaugeGroup).ConfigConvergesOn l ⊤ w
   w₀ s)
-    (_hs : UniqueDiffOnLeaves s) (hseam : ∀ y, (0,y) ∈ s) :
+    (_hs : UniqueDiffOnLeaves s) (hseam : ∀ y, (0, y) ∈ s) :
     ∃ (v : I → TangentialTrace) (v₀ : TangentialTrace), Tendsto v l (𝓝 v₀) ∧
       ⇑v₀ = (fun y => (pack (w₀ (0,y))).tan) ∧
       ∀ᶠ i in l, ⇑(v i) = (fun y => (pack (w i (0,y))).tan) := by

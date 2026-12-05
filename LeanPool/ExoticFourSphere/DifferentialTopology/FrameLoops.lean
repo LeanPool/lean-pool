@@ -25,7 +25,7 @@ variable {X Y Z : Type}
 
 variable {K L P : Set X} {U : Set Y} {V : Set Z} {f g : X → Y} {s r : X → Z}
 
-lemma HomotopicOn.intro (a : ℝ×X → Y)
+lemma HomotopicOn.intro (a : ℝ × X → Y)
    (c : ContinuousOn a (timeInterval ×ˢ K))
    (m : MapsTo a (timeInterval ×ˢ K) U)
    (l : EqOn (fun x => a (0, x)) f K) (r : EqOn (fun x => a (1, x)) g K) :
@@ -72,13 +72,13 @@ variable {E F H : Type}
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
  [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
 
-omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F][FiniteDimensional ℝ H] in
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ H] in
 lemma cont_glmix :
    ContinuousOn (fun t:(F→L[ℝ] H) × (E →L[ℝ] F) =>t.1 ∘L t.2) (isomorphismLocus F H×ˢ
      isomorphismLocus E F):=by
  fun_prop
 
-omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F][FiniteDimensional ℝ H] in
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ H] in
 lemma maps_glmix :
    MapsTo (fun t:(F→L[ℝ] H) × (E →L[ℝ] F) =>t.1 ∘L t.2) (isomorphismLocus F H×ˢ isomorphismLocus
      E F) (isomorphismLocus E H):=
@@ -86,14 +86,14 @@ lemma maps_glmix :
 
 lemma cont_glinv : ContinuousOn ContinuousLinearMap.inverse (isomorphismLocus E F) :=
  fun _ w => (smoothAt_inv_iso w).continuousAt.continuousWithinAt
-omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F][FiniteDimensional ℝ H] in
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ H] in
 lemma maps_glinv : MapsTo ContinuousLinearMap.inverse (isomorphismLocus E F) (isomorphismLocus F
   E) :=
  fun _ w => (mem_isomorphismLocus.mp w).inverse
 
-variable {d₁ e₁:X→F→L[ℝ] H}{d₂ e₂:X→E→L[ℝ] F}
+variable {d₁ e₁ : X → F →L[ℝ] H} {d₂ e₂ : X → E →L[ℝ] F}
 
-omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F][FiniteDimensional ℝ H] in
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ H] in
 lemma HomotopicOn.composeLinearMap (a : HomotopicOn d₁ e₁ K (isomorphismLocus F H) P)
     (b : HomotopicOn d₂ e₂ K (isomorphismLocus E F) P) :
    HomotopicOn (fun x=>d₁ x ∘L d₂ x) (fun x=>e₁ x ∘L e₂ x) K (isomorphismLocus E H) P:=
@@ -103,7 +103,7 @@ lemma HomotopicOn.inverseLinearMap (a : HomotopicOn d₁ e₁ K (isomorphismLocu
     HomotopicOn (fun x => (d₁ x).inverse) (fun x => (e₁ x).inverse) K (isomorphismLocus H F) P :=
  a.join cont_glinv maps_glinv
 
-omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F][FiniteDimensional ℝ H] in
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ H] in
 lemma NullhomotopicIn.composeLinearMap (a : NullhomotopicIn (isomorphismLocus F H) d₁ K)
     (b : NullhomotopicIn (isomorphismLocus E F) d₂ K) :
     NullhomotopicIn (isomorphismLocus E H) (fun x=>d₁ x ∘L d₂ x) K:=
@@ -114,13 +114,14 @@ lemma NullhomotopicIn.inverseLinearMap (a : NullhomotopicIn (isomorphismLocus F 
 variable {J : Type}
  [NormedAddCommGroup J] [NormedSpace ℝ J]
 
-omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F][FiniteDimensional ℝ H] in
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ H] in
 lemma _root_.ExoticFourSphere.DifferentialTopology.prodMap
-  {A:E→L[ℝ] F}{B:H→L[ℝ] J}(i:A.IsInvertible)(j:B.IsInvertible):(A.prodMap B).IsInvertible:=
+  {A : E →L[ℝ] F} {B : H →L[ℝ] J} (i : A.IsInvertible)(j : B.IsInvertible) :
+    (A.prodMap B).IsInvertible :=
  by obtain ⟨a, rfl⟩ := i; obtain ⟨b, rfl⟩ := j; exact ⟨a.prodCongr b, rfl⟩
 
-omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F][FiniteDimensional ℝ H] in
-lemma HomotopicOn.prodMapLinearMap {p q:X→H →L[ℝ] J}
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ H] in
+lemma HomotopicOn.prodMapLinearMap {p q : X → H →L[ℝ] J}
    (a : HomotopicOn d₂ e₂ K (isomorphismLocus E F) P) (b : HomotopicOn p q K (isomorphismLocus H
      J) P) :
     HomotopicOn (fun x => (d₂ x).prodMap (p x)) (fun x => (e₂ x).prodMap (q x)) K
@@ -128,7 +129,7 @@ lemma HomotopicOn.prodMapLinearMap {p q:X→H →L[ℝ] J}
  (a.sep b).join ((ContinuousLinearMap.prodMapL ℝ E F H J).continuous.continuousOn)
       fun _ w => DifferentialTopology.prodMap (mem_isomorphismLocus.mp w.1) w.2
 
-variable {p q:X→E→L[ℝ] E}
+variable {p q : X → E →L[ℝ] E}
 lemma HomotopicOn.detSign_eq (h : HomotopicOn p q K (isomorphismLocus E E) P) {x : X}
     (v : x ∈ K) : detSign (p x) = detSign (q x) := by
  obtain ⟨a, c⟩ := h
@@ -137,8 +138,9 @@ lemma HomotopicOn.detSign_eq (h : HomotopicOn p q K (isomorphismLocus E E) P) {x
    (by fun_prop) (s := timeInterval) (fun _ j => ⟨j, v⟩))) (fun _ i => c.mapsTo ⟨i,
      v⟩) zero_mem_timeInterval one_mem_timeInterval
 
-lemma NullhomotopicIn.homotopic_const (n:NullhomotopicIn (isomorphismLocus E E) p K){A:E→L[ℝ] E}
-    (a:A.IsInvertible)
+lemma NullhomotopicIn.homotopic_const (n : NullhomotopicIn (isomorphismLocus E E) p K)
+    {A : E →L[ℝ] E}
+    (a : A.IsInvertible)
    {x : X} (v : x ∈ K) (d : detSign (p x) = detSign A) : HomotopicOn p (fun _ =>
      A) K (isomorphismLocus E E) := by
  obtain ⟨_, b, h⟩ := n

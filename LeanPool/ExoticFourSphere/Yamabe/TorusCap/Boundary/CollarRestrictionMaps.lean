@@ -162,7 +162,7 @@ theorem configurationSplitting_injective : Function.Injective (configurationSpli
   apply variationSplitting_injective h
   rw [map_zero]
   change (configurationSplitting g b m).contLinear (x -ᵥ y) = _
-  rw [ContinuousAffineMap.contLinear_map_vsub, e, vsub_self]
+  rw [ContinuousAffineMap.contLinear_apply_vsub, e, vsub_self]
 
 theorem mem_range_configurationSplitting_iff
     (x : ConfigurationSpace b.left.bundle m × ConfigurationSpace b.right.bundle m) :
@@ -183,8 +183,8 @@ theorem mem_range_configurationSplitting_iff
       refine (mem_range_variationSplitting_iff h _).mpr fun i hi => ?_
       change (configurationJets g.leftTube b.left m i).contLinear (x.1 -ᵥ a.1) =
         (configurationJets g.rightTube b.right m i).contLinear (x.2 -ᵥ a.2)
-      rw [ContinuousAffineMap.contLinear_map_vsub,
-          ContinuousAffineMap.contLinear_map_vsub, hx i hi, forward o i hi]
+      rw [ContinuousAffineMap.contLinear_apply_vsub,
+          ContinuousAffineMap.contLinear_apply_vsub, hx i hi, forward o i hi]
     obtain ⟨y, hy⟩ := hx'
     refine ⟨y +ᵥ o, ?_⟩
     rw [ContinuousAffineMap.map_vadd]

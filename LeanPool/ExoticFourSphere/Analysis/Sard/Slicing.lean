@@ -25,7 +25,7 @@ lemma eventually_surjective_fderiv {f : E → F} {x} (p : ContDiffAt ℝ ∞ f x
  obtain ⟨K, j⟩ := (fderiv ℝ f x).exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr h)
  have A : ContinuousAt (fun y => (fderiv ℝ f y).comp K) x :=
    (((p.fderiv_right (m :=∞) (by simp)).clm_comp contDiffAt_const).continuousAt)
- have := FiniteDimensional.complete ℝ F
+ have := FiniteDimensional.completeSpace ℝ F
  have R := ContinuousLinearEquiv.nhds (ContinuousLinearEquiv.refl ℝ F)
  have W : ∀ᶠ T in 𝓝 ((fderiv ℝ f x).comp K), T.IsInvertible := j ▸ R
  filter_upwards [A.eventually W] with y ⟨e, k⟩
@@ -45,7 +45,7 @@ lemma isCompact_inter_criticalPoints {T U : Set E} (c : IsCompact T) (u : T ⊆ 
  exact b.2.2 w
 open Metric
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-lemma criticalPoint_slice {S : Set (ℝ × E)} (o : IsOpen S) (f : ℝ×E → ℝ×F)
+lemma criticalPoint_slice {S : Set (ℝ × E)} (o : IsOpen S) (f : ℝ × E → ℝ × F)
     (k : ∀ x ∈ S, ContDiffAt ℝ ∞ f x) (p : ∀ x ∈ S, (f x).1 = x.1)
     (I : ℝ) (x : E) (h : (I, x) ∈ criticalPoints f S) :
     x ∈ criticalPoints (fun y => (f (I, y)).2) (Prod.mk I ⁻¹' S) := by
@@ -76,7 +76,7 @@ section
 variable [MeasurableSpace F] [BorelSpace F]
 lemma measure_criticalValues_of_preserves_fst
  (H : SardProperty E F)
- {ν : Measure (ℝ×F)} [IsAddHaarMeasure ν] (f : ℝ×E → ℝ×F) (S : Set (ℝ×E)) (o : IsOpen S)
+ {ν : Measure (ℝ × F)} [IsAddHaarMeasure ν] (f : ℝ × E → ℝ × F) (S : Set (ℝ × E)) (o : IsOpen S)
     (k : ∀ x ∈ S, ContDiffAt ℝ ∞ f x) (p : ∀ x ∈ S, (f x).1 = x.1) : ν (f '' criticalPoints f S)
       = 0 := by
  classical

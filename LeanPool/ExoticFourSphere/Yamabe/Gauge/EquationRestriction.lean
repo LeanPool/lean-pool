@@ -202,7 +202,7 @@ theorem Regular.contLinear_pullbackConfig_val (hr : r.Regular) (m : ℕ) [HighOr
       x.val) := by
   rw [← diff_rawX (r := r) (0 : ConfigurationSpace B₂ m) x, zero_add]
   have h : (r.pullbackConfig m).contLinear x = r.pullbackConfig m x - r.pullbackConfig m 0 := by
-    simpa only [vsub_eq_sub, sub_zero] using (r.pullbackConfig m).contLinear_map_vsub x 0
+    simpa only [vsub_eq_sub, sub_zero] using (r.pullbackConfig m).contLinear_apply_vsub x 0
   rw [h, ← config_sub_config, Regular.config_pullbackConfig hr, Regular.config_pullbackConfig hr]
   rfl
 
@@ -247,13 +247,11 @@ private lemma exists_pullbackGauge (hr : r.Regular) (m : ℕ) [HighOrder m] :
     have hu : (B₂.pull r.f).MixedMap B₁ ⊤ m (fun _ => r.u) g p :=
       Bundle.SmoothBundleMapAt.mixedMapWithin (hr.hsm p)
     exact (hu.mul (hv.pull (hr.sm p) (hr.bij p).surjective)).mul hu.inv
-
   let F (g : SobolevGaugeGroup B₂ m) := SobolevGaugeGroup.pack B₁ m (raw g)
   have lift (g) := (SobolevGaugeGroup.hMixW_iff B₁ m (.of_forall hrot)).mp (mix g)
   have smooth : Smooth ⊤ F := fun g => (lift g).2
   have val (g) : (F g).val = raw g :=
     SobolevGaugeGroup.val_pack ((lift g).1.self_of_nhdsWithin (Set.mem_insert _ _))
-
   have mul (g h) : F (g * h) = F g * F h := by
     apply SobolevGaugeGroup.val_injective
     rw [SobolevGaugeGroup.val_mul, val, val, val]

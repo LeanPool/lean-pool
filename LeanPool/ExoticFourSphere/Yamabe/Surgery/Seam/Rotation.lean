@@ -163,7 +163,8 @@ private theorem liftPanel_smooth (b : Bool) {x : B} (hx : x ∈ D) :
     unfold baseline
     cases b
     · exact contDiffAt_const
-    · exact ContDiffAt.sum (fun j _ =>
+    · simp only [↓reduceIte]
+      exact ContDiffAt.sum (fun j _ =>
         (window_smooth.contDiffAt.comp x (contDiffAt_toSeam j hx).fst).mul contDiffAt_const)
   exact h.add (ContDiffAt.sum (fun i _ =>
     (window_smooth.contDiffAt.comp x (contDiffAt_toCuff i hx).fst).mul

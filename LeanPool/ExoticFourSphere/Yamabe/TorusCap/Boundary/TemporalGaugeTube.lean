@@ -225,7 +225,7 @@ public theorem GaugeEquivalence.size_eq_of_reference (h : GaugeEquivalence side 
 
 public theorem GaugeEquivalence.size_eq_of_start (h : GaugeEquivalence side k z z') (θ
   : TorusAngles)
-    (h1 : ∀ y, k (0,y) = 1) :
+    (h1 : ∀ y, k (0, y) = 1) :
     size side θ z' = size side θ z := by
   have he : seamG k = 1 := by
     funext y
@@ -237,7 +237,7 @@ public theorem GaugeEquivalence.size_eq_of_start (h : GaugeEquivalence side k z 
 No assumption on action on references. -/
 public theorem GaugeEquivalence.same_size (h : GaugeEquivalence side k z z')
     {g : Cyl → SpinGaugeGroup} {z'' : Configuration Cyl} (h' : GaugeEquivalence side g z z'')
-    (he : ∀ y, k (0,y) = g (0,y)) (θ : TorusAngles) :
+    (he : ∀ y, k (0, y) = g (0, y)) (θ : TorusAngles) :
     size side θ z' = size side θ z'' := by
   have hs : seamG k = seamG g := funext fun y => congrArg SpinGaugeGroup.vert (he y)
   have hw {s : ℝ} (hs' : s ∈ times side) :
@@ -287,7 +287,7 @@ variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {z : Configu
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 public theorem cut_regular
-    (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t) {n : ℕ∞}
+    (ht : t.Regular) (hw : 1 / 8 < t.width) (hB : B.Compatible t) {n : ℕ∞}
     (hz : ∀ x ∈ core t, B.bundle.SmoothConfigAt n z x) :
     P0.SmoothConfigOn n (cutConfig t B z) (slab t.side) := by
   intro p hp
@@ -306,7 +306,7 @@ public theorem cut_v_zero (hv : ∀ x ∈ core t, z.v x = 0) :
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 public theorem cut_flat
-    (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
+    (ht : t.Regular) (hw : 1 / 8 < t.width) (hB : B.Compatible t)
     (hz : ∀ x ∈ core t, B.bundle.SmoothConfigAt 6 z x)
     (hflat : ∀ x ∈ core t, B.bundle.adjointGaugeBundle.curvature z.A x = 0) :
     ∀ x ∈ slab t.side, P0.adjointGaugeBundle.curvatureWithin (cutConfig t B z).A (slab t.side) x
@@ -321,7 +321,6 @@ public theorem cut_flat
   rw [curvatureWithin_mono_of_mem_nhdsWithin hx (ud_slab _) t.uniqueDiffOnLeaves_domain
     (mem_of_superset self_mem_nhdsWithin (slab_subset_domain hw)) hp0
     ((xw_cutConfig_iff ht hB hxd).mpr hzs).A]
-
   -- On the tube domain, cut is gauge-change after pulling back.
   let q := B.bundle.adjointGaugeBundle.pull t.embedding
   let A := Connection.pullWithin t.embedding t.domain z.A
@@ -351,7 +350,7 @@ public theorem cut_flat
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 public theorem via_cut
-    (ht : t.Regular) (hw : 1/8 < t.width) (hB : B.Compatible t)
+    (ht : t.Regular) (hw : 1 / 8 < t.width) (hB : B.Compatible t)
     {U : Set X} (hU : IsOpen U) (hcore : core t ⊆ U)
     (hz : ∀ x ∈ core t, B.bundle.SmoothConfigAt 6 z x)
     {g : X → SpinGaugeGroup} (hg : B.bundle.GaugeOn B.bundle 7 g U) :

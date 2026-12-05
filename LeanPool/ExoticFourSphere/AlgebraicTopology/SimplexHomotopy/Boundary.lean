@@ -126,7 +126,7 @@ omit [CompactSpace Y] [T2Space Y] in
 lemma coverMap_apply (p : DomainSimplex n) (z : Y) (i) (t : i ∈ U) : coverMap U (z, ⟨i, t⟩, p) =
     (z, (⟨facet i p, facet_mem_union i t p⟩ : faceUnion U)) := rfl
 omit [CompactSpace Y] [T2Space Y] in
-lemma coverMap_val (x : Y ×(U × DomainSimplex n)) : coverMap U x =
+lemma coverMap_val (x : Y × (U × DomainSimplex n)) : coverMap U x =
     (x.1, (⟨facet x.2.1.val x.2.2, facet_mem_union _ x.2.1.prop x.2.2⟩ : faceUnion U)) := rfl
 /-- The family map continuous map of type `C(Y × (U × DomainSimplex n), X)`. -/
 def familyMap (f : Fin (n + 2) → C(Y × DomainSimplex n, X)) : C(Y × (U × DomainSimplex n), X) := by
@@ -149,8 +149,8 @@ lemma factorsThrough_cover (f : Fin (n + 2) → C(Y × DomainSimplex n, X))
 theorem descend_cover (G : C(Y × (U × DomainSimplex n), X))
     (k : FactorsThrough G (coverMap U)) : ∃ H : C(Y× faceUnion U, X), H.comp (coverMap U) = G :=
     ⟨(isQuotientMap_cover (Y := Y) U).lift G k, (isQuotientMap_cover (Y := Y) U).lift_comp G k⟩
-theorem extend_family (f : Fin (n + 2) → C(Y× DomainSimplex n, X))
-    (h : ∀ i ∈ U,∀ j ∈ U,∀ z : Y, ∀ p q : DomainSimplex n, facet i p = facet j q → f i (z, p)
+theorem extend_family (f : Fin (n + 2) → C(Y × DomainSimplex n, X))
+    (h : ∀ i ∈ U, ∀ j ∈ U, ∀ z : Y, ∀ p q : DomainSimplex n, facet i p = facet j q → f i (z, p)
       = f j (z, q)) : ∃ g : C(Y × faceUnion U, X), ∀ z : Y, ∀ i, ∀ h : i ∈ U,∀ p, g (z,
       ⟨facet i p, facet_mem_union i h p⟩) = f i (z, p) := by
  obtain ⟨H, z⟩ := descend_cover U (familyMap U f) (factorsThrough_cover U f h); refine ⟨H,

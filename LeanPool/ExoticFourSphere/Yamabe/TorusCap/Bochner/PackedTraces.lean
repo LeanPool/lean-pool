@@ -37,7 +37,6 @@ private theorem cutVar_fst (h : CollarCompatible t B q) (u : Configuration X)
       ((q.solderForm (t z)).inverse (SpinGaugeGroup.rotRep (B.frame z) (Hexagonal.frameL v))))
   have hw : SpinGaugeGroup.rotRep (B.frame z) (Hexagonal.frameL v) = _ :=
     (h.equation_on_collar.theta z hz v).symm
-
   have hi : (q.solderForm (t z)).IsInvertible :=
     (h.validEquation.solder _ (Set.mem_univ _)).2.self_of_nhdsWithin (Set.mem_insert _ _)
   rw [hw, hi.inverse_apply_self, map_inv]

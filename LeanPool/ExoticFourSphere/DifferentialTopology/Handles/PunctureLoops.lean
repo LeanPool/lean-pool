@@ -45,7 +45,7 @@ lemma localSquareLoop_small (u : U ∈ 𝓝[≠] z) :
    intro x i
    exact k (closedBall_subset_closedBall t i.1) (by simpa using i.2)
 
-lemma Quiver.conjugate_of_homotopy {X Y : Type}[TopologicalSpace X][TopologicalSpace Y]
+lemma Quiver.conjugate_of_homotopy {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     {V : Set X} {A R : Set Y}
  {f g : Y → X} {J : (timeParameter → X) → G}
  {p : timeParameter → Y}
@@ -66,7 +66,7 @@ lemma Quiver.conjugate_of_homotopy {X Y : Type}[TopologicalSpace X][TopologicalS
 
 variable {f : coordinatePlane → coordinatePlane}
 /-- Sends `y` to `M (y - z)`. -/
-def lineAt (M:coordinatePlane→L[ℝ] coordinatePlane)(z:coordinatePlane):= fun y=>M (y - z)
+def lineAt (M : coordinatePlane →L[ℝ] coordinatePlane) (z : coordinatePlane):= fun y=>M (y - z)
 lemma linearize
  (k : U ∈ 𝓝[≠] (0 : coordinatePlane)) (a : LocalDiffeoAt f z) (e : f z = 0) :
  ∃ V ∈ 𝓝[≠] z, HomotopicOn f (lineAt (differential f z) z) V U := by
@@ -81,7 +81,7 @@ lemma linearize
     apply ContinuousLinearMap.ext
     intro v
     unfold g
-    simp [differentialProc]
+    simp only [map_sub, differentialProc, zero_smul, add_zero, sub_zero, sub_self, smul_zero]
     rw [sub_smul, one_smul]; exact sub_add_cancel _ _
  have K := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).eventually_uniform_on_compact (y := z)
     (q := fun u t => ContinuousAt g (t, u) ∧ (u ≠ z → g (t, u) ∈ U))
@@ -106,7 +106,7 @@ lemma linearize
       fun _ _ => by simp[g, m, lineAt],
       fun _ _ _ _ i => i.elim⟩
 
-variable {M:coordinatePlane→L[ℝ]coordinatePlane}
+variable {M : coordinatePlane →L[ℝ] coordinatePlane}
 
 lemma homotopicOn_linearization
  (k : U ∈ 𝓝[≠] (0 : coordinatePlane)) (a : LocalDiffeoAt f z) (e : f z = 0)
@@ -141,7 +141,7 @@ lemma detSign_exchangePlanes : detSign exchangePlanes = -1 := by
  let J:ℝ→L[ℝ]ℝ := (-1:ℝ) • (1:ℝ→L[ℝ]ℝ)
  have i : J.det < 0 := by
     have := LinearMap.det_smul (-1:ℝ) (1:ℝ→ₗ[ℝ]ℝ)
-    show LinearMap.det ((-1:ℝ)•(1:ℝ→ₗ[ℝ]ℝ)) < _
+    change LinearMap.det ((-1:ℝ)•(1:ℝ→ₗ[ℝ]ℝ)) < _
     rw [this]
     simp
  let K:=(1:ℝ→L[ℝ]ℝ).prodMap J

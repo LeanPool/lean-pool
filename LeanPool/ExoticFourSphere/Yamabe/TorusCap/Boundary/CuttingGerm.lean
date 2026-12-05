@@ -188,7 +188,8 @@ theorem Transport.preserves
     (h : Transport σ s u a b) (h' : Transport σ t u' a' b')
     (inv : ∀ᶠ z in nb s, u z * v z = 1) (inv' : ∀ᶠ z in nb t, u' z * v' z = 1)
     (inj : Function.Injective σ)
-    (hu : Jet.MatchingJets (m + 1) (m + 1) s u t u') (hv : Jet.MatchingJets (m + 1) (m + 1) s v t v')
+    (hu : Jet.MatchingJets (m + 1) (m + 1) s u t u')
+    (hv : Jet.MatchingJets (m + 1) (m + 1) s v t v')
     (ha : Jet.MatchingJets m m s a t a') (hb : SobolevGerm m s b) (hb' : SobolevGerm m t b') :
     Jet.MatchingJets m m s b t b' := by
   have hm : m ≤ m + 1 := Nat.le_succ _

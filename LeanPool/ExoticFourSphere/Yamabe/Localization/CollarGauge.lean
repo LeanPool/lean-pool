@@ -52,7 +52,7 @@ structure GaugeConvergence (s : Set Cyl) (l : Filter ℕ) (w : ℕ → Configura
   conv : trivialB.ConfigConvergesOn l ⊤ (fun i => adjust (a i) (w i)) z s
 
 variable {s : Set Cyl} {n : ℕ∞}
-variable (hs : IsOpen s) (hzero : ∀ y : Tor3, (0,y) ∈ s)
+variable (hs : IsOpen s) (hzero : ∀ y : Tor3, (0, y) ∈ s)
 
 theorem GaugeOnCollar.so {a} (ha : GaugeOnCollar s n a) : SmoothOn n a s :=
   smoothFrameOn_one.mp (smoothBundleMapOn_one_left.mp ha.1)
@@ -185,7 +185,7 @@ theorem exists_shift {k} (hk : B.bundle.Gauge B.bundle ⊤ k)
 
 private theorem shadow_tendsto (hu : UniqueDiffOnLeaves s) {w : ℕ → Configuration Cyl}
     (hc : trivialB.ConfigConvergesOn l ⊤ w z s)
-    {u : Tor3} (hmem : (0,u) ∈ s) :
+    {u : Tor3} (hmem : (0, u) ∈ s) :
     Tendsto (fun i => shadow (w i) u) l (𝓝 (shadow z u)) := by
   simp only [shadow, ← BoundaryFiber.tanL_apply]
   exact without_expected_type

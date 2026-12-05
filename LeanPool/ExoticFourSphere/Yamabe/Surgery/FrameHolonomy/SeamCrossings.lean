@@ -167,7 +167,7 @@ theorem launch_thick (hp : 0 < ρ) (hw : ρ < width) (i : Fin 3) :
 
 /-- The edge to be drilled is met only on cuffs 1 and 2, at half angle. -/
 theorem off_edge_zero (i : Fin 3) (q b : ℝ) (hw : |q| < width)
-    (ha : i ≠ 0 → |b| < 1/2) :
+    (ha : i ≠ 0 → |b| < 1 / 2) :
     cuffL i (q, b) ∉ edge 0 := by
   intro he
   rcases (cuff_edge i 0 (x := (q, b)) hw).mp he with ⟨hi, hb⟩ | ⟨hi, hb⟩
@@ -468,7 +468,7 @@ def Allowed (e : Seam) (j : Fin 3) (q b : ℝ) : Prop :=
   Slit e j → |arcAngle e j q b| < 1/2
 
 theorem allowed_small (h : Signs) (e : Seam) (j : Fin 3) (q b : ℝ)
-    (hq : q ∈ Icc 0 rotLo) (hb : Slit e j → |b| < 1/2) :
+    (hq : q ∈ Icc 0 rotLo) (hb : Slit e j → |b| < 1 / 2) :
     Allowed e j q b := by
   intro hs
   rw [arcAngle]
@@ -683,7 +683,7 @@ end BlockSections
 namespace QuotientMaps
 
 theorem cornerSection_mem (R : QuotientMaps X) (e : Seam) (j : Fin 3) (a q b : ℝ)
-    (hq : q ∈ Ioc 0 rotLo) (hb : Slit e j → |b| < 1/2) :
+    (hq : q ∈ Ioc 0 rotLo) (hb : Slit e j → |b| < 1 / 2) :
     R.proj e.block (source e a (cuffL j (q, b))) ∈ R.S :=
   R.collar_mem _ _ _ _ _ ⟨hq.1, hq.2.trans_lt lo_width⟩
     (allowed_small R.signs _ _ _ _ ⟨hq.1.le, hq.2⟩ hb)

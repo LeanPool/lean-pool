@@ -42,7 +42,8 @@ private theorem lin_exists :
     (fun z => (TangentialFiber.uniformAct z).toContinuousLinearMap)
     (smooth_cle_iff.mp TangentialFiber.uniformAct.smooth)
   exact lift_rep (fun (g : BoundaryGauges) y => TangentialFiber.uniformAct (g y))
-    (by simp; intros; rfl) (by simp; intros; rfl) T hT (fun g y v => by rw [he]; rfl)
+    (by intro y v; simp only [GaugeTrace.one_apply, map_one]; rfl)
+    (by simp only [GaugeTrace.mul_apply, map_mul]; intros; rfl) T hT (fun g y v => by rw [he]; rfl)
 
 private theorem shift_exists :
     ∃ S : BoundaryGauges → TangentialTrace, Smooth ⊤ S ∧

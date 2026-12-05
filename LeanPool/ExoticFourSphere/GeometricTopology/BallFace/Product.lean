@@ -57,7 +57,6 @@ lemma prod_left (p : BallFace m V B D F) (w : BallPair n U A) :
  obtain ⟨a, e, d, g⟩ := p.align i
  let f := CompactGraph.refl w.compact
  have b := e.matches
-
  have t : f.Matches A A := fun _ _ h => (CompactGraph.ofInjection_iff.mp h).2 ▸ Iff.rfl
  rw [union_left_comm,←prod_union] at r
  let S := Set.prod_mono (show U ⊆ U from Subset.rfl) p.face_sub

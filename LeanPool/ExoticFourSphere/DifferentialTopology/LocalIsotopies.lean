@@ -23,13 +23,13 @@ variable {S X : Type}
  [TopologicalSpace S] [SmoothRetract S] [TopologicalSpace X] [SmoothRetract X]
 
 /-- The compact deformation with `smoothAt`, `initial`, `identityOutside`, `compact`. -/
-structure CompactDeformation (p : S×X → X) (s : S) (K : Set X) : Prop where
+structure CompactDeformation (p : S × X → X) (s : S) (K : Set X) : Prop where
  smoothAt :∀ x, SmoothAt p (s, x)
  initial :∀ x, p (s, x) = x
  identityOutside :∀ t,∀ x ∉ K, p (t, x) = x
  compact : IsCompact K
 
-variable {p : S×X → X} {s : S} {K : Set X}
+variable {p : S × X → X} {s : S} {K : Set X}
 
 lemma CompactDeformation.diffeoOn_track_at_base (a : CompactDeformation p s K) (L : Set X) :
     DiffeoOn (track p) ({s} ×ˢ L) := by
@@ -134,10 +134,10 @@ namespace DifferentialTopology
 variable {S X : Type}
  [TopologicalSpace S] [SmoothRetract S] [TopologicalSpace X] [SmoothRetract X]
 
-variable {K U P : Set X} {s : S} {g : S×X → X}
+variable {K U P : Set X} {s : S} {g : S × X → X}
 
 /-- A deformation near K whose germs along P remain stationary. -/
-structure LocalDeformation (g : S×X → X) (s : S) (K P : Set X) : Prop where
+structure LocalDeformation (g : S × X → X) (s : S) (K P : Set X) : Prop where
  smoothAt :∀ x ∈ K, SmoothAt g (s, x)
  initial:(fun x=>g (s,x))=ᶠ[𝓝ˢ K] id
  fixesNear:∀x∈K,∀ᶠz in 𝓝 (s,x),z.2∈P→g z = z.2

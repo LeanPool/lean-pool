@@ -50,7 +50,8 @@ theorem smooth_of_relift (hq : q.RegularBackground B.rotationBundle) (x
   intro g hr
   exact closed_boot hq hA _ hr (fun n hn => hlift n hn g)
 
-theorem smooth_of_zero (hq : q.RegularBackground B.rotationBundle) {x : ConfigurationSpace B (m+1)}
+theorem smooth_of_zero (hq : q.RegularBackground B.rotationBundle)
+    {x : ConfigurationSpace B (m + 1)}
     (hx : monopoleMap B q m x = 0) :
     ∃ᶠ g : SobolevGaugeGroup B (m + 2) in 𝓝 1, B.SmoothConfig ⊤ (configuration
       ((configurationAction B (m + 1)).act g x)) := by

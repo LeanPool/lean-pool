@@ -26,7 +26,7 @@ variable {X Y Z E : Type}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 section
-variable {T W : Type*}[TopologicalSpace T][TopologicalSpace W]
+variable {T W : Type*} [TopologicalSpace T] [TopologicalSpace W]
   {K L : Set T} {f g : T → W}
 
 lemma _root_.ExoticFourSphere.DifferentialTopology.on_closed_union (k : IsClosed K) (l : IsClosed L)
@@ -54,7 +54,7 @@ lemma glued (k : IsClosed K) (l : IsClosed L)
 end
 
 section
-variable {X : Type}[TopologicalSpace X][NormalSpace X]
+variable {X : Type} [TopologicalSpace X] [NormalSpace X]
 variable {K : Set X} {f : X → Y}
 
 lemma tietze_flat {f : X → E} (k : IsClosed K) (c : ContinuousOn f K) :
@@ -81,7 +81,7 @@ end
 
 section
 variable {f : X → Y} {K L : Set X} {U : Set Y}
-lemma extend_homotopy {g : ℝ×X → Y}
+lemma extend_homotopy {g : ℝ × X → Y}
     (k : IsCompact K) (l : IsCompact L) (a : ContinuousOn f K)
     (b : ContinuousOn g (timeInterval ×ˢ L)) (e : EqOn (fun x => g (0, x)) f (L ∩ K))
     (o : IsOpen U) (v : MapsTo f K U) (u : MapsTo g (timeInterval ×ˢ L) U) :
@@ -96,7 +96,6 @@ lemma extend_homotopy {g : ℝ×X → Y}
          exact e ⟨d.2, m⟩)
  obtain ⟨p, y, j⟩ := extends_to_neighborhood (K := D)
     ((isClosed_Icc.prod l.isClosed).union (isClosed_singleton.prod k.isClosed)) w
-
  have m : MapsTo t D U := by
     rintro z (d|d)
     · rw[q d]; exact u d
@@ -120,7 +119,6 @@ lemma extend_homotopy {g : ℝ×X → Y}
     have z : ((0 : ℝ), x) ∈ D := Or.inr ⟨rfl, n⟩
     rw[show G (s, x) = (0, x) by simp [G, image_eq_zero_of_notMem_tsupport hx]]
     exact ⟨(y _ z).self_of_nhds, j z ▸ m z⟩
-
  have h : Continuous G := by
    have r : Continuous C := continuous_iff_continuousAt.2 (fun _ => (H.smoothAt _).continuousAt)
    unfold G; fun_prop

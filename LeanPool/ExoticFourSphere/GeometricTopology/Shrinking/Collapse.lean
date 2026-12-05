@@ -66,8 +66,12 @@ theorem quotient_haus [CompactSpace Z] [T2Space Z] (p : IsQuotientMap q)
   have V : IsClosedMap q := by
     intro C k; apply p.isClosed_preimage.mp
     have e : q ⁻¹' (q '' C) = Prod.fst '' (M ∩ (univ ×ˢ C)) := by
-      ext a; constructor; rintro ⟨v, k, u⟩; exact ⟨(a, v), ⟨Eq.symm u, mem_univ _, k⟩, rfl⟩
-      rintro ⟨⟨x, y⟩, ⟨h,-, k⟩, rfl⟩; exact ⟨y, k, Eq.symm (show q x = q y from h)⟩
+      ext a
+      constructor
+      · rintro ⟨v, k, u⟩
+        exact ⟨(a, v), ⟨u.symm, mem_univ _, k⟩, rfl⟩
+      · rintro ⟨⟨x, y⟩, ⟨h, -, k⟩, rfl⟩
+        exact ⟨y, k, Eq.symm (show q x = q y from h)⟩
     rw [e]; exact ((h.inter (isClosed_univ.prod k)).isCompact.image continuous_fst).isClosed
   have v (x : Y) : IsCompact (q ⁻¹' {x}) := by
     obtain ⟨x, rfl⟩ := p.surjective x
@@ -100,8 +104,10 @@ def collapseRelation : Setoid X where
     refl := fun _ => Or.inl rfl
     symm := fun h => h.elim (.inl ∘ Eq.symm) (fun ⟨i, t, u⟩ => Or.inr ⟨i, u, t⟩)
     trans := fun h k => by
-      rcases h with rfl|⟨i, t, u⟩; exact k
-      rcases k with rfl|⟨j, a, b⟩; exact Or.inr ⟨i, t, u⟩
+      rcases h with rfl | ⟨i, t, u⟩
+      · exact k
+      rcases k with rfl | ⟨j, a, b⟩
+      · exact Or.inr ⟨i, t, u⟩
       obtain rfl : i = j := Classical.byContradiction (fun e => disjoint_left.mp (p.apart e) u a)
       exact Or.inr ⟨i, t, b⟩ }
 
@@ -150,9 +156,10 @@ noncomputable scoped instance : MetricSpace p.QuotientSpace :=
 omit [CompactSpace X] in
 theorem fiber_eq {i : ι} {x : X} (h : x ∈ A i) : p.q ⁻¹' {p.q x} = A i := by
   ext a; constructor <;> intro u
-  · rcases (p.eq a x).1 u with rfl|⟨j, a, b⟩; exact h
-    obtain rfl : i = j := Classical.byContradiction (fun e => disjoint_left.mp (p.apart e) h b)
-    exact a
+  · rcases (p.eq a x).1 u with rfl | ⟨j, ha, hb⟩
+    · exact h
+    obtain rfl : i = j := Classical.byContradiction (fun e => disjoint_left.mp (p.apart e) h hb)
+    exact ha
   exact (p.eq a x).2 (Or.inr ⟨i, u, h⟩)
 
 omit [CompactSpace X] in

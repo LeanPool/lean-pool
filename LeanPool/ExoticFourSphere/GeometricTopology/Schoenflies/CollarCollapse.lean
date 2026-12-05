@@ -31,7 +31,7 @@ def inward (r : ℝ) (x : UnitSphere E × Ray) : OnePoint E :=
 def outward (r : ℝ) (x : UnitSphere E × Ray) : OnePoint E := if x.2.val < r then
   OnePoint.some ((rate r x.2)⁻¹ • x.1.val) else OnePoint.infty
 omit [NormedSpace ℝ E] in
-@[simp] theorem norm_eq_one (x : UnitSphere E) : ‖x.val‖= 1 := mem_sphere_zero_iff_norm.mp x.prop
+theorem norm_eq_one (x : UnitSphere E) : ‖x.val‖= 1 := mem_sphere_zero_iff_norm.mp x.prop
 theorem continuous_inward : Continuous
     (@inward E _ _ r) := by unfold inward rate; refine OnePoint.continuous_coe.comp ?_; fun_prop
 include p
@@ -103,8 +103,9 @@ theorem constant_tail_outward (x : UnitSphere E × Ray) (h : r ≤ x.2.val) :
 omit p in
 theorem formula_outward (x : UnitSphere E × Ray) (e : outward r x ≠ OnePoint.infty) :
   outward r x = OnePoint.some ((rate r x.2)⁻¹ • x.1.val) ∧ x.2.val < r := by
- by_cases h : x.2.val < r; exact ⟨ite_eq_left h, h⟩
- exact (e (constant_tail_outward x (not_lt.mp h))).elim
+  by_cases h : x.2.val < r
+  · exact ⟨ite_eq_left h, h⟩
+  · exact (e (constant_tail_outward x (not_lt.mp h))).elim
 
 theorem formula_inward (x : UnitSphere E × Ray) (e : inward r x ≠ OnePoint.some (0 : E)) :
   inward r x = OnePoint.some (rate r x.2 • x.1.val) ∧ x.2.val < r := by
@@ -139,10 +140,13 @@ omit p in
 theorem inward_ne_infty (x : UnitSphere E × Ray) : inward r x ≠ OnePoint.infty :=
     OnePoint.coe_ne_infty _
 theorem outward_ne_zero (x : UnitSphere E × Ray) : outward r x ≠ OnePoint.some (0 : E) := by
- by_cases n : outward r x = OnePoint.infty; rw [n]; exact OnePoint.infty_ne_coe _
- obtain ⟨Q, w⟩ := formula_outward x n
- rw [Q]; refine OnePoint.coe_injective.ne (smul_ne_zero (inv_pos.mpr (rate_pos p w)).ne' ?_)
- exact norm_pos_iff.mp (by rw [norm_eq_one]; exact zero_lt_one)
+  by_cases n : outward r x = OnePoint.infty
+  · rw [n]
+    exact OnePoint.infty_ne_coe _
+  obtain ⟨Q, w⟩ := formula_outward x n
+  rw [Q]
+  refine OnePoint.coe_injective.ne (smul_ne_zero (inv_pos.mpr (rate_pos p w)).ne' ?_)
+  exact norm_pos_iff.mp (by rw [norm_eq_one]; exact zero_lt_one)
 
 theorem overlap {x y : UnitSphere E × Ray} (e : outward r x = inward r y) :
   ∃ u : UnitSphere E, x = (u, ⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩) ∧ y = (u, ⟨0, (show (0 : ℝ)

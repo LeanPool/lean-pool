@@ -39,7 +39,7 @@ theorem OrientedEquation.finite
 theorem SmoothPath.signedCount_eq
     {f : ℝ → X → Y} {K : ℝ → Set X} {o : ∀ t, OrientationField a (f t)}
     (h : SmoothPath a b f K o)
-    (ht : ∀ t ∈ Icc (0 :ℝ) 1, ∀ x ∈ K t,
+    (ht : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ K t,
       Surjective (fderiv ℝ (Function.uncurry f) (t, x)))
     (h0 : RegularZero (f 0) (K 0)) (h1 : RegularZero (f 1) (K 1)) :
     signedCount a (f 0) (K 0) (o 0) = signedCount a (f 1) (K 1) (o 1) :=

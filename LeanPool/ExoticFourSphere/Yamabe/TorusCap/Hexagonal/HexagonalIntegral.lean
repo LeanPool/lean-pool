@@ -27,12 +27,17 @@ theorem Hexagonal.alt_three (α : Alternating (Fin 3 → ℝ) V 3) :
   let A := Hexagonal.hex.toContinuousLinearMap
   have hd : A.det = 1 := Hexagonal.det_hex
   have hv : A ∘ Hexagonal.e = fun i => Pi.single i 1 := funext Hexagonal.hex_e
-  rw [← hv, Alternating.apply_end (by simp), hd, one_smul]
+  have hrank : Module.finrank ℝ (Fin 3 → ℝ) = 3 := by
+    rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
+  rw [← hv, Alternating.apply_end hrank, hd, one_smul]
 
 theorem orientTor3_intF (ω : Form Tor3 V 3) :
     threeTorusOrientation.integralForm univ ω = ∫ x, ω x Hexagonal.e := by
-  simp_rw [Hexagonal.alt_three]
-  exact torusOrientation_integralForm 3 ω
+  change (torusOrientation 3).integralForm univ ω = _
+  rw [torusOrientation_integralForm 3 ω]
+  apply integral_congr_ae
+  exact Filter.Eventually.of_forall fun x =>
+    (Hexagonal.alt_three (show Alternating (Fin 3 → ℝ) V 3 from ω x)).symm
 
 end Yamabe.TorusCap
 

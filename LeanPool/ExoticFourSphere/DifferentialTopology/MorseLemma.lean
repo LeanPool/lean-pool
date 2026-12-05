@@ -191,9 +191,10 @@ lemma inducedBilinearForm_zero : inducedBilinearForm H 0 = H := by simp [induced
 omit [FiniteDimensional ℝ E] in
 lemma inducedBilinearForm_diag (s : ∀ u v, H u v = H v u) (T : E →L[ℝ] E) (x : E) :
     inducedBilinearForm H T x x = H (x + (2 : ℝ)⁻¹ • T x) (x + (2 : ℝ)⁻¹ • T x) := by
- simp only [inducedBilinearForm, map_add, map_smul, add_apply, smul_eq_mul, smul_apply]
- rw [s x (T x)]
- ring
+  change H x x + H (T x) x + (4 : ℝ)⁻¹ • H (T x) (T x) = _
+  simp only [map_add, map_smul, add_apply, smul_eq_mul, smul_apply]
+  rw [s x (T x)]
+  ring
 
 lemma inducedBilinearForm_smoothAt : SmoothAt
     (inducedBilinearForm H) 0 := by unfold inducedBilinearForm; fun_prop

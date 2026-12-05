@@ -167,8 +167,9 @@ private theorem configShift :
     ∃ s : SobolevGaugeGroup B (m + 1) → ConfigurationSpace B m, Smooth ⊤ s ∧
       ∀ g, configuration (s g) = B.act B g.val (referenceConfig B) := by
   let c (g : SobolevGaugeGroup B (m + 1)) := B.act B g.val (referenceConfig B)
-  have href : SobolevConfig B m (referenceConfig B) := by rw [← config_zero (m :=
-    m)]; exact sobolevConfig_config _
+  have href : SobolevConfig B m (referenceConfig B) := by
+    rw [← config_zero (m := m)]
+    exact sobolevConfig_config _
   have hB : B.Regular ⊤ := Fact.out
   have hc (g : SobolevGaugeGroup B (m + 1)) (x : X) : B.MixedConfig ⊤ m c g x :=
     Bundle.MixedConfigWithin.act href.xMixW (hB x) (hB x)

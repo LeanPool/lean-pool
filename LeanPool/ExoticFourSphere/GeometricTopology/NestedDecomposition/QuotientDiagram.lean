@@ -150,9 +150,10 @@ theorem quotients_eq_iff_accesses {x : X} {i} (t : x ∈ A i) (y) :
     exact Or.inr ⟨d, z, u, (p.index_pair t).1
       ((p.quotient_eq_of_graph c).symm.trans ((p.accessibleFibers.projection_value (x := ⟨y,
         p.compl_subset d⟩) d k a).symm.trans v.symm)), k, c⟩
-  rintro (⟨u, h, r⟩|⟨d, w, u, h, H, k⟩); exact ((p.index_pair h).2 t).trans (p.quotients_agree r)
-  exact ((p.index_pair h).2 t).trans ((p.quotient_eq_of_graph k).symm.trans
-    (p.accessibleFibers.projection_value (x := ⟨y, _⟩) d H (b.mem_target k)).symm)
+  · rintro (⟨u, h, r⟩ | ⟨d, w, u, h, H, k⟩)
+    · exact ((p.index_pair h).2 t).trans (p.quotients_agree r)
+    · exact ((p.index_pair h).2 t).trans ((p.quotient_eq_of_graph k).symm.trans
+        (p.accessibleFibers.projection_value (x := ⟨y, _⟩) d H (b.mem_target k)).symm)
 
 omit [CompactSpace Y] in
 theorem mem_singular {y} (e : y ∉ K) :
@@ -227,7 +228,7 @@ favorable-half evidence. -/
 theorem exists_relative_approximation (n : ℕ) (bX : Set X) (bY : Set Y) (v : BallPair n univ bX)
     (w : BallPair n univ bY)
     (R : Set X) (i : bX ⊆ R) (c : IsClosed R) (l : Disjoint R (⋃ j, A j))
-    (g : bY ⊆ K) (a : b.Matches bX bY) (V : Set (X×Y)) (o : IsOpen V)
+    (g : bY ⊆ K) (a : b.Matches bX bY) (V : Set (X × Y)) (o : IsOpen V)
     (m : ∀ x y, p.Corresponds x y → (x, y) ∈ V) :
     ∃ h : X ≃ₜ Y, (∀ x, (x,h x) ∈ V) ∧ ∀ x∈R, b.rel x (h x) := by
   let S := p.modelQuotient '' R

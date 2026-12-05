@@ -52,8 +52,11 @@ lemma changeCoefficients_comm (x : (A.chain k).M (n + 1)) : (A.chain K).d
    _ (J a)).trans (map_smulₛₗ q r _).symm)
 lemma cycle_changeCoefficients {x : (A.chain k).M n} (h : (A.chain k).Cycle x) :
     (A.chain K).Cycle (changeCoefficients A f _ x) := by
- cases n with | zero => exact Cycle.degree_zero _ | succ n => apply (Cycle.iff_d_eq_zero _).mpr;
-   rw [changeCoefficients_comm, (Cycle.iff_d_eq_zero _).mp h, map_zero]
+  cases n with
+  | zero => exact Cycle.degree_zero _
+  | succ n =>
+    apply (Cycle.iff_d_eq_zero _).mpr
+    rw [changeCoefficients_comm, (Cycle.iff_d_eq_zero _).mp h, map_zero]
 end
 
 -- integer multiples
@@ -81,9 +84,12 @@ lemma cancel (r : ℕ) (hr : 0 < r) {x y : (A.chain ℤ).M n} (h : (r : ℤ) •
 lemma boundary_of_multiple (r) (hr : 0 < r) (h : (A.chain (ZMod r)).Vanishes (n + 1))
     {x : (A.chain ℤ).M n} (w : (A.chain ℤ).IsBoundary ((r : ℤ) • x)) : (A.chain ℤ).IsBoundary x
       := by
- obtain ⟨y, hy⟩ := w; let l := changeCoefficients A (Int.castRingHom (ZMod r)); obtain ⟨U, V⟩ :=
-   h (l _ y) ((Cycle.iff_d_eq_zero _).mpr (by dsimp only [l]; rw [changeCoefficients_comm, hy,
-   map_smulₛₗ]; simp))
+ obtain ⟨y, hy⟩ := w
+ let l := changeCoefficients A (Int.castRingHom (ZMod r))
+ obtain ⟨U, V⟩ := h (l _ y) ((Cycle.iff_d_eq_zero _).mpr (by
+   dsimp only [l]
+   rw [changeCoefficients_comm, hy, map_smulₛₗ]
+   simp))
  obtain ⟨t, rfl⟩ := surjective_mod A r U; rw [changeCoefficients_comm] at V
  obtain ⟨u, e⟩ := divisible_of_mod_zero A r (x := y-(A.chain ℤ).d t) (by erw [map_sub, V,
    sub_self]); exact ⟨u, cancel A r hr (by erw [← (A.chain ℤ).d.map_smul, e, map_sub,

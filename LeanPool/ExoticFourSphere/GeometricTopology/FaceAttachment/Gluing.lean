@@ -44,8 +44,11 @@ lemma ballPair_coneGraph (dim : Module.finrank ℝ E = n) :
  convert! this using 1
  · ext ⟨x, t⟩
    constructor
-   · intro h; exact ⟨x, fst_mem_closedUnitBall ⟨h.1, h.2.le⟩, Prod.ext rfl (by have l :=
-     h.2; dsimp[f] at *; linarith)⟩
+   · intro h
+     refine ⟨x, fst_mem_closedUnitBall ⟨h.1, h.2.le⟩, Prod.ext rfl ?_⟩
+     have l := h.2
+     dsimp [f] at *
+     linarith
    rintro ⟨y, h, e⟩
    rw [←e]; have v := mem_closedBall_zero_iff.mp h
    exact ⟨by dsimp[f]; linarith, by dsimp[f]; ring⟩
@@ -99,7 +102,7 @@ variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensiona
 
 lemma face_mem_nhds {D : Set F} (d : Module.finrank ℝ F = Module.finrank ℝ E + 1)
     (m : D ⊆ unitSphereSet F) (u : CompactGraph (closedUnitBall E) D)
-    {s : RadialCoordinates.Directions F} {x : E} (v : u.rel x s.val) (l :‖x‖<1) :
+    {s : RadialCoordinates.Directions F} {x : E} (v : u.rel x s.val) (l : ‖x‖ < 1) :
   ((fun a : RadialCoordinates.Directions F => a.val) ⁻¹' D) ∈ 𝓝 s := by
  let A := ball (0 : E) 1 ×ˢ Ioi (0 : ℝ)
  let f (y : E×ℝ) : F := y.2 • u.extension y.1
@@ -115,14 +118,14 @@ lemma face_mem_nhds {D : Set F} (d : Module.finrank ℝ F = Module.finrank ℝ E
       exact Prod.ext (u.run_inj (ball_subset_closedBall a.1) (ball_subset_closedBall b.1)
         (smul_right_injective F (ne_of_gt a.2) k)) rfl)
     (isOpen_ball.prod isOpen_Ioi)
-
  apply mem_of_superset ((o.preimage continuous_subtype_val).mem_nhds (x := s) ?_)
  · rintro r ⟨y, i, k⟩
    have j : y.2 = 1 := (onf i).symm.trans ((congrArg Norm.norm (show f y
      = r.val from k)).trans (RadialCoordinates.norm_direction _))
    rw [Set.mem_preimage]
-   exact (show f y = r.val from k) ▸ (by simpa[f, j] using u.mapsTo_extension
-     (ball_subset_closedBall i.1) : f y ∈ D)
+   have hy : f y ∈ D := by
+     simpa [f, j] using u.mapsTo_extension (ball_subset_closedBall i.1)
+   exact (show f y = r.val from k) ▸ hy
  exact ⟨(x, 1), ⟨mem_ball_zero_iff.mpr l, (zero_lt_one : (0 : ℝ)<1)⟩, by simp [f, u.extension_eq v]⟩
 
 lemma exists_heightFunction {D : Set F} (d : Module.finrank ℝ F = Module.finrank ℝ E + 1)
@@ -267,7 +270,8 @@ end FaceAttachment
 /-- For the shelling certificate. Need the ball being added to be faced. On the
 other side, just specify the ball and that the attaching polyhedron is precisely
 what it touches, in the boundary. -/
-theorem BallPair.attach_face {X : Type} [TopologicalSpace X] [T2Space X] {U R V A C E : Set X} {n : ℕ}
+theorem BallPair.attach_face {X : Type} [TopologicalSpace X] [T2Space X]
+    {U R V A C E : Set X} {n : ℕ}
    (h : BallPair (n + 1) U R) (w : BallFace n V A C E) (l : U ∩ V = A) (f : A ⊆ R) :
    BallPair (n + 1) (U ∪ V) ((R\A) ∪ C) := by
  let F := CoordinateSpace (n + 1)

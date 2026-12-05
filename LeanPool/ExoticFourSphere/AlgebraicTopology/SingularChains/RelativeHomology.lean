@@ -24,9 +24,9 @@ namespace Rank
 variable {M N P : Type*} [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
  [Module R M] [Module R N] [Module R P]
 variable {f : M →ₗ[R] N} {g : N →ₗ[R] P}
-lemma eq_zero_of_subsingleton_domain [Subsingleton M] (f : M→ₗ[R] N) : f = 0 :=
+lemma eq_zero_of_subsingleton_domain [Subsingleton M] (f : M →ₗ[R] N) : f = 0 :=
     LinearMap.ext fun x=> by rw [Subsingleton.elim x 0]; simp
-lemma eq_zero_of_subsingleton_codomain [Subsingleton N] (f : M→ₗ[R] N) : f = 0 :=
+lemma eq_zero_of_subsingleton_codomain [Subsingleton N] (f : M →ₗ[R] N) : f = 0 :=
     LinearMap.ext fun _=> Subsingleton.elim ..
 lemma injective_of_exact (e : Exact f g) [Subsingleton M] : Injective g :=
     (LinearMap.injective_iff_eq_zero_of_exact e).mpr (eq_zero_of_subsingleton_domain f)
@@ -40,8 +40,9 @@ end Rank
 namespace Homology
 variable (R) {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 lemma augmentation_natural (f : C(X, Y)) (x) : augmentation R
-    (inducedLinearMap R f 0 x) = augmentation R x := by obtain ⟨c, h, rfl⟩ :=
-      (singularComplex R X).exists_representative _ x; exact augmentation_step ..
+    (inducedLinearMap R f 0 x) = augmentation R x := by
+  obtain ⟨c, h, rfl⟩ := (singularComplex R X).exists_representative _ x
+  exact augmentation_step ..
 lemma in_pc [PathConnectedSpace X] (f : C(X, Y)) : Injective (inducedLinearMap R f 0) :=
   fun x y t => (degreeZeroEquiv R X).injective ((augmentation_natural R f x).symm.trans
   ((congrArg (augmentation R) t).trans (augmentation_natural R f y)))
@@ -89,8 +90,9 @@ lemma surjective_inclusion_zero [Nonempty (↥U)] [PathConnectedSpace X] : Surje
  intro x; obtain ⟨x, rfl⟩ := Homology.sur_pc R (incl U) x; exact ⟨_,
    inclusion_subspaceEquiv R U 0 x⟩
 lemma vanishes_subcomplex [ContractibleSpace (↥U)] (n) : Subsingleton
-    ((subcomplexOf R U).complex.H (n + 1)) := by have : Subsingleton (Homology R (↥U) (n + 1)) :=
-      vanishes_of_contractible ..; exact (subspaceHomologyEquiv R U _).symm.injective.subsingleton
+    ((subcomplexOf R U).complex.H (n + 1)) := by
+  have : Subsingleton (Homology R (↥U) (n + 1)) := vanishes_of_contractible ..
+  exact (subspaceHomologyEquiv R U _).symm.injective.subsingleton
 
 /--
 The connecting linear equivalence `relativeHomology R U (n + 2) ≃ₗ[R] Homology R (↥U) (n+1)`.

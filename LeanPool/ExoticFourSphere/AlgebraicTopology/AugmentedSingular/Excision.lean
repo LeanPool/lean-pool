@@ -67,9 +67,12 @@ lemma smallChain_approximation (h : A ∪ B ⊆ interior A ∪ interior B) : App
   | succ n =>
     have e : x-(iterateSubdivision t).f x = (chain k X).d ((iteratedHomotopy t).l
       x)+(iteratedHomotopy t).l ((chain k X).d x) := (iteratedHomotopy t).homotopy_succ x
-    rw [show x-(chain k X).d ((iteratedHomotopy t).l x) = (iteratedHomotopy t).l ((chain k X).d
-      x)+(iterateSubdivision t).f x by rw [sub_eq_iff_eq_add]; exact (eq_add_of_sub_eq e).trans
-      (by abel)]
+    have rearranged :
+        x - (chain k X).d ((iteratedHomotopy t).l x) =
+          (iteratedHomotopy t).l ((chain k X).d x) + (iterateSubdivision t).f x := by
+      rw [sub_eq_iff_eq_add]
+      exact (eq_add_of_sub_eq e).trans (by abel)
+    rw [rearranged]
     exact (cellUnion k A B).S.add_mem (V _ (((cellUnion k A B).relativeCycle_iff _).mp c)) F
 
 lemma quasiIso_full_inclusion : (fullSubcomplex k X).inclusion.QuasiIso :=
@@ -136,10 +139,10 @@ theorem excision (E : Set.univ ⊆ interior (Set.range f) ∪ interior B) :
     ..).surjective_iff.mpr ?_⟩
   · intro x p q; obtain ⟨x, rfl⟩ := D.exists_lift x
     obtain ⟨y, V⟩ := ((supportedComplex k B).relativeBoundary_iff ((mapChains f).f x)).mp q
-    have W : T.RelativeCycle y := (T.relativeCycle_iff y).mpr (by simpa only [sub_add_cancel]
-      using T.S.add_mem (L _ V) (N _ x))
-    obtain ⟨z, _, Hz⟩ := a.reduce_cycle (supportedIn_all y) W; obtain ⟨r, K, s, S, b⟩ :=
-      (mem_sum_iff A B _).mp Hz
+    have W : T.RelativeCycle y := (T.relativeCycle_iff y).mpr (by
+      simpa only [sub_add_cancel] using T.S.add_mem (L _ V) (N _ x))
+    obtain ⟨z, _, Hz⟩ := a.reduce_cycle (supportedIn_all y) W
+    obtain ⟨r, K, s, S, b⟩ := (mem_sum_iff A B _).mp Hz
     obtain ⟨l,rfl⟩ := (show r∈ LinearMap.range ((mapChains f).f : ChainGroup k Y (n + 1) →ₗ[k]
       ChainGroup k X (n + 1)) from (embed_range f w).ge K)
     refine (D.relativeBoundary_iff x).mpr ⟨l, (supported_pushforward_iff f w _).mp ?_⟩
@@ -156,9 +159,11 @@ theorem excision (E : Set.univ ⊆ interior (Set.range f) ∪ interior B) :
   obtain ⟨l,rfl⟩ := (show r∈ LinearMap.range ((mapChains f).f : ChainGroup k Y n →ₗ[k]
     ChainGroup k X n) from (embed_range f w).ge K)
   have e : (mapChains f).f l = x-(chain k X).d z - s := eq_sub_of_add_eq b
-  refine ⟨D.quotientMap.f l, (relative_cycle_iff f w _).mp (show (supportedComplex k
-    B).RelativeCycle ((mapChains f).f l) by rw [e]; exact RelativeCycle.sub (RelativeCycle.sub p
-    (RelativeCycle.of (Cycle.d z))) (RelativeCycle.away S)),?_⟩
+  have cycle : (supportedComplex k B).RelativeCycle ((mapChains f).f l) := by
+    rw [e]
+    exact RelativeCycle.sub (RelativeCycle.sub p (RelativeCycle.of (Cycle.d z)))
+      (RelativeCycle.away S)
+  refine ⟨D.quotientMap.f l, (relative_cycle_iff f w _).mp cycle, ?_⟩
   rw [J, e,← map_sub]
   refine ((supportedComplex k B).relativeBoundary_iff _).2 ⟨-z,?_⟩
   rw [map_neg, show -(chain k X).d z-(x-(chain k X).d z - s - x) = s by abel]; exact S

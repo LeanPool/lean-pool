@@ -202,7 +202,7 @@ private lemma scalar01
     {θ : Solder X E4} {x : X} {A : Connection X SO4} {k : ℝ}
     (h : (1 : Bundle X SO4).SmoothSolderAt 2 θ x)
     (hL : θ.leviCivita (1 : Bundle X SO4) = A)
-    (hF : ∀ u v, (1 : Bundle X SO4).curvature A x ![u,v] =
+    (hF : ∀ u v, (1 : Bundle X SO4).curvature A x ![u, v] =
       (-k * area01 (θ x u) (θ x v)) • gen01) :
     θ.metric.scalar x = 2 * k := by
   refine (h.scalarWithin SO4.full (mem_univ x) uniqueDiffOnLeaves_univ Bundle.regularWithin_one

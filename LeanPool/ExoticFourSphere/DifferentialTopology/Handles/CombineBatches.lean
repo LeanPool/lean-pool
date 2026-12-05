@@ -26,7 +26,6 @@ variable {X Y Z : Type}
 variable {I J : Type} [Finite I] [Finite J] {k h : I → ℕ} {s t : J → ℕ}
   {f : AttachingMaps k h X} {g : AttachingMaps h k Y} {c : X → Y}
   {z : AttachingMaps s t X} {j : AttachingMaps s t Y}
-
   {o : AttachingMaps h k Z} {l : AttachingMaps t s Z} {d : Y → Z}
 
 variable {a : FramedSurgery f g c} {b : FramedSurgery j l d}
@@ -66,7 +65,9 @@ lemma product {m : X → Z} (n : FramedSurgery (sumAttachingMaps f z) (sumAttach
   all_goals try rintro ⟨(_|_), _⟩ <;> rfl
   rw [closedExterior_sumAttachingMaps] at s0
   intro p q
-  simp [gluedOnExterior]
+  simp only [
+    gluedOnExterior, Homeomorph.refl_apply, id_eq, ↓existsAndEq, and_true,
+    closedExterior_sumAttachingMaps, mem_inter_iff]
   rw [and_assoc]
   refine and_congr_right fun t => ?_
   rw [u.mem_closedExterior_iff (closedExterior_subset_openExterior f t)]

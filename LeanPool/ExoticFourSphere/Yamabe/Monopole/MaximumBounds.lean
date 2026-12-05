@@ -103,7 +103,7 @@ private theorem norm_ad (a b : ImaginaryQuaternion) : ‖Lie.ad Sp1 a b‖ ≤ 2
   exact le_of_eq (by ring)
 
 private theorem bound_delta {d : E4 →L[ℝ] ImaginaryQuaternion} {f : E4 →L[ℝ] ℝ} {t : ℝ}
-    (ht : t ∈ Set.Icc (0:ℝ) 1) (hC : 1 ≤ C) (hd : ‖d‖ ≤ 2*C) (hf : ‖f‖ ≤ C)
+    (ht : t ∈ Set.Icc (0 : ℝ) 1) (hC : 1 ≤ C) (hd : ‖d‖ ≤ 2 * C) (hf : ‖f‖ ≤ C)
     (a b : E4) :
     ‖f a • d b - f b • d a + (t * (t - 1)) • Lie.ad Sp1 (d a) (d b)‖ ≤
       12 * C^2 * (‖a‖ * ‖b‖) := by
@@ -123,7 +123,7 @@ private theorem spinCurvature_delta
     (hC : 1 ≤ C) (h₀ : ‖spinDifference P θ α₀ x‖ ≤ C) (h₁ : ‖spinDifference P θ α₁ x‖ ≤ C)
     (hP : P.RegularAt ⊤ x)
     (ha₀ : P.SmoothConnectionAt 1 α₀ x) (ha₁ : P.SmoothConnectionAt 1 α₁ x)
-    {t : X → ℝ} (ht : SmoothAt 1 t x) (ht' : t x ∈ Set.Icc (0:ℝ) 1)
+    {t : X → ℝ} (ht : SmoothAt 1 t x) (ht' : t x ∈ Set.Icc (0 : ℝ) 1)
     (hd : ‖Manifolds.diff t x ∘L (θ x).inverse‖ ≤ C) :
     ‖spinCurvature P θ (fun y => α₀ y + t y • (α₁ y - α₀ y)) x -
       ((1 - t x) • spinCurvature P θ α₀ x + t x • spinCurvature P θ α₁ x)‖ ≤ 12*C^2 := by
@@ -155,7 +155,7 @@ private theorem spinCurvature_delta
 
 private theorem conv_norm {V : Type} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
     {a b : V} (ha : ‖a‖ ≤ C) (hb : ‖b‖ ≤ C)
-    {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
+    {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     ‖(1 - t) • a + t • b‖ ≤ C := by
   have htp := ht.1
   have htm := sub_nonneg.mpr ht.2
@@ -168,7 +168,7 @@ theorem SpinControl.mix (h₀ : SpinControl P θ α₀ C x) (h₁ : SpinControl 
     (hC : 1 ≤ C)
     (hP : P.RegularAt ⊤ x)
     (ha₀ : P.SmoothConnectionAt 1 α₀ x) (ha₁ : P.SmoothConnectionAt 1 α₁ x)
-    {t : X → ℝ} (ht : SmoothAt 1 t x) (ht' : t x ∈ Set.Icc (0:ℝ) 1)
+    {t : X → ℝ} (ht : SmoothAt 1 t x) (ht' : t x ∈ Set.Icc (0 : ℝ) 1)
     (hd : ‖Manifolds.diff t x ∘L (θ x).inverse‖ ≤ C)
     (ha : α =ᶠ[𝓝 x] fun y => α₀ y + t y • (α₁ y - α₀ y)) :
     SpinControl P θ α (13*C^2) x := by
@@ -204,7 +204,7 @@ private theorem continuous_spin_aux {q : T → Equation X} (hq : RegularFamily P
     (t : T) (x : X)
     (hlc : P.ConnectionFamilyWithin 0 (fun t => (q t).solderForm.leviCivita P) Set.univ t x)
     (hc : ((P.ad.forms 2).pull Prod.snd).SmoothSectionWithin 0
-      (fun z => P.curvature (q z.1).rotationConnection z.2) Set.univ (t,x)) :
+      (fun z => P.curvature (q z.1).rotationConnection z.2) Set.univ (t, x)) :
     ContinuousAt (fun z : T × X =>
       max ‖spinDifference P (q z.1).solderForm (q z.1).rotationConnection z.2‖ ‖spinCurvature P
         (q z.1).solderForm (q z.1).rotationConnection z.2‖) (t,x) := by

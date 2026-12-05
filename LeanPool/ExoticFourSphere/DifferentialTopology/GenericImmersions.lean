@@ -26,21 +26,21 @@ variable {X Y Z S E F : Type}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-variable {R:E→L[ℝ] Ambient X}{M:Ambient Y→L[ℝ] F}{f:X→Y}
-    {n:X→S→L[ℝ] Ambient Y}{b:X→ℝ}{s:S}{x:X}{v:E}
+variable {R : E→L[ℝ] Ambient X} {M : Ambient Y →L[ℝ] F} {f :X→Y}
+    {n : X→S→L[ℝ] Ambient Y} {b : X→ℝ} {s : S}{x : X} {v :E}
 
 /-- Local dimension is locally constant. -/
-lemma eventually_dimension_eq (x:X):∀ᶠy in 𝓝 x, localDim y = localDim x:=by
+lemma eventually_dimension_eq (x : X):∀ᶠy in 𝓝 x, localDim y = localDim x:=by
  obtain ⟨p, q, e⟩ := inverseGerms_coordinate x
  exact e.near.mono fun _ a => a.localDiffeoAt.same.trans (localDim_eq_finrank _)
 
-lemma SurjectiveDifferential.of_slice {g : X×Y → Z} {u : X} {v : Y}
+lemma SurjectiveDifferential.of_slice {g : X × Y → Z} {u : X} {v : Y}
     (a : SmoothAt g (u, v)) (h : SurjectiveDifferential (fun t => g (t, v)) u) :
     SurjectiveDifferential g (u, v) := by
  intro w m; obtain ⟨l, d⟩ := h w m
  exact ⟨(l, 0), (differential_apply_left a _).symm.trans d⟩
 
-lemma SurjectiveDifferential.injective_of_dim_le {g:X→E→L[ℝ]F}
+lemma SurjectiveDifferential.injective_of_dim_le {g : X→E→L[ℝ]F}
     (a : SmoothAt (fun u : X×E => g u.1 u.2) (x, v))
     (h : SurjectiveDifferential (fun u : X×E => g u.1 u.2) (x, v))
     (k : localDim (x, v) ≤ finrank ℝ F)
@@ -73,7 +73,7 @@ lemma generic_local_injectivity (R:E→L[ℝ]Ambient X)(v:E)
       use z
       let L := fun t => differential (perturbedMap f n b t) x (R v)
       have j : SmoothAt L s := p.tilt_smoothAt.left.clm (SmoothAt.const ..)
-      show differential (M ∘ L) s z = w
+      change differential (M ∘ L) s z = w
       rw [differential_apply_comp j (SmoothAt.lin M _), differential_apply_lin, q]
       exact K
    have U := ((continuousAt_snd (p := (s, x, v))).eventually (eventually_dimension_eq _)).and
@@ -92,7 +92,6 @@ lemma generic_injectivity_on_subspace (f:X→Y)(d:PerturbationFamily n)(b:X→�
       (RegularPerturbation f n b s x) → b x ≠ 0 →
         localDim x + finrank ℝ E ≤ localDim (perturbedMap f n b s x) →
         differential (perturbedMap f n b s) x (R v) = 0 → tangentProjection x (R v) = 0 := by
-
  let B := {z : S×X×E|RegularPerturbation f n b z.1 z.2.1 ∧ b z.2.1 ≠ 0 ∧
         localDim (z.2) ≤ localDim (perturbedMap f n b z.1 z.2.1) ∧
         differential (perturbedMap f n b z.1) z.2.1 (R z.2.2) = 0 ∧
@@ -111,23 +110,24 @@ lemma generic_injectivity_on_subspace (f:X→Y)(d:PerturbationFamily n)(b:X→�
     ⟨m, n, by rwa [localDim_split, localDim_eq_finrank], g, e⟩
 
 /-- Spans tangent defined by `∀w∈tangentSpace x,∃v:E,tangentProjection x (R v)=w`. -/
-def SpansTangent (x:X) (R:E→L[ℝ]Ambient X):Prop:= ∀w∈tangentSpace x,∃v:E,tangentProjection x (R v)=w
+def SpansTangent (x : X) (R : E→L[ℝ] Ambient X):Prop:= ∀w∈tangentSpace x,∃v:E,tangentProjection x (R v)=w
 
 lemma spansTangent_near {x:X}(a:SpansTangent x R):∀ᶠy in 𝓝 x,SpansTangent y R:=by
  have : Nonempty X := ⟨x⟩
  let f (u : X×E) : X := retract (embed u.1 + R u.2)
  have h (y : X) : SmoothAt f (y, 0) := by
-    exact (show SmoothAt (fun u => embed u.1 + R u.2) (y, 0) from by fun_prop).thenComp (by simpa
-      using SmoothAt.smooth_retract y)
+    have he : SmoothAt (fun u : X × E => embed u.1 + R u.2) (y, 0) := by fun_prop
+    apply he.thenComp
+    simpa using SmoothAt.smooth_retract y
  have t (y : X) : SurjectiveDifferential (fun w => f (y, w)) 0 ↔ SpansTangent y R := by
     have g (v : E) : differential (fun w => f (y, w)) 0 v = tangentProjection y (R v) := by
-       have b : SmoothAt (retract (X := X)) (embed y + R 0) := by simpa using
-         SmoothAt.smooth_retract y
+       have b : SmoothAt (retract (X := X)) (embed y + R 0) := by
+         simpa using SmoothAt.smooth_retract y
        have i : SmoothAt (fun (w : E) => embed y + R w) 0 := by fun_prop
        rw [show (fun w => f (y, w)) = retract ∘ (fun w => embed y + R w) from rfl,
          differential_apply_comp i b]
        simp [differentialProc, d_retract]
-    show (∀ w ∈ tangentSpace (f (y, 0)), ∃ v, _) ↔ _
+    change (∀ w ∈ tangentSpace (f (y, 0)), ∃ v, _) ↔ _
     simp only [SpansTangent, g, show f (y, 0) = y by simp[f]]
  have k := (track_surjectiveDifferential (h x)).2 ((t x).2 a)
  filter_upwards[(continuousAt_id.prodMk continuousAt_const).eventually (k.near (h x).track)]
@@ -154,7 +154,7 @@ lemma genericParameters_immersionAt (f : X → Y) (d : PerturbationFamily n) (b 
  rw [Z]; exact i
 
 lemma genericParameters_track_immersionAt
-    (f:Z×X→Y){n:Z×X→S→L[ℝ]Ambient Y}(d:PerturbationFamily n)(b:Z×X→ℝ):
+    (f : Z×X→Y) {n : Z×X→S→L[ℝ] Ambient Y} (d : PerturbationFamily n)(b:Z×X→ℝ):
     ∀ᶠs in genericParameters S,∀m:Z×X, RegularPerturbation f n b s m→
        localDim m + localDim m.2 ≤ localDim (perturbedMap f n b s m) →
        b m ≠ 0 → ImmersionAt (track (perturbedMap f n b s)) m := by

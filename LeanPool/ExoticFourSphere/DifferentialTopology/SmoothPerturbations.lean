@@ -25,11 +25,11 @@ variable {X Y Z S : Type}
    Z] [SmoothRetract Z]
  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
-variable (f:X→Y)(n:X→S→L[ℝ] Ambient Y)(b:X→ℝ)
+variable (f : X → Y) (n : X → S →L[ℝ] Ambient Y) (b : X → ℝ)
 /-- Ambient perturbation defined by `embed (f w.2) + (b w.2*b w.2) • n w.2 w.1`. -/
-def ambientPerturbation (w : S×X) := embed (f w.2) + (b w.2*b w.2) • n w.2 w.1
+def ambientPerturbation (w : S × X) := embed (f w.2) + (b w.2*b w.2) • n w.2 w.1
 
-def perturbation (w : S×X) : Y := retract (h := ⟨f w.2⟩) (ambientPerturbation f n b w)
+def perturbation (w : S × X) : Y := retract (h := ⟨f w.2⟩) (ambientPerturbation f n b w)
 /-- Perturbed map defined by `perturbation f n b (s, x)`. -/
 def perturbedMap (s : S) (x : X) : Y := perturbation f n b (s, x)
 
@@ -58,9 +58,10 @@ variable {f n b} {s : S} {x : X} {K : Set X}
 
 section
 omit [TopologicalSpace X] [SmoothRetract X] [FiniteDimensional ℝ S]
-@[simp] lemma ambientPerturbation_of_cutoff_zero (f:X→Y)(n:X→S→L[ℝ] Ambient Y)(s:S)(h:b x = 0):
+@[simp] lemma ambientPerturbation_of_cutoff_zero (f : X → Y) (n : X → S →L[ℝ] Ambient Y)
+    (s : S) (h : b x = 0) :
     ambientPerturbation f n b (s, x) = embed (f x) := by simp [ambientPerturbation, h]
-lemma perturbedMap_of_cutoff_zero (f:X→Y)(n:X→S→L[ℝ] Ambient Y)(s:S)(h:b x = 0):
+lemma perturbedMap_of_cutoff_zero (f : X → Y) (n : X → S →L[ℝ] Ambient Y) (s : S) (h : b x = 0) :
     perturbedMap f n b s x = f x := by simp [perturbedMap, perturbation, h]
 
 end
@@ -76,7 +77,7 @@ lemma RegularPerturbation.smoothAt (p : RegularPerturbation f n b s x) : SmoothA
 lemma RegularPerturbation.smooth_perturbedMap (p : RegularPerturbation f n b s x) : SmoothAt
     (perturbedMap f n b s) x := p.smoothAt.right
 
-lemma RegularPerturbation.near (p:RegularPerturbation f n b s x):∀ᶠw in 𝓝
+lemma RegularPerturbation.near (p : RegularPerturbation f n b s x):∀ᶠw in 𝓝
     (s,x), RegularPerturbation f n b w.1 w.2:=by
  have t := continuousAt_snd (p := (s, x))
  filter_upwards[t.eventually p.smoothMap.eventually, t.eventually
@@ -139,8 +140,8 @@ lemma RegularPerturbation.trivialTransport (p : RegularPerturbation f n b s x) {
     (m : n x d = 0) :
     differential (fun t => perturbedMap f n b t x) s d = 0 := by rw[p.slope, m, smul_zero, map_zero]
 
-lemma perturbedMap_closeness (c :∀ x ∈ K, SmoothAt f x) (d : PerturbationFamily n)
-    (w :∀ x ∈ K, SmoothAt b x) :
+lemma perturbedMap_closeness (c : ∀ x ∈ K, SmoothAt f x) (d : PerturbationFamily n)
+    (w : ∀ x ∈ K, SmoothAt b x) :
     Tendsto (perturbedMap f n b) (𝓝 0) (compactOpenNhds K f) := by
  apply reach_compactOpenNhds
  intro x m
@@ -174,11 +175,12 @@ lemma RegularPerturbation.turn (p : RegularPerturbation f n b s x)
       (differential f x v+ (B x • differential n x v (l r) + differential B x v • n x s)) := by
     have z : SmoothAt (retract (X := Y)) (ambientPerturbation f n b (l r, x))
       := by rw[m]; exact p.smoothRetraction
-    show differential (retract ∘ (fun w => ambientPerturbation f n b (l r, w))) x v = _
+    change differential (retract ∘ (fun w => ambientPerturbation f n b (l r, w))) x v = _
     rw[differential_apply_comp (ambientPerturbation_smoothAt (l r) q u c).right z, m]
     congr
-    simp [differentialProc, ambientPerturbation, B, differential_comp_embed, l,
-      h]; exact add_right_comm ..
+    simp only [ambientPerturbation, map_add, map_smul, smul_add, differentialProc,
+      differential_comp_embed, map_zero, zero_add, h, smul_zero, add_zero, add_right_inj, l, B]
+    exact add_right_comm ..
  have A : SmoothAt l 0 := by unfold l; fun_prop
  have d0 := differential_apply_comp A t 1
  have d1 : differential l 0 1 = d := by simp [l, differentialProc, tangentProjection_eq_id]

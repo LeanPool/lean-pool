@@ -89,7 +89,6 @@ public theorem area_pull_step_sector (s : Sector) {x : CornerCoord}
     here.smoothAt_comp_right_iff.mp (both.congr_of_eventuallyEq germ)
   have at_x : step s.edge (sectorMap s x) = sectorMap s.next (s.turn x) :=
     germ.self_of_nhds
-
   apply cancel_pull here.diff_bijective.2
   rw [Alternating.pull_smul, area_pull_sectorMap _ wp wq,
     ← Alternating.pull_comp, ← diff_comp smooth here.smoothAt,

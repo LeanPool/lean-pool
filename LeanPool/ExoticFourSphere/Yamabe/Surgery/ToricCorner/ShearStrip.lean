@@ -34,7 +34,7 @@ private def pitch (w : ℝ → ℝ) (x y u : ℝ) : ℝ := w (y * u) / x
 variable {w : ℝ → ℝ} {x y : ℝ}
 
 /-- Bounded derivative in normalized coordinates follows from bounded speed. -/
-private theorem pitch_deriv (hw : ValidPitch w) (hx : 0 < x) {u : ℝ} (hu : 1/2 ≤ u)
+private theorem pitch_deriv (hw : ValidPitch w) (hx : 0 < x) {u : ℝ} (hu : 1 / 2 ≤ u)
     (hs : pitch w x y u ≤ 1) :
     ∃ t ∈ Set.Icc (0:ℝ) 12, HasDerivAt (pitch w x y) t u := by
   let s := pitch w x y u

@@ -75,7 +75,9 @@ lemma mapLoops_comp {f : C(X, Y)} {g : C(Y, Z)} {x : X} {u : LoopGroup X x} :
 lemma map_basedLoop (f : C(X, Y)) {b y z : X} (a : PathClass b y) (d : PathClass b z)
     (p : PathClass y z) :
     mapLoops f b (basedLoop a d p) = basedLoop (a.map f) (d.map f) (p.map f) := by
-  apply LoopGroup.ext; rw [map_apply_pathClass]; simp
+  apply LoopGroup.ext
+  rw [map_apply_pathClass]
+  simp [← pathClass_map_symm]
 
 lemma pathClass_map_eq_refl {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f g : C(X, Y)}
     (h : ∀ x, f x = g x) {a} (p : PathClass a a) (e : p.map f = refl (f a)) : p.map g

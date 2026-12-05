@@ -172,7 +172,15 @@ lemma scalarWithin_cross
     refine ⟨(hg.crossRiem hh).isGram, ?_⟩
     intro u
     rw [Fintype.sum_sum_type]
-    apply Prod.ext <;> simp [cross_apply, Prod.fst_sum, Prod.snd_sum, he.sum_repr, hf.sum_repr]
+    have left : (∑ i, g x (e i) u.1 • ((e i, 0) : E × F)) = (u.1, 0) := by
+      simpa only [map_sum, map_smul, ContinuousLinearMap.inl_apply] using
+        congrArg (ContinuousLinearMap.inl ℝ E F) (he.sum_repr u.1)
+    have right : (∑ j, h y (f j) u.2 • ((0, f j) : E × F)) = (0, u.2) := by
+      simpa only [map_sum, map_smul, ContinuousLinearMap.inr_apply] using
+        congrArg (ContinuousLinearMap.inr ℝ E F) (hf.sum_repr u.2)
+    have split : (u.1, (0 : F)) + ((0 : E), u.2) = u := Prod.ext (add_zero _) (zero_add _)
+    simpa only [Sum.elim_inl, Sum.elim_inr, cross_apply, map_zero, zero_apply, zero_add, add_zero]
+      using (congrArg₂ (· + ·) left right).trans split
   rw [scalarWithin_eq_sum he', scalarWithin_eq_sum he, scalarWithin_eq_sum hf]
   simp [Fintype.sum_sum_type, curvatureWithin_cross hx hy hs ht hg hh, cross_apply]
 

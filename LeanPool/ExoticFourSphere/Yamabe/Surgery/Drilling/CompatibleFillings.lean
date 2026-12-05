@@ -125,7 +125,6 @@ public theorem stage
   have hrp' : g'.rightTube.Oriented DiskBundle.orient threeTorusOrientation :=
     hr'.symm ▸ coframe_identities.tube_pos .new
   obtain ⟨o', ho', hp'⟩ := hg'.orien_join hE hD hlp' hrp'
-
   -- Package this as a stage.
   let s : PairedFillings := {
     exterior := E

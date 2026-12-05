@@ -30,7 +30,7 @@ variable {I : Type}
 /-- Abbreviation for `EuclideanSpace ℝ (Fin n)`. -/
 abbrev euclidean (n : ℕ) := EuclideanSpace ℝ (Fin n)
 
-@[simp] lemma euclidean_rank (n : ℕ) : Module.finrank ℝ (euclidean n) = n := by simp [euclidean]
+lemma euclidean_rank (n : ℕ) : Module.finrank ℝ (euclidean n) = n := by simp [euclidean]
 
 /-- Abbreviation for `Σ i, attachingRegion (euclidean (k i)) (euclidean (m i))`. -/
 abbrev attachingRegions (k m : I → ℕ) := Σ i, attachingRegion (euclidean (k i)) (euclidean (m i))

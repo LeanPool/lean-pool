@@ -82,7 +82,6 @@ private theorem vector_boot (y : ConfigurationSpace B (m + 1))
     have : (Row B q.solderForm A m y).val = row B q.solderForm A y.val :=
       funext (Row_apply hB (solder hq) hA y)
     rwa [← this]
-
   -- Elliptic bootstrap.
   have h (n : ℕ) (hn : m ≤ n) : LocalSobolev B.configDifferences (n + 1) y.val := by
     induction n, hn using Nat.le_induction with
@@ -97,7 +96,6 @@ private theorem vector_boot (y : ConfigurationSpace B (m + 1))
         (ih p hp) ?_
       exact (hl n hn ih p hp).prodMk ((Bundle.sob_iff hB.gaugeAlgebraBundle).mp (hr'.sob
         hB.gaugeAlgebraBundle) p)
-
   -- Interior H^k at all high orders implies C^∞.
   have hs : B.configDifferences.SmoothSectionOn ⊤ y.val {p | Inside p} := by
     refine (Bundle.smoothSectionOn_top hcfg.regularOn).mpr ?_

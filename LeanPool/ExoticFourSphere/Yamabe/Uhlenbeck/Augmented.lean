@@ -125,7 +125,6 @@ theorem vo_res (hs : IsOpen s) (hB : B.RegularOn ⊤ s)
     have hc := smoothAssociatedConnectionOn hs hB hq hz
     exact ((hy x hx).laplacian (n := ⊤) hu hx ((hB x hx).push ρ) (hg x hx)
       (hc x hx)).congr_of_mem (fun t ht => (Bundle.laplacianWithin_of_mem (hs.mem_nhds ht)).symm) hx
-
   rw [Bundle.equationTarget_eq_push] at ho
   have hv := hz.v x hx
   unfold Bundle.positiveSpinors at hv
@@ -321,12 +320,10 @@ theorem res_pull (hs : IsOpen s) (ht : IsOpen t)
   have ht₀ := ht.mem_nhds hy₀
   have hb := (hB _ hy₀).regularAt ht₀
   have hf₂ : SmoothAt 2 f x := (hf.smoothAt hsx).of_le le_top
-
   unfold res
   refine congrArg₂ (· - ·) (congrArg₂ Prod.mk ?_ ?_) rfl
   · exact Equation.operator_pull_apply hf₂ (hd x hx) (hb.of_le le_top)
       (((hz _ hy₀).of_le le_top).smoothConfigAt ht₀)
-
   have ep : (q.pull f).conn (z.pull f).A = Connection.pullWithin f univ (q.conn z.A) :=
     Equation.conn_pullW
   have eg : (q.pull f).metric = Riemannian.pullWithin f univ q.metric := Equation.metric_pullW
@@ -409,7 +406,7 @@ theorem RegularBackgroundOn.slice {P : Bundle (Param L × X) SO4}
 theorem res_slice (hs : IsOpen s)
     (hB : B.RegularOn ⊤ s) (hq : q.RegularBackgroundOn B.rotationBundle ρ s)
     (hz : B.SmoothConfigOn ⊤ z s) (hy : (B.push ρ).SmoothSectionOn ⊤ y s)
-    {p : Param L} {x : X} (hx : (p,x) ∈ s) :
+    {p : Param L} {x : X} (hx : (p, x) ∈ s) :
     (q.slice p).res (B.pull (Prod.mk p)) ρ (z ∘ (Prod.mk p)) (y ∘ (Prod.mk p)) x =
       q.res B ρ z y (p,x) := by
   rw [← pull_slice, ← config_slice]

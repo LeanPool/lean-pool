@@ -30,7 +30,6 @@ namespace Stabilizer
 
 open Complex Function Finset
 noncomputable section
-open Classical
 
 /-- Diagonalize the off-diagonal components in the finite set s. -/
 theorem enlarge (t : DiagonalSpace) (s : Finset (Fin 3))
@@ -38,6 +37,7 @@ theorem enlarge (t : DiagonalSpace) (s : Finset (Fin 3))
     (z : Diagonal) (u : OffDiagonal) (hu : central t u) (huz : u ≠ 0)
     (hact : act (hermitian z u) v = 0) (hs : ∀ k, k ∉ s → u k = 0) :
     ∃ w : CoefficientSpace, moment w = 0 ∧ w ≠ 0 ∧ t < stabilizer w := by
+  classical
   induction s using Finset.induction_on generalizing v z u with
   | empty =>
     exact (huz (funext fun k => hs k (by simp))).elim

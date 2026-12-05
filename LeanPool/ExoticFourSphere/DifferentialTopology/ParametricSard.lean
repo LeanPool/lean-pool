@@ -25,28 +25,28 @@ variable {X S E F : Type}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-lemma SurjectiveDifferential.congrNear {Y : Type} [TopologicalSpace Y][SmoothRetract Y]
+lemma SurjectiveDifferential.congrNear {Y : Type} [TopologicalSpace Y] [SmoothRetract Y]
     {f g : X → Y} {x : X}
-    (a:SurjectiveDifferential f x)(e:g=ᶠ[𝓝 x]f):SurjectiveDifferential g x:=by
+    (a : SurjectiveDifferential f x) (e : g =ᶠ[𝓝 x] f):SurjectiveDifferential g x:=by
  intro v m
  rw [differential_congrNear e]; rw[e.eq_of_nhds] at m; exact a v m
 
 lemma SurjectiveDifferential.rev
-    {Y Z : Type}[TopologicalSpace Y][SmoothRetract Y][TopologicalSpace Z][SmoothRetract Z]
+    {Y Z : Type} [TopologicalSpace Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z]
     {f : X → Y} {g : Y → Z} {x : X}
     (h : SurjectiveDifferential (g ∘ f) x) (a : SmoothAt f x) (b : SmoothAt g (f x))
       : SurjectiveDifferential g (f x) := by
  intro v m; obtain ⟨u, t⟩ := h v m
  rw[differential_apply_comp a b] at t; exact ⟨_, t⟩
 
-lemma inverseGerms_fn {X Y : Type}[TopologicalSpace X][SmoothRetract X][TopologicalSpace
-  Y][SmoothRetract Y]
-    (u : X×Y) : InverseGerms Prod.swap Prod.swap u := by
+lemma inverseGerms_fn {X Y : Type} [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace
+  Y] [SmoothRetract Y]
+    (u : X × Y) : InverseGerms Prod.swap Prod.swap u := by
  refine ⟨⟨?_,?_, Eventually.of_forall fun _ => rfl⟩, Eventually.of_forall fun _ => rfl⟩
  · exact (SmoothAt.snd _).mk (SmoothAt.fst _)
  exact (SmoothAt.snd _).mk (SmoothAt.fst _)
 
-variable {f : S×X → F} {g : S×X → E} {h : F×E → S×X} {z : S×X}
+variable {f : S × X → F} {g : S × X → E} {h : F × E → S × X} {z : S × X}
 
 lemma regular_slice_of_chart (d : InverseGerms (fun v => (f v, g v)) h z)
     (t : SurjectiveDifferential (fun v => (h (f z, v)).1) (g z)) :
@@ -85,7 +85,7 @@ lemma sard_patch (a : LocalDiffeoAt (fun v => (f v, g v)) z)
  exact H _ e v
 
 /-- Sard with (zero-set) submersion hypothesis, equal or deficient dimensions. -/
-lemma generic_regular_slices (f : S×X → F) :
+lemma generic_regular_slices (f : S × X → F) :
     ∀ᶠs in genericParameters S, ∀x,localDim x ≤ finrank ℝ F → f (s,x)=0→SmoothAt f
       (s,x)→SurjectiveDifferential f (s,x)→SurjectiveDifferential (fun u=>f (s,u)) x:=by
  let B := {p : S×X|localDim p.2 ≤ finrank ℝ F ∧ f p = 0 ∧ SmoothAt f p ∧
@@ -99,7 +99,7 @@ lemma generic_regular_slices (f : S×X → F) :
     exact e (P _ w q))
  exact d.mono fun _ p x n l c r => by_contra fun h => p _ ⟨n, l, c, r, h⟩
 
-lemma generic_slices_avoid_zero (f : S×X → F) :
+lemma generic_slices_avoid_zero (f : S × X → F) :
     ∀ᶠs in genericParameters S,∀x,localDim x < finrank ℝ F→SmoothAt f (s,x)→SurjectiveDifferential
       f (s,x)→f (s,x)≠0:=by
  filter_upwards [generic_regular_slices f] with _ a x m c h e

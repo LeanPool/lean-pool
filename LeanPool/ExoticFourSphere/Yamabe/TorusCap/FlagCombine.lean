@@ -451,7 +451,10 @@ theorem sgn_unit (k : ℤ) (d : Circle) (z : ℂ) :
   cases k with
   | ofNat n => simp [sgn, show ¬ (n : ℤ) < 0 by omega]
   | negSucc n =>
-    simp [sgn]
+    simp only [
+      sgn, Int.negSucc_lt_zero, ↓reduceIte, Int.natAbs_negSucc, Nat.succ_eq_add_one,
+      ContinuousAlgEquiv.coeCLE_apply, Complex.conjCAE_apply, map_mul, map_pow, zpow_negSucc,
+      Circle.coe_inv, Circle.coe_pow, mul_eq_mul_right_iff, map_eq_zero]
     left
     rw [← Circle.coe_inv_eq_conj]
     simp
@@ -483,7 +486,7 @@ theorem atom_zero (k : ℤ) (z w : ℂ) :
 theorem atom_smooth (k : ℤ) : ContDiff ℝ ∞ (atom k) := by
   unfold atom
   have := phase_smooth
-  by_cases h : k.natAbs = 2 <;> simp [h] <;> fun_prop
+  by_cases h : k.natAbs = 2 <;> simp only [h, ↓reduceIte] <;> fun_prop
 
 theorem atom_unit (k : ℤ) (h : k.natAbs = 1 ∨ k.natAbs = 2)
     (d : Circle) (z w : ℂ) :
@@ -511,7 +514,7 @@ theorem atom_deriv (k : ℤ) (z w : ℝ → ℂ) (z' w' v : ℂ)
     have hd := (hz.mul hw).mul
       ((phase_smooth.differentiable (by simp) _).hasFDerivAt.comp_hasDerivAt _ hw)
     rcases h with h | h <;> simpa [h, phase_one, phase_zero] using! hd
-  · simp [h2] at h ⊢
+  · simp only [h2, and_false, or_false, ↓reduceIte] at h
     rwa [← h.2.2]
 
 /-!

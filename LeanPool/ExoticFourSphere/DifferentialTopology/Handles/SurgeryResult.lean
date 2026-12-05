@@ -49,8 +49,9 @@ lemma exists_surgeryBijection [Nonempty X] (f : AttachingMaps k h X) (p
     obtain ⟨i, z, t⟩ := mem_iUnion.mp b
     simp [coreSphere, c, g, d] at t
   · intro x d y e v
-    simp [c, d, e] at v
-    exact congr_arg Subtype.val (Sum.inl.inj v)
+    have hxy : (Sum.inl ⟨x, d⟩ : Y) = Sum.inl ⟨y, e⟩ := by
+      simpa only [c, dite_eq_left d, dite_eq_left e] using v
+    exact congr_arg Subtype.val (Sum.inl.inj hxy)
   · rintro (⟨x, d⟩|⟨i, z⟩) u
     · exact ⟨x, d, dite_eq_left d⟩
     exact (u (mem_iUnion.mpr ⟨i, z, a ⟨i, z⟩⟩)).elim

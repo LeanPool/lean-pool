@@ -35,9 +35,13 @@ theorem homeomorph_of_same_fibers (v : Continuous r) (s : Surjective r) (v' : Co
 
 omit [CompactSpace X] [CompactSpace Y] in
 lemma CollapsesExactly.image_comap (i : K ⊆ E) (p : CollapsesExactly K r) : r ⁻¹' (r '' E) = E := by
-  ext x; constructor
-  · rintro ⟨u, v, h⟩; rcases (p.fiber_eq_iff u x).mp h with rfl|t; exact v; exact i t.2
-  exact (mem_image_of_mem r ·)
+  ext x
+  constructor
+  · rintro ⟨u, v, h⟩
+    rcases (p.fiber_eq_iff u x).mp h with rfl | t
+    · exact v
+    · exact i t.2
+  · exact mem_image_of_mem r
 
 omit [CompactSpace Y] in
 lemma CollapsesExactly.neighborhood (i : K ⊆ E) (p : CollapsesExactly K r) {U : Set X}

@@ -179,7 +179,7 @@ theorem GluingData.exists_glued_retract (p : GluingData d) :
     obtain ⟨i, t, v, rfl⟩ := p.covers x
     let r : G := ⟨i, ⟨t⟩⟩
     refine ⟨_, mem_range_self r,?_⟩
-    show (d r.val).parametrize t ∈ (e r).target
+    change (d r.val).parametrize t ∈ (e r).target
     rw [← (e r).image_source_eq_target, o, j]
     exact mem_image_of_mem _ ((p.valid i).coreSubset v)
   · rintro _ ⟨i, rfl⟩ _ ⟨k, rfl⟩ x ⟨(r : x ∈ (e i).target), (s : x ∈ (e k).target)⟩

@@ -191,7 +191,7 @@ theorem coefV (x ξ) (k) (hk : k < M + 1) :
     ((a.normalJet k).contLinear (i.action.velocity x ξ)).coef = coeff a.side (a.normalVariation
       x ξ) k := by
   have e (v) : (a.normalJet k).contLinear v = a.normalJet k v - a.normalJet k 0 := by
-    have : (a.normalJet k).contLinear (v - 0) = _ := (a.normalJet k).contLinear_map_vsub v 0
+    have : (a.normalJet k).contLinear (v - 0) = _ := (a.normalJet k).contLinear_apply_vsub v 0
     simpa using this
   rw [e, Modes.coef_sub, ha.coefN _ k hk, ha.coefN _ k hk]
   exact ((ha.regN _).coeff_sub (ha.regN _) hk).symm

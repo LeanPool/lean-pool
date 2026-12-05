@@ -27,7 +27,7 @@ variable {X Y E F : Type}
 
 variable {K : Set X} {f g : X → Y} {U : Set Y}
 lemma HomotopicOn.exists_smooth_homotopy (q : HomotopicOn f g K U) (o : IsOpen U) (k : IsCompact K)
-    (a :∀ x ∈ K, SmoothAt f x) (b :∀ x ∈ K, SmoothAt g x) :
+    (a : ∀ x ∈ K, SmoothAt f x) (b : ∀ x ∈ K, SmoothAt g x) :
     ∃ h : ℝ×X → Y, (∀ x ∈ timeInterval ×ˢ K, SmoothAt h x) ∧ MapsTo h (timeInterval ×ˢ K) U ∧
       (∀x∈K,h =ᶠ[𝓝 (0,x)] f∘Prod.snd) ∧
       (∀x∈K,h =ᶠ[𝓝 (1,x)] g∘Prod.snd):=by
@@ -37,7 +37,6 @@ lemma HomotopicOn.exists_smooth_homotopy (q : HomotopicOn f g K U) (o : IsOpen U
      (by rintro ⟨x, y⟩ ⟨⟨rfl, _⟩, m⟩; simp at m)
  have R (x : X) (m : x ∈ K) := d.filter_mono (nhds_le_nhdsSet (show (0, x) ∈ _ from ⟨rfl, m⟩))
  have S (x : X) (m : x ∈ K) := e.filter_mono (nhds_le_nhdsSet (show (1, x) ∈ _ from ⟨rfl, m⟩))
-
  obtain ⟨c, t⟩ := q
  let L := ({0} ×ˢ K ∪ {(1 : ℝ)} ×ˢ K)
  have E : ∀x∈L, SmoothAt p x ∧ p x = c x:=by
@@ -61,7 +60,7 @@ variable {P : Set Y} {x : X}
 def RelativeChartCondition (f : X → Y) (x : X) (P : Set Y) : Prop :=
  ∀W∈𝓝 x,∀ᶠy in 𝓝 (f x), y∈P → y∈f '' W
 
-omit [SmoothRetract X][SmoothRetract Y] in
+omit [SmoothRetract X] [SmoothRetract Y] in
 lemma relativeChartCondition_empty (f : X → Y) (x : X) : RelativeChartCondition f x ∅ :=
  fun _ _ => Filter.Eventually.of_forall (fun _ m => m.elim)
 
@@ -72,7 +71,7 @@ lemma EmbeddingOn.relativeChartCondition_image (a : EmbeddingOn f K) (k : IsComp
      (fun u r e => a.injOn r m e ▸ nhdsWithin_le_nhds n)] with y d
  rintro ⟨u, r, e⟩; exact ⟨u, d u r e, e⟩
 
-variable {j h : X×E → Y}
+variable {j h : X × E → Y}
 
 lemma ThickeningAt.relative_germ (a : ThickeningAt j f x) (p : RelativeChartCondition f x P) :
     ∀ᶠv in 𝓝 (x,(0:E)), j v∈P → v.2 = 0:=by
@@ -83,15 +82,14 @@ lemma ThickeningAt.relative_germ (a : ThickeningAt j f x) (p : RelativeChartCond
         ((continuousAt_id.prodMk continuousAt_const).eventually d.leftInverseNear))] with _ u i
     obtain ⟨t, ⟨r, s⟩, rfl⟩ := u i
     exact congrArg Prod.snd ((congrArg g r.symm).trans s)
-
  filter_upwards[d.leftInverseNear, a.smoothAt.continuousAt.eventually e] with _ u r m using
    congrArg Prod.snd u.symm |>.trans (r m)
 
 section
-variable {J : ℝ×(X×E) → Y}
+variable {J : ℝ × (X × E) → Y}
 
 /-- Germs at all times over the center. -/
-structure ThickeningFamily (J : ℝ×(X×E) → Y) (f : X → Y) (t : ℝ) (x : X) : Prop where
+structure ThickeningFamily (J : ℝ × (X × E) → Y) (f : X → Y) (t : ℝ) (x : X) : Prop where
  thickening : ThickeningAt (fun v => J (t, v)) f x
  smoothAt : SmoothAt J (t, x, 0)
  restrictsOnZero: ∀ᶠz:ℝ×X in 𝓝 (t,x), J (z.1,z.2,0)=f z.2
@@ -107,10 +105,10 @@ lemma ThickeningFamily.relative_germ {t : ℝ} (a : ThickeningFamily J f t x)
 
 lemma cospan_orbit
     (k : IsCompact K) (m : InjOn f K) (u : U ∈ 𝓝ˢ (f '' K))
-    (p :∀ x ∈ K, RelativeChartCondition f x P)
-    (d :∀ t ∈ timeInterval, ∀ x ∈ K, ThickeningFamily J f t x)
-    (e:∀x∈K,(fun v=>J (0,v)) =ᶠ[𝓝 (x,0)] j)
-    (r:∀x∈K,(fun v=>J (1,v)) =ᶠ[𝓝 (x,0)] h):
+    (p : ∀ x ∈ K, RelativeChartCondition f x P)
+    (d : ∀ t ∈ timeInterval, ∀ x ∈ K, ThickeningFamily J f t x)
+    (e : ∀x∈K, (fun v => J (0, v)) =ᶠ[𝓝 (x, 0)] j)
+    (r : ∀x∈K, (fun v => J (1, v)) =ᶠ[𝓝 (x, 0)] h):
     AmbientIsotopicOn j h (K ×ˢ {0}) U P := by
  have a (t : ℝ) (n : t ∈ timeInterval) := thickeningAt_diffeoOn (fun x s =>
    (d t n x s).thickening) m
@@ -123,7 +121,6 @@ lemma cospan_orbit
     intro t n
     refine nhdsSet_mono ?_ u
     rintro _ ⟨⟨_, _⟩, ⟨i, rfl⟩, rfl⟩; exact ⟨_, i, (d t n _ i).thickening.apply_zero.symm⟩
-
  refine AmbientIsotopicOn.trans (AmbientIsotopicOn.congrNear ?_) (b.trans
    (AmbientIsotopicOn.congrNear ?_))
  · apply eventually_nhdsSet_iff_forall.mpr
@@ -134,15 +131,14 @@ end
 
 /-- Ambient adjustment near arbitrary compact center. -/
 lemma relative_isotopy_of_frames
-    (k : IsCompact K) (a :∀ x ∈ K, ThickeningAt j f x) (b :∀ x ∈ K, ThickeningAt h f x)
+    (k : IsCompact K) (a : ∀ x ∈ K, ThickeningAt j f x) (b : ∀ x ∈ K, ThickeningAt h f x)
     (m : InjOn f K) (u : U ∈ 𝓝ˢ (f '' K))
-    (p :∀ x ∈ K, RelativeChartCondition f x P)
+    (p : ∀ x ∈ K, RelativeChartCondition f x P)
     (q : HomotopicOn 1 (frameTransition h j) K (isomorphismLocus E E)) :
     AmbientIsotopicOn j h (K ×ˢ {0}) U P := by
  obtain ⟨M, d, g, l, r⟩ := q.exists_smooth_homotopy same_isomorphismLocus k (fun _ _ =>.const _ _)
      (fun _ i => (b _ i).frameTransition_smoothAt (a _ i))
  let n := changeNormalFrame j (frameTransition h j)
-
  have T : AmbientIsotopicOn j n (K ×ˢ {0}) U P := by
    refine cospan_orbit (J := fun z => j (z.2.1, M (z.1, z.2.1) z.2.2)) k m u p ?_ ?_ ?_
    · intro t i x v
@@ -177,7 +173,7 @@ lemma relative_isotopy_of_frames
  · exact fun _ _ => Filter.Eventually.of_forall (fun _ => interpolateMaps_one ..)
 
 lemma isotopy_of_frames
-    (k : IsCompact K) (a :∀ x ∈ K, ThickeningAt j f x) (b :∀ x ∈ K, ThickeningAt h f x)
+    (k : IsCompact K) (a : ∀ x ∈ K, ThickeningAt j f x) (b : ∀ x ∈ K, ThickeningAt h f x)
     (m : InjOn f K) (u : U ∈ 𝓝ˢ (f '' K))
     (q : HomotopicOn 1 (frameTransition h j) K (isomorphismLocus E E)) :
     AmbientIsotopicOn j h (K ×ˢ {0}) U ∅ :=

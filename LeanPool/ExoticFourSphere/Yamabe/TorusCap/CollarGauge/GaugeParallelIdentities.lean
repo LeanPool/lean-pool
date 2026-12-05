@@ -45,7 +45,6 @@ lemma mem_range_dLie_iff {G H : Type*}
     have ht : Tendsto g (𝓝 0) (𝓝 1) := by
       rw [hf.tendsto_nhds_iff, map_one, show ⇑f ∘ g = fun t => Lie.exp H (t • x) from funext hg]
       exact (Lie.tendsto_exp H).comp hsm
-
     have he : ∀ᶠ t : ℝ in 𝓝 0, f.dLie (Lie.log G (g t)) = t • x := by
       filter_upwards [ht.eventually f.map_log_ee, hsm.eventually (Lie.log_exp_ee H)] with t h1 h2
       rw [h1, hg, h2]
@@ -91,7 +90,6 @@ private theorem exists_lift {g : U} (hg : g ∈ connectedComponent (1 : U)) :
     have ho := L.isOpen_of_mem_nhds hn
     exact IsClopen.connectedComponent_subset ⟨L.isClosed_of_isOpen ho, ho⟩ L.one_mem hg
   obtain ⟨e, h1, hp⟩ := hc.isLocalHomeomorph 1
-
   have h1' : (1 : G) ∈ e.target := by
     rw [← π.map_one, hp]
     exact e.map_source h1
@@ -118,7 +116,6 @@ theorem loop_lift_commutes {T : Type*} [TopologicalSpace T] [PreconnectedSpace T
   obtain ⟨f, hf, hπ⟩ := exists_lift ev he π hc hg
   let h := f (r a)
   have hh : π h = k := by simp [h, hπ, heq, hua]
-
   refine ⟨h, hh, ?_⟩
   have e : (fun t => u t * h * (u t)⁻¹) = (fun t => f (r t)) :=
     hc.eq_of_comp_eq ((hu.mul continuous_const).mul hu.inv) (hf.comp hr)

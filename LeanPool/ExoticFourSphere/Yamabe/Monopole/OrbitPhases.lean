@@ -65,7 +65,9 @@ theorem singular_data {k : Fin 2} {f g h l : ℂ}
     f.normSq = CalibratedOrbit.sigma ^ 2 ∧ g.normSq = CalibratedOrbit.sigma ^ 2 ∧
     h.normSq = CalibratedOrbit.tau ^ 2 ∧ l.normSq = CalibratedOrbit.tau ^ 2 := by
   have he := omega_constrained hc (direction (.inl (1, 2)))
-  simp [om_sing, lower, direction] at he
+  simp only [
+    Fin.isValue, om_sing, lower, direction, ↓reduceIte, mul_one, mul_eq_zero,
+    OfNat.ofNat_ne_zero, false_or] at he
   rw [sub_eq_zero] at he
   have hC : g.normSq = f.normSq := by
     have := value_vanish hc (.inl (2, 0)) (by simp [isB])

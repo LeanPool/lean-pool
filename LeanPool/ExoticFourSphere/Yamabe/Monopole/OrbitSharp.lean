@@ -77,10 +77,9 @@ theorem cross_zero_left (x : S) : cross 0 x = 0 := by funext i; fin_cases i <;> 
 
 theorem sym_nondeg {x : S} (hx : x ≠ 0) : ∃ y, sym x y ≠ 0 := by
   by_contra! h
-  have h0 := h ![0, 0, 1]
-  have h1 := h ![0, -1, 0]
-  have h2 := h ![1, 0, 0]
-  simp [sym] at h0 h1 h2
+  have h0 : x 0 = 0 := by simpa [sym] using h ![0, 0, 1]
+  have h1 : x 1 = 0 := by simpa [sym] using h ![0, -1, 0]
+  have h2 : x 2 = 0 := by simpa [sym] using h ![1, 0, 0]
   exact hx (by funext i; fin_cases i <;> simp [h0, h1, h2])
 
 theorem dependent {x y : S} (hx : x ≠ 0) (h : cross x y = 0) : ∃ a : ℂ, y = a • x := by
@@ -286,8 +285,8 @@ theorem isotropicHigh {x : S} (hs : sym x x = 0) : ∃ g : SpecialUnitaryRotatio
     (spin3 g x) := by
   unfold sym at hs
   by_cases h : x 0 = 0
-  · simp [h] at hs
-    exact ⟨⟨0, 1, by norm_num⟩, by simp [high, spin3, h, hs]⟩
+  · have h1 : x 1 = 0 := by simpa [h] using hs
+    exact ⟨⟨0, 1, by norm_num⟩, by simp [high, spin3, h, h1]⟩
   set r := (Real.sqrt 2 : ℂ)
   have hr : r ≠ 0 := by unfold r; exact_mod_cast (by positivity : Real.sqrt 2 ≠ 0)
   have hr2 : r^2 = 2 := sqrt2_sq
@@ -335,11 +334,20 @@ private theorem detQ {z : CoefficientSpace} (hz : constrained z) : det (Q z) = 0
     omega_constrained hz (direction (.inl (2, 1)))
 
 private theorem sqP_zero {p : Fin 2 → Fin 2 → ℂ} (h : sqP p = 0) : ∀ i j, p i j = 0 := by
-  simp (disch := repeat' first | apply Complex.normSq_nonneg | apply add_nonneg) [sqP,
-    add_eq_zero_iff_of_nonneg] at h
+  unfold sqP at h
+  have nonneg (i j) : 0 ≤ (p i j).normSq := Complex.normSq_nonneg _
+  obtain ⟨h, h11⟩ := (add_eq_zero_iff_of_nonneg
+    (add_nonneg (add_nonneg (nonneg 0 0) (nonneg 0 1)) (nonneg 1 0)) (nonneg 1 1)).mp h
+  obtain ⟨h, h10⟩ := (add_eq_zero_iff_of_nonneg
+    (add_nonneg (nonneg 0 0) (nonneg 0 1)) (nonneg 1 0)).mp h
+  obtain ⟨h00, h01⟩ := (add_eq_zero_iff_of_nonneg (nonneg 0 0) (nonneg 0 1)).mp h
   intro i j
-  rcases h with ⟨⟨⟨h0, h1⟩, h2⟩, h3⟩
-  fin_cases i <;> fin_cases j <;> assumption
+  apply Complex.normSq_eq_zero.mp
+  fin_cases i <;> fin_cases j
+  · exact h00
+  · exact h01
+  · exact h10
+  · exact h11
 
 private theorem shape_of_Q {z : CoefficientSpace} (hz : constrained z)
     (h₁ : Q z 0 1 = 0) (h₂ : Q z 1 0 = 0) (h₃ : Q z 1 1 = 0) : CoordinateNormalForm z := by
@@ -376,7 +384,7 @@ theorem RotationInvariantFamily.exists_shape (F : RotationInvariantFamily) :
   generalize turn 0 g z = z₁ at hg hz
   obtain ⟨w, hw, h1, h2⟩ : ∃ w, F.mem w ∧ Q w 1 0 = 0 ∧ Q w 1 1 = 0 := by
     have hd := detQ (F.constrained hz)
-    simp [det, hg] at hd
+    simp only [det, Fin.isValue, hg, mul_zero, sub_zero, mul_eq_zero] at hd
     rcases hd with h | h
     · obtain ⟨r, hr⟩ := zeroLow (Q z₁ 0 1) (Q z₁ 1 1)
       refine ⟨_, F.closure 0 r hz, ?_, hr⟩
@@ -396,10 +404,10 @@ theorem CoordinateNormalForm.turnB {z : CoefficientSpace} (s : CoordinateNormalF
   have hz : ∀ i j : Fin 2, z (.inl (1, i, j)) = 0 := by
     intro i j
     fin_cases i <;> fin_cases j
-    exact hb
-    exact s.q10
-    exact s.p11
-    exact s.q11
+    · exact hb
+    · exact s.q10
+    · exact s.p11
+    · exact s.q11
   have hc := constrained_turn 2 h (constrained_turn 1 g s.constrained)
   refine ⟨h, shape_of_Q hc hh ?_ ?_, ?_⟩ <;> simp [b, P, Q, turn, spin2, hz]
 
@@ -411,10 +419,10 @@ theorem CoordinateNormalForm.turnA {z : CoefficientSpace} (s : CoordinateNormalF
   have hz : ∀ i j : Fin 2, z (.inl (i, 1, j)) = 0 := by
     intro i j
     fin_cases i <;> fin_cases j
-    exact ha
-    exact s.q01
-    exact s.p11
-    exact s.q11
+    · exact ha
+    · exact s.q01
+    · exact s.p11
+    · exact s.q11
   have hc := constrained_turn 2 h (constrained_turn 0 g s.constrained)
   refine ⟨h, shape_of_Q hc ?_ hh ?_, ?_⟩ <;> simp [a, P, Q, turn, spin2, hz]
 
@@ -439,23 +447,23 @@ theorem CoordinateNormalForm.c_ne {z : CoefficientSpace} (s : CoordinateNormalFo
   have h := s.sq.symm
   rw [hc, map_zero, add_eq_zero_iff_of_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg
     _)] at h
-  simp at h
+  simp only [map_eq_zero] at h
   exact ha.elim (· h.1) (· h.2)
 
 theorem CoordinateNormalForm.tri_zero {z : CoefficientSpace} (s : CoordinateNormalForm z)
     (ha : a z = 0) (hb : b z = 0) : triZero z := by
   have hc := s.sq
-  simp [ha, hb] at hc
+  simp only [ha, map_zero, hb, add_zero, map_eq_zero] at hc
   intro i j k
   fin_cases i <;> fin_cases j <;> fin_cases k
-  exact s.p00
-  exact hc
-  exact ha
-  exact s.q01
-  exact hb
-  exact s.q10
-  exact s.p11
-  exact s.q11
+  · exact s.p00
+  · exact hc
+  · exact ha
+  · exact s.q01
+  · exact hb
+  · exact s.q10
+  · exact s.p11
+  · exact s.q11
 
 end
 
@@ -516,12 +524,14 @@ theorem wedge_high (s : CoordinateNormalForm z) : high (wedge z) := by
 
 theorem wedge_zero (s : CoordinateNormalForm z) (hb : b z = 0) : wedge z = 0 := by
   have h := s.wedge0
-  simp [hb] at h
+  simp only [
+    Fin.isValue, hb, zero_mul, mul_eq_zero, Complex.ofReal_eq_zero, Nat.ofNat_nonneg,
+    Real.sqrt_eq_zero, OfNat.ofNat_ne_zero, false_or] at h
   funext i
   fin_cases i
-  exact h
-  exact s.wedge_high.1
-  exact s.wedge_high.2
+  · exact h
+  · exact s.wedge_high.1
+  · exact s.wedge_high.2
 
 theorem charges (s : CoordinateNormalForm z) :
     sqS (u z) = sqS (y z) + (a z).normSq ∧ sqS (v z) = sqS (x z) + (a z).normSq := by
@@ -603,9 +613,8 @@ private theorem formA (s : CoordinateNormalForm z) (ha : a z ≠ 0) (hv : high (
   have hy := high_perp hv hn (s.isotropic ha).2
   have hu := high_perp hv hn s.sym_uv
   refine ⟨s, ha, hx, hy, ⟨?_, hu⟩, hv⟩
-  have e := s.sym_xy_ne ha
-  have h := s.sym_xv_uy.2
-  simp [sym, hx, hy, hu] at e h
+  have e : x z 1 ≠ 0 ∧ y z 1 ≠ 0 := by simpa [sym, hx, hy] using s.sym_xy_ne ha
+  have h : u z 1 = 0 ∨ y z 1 = 0 := by simpa [sym, hu, hy] using s.sym_xv_uy.2
   exact h.resolve_right e.2
 
 private theorem exists_formA (s : CoordinateNormalForm z) (ha : a z ≠ 0)
@@ -721,7 +730,7 @@ theorem ZeroLeadingCoefficient.defect (s : ZeroLeadingCoefficient z) :
     (high (x z) → mz z = normSq z + 2*(v z 0).normSq) ∧
     (high (v z) → mz z = normSq z + 2*(x z 0).normSq) := by
   have hv := s.toCoordinateNormalForm.charges.2
-  simp [s.a_zero] at hv
+  simp only [s.a_zero, map_zero, add_zero] at hv
   have gs : gap 0 = 0 := by simp [gap]
   have ss : sqS 0 = 0 := by simp [sqS]
   rw [mz, s.toCoordinateNormalForm.B, s.toCoordinateNormalForm.norm, s.a_zero, s.u_zero,
@@ -813,61 +822,61 @@ theorem NonzeroLeadingCoefficient.regular_support (s : NonzeroLeadingCoefficient
   rw [s.defect, add_eq_left] at h
   replace h := (mul_eq_zero.mp h).resolve_left (by norm_num)
   rw [add_eq_zero_iff_of_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _)] at h
-  simp at h
+  simp only [Fin.isValue, map_eq_zero] at h
   funext i
   rcases i with ⟨a, b, c⟩|⟨a, b, d⟩
   · fin_cases a <;> fin_cases b <;> fin_cases c
-    exact s.p00
-    rfl
-    rfl
-    exact s.q01
-    exact s.b_zero
-    exact s.q10
-    exact s.p11
-    exact s.q11
+    · exact s.p00
+    · rfl
+    · rfl
+    · exact s.q01
+    · exact s.b_zero
+    · exact s.q10
+    · exact s.p11
+    · exact s.q11
   · fin_cases a <;> fin_cases b <;> fin_cases d
-    exact h.1
-    exact h.2
-    rfl
-    rfl
-    exact s.x_low
-    exact s.y_low
-    rfl
-    rfl
-    exact s.u_high.1
-    exact s.v_high.1
-    exact s.u_high.2
-    exact s.v_high.2
+    · exact h.1
+    · exact h.2
+    · rfl
+    · rfl
+    · exact s.x_low
+    · exact s.y_low
+    · rfl
+    · rfl
+    · exact s.u_high.1
+    · exact s.v_high.1
+    · exact s.u_high.2
+    · exact s.v_high.2
 
 private theorem support_plus (s : ZeroLeadingCoefficient z) (h : mz z = normSq z) (hx
   : high (x z)) :
     z = singular 0 (c z) (b z) (x z 0) (v z 1) := by
   rw [s.defect.1 hx, add_eq_left] at h
-  simp at h
+  simp only [Fin.isValue, mul_eq_zero, OfNat.ofNat_ne_zero, map_eq_zero, false_or] at h
   funext i
   rcases i with ⟨a, b, c⟩|⟨a, b, d⟩
   · fin_cases a <;> fin_cases b <;> fin_cases c
-    exact s.p00
-    rfl
-    exact s.a_zero
-    exact s.q01
-    rfl
-    exact s.q10
-    exact s.p11
-    exact s.q11
+    · exact s.p00
+    · rfl
+    · exact s.a_zero
+    · exact s.q01
+    · rfl
+    · exact s.q10
+    · exact s.p11
+    · exact s.q11
   · fin_cases a <;> fin_cases b <;> fin_cases d
-    rfl
-    exact congrFun s.y_zero 0
-    exact hx.1
-    exact congrFun s.y_zero 1
-    exact hx.2
-    exact congrFun s.y_zero 2
-    exact congrFun s.u_zero 0
-    exact h
-    exact congrFun s.u_zero 1
-    rfl
-    exact congrFun s.u_zero 2
-    exact s.v_low
+    · rfl
+    · exact congrFun s.y_zero 0
+    · exact hx.1
+    · exact congrFun s.y_zero 1
+    · exact hx.2
+    · exact congrFun s.y_zero 2
+    · exact congrFun s.u_zero 0
+    · exact h
+    · exact congrFun s.u_zero 1
+    · rfl
+    · exact congrFun s.u_zero 2
+    · exact s.v_low
 
 private def flip : SpecialUnitaryRotation := ⟨0, 1, by norm_num⟩
 
@@ -875,7 +884,7 @@ private theorem support_minus (s : ZeroLeadingCoefficient z) (h : mz z = normSq 
   : high (v z)) :
     turn 2 flip (turn 0 flip z) = singular 1 (-b z) (-c z) (v z 0) (-x z 1) := by
   rw [s.defect.2 hv, add_eq_left] at h
-  simp at h
+  simp only [Fin.isValue, mul_eq_zero, OfNat.ofNat_ne_zero, map_eq_zero, false_or] at h
   have e := s.toCoordinateNormalForm
   rcases e with ⟨_, p00, p11, q01, q10, q11, _⟩
   have a0 := s.a_zero

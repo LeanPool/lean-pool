@@ -38,7 +38,9 @@ omit [CompleteSpace V] in
 private theorem dr_of1 (f : E4 → E4 →L[ℝ] V) (x a b : E4) :
     exteriorDerivativeWithin (fun y => Alternating.of1 (f y)) univ x ![a, b] =
       fderiv ℝ f x a b - fderiv ℝ f x b a := by
-  rw [exteriorDerivativeWithin, tb, diffWithin_selfModel, fderivWithin_univ]
+  unfold exteriorDerivativeWithin
+  simp_rw [tb]
+  rw [diffWithin_selfModel, fderivWithin_univ]
   let L : (E4 →L[ℝ] V) ≃L[ℝ] Alternating E4 V 1 := Alternating.equiv1.toContinuousLinearEquiv
   change ContinuousAlternatingMap.alternatizeUncurryFin
     (fderiv ℝ (L ∘ f) x) ![a, b] = _
@@ -46,18 +48,10 @@ private theorem dr_of1 (f : E4 → E4 →L[ℝ] V) (x a b : E4) :
   change (-1 : ℤ) ^ 0 • fderiv ℝ f x a b + (-1 : ℤ) ^ 1 • fderiv ℝ f x b a = _
   simp [sub_eq_add_neg]
 
-private theorem bracket (l : E4 →L[ℝ] Lie G) (a b : E4) :
-    ((2⁻¹ : ℝ) • Alternating.wedge (Lie.ad G) (Alternating.of1 l) (Alternating.of1 l)) ![a, b] =
-      Lie.ad G (l a) (l b) := by
-  have skew : Lie.ad G (l b) (l a) = - Lie.ad G (l a) (l b) := Lie.ad_skew ..
-  rw [ContinuousAlternatingMap.smul_apply, Alternating.wedge_one_one, Alternating.to1_of1,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_zero, skew, sub_neg_eq_add,
-    ← two_smul ℝ, inv_smul_smul₀ (by norm_num : (2 : ℝ) ≠ 0)]
-
 private theorem one_curvature (A : Connection E4 G) (x a b : E4) :
     (1 : Bundle E4 G).curvatureWithin A univ x ![a, b] = Formula.curvature (Lie.ad G) A x a b := by
-  rw [Bundle.one_curvatureWithin, ContinuousAlternatingMap.add_apply, dr_of1, bracket,
-    Formula.curvature]
+  rw [Bundle.one_curvatureWithin_apply, Formula.curvature]
+  exact congrArg (· + Lie.ad G (A x a) (A x b)) (dr_of1 (fun y => A y) x a b)
 
 theorem RegularConnection.curvature_framed (hn : RegularConnection P A s) {g : E4 → G}
     (hg : P.SmoothFrameOn ⊤ g s) (hx : x ∈ s) (a b : E4) :

@@ -77,7 +77,7 @@ public theorem smallTrace_referenceTrace (t : TorusAngles) : smallTrace t (refer
 
 variable {t : TorusAngles} {u : TangentialTrace}
 
-public theorem smallTrace.star (hu : smallTrace t u) {s : ℝ} (hs : s ∈ Set.Icc (0:ℝ) 1) :
+public theorem smallTrace.star (hu : smallTrace t u) {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
     smallTrace t ((1 - s) • referenceTrace t + s • u) := by
   have he : (1 - s) • referenceTrace t + s • u - referenceTrace t = s • (u - referenceTrace t) := by
     rw [sub_smul, one_smul, smul_sub]
@@ -280,7 +280,7 @@ namespace smallTrace
 
 variable {t : TorusAngles} {u : TangentialTrace}
 
-theorem star (hu : smallTrace t u) {s : ℝ} (hs : s ∈ Set.Icc (0:ℝ) 1) :
+theorem star (hu : smallTrace t u) {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
     smallTrace t ((1 - s) • referenceTrace t + s • u) :=
   BoundaryGauge.Slice.smallTrace.star hu hs
 

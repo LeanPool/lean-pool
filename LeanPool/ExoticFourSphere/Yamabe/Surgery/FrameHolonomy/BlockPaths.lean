@@ -191,9 +191,10 @@ theorem radial_halfOpen (b : Bool) : Radial (core ∩ side b) (halfOpen b) := by
 theorem radial_side (b : Bool) : Radial (core ∩ side b) (interior core ∩ side b) :=
   (radial_halfOpen b).mono Subset.rfl inter_subset_left
 
-theorem preconnected_halfOpen (b : Bool) : IsPreconnected (halfOpen b) :=
-  ((radial_halfOpen b).mono
-    (fun _ hx => ⟨interior_subset hx.1.1, hx.1.2⟩) Subset.rfl).connection
+theorem preconnected_halfOpen (b : Bool) : IsPreconnected (halfOpen b) := by
+  have hsubset : halfOpen b ⊆ core ∩ side b := fun _ hx =>
+    ⟨interior_subset hx.1.1, hx.1.2⟩
+  exact ((radial_halfOpen b).mono hsubset Subset.rfl).connection
 
 theorem radial_edge (i : Fin 3) : Radial (core ∩ edge i) (interior core ∩ edge i) := by
   apply radial_hex false _ _ (dotSeamChart i).coordinate

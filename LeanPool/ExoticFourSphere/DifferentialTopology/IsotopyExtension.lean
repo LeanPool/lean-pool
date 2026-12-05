@@ -24,16 +24,16 @@ variable {S X Y : Type}
    Y] [SmoothRetract Y]
 
 /-- The embedding family with `embeddingOn`, `smoothAt`. -/
-structure EmbeddingFamily (f : S×X → Y) (s : S) (K : Set X) : Prop where
+structure EmbeddingFamily (f : S × X → Y) (s : S) (K : Set X) : Prop where
  embeddingOn : EmbeddingOn (fun x => f (s, x)) K
- smoothAt :∀ x ∈ K, SmoothAt f (s, x)
+ smoothAt : ∀ x ∈ K, SmoothAt f (s, x)
 
 /-- Every local inverse germ along K gives a deformation fixing P. -/
-def FixedGermCondition (f : S×X → Y) (s : S) (K : Set X) (P : Set Y) : Prop :=
- ∀ x ∈ K,∀ g : Y → X, LeftInverseGerm (fun x => f (s, x)) g x →
-    ∀ᶠz in 𝓝 (s,f (s,x)), z.2∈P→f (z.1,g z.2)= f (s,g z.2)
+def FixedGermCondition (f : S × X → Y) (s : S) (K : Set X) (P : Set Y) : Prop :=
+  ∀ x ∈ K, ∀ g : Y → X, LeftInverseGerm (fun x => f (s, x)) g x →
+    ∀ᶠ z in 𝓝 (s, f (s, x)), z.2 ∈ P → f (z.1, g z.2) = f (s, g z.2)
 
-variable {f : S×X → Y} {s : S} {K : Set X} {P U : Set Y}
+variable {f : S × X → Y} {s : S} {K : Set X} {P U : Set Y}
 
 lemma embeddingFamily_track (a : EmbeddingOn (DifferentialTopology.track f) ({s} ×ˢ K)) :
     EmbeddingFamily f s K :=
@@ -42,7 +42,7 @@ lemma embeddingFamily_track (a : EmbeddingOn (DifferentialTopology.track f) ({s}
 lemma EmbeddingFamily.extend (a : EmbeddingFamily f s K) (b : FixedGermCondition f s K P)
     (k : IsCompact K)
     (u : U ∈ 𝓝ˢ ((fun x => f (s, x)) '' K)) :
-    ∀ᶠt in 𝓝 s,AmbientIsotopicOn (fun x=>f (s,x)) (fun x=>f (t,x)) K U P:=by
+    ∀ᶠ t in 𝓝 s, AmbientIsotopicOn (fun x => f (s, x)) (fun x => f (t, x)) K U P := by
  cases isEmpty_or_nonempty X
  · exact Filter.Eventually.of_forall fun _ =>.congrNear (Filter.Eventually.of_forall fun x =>
    isEmptyElim x)
@@ -55,8 +55,9 @@ lemma EmbeddingFamily.extend (a : EmbeddingFamily f s K) (b : FixedGermCondition
     refine ⟨?_, Filter.Eventually.of_forall fun _ => w _ _ rfl,?_⟩
     · rintro _ ⟨x, m, rfl⟩
       have v : SmoothAt g (h x) := (d x m).inverseSmoothAt
-      have y : SmoothAt f (s, g (h x)) := by rw [show g (h x) = x from (d x
-        m).leftInverse_apply]; exact a.smoothAt _ m
+      have y : SmoothAt f (s, g (h x)) := by
+        rw [show g (h x) = x from (d x m).leftInverse_apply]
+        exact a.smoothAt _ m
       have j : SmoothAt h (g (h x)) := y.right
       unfold p
       have r : SmoothAt (retract (X := Y))
@@ -77,17 +78,18 @@ lemma EmbeddingFamily.extend (a : EmbeddingFamily f s K) (b : FixedGermCondition
  change p (_, h r) = _
  simp [p, v]
 
-lemma extend_isotopy (a : EmbeddingOn (fun x => f (s, x)) K) (b :∀ x ∈ K, SmoothAt f (s, x))
+lemma extend_isotopy (a : EmbeddingOn (fun x => f (s, x)) K) (b : ∀ x ∈ K, SmoothAt f (s, x))
     (k : IsCompact K)
     (u : U ∈ 𝓝ˢ ((fun x => f (s, x)) '' K)) :
-    ∀ᶠt in 𝓝 s,AmbientIsotopicOn (fun x=>f (s,x)) (fun x=>f (t,x)) K U ∅:=
- (EmbeddingFamily.extend ⟨a, b⟩ (fun _ _ _ _ => Filter.Eventually.of_forall fun _ h => h.elim) k u)
+    ∀ᶠ t in 𝓝 s, AmbientIsotopicOn (fun x => f (s, x)) (fun x => f (t, x)) K U ∅ :=
+  EmbeddingFamily.extend ⟨a, b⟩
+    (fun _ _ _ _ => Filter.Eventually.of_forall fun _ h => False.elim h) k u
 
 variable {I : Set S}
 
-lemma orbit_embeddingFamily_rel (r : IsPreconnected I) (a :∀ s ∈ I, EmbeddingFamily f s K)
-    (b :∀ s ∈ I, FixedGermCondition f s K P) (k : IsCompact K)
-    (u :∀ s ∈ I, U ∈ 𝓝ˢ ((fun x => f (s, x)) '' K))
+lemma orbit_embeddingFamily_rel (r : IsPreconnected I) (a : ∀ s ∈ I, EmbeddingFamily f s K)
+    (b : ∀ s ∈ I, FixedGermCondition f s K P) (k : IsCompact K)
+    (u : ∀ s ∈ I, U ∈ 𝓝ˢ ((fun x => f (s, x)) '' K))
     {s t : S} (c : s ∈ I) (d : t ∈ I) :
     AmbientIsotopicOn (fun x => f (s, x)) (fun x => f (t, x)) K U P := by
  refine r.induction₂' (fun s t => AmbientIsotopicOn (fun x => f (s, x)) (fun x => f (t, x)) K U P)
@@ -96,17 +98,17 @@ lemma orbit_embeddingFamily_rel (r : IsPreconnected I) (a :∀ s ∈ I, Embeddin
  exact (((a _ m).extend (b _ m) k (u _ m)).mono fun _ h => ⟨h, h.swap⟩)
              |>.filter_mono nhdsWithin_le_nhds
 
-lemma orbit_embeddingFamily (r : IsPreconnected I) (a :∀ s ∈ I, EmbeddingFamily f s K)
+lemma orbit_embeddingFamily (r : IsPreconnected I) (a : ∀ s ∈ I, EmbeddingFamily f s K)
     (k : IsCompact K)
-    (u :∀ s ∈ I, U ∈ 𝓝ˢ ((fun x => f (s, x)) '' K))
+    (u : ∀ s ∈ I, U ∈ 𝓝ˢ ((fun x => f (s, x)) '' K))
     {s t : S} (c : s ∈ I) (d : t ∈ I) :
     AmbientIsotopicOn (fun x => f (s, x)) (fun x => f (t, x)) K U ∅ :=
- orbit_embeddingFamily_rel r a (fun _ _ _ _ _ _ => Filter.Eventually.of_forall fun _ h =>
-   h.elim) k u c d
+  orbit_embeddingFamily_rel r a
+    (fun _ _ _ _ _ _ => Filter.Eventually.of_forall fun _ h => False.elim h) k u c d
 
 omit [SmoothRetract S] in
-lemma fixedGermCondition_open (m :∀ x ∈ K, localDim x = localDim (f (s, x)))
-    (v:∀x∈K,∀ᶠz in 𝓝 (s,x), f (s,z.2)∈P→ f z = f (s,z.2)):
+lemma fixedGermCondition_open (m : ∀ x ∈ K, localDim x = localDim (f (s, x)))
+    (v : ∀ x ∈ K, ∀ᶠ z in 𝓝 (s, x), f (s, z.2) ∈ P → f z = f (s, z.2)) :
     FixedGermCondition f s K P := by
  intro x n g h
  have c : ContinuousAt (fun r : S×Y => (r.1, g r.2)) (s, f (s, x)) :=

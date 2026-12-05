@@ -195,7 +195,7 @@ private theorem family_near (hb : b ∈ box) (hC : CuspLaw C) (hε : 0 < ε) :
   exact ⟨hn,hz (recipe_symm _ _ _ _ _ |>.apply _ _)⟩
 
 private theorem tube {P : ℝ × Params → Prop}
-    (h : ∀ b ∈ box, ∀ᶠ z in 𝓝 ((0 :ℝ), b), P z) :
+    (h : ∀ b ∈ box, ∀ᶠ z in 𝓝 ((0 : ℝ), b), P z) :
     ∃ η : ℝ, 0 < η ∧ ∀ A : ℝ, |A| < η → ∀ b ∈ box, P (A,b) := by
   have hc : IsCompact box := isCompact_Icc.prod (isCompact_Icc.prod isCompact_Icc)
   have hs : {(0:ℝ)} ×ˢ box ⊆ interior {z | P z} := by

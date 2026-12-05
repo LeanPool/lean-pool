@@ -31,9 +31,9 @@ open Yamabe.Manifolds Yamabe.Monopole
 theorem cylinderEquation_eq : cylinderEquation = Equation.ordinary 1 Hexagonal.frame :=
   Equation.ext rfl Hexagonal.geometry.lc.symm rfl
 
-theorem good_cylinderEquation : cylinderEquation.RegularBackground 1 :=
-  by rw [cylinderEquation_eq]; exact Equation.good_ordinary Bundle.regular_one
-    Hexagonal.geometry.good
+theorem good_cylinderEquation : cylinderEquation.RegularBackground 1 := by
+  rw [cylinderEquation_eq]
+  exact Equation.good_ordinary Bundle.regular_one Hexagonal.geometry.good
 
 venues X EX
 include EX

@@ -49,8 +49,8 @@ private theorem pot_formula {T : Tube X Tor3} {F : FramedBundle X Tor3 SpinGauge
   have hw : (F.bundle.pull T.embedding).SmoothBundleMapWithin 1 1 F.frame⁻¹ T.domain z :=
     ((h.bundle.smooth_frame z hz).of_le le_top).smoothBundleMapWithin.inv
   apply Prod.ext
-  · have alpha : Connection.push SpinGaugeGroup.rot A = Connection.pullWithin T.embedding
-    T.domain q.rotationConnection := by
+  · have alpha : Connection.push SpinGaugeGroup.rot A =
+        Connection.pullWithin T.embedding T.domain q.rotationConnection := by
       unfold Connection.push
       rw [SpinGaugeGroup.dLie_rot]
       rfl
@@ -202,7 +202,7 @@ theorem cutConfig_referenceConfiguration {z : Cyl} (hz : z ∈ (tube p).domain) 
   have du : Lie.logDerivativeWithin u⁻¹ T.domain z v = Manifolds.diff L z v • ((2
     * Real.pi) • TorusAngles.lie t) := by
     rw [show u⁻¹ = axialTransport t ∘ L from funext fun _ => inv_inv _]
-    show diffWithin (axialTransport t ∘ L) T.domain z v = _
+    change diffWithin (axialTransport t ∘ L) T.domain z v = _
     rw [diffWithin_eq_diff hz T.uniqueDiffOnLeaves_domain (s.comp_smoothAt hL),
       diff_comp s.smoothAt hL]
     exact leftD_axialTransport ..

@@ -204,7 +204,7 @@ elab &"jet!" : tactic =>
   liftMetaTactic (fun g => Engine.solve {config with transparency := .default} [g])
 
 /-- Run `jet` on all goals with shared cache. -/
-elab &"jet_all" : tactic => do setGoals (← solve (← getGoals))
+elab (name := tacticJetAll) &"jet_all" : tactic => do setGoals (← solve (← getGoals))
 
 end
 end

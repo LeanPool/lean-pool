@@ -28,8 +28,10 @@ variable {P Q : Set (Fin n → X)}
 
 lemma cone_preserves_support {p : X} {R : Set (Fin (n + 1) → X)} (h : ∀ x ∈ P, Fin.cons p x ∈ R) :
     carrier (A := Tuple X) (k := k) P ≤ (carrier (A := Tuple X) R).comap (cone p) :=
- maps_support _ _ _ fun x hx => by change cone p (Tuple.generator x) ∈ _; rw [cone_on]; exact
-   basis_mem_support _ (h x hx)
+ maps_support _ _ _ fun x hx => by
+   change cone p (Tuple.generator x) ∈ _
+   rw [cone_on]
+   exact basis_mem_support _ (h x hx)
 
 variable {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] {S S' : Set E} (H : Convex ℝ S)
 -- vertices controlled uniformly
@@ -66,8 +68,12 @@ lemma subdivision_supported_convex {a : Fin n → S} (w : Convex ℝ S')
 -- contraction factor (strict for positive n, slot0 empty tuple arbitrary)
 /-- The mesh ratio used in `Subdivide`, with type `ℕ → ℝ | 0 => 0 | n + 1 => n / (n + 1 : ℝ)`. -/
 def meshRatio : ℕ → ℝ | 0 => 0 | n + 1 => n / (n + 1 : ℝ)
-lemma meshRatio_pos (n) : 0 ≤ meshRatio n := by cases n with | zero =>
-  rw [meshRatio] | succ n => rw [meshRatio]; positivity
+lemma meshRatio_pos (n) : 0 ≤ meshRatio n := by
+  cases n with
+  | zero => rw [meshRatio]
+  | succ n =>
+    rw [meshRatio]
+    positivity
 lemma meshRatio_lt (n) : meshRatio n < 1 := by cases n with
  | zero => simp [meshRatio]
  | succ n => rw [meshRatio]; apply (div_lt_one (by positivity)).mpr; linarith
