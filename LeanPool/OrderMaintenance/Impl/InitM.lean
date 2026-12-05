@@ -159,7 +159,7 @@ theorem initW_ok {m : State} {KB : Nat} (hkb : m.loc "kb" = KB) (h4 : 4 ≤ KB) 
   } := by
     unfold OrderMaintenance.init at hinit
     simp only [bind, Except.bind, hnew] at hinit
-    injection hinit with h; exact h.symm
+    exact (Except.ok.inj hinit).symm
   subst hom
   obtain ⟨-, hPn⟩ := initCore_fields hrun
   have hPn' : n.P = proofParams 64 := by

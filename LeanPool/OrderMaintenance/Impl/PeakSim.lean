@@ -441,7 +441,12 @@ theorem peak_prepPath (h : Enc p κ s m) (hL : m.loc = L) (j e : Exp) :
           Nat.zero_lt_one,
         ite_true, hch, Exp.ev_compile h hL j hy, h.rowW_eval, h.rowW_maxv, Option.bind_some,
         Machine.BinOp.eval, Option.getD_some, Exp.val_of hy, OF.get, hpr]
-      omega
+      false_or_by_contra
+      as_aux_lemma =>
+        apply_assumption
+        -- Both peaks use the chunk address read from the preparation slot.
+        rw [← hch]
+        ac_rfl
     · trivial
   · trivial
 

@@ -387,6 +387,9 @@ theorem ins_hyps {s : Core} {A : Abs} {x : Nat} (hA : INV s A) (hT : TopInv s)
   obtain ⟨i1, hi1⟩ := idx?_some_of_mem (ins_pp1 hI hx)
   exact ⟨digit (ts s) x 1, i1, ins_start_guards hA hT0 hres hxL rfl hi1⟩
 
+private theorem markState_params (t : Core) (x y z : Nat) (job : Job) :
+    (markState t x y z job).P = t.P := rfl
+
 /-- **The contract's `start`.** -/
 theorem length_assocSet_le {β : Type} (l : List (Nat × β)) (k : Nat) (v : β) :
     (assocSet l k v).length ≤ l.length + 1 := by
@@ -444,7 +447,7 @@ theorem top_start {s : Core} {A : Abs} {x : Nat} (hA : INV s A) (hT : TopInv s)
   have hts : ts (markState (ins3 s x f1x i1) x s.C.size (s.C.size + 1) (insJob s x)) =
       ts (ins3 s x f1x i1) := ts_markState _ _ _ _ _
   have hP' : (markState (ins3 s x f1x i1) x s.C.size (s.C.size + 1) (insJob s x)).P = s.P :=
-    ins3_P s x f1x i1
+    (markState_params _ _ _ _ _).trans (ins3_P s x f1x i1)
   have hmu : topMu (markState (ins3 s x f1x i1) x s.C.size (s.C.size + 1) (insJob s x)) =
       (s.P.H + 1 - 1) + walkLeft s.P 1 := by
     change jobLeft (ts (markState (ins3 s x f1x i1) x s.C.size (s.C.size + 1) (insJob s x)))
@@ -460,14 +463,23 @@ theorem top_start {s : Core} {A : Abs} {x : Nat} (hA : INV s A) (hT : TopInv s)
   refine ⟨by rw [hmu]; unfold walkLeft; omega, by rw [hmu]; unfold topJ walkLeft; omega, ?_⟩
   -- the invariant
   have hW := inv_splitChunk hA hxA hgy hgz
+  have hchunks : (ins3 s x f1x i1).C =
+      (withTag (withTag (linkChunkPair (push2 s) x s.C.size (s.C.size + 1)) s.C.size
+        (tagY (ins0 s x) x f1x i1)) (s.C.size + 1) (tagZ (ins0 s x) x f1x i1)).C := by
+    rw [ins3_eq, insFinS_C]
+    rfl
   have eN : cN (markState (ins3 s x f1x i1) x s.C.size (s.C.size + 1) (insJob s x)) =
       cN (withTag (withTag (linkChunkPair (push2 s) x s.C.size (s.C.size + 1)) s.C.size
         (tagY (ins0 s x) x f1x i1)) (s.C.size + 1) (tagZ (ins0 s x) x f1x i1)) := by
-    funext c; rw [cN_markState]; unfold cN; rw [ins3_eq, insFinS_C]; rfl
+    funext c
+    rw [cN_markState]
+    exact congrArg (fun chunks => (chunks.getX c).next) hchunks
   have eP : cP (markState (ins3 s x f1x i1) x s.C.size (s.C.size + 1) (insJob s x)) =
       cP (withTag (withTag (linkChunkPair (push2 s) x s.C.size (s.C.size + 1)) s.C.size
         (tagY (ins0 s x) x f1x i1)) (s.C.size + 1) (tagZ (ins0 s x) x f1x i1)) := by
-    funext c; rw [cP_markState]; unfold cP; rw [ins3_eq, insFinS_C]; rfl
+    funext c
+    rw [cP_markState]
+    exact congrArg (fun chunks => (chunks.getX c).prev) hchunks
   have eF : (markState (ins3 s x f1x i1) x s.C.size (s.C.size + 1) (insJob s x)).firstChunk =
       (withTag (withTag (linkChunkPair (push2 s) x s.C.size (s.C.size + 1)) s.C.size
         (tagY (ins0 s x) x f1x i1)) (s.C.size + 1) (tagZ (ins0 s x) x f1x i1)).firstChunk := by

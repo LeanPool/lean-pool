@@ -1880,10 +1880,11 @@ theorem chS_ok {κ : Caps} {St t : Core} {L : Loc} {v u : Nat} {side : List (Nat
     nodes := S9.nodes.modify u (NF.set · v .overflow)
   } =
       chRes (sH t v) u v (t.nodes.getX v).livePar ((ch.map (sWt t v)).sum) ch St := by
-    simp only [S9, S8, S7, chRes, LK.put, Array.modify_modify_same]
-    congr 2
-    funext n
-    simp [NF.set, Function.comp_def]
+    have hchildren : (ch.map fun e => (e, (0 : Nat))).map Prod.fst = ch := by
+      rw [List.map_map]
+      exact List.map_id' ch
+    simp only [S9, S8, S7, chRes, LK.put, Array.modify_modify_same, hchildren]
+    rfl
   rw [hfin] at w3
   refine ⟨L', _, evalF_seq_ok2 a1 (evalF_seq_ok2 a2 (evalF_seq_ok2 he (evalF_seq_ok2 w1
     (evalF_seq_ok2 w2 w3)))),

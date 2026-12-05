@@ -135,11 +135,23 @@ theorem pres_finishDrain (v : Nat) : Pres Same (finishDrain v) := by
 /-! ### Priority queue, sizes and states -/
 
 theorem pres_pqLinkAfter (s p : Nat) : Pres Same (pqLinkAfter s p) := by
-  unfold pqLinkAfter; pres <;> same
+  unfold pqLinkAfter
+  pres
+  all_goals
+    intro s
+    exact ⟨by constructor <;> intros <;> rfl, fun _ => rfl⟩
 theorem pres_pqAdd (c s p : Nat) : Pres Same (pqAdd c s p) := by
-  unfold pqAdd; pres [pres_pqLinkAfter _ _] <;> same
+  unfold pqAdd
+  pres [pres_pqLinkAfter _ _]
+  all_goals
+    intro s
+    exact ⟨by constructor <;> intros <;> rfl, fun _ => rfl⟩
 theorem pres_pqDel (c : Nat) : Pres Same (pqDel c) := by
-  unfold pqDel; pres <;> same
+  unfold pqDel
+  pres
+  all_goals
+    intro s
+    exact ⟨by constructor <;> intros <;> rfl, fun _ => rfl⟩
 theorem pres_pqInsertScan (c s : Nat) : Pres Same (pqInsertScan c s) := by
   unfold pqInsertScan; pres [pres_pqAdd _ _ _]
 theorem pres_pqAdjust (c old new : Nat) : Pres Same (pqAdjust c old new) := by

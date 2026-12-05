@@ -855,6 +855,12 @@ def mirAnchor (om : OrderMaintenance) (n : Core) (hx : Option Nat) : Nat :=
   | none => n.head
   | some x => om.nxtIdx.getX x
 
+private theorem loc_setLoc_same (m : State) (x : Reg) (v : Nat) :
+    (m.setLoc x v).loc x = v := ite_eq_left rfl
+
+private theorem loc_setLoc_other (m : State) {x y : Reg} (v : Nat) (h : y ≠ x) :
+    (m.setLoc x v).loc y = m.loc y := ite_eq_right h
+
 theorem mirrorInsW_ok {om : OrderMaintenance} {m : State} {p : Nat} (h : WEnc om m p) {hx :
   Option Nat} {hy : Nat}
     (hhx : m.loc "hx" = b2n hx.isSome) (hxx : ∀ x, hx = some x → m.loc "x" = x ∧
@@ -900,11 +906,11 @@ theorem mirrorInsW_ok {om : OrderMaintenance} {m : State} {p : Nat} (h : WEnc om
         (Expr.maxv (m.bump (Expr.maxv m (.bin .eq (.load (wa 1) (.lit 0)) (.lit 0)))) (.bin .eq
           (.load (wa 3) (.lit 0)) (.lit 0)))
       have h2 : WEnc om m2 p := hb1.bump _
-      have hhx2 : m2.loc "hx" = b2n hx.isSome := by simp [m2, hhx]
-      have hhy2 : m2.loc "hy" = hy := by simp [m2, hhy]
-      have hyc := hhyc (by
-        rw [hn]
-        rfl)
+      have hcap2 : m2.cap = m.cap := rfl
+      have hmem2 : m2.mem = m.mem := rfl
+      have hhx2 : m2.loc "hx" = b2n hx.isSome := hhx
+      have hnSome : om.nxt.isSome = true := by rw [hn]; rfl
+      have hyc := hhyc hnSome
       rw [Machine.wp_ite]
       refine ⟨if b2n hx.isSome = 0 then 1 else 0, by simp [Expr.eval, BinOp.eval, hhx2], ?_⟩
       have hb2 := h2.bump (Expr.maxv m2 (.bin .eq (.var "hx") (.lit 0)))
@@ -919,17 +925,22 @@ theorem mirrorInsW_ok {om : OrderMaintenance} {m : State} {p : Nat} (h : WEnc om
         have hm1 := hnE.mem (.s .head) 0 (by
           rw [Fld.cap]
           omega)
-        refine ⟨n.head, by simp [m2, Expr.eval, hc1, Fld.cap, hm1, Fld.get, SF.get], ?_⟩
+        refine ⟨n.head, by simp [Expr.eval, hcap2, hmem2, hc1, Fld.cap, hm1, Fld.get, SF.get], ?_⟩
         set m3 := ((m2.bump (Expr.maxv m2 (.bin .eq (.var "hx") (.lit 0)))).bump _).setLoc "xn"
           n.head
         have h3 : WEnc om m3 p := (hb2.bump _).setLoc _ _
+        have hl3 : ∀ z, z ≠ "xn" → m3.loc z = m.loc z :=
+          fun z hz => loc_setLoc_other _ _ hz
+        have hxn3 : m3.loc "xn" = n.head := loc_setLoc_same _ _ _
         rw [Machine.wp_seq, Machine.wp_assign]
-        refine ⟨hy, by simp [Expr.eval, m3, hhy2], ?_⟩
+        refine ⟨hy, by simp only [Expr.eval]; rw [hl3 "hy" (by decide), hhy], ?_⟩
         set m4 := (m3.bump _).setLoc "hh" hy
         have h4 : WEnc om m4 p := (h3.bump _).setLoc _ _
+        have hl4 : ∀ z, z ≠ "hh" → m4.loc z = m3.loc z :=
+          fun z hz => loc_setLoc_other _ _ hz
+        have hhh4 : m4.loc "hh" = hy := loc_setLoc_same _ _ _
         obtain ⟨n', hr', -, -, -, -, hwp⟩ := nxtInsW_ok h4 hn hS (xn := n.head) (hh := hy) hxB
-          (by simp [m4, m3])
-          (by simp [m4]) (by simpa [m4, m3, m2] using hyc)
+          ((hl4 "xn" (by decide)).trans hxn3) hhh4 hyc
         have hom2 : om2 = nxtOM om n' hy n.E.size := by
           unfold OrderMaintenance.mirrorInsert at hr; rw [hn] at hr; simp only [ExceptT.stM_eq,
               hcs',
@@ -942,23 +953,22 @@ theorem mirrorInsW_ok {om : OrderMaintenance} {m : State} {p : Nat} (h : WEnc om
           cases hr; simp only [nxtOM]; rw [hcs']
         subst hom2
         refine Machine.wp_mono (fun m5 k5 ⟨h5, hl5, hk5⟩ => ⟨h5, fun x a b c => ?_, ?_⟩) hwp
-        · rw [hl5 x c]; simp [m4, m3, m2, a, b]
+        · rw [hl5 x c, hl4 x b, hl3 x a]
         · simp only [Option.map_some, Option.getD_some, Expr.cost] at hk5 ⊢; omega
       | some x =>
         simp only [Option.isSome_some, b2n, ↓reduceIte, one_ne_zero, ne_eq, not_true_eq_false]
         obtain ⟨hxl, hxc⟩ := hxx x rfl
-        have hxc' := hxc (by
-          rw [hn]
-          rfl)
+        have hxc' := hxc hnSome
+        have hxl2 : m2.loc "x" = x := hxl
         rw [Machine.wp_seq, Machine.wp_assign]
-        refine ⟨om.nxtIdx.getX x, by simp [Expr.eval, m2, hxl, hxc', h.idxN (by
-          rw [hn]
-          rfl) x hxc'], ?_⟩
+        refine ⟨om.nxtIdx.getX x,
+          by simp [Expr.eval, hcap2, hmem2, hxl2, hxc', h.idxN hnSome x hxc'], ?_⟩
         set m3 := ((m2.bump (Expr.maxv m2 (.bin .eq (.var "hx") (.lit 0)))).bump _).setLoc "xn"
           (om.nxtIdx.getX x)
         have h3 : WEnc om m3 p := (hb2.bump _).setLoc _ _
-        have hl3 : ∀ z, z ≠ "xn" → m3.loc z = m.loc z := fun z hz => by simp [m3, m2, hz]
-        have hxn3 : m3.loc "xn" = om.nxtIdx.getX x := by simp [m3]
+        have hl3 : ∀ z, z ≠ "xn" → m3.loc z = m.loc z :=
+          fun z hz => loc_setLoc_other _ _ hz
+        have hxn3 : m3.loc "xn" = om.nxtIdx.getX x := loc_setLoc_same _ _ _
         rw [Machine.wp_ite]
         by_cases h0 : om.nxtIdx.getX x = 0
         · have : om2 = om := by

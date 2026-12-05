@@ -306,7 +306,11 @@ theorem unitS_ok {κ : Caps} {s : Core} {L : Loc} {x : Nat} {left : Bool} (hx : 
           hfr3 _ fun r h1 h2 h3 h4 h5 h6 => by simp [L5, Machine.State.upd, h6]⟩
         simp [Exp.cost, Exp.gF, unitLE, unitRE] at hc1 ⊢; omega
   · have hc4' : (.gF .st "g0" =ₑ 1 : Exp).ev κ s L3 = some 0 := by
-      rw [hc4]; cases h : G0.st <;> simp_all [St.toN]
+      have hstate : G0.st.toN ≠ 1 := fun h => hov <|
+        calc
+          G0.st = St.ofN G0.st.toN := (St.ofN_toN _).symm
+          _ = .overflow := congrArg St.ofN h
+      rw [hc4, ite_eq_right hstate]
     have hcand : unitCand s x left = [g0] := by
       rw [unitCand_eq]; exact ite_eq_right hov
     refine ⟨_, _, evalF_seq_ok2 e1 (evalF_seq_ok2 a2 (evalF_seq_ok2 a3 (evalF_ite_f hc4'

@@ -502,7 +502,7 @@ theorem init_step {KB : Nat} (h4 : 4 ≤ KB) :
   } := by
     unfold OrderMaintenance.init at hinit
     simp only [bind, Except.bind, hnew] at hinit
-    injection hinit with h; exact h.symm
+    exact (Except.ok.inj hinit).symm
   subst hom
   obtain ⟨-, hPn⟩ := initCore_fields hrun
   have hPn' : n.P = proofParams minimumCapacity := hPn
@@ -585,7 +585,7 @@ theorem reachW_inv {KB : Nat} (h4 : 4 ≤ KB) {t : Nat} {om : OrderMaintenance} 
     simp only [bind, Except.bind] at hi
     split at hi
     · cases hi
-    · injection hi with h; rw [← h]
+    · exact congrArg OrderMaintenance.KB (Except.ok.inj hi).symm
   | step _ hv hr ih =>
     obtain ⟨hI, hB, hK⟩ := ih
     obtain ⟨hI', hB', hK'⟩ := apply_step hI hv hB hr

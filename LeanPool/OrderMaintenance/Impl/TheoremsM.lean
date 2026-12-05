@@ -70,7 +70,7 @@ theorem init_reach {m : State} {KB : Nat} (hkb : m.loc "kb" = KB) (h4 : 4 ≤ KB
     simp only [bind, Except.bind] at hinit
     split at hinit
     · cases hinit
-    · injection hinit with h; rw [← h]
+    · exact congrArg OrderMaintenance.KB (Except.ok.inj hinit).symm
   exact Machine.wp_mono (fun m' k ⟨h, hk⟩ => ⟨⟨om, 0, h, hI, hK⟩, hk⟩) hwp
 
 /-- **One operation**: the specification's answer, the invariant again, at most `opB K_B` steps. -/

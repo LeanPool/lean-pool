@@ -61,10 +61,18 @@ theorem ns_release (v t : Nat) : Pres NS (release v t) := by
 theorem ns_finishDrain (v : Nat) : Pres NS (finishDrain v) := by
   unfold finishDrain
   pres [pres_getN _, ns_dropTable _ _ _, ns_dropEntry _ _, ns_release _ _, ns_modN _ _]
-theorem ns_drainStep (v : Nat) : Pres NS (drainStep v) := by
+/-- A drain step preserves a state relation when completion and every write preserve it. -/
+private theorem pres_drainStep_of {R : Core → Core → Prop} [IsPre R] (v : Nat)
+    (finish : Pres R (finishDrain v))
+    (writeTag : ∀ c t, Pres R (guardedSetTag c t))
+    (writePath : ∀ c h t, Pres R (setPathAt c h t))
+    (writeNode : ∀ n f, Pres R (modN n f)) : Pres R (drainStep v) := by
   unfold drainStep
-  pres [pres_getP, pres_getN _, ns_finishDrain _, pres_getPath _, pres_getC _,
-    ns_guardedSetTag _ _, ns_setPathAt _ _ _, ns_modN _ _, pres_belowOf _ _]
+  pres [pres_getP, pres_getN _, pres_getPath _, pres_getC _, pres_belowOf _ _, finish,
+    writeTag _ _, writePath _ _ _, writeNode _ _]
+
+theorem ns_drainStep (v : Nat) : Pres NS (drainStep v) :=
+  pres_drainStep_of v (ns_finishDrain v) ns_guardedSetTag ns_setPathAt ns_modN
 theorem ns_fundLoop (j : Job) (v up src k : Nat) : Pres NS (fundLoop j v up src k) := by
   unfold fundLoop; pres [pres_getP, ns_drainStep _]
 theorem ns_afterDrain (j : Job) (v up : Nat) : Pres NS (afterDrain j v up) := by
@@ -126,10 +134,8 @@ theorem tp_release (v t : Nat) : Pres TP (release v t) := by
 theorem tp_finishDrain (v : Nat) : Pres TP (finishDrain v) := by
   unfold finishDrain
   pres [pres_getN _, tp_dropTable _ _ _, tp_dropEntry _ _, tp_release _ _, tp_modN _ _]
-theorem tp_drainStep (v : Nat) : Pres TP (drainStep v) := by
-  unfold drainStep
-  pres [pres_getP, pres_getN _, tp_finishDrain _, pres_getPath _, pres_getC _,
-    tp_guardedSetTag _ _, tp_setPathAt _ _ _, tp_modN _ _, pres_belowOf _ _]
+theorem tp_drainStep (v : Nat) : Pres TP (drainStep v) :=
+  pres_drainStep_of v (tp_finishDrain v) tp_guardedSetTag tp_setPathAt tp_modN
 theorem tp_fundLoop (j : Job) (v up src k : Nat) : Pres TP (fundLoop j v up src k) := by
   unfold fundLoop; pres [pres_getP, tp_drainStep _]
 theorem tp_afterDrain (j : Job) (v up : Nat) : Pres TP (afterDrain j v up) := by
