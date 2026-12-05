@@ -2,12 +2,27 @@
 
 from __future__ import annotations
 
+import gc
 import json
+import weakref
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
+from click.testing import CliRunner
 
-from lean_pool.exposition.generate import SiteSummary, generate_site
+from lean_pool.exposition import __main__ as command_line
+from lean_pool.exposition import generate
+from lean_pool.exposition.__main__ import cli
+from lean_pool.exposition.generate import (
+    CommandTables,
+    SiteSummary,
+    build_index,
+    build_project_shard,
+    generate_site,
+    index_dump,
+    read_records,
+)
 
 ALPHA_ONE = """lemma a1 : True := trivial
 
@@ -477,3 +492,122 @@ def test_module_order_follows_imports_not_alphabet(tmp_path: Path) -> None:
     )
     modules, _ = _closed_module_list("Zeta", ["LeanPool.Zeta.Apex"], SourceCache(repo))
     assert modules == ["LeanPool.Zeta.Zulu", "LeanPool.Zeta.Apex"]
+
+
+def test_command_line_reports_totals_and_peak_memory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A runner out of memory dies silently, so each run prints how much it used."""
+    repo, _, _, dump, commands = _write_inputs(tmp_path)
+    arguments = ["--dump", dump, "--commands", commands, "--repo-root", repo]
+    arguments += ["--out", tmp_path / "out", "--commit", "deadbeef"]
+    monkeypatch.setattr(command_line, "peak_memory_gibibytes", lambda: 2.44)
+    result = CliRunner().invoke(cli, [str(argument) for argument in arguments])
+    assert result.exit_code == 0, result.output
+    totals, peak = result.output.splitlines()[-2:]
+    assert totals.startswith("Wrote 2 projects (")
+    assert peak == "Peak memory: 2.4 GiB"
+
+
+def test_dump_is_indexed_by_project_without_keeping_records(tmp_path: Path) -> None:
+    """Offsets are bytes, the first record of an id wins, blank lines are skipped."""
+    records = [
+        {"id": "Alpha.é", "m": "LeanPool.Alpha.One"},
+        {"id": "Beta.b", "m": "LeanPool.Beta"},
+        {"id": "Alpha.é", "m": "LeanPool.Alpha.Two"},
+        {"id": "Alpha.z", "m": "LeanPool.Alpha.Two"},
+    ]
+    lines = [json.dumps(record, ensure_ascii=False) for record in records]
+    dump = tmp_path / "dump.jsonl"
+    dump.write_text("\n\n".join(lines) + "\n", encoding="utf-8")
+    offsets = index_dump(dump)
+    assert list(offsets) == ["Alpha", "Beta"]
+    assert all(isinstance(offset, int) for offset in offsets["Alpha"])
+    assert read_records(dump, offsets["Alpha"]) == [records[0], records[3]]
+    assert read_records(dump, offsets["Beta"]) == [records[1]]
+
+
+def test_command_tables_are_parsed_on_demand(tmp_path: Path) -> None:
+    """The last table of a module wins, as when all were loaded at once."""
+    commands = tmp_path / "commands.jsonl"
+    tables = [
+        {"m": "LeanPool.Alpha", "c": [{"t": "o"}]},
+        {"m": "LeanPool.Beta", "c": [{"t": "é"}]},
+        {"m": "LeanPool.Alpha", "c": [{"t": "n"}]},
+    ]
+    commands.write_text(
+        "".join(json.dumps(table, ensure_ascii=False) + "\n" for table in tables),
+        encoding="utf-8",
+    )
+    loaded = CommandTables(commands)
+    assert loaded.get("LeanPool.Alpha", []) == [{"t": "n"}]
+    assert loaded.get("LeanPool.Beta", []) == [{"t": "é"}]
+    assert loaded.get("LeanPool.Gamma", []) == []
+    assert CommandTables(None).get("LeanPool.Alpha", []) == []
+
+
+@pytest.mark.parametrize(
+    ("platform", "reported"), [("linux", 3 * 1024**2), ("darwin", 3 * 1024**3)]
+)
+def test_peak_memory_reads_each_platform_unit(
+    monkeypatch: pytest.MonkeyPatch, platform: str, reported: int
+) -> None:
+    """Linux reports the peak in KiB and macOS in bytes."""
+    usage = SimpleNamespace(ru_maxrss=reported)
+    # A stand-in for the module, which is absent where these tests may also run.
+    module = SimpleNamespace(RUSAGE_SELF=0, getrusage=lambda _: usage)
+    monkeypatch.setattr(command_line.sys, "platform", platform)
+    monkeypatch.setattr(command_line, "resource", module)
+    assert command_line.peak_memory_gibibytes() == 3.0
+
+
+def test_generation_runs_where_peak_memory_is_not_reported(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Windows has no ``resource`` module; the totals are still the last line."""
+    monkeypatch.setattr(command_line, "resource", None)
+    assert command_line.peak_memory_gibibytes() is None
+    repo, _, _, dump, commands = _write_inputs(tmp_path)
+    arguments = ["--dump", dump, "--commands", commands, "--repo-root", repo]
+    arguments += ["--out", tmp_path / "out"]
+    result = CliRunner().invoke(cli, [str(argument) for argument in arguments])
+    assert result.exit_code == 0, result.output
+    assert result.output.splitlines()[-1].startswith("Wrote 2 projects (")
+
+
+def test_each_shard_is_released_before_the_next_is_built(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The pool-wide files are built from summaries, with no full shard alive."""
+
+    class Shard(dict):
+        """A shard that can be weakly referenced."""
+
+    built: list[weakref.ref] = []
+
+    def alive() -> list[str]:
+        gc.collect()
+        return [shard["project"] for shard in (ref() for ref in built) if shard]
+
+    def tracked_shard(*arguments: object, **options: object) -> Shard:
+        assert alive() == []
+        shard = Shard(build_project_shard(*arguments, **options))
+        built.append(weakref.ref(shard))
+        return shard
+
+    def tracked_index(*arguments: object, **options: object) -> dict:
+        assert alive() == []
+        return build_index(*arguments, **options)
+
+    monkeypatch.setattr(generate, "build_project_shard", tracked_shard)
+    monkeypatch.setattr(generate, "build_index", tracked_index)
+    repo, static, templates, dump, commands = _write_inputs(tmp_path)
+    summary = generate_site(
+        dump,
+        repo,
+        tmp_path / "out",
+        commands_path=commands,
+        static_dir=static,
+        templates_dir=templates,
+    )
+    assert summary.projects == len(built) == 2

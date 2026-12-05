@@ -16,6 +16,7 @@ import logging
 import shutil
 import string
 from collections import Counter
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -38,6 +39,8 @@ DEFAULT_TEMPLATES_DIRECTORY = PACKAGE_DIRECTORY / "templates"
 
 
 CARD_SOURCE_FIELDS = ("title", "authors", "doi", "arxiv", "url", "github_repo")
+# What the pool-wide index and the project pages read from a shard.
+SHARD_SUMMARY_KEYS = ("title", "provenance", "card", "mainResults", "stats")
 
 
 @dataclass
@@ -81,40 +84,51 @@ class SourceCache:
         return self._files[module]
 
 
-def read_dump(dump_path: Path) -> list[dict]:
-    """Parse the extractor JSONL dump into a list of record dicts.
-
-    Records are deduplicated by ``id`` (first occurrence wins): a constant
-    declared textually in two modules would otherwise become two nodes.
-    """
-    records: list[dict] = []
-    seen_ids: set[str] = set()
-    with Path(dump_path).open(encoding="utf-8") as dump_file:
-        for line in dump_file:
-            stripped = line.strip()
-            if not stripped:
-                continue
-            record = json.loads(stripped)
-            if record["id"] in seen_ids:
-                logger.warning("duplicate dump record dropped: %s", record["id"])
-                continue
-            seen_ids.add(record["id"])
-            records.append(record)
-    return records
-
-
 def project_for_module(module: str) -> str:
     """Return the project slug a module belongs to (second name component)."""
     parts = module.split(".")
     return parts[1] if len(parts) > 1 else parts[0]
 
 
-def group_records_by_project(records: list[dict]) -> dict[str, list[dict]]:
-    """Group dump records into per-project lists keyed by slug."""
-    grouped: dict[str, list[dict]] = {}
-    for record in records:
-        grouped.setdefault(project_for_module(record["m"]), []).append(record)
-    return grouped
+def _line_offsets(path: Path) -> Iterator[tuple[int, bytes]]:
+    """Yield the byte offset and content of every non-blank line."""
+    with Path(path).open("rb") as lines:
+        offset = 0
+        for line in lines:
+            if line.strip():
+                yield offset, line
+            offset += len(line)
+
+
+def index_dump(dump_path: Path) -> dict[str, list[int]]:
+    """Locate each project's records in the extractor JSONL dump.
+
+    Returns the byte offsets of the records, per project slug, in dump
+    order. Records are deduplicated by ``id`` (first occurrence wins): a
+    constant declared textually in two modules would otherwise become two
+    nodes. Only the offsets are kept, so the pool's records are never in
+    memory together.
+    """
+    offsets: dict[str, list[int]] = {}
+    seen_ids: set[str] = set()
+    for offset, line in _line_offsets(dump_path):
+        record = json.loads(line)
+        if record["id"] in seen_ids:
+            logger.warning("duplicate dump record dropped: %s", record["id"])
+            continue
+        seen_ids.add(record["id"])
+        offsets.setdefault(project_for_module(record["m"]), []).append(offset)
+    return offsets
+
+
+def read_records(dump_path: Path, offsets: list[int]) -> list[dict]:
+    """Parse the dump records that start at ``offsets``."""
+    with Path(dump_path).open("rb") as dump_file:
+        records = []
+        for offset in offsets:
+            dump_file.seek(offset)
+            records.append(json.loads(dump_file.readline()))
+    return records
 
 
 def _card_payload(entry: dict) -> dict:
@@ -241,24 +255,31 @@ def _refined_kind_and_statement(
 PROOF_KINDS = frozenset({"theorem", "lemma"})
 
 
-def read_command_tables(commands_path: Path | None) -> dict[str, list[dict]]:
-    """Parse the extractor's per-module command tables (JSONL).
+class CommandTables:
+    """The extractor's per-module command tables (JSONL), parsed on demand.
 
-    Returns a mapping from module name to its command entry list; empty when
-    no command file was provided (the minimal-file builder then has no
-    replay data and the frontend hides the feature).
+    Maps a module name to its command entry list; empty when no command
+    file was provided (the minimal-file builder then has no replay data and
+    the frontend hides the feature). Only each table's position is kept, so
+    one project's tables are in memory at a time.
     """
-    if commands_path is None:
-        return {}
-    tables: dict[str, list[dict]] = {}
-    with Path(commands_path).open(encoding="utf-8") as command_file:
-        for line in command_file:
-            stripped = line.strip()
-            if not stripped:
-                continue
-            record = json.loads(stripped)
-            tables[record["m"]] = record["c"]
-    return tables
+
+    def __init__(self, commands_path: Path | None) -> None:
+        """Record where each module's table starts (the last one wins)."""
+        self._path = commands_path
+        self._offsets: dict[str, int] = {}
+        if commands_path is not None:
+            for offset, line in _line_offsets(commands_path):
+                self._offsets[json.loads(line)["m"]] = offset
+
+    def get(self, module: str, default: list[dict]) -> list[dict]:
+        """Return the command entries of ``module``, or ``default``."""
+        offset = self._offsets.get(module)
+        if offset is None or self._path is None:
+            return default
+        with Path(self._path).open("rb") as command_file:
+            command_file.seek(offset)
+            return json.loads(command_file.readline())["c"]
 
 
 def _remap_command_entries(
@@ -432,10 +453,10 @@ def build_project_shard(
     card: ProjectCard | None,
     source_cache: SourceCache,
     commit: str = "main",
-    command_tables: dict[str, list[dict]] | None = None,
+    command_tables: CommandTables | None = None,
 ) -> dict:
     """Build one ``data/projects/<Project>.json`` payload per SCHEMA.md."""
-    command_tables = command_tables or {}
+    command_tables = command_tables or CommandTables(None)
     ordered = _sorted_records(records)
     declaration_modules = sorted({record["m"] for record in ordered})
     modules, skeletons = _closed_module_list(slug, declaration_modules, source_cache)
@@ -507,7 +528,10 @@ def build_project_shard(
 
 
 def build_index(shards: dict[str, dict], commit: str) -> dict:
-    """Build the ``data/index.json`` payload (projects sorted by slug)."""
+    """Build the ``data/index.json`` payload (projects sorted by slug).
+
+    Reads only the ``SHARD_SUMMARY_KEYS`` of each shard.
+    """
     project_rows = []
     total_kinds: Counter[str] = Counter()
     for slug in sorted(shards):
@@ -551,35 +575,45 @@ def build_index(shards: dict[str, dict], commit: str) -> dict:
     }
 
 
-def build_declaration_index(shards: dict[str, dict], index: dict) -> dict:
+def declaration_rows(nodes: list[dict]) -> list[list]:
+    """Build one project's ``data/decls.json`` rows, before pool-wide indices.
+
+    Each row is ``[name, kind, declId, main, deps, dependents, depCone,
+    dependentCone]``: the main-result flag (0/1), direct dependency and
+    dependent counts, and the sizes of the transitive dependency and
+    dependent cones within the project.
+    """
+    metrics = compute_cone_metrics([node["deps"] for node in nodes])
+    return [
+        [
+            node["name"],
+            node["kind"],
+            declaration_id,
+            1 if node.get("main") else 0,
+            len(node["deps"]),
+            metrics.dependent_counts[declaration_id],
+            metrics.dependency_cone_sizes[declaration_id],
+            metrics.dependent_cone_sizes[declaration_id],
+        ]
+        for declaration_id, node in enumerate(nodes)
+    ]
+
+
+def build_declaration_index(project_rows: dict[str, list[list]], index: dict) -> dict:
     """Build the compact ``data/decls.json`` payload for the viewer.
 
     Each row is ``[name, kindIdx, projectIdx, declId, main, deps,
-    dependents, depCone, dependentCone]`` (schema 1.2): the main-result
-    flag (0/1), direct dependency and dependent counts, and the sizes of
-    the transitive dependency and dependent cones within the project.
+    dependents, depCone, dependentCone]`` (schema 1.2). ``project_rows``
+    holds every project's :func:`declaration_rows`, which this consumes.
     """
     kinds = list(index["totals"]["kinds"])
     kind_indices = {kind: position for position, kind in enumerate(kinds)}
     slugs = [row["slug"] for row in index["projects"]]
     rows = []
     for project_position, slug in enumerate(slugs):
-        nodes = shards[slug]["decls"]
-        metrics = compute_cone_metrics([node["deps"] for node in nodes])
-        for declaration_id, node in enumerate(nodes):
-            rows.append(
-                [
-                    node["name"],
-                    kind_indices[node["kind"]],
-                    project_position,
-                    declaration_id,
-                    1 if node.get("main") else 0,
-                    len(node["deps"]),
-                    metrics.dependent_counts[declaration_id],
-                    metrics.dependency_cone_sizes[declaration_id],
-                    metrics.dependent_cone_sizes[declaration_id],
-                ]
-            )
+        for row in project_rows.pop(slug):
+            row[1:2] = [kind_indices[row[1]], project_position]
+            rows.append(row)
     return {"schema": 1, "kinds": kinds, "projects": slugs, "decls": rows}
 
 
@@ -593,7 +627,7 @@ def _write_json(path: Path, payload: dict) -> None:
 def _write_project_pages(
     out_dir: Path, shards: dict[str, dict], template_path: Path
 ) -> None:
-    """Instantiate ``templates/project.html`` once per project."""
+    """Instantiate ``templates/project.html`` once per project (title only)."""
     template = string.Template(template_path.read_text(encoding="utf-8"))
     for slug, shard in shards.items():
         title = shard["title"] or slug
@@ -626,28 +660,40 @@ def generate_site(
         raise FileNotFoundError(f"static asset directory not found: {static_directory}")
     if not template_path.is_file():
         raise FileNotFoundError(f"project page template not found: {template_path}")
-    grouped = group_records_by_project(read_dump(dump_path))
+    record_offsets = index_dump(dump_path)
     cards = load_project_cards(Path(repo_root) / "LeanPool" / "projects.yml")
-    source_cache = SourceCache(Path(repo_root))
-    command_tables = read_command_tables(commands_path)
-    shards = {
-        slug: build_project_shard(
-            slug, records, cards.get(slug), source_cache, commit, command_tables
-        )
-        for slug, records in grouped.items()
-    }
-    index = build_index(shards, commit)
+    command_tables = CommandTables(commands_path)
     out_directory = Path(out_dir)
     out_directory.mkdir(parents=True, exist_ok=True)
     shutil.copytree(static_directory, out_directory, dirs_exist_ok=True)
-    for slug, shard in shards.items():
+    # One project's records, sources and shard are in memory at a time: the
+    # pool-wide files need only each shard's summary and declaration rows.
+    summaries: dict[str, dict] = {}
+    project_rows: dict[str, list[list]] = {}
+
+    def write_project(slug: str, offsets: list[int]) -> None:
+        """Build and write one shard, which is released on return."""
+        shard = build_project_shard(
+            slug,
+            read_records(dump_path, offsets),
+            cards.get(slug),
+            SourceCache(Path(repo_root)),
+            commit,
+            command_tables,
+        )
         _write_json(out_directory / "data" / "projects" / f"{slug}.json", shard)
+        project_rows[slug] = declaration_rows(shard["decls"])
+        summaries[slug] = {key: shard[key] for key in SHARD_SUMMARY_KEYS}
+
+    for slug, offsets in record_offsets.items():
+        write_project(slug, offsets)
+    index = build_index(summaries, commit)
     _write_json(out_directory / "data" / "index.json", index)
     _write_json(
         out_directory / "data" / "decls.json",
-        build_declaration_index(shards, index),
+        build_declaration_index(project_rows, index),
     )
-    _write_project_pages(out_directory, shards, template_path)
+    _write_project_pages(out_directory, summaries, template_path)
     return SiteSummary(
         projects=index["totals"]["projects"],
         decls=index["totals"]["decls"],
