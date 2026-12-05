@@ -58,7 +58,7 @@ lemma SmoothSectionWithin.alternatingTensors_wedge
     (hL : (R.hom (S.hom T)).SmoothSectionWithin n L s x)
     (hα : (P.alternatingTensors R p).SmoothSectionWithin n α s x) (hβ
       : (P.alternatingTensors S q).SmoothSectionWithin n β s x) :
-    (P.alternatingTensors T (p+q)).SmoothSectionWithin n (fun y =>
+    (P.alternatingTensors T (p + q)).SmoothSectionWithin n (fun y =>
       Alternating.wedge (L y) (α y) (β y)) s x := by
   rw [smoothSectionWithin_alternatingTensors_iff] at hα hβ ⊢
   refine (hL.smoothWithin.alt_wedge hα hβ).congr_of_insert (fun y _ => ?_)
@@ -71,21 +71,21 @@ lemma SmoothSectionWithin.alternatingTensors_wedge
     (hα : (P.alternatingTensors 1 p).SmoothSectionWithin n α s x) (hβ
       : (P.alternatingTensors 1 q).SmoothSectionWithin n β s x)
     (hL : SmoothWithin n L s x) :
-    (P.alternatingTensors 1 (p+q)).SmoothSectionWithin n (fun y =>
+    (P.alternatingTensors 1 (p + q)).SmoothSectionWithin n (fun y =>
       Alternating.wedge (L y) (α y) (β y)) s x :=
   SmoothSectionWithin.alternatingTensors_wedge (L := L) (R := 1) (S := 1) hL hα hβ
 
 lemma SmoothSectionWithin.alternatingTensors_wedge_apply {α : X → Alternating E (V →L[ℝ] W) p}
     (hα : (P.alternatingTensors (S.hom T) p).SmoothSectionWithin n α s x) (hβ
       : (P.alternatingTensors S q).SmoothSectionWithin n β s x) :
-    (P.alternatingTensors T (p+q)).SmoothSectionWithin n (fun y =>
+    (P.alternatingTensors T (p + q)).SmoothSectionWithin n (fun y =>
       Alternating.wedge ap (α y) (β y)) s x :=
   SmoothSectionWithin.alternatingTensors_wedge smoothSectionWithin_clm_id hα hβ
 
 @[jet] lemma SmoothSectionWithin.alternatingTensors_scalarWedge {a : X → Alternating E ℝ p}
     (ha : (P.alternatingTensors 1 p).SmoothSectionWithin n a s x) (hβ
       : (P.alternatingTensors S q).SmoothSectionWithin n β s x) :
-    (P.alternatingTensors S (p+q)).SmoothSectionWithin n (fun y =>
+    (P.alternatingTensors S (p + q)).SmoothSectionWithin n (fun y =>
       Alternating.scalarWedge (a y) (β y)) s x := by
   rw [smoothSectionWithin_alternatingTensors_one_iff] at ha
   rw [smoothSectionWithin_alternatingTensors_iff] at hβ ⊢
@@ -114,7 +114,7 @@ lemma SmoothSectionWithin.alternatingTensors_wedge_equivariant {ρ : G → (U �
       : (P.alternatingTensors (Q.push σ) q).SmoothSectionWithin n β s x)
     (τ : G → (W ≃L[ℝ] W)) (L : U →L[ℝ] V →L[ℝ] W)
     (hL : ∀ g u v, L (ρ g u) (σ g v) = τ g (L u v)) :
-    (P.alternatingTensors (Q.push τ) (p+q)).SmoothSectionWithin n (fun y =>
+    (P.alternatingTensors (Q.push τ) (p + q)).SmoothSectionWithin n (fun y =>
       Alternating.wedge L (α y) (β y)) s x :=
   SmoothSectionWithin.alternatingTensors_wedge (smoothSectionWithin_intertwiner₂ (fun y =>
     hL (Q.frame x y))) hα hβ

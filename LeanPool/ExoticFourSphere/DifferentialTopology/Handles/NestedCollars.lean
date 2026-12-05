@@ -25,8 +25,9 @@ namespace DifferentialTopology.Handles
 variable {M : Type}
  [TopologicalSpace M] [SmoothRetract M] [CompactSpace M]
 variable {p q : ℕ} {I : Type} [Finite I]
- {f : UniformAttachingMaps I (q+1) p M} {g : UniformAttachingMaps I (p+1) q M}
+ {f : UniformAttachingMaps I (q + 1) p M} {g : UniformAttachingMaps I (p + 1) q M}
 
+/-- The collar comparison with `containsAttachments`, `diffeoOn`, `agreesOnAttachments`. -/
 structure CollarComparison {A B I : Type}
     [TopologicalSpace A] [SmoothRetract A]
     [TopologicalSpace B] [SmoothRetract B] {k h : I → ℕ}
@@ -35,6 +36,7 @@ structure CollarComparison {A B I : Type}
   diffeoOn : DiffeoOn j U
   agreesOnAttachments : ∀ z, j (attachingMap f z) = attachingMap g z
 
+/-- The subset of `z : attachingChartDomain p q` satisfying `‖z.2‖ < t`. -/
 abbrev openAttachingDomain (p q : ℕ) (t : ℝ) := {z : attachingChartDomain p q | ‖z.2‖ < t}
 lemma openAttachingDomain_subset {m t}
     (c : m ≤ t) (p q) : openAttachingDomain p q m ⊆ openAttachingDomain p q t := fun _ u =>
@@ -72,12 +74,12 @@ lemma FramedNormalForm.exists_collar_comparison [Nonempty M]
     p) (q := q))
   have b' : AdmissibleAttachingMaps (upperAttachment I p q) := by
     refine AdmissibleAttachingMaps.uniform_of_subsingleton exitMap ?_
-    have c : IsDiffeomorphism (@Prod.swap (unitEuclideanSphere (p+1)) (unitEuclideanSphere
-      (q+1))) :=
+    have c : IsDiffeomorphism (@Prod.swap (unitEuclideanSphere (p + 1)) (unitEuclideanSphere
+      (q + 1))) :=
       ⟨fun _ => (inverseGerms_fn _).localDiffeoAt, (Equiv.prodComm _ _).bijective⟩
     exact entryMap_diffeoOn.join (c.diffeoOn _) (mapsTo_univ _ _)
-  let C := openAttachingDomain (q+1) p s
-  let D := openAttachingDomain (p+1) q s
+  let C := openAttachingDomain (q + 1) p s
+  let D := openAttachingDomain (p + 1) q s
   have o : IsOpen C := isOpen_lt continuous_snd.norm continuous_const
   have d : IsOpen D := isOpen_lt continuous_snd.norm continuous_const
   have c₀ : C ⊆ closedAttachingDomain _ _ := fun _ k => le_trans (le_of_lt k) u
@@ -157,6 +159,7 @@ lemma mem_closedExterior_iff {z} (a : AdmissibleAttachingMaps f) (b : Admissible
     ((framedCircle f _).resolve_left n)
 
 end CollarComparison
+/-- Abbreviation for `c '' (u ∩ openExterior f) ∪ coreImages g`. -/
 abbrev transferredRegion (g : AttachingMaps h k X) (f : AttachingMaps k h M)
     (c : M → X) (u : Set M) := c '' (u ∩ openExterior f) ∪ coreImages g
 

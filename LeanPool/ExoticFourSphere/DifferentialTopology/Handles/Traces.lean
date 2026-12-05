@@ -50,6 +50,7 @@ def Trace (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] :=
 
 variable {i : X → W} {j : Y → W} {p : X → V} {q : Y → V}
 
+/-- The trace used in `ContinuousInjection`, with type `Trace X Y`. -/
 def ContinuousInjection.trace (a : ContinuousInjection i) (b : ContinuousInjection j) : Trace X Y :=
   Quotient.mk _ (CompactCospan.mk (compactHausdorff W) i j a b)
 
@@ -74,6 +75,7 @@ lemma trace_congr {p : X → W} {q : Y → W}
     (u : ∀ x, i x = p x) (v : ∀ y, j y = q y) : a.trace b = c.trace d :=
   trace_iff.mpr ⟨.refl _, u, v⟩
 
+/-- The reverse used in `Trace`, with type `Trace X Y → Trace Y X`. -/
 def Trace.reverse : Trace X Y → Trace Y X :=
   Quotient.lift (fun a : CompactCospan X Y => a.rightInjection.trace a.leftInjection)
     (fun _ _ ⟨e, p, q⟩ => trace_iff.mpr ⟨e, q, p⟩)

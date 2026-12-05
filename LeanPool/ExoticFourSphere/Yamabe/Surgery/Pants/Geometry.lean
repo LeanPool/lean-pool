@@ -35,6 +35,7 @@ local notation "B" => ℝ × ℝ
 
 open MeasureTheory Set
 
+/-- Frame defined by `Density.append Density.realFrame Density.realFrame`. -/
 public def frame : (Fin 2 → ℝ) →L[ℝ] B := Density.append Density.realFrame Density.realFrame
 
 public theorem frame_unit : Density.UnitFrame volume frame :=

@@ -32,6 +32,7 @@ noncomputable section
 
 /-- The trilinear A,B,C summand and the charged A,Sym²B,D± summand. -/
 abbrev Weight := (Fin 2 × Fin 2 × Fin 2) ⊕ (Fin 2 × Fin 3 × Fin 2)
+/-- Abbreviation for `Weight → ℂ`. -/
 abbrev CoefficientSpace := Weight → ℂ
 
 /-- Three generators in each of A,B,C and one in D. -/
@@ -40,11 +41,16 @@ abbrev Axis := (Fin 3 × Fin 3) ⊕ Unit
 /-- The complexified Lie algebra algebra in diagonal, raising and lowering coordinates. -/
 abbrev LieCoordinates := Axis → ℂ
 
+/-- Diagonal coefficient defined by `T (.inl (k, 0))`. -/
 def diagonalCoefficient (T : LieCoordinates) (k : Fin 3) : ℂ := T (.inl (k, 0))
+/-- Raise defined by `T (.inl (k, 1))`. -/
 def raise (T : LieCoordinates) (k : Fin 3) : ℂ := T (.inl (k, 1))
+/-- Lower defined by `T (.inl (k, 2))`. -/
 def lower (T : LieCoordinates) (k : Fin 3) : ℂ := T (.inl (k, 2))
+/-- Circle defined by `T (.inr ())`. -/
 def circle (T : LieCoordinates) : ℂ := T (.inr ())
 
+/-- Sign defined by `if i = 0 then 1 else -1`. -/
 def sign (i : Fin 2) : ℂ := if i = 0 then 1 else -1
 
 /-- Complexification of the Hermitian action on a defining doublet. -/
@@ -76,12 +82,16 @@ def J (v : CoefficientSpace) : CoefficientSpace
   | .inr (a, s, d) =>
       -sign a * (if s = 1 then -1 else 1) * conj (v (.inr (1 - a, 2 - s, 1 - d)))
 
+/-- Pairing defined by `∑ i, conj (v i) * w i`. -/
 def pairing (v w : CoefficientSpace) : ℂ := ∑ i, conj (v i) * w i
 
+/-- Omega defined by `pairing (J v) w`. -/
 def omega (v w : CoefficientSpace) : ℂ := pairing (J v) w
 
+/-- Norm sq defined by `∑ i, Complex.normSq (v i)`. -/
 def normSq (v : CoefficientSpace) : ℝ := ∑ i, Complex.normSq (v i)
 
+/-- Sends `k` to `if i = k then 1 else 0`. -/
 def direction (i : Axis) : LieCoordinates := fun k => if i = k then 1 else 0
 
 /-- Orthonormal Hermitian generators, with axes ordered Z, X, Y. -/
@@ -92,8 +102,10 @@ def generator : Axis → LieCoordinates
       ![direction (.inl (k, 0)), e + f, Complex.I • (f - e)] h
   | .inr _ => direction (.inr ())
 
+/-- Real moment defined by `(pairing v (act (generator i) v)).re`. -/
 def realMoment (v : CoefficientSpace) (i : Axis) : ℝ := (pairing v (act (generator i) v)).re
 
+/-- Complex moment defined by `conj (I * omega v (act (generator i) v))`. -/
 def complexMoment (v : CoefficientSpace) (i : Axis) : ℂ := conj (I * omega v (act (generator i) v))
 
 def momentSq (v : CoefficientSpace) : ℝ :=
@@ -208,6 +220,7 @@ theorem regular_iff (f g u s l t : ℂ) :
 /-- The regular representative in the companion paper. -/
 def kappa : ℂ := (Real.sqrt 2 : ℂ) / 4
 
+/-- Reference vector defined by `regular kappa kappa kappa (1/2) (-kappa) (1/2)`. -/
 def referenceVector : CoefficientSpace := regular kappa kappa kappa (1/2) (-kappa) (1/2)
 
 theorem kappa_normSq : kappa.normSq = 1/8 := by

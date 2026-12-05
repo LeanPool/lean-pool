@@ -39,7 +39,7 @@ variable
 omit [LieGroup K] [FiniteDimensional ℝ E] in
 /-- Metric regularity from solder regularity and orthogonal frame
 action. -/
-theorem rw_metric {n : ℕ∞} (ho : ∀ k e f, ⟪rot k e, rot k f⟫ = ⟪e,f⟫)
+theorem rw_metric {n : ℕ∞} (ho : ∀ k e f, ⟪rot k e, rot k f⟫ = ⟪e, f⟫)
     (hθ : Solder.RegularWithin (P.push rot) n θ s x) :
     Riemannian.SmoothMetricWithin n θ.metric s x := by
   let : OrthogonalAction K E := ⟨rot, ho⟩
@@ -64,7 +64,7 @@ theorem LeviCivitaCompatibleWithin.inverse (hlc : LeviCivitaCompatibleWithin rot
 /-- If A induces Levi-Civita, its curvature pushes to Riemann curvature. -/
 theorem curvature_eq
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (ho : ∀ k e f, ⟪rot k e, rot k f⟫ = ⟪e,f⟫)
+    (ho : ∀ k e f, ⟪rot k e, rot k f⟫ = ⟪e, f⟫)
     (hP : P.RegularWithin 2 s x)
     (hθ : Solder.RegularWithin (P.push rot) 2 θ s x)
     (hA : P.SmoothConnectionWithin 1 A s x)

@@ -21,9 +21,13 @@ namespace GeometricTopology
 open TorusSubdivision
 
 variable {e : OpenSolidTorus → OpenSolidTorus}
+/-- Unit cube defined by `closedUnitBall ProductThreeSpace`. -/
 def unitCube : Set ProductThreeSpace := closedUnitBall ProductThreeSpace
+/-- The subset of `x` satisfying `‖x.1‖ ≤ 1/2`. -/
 def innerCylinder : Set ProductThreeSpace := {x|‖x.1‖ ≤ 1/2}
+/-- The subset of `x` satisfying `1/2 ≤‖x.1‖`. -/
 def outerCylinder : Set ProductThreeSpace := {x|1/2 ≤‖x.1‖}
+/-- Double plane coord defined by `((2 : ℝ) • x.1, x.2)`. -/
 def doublePlaneCoord (x : ProductThreeSpace) : ProductThreeSpace := ((2 : ℝ) • x.1, x.2)
 lemma mapsTo_doublePlaneCoord : MapsTo doublePlaneCoord (unitCube ∩ innerCylinder) unitCube :=
   fun _ u =>
@@ -36,6 +40,7 @@ open scoped Classical
 def squareDirection (x : Plane) : SquareBoundary :=
     if h : x = 0 then Classical.choice inferInstance else
    boundaryEquivSphere.symm (RadialCoordinates.direction h)
+/-- The meridian point is `(rescaleRectangle ‖x.1‖ x.2, squareDirection x.1)`. -/
 def meridianPoint (x : ProductThreeSpace) : OpenSolidTorus :=
     (rescaleRectangle ‖x.1‖ x.2, squareDirection x.1)
 
@@ -76,6 +81,7 @@ lemma injOn_meridianPoint : InjOn meridianPoint (unitCube ∩ outerCylinder) := 
 
 /-- Fan in the face, off the handles except for the specified one-edge contact. -/
 structure MeridianCollar (e : OpenSolidTorus → OpenSolidTorus) where
+  /-- Collar map of `MeridianCollar`, of type `ProductThreeSpace → OpenSolidTorus`. -/
   collarMap : ProductThreeSpace → OpenSolidTorus
   mapsTo_interior : MapsTo collarMap (closedUnitBall ProductThreeSpace) (interior solid)
   cont : ContinuousOn collarMap (closedUnitBall ProductThreeSpace)
@@ -142,7 +148,7 @@ theorem exists_coreParametrization (c : ContinuousOn e solid) (i : InjOn e solid
    exact p.mapsTo_interior (mapsTo_doublePlaneCoord ⟨a, aux u⟩)
 
  intro r s a u y
- have rp : 0<r := by linarith [a.1]
+ have rp : 0 < r := by linarith [a.1]
  have l :‖r • circlePoint y‖= r := by rw[norm_smul_of_nonneg rp.le, norm_ring, mul_one]
  rw [Set.piecewise, ite_eq_left (show (r • circlePoint y, s) ∈ outerCylinder from a.1.trans_eq
    l.symm),

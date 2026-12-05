@@ -31,6 +31,7 @@ lemma mem_cycles_iff (n) (x : (prodComplex A B).M n) : x ∈
 | zero => simp
 | succ n => rw [ChainComplex.cycle_succ_iff, ChainComplex.cycle_succ_iff,
   ChainComplex.cycle_succ_iff]; exact Prod.mk_inj
+/-- Low defined by `⟨fun n => LinearMap.fst R (A.M n) (B.M n), fun _ _ => rfl⟩`. -/
 def low : ChainMap (prodComplex A B) A := ⟨fun n => LinearMap.fst R (A.M n) (B.M n), fun _ _ => rfl⟩
 def high : ChainMap (prodComplex A B) B := ⟨fun n => LinearMap.snd R (A.M n) (B.M n), fun _ _ =>
   rfl⟩
@@ -53,14 +54,18 @@ end DirectSum
 
 namespace Subcomplex
 variable {D : ChainComplex R} (A B : Subcomplex D)
+/-- Abbreviation for `inclusionOfLE inf_le_left`. -/
 abbrev interLeft : ChainMap (A⊓B).complex A.complex := inclusionOfLE inf_le_left
+/-- Abbreviation for `inclusionOfLE inf_le_right`. -/
 abbrev interRight : ChainMap (A⊓B).complex B.complex := inclusionOfLE inf_le_right
+/-- Abbreviation for `inclusionOfLE le_sup_left`. -/
 abbrev unionLeft : ChainMap A.complex (A⊔B).complex := inclusionOfLE le_sup_left
+/-- Abbreviation for `inclusionOfLE le_sup_right`. -/
 abbrev unionRight : ChainMap B.complex (A⊔B).complex := inclusionOfLE le_sup_right
 def diagonalChainMap : ChainMap (A⊓B).complex (DirectSum.prodComplex A.complex B.complex) :=
     ⟨fun n => ((interLeft A B).f n).prod (- (interRight A B).f n), fun n x =>
       Prod.ext ((interLeft A B).comm n x) (by
-   change -((interRight A B).f n _) = B.complex.d n (-((interRight A B).f (n+1) x)); rw
+   change -((interRight A B).f n _) = B.complex.d n (-((interRight A B).f (n + 1) x)); rw
      [(interRight A B).comm, map_neg])⟩
 def addMap : ChainMap (DirectSum.prodComplex A.complex B.complex) (A⊔B).complex :=
     ⟨fun n => ((unionLeft A B).f n).coprod ((unionRight A B).f n), fun n x => by
@@ -73,7 +78,7 @@ lemma shortExact_union : ShortExact (diagonalChainMap A B) (addMap A B) := by
  · rintro n ⟨x, w⟩; obtain ⟨y, u, z, v, rfl⟩ := Submodule.mem_sup.mp w; exact ⟨(⟨y, u⟩, ⟨z, v⟩),
    rfl⟩
  intro n x; constructor
- · rintro p; have w : x.1.val+x.2.val = 0 := congrArg Subtype.val p
+ · rintro p; have w : x.1.val + x.2.val = 0 := congrArg Subtype.val p
    have t : x.1.val= -x.2.val:= eq_neg_of_add_eq_zero_left w -- names?
    refine ⟨(⟨x.1.val, x.1.prop, t.symm ▸ (B.scope n).neg_mem x.2.prop⟩ : (A⊓B).complex.M n),
      Prod.ext rfl (Subtype.ext ?_)⟩; change -x.1.val = _; rw [t, neg_neg]
@@ -132,8 +137,12 @@ variable (p : IsOpen U) (q : IsOpen V) (c : U ∪ V = univ)
 -- geometry-facing equivalences for later
 open DirectSum
 -- U implicit maybe trouble
+/-- Abbreviation for `(subspaceMap R U).homologyEquiv (q_on R U) n`. -/
 abbrev homologyEquiv_subspace (n) := (subspaceMap R U).homologyEquiv (q_on R U) n
 
+/--
+The small chain equiv is `(coverComplex R U V).inclusion.homologyEquiv (quasi_un R p q c) n`.
+-/
 def smallChainEquiv (n) : (coverComplex R U V).complex.H n ≃ₗ[R] Homology R X n :=
     (coverComplex R U V).inclusion.homologyEquiv (quasi_un R p q c) n
 def disjointUnionEquiv (n) : (Homology R (↥U) n × Homology R (↥V) n) ≃ₗ[R] Homology R X n :=

@@ -50,9 +50,10 @@ structure Fundamental (U : Opens X) : Prop where
     (z : E) (hz : z ∈ s.subspace U) (hd : E.d z = 0) :
     ∃ q : ℚ, ∃ b ∈ s.subspace U, E.d b = z - q • a
 
+/-- The orientation with `graded`, `exact`, `exists_generator`, `basis`. -/
 structure Orientation (d : ℤ) : Prop where
   graded : s.Graded
-  exact : ∀ U, s.Exact (d+1) U
+  exact : ∀ U, s.Exact (d + 1) U
   exists_generator : ∀ x, ∃ a, Tok x a
   cycle {x : X} {U : Opens X} {a : E} :
     x ∈ U → Tok x a → a ∈ s.cycles d U
@@ -262,7 +263,7 @@ private lemma finite_add (τ : cochainComplex X →ₗ[ℚ] ℚ) (s : Finset X) 
     obtain ⟨b, hb, he, hv⟩ := h x (Finset.mem_insert_self ..)
     rw [Finset.sum_insert hx, ← sub_eq_iff_eq_add', ← hv, ← map_sub]
     apply ih
-    · have hx' : x ∉ supp (a-b) := notMem_supp.mpr (GermEq.sub_zero.mpr he)
+    · have hx' : x ∉ supp (a - b) := notMem_supp.mpr (GermEq.sub_zero.mpr he)
       intro y hy
       have hyx : y ≠ x := by rintro rfl; exact hx' hy
       rcases supp_sub a b hy with ha|hyb

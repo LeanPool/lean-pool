@@ -24,18 +24,23 @@ namespace DifferentialTopology.Handles
 variable {M : Type}
  [TopologicalSpace M] [SmoothRetract M] [CompactSpace M]
 variable {p q : ℕ} {I : Type} [Finite I]
- {f : UniformAttachingMaps I (q+1) p M} {g : UniformAttachingMaps I (p+1) q M}
+ {f : UniformAttachingMaps I (q + 1) p M} {g : UniformAttachingMaps I (p + 1) q M}
 
+/-- Abbreviation for `(splitLastAxis n).pole`. -/
 abbrev pole (n : ℕ) := (splitLastAxis n).pole
-abbrev centerPair (p q : ℕ) := unitEuclideanSphere (q+1) × unitEuclideanSphere (p+1)
+/-- Abbreviation for `unitEuclideanSphere (q + 1) × unitEuclideanSphere (p + 1)`. -/
+abbrev centerPair (p q : ℕ) := unitEuclideanSphere (q + 1) × unitEuclideanSphere (p + 1)
+/-- Abbreviation for `(z.2.1, z.1.1)`. -/
 abbrev lowerCoordinates {n m} (z : (euclidean m × euclidean n) × centerPair m n) :
-    attachingChartDomain (n+1) m := (z.2.1, z.1.1)
+    attachingChartDomain (n + 1) m := (z.2.1, z.1.1)
+/-- Abbreviation for `(z.2.2, z.1.2)`. -/
 abbrev upperCoordinates {n m} (z : (euclidean m × euclidean n) × centerPair m n) :
-    attachingChartDomain (m+1) n := (z.2.2, z.1.2)
+    attachingChartDomain (m + 1) n := (z.2.2, z.1.2)
 
 abbrev entryMap {p q} := Prod.map id (splitLastAxis p).stereographic (α₁ :=
-  unitEuclideanSphere (q+1))
-def exitMap {p q} (z : attachingChartDomain (p+1) q) := ((splitLastAxis q).stereographic z.2, z.1)
+  unitEuclideanSphere (q + 1))
+/-- Exit map defined by `((splitLastAxis q).stereographic z.2, z.1)`. -/
+def exitMap {p q} (z : attachingChartDomain (p + 1) q) := ((splitLastAxis q).stereographic z.2, z.1)
 
 variable {c : I → centerPair p q → M}
 

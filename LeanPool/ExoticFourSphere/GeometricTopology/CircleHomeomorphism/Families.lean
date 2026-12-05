@@ -24,11 +24,13 @@ namespace GeometricTopology
 
 open TorusSubdivision
 
+/-- Abbreviation for `SquareBoundary ≃ₜ SquareBoundary`. -/
 abbrev CircleHomeomorphism:=SquareBoundary ≃ₜ SquareBoundary
 namespace CircleHomeomorphism
 
 def toContinuousMap (f : CircleHomeomorphism) : C(SquareBoundary, SquareBoundary) :=
     ⟨f, f.continuous⟩
+/-- The `TopologicalSpace CircleHomeomorphism` instance used in this construction. -/
 scoped instance topology : TopologicalSpace CircleHomeomorphism :=
   induced toContinuousMap inferInstance
 scoped instance : ContinuousEval CircleHomeomorphism SquareBoundary SquareBoundary where

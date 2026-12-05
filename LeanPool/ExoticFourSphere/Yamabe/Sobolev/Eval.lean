@@ -85,7 +85,7 @@ lemma eval_eq (hf : Continuous f) {a : Modes ι E s} (h : a.coef = hartleyCoeffi
     a.eval = f :=
   hartleyCoefficient_ext (a.continuous_eval hs) hf ((a.hartleyCoefficient_eval hs).trans h)
 
-lemma eval_add (a b : Modes ι E s) : (a+b).eval = a.eval + b.eval := by
+lemma eval_add (a b : Modes ι E s) : (a + b).eval = a.eval + b.eval := by
   refine eval_eq hs ((a.continuous_eval hs).add (b.continuous_eval hs)) ?_
   rw [coef_add, hartleyCoefficient_add (a.continuous_eval hs) (b.continuous_eval hs),
     a.hartleyCoefficient_eval hs, b.hartleyCoefficient_eval hs]

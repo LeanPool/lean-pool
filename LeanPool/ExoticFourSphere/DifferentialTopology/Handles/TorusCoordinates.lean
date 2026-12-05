@@ -26,15 +26,23 @@ lemma puncturedBidisk_mono {r s : ℝ} (h : r ≤ s) : puncturedBidisk r ⊆ pun
 lemma puncturedBidisk_open (r) : IsOpen (puncturedBidisk r) :=
  (isOpen_Ioo.preimage continuous_fst.norm).inter (isOpen_Ioo.preimage continuous_snd.norm)
 
+/-- Antipode defined by `circleParam (-(1/2))`. -/
 def antipode := circleParam (-(1/2))
+/-- Positive rays defined by `radialDirection z.1 = 1 ∧ radialDirection z.2 = 1`. -/
 def PositiveRays (z : complexTwoSpace) : Prop := radialDirection z.1 = 1 ∧ radialDirection z.2 = 1
 
 namespace TorusSquare
+/--
+The torus param is
+`(r • (antipode*u.1 : unitCircle).val, s • (antipode*u.2 : unitCircle).val)`.
+-/
 def torusParam (r s : ℝ) (u : twoTorus) : complexTwoSpace :=
  (r • (antipode*u.1 : unitCircle).val, s • (antipode*u.2 : unitCircle).val)
 
+/-- The equal radius param is `(r • (circleParam u.1).val, r • (circleParam u.2).val)`. -/
 def equalRadiusParam (r : ℝ) (u : coordinatePlane) : complexTwoSpace :=
     (r • (circleParam u.1).val, r • (circleParam u.2).val)
+/-- Torus map defined by `χ ∘ torusParam r s`. -/
 def torusMap (χ : ambientSelfMap) (r s : ℝ) := χ ∘ torusParam r s
 def angularCoordinates (z : complexTwoSpace) : coordinatePlane :=
  (argumentLift (-(1/2)) (radialDirection z.1), argumentLift (-(1/2)) (radialDirection z.2))
@@ -66,7 +74,7 @@ lemma torusCenter_eq : torusCenter (torusMap χ r r) = χ
  exact (SmoothAt.smul (SmoothAt.const ..) ((SmoothAt.fst _).thenComp (t _))).mk (SmoothAt.smul
    (SmoothAt.const ..) ((SmoothAt.snd _).thenComp (t _)))
 
-lemma equalRadiusParam_radii (d : 0<r) (x) :
+lemma equalRadiusParam_radii (d : 0 < r) (x) :
     ‖(equalRadiusParam r x).1‖= r ∧ ‖(equalRadiusParam r x).2‖= r := by
  simp only[equalRadiusParam, norm_smul, Real.norm_of_nonneg d.le]
  simp
@@ -75,11 +83,11 @@ lemma equalRadiusParam_puncturedBidisk (d : r ∈ Ioo 0 h) (x) :
  simp only [puncturedBidisk, mem_ofPred_eq, (equalRadiusParam_radii d.1 x).1,
    (equalRadiusParam_radii d.1 x).2]; exact ⟨d, d⟩
 
-lemma positiveRays_equalRadiusParam (d : 0<r) (x) : PositiveRays
+lemma positiveRays_equalRadiusParam (d : 0 < r) (x) : PositiveRays
     (equalRadiusParam r x) ↔ circleParam x.1 = 1 ∧ circleParam x.2 = 1 := by
  simp only[PositiveRays, equalRadiusParam, radialDirection_smul d, radialDirection_at]
 
-lemma localDiffeoAt_angularCoordinates (d : 0<r) : LocalDiffeoAt
+lemma localDiffeoAt_angularCoordinates (d : 0 < r) : LocalDiffeoAt
     (angularCoordinates ∘ equalRadiusParam r) 0 := by
  refine (LocalDiffeoAt.id (_ : coordinatePlane)).congrNear ?_
  have m : Ico (-(1/2 : ℝ)) (-(1/2)+1) ∈ 𝓝 0 := Ico_mem_nhds (by norm_num) (by norm_num)
@@ -90,7 +98,7 @@ lemma localDiffeoAt_angularCoordinates (d : 0<r) : LocalDiffeoAt
  simp only[comp_apply, id_eq, angularCoordinates, equalRadiusParam, radialDirection_smul d,
    radialDirection_at, argumentLift_circleParam x, argumentLift_circleParam y]
 
-lemma smoothAt_angularCoordinates (d : 0<r) : SmoothAt angularCoordinates (equalRadiusParam r 0)
+lemma smoothAt_angularCoordinates (d : 0 < r) : SmoothAt angularCoordinates (equalRadiusParam r 0)
   := by
  let z := equalRadiusParam r 0
  obtain ⟨x, y⟩ : PositiveRays z := (positiveRays_equalRadiusParam d 0).mpr (by simp)
@@ -165,6 +173,7 @@ lemma disjoint_tori_of_distinct_radii
 /-- A punctured shell with the positive rays removed. -/
 def puncturedShell (h r : ℝ) : Set complexTwoSpace :=
     puncturedBidisk h ∩ {z|¬PositiveRays z ∧ (‖z.1‖ ≠‖z.2‖ ∨ ‖z.1‖= r)}
+/-- Shell image defined by `χ '' puncturedShell h r`. -/
 def shellImage (χ : ambientSelfMap) (h r : ℝ) : Set complexTwoSpace := χ '' puncturedShell h r
 
 omit d
@@ -206,10 +215,10 @@ lemma coordinateCircle_avoids_positiveRays (a : r ∈ Ioo 0 h) (b : s ∈ Ioo 0 
 
 include p d
 lemma homotopy_in_shell (j : TorusFactor)
-   {a b : ℝ} (i : a ∈ Ioo 0 h) (e : b ∈ Ioo 0 h) (u : a<b) :
+   {a b : ℝ} (i : a ∈ Ioo 0 h) (e : b ∈ Ioo 0 h) (u : a < b) :
    HomotopicOn (torusMap χ r r ∘ j.coordinateCircle) (torusMap χ a b ∘ j.coordinateCircle) univ
      (shellImage χ h r) := by
- let f : ℝ×unitCircle → complexTwoSpace := fun z => torusParam (r+z.1*(a-r)) (r+z.1*(b-r))
+ let f : ℝ×unitCircle → complexTwoSpace := fun z => torusParam (r + z.1*(a - r)) (r + z.1*(b - r))
    (j.coordinateCircle z.2)
  have c : Continuous f := by unfold f TorusFactor.coordinateCircle; cases j<;>simp only
    [TorusFactor.permute]; all_goals fun_prop
@@ -217,8 +226,8 @@ lemma homotopy_in_shell (j : TorusFactor)
  have w : MapsTo f (timeInterval ×ˢ univ) (puncturedShell h r) := by
    intro x t
    have y := convex_Ioo 0 h (𝕜 := ℝ)
-   have z : r+x.1*(a-r) ∈ Ioo 0 h := y.add_smul_sub_mem d i t.1
-   have v : r+x.1*(b-r) ∈ Ioo 0 h := y.add_smul_sub_mem d e t.1
+   have z : r + x.1*(a - r) ∈ Ioo 0 h := y.add_smul_sub_mem d i t.1
+   have v : r + x.1*(b - r) ∈ Ioo 0 h := y.add_smul_sub_mem d e t.1
    exact ⟨(torusParam_puncturedBidisk z v _).1, coordinateCircle_avoids_positiveRays z v _ _, by
 
      unfold f
@@ -237,7 +246,7 @@ omit d
 A compact support for transport around the outer torus, disjoint from all sufficiently small
 inner tori.
 -/
-lemma transport_on_outer_torus (q : InessentialIn V V) (g : LiftsMeridians (V\W) V) (a : 0<h) :
+lemma transport_on_outer_torus (q : InessentialIn V V) (g : LiftsMeridians (V\W) V) (a : 0 < h) :
     ∃ K ⊆ V\W, IsCompact K ∧∀ r ∈ Ioo 0 h,∀ i : TorusFactor,
      TrivialBoundaryTransport (K ∪ shellImage χ h r) (torusMap χ r r ∘ i.coordinateCircle) := by
  have z : h/3 ∈ Ioo 0 h := ⟨by linarith, by linarith⟩

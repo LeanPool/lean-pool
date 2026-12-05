@@ -42,8 +42,8 @@ theorem xfamA_top_of_tendsto (hB : B.Regular ⊤)
     (hs : ∀ᶠ i in l, B.SmoothConfig ⊤ (c i))
     (hs₀ : B.SmoothConfig ⊤ c₀)
     (m : ℕ)
-    (ht : ∀ n ≥ m, Tendsto (fun i => toConfigurationSpace B (n+1) (c i)) l (𝓝
-      (toConfigurationSpace B (n+1) c₀))) :
+    (ht : ∀ n ≥ m, Tendsto (fun i => toConfigurationSpace B (n + 1) (c i)) l (𝓝
+      (toConfigurationSpace B (n + 1) c₀))) :
     ∀ x, B.ConfigFamilyAt ⊤ (FilterLimit.extend c c₀) (.limitPoint : FilterLimit l) x := by
   let : Fact (B.Regular ⊤) := ⟨hB⟩
   let f : FilterLimit l → Configuration X := FilterLimit.extend c c₀
@@ -55,7 +55,7 @@ theorem xfamA_top_of_tendsto (hB : B.Regular ⊤)
     hnear.eventually_nhds] with ⟨p, z⟩ hsm k
   let n := k + m + 16
   let : HighOrder n := inferInstanceAs (HighOrder (k + m + 16))
-  have hmix : ∀ x, B.MixedConfig ⊤ (n+1) f p x := by
+  have hmix : ∀ x, B.MixedConfig ⊤ (n + 1) f p x := by
     refine xMix_iff.mpr ⟨hsm.mono (fun _ => sobolevConfig_of_xSm), ?_⟩
     apply smooth_from_param _ p
     exact FilterLimit.continuous_iff.mpr (ht n (by omega))

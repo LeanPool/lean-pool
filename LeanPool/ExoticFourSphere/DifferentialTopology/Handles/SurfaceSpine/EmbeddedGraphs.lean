@@ -22,11 +22,13 @@ open scoped ContDiff unitInterval
 variable {E : Type}[NormedAddCommGroup E][NormedSpace ℝ E][FiniteDimensional ℝ E][Nontrivial E]
 variable {U K N S T : Set E} {x y a : E} {f : ℝ → E}
 
+/-- The embedded arc union with `shape`, `contained`, `preconnected`. -/
 structure EmbeddedArcUnion (U N : Set E) (a : E) (K : Set E) : Prop where
   shape : MovableSet U a K
   contained : K ⊆ N
   preconnected : IsPreconnected K
 
+/-- The inessential open set with `inessential`, `subset`, `openSet`, `preconnected`. -/
 structure InessentialOpenSet (U N : Set E) : Prop where
    inessential : InessentialIn U N
    subset : N ⊆ U
@@ -61,11 +63,15 @@ lemma embeddedArc_lineMap (v : x ≠ y) : SmoothArc (AffineMap.lineMap (k := ℝ
    fun_prop
  change deriv (fun r : ℝ => _) _ ≠ 0
  simp only [AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add]
- rw[(((hasDerivAt_id' r).smul_const (y-x)).add_const _).deriv]
+ rw[(((hasDerivAt_id' r).smul_const (y - x)).add_const _).deriv]
  rw[one_smul]
  exact sub_ne_zero.mpr v.symm
 
 omit w in
+/--
+The extends through condition
+`∀(K),EmbeddedArcUnion U N a K → x∈K→ ∃L,EmbeddedArcUnion U N a L ∧ K⊆L∧y∈L`.
+-/
 abbrev ExtendsThrough (U N : Set E) (a : E) (x y : E) : Prop :=
    ∀(K),EmbeddedArcUnion U N a K → x∈K→ ∃L,EmbeddedArcUnion U N a L ∧ K⊆L∧y∈L
 omit [Nontrivial E] in

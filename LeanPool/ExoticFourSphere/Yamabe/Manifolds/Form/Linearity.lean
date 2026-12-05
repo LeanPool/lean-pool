@@ -108,8 +108,8 @@ lemma exteriorDerivativeWithin_of0 (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (f
 @[simp] lemma exteriorDerivativeWithin_zero (s : Set X) (x : X) :
     exteriorDerivativeWithin (0 : Form X V p) s x = 0 := by
   change extDerivWithin (fun _ => (0 : Alternating E V p)) _ _ = _
-  simp only [extDerivWithin, fderivWithin_const, ContinuousAlternatingMap.alternatizeUncurryFin,
-    map_zero]
+  simp only [extDerivWithin, fderivWithin_fun_const, Pi.zero_apply,
+    ContinuousAlternatingMap.alternatizeUncurryFin, map_zero]
 
 lemma exteriorDerivativeWithin_const_smul (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (c : ℝ)
     (α : Form X V p) :

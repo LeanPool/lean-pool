@@ -45,7 +45,7 @@ variable {X : Type*} [TopologicalSpace X] [Space X]
 variable [RegularModel X ⊤] [FiniteDimensional ℝ E] {p : T}
 
 lemma Riemannian.MetricFamilyWithin.cFam_leviCivitaWithin (n : ℕ∞) {g : T → Riemannian X}
-    (hg : MetricFamilyWithin (n+1) g s p x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
+    (hg : MetricFamilyWithin (n + 1) g s p x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     (tangentBundle X).ConnectionFamilyWithin n (fun q => (g q).leviCivitaWithin s) s p x := by
   obtain ⟨A,hA,hsymm⟩ := exists_symmetric_ref x
   have ha : (tangentBundle X).SmoothConnectionWithin n A s x := (hA.smoothConnectionWithin hx hs
@@ -70,7 +70,7 @@ lemma Solder.RegularFamilyWithin.cFam_leviCivitaWithin (n : ℕ∞)
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [OrthogonalAction G V]
     {P : Bundle X G} {θ : T → Solder X V}
-    (hθ : P.SolderFamilyWithin (n+1) θ s p x)
+    (hθ : P.SolderFamilyWithin (n + 1) θ s p x)
     (hfull : OrthogonalAction.FullLieAction G V) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.RegularWithin ⊤ s x) :
     P.ConnectionFamilyWithin n (fun q => (θ q).leviCivitaWithin P s) s p x := by
@@ -90,11 +90,11 @@ lemma Solder.RegularFamilyWithin.cFam_leviCivitaWithin (n : ℕ∞)
 
 lemma Riemannian.MetricFamilyWithin.smoothSectionWithin_curvatureWFam (n : ℕ∞) {g : T →
   Riemannian X}
-    (hg : MetricFamilyWithin (n+1+1) g s p x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
+    (hg : MetricFamilyWithin (n + 1 + 1) g s p x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     (((tangentBundle X).hom ((tangentBundle X).hom ((tangentBundle X).hom (tangentBundle
       X)))).pull Prod.snd).SmoothSectionWithin n
       (fun z => (g z.1).curvatureWithin s z.2) (Prod.snd ⁻¹' s) (p,x) := by
-  have h := (hg.cFam_leviCivitaWithin (n+1) hx hs).curvatureWithin n hx hs
+  have h := (hg.cFam_leviCivitaWithin (n + 1) hx hs).curvatureWithin n hx hs
     (regular_tangentBundle X).regularWithin
   rw [ad_gl] at h
   rw [← hom_pull, ← hom_pull, ← hom_pull]
@@ -102,7 +102,7 @@ lemma Riemannian.MetricFamilyWithin.smoothSectionWithin_curvatureWFam (n : ℕ�
     Prod.snd) h
 
 lemma Riemannian.MetricFamilyWithin.smoothWithin_scalarWFam (n : ℕ∞) {g : T → Riemannian X}
-    (hg : MetricFamilyWithin (n+1+1) g s p x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
+    (hg : MetricFamilyWithin (n + 1 + 1) g s p x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     SmoothWithin n (fun z : T × X => (g z.1).scalarWithin s z.2) (Prod.snd ⁻¹' s) (p,x) := by
   have hg' : MetricFamilyWithin n g s p x := hg.of_le (le_self_add.trans le_self_add)
   exact smoothWithin_scalarWithin_of_ricciWithin (g := fun z => g z.1) (p := Prod.snd) hg'
@@ -113,29 +113,29 @@ namespace Riemannian
 
 variable {g : T → Riemannian X}
 
-lemma MetricFamilyAt.cFam_leviCivita (n : ℕ∞) (hg : MetricFamilyAt (n+1) g p x) :
+lemma MetricFamilyAt.cFam_leviCivita (n : ℕ∞) (hg : MetricFamilyAt (n + 1) g p x) :
     (tangentBundle X).ConnectionFamilyAt n (fun q => (g q).leviCivita) p x :=
   hg.cFam_leviCivitaWithin n (mem_univ _) uniqueDiffOnLeaves_univ
 
-lemma MetricFamilyOn.cFam_leviCivitaWithin (n : ℕ∞) (hg : MetricFamilyOn (n+1) g s)
+lemma MetricFamilyOn.cFam_leviCivitaWithin (n : ℕ∞) (hg : MetricFamilyOn (n + 1) g s)
     (hs : UniqueDiffOnLeaves s) :
     (tangentBundle X).ConnectionFamilyOn n (fun q => (g q).leviCivitaWithin s) s :=
   fun q y hy => (hg q y hy).cFam_leviCivitaWithin n hy hs
 
-lemma MetricFamily.cFam_leviCivita (n : ℕ∞) (hg : MetricFamily (n+1) g) :
+lemma MetricFamily.cFam_leviCivita (n : ℕ∞) (hg : MetricFamily (n + 1) g) :
     (tangentBundle X).ConnectionFamily n (fun q => (g q).leviCivita) :=
   fun q y => (hg q y).cFam_leviCivita n
 
-lemma MetricFamilyAt.smoothAt_scalarFam (n : ℕ∞) (hg : MetricFamilyAt (n+1+1) g p x) :
+lemma MetricFamilyAt.smoothAt_scalarFam (n : ℕ∞) (hg : MetricFamilyAt (n + 1 + 1) g p x) :
     SmoothAt n (fun z : T × X => (g z.1).scalar z.2) (p,x) :=
   hg.smoothWithin_scalarWFam n (mem_univ _) uniqueDiffOnLeaves_univ
 
-lemma MetricFamilyOn.smoothOn_scalarWFam (n : ℕ∞) (hg : MetricFamilyOn (n+1+1) g s)
+lemma MetricFamilyOn.smoothOn_scalarWFam (n : ℕ∞) (hg : MetricFamilyOn (n + 1 + 1) g s)
     (hs : UniqueDiffOnLeaves s) :
     SmoothOn n (fun z : T × X => (g z.1).scalarWithin s z.2) (Prod.snd ⁻¹' s) :=
   fun z hz => (hg z.1 z.2 hz).smoothWithin_scalarWFam n hz hs
 
-lemma MetricFamily.smooth_scalarFam (n : ℕ∞) (hg : MetricFamily (n+1+1) g) :
+lemma MetricFamily.smooth_scalarFam (n : ℕ∞) (hg : MetricFamily (n + 1 + 1) g) :
     Smooth n (fun z : T × X => (g z.1).scalar z.2) :=
   fun z => (hg z.1 z.2).smoothAt_scalarFam n
 
@@ -148,18 +148,18 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
   [FiniteDimensional ℝ V] [OrthogonalAction G V]
   {P : Bundle X G} {θ : T → Solder X V}
 
-lemma RegularFamilyAt.cFam_leviCivita (n : ℕ∞) (hθ : P.SolderFamilyAt (n+1) θ p x)
+lemma RegularFamilyAt.cFam_leviCivita (n : ℕ∞) (hθ : P.SolderFamilyAt (n + 1) θ p x)
     (hfull : OrthogonalAction.FullLieAction G V) (hP : P.RegularAt ⊤ x) :
     P.ConnectionFamilyAt n (fun q => (θ q).leviCivita P) p x :=
   RegularFamilyWithin.cFam_leviCivitaWithin n hθ hfull (mem_univ _) uniqueDiffOnLeaves_univ hP
 
-lemma RegularFamilyOn.cFam_leviCivitaWithin (n : ℕ∞) (hθ : P.SolderFamilyOn (n+1) θ s)
+lemma RegularFamilyOn.cFam_leviCivitaWithin (n : ℕ∞) (hθ : P.SolderFamilyOn (n + 1) θ s)
     (hfull : OrthogonalAction.FullLieAction G V) (hs : UniqueDiffOnLeaves s) (hP
       : P.RegularOn ⊤ s) :
     P.ConnectionFamilyOn n (fun q => (θ q).leviCivitaWithin P s) s :=
   fun q y hy => (hθ q y hy).cFam_leviCivitaWithin n hfull hy hs (hP y hy)
 
-lemma RegularFamily.cFam_leviCivita (n : ℕ∞) (hθ : P.SolderFamily (n+1) θ)
+lemma RegularFamily.cFam_leviCivita (n : ℕ∞) (hθ : P.SolderFamily (n + 1) θ)
     (hfull : OrthogonalAction.FullLieAction G V) (hP : P.Regular ⊤) :
     P.ConnectionFamily n (fun q => (θ q).leviCivita P) :=
   fun q y => (hθ q y).cFam_leviCivita n hfull (hP y)

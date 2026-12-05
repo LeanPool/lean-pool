@@ -43,7 +43,8 @@ lemma diff_toCircle (x : UnitAddCircle) (v : ℝ) :
   simp only [AddCircle.toCircle_apply_mk, div_one, Circle.coe_exp]
   rw [((((hasDerivAt_id' t).const_mul (2*π)).ofReal_comp.mul_const
     Complex.I).cexp.hasFDerivAt).fderiv]
-  simp
+  simp only [Complex.ofReal_mul, Complex.ofReal_ofNat, mul_one,
+    ContinuousLinearMap.toSpanSingleton_apply, Complex.real_smul]
   exact mul_comm ..
 
 end Yamabe.Manifolds

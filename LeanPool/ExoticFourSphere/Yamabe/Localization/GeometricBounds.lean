@@ -35,9 +35,11 @@ structure RegularAt (b : HybridGeometry X) (o : Orientation X) (x : X) : Prop wh
   σ : SmoothAt ⊤ b.σ x
   almostKahler : 0 < b.σ x → TwistedAlmostKahler.Valid o b.g b.kahlerData x
 
+/-- The regular condition `∀ x, RegularAt b o x`. -/
 def Regular (b : HybridGeometry X) (o : Orientation X) : Prop :=
   ∀ x, RegularAt b o x
 
+/-- The regular family at with `g`, `σ`, `almostKahler`. -/
 structure RegularFamilyAt (o : Orientation X) (b : P → HybridGeometry X) (p : P) (x : X)
   : Prop where
   g : ((tangentBundle X).pull (@Prod.snd P X)).SmoothFiberMetricAt ⊤ (fun z => (b z.1).g z.2) (p, x)
@@ -45,6 +47,7 @@ structure RegularFamilyAt (o : Orientation X) (b : P → HybridGeometry X) (p : 
   almostKahler : 0 < (b p).σ x →
     TwistedAlmostKahler.FrameValidity o (fun t => (b t).g) (fun t => (b t).kahlerData) p x
 
+/-- The regular family condition `∀ p x, RegularFamilyAt o b p x`. -/
 def RegularFamily (o : Orientation X) (b : P → HybridGeometry X) : Prop :=
   ∀ p x, RegularFamilyAt o b p x
 
@@ -56,6 +59,7 @@ structure BoundAt (b : HybridGeometry X) (B C : ℝ) (x : X) : Prop where
   scalar : b.σ x < 1 → -C ≤ b.g.scalar x
   almostKahler : 0 < b.σ x → TwistedAlmostKahler.Bound B C (b.g x) (b.kahlerData x)
 
+/-- The bound condition `∀ x, BoundAt b B C x`. -/
 def Bound (b : HybridGeometry X) (B C : ℝ) : Prop :=
   ∀ x, BoundAt b B C x
 

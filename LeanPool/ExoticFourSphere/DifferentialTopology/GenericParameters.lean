@@ -81,12 +81,12 @@ lemma genericParameters_avoid (B : Set (S×X))
  obtain ⟨z, b, i⟩ := mem_iUnion₂.mp (w c)
  exact d z b _ i
 
-lemma clm_det_zero (h:S→L[ℝ] S)(q:¬Surjective ⇑h):h.det=0:=
+lemma clm_det_zero (h:S→L[ℝ] S)(q:¬Surjective ⇑h):h.det = 0:=
    LinearMap.det_eq_zero_iff_ker_ne_bot.2
      (fun e => q ((LinearMap.injective_iff_surjective).1 (LinearMap.ker_eq_bot.mp e)))
 
 lemma generic_regular_values (g : S → S) :
-    ∀ᶠs in genericParameters S,∀x,g x=s→SmoothAt g x→SurjectiveDifferential g x:=by
+    ∀ᶠs in genericParameters S,∀x,g x = s→SmoothAt g x→SurjectiveDifferential g x:=by
  let := borel S
  let : BorelSpace S := ⟨rfl⟩
  let A := {x : S| SmoothAt g x ∧ ¬SurjectiveDifferential g x}
@@ -103,7 +103,7 @@ lemma generic_regular_values (g : S → S) :
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 lemma genericParameters_flat (g : E → S) (n : finrank ℝ E ≤ finrank ℝ S) :
-    ∀ᶠs in genericParameters S,∀x,g x=s→SmoothAt g x→SurjectiveDifferential g x:=by
+    ∀ᶠs in genericParameters S,∀x,g x = s→SmoothAt g x→SurjectiveDifferential g x:=by
  obtain ⟨M, c⟩ := finrank_le_iff_exists_linearMap.mp n
  obtain ⟨l, r⟩ := split_left M c
  filter_upwards[generic_regular_values (g ∘ l)] with _ d

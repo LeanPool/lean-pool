@@ -402,7 +402,7 @@ theorem IsQuasiIso.of_surjective (hp : Surjective p) (hq : Surjective q)
   · intro x' y h
     obtain ⟨x, rfl⟩ := hp x'
     obtain ⟨w, hw, hl⟩ := surj (y - L x) (by rw [map_sub, ← comm, h, sub_self])
-    exact ⟨w+x, by rw [map_add, hl, sub_add_cancel], by rw [map_add, hw, zero_add]⟩
+    exact ⟨w + x, by rw [map_add, hl, sub_add_cancel], by rw [map_add, hw, zero_add]⟩
   · intro y'
     obtain ⟨y, rfl⟩ := hq y'
     exact ⟨y, 0, by simp⟩

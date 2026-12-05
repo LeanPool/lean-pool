@@ -64,12 +64,18 @@ def angularNorm (d : MetricCoefficients) (x : Vec) : ℝ := Real.sqrt (x ⬝ᵥ 
 
 end MetricCoefficients
 
+/-- The grad 2 given by `fun i => fderiv ℝ f x (Pi.single i 1)`. -/
 def grad2 (f : Vec → ℝ) (x : Vec) : Vec :=
   fun i => fderiv ℝ f x (Pi.single i 1)
 
+/-- The pull coord is `(f (A *ᵥ x)).pull A`. -/
 def pullCoord (A : Mat) (f : Vec → MetricCoefficients) (x : Vec) : MetricCoefficients :=
   (f (A *ᵥ x)).pull A
 
+/--
+The curl vec given by
+`fun i => grad2 (fun y => (f y).1 i 1) x 0 - grad2 (fun y => (f y).1 i 0) x 1`.
+-/
 def curlVec (f : Vec → MetricCoefficients) (x : Vec) : Vec :=
   fun i => grad2 (fun y => (f y).1 i 1) x 0 - grad2 (fun y => (f y).1 i 0) x 1
 
@@ -80,6 +86,7 @@ def defectVec (f : Vec → MetricCoefficients) (x : Vec) : Vec :=
 def normalizedCurl (f : Vec → MetricCoefficients) (x : Vec) : ℝ :=
   (f x).angularNorm (curlVec f x) / Real.sqrt (f x).matrix.det
 
+/-- The defect norm is `(f x).angularNorm (defectVec f x)`. -/
 def defectNorm (f : Vec → MetricCoefficients) (x : Vec) : ℝ :=
   (f x).angularNorm (defectVec f x)
 

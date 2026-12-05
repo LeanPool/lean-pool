@@ -58,6 +58,7 @@ lemma DualExteriors.exists_parallel_map (w : DualExteriors l p) (j : I) :
    rw[norm_smul, Real.norm_eq_abs, abs_of_nonneg h.1.1]
    exact (mul_le_of_le_one_left (norm_nonneg _) h.1.2).trans (mem_closedBall_zero_iff.mp h₂)
 
+/-- The parallel sphere with `homotopic`, `smoothAt`, `poleOutside`, `inExterior`, `transverse`. -/
 structure ParallelSphere (l p : FramedTwoSpheres I M) (j : I) (q : twoSphere → M) : Prop where
    homotopic : HomotopicOn (coreSphere p j) q univ univ
    smoothAt :∀ x, SmoothAt q x
@@ -83,9 +84,10 @@ lemma DualExteriors.exists_parallelSphere (w : DualExteriors l p)
       fun x => m.smoothAt x trivial, t (mem_singleton _), fun _ => v.swap.maps trivial,
       fun x i y => m.transverseFamily x trivial nofun _ (mem_range_self i) y
         (w.leftAdmissible.core_smoothAt i y) ?_⟩
- change DifferentialTopology.localDim x+DifferentialTopology.localDim y ≤ _
+ change DifferentialTopology.localDim x + DifferentialTopology.localDim y ≤ _
  rw[height_euclideanSphere 3 x, w.dimension, height_euclideanSphere 3 y]
 
+/-- The exterior meridian test with `mapsToExterior`, `regularAtPreimages`, `degree_eq`. -/
 structure ExteriorMeridianTest (l p : FramedTwoSpheres I M) (i : I) (q : twoSphere → M)
     (d : M → twoSphere) (Z : Finset coordinatePlane) : Prop where
  mapsToExterior :∀ x, (q ∘ sphereParam) x ∈ puncturedCore l p i ↔ x ∈ Z

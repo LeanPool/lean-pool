@@ -37,9 +37,9 @@ variable [DimensionLEFour E] [Boundaryless X] [CompactSpace X]
 
 public abbrev FullIso (q : Equation X)
     (B B' : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] [Fact (B'.Regular ⊤)] :=
-  Degree.EquationIso (configurationAction B (gaugeOrder+1)) (outputRepresentation B gaugeOrder)
+  Degree.EquationIso (configurationAction B (gaugeOrder + 1)) (outputRepresentation B gaugeOrder)
     (monopoleMap B q gaugeOrder)
-    (configurationAction B' (gaugeOrder+1)) (outputRepresentation B' gaugeOrder) (monopoleMap B'
+    (configurationAction B' (gaugeOrder + 1)) (outputRepresentation B' gaugeOrder) (monopoleMap B'
       q gaugeOrder)
 
 omit [Boundaryless X] [MeasurableSpace X] [BorelSpace X] in
@@ -48,8 +48,8 @@ public theorem exists_iso [Fact (B.Regular ⊤)] [Fact (B'.Regular ⊤)]
     (u : X → SpinGaugeGroup) (hu : B.Gauge B' ⊤ u) :
     ∃ e : FullIso q B B',
       (∀ g, (e.groupHom g).val = u * g.val * u⁻¹) ∧
-      (∀ z, SolutionSet q B z → e.domainEquiv (toConfigurationSpace B (gaugeOrder+1) z) =
-        toConfigurationSpace B' (gaugeOrder+1) (B.act B' u z)) := by
+      (∀ z, SolutionSet q B z → e.domainEquiv (toConfigurationSpace B (gaugeOrder + 1) z) =
+        toConfigurationSpace B' (gaugeOrder + 1) (B.act B' u z)) := by
   let f := Restriction.vertical B' B u
   let r := Restriction.vertical B B' u⁻¹
   have hf : f.Regular := Restriction.ok_vertical hu.smoothBundleMap
@@ -94,7 +94,7 @@ public theorem exists_iso [Fact (B.Regular ⊤)] [Fact (B'.Regular ⊤)]
       map_f := fun x => (hf.Q_pullbackConfig hfits hq _ x).symm }
   refine ⟨e, fun g => hf.pullbackGauge_val _ g, ?_⟩
   intro z hz
-  change f.pullbackConfig (gaugeOrder+1) (toConfigurationSpace B (gaugeOrder+1) z) = _
+  change f.pullbackConfig (gaugeOrder + 1) (toConfigurationSpace B (gaugeOrder + 1) z) = _
   apply config_injective
   rw [Restriction.config_pullbackConfig_vertical hu.smoothBundleMap,
     config_toConfigurationSpace (sobolevConfig_of_xSm hz.1), config_toConfigurationSpace
@@ -106,9 +106,9 @@ public theorem _root_.ExoticFourSphere.Yamabe.Fredholm.monopoleMap_iso [Fact (B.
   [Fact (B'.Regular ⊤)]
     (hrot : B.rotationBundle = B'.rotationBundle) (hq : q.RegularBackground B.rotationBundle)
     (u : X → SpinGaugeGroup) (hu : B.Gauge B' ⊤ u) :
-    Nonempty (Degree.EquationIso (configurationAction B (gaugeOrder+1)) (outputRepresentation B
+    Nonempty (Degree.EquationIso (configurationAction B (gaugeOrder + 1)) (outputRepresentation B
       gaugeOrder) (monopoleMap B q gaugeOrder)
-      (configurationAction B' (gaugeOrder+1)) (outputRepresentation B' gaugeOrder) (monopoleMap
+      (configurationAction B' (gaugeOrder + 1)) (outputRepresentation B' gaugeOrder) (monopoleMap
         B' q gaugeOrder)) := by
   obtain ⟨e, _⟩ := exists_iso hrot hq u hu
   exact ⟨e⟩

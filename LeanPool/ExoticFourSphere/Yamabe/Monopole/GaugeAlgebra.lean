@@ -163,6 +163,7 @@ theorem norm_node_le (i : Node) (x : GaugeAlgebra) : ‖node i x‖ ≤ ‖x‖ 
 def last : GaugeAlgebra →L[ℝ] ℝ := coord (.inr ())
 theorem last_def (x : GaugeAlgebra) : last x = x (.inr ()) := rfl
 
+/-- The circle used in `GaugeAlgebra`, with type `ℝ →L[ℝ] GaugeAlgebra`. -/
 def circle : ℝ →L[ℝ] GaugeAlgebra :=
   ContinuousLinearMap.toSpanSingleton ℝ (basis (.inr ()))
 

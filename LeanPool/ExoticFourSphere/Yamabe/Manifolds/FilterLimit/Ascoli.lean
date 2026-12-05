@@ -35,7 +35,7 @@ theorem eventually_contDiff_of_bounded
     (hc : ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, t ⊆ s ∧ Convex ℝ t)
     (hd : ∀ᶠ i in l, ContDiffOn ℝ (n + 1 : ℕ∞) (fun x => f (.at i, x)) s)
     (hlim : ∀ x ∈ s, Tendsto (fun i => f (.at i, x)) l (𝓝 (f (.limitPoint, x))))
-    (hb : ∀ k : ℕ, ↑k ≤ n+1 → ∀ x ∈ s, ∃ C, ∀ᶠ z in l ×ˢ 𝓝[s] x,
+    (hb : ∀ k : ℕ, ↑k ≤ n + 1 → ∀ x ∈ s, ∃ C, ∀ᶠ z in l ×ˢ 𝓝[s] x,
       ‖iteratedFDerivWithin ℝ k (fun y => f (.at z.1, y)) s z.2‖ ≤ C) :
     ∀ᶠ p in 𝓝 .limitPoint,
       ContDiffOn ℝ n (fun x => f (p, x)) s ∧ ∀ k : ℕ, ↑k ≤ n → ∀ x ∈ s,
@@ -56,7 +56,7 @@ theorem smoothAt_of_bounded_local
     (hs : IsOpen s)
     (hd : ∀ᶠ i in l, ContDiffOn ℝ (n + 1 : ℕ∞) (fun x => f (.at i, x)) s)
     (hlim : ∀ x ∈ s, Tendsto (fun i => f (.at i, x)) l (𝓝 (f (.limitPoint, x))))
-    (hb : ∀ k : ℕ, ↑k ≤ n+1 → ∀ x ∈ s, ∃ C, ∀ᶠ z in l ×ˢ 𝓝 x,
+    (hb : ∀ k : ℕ, ↑k ≤ n + 1 → ∀ x ∈ s, ∃ C, ∀ᶠ z in l ×ˢ 𝓝 x,
       ‖iteratedFDeriv ℝ k (fun y => f (.at z.1, y)) z.2‖ ≤ C)
     {x : E} (hx : x ∈ s) :
     SmoothAt n f (.limitPoint, x) := by
@@ -64,7 +64,7 @@ theorem smoothAt_of_bounded_local
     intro x hx
     obtain ⟨r, hr, hrs⟩ := Metric.isOpen_iff.mp hs x hx
     exact ⟨_, mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds x hr), hrs, convex_ball x r⟩
-  have hb' : ∀ k : ℕ, ↑k ≤ n+1 → ∀ x ∈ s, ∃ C, ∀ᶠ z in l ×ˢ 𝓝[s] x,
+  have hb' : ∀ k : ℕ, ↑k ≤ n + 1 → ∀ x ∈ s, ∃ C, ∀ᶠ z in l ×ˢ 𝓝[s] x,
       ‖iteratedFDerivWithin ℝ k (fun y => f (.at z.1, y)) s z.2‖ ≤ C := by
     intro k hk x hx
     obtain ⟨C, hC⟩ := hb k hk x hx
@@ -87,7 +87,7 @@ theorem smoothAt_of_bounded
     (hs : IsOpen s)
     (hd : ∀ᶠ i in l, ContDiffOn ℝ (n + 1 : ℕ∞) (fun x => f (.at i, x)) s)
     (hlim : ∀ x ∈ s, Tendsto (fun i => f (.at i, x)) l (𝓝 (f (.limitPoint, x))))
-    (hb : ∀ k : ℕ, ↑k ≤ n+1 → ∃ C, ∀ᶠ i in l, ∀ x ∈ s,
+    (hb : ∀ k : ℕ, ↑k ≤ n + 1 → ∃ C, ∀ᶠ i in l, ∀ x ∈ s,
       ‖iteratedFDeriv ℝ k (fun y => f (.at i, y)) x‖ ≤ C)
     {x : E} (hx : x ∈ s) :
     SmoothAt n f (.limitPoint, x) := by

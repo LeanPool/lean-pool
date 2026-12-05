@@ -21,7 +21,8 @@ open scoped ContDiff unitInterval
 
 variable {c : ℝ} {f g : ℝ → ℝ}
 
-def piecewiseAt (c : ℝ) (f g : ℝ → ℝ) (x : ℝ) := if x<c then f x else g x
+/-- Piecewise at defined by `if x < c then f x else g x`. -/
+def piecewiseAt (c : ℝ) (f g : ℝ → ℝ) (x : ℝ) := if x < c then f x else g x
 
 lemma increasingAt_piecewise (a :∀ x, x ≤ c → DifferentialTopology.IncreasingAt f x)
     (b :∀ x, c ≤ x → DifferentialTopology.IncreasingAt g x)
@@ -33,11 +34,14 @@ lemma increasingAt_piecewise (a :∀ x, x ≤ c → DifferentialTopology.Increas
    piecewiseAt;split <;>simp_all))
  exact (b x h.le).congrNear ((lt_mem_nhds h).mono fun _ q => ite_eq_right q.not_gt)
 
+/-- Affine profile defined by `1/2+ 1/64*x`. -/
 def affineProfile (x : ℝ) := 1/2+ 1/64*x
 lemma increasingAt_affineProfile (x) : DifferentialTopology.IncreasingAt affineProfile x :=
     DifferentialTopology.IncreasingAt.aff (by norm_num) ..
 
-def upperTail (x : ℝ) := 1-x⁻¹
+/-- Upper tail defined by `1 - x⁻¹`. -/
+def upperTail (x : ℝ) := 1 - x⁻¹
+/-- Lower tail defined by `-x⁻¹`. -/
 def lowerTail (x : ℝ) := -x⁻¹
 
 lemma increasingAt_sub_inv (a : ℝ) {x : ℝ} (n : x ≠ 0) : DifferentialTopology.IncreasingAt
@@ -53,6 +57,7 @@ lemma increasingAt_lowerTail {x : ℝ} (n : x ≠ 0) :
       (fun t => -t⁻¹) _; simpa using increasingAt_sub_inv 0 n
 
 structure IncreasingProfile where
+ /-- Profile of `IncreasingProfile`, of type `ℝ → ℝ`. -/
  profile : ℝ → ℝ
  increasingAt :∀ x, DifferentialTopology.IncreasingAt profile x
  upperTail :∀ x, 8 ≤ x → profile x = upperTail x
@@ -85,12 +90,13 @@ instance : Nonempty IncreasingProfile := by
  · intro x d
    simp[piecewiseAt, not_lt.mpr d, not_lt.mpr (by linarith : 3 ≤ x)]
  · intro x d
-   simp[piecewiseAt, (by linarith[(abs_le.mp d).2] : x<3),
+   simp[piecewiseAt, (by linarith[(abs_le.mp d).2] : x < 3),
       not_lt.mpr (by linarith[(abs_le.mp d).1] :-3 ≤ x)]
  intro x d
  simp[piecewiseAt, (by linarith : x < 3), (by linarith : x < -3)]
  intro j; rw [le_antisymm d j, w.eq_of_nhds]
 
+/-- Abbreviation for `(Classical.arbitrary IncreasingProfile).profile`. -/
 abbrev chosenProfile := (Classical.arbitrary IncreasingProfile).profile
 lemma strictMono_profile : StrictMono chosenProfile :=
     IncreasingAt.increasing (Classical.arbitrary IncreasingProfile).increasingAt
@@ -108,13 +114,13 @@ lemma profile_mem_Ioo (x) : chosenProfile x ∈ Ioo (0 : ℝ) 1 := by
  have y := strictMono_profile u.2; rw[profile_eq_lowerTail _ u.1.le] at y
  have z := strictMono_profile v.2; rw[profile_eq_upperTail _ v.1.le] at z
  unfold lowerTail at y; unfold upperTail at z
- exact ⟨(by linarith [inv_neg''.mpr (by linarith[u.1] : t<0)]), by linarith[inv_pos.mpr (by
-   linarith[v.1] : 0<r)]⟩
+ exact ⟨(by linarith [inv_neg''.mpr (by linarith[u.1] : t < 0)]), by linarith[inv_pos.mpr (by
+   linarith[v.1] : 0 < r)]⟩
 
 lemma profile_surjOn_Ioo {y : ℝ} (d : y ∈ Ioo (0 : ℝ) 1) :∃ t, chosenProfile t = y := by
- obtain ⟨x, h⟩ := exists_gt (max 8 (max y⁻¹ (1-y)⁻¹))
+ obtain ⟨x, h⟩ := exists_gt (max 8 (max y⁻¹ (1 - y)⁻¹))
  simp only [max_lt_iff] at h
- have z : 0<x := by linarith[h.1]
+ have z : 0 < x := by linarith[h.1]
  refine intermediate_value_univ (-x) x (continuous_iff_continuousAt.mpr fun _ =>
      (localDiffeoAt_profile _).smoothAt.continuousAt) ?_
 
@@ -123,6 +129,7 @@ lemma profile_surjOn_Ioo {y : ℝ} (d : y ∈ Ioo (0 : ℝ) 1) :∃ t, chosenPro
  exact ⟨((inv_lt_comm₀ z d.1).mpr h.2.1).le, by linarith[(inv_lt_comm₀ z (sub_pos.mpr d.2)).mpr
    h.2.2]⟩
 
+/-- Sends `z : ℂ` to `(circleParam (chosenProfile z.re), circleParam (chosenProfile z.im))`. -/
 def torusParam := fun z : ℂ => (circleParam (chosenProfile z.re), circleParam (chosenProfile z.im))
 
 lemma localDiffeoAt_torusParam (z) : LocalDiffeoAt torusParam z :=

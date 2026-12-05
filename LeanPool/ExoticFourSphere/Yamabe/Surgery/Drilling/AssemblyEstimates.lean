@@ -257,7 +257,7 @@ private theorem flat_budget {e : ℝ} (he : 0 < e) :
   have pos : 0 < volumeTarget := by unfold volumeTarget; positivity
   filter_upwards [
     exp_absorb (by norm_num : (0:ℝ) < 2) (half_pos pos) V,
-    exp_absorb (by norm_num : (1.01:ℝ) < 2) (half_pos he) (V+K)
+    exp_absorb (by norm_num : (1.01:ℝ) < 2) (half_pos he) (V + K)
   ] with R sm1 sm2
   rw [neg_zero, zero_mul, Real.exp_zero, mul_one] at sm1
   rw [add_mul] at sm2

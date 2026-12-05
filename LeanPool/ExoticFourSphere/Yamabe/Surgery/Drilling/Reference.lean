@@ -29,6 +29,7 @@ open scoped Yamabe.NormedInstances
 
 venue X E4
 
+/-- The augmented with `act_mem`, `ready`, `inside`, `outside`, `ak`. -/
 structure Augmented (c : AmbientCapPoint → X) (act tap : ℝ) (θ : Solder AmbientCapPoint E4)
     (b b' : HybridGeometry X) : Prop where
   act_mem : act ∈ Icc (0:ℝ) 1

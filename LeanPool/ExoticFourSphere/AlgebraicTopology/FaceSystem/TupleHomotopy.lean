@@ -25,16 +25,16 @@ namespace AlgebraicTopology.FaceSystem.Tuple
 open Function AugmentedComplex
 universe u v w w' v'
 variable {k : Type u} [CommRing k] {X : Type v} {Y : Type w} {X' : Type v'} {Y' : Type w'} {n : ℕ}
-variable (f g : (complex k X).Hom (complex k Y)) (s : ∀ n, (Fin (n+1) → X) → Y)
+variable (f g : (complex k X).Hom (complex k Y)) (s : ∀ n, (Fin (n + 1) → X) → Y)
 
 namespace Fill
 
-def homotopyOperator : ∀ n, (complex k X).M n →ₗ[k] (complex k Y).M (n+1)
+def homotopyOperator : ∀ n, (complex k X).M n →ₗ[k] (complex k Y).M (n + 1)
  | 0 => 0
- | n+1 => linearExtend fun a => cone (s n a) (f.f (generator a) -g.f (generator a)
+ | n + 1 => linearExtend fun a => cone (s n a) (f.f (generator a) -g.f (generator a)
    -homotopyOperator n ((complex k X).d (generator a)))
 
-lemma homotopy_generator (a : Fin (n+1) → X) : homotopyOperator f g s (n+1) (generator a) =
+lemma homotopy_generator (a : Fin (n + 1) → X) : homotopyOperator f g s (n + 1) (generator a) =
  cone (s n a) (f.f (generator a)-g.f (generator a)-homotopyOperator f g s n ((complex k X).d
    (generator a))) := by rw [homotopyOperator, linearExtend_apply]
 
@@ -43,19 +43,19 @@ include P
 lemma homotopy_zero (x : (complex k X).M 0) : f.f x - g.f x = (complex k Y).d
     (homotopyOperator f g s 0 x) := by rw [P, sub_self, homotopyOperator, LinearMap.zero_apply,
       map_zero]
-lemma homotopy_succ (x : (complex k X).M (n+1)) : f.f x-g.f x = (complex k Y).d
-    (homotopyOperator f g s (n+1) x)+homotopyOperator f g s n ((complex k X).d x) := by
+lemma homotopy_succ (x : (complex k X).M (n + 1)) : f.f x - g.f x = (complex k Y).d
+    (homotopyOperator f g s (n + 1) x)+homotopyOperator f g s n ((complex k X).d x) := by
  induction n with
  | zero =>
-   refine DFunLike.congr_fun (show f.f-g.f=(complex k Y).d ∘ₗ homotopyOperator f g s
+   refine DFunLike.congr_fun (show f.f - g.f=(complex k Y).d ∘ₗ homotopyOperator f g s
      1+(homotopyOperator f g s 0) ∘ₗ (complex k X).d from ?_) x
    apply ext_tupleMap; intro a; simp only [LinearMap.comp_apply, LinearMap.add_apply,
      LinearMap.sub_apply, homotopy_generator]
    rw [boundary_cone_cycle, sub_add_cancel]; apply (Cycle.iff_d_eq_zero _).2
    rw [map_sub, map_sub, f.comm, g.comm, homotopy_zero f g s P, sub_self]
  | succ n ih =>
-   refine DFunLike.congr_fun (show f.f-g.f=(complex k Y).d ∘ₗ homotopyOperator f g s
-     (n+1+1)+(homotopyOperator f g s (n+1)) ∘ₗ (complex k X).d from ?_) x
+   refine DFunLike.congr_fun (show f.f - g.f=(complex k Y).d ∘ₗ homotopyOperator f g s
+     (n + 1 + 1)+(homotopyOperator f g s (n + 1)) ∘ₗ (complex k X).d from ?_) x
    apply ext_tupleMap; intro a; simp only [LinearMap.comp_apply, LinearMap.add_apply,
      LinearMap.sub_apply]
    rw [homotopy_generator, boundary_cone_cycle, sub_add_cancel]; apply (Cycle.iff_d_eq_zero _).2
@@ -65,7 +65,7 @@ def chainHomotopy : ChainHomotopy f g :=
     ⟨homotopyOperator f g s _, homotopy_zero f g s P, homotopy_succ f g s P⟩
 
 omit P
-variable (F G : (complex k X').Hom (complex k Y')) (t : ∀ n, (Fin (n+1) → X') → Y')
+variable (F G : (complex k X').Hom (complex k Y')) (t : ∀ n, (Fin (n + 1) → X') → Y')
  (p : X → X') (q : Y → Y')
 
 lemma homotopy_natural (W : ∀ n a, t n (p ∘ a) = q (s n a))
@@ -76,8 +76,8 @@ lemma homotopy_natural (W : ∀ n a, t n (p ∘ a) = q (s n a))
  | zero => rw [homotopyOperator, homotopyOperator, LinearMap.zero_apply, LinearMap.zero_apply,
    map_zero]
  | succ n ih =>
-   refine DFunLike.congr_fun (show (push q).f ∘ₗ homotopyOperator f g s (n+1)=homotopyOperator F
-     G t (n+1) ∘ₗ (push p).f from ?_) x
+   refine DFunLike.congr_fun (show (push q).f ∘ₗ homotopyOperator f g s (n + 1)=homotopyOperator F
+     G t (n + 1) ∘ₗ (push p).f from ?_) x
    apply ext_tupleMap; intro d
    rw [LinearMap.comp_apply, LinearMap.comp_apply, push_axis, homotopy_generator,
      homotopy_generator, W, push_cone]

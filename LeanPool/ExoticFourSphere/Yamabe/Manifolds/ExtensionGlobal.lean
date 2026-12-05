@@ -140,16 +140,16 @@ def plane (a : ℝ) : Face (ℝ × E) where
   deriv_heightFunction := sub_zero _
 
 lemma plane_lift (a b t : ℝ) (x : E) :
-    (plane a).lift b (t,x) = ((point a b t,x), b^2 * (t-a)) := by
+    (plane a).lift b (t,x) = ((point a b t,x), b^2 * (t - a)) := by
   rw [Face.lift_eq, Face.sample_eq]
   refine Prod.ext (Prod.ext ?_ ?_) rfl
-  · change t + ((b-1) * (t-a)) * 1 = b * (t-a) + a
+  · change t + ((b - 1) * (t - a)) * 1 = b * (t - a) + a
     ring
   · change x + _ • (0:E) = x
     rw [smul_zero, add_zero]
 
 lemma point_near {s : Set ℝ} (hs : s ∈ 𝓝 a) :
-    ∀ᶠ t in 𝓝 a, ∀ b : ℝ, |b^2 * (t-a)| ≤ 2 → point a b t ∈ s := by
+    ∀ᶠ t in 𝓝 a, ∀ b : ℝ, |b^2 * (t - a)| ≤ 2 → point a b t ∈ s := by
   have ht : Tendsto (fun t => t - a) (𝓝 a) (𝓝 0) := by
     simpa [ContinuousAt] using! (continuousAt_id (x := a)).sub (continuousAt_const (y := a))
   have hs' : {r | r + a ∈ s} ∈ 𝓝 (0:ℝ) :=

@@ -69,6 +69,7 @@ end Tower
 namespace CollaredTower
 variable {x : CollaredTower V} {l k : List StageType}
 
+/-- Sends `_` to `x`. -/
 def singletonFamily (x : CollaredTower V) : TowerFamily Unit V := fun _ => x
 @[simp] lemma at_singletonFamily (x : CollaredTower V) (i) : x.singletonFamily i = x := rfl
 @[simp] lemma singletonFamily_w (x : CollaredTower V) : x.singletonFamily.support = x.support
@@ -131,6 +132,7 @@ lemma exists_diskFamily
  exact ((y.subset_graft).trans (show (u.extend a).support ⊆ U from g ▸ v)) <| u.outlet_subset _
    <| m.rim h
 
+/-- Abbreviation for `t.singletonFamily.Terminal → ambientSelfMap`. -/
 abbrev TerminalFamily (t : CollaredTower V) : Type := t.singletonFamily.Terminal → ambientSelfMap
 
 /-- Terminal disk data for a collared tower with an uncapped root stage. -/

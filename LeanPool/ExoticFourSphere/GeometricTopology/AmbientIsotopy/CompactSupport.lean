@@ -61,7 +61,9 @@ theorem extend_supported {f : S → M} (h : IsClosedEmbedding f) {U : Set S} (o 
     apply continuousOn_univ.mp
     rw [show (univ : Set (M × I)) = F ∪ (Prod.fst ⁻¹' (f '' U)ᶜ) from Eq.symm
       (eq_univ_of_forall (fun x => by
-        by_cases h : x.1 ∈ f '' U; exact Or.inl (image_subset_range _ _ h); exact Or.inr h))]
+        by_cases h : x.1 ∈ f '' U
+        · exact Or.inl (image_subset_range _ _ h)
+        · exact Or.inr h))]
     exact j.union_of_isClosed m (h.isClosed_range.preimage continuous_fst)
       (o.isClosed_compl.preimage continuous_fst)
   have k' : ∀ x, x ∉ U → ∀ t, p.inverse.move t x = x :=

@@ -31,13 +31,14 @@ lemma iteratedHomotopy_mapsInto (t : ℕ) {A : AugmentedComplex.Subcomplex (chai
  | zero =>
    intro n x hx; rw [Submodule.mem_comap]
    -- definitional simplification across proof cast
-   change (0 : ChainGroup k X n→ₗ[k] ChainGroup k X (n+1)) x∈ _
+   change (0 : ChainGroup k X n→ₗ[k] ChainGroup k X (n + 1)) x∈ _
    rw [LinearMap.zero_apply]; exact A.S.zero_mem
  | succ t ih =>
-   intro n x hx; rw [Submodule.mem_comap]; change (iteratedHomotopy t).l x+subdivisionHomotopy.l
+   intro n x hx; rw [Submodule.mem_comap]; change (iteratedHomotopy t).l x + subdivisionHomotopy.l
      ((iterateSubdivision t).f x) ∈ _
    exact A.S.add_mem (ih _ hx) (b _ (iterateSubdivision_mapsInto a t n hx))
 
+/-- The cell union is `(supportedComplex k A).plus (supportedComplex k B)`. -/
 def cellUnion (k : Type u) [CommRing k] (A B : Set X) :=
     (supportedComplex k A).plus (supportedComplex k B)
 abbrev fullSubcomplex (k : Type u) [CommRing k] (X : Type v) [TopologicalSpace X] :=
@@ -45,7 +46,7 @@ abbrev fullSubcomplex (k : Type u) [CommRing k] (X : Type v) [TopologicalSpace X
 lemma sum_le_union (A B : Set X) : ContainedIn (cellUnion k A B) (supportedComplex k (A ∪ B)) :=
   fun n => sup_le (contained subset_union_left n) (contained subset_union_right n)
 lemma mem_sum_iff (A B : Set X) (x : ChainGroup k X n) : x ∈
-    (cellUnion k A B).S ↔ ∃ a, SupportedIn A a ∧ ∃ b, SupportedIn B b ∧ a+b = x :=
+    (cellUnion k A B).S ↔ ∃ a, SupportedIn A a ∧ ∃ b, SupportedIn B b ∧ a + b = x :=
     mem_plus (supportedComplex k A) _
 
 variable (h : A ∪ B ⊆ interior A ∪ interior B)
@@ -139,8 +140,8 @@ theorem excision (E : Set.univ ⊆ interior (Set.range f) ∪ interior B) :
       using T.S.add_mem (L _ V) (N _ x))
     obtain ⟨z, _, Hz⟩ := a.reduce_cycle (supportedIn_all y) W; obtain ⟨r, K, s, S, b⟩ :=
       (mem_sum_iff A B _).mp Hz
-    obtain ⟨l,rfl⟩ := (show r∈ LinearMap.range ((mapChains f).f : ChainGroup k Y (n+1) →ₗ[k]
-      ChainGroup k X (n+1)) from (embed_range f w).ge K)
+    obtain ⟨l,rfl⟩ := (show r∈ LinearMap.range ((mapChains f).f : ChainGroup k Y (n + 1) →ₗ[k]
+      ChainGroup k X (n + 1)) from (embed_range f w).ge K)
     refine (D.relativeBoundary_iff x).mpr ⟨l, (supported_pushforward_iff f w _).mp ?_⟩
     rw [map_sub, ← Hom.comm]
     apply (show (chain k X).d ((mapChains f).f l)-(mapChains f).f x
@@ -154,13 +155,13 @@ theorem excision (E : Set.univ ⊆ interior (Set.range f) ∪ interior B) :
     (mem_sum_iff A B _).mp Hz
   obtain ⟨l,rfl⟩ := (show r∈ LinearMap.range ((mapChains f).f : ChainGroup k Y n →ₗ[k]
     ChainGroup k X n) from (embed_range f w).ge K)
-  have e : (mapChains f).f l = x-(chain k X).d z-s := eq_sub_of_add_eq b
+  have e : (mapChains f).f l = x-(chain k X).d z - s := eq_sub_of_add_eq b
   refine ⟨D.quotientMap.f l, (relative_cycle_iff f w _).mp (show (supportedComplex k
     B).RelativeCycle ((mapChains f).f l) by rw [e]; exact RelativeCycle.sub (RelativeCycle.sub p
     (RelativeCycle.of (Cycle.d z))) (RelativeCycle.away S)),?_⟩
   rw [J, e,← map_sub]
   refine ((supportedComplex k B).relativeBoundary_iff _).2 ⟨-z,?_⟩
-  rw [map_neg, show -(chain k X).d z-(x-(chain k X).d z-s-x) = s by abel]; exact S
+  rw [map_neg, show -(chain k X).d z-(x-(chain k X).d z - s - x) = s by abel]; exact S
 end AlgebraicTopology.AugmentedSingular
 
 end

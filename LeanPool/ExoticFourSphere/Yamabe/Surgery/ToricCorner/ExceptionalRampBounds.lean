@@ -70,8 +70,10 @@ namespace Ramp
 @[expose] def q (z d : ℝ) : ℝ := d * (1 - z^2 * j z - stretchWeight z)
 
 -- First and second components of log-weight gradient.
+/-- The derivative given by `deriv ell z + d * deriv stretchWeight z / k z d / 2`. -/
 @[expose] def a (z d : ℝ) : ℝ := deriv ell z + d * deriv stretchWeight z / k z d / 2
 @[expose] def b (z d e : ℝ) : ℝ := -z*d * a z d + e * stretchWeight z / k z d / 2
+/-- Gradient sq defined by `(a z d)^2 / j z + (b z d e)^2 / k z d`. -/
 @[expose] def gradientSq (z d e : ℝ) : ℝ := (a z d)^2 / j z + (b z d e)^2 / k z d
 
 theorem k_ge (z : ℝ) {d : ℝ} (hd : 0 ≤ d) : 1 ≤ k z d :=

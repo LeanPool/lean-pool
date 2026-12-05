@@ -103,7 +103,6 @@ theorem parallelTransportAlong_comp (h : P.AdmissiblePath A γ I) (hI : Convex �
   have ha : r a ∈ I := hm left_mem_uIcc
   have hb : r b ∈ I := hm right_mem_uIcc
   rcases Set.subsingleton_or_nontrivial I with hs | hn
-
   · have e : EqOn (γ ∘ r) (fun _ => γ (r a)) (uIcc a b) :=
       fun _ ht => congrArg γ (hs (hm ht) ha)
     rw [parallelTransportAlong_congr e (B := A) (fun _ _ => rfl),

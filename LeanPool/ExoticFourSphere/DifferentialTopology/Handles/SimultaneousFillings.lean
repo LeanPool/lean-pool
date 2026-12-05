@@ -20,6 +20,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Abbreviation for `unitCircle → complexTwoSpace`. -/
 abbrev circleMap := unitCircle → complexTwoSpace
 
 variable {J : Type}
@@ -36,6 +37,10 @@ def BoundaryTransportRelation (U : Set complexTwoSpace) (t : circleMap) (a : Fin
 def availableOpenSet (O : Set complexTwoSpace) (K : J → Set complexTwoSpace) (j : J) :=
     O \ ⋃k ∈ {m|j ≠ m}, K k
 
+/--
+The relative filling data with `openDomain`, `compactObstacles`, `dimensionBound`, `disjoint`,
+`paths`.
+-/
 structure RelativeFillingData (O : Set complexTwoSpace) (R : J → Set complexTwoSpace)
     (t : J → circleMap) (a : J → Finset circleMap) : Prop where
  openDomain : IsOpen O
@@ -109,7 +114,9 @@ theorem RelativeFillingData.exists_disjoint_fillings
     ⟨(dis n).mono_left inc, disjoint_left.mpr fun _ w => disjoint_left.mp (availableOpenSet_ne
       n) (u w).1⟩
 
+/-- Abbreviation for `Σj : J,↥(a j)`. -/
 abbrev auxiliaryIndices (a : J → Finset circleMap) : Type := Σj : J,↥(a j)
+/-- Abbreviation for `I ⊕ auxiliaryIndices a`. -/
 abbrev allDiskIndices (I : Type) (a : J → Finset circleMap) : Type := I ⊕ auxiliaryIndices a
 
 variable {I : Type}
@@ -117,6 +124,10 @@ variable {I : Type}
 def activeIndices (I : Type) (a : J → Finset circleMap) (L : Set J) : Set (allDiskIndices I a) :=
     {i|Sum.rec (motive:=fun _=>Prop) (fun _=>True) (fun u=>u.1∈L) i}
 
+/--
+The disjoint boundary data with `compact`, `disjoint`, `obstacles_subset`, `unchanged`,
+`avoids`.
+-/
 structure DisjointBoundaryData (O : Set complexTwoSpace) (R K : J → Set complexTwoSpace)
     (t : J → circleMap)
    (a : J → Finset circleMap) (d : allDiskIndices I a → ambientSelfMap) (L : Set J) : Prop where

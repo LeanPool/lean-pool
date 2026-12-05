@@ -36,13 +36,16 @@ open Set Function Topology
 noncomputable section
 variable (R X Y Z : Type*) [CommRing R] [TopologicalSpace X] [TopologicalSpace Y]
   [TopologicalSpace Z]
-abbrev DomainSimplex (n : ℕ) := ↥(simplexSet (Fin (n+1)))
+/-- Abbreviation for `↥(simplexSet (Fin (n + 1)))`. -/
+abbrev DomainSimplex (n : ℕ) := ↥(simplexSet (Fin (n + 1)))
 abbrev SingularSimplex n := C(DomainSimplex n, X)
+/-- Abbreviation for `(SingularSimplex X n) →₀ R`. -/
 abbrev Chains (n) := (SingularSimplex X n) →₀ R
 
 variable {m n : ℕ}
-def facet (i : Fin (n + 2)) : C(DomainSimplex n, DomainSimplex (n+1)) :=
+def facet (i : Fin (n + 2)) : C(DomainSimplex n, DomainSimplex (n + 1)) :=
     ⟨_, simplexSet.continuous_map i.succAbove⟩
+/-- Abbreviation for `simplexSet.vertex i`. -/
 abbrev vertex (i : Fin (n + 1)) : DomainSimplex n := simplexSet.vertex i
 lemma face_vertex (i : Fin (n + 2)) j : facet i (vertex j) = vertex (i.succAbove j) :=
     simplexSet.map_vertex ..
@@ -50,7 +53,7 @@ lemma face_vertex (i : Fin (n + 2)) j : facet i (vertex j) = vertex (i.succAbove
 lemma facet_facet {i j : Fin (n + 2)} (h : j ≤ i) :
      (facet j.castSucc).comp (facet i) = (facet i.succ).comp (facet j) := by
  have hh : j.castSucc.succAbove ∘ i.succAbove = i.succ.succAbove ∘ j.succAbove := by
-   funext l; have : l.succ.val = l.castSucc.val+1 := rfl; by_cases t : l.castSucc<j
+   funext l; have : l.succ.val = l.castSucc.val + 1 := rfl; by_cases t : l.castSucc < j
    · rw [Function.comp_apply, Function.comp_apply, Fin.succAbove_of_castSucc_lt _ _ (t.trans_le
      h), Fin.succAbove_of_castSucc_lt _ _ t, Fin.succAbove_castSucc_of_lt _ _ t,
      Fin.succAbove_succ_of_le _ _ (le_trans t.le h)]
@@ -66,14 +69,14 @@ lemma facet_facet {i j : Fin (n + 2)} (h : j ≤ i) :
    simplexSet.map_comp_apply, hh]
 namespace Cancel
 variable {M : Type*} [AddCommGroup M] [Module R M]
-theorem alternating_sum_eq_zero (F : Fin (n+3) → Fin (n+2) → M)
-    (h : ∀ j i : Fin (n+2), j ≤ i → F j.castSucc i = F i.succ j) :
+theorem alternating_sum_eq_zero (F : Fin (n + 3) → Fin (n + 2) → M)
+    (h : ∀ j i : Fin (n + 2), j ≤ i → F j.castSucc i = F i.succ j) :
      ∑ j, (-1 : R)^j.val • (∑ i, (-1 : R)^i.val • F j i) = 0 := by
  simp_rw [Finset.smul_sum]; rw [Finset.sum_comm,← Finset.sum_product']
- let S : Finset (Fin (n+2) × Fin (n+3)) := { ij | ij.2.val ≤ ij.1.val }
+ let S : Finset (Fin (n + 2) × Fin (n + 3)) := { ij | ij.2.val ≤ ij.1.val }
  rw [Finset.univ_product_univ, ← Finset.sum_add_sum_compl S, ← eq_neg_iff_add_eq_zero,
      ← Finset.sum_neg_distrib]
- let g : ∀ ij : Fin (n+2) × Fin (n+3), ij ∈ S → Fin (n+2) × Fin (n+3) := fun ij h =>
+ let g : ∀ ij : Fin (n + 2) × Fin (n + 3), ij ∈ S → Fin (n + 2) × Fin (n + 3) := fun ij h =>
    (Fin.castLT ij.2 (lt_of_le_of_lt (Finset.mem_filter.mp h).2 ij.1.isLt), ij.1.succ)
  apply Finset.sum_bij g
  · intro p t; simp only [S, g, Finset.mem_compl, Finset.mem_filter_univ, Fin.val_castLT,
@@ -82,7 +85,7 @@ theorem alternating_sum_eq_zero (F : Fin (n+3) → Fin (n+2) → M)
    have hi : i.val + 1 = a.val + 1 := congrArg (fun p => p.2.val) e
    have hj : j.val = b.val := congrArg (fun p => p.1.val) e
    exact Prod.ext (Fin.ext (Nat.add_right_cancel hi)) (Fin.ext hj)
- · rintro ⟨i, j⟩ t; simp [S] at t; refine ⟨(⟨j.val-1, by omega⟩, i.castSucc),?_,?_⟩
+ · rintro ⟨i, j⟩ t; simp [S] at t; refine ⟨(⟨j.val - 1, by omega⟩, i.castSucc),?_,?_⟩
    · simp [S]; omega
    · exact Prod.ext rfl (Fin.ext (by simp only [g, Fin.val_succ]; omega))
  · rintro ⟨i, j⟩ t; specialize h (g (i, j) t).1 i (by exact (Finset.mem_filter.mp t).2); rw
@@ -91,6 +94,7 @@ theorem alternating_sum_eq_zero (F : Fin (n+3) → Fin (n+2) → M)
 end Cancel
 namespace Chains
 variable {X Y R Z}
+/-- Generator defined by `Finsupp.single f 1`. -/
 def generator (f : SingularSimplex X n) : Chains R X n := Finsupp.single f 1
 def linearExtend {M : Type*} [AddCommGroup M] [Module R M] (f : SingularSimplex X n → M) :
     Chains R X n →ₗ[R] M := Finsupp.linearCombination R f
@@ -112,7 +116,7 @@ lemma ext {M : Type*} [AddCommGroup M] [Module R M] {f g : Chains R X n →ₗ[R
  | unit t r => rw [map_smul, map_smul, h]
 variable (R)
 /-- boundary -/
-def boundary (n) : Chains R X (n+1) →ₗ[R] Chains R X n :=
+def boundary (n) : Chains R X (n + 1) →ₗ[R] Chains R X n :=
     linearExtend fun f=>∑ i, (-1 : R) ^ i.val • (generator (f.comp (facet i)))
 @[simp] lemma boundary_generator (f : SingularSimplex X (n + 1)) : boundary R n (generator f) =∑
   i, (-1 : R) ^ i.val • generator (f.comp (facet i)) := by simp [boundary]
@@ -120,24 +124,26 @@ def singular : ChainComplex R where
  M := Chains R X
  d := boundary R
  sq n x := by
-   refine DFunLike.congr_fun (show (boundary R n).comp (boundary (X := X) R (n+1))
+   refine DFunLike.congr_fun (show (boundary R n).comp (boundary (X := X) R (n + 1))
      = 0 from ext ?_) x; intro t; rw [LinearMap.comp_apply, boundary_generator, map_sum,
      LinearMap.zero_apply]; simp_rw [map_smul, boundary_generator]; refine
      Cancel.alternating_sum_eq_zero R (fun i j => _) ?_; intro i j h; simp only
      [ContinuousMap.comp_assoc, facet_facet h]
 variable (f : C(X, Y))
+/-- Pushforward defined by `linearExtend (fun g=> generator (f.comp g))`. -/
 def pushforward (n) : Chains R X n →ₗ[R] Chains R Y n := linearExtend (fun g=> generator (f.comp g))
 @[simp] lemma pushforward_generator (t : SingularSimplex X n) : pushforward R f n (generator t)
   = generator (f.comp t) := by simp [pushforward]
 lemma commutes_boundary (n x) : pushforward R f n (boundary R n x) = boundary R n
-    (pushforward R f (n+1) x) := by
+    (pushforward R f (n + 1) x) := by
  refine DFunLike.congr_fun (show (pushforward R f n).comp (boundary R n)
-   = (boundary R n).comp (pushforward R f (n+1)) from ext ?_) x; intro t; simp
+   = (boundary R n).comp (pushforward R f (n + 1)) from ext ?_) x; intro t; simp
    [LinearMap.comp_apply, map_sum, ContinuousMap.comp_assoc]
 end Chains
 open Chains
 
 abbrev singularComplex := Chains.singular (X := X) R
+/-- Abbreviation for `(singularComplex R X).H n`. -/
 abbrev Homology (n) := (singularComplex R X).H n
 variable {X Y Z}
 def inducedMap (f : C(X, Y)) : ChainMap (singularComplex R X) (singularComplex R Y) :=

@@ -62,7 +62,7 @@ variable {b b₂ : HybridGeometry X} {M : TangentialFrame} {w : E4}
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 private theorem LocalGeometry.matches (s : LocalGeometry P act o b j θ M w) :
-    (model P (1-act)).MatchesAt b (j ∘ coreMap M) w :=
+    (model P (1 - act)).MatchesAt b (j ∘ coreMap M) w :=
   ⟨s.metric.symm, s.sigma.symm, fun hi => (s.ak (sub_pos.mp hi).ne).symm⟩
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -240,7 +240,7 @@ public theorem exists_core_model (P : CornerProfile) (δ : ℝ) (hδ : 0 < δ) :
     snapshot le_rfl tapp ref hk pos aug hR mFrame
   have hi : 1 - act ∈ Icc (0:ℝ) 1 :=
     ⟨sub_nonneg.mpr aug.act_mem.2, sub_le_self _ aug.act_mem.1⟩
-  refine ⟨⟨h,?_, ⟨hpos,hh.2⟩, 1-act, hi, ?_, M,
+  refine ⟨⟨h,?_, ⟨hpos,hh.2⟩, 1 - act, hi, ?_, M,
     mNorm.trans (mul_le_mul_of_nonneg_right (le_max_left ..) hpos.le),
     mSymm.trans (le_max_left ..), ?_⟩,?_⟩
   · change _ ≤ c * h / 2

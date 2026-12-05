@@ -106,6 +106,7 @@ public noncomputable section
 namespace Yamabe.TorusCap.LowModes
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Gauge
 
+/-- Axial representation defined by `(exists_axialRepresentation t).choose`. -/
 def axialRepresentation (t : TorusAngles) : SmoothRepresentation (CentralizerGroup t.roots)
     (axialSpace t) :=
   (exists_axialRepresentation t).choose
@@ -115,6 +116,7 @@ theorem axialRepresentation_coe (t : TorusAngles) (g : CentralizerGroup t.roots)
     ((axialRepresentation t).lin g x : GaugeAlgebra) = Lie.Ad GaugeGroup g.val (x : GaugeAlgebra) :=
   (exists_axialRepresentation t).choose_spec g x
 
+/-- Transverse representation defined by `(exists_transverseRepresentation t).choose`. -/
 def transverseRepresentation (t : TorusAngles) : SmoothRepresentation (CentralizerGroup t.roots)
     (transverseSpace t) :=
   (exists_transverseRepresentation t).choose
@@ -124,6 +126,7 @@ theorem transverseRepresentation_coe (t : TorusAngles) (g : CentralizerGroup t.r
     ((transverseRepresentation t).lin g z : ComplexAdjoint) = ComplexAdjoint.gauge g.val z :=
   (exists_transverseRepresentation t).choose_spec g z
 
+/-- Spinor representation defined by `(exists_spinorRepresentation t).choose`. -/
 def spinorRepresentation (t : TorusAngles) : SmoothRepresentation (CentralizerGroup t.roots)
     (spinorSpace t) :=
   (exists_spinorRepresentation t).choose

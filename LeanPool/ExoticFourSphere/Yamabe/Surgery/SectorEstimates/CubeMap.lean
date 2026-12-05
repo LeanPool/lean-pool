@@ -190,7 +190,7 @@ private lemma grid
   have hu0 : ∀ᵐ x ∂(volume.restrict Q), 0 ≤ u x ^ 4 :=
     Eventually.of_forall fun _ ↦ by positivity
   have hbound :
-      ENNReal.ofReal (∫ x in Q, u x ^ 4) ≤ ENNReal.ofReal (∫ x in Q, m x) ^ (1+1/3 : ℝ) := by
+      ENNReal.ofReal (∫ x in Q, u x ^ 4) ≤ ENNReal.ofReal (∫ x in Q, m x) ^ (1 + 1/3 : ℝ) := by
     rw [hmInt, ofReal_integral_eq_lintegral_ofReal huInt hu0]
     refine le_trans ?_ hprod
     apply lintegral_mono_ae
@@ -206,7 +206,7 @@ private lemma grid
   rw [ENNReal.ofReal_pow (integral_nonneg_of_ae hu0), ENNReal.ofReal_pow (integral_nonneg_of_ae
     hm')]
   calc
-    _ ≤ (ENNReal.ofReal (∫ x in Q, m x) ^ (1+1/3 : ℝ)) ^ 3 :=
+    _ ≤ (ENNReal.ofReal (∫ x in Q, m x) ^ (1 + 1/3 : ℝ)) ^ 3 :=
       pow_le_pow_left' hbound _
     _ = _ := by
       rw [← ENNReal.rpow_mul_natCast,
@@ -284,6 +284,7 @@ variable [CompactSpace X] [Boundaryless X]
 local notation "QSpace" => Fin 4 → ℝ
 local notation "Q" => Icc (0 : Fin 4 → ℝ) 1
 
+/-- The cube map with `injective`. -/
 public structure CubeMap (g : Riemannian X) (u : (QSpace) → X) (J L : ℝ) : Prop where
   sa (x : QSpace) : x ∈ Q → SmoothAt 1 u x
   injective : InjOn u (interior Q)

@@ -20,9 +20,11 @@ namespace Yamabe.TorusCap
 open Fredholm Manifolds Monopole DiskBundle
 open scoped Real Yamabe.NormedInstances
 
+/-- The alpha ambient given by `fun w => (omega01 p w).smulRight gen01`. -/
 def DiskBundle.alphaAmbient (p : Slope) : Connection (ℂ × CoreTorus) SO4 :=
   fun w => (omega01 p w).smulRight gen01
 
+/-- The gaussian curvature identities with `dr_gen01`. -/
 structure GaussianCurvatureIdentities : Prop where
   dr_gen01 : OrthogonalAction.actionDerivative SO4 E4 gen01 = firstPlaneGenerator
 

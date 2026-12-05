@@ -101,6 +101,7 @@ lemma boundaryFraming_of_placement (U : DisjointCharts f x F) (V : DisjointChart
         signedEndpoint false))]
  simp [intersectionSign]
 
+/-- Abbreviation for `distinguishedIntersections l (x ∘ Sum.inl)`. -/
 abbrev distinguishedPoints {I M N : Type}[TopologicalSpace M][SmoothRetract M]
     (l : FramedTwoSpheres I M) (x : intersectionIndex I N → twoSphere) :=
       distinguishedIntersections l (x ∘ Sum.inl)

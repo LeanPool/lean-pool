@@ -44,7 +44,7 @@ lemma outwardOrientation_eq (x:unitSphere E) (A:F→L[ℝ] E) :
         Orientation.read_iso p (fromPolar (x,1)) _
 
 lemma orientationSign_sphereIsometry (t:E ≃ₗᵢ[ℝ] E) (x:unitSphere E) :
-    orientationSign (outward p) (outward p) (sphereIsometry t) x=detSign
+    orientationSign (outward p) (outward p) (sphereIsometry t) x = detSign
       (t.toContinuousLinearEquiv:E→L[ℝ] E):=by
  let A := Orientation.iso p
  let C := (outward p).prod (.std ℝ)
@@ -87,7 +87,7 @@ lemma chartDifferential_zero :
  simp
 
 lemma orientationSign_stereographic_compare (q:E ≃L[ℝ] F×ℝ) (x:F):
-    orientationSign (.std F) (outward q) p.stereographic x=detSign ((q:E→L[ℝ] F×ℝ) ∘L
+    orientationSign (.std F) (outward q) p.stereographic x = detSign ((q:E→L[ℝ] F×ℝ) ∘L
       (p.equiv.symm:F×ℝ→L[ℝ] E)):=by
  rw[orientationSign_constant_on _ _ isPreconnected_univ p.diffeoOn_stereographic.localDiffeoAt
    (mem_univ x) (mem_univ 0),
@@ -114,7 +114,7 @@ lemma orientationSign_stereographic (x : F) :
 lemma reflect_detSign :
     detSign ((p.equiv:E→L[ℝ] F×ℝ) ∘L (p.reflect.equiv.symm:F×ℝ→L[ℝ] E))= -1:=by
  let n:=(-1:ℝ) • (1:ℝ→L[ℝ] ℝ)
- have d : n.det<0 := by
+ have d : n.det < 0 := by
     unfold n ContinuousLinearMap.det
     rw [ContinuousLinearMap.toLinearMap_smul, LinearMap.det_smul]
     norm_num
@@ -137,7 +137,7 @@ lemma transition_detSign :
 end OrthogonalSplit
 
 lemma flip_det [Nontrivial E] :
-    ∃p:E ≃ₗᵢ[ℝ] E, (p.toContinuousLinearEquiv:E→L[ℝ] E).det<0 := by
+    ∃p:E ≃ₗᵢ[ℝ] E, (p.toContinuousLinearEquiv:E→L[ℝ] E).det < 0 := by
  obtain ⟨x, h⟩ := exists_ne (0 : E)
  let K := (ℝ ∙ x)ᗮ
  refine ⟨K.reflection,?_⟩

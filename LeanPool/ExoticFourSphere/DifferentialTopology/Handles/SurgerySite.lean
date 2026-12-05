@@ -30,6 +30,10 @@ variable {X Y W U V P Q L : Type}
  [TopologicalSpace Q] [CompactSpace Q] [T2Space Q]
  [TopologicalSpace L] [CompactSpace L] [T2Space L]
 
+/--
+The surgery site with `blockInjection`, `exteriorInjection`, `cover`, `boundaryInjection`,
+`intersection`.
+-/
 structure SurgerySite (l : P → U) (x : X → W) (n : U → W) : Prop where
   blockInjection : ContinuousInjection n
   exteriorInjection : ContinuousInjection x

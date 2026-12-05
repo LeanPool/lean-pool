@@ -34,12 +34,14 @@ open scoped ContDiff
 
 variable {ι : Type*} [Fintype ι]
 
-lemma continuous_of_comp_twrap {F : Type*} [TopologicalSpace F]
+omit [Fintype ι] in
+lemma continuous_of_comp_twrap {F : Type*} [Finite ι] [TopologicalSpace F]
     {f : UnitAddTorus ι → F} (hf : Continuous (f ∘ torusQuotient)) :
     Continuous f := by
+  let := Fintype.ofFinite ι
   rw [continuous_iff_continuousAt]
   intro x
-  have hs : ContinuousAt (fun y => torusLog (y-x) + torusLog x) x := by
+  have hs : ContinuousAt (fun y => torusLog (y - x) + torusLog x) x := by
     apply ContinuousAt.add _ continuousAt_const
     exact (continuousAt_torusLog (by simp)).comp (continuousAt_id.sub continuousAt_const)
   simpa [Function.comp_def, torusQuotient_add] using hf.continuousAt.comp hs
@@ -139,6 +141,7 @@ lemma eval_lower (hle : t ≤ s) (a : Modes ι E s) :
 
 variable [FiniteDimensional ℝ E]
 
+/-- Eval at defined by `(ContinuousMap.evalCLM ℝ x).comp (toContinuous hs)`. -/
 def evalAt (hs : (Fintype.card ι : ℝ) / 2 < s) (x : UnitAddTorus ι) :
     Modes ι E s →L[ℝ] E :=
   (ContinuousMap.evalCLM ℝ x).comp (toContinuous hs)
@@ -230,14 +233,14 @@ private lemma hasFDerivAt_probe_family
     intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
       (by unfold Function.uncurry; fun_prop) continuous_const
   have Ax : A x = D x := by simp [A]
-  have e (y : X) : f y - f x = A y (y-x) := by
+  have e (y : X) : f y - f x = A y (y - x) := by
     apply hsep
     intro k
-    let L := (P k).comp (ContinuousLinearMap.apply ℝ Y (y-x))
-    let g (t : ℝ) := x + t • (y-x)
+    let L := (P k).comp (ContinuousLinearMap.apply ℝ Y (y - x))
+    let g (t : ℝ) := x + t • (y - x)
     have h (t : ℝ) : HasDerivAt (P k ∘ f ∘ g) (L (D (g t))) t :=
       (hd k (g t)).comp_hasDerivAt t (f := g) (by
-        simpa [g] using ((hasDerivAt_id' t).smul_const (y-x)).const_add x)
+        simpa [g] using ((hasDerivAt_id' t).smul_const (y - x)).const_add x)
     rw [map_sub]
     change _ = L (∫ t in (0:ℝ)..1, D (g t))
     have hg : Continuous g := by unfold g; fun_prop

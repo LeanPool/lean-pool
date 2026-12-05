@@ -127,9 +127,11 @@ theorem exists_modified_map {i : X → Y} (v : IsEmbedding i) (h : range i = r.q
 
 /-- Replication at one position. -/
 structure LocalizedReplacement where
+  /-- I of `LocalizedReplacement`, of type `X → Y`. -/
   i : X → Y
   embed : IsEmbedding i
   source : range i = r.q ⁻¹' p.outerClosed
+  /-- Quotient map of `LocalizedReplacement`, of type `QuotientWithNullFibers bY bZ`. -/
   quotientMap : QuotientWithNullFibers bY bZ
   quotient_on_image (x : X) : quotientMap.q (i x) = p.τ (l.q x)
   quotient_on_compl (y : Y) : r.q y ∉ p.outerOpen → quotientMap.q y = r.q y

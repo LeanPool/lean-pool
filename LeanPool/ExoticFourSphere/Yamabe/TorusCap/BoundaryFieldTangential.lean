@@ -66,12 +66,21 @@ def mkCLM : ((Fin 3 → GaugeAlgebra) × Spinor) ≃L[ℝ] TangentialFiber :=
 @[simp] theorem mkCLM_apply (x) : mkCLM x = mk x.1 x.2 := by rfl
 @[simp] theorem mkCLM_symm_apply (w) : mkCLM.symm w = (w.connection, w.spinor) := by rfl
 
+/--
+The a l obtained by composing
+`ContinuousLinearMap.fst ℝ _ _ ∘L mkCLM.symm.toContinuousLinearMap`.
+-/
 def aL : TangentialFiber →L[ℝ] (Fin 3 → GaugeAlgebra) :=
   ContinuousLinearMap.fst ℝ _ _ ∘L mkCLM.symm.toContinuousLinearMap
 
+/--
+The v l obtained by composing
+`ContinuousLinearMap.snd ℝ _ _ ∘L mkCLM.symm.toContinuousLinearMap`.
+-/
 def vL : TangentialFiber →L[ℝ] Spinor :=
   ContinuousLinearMap.snd ℝ _ _ ∘L mkCLM.symm.toContinuousLinearMap
 
+/-- The connection component obtained by composing `ContinuousLinearMap.proj i ∘L aL`. -/
 def connectionComponent (i : Fin 3) : TangentialFiber →L[ℝ] GaugeAlgebra :=
   ContinuousLinearMap.proj i ∘L aL
 
@@ -85,6 +94,9 @@ def vec (i : Fin 3) : GaugeAlgebra →L[ℝ] TangentialFiber :=
   mkCLM.toContinuousLinearMap ∘L
    (ContinuousLinearMap.single ℝ (fun _ => GaugeAlgebra) i).prod 0
 
+/--
+The spin obtained by composing `mkCLM.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ _ _`.
+-/
 def spin : Spinor →L[ℝ] TangentialFiber :=
   mkCLM.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ _ _
 

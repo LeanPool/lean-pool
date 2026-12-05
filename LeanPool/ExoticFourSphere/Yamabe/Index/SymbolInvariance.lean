@@ -53,9 +53,9 @@ private theorem sobOp_pre
     (hop' : FirstOrder P' Q' D' σ') (hf : (P.hom P').SmoothSection ⊤ f)
     (m : ℕ) [Sobolev.HighOrder m] :
     sobolevOperator m P Q' (fun u => D' (fun x => f x (u x))) =
-      (sobolevOperator m P' Q' D').comp (P.mapSobolev P' (m+1) f) := by
+      (sobolevOperator m P' Q' D').comp (P.mapSobolev P' (m + 1) f) := by
   refine ContinuousLinearMap.ext fun u => Sobolev.HilbertSections.ext fun x => ?_
-  have e : (P.mapSobolev P' (m+1) f u).val = fun y => f y (u y) :=
+  have e : (P.mapSobolev P' (m + 1) f u).val = fun y => f y (u y) :=
     funext <| Bundle.mapSobolev_apply hP hP' (hf.sob (hP.hom hP')) u
   rw [ContinuousLinearMap.comp_apply, (hop'.pre hf).sobolevOperator_apply hP hQ',
     hop'.sobolevOperator_apply hP' hQ', e]
@@ -77,7 +77,7 @@ theorem compact_comm
     (hf : (P.hom P').SmoothSection ⊤ f) (hg : (Q.hom Q').SmoothSection ⊤ g)
     (comm : ∀ x ξ v, σ' x ξ (f x v) = g x (σ x ξ v))
     (m : ℕ) [Sobolev.HighOrder m] :
-    IsCompactOperator ⇑((sobolevOperator m P' Q' D').comp (P.mapSobolev P' (m+1) f) -
+    IsCompactOperator ⇑((sobolevOperator m P' Q' D').comp (P.mapSobolev P' (m + 1) f) -
       (Q.mapSobolev Q' m g).comp (sobolevOperator m P Q D)) := by
   rw [← sobOp_pre hP hP' hQ' hop' hf, ← sobOp_post hP hQ hQ' hop hg]
   have he : (fun x ξ v => σ' x ξ (f x v)) = fun x ξ v => g x (σ x ξ v) :=
@@ -161,7 +161,7 @@ private theorem index_prod
       (sobolevOperator m (P.sum P') (Q.sum Q')
         (fun u x => (D (fun y => (u y).1) x, D' (fun y => (u y).2) x))).index := by
   refine (ContinuousLinearMap.IsQuasiIso.of_equiv
-    (Bundle.sobolevSumEquiv hP hP' (m+1)) (Bundle.sobolevSumEquiv hQ hQ' m) ?_).index_eq
+    (Bundle.sobolevSumEquiv hP hP' (m + 1)) (Bundle.sobolevSumEquiv hQ hQ' m) ?_).index_eq
   intro u
   refine Sobolev.HilbertSections.ext fun x => ?_
   rw [(hop.prod hop').sobolevOperator_apply (hP.sum hP') (hQ.sum hQ'), Bundle.sobolevSumEquiv_apply]
@@ -247,9 +247,9 @@ private theorem index_line {A B : Type}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B]
     {L L' : A →L[ℝ] B}
-    (h : ∀ t ∈ Set.Icc (0 : ℝ) 1, ((1-t) • L + t • L').IsFredholm) :
+    (h : ∀ t ∈ Set.Icc (0 : ℝ) 1, ((1 - t) • L + t • L').IsFredholm) :
     L.index = L'.index := by
-  have hc : Continuous (fun t : ℝ => (1-t) • L + t • L') :=
+  have hc : Continuous (fun t : ℝ => (1 - t) • L + t • L') :=
     ((continuous_const.sub continuous_id').smul continuous_const).add
       (continuous_id'.smul continuous_const)
   simpa only [sub_zero, sub_self, one_smul, zero_smul, add_zero, zero_add] using
@@ -260,7 +260,7 @@ private theorem index_line {A B : Type}
 theorem EllipticSymbol.symbolIndex_line {τ : X → (E →L[ℝ] ℝ) → V → W}
     (h : EllipticSymbol P Q σ) (h' : EllipticSymbol P Q τ)
     (hb : ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ x ξ, ξ ≠ 0 →
-      Bijective (fun v => (1-t) • σ x ξ v + t • τ x ξ v)) :
+      Bijective (fun v => (1 - t) • σ x ξ v + t • τ x ξ v)) :
     symbolIndex P Q σ = symbolIndex P Q τ := by
   obtain ⟨D, hop, e⟩ := h.exists_realizer_index
   obtain ⟨D', hop', e'⟩ := h'.exists_realizer_index

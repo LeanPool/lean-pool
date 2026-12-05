@@ -31,10 +31,11 @@ theorem eval_mat_inv (g : TG') : (g⁻¹).matrix.eval = fun y => rep ((g y)⁻¹
   eval_mat g⁻¹
 
 theorem smooth_hi (ξ : GaugeOrderTrace GaugeAlgebra) : Smooth 1 ξ.eval := by
-  have h : 1+2 < gaugeOrder+2 := by norm_num [gaugeOrder, baseOrder_eq]
+  have h : 1 + 2 < gaugeOrder + 2 := by norm_num [gaugeOrder, baseOrder_eq]
   simpa using! (Boundary.Trace.smooth_eval_joint (E := GaugeAlgebra) h).comp
     ((smooth_const (y := ξ)).prodMk (smooth_id (X := Tor3)))
 
+/-- Path defined by `Lie.exp TG' (s • ξ)`. -/
 @[expose] def path (ξ : GaugeOrderTrace GaugeAlgebra) (s : ℝ) : TG' := Lie.exp TG' (s • ξ)
 
 theorem smooth_path (ξ : GaugeOrderTrace GaugeAlgebra) : Smooth ⊤ (path ξ) :=

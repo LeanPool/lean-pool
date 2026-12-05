@@ -77,7 +77,7 @@ public lemma hasTargetCharacter_block
     (R : SpinGaugeGroup →G (W ≃L[ℝ] W))
     (b : Gram W) (hb : IsGram b) (hi : ∀ k x y, b (R k x) (R k y) = b x y)
     (k : K) (χ : U → ℝ)
-    (src : ∀ u, R (SpinGaugeGroup.spin (1,u)) = 1)
+    (src : ∀ u, R (SpinGaugeGroup.spin (1, u)) = 1)
     (trace : ∀ g, χS g * tr (R (together k g)).toLinearMap = χ g) :
     HasTargetCharacter k (AntiSelfDual.block SpinGaugeGroup.rot R b hb hi).flip χ where
   src u := source R u (src u)

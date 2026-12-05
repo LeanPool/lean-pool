@@ -36,7 +36,7 @@ lemma universalChain_basis (x : Simplex X n) : applyUniversalChain y (basis x) =
     (mapChains x).f y := linearExtension_basis _ _
 lemma universalChain_natural (f : C(X, Y)) (x : ChainGroup k X n) : (mapChains f).f
     (applyUniversalChain y x) = applyUniversalChain y ((mapChains f).f x) := by
- refine DFunLike.congr_fun (show (mapChains f).f ∘ₗ applyUniversalChain y=applyUniversalChain y
+ refine DFunLike.congr_fun (show (mapChains f).f ∘ₗ applyUniversalChain y = applyUniversalChain y
    ∘ₗ (mapChains f).f from ?_) x
  apply ext_on_simplices; intro x; simp only [LinearMap.comp_apply, universalChain_basis,
    map_basis, pushforward_comp]
@@ -49,12 +49,12 @@ end
 variable (k)
 def universalSubdivision (n) : ChainGroup k (Δ n) n :=
     (standard n).realize.f ((tupleSubdivision (standard n)).f (Tuple.generator vertex))
-def universalHomotopy (n) : ChainGroup k (Δ n) (n+1) :=
+def universalHomotopy (n) : ChainGroup k (Δ n) (n + 1) :=
     (standard n).realize.f ((tupleHomotopy (standard n)).l (Tuple.generator vertex))
 variable {k}
 def subdivide (n) : ChainGroup k X n →ₗ[k] ChainGroup k X n :=
     applyUniversalChain (universalSubdivision k n)
-def homotopyMap (n) : ChainGroup k X n →ₗ[k] ChainGroup k X (n+1) :=
+def homotopyMap (n) : ChainGroup k X n →ₗ[k] ChainGroup k X (n + 1) :=
     applyUniversalChain (universalHomotopy k n)
 lemma subdivide_move (f : C(X, Y)) (x : ChainGroup k X n) : (mapChains f).f
     (subdivide n x) = subdivide n ((mapChains f).f x) := universalChain_natural ..
@@ -65,7 +65,7 @@ variable {A : SimplexInterpolation X} (s : Associative A)
 include s
 lemma subdivide_realize (x : (complex k X).M n) : subdivide n (A.realize.f x) = A.realize.f
     ((tupleSubdivision A).f x) := by
- refine DFunLike.congr_fun (show subdivide n ∘ₗ A.realize.f=A.realize.f ∘ₗ (tupleSubdivision A
+ refine DFunLike.congr_fun (show subdivide n ∘ₗ A.realize.f = A.realize.f ∘ₗ (tupleSubdivision A
    (k:=k)).f from ?_) x
  apply Tuple.ext_tupleMap; intro a; rw [LinearMap.comp_apply, LinearMap.comp_apply,
    realize_basis, subdivide, universalChain_basis, universalSubdivision, respect (f :=
@@ -73,7 +73,7 @@ lemma subdivide_realize (x : (complex k X).M n) : subdivide n (A.realize.f x) = 
    = a from funext (A.map_vertex a)]
 lemma homotopy_realize (x : (complex k X).M n) : homotopyMap n (A.realize.f x) = A.realize.f
     ((tupleHomotopy A).l x) := by
- refine DFunLike.congr_fun (show homotopyMap n ∘ₗ A.realize.f=A.realize.f ∘ₗ (tupleHomotopy A
+ refine DFunLike.congr_fun (show homotopyMap n ∘ₗ A.realize.f = A.realize.f ∘ₗ (tupleHomotopy A
    (k:=k)).l from ?_) x
  apply Tuple.ext_tupleMap; intro a; rw [LinearMap.comp_apply, LinearMap.comp_apply,
    realize_basis, homotopyMap, universalChain_basis, universalHomotopy, respect (f :=
@@ -87,7 +87,7 @@ lemma basis_eq_pushforward (x : Simplex X n) : basis x = (mapChains x).f
 
 def subdivisionMap : Hom (chain k X) (chain k X) := by
  refine ⟨subdivide _,fun {n} x => DFunLike.congr_fun (show (chain k X).d ∘ₗ subdivide
-   (n+1)=subdivide n ∘ₗ (chain k X).d from ?_) x⟩
+   (n + 1)=subdivide n ∘ₗ (chain k X).d from ?_) x⟩
  apply ext_on_simplices; intro x
  rw [LinearMap.comp_apply, LinearMap.comp_apply, basis_eq_pushforward x,← subdivide_move,
    Hom.comm, Hom.comm,← subdivide_move, Hom.comm, subdivide_realize associative_standard,
@@ -95,12 +95,12 @@ def subdivisionMap : Hom (chain k X) (chain k X) := by
 
 -- `I-tupleSubdivision`
 include s
-lemma homotopy_relation_zero (x : (complex k X).M 0) : A.realize.f x-subdivide 0
+lemma homotopy_relation_zero (x : (complex k X).M 0) : A.realize.f x - subdivide 0
     (A.realize.f x) = (chain k X).d (homotopyMap 0 (A.realize.f x)) := by
  rw [subdivide_realize s, homotopy_realize s, Hom.comm,← map_sub]; exact congrArg (fun z =>
    A.realize.f z) ((tupleHomotopy A).homotopy_zero x)
-lemma homotopy_relation_succ (x : (complex k X).M (n+1)) : A.realize.f x-subdivide (n+1)
-    (A.realize.f x) = (chain k X).d (homotopyMap (n+1) (A.realize.f x))+homotopyMap n
+lemma homotopy_relation_succ (x : (complex k X).M (n + 1)) : A.realize.f x - subdivide (n + 1)
+    (A.realize.f x) = (chain k X).d (homotopyMap (n + 1) (A.realize.f x))+homotopyMap n
     ((chain k X).d (A.realize.f x)) := by
  rw [subdivide_realize s, homotopy_realize s, Hom.comm, Hom.comm,
    homotopy_realize s,← map_sub,←map_add]; exact congrArg (fun z =>
@@ -108,10 +108,10 @@ lemma homotopy_relation_succ (x : (complex k X).M (n+1)) : A.realize.f x-subdivi
 omit s
 
 def subdivisionHomotopy : ChainHomotopy (Hom.id (chain k X)) subdivisionMap := by
- refine ⟨homotopyMap _,fun x => DFunLike.congr_fun (show LinearMap.id-subdivide 0=(chain k X).d
+ refine ⟨homotopyMap _,fun x => DFunLike.congr_fun (show LinearMap.id - subdivide 0=(chain k X).d
    ∘ₗ homotopyMap 0 from ?_) x,
-                 fun {n} x => DFunLike.congr_fun (show LinearMap.id-subdivide (n+1)=(chain k
-                   X).d ∘ₗ homotopyMap (n+1)+homotopyMap n ∘ₗ (chain k X).d from ?_) x⟩
+                 fun {n} x => DFunLike.congr_fun (show LinearMap.id - subdivide (n + 1)=(chain k
+                   X).d ∘ₗ homotopyMap (n + 1)+homotopyMap n ∘ₗ (chain k X).d from ?_) x⟩
  · apply ext_on_simplices; intro x; rw [LinearMap.sub_apply, LinearMap.id_apply,
    LinearMap.comp_apply, basis_eq_pushforward x,←subdivide_move,←homotopy_natural,
    Hom.comm,← map_sub, homotopy_relation_zero associative_standard]
@@ -139,9 +139,9 @@ lemma homotopy_preserves_sum {A B : Subcomplex (chain k X)}
 
 def iterateSubdivision : ℕ → Hom (chain k X) (chain k X)
   | 0 => Hom.id _
-  | t+1 => (iterateSubdivision t).compose subdivisionMap
+  | t + 1 => (iterateSubdivision t).compose subdivisionMap
 lemma iterateSubdivision_succ (x : ChainGroup k X n) (t) :
-    (iterateSubdivision (t+1)).f x = subdivide n
+    (iterateSubdivision (t + 1)).f x = subdivide n
     ((iterateSubdivision t).f x) := by rw [iterateSubdivision]; rfl
 lemma iterateSubdivision_mapsInto {A : Subcomplex (chain k X)} (a : A.MapsInto A subdivisionMap)
     (t) : MapsInto A A (iterateSubdivision t) := by
@@ -151,14 +151,14 @@ def iteratedHomotopy : ∀ t, ChainHomotopy (Hom.id _) (iterateSubdivision (k :=
  | 0 => by rw [iterateSubdivision]; exact ⟨0, fun x => by rw [LinearMap.zero_apply, map_zero,
    sub_self], fun x => by rw [LinearMap.zero_apply, LinearMap.zero_apply, map_zero, add_zero,
    sub_self]⟩
- | t+1 => (iteratedHomotopy t).trans (by rw [iterateSubdivision]; exact ChainHomotopy.pre (g :=
+ | t + 1 => (iteratedHomotopy t).trans (by rw [iterateSubdivision]; exact ChainHomotopy.pre (g :=
    subdivisionMap) subdivisionHomotopy (iterateSubdivision t))
 -- actually avoid use PreservesSubcomplex rewind via iterate ChainHomotopy in sub/rel algebra on
 -- homologyMap
 lemma identity_preserves (A : Subcomplex (chain k X)) : MapsInto A A (.id _) := fun _ => le_rfl
 lemma iterateSubdivision_subcomplex_homology {A : Subcomplex (chain k X)}
     (a : MapsInto A A subdivisionMap) (b : subdivisionHomotopy.PreservesSubcomplex A A) (t) :
-    (subcomplexMap (iterateSubdivision_mapsInto a t)).homologyMap n=LinearMap.id := by
+    (subcomplexMap (iterateSubdivision_mapsInto a t)).homologyMap n = LinearMap.id := by
  induction t with
  | zero => simp only [iterateSubdivision]; rw [subcomplexMap_ident, Hom.homologyMap_id]
  | succ t ih =>
@@ -168,7 +168,7 @@ lemma iterateSubdivision_subcomplex_homology {A : Subcomplex (chain k X)}
      b).homologous, subcomplexMap_ident, Hom.homologyMap_id]; rfl
 lemma iterateSubdivision_relative_homology {A : Subcomplex (chain k X)}
     (a : MapsInto A A subdivisionMap) (b : subdivisionHomotopy.PreservesSubcomplex A A) (t) :
-    (relativeMap (iterateSubdivision_mapsInto a t)).homologyMap n=LinearMap.id := by
+    (relativeMap (iterateSubdivision_mapsInto a t)).homologyMap n = LinearMap.id := by
  induction t with
  | zero => simp only [iterateSubdivision]; rw [relativeMap_ident, Hom.homologyMap_id]
  | succ t ih =>

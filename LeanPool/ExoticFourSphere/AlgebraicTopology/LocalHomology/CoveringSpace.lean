@@ -26,7 +26,9 @@ variable {R X : Type*} [CommRing R] [TopologicalSpace X] {n : ℕ}
 variable (z : Chains R X n)
 -- not sigma topology!
 structure PrimitiveGerms where
+  /-- Basepoint of `PrimitiveGerms`, of type `X`. -/
   basepoint : X
+  /-- Value of `PrimitiveGerms`, of type `PrimitiveClass z {basepoint}`. -/
   value : PrimitiveClass z {basepoint}
 namespace PrimitiveGerms
 variable {U V K : Set X}
@@ -60,7 +62,7 @@ lemma isOpenMap_section (c : PrimitiveClass z K) : IsOpenMap (localSection z c) 
    (isOpen_iff_preimage ..).2; intro F d; obtain ⟨y, k, rfl⟩ :=
    PrimitiveClass.exists_representative z d; refine isOpen_iff_mem_nhds.mpr ?_; rintro ⟨q,
    l⟩ ⟨⟨t, w⟩, b, h⟩
- obtain rfl : t = q := congrArg basepoint h; have a : x-y ∈ boundaries R {t} (n+1) :=
+ obtain rfl : t = q := congrArg basepoint h; have a : x - y ∈ boundaries R {t} (n + 1) :=
    (PrimitiveClass.equal_iff z x y (restrict_primitive (singleton_subset_iff.mpr
    (interior_subset w)) v) (restrict_primitive (singleton_subset_iff.mpr (interior_subset l))
    k)).1 (show _ from (mk_eq_iff z).1 h); obtain ⟨P, p, T, a⟩ := boundaries_nhds a
@@ -77,7 +79,8 @@ lemma isOpenMap_section (c : PrimitiveClass z K) : IsOpenMap (localSection z c) 
 lemma isOpenEmbedding_section (c : PrimitiveClass z K) : IsOpenEmbedding (localSection z c) :=
     .of_continuous_injective_isOpenMap (continuous_section z c) (injective_section z c)
       (isOpenMap_section z c)
-variable (h : z ∈ (singularComplex R X).Z n) (f : EuclideanChart X (n+1)) (t : ConvexPatch f K)
+variable (h : z ∈ (singularComplex R X).Z n) (f : EuclideanChart X (n + 1)) (t : ConvexPatch f K)
+/-- Local trivialization defined by `localSection z p.2 p.1`. -/
 def localTrivialization (p : (interior K) × PrimitiveClass z K) := localSection z p.2 p.1
 include t h
 lemma isOpenEmbedding_localTrivialization : IsOpenEmbedding (localTrivialization z (K := K)) := by
@@ -103,7 +106,7 @@ lemma isEvenlyCovered_projection {y} (w : y ∈ interior K) : IsEvenlyCovered
    [Homeomorph.symm_apply_apply]; rfl
 omit t
 include h in
-lemma isCoveringMap_projection (k : HasEuclideanAtlas X (n+1)) : IsCoveringMap
+lemma isCoveringMap_projection (k : HasEuclideanAtlas X (n + 1)) : IsCoveringMap
     (basepoint (z := z)) := by
  intro x; obtain ⟨f, t⟩ := k x; obtain ⟨U, u, p, _⟩ := ConvexPatch.exists_near _ t univ_mem;
    exact (isEvenlyCovered_projection z h f u (mem_interior_iff_mem_nhds.mpr

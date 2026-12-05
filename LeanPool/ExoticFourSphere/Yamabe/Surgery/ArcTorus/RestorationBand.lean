@@ -59,6 +59,7 @@ structure BandConditions (S R δ : ℝ)
       (w D (sectorMap s y)).pull (diff (sectorMap s) y) =
         SurfaceCalibration.prod (cusp y.1.1) (pinchedCollar (ToricCorner.thin R 1) y.2.1)
 
+/-- The pre band condition `∃ δ, BandConditions S R δ w`. -/
 def PreBand (S R : ℝ) (w : ℝ → BlockPoint → SignedCalibration (TangentFiber BlockPoint)) : Prop :=
   ∃ δ, BandConditions S R δ w
 

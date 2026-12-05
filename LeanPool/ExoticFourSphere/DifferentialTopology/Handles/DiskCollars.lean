@@ -20,11 +20,13 @@ namespace DifferentialTopology.Handles
 
 open Metric
 variable {E : Type} [NormedAddCommGroup E]
+/-- Abbreviation for `↥(closedBall (0 : E) 1)`. -/
 abbrev unitDisk (E : Type) [NormedAddCommGroup E] := ↥(closedBall (0 : E) 1)
 
 lemma unitDisk.le (x : unitDisk E) : ‖x.val‖ ≤ 1 :=
   mem_closedBall_zero_iff.mp x.prop
 
+/-- Sphere to disk defined by `⟨x.val, mem_closedBall_zero_iff.mpr x.unit.le⟩`. -/
 def sphereToDisk (x : unitSphere E) : unitDisk E := ⟨x.val, mem_closedBall_zero_iff.mpr x.unit.le⟩
 
 @[simp] lemma val_sphereToDisk (x : unitSphere E) : (sphereToDisk x).val = x.val := rfl
@@ -62,13 +64,13 @@ def halveRadius (x : unitDisk E) : unitDisk E := ⟨(2 : ℝ)⁻¹ • x.val, me
 
 /-- Shrink sphere radially from 1 to 1/2. -/
 def radialCollar (z : unitSphere E × timeParameter) : unitDisk E :=
-  ⟨(1-z.2.val/2) • z.1.val, mem_closedBall_zero_iff.mpr (by
+  ⟨(1 - z.2.val/2) • z.1.val, mem_closedBall_zero_iff.mpr (by
     rw [norm_smul, Real.norm_of_nonneg (by linarith [z.2.prop.2]), z.1.unit]
     linarith [z.2.prop.1])⟩
 
 omit [FiniteDimensional ℝ E] in
 lemma norm_radialCollar (z : unitSphere E × timeParameter) : ‖(radialCollar z).val‖ = 1-z.2.val/2 :=
-  norm_fromPolar (q := (_, 1-z.2.val/2)) (by dsimp; linarith [z.2.prop.2])
+  norm_fromPolar (q := (_, 1 - z.2.val/2)) (by dsimp; linarith [z.2.prop.2])
 omit [FiniteDimensional ℝ E] in
 lemma norm_halveRadius (x : unitDisk E) : ‖(halveRadius x).val‖ = (2 : ℝ)⁻¹*‖x.val‖ := by
   simp [halveRadius, norm_smul]

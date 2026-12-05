@@ -39,24 +39,24 @@ variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup}
 include h
 
 theorem collarProblem_good : (collarProblem t B q).IsEquivariantProblem :=
-  { action := configurationAction_good B.bundle (gaugeOrder+1)
+  { action := configurationAction_good B.bundle (gaugeOrder + 1)
     representation := outputRepresentation_good B.bundle gaugeOrder
     surjective := by
-      change Function.Surjective (gaugeTrace t B (gaugeOrder+2)).dLie
+      change Function.Surjective (gaugeTrace t B (gaugeOrder + 2)).dLie
       rw [dLie_gaugeTrace h.tube h.bundle]
       borelize X
       exact lieTrace_surjective h.tube h.bundle
     contDiff_tr := TangentialTrace.coeTrace.symm.contDiff.comp (configurationTrace t B
-      (gaugeOrder+1)).contDiff
+      (gaugeOrder + 1)).contDiff
     contDiff_f := contDiff_Q B.bundle gaugeOrder h.validEquation
     f_action := Q_act B.bundle gaugeOrder h.validEquation
     tr_action := by
       borelize X
-      intro (g : SobolevGaugeGroup B.bundle (gaugeOrder+2)) (x : ConfigurationSpace B.bundle
-        (gaugeOrder+1))
-      let tr (x : ConfigurationSpace B.bundle (gaugeOrder+1)) :=
-        TangentialTrace.coeTrace.symm (configurationTrace t B (gaugeOrder+1) x)
-      let gt := gaugeTrace t B (gaugeOrder+2) g
+      intro (g : SobolevGaugeGroup B.bundle (gaugeOrder + 2)) (x : ConfigurationSpace B.bundle
+        (gaugeOrder + 1))
+      let tr (x : ConfigurationSpace B.bundle (gaugeOrder + 1)) :=
+        TangentialTrace.coeTrace.symm (configurationTrace t B (gaugeOrder + 1) x)
+      let gt := gaugeTrace t B (gaugeOrder + 2) g
       have tr_eval (x) : (tr x : Tor3 → TangentialFiber) = configurationPointwiseTrace t B
         (configuration x) := funext fun y => by
         dsimp only [tr]; rw [TangentialTrace.coeTrace_symm_apply, h.configurationTrace_eval]
@@ -65,8 +65,8 @@ theorem collarProblem_good : (collarProblem t B q).IsEquivariantProblem :=
         funext (gaugeTrace_apply h.tube h.bundle g)
       have hg : B.bundle.SmoothBundleMap B.bundle 1 g.val := by
         simpa only [Nat.cast_one] using g.hSm (k := 1)
-          (by have := high_order (gaugeOrder+2); omega)
-      change tr ((configurationAction B.bundle (gaugeOrder+1)).act g x)
+          (by have := high_order (gaugeOrder + 2); omega)
+      change tr ((configurationAction B.bundle (gaugeOrder + 1)).act g x)
         = traceGaugeAction.act gt (tr x)
       refine TangentialTrace.ext fun y => ?_
       rw [traceGaugeAction_act_eq_onGauge, gt_eval, tr_eval, tr_eval,
@@ -74,9 +74,9 @@ theorem collarProblem_good : (collarProblem t B q).IsEquivariantProblem :=
         configurationPointwiseTrace_act h.tube h.bundle h.bundle rfl hg g.rot] }
 
 omit [HasBoundaryCharts X ⊤] in
-theorem collarProblem_traceGauge_eq_one_iff (g : SobolevGaugeGroup B.bundle (gaugeOrder+2)) :
+theorem collarProblem_traceGauge_eq_one_iff (g : SobolevGaugeGroup B.bundle (gaugeOrder + 2)) :
     (collarProblem t B q).gaugeTrace g = 1 ↔ ∀ y, g (t.centralSlice y) = 1 := by
-  let gt := gaugeTrace t B (gaugeOrder+2) g
+  let gt := gaugeTrace t B (gaugeOrder + 2) g
   have eq (y) : gt y = 1 ↔ g (t.centralSlice y) = 1 := by
     have a : SpinGaugeGroup.gauge (gt y) =
         (B.frame (0, y))⁻¹ * g (t.centralSlice y) * B.frame (0, y) :=
@@ -92,7 +92,7 @@ theorem collarProblem_dirFree [ConnectedSpace X]
     (hg : (collarProblem t B q).action.act g x = x)
     (ht : (collarProblem t B q).gaugeTrace g = 1) :
     g = 1 :=
-  configurationAction_unique (m := gaugeOrder+1) (B := B.bundle) (t.centralSlice 0) hg
+  configurationAction_unique (m := gaugeOrder + 1) (B := B.bundle) (t.centralSlice 0) hg
     ((collarProblem_traceGauge_eq_one_iff h g).mp ht 0)
 
 end Yamabe.TorusCap

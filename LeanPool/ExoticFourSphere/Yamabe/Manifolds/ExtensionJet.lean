@@ -31,6 +31,7 @@ variable {E F P : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace P]
 
+/-- The parametric jet with `order_zero`, `hasFDerivWithinAt`, `continuousOn_coefficients`. -/
 structure ParametricJet (n : ℕ∞) (f : P → E → F) (J : P → E → FormalMultilinearSeries ℝ E F)
     (u : Set P) (s : Set E) : Prop where
   order_zero : ∀ p ∈ u, ∀ x ∈ s, (J p x 0).curry0 = f p x
@@ -278,11 +279,11 @@ lemma deriv_sum {s : Set E} {x : E} {f : ι → E → F} {g : E → F}
   obtain ⟨b, hb, hb'⟩ := hbd
   obtain ⟨r, hr, hr'⟩ := Metric.mem_nhdsWithin_iff.mp hb'
   rw [hasFDerivWithinAt_iff_tendsto]
-  refine dominated (e := fun y i => f i y - f i x - D i x (y-x))
+  refine dominated (e := fun y i => f i y - f i x - D i x (y - x))
     (fun _ => by positivity) ?_ (hb.add hb) ?_ ?_
   · filter_upwards [self_mem_nhdsWithin] with y hy
     exact ((hs y hy).sub (hs x hx)).sub
-      ((ContinuousLinearMap.apply ℝ F (y-x)).hasSum hD)
+      ((ContinuousLinearMap.apply ℝ F (y - x)).hasSum hD)
   · have hx' : x ∈ Metric.ball x r ∩ s := ⟨Metric.mem_ball_self hr, hx⟩
     filter_upwards [inter_mem_nhdsWithin _ (Metric.ball_mem_nhds x hr)] with y hy i
     have hxb := hr' hx' i

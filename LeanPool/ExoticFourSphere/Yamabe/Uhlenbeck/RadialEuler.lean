@@ -96,10 +96,10 @@ private theorem BoundedDerivatives.deriv (h : BoundedDerivatives l s (n + 1) f) 
   smooth := h.smooth.mono fun _ hi => hi.fderiv_of_isOpen h.op (by simp)
   bounds := by
     obtain ⟨C, hC⟩ := h.bounds
-    refine ⟨fun k => C (k+1), hC.mono ?_⟩
+    refine ⟨fun k => C (k + 1), hC.mono ?_⟩
     intro i hi x hx k hk
     rw [norm_iteratedFDeriv_fderiv]
-    exact hi x hx (k+1) (Nat.succ_le_succ hk)
+    exact hi x hx (k + 1) (Nat.succ_le_succ hk)
 
 theorem BoundedDerivatives.congr (h : BoundedDerivatives l s n f) {g : I → D → E}
     (he : ∀ᶠ i in l, ∀ x ∈ s, g i x = f i x) : BoundedDerivatives l s n g where
@@ -182,7 +182,7 @@ theorem BoundedDerivatives.bilinear (h : BoundedDerivatives l s n f) {g : I → 
     obtain ⟨C, hC⟩ := h.bounds
     obtain ⟨K, hK⟩ := h'.bounds
     refine ⟨fun k => ‖B‖ * ∑ j ∈ Finset.range (k + 1),
-      (k.choose j : ℝ) * C j * K (k-j), ?_⟩
+      (k.choose j : ℝ) * C j * K (k - j), ?_⟩
     filter_upwards [h.smooth, h'.smooth, hC, hK] with i df dg cf cg x hx k hk
     rw [← iteratedFDerivWithin_of_isOpen _ h.op hx]
     refine (B.norm_iteratedFDerivWithin_le_of_bilinear df dg h.op.uniqueDiffOn hx
@@ -223,7 +223,7 @@ theorem BoundedDerivatives.of_apply [FiniteDimensional ℝ E] {J : Type} [Finite
 /-! ## Inverting the Euler operator -/
 
 private noncomputable def euler (c : D) (m : ℕ) (v : D → E) (x : D) : E :=
-  fderiv ℝ v x (x - c) + (↑(m+1) : ℝ) • v x
+  fderiv ℝ v x (x - c) + (↑(m + 1) : ℝ) • v x
 
 variable {c : D} {m : ℕ}
 
@@ -235,7 +235,7 @@ private theorem euler_bound (hs : IsOpen s) (hsc : StarConvex ℝ c s)
   let p (t : ℝ) := c + t • (x - c)
   have hp : ∀ t ∈ Icc (0 : ℝ) 1, p t ∈ s :=
     fun t ht => hsc.add_smul_sub_mem hx ht.1 ht.2
-  let z (t : ℝ) := t ^ (m+1) • v (p t)
+  let z (t : ℝ) := t ^ (m + 1) • v (p t)
   let z' (t : ℝ) := t ^ m • euler c m v (p t)
   suffices ‖z 1 - z 0‖ ≤ C by simpa [z, p] using this
   apply norm_image_sub_le_of_norm_deriv_le_segment_01' (f' := z')
@@ -248,7 +248,7 @@ private theorem euler_bound (hs : IsOpen s) (hsc : StarConvex ℝ c s)
     dsimp only [z', euler]
     rw [show p t - c = t • (x - c) by simp [p], map_smul, smul_add,
       smul_smul, smul_smul, ← pow_succ, mul_comm (t^m)]
-    exact (hasDerivAt_pow (m+1) t).smul (dv.comp_hasDerivAt t dp)
+    exact (hasDerivAt_pow (m + 1) t).smul (dv.comp_hasDerivAt t dp)
   · intro t ht
     dsimp only [z']
     rw [norm_smul, Real.norm_of_nonneg (pow_nonneg ht.1 _)]
@@ -264,12 +264,12 @@ private theorem euler_deriv {v : D → E} {x}
   have sym := hv.isSymmSndFDerivAt (by simp)
   have dx : HasFDerivAt (fun y => y - c) (.id ℝ D) x :=
     (hasFDerivAt_id (𝕜 := ℝ) x).sub_const c
-  refine Eq.trans ?_ ((ddv.clm_apply dx).add (dv.const_smul (↑(m+1) : ℝ))).fderiv.symm
+  refine Eq.trans ?_ ((ddv.clm_apply dx).add (dv.const_smul (↑(m + 1) : ℝ))).fderiv.symm
   apply ContinuousLinearMap.ext
   intro z
   simp only [euler, add_apply, smul_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, ContinuousLinearMap.flip_apply]
-  rw [sym (x - c) z, Nat.cast_add (m+1), Nat.cast_one, add_smul, one_smul]
+  rw [sym (x - c) z, Nat.cast_add (m + 1), Nat.cast_one, add_smul, one_smul]
   abel
 
 private theorem of_euler_zero (hsc : StarConvex ℝ c s)

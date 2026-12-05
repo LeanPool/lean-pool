@@ -24,14 +24,14 @@ variable {k : ℕ∞}
 private lemma combine {X : Type*} [TopologicalSpace X] [Space X] {f g : X → UniversalGaugeCover}
     (sf : Smooth k (fun x => last (f x))) (sg : Smooth k (fun x => last (g x)))
     (h : Fin 3 → ℝ × X → Sp1)
-    (sh : ∀ i, Smooth k (h i) ∧ (∀ t ≤ 0, ∀ x, h i (t,x) = pr i (f x)) ∧
-      ∀ t ≥ 1, ∀ x, h i (t,x) = pr i (g x)) :
+    (sh : ∀ i, Smooth k (h i) ∧ (∀ t ≤ 0, ∀ x, h i (t, x) = pr i (f x)) ∧
+      ∀ t ≥ 1, ∀ x, h i (t, x) = pr i (g x)) :
     ∃ H : ℝ × X → UniversalGaugeCover, Smooth k H ∧ (∀ t ≤ 0, ∀ x, H (t,x) = f x) ∧
       ∀ t ≥ 1, ∀ x, H (t,x) = g x := by
   let r (z : ℝ × X) := Real.smoothTransition z.1
   have sr : Smooth k r := (Smooth.of_contDiff Real.smoothTransition.contDiff).comp smooth_fst
   refine ⟨fun z => mk (fun i => h i z)
-    ((1-r z)*last (f z.2) + r z*last (g z.2)), ?_, ?_, ?_⟩
+    ((1 - r z)*last (f z.2) + r z*last (g z.2)), ?_, ?_, ?_⟩
   · exact smooth_iff.mpr ⟨fun i => (sh i).1,
       ((smooth_const.sub sr).mul (sf.comp smooth_snd)).add (sr.mul (sg.comp smooth_snd))⟩
   · intro t ht x
@@ -63,7 +63,7 @@ public theorem hopf_quot (f : Sp1 → G) (sf : Smooth k f) :
 public theorem smooth_homotopy_quot
     {f g : Sp1 → G} (sf : Smooth k f) (sg : Smooth k g)
     {H : I × Sp1 → G} (c : Continuous H)
-    (h₀ : ∀ x, H (0,x) = f x) (h₁ : ∀ x, H (1,x) = g x) :
+    (h₀ : ∀ x, H (0, x) = f x) (h₁ : ∀ x, H (1, x) = g x) :
     ∃ h : ℝ × Sp1 → G, Smooth k h ∧ (∀ t ≤ 0, ∀ x, h (t,x) = f x) ∧
       ∀ t ≥ 1, ∀ x, h (t,x) = g x := by
   obtain ⟨f', sf', e₀⟩ := hp.exists_lift sf

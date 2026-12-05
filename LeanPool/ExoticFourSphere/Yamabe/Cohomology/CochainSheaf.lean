@@ -92,9 +92,11 @@ theorem patch_is [MetrizableSpace X] {ι : Type*} (U : ι → Set X) (ho : ∀ i
     ∃ b : cochainComplex X, (cochainComplex X).HasDegree n b ∧ ∀ i x, x ∈ U i → GermEq x b (a i)
       := by
   obtain ⟨b,hb⟩ := patch U ho a h
-  exact ⟨_, (cochainComplex X).hasDegree_p n b, fun i x hx => by simpa only [(ha i).eq] using
-    (hb i x hx).p n⟩
+  refine ⟨_, (cochainComplex X).hasDegree_p n b, ?_⟩
+  intro i x hx
+  simpa only [(ha i).eq] using (hb i x hx).p n
 
+/-- Inc defined by `⟨_,continuous_subtype_val⟩`. -/
 @[expose] def inc (U : Opens X) : C(U,X) := ⟨_,continuous_subtype_val⟩
 
 @[expose] def incl {U V : Opens X} (e : V ≤ U) : C(V,U) :=

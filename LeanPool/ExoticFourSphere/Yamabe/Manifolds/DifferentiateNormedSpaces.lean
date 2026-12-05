@@ -237,7 +237,7 @@ lemma diffWithin_pow_apply {A : Type*} [NormedCommRing A] [NormedAlgebra ℝ A]
     {f : X → A} (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin 1 f s x) (n : ℕ) (v
       : D) :
     diffWithin (fun y => f y ^ n) s x v =
-      (n : A) * f x ^ (n-1) * diffWithin f s x v := by
+      (n : A) * f x ^ (n - 1) * diffWithin f s x v := by
   rw [← nsmul_eq_mul]
   exact diffWithin_post_apply hx hs hf (hasFDerivAt_pow n) v
 

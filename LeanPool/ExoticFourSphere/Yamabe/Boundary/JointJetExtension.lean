@@ -71,7 +71,7 @@ private lemma act_row (v w : E) (z : ℂ) (a b : ℝ) :
   module
 
 private lemma extensionCoefficient_row (hc : Cut χ) (hp : Profile φ) (y : TangentialFrequency → E)
-    (k) {t : ℝ} (ht : |t| < 1/2) :
+    (k) {t : ℝ} (ht : |t| < 1 / 2) :
     row (extensionCoefficient χ φ y) k t = profileAt χ φ (mu k) t • y k := by
   have h := (act (y k) (y (-k))).hasSum ((cut_profileAt hc hp (mu k)).synth ht)
   rw [act_def, Complex.ofReal_re, Complex.ofReal_im, zero_smul, sub_zero] at h
@@ -128,11 +128,11 @@ private lemma base (hc : Cut χ) (hp : Profile φ) (y : Edge 0 E) :
 
 private lemma step (u : BulkFrequency → E) (s : ℝ) (h : WeightedSquareSummable s u)
     (h' : ∀ i, WeightedSquareSummable s (fun p => -(2 * π * (p i : ℝ)) • u (-p))) :
-    WeightedSquareSummable (s+1) u := by
+    WeightedSquareSummable (s + 1) u := by
   let a : Modes _ _ s := ⟨u, h⟩
   let b (i) : Modes _ _ s := ⟨_, h' i⟩
-  have eq := Modes.coef_ungraph (show s+1 ≤ s+1 from le_rfl) a b (fun _ _ => rfl)
-  change WeightedSquareSummable (s+1) a.coef
+  have eq := Modes.coef_ungraph (show s + 1 ≤ s + 1 from le_rfl) a b (fun _ _ => rfl)
+  change WeightedSquareSummable (s + 1) a.coef
   rw [← eq]
   exact Modes.mem _
 
@@ -224,7 +224,7 @@ def extend (hc : Cut χ) (hp : Profile φ) (m : ℕ) :
     exact tendsto_nhds_unique h1 ((hc'.tendsto x).comp hu)
 
 lemma row_extend (hc : Cut χ) (hp : Profile φ) (m : ℕ)
-    (y : Edge m E) (k) {t : ℝ} (ht : |t| < 1/2) :
+    (y : Edge m E) (k) {t : ℝ} (ht : |t| < 1 / 2) :
     row (extend hc hp m y).coef k t = (χ t * φ (mu k * t)) • y.coef k :=
   extensionCoefficient_row hc hp y.coef k ht
 
@@ -246,13 +246,13 @@ theorem _root_.ExoticFourSphere.Yamabe.Boundary.TorusJet.hasJointExtension : Has
   let q := (i.factorial : ℝ)⁻¹
   let φ (t : ℝ) := χ t * (t^i * q)
   have hp : Profile φ := (hc.mul ((contDiff_id.pow i).mul contDiff_const)).profile
-  let S : Edge (m-i) E ≃L[ℝ] Edge m E := muScale _ _
-  have hs (x : Edge (m-i) E) : (S x).coef =
+  let S : Edge (m - i) E ≃L[ℝ] Edge m E := muScale _ _
+  have hs (x : Edge (m - i) E) : (S x).coef =
       fun k => ((mu k ^ i)⁻¹ : ℝ) • x.coef k := by
     unfold S
     rw [coef_muScale]
     funext k
-    rw [show ((m-i : ℕ) : ℝ) - 1/2 - (m - 1/2) = -(i : ℝ) by rw [Nat.cast_sub hi.le]; ring,
+    rw [show ((m - i : ℕ) : ℝ) - 1/2 - (m - 1/2) = -(i : ℝ) by rw [Nat.cast_sub hi.le]; ring,
       Real.rpow_neg (mu_pos k).le, Real.rpow_natCast]
   refine ⟨(extend hc hp m).comp S.toContinuousLinearMap, ?_, ?_⟩
   · intro x j _

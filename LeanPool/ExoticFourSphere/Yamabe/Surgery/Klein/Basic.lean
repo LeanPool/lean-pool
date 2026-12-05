@@ -39,7 +39,7 @@ public lemma q_neg (i : I) (x : B) : q i (-x) = -q i x := by
   split_ifs <;> simp
   ring
 
-public lemma q_add (i : I) (x y : B) : q i (x+y) = q i x + q i y := by
+public lemma q_add (i : I) (x y : B) : q i (x + y) = q i x + q i y := by
   unfold q
   split_ifs <;> simp
   ring
@@ -49,14 +49,14 @@ public lemma q_smul (i : I) (s : ℝ) (x : B) : q i (s • x) = s * q i x := by
   split_ifs <;> simp
   ring
 
-public lemma q_sum (i : I) (x : B) : q i x + q (i+1) x + q (i-1) x = 0 := by
+public lemma q_sum (i : I) (x : B) : q i x + q (i + 1) x + q (i - 1) x = 0 := by
   fin_cases i <;> simp +decide [q]
   ring
 
 public lemma q_ext {x y : B} (h : ∀ i, q i x = q i y) : x = y := by
   exact Prod.ext (h 0) (h 1)
 
-lemma tri (i j : I) : j = i ∨ j = i+1 ∨ j = i-1 := by decide +revert
+lemma tri (i j : I) : j = i ∨ j = i + 1 ∨ j = i - 1 := by decide +revert
 
 lemma qz_ext (i : I) {x y : B} (ha : q i x = q i y) (hb : z i x = z i y) :
     x = y := by
@@ -82,7 +82,7 @@ def qL (i : I) : (ℝ × ℝ) →L[ℝ] ℝ where
   map_smul' := q_smul i
   cont := continuous_q i
 
-def zL (i : I) := qL (i+1) - qL (i-1)
+def zL (i : I) := qL (i + 1) - qL (i - 1)
 
 def symL (σ : Perm I) := (qL (σ.symm 0)).prod (qL (σ.symm 1))
 
@@ -113,14 +113,14 @@ lemma area_neg (x u v : B) : area (-x) (-u) (-v) = area x u v := by simp only [a
 
 lemma perm_add (σ : Perm I) (i : I) :
     if σ 1 = σ 0 + 1 then
-      σ (i+1) = σ i + 1 ∧ σ (i-1) = σ i - 1
+      σ (i + 1) = σ i + 1 ∧ σ (i - 1) = σ i - 1
     else
-      σ (i+1) = σ i - 1 ∧ σ (i-1) = σ i + 1 := by
+      σ (i + 1) = σ i - 1 ∧ σ (i - 1) = σ i + 1 := by
   decide +revert
 
 lemma q_sum_perm (σ : Perm I) (x : B) : q (σ 0) x + q (σ 1) x + q (σ 2) x = 0 := by
   have h := perm_add σ 0
-  rw [show (0:I)+1=1 by rfl, show (0:I)-1=2 by rfl] at h
+  rw [show (0:I)+1 = 1 by rfl, show (0:I)-1 = 2 by rfl] at h
   split at h <;> rw [h.1,h.2] <;> linarith [q_sum (σ 0) x]
 
 public lemma q_sym' (σ : Perm I) (i : I) (x : B) : q i (sym σ x) = q (σ.symm i) x := by
@@ -469,7 +469,7 @@ lemma rad_mul (w : B) : √(w.1^2 + C^2) = C * rad w := by
 lemma bd_form (p t : ℝ) :
     bd p t = √(p^2 + C^2) *
       (cosh (C*t) / √2 - √6 / 2 * sinh (C*t)) := by
-  have a : C*(1/4-t) = arsinh (1 / √2) - C*t := by unfold C; ring
+  have a : C*(1/4 - t) = arsinh (1 / √2) - C*t := by unfold C; ring
   have b : √(1 + (1 / √2)^2) = √6 / 2 := by
     rw [div_pow,root2]
     have : 1 + 1^2 / (2:ℝ) = (√6 / 2)^2 := by rw [div_pow,root6]; norm_num
@@ -478,41 +478,41 @@ lemma bd_form (p t : ℝ) :
   ring
 
 lemma S_next (i : I) (x : B) :
-    S (i+1) (-x) = H i x / √2 + √6 / 2 * Y i x := by
+    S (i + 1) (-x) = H i x / √2 + √6 / 2 * Y i x := by
   rw [S,T_neg,q_neg,H,Y,z,div_div,← sq,root2]
   field_simp
   linear_combination T x * q_sum i x
 
 lemma S_prev (i : I) (x : B) :
-    S (i-1) (-x) = H i x / √2 - √6 / 2 * Y i x := by
+    S (i - 1) (-x) = H i x / √2 - √6 / 2 * Y i x := by
   rw [S,T_neg,q_neg,H,Y,z,div_div,← sq,root2]
   field_simp
   linear_combination T x * q_sum i x
 
-public lemma toSeam_fromCuff_next (i : I) (w : B) : (toSeam (i+1) (fromCuff i w)).1 = bd w.1 w.2
+public lemma toSeam_fromCuff_next (i : I) (w : B) : (toSeam (i + 1) (fromCuff i w)).1 = bd w.1 w.2
   := by
   simp only [toSeam,toCuff]
   rw [S_next,H_fromCuff,Y_fromCuff,bd_form,rad_mul,hf,yf]
   ring
 
-public lemma toSeam_fromCuff_prev (i : I) (w : B) : (toSeam (i-1) (fromCuff i w)).1
+public lemma toSeam_fromCuff_prev (i : I) (w : B) : (toSeam (i - 1) (fromCuff i w)).1
   = bd w.1 (-w.2) := by
   simp only [toSeam,toCuff]
   rw [S_prev,H_fromCuff,Y_fromCuff,bd_form,rad_mul,hf,yf,mul_neg C,cosh_neg,sinh_neg]
   ring
 
-public lemma toCuff_fromSeam_next (i : I) (w : B) : (toCuff (i+1) (fromSeam i w)).1 = bd w.1 w.2
+public lemma toCuff_fromSeam_next (i : I) (w : B) : (toCuff (i + 1) (fromSeam i w)).1 = bd w.1 w.2
   := by
   exact toSeam_fromCuff_next i w
 
-public lemma toCuff_fromSeam_prev (i : I) (w : B) : (toCuff (i-1) (fromSeam i w)).1
+public lemma toCuff_fromSeam_prev (i : I) (w : B) : (toCuff (i - 1) (fromSeam i w)).1
   = bd w.1 (-w.2) := by
   exact toSeam_fromCuff_prev i w
 
 public lemma bd_neg (p t : ℝ) : bd (-p) t = bd p t := by
   simp only [bd, neg_sq]
 
-lemma bd_fac_pos (p : ℝ) : 0 < √(p^2+C^2) := by have := C_pos; positivity
+lemma bd_fac_pos (p : ℝ) : 0 < √(p^2 + C^2) := by have := C_pos; positivity
 
 public lemma bd_pos (p t : ℝ) : 0 < bd p t ↔ t < 1/4 := by
   rw [bd,mul_pos_iff_of_pos_left (bd_fac_pos p),sinh_pos_iff,
@@ -566,17 +566,17 @@ lemma reflect_by_momenta (j i : I) (neigh : i = j + 1 ∨ i = j - 1)
       exact neg_injective (bd_injective _ q)
   rw [reflect,eq,fromSeam_toSeam j hy]
 
-lemma bd_flip (p t : ℝ) : -bd p t = bd p (1/2-t) := by
-  rw [bd,bd,show 1/4 - (1/2-t) = -(1/4-t) by ring,mul_neg,sinh_neg,mul_neg]
+lemma bd_flip (p t : ℝ) : -bd p t = bd p (1/2 - t) := by
+  rw [bd,bd,show 1/4 - (1/2 - t) = -(1/4 - t) by ring,mul_neg,sinh_neg,mul_neg]
 
-public lemma reflect_fromCuff_next (i : I) (w : B) : reflect (i+1) (fromCuff i w) = fromCuff i
-    (w.1,1/2-w.2) := by
+public lemma reflect_fromCuff_next (i : I) (w : B) : reflect (i + 1) (fromCuff i w) = fromCuff i
+    (w.1,1/2 - w.2) := by
   apply reflect_by_momenta _ i (by decide +revert) (fromCuff_mem_D _ _) (fromCuff_mem_D _ _)
   · rw [toSeam_fromCuff_next,toSeam_fromCuff_next, bd_flip]
   · rw [toCuff_fromCuff,toCuff_fromCuff]
 
-public lemma reflect_fromCuff_prev (i : I) (w : B) : reflect (i-1) (fromCuff i w) = fromCuff i
-    (w.1,-1/2-w.2) := by
+public lemma reflect_fromCuff_prev (i : I) (w : B) : reflect (i - 1) (fromCuff i w) = fromCuff i
+    (w.1,-1/2 - w.2) := by
   apply reflect_by_momenta _ i (by decide +revert) (fromCuff_mem_D _ _) (fromCuff_mem_D _ _)
   · rw [toSeam_fromCuff_prev,toSeam_fromCuff_prev, bd_flip]
     dsimp only
@@ -622,7 +622,7 @@ public lemma toCuff_apart' {i : I} {x : B} (hd : x ∈ D) (h : (toCuff i x).1 < 
     by_contra! a
     have b := q_big j hd a
     rcases (tri i j).resolve_left hj with rfl|rfl <;>
-      linarith [q_sum i x,q_lower (i+1) hd,q_lower (i-1) hd]
+      linarith [q_sum i x,q_lower (i + 1) hd,q_lower (i - 1) hd]
 
 public lemma toSeam_apart' {i : I} {x : B} (hd : x ∈ D) (h : (toSeam i x).1 < 1 / 4) : 1/4 <
     (toCuff i x).1 ∧ ∀ j ≠ i, 1/4 < (toSeam j x).1 := by
@@ -906,10 +906,10 @@ lemma radial_inner (w u v : B) :
       ring
 
 public lemma g_fromCuff (i : I) (w u v : B) : g (fromCuff i w) (fderiv ℝ (fromCuff i) w u)
-    (fderiv ℝ (fromCuff i) w v) = u.1*v.1 / (w.1^2+C^2) + (w.1^2+C^2)*u.2*v.2 := by
+    (fderiv ℝ (fromCuff i) w v) = u.1*v.1 / (w.1^2 + C^2) + (w.1^2 + C^2)*u.2*v.2 := by
   obtain ⟨a,b,c⟩ := compare_der i w u
   obtain ⟨d,e,f⟩ := compare_der i w v
-  have r : w.1^2+C^2 = C^2 * rad w ^ 2 := by
+  have r : w.1^2 + C^2 = C^2 * rad w ^ 2 := by
     rw [← mul_pow, ← rad_mul, sq_sqrt (by positivity)]
   rw [lorentz_inner i _ _ _ (fromCuff_mem_D _ _), a,b,c,d,e,f,r, ← radial_inner]
   unfold dy dh
@@ -923,7 +923,7 @@ lemma d_fromSeam (i : I) (w u : B) :
   rfl
 
 public lemma g_fromSeam (i : I) (w u v : B) : g (fromSeam i w) (fderiv ℝ (fromSeam i) w u)
-    (fderiv ℝ (fromSeam i) w v) = u.1*v.1 / (w.1^2+C^2) + (w.1^2+C^2)*u.2*v.2 := by
+    (fderiv ℝ (fromSeam i) w v) = u.1*v.1 / (w.1^2 + C^2) + (w.1^2 + C^2)*u.2*v.2 := by
   rw [d_fromSeam,d_fromSeam,fromSeam,g_neg,g_fromCuff]
 
 public lemma area_fromSeam (i : I) (w u v : B) : area (fromSeam i w) (fderiv ℝ (fromSeam i) w u)

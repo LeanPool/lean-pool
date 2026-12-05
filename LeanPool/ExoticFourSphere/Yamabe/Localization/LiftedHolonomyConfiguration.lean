@@ -38,7 +38,7 @@ theorem liftedHolonomy_actW
     (hγ : SmoothOn 1 γ (Icc 0 1)) (hm : MapsTo γ (Icc 0 1) s)
     {k : X → SpinGaugeGroup} (hk : SmoothOn 1 k s)
     {g : ℝ → UniversalGaugeCover} (hg : ContinuousOn g (Icc 0 1))
-    (hp : ∀ t ∈ Icc (0:ℝ) 1, AdjointGaugeGroup.proj (UniversalGaugeCover.toGaugeGroup (g t))
+    (hp : ∀ t ∈ Icc (0 : ℝ) 1, AdjointGaugeGroup.proj (UniversalGaugeCover.toGaugeGroup (g t))
       = SpinGaugeGroup.adj (k (γ t))) :
     liftedHolonomy ((1 : Bundle X SpinGaugeGroup).actWithin 1 k z s).A γ = g 1
       * liftedHolonomy z.A γ * (g 0)⁻¹ := by
@@ -51,7 +51,7 @@ theorem liftedHolonomy_act
     (hz : (1 : Bundle X SpinGaugeGroup).SmoothConfig 0 z) (hγ : SmoothOn 1 γ (Icc 0 1))
     {k : X → SpinGaugeGroup} (hk : Smooth 1 k)
     {g : ℝ → UniversalGaugeCover} (hg : ContinuousOn g (Icc 0 1))
-    (hp : ∀ t ∈ Icc (0:ℝ) 1, AdjointGaugeGroup.proj (UniversalGaugeCover.toGaugeGroup (g t))
+    (hp : ∀ t ∈ Icc (0 : ℝ) 1, AdjointGaugeGroup.proj (UniversalGaugeCover.toGaugeGroup (g t))
       = SpinGaugeGroup.adj (k (γ t))) :
     liftedHolonomy ((1 : Bundle X SpinGaugeGroup).act 1 k z).A γ = g 1 * liftedHolonomy z.A γ
       * (g 0)⁻¹ :=

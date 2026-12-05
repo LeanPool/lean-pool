@@ -75,7 +75,7 @@ theorem QuasiIso.fill (h : P.QuasiIso Q a b) (y : Y) (u : X') (hu : Q.D u = b y)
     ∃ x h, P.D x = y ∧ a x - Q.L h = u := by
   obtain ⟨x,rfl⟩ := h.cokernel_injective y ⟨u,hu⟩
   obtain ⟨z,hz,k,hk⟩ := h.kernel_surjective (u - a x) (by rw [map_sub, h.square, hu, sub_self])
-  exact ⟨x+z,-k, by rw [map_add, hz, add_zero], by rw [map_add, map_neg, hk]; abel⟩
+  exact ⟨x + z,-k, by rw [map_add, hz, add_zero], by rw [map_add, map_neg, hk]; abel⟩
 
 /-- Cone inverse criterion used for local implicit function arguments. -/
 theorem QuasiIso.bijective_cone

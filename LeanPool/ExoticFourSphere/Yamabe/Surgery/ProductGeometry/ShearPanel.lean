@@ -28,6 +28,7 @@ namespace Yamabe.Surgery.ProductGeometry.Shear
 open Manifolds Filter Topology
 open scoped Yamabe.NormedInstances ContDiff
 
+/-- Abbreviation for `rescale ToricCorner.wave`. -/
 abbrev scaledShear := rescale ToricCorner.wave
 
 lemma scaledShear_smooth (s : ℝ) : ContDiff ℝ ∞ (scaledShear s) := by
@@ -60,7 +61,7 @@ lemma scaledShear_out (hs : 0 < s) {p : ℝ} (hp : 3*ToricCorner.ExceptionalProf
 lemma scaledShear_band :
     ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ p : ℝ, s ^ (0.6 : ℝ) ≤ p →
       s < p ∧ scaledShear s =ᶠ[𝓝 p] fun _ => 0 := by
-  have ht := tendsto_rpow_neg_nhdsGT_zero (y := 0.6-1) (by norm_num)
+  have ht := tendsto_rpow_neg_nhdsGT_zero (y := 0.6 - 1) (by norm_num)
   filter_upwards [self_mem_nhdsWithin, ht.eventually (eventually_ge_atTop
     (3*ToricCorner.ExceptionalProfile.cut))]
     with s (hs : 0 < s) h
@@ -119,8 +120,10 @@ variable (w : X → Alternating Plane ℝ 2) (a : X → UnitAddCircle) (data : X
   SurfaceCalibration Plane)
 variable (g : Cyl → X) (d s : ℝ) (z : Pair)
 
+/-- Abbreviation for `Prod.map id g`. -/
 abbrev collarMap (g : Cyl → X) : Pair → Collar X := Prod.map id g
 
+/-- Abbreviation for `corrected d (scaledShear s)`. -/
 abbrev adjust (d s : ℝ) : Pair → Cyl := corrected d (scaledShear s)
 
 def cuspE (y : Cyl) : Alternating Plane ℂ 1 :=
@@ -129,6 +132,7 @@ def cuspE (y : Cyl) : Alternating Plane ℂ 1 :=
 def cuspA (y : Cyl) : Alternating Plane ℝ 1 :=
   y.1 • Cyl.dt
 
+/-- Cusp data defined by `cusp y.1`. -/
 def cuspData (y : Cyl) : SurfaceCalibration Plane := cusp y.1
 
 abbrev overlap (z : Pair) : SignedCalibration Four :=
@@ -139,6 +143,7 @@ abbrev pairOverlap (z : Pair) : SignedCalibration Four :=
     (SurfaceCalibration.pullField (collarMap g) (normal a s (scaledShear s)) z)
     (SurfaceCalibration.pullField (adjust d s) cuspData z)
 
+/-- The alignment with `smoothAt_collarMap`, `pos`, `patch`, `frameE`, `frameF`. -/
 structure Alignment : Prop where
   smoothAt_collarMap : SmoothAt ⊤ (collarMap g) z
   pos : 0 < (adjust d s z).1
@@ -288,6 +293,7 @@ open CollarSystem
 @[expose] def panel (e : Seam) : Panels :=
   fun s => patch Pants.area e.alpha pantsStatic s (scaledShear s)
 
+/-- Metric defined by `(pantsStatic x).metric`. -/
 @[expose] def metric (x : Pants) : Gram Plane := (pantsStatic x).metric
 
 lemma darboux : Darboux Pants.area := by

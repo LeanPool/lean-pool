@@ -23,6 +23,7 @@ noncomputable section
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 attribute [local instance] Classical.propDecidable
+/-- Invert radius defined by `‖x‖⁻¹ • ‖x‖⁻¹ • x`. -/
 def invertRadius (x : E) := ‖x‖⁻¹ • ‖x‖⁻¹ • x
 omit [FiniteDimensional ℝ E] in
 theorem norm_invertRadius (x : E) : ‖invertRadius x‖ = ‖x‖⁻¹ := by
@@ -32,6 +33,7 @@ theorem norm_invertRadius (x : E) : ‖invertRadius x‖ = ‖x‖⁻¹ := by
   rw [invertRadius, norm_smul_of_nonneg k, norm_smul_of_nonneg k,
     inv_mul_cancel₀ (norm_ne_zero_iff.mpr e), mul_one]
 
+/-- Project defined by `OnePoint.rec (↑(0 : E))`. -/
 def project (x : OnePoint E) : OnePoint E := OnePoint.rec (↑(0 : E))
     (fun x => if x = (0 : E) then ∞ else ↑(invertRadius x)) x
 omit [FiniteDimensional ℝ E] in
@@ -71,7 +73,8 @@ theorem cont : Continuous (project : OnePoint E → OnePoint E) := by
     have i : 0 < δ := zero_lt_one.trans_le (le_max_right ..)
     filter_upwards [ball_mem_nhds (0 : E) (inv_pos.mpr i)] with x t
     rw [def_coe]
-    split_ifs with k; exact Or.inr rfl
+    split_ifs with k
+    · exact Or.inr rfl
     refine Or.inl (mem_image_of_mem (fun x : E => (↑x : OnePoint E)) (show invertRadius x ∉ C
       from fun h => ?_))
     apply not_lt_of_ge ((w _ h).trans (le_max_left R 1))
@@ -89,6 +92,7 @@ def inversionHomeomorph (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] : OnePoint E ≃ₜ OnePoint E :=
  ⟨⟨project, project, inversion_involutive, inversion_involutive⟩, cont, cont⟩
 
+/-- Abbreviation for `OnePoint.some x`. -/
 abbrev point (x : E) := OnePoint.some x
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 @[simp] theorem point_mem {s : Set E} (x : E) : point x ∈ point '' s ↔ x ∈ s :=
@@ -142,9 +146,10 @@ theorem invert_shell (ε : ℝ) (h : 0 < ε) : inversionHomeomorph E '' (point '
       : E) ε ↔ point x ∈ point '' Metric.sphere (0 : E) ε⁻¹; rw [point_mem, point_mem,
       mem_sphere_zero_iff_norm, norm_invertRadius, mem_sphere_zero_iff_norm, inv_eq_iff_eq_inv]
 
+/-- The `MetricSpace (OnePoint E)` instance used in this construction. -/
 scoped instance metric : MetricSpace (OnePoint E) := by
   letI : MetrizableSpace (OnePoint E) := (onePointEquivSphereOfFinrankEq (V := E) (ι :=
-    Fin (Module.finrank ℝ E+1))
+    Fin (Module.finrank ℝ E + 1))
     (by simp)).isEmbedding.metrizableSpace
   exact TopologicalSpace.metrizableSpaceMetric _
 

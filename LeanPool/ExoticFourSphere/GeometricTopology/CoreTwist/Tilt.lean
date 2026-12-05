@@ -48,8 +48,8 @@ theorem compress_disk
  let a := min ε (1/2)
  have p : RadialCoordinates.PositiveRadii (E := Plane) (fun _ => α) (fun _ => 1) :=
    ⟨continuous_const, fun _ => u, fun _ => v, continuous_const⟩
- have b : 0<a := by unfold a; positivity
- have c : a<1 := lt_of_le_of_lt (min_le_right _ _) (by norm_num)
+ have b : 0 < a := by unfold a; positivity
+ have c : a < 1 := lt_of_le_of_lt (min_le_right _ _) (by norm_num)
  have q : RadialCoordinates.PositiveRadii (E := Plane) (fun _ => a) (fun _ => 1) :=
    ⟨continuous_const, fun _ => b, fun _ => c, continuous_const⟩
  have z (x : Plane) :‖RadialCoordinates.shift p q x‖ = RadialCoordinates.radiusAdjustment α a 1
@@ -76,7 +76,7 @@ lemma interpolate_across_annulus {p q : CircleHomeomorphism} (j : Joined p q) (v
    ∃ f : Plane → CircleHomeomorphism, Continuous f ∧
        (∀ x : Plane, ‖x‖ ≤ α → f x = p) ∧ ∀ x : Plane, ‖x‖= 1 → f x = q := by
  let t (x : Plane) : ℝ := (‖x‖-α)/(1-α)
- have z : 0<1-α := by linarith
+ have z : 0 < 1-α := by linarith
  refine ⟨fun x => j.somePath.extend (t x), by unfold t; fun_prop, ?_,?_⟩
  · intro x k; exact Path.extend_of_le_zero _ (div_nonpos_of_nonpos_of_nonneg (by linarith) z.le)
  intro x k

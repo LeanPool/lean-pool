@@ -25,7 +25,7 @@ variable {X E S : Type}
  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
 lemma dual_pick {v : E} (e : v ≠ 0) :
-    ∃l:E→L[ℝ]ℝ, l v=1:=by
+    ∃l:E→L[ℝ]ℝ, l v = 1:=by
  obtain ⟨l, h⟩ := split_left ((LinearMap.id (R := ℝ) (M := ℝ)).smulRight v)
     (LinearMap.ker_eq_bot.1 (LinearMap.ker_eq_bot'.2 (fun _ i =>
       (smul_eq_zero.1 i).resolve_right e)))
@@ -45,15 +45,22 @@ attribute [local instance high] instanceTopology
 @[reducible] def instanceAddCommGroup (G : Type)[NormedAddCommGroup G] : AddCommMonoid G :=
   inferInstance
 attribute [local instance high] instanceAddCommGroup
+/-- Instance module defined by `inferInstance attribute [local instance high] instanceModule`. -/
 @[reducible] def instanceModule (G : Type)[NormedAddCommGroup G][NormedSpace ℝ G] : Module ℝ G
   := inferInstance
 attribute [local instance high] instanceModule
 
+/-- Abbreviation for `ℝ×Ambient X`. -/
 abbrev augmentedAmbient (X : Type)[TopologicalSpace X][SmoothRetract X] := ℝ×Ambient X
+/-- Abbreviation for `augmentedAmbient X→L[ℝ]augmentedAmbient X→L[ℝ]E`. -/
 abbrev QuadraticCoefficients (X E : Type)[TopologicalSpace X][SmoothRetract X]
  [NormedAddCommGroup E][NormedSpace ℝ E] :=
  augmentedAmbient X→L[ℝ]augmentedAmbient X→L[ℝ]E
 
+/--
+Quadratic family defined by
+`(ContinuousLinearMap.apply ℝ E (1, embed x)).comp (ContinuousLinearMap.apply ℝ _ (1, embed x))`.
+-/
 def quadraticFamily (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (x:X): QuadraticCoefficients X E →L[ℝ] E:=
  (ContinuousLinearMap.apply ℝ E (1, embed x)).comp (ContinuousLinearMap.apply ℝ _ (1, embed x))

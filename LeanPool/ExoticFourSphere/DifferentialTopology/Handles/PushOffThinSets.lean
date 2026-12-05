@@ -134,8 +134,8 @@ lemma ContinuousInjection.perturb_avoiding_origin
   have : TietzeExtension.{0} (euclidean m) :=
     TietzeExtension.of_homeo (EuclideanSpace.equiv _ _).toHomeomorph
   obtain ⟨t, h⟩ := ContinuousMap.exists_extension c.isClosedEmbedding (⟨_, d⟩ : C(X, euclidean m))
-  have e : ∀ᶠ a in compactOpenNhds (range j) ⇑t, ∀ x∈range j, ‖a x-t x‖ < 1/4 :=
-    compactOpenNhds_uniform (u := fun z => ‖z.2-t z.1‖ < 1/4) (isCompact_range c.continuous)
+  have e : ∀ᶠ a in compactOpenNhds (range j) ⇑t, ∀ x∈range j, ‖a x - t x‖ < 1/4 :=
+    compactOpenNhds_uniform (u := fun z => ‖z.2 - t z.1‖ < 1/4) (isCompact_range c.continuous)
       t.continuous.continuousOn
       (fun x _ => (isOpen_lt (continuous_snd.sub (t.continuous.comp continuous_fst)).norm
         continuous_const).mem_nhds (by simp))
@@ -148,7 +148,7 @@ lemma ContinuousInjection.perturb_avoiding_origin
   have u : Continuous (a ∘ j) :=
     continuous_iff_continuousAt.mpr fun x =>
       (r _ ⟨x, rfl⟩).continuousAt.comp c.continuous.continuousAt
-  refine ⟨fun x => g x+b x • ((a ∘ j) x - g x),
+  refine ⟨fun x => g x + b x • ((a ∘ j) x - g x),
     d.add ((show Continuous b from by unfold b; fun_prop).smul (u.sub d)), ?_, by
       intro x q; simp [b, q]⟩
   intro x

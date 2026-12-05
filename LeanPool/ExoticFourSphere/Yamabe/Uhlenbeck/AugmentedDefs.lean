@@ -28,6 +28,7 @@ open Monopole Manifolds Set
 
 structure AugmentedEquation (X : Type) [TopologicalSpace X] [Space X] {E : Type} [Model X E]
     [NormedAddCommGroup E] [NormedSpace ℝ E] (W : Type) extends Equation X where
+  /-- Addition of `AugmentedEquation`, of type `X → Spinor × W → EquationFiber × W`. -/
   add : X → Spinor × W → EquationFiber × W
 
 namespace AugmentedEquation

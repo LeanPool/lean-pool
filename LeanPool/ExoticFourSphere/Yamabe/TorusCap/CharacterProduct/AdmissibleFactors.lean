@@ -72,9 +72,13 @@ namespace CharacterProduct
 
 structure DegreeProblem (a : AffineAction G X) (Y : Type)
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y] where
+  /-- Representation of `DegreeProblem`, of type `SmoothRepresentation G Y`. -/
   representation : SmoothRepresentation G Y
+  /-- Equation of `DegreeProblem`, of type `X → Y`. -/
   equation : X → Y
+  /-- Constraint set of `DegreeProblem`, of type `Set X`. -/
   constraintSet : Set X
+  /-- Region of `DegreeProblem`, of type `Set X`. -/
   region : Set X
   exists_index : ∃ i, FredholmEquation a representation equation i
   guard : WallGuard a constraintSet region
@@ -83,6 +87,7 @@ namespace DegreeProblem
 
 variable (F : DegreeProblem a Y)
 
+/-- The condition `∀ x, F.equation x = 0 → x ∈ F.constraintSet`. -/
 def ContainsZeros : Prop := ∀ x, F.equation x = 0 → x ∈ F.constraintSet
 
 def absoluteDegree? : Option ℕ :=
@@ -151,9 +156,9 @@ theorem row_segment {c : SmoothRepresentation G V} (r s : X → V)
     (er : Equivariant a c r) (sr : ContDiff ℝ ∞ r)
     (es : Equivariant a c s) (ss : ContDiff ℝ ∞ s)
     (ht : ∀ t ∈ Icc (0:ℝ) 1, ∀ x,
-      F.equation x = 0 → (1-t) • r x + t • s x = 0 → x ∈ F.constraintSet) :
+      F.equation x = 0 → (1 - t) • r x + t • s x = 0 → x ∈ F.constraintSet) :
     F.rowDeg c r = F.rowDeg c s := by
-  let m (t : ℝ) (x : X) := (1-t) • r x + t • s x
+  let m (t : ℝ) (x : X) := (1 - t) • r x + t • s x
   have e (t : ℝ) : Equivariant a c (m t) := by
     intro g x
     dsimp only [m]
@@ -175,11 +180,14 @@ end DegreeProblem
 
 /-- Character-valued row. -/
 structure Line (a : AffineAction G X) where
+  /-- The `χ` component of `Line`, with type `G →G Circle`. -/
   χ : G →G Circle
+  /-- R of `Line`, of type `X → ℂ`. -/
   r : X → ℂ
   sm : ContDiff ℝ ∞ r
   act : ∀ g x, r (a.act g x) = ↑(χ g) * r x
 
+/-- Rep defined by `characterRepresentation z.χ`. -/
 def Line.rep (z : Line a) := characterRepresentation z.χ
 
 omit [LieGroup G] [CompleteSpace X] in
@@ -202,6 +210,7 @@ theorem DegreeProblem.line_test (F : DegreeProblem a Y) (z : Line a)
 
 variable {n : ℕ}
 
+/-- The band given by `fun j => (d j).r x`. -/
 def band (d : Fin n → Line a) (x : X) : Fin n → ℂ :=
   fun j => (d j).r x
 
@@ -209,6 +218,7 @@ omit [LieGroup G] [CompleteSpace X] in
 theorem band_smooth (d : Fin n → Line a) : ContDiff ℝ ∞ (band d) :=
   contDiff_pi.mpr fun j => (d j).sm
 
+/-- The band rep used in `CharacterProduct`, with type `SmoothRepresentation G (Fin n → ℂ)`. -/
 def bandRep (d : Fin n → Line a) : SmoothRepresentation G (Fin n → ℂ) :=
   diagonalRepresentation (fun j => (d j).χ)
 

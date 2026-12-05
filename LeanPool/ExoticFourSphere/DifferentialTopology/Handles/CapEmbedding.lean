@@ -22,12 +22,16 @@ open GeometricTopology.SmoothEmbedding
 noncomputable section
 namespace DifferentialTopology.Handles
 
-abbrev stereographicSplit (p : ℕ) := OrthogonalSplit (euclidean (p+1)) (euclidean p) ℝ
+/-- Abbreviation for `OrthogonalSplit (euclidean (p + 1)) (euclidean p) ℝ`. -/
+abbrev stereographicSplit (p : ℕ) := OrthogonalSplit (euclidean (p + 1)) (euclidean p) ℝ
 variable {p : ℕ} (P : stereographicSplit p)
 
+/-- Split last axis defined by `splitOfDim (by simp)`. -/
 def splitLastAxis (p : ℕ) : stereographicSplit p := splitOfDim (by simp)
 
+/-- Sends `x` to `P.stereographic (r • x.val)`. -/
 def stereographicCap (r : ℝ) : capMaps p := fun x => P.stereographic (r • x.val)
+/-- Open cap defined by `P.stereographic '' ball 0 r`. -/
 def openCap (r : ℝ) := P.stereographic '' ball 0 r
 
 lemma openCap_open (r) : IsOpen (openCap P r) :=

@@ -93,7 +93,6 @@ theorem gauge_component_iff
   apply component_iff j hj one dense
   intro v hv hn
   change Smooth ⊤ (j v) at hv
-
   obtain ⟨F, sF, h0, h1⟩ := exists_smooth_homotopy hv smooth_const
     ((HomotopicToOne.iff_homotopic ⟨_, hv.continuous⟩).mp hn)
   obtain ⟨p, cp, hp⟩ := lift F sF
@@ -118,7 +117,6 @@ theorem comb_component_iff
     unfold k
     rw [SpinGaugeGroup.gauge_vert, rot, map_one, inv_one, mul_one]
   rw [← funext (e u), cNull_gauge_iff]
-
   apply gauge_component_iff
   · intro u v h
     apply inj

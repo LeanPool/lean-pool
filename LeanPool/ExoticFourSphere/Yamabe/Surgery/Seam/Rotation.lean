@@ -127,14 +127,14 @@ private theorem affineCuff_mod (b : Bool) (i : Fin 3) (t : ℝ) :
   · rw [AddCircle.coe_zero, add_zero]
 
 private theorem jump_law : ∀ (e : Seam) (i : Fin 3),
-    edgeJump e (i-1) = edgeJump e (i+1) + e.twist i := by decide
+    edgeJump e (i - 1) = edgeJump e (i + 1) + e.twist i := by decide
 
 private theorem affine_next (i : Fin 3) (t : ℝ) :
-    affineCuff e true i (1/2 - t) = affineCuff e false i t + edgeJump e (i+1) := by
+    affineCuff e true i (1/2 - t) = affineCuff e false i t + edgeJump e (i + 1) := by
   simp [affineCuff, cAngle]
 
 private theorem affine_prev (i : Fin 3) (t : ℝ) :
-    affineCuff e true i (-1/2 - t) = affineCuff e false i t + edgeJump e (i-1) := by
+    affineCuff e true i (-1/2 - t) = affineCuff e false i t + edgeJump e (i - 1) := by
   rw [jump_law]
   simp [affineCuff, cAngle]
   ring
@@ -200,8 +200,8 @@ private theorem liftPanel_jump (j : Fin 3) {x y : B}
   congr 1
   apply Finset.sum_congr rfl
   intro i _
-  rcases (show j = i ∨ j = i+1 ∨ j = i-1 from
-    (by decide : ∀ j i : Fin 3, j = i ∨ j = i+1 ∨ j = i-1) j i) with rfl | rfl | rfl
+  rcases (show j = i ∨ j = i + 1 ∨ j = i - 1 from
+    (by decide : ∀ j i : Fin 3, j = i ∨ j = i + 1 ∨ j = i - 1) j i) with rfl | rfl | rfl
   · -- This cuff does not touch the edge.
     rw [window_zero (toSeam_apart' hy (lt_quarter hjy)).1,
       window_zero (toSeam_apart' hx (lt_quarter hjx)).1, zero_mul, zero_mul]

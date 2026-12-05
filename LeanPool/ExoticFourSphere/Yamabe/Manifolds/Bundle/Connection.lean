@@ -102,12 +102,15 @@ def SmoothConnectionWithin (P : Bundle X G) (n : ℕ∞) (A : Connection X G) (s
     Prop :=
   ((tangentBundle X).hom 1).SmoothSectionWithin n (P.potentialWithin (P.frame x) A s) s x
 
+/-- The smooth connection at condition `P.SmoothConnectionWithin n A Set.univ x`. -/
 def SmoothConnectionAt (P : Bundle X G) (n : ℕ∞) (A : Connection X G) (x : X) : Prop :=
   P.SmoothConnectionWithin n A Set.univ x
 
+/-- The smooth connection on condition `∀ x ∈ s, P.SmoothConnectionWithin n A s x`. -/
 def SmoothConnectionOn (P : Bundle X G) (n : ℕ∞) (A : Connection X G) (s : Set X) : Prop :=
   ∀ x ∈ s, P.SmoothConnectionWithin n A s x
 
+/-- The smooth connection condition `∀ x, P.SmoothConnectionAt n A x`. -/
 def SmoothConnection (P : Bundle X G) (n : ℕ∞) (A : Connection X G) : Prop :=
   ∀ x, P.SmoothConnectionAt n A x
 

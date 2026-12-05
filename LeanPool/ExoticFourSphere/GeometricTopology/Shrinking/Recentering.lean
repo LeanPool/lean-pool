@@ -33,24 +33,27 @@ lemma onto_self (p : X ≃ₜ X) {U : Set X} (h : ∀ x, x ∉ U → p x = x) (x
 theorem push {x y : E} (d : dist y x < r) :
     ∃ t : E ≃ₜ E, t x = y ∧ ∀ z, z ∉ ball x r → t z = z := by
   have h : 0 < r := lt_of_le_of_lt dist_nonneg d
-  let m := r⁻¹ • (y-x)
+  let m := r⁻¹ • (y - x)
   have f : ‖m‖ < 1 := by rw [dist_eq_norm] at d; simpa [m, norm_smul_of_nonneg (inv_pos.mpr h).le,
     ← div_eq_inv_mul, div_lt_one h] using d
-  let θ (z : E) := max (r-dist z x) 0
+  let θ (z : E) := max (r - dist z x) 0
   let i := ContinuousLinearEquiv.refl ℝ E
   let F (z : E) := z + θ z • m
   have g : ApproximatesLinearOn F (i : E →L[ℝ] E) univ ‖m‖₊ := by
     intro a _ b _
-    change ‖a + θ a • _ - (b+θ b • _) - (a-b)‖ ≤ ‖m‖ * ‖a-b‖
-    rw [show a + θ a • _ - (b+θ b • _) - (a-b) = (θ a-θ b) • m by rw [sub_smul]; abel,
+    change ‖a + θ a • _ - (b+θ b • _) - (a - b)‖ ≤ ‖m‖ * ‖a - b‖
+    rw [show a + θ a • _ - (b+θ b • _) - (a - b) = (θ a-θ b) • m by rw [sub_smul]; abel,
       norm_smul, Real.norm_eq_abs, mul_comm]
     apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
     apply le_trans (abs_max_sub_max_le_abs ..)
     rw [sub_sub_sub_cancel_left, abs_sub_comm, ← dist_eq_norm]; apply abs_dist_sub_le
   have k : Subsingleton E ∨ ‖m‖₊ < ‖(i.symm : E →L[ℝ] E)‖₊⁻¹ := by
-    rcases subsingleton_or_nontrivial E with e|e; exact Or.inl e
-    right; change _ < ‖(ContinuousLinearMap.id ℝ E)‖₊⁻¹
-    rw [ContinuousLinearMap.nnnorm_id, inv_one]; exact_mod_cast f
+    rcases subsingleton_or_nontrivial E with e | e
+    · exact Or.inl e
+    · right
+      change _ < ‖(ContinuousLinearMap.id ℝ E)‖₊⁻¹
+      rw [ContinuousLinearMap.nnNorm_id, inv_one]
+      exact_mod_cast f
   refine ⟨g.toHomeomorph F k, ?_, fun z b => ?_⟩
   · change x + θ x • m = y; rw [show θ x = r by simp [θ, h.le]]; simp [m, h.ne']
   change z + θ z • _ = _; rw [show θ z = 0 from max_eq_right (sub_nonpos.mpr (le_of_not_gt b))];

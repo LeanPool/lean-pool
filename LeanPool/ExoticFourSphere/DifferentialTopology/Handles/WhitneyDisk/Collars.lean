@@ -51,7 +51,9 @@ lemma truncatedBigon_thin {U} (v : U ∈ 𝓝ˢ (inFirstPlane bigonBoundary)) :
    let v := And.intro (truncatedBigon_subset x) (show z ∈ Vᶜ from q)
    x.1.2 ⟨j _ v, (h _ v).trans_lt w⟩
 
+/-- Scaled disk chart defined by `Prod.map planeToBigon id ∘ radialScaling r`. -/
 def scaledDiskChart (r : ℝ) : ambientSelfMap := Prod.map planeToBigon id ∘ radialScaling r
+/-- Inverse disk chart defined by `radialScaling r⁻¹ ∘ Prod.map bigonToPlane id`. -/
 def inverseDiskChart (r : ℝ) : ambientSelfMap := radialScaling r⁻¹ ∘ Prod.map bigonToPlane id
 variable {x : complexTwoSpace}
 
@@ -59,23 +61,23 @@ variable {x : complexTwoSpace}
 lemma scaledDiskChart_fst_mem (x) : (scaledDiskChart r x).1 ∈ openBigon := planeToBigon_in _
 @[simp] lemma bigonToPlane_scaledDiskChart (x) : bigonToPlane (scaledDiskChart r x).1 = r • x.1
   := bigonToPlane_planeToBigon _
-lemma inverseDiskChart_scaledDiskChart (p : 0<r) (x) : inverseDiskChart r
+lemma inverseDiskChart_scaledDiskChart (p : 0 < r) (x) : inverseDiskChart r
     (scaledDiskChart r x) = x := by
 
  refine Prod.ext ?_ rfl
  change r⁻¹ • bigonToPlane (scaledDiskChart r x).1 = _
  rw[bigonToPlane_scaledDiskChart, inv_smul_smul₀ p.ne']
-lemma scaledDiskChart_inverseDiskChart (p : 0<r) (h : x.1 ∈ openBigon) : scaledDiskChart r
+lemma scaledDiskChart_inverseDiskChart (p : 0 < r) (h : x.1 ∈ openBigon) : scaledDiskChart r
     (inverseDiskChart r x) = x := by
  refine Prod.ext ?_ rfl
  change planeToBigon (r • r⁻¹ • bigonToPlane x.1) = _
  rw [smul_inv_smul₀ p.ne', planeToBigon_bigonToPlane h]
 
-lemma diffeoOn_scaledDiskChart (p : 0<r) (K) : DiffeoOn (scaledDiskChart r) K :=
+lemma diffeoOn_scaledDiskChart (p : 0 < r) (K) : DiffeoOn (scaledDiskChart r) K :=
  DiffeoOn.join (f := radialScaling r) ⟨fun _ _ => radialScaling_localDiffeoAt p.ne' _,
    (radialScaling_iso p.ne').injective.injOn⟩
    ((diffeoOn_planeToBigon univ).prodMap (DiffeoOn.id univ)) (fun _ _ => ⟨trivial, trivial⟩)
-lemma inverseGerms_scaledDiskChart (p : 0<r) (x) : InverseGerms (scaledDiskChart r)
+lemma inverseGerms_scaledDiskChart (p : 0 < r) (x) : InverseGerms (scaledDiskChart r)
     (inverseDiskChart r) x := by
  exact ⟨⟨(diffeoOn_scaledDiskChart p univ).smoothAt _ trivial, by
      have := scaledDiskChart_fst_mem (r := r) x
@@ -86,7 +88,7 @@ lemma inverseGerms_scaledDiskChart (p : 0<r) (x) : InverseGerms (scaledDiskChart
    Eventually.mono ((isOpen_openBigon.preimage continuous_fst).eventually_mem
      (x := scaledDiskChart r x) (scaledDiskChart_fst_mem _)) (fun _ =>
        scaledDiskChart_inverseDiskChart p)⟩
-lemma scaledDiskChart_truncatedBigon (p : 0<r) :
+lemma scaledDiskChart_truncatedBigon (p : 0 < r) :
     scaledDiskChart r x ∈ truncatedBigon r ↔ 1 ≤‖x.1‖ ∧ x.2 = 0 := by
    simp [truncatedBigon, mem_inFirstPlane, openBigon_closedBigon (scaledDiskChart_fst_mem _),
      scaledDiskChart_fst_mem,
@@ -94,12 +96,12 @@ lemma scaledDiskChart_truncatedBigon (p : 0<r) :
 
 lemma mem_boundary_iff {x : complexTwoSpace} (w : x ∈ truncatedBigon r) :
     x ∈ inFirstPlane bigonBoundary ↔ x.1 ∉ openBigon := ⟨fun y => y.1.2, fun h => ⟨⟨w.1.1, h⟩, w.2⟩⟩
-lemma scaledDiskChart_side (p : 0<r) : MapsTo (scaledDiskChart r) attachingCircle
+lemma scaledDiskChart_side (p : 0 < r) : MapsTo (scaledDiskChart r) attachingCircle
   (truncatedBigon r) := fun _ x =>
     (scaledDiskChart_truncatedBigon p).mpr ⟨(attachingCircle_iff.mp x).1.ge,
       (attachingCircle_iff.mp x).2⟩
 
-lemma scaledDiskChart_closedBigon (p : 0<r) :
+lemma scaledDiskChart_closedBigon (p : 0 < r) :
     truncatedBigon r ∪ scaledDiskChart r '' zeroSlice closedUnitDisk = inFirstPlane closedBigon
       := by
  apply Subset.antisymm
@@ -114,9 +116,10 @@ lemma scaledDiskChart_closedBigon (p : 0<r) :
  have v : (inverseDiskChart r x).2 = 0 := h.2
  exact .inr ⟨_, ⟨mem_closedUnitDisk_iff.mpr (le_of_not_ge fun e => b ⟨e, v⟩), v⟩, j⟩
 
+/-- Open collar defined by `truncatedBigon r\inFirstPlane bigonBoundary`. -/
 def openCollar (r : ℝ) := truncatedBigon r\inFirstPlane bigonBoundary
 
-lemma openCollar_eq (p : 0<r) :
+lemma openCollar_eq (p : 0 < r) :
      openCollar r = scaledDiskChart r '' inFirstPlane {x|1 ≤‖x‖} := by
 
   apply Subset.antisymm
@@ -127,8 +130,9 @@ lemma openCollar_eq (p : 0<r) :
   rintro _ ⟨z, h, rfl⟩
   exact ⟨(scaledDiskChart_truncatedBigon p).mpr h,
     fun y => y.1.2 (scaledDiskChart_fst_mem z)⟩
+/-- Disk exterior defined by `inFirstPlane {x|1<‖x‖}`. -/
 def diskExterior : Set complexTwoSpace := inFirstPlane {x|1<‖x‖}
-lemma near_openCollar (p : 0<r) : openCollar r = (scaledDiskChart r '' attachingCircle) ∪
+lemma near_openCollar (p : 0 < r) : openCollar r = (scaledDiskChart r '' attachingCircle) ∪
     (scaledDiskChart r '' diskExterior) := by
  rw [openCollar_eq p, ←image_union]
  congr 1
@@ -139,14 +143,14 @@ lemma isPreconnected_diskExterior : IsPreconnected diskExterior := by
      apply Subset.antisymm
      · exact fun x w => ⟨(‖x‖, radialDirection x), ⟨w, trivial⟩, scale_radialDirection x⟩
      rintro _ ⟨⟨a, z⟩, ⟨h,-⟩, rfl⟩
-     have w : 1<a := h
+     have w : 1 < a := h
      simpa [f, norm_smul, abs_of_pos (zero_lt_one.trans w)] using w
   rw[diskExterior, inFirstPlane, this]
   exact IsPreconnected.prod
      ((isPreconnected_Ioi.prod isPreconnected_univ).image _ (by unfold f; fun_prop))
      isPreconnected_singleton
 
-lemma outer_openCollar (p : 0<r) :
+lemma outer_openCollar (p : 0 < r) :
     openCollar r \ scaledDiskChart r '' attachingCircle = scaledDiskChart r '' diskExterior := by
  rw[near_openCollar p, union_sdiff_left]
  exact Disjoint.sdiff_eq_left <|disjoint_left.mpr fun x => by
@@ -156,7 +160,7 @@ lemma outer_openCollar (p : 0<r) :
 
 lemma openCollar_side {x} : x ∈ openCollar r ↔ x ∈ truncatedBigon r ∧ x.1 ∈ openBigon :=
     and_congr_right fun w => by rw[mem_boundary_iff w, not_not]
-lemma scaledDiskChart_openCollar (p : 0<r) :
+lemma scaledDiskChart_openCollar (p : 0 < r) :
     scaledDiskChart r x ∈ openCollar r ↔ 1 ≤‖x.1‖ ∧ x.2 = 0 := by
  rw[openCollar_side, and_iff_left (scaledDiskChart_fst_mem _), scaledDiskChart_truncatedBigon p]
 

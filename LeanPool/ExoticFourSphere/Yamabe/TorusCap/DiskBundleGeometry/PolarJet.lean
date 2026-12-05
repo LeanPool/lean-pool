@@ -30,6 +30,7 @@ private def cast (t : ℝ) : UnitAddCircle := t
 private def wrap : PolarVec → ℝ × UnitAddCircle × CoreTorus :=
   Prod.map id (Prod.map cast (Prod.map cast cast))
 
+/-- Chart defined by `polar ∘ wrap`. -/
 public def chart : PolarVec → ℂ × CoreTorus := polar ∘ wrap
 
 @[expose] public def theta (p : Slope) : Solder PolarVec E4 :=

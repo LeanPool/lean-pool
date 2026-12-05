@@ -44,7 +44,9 @@ open scoped NullDecomposition
 namespace ApproximationData
 variable {b : CompactGraph G K} (p : ApproximationData A U b)
 
+/-- Abbreviation for `p.decomposition.QuotientSpace`. -/
 abbrev QuotientSpace := p.decomposition.QuotientSpace
+/-- Abbreviation for `p.decomposition.q`. -/
 abbrev modelQuotient := p.decomposition.q
 
 omit [CompactSpace Y] [CompactSpace X] in
@@ -62,6 +64,7 @@ lemma singular_iff (x) : p.modelQuotient x ∈ nonsingletonFibers p.modelQuotien
   intro h; obtain ⟨i, t⟩ := mem_iUnion.mp h; obtain ⟨a, r, b, h, u⟩ := p.nontrivial i
   exact ⟨a, b, (p.index_pair t).mpr r, (p.index_pair t).mpr h, u⟩
 
+/-- Preimage point defined by `if h : y ∈ K then b.map.symm ⟨y, h⟩ else`. -/
 def preimagePoint (y : Y) : G := if h : y ∈ K then b.map.symm ⟨y, h⟩ else
   b.map.symm ⟨p.connected.1.choose.val, p.connected.1.choose_spec⟩
 
@@ -73,6 +76,7 @@ theorem preimage_eq {x y} (h : b.rel x y) : (p.preimagePoint y).val = x := by
   change b.rel (b.map.symm Y).val Y.val
   nth_rw 2 [← b.map.apply_symm_apply Y]; exact b.graph_map (b.map.symm Y)
 
+/-- Preliminary quotient defined by `p.modelQuotient (p.preimagePoint y).val`. -/
 def preliminaryQuotient (y : Y) : p.QuotientSpace := p.modelQuotient (p.preimagePoint y).val
 
 omit [CompactSpace X] [CompactSpace Y] in
@@ -116,6 +120,7 @@ theorem accessibleFibers : AccessibleFibers p.preliminaryQuotient K U := {
 
 -- common quotient projection and its exact relative fibers
 variable [SimplyConnectedSpace U] [LocallyPathConnectedSpace U]
+/-- Ambient quotient defined by `p.accessibleFibers.proj`. -/
 def ambientQuotient := p.accessibleFibers.proj
 
 omit [CompactSpace Y] in

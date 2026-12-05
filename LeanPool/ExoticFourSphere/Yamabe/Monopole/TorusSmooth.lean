@@ -28,6 +28,7 @@ def liftG : DiagonalTorus →G CoveringGaugeGroup :=
 
 @[simp] theorem liftG_apply (d : DiagonalTorus) : liftG d = lift d := rfl
 
+/-- Gau g defined by `GaugeGroup.proj.comp liftG`. -/
 def gauG : DiagonalTorus →G GaugeGroup := GaugeGroup.proj.comp liftG
 
 @[simp] theorem gauG_apply (d : DiagonalTorus) : gauG d = gauge d := rfl
@@ -62,6 +63,7 @@ end
 
 variable {s s' : Finset (Fin 3)} (x y : CentralizerGroup s)
 
+/-- Val defined by `x.1`. -/
 @[coe] def val : GaugeGroup := x.1
 
 instance : CoeOut (CentralizerGroup s) GaugeGroup := ⟨val⟩
@@ -75,6 +77,7 @@ theorem val_injective : Function.Injective (val (s := s)) := fun _ _ => ext
 
 @[simp] theorem val_mem : (x : GaugeGroup) ∈ Centralizer s := x.2
 
+/-- Constructor defined by `⟨g,h⟩`. -/
 def mk (g : GaugeGroup) (h : g ∈ Centralizer s) : CentralizerGroup s := ⟨g,h⟩
 
 @[simp] theorem val_mk (g : GaugeGroup) (h : g ∈ Centralizer s) : (mk g h : GaugeGroup) = g := rfl
@@ -116,6 +119,7 @@ def sub (s) : CentralizerGroup s →G GaugeGroup :=
 
 @[simp] theorem sub_apply : sub s x = (x : GaugeGroup) := rfl
 
+/-- Lift defined by `⟨f.toMonoidHom.codRestrict (Centralizer s) h, smooth_iff.mpr f.smooth⟩`. -/
 def lift {X : Type*} [Group X] [TopologicalSpace X] [Space X]
     (f : X →G GaugeGroup) (h : ∀ p, f p ∈ Centralizer s) : X →G CentralizerGroup s :=
   ⟨f.toMonoidHom.codRestrict (Centralizer s) h, smooth_iff.mpr f.smooth⟩

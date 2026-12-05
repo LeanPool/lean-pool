@@ -30,14 +30,19 @@ variable {I J : Type} [Finite I] [Finite J]
 variable {A : Set ℝ} {W : Set normalSlideSpace} {g : slideSpace → Y}
 
 variable {T:ℝ}{b:normalSlideSpace→ℝ}{u:ℝ×Y→Y}{e:Y≃ₜ Y}
+/-- Abbreviation for `(s, c)`. -/
 abbrev slideCenter (s : ℝ) (c : normalSlideSpace) : slideSpace := (s, c)
 
 section
 omit [Finite I] [Finite J]
+/--
+The slide profile with `timeBound`, `initialProfile`, `continuousOn`, `ambientIsotopy`,
+`initial`.
+-/
 structure SlideProfile (A : Set ℝ) (W : Set normalSlideSpace) (g : slideSpace → Y) (T : ℝ)
     (b : normalSlideSpace → ℝ)
    (u:ℝ×Y→Y)(e:Y≃ₜY) : Prop where
- timeBound : 1<T
+ timeBound : 1 < T
  initialProfile : b=ᶠ[𝓝 0] fun _=>1
  continuousOn : ContinuousOn u (Icc 0 T ×ˢ univ)
  ambientIsotopy : IsAmbientIsotopyEnd e (g '' (A ×ˢ W))
@@ -52,7 +57,7 @@ lemma SlidePath.exists_slideProfile (a : SlidePath p l j i g A W) :
  obtain ⟨_, T, _, w, d⟩ := interval_nhds (a.openTimes.eventually_mem (a.containsUnitInterval
    one_mem_timeInterval))
  have X : T ∈ A := d _ ⟨by linarith, le_rfl⟩
- have t : 0<T := by linarith
+ have t : 0 < T := by linarith
  obtain ⟨b, m, r, h⟩ := exists_smooth_cutoff (p := fun x => x ∈ W) isCompact_singleton
       (by rintro _ (rfl : _ = (0 : normalSlideSpace)); exact a.openDomain.eventually_mem
         a.containsZero)
@@ -134,12 +139,13 @@ lemma SlideProfile.disjoint_after_slide (q : SlidePath p l j i g A W) (m
   rw[show e (coreSphere p j' a) = coreSphere p j' a from congrFun (m.fixes_other_cores q z) a] at y
   exact disjoint_left.1 d v y
 
+/-- Polar chart defined by `fromPolar ((splitLastAxis 2).stereographic z.1, z.2)`. -/
 def polarChart (z : euclidean 2 × ℝ) := fromPolar ((splitLastAxis 2).stereographic z.1, z.2)
 
 lemma SlideProfile.agrees_near_outerPole (q : SlidePath p l j i g A W)
     (m : SlideProfile A W g T b u e) :
     ∀ᶠz in 𝓝 outerPole, u (‖z‖-1,coreSphere p j (radialDirection z))=l i
-      (circlePole,z-outerPole):=by
+      (circlePole,z - outerPole):=by
  have v := m.timeBound
  change ∀ᶠz in 𝓝 outerPole, _
  have h : LocalDiffeoAt polarChart (0, 2) :=
@@ -147,9 +153,9 @@ lemma SlideProfile.agrees_near_outerPole (q : SlidePath p l j i g A W)
       (InverseGerms.identity _).localDiffeoAt).join (localDiffeoAt_fromPolar (by norm_num))
  have r:∀ᶠ z in 𝓝 ((0,2):euclidean 2 × ℝ),
    u (‖polarChart z‖-1, coreSphere p j (radialDirection (polarChart z))) = l i (circlePole,
-     polarChart z-outerPole) := by
+     polarChart z - outerPole) := by
    let F : euclidean 2 × ℝ → normalSlideSpace := fun z => (z.1, 0)
-   let G : euclidean 2 × ℝ → ℝ := fun z => z.2-1
+   let G : euclidean 2 × ℝ → ℝ := fun z => z.2 - 1
    have x1 : Tendsto F (𝓝 (0, 2)) (𝓝 0) := (show Continuous F by fun_prop).tendsto _
    have x2 : Tendsto G (𝓝 (0, 2)) (𝓝 1) := by
      rw [←show G (0, 2) = 1 by simp[G]; norm_num]
@@ -157,7 +163,7 @@ lemma SlideProfile.agrees_near_outerPole (q : SlidePath p l j i g A W)
    filter_upwards [x1 (q.openDomain.mem_nhds q.containsZero), x2 (Icc_mem_nhds zero_lt_one v),
      x1.eventually m.initialProfile, (tendsto_const_nhds.prodMk_nhds x1).eventually q.sourceChart,
       (x2.prodMk_nhds x1).eventually q.targetChart] with z xw xr y w o
-   have vz : 0<z.2 := by linarith [show 0 ≤ z.2-1 from xr.1]
+   have vz : 0 < z.2 := by linarith [show 0 ≤ z.2 - 1 from xr.1]
    have l1 := w
    simp only[F, sourceSlide, comp_apply, initialSlideChart_axis] at l1
    rw [polarChart, norm_fromPolar vz.le, radialDirection_fromPolar vz, coreSphere,←l1,
@@ -168,9 +174,13 @@ lemma SlideProfile.agrees_near_outerPole (q : SlidePath p l j i g A W)
    2).zero_stereographic]; rfl
  exact mem_of_superset (O.symm ▸ h.image_mem_nhds r) (by rintro _ ⟨z, i, rfl⟩; exact i)
 
+/--
+The ambient slide with `radiusBound`, `ambientIsotopy`, `disjointIntersection`, `fixesOthers`,
+`continuousOn`.
+-/
 structure AmbientSlide (l : UniformAttachingMaps I 2 3 Y) (i : I) (p : FramedTwoSpheres J Y) (j : J)
      (e:Y≃ₜY)(R:ℝ)(H:euclideanThree→Y):Prop where
- radiusBound : 2<R
+ radiusBound : 2 < R
  ambientIsotopy : IsAmbientIsotopyEnd e univ
  disjointIntersection : Disjoint (e '' coreImages p) (coreImages l)
  fixesOthers :∀ k, k ≠ j →⇑e ∘ coreSphere p k = coreSphere p k
@@ -178,7 +188,7 @@ structure AmbientSlide (l : UniformAttachingMaps I 2 3 Y) (i : I) (p : FramedTwo
  avoids : MapsTo H (puncturedSet (sphericalShell 1 R) outerPole) (openExterior l)
  initial : H ∘ sphereOfRadius 1 = coreSphere p j
  final : H ∘ sphereOfRadius R = ⇑e ∘ coreSphere p j
- motionRule:∀ᶠz in 𝓝 outerPole, H z=l i (circlePole,z-outerPole)
+ motionRule:∀ᶠz in 𝓝 outerPole, H z = l i (circlePole,z - outerPole)
 
 end
 lemma exists_ambientSlide [CompactSpace Y]
@@ -188,13 +198,13 @@ lemma exists_ambientSlide [CompactSpace Y]
     ∃ e R H, AmbientSlide l i p j e R H := by
  obtain ⟨g, A, W, q⟩ := exists_slidePath_with_charts a h i j d w s
  obtain ⟨T, b, u, e, m⟩ := q.exists_slideProfile
- let Z := sphericalShell 1 (T+1)
+ let Z := sphericalShell 1 (T + 1)
 
  let H : euclideanThree → Y := fun z => u (‖z‖-1, coreSphere p j (radialDirection z))
- have t : 2<T+1 := by linarith [m.timeBound]
+ have t : 2 < T + 1 := by linarith [m.timeBound]
  have D {x : euclideanThree} (c : x ∈ Z) :‖x‖-1 ∈ Icc 0 T :=
     ⟨sub_nonneg.mpr c.1, (sub_le_iff_le_add.2 c.2)⟩
- refine ⟨e, T+1, H, t, m.ambientIsotopy.weaken (subset_univ _),
+ refine ⟨e, T + 1, H, t, m.ambientIsotopy.weaken (subset_univ _),
    m.disjoint_after_slide q d, fun _ k => m.fixes_other_cores q k,?_,?_,?_,?_,
      m.agrees_near_outerPole q⟩
  · have v : ContinuousOn radialDirection Z := fun x i =>
@@ -212,10 +222,10 @@ lemma exists_ambientSlide [CompactSpace Y]
    ext x
    simp only [comp_apply, H]
    erw[norm_twoSphere _ l, radialDirection_fromPolar (q := (x, 1)) l, sub_self, m.initial]
- · have l : 0<T+1 := by linarith
+ · have l : 0 < T + 1 := by linarith
    ext x
    simp only [comp_apply, H]
-   erw[norm_twoSphere _ l, radialDirection_fromPolar (q := (x, T+1)) l, add_sub_cancel_right,
+   erw[norm_twoSphere _ l, radialDirection_fromPolar (q := (x, T + 1)) l, add_sub_cancel_right,
      m.final]
 
 end DifferentialTopology.Handles

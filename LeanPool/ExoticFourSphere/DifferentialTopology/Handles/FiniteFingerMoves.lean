@@ -24,15 +24,19 @@ variable {X : Type}
 
 variable {I : Type}
 
+/-- Finger arcs defined by `⋃i, arcImage (o i).chart`. -/
 def fingerArcs (o : I → FingerChart X) :=⋃i, arcImage (o i).chart
+/-- Finger neighborhoods defined by `⋃i, (o i).image`. -/
 def fingerNeighborhoods (o : I → FingerChart X) :=⋃i, (o i).image
 
+/-- The modified exterior with `openExterior`, `localModel`, `agreesOutside`. -/
 structure ModifiedExterior (o : I → FingerChart X) (p : I → FingerMove X) (U Z : Set X) : Prop where
  openExterior : IsOpen Z
  localModel : ∀ i,∀ w ∈ (o i).domain, (o i).chart w ∉ Z ↔ w ∈ fixedPanel ∪ displacedPanel (p
    i).height
  agreesOutside : AgreeOutside U Z (fingerNeighborhoods o)
 
+/-- The simultaneous fingers with `crossings`, `implications`. -/
 structure SimultaneousFingers (o : I → FingerChart X) (p : I → FingerMove X) (U V R B P : Set X)
           (T : Set (timeParameter → X)) : Prop
     extends DisjointFingerCharts U V R B P o where
@@ -138,6 +142,7 @@ lemma DisjointFingerCharts.chordImplication_on_complement (m : DisjointFingerCha
      one_ne_zero).toExteriorChord J n).2
       (j.transport_test (b a).avoids (k a trivial)))
 
+/-- Abbreviation for `{D : Set X//D ∈ 𝓝ˢ L}`. -/
 abbrev SetNeighborhood (L : Set X) : Type := {D : Set X//D ∈ 𝓝ˢ L}
 
 instance (L : Set X) : Nonempty (SetNeighborhood L) := ⟨⟨_, univ_mem⟩⟩
@@ -145,6 +150,10 @@ instance (L : Set X) : Nonempty (SetNeighborhood L) := ⟨⟨_, univ_mem⟩⟩
 instance (L : Set X) : IsCodirectedOrder (SetNeighborhood L) :=
    ⟨fun i j => ⟨⟨_, inter_mem i.prop j.prop⟩, inter_subset_left, inter_subset_right⟩⟩
 
+/--
+The subset of `Z` satisfying
+`∃ p, (∀ i, SupportedHeight (o i) (p i) d.val (x i)) ∧ ModifiedExterior o p U Z`.
+-/
 def attainableExteriors (o : I → FingerChart X) (x : I → ℝ) (U : Set X)
     (d : SetNeighborhood (fingerArcs o)) : Set (Set X) :=
     {Z|∃ p, (∀ i, SupportedHeight (o i) (p i) d.val (x i)) ∧ ModifiedExterior o p U Z}
@@ -184,7 +193,7 @@ theorem FingerDomain.exists_finite_finger_moves (m : FingerDomain U V R B P T) :
       SimultaneousFingers o p U V R B P T := by
  obtain ⟨I, u, o, q, t⟩ := m.exists_finger_chart_family
  let x := fun i => (o i).radius/2
- have r :∀ i, 0<x i := fun i => half_pos (q.admissible i).radius_pos
+ have r :∀ i, 0 < x i := fun i => half_pos (q.admissible i).radius_pos
  obtain ⟨d, h⟩ := (q.eventually_preserves_transport_relations m t
     (fun i => ⟨(r i).le, half_lt_self (q.admissible i).radius_pos⟩)
     (fun i => (r i).ne')).exists

@@ -29,6 +29,7 @@ variable {N : Type}
 
 namespace FramedNeighborhood
 variable (h : FramedNeighborhood A B D q J r U) (i : N)
+/-- Right chart defined by `q ∘ J i ∘ cornerChart true`. -/
 def rightChart (q : M → complexTwoSpace) (J : N → complexTwoSpace → M) (i : N) :
     ambientSelfMap := q ∘ J i ∘ cornerChart true
 

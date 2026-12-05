@@ -60,6 +60,10 @@ lemma FramedCircle.close_fill
 namespace TowerFamily
 variable {I : Type} {G : TowerFamily I V}
 
+/--
+The exterior condition with `disjoint`, `openExterior`, `avoidsObstacles`, `inessential`,
+`liftsTransport`.
+-/
 structure ExteriorCondition (G : TowerFamily I V) (Y : Set complexTwoSpace) : Prop where
   disjoint : G.PairwiseDisjoint
   openExterior : IsOpen (V\Y)

@@ -25,6 +25,10 @@ variable {k : Type u} [CommRing k] {X : Type v} [TopologicalSpace X] [T2Space X]
  {K L M : Set X} {n m : ℕ} {x : ChainGroup k X n}
 
 -- chart locales
+/--
+The euclidean atlas condition
+`∀ x : X, ∃ f : C(EuclideanSpaceModel m, X), IsOpenEmbedding f ∧ x ∈ Set.range f`.
+-/
 abbrev EuclideanAtlas (X : Type v) [TopologicalSpace X] (m : ℕ) : Prop :=
     ∀ x : X, ∃ f : C(EuclideanSpaceModel m, X), IsOpenEmbedding f ∧ x ∈ Set.range f
 
@@ -44,14 +48,14 @@ lemma hasLocalOrientationModule (D : EuclideanAtlas X m) : HasLocalOrientationMo
 
 omit [T2Space X] in
 lemma exists_patch_subset {x : X} (p : x ∈ Set.range f) {O : Set X} (u : O ∈ 𝓝 x) : ∃
-    (y : EuclideanSpaceModel m) (r : ℝ), 0<r ∧ f y = x ∧
+    (y : EuclideanSpaceModel m) (r : ℝ), 0 < r ∧ f y = x ∧
     (f '' closedBall y r) ⊆ O := by
  obtain ⟨y, rfl⟩ := p
  obtain ⟨r, E, G⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
    (F.continuous.continuousAt.preimage_mem_nhds u)
  exact ⟨y, r, E, rfl, image_subset_iff.mpr G⟩
 omit [T2Space X] in
-lemma center_mem_interior {r : ℝ} {y : EuclideanSpaceModel m} (e : 0<r) : f y ∈ interior
+lemma center_mem_interior {r : ℝ} {y : EuclideanSpaceModel m} (e : 0 < r) : f y ∈ interior
     (f '' closedBall y r) :=
  (interior_maximal (image_mono ball_subset_closedBall) (F.isOpenMap _ isOpen_ball))
       (Set.mem_image_of_mem _ (mem_ball_self e))

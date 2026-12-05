@@ -40,6 +40,7 @@ lemma MorsePresentation.bottom (a : MorsePresentation f) (m : ∀ y, f x ≤ f y
  a.distinctCriticalValues (criticalPoint_of_min fun z => l.trans (m z)) (criticalPoint_of_min m)
    (l.antisymm (m y))
 
+/-- The condition `∀ x, f x = s → SurjectiveDifferential f x`. -/
 def RegularValue (f : X → ℝ) (s : ℝ) : Prop := ∀ x, f x = s → SurjectiveDifferential f x
 
 lemma MorsePresentation.regular_near_punctured_value (a : MorsePresentation f) (s : ℝ) :

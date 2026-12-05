@@ -33,6 +33,7 @@ def cuff (i : Fin 3) (x : ℝ × A) : Pants :=
   Classical.epsilon (fun y => ∃ b t, |t| ≤ 1/4 ∧ (cAngle b i t : A) = x.2 ∧
     y = panel b (fromCuff i (x.1,t)))
 
+/-- The inverse collar used in `Pants`, with type `ℝ × A`. -/
 def inverseCollar (i : Fin 3) (y : Pants) : ℝ × A :=
   Classical.epsilon (fun x => |x.1| < width ∧ cuff i x = y)
 
@@ -62,12 +63,14 @@ def seamDomain : Set (ℝ × ℝ) :=
 def dev (p q : ℝ) : ℝ :=
   Real.arsinh (p / Real.sqrt (q^2 + C^2)) / C
 
+/-- The seam depth is `(toSeam i y.coordinate).1`. -/
 def seamDepth (i : Fin 3) (y : Pants) : ℝ :=
   (toSeam i y.coordinate).1
 
 /-- The subset of `y` satisfying `seamDepth i y < width`. -/
 def seamCollar (i : Fin 3) : Set Pants := {y | seamDepth i y < width}
 
+/-- The inverse seam chart used in `Pants`, with type `ℝ × ℝ`. -/
 def inverseSeamChart (i : Fin 3) (y : Pants) : ℝ × ℝ :=
   Classical.epsilon (fun x => x ∈ seamDomain ∧ seamChart i x = y)
 

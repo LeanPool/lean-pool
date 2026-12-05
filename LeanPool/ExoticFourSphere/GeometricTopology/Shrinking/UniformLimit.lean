@@ -48,7 +48,7 @@ theorem relation_limit {R : ι → Set (X × Y)} {s : ι} {K U : Set (X × Y)}
     ∃ r : CompactGraph (univ : Set X) (univ : Set Y), K ⊆ r.graph ∧ r.graph ⊆ U := by
   classical
   let S := { x : ι × Set (X × Y) // IsOpen x.2 ∧ R x.1 ⊆ x.2 }
-  let ε (n : ℕ) := 1 / (n+1 : ℝ)
+  let ε (n : ℕ) := 1 / (n + 1 : ℝ)
   have w (n : ℕ) (A : S) : ∃ B : S, closure B.val.2 ⊆ A.val.2 ∧ HasSmallFibers (closure B.val.2)
     (ε n) ∧
       HasSmallFibers (Prod.swap ⁻¹' closure B.val.2) (ε n) := by
@@ -65,17 +65,17 @@ theorem relation_limit {R : ι → Set (X × Y)} {s : ι} {K U : Set (X × Y)}
       fun x x' v h k => H (Y h).1.1 (Y k).1.1, fun x x' v h k => ?_⟩
     exact L (Y (show (v, x) ∈ closure F from h)).2 (Y (show (v, x') ∈ closure F from k)).2
   choose next e l r using w
-  let φ : ℕ → S := fun n => Nat.rec (next 0 ⟨(s, U), o, u⟩) (fun n p => next (n+1) p) n
+  let φ : ℕ → S := fun n => Nat.rec (next 0 ⟨(s, U), o, u⟩) (fun n p => next (n + 1) p) n
   let D (n : ℕ) := closure (φ n).val.2
   let C := ⋂ n, D n
   have j (n : ℕ) : R (φ n).val.1 ⊆ D n := subset_trans (φ n).prop.2 subset_closure
-  have A (n : ℕ) : D (n+1) ⊆ D n := subset_trans (e (n+1) (φ n)) subset_closure
+  have A (n : ℕ) : D (n + 1) ⊆ D n := subset_trans (e (n + 1) (φ n)) subset_closure
   have t (n : ℕ) : HasSmallFibers (D n) (ε n) := by cases n with
     | zero => exact l 0 ⟨(s, U), o, u⟩
-    | succ n => exact l (n+1) (φ n)
+    | succ n => exact l (n + 1) (φ n)
   have t' (n : ℕ) : HasSmallFibers (Prod.swap ⁻¹' D n) (ε n) := by cases n with
     | zero => exact r 0 ⟨(s, U), o, u⟩
-    | succ n => exact r (n+1) (φ n)
+    | succ n => exact r (n + 1) (φ n)
   refine ⟨{
     rel := fun x y => (x, y) ∈ C
     compact := (isClosed_iInter (fun n => (show IsClosed (D n) from isClosed_closure))).isCompact

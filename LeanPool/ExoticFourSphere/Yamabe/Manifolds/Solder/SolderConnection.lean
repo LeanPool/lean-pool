@@ -64,7 +64,7 @@ private lemma Bundle.parallel_comp [RegularModel X 1]
 
 section Orthogonal
 
-private lemma Bundle.skew_of_metric [RegularModel X ⊤] (P : Bundle X G)
+private lemma Bundle.skew_of_metric (P : Bundle X G)
     (ρ : G →G (V ≃L[ℝ] V))
     (hρ : ∀ a u v, Gram.std V (ρ a u) (ρ a v) = Gram.std V u v)
     (A : VectorConnection X V)
@@ -91,7 +91,7 @@ lemma SmoothGroupHom.dLie_skew (ρ : G →G (V ≃L[ℝ] V))
   have h := Bundle.skew_of_metric P ρ hρ (Connection.push ρ A) ha b u v
   exact h
 
-lemma Bundle.covariantDerivativeWithin_std [RegularModel X ⊤] (P : Bundle X G) (A : Connection X G)
+lemma Bundle.covariantDerivativeWithin_std (P : Bundle X G) (A : Connection X G)
     (ρ : G →G (V ≃L[ℝ] V))
     (hρ : ∀ a u v, Gram.std V (ρ a u) (ρ a v) = Gram.std V u v)
     (_hx : x ∈ s) (_hs : UniqueDiffOnLeaves s) :
@@ -239,9 +239,9 @@ lemma RegularWithin.leviCivitaWithin_push_transport (hθ : P.SmoothSolderWithin 
   exact h.mono fun _ hi => he _ hi
 
 lemma RegularWithin.smoothConnectionWithin_leviCivitaWithin (n : ℕ∞)
-    (hθ : P.SmoothSolderWithin (n+1) θ s x)
+    (hθ : P.SmoothSolderWithin (n + 1) θ s x)
     (hfull : OrthogonalAction.FullLieAction G V)
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin (n+1) s x) :
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin (n + 1) s x) :
     P.SmoothConnectionWithin n (θ.leviCivitaWithin P s) s x := by
   obtain ⟨e,he⟩ := hθ.exists_lift
   have hv := hθ.smoothSectionWithin.congr_of_eventuallyEq_insert (g := fun y =>
@@ -250,7 +250,7 @@ lemma RegularWithin.smoothConnectionWithin_leviCivitaWithin (n : ℕ∞)
   have ha := (hθ.metric.smoothConnectionWithin_leviCivitaWithin n hx hs).transportWithin (u :=
     e ∘ θ) hx hs
     (regular_tangentBundle X).regularWithin (hP.push ρ) hv
-  have hn : 1 ≤ n+1 := le_add_self
+  have hn : 1 ≤ n + 1 := le_add_self
   have hp := hP.of_le hn
   refine (Bundle.smoothConnectionWithin_push_iff ρ ⟨_, hfull.leftInverse⟩ hx hs hp).mp ?_
   refine ha.congr_of_eventuallyEq hx ?_
@@ -359,19 +359,19 @@ lemma RegularAt.leviCivita_parallel (hθ : P.SmoothSolderAt 1 θ x)
       (θ.metric.leviCivita.hom (Connection.push ρ (θ.leviCivita P))) θ x = 0 :=
   hθ.leviCivitaWithin_parallel hfull (mem_univ _) uniqueDiffOnLeaves_univ hP
 
-lemma RegularAt.smoothConnectionAt_leviCivita (n : ℕ∞) (hθ : P.SmoothSolderAt (n+1) θ x)
-    (hfull : OrthogonalAction.FullLieAction G V) (hP : P.RegularAt (n+1) x) :
+lemma RegularAt.smoothConnectionAt_leviCivita (n : ℕ∞) (hθ : P.SmoothSolderAt (n + 1) θ x)
+    (hfull : OrthogonalAction.FullLieAction G V) (hP : P.RegularAt (n + 1) x) :
     P.SmoothConnectionAt n (θ.leviCivita P) x :=
   hθ.smoothConnectionWithin_leviCivitaWithin n hfull (mem_univ _) uniqueDiffOnLeaves_univ hP
 
-lemma RegularOn.smoothConnectionOn_leviCivitaWithin (n : ℕ∞) (hθ : P.SmoothSolderOn (n+1) θ s)
+lemma RegularOn.smoothConnectionOn_leviCivitaWithin (n : ℕ∞) (hθ : P.SmoothSolderOn (n + 1) θ s)
     (hfull : OrthogonalAction.FullLieAction G V) (hs : UniqueDiffOnLeaves s) (hP
-      : P.RegularOn (n+1) s) :
+      : P.RegularOn (n + 1) s) :
     P.SmoothConnectionOn n (θ.leviCivitaWithin P s) s :=
   fun x hx => (hθ x hx).smoothConnectionWithin_leviCivitaWithin n hfull hx hs (hP x hx)
 
-lemma Regular.smoothConnection_leviCivita (n : ℕ∞) (hθ : P.SmoothSolder (n+1) θ)
-    (hfull : OrthogonalAction.FullLieAction G V) (hP : P.Regular (n+1)) :
+lemma Regular.smoothConnection_leviCivita (n : ℕ∞) (hθ : P.SmoothSolder (n + 1) θ)
+    (hfull : OrthogonalAction.FullLieAction G V) (hP : P.Regular (n + 1)) :
     P.SmoothConnection n (θ.leviCivita P) :=
   fun x => (hθ x).smoothConnectionAt_leviCivita n hfull (hP x)
 

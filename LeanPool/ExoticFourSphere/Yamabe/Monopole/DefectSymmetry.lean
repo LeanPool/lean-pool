@@ -8,7 +8,10 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.InfinitesimalCurrents
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.GaugeMoment
 public import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorTensor
+import LeanPool.ExoticFourSphere.Yamabe.Monopole.SpinorLiftLie
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 The pointwise (algebraic) part of two exterior derivative identities:
@@ -29,6 +32,7 @@ open scoped RealInnerProductSpace ComplexConjugate
 open Spinor
 open Complex (I)
 
+/-- Energy defined by `∑ i, ‖w i‖ ^ 2`. -/
 def energy (w : Fin 4 → Spinor) : ℝ := ∑ i, ‖w i‖ ^ 2
 
 lemma energy_nn (w : Fin 4 → Spinor) : 0 ≤ energy w :=
@@ -78,6 +82,7 @@ lemma skew_eta (v p q : Spinor) :
   change _ = _ - (_ + 2 * eta q p + _)
   ring
 
+/-- Delta defined by `(skew B v (w 0) (w 1) + skew B v (w 2) (w 3)) + B v (both (F 0) 2 v)`. -/
 def delta (B : Spinor → Spinor →L[ℝ] ℝ)
     (v : Spinor) (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra) : ℝ :=
   (skew B v (w 0) (w 1) + skew B v (w 2) (w 3)) + B v (both (F 0) 2 v)
@@ -176,16 +181,28 @@ open Spinor
 open Complex (I)
 open scoped ContDiff ComplexConjugate
 
-class InfinitesimalGaugePaths : Prop where
-  path (T : GaugeAlgebra) : ∃ g : ℝ → CoveringGaugeGroup, g 0 = 1 ∧ ∀ v,
-    HasDerivAt (fun t => gaugeLift0 (g t) v) (act T v) 0
+/-- The Lie exponential integrates the infinitesimal gauge action on spinors. -/
+theorem infinitesimalGaugePath (T : GaugeAlgebra) :
+    ∃ g : ℝ → CoveringGaugeGroup, g 0 = 1 ∧
+      ∀ v, HasDerivAt (fun t => gaugeLift0 (g t) v) (act T v) 0 := by
+  refine ⟨fun t => Manifolds.Lie.exp CoveringGaugeGroup (t • T), ?_, ?_⟩
+  · simp only [zero_smul, Manifolds.Lie.exp_zero]
+  have h : HasDerivAt (fun t : ℝ =>
+      (gaugeLift0 (Manifolds.Lie.exp CoveringGaugeGroup (t • T))).toContinuousLinearMap)
+      (act T) 0 := by
+    simp_rw [← gaugeLift_eq, gaugeLift_exp, map_smul]
+    simpa using! hasDerivAt_exp_smul_const (act T) (0 : ℝ)
+  intro v
+  simpa only [map_zero, add_zero, zero_add] using! h.clm_apply (hasDerivAt_const 0 v)
 
+/-- The natural real with `smooth`. -/
 structure NaturalReal (B : Spinor → Spinor →L[ℝ] ℝ) : Prop where
   smooth : ContDiff ℝ ∞ B
   gauge g v w : B (gaugeLift0 g v) (gaugeLift0 g w) = B v w
   phase (z : Circle) v w : B ((z : ℂ) • v) ((z : ℂ) • w) = B v w
   anti v w : B (j v) (j w) = -B v w
 
+/-- The natural complex with `smooth`. -/
 structure NaturalComplex (B : Spinor → Spinor →L[ℝ] ℂ) : Prop where
   smooth : ContDiff ℝ ∞ B
   gauge g v w : B (gaugeLift0 g v) (gaugeLift0 g w) = B v w
@@ -201,14 +218,14 @@ private lemma phasePath (r : ℝ) :
   simpa using
     ((((hasDerivAt_id' 0).mul_const (-(r/2))).ofReal_comp).mul_const I).cexp
 
-private lemma bothPath [InfinitesimalGaugePaths] (T : GaugeAlgebra) (r : ℝ) :
+private lemma bothPath (T : GaugeAlgebra) (r : ℝ) :
     ∃ (z : ℝ → Circle) (g : ℝ → CoveringGaugeGroup),
       let a t v := (z t : ℂ) • gaugeLift0 (g t) v
       (∀ v, a 0 v = v) ∧
       (∀ v, HasDerivAt (fun t => a t v) (both T r v) 0) ∧
       HasDerivAt (fun t => (z t : ℂ)^2) (-I*r) 0 := by
   obtain ⟨z, hz, dz⟩ := phasePath r
-  obtain ⟨g, hg, dg⟩ := InfinitesimalGaugePaths.path T
+  obtain ⟨g, hg, dg⟩ := infinitesimalGaugePath T
   refine ⟨z, g, ?_, ?_, ?_⟩
   · intro v; simp only [hz, hg, one_smul, map_one]; rfl
   · intro v
@@ -220,7 +237,7 @@ private lemma bothPath [InfinitesimalGaugePaths] (T : GaugeAlgebra) (r : ℝ) :
     push_cast
     ring
 
-lemma NaturalReal.infEq [InfinitesimalGaugePaths] {B : Spinor → Spinor →L[ℝ] ℝ}
+lemma NaturalReal.infEq {B : Spinor → Spinor →L[ℝ] ℝ}
     (hB : NaturalReal B) (T : GaugeAlgebra) (r : ℝ) :
     InfinitesimallyEquivariant B (both T r) (fun _ => 0) := by
   obtain ⟨z, g, ha, da, _⟩ := bothPath T r
@@ -229,7 +246,7 @@ lemma NaturalReal.infEq [InfinitesimalGaugePaths] {B : Spinor → Spinor →L[�
   intro t v w
   simp only [hB.phase, hB.gauge]
 
-lemma NaturalComplex.infEq [InfinitesimalGaugePaths] {B : Spinor → Spinor →L[ℝ] ℂ}
+lemma NaturalComplex.infEq {B : Spinor → Spinor →L[ℝ] ℂ}
     (hB : NaturalComplex B) (T : GaugeAlgebra) (r : ℝ) :
     InfinitesimallyEquivariant B (both T r) (fun y => -I * r * y) := by
   obtain ⟨z, g, ha, da, dz⟩ := bothPath T r
@@ -253,6 +270,7 @@ def om : Spinor →L[ℝ] Spinor →L[ℝ] ℂ :=
 def tau (φ : Spinor → ℂ) (v : Spinor) : Spinor →L[ℝ] ℂ :=
   om v - fderiv ℝ φ v
 
+/-- The natural phi with `smooth`. -/
 structure NaturalPhi (φ : Spinor → ℂ) : Prop where
   smooth : ContDiff ℝ ∞ φ
   gauge g v : φ (gaugeLift0 g v) = φ v
@@ -289,9 +307,9 @@ lemma skew_tau (h : NaturalPhi φ) (v p q : Spinor) :
   change omega p q - omega q p = _
   rw [omega_skew q p, sub_neg_eq_add, two_mul]
 
-lemma tau_act [InfinitesimalGaugePaths] (h : NaturalPhi φ) (v : Spinor) (T : GaugeAlgebra) :
+lemma tau_act (h : NaturalPhi φ) (v : Spinor) (T : GaugeAlgebra) :
     tau φ v (act T v) = omega v (act T v) := by
-  obtain ⟨g, hg, dg⟩ := InfinitesimalGaugePaths.path T
+  obtain ⟨g, hg, dg⟩ := infinitesimalGaugePath T
   rw [tau_eq, df_zero h.smooth _ _ (fun t => gaugeLift0 (g t) v) _ (dg v)
     (fun t => h.gauge ..), sub_zero]
   simp only [hg, map_one]

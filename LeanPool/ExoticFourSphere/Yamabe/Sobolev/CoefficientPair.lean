@@ -38,6 +38,7 @@ theorem ext {v w : CoefficientPair E} (h : v.fst = w.fst) (h' : v.snd = w.snd) :
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- The lift used in `CoefficientPair`, with type `E →L[ℝ] CoefficientPair F`. -/
 def lift (A B : E →L[ℝ] F) : E →L[ℝ] CoefficientPair F :=
   ((WithLp.prodContinuousLinearEquiv 2 ℝ F F).symm : (F × F) →L[ℝ] CoefficientPair F) ∘L A.prod B
 

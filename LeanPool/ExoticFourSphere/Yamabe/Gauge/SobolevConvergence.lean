@@ -24,26 +24,26 @@ variable [CompactSpace X]
 
 variable [Boundaryless X]
 
-private abbrev up (n : ℕ) (x : ConfigurationSpace B (m+1)) : ConfigurationSpace B (n+1) :=
-  toConfigurationSpace B (n+1) (configuration x)
+private abbrev up (n : ℕ) (x : ConfigurationSpace B (m + 1)) : ConfigurationSpace B (n + 1) :=
+  toConfigurationSpace B (n + 1) (configuration x)
 
 omit [HighOrder m] [Boundaryless X] in
-private theorem up_val (n : ℕ) [HighOrder n] {x : ConfigurationSpace B (m+1)}
+private theorem up_val (n : ℕ) [HighOrder n] {x : ConfigurationSpace B (m + 1)}
     (hs : B.SmoothConfig ⊤ (configuration x)) : (up n x).val = x.val := by
   rw [← configDifference_config (up n x), config_toConfigurationSpace (sobolevConfig_of_xSm hs),
     configDifference_config]
 
 omit [Boundaryless X] in
-private theorem lower_up (n : ℕ) [HighOrder n] {x : ConfigurationSpace B (m+1)}
+private theorem lower_up (n : ℕ) [HighOrder n] {x : ConfigurationSpace B (m + 1)}
     (hn : m ≤ n) (hs : B.SmoothConfig ⊤ (configuration x)) :
-    B.configDifferences.lower (n+1) (m+1) (up n x) = x := by
+    B.configDifferences.lower (n + 1) (m + 1) (up n x) = x := by
   apply config_injective
   rw [cfg_lower (by omega), config_toConfigurationSpace (sobolevConfig_of_xSm hs)]
 
 omit [Boundaryless X] in
 private theorem lower_row (hq : q.RegularBackground B.rotationBundle)
     (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
-    (n : ℕ) [HighOrder n] {x : ConfigurationSpace B (m+1)}
+    (n : ℕ) [HighOrder n] {x : ConfigurationSpace B (m + 1)}
     (hn : m ≤ n) (hs : B.SmoothConfig ⊤ (configuration x)) :
     B.gaugeAlgebraBundle.lower n m (Row B q.solderForm A n (up n x)) = Row B q.solderForm A m x
       := by
@@ -56,14 +56,14 @@ private theorem lower_row (hq : q.RegularBackground B.rotationBundle)
 omit [Boundaryless X] in
 private theorem principal_up (hq : q.RegularBackground B.rotationBundle)
     (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
-    (n : ℕ) [HighOrder n] {x : ConfigurationSpace B (m+1)}
+    (n : ℕ) [HighOrder n] {x : ConfigurationSpace B (m + 1)}
     (hs : B.SmoothConfig ⊤ (configuration x)) (hz : monopoleMap B q m x = 0) :
-    Principal B q.solderForm A (n+1) (up (n+1) x) =
-      -sobolevLowerOrder B q A (n+1) (up n x) := by
+    Principal B q.solderForm A (n + 1) (up (n + 1) x) =
+      -sobolevLowerOrder B q A (n + 1) (up n x) := by
   have hB : B.Regular ⊤ := Fact.out
   apply HilbertSections.val_injective
-  change (Principal B q.solderForm A (n+1) (up (n+1) x)).val =
-    -(sobolevLowerOrder B q A (n+1) (up n x)).val
+  change (Principal B q.solderForm A (n + 1) (up (n + 1) x)).val =
+    -(sobolevLowerOrder B q A (n + 1) (up n x)).val
   rw [Rest_val B _ hq hA, lowerOrder, up_val n hs, ← config_eq,
     (Q_eq_zero_iff B m hq x).mp hz, zero_sub, neg_neg]
   funext p
@@ -84,7 +84,7 @@ theorem upgrade
     (hf : Equation.RegularFamily B.rotationBundle f)
     (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
     {ι : Type} {l : Filter ι} {p : ι → P} {p₀ : P} (hp : Tendsto p l (𝓝 p₀))
-    {x : ι → ConfigurationSpace B (m+1)} {x₀ : ConfigurationSpace B (m+1)}
+    {x : ι → ConfigurationSpace B (m + 1)} {x₀ : ConfigurationSpace B (m + 1)}
     (hs₀ : B.SmoothConfig ⊤ (configuration x₀)) (hz₀ : monopoleMap B (f p₀) m x₀ = 0)
     (hz : ∀ᶠ i in l, monopoleMap B (f (p i)) m (x i) = 0)
     (ht : Tendsto x l (𝓝 x₀))
@@ -92,8 +92,8 @@ theorem upgrade
     (hfd : FiniteDimensional ℝ K)
     (hmem : ∀ᶠ i in l, Row B (f (p i)).solderForm A m (x i) - Row B (f p₀).solderForm A m x₀ ∈ K) :
     (∀ᶠ i in l, B.SmoothConfig ⊤ (configuration (x i))) ∧
-    ∀ n ≥ m, Tendsto (fun i => toConfigurationSpace B (n+1) (configuration (x i))) l (𝓝
-      (toConfigurationSpace B (n+1) (configuration x₀))) := by
+    ∀ n ≥ m, Tendsto (fun i => toConfigurationSpace B (n + 1) (configuration (x i))) l (𝓝
+      (toConfigurationSpace B (n + 1) (configuration x₀))) := by
   have hB : B.Regular ⊤ := Fact.out
   have hq (p : P) : (f p).RegularBackground B.rotationBundle := hf.apply p hB.rotationBundle
 
@@ -112,14 +112,14 @@ theorem upgrade
     simpa only [up, toConfigurationSpace_cfg]
   | succ n hn ih =>
     have : HighOrder n := ⟨(high_order m).trans hn⟩
-    have hn' : m ≤ n+1 := by omega
+    have hn' : m ≤ n + 1 := by omega
 
     -- Principal row converges in the next norm, being given on solutions
     -- by a zeroth-order map.
-    have hp' : Tendsto (fun i => Principal B (f (p i)).solderForm A (n+1) (up (n+1) (x i))) l
-        (𝓝 (Principal B (f p₀).solderForm A (n+1) (up (n+1) x₀))) := by
+    have hp' : Tendsto (fun i => Principal B (f (p i)).solderForm A (n + 1) (up (n + 1) (x i))) l
+        (𝓝 (Principal B (f p₀).solderForm A (n + 1) (up (n + 1) x₀))) := by
       rw [principal_up (hq _) hA n hs₀ hz₀]
-      have hr := ((smooth_Rest B (n+1) hf (cfam_const hA)).continuous.tendsto _).comp
+      have hr := ((smooth_Rest B (n + 1) hf (cfam_const hA)).continuous.tendsto _).comp
         (hp.prodMk_nhds ih)
       refine hr.neg.congr' ?_
       filter_upwards [hs, hz] with i hi hi'
@@ -127,29 +127,29 @@ theorem upgrade
 
     -- Gauge row converges too: it converges in a low norm by continuity, and runs
     -- in a fixed finite-dimensional direction.
-    have hr : Tendsto (fun i => Row B (f (p i)).solderForm A (n+1) (up (n+1) (x i))) l
-        (𝓝 (Row B (f p₀).solderForm A (n+1) (up (n+1) x₀))) := by
-      refine finite_lift (B.gaugeAlgebraBundle.lower (n+1) m) (Bundle.injective_lower
+    have hr : Tendsto (fun i => Row B (f (p i)).solderForm A (n + 1) (up (n + 1) (x i))) l
+        (𝓝 (Row B (f p₀).solderForm A (n + 1) (up (n + 1) x₀))) := by
+      refine finite_lift (B.gaugeAlgebraBundle.lower (n + 1) m) (Bundle.injective_lower
         hB.gaugeAlgebraBundle hn')
-        K hfd ?_ hmem ?_ (lower_row (hq _) hA (n+1) hn' hs₀)
-      · have h : Continuous (fun z : P × ConfigurationSpace B (m+1) =>
+        K hfd ?_ hmem ?_ (lower_row (hq _) hA (n + 1) hn' hs₀)
+      · have h : Continuous (fun z : P × ConfigurationSpace B (m + 1) =>
         Row B (f z.1).solderForm A m z.2) :=
           ((smooth_Row hB (solder_fam hf) (cfam_const hA)).continuous.comp continuous_fst).clm_apply
             continuous_snd
         exact (h.tendsto _).comp (hp.prodMk_nhds ht)
       · filter_upwards [hs] with i hi
-        exact lower_row (hq _) hA (n+1) hn' hi
+        exact lower_row (hq _) hA (n + 1) hn' hi
 
     -- Augmented operator is Fredholm, so we can upgrade convergence.
-    have hfred := fredholm_sobolevAugmentedOperator (m := n+1) (solder (hq p₀)) hA
+    have hfred := fredholm_sobolevAugmentedOperator (m := n + 1) (solder (hq p₀)) hA
     refine converge_strong _ hfred.isClosed_range hfred.1
       (B.configDifferences.lower (n+1+1) (m+1)) (Bundle.injective_lower hB.configDifferences (by
         omega))
       (((smooth_sobolevAugmentedOperator hB (solder_fam hf) (cfam_const hA)).continuous.tendsto
         _).comp hp)
       (hp'.prodMk_nhds hr) ?_
-    rw [lower_up (n+1) hn' hs₀]
-    exact ht.congr' (hs.mono fun _ hi => (lower_up (n+1) hn' hi).symm)
+    rw [lower_up (n + 1) hn' hs₀]
+    exact ht.congr' (hs.mono fun _ hi => (lower_up (n + 1) hn' hi).symm)
 
 end Yamabe.Gauge.Regularity
 

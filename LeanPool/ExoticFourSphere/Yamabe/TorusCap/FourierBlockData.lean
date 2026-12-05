@@ -24,6 +24,10 @@ namespace Yamabe.TorusCap
 open Yamabe Monopole Sobolev ExoticFourSphere.Yamabe.Boundary
 open ContinuousLinearMap (compL)
 
+/--
+The block obtained by composing
+`Modes.block k ∘L TangentialTrace.coeTrace.toContinuousLinearMap`.
+-/
 def TangentialTrace.block (k : Fin 3 → ℤ) : TangentialTrace →L[ℝ] CoefficientPair TangentialFiber :=
   Modes.block k ∘L TangentialTrace.coeTrace.toContinuousLinearMap
 
@@ -129,7 +133,8 @@ lemma pair_ext {x y : CoefficientPair BoundaryFiber}
 lemma pair_inner_def (x y : CoefficientPair BoundaryFiber) :
     ⟪x, y⟫ = ⟪CoefficientPair.map normalL x, CoefficientPair.map normalL y⟫ +
       ⟪CoefficientPair.map tanL x, CoefficientPair.map tanL y⟫ := by
-  simp [inner_def]
+  simp only [inner_def, WithLp.prod_inner_apply, WithLp.ofLp_fst, WithLp.ofLp_snd,
+    CoefficientPair.fst_map, normalL_apply, CoefficientPair.snd_map, tanL_apply]
   exact add_add_add_comm ..
 
 lemma pair_norm_sq_eq (x : CoefficientPair BoundaryFiber) :

@@ -32,6 +32,7 @@ open Yamabe.Manifolds TopologicalSpace
 
 namespace Yamabe.Sobolev
 
+/-- The dimension le four with `dim`. -/
 class DimensionLEFour (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] : Prop where
   dim : Module.finrank ℝ E ≤ 4
 
@@ -74,6 +75,7 @@ end
 
 namespace DimensionLEFour
 
+/-- The rank with `eq`. -/
 class Rank (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (d : outParam ℕ) : Prop where
   eq : Module.finrank ℝ E = d
@@ -89,6 +91,7 @@ instance [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (e f : ℕ) [he : Rank E e] [hf : Rank F f] : Rank (E × F) (e + f) :=
   ⟨by rw [Module.finrank_prod, he.eq, hf.eq]⟩
 
+/-- The is small with `bound`. -/
 class IsSmall (n : ℕ) : Prop where
   bound : n ≤ 4
 

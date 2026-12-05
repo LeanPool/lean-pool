@@ -287,7 +287,7 @@ public theorem rayField_bounds :
       SmallDefects (rayField a w r) p ε) := by
   obtain ⟨C,hC,hcore⟩ := core_estimate
   have hcusp := cusp_of_core hcore
-  refine ⟨C+1, by linarith, ?_⟩
+  refine ⟨C + 1, by linarith, ?_⟩
   intro ε hε
   obtain ⟨η,hη,hη',hstrip⟩ := strip hcusp hε
   have hk : 0 < 6 * ExceptionalProfile.cut := mul_pos (by norm_num) cut_pos

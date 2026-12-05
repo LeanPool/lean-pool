@@ -25,7 +25,7 @@ variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
 lemma exists_path_avoiding {n m : ℕ} {R : Set X} {p : timeParameter → X}
   (d : HasDimension X m) (v : IsOpen U)
-  (f : CountablyParametrized n R) (i : 1+n<m)
+  (f : CountablyParametrized n R) (i : 1 + n < m)
   (b : ContinuousInto p U)
   (j : p 0 ∉ R) (l : p 1 ∉ R) :
   ∃ q, ContinuousInto q (U\R) ∧ q 0 = p 0 ∧ q 1 = p 1 ∧ TransportEquivalent U q p := by
@@ -53,7 +53,7 @@ lemma exists_path_avoiding {n m : ℕ} {R : Set X} {p : timeParameter → X}
 
 variable {R : Set X} {n m : ℕ}
 lemma parametrizedDimension_transportExtensionDomain (d : HasDimension X m) (w : IsOpen U)
-   (f : CountablyParametrized n R) (i : 1+n<m) :
+   (f : CountablyParametrized n R) (i : 1 + n < m) :
    TransportExtensionDomain (U\R) U := by
    refine ⟨sdiff_subset,?_, fun p b j l => exists_path_avoiding d w f i b j.2 l.2⟩
    intro x u
@@ -64,7 +64,7 @@ lemma parametrizedDimension_transportExtensionDomain (d : HasDimension X m) (w :
      r.somePath.source, r.somePath.target.symm ▸ (show z ∈ U\R from ⟨r.target_mem, l⟩)⟩
 
 theorem extend_transport_across_thin_set
- (d : HasDimension X m) (f : CountablyParametrized n R) (i : 2+n<m)
+ (d : HasDimension X m) (f : CountablyParametrized n R) (i : 2 + n < m)
  (w : IsOpen U) (s : IsOpen (U\R)) (h : IsPathTransport (U\R) H) :
  ∃ J, IsPathTransport U J ∧ ExtendsTransport (U\R) H J := by
    apply (parametrizedDimension_transportExtensionDomain d w f (by omega)).extend h

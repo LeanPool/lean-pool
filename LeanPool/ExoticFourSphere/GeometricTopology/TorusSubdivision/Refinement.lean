@@ -25,7 +25,9 @@ noncomputable section
 /-- Resource in the actor sphere; the hitch is a framed *attaching* region with thickness.
 As in build-rooms from a finite kinky-stage tower. No need for classification of its topology. -/
 structure AttachingRegion where
+  /-- Carrier of `AttachingRegion`, of type `Set CompactifiedSpace`. -/
   carrier : Set CompactifiedSpace
+  /-- Attaching map of `AttachingRegion`, of type `SquareBoundary × Disk → CompactifiedSpace`. -/
   attachingMap : SquareBoundary × Disk → CompactifiedSpace
   embedding : IsEmbedding attachingMap
   compact : IsCompact carrier
@@ -34,6 +36,7 @@ structure AttachingRegion where
 
 /-- A vertical reading on the attaching region. For production from radial collars. -/
 structure RadiusProfile (I : HeightInterval) where
+  /-- Radii nonlog. -/
   r : ℝ → ℝ -- radii nonlog
   continuousOn : ContinuousOn r I.closedInterval
   strictMonoOn : StrictMonoOn r I.closedInterval
@@ -58,12 +61,16 @@ have precisely the homotopy type of the entire complement or any condition on it
 one model shape. Heights through any of these tori: only finitely many in addition to the ones at
 the hole volume itself. -/
 structure PlugTemplate (p : DisjointTori ι) (i : ι) where
+  /-- Interval of `PlugTemplate`, of type `HeightInterval`. -/
   interval : HeightInterval
+  /-- Shape of `PlugTemplate`, of type `Set (Ball PlaneProduct)`. -/
   shape : Set (Ball PlaneProduct)
+  /-- Radius of `PlugTemplate`, of type `ℝ`. -/
   radius : ℝ
-  radius_pos : 0<radius
-  radius_lt_one : radius<1
+  radius_pos : 0 < radius
+  radius_lt_one : radius < 1
   profile : PluggedTorus.Profile shape radius
+  /-- Chart of `PlugTemplate`, of type `Ball PlaneProduct → BandSpace`. -/
   chart : Ball PlaneProduct → BandSpace
   embedding : IsEmbedding chart
   open_all : IsOpen (chart '' rimᶜ)
@@ -75,6 +82,7 @@ structure PlugTemplate (p : DisjointTori ι) (i : ι) where
     ((chart '' shape) \ ((p.charts i).solidImage ×ˢ interval.closedInterval)))).Finite
 
 structure InteriorBall (p : AttachingRegion) where
+  /-- Carrier of `InteriorBall`, of type `Set CompactifiedSpace`. -/
   carrier : Set CompactifiedSpace
   coordinateBall : CoordinateBall 4 carrier
   subset_interior : carrier ⊆ interior p.carrier
@@ -85,22 +93,32 @@ higher up. -/
 structure PerforatedBand (H : AttachingRegion) {p : HeightInterval} (r : RadiusProfile p)
     (f : AttachingRegion → Prop) (T : HeightInterval) (u : T.closedInterval ⊆ p.closedInterval)
       where
+  /-- Index of `PerforatedBand`, of type `Type`. -/
   Index : Type
   [fin : Finite Index]
+  /-- Tori of `PerforatedBand`, of type `DisjointTori Index`. -/
   tori : DisjointTori Index
+  /-- Patch of `PerforatedBand`, of type `Set CompactifiedSpace`. -/
   patch : Set CompactifiedSpace
+  /--
+  Identification of `PerforatedBand`, of type
+  `CompactGraph (tori.drilledTorus ×ˢ T.closedInterval) patch`.
+  -/
   identification : CompactGraph (tori.drilledTorus ×ˢ T.closedInterval) patch
   patch_subset : patch ⊆ H.carrier
   outer_boundary (x : SquareBoundary) (y : SquareBoundary) (s) (h : s ∈ T.closedInterval)
     : identification.rel ((circlePoint x, y), s) (H.attachingMap (x, r.disk y (u h)))
   frontier_subset : patch \ interior H.carrier ⊆ {a | ∃ (x y : SquareBoundary) (s : ℝ) (h
     : s ∈ T.closedInterval), a = H.attachingMap (x, r.disk y (u h))}
+  /-- The child of `PerforatedBand`, with type `AttachingRegion`. -/
   child (i : Index) : AttachingRegion
   refinable (i : Index) : f (child i)
+  /-- The profile of `PerforatedBand`, with type `RadiusProfile T`. -/
   profile (i : Index) : RadiusProfile T
   child_boundary (i : Index) (x y : SquareBoundary) (s) (h : s ∈ T.closedInterval)
     : identification.rel ((tori.charts i).e (circlePoint x, y), s)
     ((child i).attachingMap (x, (profile i).disk y h))
+  /-- The child ball of `PerforatedBand`, with type `InteriorBall H`. -/
   childBall (i : Index) : InteriorBall H
   child_subset (i) : (child i).carrier ⊆ interior ((childBall i).carrier)
   -- future assembly only needs avoid the interior of fresh units (kept only by traversing through
@@ -112,6 +130,7 @@ attribute [instance] PerforatedBand.fin
 
 -- compatibility of one or two plans required at once; only ask for *individual* plugins.
 variable (f : AttachingRegion → Prop)
+/-- The band refinement with `patches_disjoint`, `balls_disjoint`. -/
 structure BandRefinement (f : AttachingRegion → Prop) (H : AttachingRegion) (p : HeightInterval)
     (r : RadiusProfile p) (k : IntervalSubdivision p) (δ : ℝ) where
   band (i : k.intervals) : PerforatedBand H r f i.val (Subset.trans (by

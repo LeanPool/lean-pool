@@ -126,7 +126,7 @@ private theorem remainder_sharp (hL : 0 < L) (hδ : 0 < δ) :
 
 variable {A K r z t h err : ℝ} {N : WedgeCoefficients} {v : Spinor}
 
-private theorem crude (hA : 0 ≤ A) (hc : 2*(A+1) ≤ K) (N : WedgeCoefficients) (v : Spinor) :
+private theorem crude (hA : 0 ≤ A) (hc : 2*(A + 1) ≤ K) (N : WedgeCoefficients) (v : Spinor) :
     (A * ‖N‖^2 + 1) * v.distRegularOrbit^2 ≤ K * (1 + ‖v‖^2) * (1 + ‖N‖^2) := by
   have hd : v.distRegularOrbit^2 ≤ 2 * (1 + ‖v‖^2) := by
     linear_combination pow_le_pow_left₀ infDist_nonneg (distRegularOrbit_bounds v).1 2
@@ -139,7 +139,7 @@ private theorem crude (hA : 0 ≤ A) (hc : 2*(A+1) ≤ K) (N : WedgeCoefficients
 the four types of error. -/
 private theorem error_cases
     (hA : 0 ≤ A) (hδ : 0 < δ) (hr : 0 < r)
-    (hc : 2*(A+1) ≤ K) (hi : K⁻¹ < r)
+    (hc : 2*(A + 1) ≤ K) (hi : K⁻¹ < r)
     (hk : A*K⁻¹^2 ≤ δ) (hk' : A*(L/8) + 1 ≤ K*r^2) (hu : h ≤ L)
     (coarse : z ≤ A * ‖N‖^2 * v.distCalibratedOrbits^2 + tolerance t * v.distRegularOrbit^2)
     (sharp : v.distRegularOrbit < r → Ramp h N → z ≤ δ*v.distCalibratedOrbits^2)
@@ -176,7 +176,7 @@ private theorem bound_remainder (hL : 0 < L) (hδ : 0 < δ) :
       s.remainder t h N v w ≤ δ * v.distCalibratedOrbits^2 + err := by
   obtain ⟨A, hA, hc⟩ := s.remainder_coarse L
   obtain ⟨r, hr, hs⟩ := s.remainder_sharp hL hδ
-  filter_upwards [eventually_ge_atTop (2*(A+1)), eventually_inv_lt hr,
+  filter_upwards [eventually_ge_atTop (2*(A + 1)), eventually_inv_lt hr,
     eventually_scaled_inv A hδ, eventually_ge_atTop ((A*(L/8)+1)/r^2)] with K hc' hi hk hk'
   intro h hh hu t N v w err he
   exact error_cases hA hδ hr hc' hi hk ((div_le_iff₀ (by positivity)).mp hk') hu

@@ -64,7 +64,7 @@ private lemma wrap_diff (x : P) : diff wrap x = .id ℝ _ := by
     rw [coord_circle, ← AddCircle.coe_sub, circleLog_coe (by simpa [Metric.mem_ball,
       dist_eq_norm] using hv)]
   let z : P := (0,x.2)
-  have he : (coord (wrap x) ∘ wrap) =ᶠ[𝓝 x] (fun y ↦ y-z) := by
+  have he : (coord (wrap x) ∘ wrap) =ᶠ[𝓝 x] (fun y ↦ y - z) := by
     filter_upwards [continuousAt_snd.fst.eventually (hc x.2.1),
       continuousAt_snd.snd.fst.eventually (hc x.2.2.1),
       continuousAt_snd.snd.snd.eventually (hc x.2.2.2)] with y ha hb hc
@@ -228,8 +228,10 @@ open scoped Yamabe.NormedInstances ENNReal
 
 local notation "A" => ℂ × CoreTorus
 
+/-- Abbreviation for `(geometry R t).scalar`. -/
 public abbrev scalar (R t : ℝ) : (A) → ℝ := (geometry R t).scalar
 
+/-- The subset of `w` satisfying `‖w.1‖ < 8`. -/
 public abbrev region : Set (A) := {w | ‖w.1‖ < 8}
 
 public theorem measurable_region : MeasurableSet region :=
@@ -238,9 +240,11 @@ public theorem measurable_region : MeasurableSet region :=
 public abbrev standard : Riemannian (A) :=
   Solder.metric (fun _ ↦ DiskBundle.std.toContinuousLinearMap)
 
+/-- The Jacobian is `(profile R t ‖w.1‖).det ‖w.1‖`. -/
 public abbrev jac (R t : ℝ) (w : A) : ℝ :=
   (profile R t ‖w.1‖).det ‖w.1‖
 
+/-- The volumes with `finite`. -/
 public structure Volumes : Prop where
   finite : IsLocallyFiniteMeasure standard.volumeMeasure
   integral_eq {R} (hR : 1 ≤ R) (t : ℝ) (f : (A) → ℝ) :
@@ -272,7 +276,7 @@ private theorem integral_estimate (hv : Volumes) {R t B : ℝ} (hR : 1 ≤ R) (h
     · filter_upwards [ae_restrict_mem measurable_region] with w hw
       rw [mul_comm (jac R t w)]
       exact hb w ((le_of_lt (show ‖w.1‖ < 8 from hw)).trans (by norm_num))
-  · rw [setIntegral_const, smul_eq_mul, mul_assoc (_+1)]
+  · rw [setIntegral_const, smul_eq_mul, mul_assoc (_ + 1)]
     exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (by positivity)
 
 public theorem negative_scalar_energy_bound (hs : Scalars scalar) (hv : Volumes) :

@@ -22,18 +22,18 @@ open Set Function Topology TopologicalSpace Metric Filter
   InvarianceOfDomain
 noncomputable section
 variable {X Y : Type} [MetricSpace X] [CompactSpace X] [MetricSpace Y] [CompactSpace Y]
-    {D : ℕ → Type} [∀ n, Finite (D n)] {L : ∀ n, D (n+1) → D n}
+    {D : ℕ → Type} [∀ n, Finite (D n)] {L : ∀ n, D (n + 1) → D n}
 
 /-- Abstract point set data for threads approaching an endpoint inside a collection of
 auxiliary 4-balls. In the standard model side of the design these are allowed to be
 solid tori times intervals, instead. -/
-structure ShrinkingCover (s : ℕ → Set X) (c : ∀ n, D n → Set X) (L : ∀ n, D (n+1) → D n)
+structure ShrinkingCover (s : ℕ → Set X) (c : ∀ n, D n → Set X) (L : ∀ n, D (n + 1) → D n)
   : Prop where
   monotone : Monotone s
   closed (n i) : IsClosed (c n i)
-  nested (n i) : c (n+1) i ⊆ c n (L n i)
+  nested (n i) : c (n + 1) i ⊆ c n (L n i)
   meets_stage (n i) : (s n ∩ c n i).Nonempty
-  avoids_previous (n i) : Disjoint (s n) (c (n+1) i)
+  avoids_previous (n i) : Disjoint (s n) (c (n + 1) i)
   disjoint (n) : Pairwise (Disjoint on c n)
   shrink (ε : ℝ) (m : 0<ε) : ∀ᶠ n in atTop, ∀ i, HasSmallImage ε id (c n i)
 
@@ -47,7 +47,7 @@ lemma unions_antitone : Antitone (fun n => ⋃ i, c n i) := antitone_nat_of_succ
 omit [CompactSpace X] [∀ (n : ℕ), Finite (D n)] in
 theorem disjoint_limit : Disjoint (⋃ n, s n) (NestedBalls.limit c) :=
     disjoint_iUnion_left.mpr (fun n => disjoint_left.mpr
-  (fun x h k => by obtain ⟨i, t⟩ := mem_iUnion.mp (mem_iInter.mp k (n+1)); exact
+  (fun x h k => by obtain ⟨i, t⟩ := mem_iUnion.mp (mem_iInter.mp k (n + 1)); exact
     disjoint_left.mp (p.avoids_previous n i) h t))
 
 omit [CompactSpace X] [∀ (n : ℕ), Finite (D n)] in
@@ -77,11 +77,11 @@ maps on the shrinking domains leading to the unexplored points. It's just succes
 elongations of the *partial* data. -/
 structure CompatibleRefinements (s : ℕ → Set X) (c : ∀ n, D n → Set X) (v : ℕ → Set Y)
     (d : ∀ n, D n → Set Y)
-    (L : ∀ n, D (n+1) → D n) (p : ∀ n, CompactGraph (s n) (v n)) : Prop where
+    (L : ∀ n, D (n + 1) → D n) (p : ∀ n, CompactGraph (s n) (v n)) : Prop where
   model : ShrinkingCover s c L
   ambient : ShrinkingCover v d L
-  extends_graph (i) : (p (i+1)).Enlarges (p i)
-  graph_subset (n) : (p (n+1)).graph ⊆ (p n).graph ∪ ⋃ i, c n i ×ˢ d n i
+  extends_graph (i) : (p (i + 1)).Enlarges (p i)
+  graph_subset (n) : (p (n + 1)).graph ⊆ (p n).graph ∪ ⋃ i, c n i ×ˢ d n i
 
 namespace CompatibleRefinements
 variable {c : ∀ n, D n → Set X} {d : ∀ n, D n → Set Y} {s : ℕ → Set X} {v : ℕ → Set Y} {p : ∀ n,
@@ -124,7 +124,7 @@ lemma reverse : CompatibleRefinements v d s c L (fun i => (p i).symm) :=
  { model := t.ambient
    ambient := t.model
    extends_graph := fun i x h => t.extends_graph i (show x.swap ∈ (p i).graph from h)
-   graph_subset := fun i x h => (t.graph_subset i (show x.swap ∈ (p (i+1)).graph from h)).imp id
+   graph_subset := fun i x h => (t.graph_subset i (show x.swap ∈ (p (i + 1)).graph from h)).imp id
      (fun u => by
      obtain ⟨i, d⟩ := mem_iUnion.mp u; exact mem_iUnion.mpr ⟨i, d.2, d.1⟩) }
 

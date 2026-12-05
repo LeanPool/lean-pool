@@ -18,6 +18,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- The propagates on sheets with `regular`, `locallyConstant`, `crossesJunction`. -/
 structure PropagatesOnSheets (W P : Set complexTwoSpace) : Prop where
   regular : P ⊆ regularLocus W
   locallyConstant:∀x∈regularLocus W,∀ᶠy in 𝓝 x, y∈regularLocus W→(x∈P ↔ y∈P)
@@ -27,6 +28,7 @@ structure PropagatesOnSheets (W P : Set complexTwoSpace) : Prop where
 /-- Frequent on H near A. -/
 def AccessibleFrom(A H P:Set complexTwoSpace):Prop:=∃x∈A, ∃ᶠy in 𝓝 x, y∈H ∧ y∈P
 
+/-- The agree near condition `∀x∈E, ∀ᶠy in 𝓝 x, y∈W ↔ y∈M`. -/
 def AgreeNear (E M W : Set complexTwoSpace) : Prop :=
    ∀x∈E, ∀ᶠy in 𝓝 x, y∈W ↔ y∈M
 
@@ -92,6 +94,7 @@ structure PropagationStage (t : FramedSurface) (C : t.Outlet → Set complexTwoS
   propagationPieces :∀ i, PropagationPiece (t.outgoingBoundary i) (C i) B
   overlaps :∀ i, t.image ∩ C i = (t.outgoingBoundary i).support
   pairwiseOverlap : Pairwise (fun i j => C i ∩ C j ⊆ t.image ∪ B)
+/-- Support with outlets defined by `t.image ∪ ⋃i, C i`. -/
 def supportWithOutlets (t : FramedSurface) (C : t.Outlet → Set complexTwoSpace) := t.image ∪ ⋃i, C i
 
 namespace FramedSurface

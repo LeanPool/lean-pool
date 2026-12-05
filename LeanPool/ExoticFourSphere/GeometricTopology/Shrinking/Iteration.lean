@@ -39,6 +39,7 @@ lemma uniform_distance_bound (a : IsCompact A) (b : A.Nonempty) (v : DisjointNul
   exact infDist_le_infDist_add_dist.trans_lt (by linarith)
 
 structure RadialProfile (A : Set X) (C : Set (Set X)) (d r s : ℝ) where
+  /-- Profile of `RadialProfile`, of type `ℝ → ℝ`. -/
   profile : ℝ → ℝ
   cont : Continuous profile
   mono : Monotone profile
@@ -50,7 +51,7 @@ structure RadialProfile (A : Set X) (C : Set (Set X)) (d r s : ℝ) where
 lemma exists_monotone_cutoff {r w : ℝ} (t : r < w) :
     ∃ f : ℝ → ℝ, Continuous f ∧ Monotone f ∧ (∀ x ≤ r, f x = 0) ∧ (∀ x ≥ w, f x = 1) ∧
       (∀ x, f x ∈ Icc 0 1) ∧ (∀ x > r, 0 < f x) := by
-  let f (x : ℝ) := max 0 (min 1 ((x-r)/(w-r)))
+  let f (x : ℝ) := max 0 (min 1 ((x - r)/(w - r)))
   refine ⟨f, by unfold f; fun_prop, fun x y h => ?_, fun x p => ?_, fun x p => ?_, fun x => ?_,
     fun x u => ?_⟩
   · unfold f; gcongr
@@ -101,15 +102,15 @@ theorem exists_oscillation_bound (a : IsCompact A) (b : A.Nonempty) (v : Disjoin
   obtain ⟨n, h⟩ := exists_nat_gt (2/ε)
   obtain ⟨p⟩ := exists_radialProfile a b v d n
   obtain ⟨f, k, u, q, r, w, t⟩ := exists_monotone_cutoff d
-  let g (x : ℝ) := (p.profile x + f x)/(n+1)
+  let g (x : ℝ) := (p.profile x + f x)/(n + 1)
   have o : 0 < (n : ℝ)+1 := by positivity
   refine ⟨g, p.cont.add k |>.div_const _, (p.mono.add u).div_const o.le,?_,?_,?_,
     fun S v x X y Y => ?_⟩
   · unfold g; rw [p.zero, q 0 le_rfl]; simp
   · intro x h; unfold g; rw [p.eventually_constant x h, r x h, div_self o.ne']
   · intro x v; exact div_pos (add_pos_of_nonneg_of_pos (p.zero ▸ p.mono v.le) (t x v)) o
-  have H {x y v u : ℝ} (b : x-y ≤ 1) (c : v-u ≤ 1) :
-      (x+v)/((n : ℝ)+1) - (y+u)/(n+1) ≤ ε := by
+  have H {x y v u : ℝ} (b : x - y ≤ 1) (c : v - u ≤ 1) :
+      (x + v)/((n : ℝ)+1) - (y + u)/(n + 1) ≤ ε := by
     rw [← sub_div, div_le_iff₀ o]; have m := (div_lt_iff₀ e).mp h; linarith
   apply abs_le.mpr; constructor
   · have a := H (p.oscillation_bound _ v y x Y X) (show f (infDist y A) - f (infDist x A) ≤ 1 from

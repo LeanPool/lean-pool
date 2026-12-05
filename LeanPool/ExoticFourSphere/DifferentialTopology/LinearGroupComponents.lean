@@ -26,19 +26,20 @@ variable {E F : Type}
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 section
+/-- Det sign defined by `if 0 ≤ A.det then 1 else -1`. -/
 def detSign (A:E→L[ℝ] E):ℤˣ:= if 0 ≤ A.det then 1 else -1
 
 variable {A B:E→L[ℝ] E}
 omit [FiniteDimensional ℝ E] in
-lemma detSign_plus (a : 0<A.det) : detSign A = 1 := ite_eq_left a.le
+lemma detSign_plus (a : 0 < A.det) : detSign A = 1 := ite_eq_left a.le
 omit [FiniteDimensional ℝ E] in
 lemma detSign_pos (a : 0 ≤ A.det) : detSign A = 1 := ite_eq_left a
 omit [FiniteDimensional ℝ E] in
-lemma detSign_minus (a : A.det<0) : detSign A = -1 := ite_eq_right a.not_ge
+lemma detSign_minus (a : A.det < 0) : detSign A = -1 := ite_eq_right a.not_ge
 
 lemma detSign_split (a : A.IsInvertible) : (detSign A = 1 ∧ 0<A.det) ∨ (detSign A = -1 ∧ A.det<0) :=
  (iso_det.mp a).symm.lt_or_gt.imp (fun i => ⟨detSign_plus i, i⟩) (fun i => ⟨detSign_minus i, i⟩)
-lemma detSign_one_iff_det_pos (a : A.IsInvertible) : detSign A = 1 ↔ 0<A.det := by
+lemma detSign_one_iff_det_pos (a : A.IsInvertible) : detSign A = 1 ↔ 0 < A.det := by
  rcases detSign_split a with ⟨r, s⟩|⟨r, s⟩
  · exact iff_of_true r s
  rw[r]; exact iff_of_false (by decide) (not_lt.2 s.le)
@@ -60,7 +61,7 @@ lemma detSign_comp (a:A.IsInvertible)(b:B.IsInvertible): detSign (A ∘L B)= det
  detSign_join a b (LinearMap.det_comp ..)
 
 @[simp] lemma detSign_one (E : Type) [NormedAddCommGroup E][NormedSpace ℝ E] :
-   detSign (1:E→L[ℝ] E)=1:=detSign_plus (show 0<LinearMap.det (1:E→ₗ[ℝ]E) by simp)
+   detSign (1:E→L[ℝ] E)=1:=detSign_plus (show 0 < LinearMap.det (1:E→ₗ[ℝ]E) by simp)
 
 lemma detSign_prod {B:F→L[ℝ] F} (a:A.IsInvertible)(b:B.IsInvertible):
     detSign (A.prodMap B) = detSign A*detSign B := detSign_join a b (LinearMap.det_prodMap ..)
@@ -112,7 +113,7 @@ lemma exists_path_positive_det (d : 0 < A.det) :
 omit [FiniteDimensional ℝ E] in
 lemma detSign_path {L N:E→L[ℝ] F}
     (a:L.IsInvertible)(b:N.IsInvertible)(h:detSign (N ∘L L.inverse)=1):
-    ∃p:ℝ→E→L[ℝ] F, Continuous p ∧ p 0=L ∧ p 1=N ∧∀t,(p t).IsInvertible:=by
+    ∃p:ℝ→E→L[ℝ] F, Continuous p ∧ p 0 = L ∧ p 1 = N ∧∀t,(p t).IsInvertible:=by
  obtain ⟨u, z, i, j, v⟩ := exists_path_positive_det ((detSign_one_iff_det_pos (b.comp
    a.inverse)).mp h)
  refine ⟨fun t=>u t ∘L L,z.clm_comp continuous_const,
@@ -123,7 +124,7 @@ lemma detSign_path {L N:E→L[ℝ] F}
 
 lemma exists_path_invertible {L N:E→L[ℝ] E}
     (a : L.IsInvertible) (b : N.IsInvertible) (h : detSign N = detSign L) :
-    ∃p:ℝ→E→L[ℝ] E, Continuous p ∧ p 0=L ∧ p 1=N ∧∀t,(p t).IsInvertible:=
+    ∃p:ℝ→E→L[ℝ] E, Continuous p ∧ p 0 = L ∧ p 1 = N ∧∀t,(p t).IsInvertible:=
  detSign_path a b (by rw[detSign_comp b a.inverse, detSign_inv a, h, Int.units_mul_self])
 
 lemma detSign_homotopicOn {L N:E→L[ℝ] E}

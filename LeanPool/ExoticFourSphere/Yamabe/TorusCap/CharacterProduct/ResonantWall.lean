@@ -111,7 +111,7 @@ def weight (r : Weight) : Line (a.pull inc) where
     rw [m.we, m.gauge_val]
     exact weight_covariant ..
 
-def d (k : Fin (u.n+1)) (i : Fin u.n) : Line (a.pull inc) :=
+def d (k : Fin (u.n + 1)) (i : Fin u.n) : Line (a.pull inc) :=
   m.weight (u.discard k i)
 
 omit [CompleteSpace X] in
@@ -134,7 +134,7 @@ theorem d_right (j : Fin u.n) :
   rw [d, Wall.discard, ite_eq_left (show j.val < j.succ.val from Nat.lt_succ_self j.val)]
 
 omit [CompleteSpace X] in
-theorem band_slot (k : Fin (u.n+1)) (x : X) :
+theorem band_slot (k : Fin (u.n + 1)) (x : X) :
     band (m.d k) x = u.slot k (m.w x) :=
   funext fun _ => (u.slot_apply ..).symm
 
@@ -170,7 +170,7 @@ theorem weight_euler (r : Weight)
 /-! ## Extreme-slot matter equation -/
 
 omit [CompleteSpace X] in
-theorem descends (k : Fin (u.n+1)) (hk : k = 0 ∨ k = .last u.n) :
+theorem descends (k : Fin (u.n + 1)) (hk : k = 0 ∨ k = .last u.n) :
     Descends inc (m.d k) := by
   obtain ⟨R, he, hc⟩ := u.exists_slotRep k hk
   refine ⟨R.pull m.πb, ?_, ?_⟩
@@ -217,11 +217,11 @@ theorem diagram : Diagram F inc m.root m.d where
 
 /-! ## Reorder tests as flag equations -/
 
-abbrev Low (u : Wall) (k : Fin (u.n+1)) :=
+abbrev Low (u : Wall) (k : Fin (u.n + 1)) :=
   LowModes.LowSpinor (u.sector k) u.t × LowModes.LowTransverse u.t
 
 /-- Move from flag coordinates to string coordinates in equation target. -/
-def rekey (u : Wall) (k : Fin (u.n+1)) :
+def rekey (u : Wall) (k : Fin (u.n + 1)) :
     (Y × Low u k) ≃L[ℝ] Target Y u.n :=
   let ew := (ContinuousLinearEquiv.piCongrLeft ℝ (fun _ => ℂ) (u.discardEquiv k)).symm
   letI : Unique ↥u.t.roots := ⟨⟨u.root⟩, u.eq_root⟩
@@ -230,11 +230,11 @@ def rekey (u : Wall) (k : Fin (u.n+1)) :
     (ContinuousLinearEquiv.prodAssoc ℝ _ _ _).symm
 
 omit [CompleteSpace Y] in
-theorem rekey_apply (u : Wall) (k : Fin (u.n+1)) (y : Y × Low u k) :
+theorem rekey_apply (u : Wall) (k : Fin (u.n + 1)) (y : Y × Low u k) :
     rekey u k y = ((y.1, fun i => y.2.1 (u.discardEquiv k i)), y.2.2 u.root) :=
   rfl
 
-variable (k : Fin (u.n+1))
+variable (k : Fin (u.n + 1))
 
 def rep : SmoothRepresentation H (Y × Low u k) :=
   (F.representation.pull inc).prod

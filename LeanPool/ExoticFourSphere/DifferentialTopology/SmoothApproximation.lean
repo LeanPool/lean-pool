@@ -113,7 +113,7 @@ lemma frequently_smooth (k : IsCompact K) (a : ContinuousOn f K) :
  (frequently_smooth_with_prescribed_germ k isCompact_empty a (h :=
    f) (by simp) (by simp [EqOn])).mono fun _ p => p.1
 
-def interpolatePoints (e : ℝ) (u v : Y) : Y := retract (h := ⟨u⟩) (embed u+ e • (embed v-embed u))
+def interpolatePoints (e : ℝ) (u v : Y) : Y := retract (h := ⟨u⟩) (embed u+ e • (embed v - embed u))
 
 @[simp] lemma interpolatePoints_zero (u v : Y) : interpolatePoints 0 u v = u
   := by simp[interpolatePoints]
@@ -122,14 +122,16 @@ def interpolatePoints (e : ℝ) (u v : Y) : Y := retract (h := ⟨u⟩) (embed u
 @[simp] lemma interpolatePoints_same (u : Y) (t : ℝ) : interpolatePoints t u u = u
   := by simp[interpolatePoints]
 
+/-- Interpolate triple defined by `interpolatePoints z.1.1 z.1.2 z.2`. -/
 def interpolateTriple (z : (ℝ×Y)×Y) := interpolatePoints z.1.1 z.1.2 z.2
 lemma mix_smoothAt (y : Y) (t : ℝ) : SmoothAt interpolateTriple ((t, y), y) := by
  have : Nonempty Y := ⟨y⟩
  show SmoothAt ((retract (X := Y)) ∘ fun z : (ℝ×Y)×Y => embed z.1.2
-   + z.1.1 • (embed z.2-embed z.1.2)) _
+   + z.1.1 • (embed z.2 - embed z.1.2)) _
  refine SmoothAt.thenComp (by fun_prop) ?_
  simpa using SmoothAt.smooth_retract y
 
+/-- Interpolate maps defined by `interpolatePoints z.1 (f z.2) (g z.2)`. -/
 def interpolateMaps (f g : X → Y) (z : ℝ×X) := interpolatePoints z.1 (f z.2) (g z.2)
 
 /-- Homotopy of nearby maps. In a neighborhood it even comes from a single smooth formula. -/

@@ -11,6 +11,7 @@ public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevSections
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.MixedBasic
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.SobolevMaps
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.Basic
+import LeanPool.ExoticFourSphere.Yamabe.Gauge.MatrixNeighborhood
 
 /-!
 # Smoothness criterion and topology
@@ -37,6 +38,7 @@ open Yamabe.Sobolev
 
 sobDomain X
 
+/-- Abbreviation for `B.positiveSpinors.hom B.positiveSpinors`. -/
 abbrev matrices (B : Bundle X SpinGaugeGroup) := B.positiveSpinors.hom B.positiveSpinors
 
 variable [CompactSpace X] {B : Bundle X SpinGaugeGroup} {m : ℕ} [HighOrder m]
@@ -97,9 +99,9 @@ lemma hSm_r {v : X → MatrixSpace}
 
 end ProjectionNeighborhood
 
-variable [Nonempty ProjectionNeighborhood] {u : T → X → SpinGaugeGroup} {x : X}
+variable {u : T → X → SpinGaugeGroup} {x : X}
 
-omit [CompactSpace X] [Nonempty ProjectionNeighborhood] in
+omit [CompactSpace X] in
 lemma vMixW_mat
     (hu : B.MixedMapWithin B n m u s t x) :
     (matrices B).MixedSectionWithin n m (fun t x => matrix (u t x)) s t x :=
@@ -110,17 +112,17 @@ lemma vMixW_mat_iff (hrot : ∀ t x, SpinGaugeGroup.rot (u t x) = 1) :
     (matrices B).MixedSectionWithin n m (fun t x => matrix (u t x)) s t x ↔
       B.MixedMapWithin B n m u s t x := by
   refine ⟨fun hu => ?_, vMixW_mat⟩
-  obtain ⟨τ⟩ := ‹Nonempty ProjectionNeighborhood›
+  obtain ⟨τ⟩ := nonempty_tube
   exact (τ.hMixW_r hu (τ.mem _ (hrot t x))).congr
     (.of_forall fun p => (τ.left _ (hrot p.1 p.2)).symm)
 
 variable [Fact (B.Regular ⊤)]
 
-omit [Domain X] [CompactSpace X] [Nonempty ProjectionNeighborhood] in
+omit [Domain X] [CompactSpace X] in
 lemma good_matrices : (matrices B).Regular ⊤ :=
   (Fact.out : B.Regular ⊤).push matrixAction
 
-omit [Domain X] [CompactSpace X] [Nonempty ProjectionNeighborhood] in
+omit [Domain X] [CompactSpace X] in
 lemma regular_gaugeAlgebraBundle : B.gaugeAlgebraBundle.Regular ⊤ :=
   (Fact.out : B.Regular ⊤).push SpinGaugeGroup.adGauge
 
@@ -138,7 +140,6 @@ lemma smooth_gaugeGroup {f : T → SobolevGaugeGroup B m}
     Smooth n f :=
   fun t => smoothWithin_iff.mpr (h t)
 
-omit [Nonempty ProjectionNeighborhood] in
 lemma eventually_sobolevGauge
     (hu : ∀ x, B.MixedMapWithin B n m u s t x)
     (hrot : ∀ᶠ t in 𝓝[insert t s] t, ∀ x, SpinGaugeGroup.rot (u t x) = 1) :
@@ -147,7 +148,6 @@ lemma eventually_sobolevGauge
   filter_upwards [hrot, h] with t ht ht'
   exact ⟨ht, ht'⟩
 
-omit [Nonempty ProjectionNeighborhood] in
 lemma of_mixedMap
     (hu : ∀ x, B.MixedMap B n m u t x)
     (hrot : ∀ x, SpinGaugeGroup.rot (u t x) = 1) :
@@ -165,7 +165,7 @@ omit [Domain X] [CompactSpace X] [HighOrder m] [Fact (B.Regular ⊤)] in
 lemma matrix_closed : IsClosedEmbedding (SobolevGaugeGroup.matrix : SobolevGaugeGroup B m → _) := by
   have hinj : Function.Injective (SobolevGaugeGroup.matrix : SobolevGaugeGroup B m → _) := by
     intro g h he
-    obtain ⟨τ⟩ := ‹Nonempty ProjectionNeighborhood›
+    obtain ⟨τ⟩ := nonempty_tube
     refine ext fun x => ?_
     have hm : matrix (g x) = matrix (h x) := congrFun (congrArg HilbertSections.val he) x
     rw [← τ.left _ (g.rot x), hm, τ.left _ (h.rot x)]
@@ -191,27 +191,23 @@ lemma matrix_closed : IsClosedEmbedding (SobolevGaugeGroup.matrix : SobolevGauge
   rw [hr]
   exact isClosed_iInter fun x => hc.preimage (HilbertSections.eval x).continuous
 
-omit [Nonempty ProjectionNeighborhood] in
 lemma second : SecondCountableTopology (SobolevGaugeGroup B m) :=
   letI := Bundle.secondCountableTopology_H m (good_matrices (B := B))
   isInducing_matrix.secondCountableTopology
 
 variable {B m}
 
-omit [Nonempty ProjectionNeighborhood] in
 lemma mixedSection_id {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {V : VectorBundle X E} (hV : V.Regular ⊤) (v : V.SobolevSections m) (x : X) :
     V.MixedSection ⊤ m (fun w : V.SobolevSections m => w.val) v x :=
   (Bundle.smoothAt_iff_mixedSection hV).mp smoothAt_id x
 
-omit [Nonempty ProjectionNeighborhood] in
 lemma v_continuousAt {E : Type}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {V : VectorBundle X E} (hV : V.Regular ⊤) (v : V.SobolevSections m) (x : X) :
     ContinuousAt (fun p : V.SobolevSections m × X => (V.frame x p.2).symm (p.1 p.2)) (v, x) :=
   MixedRegularity.continuousAt (mixedSection_id hV v x)
 
-omit [Nonempty ProjectionNeighborhood] in
 lemma ProjectionNeighborhood.isOpen_glo (τ : ProjectionNeighborhood) :
     IsOpen {v : (matrices B).SobolevSections m | ∀ x, v x ∈ τ.W} := by
   rw [isOpen_iff_mem_nhds]
@@ -250,7 +246,7 @@ open scoped Yamabe.NormedInstances
 open Yamabe.Sobolev
 
 sobDomain X
-variable [Nonempty ProjectionNeighborhood] [CompactSpace X] (B : Bundle X SpinGaugeGroup) [Fact
+variable [CompactSpace X] (B : Bundle X SpinGaugeGroup) [Fact
   (B.Regular ⊤)]
   (m : ℕ) [HighOrder m]
 
@@ -284,14 +280,13 @@ private lemma sobolev_inv (g : SobolevGaugeGroup B m) :
   change SpinGaugeGroup.rot ((g x)⁻¹) = 1
   rw [map_inv, g.rot, inv_one]
 
-omit [TopologicalSpace X] [Space X] [Domain X] [Nonempty ProjectionNeighborhood] [CompactSpace
+omit [TopologicalSpace X] [Space X] [Domain X] [CompactSpace
   X] [Fact (B.Regular ⊤)]
     in
 private lemma ga_coord (x y : X) :
     (B.gaugeAlgebraBundle.frame x y).symm = SpinGaugeGroup.adGauge ((B.frame x y)⁻¹)
       := by rw [map_inv]; rfl
 
-omit [Nonempty ProjectionNeighborhood] in
 private lemma mixedMap_exp (ξ : B.gaugeAlgebraBundle.SobolevSections m) (x : X) :
     B.MixedMap B ⊤ m (fun η y => expGA (η y)) ξ x := by
   have h : MixedRegularity ⊤ m (fun η y => (B.gaugeAlgebraBundle.frame x y).symm (η y)) ξ x :=
@@ -299,7 +294,6 @@ private lemma mixedMap_exp (ξ : B.gaugeAlgebraBundle.SobolevSections m) (x : X)
   refine ⟨(h.post ((smooth_expGA.of_le le_top) _)).congr ?_⟩
   exact .of_forall fun p => by rw [ga_coord, expGA_equivariant, inv_inv]
 
-omit [Nonempty ProjectionNeighborhood] in
 private lemma sobolev_exp (ξ : B.gaugeAlgebraBundle.SobolevSections m) :
     SobolevGauge B m (fun x => expGA (ξ x)) :=
   of_mixedMap (mixedMap_exp ξ) (fun _ => rot_expGA _)
@@ -325,7 +319,6 @@ lemma small_gauge (u : SobolevGaugeGroup B m) (hu : ∀ x, u x = 1)
   filter_upwards [hc'.eventually (conj_small h)] with p hp
   simpa only [← mul_assoc, mul_inv_cancel, one_mul, mul_inv_cancel_right] using hp (B.frame x p.2)
 
-omit [Nonempty ProjectionNeighborhood] in
 private lemma small_ga {P : GaugeAlgebra → Prop} (h : ∀ᶠ v in 𝓝 0, P v) :
     ∀ᶠ ξ : B.gaugeAlgebraBundle.SobolevSections m in 𝓝 0, ∀ x, P (ξ x) := by
   apply tube_lemma

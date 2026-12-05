@@ -65,7 +65,7 @@ variable {A : Type} [NormedCommRing A] [NormedAlgebra ℝ A] [FiniteDimensional 
     SmoothAt (fun y => t y ^ n) x := a.thenComp (.of_contDiff (by fun_prop) (f := fun y => y^n))
 @[tangent_differential] lemma SmoothAt.pow.differentialRule (a : SmoothAt t x) (n : ℕ) (w
   : Ambient X) :
-    differential (fun y => t y ^ n) x w = n * t x ^ (n-1) * differential t x w := by
+    differential (fun y => t y ^ n) x w = n * t x ^ (n - 1) * differential t x w := by
  have : Nonempty X := ⟨x⟩
  have e : ambientMap (fun y => t y^n) = (fun y => ambientMap t y ^ n)
    := by rw[ambientMap_eq_comp, ambientMap_eq_comp t]; rfl

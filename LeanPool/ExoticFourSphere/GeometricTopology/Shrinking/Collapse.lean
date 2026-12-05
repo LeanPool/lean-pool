@@ -85,6 +85,7 @@ end metric
 
 variable [MetricSpace X]
 
+/-- The null decomposition with `apart`. -/
 structure NullDecomposition {X : Type*} [MetricSpace X] (A : ι → Set X) : Prop where
   closed (i) : IsClosed (A i)
   apart : Pairwise (Disjoint on A)
@@ -124,8 +125,10 @@ lemma isClosed_relation : IsClosed {z : X×X | p.collapseRelation.r z.1 z.2} := 
   exact t (mem_iUnion₂.mpr ⟨j, (show j ∈ S from fun u =>
     not_lt_of_ge (show ε < dist z.1 z.2 from v).le (u z.1 a z.2 b)), ⟨a, b⟩⟩)
 
+/-- Abbreviation for `Quotient p.collapseRelation`. -/
 abbrev QuotientSpace := Quotient p.collapseRelation
 
+/-- Abbreviation for `Quotient.mk _`. -/
 abbrev q : X → p.QuotientSpace := Quotient.mk _
 
 theorem eq (x y) : p.q x = p.q y ↔ x = y ∨ ∃ i, x ∈ A i ∧ y ∈ A i := Quotient.eq''
@@ -140,6 +143,7 @@ variable [CompactSpace X]
 instance : T2Space p.QuotientSpace := quotient_haus (q := p.q) isQuotientMap_quotient_mk'
     (by simp_rw [eq]; exact p.isClosed_relation)
 instance : SecondCountableTopology p.QuotientSpace := secondCountable_quotient p.cont p.surj
+/-- The `MetricSpace p.QuotientSpace` instance used in this construction. -/
 noncomputable scoped instance : MetricSpace p.QuotientSpace :=
   TopologicalSpace.metrizableSpaceMetric _
 

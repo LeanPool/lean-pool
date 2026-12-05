@@ -34,13 +34,18 @@ structure OrthogonalSplit (E F G : Type)
  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
  [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G] where
+ /-- Equiv of `OrthogonalSplit`, of type `E ≃L[ℝ] F×G`. -/
  equiv:E ≃L[ℝ] F×G
  normSq (x : E) : ‖(equiv x).1‖^2 + ‖(equiv x).2‖^2 =‖x‖^2
 
+/--
+The linear isometry of dim is
+`(stdOrthonormalBasis ℝ E).equiv (stdOrthonormalBasis ℝ F) (finCongr d)`.
+-/
 def linearIsometryOfDim (d:finrank ℝ E = finrank ℝ F) : E ≃ₗᵢ[ℝ] F :=
  (stdOrthonormalBasis ℝ E).equiv (stdOrthonormalBasis ℝ F) (finCongr d)
 
-def splitOfDim (d : finrank ℝ E = finrank ℝ F+finrank ℝ G) : OrthogonalSplit E F G :=
+def splitOfDim (d : finrank ℝ E = finrank ℝ F + finrank ℝ G) : OrthogonalSplit E F G :=
  let L := WithLp.prodContinuousLinearEquiv 2 ℝ F G
  let I := linearIsometryOfDim (d.trans (L.toLinearEquiv.finrank_eq.trans finrank_prod).symm)
  {equiv := I.toContinuousLinearEquiv.trans L
@@ -53,7 +58,7 @@ namespace OrthogonalSplit
 variable (p : OrthogonalSplit E F G)
 
 include p in
-lemma same : finrank ℝ E = finrank ℝ F+finrank ℝ G :=
+lemma same : finrank ℝ E = finrank ℝ F + finrank ℝ G :=
  p.equiv.toLinearEquiv.finrank_eq.trans finrank_prod
 
 lemma norm_sq_symm (u : F×G) : ‖p.equiv.symm u‖^2 =‖u.1‖^2+‖u.2‖^2 := by
@@ -96,7 +101,7 @@ variable {D : Type} [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDime
 def pullback (t:D≃ₗᵢ[ℝ]E): OrthogonalSplit D F G :=
  ⟨t.toContinuousLinearEquiv.trans p.equiv,
   fun x => (p.normSq _).trans (congrArg (·^2) (t.norm_map x))⟩
-@[simp] lemma lin_pullback (t:D≃ₗᵢ[ℝ]E) (x:D) : (p.pullback t).equiv x=p.equiv (t x):=rfl
+@[simp] lemma lin_pullback (t:D≃ₗᵢ[ℝ]E) (x:D) : (p.pullback t).equiv x = p.equiv (t x):=rfl
 @[simp] lemma lin_pullback_symm (t:D≃ₗᵢ[ℝ]E) (u:F×G):
     (p.pullback t).equiv.symm u = t.symm (p.equiv.symm u) := rfl
 lemma diff_norm (q : OrthogonalSplit D F G) (x : E) :
@@ -104,6 +109,7 @@ lemma diff_norm (q : OrthogonalSplit D F G) (x : E) :
  nlinarith [norm_nonneg x, norm_nonneg (q.equiv.symm (p.equiv x)),
   (q.norm_sq_symm _).trans (p.normSq x)]
 
+/-- The transition used in `OrthogonalSplit`, with type `E ≃ₗᵢ[ℝ] D`. -/
 def transition (q:OrthogonalSplit D F G) : E ≃ₗᵢ[ℝ] D :=
  ⟨(p.equiv.trans q.equiv.symm).toLinearEquiv, p.diff_norm q⟩
 
@@ -118,7 +124,7 @@ def sphereIsometry (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E) : unitSphere F :=
  ⟨t x, mem_sphere_zero_iff_norm.mpr ((t.norm_map _).trans x.unit)⟩
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-@[simp] lemma sphereIsometry_val (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E) : (sphereIsometry t x).val=t
+@[simp] lemma sphereIsometry_val (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E) : (sphereIsometry t x).val = t
   x.val:=rfl
 
 @[fun_prop] lemma smoothAt_sphereIsometry (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E)
@@ -146,7 +152,7 @@ lemma inverseGerms_sphereIsometry (t:E≃ₗᵢ[ℝ]F)(x:unitSphere E) : Inverse
  ⟨⟨smoothAt_sphereIsometry t x, smoothAt_sphereIsometry _ _, Eventually.of_forall
    (sphereIsometry_symm t)⟩, Eventually.of_forall (symm_sphereIsometry t)⟩
 omit [FiniteDimensional ℝ E] in
-lemma sphereIsometry_point (x y:unitSphere E) : ∃t:E≃ₗᵢ[ℝ]E, sphereIsometry t x=y:=by
+lemma sphereIsometry_point (x y:unitSphere E) : ∃t:E≃ₗᵢ[ℝ]E, sphereIsometry t x = y:=by
  exact ⟨_, Subtype.ext (Submodule.reflection_sub (x.unit.trans y.unit.symm))⟩
 
 end DifferentialTopology

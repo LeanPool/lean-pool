@@ -39,7 +39,7 @@ variable (E : RationalComplex) (D : ℤ)
   d_project n x := by
     ext y
     change x (E.p (D - n) (E.d y)) = x (E.d (E.p _ y))
-    rw [E.d_project, show D - (n+1) + 1 = D - n by omega]
+    rw [E.d_project, show D - (n + 1) + 1 = D - n by omega]
 
 /-- A functional annihilating cycles is a boundary. -/
 public theorem dual_primitive {n : ℤ} (f : Module.Dual ℚ E)

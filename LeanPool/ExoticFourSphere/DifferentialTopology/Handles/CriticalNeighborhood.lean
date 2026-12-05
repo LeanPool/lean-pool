@@ -28,6 +28,7 @@ open scoped Levels
 variable {p q : ℕ} {a R δ : ℝ}
  {g : morseCoordinates p q → X} {f : X → ℝ}
 
+/-- Chart exterior defined by `(g '' openCoordinateBall p q R)ᶜ`. -/
 def chartExterior (g : morseCoordinates p q → X) (R : ℝ) : Set X := (g '' openCoordinateBall p q R)ᶜ
 lemma isClosed_chartExterior (P : DiffeoOn g (closedCoordinateBall p q R)) :
     IsClosed (chartExterior g R) := by

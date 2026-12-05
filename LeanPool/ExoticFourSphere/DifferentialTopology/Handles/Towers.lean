@@ -19,6 +19,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- The tower with `terminal`, `attach`. -/
 inductive Tower
 | terminal (g : FramedCircle)
 | attach {m : StageType} (r : TowerStage m) (kid : r.Outlet → Tower)

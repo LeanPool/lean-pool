@@ -17,14 +17,18 @@ namespace GeometricTopology.Schoenflies
 open Topology Filter Set Function Metric TopologicalSpace
 open scoped ContDiff Manifold
 structure EuclideanChart (X : Type*) [TopologicalSpace X] where
+ /-- F of `EuclideanChart`, of type `E4 → X`. -/
  f : E4 → X
  openEmbedding : IsOpenEmbedding f
 variable {X : Type*} [TopologicalSpace X]
 namespace EuclideanChart
 variable (a : EuclideanChart X)
 noncomputable section
+/-- Abbreviation for `puncture (a.f 0)`. -/
 abbrev punctured := puncture (a.f 0)
+/-- Abbreviation for `(a.f '' ball 0 1)ᶜ`. -/
 abbrev exterior := (a.f '' ball 0 1)ᶜ
+/-- Abbreviation for `a.f '' sphere 0 1`. -/
 abbrev boundarySphere := a.f '' sphere 0 1
 theorem mem_exterior_iff {x : E4} :
     a.f x ∈ a.exterior ↔ 1 ≤‖x‖ := by rw [exterior, mem_compl_iff,
@@ -33,21 +37,23 @@ theorem isClosed_exterior : IsClosed a.exterior :=
     (a.openEmbedding.isOpenMap _ isOpen_ball).isClosed_compl
 theorem isClosed_boundarySphere [T2Space X] : IsClosed a.boundarySphere :=
     ((isCompact_sphere (0 : E4) 1).image a.openEmbedding.continuous).isClosed
+/-- Closed ball image defined by `a.f '' closedBall 0 1`. -/
 def closedBallImage := a.f '' closedBall 0 1
 lemma isClosed_closedBallImage [T2Space X] : IsClosed a.closedBallImage :=
     ((isCompact_closedBall (0 : E4) 1).image a.openEmbedding.continuous).isClosed
 def toPuncture : a.exterior → a.punctured := fun x => ⟨x.val, fun h => x.prop ⟨0,
   mem_ball_self zero_lt_one, (show x.val = a.f 0 from h).symm⟩⟩
+/-- The subset of `v` satisfying `1 ≤‖v‖`. -/
 abbrev modelExterior : Set E4 := {v|1 ≤‖v‖}
 def radialHomeomorph : (UnitSphere E4 × Ray)≃ₜ modelExterior where
- toFun x := ⟨ (1+x.2.val) • x.1.val, show 1 ≤ ‖(1+x.2.val) • x.1.val‖ by
+ toFun x := ⟨ (1 + x.2.val) • x.1.val, show 1 ≤ ‖(1 + x.2.val) • x.1.val‖ by
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (add_nonneg zero_le_one x.2.prop),
       RadialCollapse.norm_eq_one, mul_one]; exact le_add_of_nonneg_right x.2.prop⟩
  invFun y := (RadialCollapse.direction (show 0<‖y.val‖ from zero_lt_one.trans_le y.prop),
    ⟨‖y.val‖-1, (show 0 ≤‖y.val‖-1 from sub_nonneg.mpr y.prop)⟩)
  left_inv x := by
    apply Prod.ext <;> apply Subtype.ext
-   · change ‖(1+x.2.val) • x.1.val‖⁻¹ • (1+x.2.val) • x.1.val = x.1.val
+   · change ‖(1 + x.2.val) • x.1.val‖⁻¹ • (1 + x.2.val) • x.1.val = x.1.val
      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (add_pos_of_pos_of_nonneg zero_lt_one
        x.2.prop), RadialCollapse.norm_eq_one, mul_one,
        smul_smul, inv_mul_cancel₀ (add_pos_of_pos_of_nonneg zero_lt_one x.2.prop).ne', one_smul]
@@ -66,6 +72,7 @@ def radialHomeomorph : (UnitSphere E4 × Ray)≃ₜ modelExterior where
      (show 1 ≤ ‖_‖ from x.prop)).ne')
    apply Continuous.subtype_mk; fun_prop
 
+/-- Sends `x` to `⟨a.f x.val, a.mem_exterior_iff.mpr x.prop⟩`. -/
 def exteriorMap : modelExterior → a.exterior := fun x => ⟨a.f x.val, a.mem_exterior_iff.mpr x.prop⟩
 lemma exterior_openEmbedding : IsOpenEmbedding a.exteriorMap := by
  have h : IsEmbedding a.exteriorMap := (a.openEmbedding.isEmbedding.comp (IsEmbedding.subtypeVal

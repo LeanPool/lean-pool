@@ -52,7 +52,7 @@ def outerStrip (r δ : ℝ) : Set thickenedTorus :=
 lemma outerCylinder_eq : outerCylinder χ r δ = χ '' outerStrip r δ := by rw[outerCylinder,
   outerStrip, image_comp]
 
-lemma outerStrip_sub (i : 0<r) : outerStrip r δ ⊆ thickenedAxes δ :=
+lemma outerStrip_sub (i : 0 < r) : outerStrip r δ ⊆ thickenedAxes δ :=
  (TorusFactor.second.radialCylinder_thickenedAxes.mono_left ((closedBand_subset_halfOpen
    i).trans halfOpenBand_subset_closed)).image_subset
 lemma isCompact_outerStrip (r δ) : IsCompact (outerStrip r δ) :=
@@ -86,7 +86,7 @@ structure PairedExtensions (q : HeightTranslation) (χ : thickenedTorus → comp
     (r δ : ℝ) : Prop where
  adapted :∀ x ∈ outerStrip r δ, q.HeightChart χ x
  translatesNear : q.TranslatesNear (outerCylinder χ r δ) (outerCylinder χ r δ)
-lemma exists_pairedExtensions (d : CollarPair a b χ δ) (i : 0<r) :∃ q, PairedExtensions q χ r δ
+lemma exists_pairedExtensions (d : CollarPair a b χ δ) (i : 0 < r) :∃ q, PairedExtensions q χ r δ
   := by
  obtain ⟨q, h, z⟩ := exists_adapted_translation (d.chart.mono (outerStrip_sub i))
    (isCompact_outerStrip r δ) outerStrip_flat
@@ -97,12 +97,16 @@ def admissibleHeights (q : HeightTranslation) (χ : thickenedTorus → complexTw
     Set ℝ :=
  {η|∀ z ∈ outerStrip r δ, q.shift η (χ z) = χ (translateHeight η z)}
 
+/--
+Two sided heights defined by
+`Ioc 0 r ∩ {η|∀ i : Bool, signedValue η i ∈ admissibleHeights q χ r δ}`.
+-/
 def twoSidedHeights (q : HeightTranslation) (χ : thickenedTorus → complexTwoSpace) (r δ : ℝ) :
     Set ℝ :=
  Ioc 0 r ∩ {η|∀ i : Bool, signedValue η i ∈ admissibleHeights q χ r δ}
 
 variable {q : HeightTranslation}
-lemma small_twoSidedHeights (s : PairedExtensions q χ r δ) (i : 0<r) :
+lemma small_twoSidedHeights (s : PairedExtensions q χ r δ) (i : 0 < r) :
     twoSidedHeights q χ r δ ∈ 𝓝[>] 0 := by
  have h : admissibleHeights q χ r δ ∈ 𝓝 0 := (isCompact_outerStrip r
    δ).eventually_uniform_on_compact fun x m => (s.adapted x m).intertwinesTranslations
@@ -110,12 +114,13 @@ lemma small_twoSidedHeights (s : PairedExtensions q χ r δ) (i : 0<r) :
     filter_upwards[h, (continuous_neg.tendsto' _ _ neg_zero).eventually h] with η y z i
     cases i; exact z; exact y))
 
+/-- Translated second defined by `((1, z.1), toComplex (-z.2) η)`. -/
 def translatedSecond (η : ℝ) (z : unitCircle×ℝ) : thickenedTorus := ((1, z.1), toComplex (-z.2) η)
-lemma lift_thickenedAxes (i : 0<r) (h : |η| ≤ δ) :
+lemma lift_thickenedAxes (i : 0 < r) (h : |η| ≤ δ) :
     MapsTo (translatedSecond η) (cylinderOver (Icc r δ)) (thickenedAxes δ) :=
  fun z m => ⟨Or.inl rfl, by
    have t := i.trans_le m.2.1
-   change 0<z.2 at t
+   change 0 < z.2 at t
    simpa [translatedSecond, normalSquare, abs_of_pos t] using And.intro m.2.2 h⟩
 
 lemma lift_translateHeight (η z) : translatedSecond η z = translateHeight η

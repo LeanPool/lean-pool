@@ -80,7 +80,7 @@ theorem nabla_lower (K : ℝ) :
   linarith only [h, show 0 ≤ S * |K| * ‖nablaBlock θ k i x‖ by positivity]
 
 theorem recur_bound {w D C : ℝ} (hw : 0 ≤ w) (hD : 0 ≤ D) (x : ℕ → ℝ) (n : ℕ)
-    (h : ∀ j ≤ n, x j ≤ C) (hstep : ∀ j < n, w * x j ≤ D * (x j + x (j+1))) :
+    (h : ∀ j ≤ n, x j ≤ C) (hstep : ∀ j < n, w * x j ≤ D * (x j + x (j + 1))) :
     w ^ n * x 0 ≤ (2 * D) ^ n * C := by
   induction n generalizing x with
   | zero => simpa using h 0 le_rfl
@@ -92,8 +92,8 @@ theorem recur_bound {w D C : ℝ} (hw : 0 ≤ w) (hD : 0 ≤ D) (x : ℕ → ℝ
       _ ≤ D * ((2 * D) ^ n * C + (2 * D) ^ n * C) := by
         gcongr 2
         · exact ih x (fun j hj => h j (by omega)) (fun j hj => hstep j (by omega))
-        · exact ih (fun j => x (j+1)) (fun j hj => h _ (by omega))
-            (fun j hj => hstep (j+1) (by omega))
+        · exact ih (fun j => x (j + 1)) (fun j hj => h _ (by omega))
+            (fun j hj => hstep (j + 1) (by omega))
       _ = _ := by ring
 
 attribute [local instance] unitAddCircle_probability
@@ -118,7 +118,7 @@ theorem const_bound (v : TangentialFiber) (k : Freq) :
   · simp [hartleyCoefficient_cas, hk]
 
 theorem pair_add {u v : Tor3 → TangentialFiber} (hu : Continuous u) (hv : Continuous v)
-    (k : Freq) : pair3 (u+v) k = pair3 u k + pair3 v k := by
+    (k : Freq) : pair3 (u + v) k = pair3 u k + pair3 v k := by
   unfold pair3
   rw [hartleyCoefficient_add hu hv]
   rfl
@@ -130,7 +130,7 @@ theorem pair_smul (c : ℝ) (u : Tor3 → TangentialFiber)
   rfl
 
 theorem smooth_nabla (θ : TorusAngles) (i : Fin 3) {u : Tor3 → TangentialFiber} {n : ℕ∞}
-    (hu : Smooth (n+1) u) : Smooth n (nablaTangentialFiber θ i u) :=
+    (hu : Smooth (n + 1) u) : Smooth n (nablaTangentialFiber θ i u) :=
   (smooth_sliceDerivative hu i).add ((hu.of_le le_self_add).clm _)
 
 theorem continuous_boundary (θ : TorusAngles) {u : Tor3 → TangentialFiber} (hu : Smooth 1 u) :
@@ -142,7 +142,7 @@ theorem continuous_boundary (θ : TorusAngles) {u : Tor3 → TangentialFiber} (h
     0) (by simpa using hu)).continuous
 
 theorem covIter_succ (θ : TorusAngles) (i : Fin 3) (u : Tor3 → TangentialFiber) (j : ℕ) :
-    covIter θ i (j+1) u = nablaTangentialFiber θ i (covIter θ i j u) :=
+    covIter θ i (j + 1) u = nablaTangentialFiber θ i (covIter θ i j u) :=
   Function.iterate_succ_apply' _ _ _
 
 theorem smooth_cov (θ : TorusAngles) (i : Fin 3) {u : Tor3 → TangentialFiber} (hu : Smooth 4 u)
@@ -153,7 +153,7 @@ theorem smooth_cov (θ : TorusAngles) (i : Fin 3) {u : Tor3 → TangentialFiber}
   | succ j ih =>
     rw [covIter_succ]
     apply smooth_nabla
-    simpa using ih (n+1) (by omega)
+    simpa using ih (n + 1) (by omega)
 
 /-- Decay through order four from the clamp. -/
 theorem fourth (C K : ℝ) :

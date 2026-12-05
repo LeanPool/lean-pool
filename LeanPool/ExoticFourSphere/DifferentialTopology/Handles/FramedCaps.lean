@@ -24,12 +24,13 @@ lemma detSign_conj : detSign Complex.conjCLE.toContinuousLinearMap = -1 := by
  apply detSign_minus
  change Complex.conjAe.toLinearEquiv.toLinearMap.det < 0
  simp
-lemma exists_plane_isomorphism_of_sign (x:ℤˣ):∃M: ℂ →L[ℝ] ℂ, M.IsInvertible ∧ detSign M=x:=by
+lemma exists_plane_isomorphism_of_sign (x:ℤˣ):∃M: ℂ →L[ℝ] ℂ, M.IsInvertible ∧ detSign M = x:=by
  rcases Int.units_eq_one_or x with e|e
  · exact ⟨_, iso_one _, by rw[detSign_one, e]⟩
  exact ⟨_, ContinuousLinearMap.isInvertible_equiv, e ▸ detSign_conj⟩
 
 variable {f : ambientSelfMap} {V : Set complexTwoSpace}
+/-- The framed disk with `localDiffeoAt`, `image`. -/
 structure FramedDisk (f : ambientSelfMap) (V : Set complexTwoSpace) : Prop where
  localDiffeoAt :∀ z ∈ zeroSlice closedUnitDisk, LocalDiffeoAt f z
  image :∀ z,‖z‖<1 → diskMap f z ∈ V
@@ -102,7 +103,7 @@ lemma exists_framed_disk_in (o : IsOpen V)
    y.mapsTo_support (g x u)⟩⟩
 
 variable {r : ℝ}
-lemma localDiffeoAt_rescaled (f : ambientSelfMap) (a : 0<r)
+lemma localDiffeoAt_rescaled (f : ambientSelfMap) (a : 0 < r)
     (h :∀ x ∈ zeroSlice closedUnitDisk, LocalDiffeoAt f x ∧ f x ∈ V) :
     ∀ x ∈ zeroSlice (closedDisk r), LocalDiffeoAt (f ∘ radialScaling r⁻¹) x ∧
       (f ∘ radialScaling r⁻¹) x ∈ V := by
@@ -115,7 +116,7 @@ lemma localDiffeoAt_rescaled (f : ambientSelfMap) (a : 0<r)
 
 /-- Fill with the prescribed framing, keeping collar. -/
 lemma framedDisk_fill
-   (o : IsOpen V) (a : 0<r) (p : r ≤ 1)
+   (o : IsOpen V) (a : 0 < r) (p : r ≤ 1)
    (m : DiffeoOn f (zeroSlice (closedUnitAnnulus r))) (q : HasNullFrameLoop f)
    (w :∀ x ∈ closedUnitAnnulus r,‖x‖<1 → diskMap f x ∈ V)
    (t : TrivialBoundaryTransport V (f ∘ scaledCircle r)) :

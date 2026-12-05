@@ -39,6 +39,10 @@ abbrev constrainedAction : AffineAction (i.Group w) i.Configurations := i.action
 
 variable {w} (r : BoundaryTarget w)
 
+/--
+The constrained representation is
+`(i.representation.pull (i.gi w)).prod (r.representation.pull (i.gw w))`.
+-/
 abbrev constrainedRepresentation : SmoothRepresentation (i.Group w) (i.EquationSpace × r.Target) :=
   (i.representation.pull (i.gi w)).prod (r.representation.pull (i.gw w))
 
@@ -94,7 +98,7 @@ variable {p : BoundaryAction} {w : BoundarySubgroup p}
 
 /-- The condition `∀ t, ((fderiv ℝ row t) ∘L m.traceMap).IsFredholm`. -/
 def IncomingSpace.Admissible (m : IncomingSpace p) {D : Type} [NormedAddCommGroup D]
-    [NormedSpace ℝ D] [CompleteSpace D] (row : p.TraceSpace → D) :=
+    [NormedSpace ℝ D] (row : p.TraceSpace → D) :=
   ∀ t, ((fderiv ℝ row t) ∘L m.traceMap).IsFredholm
 
 namespace InteriorProblem
@@ -123,7 +127,7 @@ abbrev Positive (r : BoundaryTarget w) (row : p.TraceSpace → r.Target) (g : i.
     (i.equationWithTrace row) g
 
 /-- Abbreviation for `Yamabe.Degree.zeros (i.equationWithTrace row) U`. -/
-abbrev sol {D : Type} [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace D]
+abbrev sol {D : Type} [NormedAddCommGroup D]
     (row : p.TraceSpace → D) (U : Set i.Configurations) : Set i.Configurations :=
   Yamabe.Degree.zeros (i.equationWithTrace row) U
 

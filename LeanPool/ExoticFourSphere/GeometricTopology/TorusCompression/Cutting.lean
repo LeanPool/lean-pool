@@ -22,14 +22,18 @@ open scoped InvarianceOfDomain.Point TorusSubdivision
 noncomputable section
 variable {ι : Type} [Finite ι] {κ : ι → Type} [∀ i, Finite (κ i)] {q : TorusParametrization}
 
+/-- Attaching image defined by `p '' TorusEmbedding.solidTorus 1`. -/
 def attachingImage (p : TorusParametrization) := p '' TorusEmbedding.solidTorus 1
 lemma root_rim {x : SquareBoundary} {y : SquareBoundary} {r} (w : r ∈ Ioo 0 1) :
     radialPoint q x y r ∈ attachingImage q := mem_image_of_mem _ (cap_in (solidTorus_needle w))
 
 structure Cut (q : TorusParametrization) (ι : Type) where
+ /-- K of `Cut`, of type `Set ComplexPlanePair`. -/
  K : Set ComplexPlanePair
+ /-- Child embeddings of `Cut`, of type `ι → TorusParametrization`. -/
  childEmbeddings : ι → TorusParametrization
  compact : IsCompact K
+ /-- Boundary of `Cut`, of type `Set ComplexPlanePair`. -/
  boundary : Set ComplexPlanePair
  boundary_subset : boundary ⊆ K
  compact_boundary : IsCompact boundary
@@ -37,7 +41,9 @@ structure Cut (q : TorusParametrization) (ι : Type) where
  final_le i : attachingImage (childEmbeddings i) ⊆ K
  flavor i : Disjoint (attachingImage q) (attachingImage (childEmbeddings i))
  disjoint_roots : Pairwise (Disjoint on attachingImage ∘ childEmbeddings)
+/-- The condition `∀ i, Cut (a.childEmbeddings i) (κ i)`. -/
 abbrev ChildCuts {q} (a : Cut q ι) := ∀ i, Cut (a.childEmbeddings i) (κ i)
+/-- The compatible cuts with `top`. -/
 structure CompatibleCuts (a : Cut q ι) (b : ChildCuts (κ := κ) a) : Prop where
  fits i : a.K ∩ (b i).K ⊆ attachingImage (a.childEmbeddings i)
  top : Pairwise (Disjoint on fun i => (b i).K)
@@ -76,13 +82,22 @@ def CompatibleCuts.composeCuts : Cut q (Σ i, κ i) where
    exact (r.top h).mono ((b j).final_le k') ((b k).final_le v') -- fix
 
 namespace Cut
+/--
+The condition
+`∃ (θ ψ : SquareBoundary) (t : ℝ), t ∈ T.closedInterval ∧ x = radialPoint q θ ψ (d.r t)`.
+-/
 abbrev boundaryParametrization (q : TorusParametrization) {T : HeightInterval}
     (d : RadiusProfile T) (x : ComplexPlanePair) :=
     ∃ (θ ψ : SquareBoundary) (t : ℝ), t ∈ T.closedInterval ∧ x = radialPoint q θ ψ (d.r t)
 
 structure Realization (C : DisjointTori ι) {T} (d : RadiusProfile T) (a : Cut q ι) where
+ /-- Patch of `Realization`, of type `Set ComplexPlanePair`. -/
  patch : Set ComplexPlanePair
  patch_subset : patch ⊆ a.K
+ /--
+ Identification of `Realization`, of type
+ `CompactGraph (C.drilledTorus ×ˢ T.closedInterval) patch`.
+ -/
  identification : CompactGraph (C.drilledTorus ×ˢ T.closedInterval) patch
  attach x y s (h : s ∈ T.closedInterval) : identification.rel ((circlePoint x, y),
    s) (radialPoint q x y (d.r s))

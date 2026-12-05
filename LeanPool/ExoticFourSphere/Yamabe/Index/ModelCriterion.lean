@@ -30,8 +30,11 @@ variable {P : Manifolds.Bundle X SO4}
 
 /-- Vector bundle with local frames realizing a clutch. -/
 structure ClutchedBundle (sp : RoundGeometry P) (f : Sp1 → E ≃L[ℝ] E) where
+  /-- Bundle of `ClutchedBundle`, of type `VectorBundle X E`. -/
   bundle : VectorBundle X E
+  /-- North frame of `ClutchedBundle`, of type `X → E ≃L[ℝ] E`. -/
   northFrame : X → E ≃L[ℝ] E
+  /-- South frame of `ClutchedBundle`, of type `X → E ≃L[ℝ] E`. -/
   southFrame : X → E ≃L[ℝ] E
   smooth_north : bundle.SmoothFrameOn ⊤ northFrame sp.positiveChart.region
   smooth_south : bundle.SmoothFrameOn ⊤ southFrame sp.negativeChart.region
@@ -45,14 +48,17 @@ def coeff (sp : RoundGeometry P) (t : Spin4) (x : X) (ξ : Rn 4 →L[ℝ] ℝ) :
 
 /-- Realization of a model over a spherical manifold. -/
 structure Realization (m : SymbolModel E F) (sp : RoundGeometry P) where
+  /-- P of `Realization`, of type `ClutchedBundle sp m.sourceAction`. -/
   p : ClutchedBundle sp m.sourceAction
+  /-- Q of `Realization`, of type `ClutchedBundle sp m.targetAction`. -/
   q : ClutchedBundle sp m.targetAction
+  /-- The `σ` component of `Realization`, with type `X → (Rn 4 →L[ℝ] ℝ) → E → F`. -/
   σ : X → (Rn 4 →L[ℝ] ℝ) → E → F
   ell : EllipticSymbol p.bundle q.bundle σ
   pos : ∀ x ∈ sp.positiveChart.region, ∀ ξ v, σ x ξ (p.northFrame x v) =
-    q.northFrame x (m.symbol (coeff sp (sp.frame_pos x) x ξ) v)
+    q.northFrame x (m.symbol (coeff sp (sp.positiveFrame x) x ξ) v)
   neg : ∀ x ∈ sp.negativeChart.region, ∀ ξ v, σ x ξ (p.southFrame x v) =
-    q.southFrame x (m.symbol (coeff sp (sp.frame_neg x) x ξ) v)
+    q.southFrame x (m.symbol (coeff sp (sp.negativeFrame x) x ξ) v)
 
 /-- The model can be realized, with index `z`, on `sp`. -/
 def HasIndex (m : SymbolModel E F) (sp : RoundGeometry P) (z : ℤ) : Prop :=

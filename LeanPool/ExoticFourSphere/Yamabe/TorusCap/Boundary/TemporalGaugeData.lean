@@ -58,7 +58,7 @@ theorem mem_halfOpen {x : ℝ × Tor3} :
     x ∈ halfOpen side ↔ x.1 ∈ side.span (1/8) :=
   and_iff_left (mem_univ x.2)
 
-theorem slab_subset_span (side : Side) {w : ℝ} (hw : 1/8 < w) :
+theorem slab_subset_span (side : Side) {w : ℝ} (hw : 1 / 8 < w) :
     slab side ⊆ side.span w ×ˢ univ := by
   refine prod_mono ?_ Subset.rfl
   intro x hx
@@ -67,7 +67,7 @@ theorem slab_subset_span (side : Side) {w : ℝ} (hw : 1/8 < w) :
   | pos => exact ⟨hx.1, hx.2.trans_lt hw⟩
   | both => exact ⟨(neg_lt_neg hw).trans_le hx.1, hx.2.trans_lt hw⟩
 
-theorem slab_subset_domain {t : Tube X Tor3} (hw : 1/8 < t.width) :
+theorem slab_subset_domain {t : Tube X Tor3} (hw : 1 / 8 < t.width) :
     slab t.side ⊆ t.domain :=
   slab_subset_span t.side hw
 
@@ -89,7 +89,7 @@ theorem isCompactness_slab (side : Side) : IsCompact (slab side) := by
   cases side <;> exact isCompact_Icc
 
 theorem isCompactness_core [TopologicalSpace X] [Space X]
-    {t : Tube X Tor3} (ht : t.Regular) (hw : 1/8 < t.width) :
+    {t : Tube X Tor3} (ht : t.Regular) (hw : 1 / 8 < t.width) :
     IsCompact (core t) :=
   (isCompactness_slab _).image_of_continuousOn
     (ht.smoothOn.continuousOn.mono (slab_subset_domain hw))
@@ -113,11 +113,11 @@ theorem ud_halfOpen (side : Side) : UniqueDiffOnLeaves (halfOpen side) := by
   | pos => exact uniqueDiffOn_Ico _ _
   | both => exact uniqueDiffOn_Ioo _ _
 
-theorem halfOpen_subset_domain {t : Tube X Tor3} (hw : 1/8 < t.width) :
+theorem halfOpen_subset_domain {t : Tube X Tor3} (hw : 1 / 8 < t.width) :
     halfOpen t.side ⊆ t.domain :=
   halfOpen_subset_slab.trans (slab_subset_domain hw)
 
-theorem halfOpen_mem_nhdsWithin {t : Tube X Tor3} (hw : 1/8 < t.width) {x : ℝ × Tor3}
+theorem halfOpen_mem_nhdsWithin {t : Tube X Tor3} (hw : 1 / 8 < t.width) {x : ℝ × Tor3}
     (hx : x ∈ halfOpen t.side) :
     halfOpen t.side ∈ 𝓝[t.domain] x := by
   have he := t.shrink_domain (by norm_num) hw.le (z := x)
@@ -128,7 +128,7 @@ theorem halfOpen_mem_nhdsWithin {t : Tube X Tor3} (hw : 1/8 < t.width) {x : ℝ 
   exact fun _ hy => (t.shrink_domain (by norm_num) hw.le).mpr hy
 
 theorem isOpen_image_halfOpen [TopologicalSpace X] [Space X]
-    {t : Tube X Tor3} (ht : t.Regular) (hw : 1/8 < t.width) :
+    {t : Tube X Tor3} (ht : t.Regular) (hw : 1 / 8 < t.width) :
     IsOpen (t.embedding '' halfOpen t.side) :=
   (ht.shrink (by norm_num) hw.le).isOpen
 

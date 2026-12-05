@@ -18,10 +18,13 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
+/-- Lower pole defined by `⟨-Complex.I, by simp⟩`. -/
 def lowerPole : unitCircle := ⟨-Complex.I, by simp⟩
 def straightenedBoundary (r : ℝ) (x : unitCircle) : complexTwoSpace :=
     straightenParabola (scaledDiskChart r (circleInPlane x))
+/-- Axial coordinate defined by `(straightenedBoundary r x).1.re`. -/
 def axialCoordinate (r : ℝ) (x : unitCircle) : ℝ := (straightenedBoundary r x).1.re
+/-- Lower arc defined by `(straightenedBoundary r) ⁻¹' ball 0 δ`. -/
 def lowerArc (r δ : ℝ) : Set unitCircle := (straightenedBoundary r) ⁻¹' ball 0 δ
 
 @[fun_prop] lemma smoothAt_straightenedBoundary (r x) : SmoothAt (straightenedBoundary r) x := by
@@ -36,7 +39,7 @@ lemma straightenedBoundary_fst (r x) : (straightenedBoundary r x).1 =
  change toComplex (signedSigmoid (r • (circleInPlane x).1).re) (0 : ℂ).im = _
  simp [circleInPlane]
 lemma straightenedBoundary_snd (r x) : (straightenedBoundary r x).2 =
-    ((1-signedSigmoid (r*x.val.re)^2)*sigmoid (r*x.val.im) : ℝ) := by
+    ((1 - signedSigmoid (r*x.val.re)^2)*sigmoid (r*x.val.im) : ℝ) := by
  change toComplex ((planeToBigon (r • x.val)).im-(planeToBigon (r • x.val)).re^2) (0 : ℂ).re = _
  simp [planeToBigon]
 
@@ -60,17 +63,17 @@ lemma lowerPole_in (v:0<δ):∀ᶠr in atTop,lowerPole∈lowerArc r δ:=by
 
 variable {x : unitCircle}
 
-lemma realPart_eq_of_axialCoordinate_eq (p : 0<r) {y : unitCircle}
+lemma realPart_eq_of_axialCoordinate_eq (p : 0 < r) {y : unitCircle}
     (h : axialCoordinate r x = axialCoordinate r y) : x.val.re = y.val.re := by
  exact mul_left_cancel₀ p.ne' (by
     rw [axialCoordinate_eq, axialCoordinate_eq] at h; simpa using congr_arg inverseSignedSigmoid h)
-lemma im_neg_on_lowerArc (p : 0<r) (s : δ<1/4) (v : x ∈ lowerArc r δ) :
-    x.val.im<0 := by
+lemma im_neg_on_lowerArc (p : 0 < r) (s : δ<1/4) (v : x ∈ lowerArc r δ) :
+    x.val.im < 0 := by
  have w := mem_ball_zero_iff.mp v
  rw [Prod.norm_def, straightenedBoundary_fst, straightenedBoundary_snd] at w
  simp only [Complex.norm_real, Real.norm_eq_abs, max_lt_iff, abs_lt] at w
  obtain ⟨⟨l, h⟩,-, u⟩ := w
- have q : signedSigmoid (r*x.val.re)^2<1/4 := by nlinarith
+ have q : signedSigmoid (r*x.val.re)^2 < 1/4 := by nlinarith
  by_contra! t
  have i : sigmoid (r*x.val.im) ≥ 1/2 := by
    unfold sigmoid
@@ -78,11 +81,11 @@ lemma im_neg_on_lowerArc (p : 0<r) (s : δ<1/4) (v : x ∈ lowerArc r δ) :
    linarith [Real.one_le_exp_iff.mpr (mul_nonneg p.le t)]
  nlinarith
 
-lemma re_sq_add_im_sq (x : unitCircle) : x.val.re^2+x.val.im^2 = 1 := by
+lemma re_sq_add_im_sq (x : unitCircle) : x.val.re^2 + x.val.im^2 = 1 := by
  rw [pow_two, pow_two,←Complex.normSq_apply,←Complex.sq_norm, unitSphere.unit]; norm_num
 
-lemma axialCoordinate_injectiveOn_lowerArc {y : unitCircle} (a : x.val.im<0) (b : y.val.im<0)
-    (p : 0<r)
+lemma axialCoordinate_injectiveOn_lowerArc {y : unitCircle} (a : x.val.im < 0) (b : y.val.im < 0)
+    (p : 0 < r)
    (h : axialCoordinate r x = axialCoordinate r y) : x = y := by
  have := realPart_eq_of_axialCoordinate_eq p h
  have s := re_sq_add_im_sq x
@@ -90,21 +93,22 @@ lemma axialCoordinate_injectiveOn_lowerArc {y : unitCircle} (a : x.val.im<0) (b 
  refine Subtype.ext (Complex.ext this ?_)
  nlinarith [re_sq_add_im_sq y]
 
-def lowerSemicircle (u : ℝ) := radialDirection (toComplex u (-Real.sqrt (1-u^2)))
-@[fun_prop] lemma smoothAt_lowerSemicircle {u : ℝ} (h : u^2<1) : SmoothAt lowerSemicircle u := by
- have : 0<Real.sqrt (1-u^2) := Real.sqrt_pos.mpr <|sub_pos.mpr h
- have n : toComplex u (-Real.sqrt (1-u^2)) ≠ 0 := fun w =>
+/-- Lower semicircle defined by `radialDirection (toComplex u (-Real.sqrt (1 - u^2)))`. -/
+def lowerSemicircle (u : ℝ) := radialDirection (toComplex u (-Real.sqrt (1 - u^2)))
+@[fun_prop] lemma smoothAt_lowerSemicircle {u : ℝ} (h : u^2 < 1) : SmoothAt lowerSemicircle u := by
+ have : 0 < Real.sqrt (1 - u^2) := Real.sqrt_pos.mpr <|sub_pos.mpr h
+ have n : toComplex u (-Real.sqrt (1 - u^2)) ≠ 0 := fun w =>
    this.ne (neg_eq_zero.mp (congr_arg Complex.im w)).symm
  have t := sub_pos.mpr h
  unfold lowerSemicircle
  fun_prop (disch := first|assumption|positivity)
 
-lemma lowerSemicircle_at (w : x.val.im<0) : lowerSemicircle x.val.re = x := by
+lemma lowerSemicircle_at (w : x.val.im < 0) : lowerSemicircle x.val.re = x := by
  unfold lowerSemicircle
- rw[show 1-x.val.re^2 = x.val.im^2 from by linarith [re_sq_add_im_sq x], Real.sqrt_sq_eq_abs,
+ rw[show 1 - x.val.re^2 = x.val.im^2 from by linarith [re_sq_add_im_sq x], Real.sqrt_sq_eq_abs,
     abs_of_neg w, neg_neg, toComplex_pair, radialDirection_at]
 
-lemma axialCoordinate_lowerSemicircle (p : 0<r) (w : x.val.im<0) : LocalDiffeoAt
+lemma axialCoordinate_lowerSemicircle (p : 0 < r) (w : x.val.im < 0) : LocalDiffeoAt
     (axialCoordinate r) x := by
  let g : ℝ → unitCircle := fun t => lowerSemicircle (inverseSignedSigmoid t/r)
  have h (x) : inverseSignedSigmoid (axialCoordinate r x)/r = x.val.re
@@ -117,15 +121,15 @@ lemma axialCoordinate_lowerSemicircle (p : 0<r) (w : x.val.im<0) : LocalDiffeoAt
    exact (show SmoothAt (fun t => inverseSignedSigmoid t/r) (axialCoordinate r x) by fun_prop
      (disch := simp[p.ne'])).thenComp
     (smoothAt_lowerSemicircle (u := inverseSignedSigmoid (axialCoordinate r x)/r) ((h x).symm ▸
-      show x.val.re^2<1 from by
+      show x.val.re^2 < 1 from by
       nlinarith [re_sq_add_im_sq x]))
- filter_upwards [show ∀ᶠy:unitCircle in 𝓝 x,y.val.im<0 from
+ filter_upwards [show ∀ᶠy:unitCircle in 𝓝 x,y.val.im < 0 from
     (Complex.continuous_im.comp continuous_subtype_val).continuousAt.eventually (gt_mem_nhds w)]
       with y t
  show lowerSemicircle _ = y
  rw[h, lowerSemicircle_at t]
 
-lemma lowerArc_diffeoOn (p : 0<r) (s : δ<1/4) :
+lemma lowerArc_diffeoOn (p : 0 < r) (s : δ<1/4) :
     DiffeoOn (axialCoordinate r) (lowerArc r δ) :=
  ⟨fun _ v => axialCoordinate_lowerSemicircle p (im_neg_on_lowerArc p s v),
    fun _ v _ w => axialCoordinate_injectiveOn_lowerArc (im_neg_on_lowerArc p s v)

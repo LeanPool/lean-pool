@@ -28,7 +28,9 @@ variable {K U V : Set ComplexPlanePair} {p : TorusParametrization} {H : Invarian
 def bond (a : RadiusProfile I) :=
     CompactGraph.ofInjection isCompact_Icc a.r a.continuousOn (image_radius a) a.strictMonoOn.injOn
 
+/-- The interval map with `τ`, `strictMonoOn`, `continuousOn`, `image_eq`. -/
 structure IntervalMap (I T : HeightInterval) where
+ /-- The `τ` component of `IntervalMap`, with type `ℝ → ℝ`. -/
  τ : ℝ → ℝ
  strictMonoOn : StrictMonoOn τ I.closedInterval
  continuousOn : ContinuousOn τ I.closedInterval
@@ -113,7 +115,7 @@ def BandReplacement.changeRadius (e : BandReplacement p U H b δ) (g : RadiusCha
  (fun x v=> (g.preserves_set x).2 v) (fun _x _y _r v=>g.maps_radius _ _ _ (Ioo_subset_Icc_self
    (radius_mem b _ v)))
 
-def rescaleProfile (b : RadiusProfile I) (r : ℝ) (h : 0<r) (t : r ≤ 1) : RadiusProfile I where
+def rescaleProfile (b : RadiusProfile I) (r : ℝ) (h : 0 < r) (t : r ≤ 1) : RadiusProfile I where
  r s := r*b.r s; continuousOn := continuousOn_const.mul b.continuousOn; strictMonoOn _ _ _ _ i
    := mul_lt_mul_of_pos_left (b.strictMonoOn (by assumption) (by assumption) i) h
  pos := mul_pos h b.pos; bound := lt_of_lt_of_le (mul_lt_mul_of_pos_left b.bound h) (by simpa)

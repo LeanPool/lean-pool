@@ -22,10 +22,13 @@ noncomputable section
 namespace Yamabe.TorusCap.DiskBundle.SpinBundle
 open Manifolds
 
+/-- Abbreviation for `Disk × ℝ × ℝ`. -/
 abbrev UniversalCover := Disk × ℝ × ℝ
 
+/-- Cover projection defined by `(x.1, x.2.1, x.2.2)`. -/
 def coverProjection (x : UniversalCover) : DiskBundle := (x.1, x.2.1, x.2.2)
 
+/-- Cover section defined by `(x.1, circleLog x.2.1, circleLog x.2.2)`. -/
 def coverSection (x : DiskBundle) : UniversalCover := (x.1, circleLog x.2.1, circleLog x.2.2)
 
 theorem coverProjection_coverSection (x : DiskBundle) : coverProjection
@@ -34,7 +37,9 @@ theorem coverProjection_coverSection (x : DiskBundle) : coverProjection
 theorem coverProjection_surjective : Function.Surjective coverProjection := fun x =>
   ⟨coverSection x, coverProjection_coverSection x⟩
 
+/-- Deck a defined by `(x.1, x.2.1 + 1, x.2.2)`. -/
 def deckA (x : UniversalCover) : UniversalCover := (x.1, x.2.1 + 1, x.2.2)
+/-- Deck b defined by `(x.1, x.2.1, x.2.2 + 1)`. -/
 def deckB (x : UniversalCover) : UniversalCover := (x.1, x.2.1, x.2.2 + 1)
 
 theorem coverProjection_deckA : coverProjection ∘ deckA = coverProjection := by
@@ -56,6 +61,7 @@ theorem descend {G : Type} (f : UniversalCover → G) (hA : f ∘ deckA = f) (hB
   exact (congrArg pa.lift (coe_circleLog (coverProjection x).2.1)).trans
     (congrArg pb.lift (coe_circleLog (coverProjection x).2.2))
 
+/-- Base defined by `(u, 0, 0)`. -/
 def base (u : Disk) : UniversalCover := (u, 0, 0)
 
 private def ramp (t : ℝ) := (1 - Real.cos (Real.pi * t)) / 2
@@ -79,6 +85,7 @@ theorem slide_self (u : Disk) (t : ℝ) : slide u u t = u := by
   apply Subtype.ext
   rw [slide_val, ← add_smul, sub_add_cancel, one_smul]
 
+/-- The ray is `(slide u x.1 t, t * x.2.1, t * x.2.2)`. -/
 def ray (u : Disk) (x : UniversalCover) (t : ℝ) : UniversalCover :=
     (slide u x.1 t, t * x.2.1, t * x.2.2)
 
@@ -96,9 +103,12 @@ theorem ray_deckA (u : Disk) (t : ℝ) : ray u (deckA (base u)) t = (u, t, 0) :=
 theorem ray_deckB (u : Disk) (t : ℝ) : ray u (deckB (base u)) t = (u, 0, t) := by
   simp [ray, base, deckB, slide_self]
 
+/-- Path a defined by `coverProjection ∘ ray u (deckA (base u))`. -/
 def pathA (u : Disk) : ℝ → DiskBundle := coverProjection ∘ ray u (deckA (base u))
+/-- Path b defined by `coverProjection ∘ ray u (deckB (base u))`. -/
 def pathB (u : Disk) : ℝ → DiskBundle := coverProjection ∘ ray u (deckB (base u))
 
+/-- Origin defined by `⟨0, by simp⟩`. -/
 def origin : Disk := ⟨0, by simp⟩
 
 theorem base_origin : coverProjection (base origin) = core 0 := by
@@ -114,6 +124,7 @@ theorem pathB_origin : pathB origin = core ∘ CoreTorus.loopB := by
   rw [pathB, Function.comp_apply, ray_deckB, coverProjection, AddCircle.coe_zero]
   rfl
 
+/-- Edge defined by `⟨1, by simp⟩`. -/
 def edge : Disk := ⟨1, by simp⟩
 
 private theorem mid_edge (p : Slope) (y : Tor3) (hy : y 1 = 0) :
@@ -140,9 +151,11 @@ theorem pathB_edge (p : Slope) :
   rw [mid_edge _ _ (by simp)]
   simp [coverProjection]
 
+/-- The mer is `(tube p).centralSlice ∘ yLoop ![(p.nat : ℤ), -1, 0] 0`. -/
 def mer (p : Slope) : ℝ → DiskBundle :=
   (tube p).centralSlice ∘ yLoop ![(p.nat : ℤ), -1, 0] 0
 
+/-- Mer lift defined by `((mer p t).1, 0, 0)`. -/
 def merLift (p : Slope) (t : ℝ) : UniversalCover := ((mer p t).1, 0, 0)
 
 theorem merLift_one (p : Slope) : merLift p 1 = merLift p 0 := by simp [merLift, mer]

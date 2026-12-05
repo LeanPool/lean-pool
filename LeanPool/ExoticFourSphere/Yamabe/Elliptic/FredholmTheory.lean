@@ -61,9 +61,9 @@ theorem FirstOrder.mem_smoothKernel {u : X → V} :
 theorem FirstOrder.regularity_local {x : X} (hx : Inside x)
     (hinj : ∀ ξ, ξ ≠ 0 → Injective (σ x ξ))
     {m : ℕ} [HighOrder m] {u : X → V} :
-    P.MixedSection ⊤ (m+1) (fun (_ : ℝ) => u) 0 x →
-    Q.MixedSection ⊤ (m+1) (fun (_ : ℝ) => D u) 0 x →
-    P.MixedSection ⊤ (m+2) (fun (_ : ℝ) => u) 0 x :=
+    P.MixedSection ⊤ (m + 1) (fun (_ : ℝ) => u) 0 x →
+    Q.MixedSection ⊤ (m + 1) (fun (_ : ℝ) => D u) 0 x →
+    P.MixedSection ⊤ (m + 2) (fun (_ : ℝ) => u) 0 x :=
   by borelize X; exact Fredholm.regularity_local hD hP hQ hx hinj
 
 end
@@ -78,7 +78,7 @@ include hD hP hQ hinj
 
 /-- Regularity for a first-order operator with injective symbol. -/
 theorem FirstOrder.regularity {m : ℕ} [HighOrder m] {u : X → V} :
-    P.SmoothSection 1 u → Q.SobolevSection (m+1) (D u) → P.SobolevSection (m+2) u :=
+    P.SmoothSection 1 u → Q.SobolevSection (m + 1) (D u) → P.SobolevSection (m + 2) u :=
   by borelize X; exact Fredholm.regularity hD hP hQ hinj
 
 /-- Smooth regularity. -/
@@ -96,7 +96,7 @@ theorem FirstOrder.ker_finiteDimensional (m : ℕ) [HighOrder m] :
   by borelize X; exact Fredholm.ker_finiteDimensional hD hP hQ hinj m
 
 /-- Identify Sobolev kernel. -/
-theorem FirstOrder.mem_ker {m : ℕ} [HighOrder m] {u : P.SobolevSections (m+1)} :
+theorem FirstOrder.mem_ker {m : ℕ} [HighOrder m] {u : P.SobolevSections (m + 1)} :
     u ∈ (sobolevOperator m P Q D).ker ↔ u.val ∈ smoothKernel P D :=
   by borelize X; exact Fredholm.mem_ker hD hP hQ hinj
 
@@ -114,7 +114,7 @@ include hD hP hQ hbij
 
 /-- Regularity in the square case also at the lowest Sobolev level we consider. -/
 theorem FirstOrder.regularity_bijective {m : ℕ} [HighOrder m] {u : X → V} :
-    P.SmoothSection 1 u → Q.SobolevSection m (D u) → P.SobolevSection (m+1) u :=
+    P.SmoothSection 1 u → Q.SobolevSection m (D u) → P.SobolevSection (m + 1) u :=
   by borelize X; exact Fredholm.regularity_bijective hD hP hQ hbij
 
 theorem FirstOrder.isFredholm (m : ℕ) [HighOrder m] : (sobolevOperator m P Q D).IsFredholm :=
@@ -166,7 +166,7 @@ theorem FirstOrder.lap_fredholm (hD : FirstOrder P Q D σ) (hD' : FirstOrder Q P
 omit [Boundaryless X] in
 theorem FirstOrder.sobolevLaplacian_val (hD : FirstOrder P Q D σ) (hD' : FirstOrder Q P D' σ')
     (hP : P.Regular ⊤) (hQ : Q.Regular ⊤)
-    {m : ℕ} [HighOrder m] (t : ℝ) (u : P.SobolevSections (m+2)) :
+    {m : ℕ} [HighOrder m] (t : ℝ) (u : P.SobolevSections (m + 2)) :
     (sobolevLaplacian m P Q D D' t u).val = D' (D u) + t • u.val :=
   by borelize X; exact Fredholm.sobolevLaplacian_val_gen hD hD' hP hQ t u
 
@@ -175,14 +175,14 @@ section
 include hA
 
 omit [Boundaryless X] in
-theorem Adjoint.sobolevLaplacian_val {m : ℕ} [HighOrder m] (t : ℝ) (u : P.SobolevSections (m+2)) :
+theorem Adjoint.sobolevLaplacian_val {m : ℕ} [HighOrder m] (t : ℝ) (u : P.SobolevSections (m + 2)) :
     (sobolevLaplacian m P Q D D' t u).val = D' (D u) + t • u.val :=
   by borelize X; exact Fredholm.sobolevLaplacian_val hA t u
 
 include hinj
 
 theorem Adjoint.lap_regularity {m : ℕ} [HighOrder m] {t : ℝ} {u : X → V} :
-    P.SmoothSection 2 u → P.SobolevSection m (D' (D u) + t • u) → P.SobolevSection (m+2) u :=
+    P.SmoothSection 2 u → P.SobolevSection m (D' (D u) + t • u) → P.SobolevSection (m + 2) u :=
   by borelize X; exact Fredholm.lap_regularity hA hinj
 
 theorem Adjoint.lap_smooth {t : ℝ} {u : X → V} :
@@ -208,7 +208,7 @@ theorem Adjoint.lap_mem_range [MeasurableSpace X] [BorelSpace X]
   Fredholm.lap_mem_range hA hinj
 
 theorem Adjoint.lap_mem_ker_zero
-    {m : ℕ} [HighOrder m] {u : P.SobolevSections (m+2)} :
+    {m : ℕ} [HighOrder m] {u : P.SobolevSections (m + 2)} :
     u ∈ (sobolevLaplacian m P Q D D' 0).ker ↔ u.val ∈ smoothKernel P D :=
   by borelize X; exact Fredholm.lap_mem_ker_zero hA hinj
 

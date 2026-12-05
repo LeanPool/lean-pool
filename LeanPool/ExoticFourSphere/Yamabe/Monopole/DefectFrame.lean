@@ -28,31 +28,43 @@ open Complex (I)
 variable {X : Type} [TopologicalSpace X] [Space X]
   {E : Type} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- Abbreviation for `((1 : VectorBundle X V).forms n).SmoothSectionAt ⊤ σ x`. -/
 abbrev FormAt {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {n : ℕ} (σ : Form X V n) (x : X) : Prop :=
   ((1 : VectorBundle X V).forms n).SmoothSectionAt ⊤ σ x
 
 variable (X) in
 structure Frame where
+  /-- E of `Frame`, of type `Solder X E4`. -/
   e : Solder X E4
+  /-- The `α` component of `Frame`, with type `Form X ℝ 1`. -/
   α : Form X ℝ 1
+  /-- H of `Frame`, of type `X → ℝ`. -/
   h : X → ℝ
+  /-- N of `Frame`, of type `Form X ℂ 3`. -/
   N : Form X ℂ 3
+  /-- A of `Frame`, of type `X → E →L[ℝ] GaugeAlgebra`. -/
   A : X → E →L[ℝ] GaugeAlgebra
+  /-- G of `Frame`, of type `Form X GaugeAlgebra 2`. -/
   G : Form X GaugeAlgebra 2
+  /-- V of `Frame`, of type `X → Spinor`. -/
   v : X → Spinor
+  /-- U of `Frame`, of type `Form X Spinor 1`. -/
   U : Form X Spinor 1
 
 namespace Frame
 
 variable (f : Frame X)
 
+/-- The `W` construction given by `fun x => TwistedAlmostKahler.omega (f.e x)`. -/
 def W : Form X ℝ 2 :=
   fun x => TwistedAlmostKahler.omega (f.e x)
 
+/-- The `H` construction given by `fun x => f.h x • TwistedAlmostKahler.beta (f.e x)`. -/
 def H : Form X ℂ 2 :=
   fun x => f.h x • TwistedAlmostKahler.beta (f.e x)
 
+/-- The `F` construction used in `Frame`, with type `X → DualityComponents GaugeAlgebra`. -/
 def F : X → DualityComponents GaugeAlgebra :=
   f.e.sd f.G
 
@@ -65,12 +77,14 @@ def D (x : X) (p : E) : Spinor → Spinor :=
 def R (x : X) (p q : E) : Spinor → Spinor :=
   both (f.G x ![p,q]) (f.W x ![p,q])
 
+/-- The `u` construction used in `Frame`, with type `E →L[ℝ] Spinor`. -/
 def u (x : X) : E →L[ℝ] Spinor :=
   Alternating.to1 (f.U x)
 
 def w (x : X) (i : Fin 4) : Spinor :=
   f.u x (f.e.frame x i)
 
+/-- The frame identities at with `inv`, `sw`, `sh`, `sv`, `su`. -/
 structure FrameIdentitiesAt (x : X) : Prop where
   inv : (f.e x).IsInvertible
   sw : FormAt f.W x
@@ -83,9 +97,11 @@ structure FrameIdentitiesAt (x : X) : Prop where
   curv (p q) : f.R x p q (f.v x) = exteriorDerivative f.U x ![p,q] +
     (f.D x p (f.u x q) - f.D x q (f.u x p))
 
+/-- The `J₁` construction given by `fun x => curr₁ φ (f.W x) (f.H x) (f.v x) (f.U x)`. -/
 def J₁ (φ : Spinor → ℂ) : Form X ℝ 3 :=
   fun x => curr₁ φ (f.W x) (f.H x) (f.v x) (f.U x)
 
+/-- The `J₂` construction given by `fun x => curr₂ θ (f.W x) (f.v x) (f.U x)`. -/
 def J₂ (θ : Spinor → Spinor →L[ℝ] ℝ) : Form X ℝ 3 :=
   fun x => curr₂ θ (f.W x) (f.v x) (f.U x)
 

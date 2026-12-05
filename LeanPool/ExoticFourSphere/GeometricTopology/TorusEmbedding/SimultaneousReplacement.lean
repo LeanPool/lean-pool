@@ -24,6 +24,7 @@ variable {K U V : Set ComplexPlanePair} {p : TorusParametrization} {H : Invarian
   : HeightInterval} {δ : ℝ}
   {a : RadiusProfile I} {b : RadiusProfile T} {k : TorusSubdivision.IntervalSubdivision I}
 
+/-- Patch region defined by `q.K ∪ ⋃ i, q.supports i`. -/
 def BandReplacement.patchRegion (q : BandReplacement p U H a δ) := q.K ∪ ⋃ i, q.supports i
 
 namespace BandReplacement
@@ -100,9 +101,14 @@ lemma subinterval_subset (x : k.intervals) : x.val.closedInterval ⊆ I.closedIn
  (s := fun (p : HeightInterval) (_ : p ∈ k.intervals) => p.closedInterval) x.val x.prop).trans
    k.intervals_subset
 
+/-- The disjoint replacements with `disjoint`. -/
 structure DisjointReplacements (k : TorusSubdivision.IntervalSubdivision I)
     (p : TorusParametrization) (U : Set ComplexPlanePair) (H : InvariantCondition) (δ : ℝ)
     (a : RadiusProfile I) where
+ /--
+ The replacement of `DisjointReplacements`, with type
+ `BandReplacement p U H (restrictProfile a (subinterval_subset x)) δ`.
+ -/
  replacement (x : k.intervals) : BandReplacement p U H (restrictProfile a (subinterval_subset x)) δ
  disjoint : Pairwise (fun i j => Disjoint (replacement i).patchRegion (replacement j).patchRegion)
 

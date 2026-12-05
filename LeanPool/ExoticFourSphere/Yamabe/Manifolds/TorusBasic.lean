@@ -51,12 +51,12 @@ lemma diff_via_torus (f : UnitAddTorus ι → E) (x : UnitAddTorus ι) :
 lemma diff_coord_circle {x y : UnitAddCircle} (h : ‖y - x‖ < 1 / 2) :
     diff (coord x) y = ContinuousLinearMap.id ℝ _ := by
   have he : (fun v : ℝ => coord x (v + y)) =ᶠ[𝓝 0]
-      fun v => v + circleLog (y-x) := by
-    have hc : ContinuousAt (fun v => ‖v + circleLog (y-x)‖) 0 :=
+      fun v => v + circleLog (y - x) := by
+    have hc : ContinuousAt (fun v => ‖v + circleLog (y - x)‖) 0 :=
       (continuous_id.add continuous_const).norm.continuousAt
     filter_upwards [hc.eventually (gt_mem_nhds (a := 1/2) (by simpa using h))] with v hv
     rw [coord_circle, add_sub_assoc]
-    exact (by simpa [AddCircle.coe_add] using (circleLog_coe (x := v + circleLog (y-x)) hv))
+    exact (by simpa [AddCircle.coe_add] using (circleLog_coe (x := v + circleLog (y - x)) hv))
   refine (diff_via_circle _ _).trans (he.fderiv_eq.trans ?_)
   rw [fderiv_add_const, fderiv_fun_id]
 
@@ -68,8 +68,8 @@ lemma diff_circleLog {x : UnitAddCircle} (h : ‖x‖ < 1 / 2) :
 lemma diff_coord_torus {x y : UnitAddTorus ι} (h : ‖y - x‖ < 1 / 2) :
     diff (coord x) y = ContinuousLinearMap.id ℝ _ := by
   have he : (fun v : ι → ℝ => coord x (torusQuotient v + y)) =ᶠ[𝓝 0]
-      fun v => v + torusLog (y-x) := by
-    have hc : ContinuousAt (fun v => ‖v + torusLog (y-x)‖) 0 :=
+      fun v => v + torusLog (y - x) := by
+    have hc : ContinuousAt (fun v => ‖v + torusLog (y - x)‖) 0 :=
       (continuous_id.add continuous_const).norm.continuousAt
     filter_upwards [hc.eventually (gt_mem_nhds (a := 1/2) (by simpa using h))] with v hv
     rw [coord_torus, add_sub_assoc]
@@ -140,7 +140,7 @@ lemma smoothAt_coord_circle {x y : UnitAddCircle} (h : ‖y - x‖ < 1 / 2) : Sm
 
 lemma smoothAt_coord_torus {x y : UnitAddTorus ι} (h : ‖y - x‖ < 1 / 2) : SmoothAt n (coord x) y :=
   smoothAt_pi.mpr fun i =>
-    (smoothAt_coord_circle (x := x i) ((norm_le_pi_norm (y-x) i).trans_lt h)).comp_of_eq
+    (smoothAt_coord_circle (x := x i) ((norm_le_pi_norm (y - x) i).trans_lt h)).comp_of_eq
       (smooth_apply i y) rfl
 
 variable {X : Type*} [TopologicalSpace X] [Space X] {s : Set X} {x : X}

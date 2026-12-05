@@ -25,6 +25,7 @@ variable {G Q : Type} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
     [Group Q] [TopologicalSpace Q] [Space Q] [SmoothGroup Q] [Unparameterized Q]
     {q : G →G Q} (h : SmoothCover q)
 
+/-- Local section defined by `(h.inverse 1).choose`. -/
 public def localSection : Q → G := (h.inverse 1).choose
 
 omit [LieGroup G] [SmoothGroup Q] [Unparameterized Q] in
@@ -56,6 +57,7 @@ public def lieData : LieData Q :=
       rwa [ex]
     exp_add_smul a b x := by rw [Lie.exp_add_smul, map_mul] }
 
+/-- L group defined by `LieGroup.of h.lieData`. -/
 @[reducible, expose]
 public def lGroup : LieGroup Q := LieGroup.of h.lieData
 

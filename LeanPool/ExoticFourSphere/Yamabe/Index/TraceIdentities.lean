@@ -82,7 +82,7 @@ private lemma tracial (t : ℍ[ℝ] →ₗ[ℝ] ℝ) (tc : ∀ a b, t (a * b) = 
   let j : ℍ[ℝ] := ⟨0,0,1,0⟩
   let a : ℍ[ℝ] := ⟨0, 0, q.imK/2, -q.imJ/2⟩
   let b : ℍ[ℝ] := ⟨0, 0, 0, q.imI/2⟩
-  have h : q = q.re • 1 + (i*a-a*i) + (j*b-b*j) := by
+  have h : q = q.re • 1 + (i*a - a*i) + (j*b - b*j) := by
     ext <;> simp [i,j,a,b]
     ring
   conv_lhs => rw [h]

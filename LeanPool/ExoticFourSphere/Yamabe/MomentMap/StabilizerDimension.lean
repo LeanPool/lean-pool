@@ -337,6 +337,7 @@ theorem extend_injective (hr : ∀ x y : W, conj (pairing x y) = pairing x y)
   rw [hx, hy, hz, ht]
   rfl
 
+/-- The supported condition `∀ i, i ∉ fixedWeights t → v i = 0`. -/
 def supported (t : DiagonalSpace) (v : CoefficientSpace) : Prop :=
   ∀ i, i ∉ fixedWeights t → v i = 0
 

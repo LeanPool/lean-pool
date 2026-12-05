@@ -27,7 +27,7 @@ open Set unitInterval Module
 
 private theorem perturb {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [FiniteDimensional ℝ F] {f : E → F} (hf : Continuous f) (h : finrank ℝ E < finrank ℝ F) :
+ {f : E → F} (hf : Continuous f) (h : finrank ℝ E < finrank ℝ F) :
     ∃ r : C(E, Metric.sphere (0 : F) 1), ∀ x (y : Metric.sphere (0 : F) 1), f x = y → r x = y := by
   obtain ⟨g, hg, ha, -⟩ := hf.exists_contDiff_approx 1 (ε := fun _ => 1 / 4)
     continuous_const (fun _ => by norm_num)

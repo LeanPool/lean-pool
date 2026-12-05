@@ -61,12 +61,23 @@ lemma UnitBallBound.torque {θ : E →L[ℝ] E4} {n : Alternating E ℂ 3}
     simp [TwistedAlmostKahler.apply_frame _ hi]
   have entry (i : Fin 4) : ‖TwistedAlmostKahler.wedgeCoefficients θ n i‖ ≤ C := by
     rw [TwistedAlmostKahler.wedgeCoefficients_entries _ _ hi]
-    fin_cases i <;> simp <;> apply hn <;> intro j <;> fin_cases j <;> exact unit _
+    let e := TwistedAlmostKahler.frame θ
+    have bound (i j k : Fin 4) : ‖n ![e i, e j, e k]‖ ≤ C := by
+      apply hn
+      intro l
+      fin_cases l <;> exact unit _
+    fin_cases i
+    · change ‖-n ![e 1, e 2, e 3]‖ ≤ C
+      simpa only [norm_neg] using bound 1 2 3
+    · exact bound 0 2 3
+    · change ‖-n ![e 0, e 1, e 3]‖ ≤ C
+      simpa only [norm_neg] using bound 0 1 3
+    · exact bound 0 1 2
   apply le_of_sq_le_sq _ (mul_nonneg (by norm_num) hn.nonneg)
   rw [EuclideanSpace.norm_sq_eq]
   refine le_trans (Finset.sum_le_sum (g := fun _ => C^2) fun i _ =>
     pow_le_pow_left₀ (norm_nonneg _) (entry i) 2) ?_
-  simp
+  simp only [Finset.card_univ, Finset.sum_const, Fintype.card_fin, Nat.cast_ofNat, nsmul_eq_mul]
   exact le_of_eq (by ring)
 
 namespace SignedCalibration

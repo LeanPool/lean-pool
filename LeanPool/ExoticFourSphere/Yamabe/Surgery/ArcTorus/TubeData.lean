@@ -110,6 +110,7 @@ def radius : ℝ := Classical.epsilon TubeConditions
 theorem radius_spec (h : ∃ r, TubeConditions r) : TubeConditions radius :=
   Classical.epsilon_spec h
 
+/-- Abbreviation for `tubeDomain radius`. -/
 abbrev zone := tubeDomain radius
 
 end Yamabe.Surgery.ArcTorus

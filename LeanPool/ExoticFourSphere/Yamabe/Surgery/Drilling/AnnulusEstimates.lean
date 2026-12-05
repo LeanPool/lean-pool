@@ -26,23 +26,29 @@ open scoped Real
 
 namespace Yamabe.Surgery.Drilling.HolonomyTransfer
 
+/-- Abbreviation for `ℝ × (Fin 3 → ℝ)`. -/
 abbrev Vec := ℝ × (Fin 3 → ℝ)
+/-- Abbreviation for `Vec →L[ℝ] E4`. -/
 abbrev Response := Vec →L[ℝ] E4
 
+/-- Concat defined by `E4.mk u.re u.im w.1 w.2`. -/
 def concat (u : ℂ) (w : ℝ × ℝ) : E4 := E4.mk u.re u.im w.1 w.2
 
 lemma concat_sq (u : ℂ) (w : ℝ × ℝ) : ‖concat u w‖^2 = ‖u‖^2 + sqr w := by
   rw [Rn.norm_sq_eq_sum, Fin.sum_univ_four, Complex.sq_norm, Complex.normSq_apply]
   simp [concat, sqr]; ring
 
+/-- Ang defined by `(0, Pi.single i 1)`. -/
 def ang (i : Fin 3) : Vec := (0, Pi.single i 1)
 
+/-- The ann basis is `(Fin.consEquivL ℝ (fun _ : Fin 4 => ℝ)).symm`. -/
 def annBasis : (Fin 4 → ℝ) ≃L[ℝ] Vec :=
   (Fin.consEquivL ℝ (fun _ : Fin 4 => ℝ)).symm
 
 def signedJac (S : Response) : ℝ :=
   (E4.equiv.toContinuousLinearMap ∘L S ∘L annBasis.toContinuousLinearMap).toLinearMap.det
 
+/-- Jac defined by `|signedJac S|`. -/
 def jac (S : Response) : ℝ := |signedJac S|
 
 private lemma block_det (A : Matrix (Fin 4) (Fin 4) ℝ)
@@ -52,6 +58,7 @@ private lemma block_det (A : Matrix (Fin 4) (Fin 4) ℝ)
   simp [a, b, c, d, Matrix.det_fin_three, show (1 : Fin 4).succAbove 2 = 3 from rfl]
   ring
 
+/-- The block condition `∀ v, S v = concat (N v.1 (v.2 0)) (T (v.2 0 / 2 + v.2 1) (v.2 2))`. -/
 def Block (N : ℝ → ℝ → ℂ) (T : ℝ → ℝ → ℝ × ℝ) (S : Response) : Prop :=
   ∀ v, S v = concat (N v.1 (v.2 0)) (T (v.2 0 / 2 + v.2 1) (v.2 2))
 
@@ -90,6 +97,10 @@ lemma Block.ang_sq (h : Block N T S) (h0 : N 0 0 = 0) {i : Fin 3} (hi : i ≠ 0)
 def AlmostKahlerBlock (P : CornerProfile) (R r : ℝ) (z : ℂ) :=
   Block (normal P r z) (short P R r z)
 
+/--
+The distortion condition
+`∀ i : Fin 3, i ≠ 0 → r * ‖S (1,0)‖^2 * ‖S (ang i)‖^2 ≤ exp (0.79 * R) * jac S`.
+-/
 def Distortion (R r : ℝ) (S : Response) : Prop :=
   ∀ i : Fin 3, i ≠ 0 →
     r * ‖S (1,0)‖^2 * ‖S (ang i)‖^2 ≤ exp (0.79 * R) * jac S
@@ -194,7 +205,7 @@ lemma lifted_dp (R r dr vx vy : ℝ) (eA eNY : ℂ) :
       k R • (z * Complex.mk dr (π*r*vx)) := by
   simp only
   rw [show Complex.mk dr (π*r*vx) = Complex.mk dr (2*π*r*(-vy)) +
-        ↑(2*π) * Complex.I * (r:ℂ) * ((vx/2+vy:ℝ):ℂ) from ?_]
+        ↑(2*π) * Complex.I * (r:ℂ) * ((vx/2 + vy:ℝ):ℂ) from ?_]
   · rw [Complex.real_smul]
     ring
   · apply Complex.ext <;> simp

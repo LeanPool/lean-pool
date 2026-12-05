@@ -23,7 +23,7 @@ open Manifolds
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {m n : ℕ}
 
-def complexWedge (a : Alternating E ℂ m) (b : Alternating E ℂ n) : Alternating E ℂ (m+n) :=
+def complexWedge (a : Alternating E ℂ m) (b : Alternating E ℂ n) : Alternating E ℂ (m + n) :=
   Alternating.wedge (ContinuousLinearMap.mul ℝ ℂ) a b
 
 scoped infixl:70 " ⋏ᵣ " => Alternating.scalarWedge

@@ -104,6 +104,10 @@ variable {I : Type}
 namespace TowerFamily
 variable {G : TowerFamily I V}
 
+/--
+The compatible extensions with `disjoint`, `admissible`, `compatible`, `avoidsBase`,
+`pairwiseDisjoint`.
+-/
 structure CompatibleExtensions (G : TowerFamily I V) (a : G.Terminal → Tower) : Prop where
   disjoint : G.PairwiseDisjoint
   admissible :∀ i, (a i).Admissible
@@ -111,6 +115,7 @@ structure CompatibleExtensions (G : TowerFamily I V) (a : G.Terminal → Tower) 
   avoidsBase :∀ i, (a i).interiorSupport ⊆ V\G.support
   pairwiseDisjoint : Pairwise (fun i j => Disjoint (a i).interiorSupport (a j).interiorSupport)
 
+/-- Extension at defined by `a ⟨i, j⟩`. -/
 def extensionAt (a : G.Terminal → Tower) (i : I) (j : (G i).tower.Terminal) := a ⟨i, j⟩
 
 namespace CompatibleExtensions

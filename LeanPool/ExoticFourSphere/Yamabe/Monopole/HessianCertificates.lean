@@ -52,6 +52,7 @@ abbrev RealCoefficient := Option DyadicInterval
 /-- Cnat defined by `some ⟨Nat.mul k denominator, 0, 0⟩`. -/
 def cnat (k : Nat) : RealCoefficient := some ⟨Nat.mul k denominator, 0, 0⟩
 
+/-- The cneg given by `match a with | none => none | some a => some a.neg`. -/
 def cneg (a : RealCoefficient) : RealCoefficient :=
   match a with
   | none => none
@@ -102,6 +103,7 @@ noncomputable def add : Form → Form → Form :=
 noncomputable def smulBall (b : DyadicInterval) : Form → Form :=
   Form.rec (motive := fun _ => Form) nil (fun i j c _ => .cons i j (b.mulRaw c))
 
+/-- The scalar action given by `match a with | none => nil | some a => f.smulBall a`. -/
 noncomputable def smul (a : RealCoefficient) (f : Form) : Form :=
   match a with
   | none => nil
@@ -244,8 +246,8 @@ def xr (w : W) : Form := .linear (idx w)
 def xi (w : W) : Form := .linear (20 + idx w)
 
 def opp : W → W
-  | .inl (a, b, c) => .inl (1-a, 1-b, 1-c)
-  | .inr (a, s, d) => .inr (1-a, 2-s, 1-d)
+  | .inl (a, b, c) => .inl (1 - a, 1 - b, 1 - c)
+  | .inr (a, s, d) => .inr (1 - a, 2 - s, 1 - d)
 def js : W → RealCoefficient
   | .inl (a, b, c) => cmul (cmul (cneg (sgn a)) (sgn b)) (sgn c)
   | .inr (a, s, _) => cmul (cneg (sgn a)) (if s = 1 then cneg (cnat 1) else cnat 1)
@@ -269,13 +271,17 @@ def stab : Center → W → Int
   | .reg => ev 0 0 0 0
   | .plus => ev 1 0 1 (-1)
   | .minus => ev 1 0 1 1
+/--
+The tilt given by
+`let n := (stab s w).natAbs if (grade s w).natAbs = 3 then n else -(n : Int)`.
+-/
 def tilt (s : Center) (w : W) : Int :=
   let n := (stab s w).natAbs
   if (grade s w).natAbs = 3 then n else -(n : Int)
 
 def cint : Int → RealCoefficient
   | .ofNat k => cnat k
-  | .negSucc k => cneg (cnat (k+1))
+  | .negSucc k => cneg (cnat (k + 1))
 
 noncomputable section
 
@@ -286,6 +292,7 @@ def sum₃ (u : Fin 3 → Form) : Form := (u 0).add ((u 1).add (u 2))
 def sumW (u : W → Form) : Form :=
   (sum₂ fun i => sum₂ fun j => sum₂ fun k => u (.inl (i, j, k))).add
   (sum₂ fun i => sum₃ fun s => sum₂ fun h => u (.inr (i, s, h)))
+/-- The sum a is `(sum₃ fun k => sum₃ fun h => u (.inl (k, h))).add (u (.inr ()))`. -/
 def sumA (u : A → Form) : Form :=
   (sum₃ fun k => sum₃ fun h => u (.inl (k, h))).add (u (.inr ()))
 
@@ -303,6 +310,7 @@ def xji (w : W) : Form := (xi (opp w)).neg.smul (js w)
 def dmHalfSq (v : W → ComplexInterval) : Form := (conjDotR v xr xi).sq
 /-- Tangent sq defined by `(conjDotI v xr xi).sq`. -/
 def tangentSq (v : W → ComplexInterval) : Form := (conjDotI v xr xi).sq
+/-- The dn half sq is `(conjDotR v xjr xji).sq.add (conjDotI v xjr xji).sq`. -/
 def dnHalfSq (v : W → ComplexInterval) : Form :=
   (conjDotR v xjr xji).sq.add (conjDotI v xjr xji).sq
 

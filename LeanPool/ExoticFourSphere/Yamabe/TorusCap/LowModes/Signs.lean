@@ -60,8 +60,8 @@ private theorem endpoint {x : ℝ} {k : ℤ} (hx : x ∈ Set.Icc (k : ℝ) ((k :
     (hr : ∃ n : ℤ, x = n) : x = k ∨ x = (k : ℝ) + 1 := by
   obtain ⟨n,rfl⟩ := hr
   have h₁ : k ≤ n := by exact_mod_cast hx.1
-  have h₂ : n ≤ k+1 := by exact_mod_cast hx.2
-  exact_mod_cast (show n = k ∨ n = k+1 from by omega)
+  have h₂ : n ≤ k + 1 := by exact_mod_cast hx.2
+  exact_mod_cast (show n = k ∨ n = k + 1 from by omega)
 
 private theorem displacement {x y : ℝ} {k : ℤ}
     (hx : x ∈ Set.Icc (k : ℝ) ((k : ℝ) + 1)) (hr : ∃ n : ℤ, x = n)
@@ -132,7 +132,7 @@ private theorem lows_iff {t : TorusAngles} (ht : t ∈ alcove) (a : Axis) :
 
 public theorem lows_displacement {r t : TorusAngles} (hr : r ∈ alcove) (ht : t ∈ alcove)
     {a : Axis} (ha : a ∈ axes r) :
-    a ∈ lows r ↔ a.eval (t-r) < 0 ∨ (a.eval (t-r) = 0 ∧ a ∈ lows t) := by
+    a ∈ lows r ↔ a.eval (t - r) < 0 ∨ (a.eval (t - r) = 0 ∧ a ∈ lows t) := by
   rw [lows_iff hr, lows_iff ht, map_sub]
   exact displacement (axis_bounds hr a) (mem_axes_eval.mp ha) (axis_bounds ht a)
 
@@ -149,7 +149,7 @@ public theorem minus_displacement {r t : TorusAngles} {c : Chamber} (hr : r ∈ 
     (ht : t ∈ c.cell)
     {j : Weight} (hj : j ∈ r.res) :
     j ∈ r.res \ c.plus r ↔
-      j.eval (t-r) < 0 ∨ (j.eval (t-r) = 0 ∧ j ∈ t.res \ c.plus t) := by
+      j.eval (t - r) < 0 ∨ (j.eval (t - r) = 0 ∧ j ∈ t.res \ c.plus t) := by
   rw [minus_iff hr, minus_iff ht, map_sub]
   exact displacement (hr.2 j) (TorusAngles.mem_res.mp hj) (ht.2 j)
 
@@ -159,7 +159,7 @@ public theorem exists_strict {t : TorusAngles} {c : Chamber} (ht : t ∈ c.cell)
   obtain ⟨s, hs⟩ := c.inhabited_cell
   have hs' : s ∈ alcove :=
     ⟨fun i => ⟨(hs.1.1 i).1.le, (hs.1.1 i).2.le⟩, hs.1.2.1.le, hs.1.2.2.le⟩
-  refine ⟨s-t, ?_, ?_⟩
+  refine ⟨s - t, ?_, ?_⟩
   · intro a ha h
     exact not_lt.mp (fun hneg => h ((lows_displacement ht.1 hs' ha).mpr (Or.inl hneg)))
   · intro j hj h

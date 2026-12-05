@@ -136,14 +136,14 @@ theorem taylor_of_tendsto [l.NeBot]
   · intro k hk x hx
     have hk' : (k : ℕ∞) < n := by exact_mod_cast hk
     refine hasFDerivWithinAt_of_tendsto (l := l)
-      (f := fun i y => p i y k) (D := fun i y => (p i y (k+1)).curryLeft)
+      (f := fun i y => p i y k) (D := fun i y => (p i y (k + 1)).curryLeft)
       hx (hc x hx) ?_ ?_ ?_
     · filter_upwards [tendsto_fst.eventually hd, tendsto_snd self_mem_nhdsWithin] with z hz hz'
       exact hz.fderivWithin k hk z.2 hz'
     · filter_upwards [self_mem_nhdsWithin] with y hy
       exact hq' k hk'.le y hy
-    · let e := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k+1) => E) F
-      have hk'' : ↑(k+1) ≤ n := (ENat.add_one_le_iff (by simp)).mpr hk'
+    · let e := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) => E) F
+      have hk'' : ↑(k + 1) ≤ n := (ENat.add_one_le_iff (by simp)).mpr hk'
       exact (e.continuous.tendsto _).comp (hq _ hk'' x hx)
   · intro k hk
     exact continuousOn_of_tendsto (hq k (by exact_mod_cast hk))
@@ -166,24 +166,24 @@ theorem finiteDimensional_cmlm (k : ℕ) : FiniteDimensional ℝ (E [×k]→L[�
   induction k with
   | zero => exact (continuousMultilinearCurryFin0 ℝ E F).symm.toLinearEquiv.finiteDimensional
   | succ k ih =>
-    let e := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k+1) => E) F
+    let e := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) => E) F
     exact e.symm.toLinearEquiv.finiteDimensional
 
 private theorem ultra_tendsto
     {p : I → E → FormalMultilinearSeries ℝ E F}
     (hc : ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, t ⊆ s ∧ Convex ℝ t)
     (hd : ∀ᶠ i in l, HasFTaylorSeriesUpToOn (n + 1 : ℕ∞) (f i) (p i) s)
-    (hb : ∀ k : ℕ, ↑k ≤ n+1 → ∀ x ∈ s,
+    (hb : ∀ k : ℕ, ↑k ≤ n + 1 → ∀ x ∈ s,
       ∃ C, ∀ᶠ z in l ×ˢ 𝓝[s] x, ‖p z.1 z.2 k‖ ≤ C)
     (U : Ultrafilter I) (hU : ↑U ≤ l) (k : ℕ) (hk : ↑k ≤ n) (x : E) (hx : x ∈ s) :
     Tendsto (fun z => p z.1 z.2 k) ((U : Filter I) ×ˢ 𝓝[s] x)
       (𝓝 (limUnder (U : Filter I) (fun i => p i x k))) := by
-  have hk' : ((k+1 : ℕ) : ℕ∞) ≤ n+1 := by exact_mod_cast (add_le_add_left hk 1)
-  have hk'' : (k : ℕ∞) < n+1 := (ENat.add_one_le_iff (by simp)).mp hk'
+  have hk' : ((k + 1 : ℕ) : ℕ∞) ≤ n + 1 := by exact_mod_cast (add_le_add_left hk 1)
+  have hk'' : (k : ℕ∞) < n + 1 := (ENat.add_one_le_iff (by simp)).mp hk'
   obtain ⟨B, hB⟩ := hb k hk''.le x hx
-  obtain ⟨C, hC⟩ := hb (k+1) hk' x hx
+  obtain ⟨C, hC⟩ := hb (k + 1) hk' x hx
   apply tendsto_prod_of_bounded_deriv (f := fun i y => p i y k)
-    (D := fun i y => (p i y (k+1)).curryLeft) (C := C) hx (hc x hx)
+    (D := fun i y => (p i y (k + 1)).curryLeft) (C := C) hx (hc x hx)
   · filter_upwards [(tendsto_fst.mono_right hU).eventually hd,
       tendsto_snd self_mem_nhdsWithin] with z hz hz'
     exact hz.fderivWithin k (by exact_mod_cast hk'') z.2 hz'
@@ -200,7 +200,7 @@ theorem tendsto_iterated_of_bounded [l.NeBot]
     (hc : ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, t ⊆ s ∧ Convex ℝ t)
     (hd : ∀ᶠ i in l, ContDiffOn ℝ (n + 1 : ℕ∞) (f i) s)
     (hp : ∀ x ∈ s, Tendsto (fun i => f i x) l (𝓝 (g x)))
-    (hb : ∀ k : ℕ, ↑k ≤ n+1 → ∀ x ∈ s,
+    (hb : ∀ k : ℕ, ↑k ≤ n + 1 → ∀ x ∈ s,
       ∃ C, ∀ᶠ z in l ×ˢ 𝓝[s] x, ‖iteratedFDerivWithin ℝ k (f z.1) s z.2‖ ≤ C) :
     ContDiffOn ℝ n g s ∧
       ∀ k : ℕ, ↑k ≤ n → ∀ x ∈ s,
@@ -209,7 +209,7 @@ theorem tendsto_iterated_of_bounded [l.NeBot]
   let p (i : I) := ftaylorSeriesWithin ℝ (f i) s
   let q (U : Ultrafilter I) (x : E) : FormalMultilinearSeries ℝ E F :=
     fun k => limUnder (U : Filter I) (fun i => p i x k)
-  have htp : ∀ᶠ i in l, HasFTaylorSeriesUpToOn (n+1 : ℕ∞) (f i) (p i) s :=
+  have htp : ∀ᶠ i in l, HasFTaylorSeriesUpToOn (n + 1 : ℕ∞) (f i) (p i) s :=
     hd.mono fun _ hi => hi.ftaylorSeriesWithin hu
   have hlim := ultra_tendsto hc htp hb
   have htq (U : Ultrafilter I) (hU : ↑U ≤ l) : HasFTaylorSeriesUpToOn n g (q U) s := by

@@ -20,13 +20,18 @@ namespace DifferentialTopology.Handles
 
 namespace TowerStage
 variable {m : StageType}
+/-- The inserted sites is `(q p).surface.sites`. -/
 abbrev insertedSites (q : ScaledDisk → TowerStage m) (p : ScaledDisk) : HandleSites :=
     (q p).surface.sites
 abbrev assembledSites (T : HandleSites) (q : ScaledDisk → TowerStage m) :=
     T.assemble (insertedSites q)
+/-- The base framing is `(assembledSites T q).ambientSurface × ℂ → complexTwoSpace`. -/
 abbrev BaseFraming (T : HandleSites) (q : ScaledDisk → TowerStage m) :=
     (assembledSites T q).ambientSurface × ℂ → complexTwoSpace
 
+/--
+The framed attachments with `chart`, `frameLoop`, `boundaryMatches`, `avoidsBase`, `disjoint`.
+-/
 structure FramedAttachments (T : HandleSites) (q : ScaledDisk → TowerStage m)
     (f : ambientSelfMap) : Prop where
     chart : DiffeoOn f (zeroSlice T.puncturedDisk)
@@ -39,6 +44,10 @@ namespace FramedAttachments
 variable {T : HandleSites} {q : ScaledDisk → TowerStage m} {p : ScaledDisk} {f : ambientSelfMap}
    {w : BaseFraming T q}
 
+/--
+The matches base condition
+`MatchesGerms (assembledSites T q).thickenedBase (zeroSlice T.puncturedDisk) f w`.
+-/
 def MatchesBase (f : ambientSelfMap) (w : BaseFraming T q) : Prop :=
     MatchesGerms (assembledSites T q).thickenedBase (zeroSlice T.puncturedDisk) f w
 
@@ -118,6 +127,7 @@ lemma exists_matching_frame_on
    exact e₁.filter_mono (nhdsSet_mono
      (fun _ h => Or.inr (mem_iUnion₂.mpr ⟨_, z, h⟩)))
 
+/-- The compatible charts with `agreesOnBase`, `agreesOnInsertions`. -/
 structure CompatibleCharts (T : HandleSites) (q : ScaledDisk → TowerStage m)
     (f : ambientSelfMap) (w : BaseFraming T q) : Prop where
    agreesOnBase : MatchesBase f w

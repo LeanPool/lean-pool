@@ -85,6 +85,7 @@ instance : Inhabited Pants :=
   ⟨⟨0, half0, height false 0, false, rfl⟩⟩
 
 open Classical in
+/-- The basic given by `if hx : x ∈ half then ⟨x, hx, height b x, b, rfl⟩ else default`. -/
 @[expose] def basic (b : Bool) (x : B) : Pants :=
   if hx : x ∈ half then ⟨x, hx, height b x, b, rfl⟩ else default
 

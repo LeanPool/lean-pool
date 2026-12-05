@@ -322,7 +322,7 @@ public theorem penalty_eq_zero {m : DualityComponents GaugeAlgebra} (hχ : 0 ≤
 moment coercivity suffices with unit penalty. -/
 public theorem core_far {m : DualityComponents GaugeAlgebra} {a x : ℝ} (ha : 0 < a) (hx : 1 ≤ x)
     (hfar : 3 / a ≤ x) (hχ : 0 ≤ χ) (hm : a * x ^ 2 ≤ ‖m‖) :
-    (x+1)^2 ≤ core x m 0 + penalty m χ := by
+    (x + 1)^2 ≤ core x m 0 + penalty m χ := by
   have hx₀ : 0 ≤ x := zero_le_one.trans hx
   have h : 3*x ≤ ‖m‖ := by
     linear_combination x*((div_le_iff₀ ha).mp hfar) + hm

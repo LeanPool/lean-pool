@@ -20,10 +20,12 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 structure FramedCircle where
+  /-- Chart of `FramedCircle`, of type `ambientSelfMap`. -/
   chart : ambientSelfMap
   diffeoOn : DiffeoOn chart attachingCircle
   nullFrameLoop : HasNullFrameLoop chart
 
+/-- Same boundary germ defined by `p=ᶠ[𝓝ˢ attachingCircle]q`. -/
 def SameBoundaryGerm (p q:ambientSelfMap): Prop:=p=ᶠ[𝓝ˢ attachingCircle]q
 variable {f g h : ambientSelfMap}
 
@@ -48,7 +50,9 @@ lemma SameBoundaryGerm.image_attachingCircle_eq (a : SameBoundaryGerm f g) :
 namespace FramedCircle
 variable {g p : FramedCircle}
 
+/-- Circle defined by `g.chart ∘ circleInPlane`. -/
 def circle (g : FramedCircle) : unitCircle → complexTwoSpace := g.chart ∘ circleInPlane
+/-- Support defined by `g.chart '' attachingCircle`. -/
 def support (g : FramedCircle) : Set complexTwoSpace := g.chart '' attachingCircle
 
 lemma image_eq_range_circle (g : FramedCircle) : support g = range g.circle := (range_comp ..).symm
@@ -99,6 +103,7 @@ lemma localDiffeoAt_rotateNormal {a : unitCircle → unitCircle} (h :∀ x, Smoo
 @[simp] lemma rotateNormal_base (a) (z : ℂ) : rotateNormal a (z, 0) = (z, 0)
   := by simp [rotateNormal]
 
+/-- To complex defined by `Complex.equivRealProdCLM.symm (a, b)`. -/
 def toComplex (a b : ℝ) : ℂ := Complex.equivRealProdCLM.symm (a, b)
 @[simp] lemma toComplex_re (a b) : (toComplex a b).re = a := rfl
 @[simp] lemma toComplex_im (a b) : (toComplex a b).im = b := rfl
@@ -136,9 +141,9 @@ lemma outletCoordinates_coordinateCircle (x) : r.outletCoordinates (circleInPlan
  simp [circleInPlane, outletCoordinates, coordinateCircle, radialDirection_at]
 
 def inverseOutletCoordinates (p : twoTorus × ℂ) : complexTwoSpace :=
-    ((1-r.signedDistance p.2.re) • (r.permute p.1).1.val, toComplex (argumentLift (-1/2)
+    ((1 - r.signedDistance p.2.re) • (r.permute p.1).1.val, toComplex (argumentLift (-1/2)
       (r.permute p.1).2) p.2.im)
-lemma inverseOutletCoordinates_left {x : complexTwoSpace} (h : x.2.re ∈ Ico (-1/2 : ℝ) (-1/2+1)) :
+lemma inverseOutletCoordinates_left {x : complexTwoSpace} (h : x.2.re ∈ Ico (-1/2 : ℝ) (-1/2 + 1)) :
     r.inverseOutletCoordinates (r.outletCoordinates x) = x := by
  simp only [inverseOutletCoordinates, outletCoordinates, permute_permute, toComplex_re,
    toComplex_im, signedDistance_involutive, sub_sub_cancel, scale_radialDirection,
@@ -162,7 +167,7 @@ lemma localDiffeoAt_outletCoordinates (x) : LocalDiffeoAt r.outletCoordinates (c
    have := smoothAt_argumentLift w
    unfold inverseOutletCoordinates; fun_prop
  filter_upwards[(Complex.continuous_re.comp continuous_snd).tendsto (circleInPlane x)
-    (Ico_mem_nhds (b := (-1 : ℝ)/2) (a := (-1 : ℝ)/2+1)
+    (Ico_mem_nhds (b := (-1 : ℝ)/2) (a := (-1 : ℝ)/2 + 1)
        (by norm_num [circleInPlane]) (by norm_num [circleInPlane]))] using fun _ =>
          inverseOutletCoordinates_left r
 end TorusFactor

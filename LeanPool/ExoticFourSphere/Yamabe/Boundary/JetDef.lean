@@ -108,7 +108,7 @@ theorem MatchingJets.congr (h : MatchingJets m k s f t g)
   exact h.agrees i hi
 
 theorem MatchingJets.succ (h : MatchingJets m k s f t g) (hkm : k < m)
-    (he : coeff s f k = coeff t g k) : MatchingJets m (k+1) s f t g := by
+    (he : coeff s f k = coeff t g k) : MatchingJets m (k + 1) s f t g := by
   refine ⟨h.left, h.right, hkm, fun i hi => ?_⟩
   rcases (Nat.lt_succ_iff_lt_or_eq.mp hi) with hi | rfl
   · exact h.agrees i hi

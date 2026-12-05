@@ -35,12 +35,14 @@ def CompressionCriterion : Prop :=
          GeometricTopology.EmbeddedArc.Displaceable U (collaredSupport p x)
 
 variable {x : Tower} {U V : Set complexTwoSpace}
+/-- The realizable with `openSet`, `admissible`, `interiorSubset`, `inward`. -/
 structure Realizable (x : Tower) (U : Set complexTwoSpace) : Prop where
    openSet : IsOpen U
    admissible : x.Admissible
    interiorSubset : x.interiorSupport ⊆ U
    inward : InwardBoundary x.attachingBoundary U
 
+/-- The condition `∃ h : CoreTower x l, Nonempty (StageRealization p U h.tower.support n)`. -/
 abbrev IsRealization (x : Tower) (l : List StageType) (n : ℕ) (p : TorusParametrization)
     (U : Set complexTwoSpace) : Prop :=
     ∃ h : CoreTower x l, Nonempty (StageRealization p U h.tower.support n)
@@ -73,15 +75,18 @@ lemma realizable_complement (i : r.surface.Outlet) (o : IsOpen V)
       (h ((k.trimmedTowers i).inlet_subset (mem_image_of_mem _ u))))] with y e f b
  exact ⟨fun j => e.mp (fun d => j.2 (f ▸ d)), fun q => ⟨b, f ▸ e.mpr q⟩⟩
 
+/-- The stage outlets with `radii`. -/
 structure StageOutlets (k : Successors a l δ) (ρ : ℝ)
     (N : r.surface.Outlet → Set complexTwoSpace) where
    radii : ValidScales δ ρ
+   /-- Collars of `StageOutlets`, of type `r.surface.Outlet → TorusParametrization`. -/
    collars : r.surface.Outlet → TorusParametrization
    sourceFit (i) : CollarAgreement (collars i) (k.trimmedTowers i).attachingBoundary.chart ρ
    targetFit (i) : CollarAgreement (collars i) (scaledOutlet r.surface δ i) ρ
    fits (i) : CollarFits (collars i) (availableNeighborhood r N δ i)
    contained (i) : attachingImage (collars i) ⊆ N i
 
+/-- The outlet neighborhoods with `disjoint`, `fits`. -/
 structure OutletNeighborhoods (k : Successors a l δ) (U : Set complexTwoSpace)
     (N : r.surface.Outlet → Set complexTwoSpace) : Prop where
   containsTower (i) : (k.trimmedTowers i).support ⊆ N i
@@ -118,10 +123,12 @@ theorem exists_successor_neighborhoods (u : Realizable (attach r a) U)
  obtain ⟨N, g, y⟩ := exists_disjoint_outlet_neighborhoods k u
  exact ⟨k, N, fun i => (g i).2.1, fun i => (g i).1, fun i => (g i).2.2, y, f⟩
 
+/-- Abbreviation for `paddedPattern []++[.partiallyCapped]`. -/
 abbrev terminalPattern := paddedPattern []++[.partiallyCapped]
 
+/-- The depth change condition `j = 0 ∧ n = 0 ∨ j = n + 1 ∧ m =.uncapped`. -/
 def DepthChange (m : StageType) (n j : ℕ) : Prop :=
-   j = 0 ∧ n = 0 ∨ j = n+1 ∧ m =.uncapped
+   j = 0 ∧ n = 0 ∨ j = n + 1 ∧ m =.uncapped
 
 lemma untwisted_of_plain (r : TowerStage m) : UntwistedOutlets r.surface (m =.uncapped) :=
   fun _ u => r.freeFactorUntwisted _ (u.symm)
@@ -210,6 +217,7 @@ theorem realize_terminal_stage (fern : CompressionCriterion)
  obtain ⟨G, x⟩ := Successors.exists_single_stage_core k.admissible e
  exact ⟨G, L.restrict_protected x⟩
 
+/-- The realizes depth with `last`. -/
 inductive RealizesDepth : List StageType → ℕ → Prop
 | last : RealizesDepth [.uncapped] 0
 | step {m n j v d} : RealizesDepth (v::d) n → DepthChange m n j → RealizesDepth (m::v::d) j

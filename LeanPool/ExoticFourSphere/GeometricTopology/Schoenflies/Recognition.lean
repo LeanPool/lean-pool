@@ -19,9 +19,12 @@ Recognition of the open cell in a double by the generalized Schoenflies theorem.
 -/
 namespace GeometricTopology.Schoenflies
 open Topology Filter Set Function TopologicalSpace
+/-- Abbreviation for `EuclideanSpace ℝ (Fin 4)`. -/
 abbrev E4 := EuclideanSpace ℝ (Fin 4)
+/-- Abbreviation for `{y}ᶜ`. -/
 abbrev puncture {Y : Type*} (y : Y) : Set Y := {y}ᶜ
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+/-- Abbreviation for `AlgebraicTopology.Compactification.Stereographic.S4`. -/
 abbrev S4 := AlgebraicTopology.Compactification.Stereographic.S4
 theorem punctured_sphere_homeomorphic (y:Y) (h : Nonempty (Y ≃ₜ S4)) : Nonempty
     ((puncture y)≃ₜE4) := by
@@ -94,7 +97,9 @@ variable {e : Collar X E4} {q : Double e Y}
 noncomputable section
 variable [T2Space Y] [CompactSpace X]
 open RadialCollapse
+/-- Abbreviation for `@OnePoint.infty E4`. -/
 abbrev pointAtInfinity := @OnePoint.infty E4
+/-- Abbreviation for `OnePoint.some (0 : E4)`. -/
 abbrev origin := OnePoint.some (0 : E4)
 -- the SOP result on open half of double sphere
 theorem interior_homeomorphic_of_double (q : Double e Y) (b : Nonempty (Y≃ₜ S4)) : Nonempty

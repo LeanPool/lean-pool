@@ -111,6 +111,7 @@ open scoped Classical
 variable {C : TorusReplacement ι} {i : ι}
 variable (p:CompactGraph (C.singleComplement i) (C.singleComplement i))(a: OpenSolidTorus ≃ₜ
   OpenSolidTorus)
+/-- Pushforward given by `if j = i then C.e i ∘ a else p.extension ∘ C.e j`. -/
 def push (j : ι) : OpenSolidTorus → OpenSolidTorus :=
   if j = i then C.e i ∘ a else p.extension ∘ C.e j
 variable (b : a '' solid = solid) (r : PreservesTorus p)
@@ -193,9 +194,9 @@ theorem MarkedReplacement.change_boundary_marking
  (i : ι)
  (h : CoreParametrization (C.e i))
  (v : SquareBoundary → CircleHomeomorphism) (c : Continuous v)
- (lip:L'.boundarySet=L.boundarySet) (root:L'.outerMap=L.outerMap)
- (next:∀j, j≠i→L'.innerMaps j=L.innerMaps j)
- (one:∀x y,L'.innerMaps i x y=L.innerMaps i x (v x y)) :
+ (lip:L'.boundarySet = L.boundarySet) (root:L'.outerMap = L.outerMap)
+ (next:∀j, j≠i→L'.innerMaps j = L.innerMaps j)
+ (one:∀x y,L'.innerMaps i x y = L.innerMaps i x (v x y)) :
  ∃ C' m', MarkedReplacement L' C' m' ∧ m'.outerMeridian = m.outerMeridian ∧ m'.outerLongitude
    = m.outerLongitude := by
  classical

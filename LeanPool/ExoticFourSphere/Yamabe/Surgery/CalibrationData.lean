@@ -121,6 +121,7 @@ def volume (w : CalibrationClass E) : Alternating E ℝ 4 := SignedCalibration.v
 def pull (L : E →L[ℝ] F) : CalibrationClass F → CalibrationClass E :=
   lift (fun w => (SignedCalibration.pull L w).forgetSign) (by simp [SignedCalibration.pull_flip])
 
+/-- The representable condition `∃ u : SignedCalibration E, u.Representable ∧ w = u.forgetSign`. -/
 def Representable (w : CalibrationClass E) : Prop :=
     ∃ u : SignedCalibration E, u.Representable ∧ w = u.forgetSign
 

@@ -27,6 +27,7 @@ theorem AdjointGaugeGroup.proj_isCover : AdjointGaugeGroup.proj.IsCover :=
 
 namespace UniversalGaugeCover
 
+/-- To gauge group defined by `GaugeGroup.proj.comp toLift`. -/
 def toGaugeGroup : UniversalGaugeCover →G GaugeGroup := GaugeGroup.proj.comp toLift
 
 theorem toGau_apply (g : UniversalGaugeCover) : toGaugeGroup g = GaugeGroup.proj (toLift g) := rfl

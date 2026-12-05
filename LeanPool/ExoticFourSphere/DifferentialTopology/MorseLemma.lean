@@ -138,6 +138,7 @@ attribute [local instance high] operatorTopology
 @[reducible] def operatorAddCommGroup (G : Type)[NormedAddCommGroup G] : AddCommMonoid G :=
   inferInstance
 attribute [local instance high] operatorAddCommGroup
+/-- Operator module defined by `inferInstance attribute [local instance high] operatorModule`. -/
 @[reducible] def operatorModule (G : Type)[NormedAddCommGroup G][NormedSpace ℝ G] : Module ℝ G
   := inferInstance
 attribute [local instance high] operatorModule

@@ -21,14 +21,17 @@ open scoped NNReal ContDiff
 noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+/-- Abbreviation for `ℝ × ℝ`. -/
 abbrev parameterPlane := ℝ × ℝ
+/-- Weighted parameter defined by `a x * x.2`. -/
 def weightedParameter (a : parameterPlane → ℝ) (x : parameterPlane) := a x * x.2
+/-- Perturb defined by `f x+(a x • r.1 + weightedParameter a x • r.2)`. -/
 def perturb (f : parameterPlane → E) (a : parameterPlane → ℝ) (r : E × E)
-    (x : parameterPlane) := f x+(a x • r.1+weightedParameter a x • r.2)
+    (x : parameterPlane) := f x+(a x • r.1 + weightedParameter a x • r.2)
 
 namespace ArcPerturbation
 variable {f : parameterPlane → E} {a : parameterPlane → ℝ} (h : ContDiff ℝ ∞ f) (u
-  : ContDiff ℝ ∞ a) (n : 3< finrank ℝ E)
+  : ContDiff ℝ ∞ a) (n : 3 < finrank ℝ E)
 
 include h u
 omit [FiniteDimensional ℝ E] in
@@ -55,7 +58,7 @@ theorem hasDerivAt_slice (x : parameterPlane) : HasDerivAt (curry f x.1) (sliceD
    simp)).differentiableAt.hasDerivAt
 omit [FiniteDimensional ℝ E] in
 theorem derivative_perturb r x : sliceDerivative
-    (perturb f a r) x = sliceDerivative f x+(sliceDerivative a x • r.1+sliceDerivative
+    (perturb f a r) x = sliceDerivative f x+(sliceDerivative a x • r.1 + sliceDerivative
       (weightedParameter a) x • r.2) :=
  ((hasDerivAt_slice h x).add (((hasDerivAt_slice u x).smul_const r.1).add ((hasDerivAt_slice (f
    := weightedParameter a) (u.mul contDiff_snd) x).smul_const r.2))).deriv
@@ -77,6 +80,7 @@ theorem thin_singular_parameters : HasLowerHausdorffDimension
  intro r h'; obtain ⟨x, v, e⟩ := h'; refine ⟨x, v, neg_eq_iff_add_eq_zero.mpr ?_⟩
  exact derivative_perturb h u r x ▸ e
 
+/-- Abbreviation for `(a.1.1, a.2)`. -/
 abbrev exceptionalParameters (a : parameterPlane × ℝ) := (a.1.1, a.2)
 
 theorem thin_double_points : HasLowerHausdorffDimension
@@ -85,19 +89,18 @@ theorem thin_double_points : HasLowerHausdorffDimension
  let g : ContDiff ℝ 1 exceptionalParameters := (contDiff_fst.comp contDiff_fst).prodMk contDiff_snd
  have Δ {E : Type _} [NormedAddCommGroup E] [NormedSpace ℝ E] (b : parameterPlane → E) (u
    : ContDiff ℝ ∞ b) (x : parameterPlane × ℝ) :
-       ContDiffAt ℝ 1 (fun x : parameterPlane×ℝ => b x.1-b (exceptionalParameters x)) x :=
+       ContDiffAt ℝ 1 (fun x : parameterPlane×ℝ => b x.1 - b (exceptionalParameters x)) x :=
     (((u.of_le (by simp)).comp contDiff_fst).sub ((u.of_le (by simp)).comp g)).contDiffAt
  have ΔR (b : parameterPlane → ℝ) (u : ContDiff ℝ ∞ b) (x : parameterPlane × ℝ) :
-       ContDiffAt ℝ 1 (fun x : parameterPlane×ℝ => b x.1-b (exceptionalParameters x)) x :=
+       ContDiffAt ℝ 1 (fun x : parameterPlane×ℝ => b x.1 - b (exceptionalParameters x)) x :=
     (((u.of_le (by simp)).comp contDiff_fst).sub ((u.of_le (by simp)).comp g)).contDiffAt
-
  refine HasLowerHausdorffDimension.mono (exceptionalPairs (U := W) (fun x _ =>
    (Δ f h x).neg) (fun x _ => ΔR a u x) (fun x _ => ΔR (weightedParameter a) (u.mul
    contDiff_snd) x) (fun x v => ?_) ?_) (fun r w =>?_)
  · rcases ne_or_eq (a x.1) (a (exceptionalParameters x)) with i|i; exact Or.inl (sub_ne_zero.mpr i)
    apply Or.inr; refine sub_ne_zero.mpr ?_; unfold weightedParameter; rw [← i]; exact fun h =>
      v.2 (mul_left_cancel₀ (show a x.1 ≠ 0 from v.1) h.symm)
- · simpa [parameterPlane, show 1+1+1 = 3 from rfl] using n
+ · simpa [parameterPlane, show 1 + 1 + 1 = 3 from rfl] using n
  obtain ⟨x, v, y, w, h⟩ := w
  refine ⟨(x, y), ⟨v, w⟩,?_⟩; replace h : f x+ _ = _ := h
  dsimp [exceptionalParameters]; rw [sub_smul, sub_smul]; grind [perturb]
@@ -107,17 +110,18 @@ theorem thin_intersections (K : Set E) (k : CurveUnion E K) : HasLowerHausdorffD
  induction k with
  | none =>
    have x : 0 < finrank ℝ (E×E) := by simp; omega
-   refine HasLowerHausdorffDimension.mono (U := {r|_}) (V := (∅: Set (E × E))) (by rw
-     [HasLowerHausdorffDimension, dimH_empty]; exact Nat.cast_pos.mpr x) (by simp)
+   refine HasLowerHausdorffDimension.mono (U := {r | _}) (V := (∅ : Set (E × E))) ?_ (by simp)
+   rw [HasLowerHausdorffDimension, dimH_empty]
+   exact Nat.cast_pos.mpr x
  | one z y k c =>
    refine HasLowerHausdorffDimension.mono (exceptionalPairs (a := fun x : parameterPlane × ℝ =>
      a x.1) (b := fun x : parameterPlane × ℝ => weightedParameter a x.1)
-     (U := support a ×ˢ y) (f := fun x => z x.2-f x.1)
+     (U := support a ×ˢ y) (f := fun x => z x.2 - f x.1)
      (fun x v => (((c _ v.2).contDiffAt.of_le (by simp)).comp x contDiffAt_snd).sub ((h.of_le
        (by simp)).contDiffAt.comp x contDiffAt_fst))
      (fun x _ => (u.of_le (by simp)).contDiffAt.comp x contDiffAt_fst)
      (fun x _ => ((u.mul contDiff_snd).of_le (by simp)).contDiffAt.comp x contDiffAt_fst)
-     (fun x v => Or.inl v.1) (by simpa [parameterPlane, show 1+1+1
+     (fun x v => Or.inl v.1) (by simpa [parameterPlane, show 1 + 1 + 1
        = 3 from rfl] using n)) (fun r w =>?_)
    obtain ⟨x, v, i, k, e⟩ := w; refine ⟨(x, i), ⟨v, k⟩, sub_eq_iff_eq_add.mpr ?_⟩; rw [e,
      perturb, add_comm]

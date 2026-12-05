@@ -110,6 +110,7 @@ lemma smooth_coverHom : Smooth ⊤ coverHom := by
     (Sp1.smooth_coe.comp smooth_fst).prodMk (Sp1.smooth_coe.comp smooth_snd)
   exact rotExt_smooth.comp h
 
+/-- Rot defined by `⟨coverHom, smooth_coverHom⟩`. -/
 def rot : Spin4 →G SO4 := ⟨coverHom, smooth_coverHom⟩
 
 theorem surjective_rot : Function.Surjective rot := surjective_coverHom
@@ -168,11 +169,11 @@ lemma eventually_pick_rot : ∀ᶠ s in 𝓝 (1 : Spin4), pick (rot s) = s := by
   filter_upwards [hc.continuousAt.eventually (lt_mem_nhds (a:=0) (by simp))] with s hs
   rcases (rot_eq ..).mp (rot_pick (rot s)) with h|h
   · exact h
-  · have := pick_nonneg (rot s)
-    rw [h] at this
-    simp at this
-    exact (not_lt_of_ge this hs).elim
+  · have hn : (s.2 : ℍ).re ≤ 0 := by
+      simpa [h] using pick_nonneg (rot s)
+    exact (not_lt_of_ge hn hs).elim
 
+/-- Lift at defined by `s * pick ((rot s)⁻¹ * R)`. -/
 def liftAt (s : Spin4) (R : SO4) : Spin4 := s * pick ((rot s)⁻¹ * R)
 
 @[simp] lemma rot_liftAt (s : Spin4) (R : SO4) : rot (liftAt s R) = R := by

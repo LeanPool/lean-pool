@@ -18,6 +18,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- The torus factor with `first`, `second`. -/
 inductive TorusFactor
 | first -- goes in first coordinate
 | second
@@ -27,6 +28,7 @@ instance : Fintype TorusFactor := ⟨{.first, .second}, by intro x; cases x <;> 
 
 namespace TorusFactor
 variable {u : twoTorus} {v w : unitCircle}
+/-- Permute defined by `match r with`. -/
 def permute (r : TorusFactor) : twoTorus → twoTorus := match r with
   | first => id
   | second => Prod.swap
@@ -48,6 +50,7 @@ lemma inverseGerms (r : TorusFactor) (u : twoTorus) : InverseGerms r.permute r.p
 lemma injective_permute (r : TorusFactor) : Injective r.permute :=
     (show LeftInverse r.permute r.permute from r.permute_permute).injective
 
+/-- Coordinate circle defined by `r.permute (v, 1)`. -/
 def coordinateCircle (r : TorusFactor) (v : unitCircle) : twoTorus := r.permute (v, 1)
 @[simp] lemma coordinateCircle_a (v) : first.coordinateCircle v = (v, 1) := rfl
 @[simp] lemma coordinateCircle_b (v) : second.coordinateCircle v = (1, v) := rfl
@@ -71,6 +74,7 @@ lemma coordinateCircle_intersection {r s : TorusFactor} {x y} (n : r ≠ s)
 
 end TorusFactor
 
+/-- The subset of `x` satisfying `x.1 = 1 ∨ x.2 = 1`. -/
 def axes : Set twoTorus := {x|x.1 = 1 ∨ x.2 = 1}
 lemma isCompact_axes : IsCompact axes :=
   ((isClosed_eq continuous_fst continuous_const).union
@@ -98,6 +102,7 @@ variable (C : HandleSites) {x : ambientSurface C} {p : ScaledDisk} {z : ℂ} {t 
 
 def generatingCircle (p : ScaledDisk) (r : TorusFactor) : unitCircle → C.ambientSurface :=
     C.torusInclusion p ∘ r.coordinateCircle
+/-- Axis circles defined by `⋃p ∈ C.sites, C.torusInclusion p '' axes`. -/
 def axisCircles : Set C.ambientSurface := ⋃p ∈ C.sites, C.torusInclusion p '' axes
 
 lemma generatingCircle_embeddingOn {p} (i : p ∈ C.sites) (r) :
@@ -141,6 +146,7 @@ lemma planeInclusion_not_mem_axisCircles (m : z ∈ C.planeChartSource) :
    (axes_subset_puncturedTorus d)) e.symm
  exact diskInTorus_not_mem_axes (inversion_mem_openSeamAnnulus w).2.le d
 
+/-- Regular interior defined by `C.interior \ C.axisCircles`. -/
 def regularInterior := C.interior \ C.axisCircles
 
 lemma planeInclusion_regularInterior (a : z ∈ C.planeChartSource) :

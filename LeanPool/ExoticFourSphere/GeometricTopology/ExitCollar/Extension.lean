@@ -27,13 +27,16 @@ abbrev cutAttachingMaps (a : Cut p ι) : AttachingMaps ι ComplexPlanePair where
   outerMap x y := radialPoint p x y 1
   innerMaps i x y := radialPoint (a.childEmbeddings i) x y 1
 
+/-- Abbreviation for `Icc ((1 : ℝ)/2) 1`. -/
 abbrev upperHalfInterval := Icc ((1 : ℝ)/2) 1
 
 structure ExitCollar (a : Cut p ι) where
+  /-- Collar base of `ExitCollar`, of type `Set ComplexPlanePair`. -/
   collarBase : Set ComplexPlanePair
   boundary_subset : a.boundary ⊆ collarBase
   ledge i : attachingImage (a.childEmbeddings i) ⊆ collarBase
   shade i : Disjoint ((a.childEmbeddings i) '' TorusEmbedding.openFiberTorus) a.boundary
+  /-- Collar map of `ExitCollar`, of type `ComplexPlanePair×ℝ → ComplexPlanePair`. -/
   collarMap : ComplexPlanePair×ℝ → ComplexPlanePair
   continuousOn : ContinuousOn collarMap (collarBase ×ˢ upperHalfInterval)
   injOn : InjOn collarMap (collarBase ×ˢ upperHalfInterval)
@@ -48,6 +51,7 @@ structure ExitCollar (a : Cut p ι) where
 
 namespace ExitCollar
 variable {a : Cut p ι} (k : ExitCollar a)
+/-- Abbreviation for `circleCoord (circleEquiv w)`. -/
 abbrev circleCoordinates (w : SquareBoundary) := circleCoord (circleEquiv w)
 
 lemma noon_us {x} (u : x ∈ upperHalfInterval) : x ∈ Ioc 0 1 := ⟨lt_of_lt_of_le (by norm_num)
@@ -86,9 +90,12 @@ lemma mem_boundaryTorus (x y : SquareBoundary) :
       _).mpr (norm_ring x)
 
 -- b radial mixing param from marker inwards
-abbrev left (r b : ℝ) := 1-b*(1-r)
-abbrev right (r b : ℝ) := 1-(1-b)*(1-r)
+/-- Abbreviation for `1 - b*(1 - r)`. -/
+abbrev left (r b : ℝ) := 1 - b*(1 - r)
+/-- Abbreviation for `1-(1 - b)*(1 - r)`. -/
+abbrev right (r b : ℝ) := 1-(1 - b)*(1 - r)
 
+/-- Abbreviation for `Icc (0 : ℝ) 1`. -/
 abbrev unitHeight := Icc (0 : ℝ) 1
 lemma mem_heightInterval (v : r ∈ upperHalfInterval) (u : b ∈ unitHeight) :
     left r b ∈ upperHalfInterval := by
@@ -96,12 +103,14 @@ lemma mem_heightInterval (v : r ∈ upperHalfInterval) (u : b ∈ unitHeight) :
  constructor <;> nlinarith[v.1, v.2, u.1, u.2]
 lemma mem_heightInterval' (v : r ∈ upperHalfInterval) (u : b ∈ unitHeight) :
     right r b ∈ upperHalfInterval := by
- exact mem_heightInterval v (b := 1-b) ⟨by linarith[u.2], by linarith[u.1]⟩
+ exact mem_heightInterval v (b := 1 - b) ⟨by linarith[u.2], by linarith[u.1]⟩
 
-abbrev annularRadius (b : ℝ) := 1-b/2
+/-- Abbreviation for `1 - b/2`. -/
+abbrev annularRadius (b : ℝ) := 1 - b/2
 lemma annularRadius_mem (u : b ∈ unitHeight) : annularRadius b ∈ upperHalfInterval :=
     ⟨by dsimp[annularRadius]; linarith[u.2], by dsimp[annularRadius]; linarith[u.1]⟩
 
+/-- The annular map is `(annularRadius b • circlePoint x, y)`. -/
 abbrev annularMap (x y : SquareBoundary) (b : ℝ) : OpenSolidTorus :=
     (annularRadius b • circlePoint x, y)
 lemma annularMap_len (x y) (d : b ∈ unitHeight) : ‖(annularMap x y b).1‖= annularRadius b := by
@@ -120,8 +129,11 @@ lemma annularMap_inj {x y z w : SquareBoundary} (a : b ∈ unitHeight) (d : t �
  exact ⟨injective_circlePoint (smul_right_injective _ (noon_us (annularRadius_mem a)).1.ne' f),
    s, rfl⟩
 
+/-- Abbreviation for `SquareBoundary×SquareBoundary×ℝ`. -/
 abbrev CollarCoordinates := SquareBoundary×SquareBoundary×ℝ
+/-- Abbreviation for `univ ×ˢ univ ×ˢ unitHeight`. -/
 abbrev coordinateDomain : Set CollarCoordinates := univ ×ˢ univ ×ˢ unitHeight
+/-- Abbreviation for `annularMap z.1 z.2.1 z.2.2`. -/
 abbrev annularChart (z : CollarCoordinates) := annularMap z.1 z.2.1 z.2.2
 lemma annularMap_pack : annularChart '' coordinateDomain = TorusReplacement.annularCollar := by
  apply Subset.antisymm
@@ -143,6 +155,7 @@ lemma annularMap_pack : annularChart '' coordinateDomain = TorusReplacement.annu
   := by unfold annularChart annularMap annularRadius; fun_prop
 
 -- before h
+/-- The collar point is `(radialPoint (a.childEmbeddings i) x y (left r b), right r b)`. -/
 abbrev collarPoint (i : ι) (x y : SquareBoundary) (b r : ℝ) : ComplexPlanePair×ℝ :=
      (radialPoint (a.childEmbeddings i) x y (left r b), right r b)
 -- issue a explicit
@@ -190,6 +203,7 @@ variable {B : Set ℝ} (d : B ⊆ Ico (1/2) 1) (u : IsCompact B)
 lemma subset_heightInterval (d : B ⊆ Ico (1/2) 1) : B ⊆ upperHalfInterval :=
     d.trans Ico_subset_Icc_self
 
+/-- Abbreviation for `coordinateDomain ×ˢ B`. -/
 abbrev restrictedCoordinates := coordinateDomain ×ˢ B
 lemma wide_compact : IsCompact coordinateDomain :=
  isCompact_univ.prod (isCompact_univ.prod isCompact_Icc)
@@ -199,6 +213,7 @@ lemma annularChart_inj : InjOn annularChart coordinateDomain := by
  obtain ⟨rfl, rfl, rfl⟩ := annularMap_inj l u v
  rfl
 
+/-- Abbreviation for `Prod.map (C.e i ∘ annularChart) id`. -/
 abbrev source (i : ι) : CollarCoordinates×ℝ → OpenSolidTorus×ℝ := Prod.map (C.e i ∘ annularChart) id
 
 lemma annularChart_solid : MapsTo annularChart coordinateDomain solid :=
@@ -239,6 +254,7 @@ lemma tabs_ok (j : ι) :
      (congrArg Prod.fst t ▸ mem_child_attachment a i _ ⟨b.1, subset_heightInterval d b.2⟩)
      (mem_child_attachment a j _ ⟨e.1, subset_heightInterval d e.2⟩)).elim
 
+/-- Abbreviation for `⋃i, ambientChart a i '' (coordinateDomain ×ˢ B)`. -/
 abbrev collarImages (a : Cut p ι) (B : Set ℝ) :=⋃i, ambientChart a i '' (coordinateDomain ×ˢ B)
 
 def collarGraphs : CompactGraph ((⋃i, C.e i '' TorusReplacement.annularCollar) ×ˢ B)
@@ -290,13 +306,14 @@ lemma compatible_identifications :
    unfold annularRadius at t; linarith
 
  rintro rfl
- have w : left r b<1 := sub_lt_self _ (mul_pos (lt_of_le_of_ne v.1 (Ne.symm h)) (by linarith[(d
+ have w : left r b < 1 := sub_lt_self _ (mul_pos (lt_of_le_of_ne v.1 (Ne.symm h)) (by linarith[(d
    t).2]))
  exact (disjoint_left.mp (k.shade j)
       (mem_image_of_mem _ (solidTorus_needle ⟨(noon_us (mem_heightInterval
         (subset_heightInterval d t) v)).1, w⟩))
       ((initialIdentification u P).mem_target e).1).elim
 
+/-- Abbreviation for `a.boundary ×ˢ B ∪ collarImages a B`. -/
 abbrev collaredBoundary (a : Cut p ι) (B : Set ℝ) := a.boundary ×ˢ B ∪ collarImages a B
 include d in
 omit [Finite ι] in
@@ -422,7 +439,7 @@ lemma eventually_mapsTo {X : Type}[TopologicalSpace X]
  obtain ⟨_, y,-, i, w, F, H⟩ := generalized_tube_lemma u isCompact_singleton m b
  obtain ⟨L, z, j⟩ := mem_nhdsLT_iff_exists_Ico_subset.mp (mem_nhdsWithin_of_mem_nhds (i.mem_nhds
    (F (mem_singleton _))))
- filter_upwards [Ico_mem_nhdsLT z, Ico_mem_nhdsLT (by norm_num : (1 : ℝ)/2<1)] with e E G
+ filter_upwards [Ico_mem_nhdsLT z, Ico_mem_nhdsLT (by norm_num : (1 : ℝ)/2 < 1)] with e E G
  exact fun a c => (l.ge ⟨H ⟨w c.1, j ⟨E.1.trans c.2.1, c.2.2⟩⟩,
     c.1, G.1.trans c.2.1, c.2.2.le⟩).1
 
@@ -444,7 +461,7 @@ theorem realizable (q : ExactReplacement (cutAttachingMaps a) C) : a.Realizable 
     simpa only [ambientChart, collarPoint, right, left, sub_self, mul_zero, sub_zero,
       k.identity_at_one _ (k.ledge i (radialPoint_mem_attachment _ x y noon_one))] using w
 
- filter_upwards [J, eventually_all.mpr G, Ico_mem_nhdsLT (by norm_num : (1 : ℝ)/2<1)]
+ filter_upwards [J, eventually_all.mpr G, Ico_mem_nhdsLT (by norm_num : (1 : ℝ)/2 < 1)]
      with ε r w t
  intro T h l
  obtain ⟨x, e⟩ := k.exists_realization h q (t.1.trans l.le)

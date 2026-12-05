@@ -51,7 +51,7 @@ private theorem loose_split {u : TangentialTrace} (hn : negativeProjection t u =
 private theorem read_split (h : Close r t) {u v : TangentialTrace} (i : ModeTest)
     (hs : projection t .positive u + projection t .low v = v) :
     i.coeff r v =
-      (if 0 < i.shift (t-r) then i.coeff r u else 0) + i.coeff t v := by
+      (if 0 < i.shift (t - r) then i.coeff r u else 0) + i.coeff t v := by
   calc
     _ = i.coeff r (projection t .positive u) + i.coeff r (projection t .low v)
       := by rw [← map_add, hs]
@@ -66,18 +66,18 @@ public theorem eventually_lowModeCubic (r : TorusAngles) :
         = lowModeCubic (transverseProjection t u) (spinorProjection t u) := by
   filter_upwards [eventually_close r] with t h
   intro u hn hl hx
-  have hle (i : ModeTest) (hi : i.shift (t-r) ≤ 0) : i.coeff t u = i.coeff r u := by
+  have hle (i : ModeTest) (hi : i.shift (t - r) ≤ 0) : i.coeff t u = i.coeff r u := by
     have e := read_split h i (loose_split hn hl)
     rw [ite_eq_right hi.not_gt, zero_add] at e
     exact e.symm
-  have hlt (i : ModeTest) (hi : i.shift (t-r) < 0) : i.coeff r u = 0 := by
-    have hw : i.weight (t-r) ≠ 0 := fun hh => hi.ne (shift_zero hh)
+  have hlt (i : ModeTest) (hi : i.shift (t - r) < 0) : i.coeff r u = 0 := by
+    have hw : i.weight (t - r) ≠ 0 := fun hh => hi.ne (shift_zero hh)
     rw [← hle i hi.le, coeff_move h, ite_eq_right hw]
   constructor
   · refine Subtype.ext (GaugeAlgebra.root_ext (fun a => ?_))
     rw [← axial_eq, ← hle _ le_rfl, axial_eq, hx]
     rfl
-  · apply lowModeCubic_congr_support (t-r)
+  · apply lowModeCubic_congr_support (t - r)
     · intro a ha
       rw [← transverse_eq]
       exact hlt _ ha
@@ -130,7 +130,7 @@ private theorem coeff_stable (h : Close r t) (hr : r ∈ c.cell) (ht : t ∈ c.c
   rw [read_split h i (accept_split c t u), coeff_accept c t, coeff_accept c r,
     coeff_move h]
   simp only [keep_displacement hr ht hi]
-  by_cases hw : i.weight (t-r) = 0
+  by_cases hw : i.weight (t - r) = 0
   · simp [-map_sub, hw, shift_zero hw]
   · simp [-map_sub, hw]
 

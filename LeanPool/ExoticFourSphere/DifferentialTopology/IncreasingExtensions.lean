@@ -23,7 +23,7 @@ namespace DifferentialTopology
 
 variable {f g : ℝ → ℝ} {x : ℝ}
 
-lemma det_real (p:ℝ→L[ℝ]ℝ):p.det=p 1:=by
+lemma det_real (p:ℝ→L[ℝ]ℝ):p.det = p 1:=by
  have :p 1 • (1:ℝ→L[ℝ]ℝ)=p:= ContinuousLinearMap.ext fun t=>by
     change (p 1)*t = p t
     rw[mul_comm]
@@ -33,7 +33,7 @@ lemma det_real (p:ℝ→L[ℝ]ℝ):p.det=p 1:=by
 
 structure IncreasingAt (f : ℝ → ℝ) (x : ℝ) : Prop where
  smoothAt : SmoothAt f x
- positiveDerivative : 0<differential f x 1
+ positiveDerivative : 0 < differential f x 1
 
 namespace IncreasingAt
 lemma localDiffeoAt (a : IncreasingAt f x) : LocalDiffeoAt f x :=
@@ -60,12 +60,12 @@ lemma near (a:IncreasingAt f x): ∀ᶠy in 𝓝 x,IncreasingAt f y:=
  (a.localDiffeoAt.near.and (a.localDiffeoAt.orientationSign_near (.std ℝ) (.std ℝ))).mono fun _
    h => of_orientationSign h.1 (h.2.trans a.orientationSign)
 lemma deriv_pos (a : IncreasingAt f x) :
-    0<deriv f x := by rw[←fderiv_apply_one_eq_deriv]; exact differential_eq_fderiv f x ▸
+    0 < deriv f x := by rw[←fderiv_apply_one_eq_deriv]; exact differential_eq_fderiv f x ▸
       a.positiveDerivative
 
-lemma scale {s : ℝ} (u : 0<s) (x : ℝ) : IncreasingAt (fun y => s * y) x :=
+lemma scale {s : ℝ} (u : 0 < s) (x : ℝ) : IncreasingAt (fun y => s * y) x :=
     ⟨by fun_prop, by simp [differentialProc, tangentProjection_eq_id, u]⟩
-lemma aff {s : ℝ} (u : 0<s) (b x : ℝ) :
+lemma aff {s : ℝ} (u : 0 < s) (b x : ℝ) :
     IncreasingAt (fun y => b + s*y) x := ⟨by fun_prop, by simp [differentialProc,
       tangentProjection_eq_id, u]⟩
 
@@ -109,8 +109,8 @@ lemma increasingAt_point (o : IsOpen U) (u : Convex ℝ U) (a : IncreasingAt f x
      (singleton_subset_iff.mpr d) (fun _ p => (mem_singleton_iff.mp p).symm ▸ a)
      (fun _ p => (mem_singleton_iff.mp p).symm ▸ v)
 
-lemma increasingAt_pair {y : ℝ} (a : IncreasingAt f x) (b : IncreasingAt g y) (r : x<y)
-    (p : f x<g y) :
+lemma increasingAt_pair {y : ℝ} (a : IncreasingAt f x) (b : IncreasingAt g y) (r : x < y)
+    (p : f x < g y) :
     ∃e:ℝ≃ₜℝ,IsAmbientIsotopyEnd e univ ∧ (⇑e)=ᶠ[𝓝 x]f ∧ (⇑e)=ᶠ[𝓝 y]g:=by
  obtain ⟨e, s, v⟩ := increasingAt_point isOpen_univ convex_univ a (mem_univ _) (mem_univ _)
  have q := s.increasing r

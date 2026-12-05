@@ -34,7 +34,7 @@ variable {E F G U V W : Type*}
 open ContinuousAlternatingMap
 
 private def uncurry :
-    (E →L[ℝ] Alternating E V n) →L[ℝ] Alternating E V (n+1) :=
+    (E →L[ℝ] Alternating E V n) →L[ℝ] Alternating E V (n + 1) :=
   ((n : ℝ) + 1)⁻¹ • alternatizeUncurryFinCLM ℝ E V
 
 private lemma uncurry_curry (a : Alternating E V (n + 1)) :
@@ -45,7 +45,7 @@ private lemma uncurry_curry (a : Alternating E V (n + 1)) :
   exact inv_smul_smul₀ (by positivity) _
 
 private lemma pullL_succ (f : E →L[ℝ] F) :
-    (pullL f : Alternating F V (n+1) →L[ℝ] Alternating E V (n+1)) =
+    (pullL f : Alternating F V (n + 1) →L[ℝ] Alternating E V (n + 1)) =
       uncurry ∘L (ContinuousLinearMap.compL ℝ E (Alternating F V n) (Alternating E V n) (pullL
         f)) ∘L
       (ContinuousLinearMap.compL ℝ E F (Alternating F V n)).flip f ∘L

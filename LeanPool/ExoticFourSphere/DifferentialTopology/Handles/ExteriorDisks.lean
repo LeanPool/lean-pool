@@ -25,7 +25,7 @@ lemma close_disk_in_exterior {n : ℕ} {v : euclidean n → X}
     (w : SphereExtensionProperty U n)
     (h : ContinuousOn v (closedBall 0 1))
     (d : ∀ z : unitEuclideanSphere n, v z.val ∈ U) :
-    ∃ f : unitEuclideanSphere (n+1) → X, Continuous f ∧
+    ∃ f : unitEuclideanSphere (n + 1) → X, Continuous f ∧
       (∀ z, f (stereographicCap (splitLastAxis n) 1 z) = v z.val) ∧
       MapsTo f (openCap (splitLastAxis n) 1)ᶜ U := by
   have c := h.comp_continuous (ContinuousInjection.subtype _).continuous (fun z

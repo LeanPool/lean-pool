@@ -25,11 +25,14 @@ inductive StageType
 | partiallyCapped
 deriving DecidableEq
 
+/-- Is free factor defined by `m =.uncapped ∨ r =.second`. -/
 def IsFreeFactor (m : StageType) (r : TorusFactor) : Prop := m =.uncapped ∨ r =.second
 
 structure TowerStage (m : StageType) where
+  /-- Surface of `TowerStage`, of type `FramedSurface`. -/
   surface : FramedSurface
   freeFactorUntwisted : ∀ i : surface.Outlet, IsFreeFactor m i.2 → surface.outletRotation i = 1
+  /-- Cap of `TowerStage`, of type `ScaledDisk → FramedSurface`. -/
   cap : ScaledDisk → FramedSurface
   capsHaveNoSites : m =.partiallyCapped →∀ p ∈ surface.sites.sites, (cap p).sites.sites =∅
   boundaryMatches : m =.partiallyCapped →∀ p : surface.sites.sites,

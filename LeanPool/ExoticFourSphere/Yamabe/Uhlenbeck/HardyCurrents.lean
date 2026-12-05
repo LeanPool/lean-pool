@@ -64,7 +64,7 @@ public theorem cliff_cross (hc : Clifford c) {i j : Fin 4} (hij : i ≠ j) (v w 
     ⟪c i v, c j w⟫ = -⟪c i w, c j v⟫ := by
   rw [eq_neg_iff_add_eq_zero, add_comm]
   simpa [inner_add_left, inner_add_right, cliff_perp hc hij]
-    using cliff_perp hc hij (v+w)
+    using cliff_perp hc hij (v + w)
 
 /-- Algebraic bounds on the currents of the pointwise inequality.
 `u,v,d` are squared norms of section, derivative, Dirac resp.;
@@ -89,7 +89,7 @@ private theorem inner_sq (u w : V) : ⟪u,w⟫^2 ≤ ‖u‖^2 * ‖w‖^2 := by
   simpa only [sq_abs, mul_pow] using
     pow_le_pow_left₀ (abs_nonneg _) (abs_real_inner_le_norm u w) 2
 
-private theorem trace_gap (x y : W) : 0.24 * ‖x‖^2 ≤ ‖x+y‖^2/4 + 6*‖y‖^2 := by
+private theorem trace_gap (x y : W) : 0.24 * ‖x‖^2 ≤ ‖x + y‖^2/4 + 6*‖y‖^2 := by
   have h : 0 ≤ ‖x+(25:ℝ) • y‖^2 := by positivity
   rw [norm_add_sq_real, real_inner_smul_right, norm_smul, Real.norm_of_nonneg (by norm_num)] at h
   rw [norm_add_sq_real]
@@ -103,7 +103,7 @@ private theorem kato_base (hc : Clifford c) (u : V) (dv : Fin 4 → V)
   let y := s • ∑ i, c i (dv i)
   let z i := a i • u + s • dv i
   have h := sum_sq (fun i => c i (z i))
-  rw [show ∑ i, c i (z i) = x+y from by simp [z,x,y,Finset.sum_add_distrib,Finset.smul_sum]] at h
+  rw [show ∑ i, c i (z i) = x + y from by simp [z,x,y,Finset.sum_add_distrib,Finset.smul_sum]] at h
   simp only [cliff_norm hc] at h
   have H : 0.24 * ((∑ i, (a i)^2)* ‖u‖^2) ≤
       (∑ i, ‖z i‖^2) + 6 * ‖y‖^2 := by
@@ -140,56 +140,56 @@ public theorem mkJet (hc : Clifford c) (u : V) (dv : Fin 4 → V) :
       linear_combination 0.0122 * hh
     apply (mul_nonneg_iff_of_pos_left (show (0:ℝ)<0.99 by norm_num)).mp
     have hh : 0 ≤ s^2*‖∑ i, c i (dv i)‖^2 := by positivity
-    linear_combination h+h'+2.0394 * hh
+    linear_combination h + h'+2.0394 * hh
 
-private def form (x y : ℝ) := 1.4*x^2 + 2*x*y - 0.78*(x+y)^2 - 0.06*y^2
+private def form (x y : ℝ) := 1.4*x^2 + 2*x*y - 0.78*(x + y)^2 - 0.06*y^2
 
 private theorem form_lower {b : ℝ} (b0 : 0 ≤ b) (b1 : b ≤ 1) (x y : ℝ) :
-    0 ≤ form x y + 5*(y-b*x)^2 := by
-  set e := y-b*x
+    0 ≤ form x y + 5*(y - b*x)^2 := by
+  set e := y - b*x
   have h0 : 0 ≤ form x e + 5*e^2 := by
     unfold form
-    linear_combination 0.22 * sq_nonneg (x+e) + 0.4 * sq_nonneg x + 3.94 * sq_nonneg e
-  have h1 : 0 ≤ form x (x+e) + 5*e^2 := by
+    linear_combination 0.22 * sq_nonneg (x + e) + 0.4 * sq_nonneg x + 3.94 * sq_nonneg e
+  have h1 : 0 ≤ form x (x + e) + 5*e^2 := by
     unfold form
-    linear_combination 0.2 * sq_nonneg (x-3.1*e) + 0.02 * sq_nonneg x + 2.238 * sq_nonneg e
+    linear_combination 0.2 * sq_nonneg (x - 3.1*e) + 0.02 * sq_nonneg x + 2.238 * sq_nonneg e
   have := sub_nonneg.mpr b1
-  rw [show y = b*x+e from by dsimp [e]; ring]
+  rw [show y = b*x + e from by dsimp [e]; ring]
   unfold form at *
-  linear_combination (1-b) * h0 + b * h1 + (0.84*b*(1-b)) * sq_nonneg x
+  linear_combination (1 - b) * h0 + b * h1 + (0.84*b*(1 - b)) * sq_nonneg x
 
 private theorem wt_term (x p q : ℝ) {u d w dw : ℝ}
-    (un : 0 ≤ u) (dn : 0 ≤ d) (disc : (p - q) ^2 ≤ u * d)
+    (un : 0 ≤ u) (dn : 0 ≤ d) (disc : (p - q) ^ 2 ≤ u * d)
     (weight : (w = 1 ∧ dw = 0) ∨ (w = u ∧ dw = 2 * p)) :
-    0 ≤ dw*(q+x*u) + w*(0.6*x^2*u + 3*d) := by
+    0 ≤ dw*(q + x*u) + w*(0.6*x^2*u + 3*d) := by
   rcases weight with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
   · rw [zero_mul, zero_add]
     positivity
   · linear_combination
-      sq_nonneg (p-3*(p-q)) / 3 + 3 * disc + 5 * sq_nonneg (p+0.6*x*w) / 3
+      sq_nonneg (p - 3*(p - q)) / 3 + 3 * disc + 5 * sq_nonneg (p + 0.6*x*w) / 3
 
 private theorem cutoff_cost (y t p q : ℝ) {u d : ℝ}
-    (un : 0 ≤ u) (dn : 0 ≤ d) (disc : (p - q) ^2 ≤ u * d) :
-    0 ≤ 2*t*y*(q-p) + 0.05*y^2*u + 20*t^2*d := by
+    (un : 0 ≤ u) (dn : 0 ≤ d) (disc : (p - q) ^ 2 ≤ u * d) :
+    0 ≤ 2*t*y*(q - p) + 0.05*y^2*u + 20*t^2*d := by
   rcases eq_or_lt_of_le un with hz | hp
-  · have : q-p = 0 := by
+  · have : q - p = 0 := by
       rw [← hz, zero_mul] at disc
       rw [← neg_sub, neg_eq_zero, ← sq_eq_zero_iff]
       exact le_antisymm disc (sq_nonneg _)
     rw [this, mul_zero]
     positivity
   · apply (mul_nonneg_iff_of_pos_left hp).mp
-    linear_combination 0.05 * sq_nonneg (y*u-20*t*(p-q)) + (20*t^2)*disc
+    linear_combination 0.05 * sq_nonneg (y*u - 20*t*(p - q)) + (20*t^2)*disc
 
 private theorem slot {x y t p q u d w dw b E : ℝ}
-    (un : 0 ≤ u) (dn : 0 ≤ d) (disc : (p - q) ^2 ≤ u * d)
+    (un : 0 ≤ u) (dn : 0 ≤ d) (disc : (p - q) ^ 2 ≤ u * d)
     (b0 : 0 ≤ b) (b1 : b ≤ 1)
     (weight : (w = 1 ∧ dw = 0) ∨ (w = u ∧ dw = 2 * p))
-    (herr : |y - b * (t *x)| ≤ E)
+    (herr : |y - b * (t * x)| ≤ E)
     (wn : 0 ≤ w) :
-    w*(2*t*(t*x+y)*p + 0.78*(t*x+y)^2*u)
+    w*(2*t*(t*x + y)*p + 0.78*(t*x + y)^2*u)
       + 0.01*w*u*y^2 ≤
-    (2*t*y*w + t^2*dw)*(q+x*u)
+    (2*t*y*w + t^2*dw)*(q + x*u)
       + t^2*w*(2*x^2*u + x*(2*p))
       + (23*t^2*w*d + 5*w*u*E^2) := by
   have err : (y - b*(t*x))^2 ≤ E^2 := by
@@ -210,14 +210,14 @@ and error data are in squared units as in `Jet`. -/
 public theorem estimate
     {x y p q dw : Fin 4 → ℝ} {t w u v d Q f k b E : ℝ}
     (jet : Jet u v d p q)
-    (dir : d ≤ f + 10 ^ (-6 :ℤ)*v)
+    (dir : d ≤ f + 10 ^ (-6 : ℤ) * v)
     (div : v ≤ Q + d + k * u)
     (wn : 0 ≤ w)
     (wt : ∀ i, (w = 1 ∧ dw i = 0) ∨ (w = u ∧ dw i = 2 * p i))
     (b0 : 0 ≤ b) (b1 : b ≤ 1)
-    (cutoff : ∀ i, |y i - b * (t *x i)| ≤ E) :
+    (cutoff : ∀ i, |y i - b * (t * x i)| ≤ E) :
     0.005 * w * (t^2*v + u * ∑ i, y i ^ 2) ≤
-    (∑ i, (2*t*y i*w + t^2*dw i)*(q i+x i*u)) +
+    (∑ i, (2*t*y i*w + t^2*dw i)*(q i + x i*u)) +
     t^2*w*(Q + ∑ i, (2*x i^2*u + x i*(2*p i))) +
     101*t^2*w*f + 20*w*u*E^2 + k*(t^2*w*u) := by
   have h := Finset.sum_le_sum (s := Finset.univ) (fun i _ =>
@@ -363,6 +363,7 @@ section
 /-- Radial vector field. -/
 @[expose] public def radial (i : Fin 4) (x : E4) : ℝ := x i / ‖x‖^2
 
+/-- The cutoff with `reg`, `sup`, `support`, `grad`. -/
 public structure Cutoff (r E : ℝ) (φ : E4 → ℝ) : Prop where
   reg : ContDiffOn ℝ 1 φ (region true r)
   sup : ∀ x, |φ x| ≤ 1
@@ -464,7 +465,7 @@ private lemma bump_deriv (hδ : 0 < δ) (ht : 0 < t) :
 private lemma grad (hδ : 0 < δ) {x : E4} (hx : x ≠ 0)
     {B : ℝ} (hB : ∀ t, ‖deriv ψ t‖ ≤ B) (i : Fin 4) :
     |d i (fun x => bump ψ δ ‖x‖) x -
-        frac ‖x‖ δ * (bump ψ δ ‖x‖ * radial i x)| ≤ B+B := by
+        frac ‖x‖ δ * (bump ψ δ ‖x‖ * radial i x)| ≤ B + B := by
   have hpos := norm_pos_iff.mpr hx
   rw [d_comp hx (bump_deriv ψ hδ hpos), add_mul]
   rw [show frac ‖x‖ δ * (bump ψ δ ‖x‖ / ‖x‖) * (x i / ‖x‖) =
@@ -484,7 +485,7 @@ private lemma grad (hδ : 0 < δ) {x : E4} (hx : x ≠ 0)
 
 private lemma cut_ok (hδ : 0 < δ) {B r : ℝ}
     (hB : ∀ t, ‖deriv ψ t‖ ≤ B) (hr : ψ.rOut < r) :
-    Cutoff r (B+B) fun x => bump ψ δ ‖x‖ where
+    Cutoff r (B + B) fun x => bump ψ δ ‖x‖ where
   reg x hx :=
     ((bump_cd ψ hδ (norm_pos_iff.mpr (hx.2 rfl))).comp x
       (contDiffAt_norm ℝ (hx.2 rfl))).contDiffWithinAt
@@ -526,7 +527,7 @@ public lemma cutoffs {s r : ℝ} (hs : 0 < s) (hr : s < r) :
   let ψ : ContDiffBump (0 : ℝ) := ⟨s, t, hs, hst⟩
   obtain ⟨B, hB⟩ := ψ.hasCompactSupport.deriv.exists_bound_of_continuous
     ((psi_cd ψ).continuous_deriv le_rfl)
-  refine ⟨B+B, fun K hK hKs => ?_⟩
+  refine ⟨B + B, fun K hK hKs => ?_⟩
   have h0 : (0:E4) ∈ Kᶜ := fun h => (hKs h).2 rfl rfl
   obtain ⟨l, hl, hlK⟩ := Metric.isOpen_iff.mp hK.isClosed.isOpen_compl _ h0
   obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn
@@ -571,6 +572,7 @@ public structure Currents (r : ℝ) (q : Fin 4 → E4 → ℝ) (u v f k : E4 →
     D ≤ f x + 10^(-6:ℤ) * v x ∧
     v x ≤ diverg q x + D + k x * u x
 
+/-- The weight condition `w = (fun _ => 1) ∨ w = u`. -/
 @[expose] public def Weight (w u : E4 → ℝ) : Prop :=
   w = (fun _ => 1) ∨ w = u
 
@@ -580,6 +582,7 @@ public structure Currents (r : ℝ) (q : Fin 4 → E4 → ℝ) (u v f k : E4 →
 @[expose] public def energy (φ w u v : E4 → ℝ) (x : E4) :=
   w x * (φ x ^ 2 * v x + u x * ∑ i, d i φ x ^ 2)
 
+/-- The test is `(φ x ^ 2 * w x) * (q i x + radial i x * u x)`. -/
 public def test (φ w u : E4 → ℝ) (q : Fin 4 → E4 → ℝ) (i : Fin 4) (x : E4) :=
   (φ x ^ 2 * w x) * (q i x + radial i x * u x)
 

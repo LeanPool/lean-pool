@@ -25,12 +25,12 @@ variable {X Y E F : Type}
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 /-- Homothety of ratio t centered at x. -/
-def homothety (x : E) (t : ℝ) (y : E) : E := (1-t) • x+t • y
+def homothety (x : E) (t : ℝ) (y : E) : E := (1 - t) • x + t • y
 
 variable {x : E} {t : ℝ} {K : Set E}
 omit [FiniteDimensional ℝ E] in
-lemma homothety_alt (x : E) (t : ℝ) (y : E) : homothety x t y = x+t •
-    (y-x) := by simp[homothety, sub_smul, smul_sub]; abel
+lemma homothety_alt (x : E) (t : ℝ) (y : E) : homothety x t y = x + t •
+    (y - x) := by simp[homothety, sub_smul, smul_sub]; abel
 
 section
 omit [FiniteDimensional ℝ E]

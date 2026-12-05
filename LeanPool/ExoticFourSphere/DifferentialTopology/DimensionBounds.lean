@@ -25,9 +25,11 @@ variable {W X Y Z : Type}
 
 /-- Entire map, only used at smooth points. -/
 structure ParametrizedMap (Y : Type) where
+ /-- Source of `ParametrizedMap`, of type `Type`. -/
  source : Type
  [topology : TopologicalSpace source]
  [smoothRetract : SmoothRetract source]
+ /-- Map of `ParametrizedMap`, of type `source → Y`. -/
  map : source → Y
 
 attribute [instance] ParametrizedMap.topology ParametrizedMap.smoothRetract
@@ -39,6 +41,7 @@ def parametrizeMap (f : X → Y) : ParametrizedMap Y where
 def HasParametrizedCover (n : ℕ) (K : Set Y) (A : Set (ParametrizedMap Y)) : Prop :=
  ∀ y ∈ K, ∃ a ∈ A,∃ u : a.source, SmoothAt a.map u ∧ localDim u ≤ n ∧ a.map u = y
 
+/-- The condition `∃ A : Set`. -/
 def CountablyParametrized (n : ℕ) (K : Set Y) : Prop :=∃ A : Set
     (ParametrizedMap Y), A.Countable ∧ HasParametrizedCover n K A
 
@@ -99,7 +102,7 @@ lemma countablyParametrized_iUnion {α : Type*}[Countable α] {K : α → Set Y}
  simpa using countablyParametrized_biUnion (K := K) countable_univ (fun i _ => h i)
 
 lemma CountablyParametrized.prod {L : Set Z} (a : CountablyParametrized n K)
-    (b : CountablyParametrized m L) : CountablyParametrized (n+m) (K ×ˢ L) := by
+    (b : CountablyParametrized m L) : CountablyParametrized (n + m) (K ×ˢ L) := by
  obtain ⟨A, i, u⟩ := a; obtain ⟨B, j, v⟩ := b
  refine ⟨_, (i.prod j).image (fun p => parametrizeMap (Prod.map p.1.map p.2.map)),?_⟩
  rintro ⟨y, z⟩ ⟨k, l⟩

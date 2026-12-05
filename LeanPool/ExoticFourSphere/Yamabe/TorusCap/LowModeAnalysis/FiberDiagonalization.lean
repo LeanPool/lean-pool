@@ -56,9 +56,9 @@ private def L (d : TorusAngles) : TangentialFiber →L[ℝ] TangentialFiber :=
 
 private theorem boundaryHessian_parallel {r : TorusAngles} {u : TangentialTrace} (hu : Parallel r u)
     (t : TorusAngles) (y : Tor3) :
-    boundaryHessian t u y = L (t-r) (u y) := by
+    boundaryHessian t u y = L (t - r) (u y) := by
   have h (i) : nablaTangentialFiber t i u y = TangentialFiber.adjoint ((flatReference
-    (t-r)).connection i) (u y) := by
+    (t - r)).connection i) (u y) := by
     have hh := hu i y
     rw [nablaTangentialFiber, add_eq_zero_iff_eq_neg] at hh
     rw [map_sub, TangentialFiber.a_sub, Pi.sub_apply, map_sub, sub_apply, nablaTangentialFiber,
@@ -144,7 +144,7 @@ public theorem coord_zero {r : TorusAngles} {i : ModeTest} (hi : ¬ i.Resonant r
 /-- A trace dual to coordinate evaluation at zero, and its shifted eigenvalue. -/
 public theorem dual_mode {r : TorusAngles} {i : ModeTest} (hi : i.Resonant r) (k : ℂ) :
     ∃ m : TangentialTrace, Parallel r m ∧ (∀ v, ⟪v, m 0⟫ = ⟪i.coord v, k⟫) ∧
-      ∀ t y, boundaryHessian t m y = (4 * π * i.shift (t-r)) • m y := by
+      ∀ t y, boundaryHessian t m y = (4 * π * i.shift (t - r)) • m y := by
   -- Base value fixed by holonomy.
   let v := i.coord.adjoint k
   have hv (w) : ⟪v, w⟫ = ⟪k, i.coord w⟫ := i.coord.adjoint_inner_left _ _
@@ -159,7 +159,6 @@ public theorem dual_mode {r : TorusAngles} {i : ModeTest} (hi : i.Resonant r) (k
     exact i.coord.adjoint_inner_right _ _
   intro t y
   rw [boundaryHessian_parallel hm]
-
   -- Every transported value is an eigenvector (or zero).
   obtain ⟨d, hd⟩ : ∃ d, m y = TangentialFiber.uniformAct (DiagonalTorus.gauge d) v := by
     obtain ⟨x,rfl⟩ := torusQuotient_surjective y

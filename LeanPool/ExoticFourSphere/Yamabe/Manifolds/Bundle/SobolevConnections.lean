@@ -95,7 +95,7 @@ omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableT
     [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ (Lie G)]
       [HighOrder m] in
 theorem MixedConnectionWithin.congr (h : P.MixedConnectionWithin n m A s p x)
-    (he : ∀ᶠ z in 𝓝[insert p s ×ˢ univ] (p,x), A' z.1 z.2 = A z.1 z.2) :
+    (he : ∀ᶠ z in 𝓝[insert p s ×ˢ univ] (p, x), A' z.1 z.2 = A z.1 z.2) :
     P.MixedConnectionWithin n m A' s p x :=
   mixedConnectionWithin_iff.mpr <| h.coefficient_regular.congr <| he.mono fun _ hz =>
     connectionCoefficient_congr hz
@@ -159,12 +159,12 @@ theorem MixedConnectionWithin.add (h : P.MixedConnectionWithin n m A s p x)
 
 private theorem spatial
     {X T : Type} [TopologicalSpace X] [TopologicalSpace T] (s : Set T) (p : T) (x : X) :
-    Tendsto Prod.snd (𝓝[insert p s ×ˢ univ] (p,x)) (𝓝 x) :=
+    Tendsto Prod.snd (𝓝[insert p s ×ˢ univ] (p, x)) (𝓝 x) :=
   continuous_snd.continuousAt.continuousWithinAt
 
 private theorem spatialWithin
     {X T : Type} [TopologicalSpace X] [TopologicalSpace T] (s : Set T) (p : T) (x : X) :
-    Tendsto Prod.snd (𝓝[insert p s ×ˢ univ] (p,x)) (𝓝[univ] x) := by
+    Tendsto Prod.snd (𝓝[insert p s ×ˢ univ] (p, x)) (𝓝[univ] x) := by
   rw [nhdsWithin_univ]
   exact spatial s p x
 
@@ -197,7 +197,7 @@ theorem MixedConnectionWithin.potential (h : P.MixedConnectionWithin n m A s p x
 omit [FiniteDimensional ℝ (Lie G)] in
 theorem MixedConnectionWithin.eventually (h : P.MixedConnectionWithin n m A s p x)
     (hP : P.RegularAt ⊤ x) :
-    ∀ᶠ z in 𝓝[insert p s ×ˢ univ] (p,x), P.MixedConnectionWithin n m A s z.1 z.2 := by
+    ∀ᶠ z in 𝓝[insert p s ×ˢ univ] (p, x), P.MixedConnectionWithin n m A s z.1 z.2 := by
   unfold MixedConnectionWithin at h
   have ht := spatial s p x
   filter_upwards [ht.eventually hP.eventually, ht.eventually hP.eventually_frame,
@@ -264,11 +264,11 @@ theorem MixedConnectionWithin.of_push₂
 
 open ContinuousAlternatingMap
 
-theorem MixedConnectionWithin.curvature (h : P.MixedConnectionWithin n (m+1) A s p x)
+theorem MixedConnectionWithin.curvature (h : P.MixedConnectionWithin n (m + 1) A s p x)
     (hP : P.RegularAt ⊤ x) :
     (P.ad.forms 2).MixedSectionWithin n m (fun t => P.curvature (A t)) s p x := by
   let α := fun t y => Alternating.of1 (P.connectionCoefficient x (A t) univ y)
-  have hα : MixedRegularityWithin n (m+1) α s p x :=
+  have hα : MixedRegularityWithin n (m + 1) α s p x :=
     h.coefficient_regular.clm Alternating.equiv1.toLinearIsometry.toContinuousLinearMap
   have : FiniteDimensional ℝ (Alternating E (Lie G) 1) :=
     Alternating.equiv1.toLinearEquiv.finiteDimensional
@@ -284,7 +284,7 @@ theorem MixedConnectionWithin.curvature (h : P.MixedConnectionWithin n (m+1) A s
   exact curvatureWithin_connectionCoefficient (mem_univ z.2) uniqueDiffOnLeaves_univ hc
     (hP.of_le le_top) (hf.of_le le_top)
     (h.smoothConnectionAt.of_le (by decide)) (hα.right (r := 1) (le_trans (by decide)
-      (high_order (m+1))))
+      (high_order (m + 1))))
 
 /-! ### Operations on vector bundles -/
 
@@ -295,7 +295,7 @@ variable {Q : VectorBundle X V} {Q' : VectorBundle X W} {B : T → VectorConnect
 
 theorem MixedConnectionWithin.covariantDerivative (h : Q.MixedConnectionWithin n m B s p x)
     (hQ : Q.RegularAt ⊤ x)
-    {u : T → X → V} (hu : Q.MixedSectionWithin n (m+1) u s p x) :
+    {u : T → X → V} (hu : Q.MixedSectionWithin n (m + 1) u s p x) :
     ((tangentBundle X).hom Q).MixedSectionWithin n m (fun t => Q.covariantDerivative (B t) (u
       t)) s p x := by
   unfold MixedSectionWithin
@@ -306,7 +306,7 @@ theorem MixedConnectionWithin.covariantDerivative (h : Q.MixedConnectionWithin n
       hu.eventually (hQ.of_le le_top)] with z hQ hf hu
   exact covariantDerivativeWithin_connectionCoefficient (mem_univ z.2) uniqueDiffOnLeaves_univ
     hQ.self (hf.of_le le_top) _
-    (hu.right (r := 1) (le_trans (by decide) (high_order (m+1))))
+    (hu.right (r := 1) (le_trans (by decide) (high_order (m + 1))))
 
 theorem MixedConnectionWithin.hom (h : Q.MixedConnectionWithin n m B s p x)
     (h' : Q'.MixedConnectionWithin n m B' s p x)

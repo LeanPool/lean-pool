@@ -27,8 +27,8 @@ private lemma e4ext {x y : E4} (h0 : x 0 = y 0) (h1 : x 1 = y 1)
 
 private lemma j_succ (i j : Fin 3) :
     AntiSelfDual.complexStructure j (E4.basis i.succ) =
-      ((if j = i+2 then E4.basis (i+1).succ else 0)
-        - (if j = i+1 then E4.basis (i+2).succ else 0))
+      ((if j = i + 2 then E4.basis (i + 1).succ else 0)
+        - (if j = i + 1 then E4.basis (i + 2).succ else 0))
         - (if j = i then E4.e0 else 0) := by
   fin_cases i <;> fin_cases j
   all_goals simp [AntiSelfDual.complexStructure_zero, AntiSelfDual.complexStructure_one,
@@ -38,7 +38,7 @@ private lemma j_succ (i j : Fin 3) :
 private lemma fst_succ {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
     (i : Fin 3) (a : E4 →L[ℝ] W) :
     ((AntiSelfDual.symbol (E4.basis i.succ) a).1 : Fin 3 → W) =
-      Pi.single (i+2) (a (E4.basis (i+1).succ)) - Pi.single (i+1) (a (E4.basis (i+2).succ))
+      Pi.single (i + 2) (a (E4.basis (i + 1).succ)) - Pi.single (i + 1) (a (E4.basis (i + 2).succ))
       - Pi.single i (a E4.e0) := by
   funext j
   simp only [AntiSelfDual.symbol_fst, j_succ, map_sub, apply_ite a, map_zero,
@@ -105,7 +105,6 @@ public theorem packConfiguration_dLie (a : GaugeAlgebra) (x : ConfigurationFiber
       (SpinGaugeGroup.rotRep.arrowGL SpinGaugeGroup.adGauge).prodGL SpinGaugeGroup.pos := rfl
   rw [heq, SmoothGroupHom.dLie_prodGL, SpinGaugeGroup.dLie_pos_gauge]
   rw [packConfiguration_apply, packConfiguration_apply]
-
   have key (e : E4) :
       (SpinGaugeGroup.rotRep.arrowGL SpinGaugeGroup.adGauge).dLie (0, a) x.1 e =
         GaugeAlgebra.bracket a (x.1 e) := by

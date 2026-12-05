@@ -51,7 +51,7 @@ end Compactify
 
 /-- Abbreviation for `sphere (0 : EuclideanSpace ℝ (Fin 5)) 1`. -/
 abbrev S4 := sphere (0 : EuclideanSpace ℝ (Fin 5)) 1
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 5)) = 4+1) := ⟨by simp⟩
+local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 5)) = 4 + 1) := ⟨by simp⟩
 
 def openSphere (y : S4) : (away y) ≃ₜ EuclideanSpace ℝ (Fin 4) :=
  let f := stereographic' 4 y

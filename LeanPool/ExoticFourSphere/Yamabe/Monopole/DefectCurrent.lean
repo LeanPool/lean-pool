@@ -24,19 +24,29 @@ open scoped NormedInstances ComplexConjugate
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- Rpiece defined by `Alternating.scalarWedge W (Alternating.map (B v) U)`. -/
 def rpiece (B : Spinor → Spinor →L[ℝ] ℝ)
     (W : Alternating E ℝ 2) (v : Spinor) (U : Alternating E Spinor 1) : Alternating E ℝ 3 :=
   Alternating.scalarWedge W (Alternating.map (B v) U)
 
+/--
+Spinor wedge term defined by
+`Alternating.wedge (ContinuousLinearMap.mul ℝ ℂ) H (Alternating.map (B v) U)`.
+-/
 def spinorWedgeTerm (B : Spinor → Spinor →L[ℝ] ℂ)
     (H : Alternating E ℂ 2) (v : Spinor) (U : Alternating E Spinor 1) : Alternating E ℂ 3 :=
   Alternating.wedge (ContinuousLinearMap.mul ℝ ℂ) H (Alternating.map (B v) U)
 
+/--
+Curr defined by
+`(2:ℝ) • (rpiece eta W v U + Alternating.map Complex.reCLM (spinorWedgeTerm (tau φ) H v U))`.
+-/
 def curr₁ (φ : Spinor → ℂ)
     (W : Alternating E ℝ 2) (H : Alternating E ℂ 2)
     (v : Spinor) (U : Alternating E Spinor 1) : Alternating E ℝ 3 :=
   (2:ℝ) • (rpiece eta W v U + Alternating.map Complex.reCLM (spinorWedgeTerm (tau φ) H v U))
 
+/-- Curr defined by `(2:ℝ) • rpiece θ W v U`. -/
 def curr₂ (θ : Spinor → Spinor →L[ℝ] ℝ)
     (W : Alternating E ℝ 2) (v : Spinor) (U : Alternating E Spinor 1) : Alternating E ℝ 3 :=
   (2:ℝ) • rpiece θ W v U

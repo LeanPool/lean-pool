@@ -81,7 +81,7 @@ include EX in
 omit [MeasurableSpace X] [BorelSpace X] in
 private lemma sob_one {m : ℕ} [HighOrder m] {V : VectorBundle X S}
     (hV : V.Regular ⊤) (u : V.SobolevSections m) : V.SmoothSection 1 u :=
-  u.property.smoothSection hV (by exact_mod_cast show 1+4 ≤ m by have := high_order m; omega)
+  u.property.smoothSection hV (by exact_mod_cast show 1 + 4 ≤ m by have := high_order m; omega)
 
 section Piece
 
@@ -91,7 +91,7 @@ variable (hs : EquivariantSymbol SpinGaugeGroup.rotRep ρ τ σ) {m : ℕ} [High
 include h ha
 
 omit [MeasurableSpace X] [BorelSpace X] in
-private lemma D_val (u : (P.bundle.push ρ).SobolevSections (m+1)) :
+private lemma D_val (u : (P.bundle.push ρ).SobolevSections (m + 1)) :
     (D hs m q P A u).val = operator σ q.solderForm ρ P.bundle A u :=
   funext <| (hs.firstOrder h.bundle.regular_bundle (theta h) ha).sobolevOperator_apply
     (h.bundle.regular_bundle.push _) (h.bundle.regular_bundle.push _) u
@@ -102,14 +102,14 @@ private lemma D_flat
     (hz : ∀ z ∈ t.domain, |z.1| ≤ δ → P.potential t A z = 0) :
     Flat (fun i => σ (E4.basis i)) t (P.push ρ) (P.push τ) (D hs m q P A) where
   isLocal u x hu := by
-    change (P.bundle.push ρ).SobolevSections (m+1) at u
+    change (P.bundle.push ρ).SobolevSections (m + 1) at u
     refine (congrFun (D_val hs h ha u) x).trans ?_
     unfold operator
     rw [operatorWithin_congr (mem_univ x) (hu.filter_mono nhdsWithin_le_nhds), operatorWithin_zero]
     rfl
   formula := by
     refine ⟨δ,hδ,fun u z hzd hlt => ?_⟩
-    change (P.bundle.push ρ).SobolevSections (m+1) at u
+    change (P.bundle.push ρ).SobolevSections (m + 1) at u
     refine (congrArg (fun v => (P.push τ).inTubeFrame t v z) (D_val hs h ha u)).trans ?_
     rw [TorusCap.Bochner.rep_op_flat hs h (sob_one (h.bundle.regular_bundle.push _) u) z hzd
       (hz z hzd hlt.le)]
@@ -134,8 +134,8 @@ private lemma D_restrict
     {u : L → SpinGaugeGroup} (hu : (P.bundle.pull f).SmoothBundleMap P'.bundle ⊤ u)
     (ht : ∀ y v, q'.solderForm y v = SpinGaugeGroup.rotRep (u y) (q.solderForm (f y) (diff f y v)))
     (he : AL = (P.bundle.pull f).gauge P'.bundle u (Connection.pull f AX))
-    {s : (P.bundle.push ρ).SobolevSections (m+1)}
-    {s' : (P'.bundle.push ρ).SobolevSections (m+1)}
+    {s : (P.bundle.push ρ).SobolevSections (m + 1)}
+    {s' : (P'.bundle.push ρ).SobolevSections (m + 1)}
     (hv : s'.val = fun y => ρ (u y) (s (f y))) :
     (D hs m q' P' AL s').val =
       fun y => τ (u y) ((D hs m q P AX s).val (f y)) := by
@@ -209,7 +209,7 @@ private lemma compact_lap_sub
       : P.SmoothConnection ⊤ A') :
     IsCompactOperator ⇑(r.sobolevLaplacian m θ P A - r.sobolevLaplacian m θ P A') :=
   compact_comp_sub
-    (r.compact_H_sub (m+1) hP ht ha ha') (r.compact_oppositeSobolev_sub m hP ht ha ha')
+    (r.compact_H_sub (m + 1) hP ht ha ha') (r.compact_oppositeSobolev_sub m hP ht ha ha')
 
 variable [Boundaryless X]
 
@@ -222,13 +222,13 @@ public theorem laplace
     (hL : b.left.bundle.SmoothConnection ⊤ AL) (hR : b.right.bundle.SmoothConnection ⊤ AR) :
     let DL := r.sobolevLaplacian m (leftEq g b.rotationBundle q).solderForm b.left.bundle AL
     let DR := r.sobolevLaplacian m (rightEq g b.rotationBundle q).solderForm b.right.bundle AR
-    let trL := (b.left.push r.ρ).boundaryTrace g.leftTube (m+2)
-    let trR := (b.right.push r.ρ).boundaryTrace g.rightTube (m+2)
+    let trL := (b.left.push r.ρ).boundaryTrace g.leftTube (m + 2)
+    let trR := (b.right.push r.ρ).boundaryTrace g.rightTube (m + 2)
     let M := (DL.prodMap DR).prod (trL.prodMap trR)
     M.IsFredholm ∧ M.index = 0 := by
   obtain ⟨δ,hδ,hδ'⟩ := exists_between g.tube.width_pos
   obtain ⟨A,ha,hz⟩ := h.bundle.whole.exists_potential_zero h.glue.tube hδ'
-  have hpos := build h ha hδ hz r.sym (m+1)
+  have hpos := build h ha hδ hz r.sym (m + 1)
   have hneg := build h ha hδ hz r.sym' m
   have href := hpos.dirichlet hneg (cliff r.cliff)
     (r.lap_fredholm m h.bundle.whole.regular_bundle (theta h.whole) ha)
@@ -250,11 +250,11 @@ public theorem transmission
     (h : GluingCompatible g b q)
     (hL : b.left.bundle.SmoothConnection ⊤ AL) (hR : b.right.bundle.SmoothConnection ⊤ AR)
     (hX : b.whole.bundle.SmoothConnection ⊤ AX)
-    (B : Trace (m+1) S × Trace (m+1) S →L[ℝ] Z)
-    (aL aR : I →L[ℝ] Trace (m+1) S)
+    (B : Trace (m + 1) S × Trace (m + 1) S →L[ℝ] Z)
+    (aL aR : I →L[ℝ] Trace (m + 1) S)
     (principal :
-      let σhat := bhat (fun i => (-r.ς (E4.basis 0)) ∘L r.σ (E4.basis i.succ)) (m+1)
-      let ident := ContinuousLinearMap.id ℝ (Trace (m+1) S)
+      let σhat := bhat (fun i => (-r.ς (E4.basis 0)) ∘L r.σ (E4.basis i.succ)) (m + 1)
+      let ident := ContinuousLinearMap.id ℝ (Trace (m + 1) S)
       IsCompactOperator ((ident + σhat) ∘L aL) ∧
       IsCompactOperator ((ident - σhat) ∘L aR))
     (jump : (aL - aR).IsFredholm)
@@ -262,8 +262,8 @@ public theorem transmission
     let DL := r.sobolevOperator m (leftEq g b.rotationBundle q).solderForm b.left.bundle AL
     let DR := r.sobolevOperator m (rightEq g b.rotationBundle q).solderForm b.right.bundle AR
     let DX := r.sobolevOperator m q.solderForm b.whole.bundle AX
-    let trL := (b.left.push r.ρ).boundaryTrace g.leftTube (m+1)
-    let trR := (b.right.push r.ρ).boundaryTrace g.rightTube (m+1)
+    let trL := (b.left.push r.ρ).boundaryTrace g.leftTube (m + 1)
+    let trR := (b.right.push r.ρ).boundaryTrace g.rightTube (m + 1)
     let M := (DL.prodMap DR).prod (B ∘L trL.prodMap trR)
     M.IsFredholm ∧
       M.index = DX.index + (B ∘L aL.prod aR).index - (aL - aR).index := by

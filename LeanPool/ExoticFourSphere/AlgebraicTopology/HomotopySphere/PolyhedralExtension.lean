@@ -151,7 +151,8 @@ open scoped unitInterval
 noncomputable section
 namespace FaceEmbedding
 variable {X : Type} [TopologicalSpace X] {n m l k : ℕ}
-abbrev VertexEmbedding (k m : ℕ) := Fin (k+1) ↪o Fin (m+1)
+/-- Abbreviation for `Fin (k + 1) ↪o Fin (m + 1)`. -/
+abbrev VertexEmbedding (k m : ℕ) := Fin (k + 1) ↪o Fin (m + 1)
 -- tags can range over bounded.
 def faceMap (f : VertexEmbedding k n) : C(DomainSimplex k, DomainSimplex n) :=
     ⟨_, simplexSet.continuous_map (⇑f)⟩
@@ -160,7 +161,7 @@ lemma dimension_le (f : VertexEmbedding k n) :
 lemma faceMap_coord (f : VertexEmbedding k n) (x : DomainSimplex k) (i) : faceMap f x
     (f i) = x i := by change simplexSet.map _ x _ = _; simp [FunOnFinite.linearMap_apply_apply,
       Finset.filter_eq']
-lemma coord_zero_of_notMem (f : VertexEmbedding k n) (x : DomainSimplex k) {j : Fin (n+1)}
+lemma coord_zero_of_notMem (f : VertexEmbedding k n) (x : DomainSimplex k) {j : Fin (n + 1)}
     (t : j ∉ range f) : faceMap f x j = 0 := by
  have h (i) : f i ≠ j := fun k => t ⟨i, k⟩; change simplexSet.map _ x _
    = _; simp [FunOnFinite.linearMap_apply_apply, h]
@@ -168,17 +169,19 @@ lemma faceMap_comp (f : VertexEmbedding k l) (e : VertexEmbedding l n) : (faceMa
     (faceMap f) = faceMap (f.trans e) :=
     ContinuousMap.ext (fun s => by change simplexSet.map _ (simplexSet.map _ s)
       = simplexSet.map _ s; rw [simplexSet.map_comp_apply]; rfl)
-def deleteVertex (f : VertexEmbedding (k+1) n) (i : Fin (k+2)) : VertexEmbedding k n :=
+/-- The delete vertex is `(Fin.succAboveOrderEmb i).trans f`. -/
+def deleteVertex (f : VertexEmbedding (k + 1) n) (i : Fin (k + 2)) : VertexEmbedding k n :=
     (Fin.succAboveOrderEmb i).trans f
-lemma faceMap_comp_facet (f : VertexEmbedding (k+1) n) (i) : (faceMap f).comp
+lemma faceMap_comp_facet (f : VertexEmbedding (k + 1) n) (i) : (faceMap f).comp
     (facet i) = faceMap (deleteVertex f i) := by unfold deleteVertex; rw [← faceMap_comp
       (Fin.succAboveOrderEmb i) f]; rfl
 variable (y : X)
 -- canonical minimal representation of a geographic point. existence by induction drop-zero.Not
 -- using parent coords in state.L validity needed.K proof.
 variable {B : Set (DomainSimplex n)}
+/-- Abbreviation for `range (faceMap f) ⊆ B`. -/
 abbrev MapsInto (f : VertexEmbedding k n) := range (faceMap f) ⊆ B
-lemma restrict_deleteVertex (f : VertexEmbedding (k+1) n) (h : MapsInto (B := B) f) (i) :
+lemma restrict_deleteVertex (f : VertexEmbedding (k + 1) n) (h : MapsInto (B := B) f) (i) :
     MapsInto (B := B) (deleteVertex f i) := by rintro _ ⟨x, rfl⟩; rw [← faceMap_comp_facet];
       exact h (mem_range_self _)
 lemma exists_minimal_face (f : VertexEmbedding k n) (s : MapsInto (B := B) f)
@@ -186,13 +189,13 @@ lemma exists_minimal_face (f : VertexEmbedding k n) (s : MapsInto (B := B) f)
     DomainSimplex l, faceMap f z = faceMap e y ∧ y ∉ Faces.boundary l := by
  induction k with
  | zero => exact ⟨0, f, s, z, rfl, boundary_zero ▸ notMem_empty z⟩
- | succ k ih => by_cases p : z ∈ Faces.boundary (k+1); obtain ⟨i, v⟩ := p; obtain ⟨x, rfl⟩ :=
+ | succ k ih => by_cases p : z ∈ Faces.boundary (k + 1); obtain ⟨i, v⟩ := p; obtain ⟨x, rfl⟩ :=
    (Faces.mem_range_facet _ i).2 v; rw [show faceMap f (facet i x)
    = faceMap (deleteVertex f i) x from DFunLike.congr_fun (faceMap_comp_facet f i) x]; exact ih
-   _ (restrict_deleteVertex f s i) x; exact ⟨k+1, f, s, z, rfl, p⟩
+   _ (restrict_deleteVertex f s i) x; exact ⟨k + 1, f, s, z, rfl, p⟩
 lemma exists_relative_interior_face (x : DomainSimplex n) : ∃ l : ℕ,∃ e :
     VertexEmbedding l n, ∃ y : DomainSimplex l, x = faceMap e y ∧ y ∉ boundary l := by
- let f := (OrderIso.refl (Fin (n+1))).toOrderEmbedding; obtain ⟨l, e,-, y, p, q⟩ :=
+ let f := (OrderIso.refl (Fin (n + 1))).toOrderEmbedding; obtain ⟨l, e,-, y, p, q⟩ :=
    exists_minimal_face f (subset_univ _) x; exact ⟨l, e, y, (simplexSet.map_id_apply
    x).symm.trans p, q⟩
 lemma range_eq_of_common_interior_point {i j} (f : VertexEmbedding i n)
@@ -205,11 +208,11 @@ lemma range_eq_of_common_interior_point {i j} (f : VertexEmbedding i n)
  rw [h f x p, h g y q, s]
 lemma dimension_eq_of_range_eq (f : VertexEmbedding k n) (g : VertexEmbedding m n)
     (p : range f = range g) : k = m := by
- let a {k} (f : VertexEmbedding k n) : Nat.card (range f) = k+1
+ let a {k} (f : VertexEmbedding k n) : Nat.card (range f) = k + 1
    := by rw [Nat.card_congr (Equiv.ofInjective f f.injective).symm, Nat.card_fin]
  rw [← Nat.add_left_inj (n:=1),← a f,← a g,p] -- Nat naming
 -- direction?
-lemma eq_of_range_eq (f g : VertexEmbedding k n) (p : range f= range g) : f=g :=
+lemma eq_of_range_eq (f g : VertexEmbedding k n) (p : range f= range g) : f = g :=
   DFunLike.coe_injective ((f.strictMono.range_inj_of_wellFoundedLT g.strictMono).mp p)
 -- def not lemma
 def restrictFace (f : VertexEmbedding k n) (s : MapsInto (B:=B) f) : C(DomainSimplex k,B):=
@@ -218,7 +221,7 @@ def restrictFace (f : VertexEmbedding k n) (s : MapsInto (B:=B) f) : C(DomainSim
 variable {x : X} {p : ℕ → Prop} (H : ContractionSystem x p n) (v : C(B, X)) (t : I)
 def faceHomotopy (f : VertexEmbedding k n) (s : MapsInto (B := B) f) (x : DomainSimplex k) :=
     H.homotopy k (v.comp (restrictFace f s)) (t, x)
-lemma restrict_facet {f : VertexEmbedding (k+1) n} (s : MapsInto (B := B) f) (i) (x) :
+lemma restrict_facet {f : VertexEmbedding (k + 1) n} (s : MapsInto (B := B) f) (i) (x) :
     faceHomotopy H v t f s (facet i x) = faceHomotopy H v t (deleteVertex f i)
     (restrict_deleteVertex f s i) x := by
  unfold faceHomotopy; rw [H.face_compat k (dimension_le f)]; have u
@@ -249,9 +252,9 @@ lemma faceHomotopies_agree {j : ℕ} (x : DomainSimplex k) (f : VertexEmbedding 
  obtain ⟨l, V, d, z, a, k⟩ := exists_minimal_face g r y; exact (agree_at_common_point H v t x f
    s V d z (h.trans a) k).trans (agree_at_common_point H v t y g r V d z a k).symm
 -- pack maps from compact disjoint union
-abbrev FaceIndex := Σ i : Fin (n+1), { f : VertexEmbedding i n// MapsInto (B := B) f }
+abbrev FaceIndex := Σ i : Fin (n + 1), { f : VertexEmbedding i n// MapsInto (B := B) f }
 instance finite_faceIndex : Finite
-    (FaceIndex (B := B)) := by have (i : Fin (n+1)) : Finite (VertexEmbedding i n) :=
+    (FaceIndex (B := B)) := by have (i : Fin (n + 1)) : Finite (VertexEmbedding i n) :=
       Finite.of_injective (fun x : VertexEmbedding i n => ⇑x) DFunLike.coe_injective; infer_instance
 abbrev FaceCylinders (B : Set (DomainSimplex n)) :=
     Σ i : FaceIndex (B := B), (I × DomainSimplex i.1.val)

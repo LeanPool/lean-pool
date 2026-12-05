@@ -132,7 +132,7 @@ theorem orbit_columns
     contDiff_fst.fst.clm_apply (a.smooth_act.comp
       (((Lie.smooth_exp G).comp smooth_snd).prodMk smooth_fst.snd)).contDiff
   have hd' : HasStrictFDerivAt f (fderiv ℝ f (p₀,0)) (p₀,0) :=
-    hd.hasStrictFDerivAt (by simp)
+    hd.contDiffAt.hasStrictFDerivAt_fderiv (by simp)
   have hvert : fderiv ℝ f (p₀,0) ∘L .inr ℝ _ _ = R₀ ∘L a.velocity x₀ :=
     (hd'.hasFDerivAt.comp _ ((hasFDerivAt_const p₀ (0 : Lie G)).prodMk (hasFDerivAt_id _))).unique
       (R₀.hasFDerivAt.comp _ (a.hasFDerivAt_velocity x₀))

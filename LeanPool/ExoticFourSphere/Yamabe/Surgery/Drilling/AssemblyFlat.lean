@@ -61,7 +61,7 @@ variable {X : Type} [MeasurableSpace X]
 /-- Calibrated mass for a cutoff supported inside Ω and full off D. -/
 theorem mass_bookkeeping (hΩ : MeasurableSet Ω) (hD : MeasurableSet D)
     (heq : ν.restrict Ω = μ.restrict Ω) {χ : X → ℝ}
-    (int : Integrable χ μ) (range : ∀ x, χ x ∈ Icc (0:ℝ) 1)
+    (int : Integrable χ μ) (range : ∀ x, χ x ∈ Icc (0 : ℝ) 1)
     (zero : ∀ x ∉ Ω, χ x = 0) (one : ∀ x ∉ D, χ x = 1) :
     μ.real univ - μ.real D ≤ ∫ x, χ x ∂ν ∧
       ∫ x, χ x ∂ν ≤ μ.real univ := by
@@ -248,8 +248,8 @@ public theorem flat
     (vol : a.g.volumeMeasure.real univ = volumeTarget)
     (loss : a.g.volumeMeasure.real D ≤ volumeTarget / 2)
     (costs : a.g.volumeMeasure.real D +
-      (∫ x in D, (max 0 (-b.g.scalar x)) ^ 2 ∂b.g.volumeMeasure) ≤ e/2 * ε)
-    (ha : a.VanishingTransitionMarker ν C ε (e/2)) :
+      (∫ x in D, (max 0 (-b.g.scalar x)) ^ 2 ∂b.g.volumeMeasure) ≤ e / 2 * ε)
+    (ha : a.VanishingTransitionMarker ν C ε (e / 2)) :
     b.VanishingTransitionMarker ν C ε e := by
   obtain ⟨d, ha⟩ := ha
   have := p.finite

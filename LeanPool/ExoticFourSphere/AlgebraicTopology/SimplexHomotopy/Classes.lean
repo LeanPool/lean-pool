@@ -24,9 +24,11 @@ noncomputable section
 variable {X : Type} [TopologicalSpace X]
 variable (x : X) {n : ℕ}
 @[ext] structure BasedSimplex (n : ℕ) where
+ /-- Act of `BasedSimplex`, of type `SingularSimplex X n`. -/
  act : SingularSimplex X n
  front (y) : y ∈ boundary n → act y = x
 namespace BasedSimplex
+/-- Const value defined by `⟨ContinuousMap.const _ x, fun _ _ => rfl⟩`. -/
 def constValue (n) : BasedSimplex x n := ⟨ContinuousMap.const _ x, fun _ _ => rfl⟩
 instance (n) : Nonempty (BasedSimplex x n) := ⟨constValue ..⟩
 instance homotopySetoid (n) : Setoid (BasedSimplex x n) :=
@@ -34,15 +36,17 @@ instance homotopySetoid (n) : Setoid (BasedSimplex x n) :=
  refl := fun _ => ContinuousMap.HomotopicRel.refl ..
  symm := fun x => ContinuousMap.HomotopicRel.symm x
  trans := fun t u => ContinuousMap.HomotopicRel.trans t u }⟩
+/-- Abbreviation for `Quotient (homotopySetoid x n)`. -/
 abbrev HomotopyClass (x : X) (n : ℕ) := Quotient (homotopySetoid x n)
 variable {x}
+/-- The to class used in `BasedSimplex`, with type `HomotopyClass x n`. -/
 def toClass (u : BasedSimplex x n) : HomotopyClass x n:= Quotient.mk' u -- careful
 lemma class_eq_iff {u v : BasedSimplex x n} : toClass u = toClass v ↔ u.act.HomotopicRel v.act
     (boundary n) := Quotient.eq
 -- existence of filler for exact representatives.For array n+1.H
 local notation "N" => Fin (n+2)
 def ExtendsToSimplex (v : N → BasedSimplex x n) :=
-    ∃ a : SingularSimplex X (n+1),∀ i, a.comp (facet i) = (v i).act
+    ∃ a : SingularSimplex X (n + 1),∀ i, a.comp (facet i) = (v i).act
 lemma panel_motion {v w : N → BasedSimplex x n} (p : ExtendsToSimplex v)
     (h : ∀ i, (v i).toClass = (w i).toClass) : ExtendsToSimplex w := by
  let Q (i : N) := (class_eq_iff.1 (h i)).some; obtain ⟨g, a⟩ := p; let H (i : N) :=
@@ -54,8 +58,8 @@ lemma panel_motion {v w : N → BasedSimplex x n} (p : ExtendsToSimplex v)
      (mem_boundary_of_face_intersection v' u))).trans (((Q j).eq_fst t
      (mem_boundary_of_face_intersection (Ne.symm v') u.symm)).trans ((v j).front _
      (mem_boundary_of_face_intersection (Ne.symm v') u.symm))).symm)
- let L : RadialExpansion (faceUnion (univ : Set (Fin (n+2)))) :=
-   faceUnion_univ.symm ▸ RadialExpansion.Simplex.radialExpansion (n+1); obtain ⟨D, G, F⟩ :=
+ let L : RadialExpansion (faceUnion (univ : Set (Fin (n + 2)))) :=
+   faceUnion_univ.symm ▸ RadialExpansion.Simplex.radialExpansion (n + 1); obtain ⟨D, G, F⟩ :=
    L.extend_homotopy g u (by
    rintro ⟨x, i, t, h⟩; obtain ⟨y, rfl⟩ := (Faces.mem_range_facet x i).2 h; exact
      (DFunLike.congr_fun (a i) y).trans (((f 0 i (mem_univ _) y).trans ((Q i).map_zero_left
@@ -64,6 +68,10 @@ lemma panel_motion {v w : N → BasedSimplex x n} (p : ExtendsToSimplex v)
    ContinuousMap.ext ?_⟩; intro s; exact ((F (1, ⟨facet i s, facet_mem_union i (mem_univ _)
    s⟩)).trans (f 1 i (mem_univ _) s)).trans ((Q i).map_one_left s)
 variable (x)
+/--
+The fillable classes condition
+`∃ v : N → BasedSimplex x n, (∀ i, (v i).toClass = f i) ∧ ExtendsToSimplex v`.
+-/
 def FillableClasses (f : N → HomotopyClass x n) : Prop :=
     ∃ v : N → BasedSimplex x n, (∀ i, (v i).toClass = f i) ∧ ExtendsToSimplex v
 variable {x}
@@ -98,10 +106,10 @@ lemma exists_unique_filler (x : X) (k : N → HomotopyClass x n) (i : N) : ∃! 
    update_self] at w; exact w
 -- degenerate prescription at any two adjacent vertices actual. use predAbove
 namespace Degeneracy
-variable (i : Fin (n+1))
-def degeneracyMap : C(DomainSimplex (n+1), DomainSimplex n) :=
+variable (i : Fin (n + 1))
+def degeneracyMap : C(DomainSimplex (n + 1), DomainSimplex n) :=
     ⟨_, simplexSet.continuous_map i.predAbove⟩
-lemma rev (j : Fin (n+1)) : i.predAbove (i.succ.succAbove j) = j := by
+lemma rev (j : Fin (n + 1)) : i.predAbove (i.succ.succAbove j) = j := by
  -- check name
  apply Fin.succAbove_right_injective (p:=i.succ); rw [Fin.succ_succAbove_predAbove
    (Fin.succAbove_ne _ _)]
@@ -116,9 +124,9 @@ lemma comp_face_succ : (degeneracyMap i).comp
 lemma other_face_mem_boundary (j : N) (t : j ≠ i.castSucc) (h : j ≠ i.succ) (x) :
     degeneracyMap i (facet j x) ∈ boundary n := by
  -- since predAbove j sees only omitted j. if predAbove w = ... all => compare lifts via casts.
- have k (a : Fin (n+1)) : i.predAbove (j.succAbove a) ≠ i.predAbove j := by
+ have k (a : Fin (n + 1)) : i.predAbove (j.succAbove a) ≠ i.predAbove j := by
    -- rw mess
-   intro p; apply Fin.succAbove_ne j a; by_cases w : j.succAbove a=i.castSucc; swap; rw [←
+   intro p; apply Fin.succAbove_ne j a; by_cases w : j.succAbove a = i.castSucc; swap; rw [←
      Fin.succAbove_predAbove (p:=i) w,p,Fin.succAbove_predAbove t];
    calc
     _ = i.succ.succAbove (i.predAbove (j.succAbove a)) := (Fin.succ_succAbove_predAbove (p :=

@@ -27,9 +27,9 @@ open scoped RealInnerProductSpace
 
 theorem rTerm_round (r : K →G SO4) (ρ : K →G (W ≃L[ℝ] W))
     (F : Alternating E4 (Lie K) 2)
-    (hr : ∀ v w z, (SO4.gl.comp r).dLie (F ![v,w]) z =
-      ⟪w,z⟫ • v - ⟪v,z⟫ • w)
-    (hρ : ∀ v w, ρ.dLie (F ![v,w]) = 0) :
+    (hr : ∀ v w z, (SO4.gl.comp r).dLie (F ![v, w]) z =
+      ⟪w, z⟫ • v - ⟪v, z⟫ • w)
+    (hρ : ∀ v w, ρ.dLie (F ![v, w]) = 0) :
     (∀ a, Dirac.curvatureTerm symbol dual (sourceRepresentation r ρ).dLie F a = (3:ℝ) • a) ∧
     (∀ b, Dirac.curvatureTerm dual symbol (targetRepresentation r ρ).dLie F b = ((4:ℝ) • b.1,
       0)) := by

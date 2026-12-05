@@ -42,6 +42,7 @@ lemma preconnected_radial {D : Set ℝ} (d : IsPreconnected D) :
  exact (this.isPreconnected.prod (isPreconnected_sphere (by simp) 0 1)).image _
      continuous_smul.continuousOn
 
+/-- Excluded set defined by `(Rect.closed (3/2) (1/2) ∪ ProtectedRegion.protectedSubset)ᶜ`. -/
 def excludedSet := (Rect.closed (3/2) (1/2) ∪ ProtectedRegion.protectedSubset)ᶜ
 lemma isOpen_exterior : IsOpen excludedSet :=
     ((Rect.compact _ _).union (isCompact_strip ..)).isClosed.isOpen_compl

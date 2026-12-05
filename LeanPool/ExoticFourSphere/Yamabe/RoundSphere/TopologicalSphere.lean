@@ -30,7 +30,7 @@ theorem TopologicalSphere.puncture (h : TopologicalSphere X) (x : X) :
   obtain ⟨e⟩ := h
   let e₁ : ↥(({x} : Set X)ᶜ) ≃ₜ ↥(({e x} : Set Yamabe.Sphere4)ᶜ) :=
     e.subtype (fun y => not_congr e.injective.eq_iff.symm)
-  have : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (4+1))) = 4+1) := ⟨by simp⟩
+  have : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (4 + 1))) = 4 + 1) := ⟨by simp⟩
   have e₂ := (stereographic' 4 (e x)).toHomeomorphSourceTarget
   rw [stereographic'_source, stereographic'_target] at e₂
   exact (e₁.trans (e₂.trans (Homeomorph.Set.univ _))).contractibleSpace

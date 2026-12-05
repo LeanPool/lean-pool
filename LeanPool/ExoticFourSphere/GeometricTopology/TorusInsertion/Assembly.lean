@@ -26,9 +26,17 @@ open scoped CircleHomeomorphism
 variable {C : HandleSites} {δ ρ : ℝ} {s : ValidScales δ ρ} {f : angleMaps C}
 
 structure LocalReplacements (s : ValidScales δ ρ) (f : angleMaps C) where
+   /--
+   Local replacements of `LocalReplacements`, of type `C.sites → TorusReplacement TorusFactor`.
+   -/
    localReplacements : C.sites → TorusReplacement TorusFactor
+   /-- Markings of `LocalReplacements`, of type `C.sites → BoundaryMarkings TorusFactor`. -/
    markings : C.sites → BoundaryMarkings TorusFactor
    mark_eq_id (p) : (markings p).outerLongitude = Homeomorph.refl _
+   /--
+   The identifications of `LocalReplacements`, with type
+   `CompactGraph (localReplacements p).drilledTorus`.
+   -/
    identifications (p : C.sites) : CompactGraph (localReplacements p).drilledTorus
      (localBoundary s f p)
    outer_boundary (p : C.sites) x y :
@@ -41,7 +49,12 @@ structure LocalReplacements (s : ValidScales δ ρ) (f : angleMaps C) where
 
 namespace LocalReplacements
 variable (A : LocalReplacements s f)
+/-- Sends `p` to `(A.markings p).outerMeridian`. -/
 def o := fun p => (A.markings p).outerMeridian
+/--
+The local drilled torus is
+`(parentReplacement A.o).e p '' (A.localReplacements p).drilledTorus`.
+-/
 def localDrilledTorus (p : C.sites) :=
     (parentReplacement A.o).e p '' (A.localReplacements p).drilledTorus
 def localAttachment (s : ValidScales δ ρ) (f : angleMaps C) (p : C.sites) :=
@@ -98,6 +111,7 @@ lemma localGraphs_agree (p q : C.sites) : (A.sub p).Agrees (A.sub q) := by
  obtain ⟨v, k, w⟩ := (A.sub q).mem_target b
  exact (n (hike_thin (boundary_subset s f p d) (boundary_subset s f q k) (h.trans w.symm)).1).elim
 
+/-- Composite replacement defined by `(parentReplacement A.o).compose A.localReplacements`. -/
 def compositeReplacement := (parentReplacement A.o).compose A.localReplacements
 def boundaryMarkings (R : CircleHomeomorphism) : BoundaryMarkings C.Outlet where
     outerMeridian := Homeomorph.refl _

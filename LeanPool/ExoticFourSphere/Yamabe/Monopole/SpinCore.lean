@@ -194,8 +194,8 @@ def extract : (E4 →L[ℝ] E4) →L[ℝ] ℍ := LinearMap.toContinuousLinearMap
   map_smul' := by
     intros
     simp only [one_div, E4.basis, smul_apply, map_smul, QuaternionAlgebra.star_smul,
-      Algebra.smul_mul_assoc, RingHom.id_apply, Finset.smul_sum]
-    simp only [smul_comm]
+      Algebra.smul_mul_assoc, RingHom.id_apply, ← Finset.smul_sum]
+    exact smul_comm _ _ _
 }
 
 lemma extract_coverHom (s : Spin4) :

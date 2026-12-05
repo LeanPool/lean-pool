@@ -90,7 +90,7 @@ private theorem smoothFrameWithin_ref
     (_hS : UniqueDiffOnLeaves S) (hc : Convex ℝ I) (_hI : UniqueDiffOnLeaves I) (ha : a ∈ I)
     (hx : x ∈ S) (ht : t ∈ I) :
     (Q).SmoothFrameWithin 2 (f) (D) (x,t) := by
-  have : RegularModel X (2+1) := inferInstanceAs (RegularModel X 3)
+  have : RegularModel X (2 + 1) := inferInstanceAs (RegularModel X 3)
   have h : (P.pull (fun z : T × ℝ => γ z.1 a)).SmoothBundleMapOn (Q) 2
       (fun z => P.parallelTransportAlong A (γ z.1) a z.2) (D) :=
     hA.smoothBundleMapOn_parallelTransportAlong_var (S := D) (I := I) (γ := fun z => γ z.1) hs hP
@@ -158,8 +158,8 @@ theorem SmoothConnectionOn.sliceParallelTransport_deriv
     SmoothWithin 1 (fun t => P.sliceParallelTransport A γ S a t x v) I t ∧
     HasDerivWithinAt (fun t => P.sliceParallelTransport A γ S a t x v)
       (P.forcedTransport A s γ S I a x v t) I t := by
-  have : RegularModel X (1+1) := inferInstanceAs (RegularModel X 2)
-  have : RegularModel (T × ℝ) (1+1) := inferInstanceAs (RegularModel (T × ℝ) 2)
+  have : RegularModel X (1 + 1) := inferInstanceAs (RegularModel X 2)
+  have : RegularModel (T × ℝ) (1 + 1) := inferInstanceAs (RegularModel (T × ℝ) 2)
   have hz : (x,t) ∈ D := ⟨hx,ht⟩
   have hD := hS.prod hI
   have hf := smoothFrameWithin_ref hA hs hP hγ hm hS hc hI ha hx ht

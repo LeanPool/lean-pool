@@ -93,7 +93,6 @@ private lemma parallel_projs
     eventually_mem_nhdsWithin.mono (fun _ h => h.2)
   obtain ⟨vg,sg,mg⟩ := covDeriv_pullbackMetric hz hr hs smoothWithin_fst h₁ hc hg
   obtain ⟨vh,sh,mh⟩ := covDeriv_pullbackMetric hz hr ht smoothWithin_snd h₂ hc hh
-
   -- Sum of pullback metrics is LC-parallel.
   have he : g.cross h =ᶠ[𝓝[s ×ˢ t] (x,y)]
       g.pullWithin Prod.fst (s ×ˢ t) + h.pullWithin Prod.snd (s ×ˢ t) := by
@@ -105,7 +104,6 @@ private lemma parallel_projs
   have he' := hc.leviCivitaWithin_metric hz hr
   rw [Bundle.covariantDerivativeWithin_congr hz rfl he, Bundle.covariantDerivativeWithin_add hz
     hr vg vh] at he'
-
   -- Symmetry/skew argument for the pair of second fundamental forms.
   let J := secondFundamentalForm (g.cross h) g Prod.fst (s ×ˢ t) s (x,y)
   let K := secondFundamentalForm (g.cross h) h Prod.snd (s ×ˢ t) t (x,y)

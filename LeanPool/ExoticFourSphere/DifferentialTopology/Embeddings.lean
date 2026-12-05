@@ -25,7 +25,7 @@ variable {X Y Z W E F : Type}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-variable {x : X} {f f': X → Y} {g : Y → Z} {K U : Set X} {P : Set Y}
+variable {x : X} {f f' : X → Y} {g : Y → Z} {K U : Set X} {P : Set Y}
 
 /-- Embedding along a subset. Compactness gives an embedding on a neighborhood. -/
 structure EmbeddingOn (f : X → Y) (K : Set X) : Prop where
@@ -40,7 +40,7 @@ structure DiffeoOn (f : X → Y) (K : Set X) : Prop where
 lemma DiffeoOn.embeddingOn (a : DiffeoOn f K) : EmbeddingOn f K :=
  ⟨fun x p => (a.localDiffeoAt x p).toImmersionAt, a.injOn⟩
 lemma EmbeddingOn.diffeoOn_of_dim_eq (a : EmbeddingOn f K)
-    (h :∀ x ∈ K, localDim x = localDim (f x)) : DiffeoOn f K :=
+    (h : ∀ x ∈ K, localDim x = localDim (f x)) : DiffeoOn f K :=
  ⟨fun x p => (a.immersionAt x p).localDiffeoAt_of_dim_eq (h _ p), a.injOn⟩
 
 lemma ImmersionAt.embeddingOn_singleton (a : ImmersionAt f x) : EmbeddingOn f {x} :=
@@ -58,7 +58,7 @@ include a
 lemma smoothAt (x) (m : x ∈ K) : SmoothAt f x := (a.immersionAt x m).smoothAt
 lemma cont : ContinuousOn f K := fun x m => (a.smoothAt x m).continuousAt.continuousWithinAt
 lemma mono (h : U ⊆ K) : EmbeddingOn f U := ⟨fun x p => a.immersionAt x (h p), a.injOn.mono h⟩
-lemma congrNear (e:∀x∈K, f'=ᶠ[𝓝 x] f) : EmbeddingOn f' K:=
+lemma congrNear (e : ∀ x ∈ K, f' =ᶠ[𝓝 x] f) : EmbeddingOn f' K :=
  ⟨fun x p => (a.immersionAt x p).congrNear (e x p), a.injOn.congr (fun x p =>
    (e x p).eq_of_nhds.symm)⟩
 lemma join (b : EmbeddingOn g P) (m : MapsTo f K P) : EmbeddingOn (g ∘ f) K :=
@@ -83,7 +83,7 @@ include a
 lemma smoothAt (x) (m : x ∈ K) : SmoothAt f x := (a.localDiffeoAt x m).smoothAt
 lemma cont : ContinuousOn f K := fun x m => (a.smoothAt x m).continuousAt.continuousWithinAt
 lemma mono (h : U ⊆ K) : DiffeoOn f U := ⟨fun x p => a.localDiffeoAt x (h p), a.injOn.mono h⟩
-lemma congrNear (e:∀x∈K, f'=ᶠ[𝓝 x] f) : DiffeoOn f' K:=
+lemma congrNear (e : ∀ x ∈ K, f' =ᶠ[𝓝 x] f) : DiffeoOn f' K :=
  ⟨fun x p => (a.localDiffeoAt x p).congrNear (e x p), a.injOn.congr (fun x p =>
    (e x p).eq_of_nhds.symm)⟩
 lemma join (b : DiffeoOn g P) (m : MapsTo f K P) : DiffeoOn (g ∘ f) K :=
@@ -144,35 +144,35 @@ lemma DiffeoOn.flat {f : E → F} {K : Set E} : DiffeoOn f K ↔ RegularEmbeddin
  ⟨fun a => ⟨fun x p => (a.localDiffeoAt x p).flat, a.injOn⟩,
   fun a => ⟨fun x p => LocalDiffeoAt.of_local_inverse (a.regularAt x p), a.inj⟩⟩
 
-lemma DiffeoOn.lin (M:E ≃L[ℝ] F)(K:Set E) : DiffeoOn (⇑M) K:=
+lemma DiffeoOn.lin (M : E ≃L[ℝ] F) (K : Set E) : DiffeoOn (⇑M) K :=
  ⟨fun _ _ => LocalDiffeoAt.lin M _, M.injective.injOn⟩
 
 -- family's track
 omit [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y]
   [TopologicalSpace Z] [SmoothRetract
     Z] in
-lemma inj_track {I : Set Z} {g : Z×X → Y} (h :∀ z ∈ I, InjOn (fun x => g (z, x)) K) :
+lemma inj_track {I : Set Z} {g : Z × X → Y} (h : ∀ z ∈ I, InjOn (fun x => g (z, x)) K) :
     InjOn (DifferentialTopology.track g) (I ×ˢ K) := by
  rintro ⟨_, u⟩ a ⟨_, v⟩ b e
  obtain ⟨rfl, c⟩ := Prod.mk.inj e
  exact Prod.ext rfl (h _ a.1 a.2 b.2 c)
 
-lemma EmbeddingOn.track {I : Set Z} {g : Z×X → Y}
-    (h :∀ z ∈ I, EmbeddingOn (fun x => g (z, x)) K) (d :∀ u ∈ I ×ˢ K, SmoothAt g u) :
+lemma EmbeddingOn.track {I : Set Z} {g : Z × X → Y}
+    (h : ∀ z ∈ I, EmbeddingOn (fun x => g (z, x)) K) (d : ∀ u ∈ I ×ˢ K, SmoothAt g u) :
     EmbeddingOn (DifferentialTopology.track g) (I ×ˢ K) :=
  ⟨fun u c => ((h u.1 c.1).immersionAt u.2 c.2).track (d u c), inj_track (fun _ i => (h _ i).injOn)⟩
-lemma EmbeddingOn.of_track {I : Set Z} {g : Z×X → Y}
+lemma EmbeddingOn.of_track {I : Set Z} {g : Z × X → Y}
     (h : EmbeddingOn (DifferentialTopology.track g) (I ×ˢ K)) (z) (c : z ∈ I)
       : EmbeddingOn (fun x => g (z, x)) K :=
  ⟨fun _ i => (h.immersionAt _ ⟨c, i⟩).of_track,
     fun b i d j q => congrArg Prod.snd <| @h.injOn (z, b) ⟨c, i⟩ (z, d) ⟨c, j⟩ (Prod.ext rfl q)⟩
 
-lemma DiffeoOn.track {I : Set Z} {g : Z×X → Y}
-    (h :∀ z ∈ I, DiffeoOn (fun x => g (z, x)) K) (d :∀ u ∈ I ×ˢ K, SmoothAt g u) :
+lemma DiffeoOn.track {I : Set Z} {g : Z × X → Y}
+    (h : ∀ z ∈ I, DiffeoOn (fun x => g (z, x)) K) (d : ∀ u ∈ I ×ˢ K, SmoothAt g u) :
     DiffeoOn (DifferentialTopology.track g) (I ×ˢ K) :=
  ⟨fun u c => ((h u.1 c.1).localDiffeoAt u.2 c.2).track (d u c), inj_track (fun _ i =>
    (h _ i).injOn)⟩
-lemma DiffeoOn.of_track {I : Set Z} {g : Z×X → Y}
+lemma DiffeoOn.of_track {I : Set Z} {g : Z × X → Y}
     (h : DiffeoOn (DifferentialTopology.track g) (I ×ˢ K)) (z) (c : z ∈ I) : DiffeoOn (fun x =>
       g (z, x)) K :=
  ⟨fun _ i => (h.localDiffeoAt _ ⟨c, i⟩).of_track,

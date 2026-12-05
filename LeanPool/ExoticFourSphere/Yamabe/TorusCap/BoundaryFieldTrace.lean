@@ -21,27 +21,27 @@ open Yamabe Manifolds Gauge Sobolev ExoticFourSphere.Yamabe.Boundary
 open scoped RealInnerProductSpace
 
 /-- Tangential trace defined by `Trace (gaugeOrder+1) TangentialFiber`. -/
-def TangentialTrace : Type := Trace (gaugeOrder+1) TangentialFiber
+def TangentialTrace : Type := Trace (gaugeOrder + 1) TangentialFiber
 
 namespace TangentialTrace
 
 @[no_expose]
 instance : NormedAddCommGroup TangentialTrace :=
-  show NormedAddCommGroup (Trace (gaugeOrder+1) TangentialFiber) from inferInstance
+  show NormedAddCommGroup (Trace (gaugeOrder + 1) TangentialFiber) from inferInstance
 @[no_expose]
 instance : InnerProductSpace ℝ TangentialTrace :=
-  show InnerProductSpace ℝ (Trace (gaugeOrder+1) TangentialFiber) from inferInstance
+  show InnerProductSpace ℝ (Trace (gaugeOrder + 1) TangentialFiber) from inferInstance
 instance : CompleteSpace TangentialTrace :=
-  show CompleteSpace (Trace (gaugeOrder+1) TangentialFiber) from inferInstance
+  show CompleteSpace (Trace (gaugeOrder + 1) TangentialFiber) from inferInstance
 
-def coeTrace : TangentialTrace ≃L[ℝ] Trace (gaugeOrder+1) TangentialFiber :=
+def coeTrace : TangentialTrace ≃L[ℝ] Trace (gaugeOrder + 1) TangentialFiber :=
   ContinuousLinearEquiv.refl ℝ _
 
 @[simp] theorem norm_coeTrace (u : TangentialTrace) : ‖coeTrace u‖ = ‖u‖ := by rfl
 @[simp] theorem inner_coeTrace (u v : TangentialTrace) :
     ⟪coeTrace u, coeTrace v⟫ = ⟪u, v⟫ := by rfl
 
-theorem ord : (Fintype.card (Fin 3) : ℝ) / 2 < ((gaugeOrder+1 : ℕ) : ℝ) - 1/2 := by
+theorem ord : (Fintype.card (Fin 3) : ℝ) / 2 < ((gaugeOrder + 1 : ℕ) : ℝ) - 1/2 := by
   norm_num [gaugeOrder, baseOrder_eq]
 
 /-- A trace as a pointwise function, by Fourier synthesis. -/
@@ -59,12 +59,17 @@ instance : CoeFun TangentialTrace (fun _ => Tor3 → TangentialFiber) := ⟨toFu
 protected theorem continuous (u : TangentialTrace) : Continuous u :=
   (coeTrace u).continuous_eval ord
 
+/--
+The to continuous obtained by composing
+`Modes.toContinuous ord ∘L coeTrace.toContinuousLinearMap`.
+-/
 def toContinuous : TangentialTrace →L[ℝ] C(Tor3, TangentialFiber) :=
   Modes.toContinuous ord ∘L coeTrace.toContinuousLinearMap
 
 @[simp] theorem toContinuous_apply (u : TangentialTrace) (y : Tor3) :
     toContinuous u y = u y := by simp [toContinuous]
 
+/-- The eval obtained by composing `ContinuousMap.evalCLM ℝ y ∘L toContinuous`. -/
 def eval (y : Tor3) : TangentialTrace →L[ℝ] TangentialFiber :=
   ContinuousMap.evalCLM ℝ y ∘L toContinuous
 
@@ -96,6 +101,7 @@ theorem coe_sub (u v : TangentialTrace) : ⇑(u - v) = ⇑u - ⇑v := funext (su
 theorem coe_neg (u : TangentialTrace) : ⇑(-u) = -⇑u := funext (neg_apply u)
 theorem coe_smul (c : ℝ) (u : TangentialTrace) : ⇑(c • u) = c • ⇑u := funext (smul_apply c u)
 
+/-- The const obtained by composing `coeTrace.symm.toContinuousLinearMap ∘L Modes.single 0`. -/
 def const : TangentialFiber →L[ℝ] TangentialTrace :=
   coeTrace.symm.toContinuousLinearMap ∘L Modes.single 0
 
@@ -108,12 +114,15 @@ def const : TangentialFiber →L[ℝ] TangentialTrace :=
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-def mapTo (f : TangentialFiber →L[ℝ] E) : TangentialTrace →L[ℝ] Trace (gaugeOrder+1) E :=
+/-- The map to obtained by composing `Modes.map f ∘L coeTrace.toContinuousLinearMap`. -/
+def mapTo (f : TangentialFiber →L[ℝ] E) : TangentialTrace →L[ℝ] Trace (gaugeOrder + 1) E :=
   Modes.map f ∘L coeTrace.toContinuousLinearMap
 
-def mapFrom (f : E →L[ℝ] TangentialFiber) : Trace (gaugeOrder+1) E →L[ℝ] TangentialTrace :=
+/-- The map from obtained by composing `coeTrace.symm.toContinuousLinearMap ∘L Modes.map f`. -/
+def mapFrom (f : E →L[ℝ] TangentialFiber) : Trace (gaugeOrder + 1) E →L[ℝ] TangentialTrace :=
   coeTrace.symm.toContinuousLinearMap ∘L Modes.map f
 
+/-- The map obtained by composing `coeTrace.symm.toContinuousLinearMap ∘L mapTo f`. -/
 def map (f : TangentialFiber →L[ℝ] TangentialFiber) : TangentialTrace →L[ℝ] TangentialTrace :=
   coeTrace.symm.toContinuousLinearMap ∘L mapTo f
 

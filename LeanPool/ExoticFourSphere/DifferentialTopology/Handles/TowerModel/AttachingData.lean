@@ -28,6 +28,7 @@ open scoped ContDiff
 open GeometricTopology.SmoothEmbedding (SmoothHomeomorph RegularEmbedding)
 open GeometricTopology.TorusEmbedding (InvariantCondition ReplacementSupport SupportedEmbedding)
 
+/-- Sends `p` to `(p.1, z • p.2)`. -/
 abbrev scaleNormal (z : ℝ) : complexTwoSpace → complexTwoSpace := fun p => (p.1, z • p.2)
 lemma scaleNormal_mul (b a) : scaleNormal a ∘ scaleNormal b = scaleNormal
     (a*b) := by ext <;>simp[scaleNormal, mul_assoc]
@@ -69,6 +70,7 @@ def SupportsTower : InvariantCondition where
     rw[z.map_attachingBoundary]
     exact f.mono fun _ v => congrArg h v
 
+/-- Abbreviation for `GeometricTopology.TorusEmbedding.solidTorus 1`. -/
 abbrev collarFootprint := GeometricTopology.TorusEmbedding.solidTorus 1
 lemma isCompact_collarFootprint : IsCompact collarFootprint :=
     GeometricTopology.TorusEmbedding.solidTorus_closed 1
@@ -88,13 +90,13 @@ lemma eventually_of_collar :
       (k.filter_mono (nhds_le_nhdsSet (rescale_zero u)))
 
 theorem exists_matching_scale (a:AgreesOnCollar p x){P:ℝ→Prop}(v:∀ᶠδ in 𝓝[>] 0,P δ):
-  ∀ᶠs in 𝓝[>] 0,∃(h:0<s)(u:s≤1)(δ:ℝ),0<δ∧CollarAgreement (p.scale s h u) x δ∧P δ:= by
+  ∀ᶠs in 𝓝[>] 0,∃(h:0 < s)(u:s ≤ 1)(δ:ℝ),0<δ∧CollarAgreement (p.scale s h u) x δ∧P δ:= by
  obtain ⟨r, d, t⟩ := a
  have f : Tendsto (r * ·) (𝓝[>] 0) (𝓝[>] 0) := by
    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using
     ((show Continuous (fun x => r*x) by fun_prop).tendsto 0).mono_left (nhdsWithin_le_nhds (s :=
       Ioi _)),?_⟩
-   filter_upwards[self_mem_nhdsWithin] with x (u : 0<x) using mul_pos d u
+   filter_upwards[self_mem_nhdsWithin] with x (u : 0 < x) using mul_pos d u
  filter_upwards[eventually_of_collar t |>.filter_mono nhdsWithin_le_nhds,
    Ioc_mem_nhdsGT (by norm_num : 0<(1 : ℝ)), f.eventually v]
    with s l z b
@@ -106,7 +108,7 @@ lemma CollarAgreement.agreesOnCollar {δ} (h : CollarAgreement p x δ) (u : 0<δ
    h.filter_mono (nhdsSet_mono (fun _ d => GeometricTopology.TorusEmbedding.cap_in
      (collar_subset_cap d)))⟩
 
-lemma AgreesOnCollar.scale (u : AgreesOnCollar p x) {s : ℝ} (d : 0<s) (t : s ≤ 1) :
+lemma AgreesOnCollar.scale (u : AgreesOnCollar p x) {s : ℝ} (d : 0 < s) (t : s ≤ 1) :
     AgreesOnCollar (p.scale s d t) x := by
  obtain ⟨r, i, w⟩ := u
  refine ⟨r*s, mul_pos i d, eventually_nhdsSet_iff_forall.mpr fun z l =>?_⟩
@@ -143,7 +145,7 @@ lemma admissibleRegion_of_collarFits (o : IsOpen U) (h : CollarFits p U) : p.Adm
  simp_rw[GeometricTopology.TorusEmbedding.mem_openDiskCylinder]
  exact h.filter_mono (nhds_le_nhdsSet (GeometricTopology.TorusEmbedding.cap_in b))
 
-lemma smooth_rescaling {r : ℝ} (v : 0<r) : RegularEmbedding (scaleNormal r) collarFootprint :=
+lemma smooth_rescaling {r : ℝ} (v : 0 < r) : RegularEmbedding (scaleNormal r) collarFootprint :=
    RegularEmbedding.id.prodMap (RegularEmbedding.equiv (ContinuousLinearEquiv.smulLeft (M₁ :=
      ℂ) (Units.mk0 r v.ne')))
 
@@ -243,6 +245,7 @@ theorem regular_open_near_roots (h : CollarFits p U) :
 theorem isCompact_roots (q : TorusParametrization) : IsCompact (attachingImage q) :=
     isCompact_collarFootprint.image_of_continuousOn q.smooth_embedding.cont
 
+/-- Abbreviation for `attachingImage p ∪ x.support`. -/
 abbrev collaredSupport (p : TorusParametrization) (x : Tower) := attachingImage p ∪ x.support
 theorem isCompact_collaredSupport (p : TorusParametrization) (x : Tower) : IsCompact
     (collaredSupport p x) := (isCompact_roots _).union x.compact_support

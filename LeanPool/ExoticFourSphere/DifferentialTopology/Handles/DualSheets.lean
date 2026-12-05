@@ -28,6 +28,9 @@ variable {M : Type}
 variable {I : Type} [Finite I] {l p : FramedTwoSpheres I M}
    {d : M → twoSphere} {i : I} {x : M} {P : Set M}
 
+/--
+The dual exteriors with `dimension`, `leftAdmissible`, `rightAdmissible`, `finiteIntersection`.
+-/
 structure DualExteriors (l p : FramedTwoSpheres I M) : Prop where
   dimension : HasDimension M 4
   leftAdmissible : AdmissibleAttachingMaps l

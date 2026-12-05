@@ -18,6 +18,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Open hemisphere defined by `splitSphere.stereographic '' ball 0 1`. -/
 def openHemisphere : Set modelSphere := splitSphere.stereographic '' ball 0 1
 lemma isOpen_hemisphere : IsOpen openHemisphere :=
    (splitSphere.diffeoOn_stereographic.mono (subset_univ _)).image isOpen_ball
@@ -54,6 +55,7 @@ variable {X : Type}
 lemma injective_choosePair {u v : X} (n : u ≠ v) : Injective (choosePair u v) := by
  rintro (i|i) (j|j) <;> simp[choosePair, n, Ne.symm n]
 
+/-- Slit endpoints defined by `choosePair (l.positiveChart x.1 0) (l.negativeChart x.1 0) x.2`. -/
 def SlitCompactification.slitEndpoints (l : SlitCompactification) (x : ScaledDisk× Bool) :
     modelSphere :=
   choosePair (l.positiveChart x.1 0) (l.negativeChart x.1 0) x.2
@@ -134,7 +136,7 @@ include a
 
 lemma cylinder_resolution_coordinates (h : ImmersionWithDoublePoints f) (p : ScaledDisk)
     (i : p ∈ C.sites) :
-    ∃g:ambientSelfMap,LocalDiffeoAt g 0 ∧ g 0=k p ∧ ∀ᶠs in 𝓝 (0:ℝ),∀u,s≠0→
+    ∃g:ambientSelfMap,LocalDiffeoAt g 0 ∧ g 0 = k p ∧ ∀ᶠs in 𝓝 (0:ℝ),∀u,s≠0→
       (f ∘ e ∘ l.gluedMap C) (C.cylinderMap p (u, s)) = g (resolutionCylinder 0 (u, s)) := by
  obtain ⟨w, r, v, d⟩ :=
    (h.transversePairs (e (l.positiveChart p 0)) (e (l.negativeChart p 0))
@@ -186,6 +188,10 @@ lemma exists_slitEmbedding (h : ImmersionWithDoublePoints f)
    fun p i => by rw [r p i]; exact b _ (a.bijOn.mapsTo i), t⟩
 end MatchedSites
 
+/--
+The embedded caps with `surfaceEmbedding`, `capEmbeddings`, `disjointCaps`, `intersections`,
+`framedCaps`.
+-/
 structure EmbeddedCaps (f : modelSphere → complexTwoSpace) (U : Set complexTwoSpace) {C
   : HandleSites}
     (g : C.ambientSurface → complexTwoSpace) (d : ScaledDisk → ℂ → complexTwoSpace) : Prop where

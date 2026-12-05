@@ -25,7 +25,7 @@ section Tent
 variable (a b c d : ℝ) -- 0 < a < b ≤ c < d. send c to b
 -- As continuous max/min positive slopes: slope at outer segment > 1, inner < 1, then 1 again
 /-- Tent defined by `min x (max (a + (b-a)/(c-a)*(x-a)) (d + (d-b)/(d-c)*(x-d)))`. -/
-def tent (x : ℝ) : ℝ := min x (max (a + (b-a)/(c-a)*(x-a)) (d + (d-b)/(d-c)*(x-d)))
+def tent (x : ℝ) : ℝ := min x (max (a + (b - a)/(c - a)*(x - a)) (d + (d - b)/(d - c)*(x - d)))
 variable {a b c d} (hab : a < b) (hbc : b ≤ c) (hcd : c < d)
 include hab hbc hcd
 theorem tent_mono : StrictMono (tent a b c d) := by
@@ -33,30 +33,30 @@ theorem tent_mono : StrictMono (tent a b c d) := by
   apply lt_min
   · exact lt_of_le_of_lt (min_le_left _ _) hxy
   refine lt_of_le_of_lt (min_le_right _ _) ?_
-  have h₁ : 0 < (b-a)/(c-a) := div_pos (sub_pos.mpr hab) (sub_pos.mpr (lt_of_lt_of_le hab hbc))
-  have h₂ : 0 < (d-b)/(d-c) := div_pos (sub_pos.mpr (lt_of_le_of_lt hbc hcd)) (sub_pos.mpr hcd)
+  have h₁ : 0 < (b - a)/(c - a) := div_pos (sub_pos.mpr hab) (sub_pos.mpr (lt_of_lt_of_le hab hbc))
+  have h₂ : 0 < (d - b)/(d - c) := div_pos (sub_pos.mpr (lt_of_le_of_lt hbc hcd)) (sub_pos.mpr hcd)
   apply max_lt
-  · exact lt_of_lt_of_le (show a+_ < a+(b-a)/(c-a)*(y-a) by gcongr) (le_max_left _ _)
-  · exact lt_of_lt_of_le (show d+_ < d+(d-b)/(d-c)*(y-d) by gcongr) (le_max_right _ _)
+  · exact lt_of_lt_of_le (show a + _ < a+(b - a)/(c - a)*(y - a) by gcongr) (le_max_left _ _)
+  · exact lt_of_lt_of_le (show d + _ < d+(d - b)/(d - c)*(y - d) by gcongr) (le_max_right _ _)
 
 omit hcd in
 theorem tent_lo {x : ℝ} (hx : x ≤ a) : tent a b c d x = x := by
   have hac := lt_of_lt_of_le hab hbc
-  have h : (b-a)/(c-a) ≤ 1 := (div_le_one (sub_pos.mpr hac)).2 (by linarith)
+  have h : (b - a)/(c - a) ≤ 1 := (div_le_one (sub_pos.mpr hac)).2 (by linarith)
   apply min_eq_left
   apply le_trans _ (le_max_left _ _)
   nlinarith
 
 omit hab in
 theorem tent_hi {x : ℝ} (hx : d ≤ x) : tent a b c d x = x := by
-  have h : 1 ≤ (d-b)/(d-c) := (one_le_div (sub_pos.mpr hcd)).2 (by linarith)
+  have h : 1 ≤ (d - b)/(d - c) := (one_le_div (sub_pos.mpr hcd)).2 (by linarith)
   apply min_eq_left
   apply le_trans _ (le_max_right _ _)
   nlinarith
 theorem tent_at : tent a b c d c = b := by
   have ha : c - a ≠ 0 := (sub_pos.mpr (lt_of_lt_of_le hab hbc)).ne'
   have hd : d - c ≠ 0 := (sub_pos.mpr hcd).ne'
-  have h : c - d = -(d-c) := neg_sub .. |>.symm -- ?
+  have h : c - d = -(d - c) := neg_sub .. |>.symm -- ?
   rw [tent, h, mul_neg, div_mul_cancel₀ _ hd, div_mul_cancel₀ _ ha,
     ← sub_eq_add_neg, sub_sub_cancel, add_sub_cancel, max_self, min_eq_right hbc]
 theorem tent_surj : Surjective (tent a b c d) := by

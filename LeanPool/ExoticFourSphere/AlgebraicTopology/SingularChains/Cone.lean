@@ -31,10 +31,11 @@ lemma mem_simplexSet (t : I) (x : DomainSimplex n) :
  refine ⟨?_,?_⟩
  · intro i; induction i using Fin.cases with
    | zero => exact t.2.1
-   | succ i => simp only [Fin.cons_succ]; exact mul_nonneg (unitInterval.one_minus_nonneg t)
-     (simplexSet.zero_le x _)
+   | succ i =>
+     simp only [Fin.cons_succ]
+     exact mul_nonneg (unitInterval.one_sub_nonneg t) (simplexSet.zero_le x _)
  rw [Fin.sum_univ_succ]; simp [← Finset.mul_sum]
-def coneMap (n) : C(I× DomainSimplex n, DomainSimplex (n+1)) where
+def coneMap (n) : C(I× DomainSimplex n, DomainSimplex (n + 1)) where
  toFun p := ⟨_, mem_simplexSet p.1 p.2⟩
  continuous_toFun := by
    apply Continuous.subtype_mk; apply Continuous.finCons
@@ -50,9 +51,9 @@ lemma cone_parameter_unique {t s : I} {x y : DomainSimplex n}
 lemma isQuotientMap_coneMap (n) : IsQuotientMap (coneMap n) := by
  refine .of_surjective_continuous ?_ (map_continuous _); intro z; let t : I := ⟨z 0,
    simplexSet.zero_le z 0, simplexSet.le_one z 0⟩
- have s : ∑ i : Fin (n+1), z i.succ = 1-(t : ℝ) := by
-   have h := simplexSet.sum_eq_one z; rw [Fin.sum_univ_succ] at h; change _ = 1-z 0; linarith
- have u := (unitInterval.one_minus_nonneg t); by_cases v : 1-(t : ℝ) = 0
+ have s : ∑ i : Fin (n + 1), z i.succ = 1-(t : ℝ) := by
+   have h := simplexSet.sum_eq_one z; rw [Fin.sum_univ_succ] at h; change _ = 1 - z 0; linarith
+ have u := (unitInterval.one_sub_nonneg t); by_cases v : 1-(t : ℝ) = 0
  · refine ⟨(t, vertex 0), DFunLike.ext _ _ (fun i => Fin.cases rfl (fun j =>?_) i)⟩; rw
    [coneMap_succ_coord, v, zero_mul]; apply le_antisymm (simplexSet.zero_le z _); exact
    (Finset.single_le_sum (fun i (_ : i ∈ Finset.univ) => simplexSet.zero_le z i.succ)
@@ -63,19 +64,23 @@ lemma isQuotientMap_coneMap (n) : IsQuotientMap (coneMap n) := by
    Finset.sum_mul,s,mul_inv_cancel₀ v]⟩; refine ⟨(t,x), DFunLike.ext _ _ (fun i=>
    Fin.cases rfl (fun j=>?_) i)⟩; rw [coneMap_succ_coord]; exact mul_div_cancel₀ (z j.succ) v
 
-lemma facet_coord_self (i : Fin (n+2)) x : facet i x i = 0 := by
+lemma facet_coord_self (i : Fin (n + 2)) x : facet i x i = 0 := by
  change simplexSet.map _ x i = 0; simp [FunOnFinite.linearMap_apply_apply, Fin.succAbove_ne]
-lemma facet_succAbove (i : Fin (n+2)) x j : facet i x (i.succAbove j) = x j := by
+lemma facet_succAbove (i : Fin (n + 2)) x j : facet i x (i.succAbove j) = x j := by
  -- check orientation
- change simplexSet.map _ x _=x j; simp [FunOnFinite.linearMap_apply_apply,Finset.filter_eq']
+ change simplexSet.map _ x _ = x j; simp [FunOnFinite.linearMap_apply_apply,Finset.filter_eq']
 lemma coneMap_zero (x : DomainSimplex n) : facet 0 x = coneMap n (0, x) := by
- apply DFunLike.ext; intro i; obtain rfl|⟨j, rfl⟩ := Fin.eq_self_or_eq_succAbove 0 i; exact
-   facet_coord_self ..; rw [facet_succAbove, Fin.succAbove_zero_apply, coneMap_succ_coord]; simp
+ apply DFunLike.ext
+ intro i
+ obtain rfl | ⟨j, rfl⟩ := Fin.eq_self_or_eq_succAbove 0 i
+ · exact facet_coord_self ..
+ · rw [facet_succAbove, Fin.succAbove_zero_apply, coneMap_succ_coord]
+   simp
 lemma coneMap_one (x : DomainSimplex n) : coneMap n (1, x) = vertex 0 := by
  apply DFunLike.ext; intro i; cases i using Fin.cases with
  | zero => rfl
  | succ i => rw [coneMap_succ_coord]; simp only [vertex, simplexSet.vertex_coe]; simp
-lemma facet_coneMap (i : Fin (n+2)) (t : I) x : facet i.succ (coneMap n (t, x)) = coneMap (n+1)
+lemma facet_coneMap (i : Fin (n + 2)) (t : I) x : facet i.succ (coneMap n (t, x)) = coneMap (n + 1)
     (t, facet i x) := by
  apply DFunLike.ext; intro k; cases k using Fin.cases with
  | zero => nth_rw 1 [← Fin.succ_succAbove_zero i]; rw [facet_succAbove]; rfl
@@ -87,6 +92,7 @@ end SimplexCone
 open SimplexCone
 variable (R : Type*) [CommRing R] {X : Type*} [TopologicalSpace X] {n : ℕ}
 namespace Chains
+/-- Augmentation defined by `linearExtend (fun _=> (1:R))`. -/
 def augmentation : Chains R X 0 →ₗ[R] R := linearExtend (fun _=> (1:R))
 @[simp] lemma augmentation_generator (g : SingularSimplex X 0) : augmentation R (generator g)
   = 1 := by simp [augmentation]
@@ -101,23 +107,27 @@ def coneOnCylinder : C(I×DomainSimplex n, X) :=
     H.toContinuousMap.comp (ContinuousMap.prodMk ContinuousMap.fst (t.comp .snd))
 lemma factorsThrough_cone : FactorsThrough (coneOnCylinder H t) (coneMap n) := by
  rintro ⟨s, x⟩ ⟨t', y⟩ u; obtain rfl := cone_parameter_unique u; change H (s, t x) = H (s,
-   t y); by_cases v : s = 1; rw [v]; simp
+   t y)
+ by_cases v : s = 1
+ · rw [v]
+   simp
  have h : x = y := DFunLike.ext _ _ (fun i => by
    have l := DFunLike.congr_fun u i.succ; rw [coneMap_succ_coord,
      coneMap_succ_coord] at l; apply mul_left_cancel₀ _ l; intro e; apply v; exact Subtype.ext
      (sub_eq_zero.mp e).symm); rw [h]
-def coneSimplex : SingularSimplex X (n+1) :=
+def coneSimplex : SingularSimplex X (n + 1) :=
     (SimplexCone.isQuotientMap_coneMap n).lift (coneOnCylinder H t) (factorsThrough_cone H t)
 lemma coneSimplex_apply (u x) : coneSimplex H t (coneMap n (u, x)) = H (u, t x) :=
     DFunLike.congr_fun ((SimplexCone.isQuotientMap_coneMap n).lift_comp (coneOnCylinder H t)
       (factorsThrough_cone H t)) (u, x)
 lemma coneSimplex_apex : coneSimplex H t
-    (vertex 0) = w := by rw [← SimplexCone.coneMap_one (vertex (0 : Fin (n+1))),
+    (vertex 0) = w := by rw [← SimplexCone.coneMap_one (vertex (0 : Fin (n + 1))),
       coneSimplex_apply]; simp
 lemma coneSimplex_face_zero : (coneSimplex H t).comp (facet 0) = t :=
-    ContinuousMap.ext fun x => by rw [ContinuousMap.comp_apply, coneMap_zero,
-      coneSimplex_apply]; simp
-lemma coneSimplex_face_succ (c : SingularSimplex X (n+1)) (i : Fin (n+2)) :
+    ContinuousMap.ext fun x => by
+      rw [ContinuousMap.comp_apply, coneMap_zero, coneSimplex_apply]
+      simp
+lemma coneSimplex_face_succ (c : SingularSimplex X (n + 1)) (i : Fin (n + 2)) :
     (coneSimplex H c).comp (facet i.succ) = coneSimplex H (c.comp (facet i)) := by
  apply ContinuousMap.ext; intro x; obtain ⟨⟨u, x⟩, rfl⟩ := (SimplexCone.isQuotientMap_coneMap
    n).surjective x; rw [ContinuousMap.comp_apply, facet_coneMap, coneSimplex_apply,
@@ -129,7 +139,7 @@ lemma coneSimplex_face_one (c : SingularSimplex X 0) : (coneSimplex H c).comp
    = vertex 0 from Subsingleton.elim .., ContinuousMap.comp_apply,
    face_vertex]; exact coneSimplex_apex H c
 
-def cone (n) : Chains R X n →ₗ[R] Chains R X (n+1) := linearExtend fun c=>
+def cone (n) : Chains R X n →ₗ[R] Chains R X (n + 1) := linearExtend fun c=>
   generator (coneSimplex H c)
 @[simp] lemma cone_generator : cone R H n (generator t) = generator (coneSimplex H t)
   := by simp [cone]
@@ -139,9 +149,9 @@ lemma boundary_cone_zero (x : Chains R X 0) : boundary R 0
    0)=LinearMap.id-(LinearMap.toSpanSingleton R _ (generator (R:=R) (ContinuousMap.const
    (DomainSimplex 0) w))).comp (augmentation R) from ext (fun t=>?_)) x; simp
    [Fin.sum_univ_two,coneSimplex_face_one,coneSimplex_face_zero,sub_eq_add_neg]
-lemma boundary_cone_succ (x : Chains R X (n+1)) : boundary R _ (cone R H _ x) = x-cone R H _
+lemma boundary_cone_succ (x : Chains R X (n + 1)) : boundary R _ (cone R H _ x) = x - cone R H _
     (boundary R _ x) := by
- refine DFunLike.congr_fun (show (boundary R (n+1)).comp (cone R H (n+1))=LinearMap.id-(cone R H
+ refine DFunLike.congr_fun (show (boundary R (n + 1)).comp (cone R H (n + 1))=LinearMap.id-(cone R H
    n).comp (boundary R n) from ext (fun t=>?_)) x; simp only
    [LinearMap.comp_apply, LinearMap.id_coe, id_eq, LinearMap.sub_apply, cone_generator,
      boundary_generator]
@@ -151,7 +161,7 @@ lemma boundary_cone_succ (x : Chains R X (n+1)) : boundary R _ (cone R H _ x) = 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {s : Set V}
 def linearContraction (h : Convex ℝ s) (z : s) : ContractionTo z where
  toFun p := ⟨(1-(p.1 : ℝ)) • p.2.val + (p.1 : ℝ) • z.val, h p.2.prop z.prop
-   (unitInterval.one_minus_nonneg _) (unitInterval.nonneg _) (by simp)⟩
+   (unitInterval.one_sub_nonneg _) (unitInterval.nonneg _) (by simp)⟩
  continuous_toFun := by fun_prop
  map_zero_left := by intro; ext1; simp
  map_one_left := by intro; ext1; simp

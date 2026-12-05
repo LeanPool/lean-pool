@@ -38,6 +38,7 @@ def Manifolds.Bundle.actWithin (B C : Bundle X SpinGaugeGroup) (k : X → SpinGa
     (B.adjointGaugeBundle.gaugeWithin C.adjointGaugeBundle (SpinGaugeGroup.adj ∘ k) z.A s)
     (fun x => SpinGaugeGroup.pos (k x) (z.v x))
 
+/-- Abbreviation for `B.actWithin C k z Set.univ`. -/
 abbrev Manifolds.Bundle.act (B C : Bundle X SpinGaugeGroup) (k : X → SpinGaugeGroup)
     (z : Configuration X) : Configuration X :=
   B.actWithin C k z Set.univ

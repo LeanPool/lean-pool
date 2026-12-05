@@ -19,11 +19,14 @@ namespace GeometricTopology
 
 namespace CompactGraph
 
-variable {X Y : Type}[TopologicalSpace X][TopologicalSpace Y] {U : Set X} {V : Set Y}
-
-open scoped Classical
+variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] {U : Set X} {V : Set Y}
 
 variable [Nonempty Y]
+open Classical in
+/--
+The extension given by
+`if h : x ∈ U then (p.source_iff.mpr h).choose else Classical.choice ‹_›`.
+-/
 def extension (p : CompactGraph U V) (x : X) : Y :=
     if h : x ∈ U then (p.source_iff.mpr h).choose else Classical.choice ‹_›
 variable (p : CompactGraph U V) {x : X} {y : Y}
@@ -33,7 +36,7 @@ lemma extension_eq (t : p.rel x y) : p.extension x = y :=
     p.unique_right (p.graph_extension (p.mem_source t)) t
 lemma mapsTo_extension : MapsTo p.extension U V := fun _ a => p.mem_target (p.graph_extension a)
 
-lemma run_cont [T2Space X][T2Space Y] : ContinuousOn p.extension U := by
+lemma run_cont [T2Space X] [T2Space Y] : ContinuousOn p.extension U := by
  rw [continuousOn_iff_continuous_domRestrict]
  exact (continuous_subtype_val.comp p.map.continuous).congr
    fun x => p.map_eq (x := x) (p.graph_extension x.prop)

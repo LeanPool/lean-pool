@@ -31,14 +31,16 @@ lemma isPreconnected_twoSphere : IsPreconnected (univ : Set twoSphere) :=
       (by rw [←finrank_eq_rank]; simp))
   isPreconnected_univ
 
+/-- Horizontal line defined by `z + toComplex 0 t`. -/
 def horizontalLine (t : ℝ) (z : ℂ) := z + toComplex 0 t
 lemma diffeoOn_horizontalLine (t) : DiffeoOn (horizontalLine t) univ :=
-  ⟨fun x _ => (show InverseGerms (horizontalLine t) (fun z => z-toComplex 0 t) x from
+  ⟨fun x _ => (show InverseGerms (horizontalLine t) (fun z => z - toComplex 0 t) x from
      ⟨⟨by unfold horizontalLine; fun_prop, by fun_prop, Eventually.of_forall (by
        simp[horizontalLine])⟩,
        Eventually.of_forall (by simp[horizontalLine])⟩).localDiffeoAt, fun _ _ _ _ =>
          add_right_cancel⟩
 
+/-- Spherical arc defined by `sphereSplitting.stereographic ∘ horizontalLine t`. -/
 def sphericalArc (t : ℝ) : ℂ → twoSphere := sphereSplitting.stereographic ∘ horizontalLine t
 
 lemma sphericalArc_sep {t u} {x y} (a : x ∈ realSegment) (b : y ∈ realSegment)
@@ -66,6 +68,7 @@ lemma pairedParameter_inj {g : N → I} {r : N → ℝ} (c : Injective r) (k : I
  obtain ⟨a, b⟩ := sphericalArc_sep (signedEndpoint_realSegment u) (signedEndpoint_realSegment v) e
  rw[c a, signedEndpoint_inj b]
 
+/-- The disjoint charts with `diffeoOn`, `endpoints`, `avoidsDistinguished`, `disjoint`. -/
 structure DisjointCharts (g : N → I) (x : intersectionIndex I N → twoSphere)
     (F : N → ℂ → twoSphere) : Prop where
  diffeoOn :∀ n, DiffeoOn (F n) univ
@@ -102,6 +105,7 @@ lemma exists_disjoint_charts {g : N → I} {x : intersectionIndex I N → twoSph
 variable {M : Type}[TopologicalSpace M][SmoothRetract M][CompactSpace M] {l : FramedTwoSpheres I M}
  {g : N → I} {x : intersectionIndex I N → twoSphere} {F : N → ℂ → twoSphere}
 
+/-- Sends `z` to `coreSphere l (sphereIndex g z) (x z)`. -/
 def intersectionPoint (l : FramedTwoSpheres I M) (g : N → I)
     (x : intersectionIndex I N → twoSphere) : intersectionIndex I N → M :=
   fun z => coreSphere l (sphereIndex g z) (x z)
@@ -112,6 +116,7 @@ lemma exists_charts_of_injective (p : Injective (intersectionPoint l g x)) :
    exists_disjoint_charts fun _ _ m _ n h => p (by rw[intersectionPoint, intersectionPoint, h,
      show sphereIndex g _ = _ from m, show sphereIndex g _ = _ from n])
 
+/-- The embedded arcs given by `fun n => coreSphere l (g n) ∘ F n`. -/
 def embeddedArcs (l : FramedTwoSpheres I M) (g : N → I) (F : N → ℂ → twoSphere) : N → ℂ → M :=
   fun n => coreSphere l (g n) ∘ F n
 

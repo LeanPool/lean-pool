@@ -39,7 +39,7 @@ theorem neg (h : Covers a x) : Covers a.neg (-x) := by
   change |_ - ((a.negativePart : ℝ) - a.positivePart)| ≤ a.radius
   rwa [mul_neg, ← neg_sub (a.positivePart : ℝ), ← neg_sub', abs_neg]
 
-theorem add (h : Covers a x) (k : Covers b y) : Covers (a.add b) (x+y) := by
+theorem add (h : Covers a x) (k : Covers b y) : Covers (a.add b) (x + y) := by
   simp only [Covers, DyadicInterval.add, Nat.add_eq, Nat.cast_add, mul_add]
   rw [add_sub_add_comm, add_sub_add_comm]
   exact (abs_add_le _ _).trans (add_le_add h k)
@@ -63,7 +63,7 @@ theorem div_bound (k : Nat) :
   · exact_mod_cast Nat.mul_div_le k denominator
   · exact_mod_cast (Nat.lt_mul_div_succ k dpN).le
 
-theorem toround (p n r : Nat) (x : ℝ) (h : |denominator *(denominator*x) - (p - (n : ℝ))| ≤ r) :
+theorem toround (p n r : Nat) (x : ℝ) (h : |denominator * (denominator * x) - (p - (n : ℝ))| ≤ r) :
     Covers ⟨p/denominator, n/denominator, r/denominator + 2⟩ x := by
   simp only [Covers, Nat.cast_add, Nat.cast_ofNat]
   apply le_of_mul_le_mul_left _ dp
@@ -117,7 +117,7 @@ theorem neg (h : EnclosesReal a x) : EnclosesReal (cneg a) (-x) := by
   · exact neg_eq_zero.mpr h
   · exact Covers.neg h
 
-theorem add (h : EnclosesReal a x) (k : EnclosesReal b y) : EnclosesReal (cadd a b) (x+y) := by
+theorem add (h : EnclosesReal a x) (k : EnclosesReal b y) : EnclosesReal (cadd a b) (x + y) := by
   cases a
   · rw [show x = 0 from h, zero_add]; exact k
   · cases b
@@ -168,7 +168,7 @@ theorem add_unfold (i j k l : Nat) (a b : DyadicInterval) (t s : Form) :
         (.cons i j (a.add b) (t.add s)) (Nat.beq i k && Nat.beq j l))
       (Nat.ble (Form.key i j) (Form.key k l)) := rfl
 
-theorem add (h : Eval v p x) (k : Eval v q y) : Eval v (p.add q) (x+y) := by
+theorem add (h : Eval v p x) (k : Eval v q y) : Eval v (p.add q) (x + y) := by
   induction h generalizing q y with
   | nil => rw [zero_add]; exact k
   | @cons i j a t c x hc _ ih =>
@@ -225,7 +225,7 @@ theorem sq (h : Lin u p x) : Quad u p.sq (x^2) := by
   induction h with
   | nil => rw [zero_pow (by decide : 2 ≠ 0)]; exact .nil
   | @cons i _ a t c x hc h ih =>
-    rw [show (c * u i + x)^2 = (c*c) * (u i * u i) + ((c+c) * u i * x + x^2) by ring]
+    rw [show (c * u i + x)^2 = (c*c) * (u i * u i) + ((c + c) * u i * x + x^2) by ring]
     exact .cons (hc.mul hc) (Eval.add (prodHead (hc.add hc) h) ih)
 
 theorem bound {M : ℝ} (h : Eval v p x) (hv : ∀ i j, |v i j| ≤ M) :
@@ -251,7 +251,7 @@ theorem residual_le (h : Quad u p x) (s : List Form) :
     exact ⟨-(r^2)+y, by linarith [sq_nonneg r], Eval.add (Eval.sq hr).neg he⟩
 
 theorem lower {M : ℝ} (h : Quad u p x) (hc : ∃ s, check p s = true)
-    (hv : ∀ i, (u i) ^2 ≤ M) : -(M/16) ≤ x := by
+    (hv : ∀ i, (u i) ^ 2 ≤ M) : -(M/16) ≤ x := by
   obtain ⟨s, hcheck⟩ := hc
   have hcheck' : (16 : ℝ) * (residual p s).bound ≤ denominator := by
     exact_mod_cast (show 16 * (residual p s).bound ≤ denominator from Nat.le_of_ble_eq_true hcheck)
@@ -299,8 +299,8 @@ theorem sqrt_two_bounds :
     norm_num
 
 theorem encl_sqrt {x : ℝ} (hx : 0 ≤ x) (n : Nat)
-    (h1 : (((n :ℝ) - 1) /denominator)^2 ≤ x)
-    (h2 : x ≤ (((n :ℝ) + 1) /denominator)^2) :
+    (h1 : (((n : ℝ) - 1) / denominator) ^ 2 ≤ x)
+    (h2 : x ≤ (((n : ℝ) + 1) / denominator) ^ 2) :
     Pure (cen n) (Real.sqrt x) := by
   have hd : (0:ℝ) < denominator := by norm_num [denominator]
   have l : ((n:ℝ)-1)/denominator ≤ Real.sqrt x :=
@@ -321,12 +321,12 @@ theorem kk : Pure kap kappa := by
   simp [kap, cen, EnclosesReal, Covers, denominator, abs_le]
   constructor <;> linarith only [sqrt_two_bounds]
 
-theorem ff : Pure f (Real.sqrt (1-Real.sqrt 2/2)) := by
+theorem ff : Pure f (Real.sqrt (1 - Real.sqrt 2/2)) := by
   apply encl_sqrt
-  all_goals try norm_num [denominator]
+  all_goals norm_num [denominator]
   all_goals linarith only [sqrt_two_bounds]
 
-theorem aa : Pure a0 (Real.sqrt ((Real.sqrt 2-1)/2)) := by
+theorem aa : Pure a0 (Real.sqrt ((Real.sqrt 2 - 1)/2)) := by
   apply encl_sqrt
   all_goals try norm_num [denominator]
   all_goals linarith only [sqrt_two_bounds]
@@ -344,12 +344,12 @@ end Pure
 
 @[expose] public def singular (c : Fin 2) : CoefficientSpace
   | .inl (a, b, e) =>
-      if a = 0 ∧ b = 0 ∧ e = 1 then Real.sqrt (1-Real.sqrt 2/2)
-      else if a = 1 ∧ b = 0 ∧ e = 0 then Real.sqrt (1-Real.sqrt 2/2)
+      if a = 0 ∧ b = 0 ∧ e = 1 then Real.sqrt (1 - Real.sqrt 2/2)
+      else if a = 1 ∧ b = 0 ∧ e = 0 then Real.sqrt (1 - Real.sqrt 2/2)
       else 0
   | .inr (a, s, d) =>
-      if d = c then (if a = 0 ∧ s = 0 then Real.sqrt ((Real.sqrt 2-1)/2) else 0)
-      else (if a = 1 ∧ s = 1 then Real.sqrt ((Real.sqrt 2-1)/2) else 0)
+      if d = c then (if a = 0 ∧ s = 0 then Real.sqrt ((Real.sqrt 2 - 1)/2) else 0)
+      else (if a = 1 ∧ s = 1 then Real.sqrt ((Real.sqrt 2 - 1)/2) else 0)
 
 @[expose] public def Center.v : Center → CoefficientSpace
   | .reg => referenceVector
@@ -383,7 +383,7 @@ theorem neg (h : EnclosesComplex a x) : EnclosesComplex a.neg (-x) := ⟨h.1.neg
 theorem add (h : EnclosesComplex a x) (k : EnclosesComplex b y) : EnclosesComplex (a.add b) (x+y) :=
   ⟨h.1.add k.1, h.2.add k.2⟩
 theorem sub (h : EnclosesComplex a x) (k : EnclosesComplex b y) : EnclosesComplex (a.add b.neg)
-    (x-y) :=
+    (x - y) :=
   h.add k.neg
 
 theorem scalel (h : Pure r y) (k : EnclosesComplex a x) : EnclosesComplex (a.scale r) (y*x) := by
@@ -447,6 +447,7 @@ theorem acted_certified {v : W → RealCoefficient} {v' : CoefficientSpace}
 
 end EnclosesComplex
 
+/-- Response defined by `act (generator i) s.v`. -/
 @[expose] public def response (s : Center) (i : A) : CoefficientSpace := act (generator i) s.v
 
 theorem response_certified (s : Center) (i : A) (w : W) :
@@ -486,7 +487,7 @@ theorem idx_lt_twenty (w : W) : idx w < 20 := by
   rcases w with ⟨a, b, c⟩ | ⟨a, s, d⟩ <;> simp only [idx] <;> omega
 
 def coords (ξ : CoefficientSpace) (n : Nat) : ℝ :=
-  if n < 20 then (ξ (Function.invFun idx n)).re else (ξ (Function.invFun idx (n-20))).im
+  if n < 20 then (ξ (Function.invFun idx n)).re else (ξ (Function.invFun idx (n - 20))).im
 
 theorem coord_sq (ξ : CoefficientSpace) (n : Nat) : (coords ξ n)^2 ≤ normSq ξ := by
   have h (w : W) : (ξ w).re^2 ≤ normSq ξ ∧ (ξ w).im^2 ≤ normSq ξ := by
@@ -575,11 +576,11 @@ theorem cint_certified (n : Int) : EnclosesReal (cint n) n := by
       simpa using EnclosesReal.cnat n
   | negSucc n =>
       rw [cint]
-      simpa using (EnclosesReal.cnat (n+1)).neg
+      simpa using (EnclosesReal.cnat (n + 1)).neg
 
 theorem diag_certified (s : Center) (w : W) :
     EnclosesReal (diagonal s w) (2*((grade s w : ℝ)-1)+8*(tilt s w : ℝ) - 15/4) := by
-  have h := (cint_certified (2*(grade s w-1)+8*tilt s w)).add reserve_certified.neg
+  have h := (cint_certified (2*(grade s w - 1)+8*tilt s w)).add reserve_certified.neg
   push_cast at h
   exact h
 
@@ -588,12 +589,14 @@ end Eval
 @[expose] public def linm (s : Center) (ξ : CoefficientSpace) (i : A) : ℝ :=
   2*(pairing (response s i) ξ).re
 
+/-- The tang is `(pairing (response s i) ξ).im`. -/
 @[expose] public def tang (s : Center) (ξ : CoefficientSpace) (i : A) : ℝ :=
   (pairing (response s i) ξ).im
 
 @[expose] public def linn₂ (s : Center) (ξ : CoefficientSpace) (i : A) : ℝ :=
   4*(pairing (response s i) (J ξ)).normSq
 
+/-- Weight defined by `if isB i then 1 else 256`. -/
 @[expose] public def weight (i : A) : ℝ := if isB i then 1 else 256
 
 theorem dm_certified (s : Center) (ξ : CoefficientSpace) (i : A) :
@@ -699,6 +702,7 @@ theorem jsign_prop (w : W) : (jsign w).normSq = 1 ∧ jsign (opp w) = -jsign w :
 
 abbrev Triple := WithLp 2 (ℝ × ℂ)
 
+/-- The diag spin given by `fun w => f w * ξ w`. -/
 @[expose] public def diagSpin (f : W → ℤ) (ξ : CoefficientSpace) : CoefficientSpace := fun w =>
   f w * ξ w
 

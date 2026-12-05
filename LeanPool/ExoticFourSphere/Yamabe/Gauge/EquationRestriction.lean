@@ -291,9 +291,9 @@ private lemma pullbackGauge_relation (hr : r.Regular) {m : ℕ} [HighOrder m]
   rw [Regular.pullbackGauge_val hr, inv_mul_cancel_right]
 
 theorem Regular.pullbackOutput_lin (hr : r.Regular) (m : ℕ) [HighOrder m]
-    (g : SobolevGaugeGroup B₂ (m+2)) (y : OutputSpace B₂ m) :
+    (g : SobolevGaugeGroup B₂ (m + 2)) (y : OutputSpace B₂ m) :
     r.pullbackOutput m ((outputRepresentation B₂ m).lin g y) =
-      (outputRepresentation B₁ m).lin (r.pullbackGauge (m+2) g) (r.pullbackOutput m y) := by
+      (outputRepresentation B₁ m).lin (r.pullbackGauge (m + 2) g) (r.pullbackOutput m y) := by
   apply HilbertSections.val_injective
   rw [Regular.pullbackOutput_val hr, outputRepresentation_lin, outputRepresentation_lin,
     Regular.pullbackOutput_val hr, ← Output.act_mul,
@@ -306,9 +306,9 @@ private lemma gauge_smoothBundleMap {m : ℕ} [HighOrder m] (g : SobolevGaugeGro
   g.hSm (k := 1) (le_trans (by decide) (high_order _))
 
 theorem Regular.pullbackConfig_act (hr : r.Regular) (m : ℕ) [HighOrder m]
-    (g : SobolevGaugeGroup B₂ (m+1)) (x : ConfigurationSpace B₂ m) :
+    (g : SobolevGaugeGroup B₂ (m + 1)) (x : ConfigurationSpace B₂ m) :
     r.pullbackConfig m ((configurationAction B₂ m).act g x) =
-      (configurationAction B₁ m).act (r.pullbackGauge (m+1) g) (r.pullbackConfig m x) := by
+      (configurationAction B₁ m).act (r.pullbackGauge (m + 1) g) (r.pullbackConfig m x) := by
   apply config_injective
   rw [Regular.config_pullbackConfig hr, config_configurationAction_act,
     config_configurationAction_act, Regular.config_pullbackConfig hr]
@@ -322,8 +322,8 @@ theorem Regular.pullbackConfig_act (hr : r.Regular) (m : ℕ) [HighOrder m]
 
 theorem Regular.Q_pullbackConfig (hr : r.Regular) (hf : r.Fits q₁ q₂)
     (hq : q₂.RegularBackground B₂.rotationBundle)
-    (m : ℕ) [HighOrder m] (x : ConfigurationSpace B₂ (m+1)) :
-    monopoleMap B₁ q₁ m (r.pullbackConfig (m+1) x) = r.pullbackOutput m (monopoleMap B₂ q₂ m x)
+    (m : ℕ) [HighOrder m] (x : ConfigurationSpace B₂ (m + 1)) :
+    monopoleMap B₁ q₁ m (r.pullbackConfig (m + 1) x) = r.pullbackOutput m (monopoleMap B₂ q₂ m x)
       := by
   apply HilbertSections.val_injective
   rw [Q_val B₁ m (Regular.good hr hf hq), Regular.pullbackOutput_val hr, Q_val B₂ m hq,

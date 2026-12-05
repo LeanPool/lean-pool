@@ -33,7 +33,7 @@ variable {a b : X}
 theorem smoothAt_tangentBundle_change [RegularModel X (n + 1)] (ha : x ∈ chartSource a)
     (hb : x ∈ chartSource b) :
     SmoothAt n (fun y => ((tangentBundle X).frame b y)⁻¹ * (tangentBundle X).frame a y) x := by
-  have := reg_zero X (n+1)
+  have := reg_zero X (n + 1)
   have H {a b : X} (ha : x ∈ chartSource a) (hb : x ∈ chartSource b) :
       SmoothWithin n (fun y => (((tangentBundle X).frame b y)⁻¹ * (tangentBundle X).frame a
         y).toContinuousLinearMap) univ x := by
@@ -46,12 +46,12 @@ theorem smoothAt_tangentBundle_change [RegularModel X (n + 1)] (ha : x ∈ chart
 
 theorem smoothFrameAt_tangentBundle_frame [RegularModel X (n + 1)] (ha : x ∈ chartSource a) :
     (tangentBundle X).SmoothFrameAt n ((tangentBundle X).frame a) x :=
-  smoothAt_tangentBundle_change ha (RegularModel.mem (n+1) _)
+  smoothAt_tangentBundle_change ha (RegularModel.mem (n + 1) _)
 
 variable (X)
 
 theorem regular_tangentBundle [RegularModel X (n + 1)] : (tangentBundle X).Regular n := by
-  have := reg_zero X (n+1)
+  have := reg_zero X (n + 1)
   intro x
   refine ⟨tangentBundle_frame_self x, ?_⟩
   rw [nhdsWithin_univ, insert_eq_of_mem (mem_univ _)]
@@ -60,7 +60,7 @@ theorem regular_tangentBundle [RegularModel X (n + 1)] : (tangentBundle X).Regul
 
 theorem regular_tangentBundle_of_le {m : ℕ∞} [RegularModel X m] (hn : n + 1 ≤ m) :
     (tangentBundle X).Regular n := by
-  have : RegularModel X (n+1) := reg_of_le hn
+  have : RegularModel X (n + 1) := reg_of_le hn
   exact regular_tangentBundle X
 
 end Yamabe.Manifolds

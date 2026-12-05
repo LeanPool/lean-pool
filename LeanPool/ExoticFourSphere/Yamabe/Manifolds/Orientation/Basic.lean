@@ -230,7 +230,7 @@ theorem regular_const (o : LinearOrientation E) : (const o).Regular := by
 theorem regular_real : real.Regular :=
   regular_const _
 
-theorem regularWithin_iff_frame [FiniteDimensional ℝ E] :
+theorem regularWithin_iff_frame :
     o.RegularWithin s x ↔ ∀ᶠ y in 𝓝[s] x, LinearOrientation.cmap ((tangentBundle X).frame x
       y).toContinuousLinearMap (o x) = o y := by
   have hc : chartSource x ∈ 𝓝[s] x := mem_nhdsWithin_of_mem_nhds (chartSource_mem x)
@@ -296,6 +296,7 @@ theorem regularOn_ofCLM (r : LinearOrientation F) {θ : X → E →L[ℝ] F}
     (ofCLM r θ).RegularOn s :=
   fun x hx => regularWithin_ofCLM r (hθ x hx) (hb x hx)
 
+omit [FiniteDimensional ℝ F] in
 theorem RegularOn.pullWithin (hp : p.RegularOn t)
     (hf : SmoothOn 1 f s) (hm : MapsTo f s t) (hs : UniqueDiffOnLeaves s)
     (hb : ∀ x ∈ s, Bijective (diffWithin f s x)) :
@@ -307,19 +308,23 @@ theorem RegularOn.pullWithin (hp : p.RegularOn t)
       (regularWithin_iff_frame.mp (hp _ (hm hx)))
   · exact (hf.smoothWithin hx).smoothSectionWithin_diffWithin (by simp) hx hs
 
+omit [FiniteDimensional ℝ F] in
 theorem Regular.pull (hp : p.Regular) (hf : Smooth 1 f) (hb : ∀ x, Bijective (diff f x)) :
     (p.pull f).Regular :=
   RegularOn.pullWithin hp hf.smoothOn (mapsTo_univ ..) uniqueDiffOnLeaves_univ (fun x _ => hb x)
 
+omit [FiniteDimensional ℝ F] in
 theorem PreservesOrientationOn.regularOn (h : o.PreservesOrientationOn p f s) (hp : p.RegularOn t)
     (hf : SmoothOn 1 f s) (hm : MapsTo f s t) (hs : UniqueDiffOnLeaves s) :
     o.RegularOn s :=
   (hp.pullWithin hf hm hs (fun x hx => (h x hx).1)).congr h.eqOn_pullWithin
 
+omit [FiniteDimensional ℝ F] in
 theorem PreservesOrientation.regular (h : o.PreservesOrientation p f) (hp : p.Regular)
     (hf : Smooth 1 f) : o.Regular :=
   PreservesOrientationOn.regularOn h hp hf.smoothOn (mapsTo_univ ..) uniqueDiffOnLeaves_univ
 
+omit [FiniteDimensional ℝ F] in
 theorem RegularOn.preservesOrientationOn_of_isPreconnected (ho : o.RegularOn s)
     (hp : p.RegularOn t)
     (hf : SmoothOn 1 f s) (hm : MapsTo f s t) (hs : UniqueDiffOnLeaves s)
@@ -419,7 +424,7 @@ variable {P : Type*} [TopologicalSpace P]
 
 omit [RegularModel X 1] [FiniteDimensional ℝ E] in
 theorem RegularOn.paramProd (ho : o.RegularOn s) (u : Set (Param P)) :
-    RegularOn (fun z => o z.2) (u ×ˢ s) := by
+    RegularOn (fun z : Param P × X => o z.2) (u ×ˢ s) := by
   intro z hz
   rw [RegularWithin, nhdsWithin_prod_eq]
   filter_upwards [tendsto_snd.eventually (ho _ hz.2)] with w hw

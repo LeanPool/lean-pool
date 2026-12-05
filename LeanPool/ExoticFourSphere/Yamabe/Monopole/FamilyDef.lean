@@ -39,6 +39,7 @@ structure RegularFamilyOn (P : Bundle X SO4) (q : T → Equation X) (s : Set X) 
     SpinGaugeGroup.selfDual
     (fun z => (q z.1).prescription z.2) (Prod.snd ⁻¹' s)
 
+/-- Abbreviation for `RegularFamilyOn P q univ`. -/
 abbrev RegularFamily (P : Bundle X SO4) (q : T → Equation X) := RegularFamilyOn P q univ
 
 end Equation

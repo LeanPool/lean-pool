@@ -112,16 +112,20 @@ end
 
 -- puncture Eu^4 (here split). remove nonnegative or nonpositive half-line. Each remaining
 -- domain in ambient plane is star-convex open. Overlap connected.
+/-- Abbreviation for `ℝ × (Fin 3 → ℝ)`. -/
 abbrev fourSpace := ℝ × (Fin 3 → ℝ)
+/-- Abbreviation for `{p}ᶜ`. -/
 abbrev puncturedSet (p : X) : Set X := {p}ᶜ
 def puncturedSpace := puncturedSet (0:fourSpace) -- type? infer: Set E
 namespace puncturedSpace
 local notation "G" => (Fin 3→ℝ)
 local notation "O" => isOpen_compl_singleton
-def right : Set fourSpace := {x | 0<x.1 ∨ x.2 ≠ 0}
+/-- The subset of `x` satisfying `0 < x.1 ∨ x.2 ≠ 0`. -/
+def right : Set fourSpace := {x | 0 < x.1 ∨ x.2 ≠ 0}
 lemma open_right : IsOpen right :=
     (isOpen_lt continuous_const continuous_fst).union (isOpen_ne_fun continuous_snd
       continuous_const)
+/-- Basepoint defined by `(1, 0)`. -/
 def basepoint : fourSpace := (1, 0)
 lemma basepoint_mem : basepoint ∈ right := Or.inl zero_lt_one
 lemma right_subset : right ⊆ puncturedSpace := by rintro ⟨x, y⟩ h (v : (x, y) = (0
@@ -129,13 +133,16 @@ lemma right_subset : right ⊆ puncturedSpace := by rintro ⟨x, y⟩ h (v : (x,
   congrArg Prod.snd v; exact h.elim (fun p => lt_irrefl (0 : ℝ) p) (fun p => p rfl)
 lemma contractible_right : ContractibleSpace (↥right) := by
  apply StarConvex.contractibleSpace (x := basepoint) _ ⟨basepoint, basepoint_mem⟩; rintro ⟨s,
-   v⟩ p a b k e r; by_cases w : b = 0; rw [w, show a = 1 from (add_zero a) ▸ (show a+0
+   v⟩ p a b k e r; by_cases w : b = 0; rw [w, show a = 1 from (add_zero a) ▸ (show a + 0
    = 1 from w ▸ r), zero_smul, one_smul, add_zero]; exact basepoint_mem; rcases p with h|h;
-   left; change 0<a*1+b*s; have g : 0<b := lt_of_le_of_ne e (Ne.symm w); have h' : 0<s :=
+   left; change 0 < a*1 + b*s; have g : 0 < b := lt_of_le_of_ne e (Ne.symm w); have h' : 0 < s :=
    h; nlinarith
  right; change a • (0 : G)+ b • v ≠ 0; rw [smul_zero, zero_add]; exact smul_ne_zero w h
+/-- Reflection defined by `Homeomorph.neg fourSpace`. -/
 def reflection : fourSpace ≃ₜ fourSpace := Homeomorph.neg fourSpace
+/-- Left defined by `reflection ⁻¹' right`. -/
 def left : Set fourSpace := reflection ⁻¹' right
+/-- Reflection equiv defined by `reflection.subtype (fun _=> Iff.rfl)`. -/
 def reflectionEquiv : (↥left)≃ₜ(↥right):= reflection.subtype (fun _=> Iff.rfl)
 lemma left_subset : left ⊆ puncturedSpace := by intro x p a; obtain rfl : x = (0 : fourSpace) :=
   a; exact right_subset p (show reflection 0 = (0 : fourSpace) from neg_zero)

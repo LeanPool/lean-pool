@@ -86,18 +86,18 @@ matches the pair of transmission problems. -/
 theorem match_of_glue (h : GluingCompatible g b q)
     {G : Type} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
     [Hilbertizable (Lie G)]
-    (incl : G →G SobolevGaugeGroup b.whole.bundle (gaugeOrder+2))
+    (incl : G →G SobolevGaugeGroup b.whole.bundle (gaugeOrder + 2))
     (inj : Function.Injective incl)
     (bij : Function.Bijective incl.dLie)
-    (lift : ∀ u : SobolevGaugeGroup b.whole.bundle (gaugeOrder+2),
-      gaugeTrace g.tube b.whole (gaugeOrder+2) u ∈ connectedComponent 1 →
+    (lift : ∀ u : SobolevGaugeGroup b.whole.bundle (gaugeOrder + 2),
+      gaugeTrace g.tube b.whole (gaugeOrder + 2) u ∈ connectedComponent 1 →
         ∃ v : G, incl v = u) :
     Match
       ((collarProblem g.tube b.whole q).cut incl)
       ((collarProblem g.leftTube b.left (leftEq g b.rotationBundle q)).prod
        (collarProblem g.rightTube b.right (rightEq g b.rotationBundle q)))
-      (configurationSplitting g b (gaugeOrder+1))
-      (fun v => gaugeSplitting g b (gaugeOrder+2) (incl v)) := by
+      (configurationSplitting g b (gaugeOrder + 1))
+      (fun v => gaugeSplitting g b (gaugeOrder + 2) (incl v)) := by
   obtain ⟨P, hP⟩ := Compactness.formula
   have t : CompatibleTraces g.leftTube b.left :=
     ⟨mat_gaugeTrace h.glue.regular_leftTube h.bundle.left, dLie_gaugeTrace

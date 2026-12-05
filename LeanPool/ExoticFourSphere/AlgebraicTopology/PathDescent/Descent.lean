@@ -62,12 +62,12 @@ theorem global_square : D.readGlobal (row F 0) * D.readGlobal (col F 1) =
   let R (t c d : I) := D.readGlobal (part (row F t) c d)
   let C (t a b : I) := D.readGlobal (part (col F t) a b)
   have strip (m j : ℕ) :
-      R (t m) (t 0) (t j) * C (t j) (t m) (t (m+1)) =
-        C (t 0) (t m) (t (m+1)) * R (t (m+1)) (t 0) (t j) := by
+      R (t m) (t 0) (t j) * C (t j) (t m) (t (m + 1)) =
+        C (t 0) (t m) (t (m + 1)) * R (t (m + 1)) (t 0) (t j) := by
     induction j with
     | zero => simp [R, D.global_const]
     | succ j ih =>
-      have split (x : I) : R x (t 0) (t (j+1)) = R x (t 0) (t j) * R x (t j) (t (j+1)) :=
+      have split (x : I) : R x (t 0) (t (j + 1)) = R x (t 0) (t j) * R x (t j) (t (j + 1)) :=
         (D.readGlobal_consecutive (mon j.zero_le) (mon j.le_succ)).symm
       rw [split, split]
       apply squares_trans _ _ _ _ _ _ _ ih
@@ -78,7 +78,7 @@ theorem global_square : D.readGlobal (row F 0) * D.readGlobal (col F 1) =
     induction m with
     | zero => simp [C, D.global_const]
     | succ m ih =>
-      have split (x : I) : C x (t 0) (t (m+1)) = C x (t 0) (t m) * C x (t m) (t (m+1)) :=
+      have split (x : I) : C x (t 0) (t (m + 1)) = C x (t 0) (t m) * C x (t m) (t (m + 1)) :=
         (D.readGlobal_consecutive (mon m.zero_le) (mon m.le_succ)).symm
       rw [split, split]
       exact squares_trans' _ _ _ _ _ _ _ ih (strip m n)

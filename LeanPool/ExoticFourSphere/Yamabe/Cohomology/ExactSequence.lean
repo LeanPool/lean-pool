@@ -62,7 +62,7 @@ private theorem δ_kernel {y : Y} {x : X} (h : Y.d y = f x)
 theorem unique {y y' : Y} {x x' : X} (h : Y.d y = f x)
     (h' : Y.d y' = f x') (e : Z.cl (g y) = Z.cl (g y')) :
     X.cl x = X.cl x' := by
-  obtain ⟨t,s,ht,_⟩ := hs.δ_kernel (y:=y-y') (x:=x-x')
+  obtain ⟨t,s,ht,_⟩ := hs.δ_kernel (y:=y - y') (x:=x - x')
     (by rw [map_sub,h,h',map_sub]) (by rw [map_sub,map_sub,e,sub_self])
   rw [← sub_eq_zero, ← map_sub, ← ht, X.cl_d]
 
@@ -90,16 +90,16 @@ theorem δ_eq {y : Y} {x : X} (h : Y.d y = f x) :
     hs.δ (Z.cl (g y)) = X.cl x :=
   hs.exists_delta.choose_spec _ _ h
 
-theorem δπ (n : ℤ) (c : Z.H) : hs.δ (Z.π n c) = X.π (n+1) (hs.δ c) := by
+theorem δπ (n : ℤ) (c : Z.H) : hs.δ (Z.π n c) = X.π (n + 1) (hs.δ c) := by
   obtain ⟨y,x,h,rfl⟩ := hs.lift c
-  rw [Z.π_cl n (hs.dgy h), g.p, hs.δ_eq h, X.π_cl (n+1) (hs.dx h)]
+  rw [Z.π_cl n (hs.dgy h), g.p, hs.δ_eq h, X.π_cl (n + 1) (hs.dx h)]
   exact hs.δ_eq (by rw [Y.d_project,h,f.p])
 
-theorem πδ (n : ℤ) (c : Z.H) : X.π n (hs.δ c) = hs.δ (Z.π (n-1) c) := by
+theorem πδ (n : ℤ) (c : Z.H) : X.π n (hs.δ c) = hs.δ (Z.π (n - 1) c) := by
   rw [hs.δπ,sub_add_cancel]
 
 theorem maps_classHasDegree {n : ℤ} {c : Z.H} (hc : Z.ClassHasDegree n c) :
-    X.ClassHasDegree (n+1) (hs.δ c) := by rw [ClassHasDegree, ← hs.δπ, hc.eq]
+    X.ClassHasDegree (n + 1) (hs.δ c) := by rw [ClassHasDegree, ← hs.δπ, hc.eq]
 
 theorem atX (a : X.H) : f.onCohomology a = 0 ↔ ∃ c, hs.δ c = a := by
   constructor
@@ -137,11 +137,11 @@ theorem atZ (c : Z.H) : hs.δ c = 0 ↔ ∃ b, g.onCohomology b = c := by
 variable {n : ℤ}
 
 theorem atX_classHasDegree {a : X.H} (ha : X.ClassHasDegree n a) :
-    f.onCohomology a = 0 ↔ ∃ c, Z.ClassHasDegree (n-1) c ∧ hs.δ c = a := by
+    f.onCohomology a = 0 ↔ ∃ c, Z.ClassHasDegree (n - 1) c ∧ hs.δ c = a := by
   rw [hs.atX]
   constructor
   · rintro ⟨c,rfl⟩
-    exact ⟨_, Z.classHasDegree_π (n-1) c, by rw [← hs.πδ, ha.eq]⟩
+    exact ⟨_, Z.classHasDegree_π (n - 1) c, by rw [← hs.πδ, ha.eq]⟩
   · rintro ⟨c,_,e⟩; exact ⟨c,e⟩
 
 theorem atY_classHasDegree {b : Y.H} (hb : Y.ClassHasDegree n b) :

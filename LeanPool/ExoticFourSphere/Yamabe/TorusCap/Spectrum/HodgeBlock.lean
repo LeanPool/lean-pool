@@ -62,6 +62,7 @@ variable {X T F N : Type*}
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [NormedAddCommGroup N] [InnerProductSpace ℝ N]
 
+/-- The slab with `hj`, `nj`, `split`, `sym`, `symB`. -/
 structure Slab (j : T →L[ℝ] F) (h : F →L[ℝ] T) (n : F →L[ℝ] N)
     (B : X → T →L[ℝ] T) (D : X → F →L[ℝ] F)
     (d : X → T →L[ℝ] N) (g : X → N →L[ℝ] T) : Prop where

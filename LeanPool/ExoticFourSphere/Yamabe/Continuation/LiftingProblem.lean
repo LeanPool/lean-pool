@@ -22,6 +22,7 @@ open Yamabe.Cohomology.AlexanderSpanier
 
 variable {I : Type} (S : LayerFamily I)
 
+/-- The comparison with `regular_equations`, `properFamily`, `index`, `acyclic`, `start`. -/
 structure Comparison : Prop where
   regular_equations : ∀ k, (S.layer k).RegularEquation
   properFamily : ∀ s, S.ProperFamily s

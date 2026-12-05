@@ -26,22 +26,24 @@ variable {M X Y : Type}
 
 variable {I : Type} {p q : ℕ}
 
+/-- Upper cap embedding defined by `⟨z.1, v z.2.2, z.2.1⟩`. -/
 def upperCapEmbedding (v : capMaps q) (z : I × handleBlock (euclidean p) (euclidean q)) :
-    uniformAttachingRegions I (q+1) p := ⟨z.1, v z.2.2, z.2.1⟩
+    uniformAttachingRegions I (q + 1) p := ⟨z.1, v z.2.2, z.2.1⟩
+/-- Lower cap embedding defined by `⟨z.1, v z.2.1, z.2.2⟩`. -/
 def lowerCapEmbedding (v : capMaps p) (z : I × handleBlock (euclidean p) (euclidean q)) :
-    uniformAttachingRegions I (p+1) q := ⟨z.1, v z.2.1, z.2.2⟩
+    uniformAttachingRegions I (p + 1) q := ⟨z.1, v z.2.1, z.2.2⟩
 
 /-- Exact configuration of the attaching regions in the middle.
  'lower' i.e. q+1 surgery from middle to bottom; 'upper' p+1
  surgery from middle to top. -/
-def MatchesModel (f : uniformAttachingRegions I (q+1) p → M)
-    (g : uniformAttachingRegions I (p+1) q → M)
+def MatchesModel (f : uniformAttachingRegions I (q + 1) p → M)
+    (g : uniformAttachingRegions I (p + 1) q → M)
     (u : capMaps p) (v : capMaps q) :=
-  ∀ (i j : I) (x : unitEuclideanSphere (p+1)) (y : unitEuclideanSphere (q+1)) (z
+  ∀ (i j : I) (x : unitEuclideanSphere (p + 1)) (y : unitEuclideanSphere (q + 1)) (z
     : unitEuclideanDisk p) (w : unitEuclideanDisk q),
     f ⟨i, y, z⟩ = g ⟨j, x, w⟩ ↔ i = j ∧ x = u z ∧ y = v w
 
-variable {f : uniformAttachingRegions I (q+1) p → M} {g : uniformAttachingRegions I (p+1) q → M}
+variable {f : uniformAttachingRegions I (q + 1) p → M} {g : uniformAttachingRegions I (p + 1) q → M}
  {u : capMaps p} {v : capMaps q} {eu : cylinderHomeomorphisms p} {ev : cylinderHomeomorphisms q}
 
 omit [TopologicalSpace M] [CompactSpace M] [T2Space M] in
@@ -52,8 +54,8 @@ lemma MatchesModel.overlap_condition (h : MatchesModel f g u v) : HasExactInters
   constructor
   · rintro ⟨rfl, rfl, rfl⟩; exact ⟨(i, z, w), rfl, rfl⟩
   rintro ⟨⟨k, r, s⟩, d, e⟩
-  have e' := congr_arg (fun z => (z.2 : attachingRegion (euclidean (p+1)) (euclidean q))) e
-  have d' := congr_arg (fun z => (z.2 : attachingRegion (euclidean (q+1)) (euclidean p))) d
+  have e' := congr_arg (fun z => (z.2 : attachingRegion (euclidean (p + 1)) (euclidean q))) e
+  have d' := congr_arg (fun z => (z.2 : attachingRegion (euclidean (q + 1)) (euclidean p))) d
   obtain ⟨e1, e2⟩ := Prod.mk.inj e'
   obtain ⟨d1, d2⟩ := Prod.mk.inj d'
   dsimp [upperCapEmbedding, lowerCapEmbedding] at *
@@ -61,7 +63,7 @@ lemma MatchesModel.overlap_condition (h : MatchesModel f g u v) : HasExactInters
   exact ⟨(congr_arg Sigma.fst d).symm.trans (congr_arg Sigma.fst e), rfl, rfl⟩
 
 variable [Finite I]
- {fx : uniformAttachingRegions I p (q+1) → X} {gy : uniformAttachingRegions I q (p+1) → Y}
+ {fx : uniformAttachingRegions I p (q + 1) → X} {gy : uniformAttachingRegions I q (p + 1) → Y}
  {i : M → X → Prop} {j : M → Y → Prop}
  {r : Trace M X} {s : Trace M Y}
 

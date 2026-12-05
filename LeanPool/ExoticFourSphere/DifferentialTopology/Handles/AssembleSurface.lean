@@ -23,9 +23,11 @@ variable {m : StageType}
 variable {T : HandleSites} {q : ScaledDisk → TowerStage m} {p l : ScaledDisk} {f
   : ambientSelfMap} {w : BaseFraming T q}
 
+/-- Abbreviation for `ScaledDisk → TorusFactor → unitCircle → unitCircle`. -/
 abbrev outletTwist := ScaledDisk → TorusFactor → unitCircle → unitCircle
 variable {y : outletTwist} {g : ScaledDisk → FramedSurface}
 
+/-- The compatible twists with `matchesTwists`, `matchesCaps`. -/
 structure CompatibleTwists (T : HandleSites) (q : ScaledDisk → TowerStage m) (y : outletTwist)
     (g : ScaledDisk → FramedSurface) : Prop where
    matchesTwists : ∀ p ∈ T.sites,∀ l ∈ (q p).surface.sites.sites, y (p.compose l)

@@ -34,11 +34,14 @@ variable {X M : Type}
   (r : CliffordAction rot S T)
   (m : ℕ) (θ : Solder X E) (P : Bundle X G) (A : Connection X G)
 
+/-- Abbreviation for `Elliptic.sobolevOperator m (P.push r.ρ) (P.push r.τ) (r.operator θ P A)`. -/
 abbrev sobolevOperator := Elliptic.sobolevOperator m (P.push r.ρ) (P.push r.τ) (r.operator θ P A)
 
+/-- Abbreviation for `Elliptic.sobolevOperator m (P.push r.τ) (P.push r.ρ) (r.neg θ P A)`. -/
 abbrev oppositeSobolev := Elliptic.sobolevOperator m (P.push r.τ) (P.push r.ρ) (r.neg θ P A)
 
-abbrev sobolevLaplacian := r.oppositeSobolev m θ P A ∘L r.sobolevOperator (m+1) θ P A
+/-- Abbreviation for `r.oppositeSobolev m θ P A ∘L r.sobolevOperator (m + 1) θ P A`. -/
+abbrev sobolevLaplacian := r.oppositeSobolev m θ P A ∘L r.sobolevOperator (m + 1) θ P A
 
 end Yamabe.Dirac.CliffordAction
 

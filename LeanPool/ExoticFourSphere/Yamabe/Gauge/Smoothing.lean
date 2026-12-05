@@ -38,12 +38,12 @@ variable [CompactSpace X] [Boundaryless X]
 More generally the rhs may be nonzero and smoother in every gauge,
 e.g. solutions of a lower-order perturbed equation. -/
 theorem smooth_of_relift (hq : q.RegularBackground B.rotationBundle) (x
-  : ConfigurationSpace B (m+1))
-    (hlift : ∀ (n : ℕ), m ≤ n → ∀ (g : SobolevGaugeGroup B (m+2)),
-      let c := configuration ((configurationAction B (m+1)).act g x)
-      SobolevConfig B (n+1) c → B.equationTarget.SobolevSection (n+1) (q.operator B c)) :
-    ∃ᶠ g : SobolevGaugeGroup B (m+2) in 𝓝 1, B.SmoothConfig ⊤ (configuration
-      ((configurationAction B (m+1)).act g x)) := by
+  : ConfigurationSpace B (m + 1))
+    (hlift : ∀ (n : ℕ), m ≤ n → ∀ (g : SobolevGaugeGroup B (m + 2)),
+      let c := configuration ((configurationAction B (m + 1)).act g x)
+      SobolevConfig B (n + 1) c → B.equationTarget.SobolevSection (n + 1) (q.operator B c)) :
+    ∃ᶠ g : SobolevGaugeGroup B (m + 2) in 𝓝 1, B.SmoothConfig ⊤ (configuration
+      ((configurationAction B (m + 1)).act g x)) := by
   have hA := ref_smooth B
   refine (orbit_hit _ _ (dense_rows B m) x _
     (fredholm_row_velocity (solder hq) hA x)).mono ?_
@@ -52,8 +52,8 @@ theorem smooth_of_relift (hq : q.RegularBackground B.rotationBundle) (x
 
 theorem smooth_of_zero (hq : q.RegularBackground B.rotationBundle) {x : ConfigurationSpace B (m+1)}
     (hx : monopoleMap B q m x = 0) :
-    ∃ᶠ g : SobolevGaugeGroup B (m+2) in 𝓝 1, B.SmoothConfig ⊤ (configuration
-      ((configurationAction B (m+1)).act g x)) := by
+    ∃ᶠ g : SobolevGaugeGroup B (m + 2) in 𝓝 1, B.SmoothConfig ⊤ (configuration
+      ((configurationAction B (m + 1)).act g x)) := by
   have hA := ref_smooth B
   refine (orbit_hit _ _ (dense_rows B m) x _
     (fredholm_row_velocity (solder hq) hA x)).mono ?_
@@ -63,12 +63,12 @@ theorem smooth_of_zero (hq : q.RegularBackground B.rotationBundle) {x : Configur
 /-- Exactness over smooth sections implies exactness in the middle of the Sobolev
 tangent complex. -/
 theorem ker_le_of_smoothExact (hq : q.RegularBackground B.rotationBundle)
-    {x : ConfigurationSpace B (m+1)}
+    {x : ConfigurationSpace B (m + 1)}
     (hs : B.SmoothConfig ⊤ (configuration x)) (hx : monopoleMap B q m x = 0)
     (he : ∀ dz : Configuration X, B.configDifferences.SmoothSection ⊤ dz →
       q.linearization B (configuration x) dz = 0 →
       ∃ ξ, B.gaugeAlgebraBundle.SmoothSection ⊤ ξ ∧ B.actionDerivative ξ (configuration x) = dz) :
-    (fderiv ℝ (monopoleMap B q m) x).ker ≤ ((configurationAction B (m+1)).velocity x).range := by
+    (fderiv ℝ (monopoleMap B q m) x).ker ≤ ((configurationAction B (m + 1)).velocity x).range := by
   have hA := ref_smooth B
   refine orbit_exact _ _ (dense_rows B m) x _ _
     (fredholm_row_velocity (solder hq) hA x)
@@ -80,7 +80,7 @@ theorem ker_le_of_smoothExact (hq : q.RegularBackground B.rotationBundle)
     rfl
   obtain ⟨ξ,hξ,hact⟩ := he _ (lin_boot hq hA hs y hr hlin) hlin
   have hB : B.Regular ⊤ := Fact.out
-  refine ⟨(⟨ξ,hξ.sob hB.gaugeAlgebraBundle⟩ : B.gaugeAlgebraBundle.SobolevSections (m+2)),
+  refine ⟨(⟨ξ,hξ.sob hB.gaugeAlgebraBundle⟩ : B.gaugeAlgebraBundle.SobolevSections (m + 2)),
     HilbertSections.val_injective ?_⟩
   exact (configurationAction_velocity x _).trans hact
 
@@ -89,17 +89,17 @@ theorem converge_smooth
     {P : Type} [TopologicalSpace P] [Space P] {f : P → Equation X}
     (hf : Equation.RegularFamily B.rotationBundle f)
     {ι : Type} {l : Filter ι} {p : ι → P} {p₀ : P} (hp : Tendsto p l (𝓝 p₀))
-    {x : ι → ConfigurationSpace B (m+1)} {x₀ : ConfigurationSpace B (m+1)}
+    {x : ι → ConfigurationSpace B (m + 1)} {x₀ : ConfigurationSpace B (m + 1)}
     (hs : B.SmoothConfig ⊤ (configuration x₀)) (hx₀ : monopoleMap B (f p₀) m x₀ = 0)
     (hx : ∀ᶠ i in l, monopoleMap B (f (p i)) m (x i) = 0)
     (ht : Tendsto x l (𝓝 x₀)) :
-    ∃ g : ι → SobolevGaugeGroup B (m+2), Tendsto g l (𝓝 1) ∧
-      (∀ᶠ i in l, B.SmoothConfig ⊤ (configuration ((configurationAction B (m+1)).act (g i) (x
+    ∃ g : ι → SobolevGaugeGroup B (m + 2), Tendsto g l (𝓝 1) ∧
+      (∀ᶠ i in l, B.SmoothConfig ⊤ (configuration ((configurationAction B (m + 1)).act (g i) (x
         i)))) ∧
       ∀ n ≥ m, Tendsto (fun i =>
-        toConfigurationSpace B (n+1) (configuration ((configurationAction B (m+1)).act (g i) (x
+        toConfigurationSpace B (n + 1) (configuration ((configurationAction B (m + 1)).act (g i) (x
           i))))
-        l (𝓝 (toConfigurationSpace B (n+1) (configuration x₀))) := by
+        l (𝓝 (toConfigurationSpace B (n + 1) (configuration x₀))) := by
   have hB : B.Regular ⊤ := Fact.out
   have hA := ref_smooth B
   obtain ⟨K, g, hK, fd, hg, hmem⟩ :=
@@ -109,7 +109,7 @@ theorem converge_smooth
   refine ⟨g, hg, upgrade hf hA hp hs hx₀ ?_ ?_ hK fd hmem⟩
   · filter_upwards [hx] with i hi
     exact zero_act (hf.apply _ hB.rotationBundle) hi _
-  · simpa using! ((configurationAction B (m+1)).continuous_act.tendsto _).comp (hg.prodMk_nhds ht)
+  · simpa using! ((configurationAction B (m + 1)).continuous_act.tendsto _).comp (hg.prodMk_nhds ht)
 
 end Yamabe.Gauge
 

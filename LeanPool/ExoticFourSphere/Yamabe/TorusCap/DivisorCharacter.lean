@@ -32,6 +32,7 @@ def circleHom : Circle →G (ℂ ≃L[ℝ] ℂ) where
 
 variable {G : Type} [Group G] [TopologicalSpace G] [Space G]
 
+/-- The character representation used in `TorusCap`, with type `SmoothRepresentation G ℂ`. -/
 def characterRepresentation (χ : G →G Circle) : SmoothRepresentation G ℂ :=
   ⟨circleHom.comp χ⟩
 

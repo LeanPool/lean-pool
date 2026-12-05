@@ -27,7 +27,7 @@ namespace Yamabe.Surgery.ProductGeometry
 open Manifolds
 
 /-- Circumference function in a Fermi collar of a geodesic of length `|c|`. -/
-def hyperH (c p : ℝ) : ℝ := Real.sqrt (p^2+c^2)
+def hyperH (c p : ℝ) : ℝ := Real.sqrt (p^2 + c^2)
 
 /-- Hyperbolic Fermi (or cusp if `c=0`) line recipe. -/
 def hyper (c p : ℝ) : SurfaceCalibration (ℝ×ℝ) :=
@@ -37,7 +37,7 @@ def hyper (c p : ℝ) : SurfaceCalibration (ℝ×ℝ) :=
 abbrev cusp := hyper 0
 
 /-- Hyper u defined by `(p^2+c^2)⁻¹`. -/
-def hyperU (c p : ℝ) : ℝ := (p^2+c^2)⁻¹
+def hyperU (c p : ℝ) : ℝ := (p^2 + c^2)⁻¹
 
 /-- Hyper v defined by `Real.log (hyperH c p)`. -/
 def hyperV (c p : ℝ) : ℝ := Real.log (hyperH c p)

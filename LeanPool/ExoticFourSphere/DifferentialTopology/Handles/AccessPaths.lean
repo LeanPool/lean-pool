@@ -83,6 +83,7 @@ namespace PropagationData
 variable [Finite I] {K : I → Set complexTwoSpace} (b : G.PropagationData N K B) (i : I)
 include b
 
+/-- The collared piece is `(G i).collar.support ∪ K i`. -/
 def collaredPiece (G : TowerFamily I V) (K : I → Set complexTwoSpace) (i : I) :=
     (G i).collar.support ∪ K i
 

@@ -37,7 +37,8 @@ def longitudinalAxis (x : ℝ) : normalThreeSpace := ((x, 0), 0)
 
 variable {b : normalThreeSpace → ℝ} {s : ℝ}
 
-def heightInterpolation (b : normalThreeSpace → ℝ) (t : ℝ) (v : normalThreeSpace) := 1+b v*(t-1)
+/-- Height interpolation defined by `1 + b v*(t - 1)`. -/
+def heightInterpolation (b : normalThreeSpace → ℝ) (t : ℝ) (v : normalThreeSpace) := 1 + b v*(t - 1)
 lemma heightInterpolation_smoothAt (d : SmoothCutoff b) (t : ℝ) (v : normalThreeSpace) :
     SmoothAt (heightInterpolation b t) v := by
  unfold heightInterpolation
@@ -66,14 +67,14 @@ lemma heightInterpolation_surjectiveDifferential (d : SmoothCutoff b) {x : ℝ}
  exact mul_div_cancel₀ _ i
 
 lemma heightInterpolation_neg (d : SmoothCutoff b) {A : Set ℝ} (n : A ∈ 𝓝 (0 : ℝ)) :
- ∃t∈A,t<0∧∀x,heightInterpolation b t (longitudinalAxis x)=0→LocalDiffeoAt (heightInterpolation b
+ ∃t∈A,t < 0∧∀x,heightInterpolation b t (longitudinalAxis x)=0→LocalDiffeoAt (heightInterpolation b
    t∘longitudinalAxis) x:=by
  obtain ⟨p, n, u⟩ := Metric.mem_nhds_iff.mp n
  let F := 𝓝 (-p/2) ⊓ genericParameters ℝ
  have c : (-p/2) ∈ ball (0 : ℝ) p := by rw[mem_ball, Real.dist_eq, abs_lt]; constructor<;>linarith
- have w:∀ᶠt in F,(t∈ball 0 p ∧ t<0):=
+ have w:∀ᶠt in F,(t∈ball 0 p ∧ t < 0):=
     Eventually.filter_mono (show F ≤ 𝓝 (-p/2) from inf_le_left)
-       ((isOpen_ball.eventually_mem c).and (gt_mem_nhds (by linarith : -p/2<0)))
+       ((isOpen_ball.eventually_mem c).and (gt_mem_nhds (by linarith : -p/2 < 0)))
  obtain ⟨t, ⟨i, j⟩, q⟩ := (w.and ((generic_regular_slices (axialHeight b)).filter_mono (show F
    ≤ _ from inf_le_right))).exists
  refine ⟨t, u i, j, fun x e =>?_⟩
@@ -83,22 +84,27 @@ lemma heightInterpolation_neg (d : SmoothCutoff b) {A : Set ℝ} (n : A ∈ 𝓝
    x)).right
  exact ⟨⟨s, (injective_iff_surjective_of_dim_eq s (by simp[localDim_eq_finrank])).2 r⟩, r⟩
 
+/-- The admissible height with `smoothAt`, `memInterval`, `le_one`. -/
 structure AdmissibleHeight (o : FingerChart X) (c : normalThreeSpace → ℝ) : Prop where
  smoothAt :∀ w, SmoothAt c w
  memInterval :∀ w, c w ∈ o.interval
  le_one :∀ w, c w ≤ 1
 
 structure FingerMove (X : Type)[TopologicalSpace X] where
+ /-- Height of `FingerMove`, of type `normalThreeSpace → ℝ`. -/
  height : normalThreeSpace → ℝ
+ /-- Homeomorph of `FingerMove`, of type `X≃ₜX`. -/
  homeomorph:X≃ₜX
 
+/-- The creates crossing with `negativeAtZero`, `crossing`, `ambientIsotopy`, `displaces`. -/
 structure CreatesCrossing (o : FingerChart X) (p : FingerMove X) :
     Prop extends AdmissibleHeight o p.height where
- negativeAtZero : p.height 0<0
+ negativeAtZero : p.height 0 < 0
  crossing:∀x,p.height (longitudinalAxis x)=0→LocalDiffeoAt (p.height∘longitudinalAxis) x
  ambientIsotopy : IsAmbientIsotopyEnd p.homeomorph o.image
  displaces :∀ w ∈ ball 0 o.radius, p.homeomorph (o.chart (1, w)) = o.chart (p.height w, w)
 
+/-- The supported height with `equalsOne`, `supportControl`. -/
 structure SupportedHeight (o : FingerChart X) (p : FingerMove X) (D : Set X) (x : ℝ) : Prop
    extends CreatesCrossing o p where
  equalsOne : p.height (longitudinalAxis x) = 1
@@ -107,7 +113,7 @@ structure SupportedHeight (o : FingerChart X) (p : FingerMove X) (D : Set X) (x 
 
 variable {o : FingerChart X} {D : Set X} {x : ℝ}
 
-lemma heightInterpolation_icc (d : SmoothCutoff b) (h : s<0) (w : normalThreeSpace) :
+lemma heightInterpolation_icc (d : SmoothCutoff b) (h : s < 0) (w : normalThreeSpace) :
    heightInterpolation b s w ∈ Icc s 1 :=
    ⟨by unfold heightInterpolation; nlinarith[(d.values w).2],
     by unfold heightInterpolation; nlinarith[(d.values w).1]⟩
@@ -145,7 +151,7 @@ lemma RegularFingerChart.exists_supported_height (i : RegularFingerChart o)
     fun x => (heightInterpolation_icc h k x).2⟩,?_, p, j',?_⟩,
     by_contra fun l => (z _ l).2 rfl,
     fun w _ L => ⟨(q ⟨l one_mem_timeInterval, (z _ L).1⟩).2, (q ⟨a' w, (z _ L).1⟩).2⟩⟩⟩
-  · change heightInterpolation c T 0<0
+  · change heightInterpolation c T 0 < 0
     unfold heightInterpolation
     rw[w.self_of_nhds]
     linarith

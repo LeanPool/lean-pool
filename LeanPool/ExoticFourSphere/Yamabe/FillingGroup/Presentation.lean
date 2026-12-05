@@ -22,6 +22,7 @@ namespace ExoticFourSphere
 
 namespace Yamabe.FillingGroup
 
+/-- The generator with `a`. -/
 inductive Generator
   | a | b | c | d | e | f | g | h | i | j | k | l | x | y | w | z | v
   deriving DecidableEq
@@ -31,6 +32,7 @@ def short : Generator → Bool
   | .x | .w | .z | .v => false
   | _ => true
 
+/-- The relator with `abc`, `ghi`, `axDX`, `dJ`, `iKZbz`. -/
 inductive Relator
   | abc | adAD | aeAE | afAF | bdBD | beBE | bfBF | cdCD | ceCE | cfCF | pantsDEF
   | ghi | gjGJ | glGL | gkGK | hjHJ | hlHL | hkHK | ijIJ | ilIL | ikIK | jlk

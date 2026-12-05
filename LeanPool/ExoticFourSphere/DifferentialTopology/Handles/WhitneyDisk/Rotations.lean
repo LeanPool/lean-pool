@@ -18,10 +18,18 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
+/--
+The straighten parabola given by
+`fun z => (toComplex z.1.re z.2.im, toComplex (z.1.im - z.1.re^2) z.2.re)`.
+-/
 def straightenParabola : complexTwoSpace → complexTwoSpace := fun z =>
- (toComplex z.1.re z.2.im, toComplex (z.1.im-z.1.re^2) z.2.re)
+ (toComplex z.1.re z.2.im, toComplex (z.1.im - z.1.re^2) z.2.re)
+/--
+The restore parabola given by
+`fun z => (toComplex z.1.re (z.1.re^2 + z.2.re), toComplex z.2.im z.1.im)`.
+-/
 def restoreParabola : complexTwoSpace → complexTwoSpace := fun z =>
- (toComplex z.1.re (z.1.re^2+z.2.re), toComplex z.2.im z.1.im)
+ (toComplex z.1.re (z.1.re^2 + z.2.re), toComplex z.2.im z.1.im)
 @[simp] lemma restoreParabola_straightenParabola (z) : restoreParabola (straightenParabola z)
   = z := by simp [straightenParabola, restoreParabola]
 @[simp] lemma straightenParabola_restoreParabola (z) : straightenParabola (restoreParabola z)
@@ -94,6 +102,7 @@ lemma exists_neighborhood_avoiding_upperArc {U : Set complexTwoSpace} (h : IsOpe
   exact ⟨min r (1/4), by positivity, (min_le_right _ _).trans_lt (by norm_num),
        fun z w => s (closedBall_subset_closedBall (min_le_left ..) w)⟩
 
+/-- The rotate normal is `(z.1, planeRotation (f z.1.re) z.2)`. -/
 def rotateNormal (f : ℝ → unitCircle) (z : complexTwoSpace) : complexTwoSpace :=
  (z.1, planeRotation (f z.1.re) z.2)
 
@@ -112,11 +121,13 @@ lemma rotateNormal_localDiffeoAt {f} (h :∀ z, SmoothAt f z) (x) : LocalDiffeoA
    unitSphere.unit, one_mul]
 
 open scoped Classical in
+/-- The localized rotation given by `if z ∈ ball 0 δ then rotateNormal f z else z`. -/
 def localizedRotation (δ : ℝ) (f : ℝ → unitCircle) (z : complexTwoSpace) : complexTwoSpace :=
  if z ∈ ball 0 δ then rotateNormal f z else z
 
 variable {f : ℝ → unitCircle}
 
+/-- The supported rotation is `(∀ z, SmoothAt f z) ∧ ∀ z, δ/2< |z|→ f z = 1`. -/
 def SupportedRotation (δ : ℝ) (f : ℝ → unitCircle) : Prop :=
  (∀ z, SmoothAt f z) ∧ ∀ z, δ/2< |z|→ f z = 1
 

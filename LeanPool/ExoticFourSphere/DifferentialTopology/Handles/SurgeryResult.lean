@@ -24,6 +24,7 @@ variable {X Y : Type} [TopologicalSpace X] [SmoothRetract X]
 variable {I : Type} {k h : I → ℕ} {δ : ℝ}
   {f : AttachingMaps k h X} {g : AttachingMaps h k Y} {c : X → Y}
 
+/-- The surgery bijection with `exteriorBijection`, `injectiveOnCore`, `radialSwitch`. -/
 structure SurgeryBijection (f : AttachingMaps k h X) (g : AttachingMaps h k Y) (c : X → Y) :
     Prop where
   exteriorBijection : BijOn c (openExterior f) (openExterior g)
@@ -171,6 +172,7 @@ variable (a : SurgeryBijection f g c) (q : ExtendedAttachingMaps f δ) (w : 1 < 
 include a q
 open ChartDomain
 
+/-- The subset of `z : attachingChartDomain n m` satisfying `‖z.2‖ < δ`. -/
 abbrev openAttachingDomain (δ : ℝ) (n m : ℕ) := {z : attachingChartDomain n m | ‖z.2‖ < δ}
 
 abbrev germ (f : AttachingMaps k h X) (g : AttachingMaps h k Y) (c : X → Y)
@@ -276,7 +278,7 @@ theorem AdmissibleAttachingMaps.framedSurgery [CompactSpace X] [Nonempty X]
 omit [Finite I] in
 lemma FramedSurgery.preserves_dimension [TopologicalSpace Y] [SmoothRetract Y]
     {n : ℕ} (p : FramedSurgery f g c) (q : HasDimension X n)
-    (d : ∀ i, k i + h i = n+1) : HasDimension Y n := by
+    (d : ∀ i, k i + h i = n + 1) : HasDimension Y n := by
   intro y
   by_cases t : y ∈ openExterior g
   · obtain ⟨x, z, rfl⟩ := p.bij.surjOn t

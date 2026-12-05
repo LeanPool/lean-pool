@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Form.Linearity
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.BundleTangentRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.SmoothAt.SecondDifferential
@@ -55,7 +56,7 @@ lemma diffWithin_alt_pull [RegularModel X 1] {f : X → U →L[ℝ] F} {b : X �
 private abbrev derivativeInFrame (f : X → F) (s : Set X) (x y : X) : E →L[ℝ] F :=
   diffWithin f s y ∘L ((tangentBundle X).frame x y).toContinuousLinearMap
 
-private lemma smoothWithin_derivativeInFrame {m : ℕ∞} [RegularModel X m] (hm : n+1 ≤ m)
+private lemma smoothWithin_derivativeInFrame {m : ℕ∞} [RegularModel X m] (hm : n + 1 ≤ m)
     {f : X → F} (hf : SmoothWithin m f s x) (hx : x ∈ s)
     (hs : UniqueDiffOnLeaves s) : SmoothWithin n (derivativeInFrame f s x) s x := by
   have h := hf.smoothSectionWithin_diffWithin hm hx hs
@@ -81,17 +82,17 @@ lemma Form.pull_coord [RegularModel X 1] (α : Form X V p) {y : X} (hy : y ∈ c
   ext v
   simp
 
-lemma Bundle.RegularWithin.forms [RegularModel X (n+1)] {P : VectorBundle X V}
+lemma Bundle.RegularWithin.forms [RegularModel X (n + 1)] {P : VectorBundle X V}
     (hP : P.RegularWithin n s x) (p : ℕ) :
     (P.forms p).RegularWithin n s x :=
   (regular_tangentBundle X).regularWithin.alternatingTensors hP p
 
-lemma Bundle.Regular.forms [RegularModel X (n+1)] {P : VectorBundle X V}
+lemma Bundle.Regular.forms [RegularModel X (n + 1)] {P : VectorBundle X V}
     (hP : P.Regular n) (p : ℕ) :
     (P.forms p).Regular n :=
   fun x => RegularWithin.forms (hP x) p
 
-lemma Bundle.regular_forms [RegularModel X (n+1)] (p : ℕ) :
+lemma Bundle.regular_forms [RegularModel X (n + 1)] (p : ℕ) :
     ((1 : VectorBundle X V).forms p).Regular n :=
   regular_one.forms p
 
@@ -150,23 +151,23 @@ private lemma exteriorDerivativeWithin_toContinuousMap_eventually (hs : UniqueDi
     hα.eventually] with y hy hyx hyα
   exact exteriorDerivativeWithin_coord hy hs hyx hyα
 
-@[jet] lemma Bundle.SmoothSectionWithin.exteriorDerivativeWithin [RegularModel X (n+1)] (hα
-  : (forms 1 p).SmoothSectionWithin (n+1) α s x)
+@[jet] lemma Bundle.SmoothSectionWithin.exteriorDerivativeWithin [RegularModel X (n + 1)] (hα
+  : (forms 1 p).SmoothSectionWithin (n + 1) α s x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
-    (forms 1 (p+1)).SmoothSectionWithin n (exteriorDerivativeWithin α s) s x := by
+    (forms 1 (p + 1)).SmoothSectionWithin n (exteriorDerivativeWithin α s) s x := by
   rw [smoothSectionWithin_forms_one_iff] at hα ⊢
   exact ((smoothWithin_derivativeInFrame (n := n) le_rfl hα hx hs).clm (alternatizeUncurryFinCLM
     ℝ E V)).congr_of_eventuallyEq_of_mem
     (exteriorDerivativeWithin_toContinuousMap_eventually hs (hα.of_le le_add_self)) hx
 
-@[jet] lemma Bundle.SmoothSectionAt.exteriorDerivative [RegularModel X (n+1)] (hα
-  : (forms 1 p).SmoothSectionAt (n+1) α x) :
-    (forms 1 (p+1)).SmoothSectionAt n (exteriorDerivative α) x :=
+@[jet] lemma Bundle.SmoothSectionAt.exteriorDerivative [RegularModel X (n + 1)] (hα
+  : (forms 1 p).SmoothSectionAt (n + 1) α x) :
+    (forms 1 (p + 1)).SmoothSectionAt n (exteriorDerivative α) x :=
   SmoothSectionWithin.exteriorDerivativeWithin hα (mem_univ _) uniqueDiffOnLeaves_univ
 
-lemma Bundle.SmoothSection.exteriorDerivative [RegularModel X (n+1)]
-    (hα : (forms 1 p).SmoothSection (n+1) α) :
-    (forms 1 (p+1)).SmoothSection n (exteriorDerivative α) :=
+lemma Bundle.SmoothSection.exteriorDerivative [RegularModel X (n + 1)]
+    (hα : (forms 1 p).SmoothSection (n + 1) α) :
+    (forms 1 (p + 1)).SmoothSection n (exteriorDerivative α) :=
   fun x => (hα x).exteriorDerivative
 
 lemma exteriorDerivativeWithin_exteriorDerivativeWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
@@ -235,10 +236,10 @@ lemma pullForm_comp [RegularModel X 1] [RegularModel Y 1] [RegularModel Z 1]
   pullFormWithin_comp (mem_univ _) uniqueDiffOnLeaves_univ hg hf (mapsTo_univ _ _) α
 
 section
-variable [RegularModel X (n+1)] [RegularModel Y (n+1)]
+variable [RegularModel X (n + 1)] [RegularModel Y (n + 1)]
 
 lemma Bundle.SmoothSectionWithin.pullFormWithin' (hα : (P.forms p).SmoothSectionWithin n α t (f x))
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin (n+1) f s x)
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin (n + 1) f s x)
     (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t) :
     ((P.pull f).forms p).SmoothSectionWithin n (pullFormWithin f s α) s x := by
   have hc : (((tangentBundle Y).pull f).alternatingTensors (P.pull f) p).SmoothSectionWithin n
@@ -247,32 +248,32 @@ lemma Bundle.SmoothSectionWithin.pullFormWithin' (hα : (P.forms p).SmoothSectio
   exact (hf.smoothSectionWithin_diffWithin le_rfl hx hs).alternatingTensors_pull hc
 
 lemma Bundle.SmoothSectionWithin.pullFormWithin (hα : (P.forms p).SmoothSectionWithin n α t (f x))
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin (n+1) f s x) (hm : MapsTo f s t) :
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin (n + 1) f s x) (hm : MapsTo f s t) :
     ((P.pull f).forms p).SmoothSectionWithin n (pullFormWithin f s α) s x :=
   hα.pullFormWithin' hx hs hf (eventually_mem_nhdsWithin.mono hm)
 
 @[jet] lemma Bundle.SmoothSectionAt.pullFormWithin (hα : (P.forms p).SmoothSectionAt n α (f x))
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin (n+1) f s x) :
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin (n + 1) f s x) :
     ((P.pull f).forms p).SmoothSectionWithin n (pullFormWithin f s α) s x :=
   SmoothSectionWithin.pullFormWithin hα hx hs hf (mapsTo_univ _ _)
 
 @[jet] lemma Bundle.SmoothSectionAt.pullFormWithin_one (hα : (forms 1 p).SmoothSectionAt n α (f x))
-    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin (n+1) f s x) :
+    (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hf : SmoothWithin (n + 1) f s x) :
     (forms 1 p).SmoothSectionWithin n (Manifolds.pullFormWithin f s α) s x :=
   hα.pullFormWithin hx hs hf
 
 @[jet] lemma Bundle.SmoothSectionAt.pullForm (hα : (P.forms p).SmoothSectionAt n α (f x)) (hf
-  : SmoothAt (n+1) f x) :
+  : SmoothAt (n + 1) f x) :
     ((P.pull f).forms p).SmoothSectionAt n (pullForm f α) x := by
-  have := reg_zero X (n+1)
+  have := reg_zero X (n + 1)
   exact hα.pullFormWithin (mem_univ _) uniqueDiffOnLeaves_univ hf
 
 @[jet] lemma Bundle.SmoothSectionAt.pullForm_one (hα : (forms 1 p).SmoothSectionAt n α (f x))
-  (hf : SmoothAt (n+1) f x) :
+  (hf : SmoothAt (n + 1) f x) :
     (forms 1 p).SmoothSectionAt n (Manifolds.pullForm f α) x :=
   hα.pullForm hf
 
-lemma Bundle.SmoothSection.pullForm (hα : (P.forms p).SmoothSection n α) (hf : Smooth (n+1) f) :
+lemma Bundle.SmoothSection.pullForm (hα : (P.forms p).SmoothSection n α) (hf : Smooth (n + 1) f) :
     ((P.pull f).forms p).SmoothSection n (pullForm f α) :=
   fun x => (hα _).pullForm (hf x)
 

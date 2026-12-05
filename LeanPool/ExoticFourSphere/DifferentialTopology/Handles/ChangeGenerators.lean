@@ -61,7 +61,7 @@ lemma AmbientSlide.sphereClass_slide (s : AmbientSlide l i p j e R H) (a : Frame
  have m := h.sphereClass_sub_eq_meridian t ((k.trans y).trans inter_subset_right)
            (a.diffeoOn.cont.comp (s.continuousOn.mono sdiff_subset) s.avoids)
  have n : min r 1 ∈ Ioc (0 : ℝ) 1 := ⟨t, min_le_right _ _⟩
- have r': (fun x => (d ∘ H) (outerPole+sphereOfRadius (min r 1) x)) =
+ have r': (fun x => (d ∘ H) (outerPole + sphereOfRadius (min r 1) x)) =
             (fun x => L i (radialCoordinates x circlePole (min r 1))) := by
    funext x
    have x1 := (y (k (show outerPole + sphereOfRadius (min r 1) x ∈ _ by
@@ -79,12 +79,17 @@ def TwoAttachmentTrace (s : Trace X Y) (f : FramedTwoSpheres I X) (z : FramedTwo
    ∃ (g : UniformAttachingMaps I 2 3 Y) (l : UniformAttachingMaps J 2 3 Y),∃ (c : X → Y),
      ∃ a : FramedSurgery (sumAttachingMaps f z) (sumAttachingMaps g l) c, s = a.trace.withCylinder
 
+/--
+Sum index isometry defined by
+`match z with | .inl _ => LinearIsometryEquiv.refl _ _ | .inr _ => LinearIsometryEquiv.refl _ _`.
+-/
 def sumIndexIsometry (n:ℕ) (z:I⊕J) : euclidean
     ((constantIndex I n ⊕ᵢ constantIndex J n) z) ≃ₗᵢ[ℝ] euclidean n :=
    match z with
    | .inl _ => LinearIsometryEquiv.refl _ _
    | .inr _ => LinearIsometryEquiv.refl _ _
 
+/-- Sends `t` to `@Sum.elim I J (attachingChartDomain 3 2 → X) L P t`. -/
 def combineSphereFamilies (L : FramedTwoSpheres I X) (P : FramedTwoSpheres J X) :
     FramedTwoSpheres (I⊕J) X :=
  fun t =>@Sum.elim I J (attachingChartDomain 3 2 → X) L P t

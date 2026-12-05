@@ -106,6 +106,7 @@ def closedAnnularBlock (a b c : ℝ) : Set complexTwoSpace :=
    (closedBall (0 : ℂ) b \ ball 0 a) ×ˢ closedBall 0 c
 lemma compact_region (a b c) : IsCompact (closedAnnularBlock a b c) :=
  ((isCompact_closedBall _ _).inter_right isOpen_ball.isClosed_compl).prod (isCompact_closedBall ..)
+/-- The open annular block is `(ball (0 : ℂ) b\closedBall 0 a) ×ˢ ball 0 c`. -/
 def openAnnularBlock (a b c : ℝ) : Set complexTwoSpace :=
    (ball (0 : ℂ) b\closedBall 0 a) ×ˢ ball 0 c
 lemma isOpen_region (a b c) : IsOpen (openAnnularBlock a b c) :=
@@ -140,12 +141,16 @@ lemma mem_exterior_iff : compactify z ∈ exteriorSet ↔ 3 ≤‖z.1‖ ∨ out
    norm_snd_coordinates]
  grind
 
+/-- Abbreviation for `closedAnnularBlock 1 3 2`. -/
 abbrev innerRegion := closedAnnularBlock 1 3 2
+/-- Abbreviation for `closedAnnularBlock 1 4 3`. -/
 abbrev outerRegion := closedAnnularBlock 1 4 3
+/-- Exterior shell defined by `closedAnnularBlock 2 4 3 ∩ compactify ⁻¹' exteriorSet`. -/
 def exteriorShell := closedAnnularBlock 2 4 3 ∩ compactify ⁻¹' exteriorSet
 lemma case_exteriorShell : IsCompact exteriorShell := (compact_region _ _ _).inter_right
     ((Rect.isOpen_box ..).isClosed_compl.preimage isOpenEmbedding_compactify.continuous)
 
+/-- The subset of `z : ℂ` satisfying `a ≤‖z‖ ∧ ‖z‖ ≤ b`. -/
 def closedAnnulus (a b : ℝ) := {z : ℂ | a ≤‖z‖ ∧ ‖z‖ ≤ b}
 lemma preconnected_wedge (a b) : IsPreconnected (closedAnnulus a b) :=
     preconnected_radial isPreconnected_Icc
@@ -167,6 +172,7 @@ lemma outerPoint_mem_shell : (4, 0) ∈ exteriorShell := by norm_num [exteriorSh
 lemma boundaryPoint_mem_shell :
     (3, 0) ∈ exteriorShell := by norm_num [exteriorShell, mem_exterior_iff]
 
+/-- The subset of `z : ℂ` satisfying `‖z‖>a`. -/
 def outsideDisk (a : ℝ) := {z : ℂ | ‖z‖>a}
 lemma connected_complement : IsConnected (innerRegionᶜ) := by
  refine ⟨⟨0, by norm_num[innerRegion]⟩,?_⟩
@@ -204,11 +210,16 @@ lemma connected_complement_union (x : Tower) :
          isOpenEmbedding_compactify.continuous).isClosed.isOpen_compl.inter_closure ⟨m, u z⟩)
 
 variable {U : Set complexTwoSpace}
+/-- The admissible neighborhood with `openSet`, `modelOnAnnulus`, `containsTower`, `disjoint`. -/
 structure AdmissibleNeighborhood (x : Tower) (U : Set complexTwoSpace) : Prop where
  openSet : IsOpen U
  modelOnAnnulus :∀ z ∈ outerRegion, z ∈ U ↔ ‖z.1‖<2
  containsTower : x.support ⊆ U
  disjoint : Disjoint x.interiorSupport innerRegion
+/--
+The compact exterior with `compact`, `preconnected`, `boundarySubset`, `meetsBoundary`,
+`exteriorModel`.
+-/
 structure CompactExterior (x : Tower) (U : Set complexTwoSpace) (C : Set CompactifiedSpace) :
     Prop where
  compact : IsCompact C

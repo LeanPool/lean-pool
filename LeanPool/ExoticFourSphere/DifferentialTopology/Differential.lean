@@ -31,7 +31,8 @@ variable {X Y Z W E F : Type}
 variable {x : X} {f : X → Y} {g : Y → Z}
 
 /-- Ambient expression: tangent map precomposed by projection. -/
-def differential (f : X →Y)(x:X): Ambient X →L[ℝ] Ambient Y := fderiv ℝ (ambientMap f) (embed x)
+def differential (f : X → Y) (x : X) : Ambient X →L[ℝ] Ambient Y :=
+  fderiv ℝ (ambientMap f) (embed x)
 /-- Tangent projection. -/
 def tangentProjection (x : X) := differential id x
 
@@ -72,7 +73,8 @@ lemma SmoothAt.project_differential (a : SmoothAt f x) (v : Ambient X) :
     tangentProjection x (tangentProjection x v) = tangentProjection x v :=
       (SmoothAt.id x).differential_project v
 
-lemma differential_congrNear {h : X→Y} (a : h =ᶠ[𝓝 x] f) : differential h x=differential f x:=by
+lemma differential_congrNear {h : X → Y} (a : h =ᶠ[𝓝 x] f) :
+    differential h x = differential f x := by
  have : Nonempty X := ⟨x⟩
  apply EventuallyEq.fderiv_eq
  filter_upwards [(tendsto_retract x).eventually a] with u p; rw [ambientMap_apply,
@@ -149,9 +151,9 @@ lemma differential_comp_embed (f : X → Y) (x : X) :
     differential (fun u => embed (f u)) x = differential f x := by
  have : Nonempty X := ⟨x⟩; rw [differential, differential, ambientMap_eq_comp,
    ambientMap_eq_comp]; rfl
-lemma d_embed (x : X)(v:Ambient X) : differential
-    (embed (X:=X)) x v=tangentProjection x v:=congrArg (fun k: Ambient X→L[ℝ] Ambient X=>k v)
-    (differential_comp_embed id x)
+lemma d_embed (x : X) (v : Ambient X) :
+    differential (embed (X := X)) x v = tangentProjection x v :=
+  congrArg (fun k : Ambient X →L[ℝ] Ambient X => k v) (differential_comp_embed id x)
 lemma d_retract [Nonempty X] (x : X) (v : Ambient X) :
     differential retract (embed x) v = tangentProjection x v := by
  rw [←differential_comp_embed (retract (X := X)) (embed x), tangentProjection,
@@ -160,7 +162,13 @@ lemma d_retract [Nonempty X] (x : X) (v : Ambient X) :
 end DifferentialTopology
 
 /-- Ambient derivative computations. -/
-register_simp_attr tangent_differential
+public meta initialize tangentDifferentialRules : Lean.Meta.SimpExtension ←
+  Lean.Meta.registerSimpAttr `tangentDifferential "Ambient derivative computations"
+
+/-- Register an ambient derivative computation. -/
+syntax (name := Parser.Attr.tangentDifferential) "tangent_differential"
+  (Lean.Parser.Tactic.simpPre <|> Lean.Parser.Tactic.simpPost)?
+  unicode(" ←", " <-")? (prio)? : attr
 
 end
 

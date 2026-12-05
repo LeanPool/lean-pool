@@ -131,7 +131,7 @@ private lemma outer_bounds :
         Bounds (geometry (outer s)) p C (max (p 0) 1) (max (p 1) 1) := by
   obtain ⟨C, hC, h⟩ := rayField_bounds
   obtain ⟨δ, hδ, hb⟩ := h 1 zero_lt_one
-  let R := max (outerCutoff+1) (2/δ)
+  let R := max (outerCutoff + 1) (2/δ)
   have hR : outerCutoff < R := (lt_add_one _).trans_le (le_max_left _ _)
   refine ⟨R, C * 2^2, hR, by linarith, ?_⟩
   intro s p hx hy

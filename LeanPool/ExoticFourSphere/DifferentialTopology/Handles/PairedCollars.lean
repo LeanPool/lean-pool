@@ -18,11 +18,15 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Abbreviation for `twoTorus × ℂ`. -/
 abbrev thickenedTorus := twoTorus × ℂ
+/-- Thickened axes defined by `axes ×ˢ normalSquare δ`. -/
 def thickenedAxes (δ : ℝ) : Set thickenedTorus := axes ×ˢ normalSquare δ
+/-- The radial cylinder is `(r.coordinateCircle z.1, (r.signedDistance z.2 : ℝ))`. -/
 def TorusFactor.radialCylinder (r : TorusFactor) (z : unitCircle×ℝ) : thickenedTorus :=
     (r.coordinateCircle z.1, (r.signedDistance z.2 : ℝ))
 
+/-- The collar pair with `openDomain`, `radius_pos`, `radius_lt`, `chart`, `contained`. -/
 structure CollarPair {V : Set complexTwoSpace} (a b : Collar V)
     (χ : thickenedTorus → complexTwoSpace) (δ : ℝ) : Prop where
  openDomain : IsOpen V
@@ -62,7 +66,7 @@ lemma radialCylinder_thickenedAxes (r : TorusFactor) : MapsTo r.radialCylinder
 
 lemma chart_rescale_circle (r : TorusFactor) (h : δ<1) (v) :
     r.outletCoordinates (radialScaling (1-δ) (circleInPlane v)) = r.radialCylinder (v, δ) := by
- have w : 0<1-δ := by linarith
+ have w : 0 < 1-δ := by linarith
  simp only[radialScaling_eq, circleInPlane, outletCoordinates, radialDirection_smul w,
    norm_smul, Real.norm_eq_abs, abs_of_pos w]
  simp [radialCylinder, coordinateCircle]
@@ -173,9 +177,9 @@ def outgoingCircle (χ : thickenedTorus → complexTwoSpace) (r : ℝ) : circleM
 def thickenedImage (χ : thickenedTorus → complexTwoSpace) (r : ℝ) : Set complexTwoSpace :=
     χ '' thickenedAxes (2*r)
 
-variable {r : ℝ} (i : 0<r) (j : r ≤ δ)
+variable {r : ℝ} (i : 0 < r) (j : r ≤ δ)
 
-omit d in lemma closedBand_subset_halfOpen {r δ : ℝ} (i : 0<r) : cylinderOver (Icc r δ) ⊆
+omit d in lemma closedBand_subset_halfOpen {r δ : ℝ} (i : 0 < r) : cylinderOver (Icc r δ) ⊆
   cylinderOver (Ioc 0 δ) :=
  prod_mono Subset.rfl (Icc_subset_Ioc_left i)
 omit d in lemma halfOpenBand_subset_closed {δ : ℝ} : cylinderOver (Ioc 0 δ) ⊆ cylinderOver (Icc
@@ -240,7 +244,7 @@ lemma free_thickenedImage {C : Set complexTwoSpace} (k : IsCompact C) (c : C ⊆
 /-- Radii for thickening the first collar away from the second. -/
 structure AdmissibleRadii (a b : Collar V) (χ : thickenedTorus → complexTwoSpace)
   (δ r : ℝ) (W C : Set complexTwoSpace) : Prop extends CollarPair a b χ δ where
- positiveRadius : 0<r
+ positiveRadius : 0 < r
  smallRadius : 2*r<δ
  containsCollar : a.support ⊆ W
  subset_support_union : W ⊆ a.support ∪ C

@@ -23,30 +23,32 @@ variable (R : Type*) [CommRing R]
 namespace RadialProjection
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {x : V}
  {K : Set V} {r : ℝ}
-def extendRadius (x y : V) (a : ℝ) := x+(1+a) • (y-x)
+/-- Extend radius defined by `x+(1 + a) • (y - x)`. -/
+def extendRadius (x y : V) (a : ℝ) := x+(1 + a) • (y - x)
 lemma dist_extendRadius (x y : V) {a : ℝ} (h : 0 ≤ a) : dist (extendRadius x y a) x =
-    (1+a)*dist y x := by
+    (1 + a)*dist y x := by
  rw [extendRadius, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
    abs_of_nonneg (by linarith), dist_eq_norm]
 lemma extendRadius_ne_center {y : V} (h : y ≠ x) {a : ℝ} (u : 0 ≤ a) : extendRadius x y a ≠ x :=
     dist_pos.mp (by rw [dist_extendRadius x y u]; exact mul_pos (by linarith) (dist_pos.mpr h))
 lemma extendRadius_mem_compl (p : Convex ℝ K) (t : x ∈ K) (y : V) (v : y ∉ K) {a : ℝ}
     (u : 0 ≤ a) : extendRadius x y a ∉ K := by
- intro h; let s := 1+a; have s1 : 1 ≤ s := by dsimp [s]; linarith
+ intro h; let s := 1 + a; have s1 : 1 ≤ s := by dsimp [s]; linarith
  have e := p.lineMap_mem t h (show s⁻¹ ∈ Icc 0 1 from ⟨by positivity, inv_le_one_of_one_le₀ s1⟩)
  -- def s
  apply v; convert e using 1; rw
    [AffineMap.lineMap_apply_module',extendRadius,add_sub_cancel_left,smul_smul,inv_mul_cancel₀
    (by dsimp [s]; positivity),one_smul,sub_add_cancel]
 
+/-- Scale defined by `r / dist y.val x`. -/
 def scale (r : ℝ) (y : Punctured x) := r / dist y.val x
 omit [NormedSpace ℝ V] in
 @[fun_prop] lemma continuous_scale (r : ℝ) (x : V) : Continuous (scale (x := x) r) := by
  unfold scale; apply Continuous.div (by fun_prop) (by fun_prop); intro y; exact
    (dist_ne_zero.mpr y.prop)
 omit [NormedSpace ℝ V] in
-lemma scale_nonneg (w : 0<r) (y : Punctured x) : 0 ≤ scale r y := div_nonneg w.le dist_nonneg
-variable (w : 0<r)
+lemma scale_nonneg (w : 0 < r) (y : Punctured x) : 0 ≤ scale r y := div_nonneg w.le dist_nonneg
+variable (w : 0 < r)
 include w in
 lemma projectOutside_mem (q : K ⊆ ball x r) (y : Punctured x) : extendRadius x y.val (scale r y)
   ∉ K := fun e => by
@@ -84,23 +86,29 @@ lemma quasiIso_on_puncture (q : K ⊆ ball x r) (p : Convex ℝ K) (t : x ∈ K)
 
 lemma quasi_away (k : IsCompact K) (p : Convex ℝ K) (t : x ∈ K) :
     (Subcomplex.extend (subcomplex_mono (R := R) (compl_subset_puncture t))).IsQuasiIso := by
- obtain ⟨r, hr⟩ := k.isBounded.subset_ball x; have w : 0<r := by simpa using hr t
+ obtain ⟨r, hr⟩ := k.isBounded.subset_ball x; have w : 0 < r := by simpa using hr t
  rw [← inducedRelativeMap_inclusion]; exact q_pair R Kᶜ _ (ContinuousMap.id _)
    (compl_subset_puncture t) (Homology.vanish_maps R _) (quasiIso_on_puncture R w hr p t)
 end RadialProjection
 -- chart book transfers. Only substantive hyp: for each point an open embedding of the plane.
 section
 variable (X : Type*) [TopologicalSpace X] (n : ℕ)
+/-- Abbreviation for `{f : C(coordinateSpace n, X) // IsOpenEmbedding f}`. -/
 abbrev EuclideanChart := {f : C(coordinateSpace n, X) // IsOpenEmbedding f}
+/-- The condition `∀ x : X, ∃ f : EuclideanChart X n, x ∈ range f.val`. -/
 def HasEuclideanAtlas : Prop := ∀ x : X, ∃ f : EuclideanChart X n, x ∈ range f.val
+/-- Abbreviation for `relativeHomology R Kᶜ j`. -/
 abbrev HomologyAt (K : Set X) (j) := relativeHomology R Kᶜ j
 variable {X n}
 variable (f : EuclideanChart X n) {A B : Set X}
 namespace HomologyAt
 variable [T1Space X]
 -- instance `X` unused?
-def translationEquiv (x : coordinateSpace (n+1)) (j) : relativeHomology R {x}ᶜ j ≃ₗ[R]
-  relativeHomology R (puncturedSet (0:coordinateSpace (n+1))) j :=
+/--
+The translation equiv is `(punctureEquiv R (Homeomorph.addRight x) 0 x (zero_add _) _).symm`.
+-/
+def translationEquiv (x : coordinateSpace (n + 1)) (j) : relativeHomology R {x}ᶜ j ≃ₗ[R]
+  relativeHomology R (puncturedSet (0:coordinateSpace (n + 1))) j :=
   (punctureEquiv R (Homeomorph.addRight x) 0 x (zero_add _) _).symm
 omit [T1Space X] in
 theorem chart_union_compl {K : Set X} (h : K ⊆ range f.val) : range f.val ∪ Kᶜ = Set.univ :=
@@ -137,14 +145,14 @@ theorem transfer_quasiIso (f : EuclideanChart X n) (k : IsClosed A) (l : IsClose
    (quasiIso_chartMap R f k v j).2 y; exact congrArg _ (H.1 q)
  intro x; obtain ⟨y, rfl⟩ := H.2 x; exact ⟨(chartMap f A).homologyMap j y, rfl⟩
 -- for `{x}` transfer with explicit x. critical lower local vanish used.
-def chartEquiv (f : EuclideanChart X (n+1)) (x) (j) : HomologyAt R X
-    {f.val x} j≃ₗ[R] relativeHomology R (puncturedSet (0:coordinateSpace (n+1))) j := by
+def chartEquiv (f : EuclideanChart X (n + 1)) (x) (j) : HomologyAt R X
+    {f.val x} j≃ₗ[R] relativeHomology R (puncturedSet (0:coordinateSpace (n + 1))) j := by
  let U : Set X := {f.val x}; have w : U ⊆ range f.val := singleton_subset_iff.mpr (mem_range_self x)
  let H : HomologyAt R X U j≃ₗ[R] relativeHomology R (f.val ⁻¹' Uᶜ) j :=
    ((ChainMap.homologyEquiv (chartMap f U) (quasiIso_chartMap R f isClosed_singleton w) j).symm)
  have W : f.val ⁻¹' Uᶜ = {x}ᶜ := by ext; simp [U, f.prop.injective.eq_iff]
  let J : relativeHomology R (f.val ⁻¹' Uᶜ) j≃ₗ[R] relativeHomology R (puncturedSet
-   (0:coordinateSpace (n+1))) j:=by rw [W]; exact translationEquiv R x j
+   (0:coordinateSpace (n + 1))) j:=by rw [W]; exact translationEquiv R x j
  exact H.trans J  --; rw [show f.val ⁻¹' ({f.val x}ᶜ : Set X)= {x}ᶜ from by ext y; simp
  -- [f.prop.injective.eq_iff]]; exact translationEquiv R _ _
 variable {K : Set (coordinateSpace n)}
@@ -157,10 +165,10 @@ lemma quasiIso_restrict_point [T2Space X] (h : IsCompact K) (p : Convex ℝ K)
  have p1 : f.val ⁻¹' ({f.val x}ᶜ) = {x}ᶜ := by ext; simp [f.prop.injective.eq_iff]
  generalize_proofs a; revert a; rw [p0, p1]; intro a; exact RadialProjection.quasi_away R h p hx
 
-theorem rank_one_top (v : HasEuclideanAtlas X (n+1)) (x : X) : Nonempty
-    (HomologyAt R X {x} (n+1)≃ₗ[R] R) := by
- obtain ⟨f, p, rfl⟩ := v x; exact ⟨(chartEquiv R f p (n+1)).trans (Suspension.rel_top R n)⟩
-theorem vanishes_elsewhere (v : HasEuclideanAtlas X (n+1)) (x : X) (j) (h : j ≠ n+1) :
+theorem rank_one_top (v : HasEuclideanAtlas X (n + 1)) (x : X) : Nonempty
+    (HomologyAt R X {x} (n + 1)≃ₗ[R] R) := by
+ obtain ⟨f, p, rfl⟩ := v x; exact ⟨(chartEquiv R f p (n + 1)).trans (Suspension.rel_top R n)⟩
+theorem vanishes_elsewhere (v : HasEuclideanAtlas X (n + 1)) (x : X) (j) (h : j ≠ n + 1) :
     Subsingleton (HomologyAt R X {x} j) := by
  obtain ⟨f, p, rfl⟩ := v x; have := Suspension.rel_else R n j h; exact (chartEquiv R f p
    j).injective.subsingleton

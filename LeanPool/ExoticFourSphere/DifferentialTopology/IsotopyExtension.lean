@@ -23,6 +23,7 @@ variable {S X Y : Type}
  [TopologicalSpace S] [SmoothRetract S] [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace
    Y] [SmoothRetract Y]
 
+/-- The embedding family with `embeddingOn`, `smoothAt`. -/
 structure EmbeddingFamily (f : S×X → Y) (s : S) (K : Set X) : Prop where
  embeddingOn : EmbeddingOn (fun x => f (s, x)) K
  smoothAt :∀ x ∈ K, SmoothAt f (s, x)
@@ -105,7 +106,7 @@ lemma orbit_embeddingFamily (r : IsPreconnected I) (a :∀ s ∈ I, EmbeddingFam
 
 omit [SmoothRetract S] in
 lemma fixedGermCondition_open (m :∀ x ∈ K, localDim x = localDim (f (s, x)))
-    (v:∀x∈K,∀ᶠz in 𝓝 (s,x), f (s,z.2)∈P→ f z=f (s,z.2)):
+    (v:∀x∈K,∀ᶠz in 𝓝 (s,x), f (s,z.2)∈P→ f z = f (s,z.2)):
     FixedGermCondition f s K P := by
  intro x n g h
  have c : ContinuousAt (fun r : S×Y => (r.1, g r.2)) (s, f (s, x)) :=

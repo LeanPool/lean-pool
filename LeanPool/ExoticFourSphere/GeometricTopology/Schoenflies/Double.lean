@@ -15,16 +15,20 @@ namespace ExoticFourSphere
 namespace GeometricTopology.Schoenflies
 open Topology Filter Set Function Metric TopologicalSpace
 variable (V E : Type*) [TopologicalSpace V] [NormedAddCommGroup E]
+/-- Zero section defined by `(x, ⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩)`. -/
 def zeroSection (x : UnitSphere E) : UnitSphere E × Ray := (x, ⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩)
 structure Collar where
+ /-- Ray of `Collar`, of type `UnitSphere E × Ray → V`. -/
  ray : UnitSphere E × Ray → V
  openEmbedding : IsOpenEmbedding ray
 variable {V E}
 namespace Collar
 variable (e : Collar V E)
 noncomputable section
+/-- The range given by `Set.range (e.ray ∘ zeroSection E)`. -/
 abbrev boundary : Set V := Set.range (e.ray ∘ zeroSection E)
 -- truncated body
+/-- The subset of `x` satisfying `x.2.val ≤ r`. -/
 abbrev strip (r : ℝ) : Set (UnitSphere E × Ray) := {x | x.2.val ≤ r}
 variable [ProperSpace E]
 theorem isCompact_strip (r : ℝ) : IsCompact (strip (E := E) r) := by
@@ -39,6 +43,7 @@ theorem isCompact_strip (r : ℝ) : IsCompact (strip (E := E) r) := by
  exact (show A ×ˢ B = strip r by ext x; exact ⟨fun h => h.2, fun h => ⟨mem_univ _, h⟩⟩) ▸ a.prod b
 variable {T : Type*} [TopologicalSpace T] (gamma : UnitSphere E × Ray → T) (z : T)
 open scoped Classical in
+/-- Extend defined by `if u : v ∈ range e.ray then gamma u.choose else z`. -/
 def extend (v : V) := if u : v ∈ range e.ray then gamma u.choose else z
 omit [ProperSpace E] [TopologicalSpace T] in
 theorem extend_apply (x) : e.extend gamma z (e.ray x) = gamma x := by
@@ -93,7 +98,9 @@ end Collar
 
 variable {Q : Type*} [TopologicalSpace Q]
 structure Double (e : Collar V E) (Q : Type*) [TopologicalSpace Q] where
+ /-- L of `Double`, of type `V → Q`. -/
  l : V → Q
+ /-- R of `Double`, of type `V → Q`. -/
  r : V → Q
  closedEmbedding_left : IsClosedEmbedding l
  closedEmbedding_right : IsClosedEmbedding r
@@ -104,6 +111,7 @@ namespace Double
 variable {e : Collar V E} (j : Double e Q)
 
 theorem mem_left_or_right (q : Q) : q ∈ range j.l ∪ range j.r := j.cover ▸ mem_univ _
+/-- Abbreviation for `Sum.elim j.l j.r q`. -/
 abbrev foldMap (q : Sum V V) : Q := Sum.elim j.l j.r q
 theorem surjective_foldMap : Surjective j.foldMap := by
  intro q; rcases j.mem_left_or_right q with ⟨x, rfl⟩|⟨x, rfl⟩; exact ⟨.inl _,
@@ -115,6 +123,7 @@ theorem isQuotientMap_fold : IsQuotientMap (j.continuousFold : Sum V V → Q) :=
     .of_surjective_continuous j.surjective_foldMap j.continuousFold.continuous
 
 -- chamber east of seam
+/-- Abbreviation for `j.l '' e.boundaryᶜ`. -/
 abbrev leftInterior := j.l '' e.boundaryᶜ
 omit [T2Space Q] [CompactSpace V] in
 theorem leftInterior_eq_compl : j.leftInterior = (range j.r)ᶜ := by
@@ -125,11 +134,15 @@ theorem leftInterior_eq_compl : j.leftInterior = (range j.r)ᶜ := by
  exact ⟨_, ((j.overlap_iff x x).mpr ⟨rfl, k⟩).symm⟩
 open RadialCollapse
 variable [NormedSpace ℝ E] [ProperSpace E]
-variable {u : ℝ} (p : 0<u)
+variable {u : ℝ} (p : 0 < u)
 noncomputable section
+/-- Abbreviation for `@OnePoint.infty E`. -/
 abbrev pointAtInfinity := @OnePoint.infty E
+/-- Abbreviation for `OnePoint.some (0 : E)`. -/
 abbrev origin := OnePoint.some (0 : E)
+/-- Abbreviation for `e.extend (outward u) pointAtInfinity`. -/
 abbrev collapseLeft : V → OnePoint E := e.extend (outward u) pointAtInfinity
+/-- Abbreviation for `e.extend (inward u) origin`. -/
 abbrev collapseRight : V → OnePoint E := e.extend (inward u) origin
 include p in
 omit [T2Space Q] [CompactSpace V] [ProperSpace E] in

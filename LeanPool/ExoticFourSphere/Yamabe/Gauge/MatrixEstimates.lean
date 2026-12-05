@@ -170,7 +170,7 @@ public theorem _root_.ExoticFourSphere.Yamabe.Gauge.diffWithin_matrix {s : Set X
   rw [act_triv]
   exact derivative hs hx (hg _ hx) hr c.A v
 
-public theorem framed_derivative [Unparameterized X]
+public theorem framed_derivative
     {B : Bundle X SpinGaugeGroup} {c d : Configuration X} {y : X}
     (hB : B.Regular 1) (hf : B.SmoothFrameAt 1 (B.frame x) y)
     (hg : B.SmoothBundleMapAt B 1 g y) (hr : ∀ z, SpinGaugeGroup.rot (g z) = 1)

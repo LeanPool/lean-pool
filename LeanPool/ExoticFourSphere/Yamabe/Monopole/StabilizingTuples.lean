@@ -383,7 +383,7 @@ private theorem starts (hP : P.Regular ⊤) : Starts P := by
 omit [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] in
 private theorem sat_setup (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq
   : q.RegularBackground P)
-    (hc : SobolevConfig B (m+1) c) : SaturationHypotheses P q B c := by
+    (hc : SobolevConfig B (m + 1) c) : SaturationHypotheses P q B c := by
   have hP : P.Regular ⊤ := hr ▸ hB.rotationBundle
   refine ⟨hB, hq.metric hP, ?_, fun s => s.c2_eval hB hr hq hc, fun s => s.helm_eval hB hr hq hc⟩
   have ha : B.rotationBundle.SmoothConnection ⊤ q.rotationConnection := by
@@ -399,7 +399,7 @@ spinor not identically zero, even this stabilizer is trivial. -/
 theorem exists_stab_tuple (hs : DiffeomorphicSphere X)
     (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
     (hn : ∀ i : Fin 3, charge q.solderForm.orient B.adjointGaugeBundle (some i) < 0)
-    (hc : SobolevConfig B (m+1) c)
+    (hc : SobolevConfig B (m + 1) c)
     (ht : ∃ y, Spinor.tri (c.v y) ≠ 0)
     (x : X) :
     ∃ S : Finset (IteratedProbe P),
@@ -421,7 +421,7 @@ central-circle-valued, and trivial unless the charged spinor vanishes. -/
 theorem config_stabilizer (hs : DiffeomorphicSphere X)
     (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
     (hn : ∀ i : Fin 3, charge q.solderForm.orient B.adjointGaugeBundle (some i) < 0)
-    (hc : SobolevConfig B (m+1) c)
+    (hc : SobolevConfig B (m + 1) c)
     (ht : ∃ y, Spinor.tri (c.v y) ≠ 0)
     {k : X → SpinGaugeGroup} (hk : B.SmoothBundleMap B 2 k)
     (hv : ∀ y, SpinGaugeGroup.rot (k y) = 1)

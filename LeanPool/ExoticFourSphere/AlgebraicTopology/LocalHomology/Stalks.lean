@@ -32,8 +32,8 @@ lemma complementChains_nhds (x : Chains R X n) (h : x ∈ complementChains R U n
      (mem_supportedIn_iff x).1 h v u, (mem_supportedIn_iff x).2 (by rw [compl_compl])⟩
 lemma primitive_nhds {x z} (h : IsPrimitive U (z : Chains R X n) x) : ∃ V :
     Set X, IsOpen V ∧ U ⊆ V ∧ IsPrimitive V z x := complementChains_nhds _ h
-lemma cycles_nhds {x} (h : x ∈ cycles R U (n+1)) : ∃ V :
-    Set X, IsOpen V ∧ U ⊆ V ∧ x ∈ cycles R V (n+1) := by
+lemma cycles_nhds {x} (h : x ∈ cycles R U (n + 1)) : ∃ V :
+    Set X, IsOpen V ∧ U ⊆ V ∧ x ∈ cycles R V (n + 1) := by
  simp_rw [cycle_iff_relative_boundary_zero] at *; exact primitive_nhds h
 lemma boundaries_nhds {x} (h : x ∈ boundaries R U n) : ∃ V :
     Set X, IsOpen V ∧ U ⊆ V ∧ x ∈ boundaries R V n := by
@@ -41,11 +41,12 @@ lemma boundaries_nhds {x} (h : x ∈ boundaries R U n) : ∃ V :
    complementChains_nhds _ t; exact ⟨V, v, k, (mem_boundaries_iff _).2 ⟨y, l⟩⟩
 
 -- single-coordinate compacts
-structure ConvexPatch (f : EuclideanChart X (n+1)) (K : Set X) : Prop where
-  exists_compact_convex : ∃ A : Set (coordinateSpace (n+1)), IsCompact A ∧ Convex ℝ A ∧
+/-- The convex patch with `exists_compact_convex`. -/
+structure ConvexPatch (f : EuclideanChart X (n + 1)) (K : Set X) : Prop where
+  exists_compact_convex : ∃ A : Set (coordinateSpace (n + 1)), IsCompact A ∧ Convex ℝ A ∧
     f.val '' A = K
 
-variable {f : EuclideanChart X (n+1)} {K L : Set X}
+variable {f : EuclideanChart X (n + 1)} {K L : Set X}
 namespace ConvexPatch
 omit [T2Space X] in
 lemma isCompact (h : ConvexPatch f K) :
@@ -73,13 +74,13 @@ namespace HomologyAt
 variable (R)
 /-- each class can be stalk tested in top & higher degrees independently for each compact. -/
 def DetectsBoundaries (n) (K : Set X) :=
-    ∀ j : ℕ, n ≤ j → ∀ x ∈ cycles R K (j+1), (∀ p ∈ K, x ∈ boundaries R {p} (j+1)) →
-      x ∈ boundaries R K (j+1)
-lemma cycles_le_boundaries (v : HasEuclideanAtlas X (n+1)) (k : DetectsBoundaries R n K)
-    (t : n< j) : cycles R K (j+1) ≤ boundaries R K (j+1) := by
- intro x h; exact k j t.le x h fun p w => (void_iff ..).1 (vanishes_elsewhere R v p (j+1) (by
+    ∀ j : ℕ, n ≤ j → ∀ x ∈ cycles R K (j + 1), (∀ p ∈ K, x ∈ boundaries R {p} (j + 1)) →
+      x ∈ boundaries R K (j + 1)
+lemma cycles_le_boundaries (v : HasEuclideanAtlas X (n + 1)) (k : DetectsBoundaries R n K)
+    (t : n< j) : cycles R K (j + 1) ≤ boundaries R K (j + 1) := by
+ intro x h; exact k j t.le x h fun p w => (void_iff ..).1 (vanishes_elsewhere R v p (j + 1) (by
    omega)) (cycles_antitone (singleton_subset_iff.mpr w) h)
-theorem add (v : HasEuclideanAtlas X (n+1)) (c : IsClosed K) (l : IsClosed L)
+theorem add (v : HasEuclideanAtlas X (n + 1)) (c : IsClosed K) (l : IsClosed L)
     (p : DetectsBoundaries R n K) (q : DetectsBoundaries R n L)
     (r : DetectsBoundaries R n (K ∩ L)) : DetectsBoundaries R n (K ∪ L) := by
  intro j w x h t; apply RelativeChains.inter_le_boundaries_union K L c l (cycles_le_boundaries R
@@ -97,7 +98,7 @@ lemma detects_convexPatch (p : ConvexPatch f K) : DetectsBoundaries R n K := by
    rfl⟩; have l : f.val x ∈ f.val '' A := mem_image_of_mem _ k
  exact localize_at_point (f.val x) _ l (quasiIso_restrict_point R f a h k
    (compl_subset_compl.mpr (singleton_subset_iff.mpr l))) y z (q _ l)
-lemma detects_union_patches {ι : Type*} (v : HasEuclideanAtlas X (n+1)) (s : Finset ι)
+lemma detects_union_patches {ι : Type*} (v : HasEuclideanAtlas X (n + 1)) (s : Finset ι)
     (F : ι → Set X) (t : ∀ i, ConvexPatch f (F i)) : DetectsBoundaries R n (⋃ i ∈ s, F i) := by
  classical
  induction s using Finset.induction generalizing F with
@@ -106,10 +107,10 @@ lemma detects_union_patches {ι : Type*} (v : HasEuclideanAtlas X (n+1)) (s : Fi
    rw [Finset.set_biUnion_insert]; apply add R v (t i).isCompact.isClosed (s.isCompact_biUnion
      (fun i _ => (t i).isCompact)).isClosed (detects_convexPatch R (t i)) (ih F t); simpa
      [inter_iUnion] using ih (fun j => F i ∩ F j) (fun j => (t i).inter (t j))
-lemma detects_compact_patch (k : HasEuclideanAtlas X (n+1)) (f : EuclideanChart X (n+1))
+lemma detects_compact_patch (k : HasEuclideanAtlas X (n + 1)) (f : EuclideanChart X (n + 1))
     (c : IsCompact K) (l : K ⊆ range f.val) : DetectsBoundaries R n K := by
  intro j h x t v; obtain ⟨Q, q0, Qb, Qz⟩ := cycles_nhds t
- have w (p : K) : ∃ U : Set X, ConvexPatch f U ∧ U ∈ 𝓝 p.val ∧ U ⊆ Q ∧ x ∈ boundaries R U (j+1)
+ have w (p : K) : ∃ U : Set X, ConvexPatch f U ∧ U ∈ 𝓝 p.val ∧ U ⊆ Q ∧ x ∈ boundaries R U (j + 1)
    := by
    obtain ⟨Y, b, l', m⟩ := boundaries_nhds (v _ p.prop); obtain ⟨U, t, p', i⟩ :=
      ConvexPatch.exists_near _ (l p.prop) (inter_mem (b.mem_nhds (l' (mem_singleton _)))
@@ -124,8 +125,8 @@ lemma detects_compact_patch (k : HasEuclideanAtlas X (n+1)) (f : EuclideanChart 
  · assumption
  intro p v; rcases mem_iUnion₂.mp v with ⟨i, a, u⟩; exact boundaries_antitone
    (singleton_subset_iff.mpr u) (m i)
-lemma detects_finiteUnion {ι : Type*} (k : HasEuclideanAtlas X (n+1)) (s : Finset ι)
-    (F : ι → Set X) (t : ∀ i, IsCompact (F i) ∧ ∃ f : EuclideanChart X (n+1), F i ⊆ range f.val) :
+lemma detects_finiteUnion {ι : Type*} (k : HasEuclideanAtlas X (n + 1)) (s : Finset ι)
+    (F : ι → Set X) (t : ∀ i, IsCompact (F i) ∧ ∃ f : EuclideanChart X (n + 1), F i ⊆ range f.val) :
     DetectsBoundaries R n (⋃ i ∈ s, F i) := by
  classical
  induction s using Finset.induction with
@@ -136,9 +137,9 @@ lemma detects_finiteUnion {ι : Type*} (k : HasEuclideanAtlas X (n+1)) (s : Fins
    (a.inter w) (inter_subset_left.trans l))
 
 /-- proof of stalk separation. -/
-theorem detects_compact (k : HasEuclideanAtlas X (n+1)) (c : IsCompact K) :
+theorem detects_compact (k : HasEuclideanAtlas X (n + 1)) (c : IsCompact K) :
     DetectsBoundaries R n K := by
- have v (p : K) : ∃ U : Set X, U ∈ 𝓝 p.val ∧ ∃ f : EuclideanChart X (n+1), ConvexPatch f U := by
+ have v (p : K) : ∃ U : Set X, U ∈ 𝓝 p.val ∧ ∃ f : EuclideanChart X (n + 1), ConvexPatch f U := by
    obtain ⟨f, h⟩ := k p; obtain ⟨Y, t, a, _⟩ := ConvexPatch.exists_near _ h univ_mem; exact ⟨Y,
      a, f, t⟩
  choose F a f t using v; obtain ⟨s, h⟩ := c.elim_finite_subcover (fun i =>
@@ -150,8 +151,8 @@ theorem detects_compact (k : HasEuclideanAtlas X (n+1)) (c : IsCompact K) :
  exact detects_finiteUnion R k s (fun i => K ∩ F i) (fun i => ⟨c.inter (t i).isCompact, f i,
    inter_subset_right.trans (t i).subset_chart⟩)
 
-theorem subsingleton_above_dimension (k : HasEuclideanAtlas X (n+1)) (c : IsCompact K) (j : ℕ)
-    (u : n+1<j) : Subsingleton (HomologyAt R X K j) := by
+theorem subsingleton_above_dimension (k : HasEuclideanAtlas X (n + 1)) (c : IsCompact K) (j : ℕ)
+    (u : n + 1 < j) : Subsingleton (HomologyAt R X K j) := by
  cases j with
  | zero => omega
  | succ j => exact (void_iff ..).2 (cycles_le_boundaries R k (detects_compact R k c) (by omega))

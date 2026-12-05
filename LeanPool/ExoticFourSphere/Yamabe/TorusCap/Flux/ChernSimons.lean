@@ -30,15 +30,15 @@ open scoped Yamabe.NormedInstances RealInnerProductSpace
 
 lemma boundaryHessian_curl (t : TorusAngles) (u : Tor3 → TangentialFiber) (y : Tor3) (i : Fin 3) :
     (boundaryHessian t u y).connection i =
-      (nablaTangentialFiber t (i+1) u y).connection (i+2) - (nablaTangentialFiber t (i+2) u
-        y).connection (i+1) := by
+      (nablaTangentialFiber t (i + 1) u y).connection (i + 2) - (nablaTangentialFiber t (i + 2) u
+        y).connection (i + 1) := by
   fin_cases i <;>
     simp [boundaryHessian, Fin.sum_univ_succ, TangentialFiber.a_sym] <;> abel
 
 lemma boundaryHessian_curl_zero (u : Tor3 → TangentialFiber) (y : Tor3) (i : Fin 3) :
     (boundaryHessian 0 u y).connection i =
-      (sliceDerivative (i+1) u y).connection (i+2) - (sliceDerivative (i+2) u y).connection
-        (i+1) := by
+      (sliceDerivative (i + 1) u y).connection (i + 2) - (sliceDerivative (i + 2) u y).connection
+        (i + 1) := by
   simp [boundaryHessian_curl, nablaTangentialFiber]
 
 theorem cs_e_eq_chargeD (u : TangentialTrace) (hu : Smooth 1 u)
@@ -55,8 +55,8 @@ theorem cs_e_eq_chargeD (u : TangentialTrace) (hu : Smooth 1 u)
       ⟪GaugeAlgebra.node i ((boundaryHessian 0 u y).connection j),
         GaugeAlgebra.node i ((u y).connection j)⟫ =
         chargePairing i ((u y).connection j)
-          (exteriorDerivativeWithin (fun x => Alternating.of1 (A x)) univ y ![Hexagonal.e (j+1),
-            Hexagonal.e (j+2)]) := by
+          (exteriorDerivativeWithin (fun x => Alternating.of1 (A x)) univ y ![Hexagonal.e (j + 1),
+            Hexagonal.e (j + 2)]) := by
     rw [cwPair_apply, h, ← exteriorDerivative, dr_sliceConnection hu,
       ← boundaryHessian_curl_zero, real_inner_comm]
   rw [chernSimons, chernSimonsWithin_triv_eval (mem_univ y) uniqueDiffOnLeaves_univ hA i

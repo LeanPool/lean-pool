@@ -20,6 +20,7 @@ open GeometricTopology.SmoothEmbedding
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Abbreviation for `outward (splitLastAxis 2).equiv`. -/
 abbrev sphereOrientation := outward (splitLastAxis 2).equiv
 abbrev localSign (f : twoSphere → twoSphere) (x : twoSphere) : ℤˣ :=
     orientationSign sphereOrientation sphereOrientation f x
@@ -32,6 +33,7 @@ lemma localSign_reverseSphere (x : twoSphere) : localSign reverseSphere x = -1 :
      2).transition_detSign
 
 open Classical in
+/-- Signed degree defined by `if u = 1 then 1 else degree reverseSphere`. -/
 def signedDegree (u : ℤˣ) : ℤ := if u = 1 then 1 else degree reverseSphere
 
 variable {f : twoSphere → twoSphere}
@@ -61,6 +63,7 @@ lemma signedDegree_germ {x : twoSphere} (p : LocalDiffeoAt f x) :
      twoSphere => t sphereGenerator)
     (inducedMapH₂_homotopicOn (i.front b.cont.continuousOn (mapsTo_univ g univ)))))⟩
 
+/-- The local diffeo along with `continuous`, `localDiffeoAt`, `northPreimage`. -/
 structure LocalDiffeoAlong (f : twoSphere → twoSphere) (K : Finset twoSphere) : Prop where
  continuous : Continuous f
  localDiffeoAt : ∀ x ∈ K, LocalDiffeoAt f x
@@ -117,11 +120,11 @@ lemma degree_flip : degree reverseSphere = -1 := by
          (show p.latitude x = p.latitude (reverseSphere x) from by rw [k,←d, neg_zero])))
  have h : f =ᶠ[𝓝 north] id :=
     (c.continuousAt.eventually (eventually_gt_nhds
-      (show 0 < p.latitude north from by change 0<p.latitude p.pole; simp))).mono fun _ h =>
+      (show 0 < p.latitude north from by change 0 < p.latitude p.pole; simp))).mono fun _ h =>
         ite_eq_left h.le
  have i : f =ᶠ[𝓝 south] reverseSphere :=
     (c.continuousAt.eventually (eventually_lt_nhds
-      (show p.latitude south < 0 from by change p.latitude p.reflect.pole<0; simp))).mono fun _
+      (show p.latitude south < 0 from by change p.latitude p.reflect.pole < 0; simp))).mono fun _
         h => ite_eq_right h.not_ge
  have m : LocalDiffeoAlong f {north, south} := by
    refine ⟨u,?_,?_⟩

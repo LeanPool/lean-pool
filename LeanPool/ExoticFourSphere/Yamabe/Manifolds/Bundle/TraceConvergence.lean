@@ -44,7 +44,7 @@ theorem ConfigConvergesOn.trace_cyl (h : (1 : Bundle Cyl SpinGaugeGroup).ConfigC
       ∀ᶠ i in l, ⇑(v i) = (fun y => (pack (w i (0,y))).tan) := by
   let f (p : FilterLimit l) (y : Tor3) := BoundaryFiber.tanL (pack (FilterLimit.extend w w₀ p
     (0,y)))
-  have hp : TraceFamilyWithin ⊤ (gaugeOrder+1) f univ .limitPoint := by
+  have hp : TraceFamilyWithin ⊤ (gaugeOrder + 1) f univ .limitPoint := by
     apply TraceFamilyWithin.of_joint
     intro y
     have hxw : (1 : Bundle (FilterLimit l × Cyl) SpinGaugeGroup).SmoothConfigWithin ⊤

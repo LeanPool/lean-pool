@@ -41,7 +41,9 @@ lemma joined_trans (p : Joined f g) (q : Joined r h) : Joined (f.trans r) (g.tra
 lemma joined_symm (p : Joined f g) : Joined f.symm g.symm :=
     ⟨p.somePath.map CircleHomeomorphism.continuous_symm⟩
 
+/-- Complex circle equiv defined by `circleEquiv`. -/
 def complexCircleEquiv : SquareBoundary ≃ₜ DifferentialTopology.unitCircle:=circleEquiv
+/-- Rotation defined by `complexCircleEquiv.trans`. -/
 def rotation (k : ℝ) : CircleHomeomorphism := complexCircleEquiv.trans
      ((Homeomorph.mulLeft (circleParam k)).trans complexCircleEquiv.symm)
 lemma cont_rot : Continuous rotation := by
@@ -64,13 +66,15 @@ lemma joined_to_fixing_basepoint (base : SquareBoundary) (f : CircleHomeomorphis
  change complexCircleEquiv.symm (circleParam k * complexCircleEquiv (f base)) = base
  simp [h]
 
-def shiftedParam (k t : ℝ) := circleAt (k+t)
+/-- Shifted param defined by `circleAt (k + t)`. -/
+def shiftedParam (k t : ℝ) := circleAt (k + t)
 lemma periodicCurve_shiftedParam (k) : PeriodicCurve (shiftedParam k) :=
     (increasingLift_add k).periodicCurve_squareBoundary
 
 variable {k : ℝ} {v w : ℝ → ℝ}
 
 -- Lift on K
+/-- The angle lift with `base`, `maps`. -/
 structure AngleLift (k : ℝ) (f : CircleHomeomorphism) (v : ℝ → ℝ) : Prop where
   base : f (shiftedParam k 0) = shiftedParam k 0
   maps : MapsTo v K K
@@ -83,7 +87,7 @@ lemma injOn_shiftedParam (k) : InjOn (shiftedParam k) K := by
  exact a.resolve_right (by rw[mem_Ioo] at i; grind)
 
 lemma complexCircleEquiv_shiftedParam (x) : complexCircleEquiv (shiftedParam k x) = circleParam
-    (k+x) := by
+    (k + x) := by
  rw [shiftedParam, circleAt_eq_fourierCharacter]
  exact complexCircleEquiv.apply_symm_apply _
 
@@ -92,7 +96,7 @@ lemma shiftedParam_ne_basepoint {t} (i : t ∈ K) : complexCircleEquiv
  rw[complexCircleEquiv_shiftedParam, circleParam_add]
  have a : t ≠ 0 := i.1.ne'
  intro h
- have r : (k+t) = k := (circleParam_eq_of_close (abs_lt.mpr (by rw[mem_Ioo] at i;
+ have r : (k + t) = k := (circleParam_eq_of_close (abs_lt.mpr (by rw[mem_Ioo] at i;
    constructor<;>linarith))).mp
      (circleParam_add k t|>.trans h)
  grind
@@ -187,11 +191,11 @@ def interpolate (ℓ : unitInterval) (s t : ℝ) := (1-ℓ.val)*s+ℓ.val*t
 @[fun_prop] lemma continuous_interpolate : Continuous fun p : (↥unitInterval×ℝ)×ℝ =>
   interpolate p.1.1 p.1.2 p.2 := by unfold interpolate; fun_prop
 
-lemma interpolate_soft {ℓ : unitInterval} (p : 0<ℓ.val) {x x' y y': ℝ} (a : x ≤ x') (b : y<y') :
+lemma interpolate_soft {ℓ : unitInterval} (p : 0<ℓ.val) {x x' y y': ℝ} (a : x ≤ x') (b : y < y') :
     interpolate ℓ x y < interpolate ℓ x' y' :=
  add_lt_add_of_le_of_lt (mul_le_mul_of_nonneg_left a (sub_nonneg.mpr ℓ.prop.2))
    (mul_lt_mul_of_pos_left b p)
-lemma interpolate_strong (ℓ : unitInterval) {x x' y y': ℝ} (a : x<x') (b : y<y') :
+lemma interpolate_strong (ℓ : unitInterval) {x x' y y': ℝ} (a : x < x') (b : y < y') :
     interpolate ℓ x y < interpolate ℓ x' y' := by
  rcases ℓ.prop.1.eq_or_lt with h|h
  · obtain rfl : ℓ = 0 := Subtype.ext h.symm
@@ -202,7 +206,7 @@ lemma joined_refl_of_increasing_lift (p : AngleLift k f v) (a : StrictMonoOn v K
    Joined f (Homeomorph.refl SquareBoundary) := by
  obtain ⟨l, r, t, u⟩ := extend_increasing_lift p a
  have i : l 1 = 1 := r.add_one.trans (by rw[t, zero_add])
- have x (d : unitInterval) : IncreasingLift fun s => k+interpolate d (l s) s :=
+ have x (d : unitInterval) : IncreasingLift fun s => k + interpolate d (l s) s :=
    ⟨by have q := r.cont; unfold interpolate; fun_prop, fun _ h _ g m => by
 
      exact add_lt_add_right (interpolate_strong d (r.mono h g m) m) k, by rw[t, i]; simp⟩
@@ -211,7 +215,7 @@ lemma joined_refl_of_increasing_lift (p : AngleLift k f v) (a : StrictMonoOn v K
  refine ⟨{
    toFun := g
    continuous_toFun := continuous_of_uncurry ((periodicCurve_shiftedParam k).push_family (m :=
-     fun d t => circleAt (k+interpolate d (l t) t))
+     fun d t => circleAt (k + interpolate d (l t) t))
        (fun d => (x d).periodicCurve_squareBoundary.endpoints_eq) ?_)
    source' :=?_
    target' :=?_
@@ -232,6 +236,7 @@ lemma joined_refl_of_increasing_lift (p : AngleLift k f v) (a : StrictMonoOn v K
    unfold g
    rw[PeriodicCurve.homeomorph_apply _ (x _|>.periodicCurve_squareBoundary) j, interpolate_all]; rfl
 
+/-- The reflection with `fixed`, `flips`, `invol`. -/
 structure Reflection (r : CircleHomeomorphism) : Prop where
  fixed : ∃ x, r x = x
  flips : ∃ x, r x ≠ x

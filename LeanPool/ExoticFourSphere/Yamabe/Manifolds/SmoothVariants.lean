@@ -114,7 +114,7 @@ private def rewrapUniv (type : Expr) : MetaM Expr :=
     let some v := variant? (← getEnv) .a n | return .done e
     let args := e.getAppArgs
     let some i := args.findIdx? isUniv | return .done e
-    let newArgs := args[:i].toArray ++ args[i+1:].toArray
+    let newArgs := args[:i].toArray ++ args[i + 1:].toArray
     return .done (mkAppN (mkConst v.name us) newArgs))
 
 private def specializeArg? (type : Expr) : MetaM (Option Expr) := do

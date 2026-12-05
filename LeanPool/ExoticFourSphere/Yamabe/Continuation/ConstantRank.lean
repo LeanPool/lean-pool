@@ -73,6 +73,7 @@ namespace LaplacianData
 
 variable (T : LaplacianData X V)
 
+/-- The helm used in `LaplacianData`, with type `X → V`. -/
 def helm (ε : ℝ) (s : X → V) : X → V :=
   s - ε • T.laplacian s
 

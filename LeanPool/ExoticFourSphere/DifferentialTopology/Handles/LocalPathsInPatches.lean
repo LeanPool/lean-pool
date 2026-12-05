@@ -24,6 +24,10 @@ variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 section
 
 omit [SmoothRetract X] in
+/--
+The local push off with `continuousOn`, `avoids`, `initialEndpoint`, `fixedCenter`,
+`contractsAtZero`.
+-/
 structure LocalPushOff (U W : Set X) (x : X) (g : X×timeParameter → X) : Prop where
  continuousOn : ContinuousOn g (W ×ˢ univ)
  avoids :∀ x ∈ U ∩ W,∀ t, t ≠ 0 → g (x, t) ∈ U ∩ W
@@ -34,7 +38,7 @@ structure LocalPushOff (U W : Set X) (x : X) (g : X×timeParameter → X) : Prop
 lemma intervalSegment_ne {t : timeParameter} (a : t ≠ 0) (s : timeParameter) :
     intervalSegment 1 t s ≠ 0 := by
    suffices w : 0<(intervalSegment 1 t s).val from ne_of_gt w
-   have w : 0<t.val := lt_of_le_of_ne t.prop.1 (Ne.symm (Subtype.coe_injective.ne a))
+   have w : 0 < t.val := lt_of_le_of_ne t.prop.1 (Ne.symm (Subtype.coe_injective.ne a))
    exact convex_Ioi (𝕜 := ℝ) (0 : ℝ) zero_lt_one w (sub_nonneg.mpr s.prop.2) s.prop.1 (by ring)
 
 variable {W V : Set X} {x : X} {g : X×timeParameter → X}
@@ -107,7 +111,7 @@ variable {A B : Set coordinatePlane} {q : X → coordinatePlane×coordinatePlane
 lemma PatchInverse.exists_localPushOff (n : PatchInverse f U A B q) (d : x ∈ patchImage f A B)
   (w : x ∉ U) :∃ g, LocalPushOff U (patchImage f A B) x g := by
  let y : X×timeParameter → coordinatePlane×coordinatePlane := fun z =>
-   (1-z.2.val) • q x+z.2.val • q z.1
+   (1 - z.2.val) • q x + z.2.val • q z.1
  have v : MapsTo y (patchImage f A B ×ˢ univ) (A ×ˢ B) := fun z i =>
     n.convexBase.prod n.convexFiber (n.mapsInto _ d) (n.mapsInto _ i.1) (sub_nonneg.mpr z.2.prop.2)
       z.2.prop.1 (by ring)
@@ -139,6 +143,7 @@ lemma IsProductPatch.transportValues_subset (m : IsProductPatch U W) (h : IsPath
   obtain ⟨q, k⟩ := n.exists_patchInverse
   exact (k.exists_localPushOff i w).choose_spec.transportValues_subset c h i
 
+/-- The condition `∃ V ∈ 𝓝 x, TrivialHolonomyOn H (U ∩ V)`. -/
 def LocallyTrivialHolonomy (U : Set X) (H : (timeParameter → X) → G)
     (x : X) :=∃ V ∈ 𝓝 x, TrivialHolonomyOn H (U ∩ V)
 
@@ -175,7 +180,7 @@ variable {p : coordinatePlane → X} {z : coordinatePlane}
 
 lemma LocallyTrivialHolonomy.eventually_trivial_meridian (k : LocallyTrivialHolonomy U H (p z))
     (s : SmoothAt p z)
- (i:∀ᶠy in 𝓝 z,p y∉U→y=z):
+ (i:∀ᶠy in 𝓝 z,p y∉U→y = z):
   ∀ᶠr in 𝓝[>]0,H (p∘localSquareLoop z r)=1:=
   let ⟨_, t, k'⟩ := k
   (eventually_mem_complement s t i).mono fun _ w => k' w (by simp [localSquareLoop_closed])

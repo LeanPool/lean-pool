@@ -37,6 +37,7 @@ variable {X E : Type}
 abbrev ConfigurationSpace (B : Bundle X SpinGaugeGroup) (m : ℕ) :=
     B.configDifferences.SobolevSections m
 
+/-- Abbreviation for `B.equationTarget.SobolevSections m`. -/
 abbrev OutputSpace (B : Bundle X SpinGaugeGroup) (m : ℕ) := B.equationTarget.SobolevSections m
 
 /-- Reference configuration. -/
@@ -54,6 +55,7 @@ def configuration {B : Bundle X SpinGaugeGroup} {m : ℕ} (z : ConfigurationSpac
 def configDifference (B : Bundle X SpinGaugeGroup) (c : Configuration X) : Configuration X :=
   fun x => ((c x).1 - B.adjointGaugeBundle.defaultConn x, (c x).2)
 
+/-- The sobolev config condition `B.configDifferences.SobolevSection m (configDifference B c)`. -/
 def SobolevConfig (B : Bundle X SpinGaugeGroup) (m : ℕ) (c : Configuration X) : Prop :=
   B.configDifferences.SobolevSection m (configDifference B c)
 

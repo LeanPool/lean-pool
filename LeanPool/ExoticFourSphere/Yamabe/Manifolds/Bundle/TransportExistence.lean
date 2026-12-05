@@ -74,6 +74,10 @@ theorem SmoothConnection.admissiblePath [RegularModel X 0] {n : ℕ∞} (hA : P.
   SmoothConnectionOn.admissiblePath (n := n) (fun x _ => hA x)
     uniqueDiffOnLeaves_univ (fun x _ => hP x) hγ (mapsTo_univ ..)
 
+/--
+Radial velocity defined by
+`(P.pull γ).potentialWithin (P.frame x ∘ γ) (Connection.pullWithin γ I A) I t 1`.
+-/
 @[expose] def radialVelocity (P : Bundle X G) (A : Connection X G) (γ : ℝ → X)
     (I : Set ℝ) (x : X) (t : ℝ) : Lie G :=
   (P.pull γ).potentialWithin (P.frame x ∘ γ) (Connection.pullWithin γ I A) I t 1
@@ -91,11 +95,11 @@ structure TransportFamily (P : Bundle X G) (n : ℕ∞)
     (A : T → Connection X G) (γ : T → ℝ → X)
     (s : Set X) (S : Set T) (I : Set ℝ) : Prop where
   uniqueDiffOnLeaves : UniqueDiffOnLeaves s
-  regular : P.RegularOn (n+1) s
+  regular : P.RegularOn (n + 1) s
   smooth_potentials : ∀ p ∈ S, ∀ x ∈ s,
     (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionWithin n
       (fun z => P.potentialWithin (P.frame x) (A z.1) s z.2) (S ×ˢ s) (p,x)
-  smooth_paths : SmoothOn (n+1) (uncurry γ) (S ×ˢ I)
+  smooth_paths : SmoothOn (n + 1) (uncurry γ) (S ×ˢ I)
   maps : MapsTo (uncurry γ) (S ×ˢ I) s
 
 theorem SmoothConnectionOn.transportFamily_const {A : Connection X G} (hA
@@ -128,7 +132,7 @@ theorem admissiblePath (hp : p ∈ S) : P.AdmissiblePath (A p) (γ p) I := by
 
 theorem eventually_smoothFrameWithin (hp : p ∈ S) (ht : t ∈ I) :
     ∀ᶠ z in 𝓝[S ×ˢ I] (p,t),
-      P.SmoothFrameWithin (n+1) (P.frame (γ p t)) s (γ z.1 z.2) := by
+      P.SmoothFrameWithin (n + 1) (P.frame (γ p t)) s (γ z.1 z.2) := by
   have hw := h.regular _ (h.maps (x := (p,t)) ⟨hp,ht⟩)
   exact ((h.smooth_paths.continuousOn (p,t) ⟨hp,ht⟩).tendsto_nhdsWithin h.maps).eventually
     hw.eventually_frame
@@ -153,7 +157,7 @@ private theorem tangentBundle_inv [RegularModel X 1] {x y : X} (hy : y ∈ chart
   rw [hm]
   exact r.choose.symm_apply_apply w
 
-theorem smoothWithin_radialVelocity [RegularModel X 1] [RegularModel X (n+1)]
+theorem smoothWithin_radialVelocity [RegularModel X 1] [RegularModel X (n + 1)]
     (hu : UniqueDiffOnLeaves I) (hp : p ∈ S) (ht : t ∈ I) :
     SmoothWithin n (fun z : T × ℝ => P.radialVelocity (A z.1) (γ z.1) I (γ p t) z.2)
       (S ×ˢ I) (p,t) := by
@@ -168,7 +172,7 @@ theorem smoothWithin_radialVelocity [RegularModel X 1] [RegularModel X (n+1)]
       (smoothWithin_fst.prodMk ((h.smooth_paths _ hpt).of_le (le_self_add)))
       (fun _ hz => ⟨hz.1, h.maps hz⟩)
   let d (z : T × ℝ) := coord x (γ z.1 z.2)
-  have hd : SmoothWithin (n+1) d (S ×ˢ I) (p,t) := (smoothAt_coord_self x).comp_smoothWithin (f
+  have hd : SmoothWithin (n + 1) d (S ×ˢ I) (p,t) := (smoothAt_coord_self x).comp_smoothWithin (f
     := uncurry γ) (x := (p,t)) (h.smooth_paths _ hpt)
   have hsl (q : T) : UniqueDiffOn ℝ (Prod.mk q ⁻¹' S ×ˢ I) := by
     by_cases hq : q ∈ S
@@ -234,7 +238,7 @@ private theorem local_reg (h : P.AdmissiblePath A γ I) (hu : UniqueDiffOnLeaves
     refine hA.transportFamily_const hs (by simpa) ?_ (fun _ hp => hm hp.2)
     rw [zero_add]
     exact h.smooth_path.comp smoothOn_snd (fun _ hp => hp.2)
-  have : RegularModel X (0+1) := by rw [zero_add]; infer_instance
+  have : RegularModel X (0 + 1) := by rw [zero_add]; infer_instance
   have hp : (0 : ℝ) ∈ univ := trivial
   have hv := g.smoothWithin_radialVelocity hu hp ht
   have hv' : SmoothWithin 0 (P.radialVelocity A γ I (γ t)) I t :=

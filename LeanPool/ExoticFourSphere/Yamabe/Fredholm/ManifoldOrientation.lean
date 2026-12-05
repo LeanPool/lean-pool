@@ -69,7 +69,7 @@ namespace Yamabe.Manifolds
 /-- A field of orientations. -/
 abbrev Orientation (X : Type*) {E : Type*}
     [TopologicalSpace X] [Space X] [Model X E]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] := X → LinearOrientation E
+    [NormedAddCommGroup E] [NormedSpace ℝ E] := X → LinearOrientation (TangentFiber X)
 
 namespace Orientation
 
@@ -81,6 +81,7 @@ variable {X Y E F : Type*}
 def PreservesOrientationOn (o : Orientation X) (p : Orientation Y) (f : X → Y) (s : Set X) : Prop :=
   ∀ x ∈ s, LinearOrientation.Pos (o x) (p (f x)) (diffWithin f s x)
 
+/-- The preserves orientation condition `PreservesOrientationOn o p f Set.univ`. -/
 abbrev PreservesOrientation (o : Orientation X) (p : Orientation Y) (f : X → Y) : Prop :=
   PreservesOrientationOn o p f Set.univ
 
@@ -115,6 +116,7 @@ def RegularWithin (o : Orientation X) (s : Set X) (x : X) : Prop :=
 def RegularOn (o : Orientation X) (s : Set X) : Prop :=
   ∀ x ∈ s, RegularWithin o s x
 
+/-- The regular condition `RegularOn o Set.univ`. -/
 abbrev Regular (o : Orientation X) : Prop :=
   RegularOn o Set.univ
 

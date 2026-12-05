@@ -30,6 +30,7 @@ structure CoreModel where
   /-- Geometry in physical coordinates, parameterized by activation stage. -/
   model : ℝ → HybridGeometry E4
 
+/-- The regular with `radius`, `constValue`, `smooth`. -/
 structure CoreModel.Regular (coreModel : CoreModel) : Prop where
   radius : coreModel.radiusFactor ∈ Ioo 0 1
   constValue : 1 ≤ coreModel.regularityConstant

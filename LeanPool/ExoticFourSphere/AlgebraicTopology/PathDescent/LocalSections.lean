@@ -23,6 +23,7 @@ open Path.Homotopic.Quotient (refl trans)
 universe u v w
 variable {X : Type u} {G : X → Type v} {U : Type w} [TopologicalSpace X] {ι : Type*}
 
+/-- The local trivializations with `isOpen`, `isPathConnected`, `cover`. -/
 structure LocalTrivializations (G : X → Type v) (U : Type w) (O : ι → Set X) where
  isOpen : ∀ i, IsOpen (O i)
  isPathConnected : ∀ i, IsPathConnected (O i)

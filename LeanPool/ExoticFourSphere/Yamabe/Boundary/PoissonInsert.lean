@@ -39,11 +39,14 @@ local notation "T" => UnitAddTorus (Fin 3)
 variable {X E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 structure ExtensionProfile (t : Tube X T) (r : ℝ) where
+  /-- Differential of `ExtensionProfile`, of type `ℝ`. -/
   d : ℝ
   pos : 0 < d
   narrow : d < t.width
   small : d ≤ 1/4
+  /-- The `χ` component of `ExtensionProfile`, with type `ℝ → ℝ`. -/
   χ : ℝ → ℝ
+  /-- The `φ` component of `ExtensionProfile`, with type `ℝ → ℝ`. -/
   φ : ℝ → ℝ
   hc : Cut χ
   hp : Profile φ
@@ -78,6 +81,7 @@ namespace ExtensionProfile
 
 variable (a : ExtensionProfile t r)
 
+/-- The supported cutoff with `smooth`, `bound`. -/
 structure SupportedCutoff (κ : ℝ → ℝ) : Prop where
   smooth : ContDiff ℝ ∞ κ
   bound : ∀ s ∈ tsupport κ, |s| ≤ a.d
@@ -133,8 +137,8 @@ lemma jet0 {κ : ℝ → ℝ} (hk : ∀ᶠ s in 𝓝 0, κ s = 1)
   simpa using (a.hartleyCoefficient_near hk y hf k).eq_of_nhdsWithin (zero_mem_times _)
 
 lemma jet1 {κ : ℝ → ℝ} (hk : ∀ᶠ s in 𝓝 0, κ s = 1)
-    (y : Edge (m+1) E) {f : TorusCylinder → E}
-    (hf : ∀ z ∈ t.domain, f z = κ z.1 • (a.extL (m+1) y).eval (periodize z)) :
+    (y : Edge (m + 1) E) {f : TorusCylinder → E}
+    (hf : ∀ z ∈ t.domain, f z = κ z.1 • (a.extL (m + 1) y).eval (periodize z)) :
     Jet.coeff t.side f 1 = (r • muDrop m y).coef := by
   funext k
   rw [Jet.coeff, iteratedDerivWithin_one, Modes.coef_smul, Pi.smul_apply, coef_muDrop,
@@ -332,6 +336,7 @@ variable {X : Type} [TopologicalSpace X] [Space X] [Domain X] [CompactSpace X]
   {t : Tube X T} {V : FramedVectorBundle X T E} {W : FramedVectorBundle X T F}
   {r : ℝ} (a : ExtensionProfile t r)
 
+/-- The `op` construction is `(V.insertModes t m κ).comp (a.extL m)`. -/
 def op (κ : ℝ → ℝ) (V : FramedVectorBundle X T E) (m : ℕ) :
     Trace m E →L[ℝ] V.bundle.SobolevSections m :=
   (V.insertModes t m κ).comp (a.extL m)
@@ -381,10 +386,10 @@ lemma trace_op (he : ∀ᶠ s in 𝓝 0, κ s = 1) (y : Trace m E) :
   rw [FramedBundle.coef_boundaryTrace ht hV]
   exact a.jet0 he y (a.rep_op hk ht hV y)
 
-lemma jet_op (he : ∀ᶠ s in 𝓝 0, κ s = 1) (y : Trace (m+1) E) :
-    V.normalJet t (m+1) 1 (a.op κ V (m+1) y) = r • muDrop m y := by
+lemma jet_op (he : ∀ᶠ s in 𝓝 0, κ s = 1) (y : Trace (m + 1) E) :
+    V.normalJet t (m + 1) 1 (a.op κ V (m + 1) y) = r • muDrop m y := by
   apply Modes.ext
-  rw [FramedBundle.coef_normalJet ht hV (show 1 < m+1 by have := high_order m; omega)]
+  rw [FramedBundle.coef_normalJet ht hV (show 1 < m + 1 by have := high_order m; omega)]
   exact a.jet1 he y (a.rep_op hk ht hV y)
 
 private theorem rep_single (k : Fin 3 → ℤ) (v : E) :
@@ -406,14 +411,14 @@ private theorem zero_off (y : Trace m E) {x : X} (hx : x ∉ a.strip) :
 
 variable (hW : W.Compatible t)
   {σ : Fin 4 → E →L[ℝ] F}
-  {D : V.bundle.SobolevSections (m+1) →L[ℝ] W.bundle.SobolevSections m}
+  {D : V.bundle.SobolevSections (m + 1) →L[ℝ] W.bundle.SobolevSections m}
   (hD : Flat σ t V W D)
   (hf : ∀ u z, z ∈ t.domain → |z.1| ≤ a.d →
     W.inTubeFrame t (D u) z = flatD σ t.side (V.inTubeFrame t u) z)
 include hW hD hf
 
 private theorem eq_single (k : Fin 3 → ℤ) (v : E) :
-    D (a.op κ V (m+1) (Modes.single k v)) =
+    D (a.op κ V (m + 1) (Modes.single k v)) =
       a.op κ W m (sym σ r m (Modes.single k v)) +
       a.op (deriv κ) W m (rem σ m (Modes.single k v)) := by
   apply HilbertSections.val_injective
@@ -440,9 +445,9 @@ private theorem eq_single (k : Fin 3 → ℤ) (v : E) :
 /-- Intertwining modulo compact operators. -/
 lemma compact_error :
     IsCompactOperator
-      (D.comp (a.op κ V (m+1)) - (a.op κ W m).comp (sym σ r m) :
-        Trace (m+1) E →L[ℝ] W.bundle.SobolevSections m) := by
-  have he : D.comp (a.op κ V (m+1)) =
+      (D.comp (a.op κ V (m + 1)) - (a.op κ W m).comp (sym σ r m) :
+        Trace (m + 1) E →L[ℝ] W.bundle.SobolevSections m) := by
+  have he : D.comp (a.op κ V (m + 1)) =
       (a.op κ W m).comp (sym σ r m) + (a.op (deriv κ) W m).comp (rem σ m) :=
     ext_single (fun k v => a.eq_single hk ht hV hW hD hf k v)
   rw [he, add_sub_cancel_left]

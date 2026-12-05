@@ -46,6 +46,7 @@ lemma congrNear (h:RetractionGerm p r x)(c:Continuous p)(e:s=ᶠ[𝓝 (p x)]r):R
  exact h.smoothProjection.congrOfEqOnNhd (e.fun_comp _)
 
 open Classical in
+/-- The update given by `if b v = 0 then r v else s (interpolateWith b (p ∘ r) id v)`. -/
 def update (p : X → E) (r s : E → X) (b : E → ℝ) (v : E) : X :=
  if b v = 0 then r v else s (interpolateWith b (p ∘ r) id v)
 
@@ -75,7 +76,7 @@ lemma adjust {b : E → ℝ}
 lemma exists_retraction [CompactSpace X] [Nonempty X] (d : IsEmbedding p)
     (a :∀ x,∃ s, RetractionGerm p s x) : ∃ s,∀ x, RetractionGerm p s x := by
  choose s c using a
- have t:∀x:X, ∃b:E→ℝ,SmoothCutoff b ∧ (∀ᶠz in 𝓝 (p x), b z=1) ∧
+ have t:∀x:X, ∃b:E→ℝ,SmoothCutoff b ∧ (∀ᶠz in 𝓝 (p x), b z = 1) ∧
        ∀ y, p y ∈ tsupport b → RetractionGerm p (s x) y := by
    intro x
    have o : IsOpen {y|RetractionGerm p (s x) y} :=
@@ -88,12 +89,12 @@ lemma exists_retraction [CompactSpace X] [Nonempty X] (d : IsEmbedding p)
    exact ⟨b, n, r, fun y t => show y ∈ {y|RetractionGerm p (s x) y} from h ▸ show y ∈ p ⁻¹' V
      from j _ t⟩
  choose b B r j using t
- have g(x):x∈{y|∀ᶠu in 𝓝 (p y), b x u=1}:=r x
- let A (x:X):={y|∀ᶠu in 𝓝 (p y),b x u=1}
+ have g(x):x∈{y|∀ᶠu in 𝓝 (p y), b x u = 1}:=r x
+ let A (x:X):={y|∀ᶠu in 𝓝 (p y),b x u = 1}
  have l (x y) (w : y ∈ A x) : RetractionGerm p (s x) y :=
    j _ _ (subset_closure (show p y ∈ support (b x) from
       by rw[mem_support, (show b x (p y)=1 from (show ∀ᶠu in 𝓝 (p y),
-        b x u=1 from w).self_of_nhds)]; simp))
+        b x u = 1 from w).self_of_nhds)]; simp))
  suffices h :∀ T : Finset X, ∃ f,∀ x ∈ T,∀ y ∈ A x, RetractionGerm p f y by
    obtain ⟨I, n⟩ := isCompact_univ.elim_finite_subcover A
      (fun x => isOpen_iff_mem_nhds.mpr <| fun y w =>
@@ -111,15 +112,17 @@ lemma exists_retraction [CompactSpace X] [Nonempty X] (d : IsEmbedding p)
     intro z t y i
     rcases Finset.mem_insert.mp t with rfl|m
     · refine (l z y i).congrNear d.continuous ?_
-      filter_upwards[show ∀ᶠu in 𝓝 (p y), b z u=1 from i] with u e
+      filter_upwards[show ∀ᶠu in 𝓝 (p y), b z u = 1 from i] with u e
       simp [update, e, interpolateWith]
     exact adjust d (h z m y i) (B x) (j x _)
 end RetractionGerm
 
 structure SmoothChart (X : Type) [TopologicalSpace X] where
+ /-- Target space of `SmoothChart`, of type `Type`. -/
  targetSpace : Type
  [targetTopology : TopologicalSpace targetSpace]
  [targetRetract : @SmoothRetract targetSpace targetTopology]
+ /-- Chart of `SmoothChart`, of type `@OpenPartialHomeomorph X targetSpace _ targetTopology`. -/
  chart : @OpenPartialHomeomorph X targetSpace _ targetTopology
 
 attribute [instance] SmoothChart.targetTopology SmoothChart.targetRetract
@@ -128,12 +131,20 @@ namespace SmoothChart
 
 variable (a b : SmoothChart X)
 
+/-- Abbreviation for `a.chart.source`. -/
 abbrev domain : Set X := a.chart.source
+/-- Abbreviation for `a.chart`. -/
 abbrev chartMap : X → a.targetSpace := a.chart
+/-- Abbreviation for `a.chart.symm`. -/
 abbrev inverseChart : a.targetSpace → X := a.chart.symm
 
+/--
+The condition
+`∀ x ∈ a.domain ∩ b.domain, SmoothAt (b.chartMap ∘ a.inverseChart) (a.chartMap x)`.
+-/
 def Compatible :=∀ x ∈ a.domain ∩ b.domain, SmoothAt (b.chartMap ∘ a.inverseChart) (a.chartMap x)
 
+/-- The condition `∀ x ∈ a.domain, InverseGerms a.chartMap a.inverseChart x`. -/
 def IsSmooth [SmoothRetract X] :=∀ x ∈ a.domain, InverseGerms a.chartMap a.inverseChart x
 
 lemma compatible_self (a : SmoothChart X) : Compatible a a :=

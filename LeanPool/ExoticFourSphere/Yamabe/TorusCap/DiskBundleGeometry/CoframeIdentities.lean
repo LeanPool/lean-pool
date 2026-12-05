@@ -57,7 +57,7 @@ private lemma pos_diff {o : LinearOrientation E}
   refine LinearOrientation.Pos.of_comp_left ?_ hp
   change (oZ z).Pos _ (Solder.pullWithin f s θ z)
   rw [h]
-  exact hr.comp (Hexagonal.geometry.frame_pos z)
+  exact hr.comp (Hexagonal.geometry.positiveFrame z)
 
 end Transition
 

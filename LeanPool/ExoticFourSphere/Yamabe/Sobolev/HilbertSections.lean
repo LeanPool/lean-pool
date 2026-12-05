@@ -38,6 +38,7 @@ variable {X E : Type*}
 
 /-- Subtype wrapper with its own topology. -/
 structure HilbertSections (p : (X → E) → Prop) where
+  /-- Val of `HilbertSections`, of type `X → E`. -/
   val : X → E
   property : p val
 
@@ -54,6 +55,7 @@ lemma ext {f g : HilbertSections p} (h : ∀ x, f x = g x) : f = g := val_inject
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- The linear with `zero`, `add`, `smul`. -/
 class Linear (p : (X → E) → Prop) : Prop where
   zero : p 0
   add : ∀ {f g}, p f → p g → p (f + g)
@@ -79,9 +81,9 @@ instance : SMul ℤ (HilbertSections p) :=
 instance : SMul ℝ (HilbertSections p) := ⟨fun r f => ⟨r • f.val, Linear.smul r f.property⟩⟩
 
 @[simp] lemma val_zero : (0 : HilbertSections p).val = 0 := rfl
-@[simp] lemma val_add (f g : HilbertSections p) : (f+g).val = f.val + g.val := rfl
+@[simp] lemma val_add (f g : HilbertSections p) : (f + g).val = f.val + g.val := rfl
 @[simp] lemma val_neg (f : HilbertSections p) : (-f).val = -f.val := rfl
-@[simp] lemma val_sub (f g : HilbertSections p) : (f-g).val = f.val - g.val := rfl
+@[simp] lemma val_sub (f g : HilbertSections p) : (f - g).val = f.val - g.val := rfl
 @[simp] lemma val_smul (r : ℝ) (f : HilbertSections p) : (r • f).val = r • f.val := rfl
 
 instance : AddCommGroup (HilbertSections p) := fast_instance%
@@ -102,10 +104,12 @@ class HasHilbertTopology [NormedAddCommGroup E] [NormedSpace ℝ E] (p : (X → 
 namespace HilbertSections
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] {p : (X → E) → Prop} [HasHilbertTopology p]
 
+/-- The core is `(HasHilbertTopology.witness (p := p)).choose`. -/
 @[implicit_reducible] def core (p : (X → E) → Prop) [HasHilbertTopology p]
   : InnerProductSpace.Core ℝ (HilbertSections p) :=
   (HasHilbertTopology.witness (p := p)).choose
 
+/-- Model norm defined by `(core p).toNormedAddCommGroup`. -/
 @[implicit_reducible]
 def modelNorm : NormedAddCommGroup (HilbertSections p) := (core p).toNormedAddCommGroup
 
@@ -171,6 +175,7 @@ def lift (ev : X → P →L[ℝ] E) (h : ∀ a, p fun x => ev x a) : P →L[ℝ]
     (a : P) (x : X) :
     lift ev h a x = ev x a := rfl
 
+/-- Inclusion defined by `lift eval fun f => h _ f.property`. -/
 @[expose] def inclusion {q : (X → E) → Prop} [HasHilbertTopology q] (h : ∀ f, p f → q f) :
     HilbertSections p →L[ℝ] HilbertSections q :=
   lift eval fun f => h _ f.property
@@ -193,7 +198,7 @@ private lemma of_bij [HilbertSections.Linear p] (e : HilbertSections p ≃ₗ[�
     inner a b := inner ℝ (e a) (e b)
     conj_inner_symm _ _ := inner_conj_symm _ _
     re_inner_nonneg _ := inner_self_nonneg
-    add_left x y z := by change inner ℝ (e (x+y)) _ = _; rw [map_add]; exact inner_add_left _ _ _
+    add_left x y z := by change inner ℝ (e (x + y)) _ = _; rw [map_add]; exact inner_add_left _ _ _
     smul_left x y a := by
       change inner ℝ (e (a • x)) _ = _
       rw [map_smul]
@@ -245,7 +250,7 @@ lemma of_range (ev : X → P →L[ℝ] E)
         intro f g hf hg
         obtain ⟨a, ha⟩ := (hp _).mp hf
         obtain ⟨b, hb⟩ := (hp _).mp hg
-        exact (hp _).mpr ⟨a+b, fun x => by rw [map_add, ha, hb]; rfl⟩
+        exact (hp _).mpr ⟨a + b, fun x => by rw [map_add, ha, hb]; rfl⟩
       smul := by
         intro f r hf
         obtain ⟨a, ha⟩ := (hp _).mp hf

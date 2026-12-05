@@ -109,13 +109,17 @@ private theorem grade_bound :
     ∃ C, ∀ v, ‖s.grade v‖ ≤ C :=
   s.good.grade_compact.exists_bound_of_continuous s.good.grade_smooth.continuous
 
+/--
+The growth condition
+`∀ h, s.low ≤ h → h ≤ L → ∀ t v, ‖s.prescription t h v‖ ≤ K * (1 + ‖v‖^2)`.
+-/
 @[expose] public def Growth (L K : ℝ) : Prop :=
   ∀ h, s.low ≤ h → h ≤ L → ∀ t v, ‖s.prescription t h v‖ ≤ K * (1 + ‖v‖^2)
 
 public theorem growth (L : ℝ) : ∀ᶠ K in atTop, s.Growth L K := by
   obtain ⟨C, hC⟩ := s.grade_bound
   filter_upwards [eventually_ge_atTop (C + s.p),
-    eventually_ge_atTop ((L+1000*L^2) * ‖momentB‖)] with K hK hK'
+    eventually_ge_atTop ((L + 1000*L^2) * ‖momentB‖)] with K hK hK'
   intro h hl hu t v
   have hh := s.one_le_low.trans hl
   have h0 : 0 ≤ h := zero_le_one.trans hh
@@ -129,6 +133,10 @@ public theorem growth (L : ℝ) : ∀ᶠ K in atTop, s.Growth L K := by
     gcongr
     exact norm_moment_le _
 
+/--
+The quartic condition
+`∀ h, s.low ≤ h → ∀ t v, K⁻¹ * ‖v‖^4 - K ≤ ⟪s.prescription t h v, moment v⟫`.
+-/
 @[expose] public def Quartic (K : ℝ) : Prop :=
   ∀ h, s.low ≤ h → ∀ t v, K⁻¹ * ‖v‖^4 - K ≤ ⟪s.prescription t h v, moment v⟫
 

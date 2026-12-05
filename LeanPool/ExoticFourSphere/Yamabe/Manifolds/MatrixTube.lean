@@ -45,8 +45,8 @@ public theorem image_eq_of_isometry {X : Type*} [MetricSpace X] {s : Set X}
   intro ε hε
   obtain ⟨y, _, u, hu, ht⟩ := hs.tendsto_subseq (fun n => hm.iterate n hx)
   obtain ⟨n,hn⟩ := Metric.cauchySeq_iff.mp ht.cauchySeq ε hε
-  have hd := hn n le_rfl (n+1) (Nat.le_succ n)
-  change dist (f^[u n] x) (f^[u (n+1)] x) < ε at hd
+  have hd := hn n le_rfl (n + 1) (Nat.le_succ n)
+  change dist (f^[u n] x) (f^[u (n + 1)] x) < ε at hd
   obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_lt (hu (Nat.lt_succ_self n))
   have hi (m : ℕ) : Isometry (f^[m]) := by
     induction m with

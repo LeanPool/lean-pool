@@ -40,11 +40,12 @@ lemma matches_root {A : Set complexTwoSpace}
       (GeometricTopology.TorusEmbedding.squareHomeomorph.apply_symm_apply _)
 lemma subset_image_ball {A : Set complexTwoSpace}
     (b : GeometricTopology.TorusEmbedding.SupportedEmbedding SupportsTower identityChart A) :
-     ∃ r : ℝ, 0<r ∧ b.attachingRegion.carrier ⊆ point '' ball 0 r := by
+     ∃ r : ℝ, 0 < r ∧ b.attachingRegion.carrier ⊆ point '' ball 0 r := by
  obtain ⟨r, k, e⟩ := (b.isCompact.image squareCoordinates.continuous).isBounded.subset_ball_lt 0 0
  exact ⟨_, k, by rw[show b.attachingRegion.carrier = (point ∘ squareCoordinates) '' A from rfl,
    image_comp]; exact image_mono e⟩
 
+/-- Exterior region defined by `(compactify ⁻¹' C)ᶜ \ innerRegion`. -/
 def exteriorRegion (C : Set CompactifiedSpace) := (compactify ⁻¹' C)ᶜ \ innerRegion
 lemma root_in_open_exterior {x : Tower} {U C} (z : CompactExterior x U C) :
     IsOpen (exteriorRegion C) ∧ CollarFits identityChart (exteriorRegion C) := by
@@ -65,7 +66,7 @@ theorem transfer_from_compactification {x : Tower} {U} (v : x.Admissible)
     ∃e:complexTwoSpace ≃ₜ complexTwoSpace,
       EqOn e id (closedAnnularBlock (5/4) (5/2) GeometricTopology.TorusSubdivision.innerRadius) ∧
       MapsTo (diskMap e) (ball 0 2) U ∧
-      ∀z:complexTwoSpace, ‖z.1‖=2 → z.2=0→ ⇑e =ᶠ[𝓝 z] id:=by
+      ∀z:complexTwoSpace, ‖z.1‖=2 → z.2 = 0→ ⇑e =ᶠ[𝓝 z] id:=by
  obtain ⟨C, h⟩ := exists_compactExterior w
  obtain ⟨o, l⟩ := root_in_open_exterior h
  obtain ⟨A, _, b, u⟩ := fits_near_skeleton v ⟨[], g⟩ m

@@ -50,7 +50,7 @@ lemma ballPair_coneGraph (dim : Module.finrank ℝ E = n) :
  · ext ⟨x, t⟩; simp [unitSphereSet, f]; grind
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-lemma mem_interior_solidCone {x : E×ℝ} : x ∈ interior (solidCone E) ↔ 0<x.2 ∧ ‖x.1‖+x.2 <1 := by
+lemma mem_interior_solidCone {x : E×ℝ} : x ∈ interior (solidCone E) ↔ 0 < x.2 ∧ ‖x.1‖+x.2 <1 := by
  constructor
  · intro h
    have h0: ∀ᶠ t in 𝓝 x.2, (x.1,t)∈solidCone E :=
@@ -86,7 +86,7 @@ lemma ballFace_solidCone (dim : Module.finrank ℝ E = n) :
    intro u d v f r t g h _
    constructor
    · exact add_nonneg (smul_nonneg g d.1) (smul_nonneg h f.1)
-   · change ‖r • u.1+t • v.1‖+ (r • u.2+t • v.2) ≤ 1
+   · change ‖r • u.1 + t • v.1‖+ (r • u.2 + t • v.2) ≤ 1
 
      have p := norm_add_le (r • u.1) (t • v.1)
      rw[norm_smul_of_nonneg g, norm_smul_of_nonneg h] at p
@@ -96,7 +96,7 @@ lemma ballFace_solidCone (dim : Module.finrank ℝ E = n) :
 
 variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-lemma face_mem_nhds {D : Set F} (d : Module.finrank ℝ F = Module.finrank ℝ E+1)
+lemma face_mem_nhds {D : Set F} (d : Module.finrank ℝ F = Module.finrank ℝ E + 1)
     (m : D ⊆ unitSphereSet F) (u : CompactGraph (closedUnitBall E) D)
     {s : RadialCoordinates.Directions F} {x : E} (v : u.rel x s.val) (l :‖x‖<1) :
   ((fun a : RadialCoordinates.Directions F => a.val) ⁻¹' D) ∈ 𝓝 s := by
@@ -124,7 +124,7 @@ lemma face_mem_nhds {D : Set F} (d : Module.finrank ℝ F = Module.finrank ℝ E
      (ball_subset_closedBall i.1) : f y ∈ D)
  exact ⟨(x, 1), ⟨mem_ball_zero_iff.mpr l, (zero_lt_one : (0 : ℝ)<1)⟩, by simp [f, u.extension_eq v]⟩
 
-lemma exists_heightFunction {D : Set F} (d : Module.finrank ℝ F = Module.finrank ℝ E+1)
+lemma exists_heightFunction {D : Set F} (d : Module.finrank ℝ F = Module.finrank ℝ E + 1)
     (m : D ⊆ unitSphereSet F) (u : CompactGraph (closedUnitBall E) D) :
     ∃ h : RadialCoordinates.Directions F → ℝ, Continuous h ∧ (∀ s, 0 ≤ h s ∧ h s ≤ 1) ∧
      (∀ s, s.val ∉ D → h s = 0) ∧ (∀ (s : RadialCoordinates.Directions F) x, u.rel x s.val → h s
@@ -149,20 +149,20 @@ lemma exists_heightFunction {D : Set F} (d : Module.finrank ℝ F = Module.finra
    exact ⟨le_rfl, zero_le_one⟩
  exact fun s x b => by dsimp only; rw [ite_eq_left (u.mem_target b), u.symm.extension_eq b]
 
-lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n+1)
+lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n + 1)
     (m : D ⊆ unitSphereSet F) (u : BallPair n D J) :
     ∃ (Z T : Set F), BallFace n Z D T J ∧ closedUnitBall F ∩ Z = D ∧
-       BallPair (n+1) (closedUnitBall F ∪ Z) ((unitSphereSet F \ D) ∪ T) := by
+       BallPair (n + 1) (closedUnitBall F ∪ Z) ((unitSphereSet F \ D) ∪ T) := by
  let E := CoordinateSpace n
  let b : CompactGraph (closedUnitBall E) D := u.2.choose
  have rim := u.2.choose_spec
  have en : Module.finrank ℝ E = n := by simp [E, CoordinateSpace]
  obtain ⟨h, c, p, r, th⟩ := exists_heightFunction (show _ by rw [d, en]) m b
- let f : E×ℝ → F := fun z => (1+z.2) • b.extension z.1
+ let f : E×ℝ → F := fun z => (1 + z.2) • b.extension z.1
  have ax {x : E} (a : x ∈ closedUnitBall E) : ‖b.extension x‖= 1 :=
    mem_sphere_zero_iff_norm.mp (m (b.mapsTo_extension a))
  have g (x : E) : f (x, 0) = b.extension x := by simp [f]
- have e {z : E×ℝ} (v : z ∈ solidCone E) :‖f z‖= 1+z.2 := by
+ have e {z : E×ℝ} (v : z ∈ solidCone E) :‖f z‖= 1 + z.2 := by
     have t := v.1; dsimp only [f]; rw [norm_smul_of_nonneg (by positivity),
       ax (fst_mem_closedUnitBall v), mul_one]
  have Dg : f '' (closedUnitBall E ×ˢ {0}) = D := by
@@ -192,7 +192,7 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n+1)
       obtain rfl : t = z := add_left_cancel ((e a).symm.trans ((congrArg Norm.norm i).trans (e b')))
       have t0 : 0 ≤ t := a.1
       exact Prod.ext (b.run_inj (fst_mem_closedUnitBall a) (fst_mem_closedUnitBall b')
-         (smul_right_injective F (show (1+t) ≠ 0 by positivity) i)) rfl)
+         (smul_right_injective F (show (1 + t) ≠ 0 by positivity) i)) rfl)
 
  refine ⟨Z, T, q,?_,?_⟩
  · apply Subset.antisymm _ (subset_inter (m.trans sphere_subset_closedBall) q.face_sub)
@@ -203,7 +203,7 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n+1)
    exact ⟨_, ⟨fst_mem_closedUnitBall i, le_antisymm (by linarith) i.1⟩, rfl⟩
  have xg : RadialCoordinates.PositiveRadii (E := F) (fun _ => 1) (fun _ => 3) :=
    ⟨continuous_const, fun _ => zero_lt_one, fun _ => by norm_num, continuous_const⟩
- have yg : RadialCoordinates.PositiveRadii (fun s => 1+h s) (fun _ => 3) :=
+ have yg : RadialCoordinates.PositiveRadii (fun s => 1 + h s) (fun _ => 3) :=
    ⟨continuous_const.add c, fun s =>
      (add_pos_of_pos_of_nonneg zero_lt_one (p s).1), fun s => by linarith [(p s).2],
        continuous_const⟩
@@ -213,10 +213,10 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n+1)
    unfold L; rw[RadialCoordinates.shift_symm, RadialCoordinates.shift_mag yg xg s _ g]
    simpa [RadialCoordinates.radiusAdjustment_apply (1 : ℝ) (yg.pos s) (yg.lt s)] using
      ((RadialCoordinates.strictMono_adjustment (yg.pos s) (yg.lt s) (xg.pos s)
-         (xg.lt s)).le_iff_le (a := t) (b := 1+h s))
+         (xg.lt s)).le_iff_le (a := t) (b := 1 + h s))
 
- have H (s : RadialCoordinates.Directions F) : L s.val = (1+h s) • s.val := by
-   calc _=L ((1:ℝ)•s.val):=by rw [one_smul]
+ have H (s : RadialCoordinates.Directions F) : L s.val = (1 + h s) • s.val := by
+   calc _ = L ((1:ℝ)•s.val):=by rw [one_smul]
         _ = _ := by unfold L; rw[RadialCoordinates.shift_axis _ _ _ _ zero_le_one,
           RadialCoordinates.radiusAdjustment_apply _ (xg.pos s) (xg.lt s)]
  convert! (BallPair.cube d).image L.continuous.continuousOn L.injective.injOn using 1
@@ -231,7 +231,7 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n+1)
            (le_add_of_le_of_nonneg a (p _).1)
      let s := (⟨_, m (b.mapsTo_extension (fst_mem_closedUnitBall j))⟩
        : RadialCoordinates.Directions F)
-     refine (hb s (1+x.2) (add_nonneg zero_le_one j.1)).mpr ?_
+     refine (hb s (1 + x.2) (add_nonneg zero_le_one j.1)).mpr ?_
      rw [th s _ (b.graph_extension (fst_mem_closedUnitBall j))]
      linarith[j.2]
 
@@ -240,7 +240,7 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n+1)
    · exact Or.inl (mem_closedBall_zero_iff.mpr k)
    have n : y ≠ 0 := norm_pos_iff.mp (zero_lt_one.trans k)
    let s := RadialCoordinates.direction n
-   have B :‖y‖ ≤ 1+h s := (hb s _ (norm_nonneg _)).mp (show ‖y‖ • s.val ∈ _ from
+   have B :‖y‖ ≤ 1 + h s := (hb s _ (norm_nonneg _)).mp (show ‖y‖ • s.val ∈ _ from
      mem_of_eq_of_mem (RadialCoordinates.show_dir n).symm l)
    have i : s.val ∈ D := Classical.byContradiction (fun i => k.not_ge (by linarith [r s i]))
    obtain ⟨x, a⟩ := b.target_iff.mpr i
@@ -272,9 +272,9 @@ end FaceAttachment
 other side, just specify the ball and that the attaching polyhedron is precisely
 what it touches, in the boundary. -/
 theorem BallPair.attach_face {X : Type}[TopologicalSpace X][T2Space X] {U R V A C E : Set X} {n : ℕ}
-   (h : BallPair (n+1) U R) (w : BallFace n V A C E) (l : U ∩ V = A) (f : A ⊆ R) :
-   BallPair (n+1) (U ∪ V) ((R\A) ∪ C) := by
- let F := CoordinateSpace (n+1)
+   (h : BallPair (n + 1) U R) (w : BallFace n V A C E) (l : U ∩ V = A) (f : A ⊆ R) :
+   BallPair (n + 1) (U ∪ V) ((R\A) ∪ C) := by
+ let F := CoordinateSpace (n + 1)
  let b : CompactGraph U (closedUnitBall F) := h.2.choose.symm
  have r : b.Matches R (unitSphereSet F) := h.2.choose.matchesSymm h.2.choose_spec
  have a := f.trans h.1

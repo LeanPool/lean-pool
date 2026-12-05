@@ -29,15 +29,16 @@ variable {u : Trace X Y} {v : Trace Y Z} {w : Trace X Z} {n m : ℕ}
 def OrderedBatches : ℕ → ∀ (X Y : Type) [TopologicalSpace X] [SmoothRetract X] [CompactSpace X]
     [TopologicalSpace Y] [SmoothRetract Y] [CompactSpace Y], Trace X Y → Prop
   | 0, _, _, _, _, _, _, _, _, u => SurgeryBatch 0 u
-  | n+1, X, Y, _, _, _, _, _, _, u => ∃ (W : CompactLevel) (v : Trace X W) (w : Trace W Y),
-    OrderedBatches n _ _ v ∧ SurgeryBatch (n+1) w ∧ u = v •• w
+  | n + 1, X, Y, _, _, _, _, _, _, u => ∃ (W : CompactLevel) (v : Trace X W) (w : Trace W Y),
+    OrderedBatches n _ _ v ∧ SurgeryBatch (n + 1) w ∧ u = v •• w
 
+/-- Abbreviation for `OrderedBatches n _ _ u`. -/
 abbrev SortedThrough (n : ℕ) (u : Trace X Y) := OrderedBatches n _ _ u
 
 lemma sortedThrough_zero_iff :
     SortedThrough 0 u ↔ SurgeryBatch 0 u := by rw [SortedThrough, OrderedBatches]
 
-lemma genericDisks : SortedThrough (n+1) u ↔ ∃ (W : CompactLevel) (v : Trace X W) (w : Trace W Y),
+lemma genericDisks : SortedThrough (n + 1) u ↔ ∃ (W : CompactLevel) (v : Trace X W) (w : Trace W Y),
     SortedThrough n v ∧ SurgeryBatch (n+1) w ∧ u = v •• w := by simp [SortedThrough, OrderedBatches]
 
 lemma SortedThrough.preserves_dimension (a : SortedThrough n u) (r : n ≤ 5)

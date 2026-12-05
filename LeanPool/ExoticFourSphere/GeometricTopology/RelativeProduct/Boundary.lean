@@ -78,6 +78,7 @@ variable {i : X → W} {j : Y → W}
 
 namespace RelativeProduct
 
+/-- The boundary homeomorph used in `RelativeProduct`, with type `X ≃ₜ Y`. -/
 def boundaryHomeomorph (p : RelativeProduct i j) (hj : IsEmbedding j) : X ≃ₜ Y :=
   ((p.homeomorph.isEmbedding.comp (slice_embeds 1).toIsEmbedding).toHomeomorph.trans
     (Homeomorph.setCongr p.range_at_one)).trans hj.toHomeomorph.symm

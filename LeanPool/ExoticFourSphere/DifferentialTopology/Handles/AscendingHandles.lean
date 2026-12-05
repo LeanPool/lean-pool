@@ -49,8 +49,8 @@ theorem levelTrace_sorted [RegularLevel f a] [RegularLevel f b] (l : a < b)
  intro c _
  by_cases i : ∃ x, CriticalPoint f x ∧ f x = c
  · obtain ⟨x, w, rfl⟩ := i; exact sortedLevelTrace_critical w
- have t : Tendsto (fun d => (c-d, c+d)) (𝓝 (0 : ℝ)) (𝓝 (c, c)) := by
-    simpa using (show ContinuousAt (fun d => (c-d, c+d)) (0 : ℝ) by fun_prop).tendsto
+ have t : Tendsto (fun d => (c - d, c + d)) (𝓝 (0 : ℝ)) (𝓝 (c, c)) := by
+    simpa using (show ContinuousAt (fun d => (c - d, c + d)) (0 : ℝ) by fun_prop).tendsto
  exact t.eventually (sorted_near_regular_level (f := f)
      fun x e => regular fun w => i ⟨x, w, e⟩)
 end

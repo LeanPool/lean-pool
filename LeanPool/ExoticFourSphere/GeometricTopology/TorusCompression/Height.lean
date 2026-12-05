@@ -40,7 +40,7 @@ inductive IteratedCut : (n : ℕ) → {ι : Type} → [Finite ι] → {s : Torus
  | shift {ι : Type} [Finite ι] {κ : ι → Type} [∀ i, Finite (κ i)] {s n} (a : Cut s ι) (b
    : ChildCuts (κ := κ) a)
      (w : CompatibleCuts a b) : (∀ i, IteratedCut n (b i)) → AdmitsAngularControl a →
-       IteratedCut (n+1) (w.composeCuts a b)
+       IteratedCut (n + 1) (w.composeCuts a b)
 
 namespace IteratedCut
 variable {ι : Type} [Finite ι] {p : TorusParametrization} {a : Cut p ι}
@@ -93,7 +93,7 @@ lemma eventually_oscillationBound {M} [MetricSpace M] {h : OpenSolidTorus → M}
  cases n with
  | zero => exfalso; omega
  | succ n =>
-  let m := n+1+(n+1); have t : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (by unfold m; omega)
+  let m := n + 1+(n + 1); have t : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (by unfold m; omega)
   let y (x : ℕ) : ℝ := x / (m : ℝ)
   have Y : y m = 1 := div_self t.ne'; have Y' : y 0 = 0 := by simp [y]
   have k : StrictMono y := by intro x q w; unfold y; gcongr
@@ -102,11 +102,11 @@ lemma eventually_oscillationBound {M} [MetricSpace M] {h : OpenSolidTorus → M}
     | zero => rw [Y']; exact SmallPartition.nil _
     | succ j IH =>
       have J := Nat.lt_succ_self j; refine (IH (by omega)).append (.put (k J) ?_ (.nil _))
-      have L : Icc (y j) (y (j+1)) ⊆ EmbeddedArc.parameterInterval :=
+      have L : Icc (y j) (y (j + 1)) ⊆ EmbeddedArc.parameterInterval :=
         Icc_subset_Icc (by unfold y; positivity) (Y ▸ k.monotone t')
       intro x w z q; refine (p x (L w) z (L q) ?_).le
       apply lt_of_le_of_lt _ v; rw [← show (m : ℝ) = _ from Nat.cast_add (n+1) (n+1), Real.dist_eq]
-      have D : y (j+1)-y j = 1/(m : ℝ) := by unfold y; push_cast; ring
+      have D : y (j + 1)-y j = 1/(m : ℝ) := by unfold y; push_cast; ring
       have b := w.1; have k := w.2; have v := q.1; have V := q.2; apply abs_le.mpr; constructor
         <;> linarith
   exact ⟨0,by simpa only [Y,zero_add] using a m le_rfl⟩ -- tuple issue

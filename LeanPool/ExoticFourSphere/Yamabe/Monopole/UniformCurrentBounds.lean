@@ -35,17 +35,6 @@ variable [FiniteDimensional ℝ E] [RegularModel X ⊤]
 variable {k : Calibration.Coefficients} {t H : ℝ} {a : X → TwistedAlmostKahler E} {q : Equation X}
   {B : Bundle X SpinGaugeGroup} {z : Configuration X} {x : X} {J₁ J₂ : Form X ℝ 3} {f : Frame X}
 
-private theorem gaugePaths : InfinitesimalGaugePaths where
-  path T := by
-    refine ⟨fun t => Lie.exp CoveringGaugeGroup (t • T), by simp only [zero_smul, Lie.exp_zero], ?_⟩
-    have h : HasDerivAt (fun t : ℝ =>
-        (Spinor.gaugeLift0 (Lie.exp CoveringGaugeGroup (t • T))).toContinuousLinearMap)
-        (Spinor.act T) 0 := by
-      simp_rw [← Spinor.gaugeLift_eq, Spinor.gaugeLift_exp, map_smul]
-      simpa using! hasDerivAt_exp_smul_const (Spinor.act T) (0:ℝ)
-    intro v
-    simpa only [map_zero, add_zero, zero_add] using! h.clm_apply (hasDerivAt_const 0 v)
-
 private abbrev W₀ := TwistedAlmostKahler.omega (ContinuousLinearMap.id ℝ E4)
 private abbrev H₀ := TwistedAlmostKahler.beta (ContinuousLinearMap.id ℝ E4)
 
@@ -84,7 +73,6 @@ private lemma bounds (h : Certificate k t H a q B z J₁ J₂ x f)
 public theorem exists_estimates {k : Calibration.Coefficients} (hk : k.CalibrationConditions)
     {L : ℝ} (_hL : k.lowerThreshold ≤ L) (M : ℝ) :
     ∃ C, 1 ≤ C ∧ Estimates k L M C := by
-  have := gaugePaths
   have hφ := phiNatural hk
   have hθ := thetaNatural hk
   obtain ⟨D, hd⟩ := exists_currBound hφ hθ W₀ H₀ M k.lowerThreshold L

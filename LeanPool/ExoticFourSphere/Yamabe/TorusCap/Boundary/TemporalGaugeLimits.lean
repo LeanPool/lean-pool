@@ -66,7 +66,7 @@ private theorem ho_uncurry_tempGauge (hz : (B0).SmoothConfigOn 6 (uncurry z) S) 
     rw [rotationBundle_one]
     exact fun _ _ => smoothConnectionWithin_one_zero
   let γ (q : Param P × Cyl) (s : ℝ) := (q.1, line q.2 s)
-  have hγ : Smooth (6+1) (uncurry γ) :=
+  have hγ : Smooth (6 + 1) (uncurry γ) :=
     smooth_id.fst.fst.prodMk (smooth_uncurry_line.comp (smooth_id.fst.snd.prodMk smooth_id.snd))
   have hm : MapsTo (uncurry γ) (S ×ˢ Icc 0 1) S :=
     fun _ h => ⟨h.1.1, mapsTo_line h.1.2 h.2⟩

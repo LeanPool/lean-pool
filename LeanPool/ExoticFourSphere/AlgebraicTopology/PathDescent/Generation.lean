@@ -67,7 +67,7 @@ lemma Transport.mem_of_cover (T : Transport X G) (K : Subgroup G)
   | succ n ih =>
     obtain ⟨i, hi⟩ := fits n
     rw [T.sub_split _ (mon n.zero_le) (mon n.le_succ)]
-    let c : Curve (U i) := ⟨fun u => ⟨part γ (t n) (t (n+1)) u, hi u⟩, by fun_prop⟩
+    let c : Curve (U i) := ⟨fun u => ⟨part γ (t n) (t (n + 1)) u, hi u⟩, by fun_prop⟩
     exact K.mul_mem ih (test i c)
 
 /-- A chosen system of connecting paths from a basepoint. -/

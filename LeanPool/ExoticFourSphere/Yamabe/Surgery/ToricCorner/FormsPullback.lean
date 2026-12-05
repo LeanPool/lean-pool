@@ -286,7 +286,7 @@ theorem defectNorm_pull (hA : A.det ≠ 0) (hf : DifferentiableAt ℝ f (A *ᵥ 
 private def pulledEntry (A : Mat) (i j : Fin 2) : MetricCoefficients →L[ℝ] ℝ where
   toFun d := (Aᵀ * d.matrix * A) i j
   map_add' d e := by
-    rw [show (d+e).matrix = d.matrix + e.matrix from rfl, mul_add, add_mul]
+    rw [show (d + e).matrix = d.matrix + e.matrix from rfl, mul_add, add_mul]
     rfl
   map_smul' k d := by
     rw [show (k • d).matrix = k • d.matrix from rfl, mul_smul_comm, smul_mul_assoc]

@@ -48,7 +48,7 @@ lemma isCompact_union_doubleDisks : IsCompact (⋃p ∈ C.sites, p.doubleDisk) :
     C.finite.isCompact_biUnion fun p _ => p.isCompact_doubleDisk
 
 lemma fitsInside_near :
-    ∀ᶠr:ℝ in 𝓝 1, 0<r ∧ ∀h:0<r,C.FitsInside ⟨0,r,h⟩ :=by
+    ∀ᶠr:ℝ in 𝓝 1, 0 < r ∧ ∀h:0 < r,C.FitsInside ⟨0,r,h⟩ :=by
  filter_upwards [lt_mem_nhds (zero_lt_one' ℝ),
     DifferentialTopology.eventually_uniform_on_compact C.isCompact_union_doubleDisks
       (q := fun r : ℝ => fun x : ℂ => ‖x‖ < r)

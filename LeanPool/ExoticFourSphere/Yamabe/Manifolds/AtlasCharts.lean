@@ -101,6 +101,7 @@ structure SmoothAtlas (n : ℕ∞) (A : Set (Patch X E)) : Prop where
 
 variable {n : ℕ∞} {A : Set (Patch X E)}
 
+/-- The base is `(h.cover x).choose`. -/
 noncomputable def SmoothAtlas.base (h : SmoothAtlas n A) (x : X) : Patch X E :=
   (h.cover x).choose
 

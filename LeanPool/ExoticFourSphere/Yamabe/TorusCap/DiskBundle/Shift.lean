@@ -56,6 +56,7 @@ lemma omega01_apply (w v) :
     omega01 p w v = (2 * π - deriv (profile p) (radius w)) * darg w v
       - deriv (profile p) (radius w) / 2 * v.2.1 := rfl
 
+/-- The alpha is `(omega01 p (val w)).smulRight gen01`. -/
 def alpha (w : DiskBundle) : Vec →L[ℝ] (ImaginaryQuaternion × ImaginaryQuaternion) :=
     (omega01 p (val w)).smulRight gen01
 

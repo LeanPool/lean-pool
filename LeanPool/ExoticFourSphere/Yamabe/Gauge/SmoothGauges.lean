@@ -27,8 +27,6 @@ open Filter Topology
 open scoped Yamabe.NormedInstances
 open Yamabe.Sobolev
 
-attribute [local instance] nonempty_tube
-
 sobDomain X
 variable [CompactSpace X] (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] (m : ℕ) [HighOrder m]
 

@@ -87,7 +87,7 @@ omit [MeasurableSpace X] [BorelSpace X] in
 public theorem raw_H (h : CollarCompatible t B q)
     (ha : B.bundle.adjointGaugeBundle.SmoothConnection ⊤ A)
     (r : Dirac.CliffordAction SpinGaugeGroup.rotRep S T)
-    (x : (B.bundle.push r.ρ).SobolevSections (m+1)) :
+    (x : (B.bundle.push r.ρ).SobolevSections (m + 1)) :
     (r.sobolevOperator m q.solderForm B.bundle (joinedConnection B.bundle q.solderForm A) x).val =
       r.operator q.solderForm B.bundle (joinedConnection B.bundle q.solderForm A) x :=
   r.H_apply m h.bundle.regular_bundle (smoothSolder_solderForm h) (joinedConnection_cSm
@@ -189,8 +189,8 @@ public theorem ker_left {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGrou
     (h : CollarCompatible t B q) (hc : t.Covers) (_hs : t.side = .neg) (ha
       : B.bundle.adjointGaugeBundle.SmoothConnection ⊤ A)
     (m : ℕ) [HighOrder m]
-    (x : (B.bundle.push fullSymbol.ρ).SobolevSections (m+1))
-    (y : (B.bundle.push fullSymbol.τ).SobolevSections (m+1))
+    (x : (B.bundle.push fullSymbol.ρ).SobolevSections (m + 1))
+    (y : (B.bundle.push fullSymbol.τ).SobolevSections (m + 1))
     (hx : fullSymbol.sobolevOperator m q.solderForm B.bundle (joinedConnection B.bundle
       q.solderForm A) x = (B.bundle.push fullSymbol.τ).lower _ _ y)
     (hy : fullSymbol.oppositeSobolev m q.solderForm B.bundle (joinedConnection B.bundle

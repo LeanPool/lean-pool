@@ -38,17 +38,17 @@ lemma f_bound (f : Vec → MetricCoefficients) (p : Vec) :
 lemma pform_bound (h : (f p).IsPositive) (a : Vec) :
     UnitBallBound (signedCalibration f p).metric (2 * (f p).angularNorm a) (pform a) := by
   rw [pform_frame h]
-  exact (((e_bound f p).rePart.smul _).add ((f_bound f p).rePart.smul _)).mono
-    (by rw [mul_one, mul_one, two_mul]; exact add_le_add (h.first_le_angularNorm a)
-      (h.second_le_angularNorm a))
+  apply (((e_bound f p).rePart.smul _).add ((f_bound f p).rePart.smul _)).mono
+  rw [mul_one, mul_one, two_mul]
+  exact add_le_add (h.first_le_angularNorm a) (h.second_le_angularNorm a)
 
 lemma tail_bound (h : (f p).IsPositive) (b : Vec) :
     UnitBallBound (signedCalibration f p).metric (2 * (f p).angularNorm b)
       ((Real.sqrt (f p).matrix.det)⁻¹ • (b 0 • (f p).z1 - b 1 • (f p).z0)) := by
   rw [curl_tail_frame h]
-  exact (((f_bound f p).smul _).sub ((e_bound f p).smul _)).mono
-    (by rw [mul_one, mul_one, two_mul]; exact add_le_add (h.first_le_angularNorm b)
-      (h.second_le_angularNorm b))
+  apply (((f_bound f p).smul _).sub ((e_bound f p).smul _)).mono
+  rw [mul_one, mul_one, two_mul]
+  exact add_le_add (h.first_le_angularNorm b) (h.second_le_angularNorm b)
 
 lemma curl_bound (h : (f p).IsPositive) :
     UnitBallBound (signedCalibration f p).metric (12 * normalizedCurl f p) ((f p).curlPiece

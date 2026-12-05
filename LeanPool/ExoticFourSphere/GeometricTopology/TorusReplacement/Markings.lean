@@ -27,14 +27,21 @@ open scoped CircleHomeomorphism
 
 /-- Attaching region with parametrizations of its outer and inner boundary tori. -/
 structure AttachingMaps (ι X : Type) where
+   /-- Boundary set of `AttachingMaps`, of type `Set X`. -/
    boundarySet : Set X
+   /-- Outer map of `AttachingMaps`, of type `SquareBoundary → SquareBoundary → X`. -/
    outerMap : SquareBoundary → SquareBoundary → X
+   /-- Inner maps of `AttachingMaps`, of type `ι → SquareBoundary → SquareBoundary → X`. -/
    innerMaps : ι → SquareBoundary → SquareBoundary → X
 
 structure BoundaryMarkings (ι : Type) where
+   /-- Outer meridian of `BoundaryMarkings`, of type `CircleHomeomorphism`. -/
    outerMeridian : CircleHomeomorphism
+   /-- Outer longitude of `BoundaryMarkings`, of type `CircleHomeomorphism`. -/
    outerLongitude : CircleHomeomorphism
+   /-- Inner meridian of `BoundaryMarkings`, of type `ι → CircleHomeomorphism`. -/
    innerMeridian : ι → CircleHomeomorphism
+   /-- Inner longitude of `BoundaryMarkings`, of type `ι → CircleHomeomorphism`. -/
    innerLongitude : ι → CircleHomeomorphism
 
 def identityMarkings (ι) : BoundaryMarkings ι :=
@@ -42,6 +49,7 @@ def identityMarkings (ι) : BoundaryMarkings ι :=
 
 variable {ι X : Type} [Finite ι] [TopologicalSpace X]
 
+/-- The marked replacement with `exists_marked_correspondence`. -/
 structure MarkedReplacement (L : AttachingMaps ι X) (C : TorusReplacement ι)
     (m : BoundaryMarkings ι) : Prop where
     exists_marked_correspondence : ∃ b : CompactGraph C.drilledTorus L.boundarySet,
@@ -50,12 +58,13 @@ structure MarkedReplacement (L : AttachingMaps ι X) (C : TorusReplacement ι)
       ∀ i x y, b.rel (C.e i (circlePoint (m.innerMeridian i x), m.innerLongitude i y))
         (L.innerMaps i x y)
 
+/-- The exact replacement condition `MarkedReplacement L C (identityMarkings _)`. -/
 abbrev ExactReplacement (L : AttachingMaps ι X) (C : TorusReplacement ι) : Prop :=
     MarkedReplacement L C (identityMarkings _)
-def AdmitsTilt (L : AttachingMaps ι X) : Prop :=∀ a b : ℝ, a<b → b<a+1 → ∀ ε>0, ∃ C :
+def AdmitsTilt (L : AttachingMaps ι X) : Prop :=∀ a b : ℝ, a < b → b < a + 1 → ∀ ε>0, ∃ C :
     TorusReplacement ι,
    ExactReplacement L C ∧ ∀ i, AngularControl a b ε (C.restrictedTori.charts i) ∨
-     AngularControl b (a+1) ε (C.restrictedTori.charts i)
+     AngularControl b (a + 1) ε (C.restrictedTori.charts i)
 
 /-- Model supply. Perfect if this is a pivot/stop tile. -/
 structure TiltData (L : AttachingMaps ι X) (b : Prop) : Prop where
@@ -71,7 +80,9 @@ def HasEdgeAngles (C : TorusReplacement ι) : Prop := ∀ i,
 
 -- ambient and individual coordinate changes
 structure CoordinateChanges (ι : Type) where
+  /-- Outer of `CoordinateChanges`, of type `OpenSolidTorus ≃ₜ OpenSolidTorus`. -/
   outer : OpenSolidTorus ≃ₜ OpenSolidTorus
+  /-- Inner change of `CoordinateChanges`, of type `ι→OpenSolidTorus≃ₜ OpenSolidTorus`. -/
   innerChange : ι→OpenSolidTorus≃ₜ OpenSolidTorus
   outer_image_solid : outer '' solid = solid
   innerChange_image_solid (i) : innerChange i '' solid = solid
@@ -157,7 +168,9 @@ end MarkedReplacement
 
 /-- Change in plane and fiber. -/
 structure FiberedHomeomorphism where
+   /-- Base of `FiberedHomeomorphism`, of type `Plane≃ₜPlane`. -/
    base: Plane≃ₜPlane
+   /-- Fiber of `FiberedHomeomorphism`, of type `Plane → CircleHomeomorphism`. -/
    fiber : Plane → CircleHomeomorphism
    cont : Continuous fiber
 

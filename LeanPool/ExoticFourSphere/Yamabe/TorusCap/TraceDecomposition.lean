@@ -22,6 +22,7 @@ namespace TangentialTrace
 
 variable (t : TorusAngles) (s : SpectralComponent)
 
+/-- The part is `(projection t s - ContinuousLinearMap.id ℝ TangentialTrace).ker`. -/
 def part : Submodule ℝ TangentialTrace :=
   (projection t s - ContinuousLinearMap.id ℝ TangentialTrace).ker
 
@@ -63,8 +64,11 @@ theorem component_projection (s' : SpectralComponent) (u : TangentialTrace) :
 
 /-! ### Hard sectors -/
 
+/-- Abbreviation for `↥(part t .positive)`. -/
 abbrev pos := ↥(part t .positive)
+/-- Positive projection defined by `component t .positive`. -/
 @[expose] def positiveProjection : TangentialTrace →L[ℝ] pos t := component t .positive
+/-- Of p defined by `(part t .positive).subtypeL`. -/
 @[expose] def ofP : pos t →L[ℝ] TangentialTrace := (part t .positive).subtypeL
 
 theorem coe_p (u : TangentialTrace) :
@@ -76,8 +80,11 @@ theorem ofP_p (u : TangentialTrace) : ofP t
     positiveProjection t (projection t s u) = if .positive = s then positiveProjection t u else
       0 := component_projection ..
 
+/-- Abbreviation for `↥(part t .negative)`. -/
 abbrev neg := ↥(part t .negative)
+/-- Negative projection defined by `component t .negative`. -/
 @[expose] def negativeProjection : TangentialTrace →L[ℝ] neg t := component t .negative
+/-- Of n defined by `(part t .negative).subtypeL`. -/
 @[expose] def ofN : neg t →L[ℝ] TangentialTrace := (part t .negative).subtypeL
 
 theorem coe_n (u : TangentialTrace) :
@@ -89,9 +96,11 @@ theorem ofN_n (u : TangentialTrace) : ofN t
     negativeProjection t (projection t s u) = if .negative = s then negativeProjection t u else
       0 := component_projection ..
 
+/-- Abbreviation for `↥(part t .longitudinal)`. -/
 abbrev longitudinal := ↥(part t .longitudinal)
 @[expose] def longitudinalProjection : TangentialTrace →L[ℝ] longitudinal t :=
   component t .longitudinal
+/-- Of l defined by `(part t .longitudinal).subtypeL`. -/
 @[expose] def ofL : longitudinal t →L[ℝ] TangentialTrace := (part t .longitudinal).subtypeL
 
 theorem coe_l (u : TangentialTrace) :
@@ -137,7 +146,9 @@ theorem component_lowModeIncl (v : LowModes.ModeCoordinates t) (h : s ≠ .low) 
     component t s (lowModeIncl t v) = 0 := by
   rw [← projection_lowMode_lowModeIncl, component_projection, ite_eq_right h]
 
+/-- Axial projection defined by `fst ℝ _ _ ∘L lowModeCoord t`. -/
 def axialProjection : TangentialTrace →L[ℝ] LowModes.axialSpace t := fst ℝ _ _ ∘L lowModeCoord t
+/-- Of x defined by `lowModeIncl t ∘L inl ℝ _ _`. -/
 def ofX : LowModes.axialSpace t →L[ℝ] TangentialTrace := lowModeIncl t ∘L inl ℝ _ _
 
 theorem axialProjection_apply (u : TangentialTrace) : axialProjection t u =
@@ -149,8 +160,10 @@ theorem ofX_apply (v : LowModes.axialSpace t) : ofX t v = lowModeIncl t (v, 0, 0
   rw [axialProjection_apply, lowModeCoord_projection]
   split <;> rfl
 
+/-- The transverse projection obtained by composing `fst ℝ _ _ ∘L snd ℝ _ _ ∘L lowModeCoord t`. -/
 def transverseProjection : TangentialTrace →L[ℝ] LowModes.transverseSpace t :=
     fst ℝ _ _ ∘L snd ℝ _ _ ∘L lowModeCoord t
+/-- Of z defined by `lowModeIncl t ∘L inr ℝ _ _ ∘L inl`. -/
 def ofZ : LowModes.transverseSpace t →L[ℝ] TangentialTrace := lowModeIncl t ∘L inr ℝ _ _ ∘L inl
   ℝ _ _
 
@@ -164,8 +177,10 @@ theorem ofZ_apply (v : LowModes.transverseSpace t) : ofZ t v = lowModeIncl t (0,
   rw [transverseProjection_apply, lowModeCoord_projection]
   split <;> rfl
 
+/-- The spinor projection obtained by composing `snd ℝ _ _ ∘L snd ℝ _ _ ∘L lowModeCoord t`. -/
 def spinorProjection : TangentialTrace →L[ℝ] LowModes.spinorSpace t :=
     snd ℝ _ _ ∘L snd ℝ _ _ ∘L lowModeCoord t
+/-- Of w defined by `lowModeIncl t ∘L inr ℝ _ _ ∘L inr ℝ _ _`. -/
 def ofW : LowModes.spinorSpace t →L[ℝ] TangentialTrace := lowModeIncl t ∘L inr ℝ _ _ ∘L inr ℝ _ _
 
 theorem spinorProjection_apply (u : TangentialTrace) : spinorProjection t u =
@@ -319,6 +334,7 @@ theorem coe_spinorProjection (u : TangentialTrace) : (spinorProjection t u : Spi
 
 /-! ### Splitting -/
 
+/-- Abbreviation for `pos t × neg t × longitudinal t × LowModes.ModeCoordinates t`. -/
 abbrev Tuple := pos t × neg t × longitudinal t × LowModes.ModeCoordinates t
 
 private def splitF : TangentialTrace →L[ℝ] Tuple t :=
@@ -345,12 +361,14 @@ private theorem right : Function.RightInverse (splitB t) (splitF t) := by
   rw [splitF_apply, splitB_apply]
   simp
 
+/-- Split defined by `.equivOfInverse _ _ (left t) (right t)`. -/
 def split : TangentialTrace ≃L[ℝ] Tuple t := .equivOfInverse _ _ (left t) (right t)
 
 theorem split_apply (u : TangentialTrace) : split t u =
     (positiveProjection t u, negativeProjection t u, longitudinalProjection t u,
       axialProjection t u, transverseProjection t u, spinorProjection t u) := by rfl
 
+/-- Constructor defined by `(split t).symm (p₀, n₀, l₀, x₀, z₀, w₀)`. -/
 @[expose] def mk (p₀ : pos t) (n₀ : neg t) (l₀ : longitudinal t)
     (x₀ : LowModes.axialSpace t) (z₀ : LowModes.transverseSpace t) (w₀ : LowModes.spinorSpace t)
       : TangentialTrace :=
@@ -501,6 +519,9 @@ def weakLin : TangentialTrace →L[ℝ] WeakBoundaryTarget t :=
   (TangentialTrace.negativeProjection t).prod ((TangentialTrace.longitudinalProjection t).prod
     (TangentialTrace.axialProjection t))
 
+/--
+The weak incl used in `ChamberDegree`, with type `WeakBoundaryTarget t →L[ℝ] TangentialTrace`.
+-/
 def weakIncl : WeakBoundaryTarget t →L[ℝ] TangentialTrace :=
   TangentialTrace.mkL t 0 (fst ℝ _ _) (fst ℝ _ _ ∘L snd ℝ _ _) (snd ℝ _ _ ∘L snd ℝ _ _) 0 0
 

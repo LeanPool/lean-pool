@@ -39,6 +39,7 @@ section
 variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
 variable {μ : Measure X} {ν : Measure Y} {f e : X → ℝ}
 
+/-- The regular with `mf`, `me`, `bound`. -/
 structure Regular (f e : X → ℝ) : Prop where
   mf : Measurable f
   me : Measurable e
@@ -117,8 +118,8 @@ lemma select_safe [IsFiniteMeasure μ] {F : X → ℝ} {good : X → Prop}
   exact mul_le_mul (inv_anti₀ hc hm)
     (setIntegral_le_integral hF (.of_forall hn)) (integral_nonneg hn) (by positivity)
 
-lemma tri (x y z : ℝ) : (x-z)^2 ≤ 2*(x-y)^2 + 2*(y-z)^2 := by
-  linarith only [sq_nonneg ((x-y)-(y-z))]
+lemma tri (x y z : ℝ) : (x - z)^2 ≤ 2*(x - y)^2 + 2*(y - z)^2 := by
+  linarith only [sq_nonneg ((x - y)-(y - z))]
 
 /-! ## Concentration and tensorization -/
 
@@ -222,10 +223,10 @@ section
 variable {f e : ℝ → ℝ} {a b C : ℝ}
 
 private def flux (f : ℝ → ℝ) (c r t : ℝ) :=
-  (t-r) * (f t - c)^2
+  (t - r) * (f t - c)^2
 
 private lemma flux_deriv {t c r : ℝ} (hf : DifferentiableAt ℝ f t) :
-    HasDerivAt (flux f c r) ((f t - c)^2 + 2 * (f t - c) * ((t-r) * deriv f t)) t := by
+    HasDerivAt (flux f c r) ((f t - c)^2 + 2 * (f t - c) * ((t - r) * deriv f t)) t := by
   have h := hf.hasDerivAt.sub_const c
   unfold flux
   simp only [sq]
@@ -249,8 +250,8 @@ private lemma flux_estimate (hab : a < b) {c r u v : ℝ}
     rw [show D t = _ from (flux_deriv hd).deriv]
     apply abs_le.mpr
     constructor
-    · linarith only [hle, sq_nonneg ((f t-c) + 2*((t-r) * deriv f t))]
-    · linarith only [hle, sq_nonneg ((f t-c) - 2*((t-r) * deriv f t))]
+    · linarith only [hle, sq_nonneg ((f t - c) + 2*((t - r) * deriv f t))]
+    · linarith only [hle, sq_nonneg ((f t - c) - 2*((t - r) * deriv f t))]
   have hD : Integrable D (volume.restrict (Ioo a b)) := by
     refine ((hi.const_mul (3/2)).add (he.const_mul (2*C))).mono'
       (measurable_deriv _).aestronglyMeasurable ?_
@@ -258,7 +259,7 @@ private lemma flux_estimate (hab : a < b) {c r u v : ℝ}
     change ‖D t‖ ≤ 3/2 * (f t - c)^2 + 2*C * e t
     rw [Real.norm_eq_abs, abs_le]
     constructor
-    · linarith only [(abs_le.mp ht).1, sq_nonneg (f t-c)]
+    · linarith only [(abs_le.mp ht).1, sq_nonneg (f t - c)]
     · linarith only [(abs_le.mp ht).2]
   have ne := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_tendsto hab
     (f := flux f c r) (f' := D)
@@ -273,7 +274,7 @@ private lemma flux_center (h : PairBound f e) (c r : ℝ) (s : Set ℝ) :
     Tendsto (flux f c r) (𝓝[s] r) (𝓝 0) := by
   obtain ⟨B, hb⟩ := h
   apply Tendsto.mono_left _ nhdsWithin_le_nhds
-  apply squeeze_zero_norm (a := fun t => |t-r| * (B + |c|)^2)
+  apply squeeze_zero_norm (a := fun t => |t - r| * (B + |c|)^2)
   · intro t
     rw [Real.norm_eq_abs, flux, abs_mul, abs_pow]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg _)
@@ -291,7 +292,7 @@ lemma short_trace {ρ c w : ℝ} (hρ : 0 < ρ) (bound : PairBound f e)
     (he : Integrable e (volume.restrict (Ioo 0 ρ)))
     (hw : Tendsto f (𝓝[>] 0) (𝓝 w))
     (hf : ∀ t ∈ Ioo 0 ρ, DifferentiableAt ℝ f t ∧ (ρ * deriv f t) ^ 2 ≤ C * e t) :
-    ρ * (w-c)^2 ≤
+    ρ * (w - c)^2 ≤
       2 * (∫ t in Ioo 0 ρ, (f t - c)^2) + 2 * C * ∫ t in Ioo 0 ρ, e t := by
   have ht : Tendsto (fun t => t) (𝓝[>] (0:ℝ)) (𝓝 0) := tendsto_id.mono_left nhdsWithin_le_nhds
   have h := flux_estimate hρ hi he (C := C) (fun t ht' =>
@@ -318,7 +319,7 @@ private lemma glue_Ioo {d : ℝ} (hl : a < d) (hr : d < b)
 lemma hardy (hab : a < b) (reg : Regular f e)
     (hf : ∀ t ∈ Ioo a b, DifferentiableAt ℝ f t ∧ ((t - a) * deriv f t) ^ 2 ≤ C * e t) :
     Concentrated (volume.restrict (Ioo a b)) f (4 * C * ∫ t in Ioo a b, e t) := by
-  let m := (a+b)/2
+  let m := (a + b)/2
   have hl : a < m := by dsimp [m]; linarith only [hab]
   have hr : m < b := by dsimp [m]; linarith only [hab]
   have hm (r : ℝ) (s : Set ℝ) : Tendsto (flux f (f m) r) (𝓝[s] m) (𝓝 0) := by
@@ -329,7 +330,7 @@ lemma hardy (hab : a < b) (reg : Regular f e)
   have left := flux_estimate hl (reg.int_sq (f m)) reg.int
     (fun t ht => hf t ⟨ht.1, ht.2.trans hr⟩)
     (flux_center reg.bound _ _ _) (hm a _)
-  have hder : ∀ t ∈ Ioo m b, DifferentiableAt ℝ f t ∧ ((t-b) * deriv f t)^2 ≤ C * e t := by
+  have hder : ∀ t ∈ Ioo m b, DifferentiableAt ℝ f t ∧ ((t - b) * deriv f t)^2 ≤ C * e t := by
     intro t ht
     obtain ⟨hd, hb⟩ := hf t ⟨hl.trans ht.1, ht.2⟩
     refine ⟨hd, (shrunk_deriv ?_).trans hb⟩
@@ -501,15 +502,15 @@ lemma OnPatch.union {s t : Set P}
   obtain ⟨x, hx⟩ := hs u E reg hu
   obtain ⟨y, hy⟩ := ht u E reg hu
   let W := ∫ z, E z ∂μ
-  have close : (y-x)^2 ≤ N * W := by
+  have close : (y - x)^2 ≤ N * W := by
     have h := two_integral_bound (a := 2) (b := 2) (μ := μ.restrict (s ∩ t))
-      (reg.int_sq y) (reg.int_sq x) (fun _ => sq_nonneg (y-x))
+      (reg.int_sq y) (reg.int_sq x) (fun _ => sq_nonneg (y - x))
       (.of_forall fun z => by rw [sub_sq_comm (u z) y]; exact tri ..)
     rw [setIntegral_const, smul_eq_mul] at h
-    have left : (∫ z in s ∩ t, (u z-x)^2 ∂μ) ≤ K * W :=
+    have left : (∫ z in s ∩ t, (u z - x)^2 ∂μ) ≤ K * W :=
       (setIntegral_mono_set (reg.int_sq _) (.of_forall fun _ => sq_nonneg _)
         (Eventually.of_forall inter_subset_left)).trans hx
-    have right : (∫ z in s ∩ t, (u z-y)^2 ∂μ) ≤ L * W :=
+    have right : (∫ z in s ∩ t, (u z - y)^2 ∂μ) ≤ L * W :=
       (setIntegral_mono_set (reg.int_sq _) (.of_forall fun _ => sq_nonneg _)
         (Eventually.of_forall inter_subset_right)).trans hy
     unfold N
@@ -520,7 +521,7 @@ lemma OnPatch.union {s t : Set P}
     (.of_forall fun _ => sq_nonneg _) ((reg.int_sq _).add_measure (reg.int_sq _))).trans ?_
   rw [integral_add_measure (reg.int_sq _) (reg.int_sq _)]
   have h := two_integral_bound (a := 2) (b := 2) (μ := μ.restrict t)
-    (reg.int_sq y) (integrable_const ((y-x)^2)) (fun z => sq_nonneg (u z-x))
+    (reg.int_sq y) (integrable_const ((y - x)^2)) (fun z => sq_nonneg (u z - x))
     (.of_forall fun _ => tri ..)
   rw [setIntegral_const, smul_eq_mul] at h
   unfold W at close

@@ -38,6 +38,7 @@ namespace Yamabe.TorusCap.Boundary.TemporalGauge.Construction
 
 open Manifolds Monopole Collar Set Filter Topology
 
+/-- Abbreviation for `1`. -/
 public abbrev P0 : Bundle Cyl SpinGaugeGroup := 1
 
 variable {side : Side} {x : Cyl}

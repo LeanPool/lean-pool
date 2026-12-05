@@ -59,17 +59,17 @@ theorem adjoint_diag (b) : adjoint b = diag (GaugeAlgebra.bracket b)
 /-- Symbol of the boundary Hessian:
 `e_i × -` on connections, Clifford multiplication on matter. -/
 def sym (i : Fin 3) : TangentialFiber →L[ℝ] TangentialFiber :=
-  vec (i+2) ∘L connectionComponent (i+1) - vec (i+1) ∘L connectionComponent (i+2) +
+  vec (i + 2) ∘L connectionComponent (i + 1) - vec (i + 1) ∘L connectionComponent (i + 2) +
   spin ∘L Spinor.cliff (E4.basis i.succ) ∘L vL
 
 theorem sym_apply (i w) :
-    sym i w = vec (i+2) (w.connection (i+1)) - vec (i+1) (w.connection (i+2)) +
+    sym i w = vec (i + 2) (w.connection (i + 1)) - vec (i + 1) (w.connection (i + 2)) +
       spin (Spinor.cliff (E4.basis i.succ) w.spinor) := by
   simp [sym]
 
 theorem a_sym (i w) :
     (sym i w).connection = Pi.single (i+2) (w.connection (i+1)) - Pi.single (i+1) (w.connection
-      (i+2)) := by
+      (i + 2)) := by
   simp [sym_apply]
 
 @[simp] theorem v_sym (i w) :

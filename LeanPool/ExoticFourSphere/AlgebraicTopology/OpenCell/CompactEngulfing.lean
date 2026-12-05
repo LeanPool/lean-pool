@@ -23,6 +23,7 @@ section Extend
 variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X] [T2Space X]
 variable {e : E → X}
 open Classical in
+/-- Pushforward given by `if h : x ∈ range e then e (F h.choose) else x`. -/
 def push (e : E → X) (F : E ≃ₜ E) (x : X) : X :=
   if h : x ∈ range e then e (F h.choose) else x
 

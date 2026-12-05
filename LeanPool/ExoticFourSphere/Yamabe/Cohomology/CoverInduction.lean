@@ -139,7 +139,7 @@ theorem split_cycle (g : s.Graded) {n : ℤ} {U V : Opens X}
     rw [cancel]
     exact Submodule.neg_mem _ (g.d hz)
   -- Lift common seam discrepancy on overlap and correct
-  obtain ⟨t, ht, htd⟩ := h (g.p (n+1) hm) (E.hasDegree_p ..) (by rw [E.d_project, E.d_comp_d,
+  obtain ⟨t, ht, htd⟩ := h (g.p (n + 1) hm) (E.hasDegree_p ..) (by rw [E.d_project, E.d_comp_d,
     map_zero])
   rw [s.inf] at ht
   refine ⟨_, g.p n (Submodule.sub_mem _ hy ht.1), E.hasDegree_p .., ?_,
@@ -171,7 +171,7 @@ theorem high_mvStable (g : s.Graded) (d : ℤ) :
     intro U V hu hv hint n hn x hx hp hd
     have hn' : d < n + 1 := by omega
     obtain ⟨y, hy, hyp, hyd, z, hz, hzp, hzd, he⟩ :=
-      split_cycle g (hint (n+1) hn') hx hp hd
+      split_cycle g (hint (n + 1) hn') hx hp hd
     obtain ⟨p, hpm, hpd⟩ := hu n hn hy hyp hyd
     obtain ⟨q, hqm, hqd⟩ := hv n hn hz hzp hzd
     refine ⟨p + q, Submodule.add_mem _ (s.mono le_sup_left hpm) (s.mono le_sup_right hqm), ?_⟩

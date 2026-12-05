@@ -26,12 +26,15 @@ variable {X Y Z : Type}
 variable {u : Trace X Y} {v : Trace Y Z} {w : Trace X Z} {n m : ℕ} {I J
   : Type} [Finite I] [Finite J]
 
+/-- Sends `_` to `n`. -/
 abbrev constantIndex (I : Type) (n : ℕ) : I → ℕ := fun _ => n
-abbrev complementaryIndex := fun n : ℕ => 5-n
+/-- Sends `n : ℕ` to `5 - n`. -/
+abbrev complementaryIndex := fun n : ℕ => 5 - n
 
 abbrev IndexedSurgeryBatch (I) [Finite I] (n : ℕ) (u : Trace X Y) :=
   HasSurgeryPresentation (constantIndex I n) (constantIndex I (complementaryIndex n)) u
 
+/-- The surgery batch condition `∃ (I : Type) (_ : Finite I), IndexedSurgeryBatch I n u`. -/
 def SurgeryBatch (n : ℕ) (u : Trace X Y) : Prop :=
   ∃ (I : Type) (_ : Finite I), IndexedSurgeryBatch I n u
 
@@ -77,7 +80,7 @@ omit [CompactSpace Y] in
 lemma SurgeryBatch.preserves_dimension (b : SurgeryBatch n u) (h : n ≤ 5)
     (e : HasDimension X 4) : HasDimension Y 4 := by
   obtain ⟨_, _, p⟩ := b
-  exact p.preserves_dimension _ e (fun _ => show n+complementaryIndex n
+  exact p.preserves_dimension _ e (fun _ => show n + complementaryIndex n
     = 5 from by unfold complementaryIndex; omega)
 
 variable [Nonempty X] [Nonempty Y]
@@ -90,7 +93,7 @@ lemma IndexedSurgeryBatch.mul (a : IndexedSurgeryBatch I n u) (b : IndexedSurger
     (e : HasDimension Y 4) (m : n ≤ 5) :
     IndexedSurgeryBatch (I ⊕ J) n (u •• v) := by
   have p := a.combine e
-    (fun _ _ => show complementaryIndex n+n ≤ 5 from by unfold complementaryIndex; omega) b
+    (fun _ _ => show complementaryIndex n + n ≤ 5 from by unfold complementaryIndex; omega) b
   rw [constantIndex_sum, constantIndex_sum] at p
   exact p
 

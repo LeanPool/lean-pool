@@ -27,6 +27,7 @@ open scoped Levels
 
 variable {f : X → ℝ} {E : Set X} {I : Set ℝ} {u v : ℝ × X → X} {a b c d : ℝ}
 
+/-- Affine time defined by `a + t.val * (b - a)`. -/
 def affineTime (a b : ℝ) (t : timeParameter) := a + t.val * (b - a)
 
 @[simp] lemma affineTime_left (a b) : affineTime a b 0 = a := by simp [affineTime]
@@ -41,10 +42,10 @@ lemma affineTime_mem (l : a ≤ b) (t : timeParameter) : affineTime a b t ∈ Ic
  constructor <;> unfold affineTime <;> nlinarith
 
 lemma affineTime_onto (l : a < b) {r} (h : r ∈ Icc a b) : r ∈ range (affineTime a b) :=
- have m : (r-a)/(b-a) ∈ unitInterval :=
+ have m : (r - a)/(b - a) ∈ unitInterval :=
     ⟨div_nonneg (by linarith [h.1]) (by linarith),
      (div_le_one (by linarith)).mpr (by linarith [h.2])⟩
- ⟨⟨_, m⟩, show a+_/_*_ = _ from by rw [div_mul_cancel₀ _ (sub_ne_zero.mpr l.ne')]; abel⟩
+ ⟨⟨_, m⟩, show a + _/_*_ = _ from by rw [div_mul_cancel₀ _ (sub_ne_zero.mpr l.ne')]; abel⟩
 
 -- Z represents a compact subset of the lower level.
 theorem LevelTrivialization.exists_level_trivialization {Z : Type} [TopologicalSpace Z]

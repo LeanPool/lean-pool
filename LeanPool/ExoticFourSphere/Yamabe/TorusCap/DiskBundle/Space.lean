@@ -76,7 +76,7 @@ public lemma inside_iff (x : Disk) : Inside x ↔ ‖x.1‖ < 1 := by
 
 /-! HasBoundaryCharts-space chart via the Cayley involution. -/
 
-private def cay (z : ℂ) := (1-z)/(1+z)
+private def cay (z : ℂ) := (1 - z)/(1 + z)
 
 private lemma cay_re {z : ℂ} (hz : 1 + z ≠ 0) :
     0 ≤ (cay z).re ↔ ‖z‖ ≤ 1 := by
@@ -84,7 +84,8 @@ private lemma cay_re {z : ℂ} (hz : 1 + z ≠ 0) :
     le_div_iff₀ (Complex.normSq_pos.mpr hz),
     ← sq_le_sq₀ (norm_nonneg z) zero_le_one,
     Complex.sq_norm]
-  simp
+  simp only [zero_mul, Complex.sub_re, Complex.one_re, Complex.add_re, Complex.sub_im,
+    Complex.one_im, zero_sub, Complex.add_im, zero_add, neg_mul, le_add_neg_iff_add_le, one_pow]
   rw [Complex.normSq_apply]
   constructor <;> intro h <;> linarith
 

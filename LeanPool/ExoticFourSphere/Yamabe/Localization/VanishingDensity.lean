@@ -19,6 +19,7 @@ open scoped Yamabe.NormedInstances
 
 venues X E
 
+/-- The density component with `spin`. -/
 inductive DensityComponent
 | spin | sd | asd
 

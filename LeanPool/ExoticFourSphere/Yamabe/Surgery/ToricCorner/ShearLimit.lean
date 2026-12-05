@@ -25,6 +25,7 @@ variable {E F G : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
 
+/-- The jet eq with `val`, `common`. -/
 structure JetEq (f g : E → F) (x : E) : Prop where
   val : f x = g x
   common : ∃ T : E →L[ℝ] F, HasFDerivAt f T x ∧ HasFDerivAt g T x
@@ -123,6 +124,7 @@ open Filter Topology
 
 namespace Yamabe.Surgery.ToricCorner.Shear
 
+/-- Dev defined by `p 1 + A * p 0`. -/
 @[expose] public def dev (A : ℝ) (p : Vec) : ℝ := p 1 + A * p 0
 
 @[expose] public def cutoff (ρ : ℝ) (p : Vec) : ℝ :=
@@ -181,7 +183,7 @@ private theorem family_zero (hb : b ∈ box) : family (0,b) =ᶠ[𝓝 1] cusp :=
 
 private theorem family_near (hb : b ∈ box) (hC : CuspLaw C) (hε : 0 < ε) :
     ∀ᶠ z in 𝓝 ((0:ℝ),b), disp z.1 z.2.1 1 ≠ 0 ∧
-      Bounds (family z) 1 (C+1) 1 1 ∧ SmallDefects (family z) 1 ε := by
+      Bounds (family z) 1 (C + 1) 1 1 ∧ SmallDefects (family z) 1 ε := by
   obtain ⟨hbound,ht⟩ := hC 1 zero_lt_one zero_lt_one
   have hm := Bounds.stability (x := ((0,b),1))
     (hbound.congr (family_zero hb)) (ht.congr (family_zero hb))
@@ -231,7 +233,7 @@ private theorem family_jet {σ : ℝ → ℝ} (hs : 0 < b.1) (hne : disp A b.1 1
   have hj : JetEq (slopeModel A b) σ (dev A 1) := by
     rw [dev_one]
     apply JetEq.of_deriv ((slopeModel_one _ _).trans hv) _ hd
-    simpa only [mul_one] using! (((hasDerivAt_id' (1+A)).sub_const (1+A)).const_mul
+    simpa only [mul_one] using! (((hasDerivAt_id' (1 + A)).sub_const (1 + A)).const_mul
       b.2.1).const_add b.1
   let f (z : ℝ × Vec) := recipe A z.1 (cutoff b.2.2 z.2) 1 z.2
   have hf : ContDiffAt ℝ ∞ f (b.1,1) :=
@@ -246,13 +248,13 @@ of the pitch at the point are restricted. -/
 public theorem model_stability (hC : CuspLaw C) (hε : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ ∀ (A : ℝ) (σ : ℝ → ℝ) (t ρ : ℝ), |A| < η →
       σ (1+A) ∈ Icc (1/(3 * ExceptionalProfile.cut)) (1/2) → HasDerivAt σ t (1+A) → t ∈ Icc 0 12 →
-      disp A (σ (1+A)) 1 ≠ 0 ∧
-      Bounds (model A σ ρ) 1 (C+1) 1 1 ∧ SmallDefects (model A σ ρ) 1 ε := by
+      disp A (σ (1 + A)) 1 ≠ 0 ∧
+      Bounds (model A σ ρ) 1 (C + 1) 1 1 ∧ SmallDefects (model A σ ρ) 1 ε := by
   obtain ⟨η,hη,h⟩ := tube fun _ hb => family_near hb hC hε
   refine ⟨η,hη,?_⟩
   intro A σ t ρ hA hs hd ht
   obtain ⟨ρ',hρ,he⟩ := clamp_cutoff ρ
-  let b : Params := (σ (1+A), t, ρ')
+  let b : Params := (σ (1 + A), t, ρ')
   have hb : b ∈ box := ⟨hs,ht,hρ⟩
   obtain ⟨hne,hbound,htiny⟩ := h A hA b hb
   have hj := family_jet (pitch_pos hb) hne rfl hd

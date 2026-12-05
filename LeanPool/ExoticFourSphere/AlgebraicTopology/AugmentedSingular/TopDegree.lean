@@ -24,18 +24,19 @@ universe u v
 variable {k : Type u} [CommRing k] {X : Type v} [TopologicalSpace X]
  {K : Set X} {x y : X} {n m : ℕ} {z : ChainGroup k X n}
 
+/-- The relative to empty is `(awayFrom k (Set.univ : Set X)).quotientMap`. -/
 abbrev relativeToEmpty (X : Type v) [TopologicalSpace X] : (chain k X).Hom
     (relativeComplex k (Set.univ : Set X)) := (awayFrom k (Set.univ : Set X)).quotientMap
-lemma eq_zero_of_empty_support {y : ChainGroup k X n} (h : 0<n)
+lemma eq_zero_of_empty_support {y : ChainGroup k X n} (h : 0 < n)
     (e : y ∈ (awayFrom k Set.univ).S) : y = 0 := by
  cases n with
  | zero => omega
  | succ n => exact (vanish_empty y).mp (by simpa only [awayFrom, compl_univ] using! e)
-lemma boundary_of_relative_empty (h : 0<n) (e : (awayFrom k Set.univ).RelativeBoundary z) :
+lemma boundary_of_relative_empty (h : 0 < n) (e : (awayFrom k Set.univ).RelativeBoundary z) :
     (chain k X).IsBoundary z := by
  obtain ⟨y, H⟩ := relativeBoundary_iff_exists_primitive.mp e; exact ⟨y,
    sub_eq_zero.mp (eq_zero_of_empty_support h H)⟩
-lemma bijective_relativeToEmpty (h : 1<n) : Bijective
+lemma bijective_relativeToEmpty (h : 1 < n) : Bijective
     ((relativeToEmpty (k := k) X).homologyMap n) := by
  refine ⟨(relativeToEmpty X).injective_iff.mpr (fun x _ E => boundary_of_relative_empty (by
    omega) E), (relativeToEmpty X).surjective_iff.mpr ?_⟩
@@ -49,12 +50,12 @@ lemma bijective_relativeToEmpty (h : 1<n) : Bijective
 
 variable [T2Space X] (P : EuclideanAtlas X m) [CompactSpace X]
 include P
-lemma vanishes_above_dimension (e : m+1<n) : (chain k X).Vanishes n := by
- rw [(relativeToEmpty (k := k) X).vanishes_iff (bijective_relativeToEmpty (by omega : 1<n)),
+lemma vanishes_above_dimension (e : m + 1 < n) : (chain k X).Vanishes n := by
+ rw [(relativeToEmpty (k := k) X).vanishes_iff (bijective_relativeToEmpty (by omega : 1 < n)),
    relativeClass_vanishes]
  exact fun _ c => LocallyDetectsBoundaries.vanish (Frame.hasLocalOrientationModule P) e c
    (detects_compact P isCompact_univ)
-lemma isBoundary_of_one_stalk {x : X} (hx : (awayFrom k Set.univ).RelativeCycle z) (h : m<n)
+lemma isBoundary_of_one_stalk {x : X} (hx : (awayFrom k Set.univ).RelativeCycle z) (h : m < n)
     (p : (awayFrom k {x}).RelativeBoundary z) [PreconnectedSpace X] :
     (awayFrom k Set.univ).RelativeBoundary z := by
  let T := {x | (awayFrom k {x}).RelativeBoundary z}
@@ -77,7 +78,7 @@ lemma isBoundary_of_one_stalk {x : X} (hx : (awayFrom k Set.univ).RelativeCycle 
  exact detects_compact P isCompact_univ z h fun x _ => (show x ∈ T from l.symm ▸ Set.mem_univ x)
 
 variable [SimplyConnectedSpace X]
-lemma vanishes_below_top_degree (e : 0<m) : (chain k X).Vanishes m := by
+lemma vanishes_below_top_degree (e : 0 < m) : (chain k X).Vanishes m := by
  intro z h
  let x := Classical.arbitrary X
  let L := (EuclideanAtlas.orientationPatch P x (k := k)).primitiveEquiv h 0
@@ -86,7 +87,7 @@ lemma vanishes_below_top_degree (e : 0<m) : (chain k X).Vanishes m := by
    (relativeBoundary_iff_exists_primitive.mpr ⟨b, B⟩)
 
 theorem bijective_top_restriction (x : X) : Bijective
-    ((restrictionMap (k := k) (subset_univ {x})).homologyMap (m+1)) := by
+    ((restrictionMap (k := k) (subset_univ {x})).homologyMap (m + 1)) := by
  refine ⟨(restrictionMap _).injective_iff.mpr ?_, fun e =>?_⟩
  · intro e E h; obtain ⟨z, rfl⟩ := (awayFrom k Set.univ).exists_lift e; exact
    isBoundary_of_one_stalk P (x := x) E (by omega) h
@@ -94,13 +95,13 @@ theorem bijective_top_restriction (x : X) : Bijective
  exact ⟨zeroTorsorEquiv Set.univ a, (zeroTorsorEquiv_restrictClass ..).symm.trans ((congrArg
    (zeroTorsorEquiv (k := k) {x}) h).trans (Equiv.apply_symm_apply ..))⟩
 
-lemma bijective_orientation_map (e : 0<m) (x : X) : Bijective
-    ((awayFrom k {x}).quotientMap.homologyMap (m+1)) := by
+lemma bijective_orientation_map (e : 0 < m) (x : X) : Bijective
+    ((awayFrom k {x}).quotientMap.homologyMap (m + 1)) := by
  have h : (awayFrom k {x}).quotientMap = (relativeToEmpty (k := k) X).compose (restrictionMap
    (subset_univ {x})) := Hom.ext _ _ fun _ _ => rfl
  rw [h, Hom.homologyMap_comp]; exact (bijective_top_restriction P x).comp
    (bijective_relativeToEmpty (by omega))
-theorem top_homology_rank_one (e : 0<m) : Nonempty (augmentedHomology k X (m+1) ≃ₗ[k] k) := by
+theorem top_homology_rank_one (e : 0 < m) : Nonempty (augmentedHomology k X (m + 1) ≃ₗ[k] k) := by
  let x := Classical.arbitrary X; exact ((Frame.hasLocalOrientationModule P (k :=
    k) x).rank_one).map (fun L => (Hom.equiv _ (bijective_orientation_map P e x)).trans L)
 end AlgebraicTopology.AugmentedSingular.LocalHomology

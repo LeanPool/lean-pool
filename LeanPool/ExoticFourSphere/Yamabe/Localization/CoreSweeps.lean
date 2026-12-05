@@ -71,6 +71,7 @@ private lemma normal_le (w : E4) : ‖(channels w).1‖ ≤ ‖w‖ := by
 private lemma tangent_le (w : E4) : ‖(channels w).2‖ ≤ ‖w‖ :=
   max_le (Rn.norm_apply_le w 1) (Rn.norm_apply_le w 3)
 
+/-- The scale with `cPos`, `cLt`, `constant_ge_one`, `hPos`, `hLe`. -/
 structure Scale (c C h : ℝ) (M : TangentialFrame) : Prop where
   cPos : 0 < c
   cLt : c < 1
@@ -80,6 +81,7 @@ structure Scale (c C h : ℝ) (M : TangentialFrame) : Prop where
   upper : ‖M.toContinuousLinearMap‖ ≤ C * h
   lower : h * ‖M.symm.toContinuousLinearMap‖ ≤ C
 
+/-- Step defined by `c / (8 * C)`. -/
 def step (c C : ℝ) : ℝ := c / (8 * C)
 
 def box (c C h : ℝ) : Set E4 :=
@@ -115,7 +117,7 @@ lemma ball_tube {w : E4} (hw : w ∈ box c C h) :
     Metric.ball w (step c C * h) ⊆ tube c := by
   intro x hx
   rw [Metric.mem_ball, dist_eq_norm] at hx
-  have hd := (normal_le (x-w)).trans_lt (hx.trans_le q.radius_le)
+  have hd := (normal_le (x - w)).trans_lt (hx.trans_le q.radius_le)
   rw [map_sub, Prod.fst_sub] at hd
   change ‖(channels x).1‖ < c
   calc
@@ -131,7 +133,7 @@ private lemma tangent_close {w x y : E4} (hx : x ∈ Metric.ball w (step c C * h
   rw [dist_eq_norm] at hd
   rw [← map_sub, ← Prod.snd_sub, ← map_sub]
   calc
-    _ ≤ ‖M.symm.toContinuousLinearMap‖ * ‖(channels (x-y)).2‖ :=
+    _ ≤ ‖M.symm.toContinuousLinearMap‖ * ‖(channels (x - y)).2‖ :=
       M.symm.toContinuousLinearMap.le_opNorm _
     _ ≤ ‖M.symm.toContinuousLinearMap‖ * (step c C * h + step c C * h) := by
       gcongr
@@ -201,14 +203,14 @@ private lemma period_integer (M : TangentialFrame) {a b : ℝ}
   simp [coreMap, period, coreRaw, two_mul, ha, hb]
 
 private def start (M : TangentialFrame) (r x y z : ℝ) : E4 :=
-  channels.symm ((r : ℂ) * AddCircle.toCircle (((x/2 : ℝ) : UnitAddCircle)), M (x/2+y, z))
+  channels.symm ((r : ℂ) * AddCircle.toCircle (((x/2 : ℝ) : UnitAddCircle)), M (x/2 + y, z))
 
 private lemma start_normal (M : TangentialFrame) (r x y z : ℝ) :
     ‖(channels (start M r x y z)).1‖ = |r| := by
   simp [start]
 
 private lemma start_add (M : TangentialFrame) (r x y z a b : ℝ) :
-    start M r x y z + period M a b = start M r x (y+a) (z+b) := by
+    start M r x y z + period M a b = start M r x (y + a) (z + b) := by
   unfold start period
   rw [← map_add, Prod.mk_add_mk, add_zero, ← map_add, Prod.mk_add_mk, add_assoc]
 
@@ -229,11 +231,10 @@ private lemma core_start (M : TangentialFrame) {r : ℝ} (hr : r ∈ Ico (0 : �
     exact hr.2
   rw [coreMap_val M htube, DiskBundle.val_ann _ _ ⟨hr.1, hr.2.le⟩]
   simp [start, DiskBundle.markedPolar, DiskBundle.polar, Slope.nat]
-
   constructor
   · rw [mul_left_comm, ← Circle.coe_mul, ← AddCircle.toCircle_add,
       add_assoc, neg_add_cancel, add_zero]
-  · rw [show 2 * (x/2+y) = x + (y+y) by ring]
+  · rw [show 2 * (x/2 + y) = x + (y + y) by ring]
     simp [two_smul]
 
 lemma representative (u : UnitAddCircle) :
@@ -277,6 +278,7 @@ private lemma start_bound {x y z : ℝ} (hx : |x| ≤ 1) (hy : |y| ≤ 1) (hz : 
 
 end Scale
 
+/-- The straight is `(1 - p.1) • u + p.2 • v`. -/
 def straight (u v : E4) (p : ℝ × ℝ) : E4 :=
   (1 - p.1) • u + p.2 • v
 
@@ -302,9 +304,9 @@ theorem Scale.sweeps {c C h : ℝ} {M : TangentialFrame} (q : Scale c C h M) :
   have hv : ‖v‖ ≤ _ := q.period_bound ha hb
   refine ⟨u, v, hu, hv.trans (by linarith [norm_nonneg v]), ?_, ?_, ?_, ?_⟩
   · rintro ⟨s, t⟩ ⟨⟨hs, hs'⟩, ⟨ht, ht'⟩⟩
-    have h1 : |1-s| ≤ 1 := by rw [abs_of_nonneg (sub_nonneg.mpr hs')]; exact sub_le_self _ hs
+    have h1 : |1 - s| ≤ 1 := by rw [abs_of_nonneg (sub_nonneg.mpr hs')]; exact sub_le_self _ hs
     have h2 : |t| ≤ 1 := (abs_of_nonneg ht).trans_le ht'
-    change (1-s) • u + t • v ∈ _
+    change (1 - s) • u + t • v ∈ _
     constructor
     · apply (norm_add_le _ _).trans
       rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
@@ -339,13 +341,18 @@ open Filter Set Topology
 open Manifolds TorusCap
 open scoped Yamabe.NormedInstances
 
+/--
+The end pre is `(w 0, ![(w 1 : UnitAddCircle), (w 2 : UnitAddCircle), (w 3 : UnitAddCircle)])`.
+-/
 def endPre (w : E4) : ℝ × Tor3 :=
   (w 0, ![(w 1 : UnitAddCircle), (w 2 : UnitAddCircle), (w 3 : UnitAddCircle)])
 
 def endCover (p : Slope) : E4 → DiskBundle :=
   DiskBundle.ann p ∘ endPre
 
+/-- The subset of `w` satisfying `w 0 ∈ Icc 0 1`. -/
 def endDom : Set E4 := {w | w 0 ∈ Icc 0 1}
+/-- The closed ball given by `Metric.closedBall 0 4 ∩ endDom`. -/
 def endBox : Set E4 := Metric.closedBall 0 4 ∩ endDom
 
 theorem endBox_compact : IsCompact endBox :=
@@ -408,6 +415,7 @@ open Filter Set Topology
 open Manifolds TorusCap
 open scoped Yamabe.NormedInstances
 
+/-- Abbreviation for `Icc 0 1 ×ˢ Icc 0 1`. -/
 abbrev square : Set (ℝ × ℝ) := Icc 0 1 ×ˢ Icc 0 1
 
 /-- Homotopies from short loops to core powers with bounded cost density. -/
@@ -457,7 +465,6 @@ theorem Sweeps.boundedHomotopies {p : Slope} {r : ℝ} {θ : Solder DiskBundle E
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     diff_straight u v hx, diff_straight u v hx]
   simp only [zero_smul, add_zero, neg_zero, zero_add, one_smul, neg_smul]
-
   apply le_trans _ (cost _ (box hx))
   have h₁ := speed _ (box hx) (-u) ((norm_neg u).trans_le hu)
   have h₂ := speed _ (box hx) v hv
@@ -544,6 +551,7 @@ lemma slice_one (p : Slope) :
   rw [Tube.centralSlice, DiskBundle.tube_emb]
   simp [DiskBundle.reverseRadius, slice]
 
+/-- The smooth annulus condition `SmoothOn ⊤ (DiskBundle.ann p) (Icc 0 1 ×ˢ univ)`. -/
 abbrev SmoothAnnulus (p : Slope) : Prop :=
   SmoothOn ⊤ (DiskBundle.ann p) (Icc 0 1 ×ˢ univ)
 
@@ -629,6 +637,7 @@ open Monopole
 
 variable {X : MeasuredManifold.{0} E4}
 
+/-- The attached with `radius`. -/
 structure Attached (p : Slope) (r : ℝ) (c : TorusAnnulus X)
     (j : DiskBundle → X) (θ : Solder DiskBundle E4) : Prop where
   radius : r ∈ Icc 0 1
@@ -636,6 +645,10 @@ structure Attached (p : Slope) (r : ℝ) (c : TorusAnnulus X)
   shift (y v) : θ.pull (slice p r) y v =
     SO4.val (DiskBundle.shift p (y 1)) (c.coframe (c.innerRadius, y) (0, v))
 
+/--
+The condition
+`∃ (r : ℝ) (c : TorusAnnulus X), c.Valid o b R ∧ Attached p r c j θ ∧ BoundedHomotopies p r θ d δ`.
+-/
 def CoreConnection (p : Slope) (o : Orientation X) (b : HybridGeometry X) (R : ℝ)
     (j : DiskBundle → X) (θ : Solder DiskBundle E4) (d : DiskBundle → ℝ) (δ : ℝ) : Prop :=
   ∃ (r : ℝ) (c : TorusAnnulus X),

@@ -27,6 +27,7 @@ variable {M : Type*} [TopologicalSpace M]
 the identity
 (this will be a separate condition). -/
 structure AmbientIsotopy (M : Type*) [TopologicalSpace M] where
+  /-- The move of `AmbientIsotopy`, with type `M ≃ₜ M`. -/
   move (t : I) : M ≃ₜ M
   continuous_forward : Continuous fun z : M × I => move z.2 z.1
   continuous_inverse : Continuous fun z : M × I => (move z.2).symm z.1

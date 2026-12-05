@@ -22,9 +22,12 @@ namespace DifferentialTopology.Handles.WhitneyDisk
 variable {M : Type}
  [TopologicalSpace M] [SmoothRetract M]
 
+/-- Abbreviation for `Aᶜ ∩ Bᶜ`. -/
 abbrev commonExterior (A B : Set M) := Aᶜ ∩ Bᶜ
+/-- Abbreviation for `q '' commonExterior A B`. -/
 abbrev exteriorImage (A B : Set M) (q : M → complexTwoSpace) := q '' commonExterior A B
 
+/-- The sheet pair with `firstClosed`, `secondClosed`, `subset`, `diffeoOn`, `inessential`. -/
 structure SheetPair (A B D : Set M) (q : M → complexTwoSpace) : Prop where
  firstClosed : IsClosed A
  secondClosed : IsClosed B
@@ -54,7 +57,7 @@ end SheetPair
 structure FramedNeighborhood (A B D : Set M) (q : M → complexTwoSpace)
     (J : N → complexTwoSpace → M) (r : ℝ) (U : Set complexTwoSpace) : Prop where
  sheets : SheetPair A B D q
- radius_pos : 0<r
+ radius_pos : 0 < r
  containsCollar : truncatedBigon r ⊆ U
  openDomain : IsOpen U
  compatible : SheetNeighborhood A B D J U
@@ -144,6 +147,7 @@ lemma diffeoOn_collar_subset (K : Set complexTwoSpace) (e : K ⊆ openCollar r) 
 lemma mapsTo_collar : MapsTo (scaledDiskChart r) attachingCircle (openCollar r) := fun _ d =>
   (scaledDiskChart_openCollar h.radius_pos).mpr ⟨(attachingCircle_iff.mp d).1.ge,
     (attachingCircle_iff.mp d).2⟩
+/-- The boundary circle used in `FramedNeighborhood`, with type `FramedCircle`. -/
 def boundaryCircle : FramedCircle :=
     ⟨q ∘ J i ∘ scaledDiskChart r, (diffeoOn_scaledDiskChart h.radius_pos attachingCircle).join
       (h.diffeoOn_collar_subset i _ Subset.rfl) h.mapsTo_collar, h.nullFrameLoop i⟩
@@ -165,7 +169,7 @@ lemma outerRegion_eq_image :
  exact (image_comp (q ∘ J i) _ _).symm
 
 lemma mem_collar_image_iff {z} (x : scaledDiskChart r z ∈ openCollar r) :
-   ∀ᶠy in 𝓝 z,(h.boundaryCircle i).chart y∈(q∘J i) '' openCollar r↔1≤‖y.1‖∧y.2=0:=by
+   ∀ᶠy in 𝓝 z,(h.boundaryCircle i).chart y∈(q∘J i) '' openCollar r↔1≤‖y.1‖∧y.2 = 0:=by
  filter_upwards[((diffeoOn_scaledDiskChart h.radius_pos univ).smoothAt _
    trivial).continuousAt.eventually
       ((isOpen_modelExterior h.openDomain).eventually_mem <| h.collar_subset_modelExterior x)]

@@ -36,6 +36,7 @@ def fiberRescaling (p : C.sites) : OpenSolidTorus → OpenSolidTorus :=
  simp
 
 -- for solid teeth, decode in pod
+/-- Complex coordinates defined by `squareHomeomorph.symm.prodCongr`. -/
 def complexCoordinates: OpenSolidTorus ≃ₜ ℂ×SquareBoundary:=squareHomeomorph.symm.prodCongr
     (Homeomorph.refl _)
 lemma baseRescaling_small (p : C.sites) {x : OpenSolidTorus} (u : x ∈ solid) :
@@ -107,8 +108,10 @@ def parentGraph : CompactGraph (parentReplacement o).drilledTorus (outerBoundary
     (by rw [image_comp, skim_floor, baseChart, prodMap_image_prod, image_id]; rfl)
     ((city_inj C).comp complexCoordinates.injective.injOn b)
 
+/-- The parent boundary is `(parentReplacement o).e p (circlePoint (o p x), y)`. -/
 def parentBoundary (p : C.sites) (x y : SquareBoundary) : OpenSolidTorus :=
     (parentReplacement o).e p (circlePoint (o p x), y)
+/-- The child boundary point is `(C.planeInclusion (p.val.parametrize (circleEquiv x).val), y)`. -/
 def childBoundaryPoint {C : HandleSites} (p : C.sites) (x y : SquareBoundary) :
     boundaryProduct C := (C.planeInclusion (p.val.parametrize (circleEquiv x).val), y)
 lemma child_boundary_map (p : C.sites) (x y) : (parentGraph o).rel (parentBoundary o p x y)

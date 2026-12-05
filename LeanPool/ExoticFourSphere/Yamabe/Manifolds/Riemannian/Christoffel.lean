@@ -82,6 +82,7 @@ def ricciWithin (g : Riemannian X) (s : Set X) (x : X) : Gram E :=
 /-- Abbreviation for `g.ricciWithin univ`. -/
 abbrev ricci (g : Riemannian X) := g.ricciWithin univ
 
+/-- The scalar within is `(g x).trace (g.ricciWithin s x)`. -/
 @[irreducible]
 def scalarWithin (g : Riemannian X) (s : Set X) (x : X) : ℝ :=
   (g x).trace (g.ricciWithin s x)

@@ -20,14 +20,18 @@ open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
 open scoped ContDiff unitInterval
 
 variable (C : HandleSites) (t : FramedSurface) {P : Set unitCircle}
+/-- Abbreviation for `ℝ × (unitCircle × ℂ)`. -/
 abbrev polarStrip := ℝ × (unitCircle × ℂ)
+/-- Polar map defined by `(ray z.2.1 z.1, z.2.2)`. -/
 def polarMap (z : polarStrip) : complexTwoSpace := (ray z.2.1 z.1, z.2.2)
+/-- Complementary directions defined by `Pᶜ ×ˢ {0}`. -/
 def complementaryDirections (P : Set unitCircle) : Set (unitCircle × ℂ) := Pᶜ ×ˢ {0}
+/-- Radial parameters defined by `Ioc (0 : ℝ) 1 ×ˢ complementaryDirections P`. -/
 def radialParameters (P : Set unitCircle) := Ioc (0 : ℝ) 1 ×ˢ complementaryDirections P
 
-lemma polarMap_diffeoOn : DiffeoOn polarMap {p|0<p.1} := by
+lemma polarMap_diffeoOn : DiffeoOn polarMap {p|0 < p.1} := by
    let g : complexTwoSpace → polarStrip := fun x => (‖x.1‖, radialDirection x.1, x.2)
-   have u (z : polarStrip) (v : 0<z.1) : g (polarMap z) = z :=
+   have u (z : polarStrip) (v : 0 < z.1) : g (polarMap z) = z :=
       Prod.ext (norm_fromPolar (q := (z.2.1, z.1)) v.le) (Prod.ext (radialDirection_fromPolar (q
         := (z.2.1, z.1)) v) rfl)
    refine ⟨?_, LeftInvOn.injOn (f₁' := g) (fun _ v => u _ v)⟩
@@ -38,6 +42,7 @@ lemma polarMap_diffeoOn : DiffeoOn polarMap {p|0<p.1} := by
       (continuousAt_fst.eventually (lt_mem_nhds v)).mono u⟩).localDiffeoAt_of_dim_eq
      (by simp [localDim_split, size_unitCircle, localDim_eq_finrank])
 
+/-- Spine defined by `radialImages C P ∪ C.axisCircles`. -/
 def spine (P : Set unitCircle) := radialImages C P ∪ C.axisCircles
 lemma spine_subset_surface (P) : spine C P ⊆ C.surface :=
     union_subset (radialImages_subset_surface ..)
@@ -46,7 +51,9 @@ lemma spine_subset_surface (P) : spine C P ⊆ C.surface :=
 lemma isCompact_spine (f : P.Finite) : IsCompact (spine C P) :=
  (isCompact_radialImages C f).union C.isCompact_axisCircles
 
+/-- Thickened chart defined by `Prod.map C.extendedPlaneChart id ∘ polarMap`. -/
 def thickenedChart := Prod.map C.extendedPlaneChart id ∘ polarMap
+/-- Contains site directions defined by `radialDirection '' C.siteCenters ⊆ P`. -/
 def ContainsSiteDirections (P : Set unitCircle) := radialDirection '' C.siteCenters ⊆ P
 
 lemma thickenedChart_avoids_spine (v : ContainsSiteDirections C P) {z} (i

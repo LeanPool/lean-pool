@@ -51,6 +51,7 @@ lemma arg_markedPolar (p : Slope) {v : ℝ × Tor3} (h : 0 < v.1) :
     arg (markedPolar p v).1 = -v.2 1 :=
   arg_mul_toCircle _ h
 
+/-- The uncyl is `(radius w, ![w.2.1 + p.nat • arg w.1, -arg w.1, w.2.2])`. -/
 def uncyl (p : Slope) (w : ℂ × CoreTorus) : ℝ × Tor3 :=
   (radius w, ![w.2.1 + p.nat • arg w.1, -arg w.1, w.2.2])
 

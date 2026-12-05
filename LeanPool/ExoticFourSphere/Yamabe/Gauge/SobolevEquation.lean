@@ -178,7 +178,7 @@ private lemma theta_fam (hq : Equation.RegularFamily B.rotationBundle q) :
 omit [CompactSpace X] in
 private lemma principal_mix (hq : Equation.RegularFamily B.rotationBundle q)
     (hA : B.adjointGaugeBundle.ConnectionFamily ⊤ A) (h : B.configDifferences.MixedSection n
-      (m+1) z t p) :
+      (m + 1) z t p) :
     B.equationTarget.MixedSection n m (fun s => principalOp B (q s).solderForm (A s) (z s)) t p :=
   (isOpFamily_principal (bundle_good B) (theta_fam B hq) hA).mix
     (config_good B) (out_good B) (mem_univ t) h
@@ -258,18 +258,18 @@ theorem mixedSection_rest (hq : Equation.RegularFamily B.rotationBundle q)
       z t p) :
     B.equationTarget.MixedSection n m (fun s => lowerOrder B (q s) (A s) (z s)) t p := by
   let d (s : T) := referenceConfig B - Configuration.pair (A s) 0
-  have hd : B.configDifferences.MixedSection n (m+1) d t p :=
-    (center_mix B (m+1) (default_fam B)).sub (center_mix B (m+1) hA)
+  have hd : B.configDifferences.MixedSection n (m + 1) d t p :=
+    (center_mix B (m + 1) (default_fam B)).sub (center_mix B (m + 1) hA)
   have hdz : B.configDifferences.MixedSection n m (fun s => d s + z s) t p :=
     (hd.lower (Nat.le_succ m)).add hz
   refine Bundle.MixedSection.congr ((principal_mix B m hq hA hd).add (zero_mix B m hq hA hdz)) ?_
-  filter_upwards [eventually_VA B (m+1) hd, eventually_VA B m hz] with w hd' hz'
+  filter_upwards [eventually_VA B (m + 1) hd, eventually_VA B m hz] with w hd' hz'
   exact rest_apply B (c_slice B hA w.1) hd' hz' (add_sub_cancel _ _)
 
 omit [CompactSpace X] in
 /-- The full operator loses one derivative. -/
 theorem mixedSection_op (hq : Equation.RegularFamily B.rotationBundle q)
-    (hc : B.MixedConfig n (m+1) c t p) :
+    (hc : B.MixedConfig n (m + 1) c t p) :
     B.equationTarget.MixedSection n m (fun s => (q s).operator B (c s)) t p := by
   have hz := xMixW_iff_vMixW.mp hc
   refine Bundle.MixedSection.congr ((principal_mix B m hq (default_fam B) hz).add
@@ -315,7 +315,7 @@ open scoped ContDiff
 -- Pass from the local mixed regularity criterion to the global statement, simultaneously
 -- identifying the section values and proving smoothness as a map into YC.
 private lemma Q_fam {q : T → Equation X} (hq : Equation.RegularFamily B.rotationBundle q)
-    {x : T → ConfigurationSpace B (m+1)} (hx : Smooth ⊤ x) :
+    {x : T → ConfigurationSpace B (m + 1)} (hx : Smooth ⊤ x) :
     Smooth ⊤ (fun t => monopoleMap B (q t) m (x t)) ∧
       ∀ t, (monopoleMap B (q t) m (x t)).val = (q t).operator B (configuration (x t)) := by
   simp only [Q_def]
@@ -336,7 +336,7 @@ private lemma Rest_fam {q : T → Equation X} (hq : Equation.RegularFamily B.rot
 
 theorem smooth_Q {q : T → Equation X}
     (hq : Equation.RegularFamily B.rotationBundle q) :
-    Smooth ⊤ (fun z : T × ConfigurationSpace B (m+1) => monopoleMap B (q z.1) m z.2) :=
+    Smooth ⊤ (fun z : T × ConfigurationSpace B (m + 1) => monopoleMap B (q z.1) m z.2) :=
   (Q_fam B m (hq.comp smooth_fst (rot_good B)) smooth_snd).1
 
 theorem smooth_Rest {q : T → Equation X}
@@ -355,7 +355,7 @@ private lemma eqfam_const (hq : q.RegularBackground B.rotationBundle) :
     Equation.RegularFamily B.rotationBundle (fun _ : T => q) :=
   hq.regularFamily_aux (rot_good B)
 
-theorem Q_val (hq : q.RegularBackground B.rotationBundle) (x : ConfigurationSpace B (m+1)) :
+theorem Q_val (hq : q.RegularBackground B.rotationBundle) (x : ConfigurationSpace B (m + 1)) :
     (monopoleMap B q m x).val = q.operator B (configuration x) :=
   (Q_fam B m (eqfam_const B hq) smooth_id).2 x
 
@@ -364,7 +364,7 @@ theorem contDiff_Q (hq : q.RegularBackground B.rotationBundle) :
   (Q_fam B m (eqfam_const B hq) smooth_id).1.contDiff
 
 theorem Q_eq_zero_iff (hq : q.RegularBackground B.rotationBundle)
-    (x : ConfigurationSpace B (m+1)) :
+    (x : ConfigurationSpace B (m + 1)) :
     monopoleMap B q m x = 0 ↔ q.operator B (configuration x) = 0 := by
   rw [← Q_val B m hq]
   exact HilbertSections.val_injective.eq_iff.symm
@@ -383,26 +383,26 @@ theorem contDiff_Rest (hq : q.RegularBackground B.rotationBundle)
 
 private lemma Principal_val (hq : q.RegularBackground B.rotationBundle)
     (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
-    (x : ConfigurationSpace B (m+1)) :
+    (x : ConfigurationSpace B (m + 1)) :
     (Principal B q.solderForm A m x).val = principalOp B q.solderForm A x.val :=
   funext (Principal_apply (bundle_good B) (theta_solder B hq) hA x)
 
 theorem Q_sub_Principal (hq : q.RegularBackground B.rotationBundle)
     (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
-    (x : ConfigurationSpace B (m+1)) :
+    (x : ConfigurationSpace B (m + 1)) :
     monopoleMap B q m x - Principal B q.solderForm A m x =
-      B.equationTarget.lower (m+1) m (sobolevLowerOrder B q A (m+1) x) := by
+      B.equationTarget.lower (m + 1) m (sobolevLowerOrder B q A (m + 1) x) := by
   apply HilbertSections.val_injective
   rw [HilbertSections.val_sub, Q_val B m hq, Principal_val B m hq hA,
-    Bundle.lower_val (out_good B) (Nat.le_succ m), Rest_val B (m+1) hq hA, lowerOrder, config_eq]
+    Bundle.lower_val (out_good B) (Nat.le_succ m), Rest_val B (m + 1) hq hA, lowerOrder, config_eq]
 
 theorem compact_fderiv_Q_sub_Principal
     (hq : q.RegularBackground B.rotationBundle)
-    (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A) (x : ConfigurationSpace B (m+1)) :
+    (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A) (x : ConfigurationSpace B (m + 1)) :
     IsCompactOperator ⇑(fderiv ℝ (monopoleMap B q m) x - Principal B q.solderForm A m) :=
   compact_of_remainder
     ((contDiff_Q B m hq).differentiable (by simp) x)
-    ((contDiff_Rest B (m+1) hq hA).differentiable (by simp) x)
+    ((contDiff_Rest B (m + 1) hq hA).differentiable (by simp) x)
     (Bundle.compact_lower (out_good B) (Nat.lt_succ_self m))
     (Q_sub_Principal B m hq hA)
 
@@ -414,7 +414,7 @@ private lemma x_val_smoothSection (x : ConfigurationSpace B m) :
     exact_mod_cast (show 1 + 4 ≤ m from le_trans (by decide) (high_order m)))
 
 theorem fderiv_Q_val (hq : q.RegularBackground B.rotationBundle) (x y
-  : ConfigurationSpace B (m+1)) :
+  : ConfigurationSpace B (m + 1)) :
     (fderiv ℝ (monopoleMap B q m) x y).val = q.linearization B (configuration x) y.val := by
   -- Identify both sides at p by computing the derivative along x + t y.
   refine fderiv_val ((contDiff_Q B m hq).differentiable (by simp) x) fun p => ?_
@@ -422,13 +422,13 @@ theorem fderiv_Q_val (hq : q.RegularBackground B.rotationBundle) (x y
   exact Equation.hasDerivAt_operatorWithin (Set.mem_univ p) uniqueDiffOnLeaves_univ (bundle_good
     B p)
     (Bundle.SmoothConfigWithin.of_le (xSm_cfg x p) (by decide))
-    (x_val_smoothSection B (m+1) y p) (diff_rx B hq p _)
+    (x_val_smoothSection B (m + 1) y p) (diff_rx B hq p _)
 
 theorem fderiv_Q_eq_Principal
     (hq : q.RegularBackground B.rotationBundle) (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
     (hα : q.rotationConnection = q.solderForm.leviCivita B.rotationBundle) (hr : ∀ p,
       fderiv ℝ (q.prescription p) 0 = 0)
-    (x : ConfigurationSpace B (m+1)) (hx : configuration x = Configuration.pair A 0) :
+    (x : ConfigurationSpace B (m + 1)) (hx : configuration x = Configuration.pair A 0) :
     fderiv ℝ (monopoleMap B q m) x = Principal B q.solderForm A m := by
   apply ContinuousLinearMap.ext; intro y
   apply HilbertSections.val_injective
@@ -443,8 +443,8 @@ theorem fderiv_Q_eq_Principal
 /-! ## Equivariance -/
 
 theorem Q_act (hq : q.RegularBackground B.rotationBundle)
-    (g : SobolevGaugeGroup B (m+2)) (x : ConfigurationSpace B (m+1)) :
-    monopoleMap B q m ((configurationAction B (m+1)).act g x) = (outputRepresentation B m).lin g
+    (g : SobolevGaugeGroup B (m + 2)) (x : ConfigurationSpace B (m + 1)) :
+    monopoleMap B q m ((configurationAction B (m + 1)).act g x) = (outputRepresentation B m).lin g
       (monopoleMap B q m x) := by
   apply HilbertSections.val_injective
   rw [outputRepresentation_lin, Q_val B m hq, Q_val B m hq, config_configurationAction_act]

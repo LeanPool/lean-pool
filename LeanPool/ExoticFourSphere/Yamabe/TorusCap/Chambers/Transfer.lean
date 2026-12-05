@@ -126,7 +126,7 @@ def Crossing.check (c : Crossing) (x : Fin (c.n + 1) → Sample) : Bool :=
 
 inductive Instruction (m : ℕ)
   | leaf (z : Sample)
-  | wall (c : Crossing) (k : Fin (c.n+1)) (rows : Fin (c.n+1) → Fin m)
+  | wall (c : Crossing) (k : Fin (c.n + 1)) (rows : Fin (c.n + 1) → Fin m)
 
 def Instruction.check {m : ℕ} (x : Fin m → Sample) (i : Fin m) : Instruction m → Bool
   | .leaf z => z.initial && (x i).incident z
@@ -460,7 +460,7 @@ theorem plus_true (k : Fin (c.n + 1)) (x : Sample) (hx : x.inside = true)
 
 theorem wallLaw (d : Chamber → Option ℕ)
     (wall : ∀ w : Wall, WallLaw (fun k => d (w.sector k)))
-    (x : Fin (c.n+1) → Sample) (hx : ∀ k, (x k).inside = true) (h : c.check x = true) :
+    (x : Fin (c.n + 1) → Sample) (hx : ∀ k, (x k).inside = true) (h : c.check x = true) :
     WallLaw (fun k => d ((x k).chamber (hx k))) := by
   simp only [check, axial, constValue, moving, Bool.and_eq_true, Bool.or_eq_true,
     allFin_true, anyFin_true, beq_iff_eq, bne_iff_ne] at h

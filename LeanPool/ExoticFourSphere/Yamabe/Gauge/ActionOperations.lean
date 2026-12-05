@@ -58,6 +58,9 @@ def prod : SmoothRepresentation G (E × F) where
       exact (smooth_prodMap.comp (ρ.smooth_lin.prodMk σ.smooth_lin)).prodMk
         (smooth_prodMap.comp (ρ.smooth_pair.snd.prodMk σ.smooth_pair.snd)) }
 
+/--
+The external used in `SmoothRepresentation`, with type `SmoothRepresentation (G × H) (E × F)`.
+-/
 def external (σ : SmoothRepresentation H F) : SmoothRepresentation (G × H) (E × F) :=
   (ρ.pull ⟨MonoidHom.fst G H, smooth_fst⟩).prod (σ.pull ⟨MonoidHom.snd G H, smooth_snd⟩)
 

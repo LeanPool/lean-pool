@@ -97,7 +97,7 @@ public theorem strip {C ε : ℝ} (hC : CuspLaw C) (hε : 0 < ε) :
         * w (a.ax p) →
       |a.amt * p 0 / p 1| < η →
       disp a.amt (w (a.ax p)) p ≠ 0 ∧
-      Bounds (rayField a w r) p (C+1) (max (p 0) (w (a.ax p))) (p 1) ∧
+      Bounds (rayField a w r) p (C + 1) (max (p 0) (w (a.ax p))) (p 1) ∧
       SmallDefects (rayField a w r) p ε := by
   obtain ⟨η,hη,h⟩ := model_stability hC hε
   refine ⟨min η (1/2), lt_min hη (by norm_num), min_le_right .., ?_⟩
@@ -127,7 +127,7 @@ public theorem strip {C ε : ℝ} (hC : CuspLaw C) (hε : 0 < ε) :
     exact ⟨(div_le_div_iff₀ (mul_pos (by norm_num) cut_pos) hx).mpr
       (by linarith only [hhi]), (div_le_iff₀ hx).mpr (by linarith only [hsx])⟩
   obtain ⟨ha,ha'⟩ := lt_min_iff.mp haspect
-  obtain ⟨t,ht,hd⟩ := pitch_deriv (y := y) (u := 1+A) hw hx
+  obtain ⟨t,ht,hd⟩ := pitch_deriv (y := y) (u := 1 + A) hw hx
     (by linarith only [(abs_lt.mp ha').1]) (hb.2.trans (by norm_num))
   obtain ⟨hn, hbound, htiny⟩ := h A σ t (r*y) ha hb hd ht
   have hne : disp a.amt s p ≠ 0 := by

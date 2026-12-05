@@ -69,6 +69,7 @@ structure Matches (c : TorusAnnulus X) (t : Tube X Tor3) : Prop where
 
 variable [TopologicalSpace X] [Space X] [Model X E4]
 
+/-- The valid with `innerRadius_pos`, `innerRadius_le`, `log_le`, `so`, `inj`. -/
 structure Valid (c : TorusAnnulus X) (o : Orientation X) (b : HybridGeometry X) (R : ℝ) : Prop where
   innerRadius_pos : 0 < c.innerRadius
   innerRadius_le : c.innerRadius ≤ c.outerRadius / 2

@@ -38,6 +38,7 @@ open scoped ENNReal
 
 theorem width_pos : 0 < width := by norm_num [Klein.width]
 
+/-- The `μ` construction used in `Hardy`, with type `Measure Pants`. -/
 def μ : Measure Pants := Pants.metric.volumeMeasure.restrict (interior Pants.core)
 
 theorem ae_interior : ∀ᵐ x ∂μ, x ∈ interior Pants.core :=
@@ -118,15 +119,25 @@ variable (X)
 estimate applies and the seam steps are affine in cuff coordinates.
 `A` dominates the bridge constants. -/
 structure TransferGeometry where
+  /-- C of `TransferGeometry`, of type `ℝ`. -/
   C : ℝ
+  /-- A of `TransferGeometry`, of type `ℝ`. -/
   A : ℝ
+  /-- R of `TransferGeometry`, of type `ℝ`. -/
   r : ℝ
+  /-- R of `TransferGeometry`, of type `ℝ`. -/
   R : ℝ
+  /-- O of `TransferGeometry`, of type `Orientation X`. -/
   o : Orientation X
+  /-- G of `TransferGeometry`, of type `Riemannian X`. -/
   g : Riemannian X
+  /-- A of `TransferGeometry`, of type `X → TwistedAlmostKahler E`. -/
   a : X → TwistedAlmostKahler E
+  /-- The `ι` component of `TransferGeometry`, with type `blockManifold ≃ X`. -/
   ι : blockManifold ≃ X
+  /-- Wall of `TransferGeometry`, of type `Set X`. -/
   wall : Set X
+  /-- Differential of `TransferGeometry`, of type `ℝ`. -/
   d : ℝ
   valid (x : X) : TwistedAlmostKahler.Valid o g a x
   cut : HardyCutoff ι wall d g (fun x ↦ (a x).axis) C
@@ -142,6 +153,7 @@ namespace TransferGeometry
 
 variable (c : TransferGeometry X)
 
+/-- Abbreviation for `ToricCorner.thin c.R 1`. -/
 abbrev L : ℝ := ToricCorner.thin c.R 1
 
 omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -157,8 +169,10 @@ omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyC
 theorem r_width : c.r ≤ width :=
   c.rot.trans (by norm_num [Seam.rotLo, Klein.width])
 
+/-- Abbreviation for `cutMap c.ι`. -/
 abbrev q : BlockPoint → X := cutMap c.ι
 
+/-- Domain defined by `BlockPoint.core ∩ c.q ⁻¹' c.wallᶜ`. -/
 def domain : Set BlockPoint := BlockPoint.core ∩ c.q ⁻¹' c.wallᶜ
 
 section

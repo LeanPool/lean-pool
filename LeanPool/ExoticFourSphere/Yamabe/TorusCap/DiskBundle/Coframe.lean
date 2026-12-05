@@ -103,7 +103,7 @@ def d2 : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) :=
       E4.mk (d.d0 r * v 0) (d.d1 r * (v 1 + π * r * v 2)) w.1 w.2
     map_add' := by
       intro x y
-      have h : ((x+y) 2, (x+y) 3) = (x 2,x 3) + (y 2,y 3) := by rfl
+      have h : ((x + y) 2, (x + y) 3) = (x 2,x 3) + (y 2,y 3) := by rfl
       simp only [h, map_add]; ext i; fin_cases i <;> simp <;> ring
     map_smul' := by
       intro a x
@@ -142,6 +142,7 @@ def delta : Slope → ℝ
 
 variable (p : Slope)
 
+/-- The profile with `smooth`, `concave`. -/
 structure Profile (F : ℝ → ℝ) : Prop where
   smooth : ContDiff ℝ (⊤ : ℕ∞) F
   small {r} : r ≤ 1/100 → F r = 2 * π * r
@@ -164,6 +165,7 @@ def cigar (r : ℝ) : Radial where
   vol := 1
   frame := coreFrame p
 
+/-- The ambient is `(cigar p (radius w)).coframeMap w`. -/
 def ambient (w : ℂ × CoreTorus) : Vec →L[ℝ] E4 :=
   (cigar p (radius w)).coframeMap w
 

@@ -55,7 +55,9 @@ def glue : StarGlue BlockPoint where
     · exact ⟨.inr e, mapsTo_step e hx, (invLocalDiffeomorphismAt_step hx).left.self_of_nhds⟩
     · exact ⟨.inl e, mapsTo_stepInv e hx, (invLocalDiffeomorphismAt_stepInv hx).left.self_of_nhds⟩
 
+/-- Plus defined by `Sum.inl e`. -/
 def plus (e : Seam) : glue.Label := Sum.inl e
+/-- Minus defined by `Sum.inr e`. -/
 def minus (e : Seam) : glue.Label := Sum.inr e
 
 theorem smooth : ∀ l, ∀ x ∈ glue.d l, SmoothAt ⊤ (glue.f l) x := by

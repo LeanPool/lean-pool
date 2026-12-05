@@ -49,13 +49,13 @@ lemma frequencyWeight_conv {k m n : ι → ℤ}
         rw [mul_assoc _ (frequencyWeight (-s) m), ← frequencyWeight_add, neg_add_cancel,
           frequencyWeight_zero, mul_one]
       _ ≤ _ := by gcongr; exact le_add_of_nonneg_right (frequencyWeight_pos _ _).le
-  · have ratio : frequencyWeight (t-s) m ≤ frequencyWeight (t-s) n :=
+  · have ratio : frequencyWeight (t - s) m ≤ frequencyWeight (t - s) n :=
       Real.rpow_le_rpow_of_nonpos (by positivity) (by gcongr) (by linarith)
     calc
       _ ≤ _ := scale m (by linarith)
-      _ = (2:ℝ) ^ t * frequencyWeight (t-s) m * frequencyWeight s m := by
+      _ = (2:ℝ) ^ t * frequencyWeight (t - s) m * frequencyWeight s m := by
         rw [mul_assoc, ← frequencyWeight_add, sub_add_cancel]
-      _ ≤ (2:ℝ) ^ t * frequencyWeight (t-s) n * frequencyWeight s m := by gcongr
+      _ ≤ (2:ℝ) ^ t * frequencyWeight (t - s) n * frequencyWeight s m := by gcongr
       _ = (2:ℝ) ^ t * frequencyWeight (-s) n * frequencyWeight s m * frequencyWeight t n := by
         rw [sub_eq_add_neg, frequencyWeight_add]; ring
       _ ≤ _ := by gcongr; exact le_add_of_nonneg_left (frequencyWeight_pos _ _).le
@@ -188,17 +188,17 @@ lemma conv_exists
       ∀ a b k, HasSum (fun m => B (a.coef m) (b.coef (σ k m))) ((L a b).coef k) := by
   obtain ⟨K,h⟩ := conv_bound B hs ht hts σ hσ hσ' tri
   choose c hc bd using h
-  have h₁ a a' b : c (a+a') b = c a b + c a' b := by
+  have h₁ a a' b : c (a + a') b = c a b + c a' b := by
     ext k
-    apply (hc (a+a') b k).unique
+    apply (hc (a + a') b k).unique
     simpa using (hc a b k).add (hc a' b k)
   have h₂ (r : ℝ) a b : c (r • a) b = r • c a b := by
     ext k
     apply (hc (r • a) b k).unique
     simpa using (hc a b k).const_smul r
-  have h₃ a b b' : c a (b+b') = c a b + c a b' := by
+  have h₃ a b b' : c a (b + b') = c a b + c a b' := by
     ext k
-    apply (hc a (b+b') k).unique
+    apply (hc a (b + b') k).unique
     simpa using (hc a b k).add (hc a b' k)
   have h₄ (r : ℝ) a b : c a (r • b) = r • c a b := by
     ext k
@@ -212,19 +212,19 @@ lemma bilin_exists
     (hs : (Fintype.card ι : ℝ) / 2 < s) (ht : 0 ≤ t) (hts : t ≤ s) :
     ∃ L : Modes ι E s →L[ℝ] Modes ι F t →L[ℝ] Modes ι G t,
       ∀ a b k, HasSum (fun m => B (a.coef m)
-        ((2⁻¹:ℝ) • (b.coef (k-m) + b.coef (m-k) + b.coef (k+m) - b.coef (-(k+m)))))
+        ((2⁻¹:ℝ) • (b.coef (k - m) + b.coef (m - k) + b.coef (k + m) - b.coef (-(k + m)))))
         ((L a b).coef k) := by
-  have sub (k m : ι → ℤ) : ‖k‖ ≤ ‖m‖ + ‖k-m‖ := by
-    simpa using norm_add_le m (k-m)
-  have add (k m : ι → ℤ) : ‖k‖ ≤ ‖m‖ + ‖k+m‖ := by simpa using sub k (-m)
-  obtain ⟨L1,h1⟩ := conv_exists B hs ht hts (fun k m => k-m)
+  have sub (k m : ι → ℤ) : ‖k‖ ≤ ‖m‖ + ‖k - m‖ := by
+    simpa using norm_add_le m (k - m)
+  have add (k m : ι → ℤ) : ‖k‖ ≤ ‖m‖ + ‖k + m‖ := by simpa using sub k (-m)
+  obtain ⟨L1,h1⟩ := conv_exists B hs ht hts (fun k m => k - m)
     (fun _ => sub_right_injective) (fun _ => sub_left_injective) sub
-  obtain ⟨L2,h2⟩ := conv_exists B hs ht hts (fun k m => m-k)
+  obtain ⟨L2,h2⟩ := conv_exists B hs ht hts (fun k m => m - k)
     (fun _ => sub_left_injective) (fun _ => sub_right_injective)
     (fun k m => by rw [norm_sub_rev]; exact sub _ _)
-  obtain ⟨L3,h3⟩ := conv_exists B hs ht hts (fun k m => k+m)
+  obtain ⟨L3,h3⟩ := conv_exists B hs ht hts (fun k m => k + m)
     add_right_injective add_left_injective add
-  obtain ⟨L4,h4⟩ := conv_exists B hs ht hts (fun k m => -(k+m))
+  obtain ⟨L4,h4⟩ := conv_exists B hs ht hts (fun k m => -(k + m))
     (fun k => neg_injective.comp (add_right_injective k))
     (fun m => neg_injective.comp (add_left_injective m))
     (fun k m => by rw [norm_neg]; exact add _ _)
@@ -245,7 +245,7 @@ lemma hasSum_bilin
     (hs : (Fintype.card ι : ℝ) / 2 < s) (ht : 0 ≤ t) (hts : t ≤ s)
     (a : Modes ι E s) (b : Modes ι F t) (k : ι → ℤ) :
     HasSum (fun m => B (a.coef m)
-      ((2⁻¹:ℝ) • (b.coef (k-m) + b.coef (m-k) + b.coef (k+m) - b.coef (-(k+m)))))
+      ((2⁻¹:ℝ) • (b.coef (k - m) + b.coef (m - k) + b.coef (k + m) - b.coef (-(k + m)))))
       ((bilin B hs ht hts a b).coef k) :=
   (bilin_exists B hs ht hts).choose_spec a b k
 
@@ -280,8 +280,8 @@ variable {f : UnitAddTorus ι → E} {g : UnitAddTorus ι → F}
 
 lemma hartleyCoefficient_cas_smul (hg : Continuous g) (k m : ι → ℤ) :
     hartleyCoefficient (fun x => cas k x • g x) m =
-      (2⁻¹:ℝ) • (hartleyCoefficient g (k-m) + hartleyCoefficient g (m-k)
-        + hartleyCoefficient g (k+m) - hartleyCoefficient g (-(k+m))) := by
+      (2⁻¹:ℝ) • (hartleyCoefficient g (k - m) + hartleyCoefficient g (m - k)
+        + hartleyCoefficient g (k + m) - hartleyCoefficient g (-(k + m))) := by
   unfold hartleyCoefficient
   simp_rw [smul_smul, mul_comm (cas m _), cas_mul_cas k m,
            div_eq_inv_mul, mul_smul, sub_smul, add_smul]
@@ -307,8 +307,8 @@ lemma hasSum_hartleyCoefficient_bilin [CompleteSpace F]
     (B : E →L[ℝ] F →L[ℝ] G)
     (hf : Continuous f) (hg : Continuous g) (k : ι → ℤ) :
     HasSum (fun m => B (hartleyCoefficient f m)
-      ((2⁻¹:ℝ) • (hartleyCoefficient g (k-m) + hartleyCoefficient g (m-k)
-        + hartleyCoefficient g (k+m) - hartleyCoefficient g (-(k+m)))))
+      ((2⁻¹:ℝ) • (hartleyCoefficient g (k - m) + hartleyCoefficient g (m - k)
+        + hartleyCoefficient g (k + m) - hartleyCoefficient g (-(k + m)))))
       (hartleyCoefficient (fun x => B (f x) (g x)) k) := by
   have hg' : Continuous (fun x => cas k x • g x) := by fun_prop
   simpa only [hartleyCoefficient_cas_smul hg, map_smul] using! parseval_bilinear_vector B hf hg'

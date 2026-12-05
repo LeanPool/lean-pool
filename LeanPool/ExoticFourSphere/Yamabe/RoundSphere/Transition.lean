@@ -39,6 +39,7 @@ theorem trans_ne {x : E} (hx : x ≠ 0) : trans Q x ≠ 0 := by
   rw [← norm_ne_zero_iff, trans_norm]
   exact inv_ne_zero (norm_ne_zero_iff.mpr hx)
 
+/-- The conjug used in `ChartTransition`, with type `E ≃ₗᵢ[ℝ] E`. -/
 @[expose] def conjug : E ≃ₗᵢ[ℝ] E :=
   letI : StarModule ℝ ℍ := ⟨fun r a => by ext <;> simp⟩
   let s : ℍ ≃ₗᵢ[ℝ] ℍ := starₗᵢ ℝ

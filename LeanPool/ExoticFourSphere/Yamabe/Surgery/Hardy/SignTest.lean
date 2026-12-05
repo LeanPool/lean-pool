@@ -72,8 +72,11 @@ end
 
 /-- A sign test on the closed target. -/
 structure SignTestData (c : TransferGeometry X) where
+  /-- F of `SignTestData`, of type `X → Alternating E ℝ 2 → ℝ`. -/
   f : X → Alternating E ℝ 2 → ℝ
+  /-- S of `SignTestData`, of type `X → ℝ`. -/
   s : X → ℝ
+  /-- E of `SignTestData`, of type `X → ℝ`. -/
   e : X → ℝ
   test : Localization.SignTest c.g univ (fun x ↦ (c.a x).axis) f s e
 
@@ -81,10 +84,13 @@ namespace SignTestData
 
 variable {c : TransferGeometry X} (u : SignTestData c)
 
+/-- Reading defined by `u.f (c.q x) (c.choice x)`. -/
 def reading (x : BlockPoint) : ℝ := u.f (c.q x) (c.choice x)
 
+/-- Value defined by `c.domain.indicator u.reading`. -/
 def value : BlockPoint → ℝ := c.domain.indicator u.reading
 
+/-- Energy density defined by `c.domain.indicator (u.e ∘ c.q)`. -/
 def energyDensity : BlockPoint → ℝ := c.domain.indicator (u.e ∘ c.q)
 
 omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -183,6 +189,7 @@ theorem bound : PairBound u.value u.energyDensity := by
 
 /-! ## Block slices -/
 
+/-- Fiber defined by `BlockPoint.mk b (order i (x,y))`. -/
 def fiber (b i : Bool) (y x : Pants) : BlockPoint := BlockPoint.mk b (order i (x,y))
 
 theorem fiber_regular (b i : Bool) (y x : Pants) :

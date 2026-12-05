@@ -50,6 +50,7 @@ section algebra
 variable {n : ℕ} (s : E →L[ℝ] E) (g : E →L[ℝ] E →L[ℝ] ℝ)
     (u : Fin n → E)
 
+/-- The `op` construction used in `Frame`, with type `E →L[ℝ] E`. -/
 @[expose]
 def op : E →L[ℝ] E :=
   ContinuousLinearMap.id ℝ E - s + ∑ i, (g (u i)).smulRight (u i)
@@ -149,7 +150,7 @@ theorem frames [CompactSpace X] [FiniteDimensional ℝ E]
   · rintro t r h ⟨n, is, h'⟩
     exact ⟨n, is, fun x hx => h' x (h hx)⟩
   · rintro t r ⟨n, is, h⟩ ⟨m, js, h'⟩
-    refine ⟨n+m, Fin.append is js, ?_⟩
+    refine ⟨n + m, Fin.append is js, ?_⟩
     rintro x (hx|hx) y hy
     · refine Submodule.span_mono ?_ (h x hx y hy)
       rintro _ ⟨i, rfl⟩

@@ -169,7 +169,7 @@ lemma add [Fact (1 ≤ p)] {g : X → E} (h : LpBound μ p f C) (k : LpBound μ 
     LpBound μ p (fun x => f x + g x) (C + D) := by
   obtain ⟨a, la, ha, ba⟩ := h
   obtain ⟨b, lb, hb, bb⟩ := k
-  refine ⟨a+b, ?_, ha.add hb, (lpNorm_add_le ha Fact.out).trans (add_le_add ba bb)⟩
+  refine ⟨a + b, ?_, ha.add hb, (lpNorm_add_le ha Fact.out).trans (add_le_add ba bb)⟩
   filter_upwards [la,lb] with x l₁ l₂
   exact (norm_add_le _ _).trans (add_le_add l₁ l₂)
 

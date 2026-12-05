@@ -22,6 +22,7 @@ namespace DifferentialTopology.Handles
 variable {z : coordinatePlane} {U V : Set coordinatePlane}
 variable {W : Set coordinatePlane} {G : Type} [Group G] {H : (timeParameter → coordinatePlane) → G}
 
+/-- Local square loop defined by `rescaleSquare z r ∘ unitSquareLoop`. -/
 def localSquareLoop (z : coordinatePlane) (r : ℝ) := rescaleSquare z r ∘ unitSquareLoop
 
 lemma localSquareLoop_closed (r : ℝ) :
@@ -34,7 +35,7 @@ lemma localSquareLoop_small (u : U ∈ 𝓝[≠] z) :
    ∀ᶠr:ℝ in 𝓝[>] 0,ContinuousInto (localSquareLoop z r) U:=by
  obtain ⟨δ, m, k⟩ := nhds_basis_closedBall.mem_iff.mp (eventually_punctured_iff.mp u)
  filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds m).filter_mono nhdsWithin_le_nhds] with
-   r (s : 0<r) t
+   r (s : 0 < r) t
  rw [localSquareLoop, rectangleLoop_rescaleSquare z s]
  suffices h : PuncturedRectangle U {z} (centeredInterval z.1 r s) (centeredInterval z.2 r s)
    from h.admissibleBoundary.compactOpenNhds
@@ -64,12 +65,13 @@ lemma Quiver.conjugate_of_homotopy {X Y : Type}[TopologicalSpace X][TopologicalS
  simpa only [c1, c2, comp_def] using n
 
 variable {f : coordinatePlane → coordinatePlane}
-def lineAt (M:coordinatePlane→L[ℝ] coordinatePlane)(z:coordinatePlane):= fun y=>M (y-z)
+/-- Sends `y` to `M (y - z)`. -/
+def lineAt (M:coordinatePlane→L[ℝ] coordinatePlane)(z:coordinatePlane):= fun y=>M (y - z)
 lemma linearize
  (k : U ∈ 𝓝[≠] (0 : coordinatePlane)) (a : LocalDiffeoAt f z) (e : f z = 0) :
  ∃ V ∈ 𝓝[≠] z, HomotopicOn f (lineAt (differential f z) z) V U := by
  let m:coordinatePlane→L[ℝ]coordinatePlane:=differential f z
- let g : ℝ×coordinatePlane → coordinatePlane := fun q => (1-q.1) • f q.2 + q.1 • m (q.2-z)
+ let g : ℝ×coordinatePlane → coordinatePlane := fun q => (1 - q.1) • f q.2 + q.1 • m (q.2 - z)
  have ef (s) : g (s, z) = 0 := by simp[g, e]
  have d (s) : LocalDiffeoAt (track g) (s, z) := by
     have fs := a.smoothAt
@@ -112,7 +114,7 @@ lemma homotopicOn_linearization
  ∃ V ∈ 𝓝[≠] z, HomotopicOn f (lineAt M z) V U := by
  obtain ⟨V, l, w⟩ := linearize k a e
  obtain ⟨p, c, i, j, r⟩ := exists_path_invertible a.iso b m
- let g : ℝ×coordinatePlane → coordinatePlane := fun s => p s.1 (s.2-z)
+ let g : ℝ×coordinatePlane → coordinatePlane := fun s => p s.1 (s.2 - z)
  have B : Continuous g := by unfold g; fun_prop
  have K := isCompact_Icc (a := (0 : ℝ)) (b := 1) |>.eventually_uniform_on_compact (y := z)
     (q := fun u t => u ≠ z → g (t, u) ∈ U)
@@ -128,15 +130,16 @@ lemma homotopicOn_linearization
      ⟨g, B.continuousOn, fun _ h => h.2.2.2 _ h.1, fun _ _ => by simp[g, i, lineAt],
         fun _ _ => by simp[g, j, lineAt], fun _ _ _ _ n => n.elim⟩⟩
 
+/-- Exchange planes defined by `(ContinuousLinearEquiv.prodComm ℝ ℝ ℝ).toContinuousLinearMap`. -/
 def exchangePlanes := (ContinuousLinearEquiv.prodComm ℝ ℝ ℝ).toContinuousLinearMap
 lemma iso_exchangePlanes : exchangePlanes.IsInvertible := ⟨_, rfl⟩
 
 lemma detSign_exchangePlanes : detSign exchangePlanes = -1 := by
  let P := ContinuousLinearMap.fst ℝ ℝ ℝ
  let Q := ContinuousLinearMap.snd ℝ ℝ ℝ
- let N := (P+Q).prod (P-Q)
+ let N := (P + Q).prod (P - Q)
  let J:ℝ→L[ℝ]ℝ := (-1:ℝ) • (1:ℝ→L[ℝ]ℝ)
- have i : J.det<0 := by
+ have i : J.det < 0 := by
     have := LinearMap.det_smul (-1:ℝ) (1:ℝ→ₗ[ℝ]ℝ)
     show LinearMap.det ((-1:ℝ)•(1:ℝ→ₗ[ℝ]ℝ)) < _
     rw [this]
@@ -150,7 +153,7 @@ lemma detSign_exchangePlanes : detSign exchangePlanes = -1 := by
     apply iso_inj
     rintro ⟨x, y⟩ ⟨u, v⟩ h
     simpa[K, J] using h
- have e: exchangePlanes ∘L N=N ∘L K:=by ext <;> simp[exchangePlanes,N,K,P,Q,J]
+ have e: exchangePlanes ∘L N = N ∘L K:=by ext <;> simp[exchangePlanes,N,K,P,Q,J]
  exact mul_right_cancel (show detSign exchangePlanes*detSign N = -1*detSign N by
        rw [←detSign_comp iso_exchangePlanes u, e, detSign_comp u v, detSign_prod (iso_one ℝ)
          (iso_det.mpr i.ne), detSign_minus i, detSign_one, one_mul, mul_comm])
@@ -176,7 +179,7 @@ lemma swapAxes_inverts_meridian (h : IsPathTransport U H) (u : U ∈ 𝓝[≠] (
     ∀ᶠr in 𝓝[>] 0, H (exchangePlanes ∘ localSquareLoop 0 r)=(H (localSquareLoop 0 r))⁻¹:=by
  obtain ⟨δ, m, k⟩ := nhds_basis_closedBall.mem_iff.mp (eventually_punctured_iff.mp u)
  filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds m).filter_mono nhdsWithin_le_nhds] with
-   r (s : 0<r) l
+   r (s : 0 < r) l
  rw [localSquareLoop, rectangleLoop_rescaleSquare _ s]
  suffices b : PuncturedRectangle U {0} (centeredInterval (0 : coordinatePlane).1 r s)
    (centeredInterval (0 : coordinatePlane).2 r s) from

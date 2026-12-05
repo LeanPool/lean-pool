@@ -18,16 +18,27 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Abbreviation for `complexTwoSpace × ℂ`. -/
 abbrev stabilizedSpace := complexTwoSpace × ℂ
+/-- Abbreviation for `stabilizedSpace →L[ℝ] stabilizedSpace`. -/
 abbrev stabilizedOperators:= stabilizedSpace →L[ℝ] stabilizedSpace
+/-- Abbreviation for `complexTwoSpace →L[ℝ] complexTwoSpace`. -/
 abbrev ambientOperators := complexTwoSpace →L[ℝ] complexTwoSpace
 open ContinuousLinearMap (fst snd inl inr)
+/-- Lifted projection defined by `inl .. ∘L m ∘L fst ..`. -/
 def liftedProjection (m:ambientOperators):stabilizedOperators:= inl .. ∘L m ∘L fst ..
+/-- Extra plane projection defined by `inr .. ∘L snd ..`. -/
 def extraPlaneProjection : stabilizedOperators:= inr .. ∘L snd ..
 
+/-- Frame column defined by `c • (inl .. ∘L n) + s • inr ..`. -/
 def frameColumn (c s:ℝ) (n:ProjectedFrame): ℂ →L[ℝ] stabilizedSpace:= c • (inl .. ∘L n) + s • inr ..
+/-- Frame row defined by `c • (d ∘L fst ..) + s • snd ..`. -/
 def frameRow (c s:ℝ) (d:normalCovectors): stabilizedSpace →L[ℝ] ℂ:= c • (d ∘L fst ..) + s • snd ..
 
+/--
+Interpolated projection defined by
+`frameColumn c s n ∘L frameRow c s d + c • liftedProjection (p - n ∘L d)`.
+-/
 def interpolatedProjection (c s : ℝ) (p : ambientOperators) (d : normalCovectors)
     (n : ProjectedFrame) : stabilizedOperators :=
  frameColumn c s n ∘L frameRow c s d + c • liftedProjection (p - n ∘L d)
@@ -43,7 +54,7 @@ lemma interpolatedProjection_zero (p : ambientOperators) (d : normalCovectors)
  erw[one_smul, one_smul, one_smul, zero_smul ℝ (inr ℝ complexTwoSpace ℂ),
    zero_smul ℝ (snd ℝ complexTwoSpace ℂ), add_zero, add_zero]
  refine ContinuousLinearMap.ext fun v =>?_
- change (n (d v.1), (0:ℂ)) + ((p-n ∘L d) v.1,0)=(p v.1,0)
+ change (n (d v.1), (0:ℂ)) + ((p - n ∘L d) v.1,0)=(p v.1,0)
  rw[sub_apply]
  exact Prod.ext (add_sub_cancel ..) (zero_add _)
 
@@ -54,9 +65,9 @@ lemma extraPlaneProjection_projection : IsProjection extraPlaneProjection := fun
 
 lemma interpolatedProjection_normalFrame {p : ambientOperators} {d : normalCovectors}
     {n : ProjectedFrame}
-    (a : NormalFrame p d n) (c s : ℝ) (e : c*c+s*s = 1) :
+    (a : NormalFrame p d n) (c s : ℝ) (e : c*c + s*s = 1) :
     IsProjection (interpolatedProjection c s p d n) := by
- rw [interpolatedProjection,show n ∘L d=p from ContinuousLinearMap.ext a.projection_eq,sub_self]
+ rw [interpolatedProjection,show n ∘L d = p from ContinuousLinearMap.ext a.projection_eq,sub_self]
  have r (z : ℂ) : frameColumn c s n z = (c • n z, s • z) := by ext <;>simp [frameColumn]
  have t (z : ℂ) : frameRow c s d (frameColumn c s n z) = z := by
    rw [r, frameRow, add_apply]
@@ -94,7 +105,7 @@ lemma extend_projection_field
  obtain ⟨d, n, d₁, n₁, q⟩ := exists_smooth_normal_frame b m k e
     (fun y i => a y (l i)) (fun y i => s y (l i))
     (fun y i => u y (l i) (fun v => i.2 (z' v)))
- let t (y) := (1-B y) * (π/2)
+ let t (y) := (1 - B y) * (π/2)
  let P := fun y => interpolatedProjection (Real.cos (t y)) (Real.sin (t y)) (M (R y)) (d y) (n y)
  have cn : Continuous n := continuous_iff_continuousAt.mpr fun x => (n₁ x).continuousAt
  have cd : Continuous d := continuous_iff_continuousAt.mpr fun x => (d₁ x).continuousAt
@@ -130,9 +141,10 @@ lemma extend_projection_field
    exact extraPlaneProjection_projection
  rw[h0 _ (interior_subset (s := Z) (z' <| mem_range_self _)), r x]
 
+/-- Tubular extension defined by `f (R v) + M (R v) (v - f (R v))`. -/
 def tubularExtension (R : complexTwoSpace → X) (f : X → complexTwoSpace)
     (M : X → ambientOperators) (v : complexTwoSpace) : complexTwoSpace :=
- f (R v) + M (R v) (v-f (R v))
+ f (R v) + M (R v) (v - f (R v))
 
 lemma tubularExtension_localDiffeoAt {x : X} (s : LeftInverseGerm f R x) (m : SmoothAt M x)
    (u : M x = normalProjection f x (differential R (f x))) :
@@ -174,7 +186,7 @@ lemma exists_thickening [CompactSpace X] (b : Orientation X ℂ) (c : EmbeddingO
  have t x := tubularExtension_localDiffeoAt (snap x) (u x) (M := M) rfl
  have rf : LeftInverse R f := fun _ => (snap _).leftInverse_apply
  have r x : tubularExtension R f M (f x) = f x := by simp [tubularExtension, rf x]
- let T (y : complexTwoSpace) := y-f (R y)
+ let T (y : complexTwoSpace) := y - f (R y)
  let U := {y| SmoothAt R y ∧ SmoothAt T y ∧ (y ∉ range f → M (R y) (T y) ≠ 0)}
 
  have w : U ∈ 𝓝ˢ (range f) := by
@@ -197,7 +209,7 @@ lemma exists_thickening [CompactSpace X] (b : Orientation X ℂ) (c : EmbeddingO
 
  classical
  let x : X := Classical.arbitrary _
- have d (y) : localDim y+finrank ℝ ℂ = localDim (f y) := by simp [b.height y]
+ have d (y) : localDim y + finrank ℝ ℂ = localDim (f y) := by simp [b.height y]
  obtain ⟨n, v⟩ := (m x).injectiveProjection ℂ (d x)
  let N:ℂ →L[ℝ] stabilizedSpace:=inl .. ∘L n
  have p : HasProjectedFrame P ℂ univ (fun _ : X => f x) := by

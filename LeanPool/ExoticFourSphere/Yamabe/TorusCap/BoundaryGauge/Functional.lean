@@ -43,7 +43,7 @@ theorem surjective_perturb {A B : E →L[ℝ] F} (h : Surjective A)
     (hc : IsCompactOperator ⇑(A - B)) (hk : ∀ x, B x = 0 → A x = 0) :
     Surjective B := by
   obtain ⟨s, hs⟩ := split h
-  let T := (A-B) ∘L s
+  let T := (A - B) ∘L s
   have hT x : T x = x - B (s x) := by
     rw [show T x = A (s x) - B (s x) from rfl, hs]
   have hc' : IsCompactOperator T := hc.comp_clm s

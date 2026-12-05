@@ -80,7 +80,7 @@ theorem exp_absorb {a b e : ℝ} (hab : a < b) (he : 0 < e) (C : ℝ) :
   have s := (shrink (sub_pos.mpr hab)).const_mul C
   rw [mul_zero] at s
   filter_upwards [s.eventually (ge_mem_nhds he)] with R hR
-  rw [show -b * R = -(b-a)*R + -a*R by ring, Real.exp_add, ← mul_assoc]
+  rw [show -b * R = -(b - a)*R + -a*R by ring, Real.exp_add, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right hR (Real.exp_pos _).le
 
 /-!
@@ -93,11 +93,11 @@ properties of the radial spatial cutoff.
 @[expose] section
 
 /-- Time-dependent strength of activation. -/
-def act (t : ℝ) : ℝ := Real.smoothTransition (4*t-1)
+def act (t : ℝ) : ℝ := Real.smoothTransition (4*t - 1)
 
 /-- Taper parameter. The taper uses its initial value before 0,
 its final value from 1 on. -/
-def yaw (t : ℝ) : ℝ := 4*t-2
+def yaw (t : ℝ) : ℝ := 4*t - 2
 
 end
 
@@ -136,7 +136,7 @@ theorem bump_one {z : ℂ} (h : ‖z‖ ≤ 7) : bump z = 1 :=
 theorem bump_zero {z : ℂ} (h : 8 ≤ ‖z‖) : bump z = 0 :=
   Real.smoothTransition.zero_of_nonpos (by nlinarith)
 
-private theorem phi_cd : ContDiff ℝ ∞ (fun x : ℝ => Real.smoothTransition (50-x)) :=
+private theorem phi_cd : ContDiff ℝ ∞ (fun x : ℝ => Real.smoothTransition (50 - x)) :=
   Real.smoothTransition.contDiff.comp (contDiff_const.sub contDiff_id)
 
 theorem bump_cd : ContDiff ℝ ∞ bump :=
@@ -182,6 +182,7 @@ theorem yaw_smooth : Smooth ⊤ yaw := .of_contDiff yaw_cd
 
 /-- A cap chart with room to activate and taper. -/
 structure DrillingDomain (X : Type) [TopologicalSpace X] [Space X] where
+  /-- C of `DrillingDomain`, of type `AmbientCapPoint → X`. -/
   c : AmbientCapPoint → X
   chart : CornerChart 10 c
 
@@ -189,6 +190,7 @@ namespace DrillingDomain
 
 variable {X : Type} [TopologicalSpace X] [Space X]
 
+/-- The subset of `w` satisfying `‖w.1‖ < r`. -/
 @[expose] def disk (r : ℝ) : Set AmbientCapPoint := {w | ‖w.1‖ < r}
 
 theorem disk_open (r : ℝ) : IsOpen (disk r) :=
@@ -199,8 +201,10 @@ theorem disk_mono {r s : ℝ} (h : r ≤ s) : disk r ⊆ disk s :=
 
 variable (k : DrillingDomain X)
 
+/-- Zone defined by `k.c '' disk r`. -/
 @[expose] def zone (r : ℝ) : Set X := k.c '' disk r
 
+/-- Back defined by `Function.invFunOn k.c (disk 10)`. -/
 @[expose] def back : X → AmbientCapPoint := Function.invFunOn k.c (disk 10)
 
 variable {r s : ℝ} {w : AmbientCapPoint} {x : X}
@@ -337,6 +341,7 @@ variable (k : DrillingDomain X)
 
 variable (g : ℝ → Riemannian X) (θ : ℝ → Solder AmbientCapPoint E4)
 
+/-- The patchable with `g_smooth`, `frame`. -/
 structure Patchable : Prop where
   g_smooth : Riemannian.MetricFamily ⊤ g
   frame : Solder.RegularFamily 1 ⊤ θ
@@ -351,12 +356,15 @@ def patch (t : ℝ) : Riemannian X := by
   classical
   exact (k.zone 10).piecewise (k.frame θ t).metric (g t)
 
+/-- The via frame is `(k.frame θ 1 x).inverse ∘L k.frame θ t x`. -/
 def viaFrame (t : ℝ) (x : X) : E4 →L[ℝ] E4 :=
   (k.frame θ 1 x).inverse ∘L k.frame θ t x
 
+/-- The via gram is `(k.patch g θ t x).transport (k.patch g θ 1 x)`. -/
 def viaGram (t : ℝ) (x : X) : E4 →L[ℝ] E4 :=
   (k.patch g θ t x).transport (k.patch g θ 1 x)
 
+/-- The send constructed in `DrillingDomain` with result type `X → E4 →L[ℝ] E4`. -/
 def send (t : ℝ) : X → E4 →L[ℝ] E4 := by
   classical
   exact (k.zone 10).piecewise (k.viaFrame θ t) (k.viaGram g θ t)

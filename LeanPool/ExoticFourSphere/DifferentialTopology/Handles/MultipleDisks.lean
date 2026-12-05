@@ -152,6 +152,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- The disjoint meridian supports with `supports`, `disjoint`, `avoids`. -/
 structure DisjointMeridianSupports (V W Y F : Set complexTwoSpace)
     (K : complexTwoSpace → Set complexTwoSpace) : Prop where
  supports :∀ x ∈ F, MeridianSupport V W x (K x)
@@ -166,8 +167,10 @@ structure SupportConditions (V W : Set complexTwoSpace) (S : Set (Set complexTwo
   complementsOpen :∀ Y ∈ S, IsOpen (V\Y)
   disjoint :∀ Y ∈ S, Disjoint W Y
 
+/-- The condition `∃ Y ∈ S,∃ K, DisjointMeridianSupports V W Y F K`. -/
 def HasDisjointSupports (V W : Set complexTwoSpace) (S : Set (Set complexTwoSpace))
     (F : Set complexTwoSpace) : Prop := ∃ Y ∈ S,∃ K, DisjointMeridianSupports V W Y F K
+/-- The condition `∀ F, F.Finite → F ⊆ P → HasDisjointSupports V W S F`. -/
 def HasFiniteDisjointSupports (V W : Set complexTwoSpace) (S : Set (Set complexTwoSpace))
     (P : Set complexTwoSpace) : Prop := ∀ F, F.Finite → F ⊆ P → HasDisjointSupports V W S F
 
@@ -178,6 +181,7 @@ variable {V W Y P A Q R F : Set complexTwoSpace} {K : complexTwoSpace → Set co
 lemma HasInessentialNeighborhood.subset_ambient (t : HasInessentialNeighborhood V P) :
     P ⊆ V := by obtain ⟨_, _, a, b, _⟩ := t; exact a.trans b
 
+/-- Support complement defined by `(V\Y) \ ⋃x ∈ F, K x`. -/
 def supportComplement (V Y : Set complexTwoSpace) (K : complexTwoSpace → Set complexTwoSpace)
     (F : Set complexTwoSpace) : Set complexTwoSpace :=
    (V\Y) \ ⋃x ∈ F, K x
@@ -267,6 +271,10 @@ lemma HasDisjointSupports.insert_of_connected
    x F)
      j n, w.supports _ j⟩ s v d m t
 
+/--
+The condition
+`∀ E : Set complexTwoSpace, E.Finite → E ⊆ P → HasDisjointSupports V W S (F ∪ E)`.
+-/
 def ExtendsDisjointSupports (V W : Set complexTwoSpace) (S : Set (Set complexTwoSpace))
     (P F : Set complexTwoSpace) : Prop :=
     ∀ E : Set complexTwoSpace, E.Finite → E ⊆ P → HasDisjointSupports V W S (F ∪ E)

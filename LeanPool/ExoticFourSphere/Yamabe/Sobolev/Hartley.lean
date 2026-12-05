@@ -96,7 +96,7 @@ lemma span_casC_dense :
       obtain ⟨n,rfl⟩ := hz
       intro a
       have : R (a • mFourier n) =
-          ((a.re-a.im)/2) • casC n + ((a.re+a.im)/2) • casC (-n) := by
+          ((a.re - a.im)/2) • casC n + ((a.re + a.im)/2) • casC (-n) := by
         ext t
         change (a * mFourier n t).re = _ * cas n t + _ * cas (-n) t
         simp only [cas, Complex.mul_re, mFourier_neg, Complex.conj_re, Complex.conj_im]
@@ -174,7 +174,7 @@ lemma hartleyCoefficient_zero :
   simp [hartleyCoefficient]
 
 lemma hartleyCoefficient_add (hf : Continuous f) (hg : Continuous g) :
-    hartleyCoefficient (f+g) = hartleyCoefficient f + hartleyCoefficient g := by
+    hartleyCoefficient (f + g) = hartleyCoefficient f + hartleyCoefficient g := by
   funext n
   simp only [hartleyCoefficient, Pi.add_apply, smul_add]
   exact integral_add (integrable_torus ((continuous_cas n).smul hf))
@@ -186,7 +186,7 @@ lemma hartleyCoefficient_neg (f : UnitAddTorus ι → E) :
   simp [hartleyCoefficient, integral_neg]
 
 lemma hartleyCoefficient_sub (hf : Continuous f) (hg : Continuous g) :
-    hartleyCoefficient (f-g) = hartleyCoefficient f - hartleyCoefficient g := by
+    hartleyCoefficient (f - g) = hartleyCoefficient f - hartleyCoefficient g := by
   rw [sub_eq_add_neg, hartleyCoefficient_add hf hg.neg, hartleyCoefficient_neg, sub_eq_add_neg]
 
 lemma hartleyCoefficient_smul (r : ℝ) (f : UnitAddTorus ι → E) :
@@ -352,7 +352,7 @@ theorem hartleyCoefficient_ext [FiniteDimensional ℝ E]
   rw [hartleyCoefficient_sub hf hg, h, sub_self] at h0
   simp only [Pi.zero_apply, norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
     tsum_zero, mul_zero] at h0
-  have hn : Continuous (fun x => ‖(f-g) x‖ ^ 2) :=
+  have hn : Continuous (fun x => ‖(f - g) x‖ ^ 2) :=
     (hf.sub hg).norm.pow 2 -- ?
   have he :=
     (integral_eq_zero_iff_of_nonneg (fun x => sq_nonneg _) (integrable_torus hn)).mp

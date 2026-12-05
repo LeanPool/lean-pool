@@ -41,12 +41,12 @@ include c
 lemma exists_simultaneous_torusCharts
    (e : collarUnion a ⊆ W) (l :∃ K ⊆ V, IsCompact K ∧ W ⊆ collarUnion a ∪ K)
    (b :∀ i, (a i).interiorSupport ⊆ regularLocus W) :
-    ∃ h : ℝ, 0<h ∧ Pairwise (Disjoint on fun i => χ i '' puncturedBidisk h) ∧
+    ∃ h : ℝ, 0 < h ∧ Pairwise (Disjoint on fun i => χ i '' puncturedBidisk h) ∧
         ∀ i, TorusChart V W (a i).interiorSupport (χ i) h := by
 
  obtain ⟨K, u, k, m⟩ := l
  obtain ⟨h, v, d, q, s⟩ := (c.admissibleSquare.and (c.intersects.and
-    ((c.avoidsCompact K u k).and (self_mem_nhdsWithin (s:=_) : ∀ᶠ t:ℝ in 𝓝[>] 0, 0<t)))).exists
+    ((c.avoidsCompact K u k).and (self_mem_nhdsWithin (s:=_) : ∀ᶠ t:ℝ in 𝓝[>] 0, 0 < t)))).exists
  refine ⟨h, s, d, fun i =>
     ⟨(v i).1, fun _ z => ((v i).2 _ z).1,
      fun x t => Iff.trans ?_ ((v i).2 _ t).2.1,
@@ -67,10 +67,10 @@ lemma exists_tori_disjoint_of_compact (o : IsOpen V) (y : InessentialIn V V)
  obtain ⟨h, h0, f, s⟩ := c.exists_simultaneous_torusCharts e l b
 
  choose K a' q t using fun i => transport_on_outer_torus (s i) y z h0
- obtain ⟨u, x, (i : 0<u), j⟩ :=
+ obtain ⟨u, x, (i : 0 < u), j⟩ :=
      ((c.avoidsCompact _ (union_subset ((iUnion_subset a').trans sdiff_subset) g)
         ((isCompact_iUnion q).union d)).and
-       ((show ∀ᶠr:ℝ in 𝓝[>] 0,0<r from self_mem_nhdsWithin).and
+       ((show ∀ᶠr:ℝ in 𝓝[>] 0,0 < r from self_mem_nhdsWithin).and
        (Eventually.filter_mono nhdsWithin_le_nhds (eventually_lt_nhds h0)))).exists
  obtain ⟨δ, n, v⟩ := exists_distinct_representatives finite_univ (s := (univ : Set J))
    (fun _ _ => Ioo_infinite i) finite_empty

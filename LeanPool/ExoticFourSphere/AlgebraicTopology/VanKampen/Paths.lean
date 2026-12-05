@@ -94,9 +94,11 @@ lemma toPathClass_injective (x : X) : Function.Injective (@toPathClass X _ x) :=
 /-- Map loops along a continuous map with choice of base change. -/
 def mapBasedLoops (f : C(X, Y)) (a : Arrow u (f x)) : Loops X x →* Loops Y u where
   toFun p := toLoop (a ▷ (toPathClass p).map f ▷ a.symm)
-  map_one' := by rw [toPathClass_one]; simp [right_cancelled]
-  map_mul' _ _ := by apply toPathClass_injective u; rw [toPathClass_mul]; simp only
-    [toPathClass_mul, toPathClass_toLoop, map_trans]; simp
+  map_one' := by rw [toPathClass_one]; simp
+  map_mul' _ _ := by
+    apply toPathClass_injective u
+    rw [toPathClass_mul]
+    simp [map_trans, left_cancelled]
 
 @[simp] lemma toPathClass_mapBasedLoops (f : C(X, Y)) (a : Arrow u (f x)) (p : Loops X x) :
     toPathClass (mapBasedLoops f a p) = a ▷ (toPathClass p).map f ▷ a.symm := rfl
@@ -146,7 +148,7 @@ theorem ext_path (h : ∀ x y (p : Path x y), T.path p = S.path p) : T = S := by
 def pull (f : C(Y, X)) : Transport Y G where
   val p := T.val (p.map f)
   val_id _ := by simp
-  val_trans _ _ := by simp
+  val_trans _ _ := by simp only [map_trans, T.val_trans]
 
 @[simp] lemma val_pull (f : C(Y, X)) {u v : Y} (p : Arrow u v) :
     (T.pull f).val p = T.val (p.map f) := rfl
@@ -204,7 +206,7 @@ def normalizedPathClass (x y : X) : Arrow x y := by
 def ofLoops (u : Loops X x →* G) : Transport X G where
   val {y z} p := u (toLoop (normalizedPathClass x y ▷ p ▷ (normalizedPathClass x z).symm))
   val_id _ := by simp
-  val_trans p q := by rw [← map_mul u, ← toLoop_trans]; simp
+  val_trans p q := by rw [← map_mul u, ← toLoop_trans]; simp [left_cancelled]
 
 @[simp] lemma loops_ofLoops (u : Loops X x →* G) : (ofLoops u).loops x = u := by
   ext p; simp [ofLoops]

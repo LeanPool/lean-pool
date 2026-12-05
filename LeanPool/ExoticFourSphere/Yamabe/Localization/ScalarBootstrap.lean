@@ -48,6 +48,7 @@ instance : Add IntegralTerms where
     ⟨a.mass + b.mass, a.heat + b.heat, a.transitionError + b.transitionError, a.action + b.action,
       a.loss + b.loss, a.clamp + b.clamp, a.transition + b.transition, a.sdB + b.sdB, a.sdH + b.sdH⟩
 
+/-- The integrated bounds with `transitionError`, `action`, `loss`, `clamp`, `b`. -/
 structure IntegratedBounds (a : IntegralTerms) (P δ : ℝ) : Prop where
   transitionError : 0 ≤ a.transitionError
   action : 0 ≤ a.action
@@ -57,12 +58,14 @@ structure IntegratedBounds (a : IntegralTerms) (P δ : ℝ) : Prop where
     a.mass + a.heat + P * (a.transitionError + δ * a.clamp + a.transition)
   h : a.sdH ≤ 2 * a.mass + P * (a.action + a.clamp + a.transitionError)
 
+/-- The orbit estimates with `linear`, `quadratic`, `hardy`. -/
 structure OrbitEstimates (a : IntegralTerms) (Q ε e : ℝ) : Prop where
   linear : a.transition ≤ Q * a.clamp
   quadratic : a.transition ≤ Q * (e / ε) * (a.clamp + a.action) ^ 2
   hardy : a.loss + a.action + a.transitionError ≤ ε / Q →
     a.clamp ≤ Q * (a.loss + a.action + a.transitionError)
 
+/-- The vanishing cutoff terms with `mass`, `transitionError`, `clamp`, `transition`. -/
 structure VanishingCutoffTerms (a : IntegralTerms) : Prop where
   mass : a.mass = 0
   transitionError : a.transitionError = 0

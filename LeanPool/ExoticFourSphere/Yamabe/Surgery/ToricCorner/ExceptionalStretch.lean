@@ -43,6 +43,7 @@ namespace Yamabe.Surgery.ToricCorner.ExceptionalProfile
 
 open scoped ContDiff
 
+/-- The weight bounds with `one_le`, `smooth`. -/
 structure WeightBounds (K : ℝ) (b : ℝ → ℝ) : Prop where
   one_le : 1 ≤ K
   nonneg (z : ℝ) : 0 ≤ b z
@@ -78,7 +79,7 @@ private theorem soft_pos (z : ℝ) : 0 ≤ soft z := by
   · exact le_of_eq (soft_zero hz).symm
   exact integral_nonneg hz (fun z _ => Real.smoothTransition.nonneg z)
 
-private theorem soft_lower (z : ℝ) : z-1 ≤ soft z := by
+private theorem soft_lower (z : ℝ) : z - 1 ≤ soft z := by
   rcases le_total z 1 with hz|hz
   · exact (sub_nonpos.mpr hz).trans (soft_pos z)
   have h : Set.EqOn Real.smoothTransition (fun _ => 1) (Set.uIcc 1 z) := by
@@ -88,7 +89,7 @@ private theorem soft_lower (z : ℝ) : z-1 ≤ soft z := by
     (Real.smoothTransition.continuous.intervalIntegrable (μ := MeasureTheory.volume) 0 1)
     (Real.smoothTransition.continuous.intervalIntegrable 1 z)
   rw [integral_congr h, integral_const, smul_eq_mul, mul_one] at I
-  change soft 1 + (z-1) = soft z at I
+  change soft 1 + (z - 1) = soft z at I
   linarith [soft_pos 1]
 
 -- Target torsion bound η0. Bonus grows at most η/6 per pin-distance.

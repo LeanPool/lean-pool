@@ -38,6 +38,7 @@ lemma AdmissibleAttachingMaps.core_embeddingOn (a : AdmissibleAttachingMaps f) (
     fun x _ y _ h => congr_arg Prod.fst (a.parameters_eq (z := (x, 0)) (w := (y, 0))
       (by simp) (by simp) h)⟩
 
+/-- Attaching image defined by `f i '' closedAttachingDomain _ _`. -/
 def attachingImage (f : AttachingMaps k h M) i := f i '' closedAttachingDomain _ _
 
 omit [CompactSpace M] [Finite I] in

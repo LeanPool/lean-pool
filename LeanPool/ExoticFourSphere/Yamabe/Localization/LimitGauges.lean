@@ -111,7 +111,7 @@ private theorem arrives
   let C := D.pull (Prod.mk .limitPoint)
   have hC : C.Regular ⊤ := hw.good.pull (smooth_const.prodMk smooth_id)
   have hrot : C.rotationBundle = B.rotationBundle := by
-    show D.rotationBundle.pull _ = _
+    change D.rotationBundle.pull _ = _
     rw [hw.rot]; rfl
   have hs : C.SmoothConfig ⊤ (w ∘ Prod.mk .limitPoint) :=
     hw.smooth.slice _

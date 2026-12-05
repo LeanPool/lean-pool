@@ -23,12 +23,16 @@ noncomputable section
 variable {X : Type} [TopologicalSpace X] [T2Space X]
 open LocalHomology SingularChains SingularChains.Chains RelativeChains
 structure BallChart (X : Type) [TopologicalSpace X] where
+ /-- F of `BallChart`, of type `fourSpace → X`. -/
  f : fourSpace → X
  openEmbedding : IsOpenEmbedding f
 namespace BallChart
 variable (s : BallChart X)
+/-- Abbreviation for `s.f 0`. -/
 abbrev center := s.f 0
+/-- Abbreviation for `range s.f`. -/
 abbrev chartImage : Set X := range s.f
+/-- Abbreviation for `puncturedSet s.center`. -/
 abbrev puncture : Set X := puncturedSet s.center
 omit [T2Space X] in
 lemma puncture_union_image : s.puncture ∪ s.chartImage = univ :=
@@ -38,7 +42,7 @@ omit [T2Space X] in
 lemma image_puncture : s.f '' (puncturedSet (0 : fourSpace)) = s.puncture ∩ s.chartImage := by
  ext x; constructor; rintro ⟨x, v, rfl⟩; exact ⟨fun e => v (s.openEmbedding.injective e),
    mem_range_self x⟩; rintro ⟨t, x, rfl⟩; exact ⟨x, fun v => t (congrArg _ v), rfl⟩
-variable (h : HasEuclideanAtlas X (3+1))
+variable (h : HasEuclideanAtlas X (3 + 1))
 variable [CompactSpace X] [SimplyConnectedSpace X] [LocallyPathConnectedSpace X]
 include h
 omit h [CompactSpace X] in
@@ -51,25 +55,25 @@ lemma simplyConnected_puncture : SimplyConnectedSpace (↥ s.puncture) := by
  exact simplyConnected_of_union isOpen_compl_singleton s.openEmbedding.isOpen_range
    s.puncture_union_image
 -- use H3 criterion to get acyclic of puncture.For positive n≠4 all local refine.
-variable (t : ∀ i, i+1 ≠ 4 → Subsingleton (Homology ℤ X (i+1)))
+variable (t : ∀ i, i + 1 ≠ 4 → Subsingleton (Homology ℤ X (i + 1)))
 include t
 lemma bijective_local_map (n : ℕ) : Bijective
-    ((subcomplexOf ℤ s.puncture).quotientMap.homologyMap (n+1)) := by
+    ((subcomplexOf ℤ s.puncture).quotientMap.homologyMap (n + 1)) := by
  by_cases h₄ : n = 3; subst n; exact Orientation.bijective_toStalk ℤ h s.center
- have : Subsingleton ((singularComplex ℤ X).H (n+1)) := t n (by omega); have
-   : Subsingleton ((subcomplexOf ℤ s.puncture).quotientComplex.H (n+1)) :=
+ have : Subsingleton ((singularComplex ℤ X).H (n + 1)) := t n (by omega); have
+   : Subsingleton ((subcomplexOf ℤ s.puncture).quotientComplex.H (n + 1)) :=
    HomologyAt.vanishes_elsewhere ℤ h s.center _ (by omega); exact ⟨fun x y _ =>
    Subsingleton.elim .., fun x => ⟨0, Subsingleton.elim ..⟩⟩
-lemma acyclic_puncture (n : ℕ) : Subsingleton (Homology ℤ (↥ s.puncture) (n+1)) := by
+lemma acyclic_puncture (n : ℕ) : Subsingleton (Homology ℤ (↥ s.puncture) (n + 1)) := by
  let U : Set X := s.puncture; let A := subcomplexOf ℤ U; let v :=
-   bijective_local_map s h t n; let p := bijective_local_map s h t (n+1); have e
-   : A.shortExact.connectingMap (n+1) = 0 := (LinearMap.surjective_iff_eq_zero_of_exact
+   bijective_local_map s h t n; let p := bijective_local_map s h t (n + 1); have e
+   : A.shortExact.connectingMap (n + 1) = 0 := (LinearMap.surjective_iff_eq_zero_of_exact
    (A.shortExact.exact_right _)).1 p.2
- have f : A.inclusion.homologyMap (n+1) = 0 := (LinearMap.injective_iff_eq_zero_of_exact
+ have f : A.inclusion.homologyMap (n + 1) = 0 := (LinearMap.injective_iff_eq_zero_of_exact
    (A.shortExact.exact_middle _)).1 v.1
  have i := (LinearMap.injective_iff_eq_zero_of_exact (A.shortExact.exact_left _)).2 e; have
-   : Subsingleton (A.complex.H (n+1)) := ⟨fun x y => i (by rw [f]; rfl)⟩; exact
-   (SingularChains.Rel.subspaceHomologyEquiv ℤ U (n+1)).injective.subsingleton
+   : Subsingleton (A.complex.H (n + 1)) := ⟨fun x y => i (by rw [f]; rfl)⟩; exact
+   (SingularChains.Rel.subspaceHomologyEquiv ℤ U (n + 1)).injective.subsingleton
 omit t
 omit [T2Space X] [CompactSpace X] [SimplyConnectedSpace X] [LocallyPathConnectedSpace X] in
 lemma locallyEuclidean_open {V : Set X} (o : IsOpen V) : LocallyEuclidean (↥V) := by

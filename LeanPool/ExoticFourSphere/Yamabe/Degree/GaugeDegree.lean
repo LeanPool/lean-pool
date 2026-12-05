@@ -42,6 +42,7 @@ variable {G X Y : Type}
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   [CompleteSpace X] [CompleteSpace Y]
 
+/-- The equivariant condition `∀ g x, f (a.act g x) = b.lin g (f x)`. -/
 def Equivariant (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : X → Y) : Prop :=
   ∀ g x, f (a.act g x) = b.lin g (f x)
 
@@ -61,6 +62,7 @@ def InvariantOrientation (a : AffineAction G X) (b : SmoothRepresentation G Y) (
 def ContinuousOrientation (a : AffineAction G X) (f : X → Y) (o : OrientationField a f) : Prop :=
   ∀ x, PairOrientationLimit (𝓝 x) (linearization a f) o (linearization a f x) (o x)
 
+/-- The isolated locus with `stable`, `zero`, `free`, `compact`, `isolated`. -/
 structure IsolatedLocus (a : AffineAction G X) (f : X → Y) (K : Set X) : Prop where
   stable : a.Stable K
   zero : ∀ x ∈ K, f x = 0
@@ -72,6 +74,7 @@ structure IsolatedLocus (a : AffineAction G X) (f : X → Y) (K : Set X) : Prop 
 def RegularZero (f : X → Y) (K : Set X) : Prop :=
   ∀ x ∈ K, Function.Surjective (fderiv ℝ f x)
 
+/-- The fredholm data at with `sm`, `fredholm`, `index`, `respects`, `plim`. -/
 structure FredholmDataAt (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : X → Y)
     (o : OrientationField a f)
     (i : ℤ) (x : X) : Prop where
@@ -81,6 +84,7 @@ structure FredholmDataAt (a : AffineAction G X) (b : SmoothRepresentation G Y) (
   respects : ∀ g, InvariantOrientation a b f o x g
   plim : PairOrientationLimit (𝓝 x) (linearization a f) o (linearization a f x) (o x)
 
+/-- The oriented equation with `aGood`, `bGood`, `equiv`, `sound`. -/
 structure OrientedEquation (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : X → Y)
     (K : Set X)
     (o : OrientationField a f) : Prop extends IsolatedLocus a f K where
@@ -100,6 +104,7 @@ structure IsolatedFamilyAt (a : AffineAction G X) (f : P → X → Y) (K : P →
   isol_joint : ∀ x ∈ K p, ∀ᶠ z : P × X in 𝓝 (p,x), f z.1 z.2 = 0 → z.2 ∈ K z.1
   upper : UpperCompact (fun q => a.orbitProjection '' K q) p
 
+/-- The family data at with `familyC`, `fredholm`, `index`, `respects`, `plim`. -/
 structure FamilyDataAt (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : P → X → Y)
     (o : ∀ p, OrientationField a (f p)) (i : ℤ) (p : P) (x : X) : Prop where
   familyC : SmoothFamilyAt f p x
@@ -172,6 +177,7 @@ def PreservesOrientation (a : AffineAction G X) (b : SmoothRepresentation G Y) (
     (g : G) : Prop :=
   ∀ o, ContinuousOrientation a f o → ∀ x, InvariantOrientation a b f o x g
 
+/-- The orientable condition `∀ g, PreservesOrientation a b f g`. -/
 def Orientable (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : X → Y) : Prop :=
   ∀ g, PreservesOrientation a b f g
 

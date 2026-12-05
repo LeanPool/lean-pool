@@ -226,17 +226,21 @@ variable {K G : Type}
   [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 
 public structure CircleQuotient (c : K →G G) where
+  /-- H of `CircleQuotient`, of type `Type`. -/
   H : Type
   [grp : Group H]
   [top : TopologicalSpace H]
   [space : Space H]
   [lg : LieGroup H]
+  /-- Q of `CircleQuotient`, of type `G →G H`. -/
   q : G →G H
   openMap : IsOpenMap q
   ker (g : G) : q g = 1 ↔ g ∈ Set.range c
   lift (h : H) : ∃ s, SmoothAt ⊤ s h ∧ ∀ᶠ x in 𝓝 h, q (s x) = x
+  /-- The `ι` component of `CircleQuotient`, with type `Lie H →L[ℝ] Lie G`. -/
   ι : Lie H →L[ℝ] Lie G
   exp (x : Lie H) : q (Lie.exp G (ι x)) = Lie.exp H x
+  /-- The `π` component of `CircleQuotient`, with type `Lie G →L[ℝ] Lie H`. -/
   π : Lie G →L[ℝ] Lie H
   split (x) : π (ι x) = x
   rank : Module.finrank ℝ π.ker = 1

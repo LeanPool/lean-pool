@@ -84,9 +84,9 @@ theorem SmoothConnectionOn.parallelTransport_variation_zero
     (hA : P.SmoothConnectionOn 2 A s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn 3 s)
     (hγ : SmoothOn 3 (uncurry γ) (S ×ˢ Icc 0 1)) (hm : MapsTo (uncurry γ) (S ×ˢ Icc 0 1) s)
     (hS : UniqueDiffOnLeaves S) (hx : x ∈ S) (v : F)
-    (hz : ∀ t ∈ Icc (0:ℝ) 1,
-        let D := diffWithin (uncurry γ) (S ×ˢ Icc 0 1) (x,t)
-        P.curvatureWithin A s (γ x t) ![D (0,1), D (v,0)] = 0) :
+    (hz : ∀ t ∈ Icc (0 : ℝ) 1,
+        let D := diffWithin (uncurry γ) (S ×ˢ Icc 0 1) (x, t)
+        P.curvatureWithin A s (γ x t) ![D (0, 1), D (v, 0)] = 0) :
     (P.pull (fun p => γ p 1)).gaugeWithin (P.pull (fun p => γ p 0))
       (fun p => P.parallelTransport A (γ p))⁻¹ (Connection.pullWithin (fun p => γ p 1) S A) S x v =
     Connection.pullWithin (fun p => γ p 0) S A x v := by

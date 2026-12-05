@@ -38,7 +38,7 @@ theorem mpull_id (a : X → TwistedAlmostKahler E) : mpull id a = a := by
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem mpull_comp {Z G : Type} [TopologicalSpace Z] [Space Z] [Model Z G]
-    [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] [RegularModel Z ⊤]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] [RegularModel Z ⊤]
     {f : X → Z} (hf : SmoothAt 1 f (φ y)) (hφ : SmoothAt 1 φ y) (a : Z → TwistedAlmostKahler G) :
     mpull (f ∘ φ) a y = mpull φ (mpull f a) y := by
   rw [mpull, diff_comp hf hφ, pull_comp]

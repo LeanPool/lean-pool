@@ -83,7 +83,9 @@ lemma ExtendsColoring.withCylinder (a : ExtendsColoring p q s) : ExtendsColoring
   s.withCylinder :=
   (cyl_extendsColoring a.rev.cont).mul a
 
+/-- The condition `∃ q, ExtendsColoring p q s`. -/
 def ColorableTrace (p : X → Bool) (s : Trace X Y) := ∃ q, ExtendsColoring p q s
+/-- The condition `∀ p, Continuous p → ColorableTrace p s`. -/
 def ExtendsAllColorings (s : Trace X Y) := ∀ p, Continuous p → ColorableTrace p s
 
 omit [SmoothRetract Y] [SmoothRetract X] [CompactSpace X] [SmoothRetract Z] [CompactSpace Z] in

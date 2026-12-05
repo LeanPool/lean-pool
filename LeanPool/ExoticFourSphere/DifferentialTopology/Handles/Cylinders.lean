@@ -34,6 +34,7 @@ lemma cylinderSlice_continuousInjection (X : Type) [TopologicalSpace X] (t : tim
     ContinuousInjection (cylinderSlice X t) :=
   (ContinuousInjection.identity X).carry _
 
+/-- The cylinder trace used in `Handles`, with type `Trace X X`. -/
 def cylinderTrace (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X] : Trace X X :=
   (cylinderSlice_continuousInjection X 0).trace (cylinderSlice_continuousInjection X 1)
 
@@ -52,7 +53,7 @@ lemma cylinderTrace_homeomorphTrace (e : X ≃ₜ Y) :
 def firstHalf (t : timeParameter) : timeParameter :=
   ⟨t.val/2, by have h := t.prop; constructor <;> rcases h with ⟨u, v⟩ <;> linarith⟩
 def secondHalf (t : timeParameter) : timeParameter :=
-  ⟨(1+t.val)/2, by have h := t.prop; constructor <;> rcases h with ⟨u, v⟩ <;> linarith⟩
+  ⟨(1 + t.val)/2, by have h := t.prop; constructor <;> rcases h with ⟨u, v⟩ <;> linarith⟩
 lemma lo_continuousInjection : ContinuousInjection firstHalf := by
   refine ⟨by unfold firstHalf; fun_prop, fun x y e => Subtype.ext ?_⟩
   replace e := congr_arg Subtype.val e
@@ -61,7 +62,7 @@ lemma lo_continuousInjection : ContinuousInjection firstHalf := by
 lemma hi_continuousInjection : ContinuousInjection secondHalf := by
   refine ⟨by unfold secondHalf; fun_prop, fun x y e => Subtype.ext ?_⟩
   replace e := congr_arg Subtype.val e
-  change (1+x.val)/2 = (1+y.val)/2 at e
+  change (1 + x.val)/2 = (1 + y.val)/2 at e
   linarith
 
 @[simp] lemma lo_zero : firstHalf 0 = 0 := by ext; simp [firstHalf]
@@ -71,7 +72,7 @@ lemma lo_hi (t d : timeParameter) : firstHalf t = secondHalf d ↔ t = 1 ∧ d =
   constructor
   · intro e
     replace e := congr_arg Subtype.val e
-    change t.val/2 = (1+d.val)/2 at e
+    change t.val/2 = (1 + d.val)/2 at e
     have a := t.prop.2; have b := d.prop.1
     constructor <;> ext
     · change t.val = 1; linarith
@@ -84,7 +85,7 @@ lemma lo_cover : JointlySurjective firstHalf secondHalf := by
   have a := t.prop.1; have b := t.prop.2
   rcases le_total t.val (1/2) with h|h
   · exact .inl ⟨⟨2*t.val, by constructor <;> linarith⟩, Subtype.ext (by simp [firstHalf])⟩
-  · exact .inr ⟨⟨2*t.val-1, by constructor <;> linarith⟩, Subtype.ext (by simp [secondHalf])⟩
+  · exact .inr ⟨⟨2*t.val - 1, by constructor <;> linarith⟩, Subtype.ext (by simp [secondHalf])⟩
 
 lemma lo_compactPushout (X : Type) [TopologicalSpace X] :
     CompactPushout (cylinderSlice X 1) (cylinderSlice X 0) (Prod.map id firstHalf) (Prod.map id

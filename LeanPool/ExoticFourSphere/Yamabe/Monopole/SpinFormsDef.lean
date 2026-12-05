@@ -84,7 +84,7 @@ lemma alt_flip (ω : Alternating E4 E 2) (x y : E4) :
   rw [this]; exact ω.toAlternatingMap.map_swap _ (by decide)
 
 lemma alt_ext_basis {ω η : Alternating E4 E 2}
-    (h : ∀ i j, i < j → ω ![e i,e j] = η ![e i,e j]) : ω = η := by
+    (h : ∀ i j, i < j → ω ![e i, e j] = η ![e i, e j]) : ω = η := by
   apply ContinuousAlternatingMap.toAlternatingMap_injective
   apply E4.basis.toBasis.ext_alternating
   intro v hv
@@ -151,7 +151,9 @@ lemma packThree_apply (a b c : Alternating E4 ℝ 2) (v : Fin 2 → E4) :
     packThree a b c v = mk (a v) (b v) (c v) := by
   ext i; fin_cases i <;> simp [packThree, Alternating.map]
 
+/-- Field e defined by `packThree (area 0 1) (area 0 2) (area 0 3)`. -/
 def fieldE : Alternating E4 (DualityComponents ℝ) 2 := packThree (area 0 1) (area 0 2) (area 0 3)
+/-- Field m defined by `packThree (area 2 3) (-area 1 3) (area 1 2)`. -/
 def fieldM : Alternating E4 (DualityComponents ℝ) 2 := packThree (area 2 3) (-area 1 3) (area 1 2)
 
 /-- Self-dual basis forms: 01+23 etc. -/
@@ -159,6 +161,7 @@ def fieldPlus := fieldE + fieldM
 /-- Anti-self-dual basis forms: 01−23 etc. -/
 def fieldMinus := fieldE - fieldM
 
+/-- Unit vec defined by `single i 1`. -/
 def unitVec (i : Fin 3) : DualityComponents ℝ := single i 1
 @[simp] lemma unitVec_apply (i j : Fin 3) :
     unitVec i j = if j = i then 1 else 0 := single_apply ..

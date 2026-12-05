@@ -34,6 +34,7 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-! ## Differentiation in a frame -/
 
+/-- The derivative bound condition `SmoothAt 1 f x ∧ ∀ v, diff f x v ^ 2 ≤ g x v v * e`. -/
 @[expose] public def DerivativeBound (g : Riemannian X) (x : X) (e : ℝ) (f : X → ℝ) : Prop :=
   SmoothAt 1 f x ∧ ∀ v, diff f x v ^ 2 ≤ g x v v * e
 
@@ -152,6 +153,10 @@ def cutoffError (x : X) := errA (S.chi x) (S.reg x) (S.kineticDensity x)
 def labelSq (x : X) := (ψ (S.chi x) * S.p.label (S.rep x)) ^ 2
 
 open Classical in
+/--
+The signal given by
+`let a := ψ (S.chi x) * S.p.label (S.rep x) if z = S.lift x then a else -a`.
+-/
 def signal (x : X) (z : Alternating E ℝ 2) :=
   let a := ψ (S.chi x) * S.p.label (S.rep x)
   if z = S.lift x then a else -a
@@ -183,6 +188,7 @@ structure Frame (C ρ L : ℝ) (x : X) (om : Form X ℝ 2) (m : X → V) : Prop 
     fderiv ℝ S.p.label (m x) (diff m x v) = fderiv ℝ S.p.label (m x) w ∧
     fderiv ℝ S.p.orbitCutoff (m x) (diff m x v) = fderiv ℝ S.p.orbitCutoff (m x) w
 
+/-- The cutoff bounds with `one_le`, `label_smooth`, `orbitCutoff_smooth`, `chi`, `chi_support`. -/
 structure CutoffBounds (C ρ L : ℝ) : Prop where
   one_le : 1 ≤ L
   label_smooth : ContDiff ℝ ∞ S.p.label

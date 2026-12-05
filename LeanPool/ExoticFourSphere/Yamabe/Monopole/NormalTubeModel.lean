@@ -50,6 +50,7 @@ structure EquivariantGerms : Prop where
   smooth (i : ι) (g : G) :
     ContDiff ℝ ∞ (fun z : L × E => f i (R.exp z.1 * g) z.2)
 
+/-- The extended with `smooth`, `compact`. -/
 structure Extended (u : E → F) : Prop where
   smooth : ContDiff ℝ ∞ u
   compact : HasCompactSupport u
@@ -64,6 +65,7 @@ structure Extended (u : E → F) : Prop where
         ∀ y, f j h (a y) = b (f i g y))
      (y : E) : u (a y) = b (u y)
 
+/-- The separate condition `∀ i j g h, R.act g (x i) = R.act h (x j) → i = j`. -/
 @[expose] def Separate : Prop :=
   ∀ i j g h, R.act g (x i) = R.act h (x j) → i = j
 
@@ -252,6 +254,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 variable (R : Representation G L E)
 variable (f : E → F) (x : E) (a : E →L[ℝ] F) (B : E →L[ℝ] E →L[ℝ] F)
 
+/-- The normal jet with `smooth`, `normal`. -/
 structure NormalJet : Prop where
   smooth : ContDiff ℝ ∞ f
   invariant (g : G) (y : E) : f (R.act g y) = f y
@@ -500,6 +503,7 @@ def refl : D.Symmetry :=
 
 variable {D} (S : D.Symmetry)
 
+/-- The transports orbit with `reg`, `point`, `grade`. -/
 structure TransportsOrbit (i : ι) (g : G) (j : ι) (h : G) : Prop where
   reg : i = D.regularIndex ↔ j = D.regularIndex
   point : S.u (D.action.act g (D.basepoint i)) = D.action.act h (D.basepoint j)
@@ -520,6 +524,7 @@ theorem refl_carry {i : ι} {g h : G}
 variable (D)
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- The regular with `smooth`, `compact`. -/
 structure Regular (u : E → F) : Prop where
   smooth : ContDiff ℝ ∞ u
   compact : HasCompactSupport u

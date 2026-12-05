@@ -30,12 +30,12 @@ variable {M X Y N L T : Type}
  [TopologicalSpace L] [SmoothRetract L] [CompactSpace L]
  [TopologicalSpace T] [SmoothRetract T] [CompactSpace T]
 variable {p q : ℕ} {I : Type} [Finite I]
- {f : UniformAttachingMaps I (q+1) p M} {g : UniformAttachingMaps I (p+1) q M}
-variable {fx : UniformAttachingMaps I p (q+1) X} {gy : UniformAttachingMaps I q (p+1) Y}
+ {f : UniformAttachingMaps I (q + 1) p M} {g : UniformAttachingMaps I (p + 1) q M}
+variable {fx : UniformAttachingMaps I p (q + 1) X} {gy : UniformAttachingMaps I q (p + 1) Y}
  {u : M → X} {v : M → Y}
 
-variable {a : UniformAttachingMaps I (q+1) p N} {b : UniformAttachingMaps I (p+1) q N}
-variable {ax : UniformAttachingMaps I p (q+1) L} {by₁ : UniformAttachingMaps I q (p+1) T}
+variable {a : UniformAttachingMaps I (q + 1) p N} {b : UniformAttachingMaps I (p + 1) q N}
+variable {ax : UniformAttachingMaps I p (q + 1) L} {by₁ : UniformAttachingMaps I q (p + 1) T}
  {c : N → L} {d : N → T} {S : Set M} {r : M → N}
 
 omit [CompactSpace X] [Finite I] in

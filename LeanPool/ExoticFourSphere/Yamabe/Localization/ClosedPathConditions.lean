@@ -37,7 +37,9 @@ venue X (Rn 4)
 
 /-- A guard-protected path ending at the surgery equation `q`. -/
 structure PathConditions (o : Orientation X) (P : Bundle X SO4) (q : Equation X) where
+  /-- Path of `PathConditions`, of type `ℝ → Equation X`. -/
   path : ℝ → Equation X
+  /-- Guard of `PathConditions`, of type `ℝ → Bundle X SpinGaugeGroup → Configuration X → Prop`. -/
   guard : ℝ → Bundle X SpinGaugeGroup → Configuration X → Prop
   smooth : Equation.RegularFamily P path
   positive : ∀ t, (path t).solderForm.orient = o

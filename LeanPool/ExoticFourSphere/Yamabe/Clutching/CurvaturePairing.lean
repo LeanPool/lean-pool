@@ -36,6 +36,7 @@ variable
 variable (G) in
 /-- Invariant symmetric bilinear form on the Lie algebra. -/
 structure Pairing where
+  /-- Pair of `Pairing`, of type `Lie G →L[ℝ] Lie G →L[ℝ] ℝ`. -/
   pair : Lie G →L[ℝ] Lie G →L[ℝ] ℝ
   symm : ∀ x y, pair x y = pair y x
   invariant : ∀ g x y, pair (Lie.Ad G g x) (Lie.Ad G g y) = pair x y
@@ -83,7 +84,7 @@ theorem wedge_symm22 (a b : Alternating E (Lie G) 2) :
   rfl
 
 /-- Pair two adjoint-valued forms. -/
-def w (a : Form X (Lie G) p) (b : Form X (Lie G) q) : Form X ℝ (p+q) :=
+def w (a : Form X (Lie G) p) (b : Form X (Lie G) q) : Form X ℝ (p + q) :=
   fun x => Alternating.wedge P.pair (a x) (b x)
 
 variable (G)
@@ -193,7 +194,7 @@ variable [FiniteDimensional ℝ E] [RegularModel X ⊤]
 
 omit [FiniteDimensional ℝ E] in
 private theorem triv_eval_aux (a : E →L[ℝ] Lie G) {d K : Alternating E (Lie G) 2}
-    (h : ∀ u w, K ![u,w] = d ![u,w] + (2/3 : ℝ) • Lie.ad G (a u) (a w)) (u v w : E) :
+    (h : ∀ u w, K ![u, w] = d ![u, w] + (2 / 3 : ℝ) • Lie.ad G (a u) (a w)) (u v w : E) :
     2 * (P.pair (a u) (K ![v,w]) + P.pair (a v) (K ![w,u]) + P.pair (a w) (K ![u,v])) =
     2 * (P.pair (a u) (d ![v,w]) + P.pair (a v) (d ![w,u]) + P.pair (a w) (d ![u,v])) +
       4 * P.pair (a u) (Lie.ad G (a v) (a w)) := by

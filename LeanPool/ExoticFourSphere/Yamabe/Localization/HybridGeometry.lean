@@ -43,6 +43,7 @@ structure HybridGeometry where
   g : Riemannian X
   /-- Kahler data of `HybridGeometry`, of type `X → TwistedAlmostKahler E`. -/
   kahlerData : X → TwistedAlmostKahler E
+  /-- The `σ` component of `HybridGeometry`, with type `X → ℝ`. -/
   σ : X → ℝ
 
 end
@@ -85,9 +86,11 @@ structure MatchesUnderLinearMap (b : HybridGeometry X) (c : HybridGeometry Y) (x
   σ : b.σ x = c.σ y
   almostKahler : 0 < b.σ x → b.kahlerData x = (c.kahlerData y).pull L
 
+/-- The matches at condition `MatchesUnderLinearMap b c x (f x) (diff f x)`. -/
 def MatchesAt (b : HybridGeometry X) (c : HybridGeometry Y) (f : X → Y) (x : X) : Prop :=
   MatchesUnderLinearMap b c x (f x) (diff f x)
 
+/-- The matches condition `∀ x, MatchesAt b c f x`. -/
 def Matches (b : HybridGeometry X) (c : HybridGeometry Y) (f : X → Y) : Prop :=
   ∀ x, MatchesAt b c f x
 

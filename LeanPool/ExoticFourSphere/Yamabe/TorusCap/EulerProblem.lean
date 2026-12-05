@@ -46,6 +46,7 @@ variable {G H : Type}
 /-- Lie(H) embeds in Lie(G) with quotient V. -/
 structure FlagSplit (η : H →G G) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V] where
   embed : IsClosedEmbedding η
+  /-- P of `FlagSplit`, of type `Lie G →L[ℝ] V`. -/
   p : Lie G →L[ℝ] V
   split : SplitQuot η.dLie p
 
@@ -65,6 +66,7 @@ structure EulerProblem (η : H →G G) (σ : SmoothRepresentation H V) (N
   s : G → V
   sm : Smooth ⊤ s
   equiv (h : H) (g : G) : s (η h * g) = σ.lin h (s g)
+  /-- Root of `EulerProblem`, of type `Fin N → G`. -/
   root : Fin N → G
   roots (g : G) : s g = 0 ↔ ∃ j h, g = η h * root j
   unique (i j : Fin N) (h : H) : root i = η h * root j → i = j

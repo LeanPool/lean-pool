@@ -62,7 +62,7 @@ variable {a : X → Alternating E V p}
     SmoothWithin n (fun y => Alternating.mapL (E := E) (n := p) (f y)) s x :=
   hf.clm (Alternating.mapL (E := E) (n := p))
 
-@[jet] lemma SmoothWithin.alt_contract {v : X → E} {a : X → Alternating E V (p+1)} (hv
+@[jet] lemma SmoothWithin.alt_contract {v : X → E} {a : X → Alternating E V (p + 1)} (hv
   : SmoothWithin n v s x)
     (ha : SmoothWithin n a s x) :
     SmoothWithin n (fun y => Alternating.contract (v y) (a y)) s x :=
@@ -231,10 +231,10 @@ lemma SmoothSectionWithin.alternatingTensors_map {R : VectorBundle X W} {f : X �
     (P.alternatingTensors 1 p).SmoothSectionWithin n (fun y => Alternating.map (f y) (a y)) s x :=
   SmoothSectionWithin.alternatingTensors_map (Q := 1) (R := 1) hf ha
 
-@[jet] lemma SmoothSectionWithin.alternatingTensors_contract {a : X → Alternating E V (p+1)} {v
+@[jet] lemma SmoothSectionWithin.alternatingTensors_contract {a : X → Alternating E V (p + 1)} {v
   : X → E}
     (hv : P.SmoothSectionWithin n v s x) (ha : (P.alternatingTensors Q
-      (p+1)).SmoothSectionWithin n a s x) :
+      (p + 1)).SmoothSectionWithin n a s x) :
     (P.alternatingTensors Q p).SmoothSectionWithin n (fun y => Alternating.contract (v y) (a y))
       s x := by
   unfold SmoothSectionWithin at hv

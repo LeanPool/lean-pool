@@ -24,7 +24,7 @@ structure EmbeddedThickening (f : modelSphere → complexTwoSpace) (χ t : ambie
   embeddingOn : EmbeddingOn f univ
   mapsTo : MapsTo f univ L
   agreesOnDisk :∀ z ∈ closedUnitDisk, f (splitSphere.stereographic z) = χ (r • z, 0)
-  avoids :∀ v ∈ A, 0<v.2.re → χ v ∉ range f
+  avoids :∀ v ∈ A, 0 < v.2.re → χ v ∉ range f
   framed :∀ z ∈ closedUnitDisk, ThickeningAt (t ∘ radialScaling r) (f ∘ splitSphere.stereographic) z
 
 variable {χ t : ambientSelfMap} {A L : Set complexTwoSpace}
@@ -43,7 +43,7 @@ lemma eventually_exists_embeddedThickening
 
  filter_upwards [i.filter_mono nhdsWithin_le_nhds, n.filter_mono nhdsWithin_le_nhds,
    self_mem_nhdsWithin]
-   with r i n (d : 0<r)
+   with r i n (d : 0 < r)
  have m (x) : e (r • p x) := i.self_of_nhdsSet _ (mem_image_of_mem _ trivial)
  let f := χ ∘ homothety (0 : complexTwoSpace) r ∘ p
 
@@ -79,9 +79,11 @@ lemma HasInessentialNeighborhood.trivial_boundary_transport {X : Type}[Topologic
  exact ⟨i.mono (v.trans w), fun _ t => p _ t ((i.mono v).continuousInto_circlePath) (by simp
    [circlePath])⟩
 
+/-- The radial translation is `(r • ((1/2 : ℝ) • x.val), ↑(t*d))`. -/
 def radialTranslation (r d : ℝ) (t : ℝ) (x : unitCircle) : complexTwoSpace :=
     (r • ((1/2 : ℝ) • x.val), ↑(t*d))
 
+/-- Transverse point defined by `(0, r)`. -/
 def transversePoint (r : ℝ) : complexTwoSpace := (0, r)
 @[simp] lemma transversePoint_zero : transversePoint 0 = 0 := by simp [transversePoint]
 
@@ -133,7 +135,7 @@ lemma half_circle_mem_disk (x : unitCircle) :
 
 lemma exists_towerStage_avoiding (m : StageType)
     (l : EmbeddedThickening F χ t r A L)
-    (hd : 0<d) (yr : 0<r)
+    (hd : 0 < d) (yr : 0 < r)
     (v : L ⊆ O) (u : IsOpen (O\M))
     (fa :∀ z : ℂ, z ≠ 0 →‖z‖<r → χ (z, 0) ∉ M)
     (g : J ⊆ O\M) (free : Disjoint J L)
@@ -141,7 +143,7 @@ lemma exists_towerStage_avoiding (m : StageType)
     (c : DiffeoOn χ A)
     (safe :∀ y ∈ timeInterval,∀ x, radialTranslation r d y x ∈ A ∧
       χ (radialTranslation r d y x) ∈ O)
-    (wall :∀ z : complexTwoSpace, z ∈ A → z.1 ≠ 0 → 0<z.2.re → χ z ∉ M) :
+    (wall :∀ z : complexTwoSpace, z ∈ A → z.1 ≠ 0 → 0 < z.2.re → χ z ∉ M) :
    ∃ z : TowerStage m, SameBoundaryGerm z.surface.attachingBoundary.chart (t ∘ radialScaling r)
      ∧ z.interiorSupport ⊆ O\M := by
  let V := (O\M) \ (F '' complementaryDisk)
@@ -195,8 +197,8 @@ theorem kills_local_meridian
     (m : StageType)
     (c : DiffeoOn χ A) (a : IsOpen A)
     (k : ThickeningAt t (diskMap χ) 0)
-    (wall : ∀ z : complexTwoSpace, z ∈ A → z.1 ≠ 0 → 0<z.2.re → χ z ∉ W)
-    (hd : 0<d)
+    (wall : ∀ z : complexTwoSpace, z ∈ A → z.1 ≠ 0 → 0 < z.2.re → χ z ∉ W)
+    (hd : 0 < d)
     (e : IsOpen O)
     (p :∀ s ∈ timeInterval, transversePoint (s*d) ∈ A ∧ χ (transversePoint (s*d)) ∈ O)
     (v : IsCompact K) (u : K ⊆ O) (h : χ 0 ∉ K)
@@ -237,7 +239,7 @@ theorem kills_local_meridian
 
  filter_upwards [self_mem_nhdsWithin, safe.filter_mono nhdsWithin_le_nhds,
      nw.filter_mono nhdsWithin_le_nhds, eventually_exists_embeddedThickening c (a.mem_nhds o.1) k b]
-     with r (i : 0<r) z nw f
+     with r (i : 0 < r) z nw f
  obtain ⟨_, l⟩ := f
  intro M u x d'
  apply l.exists_towerStage_avoiding m hd i (g.trans sdiff_subset) x d' (J := (O\L)\W)

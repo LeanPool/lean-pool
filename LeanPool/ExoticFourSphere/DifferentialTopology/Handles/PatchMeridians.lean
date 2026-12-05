@@ -43,6 +43,7 @@ lemma TrivialHolonomyOn.transport_eq (h : IsPathTransport U H) (d : TrivialHolon
 lemma ContinuousInto.joinedIn (a : ContinuousInto p U) : JoinedIn U (p 0) (p 1) :=
   ⟨toPath a, a.mapsInto⟩
 
+/-- Choose basepoint defined by `e.some`. -/
 def chooseBasepoint (C : Set X) (e : C.Nonempty) := e.some
 
 lemma origin :

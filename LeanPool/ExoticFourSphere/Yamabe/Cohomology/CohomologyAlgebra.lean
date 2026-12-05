@@ -27,6 +27,7 @@ namespace Yamabe.Cohomology.AlexanderSpanier
 
 open Set Filter Topology
 
+/-- Abbreviation for `(cochainComplex X).H`. -/
 public abbrev H (X : Type*) [TopologicalSpace X] := (cochainComplex X).H
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
@@ -117,7 +118,7 @@ variable {B : Type*} [Ring B] [Algebra ℚ B]
 on cocycles. -/
 def desc (F : cochainComplex X →ₗ[ℚ] B) (h₁ : F 1 = 1)
     (hd : ∀ x, F ((cochainComplex X).d x) = 0)
-    (hm : ∀ x y, (cochainComplex X).d x = 0 → (cochainComplex X).d y = 0 → F (x *y) = F x * F y) :
+    (hm : ∀ x y, (cochainComplex X).d x = 0 → (cochainComplex X).d y = 0 → F (x * y) = F x * F y) :
     H X →ₐ[ℚ] B :=
   AlgHom.ofLinearMap (F ∘ₗ (cochainComplex X).representative)
     (by rw [← cl_one, LinearMap.comp_apply, (cochainComplex X).rcl_map F hd d_one, h₁])
@@ -132,7 +133,7 @@ def desc (F : cochainComplex X →ₗ[ℚ] B) (h₁ : F 1 = 1)
 
 theorem desc_cl (F : cochainComplex X →ₗ[ℚ] B) (h₁ : F 1 = 1)
     (hd : ∀ x, F ((cochainComplex X).d x) = 0)
-    (hm : ∀ x y, (cochainComplex X).d x = 0 → (cochainComplex X).d y = 0 → F (x *y) = F x * F y)
+    (hm : ∀ x y, (cochainComplex X).d x = 0 → (cochainComplex X).d y = 0 → F (x * y) = F x * F y)
     {x} (hx : (cochainComplex X).d x = 0) :
     desc F h₁ hd hm ((cochainComplex X).cl x) = F x := (cochainComplex X).rcl_map F hd hx
 
@@ -215,7 +216,7 @@ theorem π_σ (n : ℤ) (a : H X) :
     (cochainComplex X).π_cl n hx]
 
 theorem π_π_mul (m n : ℤ) (a b : H X) :
-    (cochainComplex X).π (m+n) ((cochainComplex X).π m a * b) = (cochainComplex X).π m a
+    (cochainComplex X).π (m + n) ((cochainComplex X).π m a * b) = (cochainComplex X).π m a
       * (cochainComplex X).π n b := by
   obtain ⟨x,hx,rfl⟩ := (cochainComplex X).cl_surjective a
   obtain ⟨y,hy,rfl⟩ := (cochainComplex X).cl_surjective b
@@ -224,7 +225,7 @@ theorem π_π_mul (m n : ℤ) (a b : H X) :
         cl_mul (dp_zero hx _) (dp_zero hy _)]
 
 theorem π_mul_π (m n : ℤ) (a b : H X) :
-    (cochainComplex X).π (m+n) (a * (cochainComplex X).π n b) = (cochainComplex X).π m a
+    (cochainComplex X).π (m + n) (a * (cochainComplex X).π n b) = (cochainComplex X).π m a
       * (cochainComplex X).π n b := by
   obtain ⟨x,hx,rfl⟩ := (cochainComplex X).cl_surjective a
   obtain ⟨y,hy,rfl⟩ := (cochainComplex X).cl_surjective b
@@ -253,7 +254,7 @@ end H
 
 theorem RationalComplex.ClassHasDegree.mul {m n : ℤ} {a b : AlexanderSpanier.H X}
     (ha : (cochainComplex X).ClassHasDegree m a) (hb : (cochainComplex X).ClassHasDegree n b) :
-    (cochainComplex X).ClassHasDegree (m+n) (a*b) := by
+    (cochainComplex X).ClassHasDegree (m + n) (a*b) := by
   rw [RationalComplex.ClassHasDegree]
   simpa only [ha.eq,hb.eq] using AlexanderSpanier.H.π_π_mul m n a b
 

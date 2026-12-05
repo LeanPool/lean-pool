@@ -27,6 +27,7 @@ noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [Nontrivial E] {o : E} {U V B A S : Set E}
 
+/-- The movable set with `peg`. -/
 inductive MovableSet (U : Set E) (o : E) : Set E → Prop
  | peg : o ∈ U → MovableSet U o {o}
  | tip {K} {f : ℝ → E} (P : Set ℝ) (p : IsCompact P) (t : P ⊆ parameterInterval) (a
@@ -76,7 +77,7 @@ lemma mono (u : U ⊆ V) : MovableSet V o A := by
    u y))
 
 /-- Can tow, among other such sets. -/
-theorem exists_displacement (n : 3<finrank ℝ E) (u : IsOpen U) (k : IsOpen B) (m : o ∈ B)
+theorem exists_displacement (n : 3 < finrank ℝ E) (u : IsOpen U) (k : IsOpen B) (m : o ∈ B)
     (t : CurveUnion E S) (z : Disjoint S A) : ∃ r : SmoothHomeomorph E, r.SupportedIn (U\S) ∧
       MapsTo r A B := by
  induction h with

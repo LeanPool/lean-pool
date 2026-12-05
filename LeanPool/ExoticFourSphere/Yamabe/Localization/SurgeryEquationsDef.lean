@@ -27,6 +27,7 @@ open TorusCap
 structure SurgeryFamily (s : CountTransfer) (g : InitialCapMatching s.toPairedFillings)
     (bE : HybridGeometry s.exterior) (b₃ : HybridGeometry (s.filling .new)) (B : ℝ) (t : ℝ →
       ℝ) where
+  /-- Q of `SurgeryFamily`, of type `ℝ → Equation (s.filling .old)`. -/
   q₂ : ℝ → Equation (s.filling .old)
   fam : Equation.RegularFamily (s.rotationBundle .old).bundle q₂
   associatedEquation : ∀ z, (g.b₂ z).AssociatedEquation (s.orientation .old) (s.rotationBundle

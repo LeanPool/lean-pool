@@ -67,7 +67,7 @@ private theorem partial_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 public theorem smoothOn_sliceDerivative {u : P × Tor3 → F} {s : Set P}
     (hu : SmoothOn (n + 1) u (s ×ˢ univ)) (i : Fin 3) :
     SmoothOn n (fun p => sliceDerivative i (fun y => u (p.1,y)) p.2) (s ×ˢ univ) := by
-  have h : SmoothOn (n+1) (fun x : (P × Tor3) × (Fin 3 → ℝ) =>
+  have h : SmoothOn (n + 1) (fun x : (P × Tor3) × (Fin 3 → ℝ) =>
       u (x.1.1, inverseCoord x.1.2 x.2)) ((s ×ˢ univ) ×ˢ univ) :=
     hu.comp (smoothOn_id.fst.fst.prodMk (smooth_shift.comp_smoothOn
       (smoothOn_id.fst.snd.prodMk smoothOn_id.snd))) (fun _ hx => ⟨hx.1.1, mem_univ _⟩)

@@ -19,9 +19,11 @@ namespace Yamabe.Monopole.SpinGaugeGroup
 open Yamabe.Manifolds
 open scoped Yamabe.NormedInstances
 
+/-- Self dual defined by `DualityComponents.rotMap.comp (rot.prod adGauge)`. -/
 def selfDual : SpinGaugeGroup →G
     (DualityComponents GaugeAlgebra ≃L[ℝ] DualityComponents GaugeAlgebra) :=
     DualityComponents.rotMap.comp (rot.prod adGauge)
+/-- Anti self dual defined by `DualityComponents.rotMapAnti.comp (rot.prod adGauge)`. -/
 def antiSelfDual : SpinGaugeGroup →G
     (DualityComponents GaugeAlgebra ≃L[ℝ] DualityComponents GaugeAlgebra) :=
     DualityComponents.rotMapAnti.comp (rot.prod adGauge)

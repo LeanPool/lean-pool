@@ -72,7 +72,8 @@ theorem wave_eventuallyEq_zero {z : ℝ} (hz : 3 * ExceptionalProfile.cut ≤ |z
   rw [wave, Real.smoothTransition.zero_of_nonpos (by linarith), mul_zero]
 
 theorem wave_hasCompactSupport : HasCompactSupport wave := by
-  apply HasCompactSupport.of_support_subset_isCompact isCompact_Icc
+  refine HasCompactSupport.of_support_subset_isCompact
+    (isCompact_Icc (a := (-1 : ℝ)) (b := 1)) ?_
   intro x hx
   exact abs_le.mp (le_of_not_gt fun h => hx (wave_eventuallyEq_zero h.le).eq_of_nhds)
 

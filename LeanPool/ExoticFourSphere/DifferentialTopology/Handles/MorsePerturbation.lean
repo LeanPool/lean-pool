@@ -77,6 +77,7 @@ lemma HasMorseChart.in_chart {u : E → X} {z : E} (b : LocalDiffeoAt u z) (a : 
     ((h.join (by rw [i]; exact r)).congrNear m)
  simpa [i] using q.of_localDiffeoAt (h.join (by rw [i]; exact b)) (g := f) .rfl
 
+/-- Critical point defined by `differential f x = 0`. -/
 def CriticalPoint (f : X → ℝ) (x : X) : Prop := differential f x = 0
 
 lemma regular (n : ¬CriticalPoint f x) : SurjectiveDifferential f x := by
@@ -125,6 +126,7 @@ lemma HasMorseChart.finite (s : ∀ y, SmoothAt f y) (k : ∀ y, CriticalPoint f
  · exact (k x d).isolated_critical_point s
  · exact ((regular d).near (s x)).mono fun y b n => (b.not_critical_of_submersion n).elim
 
+/-- The morse presentation with `distinctCriticalValues`, `finiteCriticalSet`. -/
 structure MorsePresentation (f : X → ℝ) : Prop where
  smoothAt (x : X) : SmoothAt f x
  hasMorseChart ⦃x : X⦄ : CriticalPoint f x → HasMorseChart f x
@@ -159,8 +161,10 @@ lemma finrank_dual (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [Finite
   ((LinearMap.toContinuousLinearMap (𝕜 := ℝ) (E := E) (F' := ℝ)).finrank_eq.symm).trans
     (by simp)
 
+/-- Abbreviation for `Ambient X →L[ℝ] ℝ`. -/
 abbrev ambientCovectors (X : Type) [TopologicalSpace X] [SmoothRetract X] := Ambient X →L[ℝ] ℝ
 
+/-- Height function defined by `s (embed x)`. -/
 def heightFunction (s : ambientCovectors X) (x : X) := s (embed x)
 lemma heightFunction_smoothAt (s : ambientCovectors X) (x : X) : SmoothAt
     (heightFunction s) x := by unfold heightFunction; fun_prop

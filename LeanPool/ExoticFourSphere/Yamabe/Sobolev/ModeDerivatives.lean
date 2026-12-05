@@ -81,7 +81,7 @@ private lemma derivative_bound (h : t + 1 ≤ s) (n : ι → ℤ) (i : ι) :
     frequencyWeight t n * |-(2 * π * (n i : ℝ))| ≤ 2 * π * frequencyWeight s n := by
   have hp : 0 ≤ 2 * π := by positivity
   rw [abs_neg, abs_mul, abs_of_nonneg hp, ← Int.norm_eq_abs, mul_left_comm]
-  refine mul_le_mul_of_nonneg_left ((?_ : _ ≤ frequencyWeight (t+1) n).trans
+  refine mul_le_mul_of_nonneg_left ((?_ : _ ≤ frequencyWeight (t + 1) n).trans
     (frequencyWeight_mono h n)) hp
   rw [frequencyWeight_add, frequencyWeight_one]
   exact mul_le_mul_of_nonneg_left ((norm_le_pi_norm n i).trans (le_add_of_nonneg_left zero_le_one))

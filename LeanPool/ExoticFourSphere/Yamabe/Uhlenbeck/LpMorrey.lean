@@ -71,7 +71,6 @@ private lemma ftc (K : Set E4) (hk : IsCompact K)
       apply integral_mono_ae (integrable_const _) hpair.integral_prod_left
       filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
       exact (abs_le.mp (hd1 t ht)).1
-
   have eq : EqOn (fun y => ∫ t in Ioc 0 1, d t y) (fun y => u 1 y - a) K := by
     intro y hy
     have cs : ContinuousOn (fun t => d t y) (uIcc 0 1) := by
@@ -137,7 +136,6 @@ private lemma estimate {u : E4 → ℝ} {R A B : ℝ} {s K : Set E4} {x v : E4}
       (hu.continuousOn_fderiv_of_isOpen hs le_rfl).comp (by unfold path; fun_prop)
         fun _ hz => hm _ hz.1 hz.2
     exact cd.clm_apply (by unfold vel; fun_prop)
-
   · intro t ht y hy
     have der : HasDerivAt (fun s => path x v s y) (vel v t y) t := by
       have ht2 : HasDerivAt (fun s : ℝ => s ^ 2) (2 * t) t := by
@@ -177,7 +175,6 @@ private lemma cone {punc : Bool} {s r δ : ℝ} (hδ : 0 < δ) (hle : s + 2 * δ
     refine (norm_add_le ..).trans_lt ((add_lt_add_of_lt_of_le hx.1 ?_).trans_le hle)
     rw [norm_smul, Real.norm_of_nonneg (by positivity)]
     exact (mul_le_of_le_one_left (norm_nonneg _) (by nlinarith)).trans (hvy _ hy)
-
   · intro hp hz
     have hn : 0 < ‖x‖ := norm_pos_iff.mpr (hx.2 hp)
     unfold path v at hz

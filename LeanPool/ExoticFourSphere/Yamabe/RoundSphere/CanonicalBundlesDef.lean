@@ -49,11 +49,11 @@ def canonical : Bundle X SpinGaugeGroup :=
 
 /-- Canonical frame on positive stereographic chart. -/
 def canonicalBall (_n : Fin 3 → ℤ) (x : X) : SpinGaugeGroup :=
-  SpinGaugeGroup.spin (r.frame_pos x)
+  SpinGaugeGroup.spin (r.positiveFrame x)
 
 /-- Canonical frame on negative stereographic chart. -/
 def canonicalExterior (x : X) : SpinGaugeGroup :=
-  SpinGaugeGroup.proj (r.frame_neg x, GaugeGroup.proj (clutchLift n (r.eqQuat x))⁻¹)
+  SpinGaugeGroup.proj (r.negativeFrame x, GaugeGroup.proj (clutchLift n (r.eqQuat x))⁻¹)
 
 end RoundGeometry
 

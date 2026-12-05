@@ -76,7 +76,9 @@ lemma coversBoundary_bottom : ∃ k, CoversBoundary (E := E) 1 k := by
   · intro x; rw [comp_apply, h.boundary_eq]; simp [t]
   · intro x; rw [← h.endpoint_iff]; simp [t, Prod.map]
 
+/-- Abbreviation for `unitDisk E × timeParameter`. -/
 abbrev diskCylinder (E : Type) [NormedAddCommGroup E] := unitDisk E × timeParameter
+/-- Is endpoint defined by `t = 0 ∨ t = 1`. -/
 def isEndpoint (t : timeParameter) := t = 0 ∨ t = 1
 
 lemma endpoint_iff {t} (d : isEndpoint t) (s) :

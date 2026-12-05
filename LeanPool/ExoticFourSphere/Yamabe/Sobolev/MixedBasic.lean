@@ -122,7 +122,7 @@ theorem mono_of_mem_nhdsWithin (hf : MixedGerm k m f s p x)
 
 omit [Domain X] [HighOrder m] in
 theorem of_le (hf : MixedGerm k m f s p x) (hp : p ∈ s)
-    {k' m' : ℕ} [HighOrder m'] (hk : k' ≤ k) (hm : m' ≤ m) :
+    {k' m' : ℕ} (hk : k' ≤ k) (hm : m' ≤ m) :
     MixedGerm k' m' f s p x := by
   obtain ⟨hh, hg, hF, he⟩ := hf
   exact .mk (hh.of_le (by exact_mod_cast hk)) (hg.of_le hp hk hm)

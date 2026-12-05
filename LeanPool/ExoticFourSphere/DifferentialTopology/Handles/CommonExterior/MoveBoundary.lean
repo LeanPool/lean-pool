@@ -27,7 +27,7 @@ open scoped GeometricTopology.TorusSubdivision GeometricTopology.InvarianceOfDom
 open TowerModel
 
 lemma exists_thickening {Q:complexTwoSpace→Prop}(h:∀ᶠx in 𝓝ˢ attachingCircle,Q x):
-    ∃ d : ℝ, 0<d ∧∀ x ∈ closedAnnularBlock (1-d) (1+d) d, Q x := by
+    ∃ d : ℝ, 0 < d ∧∀ x ∈ closedAnnularBlock (1 - d) (1 + d) d, Q x := by
  obtain ⟨V, o, m, p⟩ := mem_nhdsSet_iff_exists.mp h
  obtain ⟨d, l, e⟩ := isCompact_attachingCircle.exists_cthickening_subset_open o m
  refine ⟨_, l, fun x v => p (e (mem_cthickening_of_dist_le _ _ _ _
@@ -52,7 +52,7 @@ lemma normalize_boundary
       Y.HasLevels Tower.cappingPattern ∧
        AgreesOnCollar identityChart Y.attachingBoundary.chart ∧ AdmissibleNeighborhood Y
          (f.radialHomeomorph '' U) := by
- have i:∀ᶠz in 𝓝ˢ attachingCircle,(z∈U ↔ ‖z.1‖<1) ∧ (z∈x.support→ ‖z.1‖≤1 ∧ z.2=0):=by
+ have i:∀ᶠz in 𝓝ˢ attachingCircle,(z∈U ↔ ‖z.1‖<1) ∧ (z∈x.support→ ‖z.1‖≤1 ∧ z.2 = 0):=by
     apply eventually_nhdsSet_iff_forall.mpr
     intro z m
     filter_upwards[s.compactOpenNhds m, e z m, a.boundaryModel z m] with y f t b
@@ -63,12 +63,12 @@ lemma normalize_boundary
  have n :¬x.IsTerminal := by cases x <;> simp_all only [Tower.IsTerminal, Tower.cappingPattern,
       List.cons_ne_nil, Tower.not_depth_nil_attach, Tower.depth_leaf_iff, not_false_eq_true]
  obtain ⟨r, ⟨y, b, c, m⟩, l, q⟩ := ((a.trim n s).and (Ioo_mem_nhdsLT
-      (show max (1-d) 0 < 1 by simp [j]))).exists
+      (show max (1 - d) 0 < 1 by simp [j]))).exists
  obtain ⟨f⟩ := exists_rescaling c.pos q j
 
- have k : closedAnnularBlock r (1+d) d ⊆ closedAnnularBlock (1-d) (1+d) d := by
+ have k : closedAnnularBlock r (1 + d) d ⊆ closedAnnularBlock (1 - d) (1 + d) d := by
     intro z w; rw [closedAnnularBlock_iff] at w⊢; grind
- have r' : Disjoint y.interiorSupport (closedAnnularBlock r (1+d) d) := by
+ have r' : Disjoint y.interiorSupport (closedAnnularBlock r (1 + d) d) := by
     refine disjoint_left.mpr fun z w v => disjoint_left.mp c.disjoint w ?_
     have p := (u z (k v)).2
        (show z ∈ x.support from c.union_eq ▸ (Or.inl w.1))
@@ -88,7 +88,7 @@ lemma normalize_boundary
     rintro _ ⟨z, w, rfl⟩
     have p :‖(radialScaling r z).1‖= r := by
       rw[radialScaling_eq, norm_smul_of_nonneg c.pos.le, (attachingCircle_iff.mp w).1, mul_one]
-    have g : radialScaling r z ∈ closedAnnularBlock r (1+d) d := by rw [closedAnnularBlock_iff,
+    have g : radialScaling r z ∈ closedAnnularBlock r (1 + d) d := by rw [closedAnnularBlock_iff,
       p]; simp [radialScaling_eq, (attachingCircle_iff.mp w).2]; grind
     exact (u _ (k g)).1.mpr (p.trans_lt q)
 

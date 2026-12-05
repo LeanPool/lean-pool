@@ -24,6 +24,7 @@ noncomputable section
 variable {ι : Type} {κ : ι → Type} [Finite ι] [∀ i, Finite (κ i)]
 variable (p : DisjointTori ι) (q : ∀ i, DisjointTori (κ i))
 
+/-- Abbreviation for `(p.e x.1, x.2)`. -/
 abbrev productInclusion (p : TorusChart) (x : BandSpace) : BandSpace := (p.e x.1, x.2)
 lemma isOpenEmbedding_inclusion (p : TorusChart) : IsOpenEmbedding (productInclusion p) :=
     p.embeds.prodMap IsOpenEmbedding.id
@@ -54,6 +55,7 @@ lemma image_solidTorus (i : ι) (j : κ i) :
     ((TorusCompression.composeTori p q).charts ⟨i, j⟩).solidImage = (p.charts i).e ''
     ((q i).charts j).solidImage := solidImage_comp p q i j
 
+/-- Abbreviation for `(p.charts i).e '' (q i).drilledTorus`. -/
 abbrev childRegion (i : ι) := (p.charts i).e '' (q i).drilledTorus
 omit [Finite ι] [∀ (i : ι), Finite (κ i)] in
 lemma childRegion_subset (i : ι) : childRegion p q i ⊆ (p.charts i).solidImage :=

@@ -7,6 +7,7 @@ module
 
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.VanKampen.Subdivision
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.VanKampen.Winding
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 
 /-!
 # Working with path classes and subspaces
@@ -65,6 +66,7 @@ lemma cast (hx : z = x) (hy : w = y) (h : RunsIn U p) : RunsIn U (p.cast hx hy) 
 end RunsIn
 
 -- Note: takes proof arguments only after U.
+/-- The within is `(Transport.normalizedPathClass (⟨x, hx⟩ : U) ⟨y, hy⟩).map (into U)`. -/
 noncomputable def within (U : Set X) [PathConnectedSpace U] (hx : x ∈ U) (hy : y ∈ U) : Arrow x y :=
   (Transport.normalizedPathClass (⟨x, hx⟩ : U) ⟨y, hy⟩).map (into U)
 
@@ -78,8 +80,10 @@ lemma within_join (U : Set X) [SimplyConnectedSpace U] (hx : x ∈ U) (hy : y �
       ..)).eq
   (runs_within U hx hz)
 lemma within_same (U : Set X) [PathConnectedSpace U] (hx : x ∈ U) :
-    within U hx hx = .refl x := by unfold within; rw [Transport.normalizedPathClass_self,
-      map_refl]; rfl
+    within U hx hx = .refl x := by
+  unfold within
+  rw [Transport.normalizedPathClass_self, map_refl]
+  rfl
 lemma RunsIn.eq_within {U : Set X} [SimplyConnectedSpace U] {p : Arrow x y} (h : RunsIn U p) :
     p = within U h.source h.target := h.eq (runs_within ..)
 lemma within_crop (U V : Set X) [PathConnectedSpace U] [SimplyConnectedSpace V] (h : U ⊆ V)
@@ -88,6 +92,7 @@ lemma within_crop (U V : Set X) [PathConnectedSpace U] [SimplyConnectedSpace V] 
       (runs_within ..)
 
 /-! Small and large casts. `move p f e e'`: map p then cast endpoints. -/
+/-- The map cast is `(p.map f).cast e.symm e'.symm`. -/
 abbrev mapCast (p : Arrow x y) (f : C(X, Y)) (e : f x = a) (e' : f y = b) : Arrow a b :=
   (p.map f).cast e.symm e'.symm
 lemma cast_rev {p : Arrow x y} (ex : z = x) (ey : w = y) : p.symm.cast ey ex =
@@ -158,23 +163,34 @@ theorem prodPathClass_split_left (p : Arrow x y) (q : Arrow a b) :
 noncomputable def changeBasepoint (p : Arrow x y) : Loops X y ≃* Loops X x where
   toFun u := toLoop (p ▷ toPathClass u ▷ p.symm)
   invFun u := toLoop (p.symm ▷ toPathClass u ▷ p)
-  left_inv u := toPathClass_injective y (by simp)
-  right_inv u := toPathClass_injective x (by simp)
-  map_mul' u v := toPathClass_injective x (by simp only [toPathClass_mul, toPathClass_toLoop]; simp)
+  left_inv u := toPathClass_injective y (by
+    simp only [toPathClass_toLoop, Path.Homotopic.Quotient.trans_assoc, left_cancelled,
+      Path.Homotopic.Quotient.symm_trans, Path.Homotopic.Quotient.trans_refl])
+  right_inv u := toPathClass_injective x (by
+    simp only [toPathClass_toLoop, Path.Homotopic.Quotient.trans_assoc, right_cancelled,
+      Path.Homotopic.Quotient.trans_symm, Path.Homotopic.Quotient.trans_refl])
+  map_mul' u v := toPathClass_injective x (by
+    simp only [toPathClass_mul, toPathClass_toLoop,
+      Path.Homotopic.Quotient.trans_assoc, left_cancelled])
 
 lemma toPathClass_changeBasepoint (p : Arrow x y) (u) : toPathClass
     (changeBasepoint p u) = p ▷ toPathClass u ▷ p.symm := rfl
 lemma mapBasedLoops_changeBasepoint (f : C(X, Y)) (p : Arrow x y) (u) :
     mapLoops f x (changeBasepoint p u) = changeBasepoint (p.map f) (mapLoops f y u)
-      := by apply toPathClass_injective; simp [toPathClass_changeBasepoint]
+      := by
+  apply toPathClass_injective
+  simp [toPathClass_changeBasepoint, map_trans, map_rev]
 lemma changeBasepoint_join (p : Arrow x y) (q : Arrow y z) (u) : changeBasepoint p
     (changeBasepoint q u) = changeBasepoint (p ▷ q) u := by
-  apply toPathClass_injective; simp [toPathClass_changeBasepoint]
+  apply toPathClass_injective
+  simp [toPathClass_changeBasepoint, rev_trans]
 lemma changeBasepoint_refl (x : X) (u) : changeBasepoint
     (.refl x) u = u := by apply toPathClass_injective; simp [toPathClass_changeBasepoint]
 lemma changeBasepoint_mapBasedLoops (p : Arrow a b) (f : C(X, Y)) (q : Arrow b (f x)) (u) :
     changeBasepoint p (mapBasedLoops f q u) = mapBasedLoops f (p ▷ q) u
-      := by apply toPathClass_injective; simp [toPathClass_changeBasepoint]
+      := by
+  apply toPathClass_injective
+  simp [toPathClass_changeBasepoint, rev_trans]
 lemma changeBasepoint_mapLoops {f : C(X, Y)} (p : Arrow a (f x)) (u) : changeBasepoint p
     (mapLoops f x u) = mapBasedLoops f p u := by
   apply toPathClass_injective; simp [toPathClass_changeBasepoint]

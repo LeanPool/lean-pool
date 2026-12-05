@@ -28,7 +28,9 @@ namespace Yamabe.TorusCap.ChamberDegree
 
 /-- Interior problem problem with a guard (isolating open set), depending on axial label. -/
 structure ExteriorData where
+  /-- I of `ExteriorData`, of type `InteriorProblem traceAction`. -/
   i : InteriorProblem traceAction
+  /-- U of `ExteriorData`, of type `TorusAngles → Set i.Configurations`. -/
   U : TorusAngles → Set i.Configurations
 
 namespace ExteriorData

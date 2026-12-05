@@ -33,6 +33,7 @@ def constantIndexEquiv (J D : Type) (p) :
   | .inl _ => .refl ..
   | .inr _ => .refl ..
 
+/-- Sends `j` to `f (w j)`. -/
 def select {I J : Type}
     (w : J → I) (f : UniformAttachingMaps I p q X) : UniformAttachingMaps J p q X :=
   fun j => f (w j)
@@ -58,12 +59,14 @@ lemma FramedSurgery.trace_eq_of_partition (u : J ⊕ D ≃ I) (b : FramedSurgery
   rw [splitAtPartition_eq, splitAtPartition_eq]
   exact ⟨_, h⟩
 
+/-- Abbreviation for `({x} : Set I)ᶜ`. -/
 abbrev remainingIndices (x : I) := ({x} : Set I)ᶜ
 def singleIndexFirst (x : I) : Unit ⊕ remainingIndices x ≃ I := by
   classical
   exact (Equiv.sumCongr (Equiv.Set.singleton x).symm (.refl ↥(remainingIndices x))).trans
     (Equiv.Set.sumCompl _)
 
+/-- The single index last is `(Equiv.sumComm ..).trans (singleIndexFirst x)`. -/
 def singleIndexLast (x : I) : remainingIndices x ⊕ Unit ≃ I :=
     (Equiv.sumComm ..).trans (singleIndexFirst x)
 
@@ -74,6 +77,7 @@ lemma card_remainingIndices (x : I) :
     Nat.card (remainingIndices x) < Nat.card I := by
   rw [← Nat.card_congr (singleIndexLast x), Nat.card_sum]; simp
 
+/-- Sends `_` to `f x`. -/
 def selectedAttachment (f : UniformAttachingMaps I p q X) (x : I)
   : UniformAttachingMaps Unit p q X := fun _ => f x
 

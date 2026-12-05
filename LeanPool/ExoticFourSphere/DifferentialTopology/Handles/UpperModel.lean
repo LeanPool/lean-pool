@@ -58,8 +58,8 @@ lemma oppositeStereographicProduct_eq :
   ext x
   exact and_comm
 
-variable (P : OrthogonalSplit (euclidean m) (euclidean (q+1)) (euclidean p))
-  (Q : OrthogonalSplit (euclidean m) (euclidean (p+1)) (euclidean q))
+variable (P : OrthogonalSplit (euclidean m) (euclidean (q + 1)) (euclidean p))
+  (Q : OrthogonalSplit (euclidean m) (euclidean (p + 1)) (euclidean q))
 
 /-- A diffeomorphism between the model endpoints compatible with both rewrites
 across an arbitrary compact in the common domain. -/

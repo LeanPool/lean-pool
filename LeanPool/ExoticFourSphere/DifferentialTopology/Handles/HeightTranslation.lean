@@ -20,20 +20,25 @@ namespace DifferentialTopology.Handles
 
 /-- A local height with prescribed translation. -/
 structure HeightTranslation where
+ /-- Height of `HeightTranslation`, of type `complexTwoSpace → ℝ`. -/
  height : complexTwoSpace → ℝ
+ /-- Flow of `HeightTranslation`, of type `ℝ×complexTwoSpace → complexTwoSpace`. -/
  flow : ℝ×complexTwoSpace → complexTwoSpace
 
 namespace HeightTranslation
 
+/-- The local translation with `smoothAt`, `identityAtZero`, `heightShift`. -/
 structure LocalTranslation (q : HeightTranslation) (x : complexTwoSpace) : Prop where
  smoothAt : SmoothAt q.flow (0, x)
  identityAtZero : (fun y=>q.flow (0,y))=ᶠ[𝓝 x] id
- heightShift : ∀ᶠz in 𝓝 (0,x), q.height (q.flow z)=q.height z.2+z.1
+ heightShift : ∀ᶠz in 𝓝 (0,x), q.height (q.flow z)=q.height z.2 + z.1
 
+/-- The translates near with `translates`, `heightZero`. -/
 structure TranslatesNear (q : HeightTranslation) (K L : Set complexTwoSpace) : Prop where
    translates :∀ x ∈ K, q.LocalTranslation x
-   heightZero:∀x∈K,∀ᶠy in 𝓝 x,y∈L→q.height y=0
+   heightZero:∀x∈K,∀ᶠy in 𝓝 x,y∈L→q.height y = 0
 
+/-- The agrees condition `q.height=ᶠ[𝓝 x] r.height ∧ q.flow=ᶠ[𝓝 (0,x)] r.flow`. -/
 def agrees (q r:HeightTranslation)(x:complexTwoSpace):Prop:=
     q.height=ᶠ[𝓝 x] r.height ∧ q.flow=ᶠ[𝓝 (0,x)] r.flow
 
@@ -63,6 +68,7 @@ lemma TranslatesNear.congrNear (s : q.TranslatesNear K L) (e :∀ x ∈ K, r.agr
    m).1).mono
      fun _ h i => h.2.trans (h.1 i)⟩
 
+/-- The condition `∀ x ∈ K, r.agrees q x`. -/
 def SameGerm (r q : HeightTranslation) (K : Set complexTwoSpace) : Prop :=∀ x ∈ K, r.agrees q x
 
 lemma glue (k : IsCompact K) (a : IsCompact A)
@@ -79,12 +85,12 @@ lemma glue (k : IsCompact K) (a : IsCompact A)
 lemma TranslatesNear.combine (s : q.TranslatesNear K L) (h : q.TranslatesNear A B)
     (l : IsClosed L) (b : IsClosed B)
     (m : K ∩ B ⊆ A) (n : A ∩ L ⊆ K) : q.TranslatesNear (K ∪ A) (L ∪ B) := by
- have w : ∀x∈K∪A, ∀ᶠy in 𝓝 x,y∈L→q.height y=0:= by
+ have w : ∀x∈K∪A, ∀ᶠy in 𝓝 x,y∈L→q.height y = 0:= by
    rintro x t
    by_cases g:x∈L
    · exact s.heightZero x (t.elim id (fun a => n ⟨a, g⟩))
    filter_upwards[l.compl_mem_nhds g] with y r t using False.elim (r t)
- have z : ∀x∈K∪A, ∀ᶠy in 𝓝 x,y∈B→q.height y=0:= by
+ have z : ∀x∈K∪A, ∀ᶠy in 𝓝 x,y∈B→q.height y = 0:= by
    rintro x t
    by_cases g : x ∈ B
    · exact h.heightZero x (t.elim (fun a => m ⟨a, g⟩) id)
@@ -128,6 +134,7 @@ lemma bundle {I : Type}[Finite I] {T U : I → Set complexTwoSpace} {g : I → H
    exact ⟨p, w, forall_mem_insert.mpr ⟨d, fun r g x h =>
        (f x (mem_iUnion₂.mpr ⟨r, g, h⟩)).trans (i r g x h)⟩⟩
 
+/-- The global translation with `smoothAt`, `initial`. -/
 structure GlobalTranslation (q : HeightTranslation) : Prop where
    smoothAt :∀ z, SmoothAt q.flow z
    initial :∀ x, q.flow (0, x) = x
@@ -153,6 +160,7 @@ lemma TranslatesNear.extend (s : q.TranslatesNear K L) (k : IsCompact K) :
  change SmoothAt (fun z : ℝ×complexTwoSpace => z.2 - h (0, z.2) + h z) z
  fun_prop
 
+/-- Shift defined by `q.flow (s, x)`. -/
 def shift (q : HeightTranslation) (s : ℝ) (x : complexTwoSpace) : complexTwoSpace := q.flow (s, x)
 lemma GlobalTranslation.step_zero (h : q.GlobalTranslation) : q.shift 0 = id := funext h.initial
 lemma GlobalTranslation.smooth_step (h : q.GlobalTranslation) (s : ℝ) (x : complexTwoSpace) :

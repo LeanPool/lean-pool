@@ -31,6 +31,7 @@ Product area defined by
   : Alternating (E × F) ℝ 2 :=
   a.pull (ContinuousLinearMap.fst ℝ E F) + b.pull (ContinuousLinearMap.snd ℝ E F)
 
+/-- The area volume is `(1/2 : ℝ) • a.scalarWedge a`. -/
 @[expose] def areaVolume (a : Alternating E ℝ 2) : Alternating E ℝ 4 :=
   (1/2 : ℝ) • a.scalarWedge a
 

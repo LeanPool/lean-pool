@@ -174,7 +174,7 @@ private lemma torsion_bound (hl : 1 ≤ L)
   apply UnitBallBound.mono
     ((((he.rePart.swedge hda).complex.smul _).add
       ((hda.swedge he).smul _)).smul_complex _)
-  rw [Complex.norm_I, one_mul, show ((Nat.choose (1+1) 1 : ℕ) : ℝ) = 2 by norm_num,
+  rw [Complex.norm_I, one_mul, show ((Nat.choose (1 + 1) 1 : ℕ) : ℝ) = 2 by norm_num,
     show 4 * L = 2*1*L + 2*L*1 by ring, mul_add]
   exact add_le_add (mul_le_mul_of_nonneg_right (hf.bend _) (by positivity))
     (mul_le_mul_of_nonneg_right (hf.gap _) (by positivity))
@@ -204,7 +204,7 @@ private lemma slope {A B : ℝ}
     (hn : UnitBallBound (pinchedCollar s z.1.1).metric A (pinchedCollar s z.1.1).logDerivative)
     (ht : UnitBallBound (pantsStatic (traj e s z)).metric B (pantsStatic (traj e s
       z)).logDerivative) :
-    UnitBallBound (panel e s z).metric (A+B) (panel e s z).logDerivative :=
+    UnitBallBound (panel e s z).metric (A + B) (panel e s z).logDerivative :=
   SurfaceCalibration.testBound_l_pair (rep_normal ..) across_rep
     (hn.pull (proj e.alpha (scaledShear s) z)) (ht.pull (diff (traj e s) z))
 

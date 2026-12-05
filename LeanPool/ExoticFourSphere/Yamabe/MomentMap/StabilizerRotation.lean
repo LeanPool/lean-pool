@@ -28,6 +28,7 @@ open scoped ComplexConjugate
 noncomputable section
 open Classical
 
+/-- Abbreviation for `Fin 3 → ℂ`. -/
 abbrev OffDiagonal := Fin 3 → ℂ
 
 /-- A Hermitian generator, with real diagonal and conjugate off-diagonals. -/
@@ -88,6 +89,7 @@ theorem supported_iff (t : DiagonalSpace) (v : CoefficientSpace) :
     rw [act_diagonal, Pi.zero_apply, mul_eq_zero] at hv
     exact ofReal_eq_zero.mp (hv.resolve_right he)
 
+/-- The central condition `∀ k, k ∉ freeFactors t → u k = 0`. -/
 def central (t : DiagonalSpace) (u : OffDiagonal) : Prop :=
   ∀ k, k ∉ freeFactors t → u k = 0
 
@@ -112,6 +114,7 @@ theorem supported_central {v : CoefficientSpace} {t : DiagonalSpace} (hs : suppo
     sub_zero] at he
   exact he.symm
 
+/-- Abbreviation for `↥(freeFactors t) → ℂ`. -/
 abbrev CentralOffDiagonal (t : DiagonalSpace) := ↥(freeFactors t) → ℂ
 
 def offMap (t : DiagonalSpace) : CentralOffDiagonal t →ₗ[ℝ] OffDiagonal where
@@ -128,6 +131,7 @@ theorem offMap_injective (t : DiagonalSpace) : Function.Injective (offMap t) := 
   funext k
   simpa [offMap, k.property] using congrFun h k.val
 
+/-- Abbreviation for `ℝ × (Diagonal × CentralOffDiagonal t)`. -/
 abbrev RadialExtension (t : DiagonalSpace) := ℝ × (Diagonal × CentralOffDiagonal t)
 
 def centralMap (t : DiagonalSpace) : RadialExtension t →ₗ[ℝ] LieCoordinates :=
@@ -237,7 +241,9 @@ noncomputable section
 
 /-- The matrix with rows (a, b) and (-conj b, a). -/
 structure SpecialUnitaryRotation where
+  /-- A of `SpecialUnitaryRotation`, of type `ℝ`. -/
   a : ℝ
+  /-- B of `SpecialUnitaryRotation`, of type `ℂ`. -/
   b : ℂ
   unitary : a ^ 2 + b.normSq = 1
 

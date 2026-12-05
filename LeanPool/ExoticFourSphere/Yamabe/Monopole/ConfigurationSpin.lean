@@ -165,7 +165,6 @@ theorem RegularWithin.of_spinCombine (hB : (S.spinCombine R).RegularWithin n s x
       R.frame y y = 1 := by
     apply SpinGaugeGroup.gauge_injective
     simpa [hs] using hb
-
   refine ⟨norm hS.self hB.self, ?_⟩
   filter_upwards [hS.2, hB.2] with y hs hb
   exact ⟨norm hs.1 hb.1, (smoothFrameWithin_spinCombine hs.2).mp hb.2⟩

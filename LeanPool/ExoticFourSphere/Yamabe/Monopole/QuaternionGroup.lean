@@ -43,7 +43,7 @@ theorem continuous_exp : Continuous exp := by
   exact (ExpLog.contDiff_exp ⊤).continuous.comp ImaginaryQuaternion.quat.continuous
 
 theorem exp_add_smul (s t : ℝ) (v : ImaginaryQuaternion) :
-    exp ((s+t) • v) = exp (s • v) * exp (t • v) := by
+    exp ((s + t) • v) = exp (s • v) * exp (t • v) := by
   apply ext
   rw [coe_exp, coe_mul, coe_exp, coe_exp, add_smul, map_add, map_smul, map_smul]
   let +nondep : NormedAlgebra ℚ ℍ := .restrictScalars ℚ ℝ ℍ

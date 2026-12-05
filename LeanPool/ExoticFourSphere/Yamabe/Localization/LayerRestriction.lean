@@ -45,6 +45,7 @@ No artificial boundary at the outer endpoint(s).
 def layer (s : Side) : Set (ℝ × Tor3) :=
   s.span (1/4) ×ˢ univ
 
+/-- Abbreviation for `↥(layer s)`. -/
 abbrev Layer (s : Side) := ↥(layer s)
 
 namespace Layer

@@ -37,6 +37,7 @@ variable {M X Y : Type}
 variable {I : Type} [Finite I] [DecidableEq I]
  {D : I → M → twoSphere} {l p : FramedTwoSpheres I M}
 
+/-- Abbreviation for `openExterior l ∩ openExterior p`. -/
 abbrev CommonExterior (l p : FramedTwoSpheres I M) := openExterior l ∩ openExterior p
 abbrev FillsExteriorLoops (l p : FramedTwoSpheres I M) :=
     SphereExtensionProperty ↥(CommonExterior l p) 2
@@ -71,7 +72,9 @@ def MiddlePairPresentation (u : Trace X Y) (spring : Prop) :=
      RealizesAttachingSpheres s l ∧ RealizesAttachingSpheres t p ∧ u = s.reverse •• t ∧
      (spring → FillsExteriorLoops l p)
 
+/-- Abbreviation for `MiddlePairPresentation u False`. -/
 abbrev AlgebraicallyDualPresentation (u : Trace X Y) := MiddlePairPresentation u False
+/-- Abbreviation for `MiddlePairPresentation u True`. -/
 abbrev PresentationWithExteriorFillings (u : Trace X Y) := MiddlePairPresentation u True
 
 omit [DecidableEq I] in

@@ -38,10 +38,10 @@ theorem j_v0 (i : CalibratedOrbit) :
   refine Spinor.ext fun w => ?_
   rcases w with ⟨a,b,c⟩ | ⟨a,b,c⟩
   all_goals
-    simp [-Fin.sum_univ_two, gaugeLift0_inl, gaugeLift0_inr,
-      s _ (jLift_a i _), m _ (jLift_a i _), jSign, Weight.flip]
-    cases i <;> simp [jLift, rev, CalibratedOrbit.coord, regular, singular, D, S, diagEntry]
-  all_goals fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [kappa, map_ofNat]
+    simp only [gaugeLift0_inl, gaugeLift0_inr, s _ (jLift_a i _), m _ (jLift_a i _),
+      jSign, Weight.flip, j_apply, v_apply]
+    cases i <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
+      simp [jLift, rev, CalibratedOrbit.coord, regular, singular, D, S, diagEntry, kappa, map_ofNat]
 
 end Yamabe.Monopole.Orbit
 

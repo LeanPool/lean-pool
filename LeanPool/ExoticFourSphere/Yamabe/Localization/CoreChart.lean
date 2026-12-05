@@ -30,15 +30,19 @@ open Manifolds TorusCap
 open scoped Yamabe.NormedInstances
 open scoped Real ContDiff
 
+/-- Wrap defined by `(v.1, v.2.1, v.2.2)`. -/
 def wrap (v : DiskBundle.Vec) : ℂ × CoreTorus := (v.1, v.2.1, v.2.2)
 
+/-- Normal defined by `ContinuousLinearMap.fst .. ∘L channels.toContinuousLinearMap`. -/
 def normal : E4 →L[ℝ] ℂ := ContinuousLinearMap.fst .. ∘L channels.toContinuousLinearMap
 
 def turns (M : TangentialFrame) : E4 →L[ℝ] (ℝ × ℝ) :=
   M.symm.toContinuousLinearMap ∘L ContinuousLinearMap.snd .. ∘L channels.toContinuousLinearMap
 
+/-- Negative phase defined by `AddCircle.toCircle (-(t : UnitAddCircle))`. -/
 def negativePhase (t : ℝ) : ℂ := AddCircle.toCircle (-(t : UnitAddCircle))
 
+/-- The raise is `(negativePhase (turns M w).1 * normal w, 2 * (turns M w).1, (turns M w).2)`. -/
 def raise (M : TangentialFrame) (w : E4) : DiskBundle.Vec :=
   (negativePhase (turns M w).1 * normal w, 2 * (turns M w).1, (turns M w).2)
 

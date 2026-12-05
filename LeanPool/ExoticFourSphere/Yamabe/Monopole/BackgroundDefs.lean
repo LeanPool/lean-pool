@@ -37,6 +37,7 @@ structure RegularBackgroundOn (P : Bundle X SO4) (q : Equation X) (s : Set X) : 
   prescription : Prescription.SmoothEquivariantOn P SpinGaugeGroup.pos SpinGaugeGroup.selfDual
     q.prescription s
 
+/-- Abbreviation for `RegularBackgroundOn P q univ`. -/
 abbrev RegularBackground (P : Bundle X SO4) (q : Equation X) := RegularBackgroundOn P q univ
 
 end Equation

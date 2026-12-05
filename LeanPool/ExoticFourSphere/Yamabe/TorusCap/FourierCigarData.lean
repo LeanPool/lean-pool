@@ -22,9 +22,17 @@ open Yamabe Monopole
 
 namespace FullTrace
 
+/--
+The lift plus obtained by composing
+`plus t ∘L ofTan ∘L (1 + 1 - TangentialTrace.projection t .positive)`.
+-/
 def liftPlus (t : TorusAngles) : TangentialTrace →L[ℝ] FullTrace :=
   plus t ∘L ofTan ∘L (1 + 1 - TangentialTrace.projection t .positive)
 
+/--
+The lift minus obtained by composing
+`minus t ∘L ofTan ∘L (1 + 1 - TangentialTrace.projection t .negative)`.
+-/
 def liftMinus (t : TorusAngles) : TangentialTrace →L[ℝ] FullTrace :=
   minus t ∘L ofTan ∘L (1 + 1 - TangentialTrace.projection t .negative)
 

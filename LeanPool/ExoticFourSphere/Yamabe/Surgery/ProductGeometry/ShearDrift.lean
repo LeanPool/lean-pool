@@ -36,6 +36,7 @@ noncomputable section
 open ToricCorner Filter Topology
 open scoped ContDiff
 
+/-- The warp with `smooth`. -/
 public structure Warp (s C : ℝ) (f : ℝ → ℝ) : Prop where
   smooth : ContDiff ℝ ∞ f
   size (p : ℝ) : |f p| ≤ s * C
@@ -43,6 +44,7 @@ public structure Warp (s C : ℝ) (f : ℝ → ℝ) : Prop where
   gap (p : ℝ) : |f p - p * deriv f p| ≤ s * C
   bend (p : ℝ) : |deriv (deriv f) p / ExceptionalProfile.U s p| ≤ s * C
 
+/-- Rescale defined by `s * w (p / s)`. -/
 @[expose] public def rescale (w : ℝ → ℝ) (s p : ℝ) : ℝ := s * w (p / s)
 
 variable {w : ℝ → ℝ}
@@ -124,11 +126,17 @@ open scoped ContDiff
 variable {X : Type*} [TopologicalSpace X] [Space X] [Model X (ℝ × ℝ)]
 variable {w : X → Alternating (ℝ × ℝ) ℝ 2} {a : X → UnitAddCircle}
 
+/-- Abbreviation for `Plane × Plane`. -/
 public abbrev Four := Plane × Plane
 
+/-- The `da` construction is `(diff a z.2).comp (.snd ℝ _ _)`. -/
 @[expose] public def da (a : X → UnitAddCircle) (z : Collar X) : Four →L[ℝ] ℝ :=
   (diff a z.2).comp (.snd ℝ _ _)
 
+/--
+Tilt defined by
+`ContinuousLinearMap.fst ℝ _ _ + (ContinuousLinearMap.inr ℝ ℝ ℝ).comp (c • da a z)`.
+-/
 @[expose] public def tilt (a : X → UnitAddCircle) (c : ℝ) (z : Collar X) :
     Four →L[ℝ] Plane :=
   ContinuousLinearMap.fst ℝ _ _ +
@@ -138,11 +146,14 @@ public lemma tilt_apply (a : X → UnitAddCircle) (c : ℝ) (z : Collar X) (v : 
     tilt a c z v = (v.1.1, v.1.2 + c * diff a z.2 v.2) :=
   Prod.ext (add_zero _) rfl
 
+/-- Momentum defined by `z.1.1`. -/
 @[expose] public def momentum (z : Collar X) : ℝ := z.1.1
 
+/-- The probe is `(f z.1.1, z.2)`. -/
 @[expose] public def probe (f : ℝ → ℝ) (z : Collar X) : ℝ × X :=
   (f z.1.1, z.2)
 
+/-- Drift defined by `hflow w a ∘ probe f`. -/
 @[expose] public def drift (w : X → Alternating Plane ℝ 2) (a : X → UnitAddCircle)
     (f : ℝ → ℝ) : Collar X → X :=
   hflow w a ∘ probe f
@@ -169,6 +180,7 @@ public lemma diff_profile (hf : SmoothAt ⊤ f z.1.1) (v : Four) :
   rw [df_chain (f := momentum) (x := z) hf smoothAt_momentum, diff_momentum, diff_selfModel]
   exact (fderiv_eq_smul_deriv _).trans (mul_comm _ _)
 
+/-- The drift bounds with `sa`. -/
 public structure DriftBounds (w : X → Alternating Plane ℝ 2) (a : X → UnitAddCircle)
     (f : ℝ → ℝ) (z : Collar X) : Prop where
   sa : SmoothAt ⊤ (drift w a f) z
@@ -242,6 +254,7 @@ namespace Yamabe.Surgery.ProductGeometry.Shear
 open Manifolds Filter Topology
 open scoped ContDiff
 
+/-- The corrected is `(z.2.1 - d * f z.1.1, z.2.2)`. -/
 @[expose] public def corrected (d : ℝ) (f : ℝ → ℝ) (z : Collar Cyl) : Cyl :=
   (z.2.1 - d * f z.1.1, z.2.2)
 
@@ -324,12 +337,14 @@ variable {w : X → Alternating (ℝ × ℝ) ℝ 2} {a : X → UnitAddCircle}
   ∀ v, g (hflow w a p) (diff (hflow w a) p v) (diff (hflow w a) p v) ≤
     K * (v.1 ^ 2 + m p.2 v.2 v.2)
 
+/-- The condition `∀ v, diff a x v ^ 2 ≤ L * g x v v`. -/
 @[expose] public def HasAngularDerivativeBound (a : X → UnitAddCircle) (g : X → Gram Plane)
     (L : ℝ) (x : X) : Prop :=
   ∀ v, diff a x v ^ 2 ≤ L * g x v v
 
 variable {f : ℝ → ℝ} {z : Collar X} {m g : X → Gram Plane} {K L : ℝ}
 
+/-- Drift metric defined by `(g (drift w a f z)).pull (diff (drift w a f) z)`. -/
 @[expose] public noncomputable def driftMetric (w : X → Alternating Plane ℝ 2) (a : X →
   UnitAddCircle)
     (g : X → Gram Plane) (f : ℝ → ℝ) (z : Collar X) : Gram Four :=
@@ -357,7 +372,7 @@ public lemma DriftBounds.hardy_normal {B : ℝ} (hd : DriftBounds w a f z)
     (hk : 1 ≤ K) (hm : Moving w a m g K (probe f z))
     (hf : Warp s C f) (hp : |z.1.1| ≤ 1)
     (he : g₀ = gN.pull (tilt a (deriv f z.1.1) z) + driftMetric w a g f z)
-    (hN : ∀ v, z.1.1 ^ 2 * gN v v ≤ B * ‖v‖ ^2) (v : Plane) :
+    (hN : ∀ v, z.1.1 ^ 2 * gN v v ≤ B * ‖v‖ ^ 2) (v : Plane) :
     z.1.1 ^ 2 * g₀ (v,0) (v,0) ≤ (B + K * C^2) * ‖v‖^2 := by
   have hv : tilt a (deriv f z.1.1) z (v,0) = v := by simp [tilt_apply]
   rw [he, add_mul, metric_split, hv, mul_add]
@@ -385,7 +400,7 @@ public lemma DriftBounds.hardy_transverse (hd : DriftBounds w a f z)
     (hm : Moving w a m g K (probe f z)) (ha : HasAngularDerivativeBound a g L (drift w a f z))
     (hf : Warp s C f)
     (he : g₀ = gN.pull (tilt a (deriv f z.1.1) z) + driftMetric w a g f z)
-    (hN : ∀ r, gN (0, r) (0, r) ≤ 2 * r ^2) (v : Plane) :
+    (hN : ∀ r, gN (0, r) (0, r) ≤ 2 * r ^ 2) (v : Plane) :
     g₀ (0,v) (0,v) ≤ (2 * C^2 * L * K + K) * m z.2 v v := by
   have hv : tilt a (deriv f z.1.1) z (0,v) = (0, deriv f z.1.1 * da a z (0,v)) := by
     rw [tilt_apply]; exact Prod.ext rfl (zero_add _)

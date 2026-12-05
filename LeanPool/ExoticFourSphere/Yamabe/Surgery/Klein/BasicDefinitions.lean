@@ -43,11 +43,13 @@ open Real
 
 local notation "B" => ℝ × ℝ
 
+/-- The `q` construction given by `if i = 0 then x.1 else if i = 1 then x.2 else -x.1 - x.2`. -/
 def q (i : Fin 3) (x : B) : ℝ :=
   if i = 0 then x.1 else if i = 1 then x.2 else -x.1 - x.2
 
-def z (i : Fin 3) (x : B) := q (i+1) x - q (i-1) x
+def z (i : Fin 3) (x : B) := q (i + 1) x - q (i - 1) x
 
+/-- The dot is `(x.1 * y.1 + x.2 * y.2 + (x.1 + x.2)*(y.1 + y.2))/3`. -/
 def dot (x y : B) : ℝ :=
   (x.1 * y.1 + x.2 * y.2 + (x.1 + x.2)*(y.1 + y.2))/3
 
@@ -71,6 +73,7 @@ def Y (i : Fin 3) (x : B) := T x * z i x / √6
 
 def C : ℝ := 4 * arsinh (1 / √2)
 
+/-- The to cuff is `(C * S i x, arsinh (-Y i x / √(1 + S i x ^ 2)) / C)`. -/
 def toCuff (i : Fin 3) (x : B) : B :=
   (C * S i x, arsinh (-Y i x / √(1 + S i x ^ 2)) / C)
 
@@ -78,9 +81,10 @@ def toCuff (i : Fin 3) (x : B) : B :=
 def toSeam (i : Fin 3) (x : B) := toCuff i (-x)
 
 def fromEdgeCoords (i : Fin 3) (a b : ℝ) : B :=
-  let r j := if j = i then a else if j = i+1 then (-a+b)/2 else (-a-b)/2
+  let r j := if j = i then a else if j = i + 1 then (-a + b)/2 else (-a - b)/2
   (r 0, r 1)
 
+/-- The from lorentz given by `let t := √2 * h - s fromEdgeCoords i (1 - s / t) (√6 * y / t)`. -/
 def fromLorentz (i : Fin 3) (s h y : ℝ) : B :=
   let t := √2 * h - s
   fromEdgeCoords i (1 - s / t) (√6 * y / t)
@@ -98,9 +102,11 @@ def bd (p t : ℝ) := √(p^2 + C^2) * sinh (C * (1/4 - t))
 def reflect (i : Fin 3) (x : B) :=
   fromSeam i (-(toSeam i x).1, (toSeam i x).2)
 
+/-- The sym is `(q (σ.symm 0) x, q (σ.symm 1) x)`. -/
 def sym (σ : Equiv.Perm (Fin 3)) (x : B) : B :=
   (q (σ.symm 0) x, q (σ.symm 1) x)
 
+/-- The `sg` construction given by `if σ 1 = σ 0 + 1 then 1 else -1`. -/
 def sg (σ : Equiv.Perm (Fin 3)) : ℝ :=
   if σ 1 = σ 0 + 1 then 1 else -1
 

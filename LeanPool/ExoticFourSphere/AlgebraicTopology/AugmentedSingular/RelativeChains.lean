@@ -25,12 +25,14 @@ variable {X : Type v} {Y : Type w} {Z : Type w'} [TopologicalSpace X] [Topologic
 variable {A B A' : Set X} {D : Set Y}
 variable {n m : ℕ}
 
+/-- The condition `∀ v, x v ∈ A`. -/
 def Within (A : Set X) (x : Simplex X n) := ∀ v, x v ∈ A
 lemma within_comp {x : Simplex X n} (p : Within A x) (y : Simplex (Δ n) m) : Within A (x.comp y)
   := fun v => p (y v)
 
 def supportedComplex (k : Type u) [CommRing k] (A : Set X) : Subcomplex (chain k X) :=
   FaceSystem.SupportedOn (fun _ => {x | Within A x}) (fun _ _ _ h => within_comp h _)
+/-- Abbreviation for `x ∈ (supportedComplex k A).S`. -/
 abbrev SupportedIn (A : Set X) (x : ChainGroup k X n) := x ∈ (supportedComplex k A).S
 lemma mem_span_iff_supported (A : Set X) (x : ChainGroup k X n) : x ∈ carrier (A := singular X)
     {x | Within A x} ↔ SupportedIn A x := Iff.rfl
@@ -56,19 +58,19 @@ lemma supported_inter : SupportedIn A x → SupportedIn B x → SupportedIn (A �
 lemma SupportedIn.basis {u : Simplex X n} (p : Within A u) : SupportedIn (k := k) A (basis u) :=
     basis_mem_support _ p
 lemma SupportedIn.mono (p : SupportedIn A x) (w : A ⊆ B) : SupportedIn B x := contained w n p
-lemma SupportedIn.add (p : SupportedIn A x) (w : SupportedIn A y) : SupportedIn A (x+y) :=
+lemma SupportedIn.add (p : SupportedIn A x) (w : SupportedIn A y) : SupportedIn A (x + y) :=
     (supportedComplex k A).S.add_mem p w
-lemma SupportedIn.sub (p : SupportedIn A x) (w : SupportedIn A y) : SupportedIn A (x-y) :=
+lemma SupportedIn.sub (p : SupportedIn A x) (w : SupportedIn A y) : SupportedIn A (x - y) :=
     (supportedComplex k A).S.sub_mem p w
 lemma SupportedIn.smul (p : SupportedIn A x) (r : k) : SupportedIn A (r • x) :=
     (supportedComplex k A).S.smul_mem _ p
 lemma SupportedIn.zero : SupportedIn A (0 : ChainGroup k X n) := (supportedComplex k A).S.zero_mem
-lemma SupportedIn.δ {x : ChainGroup k X (n+1)} (p : SupportedIn A x) : SupportedIn A
+lemma SupportedIn.δ {x : ChainGroup k X (n + 1)} (p : SupportedIn A x) : SupportedIn A
     ((chain k X).d x) := (supportedComplex k A).d_mem p
 
 lemma supported_degree_zero (x : ChainGroup k X 0) : SupportedIn A x :=
     (supportedComplex_eval ..).mpr fun _ _ v => isEmptyElim v
-lemma vanish_empty (x : ChainGroup k X (n+1)) : SupportedIn ∅ x ↔ x = 0 := by
+lemma vanish_empty (x : ChainGroup k X (n + 1)) : SupportedIn ∅ x ↔ x = 0 := by
   refine ⟨fun p => ?_, fun h => h.symm ▸ SupportedIn.zero⟩
   apply Finsupp.support_eq_empty.mp
   apply Finset.eq_empty_iff_forall_notMem.mpr; intro z hz
@@ -76,7 +78,7 @@ lemma vanish_empty (x : ChainGroup k X (n+1)) : SupportedIn ∅ x ↔ x = 0 := b
 
 variable (A)
 lemma supported_le_of_generators {L : Submodule k (ChainGroup k X n)}
-    (h : ∀ x, Within A x → basis x∈L) : (supportedComplex k A).S ≤ L := support_le (k:=k) _ h
+    (h : ∀ x, Within A x → basis x ∈L) : (supportedComplex k A).S ≤ L := support_le (k:=k) _ h
 variable {A}
 
 variable (f : C(X, Y))
@@ -94,6 +96,7 @@ lemma push_image (w : SupportedIn A x) : SupportedIn (f '' A) ((mapChains f).f x
 
 -- inclusion from subspace. Show range precisely masks A. General isInducing & injective.
 
+/-- Subtype map defined by `⟨Subtype.val, continuous_subtype_val⟩`. -/
 def subtypeMap (A : Set X) : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
 lemma embed_range (w : IsEmbedding f) : LinearMap.range
     ((mapChains f).f : ChainGroup k X n →ₗ[k] ChainGroup k Y n) =

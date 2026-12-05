@@ -21,6 +21,7 @@ variable {X : Type}
  [TopologicalSpace X]
 variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
+/-- The commutes after transport with `commute`. -/
 structure CommutesAfterTransport (A B : Set X) (H : (timeParameter → X) → G) (x y : X) (g : G) :
     Prop where
  commute : ∀ {a b}, a ∈ transportValues A H x x → b ∈ transportValues B H y y → Commute a (g ◁ₘ b)
@@ -55,12 +56,14 @@ lemma intervalSegment_in (a b t : timeParameter) : intervalSegment a b t ∈ uIc
       ⟨show min a b ≤ b from min_le_right .., show b ≤ max a b from le_max_right ..⟩
       (sub_nonneg.mpr t.prop.2) t.prop.1 (by ring)
 
+/-- Abbreviation for `Ioo (0 : timeParameter) 1`. -/
 abbrev interiorTimes := Ioo (0 : timeParameter) 1
 
 lemma intervalSegment_interiorTimes (x : a ∈ interiorTimes) (y : b ∈ interiorTimes)
     (t : timeParameter) : intervalSegment a b t ∈ interiorTimes :=
  ordConnected_Ioo.uIcc_subset x y (intervalSegment_in a b t)
 
+/-- The exterior chord with `continuous`, `startOutside`, `endOutside`, `interiorMapsTo`. -/
 structure ExteriorChord (U : Set X) (f : timeParameter → X) : Prop where
  continuous : Continuous f
  startOutside : f 0 ∉ U
@@ -87,6 +90,7 @@ structure ChordRestriction (U A B : Set X) (H : (timeParameter → X) → G) (f 
     (a b : timeParameter) : Prop extends
  CommutesAfterTransport (U ∩ A) (U ∩ B) H (f a) (f b) (H (f ∘ intervalSegment a b)) where
 
+/-- The endpoint segment with `interior`, `mapsTo`. -/
 structure EndpointSegment (A : Set X) (f : timeParameter → X) (e a : timeParameter) : Prop where
  interior : a ∈ interiorTimes
  mapsTo : MapsTo f (uIcc e a) A

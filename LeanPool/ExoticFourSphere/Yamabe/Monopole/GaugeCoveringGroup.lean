@@ -47,11 +47,13 @@ theorem isometry_equiv : Isometry equiv := fun _ _ => rfl
 /-- Constructor defined by `(g, c)`. -/
 def mk (g : Fin 3 → Sp1) (c : Circle) : CoveringGaugeGroup := (g, c)
 
+/-- The `pr` construction is `(equiv g).1 i map_one' := rfl map_mul' _ _ := rfl`. -/
 def pr (i : Fin 3) : CoveringGaugeGroup →* Sp1 where
   toFun g := (equiv g).1 i
   map_one' := rfl
   map_mul' _ _ := rfl
 
+/-- The last is `(equiv g).2 map_one' := rfl map_mul' _ _ := rfl`. -/
 def last : CoveringGaugeGroup →* Circle where
   toFun g := (equiv g).2
   map_one' := rfl

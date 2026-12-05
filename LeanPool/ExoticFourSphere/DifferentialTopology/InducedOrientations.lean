@@ -33,7 +33,7 @@ lemma iso_smul (m : M.IsInvertible) (a : t ≠ 0) : (t • M).IsInvertible :=
 
 omit [FiniteDimensional ℝ F] in
 open ContinuousLinearMap in
-lemma detSign_scale {t:ℝ}(p:0<t) : detSign (t • (1:F→L[ℝ] F))=1:=by
+lemma detSign_scale {t:ℝ}(p:0 < t) : detSign (t • (1:F→L[ℝ] F))=1:=by
  apply detSign_plus
  simp [ContinuousLinearMap.det, LinearMap.det_smul, pow_pos p]
 
@@ -105,11 +105,12 @@ lemma inv_iso (p:E ≃L[ℝ] F) : (p:E→L[ℝ] F).inverse=(p.symm:F→L[ℝ] E)
  ContinuousLinearMap.ext fun _ => (iso_iso _).injective (((iso_iso _).self_apply_inverse
    _).trans (p.apply_symm_apply _).symm)
 
+/-- The iso is `(Orientation.std F |>.rebase (iso_iso p.symm))`. -/
 def Orientation.iso (p:F ≃L[ℝ] E): Orientation F E:=
  (Orientation.std F |>.rebase (iso_iso p.symm))
 
 lemma Orientation.read_iso (p:F ≃L[ℝ] E) (x:F)(A:E→L[ℝ] F):
-    (Orientation.iso p).frameSign x A=detSign ((p : F→L[ℝ] E) ∘L A):=by
+    (Orientation.iso p).frameSign x A = detSign ((p : F→L[ℝ] E) ∘L A):=by
  rw[detSign_comm (iso_iso p)]
  change detSign (A ∘L (p.symm:E→L[ℝ] F).inverse)=_
  rw[inv_iso]

@@ -87,7 +87,7 @@ theorem negative (t : ℝ) (i : Fin 3) : charge (q t).solderForm.orient (B).adjo
 
 omit [ConnectedSpace X] in
 theorem fredholmEquation (t : ℝ) :
-    Degree.FredholmEquation (configurationAction B (m+1)) (outputRepresentation B m)
+    Degree.FredholmEquation (configurationAction B (m + 1)) (outputRepresentation B m)
       (monopoleMap B (q t) m) k.expectedDimension := by
   have hi : monopoleIndex (q t) B = k.expectedDimension := by
     apply Int.cast_injective (α := ℝ)
@@ -110,8 +110,8 @@ theorem regular_equation : (L r q k).RegularEquation where
     σ.configurationOperator_equivariant (r.canonical_rot _) (H.goodP t)
   probe_compact σ t :=
     σ.configurationOperator_compact (r.canonical_good _) (r.canonical_rot _) (H.goodP t)
-  openU := isOpen_freeLocus B (m+1)
-  stable := stable_freeLocus B (m+1)
+  openU := isOpen_freeLocus B (m + 1)
+  stable := stable_freeLocus B (m + 1)
   free _ hx :=
     freeLocus_free r.spherical (r.canonical_rot _) (H.goodP 0) (H.negative k 0) hx
   span :=
@@ -123,15 +123,15 @@ theorem acyclic :
     (Cohomology.AlexanderSpanier.cochainComplex (L r q k).Configuration).Vanishes (L r q
       k).index := by
   have h := H.regular_equation k
-  exact RationalCohomology.even_config r.spherical B (m+1) (configurationAction B (m+1))
+  exact RationalCohomology.even_config r.spherical B (m + 1) (configurationAction B (m + 1))
     (h.fredholmEquation 0).aGood h.openU h.stable h.free (k.expectedDimension
       + 1) k.dim_even.add_one
 
 omit [ConnectedSpace X] in
 /-- The fixed locus for the gauge circle has low virtual dimension. -/
 theorem fixed_index_bound :
-    (fixedPair (cfgSign B (m+1)) (eqSign B m)
-      (Degree.linearization (configurationAction B (m+1)) (monopoleMap B (q 0) m) 0)).index ≤ -3
+    (fixedPair (cfgSign B (m + 1)) (eqSign B m)
+      (Degree.linearization (configurationAction B (m + 1)) (monopoleMap B (q 0) m) 0)).index ≤ -3
         := by
   apply (Int.cast_le (R := ℝ)).mp
   rw [Index.sphere_fixed_index r.spherical (H.goodEq k 0)]
@@ -142,47 +142,47 @@ theorem fixed_index_bound :
   linarith
 
 omit H [MeasurableSpace X] [BorelSpace X] [Boundaryless X] [ConnectedSpace X] in
-theorem circle_act (x : Fixed (cfgSign B (m+1))) (z : Circle) :
-    (configurationAction B (m+1)).act (gaugeCircle B (m+2) z) x = x := by
+theorem circle_act (x : Fixed (cfgSign B (m + 1))) (z : Circle) :
+    (configurationAction B (m + 1)).act (gaugeCircle B (m + 2) z) x = x := by
   rw [AffineAction.act, gaugeCircle_noshift, add_zero]
-  exact cfgSign_fixed_circle B (m+1) x z
+  exact cfgSign_fixed_circle B (m + 1) x z
 
 omit [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] in
 theorem proj_probe (σ : Source P) (t : ℝ)
-    (x : Fixed (cfgSign B (m+1))) :
+    (x : Fixed (cfgSign B (m + 1))) :
     (proj (eqSign B m) (σ.configurationOperator (q t) B m x)).val
       = σ.configurationOperator (q t) B m x := by
   apply coe_proj_of_fix (eqSign_involutive B m)
   have h := σ.configurationOperator_equivariant (r.canonical_rot k.val) (H.goodP t)
-    (gaugeCircle B (m+2) (-1)) x
+    (gaugeCircle B (m + 2) (-1)) x
   rw [circle_act] at h
   exact h.symm
 
 theorem circle :
-    CircleStabilizer (L r q k) (T r q k) (gaugeCircle B (m+2)) (-1) where
+    CircleStabilizer (L r q k) (T r q k) (gaugeCircle B (m + 2)) (-1) where
   rank := Module.finrank_self ℝ
   sq := by simp
-  injective := gaugeCircle_injective B (m+2)
-  central := gaugeCircle_central B (m+2)
-  shift_eq_zero := gaugeCircle_noshift B (m+1)
-  config_fixed := cfgSign_fixed_circle B (m+1)
+  injective := gaugeCircle_injective B (m + 2)
+  central := gaugeCircle_central B (m + 2)
+  shift_eq_zero := gaugeCircle_noshift B (m + 1)
+  config_fixed := cfgSign_fixed_circle B (m + 1)
   eq_fixed := eqSign_fixed_circle B m
-  tri_open := isOpen_trilinearLocus B (m+1)
-  tri_stable := stable_trilinearLocus B (m+1)
-  split := freeLocus_split B (m+1)
+  tri_open := isOpen_trilinearLocus B (m + 1)
+  tri_stable := stable_trilinearLocus B (m + 1)
+  split := freeLocus_split B (m + 1)
   stab _ hx _ hg :=
     trilinearLocus_stab r.spherical (r.canonical_rot _) (H.goodP 0) (H.negative k 0) hx hg
   fixed_index_bound := H.fixed_index_bound k
   span :=
     StratumInduction.Lifting.fixed_span r.spherical (r.canonical_rot _) H.goodP (H.negative k)
-      (Subtype.val : Fixed (cfgSign B (m+1)) → _)
+      (Subtype.val : Fixed (cfgSign B (m + 1)) → _)
       (fun _ h => h) (fun σ t x _ => H.proj_probe k σ t x)
 
 omit H [MeasurableSpace X] [BorelSpace X] [Boundaryless X] in
-theorem mem_of_free {x : ConfigurationSpace B (m+1)}
-    (ht : x ∈ trilinearLocus B (m+1))
-    (hf : (configurationAction B (m+1)).Free x) :
-    x ∈ freeLocus B (m+1) := by
+theorem mem_of_free {x : ConfigurationSpace B (m + 1)}
+    (ht : x ∈ trilinearLocus B (m + 1))
+    (hf : (configurationAction B (m + 1)).Free x) :
+    x ∈ freeLocus B (m + 1) := by
   rw [freeLocus_split]
   refine ⟨ht, fun hx => ?_⟩
   have hz : (-1 : Circle) ≠ 1 := by
@@ -190,7 +190,7 @@ theorem mem_of_free {x : ConfigurationSpace B (m+1)}
     have := congrArg (fun z : Circle => (z : ℂ)) h
     norm_num at this
   apply hz
-  apply gaugeCircle_injective B (m+2)
+  apply gaugeCircle_injective B (m + 2)
   rw [map_one]
   exact hf (circle_act k ⟨x,hx⟩ (-1))
 
@@ -215,12 +215,12 @@ theorem to_raw {B B' : Bundle X SpinGaugeGroup} [Fact (B.Regular ⊤)] [Fact (B'
     {q : Equation X} (rot : B.rotationBundle = B'.rotationBundle)
     (hq : q.RegularBackground B.rotationBundle) (u) (hu : B.Gauge B' ⊤ u)
     (hi : IsolatedLocus q B univ (fun _ => True)) (hint : HasIntegralCount q B univ)
-    (hr : Degree.FredholmEquation (configurationAction B' (m+1)) (outputRepresentation B' m)
+    (hr : Degree.FredholmEquation (configurationAction B' (m + 1)) (outputRepresentation B' m)
       (monopoleMap B' q m) 0) :
-    Degree.IsolatedLocus (configurationAction B' (m+1)) (monopoleMap B' q m) {x | monopoleMap B'
+    Degree.IsolatedLocus (configurationAction B' (m + 1)) (monopoleMap B' q m) {x | monopoleMap B'
       q m x = 0} ∧
     count q B univ (fun _ => True) =
-      Degree.absoluteDegree (configurationAction B' (m+1)) (outputRepresentation B' m)
+      Degree.absoluteDegree (configurationAction B' (m + 1)) (outputRepresentation B' m)
         (monopoleMap B' q m) {x | monopoleMap B' q m x = 0} := by
   obtain ⟨e⟩ := monopoleMap_iso rot hq u hu
   obtain ⟨hg,ho⟩ := (integrality_iff_monopoleMap hq).mp hint

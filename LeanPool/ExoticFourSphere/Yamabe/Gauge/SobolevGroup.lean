@@ -40,6 +40,7 @@ structure SobolevGauge (B : Bundle X SpinGaugeGroup) (m : ℕ) (u : X → SpinGa
 The geometric constructions require `B.Regular ⊤`, high Sobolev order, compact
 base in the class supported by the global Sobolev theory. -/
 structure SobolevGaugeGroup (B : Bundle X SpinGaugeGroup) (m : ℕ) where
+  /-- Val of `SobolevGaugeGroup`, of type `X → SpinGaugeGroup`. -/
   val : X → SpinGaugeGroup
   property : SobolevGauge B m val
 

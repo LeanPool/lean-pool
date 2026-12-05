@@ -40,7 +40,7 @@ lemma upper_common_index (F : K → K → BasedSimplex x n) (i j : W) (h : i ≤
 -- known, extract correct facet via commutation. Need formulas for i order vs j. Express with
 -- castSucc.Any.
 lemma missing_face_extends (f : K → K → BasedSimplex x n) (F : ∀ i j, f i j = f j i) (i : K)
-    (t : C(DomainSimplex (n+2), X)) (k : ∀ a ≠ i, ExtendsToSimplex fun j => f a (a.succAbove j))
+    (t : C(DomainSimplex (n + 2), X)) (k : ∀ a ≠ i, ExtendsToSimplex fun j => f a (a.succAbove j))
  (g : ∀ a ≠ i,∀ j : W, (t.comp (facet a)).comp (facet j) = (f a (a.succAbove j)).act)
    : ExtendsToSimplex (fun j : W => f i (i.succAbove j)) := by
  refine ⟨t.comp (facet i), fun j =>?_⟩; rcases lt_or_ge j.val i.val with l|l
@@ -55,8 +55,8 @@ lemma missing_face_extends (f : K → K → BasedSimplex x n) (F : ∀ i j, f i 
    ContinuousMap.comp_assoc, g j.succ (ne_of_gt (Fin.castSucc_lt_succ_iff.mpr a)) i]; exact
    congrArg BasedSimplex.act ((upper_common_index f i j a).trans ((F _ _).trans
    (lower_common_index f i j a).symm))
-lemma fill_missing_row (f : ℕ → ℕ → Y) (H : ∀ i j, i ≤ n+2 → j ≤ n+2 → f i j = f j i) (i : ℕ)
-    (h : i ≤ n+2) (k : ∀ j ≤ n+2, i ≠ j → FillableClasses x (n :=
+lemma fill_missing_row (f : ℕ → ℕ → Y) (H : ∀ i j, i ≤ n + 2 → j ≤ n + 2 → f i j = f j i) (i : ℕ)
+    (h : i ≤ n + 2) (k : ∀ j ≤ n + 2, i ≠ j → FillableClasses x (n :=
       n) (deleteDiagonal f j ∘ Fin.val)) : FillableClasses x (n :=
       n) (deleteDiagonal f i ∘ Fin.val) := by
  choose c w using (Quotient.exists_rep (s:=BasedSimplex.homotopySetoid x n))  -- c : ?? implicit
@@ -72,9 +72,9 @@ lemma fill_missing_row (f : ℕ → ℕ → Y) (H : ∀ i j, i ≤ n+2 → j ≤
  -- choose filler cells (even for missing row initially arbitrary constant). avoid dependent j
  -- issues
  classical
- let : Nonempty (SingularSimplex X (n+1)) := ⟨ContinuousMap.const _ x⟩
- choose! a b using (fun (j : K) (v : j ≠ L) => (p j v : ∃ t : SingularSimplex X (n+1),∀ i,
-   t.comp (facet i) = (g j i).act)); obtain ⟨v, q⟩ := Faces.exists_horn_filler (n := n+1) L a (by
+ let : Nonempty (SingularSimplex X (n + 1)) := ⟨ContinuousMap.const _ x⟩
+ choose! a b using (fun (j : K) (v : j ≠ L) => (p j v : ∃ t : SingularSimplex X (n + 1),∀ i,
+   t.comp (facet i) = (g j i).act)); obtain ⟨v, q⟩ := Faces.exists_horn_filler (n := n + 1) L a (by
    intro i j h u' y t e; apply agree_on_intersection (V := {L}ᶜ) (f :=
      a) _ i j y h u' _ e; intro i j h f g; rw [b i.castSucc f j,
      b j.succ g i]; exact congrArg BasedSimplex.act ((lower_common_index F i j h).trans ((M _
@@ -82,13 +82,13 @@ lemma fill_missing_row (f : ℕ → ℕ → Y) (H : ∀ i j, i ≤ n+2 → j ≤
  apply (u L).2; apply missing_face_extends F M L v p; intro a t i; rw [q a t]; exact b a t i
 end Block
 variable (x)
-def shellRelation : ShellRelation Y (n+2) where
+def shellRelation : ShellRelation Y (n + 2) where
  z := toClass (constValue x n)
  R f := FillableClasses x (f ∘ Fin.val)
  congr r := by rename_i f g; rw [show (f ∘ Fin.val : W → Y) = g ∘ Fin.val from funext fun i =>
    r _ i.isLt]
  adjacent_equal i k f := by
-   obtain ⟨f, rfl⟩ := Quotient.exists_rep f; let a : Fin (n+1) := ⟨i, by omega⟩; let F (x': W)
+   obtain ⟨f, rfl⟩ := Quotient.exists_rep f; let a : Fin (n + 1) := ⟨i, by omega⟩; let F (x': W)
      := if x'= a.castSucc ∨ x'= a.succ then f else constValue x n
    apply (fillable_iff_extends F _).2 (Degeneracy.extends_adjacent_pair a f); intro j; unfold F;
      have u : j = a.castSucc ∨ j = a.succ ↔ InBlock i 2 j.val := by simp only [InBlock,
@@ -96,7 +96,7 @@ def shellRelation : ShellRelation Y (n+2) where
    simp only [u, Function.comp_apply]; unfold insertBlock; split_ifs <;> rfl
  zero_relation := ⟨fun i => constValue .., fun i => rfl, ⟨ContinuousMap.const _ x, fun i => rfl⟩⟩
  fill f i l := by
-   have e (t) : (update f i t ∘ (Fin.val (n := n+2))) = Function.update (f ∘ Fin.val) ⟨i, l⟩ t
+   have e (t) : (update f i t ∘ (Fin.val (n := n + 2))) = Function.update (f ∘ Fin.val) ⟨i, l⟩ t
      := funext (fun j => by by_cases v : j.val = i; rw [show j =⟨i,
      l⟩ from Fin.ext v]; simp; simp [Function.update_of_ne (show j ≠ ⟨i, l⟩ from fun t =>
      v (congrArg Fin.val t)), Function.update_of_ne v]); simpa only [e] using
@@ -106,7 +106,7 @@ def shellRelation : ShellRelation Y (n+2) where
 lemma alternating_sum_classes (h : 2 ≤ n) (f : W → BasedSimplex x n) (g : ExtendsToSimplex f) :
     letI := (shellRelation x n).addCommGroup (by omega); ∑ i, (-1 : ℤ)^i.val • (f i).toClass = 0
       := by
- let := (shellRelation x n).addCommGroup (by omega); let a (i : ℕ) := if p : i<n+2 then (f ⟨i,
+ let := (shellRelation x n).addCommGroup (by omega); let a (i : ℕ) := if p : i < n + 2 then (f ⟨i,
    p⟩).toClass else 0; have k : (shellRelation x n).R a := (fillable_iff_extends f (f :=
    a ∘ Fin.val) (fun i => by change _ = a i.val; simp [a, i.isLt])).2 g; have p :=
    (shellRelation x n).alternating_sum_zero (by omega) a k; rw [← Fin.sum_univ_eq_sum_range] at

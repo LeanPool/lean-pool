@@ -31,7 +31,7 @@ lemma exists_variableCylinder
       GluedEmbeddings (K.domRestrict id) (K.domRestrict id) l n ∧
         CompactRadialBody (range l ∪ range n) ∧
       ∃ f h, VariableCylinder l n f h := by
-  let s p := 1-r (i p)
+  let s p := 1 - r (i p)
   have d : Continuous s := continuous_const.sub c
   have q (p) : 0 ≤ s p := sub_nonneg.mpr (b.inside p)
   have e (p) : s p ≤ 1 := sub_le_self _ (by
@@ -90,7 +90,7 @@ lemma exists_variableCylinder
       exact add_pos_of_pos_of_nonneg (b.positive _ t) (abs_nonneg _)
     intro v t w
     simp [b.homogeneous _ _ w, abs_mul, abs_of_nonneg w, mul_add]
-  · refine ⟨(fun z : X => (z.val.1, z.val.2 + s z.val.1)), fun p => s p+s p,?_⟩
+  · refine ⟨(fun z : X => (z.val.1, z.val.2 + s z.val.1)), fun p => s p + s p,?_⟩
     change VariableCylinder l n _ _
     refine ⟨⟨by fun_prop,?_⟩, fun p t => ?_, ?_, ?_⟩
     · rintro ⟨⟨p, t⟩, h⟩ ⟨⟨q, u⟩, w⟩ d
@@ -103,8 +103,8 @@ lemma exists_variableCylinder
         obtain ⟨v, k⟩ := abs_le.mp (show |u| ≤ s p from z)
         constructor <;> dsimp <;> linarith
       · rintro ⟨v, k⟩
-        exact ⟨⟨(p, t-s p), abs_le.mpr (by exact
-            (show -(s p) ≤ t-s p ∧ t-s p ≤ s p from ⟨by linarith, by linarith⟩))⟩,
+        exact ⟨⟨(p, t - s p), abs_le.mpr (by exact
+            (show -(s p) ≤ t - s p ∧ t - s p ≤ s p from ⟨by linarith, by linarith⟩))⟩,
           Prod.ext rfl (sub_add_cancel _ _)⟩
     · simp [l]
     · exact fun _ => rfl

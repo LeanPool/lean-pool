@@ -22,6 +22,7 @@ namespace DifferentialTopology.Handles
 
 variable {I : Type} {n m : ℕ} {k h : I → ℕ} {s t : ℝ}
 
+/-- The rescale normal is `(z.1, s • z.2)`. -/
 def rescaleNormal (s : ℝ) (z : attachingChartDomain n m) : attachingChartDomain n m := (z.1,
   s • z.2)
 
@@ -69,6 +70,7 @@ lemma inverseScale_mem_unitDisk (r : 0 < s) {z : attachingChartDomain n m}
   exact (mul_le_mul_of_nonneg_left w (inv_pos.mpr r).le).trans_eq (inv_mul_cancel₀ r.ne')
 
 variable {X Y : Type}
+/-- The resized given by `fun i => f i ∘ rescaleNormal s`. -/
 def resized (s : ℝ) (f : AttachingMaps k h X) : AttachingMaps k h X :=
   fun i => f i ∘ rescaleNormal s
 

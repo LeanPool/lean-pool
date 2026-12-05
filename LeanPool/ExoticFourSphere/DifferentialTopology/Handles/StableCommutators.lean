@@ -22,6 +22,7 @@ namespace DifferentialTopology.Handles
 variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 
+/-- Agree outside defined by `U ∩ Dᶜ = Z ∩ Dᶜ`. -/
 def AgreeOutside (U Z D : Set X) : Prop := U ∩ Dᶜ = Z ∩ Dᶜ
 
 variable {U V W D Z : Set X}
@@ -56,6 +57,7 @@ lemma IsProductPatch.productPatch_of_agreeOutside (m : IsProductPatch U W)
       (not_congr (e.mem_iff (fun u => disjoint_left.mp d (mem_image_of_mem _ i) u))).symm.trans
          (t.zeroSection_iff _ i)
 
+/-- The lies in with `path`, `sourceSubset`, `targetSubset`. -/
 structure MarkedChord.LiesIn (w : MarkedChord X) (U : Set X) : Prop where
  path : ContinuousInto w.path U
  sourceSubset : w.sourceRegion ⊆ U

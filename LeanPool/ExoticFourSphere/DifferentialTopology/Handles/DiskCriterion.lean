@@ -68,14 +68,16 @@ lemma HasDiskExtension.trivialTransport (w : HasDiskExtension f) :
     ∃ x, HomotopicOn f (fun _ => x) univ univ := by
   obtain ⟨a, c, rfl⟩ := w
   let t : timeParameter × unitEuclideanSphere n → unitEuclideanDisk n := fun p =>
-    ⟨(1-p.1.val) • p.2.val, mem_closedBall_zero_iff.mpr <|
-      le_trans (norm_fromPolar (q := (_, 1-p.1.val)) (sub_nonneg.mpr p.1.prop.2)).le
+    ⟨(1 - p.1.val) • p.2.val, mem_closedBall_zero_iff.mpr <|
+      le_trans (norm_fromPolar (q := (_, 1 - p.1.val)) (sub_nonneg.mpr p.1.prop.2)).le
         (sub_le_self _ p.1.prop.1)⟩
   refine ⟨a 0, homotopicOn_of_unitInterval (c.comp (show Continuous t from by unfold t; fun_prop))
     (fun x => congr_arg a (Subtype.ext (by simp [t]))) (fun x => ?_)⟩
   exact congr_arg a (Subtype.ext (by simp [t]))
 
+/-- Abbreviation for `(splitLastAxis 0).pole`. -/
 abbrev positivePole : unitEuclideanSphere 1 := (splitLastAxis 0).pole
+/-- Abbreviation for `(splitLastAxis 0).reflect.pole`. -/
 abbrev negativePole : unitEuclideanSphere 1 := (splitLastAxis 0).reflect.pole
 lemma mem_two_poles (x : unitEuclideanSphere 1) : x = positivePole ∨ x = negativePole := by
   by_cases v : x = negativePole

@@ -22,11 +22,16 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 variable {p q : ℕ} {R S t δ : ℝ}
+/-- Abbreviation for `euclidean p × euclidean q`. -/
 abbrev morseCoordinates (p q : ℕ) := euclidean p × euclidean q
 
+/-- Radius sq defined by `‖x.1‖^2 + ‖x.2‖^2`. -/
 def radiusSq (x : morseCoordinates p q) : ℝ := ‖x.1‖^2 + ‖x.2‖^2
+/-- Morse form defined by `‖x.2‖^2 - ‖x.1‖^2`. -/
 def morseForm (x : morseCoordinates p q) : ℝ := ‖x.2‖^2 - ‖x.1‖^2
+/-- The subset of `x : morseCoordinates p q` satisfying `radiusSq x ≤ R`. -/
 abbrev closedCoordinateBall (p q : ℕ) (R : ℝ) := {x : morseCoordinates p q | radiusSq x ≤ R}
+/-- The subset of `x : morseCoordinates p q` satisfying `radiusSq x < R`. -/
 abbrev openCoordinateBall (p q : ℕ) (R : ℝ) := {x : morseCoordinates p q | radiusSq x < R}
 
 lemma length_cont : Continuous (radiusSq (p := p) (q := q)) := by unfold radiusSq; fun_prop
@@ -62,8 +67,10 @@ lemma morseForm_swap (x : morseCoordinates p q) : morseForm x.swap = -morseForm 
  by simp [morseForm]
 
 -- Coordinates on a neighborhood of the link.
+/-- Abbreviation for `commonBoundary (euclidean p) (euclidean q)`. -/
 abbrev cornerSphereProduct (p q : ℕ) := commonBoundary (euclidean p) (euclidean q)
 
+/-- Level radius defined by `Real.sqrt ((R + t)/2)`. -/
 def levelRadius (R t : ℝ) := Real.sqrt ((R + t)/2)
 lemma step_pos (a : |t| < R) : 0 < levelRadius R t :=
    Real.sqrt_pos.mpr (by linarith [(abs_lt.mp a).1])
@@ -71,6 +78,7 @@ lemma step_sq (a : |t| < R) : levelRadius R t ^ 2 = (R + t) / 2 :=
    Real.sq_sqrt (by linarith [(abs_lt.mp a).1])
 lemma abs_lt_neg' (a : |t| < R) : |-t| < R := by rwa [abs_neg]
 
+/-- The corner parametrization is `(levelRadius R (-t) • x.1.val, levelRadius R t • x.2.val)`. -/
 def cornerParametrization (R t : ℝ) (x : cornerSphereProduct p q) : morseCoordinates p q :=
    (levelRadius R (-t) • x.1.val, levelRadius R t • x.2.val)
 

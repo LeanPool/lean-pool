@@ -18,10 +18,14 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- The subset of `z` satisfying `z.2 = 0 ∧ z.1.im ≠ 0`. -/
 def offAxisSheet : Set complexTwoSpace := {z|z.2 = 0 ∧ z.1.im ≠ 0}
+/-- The subset of `z` satisfying `z.1.im = 0 ∧ z.2.im = 0 ∧ 0< z.2.re`. -/
 def transverseHalfPlane : Set complexTwoSpace := {z|z.1.im = 0 ∧ z.2.im = 0 ∧ 0< z.2.re}
+/-- Junction model defined by `{z|z.2 = 0} ∪ transverseHalfPlane`. -/
 def junctionModel : Set complexTwoSpace := {z|z.2 = 0} ∪ transverseHalfPlane
 
+/-- The has junction model with `chart`, `modelsJunction`. -/
 structure HasJunctionModel (W : Set complexTwoSpace) (χ : ambientSelfMap) : Prop where
   chart : LocalDiffeoAt χ 0
   modelsJunction: ∀ᶠz in 𝓝 0, χ z∈W ↔ z∈junctionModel
@@ -34,17 +38,17 @@ lemma halfTurn_ok : halfTurn ≠ 1 := fun x => by
 
 /-- Centering the rectangular model of a framed circle. -/
 def outletCorner (z : complexTwoSpace) : complexTwoSpace :=
-    ((1-z.2.re) • (circleParam (1/2+z.1.re)).val, toComplex z.1.im z.2.im)
+    ((1 - z.2.re) • (circleParam (1/2 + z.1.re)).val, toComplex z.1.im z.2.im)
 
 @[simp] lemma outletCorner_z : outletCorner 0 = circleInPlane halfTurn := by simp [outletCorner,
   circleInPlane, halfTurn]
 
-lemma outletCorner_norm {z : complexTwoSpace} (h : 0<1-z.2.re) :
- ‖(outletCorner z).1‖= 1-z.2.re := by unfold outletCorner; rw[ norm_smul, unitSphere.unit,
+lemma outletCorner_norm {z : complexTwoSpace} (h : 0 < 1 - z.2.re) :
+ ‖(outletCorner z).1‖= 1 - z.2.re := by unfold outletCorner; rw[ norm_smul, unitSphere.unit,
    mul_one, Real.norm_of_nonneg h.le]
 
-lemma outletCorner_dir {z : complexTwoSpace} (h : 0<1-z.2.re) :
- radialDirection (outletCorner z).1 = circleParam (1/2+z.1.re) := by
+lemma outletCorner_dir {z : complexTwoSpace} (h : 0 < 1 - z.2.re) :
+ radialDirection (outletCorner z).1 = circleParam (1/2 + z.1.re) := by
   have e := scale_radialDirection (outletCorner z).1
   rw[outletCorner_norm h] at e
   exact Subtype.ext (smul_right_injective ℂ h.ne' e)
@@ -59,7 +63,7 @@ lemma outletCorner_localDiffeoAt : LocalDiffeoAt outletCorner 0 := by
    · apply SmoothAt.smul
      · fun_prop
      apply SmoothAt.thenComp (g := fun t : unitCircle => t.val) (f := fun z : complexTwoSpace =>
-       circleParam (1/2+z.1.re))
+       circleParam (1/2 + z.1.re))
      · fun_prop
      exact .smooth_embed _
    fun_prop
@@ -70,10 +74,10 @@ lemma outletCorner_localDiffeoAt : LocalDiffeoAt outletCorner 0 := by
       simpa[halfTurn] using halfTurn_ok)
    unfold f
    fun_prop (disch := assumption)
- have e : ContinuousAt (fun z : complexTwoSpace => 1/2+z.1.re) 0 := by fun_prop
+ have e : ContinuousAt (fun z : complexTwoSpace => 1/2 + z.1.re) 0 := by fun_prop
 
- have j : ContinuousAt (fun z : complexTwoSpace => 1-z.2.re) 0 := by fun_prop
- filter_upwards[e.tendsto (Ico_mem_nhds (b := 0) (a := 0+1) (by norm_num) (by norm_num)),
+ have j : ContinuousAt (fun z : complexTwoSpace => 1 - z.2.re) 0 := by fun_prop
+ filter_upwards[e.tendsto (Ico_mem_nhds (b := 0) (a := 0 + 1) (by norm_num) (by norm_num)),
    j.tendsto (Ioi_mem_nhds (a := 0) (by norm_num))]
      with z v h
  simp only [comp_apply, id, toComplex_re, toComplex_im, f, outletCorner_norm h,
@@ -83,9 +87,12 @@ lemma outletCorner_localDiffeoAt : LocalDiffeoAt outletCorner 0 := by
 
 namespace FramedSurface
 
+/-- The marked point is `(t.outgoingBoundary i).circle halfTurn`. -/
 def markedPoint (t : FramedSurface) (i : t.Outlet) : complexTwoSpace :=
     (t.outgoingBoundary i).circle halfTurn
+/-- Outlet patch defined by `t.sites.outletChart i.1 i.2 1 ∘ outletCorner`. -/
 def outletPatch (t : FramedSurface) (i : t.Outlet) := t.sites.outletChart i.1 i.2 1 ∘ outletCorner
+/-- Junction chart defined by `t.chart ∘ t.outletPatch i`. -/
 def junctionChart (t : FramedSurface) (i : t.Outlet) : ambientSelfMap := t.chart ∘ t.outletPatch i
 
 variable (t : FramedSurface) (i : t.Outlet)
@@ -118,9 +125,9 @@ lemma junctionChart_app : LocalDiffeoAt (t.junctionChart i) 0 :=
     (t.outletPatch_app _).join (t.diffeoOn.localDiffeoAt _ (t.outletCenter_mem _))
 
 def junctionCoordinates (r : TorusFactor) (z : complexTwoSpace) : twoTorus :=
-    r.permute (circleParam (1/2+z.1.re), circleParam z.1.im)
+    r.permute (circleParam (1/2 + z.1.re), circleParam z.1.im)
 
-lemma stepEq {z : complexTwoSpace} (h : 0<1-z.2.re) :
+lemma stepEq {z : complexTwoSpace} (h : 0 < 1 - z.2.re) :
    t.outletPatch i z = (t.sites.torusInclusion i.1 (junctionCoordinates i.2 z),
      toComplex (i.2.signedDistance z.2.re) z.2.im) := by
  simp only [outletPatch, comp_apply, HandleSites.outletChart, rotateNormal_one, id,
@@ -132,8 +139,8 @@ lemma junctionCoordinates_ev :
     ∀ᶠz in 𝓝 0, junctionCoordinates i.2 z∈torusChartSource ∧ (z.1.im≠0→junctionCoordinates i.2
       z∉axes):=by
  have h : SmoothAt (junctionCoordinates i.2) 0 := by unfold junctionCoordinates; fun_prop
- have v : SmoothAt (fun z : complexTwoSpace => circleParam (1/2+z.1.re)) 0 := by fun_prop
- have w : ContinuousAt (fun z : complexTwoSpace =>|z.1.im-0|) 0 := by fun_prop
+ have v : SmoothAt (fun z : complexTwoSpace => circleParam (1/2 + z.1.re)) 0 := by fun_prop
+ have w : ContinuousAt (fun z : complexTwoSpace =>|z.1.im - 0|) 0 := by fun_prop
  filter_upwards [h.continuousAt.tendsto
     (open_torusChartSource.mem_nhds
      (by simpa[junctionCoordinates, TorusFactor.coordinateCircle,
@@ -147,12 +154,13 @@ lemma junctionCoordinates_ev :
  have y : circleParam z.1.im ≠ 1 := by rwa [←circleParam_zero, ne_eq, circleParam_eq_of_close a]
  cases i.2<;>simpa [axes, junctionCoordinates, and_comm] using And.intro n y
 
+/-- Regular image defined by `t.parametrization '' t.sites.regularInterior`. -/
 def regularImage := t.parametrization '' t.sites.regularInterior
 
 lemma firstSheet_model : ∀ᶠz in 𝓝 0,
       (t.junctionChart i z ∈ t.image ↔ z.2 = 0) ∧
       (z ∈ offAxisSheet → t.junctionChart i z ∈ t.regularImage) := by
- have j : ContinuousAt (fun z : complexTwoSpace => 1-z.2.re) 0 := by fun_prop
+ have j : ContinuousAt (fun z : complexTwoSpace => 1 - z.2.re) 0 := by fun_prop
  have s := (t.outletPatch_app i).smoothAt.continuousAt.eventually
      (t.diffeoOn.embeddingOn.frame t.sites.isCompact_zeroSection (t.outletCenter_mem i))
  filter_upwards[j.tendsto (Ioi_mem_nhds (a := 0) (by norm_num)), s, junctionCoordinates_ev t i]
@@ -173,7 +181,7 @@ lemma firstSheet_model : ∀ᶠz in 𝓝 0,
 lemma secondSheet_model
    {C : Set complexTwoSpace}
    (c : BoundaryModel (t.outgoingBoundary i) C closedUnitDisk) :
-    ∀ᶠz in 𝓝 0, t.junctionChart i z∈C ↔ z.1.im=0 ∧ z.2.im=0 ∧ 0≤z.2.re:=by
+    ∀ᶠz in 𝓝 0, t.junctionChart i z∈C ↔ z.1.im = 0 ∧ z.2.im = 0 ∧ 0 ≤ z.2.re:=by
  -- Transport the local equivalence through the coordinate rotation.
  obtain ⟨q, d⟩ := (localDiffeoAt_rotateNormal (a := t.outletRotation i) (t.smoothTwists _
    i.1.prop i.2)
@@ -195,7 +203,7 @@ lemma secondSheet_model
    nth_rw 2 [←h]
    simp only[zeroSlice, rotateNormal, mem_prod, mem_singleton_iff]
    exact and_congr Iff.rfl ((planeRotation_invertible _).injective.eq_iff' (map_zero _)).symm
- have j : ContinuousAt (fun z : complexTwoSpace => 1-z.2.re) 0 := by fun_prop
+ have j : ContinuousAt (fun z : complexTwoSpace => 1 - z.2.re) 0 := by fun_prop
  filter_upwards [outletCorner_localDiffeoAt.smoothAt.continuousAt.eventually
    (outletCorner_z.symm ▸ m),
      j.tendsto (Ioi_mem_nhds (a := 0) (by norm_num))]

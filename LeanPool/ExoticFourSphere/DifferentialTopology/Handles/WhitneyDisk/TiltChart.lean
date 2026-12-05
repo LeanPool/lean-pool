@@ -79,6 +79,7 @@ omit a in lemma diffeoOn (z : SupportedRotation δ f) : DiffeoOn (changeFraming 
 lemma mapsTo_initialDomain : MapsTo (changeFraming δ f) (rotationDomain U δ) U :=
  fun _ x => (a.preserves_incidence x.1).1
 
+/-- Lower neighborhood defined by `restoreParabola ⁻¹' (U\ {x|OnUpperSheet x})`. -/
 def lowerNeighborhood (U : Set complexTwoSpace) := restoreParabola ⁻¹' (U\ {x|OnUpperSheet x})
 
 lemma rotation_homotopic_on_lowerNeighborhood

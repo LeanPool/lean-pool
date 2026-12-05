@@ -158,8 +158,11 @@ namespace DifferentialTopology.Handles
 variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 
+/-- The subset of `x` satisfying `f x = s`. -/
 abbrev levelSet (f : X → ℝ) (s : ℝ) := {x | f x = s}
+/-- The subset of `x` satisfying `s ≤ f x ∧ f x ≤ t`. -/
 abbrev levelBand (f : X → ℝ) (s t : ℝ) := {x | s ≤ f x ∧ f x ≤ t}
+/-- The subset of `x` satisfying `f x ≤ t`. -/
 abbrev sublevelSet (f : X → ℝ) (t : ℝ) := {x | f x ≤ t}
 
 omit [TopologicalSpace X] [SmoothRetract X] in
@@ -170,6 +173,7 @@ lemma graph_mem_level {f : X → ℝ} {s r : ℝ}
  rw [mul_pow, e, one_mul, Real.sq_sqrt (sub_nonneg.mpr x.prop)]
  simp
 
+/-- Boundary inclusion defined by `⟨x.val, x.prop.le⟩`. -/
 def boundaryInclusion (f : X → ℝ) (s : ℝ) (x : levelSet f s) : sublevelSet f s := ⟨x.val, x.prop.le⟩
 
 def upperGraph (f : X → ℝ) (s : ℝ) (x : sublevelSet f s) : levelSet (quadraticLift f) s :=
@@ -254,7 +258,7 @@ lemma extend_in_lifted_sublevel
  apply d.pull (show Continuous i by unfold i; fun_prop)
     (show Continuous j by unfold j; fun_prop)
  let a : timeParameter × sublevelSet (quadraticLift f) b → sublevelSet (quadraticLift f) b :=
-  fun p => ⟨(p.2.val.1, (1-p.1.val)*p.2.val.2),
+  fun p => ⟨(p.2.val.1, (1 - p.1.val)*p.2.val.2),
     show f _ + _^2 ≤ _ from (by
       have h := p.1.prop
       obtain ⟨l, r⟩ := (show 0 ≤ p.1.val ∧ p.1.val ≤ 1 from h)

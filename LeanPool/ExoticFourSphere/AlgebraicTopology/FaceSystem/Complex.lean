@@ -25,14 +25,17 @@ noncomputable section
 namespace AlgebraicTopology
 universe u v w w'
 structure FaceSystem where
+  /-- C of `FaceSystem`, of type `ℕ → Type u`. -/
   C : ℕ → Type u
-  face : ∀ {n}, Fin (n+1) → C (n+1) → C n
-  face_comm : ∀ {n} (i : Fin (n+2)) (j : Fin (n+1)) (x : C (n+2)),
+  /-- Face in the form `∀ {n}, Fin (n + 1) → C (n + 1) → C n`. -/
+  face : ∀ {n}, Fin (n + 1) → C (n + 1) → C n
+  face_comm : ∀ {n} (i : Fin (n + 2)) (j : Fin (n + 1)) (x : C (n + 2)),
     face (j.predAbove i) (face (i.succAbove j) x) = face j (face i x)
 namespace FaceSystem
 open Function LinearMap AugmentedComplex
 variable (A : FaceSystem.{u}) {B : FaceSystem.{v}} (k : Type w) [CommRing k]
 variable {n : ℕ}
+/-- Abbreviation for `A.C n →₀ k`. -/
 abbrev Chains (n) := A.C n →₀ k
 theorem ext_basis {X : Type*} [AddCommGroup X] [Module k X] {f g : Chains A k n →ₗ[k] X}
  (h : ∀ x, f (Finsupp.single x 1) = g (Finsupp.single x 1)) : f = g := by
@@ -40,14 +43,14 @@ theorem ext_basis {X : Type*} [AddCommGroup X] [Module k X] {f g : Chains A k n 
   intro x r; rw [show Finsupp.single x r = r • Finsupp.single x (1 : k) by simp, map_smul,
     map_smul, h x]
 
-def δ {n : ℕ} : A.Chains k (n+1) →ₗ[k] A.Chains k n :=
-  Finsupp.linearCombination k fun x => ∑ i : Fin (n+1), (-1 : k) ^ (i
+def δ {n : ℕ} : A.Chains k (n + 1) →ₗ[k] A.Chains k n :=
+  Finsupp.linearCombination k fun x => ∑ i : Fin (n + 1), (-1 : k) ^ (i
     : ℕ) • Finsupp.single (A.face i x) 1
-lemma δ_axis (x : A.C (n+1)) : A.δ k (Finsupp.single x 1) =∑ i : Fin (n+1),
+lemma δ_axis (x : A.C (n + 1)) : A.δ k (Finsupp.single x 1) =∑ i : Fin (n + 1),
     (-1 : k)^(i : ℕ) • Finsupp.single (A.face i x) 1 := by
   rw [δ, Finsupp.linearCombination_single, one_smul]
 
-lemma alternate (i : Fin (n+1)) (j : Fin n) :
+lemma alternate (i : Fin (n + 1)) (j : Fin n) :
     (-1 : k)^((i.succAbove j) : ℕ)*(-1)^((j.predAbove i) : ℕ) =
     -((-1)^ (i : ℕ) * (-1)^ (j : ℕ)) := by
   rcases lt_or_ge j.castSucc i with h|h
@@ -62,11 +65,11 @@ lemma alternate (i : Fin (n+1)) (j : Fin n) :
     [Fin.val_succ, Fin.coe_castPred, pow_succ, mul_neg, mul_one, neg_mul]
   rw [mul_comm]
 
-lemma boundary_squared : (A.δ k (n:=n)) ∘ₗ A.δ k=0 := by
+lemma boundary_squared : (A.δ k (n:=n)) ∘ₗ A.δ k = 0 := by
   apply ext_basis A k; intro x; change A.δ k (A.δ k (Finsupp.single x 1)) = 0
   rw [δ_axis, map_sum]; simp_rw [map_smul, δ_axis, Finset.smul_sum]
   rw [← Finset.sum_product', Finset.univ_product_univ]
-  apply Finset.sum_ninvolution (fun (ij : Fin (n+2) × Fin (n+1)) => (ij.1.succAbove ij.2,
+  apply Finset.sum_ninvolution (fun (ij : Fin (n + 2) × Fin (n + 1)) => (ij.1.succAbove ij.2,
     ij.2.predAbove ij.1))
   · rintro ⟨i, j⟩; exact (show (-1 : k)^ (i : ℕ) • ((-1 : k)^ (j
     : ℕ) • (Finsupp.single (A.face j (A.face i x)) (1 : k))) +
@@ -83,30 +86,32 @@ lemma boundary_squared : (A.δ k (n:=n)) ∘ₗ A.δ k=0 := by
 
 -- expose linearity and face in `AugmentedComplex.M`.
 variable {A k} {X : Type w'} [AddCommGroup X] [Module k X]
+/-- Abbreviation for `Finsupp.single x 1`. -/
 abbrev basisVector (x : A.C n) : (A.chain k).M n := Finsupp.single x 1
-lemma d_basis (x : A.C (n+1)) : (A.chain k).d (basisVector x) =∑ i : Fin (n+1),
+lemma d_basis (x : A.C (n + 1)) : (A.chain k).d (basisVector x) =∑ i : Fin (n + 1),
     (-1 : k)^(i : ℕ) • basisVector (A.face i x) :=
   A.δ_axis k x
 
+/-- Linear extension defined by `Finsupp.linearCombination k f`. -/
 def linearExtension (f : A.C n → X) : (A.chain k).M n →ₗ[k] X := Finsupp.linearCombination k f
 lemma free_on (f : A.C n → X) (x : A.C n) : (linearExtension f : (A.chain k).M n →ₗ[k] X)
     (basisVector x)=f x := by
   change Finsupp.linearCombination k f (Finsupp.single _ 1) = _
   rw [Finsupp.linearCombination_single, one_smul]
 lemma ext_chainMap {f g : (A.chain k).M n →ₗ[k] X}
-    (h : ∀ x : A.C n, f (basisVector x)=g (basisVector x)) : f=g := ext_basis A k h
+    (h : ∀ x : A.C n, f (basisVector x)=g (basisVector x)) : f = g := ext_basis A k h
 
 def map {f : ∀ n, A.C n → B.C n}
-    (h : ∀ n (i : Fin (n+1)) (x), B.face i (f (n+1) x) = f n (A.face i x)) : Hom (A.chain k)
+    (h : ∀ n (i : Fin (n + 1)) (x), B.face i (f (n + 1) x) = f n (A.face i x)) : Hom (A.chain k)
     (B.chain k) := by
   let l (n) : (A.chain k).M n →ₗ[k] (B.chain k).M n := linearExtension (fun x =>
     basisVector (f n x))
-  refine ⟨l _, fun {n} x => DFunLike.congr_fun (show (B.chain k).d ∘ₗ l (n+1)=l n ∘ₗ (A.chain
+  refine ⟨l _, fun {n} x => DFunLike.congr_fun (show (B.chain k).d ∘ₗ l (n + 1)=l n ∘ₗ (A.chain
     k).d from ?_) x⟩
   apply ext_chainMap; intro x
   simp_rw [LinearMap.comp_apply, l, free_on, d_basis, map_sum, map_smul, free_on, h]
 lemma map_on {f : ∀ n, A.C n → B.C n}
-    {h : ∀ n (i : Fin (n+1)) x, B.face i (f (n+1) x) = f n (A.face i x)} (x : A.C n) :
+    {h : ∀ n (i : Fin (n + 1)) x, B.face i (f (n + 1) x) = f n (A.face i x)} (x : A.C n) :
    (map (k := k) h).f (basisVector x) = basisVector (f n x) := free_on (fun x =>
      (basisVector (f n x) : (B.chain k).M n)) x
 end FaceSystem

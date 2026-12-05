@@ -87,7 +87,7 @@ public theorem smooth_homotopy (hi : IsClosedEmbedding i) (si : Smooth n i)
   have sr : Smooth n r := (Smooth.of_contDiff Real.smoothTransition.contDiff).comp smooth_fst
   let a (x) := (f x : ℍ) - F (0,x)
   let b (x) := (g x : ℍ) - F (1,x)
-  let k (z : ℝ × X) := F (r z, z.2) + ((1-r z) • a z.2 + r z • b z.2)
+  let k (z : ℝ × X) := F (r z, z.2) + ((1 - r z) • a z.2 + r z • b z.2)
   have sa : Smooth n a := ((smooth_coe.of_le le_top).comp sf).sub (sF.comp (smooth_const.prodMk
     smooth_id))
   have sb : Smooth n b := ((smooth_coe.of_le le_top).comp sg).sub (sF.comp (smooth_const.prodMk

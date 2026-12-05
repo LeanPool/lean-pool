@@ -68,6 +68,7 @@ def eval (s : ParameterStage I) (p : s.parameters) (x : l.X) : l.Y :=
 /-- Configuration quotient restricted to `U`. -/
 abbrev Configuration : Type := ↥(l.a.orbitProjection '' l.U)
 
+/-- The solution condition `∃ x ∈ l.U, l.a.orbitProjection x = q.val ∧ l.eval s p x = 0`. -/
 def Solution (s : ParameterStage I) (p : s.parameters) (q : l.Configuration) : Prop :=
   ∃ x ∈ l.U, l.a.orbitProjection x = q.val ∧ l.eval s p x = 0
 
@@ -182,6 +183,7 @@ theorem ProperFamily.locallyCompactSpace (h : S.ProperFamily s) : LocallyCompact
     exact ⟨_, h.proper.isCompact_preimage hc, h.proper.continuous.continuousAt hn⟩
   infer_instance
 
+/-- The reg is `(S.layer z.k).Regular s z.p z.x`. -/
 def SolutionSpace.reg (z : S.SolutionSpace s) : Prop :=
   (S.layer z.k).Regular s z.p z.x
 

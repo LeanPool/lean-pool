@@ -27,6 +27,7 @@ variable {X Y Z W : Type}
 
 variable {i : Y → W} {j : Z → W}
 
+/-- The homeomorph trace is `(ContinuousInjection.of_homeomorph e).trace (.identity Y)`. -/
 def homeomorphTrace (e : X ≃ₜ Y) : Trace X Y :=
     (ContinuousInjection.of_homeomorph e).trace (.identity Y)
 
@@ -55,6 +56,7 @@ lemma homeomorphTrace_mul (e : X ≃ₜ Y) (f : Y ≃ₜ Z) :
     homeomorphTrace e •• homeomorphTrace f = homeomorphTrace (e.trans f) :=
   homeomorphTrace_left e (.of_homeomorph f) (.identity _)
 
+/-- The identity trace used in `Handles`, with type `Trace X X`. -/
 def identityTrace (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X] : Trace X X :=
   homeomorphTrace (.refl X)
 

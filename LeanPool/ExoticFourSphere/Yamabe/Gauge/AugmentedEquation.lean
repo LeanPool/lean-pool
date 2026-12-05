@@ -66,12 +66,15 @@ def augmentedSymbol (x : X) (ξ : E →L[ℝ] ℝ) (u : ConfigurationFiber X) :
     EquationFiber × GaugeAlgebra :=
   targetIdentification.symm (fullSymbol.principalSymbol θ x ξ (domainIdentification θ x u))
 
+/-- The principal symbol is `(augmentedSymbol θ x ξ u).1`. -/
 def principalSymbol (x : X) (ξ : E →L[ℝ] ℝ) (u : ConfigurationFiber X) : EquationFiber :=
   (augmentedSymbol θ x ξ u).1
 
+/-- The row symbol is `(augmentedSymbol θ x ξ u).2`. -/
 def rowSymbol (x : X) (ξ : E →L[ℝ] ℝ) (u : ConfigurationFiber X) : GaugeAlgebra :=
   (augmentedSymbol θ x ξ u).2
 
+/-- The orbit symbol is `(-ξ.smulRight v, 0)`. -/
 def orbitSymbol (_x : X) (ξ : E →L[ℝ] ℝ) (v : GaugeAlgebra) : ConfigurationFiber X :=
   (-ξ.smulRight v, 0)
 

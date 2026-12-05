@@ -41,6 +41,7 @@ lemma isometry_equiv : Isometry equiv := fun _ _ => rfl
 /-- Constructor defined by `(g, Multiplicative.ofAdd t)`. -/
 def mk (g : Fin 3 → Sp1) (t : ℝ) : UniversalGaugeCover := (g, Multiplicative.ofAdd t)
 
+/-- The `pr` construction is `(equiv g).1 i map_one' := rfl map_mul' _ _ := rfl`. -/
 def pr (i : Fin 3) : UniversalGaugeCover →* Sp1 where
   toFun g := (equiv g).1 i
   map_one' := rfl

@@ -51,6 +51,7 @@ inductive MixedGerm (k m : ℕ) (f : P → X → Y) (s : Set P) (p : P) (x : X) 
      (factor : ∀ᶠ z in 𝓝[s ×ˢ univ] (p, x),
        (h z.1, g z.1 z.2) ∈ t ∧ F (h z.1, g z.1 z.2) = f z.1 z.2)
 
+/-- The mixed regularity within with `test`. -/
 structure MixedRegularityWithin (n : ℕ∞) (m : ℕ) (f : P → X → Y) (s : Set P) (p : P) (x : X) :
     Prop where
   test : ∀ᶠ z in 𝓝[insert p s ×ˢ univ] (p, x), ∀ k : ℕ, k ≤ n → MixedGerm k m f (insert p s) z.1 z.2

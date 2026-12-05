@@ -88,6 +88,9 @@ theorem root_transverseLift_zero {t : TorusAngles} (v : LowTransverse t) {a : Ax
   : zLow t (transverseLift t v) = v := by
   funext i; rw [zLow_apply, root_transverseLift]
 
+/--
+The rej z obtained by composing `transverseLift t ∘L zLow t ∘L (transverseSpace t).subtypeL`.
+-/
 def rejZ (t : TorusAngles) : transverseSpace t →L[ℝ] transverseSpace t :=
   transverseLift t ∘L zLow t ∘L (transverseSpace t).subtypeL
 
@@ -131,6 +134,7 @@ theorem spinorLift_apply (c : Chamber) (t : TorusAngles) (v : LowSpinor c t) (j 
     wLow c t (spinorLift c t v) = v := by
   funext i; rw [wLow_apply, spinorLift_apply, dite_eq_left i.2]
 
+/-- The rej w obtained by composing `spinorLift c t ∘L wLow c t ∘L (spinorSpace t).subtypeL`. -/
 def rejW (c : Chamber) (t : TorusAngles) : spinorSpace t →L[ℝ] spinorSpace t :=
   spinorLift c t ∘L wLow c t ∘L (spinorSpace t).subtypeL
 

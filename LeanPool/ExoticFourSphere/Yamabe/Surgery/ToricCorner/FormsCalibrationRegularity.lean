@@ -40,7 +40,7 @@ variable {U V : Type} [NormedAddCommGroup U] [NormedSpace ℝ U]
     [NormedAddCommGroup V] [NormedSpace ℝ V] {n : ℕ}
 
 /-- Small DSL for computing exterior derivatives at a point. -/
-structure HasExteriorDerivative (a : Form Z U n) (da : Alternating CornerTangent U (n+1))
+structure HasExteriorDerivative (a : Form Z U n) (da : Alternating CornerTangent U (n + 1))
     (x : Z) : Prop where
   smooth : SmoothFormFamilyAt (fun _ => a) (0 : ℝ) x
   dr_eq : exteriorDerivative a x = da
@@ -48,7 +48,7 @@ structure HasExteriorDerivative (a : Form Z U n) (da : Alternating CornerTangent
 variable {x : Z}
 
 namespace HasExteriorDerivative
-variable {a b : Form Z U n} {da db : Alternating CornerTangent U (n+1)}
+variable {a b : Form Z U n} {da db : Alternating CornerTangent U (n + 1)}
 
 lemma conv (ha : HasExteriorDerivative a da x) (h : da = db) : HasExteriorDerivative a db x :=
   h ▸ ha
@@ -64,7 +64,7 @@ lemma map (ha : HasExteriorDerivative a da x) (L : U →L[ℝ] V) :
     HasExteriorDerivative (fun y => Alternating.map L (a y)) (Alternating.map L da) x :=
   ⟨ha.smooth.map smoothAt_const, by rw [exteriorDerivative_map_const ha.va1, ha.dr_eq]⟩
 
-lemma pair {p q : Form Z ℝ n} {dp dq : Alternating CornerTangent ℝ (n+1)}
+lemma pair {p q : Form Z ℝ n} {dp dq : Alternating CornerTangent ℝ (n + 1)}
     (hp : HasExteriorDerivative p dp x) (hq : HasExteriorDerivative q dq x) :
     HasExteriorDerivative (fun y => complexPair (p y) (q y)) (complexPair dp dq) x :=
   (hp.map Complex.ofRealCLM).add
@@ -169,6 +169,7 @@ structure RegularCoefficients (f : Vec → MetricCoefficients) (x : Z) : Prop wh
   smooth : SmoothAt ⊤ f (momentum x)
   near : ∀ᶠ p in 𝓝 (momentum x), (f p).IsPositive
 
+/-- Factor defined by `Real.exp (d.2 - d.logWeight)`. -/
 def factor (d : MetricCoefficients) : ℝ := Real.exp (d.2 - d.logWeight)
 
 lemma factor_eq {d : MetricCoefficients} (hg : d.IsPositive) :

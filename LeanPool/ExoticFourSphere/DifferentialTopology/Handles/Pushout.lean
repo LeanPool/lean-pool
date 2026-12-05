@@ -26,12 +26,14 @@ variable {X Y Z W L : Type}
  [TopologicalSpace W]
  [TopologicalSpace L]
 
+/-- The has exact intersection condition `∀ x y, i x = j y ↔ ∃ z, k z = x ∧ l z = y`. -/
 def HasExactIntersection {K : Type} (k : K → X) (l : K → Y) (i : X → W) (j : Y → W) : Prop :=
   ∀ x y, i x = j y ↔ ∃ z, k z = x ∧ l z = y
 
 /-- The condition `∀ w, w ∈ range i ∨ w ∈ range j`. -/
 def JointlySurjective (i : X → W) (j : Y → W) := ∀ w, w ∈ range i ∨ w ∈ range j
 
+/-- The glued embeddings with `leftInjection`, `rightInjection`, `intersection`. -/
 structure GluedEmbeddings (k : L → X) (l : L → Y) (i : X → W) (j : Y → W) : Prop where
   leftInjection : ContinuousInjection i
   rightInjection : ContinuousInjection j

@@ -87,6 +87,7 @@ theorem Compactness.pull {F : CompactFamily I P W} {r : I → ℕ}
     obtain ⟨j,rfl⟩ := he.2 j
     exact Or.inr ⟨j, hr hj, y, hy, hw⟩
 
+/-- The split rank used in `CompactFamily`, with type `ℕ`. -/
 def splitRank (r : I → ℕ) (j : I × Bool) : ℕ :=
   2 * r j.1 + j.2.toNat
 
@@ -260,6 +261,7 @@ namespace NegativeCharge
 /-- Top defined by `⟨fun _ => -1, fun _ => by dsimp; decide⟩`. -/
 def top : NegativeCharge := ⟨fun _ => -1, fun _ => by dsimp; decide⟩
 
+/-- The rank given by `let u i := (-1 - k.val i).toNat Nat.pair (u 0) (Nat.pair (u 1) (u 2))`. -/
 def rank (k : NegativeCharge) : ℕ :=
   let u i := (-1 - k.val i).toNat
   Nat.pair (u 0) (Nat.pair (u 1) (u 2))

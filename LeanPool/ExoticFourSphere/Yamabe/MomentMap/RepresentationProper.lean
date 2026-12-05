@@ -26,10 +26,13 @@ open Complex Finset
 open scoped ComplexConjugate
 noncomputable section
 
+/-- Abbreviation for `Axis → ℝ × ℂ`. -/
 abbrev Target := Axis → ℝ × ℂ
 
+/-- Sends `i` to `(realMoment v i, complexMoment v i)`. -/
 def moment (v : CoefficientSpace) : Target := fun i => (realMoment v i, complexMoment v i)
 
+/-- Target sq defined by `∑ i, ((x i).1 ^ 2 + Complex.normSq (x i).2)`. -/
 def targetSq (x : Target) : ℝ := ∑ i, ((x i).1 ^ 2 + Complex.normSq (x i).2)
 
 theorem targetSq_moment : targetSq ∘ moment = momentSq := rfl
@@ -71,9 +74,50 @@ theorem normSq_eq_zero (v : CoefficientSpace) : normSq v = 0 ↔ v = 0 := by
   fun_prop
 
 @[fun_prop] theorem continuous_act (T : LieCoordinates) : Continuous (act T) := by
+  have doubletContinuous (k : Fin 3) : Continuous (doublet T k) := by
+    apply continuous_pi
+    intro i
+    fin_cases i
+    · change Continuous (fun u : Fin 2 → ℂ =>
+        diagonalCoefficient T k * u 0 + raise T k * u 1)
+      fun_prop
+    · change Continuous (fun u : Fin 2 → ℂ =>
+        lower T k * u 0 - diagonalCoefficient T k * u 1)
+      fun_prop
+  have tripletContinuous : Continuous (triplet T) := by
+    apply continuous_pi
+    intro i
+    fin_cases i
+    · change Continuous (fun u : Fin 3 → ℂ =>
+        2 * diagonalCoefficient T 1 * u 0 + Real.sqrt 2 * raise T 1 * u 1)
+      fun_prop
+    · change Continuous (fun u : Fin 3 → ℂ =>
+        Real.sqrt 2 * (lower T 1 * u 0 + raise T 1 * u 2))
+      fun_prop
+    · change Continuous (fun u : Fin 3 → ℂ =>
+        Real.sqrt 2 * lower T 1 * u 1 - 2 * diagonalCoefficient T 1 * u 2)
+      fun_prop
   apply continuous_pi
-  rintro (⟨a, b, c⟩ | ⟨a, b, c⟩) <;> fin_cases a <;> fin_cases b <;> fin_cases c <;>
-    simp [act, doublet, triplet] <;> fun_prop
+  rintro (⟨a, b, c⟩ | ⟨a, b, c⟩)
+  · change Continuous (fun v : CoefficientSpace =>
+      doublet T 0 (fun i => v (.inl (i, b, c))) a +
+      doublet T 1 (fun i => v (.inl (a, i, c))) b +
+      doublet T 2 (fun i => v (.inl (a, b, i))) c)
+    exact (((continuous_apply a).comp ((doubletContinuous 0).comp
+      (continuous_pi fun _ => continuous_apply _))).add
+      ((continuous_apply b).comp ((doubletContinuous 1).comp
+        (continuous_pi fun _ => continuous_apply _)))).add
+      ((continuous_apply c).comp ((doubletContinuous 2).comp
+        (continuous_pi fun _ => continuous_apply _)))
+  · change Continuous (fun v : CoefficientSpace =>
+      doublet T 0 (fun i => v (.inr (i, b, c))) a +
+      triplet T (fun i => v (.inr (a, i, c))) b +
+      sign c * circle T * v (.inr (a, b, c)))
+    exact (((continuous_apply a).comp ((doubletContinuous 0).comp
+      (continuous_pi fun _ => continuous_apply _))).add
+      ((continuous_apply b).comp (tripletContinuous.comp
+        (continuous_pi fun _ => continuous_apply _)))).add
+      (continuous_const.mul (continuous_apply _))
 
 @[fun_prop] theorem continuous_J : Continuous J := by
   apply continuous_pi

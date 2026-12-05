@@ -97,12 +97,12 @@ include hb hF
 omit hg [CompactSpace G] in
 private theorem contraction (fields : Fields l P A g s n) (a : E4) :
     BoundedDerivatives l s n fun i x =>
-      Lie.Ad G ((g i x)⁻¹) ((P i).curvature (A i) x ![x-c, a]) := by
+      Lie.Ad G ((g i x)⁻¹) ((P i).curvature (A i) x ![x - c, a]) := by
   have hjk (j k : Fin 4) :
       BoundedDerivatives l s n fun i x =>
-        (x-c) j • a k • Lie.Ad G ((g i x)⁻¹) (curvatureComponents (P i) (A i) j k x) := by
+        (x - c) j • a k • Lie.Ad G ((g i x)⁻¹) (curvatureComponents (P i) (A i) j k x) := by
     have bc := fields (hn.mono fun _ hni => hni.curvatureComponents_sec j k) (hF j k)
-    have bj : BoundedDerivatives l s n fun _ x => (x-c) j :=
+    have bj : BoundedDerivatives l s n fun _ x => (x - c) j :=
       ((BoundedDerivatives.id hs hb).sub (.const hs c)).linear (Rn.proj j)
     exact bj.bilinear ((BoundedDerivatives.const hs (a k)).bilinear bc (.lsmul ℝ ℝ)) (.lsmul ℝ ℝ)
   refine (BoundedDerivatives.sum hs .univ fun j => BoundedDerivatives.sum hs .univ (hjk j)).congr ?_

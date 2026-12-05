@@ -19,6 +19,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Abbreviation for `unitCircle × unitCircle`. -/
 abbrev twoTorus := unitCircle × unitCircle
 
 /-- Angular coordinates in turns. -/
@@ -36,11 +37,13 @@ def square : Set ℂ :=
 def openUnitSquare : Set ℂ :=
  {z|z.re ∈ Ioo (0 : ℝ) 1 ∧ z.im ∈ Ioo (0 : ℝ) 1}
 
-def squareCenter : ℂ := (1+Complex.I)/2
+/-- Square center defined by `(1 + Complex.I)/2`. -/
+def squareCenter : ℂ := (1 + Complex.I)/2
 
 /-- The puncture in angular coordinates. -/
 def punctureDisk : ScaledDisk := ⟨squareCenter, 1/64, by norm_num⟩
 
+/-- Disk in torus defined by `torusParam ∘ punctureDisk.parametrize`. -/
 def diskInTorus : ℂ → twoTorus := torusParam ∘ punctureDisk.parametrize
 @[fun_prop] lemma smoothAt_diskInTorus (x) : SmoothAt diskInTorus x
   := by unfold diskInTorus; fun_prop
@@ -94,7 +97,9 @@ lemma diskInTorus_avoids_axes (h :‖x‖ ≤ 2) : (diskInTorus x).1 ≠ 1 ∧ (
     torusParam_avoids_axes (punctureDisk_mem_openUnitSquare h)
 
 -- parts of the torus
+/-- Torus chart source defined by `(diskInTorus '' closedDisk (1/2))ᶜ`. -/
 def torusChartSource : Set twoTorus := (diskInTorus '' closedDisk (1/2))ᶜ
+/-- Punctured torus defined by `(diskInTorus '' ball 0 1)ᶜ`. -/
 def puncturedTorus : Set twoTorus := (diskInTorus '' ball 0 1)ᶜ
 
 lemma open_torusChartSource : IsOpen torusChartSource :=
@@ -105,7 +110,7 @@ lemma isCompact_puncturedTorus : IsCompact puncturedTorus :=
       isOpen_ball).isClosed_compl.isCompact
 
 lemma puncturedTorus_subset_chart : puncturedTorus ⊆ torusChartSource := compl_subset_compl.mpr
- (image_mono (closedBall_subset_ball (by norm_num : (1 : ℝ)/2<1)))
+ (image_mono (closedBall_subset_ball (by norm_num : (1 : ℝ)/2 < 1)))
 
 lemma puncturedTorus_diskInTorus {x : ℂ} (i :‖x‖ ≤ 2) : diskInTorus x ∈ puncturedTorus ↔ 1 ≤‖x‖
   := by

@@ -180,11 +180,11 @@ lemma regularOutlet_near_collar :
  exact (l.not_ge (a.1.symm.le.trans e)).elim
 
 lemma _root_.ExoticFourSphere.DifferentialTopology.Handles.tendsto_one_sub :
-   Tendsto (fun d : ℝ => 1-d) (𝓝[>] 0) (𝓝[<] 1) := by
+   Tendsto (fun d : ℝ => 1 - d) (𝓝[>] 0) (𝓝[<] 1) := by
  refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
- · simpa using (show Continuous (fun d : ℝ => 1-d) by fun_prop).tendsto 0 |>.mono_left
+ · simpa using (show Continuous (fun d : ℝ => 1 - d) by fun_prop).tendsto 0 |>.mono_left
    (nhdsWithin_le_nhds (s := Ioi _))
- filter_upwards[self_mem_nhdsWithin] with d (h : 0<d) using sub_lt_self _ h
+ filter_upwards[self_mem_nhdsWithin] with d (h : 0 < d) using sub_lt_self _ h
 
 lemma regularOutlet_near_annulus:∀ᶠδ in 𝓝[>] 0,∀x∈zeroSlice
     (closedUnitAnnulus (1-δ)), ∀ᶠy in 𝓝 x, RegularOutlet t i y:=
@@ -193,9 +193,12 @@ lemma regularOutlet_near_annulus:∀ᶠδ in 𝓝[>] 0,∀x∈zeroSlice
      (nhds_le_nhdsSet m))))).filter_mono nhdsWithin_le_nhds) |>.mono
     fun _ q _ m => q m
 
+/-- Abbreviation for `boundaryAnnulus (t.outgoingBoundary i).chart (1-δ)`. -/
 abbrev outletAnnulus (t : FramedSurface) (δ i) := boundaryAnnulus (t.outgoingBoundary i).chart (1-δ)
+/-- Abbreviation for `StageChart.attachingCircle`. -/
 abbrev scaledBoundary := StageChart.attachingCircle
 
+/-- The outlet compatibility with `annulusSubset`, `sideCondition`, `boundaryCondition`. -/
 structure OutletCompatibility (t : FramedSurface) (δ : ℝ) (i : t.Outlet) : Prop where
   annulusSubset : outletAnnulus t δ i ⊆ thickenedImage t δ
   sideCondition : ∀x∈attachingCircle, ∀ᶠu in 𝓝 x, scaledOutlet t δ i u ∈ (thickenedImage t δ)ᶜ ↔
@@ -205,7 +208,7 @@ structure OutletCompatibility (t : FramedSurface) (δ : ℝ) (i : t.Outlet) : Pr
 lemma eventually_outletCompatibility :∀ᶠδ in 𝓝[>] 0, OutletCompatibility t δ i:=by
  filter_upwards [eventually_regularChart t, regularOutlet_near_annulus t i] with δ w h
  set s := 1-δ
- have p : 0<s := sub_pos.mpr w.lt_one
+ have p : 0 < s := sub_pos.mpr w.lt_one
  have n {x : complexTwoSpace} (u : x ∈ zeroSlice (closedUnitAnnulus s)) :‖x.2‖<δ
    := by rw[show x.2 = 0 from u.2, norm_zero]; exact w.pos
  constructor
@@ -228,7 +231,7 @@ lemma eventually_outletCompatibility :∀ᶠδ in 𝓝[>] 0, OutletCompatibility
    change ‖(radialScaling s y).1‖ < 1 at b
    rw[v.test w l, abs_of_pos (sub_pos.mpr b), radialScaling_eq, norm_smul_of_nonneg p.le, not_le]
    calc
-    δ<1-s*‖y.1‖ ↔ s*‖y.1‖ < s*1 := by unfold s; constructor <;>intro d<;>linarith
+    δ<1 - s*‖y.1‖ ↔ s*‖y.1‖ < s*1 := by unfold s; constructor <;>intro d<;>linarith
     _ ↔ ‖y.1‖<1 := mul_lt_mul_iff_of_pos_left p
 
  rintro _ ⟨g, x, u, rfl⟩
@@ -245,7 +248,7 @@ theorem separate_successor
     y.Admissible ∧ x.PreservesLevels y ∧
         Disjoint (thickenedImage t δ) y.interiorSupport := by
  have l := tendsto_one_sub.eventually (d.trim u q)
- obtain ⟨e,pos,q',z,p,v,r⟩:=((show ∀ᶠe:ℝ in 𝓝[>] 0, 0<e from self_mem_nhdsWithin).and
+ obtain ⟨e,pos,q',z,p,v,r⟩:=((show ∀ᶠe:ℝ in 𝓝[>] 0, 0 < e from self_mem_nhdsWithin).and
        ((regularOutlet_near_annulus t i).and l)).exists
  have w : t.image ⊆ z.supportᶜ := disjoint_right.mp ((k.mono_left (v.enters (sub_lt_self _ pos))))
 
@@ -260,6 +263,7 @@ theorem separate_successor
    rw [show g.2 = 0 from g'.2, norm_zero]; exact m.pos)).mp b
  exact disjoint_left.mp f.disjoint n ⟨_, ⟨⟨by linarith[(abs_le.mp g₂).2], g'.1.2⟩, g'.2⟩, rfl⟩
 
+/-- Abbreviation for `t.image ∪ ⋃i, outletAnnulus t δ i`. -/
 abbrev surfaceWithCollars (t : FramedSurface) (δ) := t.image ∪ ⋃i, outletAnnulus t δ i
 
 lemma core_subset_neighborhood (r :∀ i, OutletCompatibility t δ i) :

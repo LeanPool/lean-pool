@@ -82,7 +82,7 @@ lemma CompactSupport.disjoint_translates
        Disjoint (r.shift a '' t.cappedCircles d) (r.shift b '' (t.tower.support ∪ T))) := by
  obtain ⟨r, h, k, c⟩ := s.extend_adapted_translation p.compact p.subsetCollar p.translatesNear
    p.adapted
- have f : ∀ᶠu in 𝓝 (0:ℝ),∀x∈T,r.shift u x=q.shift u x:= p.compact.eventually_uniform_on_compact
+ have f : ∀ᶠu in 𝓝 (0:ℝ),∀x∈T,r.shift u x = q.shift u x:= p.compact.eventually_uniform_on_compact
    fun x m=>(c x m).2
  have m : ∀ᶠu in 𝓝 (0:ℝ),∀x∈t.cappedSupport d∪T,r.shift u x∈N :=
     (s.compact.union p.compact).eventually_uniform_on_compact fun x n =>

@@ -187,7 +187,7 @@ variable (ou : ∀ i, IsOpen (U i)) (cu : ∀ x, ∃ i, x ∈ U i)
 include ou cu
 
 lemma partition (p : C(I, X)) : ∃ t : ℕ → I, t 0 = 0 ∧ Monotone t ∧ (∃ n, t n = 1) ∧
-    ∀ n, ∃ i, MapsTo p (Icc (t n) (t (n+1))) (U i) := by
+    ∀ n, ∃ i, MapsTo p (Icc (t n) (t (n + 1))) (U i) := by
   obtain ⟨t, t0, tm, ⟨n, hn⟩, m⟩ := exists_monotone_Icc_subset_open_cover_unitInterval
     (fun i => (ou i).preimage p.continuous) (fun x _ => mem_iUnion.mpr (cu (p x)))
   exact ⟨t, t0, tm, ⟨n, hn n le_rfl⟩, m⟩
@@ -223,7 +223,7 @@ lemma uniqueOn {k l : I → G} (h : Parallel T p k d) (g : Parallel T p l d) (a 
     · rwa [min_eq_left (hle.trans (m (Nat.le_succ j))), ← min_eq_left hle]
     rw [min_eq_right hle] at eq
     have hrs := le_min hle (m (Nat.le_succ j))
-    have hb := (min_le_left a (t (j+1))).trans ha
+    have hb := (min_le_left a (t (j + 1))).trans ha
     have hj := hi.mono_left (Icc_subset_Icc_right (min_le_right a _))
     rw [← h i hrs hb hj, ← g i hrs hb hj, eq]
 

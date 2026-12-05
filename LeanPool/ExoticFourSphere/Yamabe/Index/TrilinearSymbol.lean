@@ -33,6 +33,7 @@ namespace TrilinearSummand
 instance : FiniteDimensional ℝ TrilinearSummand :=
   (inferInstance : FiniteDimensional ℝ ↥(LinearMap.range Spinor.tri.toLinearMap))
 
+/-- The incl is `(LinearMap.range Spinor.tri.toLinearMap).subtypeL`. -/
 def incl : TrilinearSummand →L[ℝ] Spinor :=
   (LinearMap.range Spinor.tri.toLinearMap).subtypeL
 def pr : Spinor →L[ℝ] TrilinearSummand :=

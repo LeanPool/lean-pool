@@ -32,6 +32,7 @@ abbrev uBundle (B : Bundle X SpinGaugeGroup) : VectorBundle X AuxiliaryFiber :=
 abbrev uConn (q : Equation X) (c : Configuration X) : VectorConnection X AuxiliaryFiber :=
   Connection.push uRep (q.conn c.A)
 
+/-- Input defined by `(q.Fplus B c.A x, c.v x)`. -/
 def input (q : Equation X) (B : Bundle X SpinGaugeGroup) (c : Configuration X) (x : X)
   : InputFiber :=
   (q.Fplus B c.A x, c.v x)

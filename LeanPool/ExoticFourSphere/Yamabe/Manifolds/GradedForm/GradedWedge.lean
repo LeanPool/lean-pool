@@ -34,7 +34,7 @@ private lemma alt_succ (g : E → (Fin n → E) → W)
     (add : ∀ x y v, g (x + y) v = g x v + g y v)
     (smul : ∀ (c : ℝ) x v, g (c • x) v = c • g x v)
     (zero : ∀ (x : E) (v : Fin n → E) (i : Fin n), i.val = 0 → v i = x → g x v = 0) :
-    ∃ f : E [⋀^Fin (n+1)]→ₗ[ℝ] W, ∀ v, f v = g (v 0) (fun i => v i.succ) := by
+    ∃ f : E [⋀^Fin (n + 1)]→ₗ[ℝ] W, ∀ v, f v = g (v 0) (fun i => v i.succ) := by
   choose t ht using tail
   have h (x : E) (v : Fin n → E) (i : Fin n) (hi : v i = x) : t x v = 0 := by
     let j : Fin n := ⟨0, Nat.zero_lt_of_lt i.isLt⟩
@@ -163,7 +163,7 @@ private lemma raw_norm {P Q : ℝ}
     · exact le_of_eq (by ring)
 
 private lemma exists_bound (a : GradedForm E U) (n : ℕ) : ∃ P, ∀ i ≤ n, ‖a i‖ ≤ P :=
-  ⟨∑ i ∈ Finset.range (n+1), ‖a i‖, fun _ hi =>
+  ⟨∑ i ∈ Finset.range (n + 1), ‖a i‖, fun _ hi =>
     Finset.single_le_sum (fun _ _ => norm_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hi))⟩
 
 lemma wedge_eval : wedge B a b n v = wedgeRaw B a b n v := by

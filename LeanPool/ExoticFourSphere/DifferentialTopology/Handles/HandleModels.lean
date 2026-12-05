@@ -36,7 +36,7 @@ lemma AdmissibleAttachingMaps.uniform_of_subsingleton
     (c.injOn trivial trivial d))
 
 variable {p q m : ℕ}
-  (P : OrthogonalSplit (euclidean m) (euclidean (q+1)) (euclidean p))
+  (P : OrthogonalSplit (euclidean m) (euclidean (q + 1)) (euclidean p))
 
 /-- centerPair p q off puncture(s) mapped to m-1 sphere. -/
 def overlapCoordinates (z : centerPair p q) :=
@@ -47,7 +47,8 @@ lemma entryMap_diffeoOn : DiffeoOn (entryMap (p := p) (q := q)) univ :=
     p).inverseGerms_stereographic _).localDiffeoAt,
     (Function.injective_id.prodMap (splitLastAxis p).stereographic_inj).injOn⟩
 
-abbrev lowerAttachment (I : Type) (p q : ℕ) : UniformAttachingMaps I (q+1) p (centerPair p q) :=
+/-- The lower attachment given by `fun _ => entryMap`. -/
+abbrev lowerAttachment (I : Type) (p q : ℕ) : UniformAttachingMaps I (q + 1) p (centerPair p q) :=
   fun _ => entryMap
 
 omit [Unique I] in
@@ -64,7 +65,7 @@ lemma lowerAttachment_openExterior : openExterior (lowerAttachment I p q) = {z |
   rw [lowerAttachment_coreSphere] at j
   exact n (congr_arg Prod.snd j.symm)
 
-def oppositeEntry : attachingChartDomain (q+1) p → centerPair p q :=
+def oppositeEntry : attachingChartDomain (q + 1) p → centerPair p q :=
     Prod.map id (splitLastAxis p).reflect.stereographic
 
 lemma range_oppositeEntry :
@@ -73,12 +74,13 @@ lemma range_oppositeEntry :
     lowerAttachment_openExterior, (splitLastAxis p).reflect_reflect]
   ext z; exact (and_iff_right (show z.1 ∈ range id by simp))
 
-lemma overlapCoordinates_south (z : attachingChartDomain (q+1) p) :
+lemma overlapCoordinates_south (z : attachingChartDomain (q + 1) p) :
     overlapCoordinates P (oppositeEntry z) = P.productChart z := by
   simp [overlapCoordinates, oppositeEntry, Prod.map]
 
-abbrev lowerDual (P : OrthogonalSplit (euclidean m) (euclidean (q+1)) (euclidean p)) (I : Type) :
-    UniformAttachingMaps I p (q+1) (unitEuclideanSphere m) := fun _ => P.swap.productChart
+/-- Sends `_` to `P.swap.productChart`. -/
+abbrev lowerDual (P : OrthogonalSplit (euclidean m) (euclidean (q + 1)) (euclidean p)) (I : Type) :
+    UniformAttachingMaps I p (q + 1) (unitEuclideanSphere m) := fun _ => P.swap.productChart
 
 lemma lowerDual_openExterior : openExterior (lowerDual P I) = range P.productChart := by
   rw [P.range_productChart]
@@ -101,10 +103,10 @@ lemma lowerDual_openExterior : openExterior (lowerDual P I) = range P.productCha
   change P.swap.productChart (w.1, 0) = _
   apply congr_arg P.swap.productChart
   refine Prod.ext rfl ?_
-  change (0 : euclidean (q+1)) = ‖(P.swap.equiv z.val).1‖⁻¹ • (P.equiv z.val).1
+  change (0 : euclidean (q + 1)) = ‖(P.swap.equiv z.val).1‖⁻¹ • (P.equiv z.val).1
   rw [n, smul_zero]
 
-lemma oppositeEntry_localDiffeoAt (z : attachingChartDomain (q+1) p) :
+lemma oppositeEntry_localDiffeoAt (z : attachingChartDomain (q + 1) p) :
     LocalDiffeoAt oppositeEntry z :=
   (InverseGerms.identity z.1).localDiffeoAt.prodMap ((splitLastAxis
     p).reflect.inverseGerms_stereographic _).localDiffeoAt
@@ -135,14 +137,15 @@ lemma lower_model :
   rw [inversion_smul, show sphereInversion y.val = y.val by simp [sphereInversion, y.unit],
     P.productChart_swap (inv_pos.mpr n), inv_inv]
 
-abbrev upperAttachment (I : Type) (p q : ℕ) : UniformAttachingMaps I (p+1) q (centerPair p q) :=
+/-- The upper attachment given by `fun _ => exitMap`. -/
+abbrev upperAttachment (I : Type) (p q : ℕ) : UniformAttachingMaps I (p + 1) q (centerPair p q) :=
   fun _ => exitMap
 
-variable (Q : OrthogonalSplit (euclidean m) (euclidean (p+1)) (euclidean q))
+variable (Q : OrthogonalSplit (euclidean m) (euclidean (p + 1)) (euclidean q))
 lemma upper_model :
     FramedSurgery (upperAttachment I p q) (lowerDual Q I) (overlapCoordinates Q ∘ Prod.swap) := by
-  have e : IsDiffeomorphism ⇑(Homeomorph.prodComm (unitEuclideanSphere (p+1))
-    (unitEuclideanSphere (q+1))) :=
+  have e : IsDiffeomorphism ⇑(Homeomorph.prodComm (unitEuclideanSphere (p + 1))
+    (unitEuclideanSphere (q + 1))) :=
     ⟨fun _ => (inverseGerms_fn _).localDiffeoAt, (Homeomorph.prodComm _ _).bijective⟩
   exact (lower_model Q).cast e (IsAmbientIsotopyEnd.refl univ).diffeo
 

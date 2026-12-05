@@ -53,21 +53,21 @@ variable {P : VectorBundle X V} {Q : VectorBundle X W}
 /-- The principal operator `D'D`. -/
 abbrev second (m : ℕ) (P : VectorBundle X V) (Q : VectorBundle X W)
     (D : (X → V) → X → W) (D' : (X → W) → X → V) :
-    P.SobolevSections (m+2) →L[ℝ] P.SobolevSections m :=
-  (sobolevOperator m Q P D').comp (sobolevOperator (m+1) P Q D)
+    P.SobolevSections (m + 2) →L[ℝ] P.SobolevSections m :=
+  (sobolevOperator m Q P D').comp (sobolevOperator (m + 1) P Q D)
 
 /-- Local solution near x. `L` will be D'D. -/
-@[expose] def LocalSolved {m : ℕ} (L : P.SobolevSections (m+2) →L[ℝ] P.SobolevSections m) (x
+@[expose] def LocalSolved {m : ℕ} (L : P.SobolevSections (m + 2) →L[ℝ] P.SobolevSections m) (x
   : X) : Prop :=
-  ∃ s ∈ 𝓝 x, SolvesOn (P.lower (m+2) m) L (P.lower (m+2) (m+1))
+  ∃ s ∈ 𝓝 x, SolvesOn (P.lower (m + 2) m) L (P.lower (m + 2) (m + 1))
     (fun u v => ∀ y ∈ s, u y = v y)
 
 include E
 
 private theorem uniform_solves {m : ℕ} [HighOrder m] (hP : P.Regular ⊤)
-    {L : P.SobolevSections (m+2) →L[ℝ] P.SobolevSections m} (h : Uniform (P.lower _ _) L) :
-    SolvesOn (P.lower (m+2) m) L (P.lower (m+2) (m+1)) Eq := by
-  apply h.solver _ (P.lower (m+1) m)
+    {L : P.SobolevSections (m + 2) →L[ℝ] P.SobolevSections m} (h : Uniform (P.lower _ _) L) :
+    SolvesOn (P.lower (m + 2) m) L (P.lower (m + 2) (m + 1)) Eq := by
+  apply h.solver _ (P.lower (m + 1) m)
   · exact P.injective_lower hP (by omega)
   · exact P.compact_lower hP (by omega)
   · refine DFunLike.ext _ _ fun u => HilbertSections.ext fun x => ?_
@@ -131,12 +131,12 @@ private theorem intertwine_sobolev (m : ℕ) [HighOrder m]
     (h : FirstOrder P Q D σ) (hP : P.Regular ⊤) (hQ : Q.Regular ⊤)
     (h₀ : FirstOrder P₀ Q₀ D₀ τ)
     (he : Intertwines P Q x φ c D D₀) :
-    ∀ᶠ y in 𝓝 x, ∀ (u : P.SobolevSections (m+1)) (u₀ : (P₀).SobolevSections (m+1)),
+    ∀ᶠ y in 𝓝 x, ∀ (u : P.SobolevSections (m + 1)) (u₀ : (P₀).SobolevSections (m + 1)),
       (∀ᶠ p in 𝓝 y, u p = P.frame x p (u₀ (φ p))) →
       sobolevOperator m P Q D u y = Q.frame x y (c • sobolevOperator m P₀ Q₀ D₀ u₀ (φ y)) := by
   filter_upwards [he] with y hy u u₀ hu
   rw [h.sobolevOperator_apply hP hQ, h₀.sobolevOperator_apply Bundle.regular_one Bundle.regular_one]
-  have hk := high_one (m+1)
+  have hk := high_one (m + 1)
   have hu₁ := u.property.smoothSection hP hk y
   have hu₀ := u₀.property.smoothSection Bundle.regular_one hk (φ y)
   exact (h.congr hu₁ hu).trans (hy u₀.val hu₀)
@@ -146,19 +146,19 @@ private theorem intertwine_second (m : ℕ) [HighOrder m]
     (hP : P.Regular ⊤) (hQ : Q.Regular ⊤)
     (h₀ : FirstOrder P₀ Q₀ D₀ τ) (h₀' : FirstOrder Q₀ P₀ D₀' τ')
     (he : Intertwines P Q x φ c D D₀) (he' : Intertwines Q P x φ c D' D₀') :
-    ∀ᶠ y in 𝓝 x, ∀ (t : ℝ) (u : P.SobolevSections (m+2)) (u₀ : (P₀).SobolevSections (m+2)),
+    ∀ᶠ y in 𝓝 x, ∀ (t : ℝ) (u : P.SobolevSections (m + 2)) (u₀ : (P₀).SobolevSections (m + 2)),
       (∀ᶠ p in 𝓝 y, u p = P.frame x p (u₀ (φ p))) →
-      (t • P.lower (m+2) m + second m P Q D D') u y =
-        P.frame x y ((t • (P₀).lower (m+2) m + c^2 • second m P₀ Q₀ D₀ D₀') u₀ (φ y)) := by
-  filter_upwards [(intertwine_sobolev (m+1) h hP hQ h₀ he).eventually_nhds,
+      (t • P.lower (m + 2) m + second m P Q D D') u y =
+        P.frame x y ((t • (P₀).lower (m + 2) m + c^2 • second m P₀ Q₀ D₀ D₀') u₀ (φ y)) := by
+  filter_upwards [(intertwine_sobolev (m + 1) h hP hQ h₀ he).eventually_nhds,
                    intertwine_sobolev m h' hQ hP h₀' he'] with y hy hy' t u u₀ hu
-  change t • P.lower _ _ u y + sobolevOperator m Q P D' (sobolevOperator (m+1) P Q D u) y =
+  change t • P.lower _ _ u y + sobolevOperator m Q P D' (sobolevOperator (m + 1) P Q D u) y =
     P.frame x y (t • (P₀).lower _ _ u₀ (φ y) + c^2 • second m _ _ _ _ u₀ (φ y))
   rw [map_add, map_smul, P.lower_apply hP (by omega), (P₀).lower_apply Bundle.regular_one (by
     omega),
     hu.self_of_nhds]
   congr 1
-  let v₀ := sobolevOperator (m+1) P₀ Q₀ D₀ u₀
+  let v₀ := sobolevOperator (m + 1) P₀ Q₀ D₀ u₀
   rw [hy' _ (c • v₀)]
   · rw [map_smul (sobolevOperator m Q₀ P₀ D₀'), sq, ← smul_smul]
     rfl
@@ -172,20 +172,18 @@ theorem transfer (m : ℕ) [HighOrder m]
     (h₀ : FirstOrder P₀ Q₀ D₀ τ) (h₀' : FirstOrder Q₀ P₀ D₀' τ')
     (hφ : LocalDiffeomorphismAt ⊤ φ x) (hc : c ≠ 0)
     (he : Intertwines P Q x φ c D D₀) (he' : Intertwines Q P x φ c D' D₀')
-    (hu : Uniform ((P₀).lower (m+2) m) (second m P₀ Q₀ D₀ D₀')) :
+    (hu : Uniform ((P₀).lower (m + 2) m) (second m P₀ Q₀ D₀ D₀')) :
     LocalSolved (second m P Q D D') x := by
   obtain ⟨a, ha, ha'⟩ := pull hP (R := P₀) Bundle.regular_one hφ
-  obtain ⟨A, hA⟩ := ha' (m+2)
-  obtain ⟨A', hA'⟩ := ha' (m+1)
+  obtain ⟨A, hA⟩ := ha' (m + 2)
+  obtain ⟨A', hA'⟩ := ha' (m + 1)
   obtain ⟨ψ, hψ⟩ := hφ
   obtain ⟨b, hb, hb'⟩ := pull (P := P₀) Bundle.regular_one hP hψ.symm.localDiffeomorphismAt
   obtain ⟨B, hB⟩ := hb' m
-
   -- Near x there is no effect from either cutoff, and we have the intertwining
   -- identity. Choose a neighborhood on which to solve.
   have hnear := (intertwine_second m h h' hP hQ h₀ h₀' he he').and
     (ha.eventually_nhds.and ((hψ.smoothAt.continuousAt.eventually hb).and hψ.left))
-
   have hmodel := uniform_solves Bundle.regular_one (hu.rescale (sq_pos_of_ne_zero hc))
   refine ⟨_, hnear, hmodel.transfer B A A' ?_ ?_⟩
   · intro u

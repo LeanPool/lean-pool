@@ -99,6 +99,7 @@ theorem widespread (hc : UpperCompact (fun q => a.orbitProjection '' K q) p)
     exact hz (a.inv_act_act g z.2 ▸ hs g⁻¹ hy) g
   exact hr.mono fun q hq x hx => hq _ ⟨x,hx,rfl⟩ x hx rfl
 
+/-- The descends with `eq`. -/
 structure Descends (a : AffineAction G X) (a' : AffineAction H X') (F : X → X') : Prop where
   eq : ∀ {x y}, a.orbitProjection x = a.orbitProjection y → a'.orbitProjection (F x)
     = a'.orbitProjection (F y)
@@ -323,8 +324,10 @@ structure Perturbs : Prop where
   sf : ∀ x ∈ K 0, ContDiffAt ℝ ∞ (uncurry f) (0,x)
   sg : ∀ x ∈ K' 0, ContDiffAt ℝ ∞ (uncurry g) (0,x)
 
+/-- Orbit defined by `a.act (Lie.exp G ξ)`. -/
 def orbit (ξ : Lie G) : X → X := a.act (Lie.exp G ξ)
 
+/-- The geometry with `t2`, `orbit_smooth`, `orbit_zero`, `project`, `transport`. -/
 structure Geometry : Prop where
   t2 : T2Space a.OrbitSpace
   orbit_smooth : ∀ x, ContDiffAt ℝ ∞ (uncurry (orbit a)) (0,x)

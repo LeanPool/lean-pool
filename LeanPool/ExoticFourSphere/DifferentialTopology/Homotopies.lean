@@ -19,6 +19,7 @@ open GeometricTopology.SmoothEmbedding
 noncomputable section
 namespace DifferentialTopology
 
+/-- Abbreviation for `Icc (0 : ℝ) 1`. -/
 abbrev timeInterval := Icc (0 : ℝ) 1
 lemma zero_mem_timeInterval : (0 : ℝ) ∈ timeInterval := left_mem_Icc.2 zero_le_one
 lemma one_mem_timeInterval : (1 : ℝ) ∈ timeInterval := right_mem_Icc.2 zero_le_one
@@ -26,6 +27,7 @@ lemma one_mem_timeInterval : (1 : ℝ) ∈ timeInterval := right_mem_Icc.2 zero_
 variable {W X Y Z : Type*}
    [TopologicalSpace W][TopologicalSpace X][TopologicalSpace Y][TopologicalSpace Z]
 
+/-- The relative homotopy with `continuousOn`, `mapsTo`, `initial`, `final`, `fixedOn`. -/
 structure RelativeHomotopy (a : ℝ×X → Y) (f g : X → Y) (K : Set X) (U : Set Y) (P : Set X) :
     Prop where
  continuousOn : ContinuousOn a (timeInterval ×ˢ K)
@@ -43,9 +45,9 @@ lemma RelativeHomotopy.eqOn_fixed (v : RelativeHomotopy a f g K U P) : EqOn f g 
  fun _ m => (v.fixedOn _ one_mem_timeInterval _ m.1 m.2).symm.trans (v.final m.1)
 
 lemma RelativeHomotopy.swap (v : RelativeHomotopy a f g K U P) : RelativeHomotopy
-    (fun z => a (1-z.1, z.2)) g f K U P := by
+    (fun z => a (1 - z.1, z.2)) g f K U P := by
  have k (t : ℝ) (m : t ∈ timeInterval) : 1-t ∈ timeInterval := ⟨sub_nonneg.2 m.2, sub_le_self _ m.1⟩
- have e := fun z (m : z ∈ timeInterval ×ˢ K) => show (1-z.1, z.2) ∈ timeInterval ×ˢ K from ⟨k _
+ have e := fun z (m : z ∈ timeInterval ×ˢ K) => show (1 - z.1, z.2) ∈ timeInterval ×ˢ K from ⟨k _
    m.1, m.2⟩
  exact ⟨v.continuousOn.comp (by fun_prop) e, v.mapsTo.comp e,
     fun _ m => by simp only [sub_zero]; exact v.final m,
@@ -77,13 +79,13 @@ lemma HomotopicOn.trans (v : HomotopicOn f g K U P) (w : HomotopicOn g h K U P) 
  let D := Icc (0 : ℝ) (1/2)
  let J := Icc (1/2 : ℝ) 1
  have e : timeInterval = D ∪ J := by exact (Icc_union_Icc_eq_Icc (by norm_num) (by norm_num)).symm
- let q (p : ℝ×X) := if p.1 ≤ 1/2 then a (p.1*2, p.2) else b (p.1*2-1, p.2)
+ let q (p : ℝ×X) := if p.1 ≤ 1/2 then a (p.1*2, p.2) else b (p.1*2 - 1, p.2)
  have i : MapsTo (fun p : ℝ×X => (p.1*2, p.2)) (D ×ˢ K) (timeInterval ×ˢ K) :=
    fun _ m => ⟨⟨by linarith[m.1.1], by linarith[m.1.2]⟩, m.2⟩
- have j : MapsTo (fun p : ℝ×X => (p.1*2-1, p.2)) (J ×ˢ K) (timeInterval ×ˢ K) :=
+ have j : MapsTo (fun p : ℝ×X => (p.1*2 - 1, p.2)) (J ×ˢ K) (timeInterval ×ˢ K) :=
    fun _ m => ⟨⟨by linarith[m.1.1], by linarith[m.1.2]⟩, m.2⟩
  have c : EqOn q (fun p => a (p.1*2, p.2)) (D ×ˢ K) := fun p m => ite_eq_left m.1.2
- have d : EqOn q (fun p => b (p.1*2-1, p.2)) (J ×ˢ K) := by
+ have d : EqOn q (fun p => b (p.1*2 - 1, p.2)) (J ×ˢ K) := by
     intro p m
     by_cases l : p.1 ≤ 1/2
     · simp only [q, l, ite_true, show p.1*2 = 1 by linarith[m.1.1], sub_self,

@@ -59,6 +59,10 @@ structure InitialCapMatching (s : PairedFillings) where
            ∀ t x, capFrame t x = DiskBundle.coframe .old x ∘L
              (diff j x).inverse ∘L transFrame t (j x) ∘L diff j x
 
+/--
+The terminal cap matching with `exteriorData_regular`, `surgeryData_regular`, `left₂`, `left₃`,
+`right₃`.
+-/
 structure TerminalCapMatching (s : PairedFillings) (b₂ : HybridGeometry (s.filling .old))
     (bE : HybridGeometry s.exterior) (b₃ : HybridGeometry (s.filling .new)) : Prop where
   exteriorData_regular : bE.Regular s.exteriorOrientation

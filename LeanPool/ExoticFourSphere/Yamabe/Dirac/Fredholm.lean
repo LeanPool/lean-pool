@@ -54,12 +54,12 @@ variable (r : CliffordAction rot S T)
 
 include hP hθ hA
 
-theorem H_apply (u : (P.push r.ρ).SobolevSections (m+1)) :
+theorem H_apply (u : (P.push r.ρ).SobolevSections (m + 1)) :
     (r.sobolevOperator m θ P A u : X → T) = r.operator θ P A u := by
   borelize X
   exact funext <| (r.sym.firstOrder hP hθ hA).sobolevOperator_apply (hP.push _) (hP.push _) u
 
-theorem oppositeSobolev_apply (u : (P.push r.τ).SobolevSections (m+1)) :
+theorem oppositeSobolev_apply (u : (P.push r.τ).SobolevSections (m + 1)) :
     (r.oppositeSobolev m θ P A u : X → S) = r.neg θ P A u := by
   borelize X
   exact funext <| (r.sym'.firstOrder hP hθ hA).sobolevOperator_apply (hP.push _) (hP.push _) u
@@ -119,13 +119,13 @@ theorem fredholm : (r.sobolevOperator m θ P A).IsFredholm := by
 theorem index_flip :
     (r.flip.sobolevOperator m θ P A).index = -(r.sobolevOperator m θ P A).index := by
   borelize X
-  have he : (r.sobolevOperator m θ P A).index = (r.sobolevOperator (m+1) θ P A).index := by
+  have he : (r.sobolevOperator m θ P A).index = (r.sobolevOperator (m + 1) θ P A).index := by
     obtain ⟨_, _, _, _, _, h⟩ := (r.sym.firstOrder hP hθ hA).exists_adjoint (hP.push _) (hP.push _)
     exact (h.index (r.principalSymbol_bij hθ) m).trans (h.index (r.principalSymbol_bij hθ)
-      (m+1)).symm
+      (m + 1)).symm
   rw [he]
   apply eq_neg_of_add_eq_zero_left
-  exact ((fredholm r.flip m hP hθ hA).index_comp (fredholm r (m+1) hP hθ hA)).symm.trans
+  exact ((fredholm r.flip m hP hθ hA).index_comp (fredholm r (m + 1) hP hθ hA)).symm.trans
     (CliffordAction.lap_fredholm r.toCliffordAction m hP hθ hA).2
 
 theorem index_congr (hA' : P.SmoothConnection ⊤ A') :

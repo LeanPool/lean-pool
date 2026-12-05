@@ -9,6 +9,7 @@ public import LeanPool.ExoticFourSphere.Yamabe.Continuation.ParallelTransport
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.ConnectionRegularity
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.RadialGauge
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.RadialCenter
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # From transports to connections

@@ -38,12 +38,15 @@ def SmoothFiberMetricWithin (P : VectorBundle X E) (n : ℕ∞) (g : X → Gram 
     (x : X) : Prop :=
   P.gram.SmoothSectionWithin n g s x ∧ ∀ᶠ y in 𝓝[insert x s] x, IsGram (g y)
 
+/-- The smooth fiber metric at condition `P.SmoothFiberMetricWithin n g univ x`. -/
 def SmoothFiberMetricAt (P : VectorBundle X E) (n : ℕ∞) (g : X → Gram E) (x : X) : Prop :=
   P.SmoothFiberMetricWithin n g univ x
 
+/-- The smooth fiber metric on condition `∀ x ∈ s, P.SmoothFiberMetricWithin n g s x`. -/
 def SmoothFiberMetricOn (P : VectorBundle X E) (n : ℕ∞) (g : X → Gram E) (s : Set X) : Prop :=
   ∀ x ∈ s, P.SmoothFiberMetricWithin n g s x
 
+/-- The smooth fiber metric condition `∀ x, P.SmoothFiberMetricAt n g x`. -/
 def SmoothFiberMetric (P : VectorBundle X E) (n : ℕ∞) (g : X → Gram E) : Prop :=
   ∀ x, P.SmoothFiberMetricAt n g x
 

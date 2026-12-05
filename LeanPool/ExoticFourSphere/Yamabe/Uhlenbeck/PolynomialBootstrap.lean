@@ -40,14 +40,23 @@ open scoped ENNReal Yamabe.NormedInstances
 structure BootstrapData (ι G Q W : Type) [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
     [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] where
+  /-- Filter of `BootstrapData`, of type `Filter ι`. -/
   filter : Filter ι
+  /-- Punctured of `BootstrapData`, of type `Bool`. -/
   punctured : Bool
+  /-- Radius of `BootstrapData`, of type `ℝ`. -/
   radius : ℝ
+  /-- Bundle of `BootstrapData`, of type `ι → Bundle E4 G`. -/
   bundle : ι → Bundle E4 G
+  /-- Connection of `BootstrapData`, of type `ι → Connection E4 G`. -/
   connection : ι → Connection E4 G
+  /-- Representation of `BootstrapData`, of type `G →G (Q ≃L[ℝ] Q)`. -/
   representation : G →G (Q ≃L[ℝ] Q)
+  /-- Symbol of `BootstrapData`, of type `G →G (W ≃L[ℝ] W)`. -/
   symbol : G →G (W ≃L[ℝ] W)
+  /-- Q of `BootstrapData`, of type `ι → E4 → Q`. -/
   q : ι → E4 → Q
+  /-- W of `BootstrapData`, of type `ι → E4 → W`. -/
   w : ι → E4 → W
 
 namespace BootstrapData

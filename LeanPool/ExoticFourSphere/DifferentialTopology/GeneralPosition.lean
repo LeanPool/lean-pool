@@ -27,23 +27,23 @@ variable {X Y S : Type}
 structure GeneralPosition (f : X → Y) (K L : Set X) (A : Set (ParametrizedMap Y)) : Prop where
  smoothAt : ∀ x ∈ K, SmoothAt f x
  immersive : ∀ x ∈ K, x ∉ L → 2*localDim x ≤ localDim (f x) → ImmersionAt f x
- transversePairs : ∀ x ∈ K,∀ y ∈ K, x ∉ L → x ≠ y → localDim x+localDim y ≤ localDim (f x) → f x
+ transversePairs : ∀ x ∈ K,∀ y ∈ K, x ∉ L → x ≠ y → localDim x + localDim y ≤ localDim (f x) → f x
    = f y → TransverseAt f f x y
  avoidsTriples : ∀ x ∈ K,∀ y ∈ K,∀ z ∈ K, x ∉ L → x ≠ y → x ≠ z →
-   localDim x+localDim y+localDim z<2*localDim (f x) →
+   localDim x + localDim y + localDim z < 2*localDim (f x) →
                       TransverseAt f f y z → f x ≠ f y
  transverseFamily : ∀ x ∈ K, x ∉ L →∀ p ∈ A,∀ z : p.source, SmoothAt p.map z →
-                     localDim x+localDim z ≤ localDim (f x) → f x = p.map z →
+                     localDim x + localDim z ≤ localDim (f x) → f x = p.map z →
                        TransverseAt f p.map x z
  avoidsSharedValues : ∀ x ∈ K, x ∉ L →∀ p ∈ A,∀ y ∈ K, x ≠ y →∀ z : p.source,
-   localDim x+localDim y+localDim z<2*localDim (f x) →
+   localDim x + localDim y + localDim z < 2*localDim (f x) →
                      TransverseAt f p.map y z → f x ≠ f y
 
 /-- First-order agreement on the prescribed set. -/
 structure FixedFirstJet (f g : X → Y) (L : Set X) : Prop where
  smoothAt : ∀x∈L,SmoothAt f x
  eqOn : EqOn f g L
- sameDifferential : ∀x∈L, differential f x=differential g x
+ sameDifferential : ∀x∈L, differential f x = differential g x
 
 variable {f g h : X → Y} {K L : Set X} {A : Set (ParametrizedMap Y)}
 lemma FixedFirstJet.trans (a : FixedFirstJet f g L) (b : FixedFirstJet g h L)
@@ -63,10 +63,11 @@ lemma FixedFirstJet.immersionAt
 
 variable {n:X→S→L[ℝ]Ambient Y}{b:X→ℝ}
 
+/-- Eventually predicate defined by `p`. -/
 @[reducible] def eventuallyPredicate {α : Type*} {l : Filter α} {p : α → Prop} (_h
   : Filter.Eventually p l) := p
 
-lemma perturbedMap_generalPosition (a:A.Countable)(d:PerturbationFamily n)(f:X→Y)(t:support b=Lᶜ):
+lemma perturbedMap_generalPosition (a:A.Countable)(d:PerturbationFamily n)(f:X→Y)(t:support b = Lᶜ):
     ∀ᶠs in genericParameters S,∀K,(∀x∈K,RegularPerturbation f n b s x)→
                GeneralPosition (perturbedMap f n b s) K L A := by
  filter_upwards [genericParameters_immersionAt f d b, genericParameters_self f d b,
@@ -85,9 +86,9 @@ lemma perturbedMap_generalPosition (a:A.Countable)(d:PerturbationFamily n)(f:X�
    fun x m v p q y t e z h => (l p q).2 x _ _ (w x m) (w y t) h (r v) e⟩
 
 lemma fixedFirstJet_perturbedMap
-    (s:S)(c:∀x∈L,SmoothAt f x)(d:PerturbationFamily n)(a:∀x,SmoothAt b x)(r:support b=Lᶜ):
+    (s:S)(c:∀x∈L,SmoothAt f x)(d:PerturbationFamily n)(a:∀x,SmoothAt b x)(r:support b = Lᶜ):
     FixedFirstJet (perturbedMap f n b s) f L := by
- have v(x:X)(m:x∈L):b x=0:=by simpa using show x∉support b by rwa [r,notMem_compl_iff]
+ have v(x:X)(m:x∈L):b x = 0:=by simpa using show x∉support b by rwa [r,notMem_compl_iff]
  have p(x:X)(m:x∈L):RegularPerturbation f n b s x:=by
     have : Nonempty Y := ⟨f x⟩
     exact ⟨c _ m, d.smoothAt _, a _, by rw[ambientPerturbation_of_cutoff_zero _ _ _ (v _ m)];
@@ -104,7 +105,7 @@ instance : (genericNearZero S).NeBot := genericParameters_compactOpenNhds _
 
 lemma near_generalPosition (k : IsCompact K) (a : A.Countable) (c :∀ x ∈ K, SmoothAt f x)
     (d : PerturbationFamily n)
-    (j:∀x,SmoothAt b x)(r:support b=Lᶜ):
+    (j:∀x,SmoothAt b x)(r:support b = Lᶜ):
     ∀ᶠs in genericNearZero S, GeneralPosition (perturbedMap f n b s) K L A:=by
  have m := k.eventually_uniform_on_compact (q := RegularPerturbation f n b)
     (fun x m => (regularPerturbation_zero (c _ m) (d.smoothAt _) (j _)).near)
@@ -131,20 +132,20 @@ lemma frequently_in_generalPosition (k : IsCompact K) (a : A.Countable) (c : Con
 
 lemma GeneralPosition.off {R : Set Y} {t : ℕ} (p : GeneralPosition f K L A)
     (c : HasParametrizedCover t R A)
-    {x : X} (m : x ∈ K) (v : x ∉ L) (r : localDim x+t<localDim (f x)) : f x ∉ R := by
+    {x : X} (m : x ∈ K) (v : x ∉ L) (r : localDim x + t < localDim (f x)) : f x ∉ R := by
  intro i; obtain ⟨a, u, y, h, d, e⟩ := c _ i
- have b : localDim x+localDim y<localDim (f x) := by omega
+ have b : localDim x + localDim y < localDim (f x) := by omega
  exact b.not_ge (p.transverseFamily x m v a u _ h b.le e.symm).size_le
 
 lemma GeneralPosition.miss (p : GeneralPosition f K L A)
-    {x y : X} (m : x ∈ K) (d : y ∈ K) (v : x ∉ L) (r : localDim x+localDim y<localDim (f x)) (e
+    {x y : X} (m : x ∈ K) (d : y ∈ K) (v : x ∉ L) (r : localDim x + localDim y < localDim (f x)) (e
       : f x = f y) :
     x = y := by_contra fun h => r.not_ge (p.transversePairs x m y d v h r.le e).size_le
 
 variable {n m : ℕ}
 
 lemma GeneralPosition.immersionAt (p : GeneralPosition f K L A) (w : FixedFirstJet f g L)
-    (c:∀x∈L,ImmersionAt g x)(dx:HasDimension X n)(dy:HasDimension Y m)(r:2*n≤m):
+    (c:∀x∈L,ImmersionAt g x)(dx:HasDimension X n)(dy:HasDimension Y m)(r:2*n ≤ m):
     ∀ x ∈ K, ImmersionAt f x := by
  intro x i
  by_cases v:x∈L
@@ -152,10 +153,10 @@ lemma GeneralPosition.immersionAt (p : GeneralPosition f K L A) (w : FixedFirstJ
  exact p.immersive x i v (by rw [dx, dy]; exact r)
 
 lemma GeneralPosition.embeddingOn (p : GeneralPosition f K L A) (w : FixedFirstJet f g L)
-    (c : EmbeddingOn g L) (dx : HasDimension X n) (dy : HasDimension Y m) (r : 2*n<m) :
+    (c : EmbeddingOn g L) (dx : HasDimension X n) (dy : HasDimension Y m) (r : 2*n < m) :
     EmbeddingOn f K := by
  refine ⟨p.immersionAt w c.immersionAt dx dy r.le,?_⟩
- have b (x y : X) : localDim x+localDim y<localDim (f x) := by rw [dx, dx, dy]; omega
+ have b (x y : X) : localDim x + localDim y < localDim (f x) := by rw [dx, dx, dy]; omega
  intro x i y j h
  by_cases u:x∈L
  · by_cases v:y∈L
@@ -166,7 +167,7 @@ lemma GeneralPosition.embeddingOn (p : GeneralPosition f K L A) (w : FixedFirstJ
 lemma embeddingOn_position (k : IsCompact K) (l : IsCompact L)
     (c : ContinuousOn f K) (g0 : EmbeddingOn g L) (q : EqOn g f (L ∩ K))
     {t : ℕ} {R : Set Y} (h : CountablyParametrized t R) (dx : HasDimension X n) (dy
-      : HasDimension Y m) (v : 2*n<m) (w : n+t<m) :
+      : HasDimension Y m) (v : 2*n < m) (w : n + t < m) :
     ∃ᶠa in compactOpenNhds K f,
        EmbeddingOn a K ∧ FixedFirstJet a g L ∧ ∀ x ∈ K, x ∉ L → a x ∉ R := by
  obtain ⟨A, u, p⟩ := h

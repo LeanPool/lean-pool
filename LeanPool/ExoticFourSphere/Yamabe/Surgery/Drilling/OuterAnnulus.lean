@@ -164,7 +164,7 @@ def outerMat (v : Cyl → AmbientCapPoint) : Cyl → E4 →L[ℝ] E4 :=
   SO4.mat ∘ outerRot v
 
 lemma wave_add (a b : UnitAddCircle) :
-    wave (a+b) = wave a * wave b := by
+    wave (a + b) = wave a * wave b := by
   rw [wave, AddCircle.toCircle_add, Circle.coe_mul]
   rfl
 

@@ -102,6 +102,7 @@ namespace Tower
 def extendedSupport (x : Tower) (a : x.Terminal → Set complexTwoSpace) : Set complexTwoSpace :=
     x.support ∪ ⋃i, a i
 
+/-- The compatible subsets with `pieces`, `overlap`, `pairwiseOverlap`. -/
 structure CompatibleSubsets (x : Tower) (a : x.Terminal → Set complexTwoSpace)
     (B : Set complexTwoSpace) : Prop where
   pieces :∀ i, PropagationPiece (x.terminalBoundary i) (a i) B
@@ -111,6 +112,7 @@ structure CompatibleSubsets (x : Tower) (a : x.Terminal → Set complexTwoSpace)
 variable {m : StageType} {r : TowerStage m} {h : r.Outlet → Tower} {x : Tower}
    {a : (attach r h).Terminal → Set complexTwoSpace}
 
+/-- Terminal pieces defined by `a ⟨i, j⟩`. -/
 def terminalPieces (a : (attach r h).Terminal → Set complexTwoSpace) (i : r.Outlet)
     (j : (h i).Terminal) := a ⟨i, j⟩
 def childSupport (a : (attach r h).Terminal → Set complexTwoSpace) (i : r.Outlet) :=

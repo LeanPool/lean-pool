@@ -73,7 +73,7 @@ theorem SmoothWithin.logDerivativeWithin_right {f : P × X → G} {z : P × X}
 
 theorem SmoothAt.logDerivative {f : X → G} (hf : SmoothAt (n + 1) f x) :
     ((tangentBundle X).hom 1).SmoothSectionAt n (logDerivative f) x :=
-  letI : RegularModel X 0 := RegularModel.mono (n := n+1) inferInstance bot_le
+  letI : RegularModel X 0 := RegularModel.mono (n := n + 1) inferInstance bot_le
   SmoothWithin.logDerivativeWithin hf (mem_univ _) uniqueDiffOnLeaves_univ
 
 theorem Smooth.logDerivative {f : X → G} (hf : Smooth (n + 1) f) :

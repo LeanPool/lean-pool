@@ -25,11 +25,12 @@ variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 variable {p q : ℕ} {t R c : ℝ} {z : morseCoordinates p q}
 
+/-- Scale to radius defined by `(t / ‖z‖) • z`. -/
 def scaleToRadius (t : ℝ) (z : euclidean p) := (t / ‖z‖) • z
 
 def shiftLevel (w : ℝ × morseCoordinates p q) : morseCoordinates p q :=
-   (scaleToRadius (levelRadius (radiusSq w.2) (-(w.1+morseForm w.2))) w.2.1,
-    scaleToRadius (levelRadius (radiusSq w.2) (w.1+morseForm w.2)) w.2.2)
+   (scaleToRadius (levelRadius (radiusSq w.2) (-(w.1 + morseForm w.2))) w.2.1,
+    scaleToRadius (levelRadius (radiusSq w.2) (w.1 + morseForm w.2)) w.2.2)
 
 lemma levelRadius_eq_norm (z : morseCoordinates p q) :
     levelRadius (radiusSq z) (-morseForm z) = ‖z.1‖ ∧
@@ -61,12 +62,12 @@ lemma norm_scaleToRadius {z : euclidean p} (p : 0 ≤ t) (n : 0 < ‖z‖) : ‖
 
 lemma shiftLevel_near (h : |morseForm z| < radiusSq z) :
     ∀ᶠ w in 𝓝 (0,z), radiusSq (shiftLevel w) = radiusSq w.2 ∧ morseForm (shiftLevel w)
-      = w.1+morseForm w.2 := by
+      = w.1 + morseForm w.2 := by
  have C := isOpen_lt
     (((continuous_fst (Y := morseCoordinates p q)).add (morseForm_cont.comp continuous_snd)).abs)
     (length_cont.comp continuous_snd)
  have D := isOpen_lt (morseForm_cont (p := p) (q := q)).abs length_cont
- filter_upwards [C.eventually_mem (show ((0 : ℝ), z) ∈ _ from show |0+morseForm z|
+ filter_upwards [C.eventually_mem (show ((0 : ℝ), z) ∈ _ from show |0 + morseForm z|
    < radiusSq z by simpa using h),
      continuousAt_snd.eventually (D.eventually_mem h)] with w k t
  have n := step_pos (abs_lt_neg' t)
@@ -162,7 +163,7 @@ lemma on_centralBoundary (a : MorseBlock f g c R) {r : X → morseCoordinates p 
    change f (g (m z).2) = _ at h
    change g (m z).2 = z.2 at r
    rw [r] at h
-   exact e.trans (by rw [h, B.2]; change c+(z.1+_) = z.1 + (c + morseForm (m z).2) ; ring)
+   exact e.trans (by rw [h, B.2]; change c+(z.1 + _) = z.1 + (c + morseForm (m z).2) ; ring)
  · filter_upwards [u.eventually (a.mem_chartExterior_eventually p.le),
        (continuousAt_snd.tendsto.comp t).eventually (a.mem_chartExterior_eventually p.le),
        continuousAt_snd.eventually j.rightInverseNear, t.eventually (shiftLevel_near d)]

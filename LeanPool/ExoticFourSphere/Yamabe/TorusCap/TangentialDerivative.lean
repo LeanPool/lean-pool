@@ -21,7 +21,7 @@ open scoped RealInnerProductSpace
 namespace TangentialTrace
 
 private theorem ord' :
-    (Fintype.card (Fin 3) : ℝ) / 2 < ((gaugeOrder+1 : ℕ) : ℝ) - 1/2 - 1 := by
+    (Fintype.card (Fin 3) : ℝ) / 2 < ((gaugeOrder + 1 : ℕ) : ℝ) - 1/2 - 1 := by
   norm_num [gaugeOrder, baseOrder_eq]
 
 protected theorem smooth (u : TangentialTrace) : Smooth 1 u := by
@@ -50,6 +50,10 @@ def nablaL (t : TorusAngles) (i : Fin 3) : TangentialTrace →L[ℝ] C(Tor3, Tan
     (TangentialFiber.adjoint ((flatReference t).connection i)).compLeftContinuous ℝ Tor3 ∘L
       toContinuous
 
+/--
+The b l obtained by composing
+`∑ i, (TangentialFiber.sym i).compLeftContinuous ℝ Tor3 ∘L nablaL t i`.
+-/
 def bL (t : TorusAngles) : TangentialTrace →L[ℝ] C(Tor3, TangentialFiber) :=
   ∑ i, (TangentialFiber.sym i).compLeftContinuous ℝ Tor3 ∘L nablaL t i
 

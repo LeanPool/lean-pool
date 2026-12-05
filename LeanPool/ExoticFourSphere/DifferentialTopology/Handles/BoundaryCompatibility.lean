@@ -28,6 +28,7 @@ variable {P U W X Y I : Type}
  [TopologicalSpace Y] [CompactSpace Y] [T2Space Y]
  [TopologicalSpace I] [CompactSpace I] [T2Space I]
 
+/-- Prod map right defined by `Prod.map (id : I → I) f`. -/
 def prodMapRight (I : Type) {P U : Type} (f : P → U) := Prod.map (id : I → I) f
 
 omit [CompactSpace P] [T2Space P] [CompactSpace U] [T2Space U] [CompactSpace I] [T2Space I] in
@@ -50,8 +51,12 @@ lemma VariableCylinder.prod {x y : X → W} {f : W → X × ℝ} {h : X → ℝ}
   · intro z t
     rw [range_comp, Homeomorph.image_symm, mem_preimage, range_prodMapRight]
     exact a.range_iff z.2 t
-  · simp [prodMapRight, Prod.map, a.bottom]; intros; rfl
-  · simp [prodMapRight, Prod.map, a.top]; intros; rfl
+  · intro z
+    simp only [Function.comp_apply, prodMapRight, Prod.map, a.bottom]
+    rfl
+  · intro z
+    simp only [Function.comp_apply, prodMapRight, Prod.map, a.top]
+    rfl
 
 variable {l m : P → U} {x : X → W} {y : Y → W} {n : I × U → W}
 def IdentifiesOverBase (x : X → W) (y : Y → W) (e : X ≃ₜ Y) :=

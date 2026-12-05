@@ -309,9 +309,9 @@ lemma SmoothFiberMetricWithin.crossRiem {y : Y} (hg : g.SmoothMetricWithin n s x
   have g₂ := SmoothFiberMetricWithin.comp (f := Prod.snd) (u := s ×ˢ t) (y :=
     (x,y)) hh smoothWithin_snd (fun _ h => h.2)
   refine ⟨?_, (g₁.2.and g₂.2).mono (fun _ h => h.1.cross h.2)⟩
-  have π₁ := (smoothWithin_fst : SmoothWithin (n+1) _ _ _).smoothSectionWithin_diffWithin le_rfl
+  have π₁ := (smoothWithin_fst : SmoothWithin (n + 1) _ _ _).smoothSectionWithin_diffWithin le_rfl
     (mem_univ (x,y)) uniqueDiffOnLeaves_univ
-  have π₂ := (smoothWithin_snd : SmoothWithin (n+1) _ _ _).smoothSectionWithin_diffWithin le_rfl
+  have π₂ := (smoothWithin_snd : SmoothWithin (n + 1) _ _ _).smoothSectionWithin_diffWithin le_rfl
     (mem_univ (x,y)) uniqueDiffOnLeaves_univ
   rw [show diffWithin Prod.fst univ = _ from funext (diff_prod1 (X := X) (Y := Y))] at π₁
   rw [show diffWithin Prod.snd univ = _ from funext (diff_prod2 (X := X) (Y := Y))] at π₂

@@ -26,6 +26,7 @@ namespace Yamabe.Manifolds
 
 variable {I : Type*}
 
+/-- The base with `limitPoint`, `at`. -/
 inductive FilterLimit.Base (l : Filter I)
   | limitPoint
   | at (i : I)

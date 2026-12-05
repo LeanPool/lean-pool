@@ -24,13 +24,14 @@ variable {M X Y : Type}
  [TopologicalSpace X] [SmoothRetract X] [CompactSpace X]
  [TopologicalSpace Y] [SmoothRetract Y] [CompactSpace Y]
 variable {p q : ℕ} {I : Type} [Finite I]
- {f : UniformAttachingMaps I (q+1) p M} {g : UniformAttachingMaps I (p+1) q M}
-variable {fx : UniformAttachingMaps I p (q+1) X} {gy : UniformAttachingMaps I q (p+1) Y}
+ {f : UniformAttachingMaps I (q + 1) p M} {g : UniformAttachingMaps I (p + 1) q M}
+variable {fx : UniformAttachingMaps I p (q + 1) X} {gy : UniformAttachingMaps I q (p + 1) Y}
  {u : M → X} {v : M → Y}
 
-structure GeometricCancellation (f : UniformAttachingMaps I (q+1) p M)
-    (g : UniformAttachingMaps I (p+1) q M)
-    (k : M ≃ₜ M) (l : I → unitEuclideanSphere (q+1)) (r : I → unitEuclideanSphere (p+1))
+/-- The geometric cancellation with `transverse`, `stationaryNear`, `uniqueIntersections`. -/
+structure GeometricCancellation (f : UniformAttachingMaps I (q + 1) p M)
+    (g : UniformAttachingMaps I (p + 1) q M)
+    (k : M ≃ₜ M) (l : I → unitEuclideanSphere (q + 1)) (r : I → unitEuclideanSphere (p + 1))
       : Prop where
   transverse : ∀ i, TransverseAt (coreSphere f i) (coreSphere g i) (l i) (r i)
   stationaryNear : ∀ i, ⇑k =ᶠ[𝓝 (coreSphere f i (l i))] id
@@ -41,7 +42,7 @@ variable {k : M ≃ₜ M}
 
 def NormalizedCancellation (p q : ℕ) (I : Type) [Finite I] (k : M ≃ₜ M)
     (a : Trace M X) (b : Trace M Y) :=
-  ∃ (f : UniformAttachingMaps I (q+1) p M) (g : UniformAttachingMaps I (p+1) q M),
+  ∃ (f : UniformAttachingMaps I (q + 1) p M) (g : UniformAttachingMaps I (p + 1) q M),
     (∀ᶠ s in 𝓝 0, FramedNormalForm f (mapAttachingFamily k g) s) ∧
     ∃ fx gy u v, ∃ r : FramedSurgery f fx u, ∃ t : FramedSurgery g gy v,
       r.trace.withCylinder = a ∧ t.trace.withCylinder = b
@@ -89,7 +90,7 @@ lemma sphereIsometry_injective
     (e : E ≃ₗᵢ[ℝ] F) :
     Injective (sphereIsometry e) := fun _ _ h => Subtype.ext (e.injective (congr_arg Subtype.val h))
 
-variable {l : I → unitEuclideanSphere (q+1)} {r : I → unitEuclideanSphere (p+1)}
+variable {l : I → unitEuclideanSphere (q + 1)} {r : I → unitEuclideanSphere (p + 1)}
 
 lemma GeometricCancellation.normalize_pair
     (h : GeometricCancellation f g k l r) (a : FramedSurgery f fx u) (b : FramedSurgery g gy v) :

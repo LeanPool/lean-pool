@@ -82,7 +82,7 @@ lemma curveUnion_iUnion (f : Finset ι) {t : ι → Set E} (v : ∀ i, CurveUnio
  | empty => simp [CurveUnion.none]
  | insert x f _ a => simp_rw [Finset.mem_insert, iUnion_iUnion_eq_or_left]; exact (v x).join a
 
-lemma exists_supported_displacement (o : IsOpen U) (n : 3<Module.finrank ℝ E) {t : ι → E}
+lemma exists_supported_displacement (o : IsOpen U) (n : 3 < Module.finrank ℝ E) {t : ι → E}
     (c : ∀ i, MovableSet U (t i) (p i)) (B : ι → Set E)
    (v : ∀ i, IsOpen (B i)) (i : ∀ j, t j ∈ B j) : Pairwise (Disjoint on p) →
    ∃ q : SmoothHomeomorph E, q.SupportedIn U ∧ ∀ j, MapsTo q (p j) (B j) := by

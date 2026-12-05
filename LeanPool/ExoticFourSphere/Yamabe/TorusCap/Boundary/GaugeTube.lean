@@ -96,7 +96,6 @@ lemma cutConfig_act {g : X → SpinGaugeGroup} {z : Cyl} (hz : z ∈ t.domain)
   refine (Bundle.actWithin_congr hz Filter.EventuallyEq.rfl
     (Bundle.pullWithin_actWithin hz t.uniqueDiffOnLeaves_domain uniqueDiffOnLeaves_univ hf
       (Set.mapsTo_univ ..) hg c)).trans ?_
-
   -- Commute the change of frames
   have hcut : Bundle.SmoothBundleMapWithin 1 1 1 (cutH t B C g) t.domain z := by
     rw [Bundle.smoothBundleMapWithin_one_left, Bundle.smoothFrameWithin_one]

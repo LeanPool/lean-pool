@@ -27,6 +27,7 @@ namespace Yamabe.Localization
 /-- Geometric input to the localization theorem. -/
 structure GeometryPath (s : PairedFillings) (coreModel : Holonomy.CoreModel) (B ν C R e : ℝ)
     extends InitialCapMatching s where
+  /-- Scale of `GeometryPath`, of type `ℝ → ℝ`. -/
   scale : ℝ → ℝ
   continuous_scale : Continuous scale
   small (t : ℝ) : scale t ∈ Ioc 0 (Real.exp (-1.01 * R))

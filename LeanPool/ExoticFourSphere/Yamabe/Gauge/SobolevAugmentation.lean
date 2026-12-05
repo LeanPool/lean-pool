@@ -89,23 +89,23 @@ theorem sobolevDomainIdentification_apply (u : ConfigurationSpace B m) (x : X) :
 
 include hA
 
-theorem Principal_apply (u : ConfigurationSpace B (m+1)) (x : X) :
+theorem Principal_apply (u : ConfigurationSpace B (m + 1)) (x : X) :
     Principal B θ A m u x = principalOp B θ A u x :=
   (isOp_principal hB hθ hA).sobolevOperator_apply hB.configDifferences hB.equationTarget u x
 
-theorem Row_apply (u : ConfigurationSpace B (m+1)) (x : X) :
+theorem Row_apply (u : ConfigurationSpace B (m + 1)) (x : X) :
     Row B θ A m u x = row B θ A u x :=
   (isOp_row hB hθ hA).sobolevOperator_apply hB.configDifferences hB.gaugeAlgebraBundle u x
 
 omit hθ in
-theorem sobolevOrbitDerivative_apply (v : B.gaugeAlgebraBundle.SobolevSections (m+1)) (x : X) :
+theorem sobolevOrbitDerivative_apply (v : B.gaugeAlgebraBundle.SobolevSections (m + 1)) (x : X) :
     sobolevOrbitDerivative B A m v x = orbitDerivative B A v x :=
   (isOp_orbitDerivative hB hA).sobolevOperator_apply hB.gaugeAlgebraBundle hB.configDifferences v x
 
 /-- The full Dirac operator is exactly principal-plus-row
 after solder and output reordering. -/
 theorem full_aug :
-    fullDirac B θ A m ∘L sobolevDomainIdentification B θ (m+1) =
+    fullDirac B θ A m ∘L sobolevDomainIdentification B θ (m + 1) =
       sobolevTargetIdentification B m ∘L sobolevAugmentedOperator B θ A m := by
   refine ContinuousLinearMap.ext fun u => HilbertSections.ext fun x => ?_
   have hu := u.property.smoothSection hB.configDifferences order_one
@@ -120,20 +120,20 @@ theorem full_aug :
 /-- Coulomb row times infinitesimal action is the connection Laplacian
 (here packaged as Dirac square of the negative-gradient spec). -/
 theorem row_sobolevOrbitDerivative :
-    Row B θ A m ∘L sobolevOrbitDerivative B A (m+1) =
+    Row B θ A m ∘L sobolevOrbitDerivative B A (m + 1) =
       gradientSymbol.sobolevLaplacian m θ B (joinedConnection B θ A) := by
   refine ContinuousLinearMap.ext fun v => HilbertSections.ext fun x => ?_
   have hv := v.property.smoothSection hB.gaugeAlgebraBundle order_one
   have hJ := joinedConnection_cSm hB hθ hA
   have hgrad : gradientSymbol.operator θ B (joinedConnection B θ A) v =
-      fun y => (domainIdentification θ y (sobolevOrbitDerivative B A (m+1) v y)).1 := by
+      fun y => (domainIdentification θ y (sobolevOrbitDerivative B A (m + 1) v y)).1 := by
     funext y
     rw [sobolevOrbitDerivative_apply hB hA]
     exact grad_orbitDerivative (A := A) (θ := θ) (hv y)
   exact (Row_apply hB hθ hA _ x).trans <| Eq.symm <|
     (congrFun (gradientSymbol.oppositeSobolev_apply m hB hθ hJ _) x).trans <|
       congrArg (fun u => gradientSymbol.neg θ B (joinedConnection B θ A) u x)
-        ((gradientSymbol.H_apply (m+1) hB hθ hJ v).trans hgrad)
+        ((gradientSymbol.H_apply (m + 1) hB hθ hJ v).trans hgrad)
 
 end
 

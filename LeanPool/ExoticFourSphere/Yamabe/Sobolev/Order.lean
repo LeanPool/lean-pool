@@ -14,6 +14,7 @@ The global Sobolev estimates use orders of at least sixteen.
 public section
 namespace Yamabe.Sobolev
 
+/-- The high order with `bound`. -/
 class HighOrder (m : Nat) : Prop where
   bound : 16 ≤ m
 

@@ -130,7 +130,7 @@ lemma extend_frames_up_to_twist (k : IsCompact K) (a :∀ x ∈ K, ThickeningAt 
     (i:L⊆K)(s:R⊆K)(u:x∈L)(v:y∈R)(z:Disjoint L R)
     (p : HomotopicOn (fun _ => x) id L L) (m : HomotopicOn (fun _ => y) id R R)
     (c:∀x∈L, ThickeningAt h f x)(d:∀x∈R, ThickeningAt g f x)
-    {M:E→L[ℝ] E}(me:M.det<0):
+    {M:E→L[ℝ] E}(me:M.det < 0):
     ∃N∈({1,M}:Set (E→L[ℝ] E)), ∃w,(∀x∈K,ThickeningAt w f x) ∧
        (∀x∈L, w=ᶠ[𝓝 (x,0)] h)∧(∀x∈R, w=ᶠ[𝓝 (x,0)] changeNormalFrame g (fun _=>N)):=by
  suffices e:∃N∈({1,M}:Set (E→L[ℝ] E)), N.IsInvertible ∧

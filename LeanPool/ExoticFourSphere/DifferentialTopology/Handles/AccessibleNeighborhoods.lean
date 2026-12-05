@@ -100,7 +100,7 @@ lemma GenericDiskFamily.locally_represented_by_sheet {p : I× ℂ} (b : GenericD
     (i : p ∈ diskParameters A)
   (l : evaluateDiskFamily d p ∉ doublePointLocus d A)
   {T} (m : T ∈ 𝓝 p.2) :
- ∀ᶠx in 𝓝 (evaluateDiskFamily d p), x∈diskImages d A→∃z∈T,diskMap (d p.1) z=x:= by
+ ∀ᶠx in 𝓝 (evaluateDiskFamily d p), x∈diskImages d A→∃z∈T,diskMap (d p.1) z = x:= by
  classical
  obtain ⟨B, v, w, j⟩ := _root_.mem_nhds_iff.mp m
  let f k : Set ℂ := closedUnitDisk \ if k = p.1 then B else ∅
@@ -126,6 +126,7 @@ lemma GenericDiskFamily.locally_represented_by_sheet {p : I× ℂ} (b : GenericD
 def normalPlaneEquiv : ℂ ≃L[ℝ] coordinatePlane :=
  Classical.choice (FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq (by
    simp[coordinatePlane]))
+/-- Normal coordinates defined by `normalPlaneEquiv ∘ Prod.snd`. -/
 def normalCoordinates : complexTwoSpace → coordinatePlane := normalPlaneEquiv ∘ Prod.snd
 
 lemma normalCoordinates_surjectiveDifferential (w) : SurjectiveDifferential normalCoordinates w
@@ -139,7 +140,7 @@ lemma normalCoordinates_surjectiveDifferential (w) : SurjectiveDifferential norm
 
 lemma definingSubmersion_of_inverseGerms {c g : complexTwoSpace → complexTwoSpace} {z}
   (e : InverseGerms c g (z, 0))
-  (p:∀ᶠw in 𝓝 (c (z,0)), w∉U ↔ (g w).2=0):
+  (p:∀ᶠw in 𝓝 (c (z,0)), w∉U ↔ (g w).2 = 0):
   DefiningSubmersion U (normalCoordinates ∘ g) (c (z, 0)) := by
  have h := e.flip.localDiffeoAt
  have a : SmoothAt normalCoordinates (g (c (z, 0))) := by unfold normalCoordinates; fun_prop
@@ -148,6 +149,7 @@ lemma definingSubmersion_of_inverseGerms {c g : complexTwoSpace → complexTwoSp
     by simp[normalCoordinates, e.leftInverse_apply],?_⟩
  exact p.mono (by simp [normalCoordinates])
 
+/-- Disk exterior defined by `V\diskImages d A`. -/
 def diskExterior (d : I → ambientSelfMap) (A : Set I) (V : Set complexTwoSpace) := V\diskImages d A
 
 lemma GenericDiskFamily.trivialMeridian (b : GenericDiskFamily d A V) (v : IsOpen V) : IsOpen
@@ -181,6 +183,7 @@ lemma GenericDiskFamily.exists_definingSubmersion (b : GenericDiskFamily d A V)
  intro l
  exact ⟨(p.1, (g y).1), ⟨t.1, k⟩, by change d p.1 ((g y).1, 0) = y; rw[←l]; exact a⟩
 
+/-- The regular exterior is `(V \ doublePointLocus d A)\P`. -/
 def regularExterior (d : I → ambientSelfMap) (A : Set I) (V P : Set complexTwoSpace) :=
     (V \ doublePointLocus d A)\P
 

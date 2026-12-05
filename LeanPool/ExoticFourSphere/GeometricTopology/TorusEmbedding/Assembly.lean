@@ -41,12 +41,17 @@ lemma interior_region : interior u.attachingRegion.carrier = compactify '' inter
     inside_map _ isOpenEmbedding_compactify
 end SupportedEmbedding
 namespace InvariantCondition
+/--
+The admits embedding condition
+`∃ K q, ∃ (g : SupportedEmbedding p q K), x = g.attachingRegion`.
+-/
 def AdmitsEmbedding (p : InvariantCondition) (x : AttachingRegion) : Prop :=
     ∃ K q, ∃ (g : SupportedEmbedding p q K), x = g.attachingRegion
 end InvariantCondition
 variable (u : SupportedEmbedding H p K) (q : DisjointReplacements k p (interior K) H δ a)
 namespace DisjointReplacements.SupportedMotions
 variable (r : SupportedMotions q) (b : DisjointBallSupports q r)
+/-- Abbreviation for `compactify ∘ r.val`. -/
 abbrev φ := compactify ∘ r.val
 lemma f_anchor (x y : SquareBoundary) (s) (w : s ∈ I.closedInterval) :
    φ q r (radialPoint p x y (a.r s)) = u.attachingRegion.attachingMap (x, a.disk y w) := by

@@ -38,6 +38,7 @@ namespace Analysis.Hilbert
 
 universe u v
 
+/-- The hilbertizable with `exists_equiv'`. -/
 public class Hilbertizable (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] : Prop where
   exists_equiv' : ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℝ H),
     Nonempty (E ≃L[ℝ] H)

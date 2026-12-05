@@ -71,10 +71,10 @@ variable (hq : q.RegularBackground B.rotationBundle) (hA : B.adjointGaugeBundle.
   ⊤ A)
 include hq hA
 
-private theorem vector_boot (y : ConfigurationSpace B (m+1))
+private theorem vector_boot (y : ConfigurationSpace B (m + 1))
     (hr : B.gaugeAlgebraBundle.SmoothSection ⊤ (Row B q.solderForm A m y).val)
-    (hl : ∀ n ≥ m, LocalSobolev B.configDifferences (n+1) y.val →
-      LocalSobolev B.equationTarget (n+1) (principalOp B q.solderForm A y.val)) :
+    (hl : ∀ n ≥ m, LocalSobolev B.configDifferences (n + 1) y.val →
+      LocalSobolev B.equationTarget (n + 1) (principalOp B q.solderForm A y.val)) :
     ∀ p, Inside p → B.configDifferences.SmoothSectionAt ⊤ y.val p := by
   have hB : B.Regular ⊤ := Fact.out
   have hcfg := hB.configDifferences
@@ -84,7 +84,7 @@ private theorem vector_boot (y : ConfigurationSpace B (m+1))
     rwa [← this]
 
   -- Elliptic bootstrap.
-  have h (n : ℕ) (hn : m ≤ n) : LocalSobolev B.configDifferences (n+1) y.val := by
+  have h (n : ℕ) (hn : m ≤ n) : LocalSobolev B.configDifferences (n + 1) y.val := by
     induction n, hn using Nat.le_induction with
     | base =>
       exact fun p _ => (Bundle.sob_iff hcfg).mp y.property p
@@ -105,10 +105,10 @@ private theorem vector_boot (y : ConfigurationSpace B (m+1))
     exact ((h (m + k + 3) (by omega) p hp).right (r := k) (by omega)).smoothSectionWithin
   exact fun _ hp => hs.smoothSectionAt (isOpen_inside.mem_nhds hp)
 
-private theorem nonlinear_boot (y : ConfigurationSpace B (m+1))
+private theorem nonlinear_boot (y : ConfigurationSpace B (m + 1))
     (hr : B.gaugeAlgebraBundle.SmoothSection ⊤ (Row B q.solderForm A m y).val)
-    (hl : ∀ n ≥ m, LocalSobolev B.configDifferences (n+1) y.val →
-      LocalSobolev B.equationTarget (n+1) (q.operator B (configuration y))) :
+    (hl : ∀ n ≥ m, LocalSobolev B.configDifferences (n + 1) y.val →
+      LocalSobolev B.equationTarget (n + 1) (q.operator B (configuration y))) :
     ∀ p, Inside p → B.SmoothConfigAt ⊤ (configuration y) p := by
   have hB : B.Regular ⊤ := Fact.out
   simp only [config_eq]
@@ -122,7 +122,7 @@ private theorem nonlinear_boot (y : ConfigurationSpace B (m+1))
     (mixedSection_rest B _ (hq.regularFamily_aux hB.rotationBundle) (cfam_const hA) (hy z hz))
 
 /-- Nonlinear bootstrap, boundary allowed. -/
-theorem exact_boot {y : ConfigurationSpace B (m+1)}
+theorem exact_boot {y : ConfigurationSpace B (m + 1)}
     (hy : monopoleMap B q m y = 0)
     (hr : B.gaugeAlgebraBundle.SmoothSection ⊤ (Row B q.solderForm A m y).val) :
     ∀ p, Inside p → B.SmoothConfigAt ⊤ (configuration y) p := by
@@ -135,10 +135,10 @@ theorem exact_boot {y : ConfigurationSpace B (m+1)}
 variable [Boundaryless X]
 
 /-- Nonlinear bootstrap with smoother RHS. -/
-theorem closed_boot (y : ConfigurationSpace B (m+1))
+theorem closed_boot (y : ConfigurationSpace B (m + 1))
     (hr : B.gaugeAlgebraBundle.SmoothSection ⊤ (Row B q.solderForm A m y).val)
-    (hl : ∀ n ≥ m, SobolevConfig B (n+1) (configuration y) → B.equationTarget.SobolevSection
-      (n+1) (q.operator B (configuration y))) :
+    (hl : ∀ n ≥ m, SobolevConfig B (n + 1) (configuration y) → B.equationTarget.SobolevSection
+      (n + 1) (q.operator B (configuration y))) :
     B.SmoothConfig ⊤ (configuration y) := by
   have hB : B.Regular ⊤ := Fact.out
   refine fun p => nonlinear_boot hq hA y hr ?_ p (Boundaryless.inside p)
@@ -149,7 +149,7 @@ theorem closed_boot (y : ConfigurationSpace B (m+1))
   exact (Bundle.sob_iff hB.configDifferences).mpr fun w => hy w (Boundaryless.inside w)
 
 /-- Linear bootstrap at a smooth configuration. -/
-theorem lin_boot {c : Configuration X} (hc : B.SmoothConfig ⊤ c) (y : ConfigurationSpace B (m+1))
+theorem lin_boot {c : Configuration X} (hc : B.SmoothConfig ⊤ c) (y : ConfigurationSpace B (m + 1))
     (hr : B.gaugeAlgebraBundle.SmoothSection ⊤ (Row B q.solderForm A m y).val)
     (hy : q.linearization B c y.val = 0) :
     B.configDifferences.SmoothSection ⊤ y.val := by
@@ -157,7 +157,7 @@ theorem lin_boot {c : Configuration X} (hc : B.SmoothConfig ⊤ c) (y : Configur
   refine fun p => vector_boot hq hA y hr ?_ p (Boundaryless.inside p)
   intro n hn h z hz
   have : HighOrder n := ⟨(high_order m).trans hn⟩
-  have hc' : B.MixedConfig ⊤ (n+1) (fun _ : ℝ => c) 0 z :=
+  have hc' : B.MixedConfig ⊤ (n + 1) (fun _ : ℝ => c) 0 z :=
     sobolevConfig_iff.mp (sobolevConfig_of_xSm hc) z
   rw [show principalOp B q.solderForm A y.val =
       -(q.linearization B c y.val - principalOp B q.solderForm A y.val) by rw [hy, zero_sub,

@@ -79,7 +79,7 @@ theorem PositiveForm.unique (ha : o.PositiveForm a) (ha' : o'.PositiveForm a)
   rcases sgn_eq_or o he with e1 | e1 <;>
     rcases sgn_eq_or o' he with e2 | e2 <;>
     rw [e1, e2]
-  all_goals first | rfl | (rw [e1] at h; rw [e2] at h'; linarith)
+  all_goals rw [e1] at h; rw [e2] at h'; linarith
 
 omit [FiniteDimensional ℝ E] in
 private theorem signing (he : Bijective e) (x : ℝ) :

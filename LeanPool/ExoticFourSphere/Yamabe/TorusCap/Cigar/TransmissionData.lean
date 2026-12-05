@@ -52,6 +52,10 @@ def capRow (u : TangentialTrace) : IncomingTrace t :=
 abbrev transmissionSubgroup : BoundarySubgroup (traceAction.prod traceAction) :=
     (parallelSubgroup t).diag
 
+/--
+The transmission condition is
+`(ChamberDegree.weakBoundaryTarget t).diagProd (capBoundaryTarget t)`.
+-/
 abbrev transmissionCondition : BoundaryTarget (transmissionSubgroup t) :=
   (ChamberDegree.weakBoundaryTarget t).diagProd (capBoundaryTarget t)
 
@@ -87,9 +91,14 @@ structure Regular (z : c.Configurations) : Prop extends KernelElimination c
     (capBoundaryTarget t) (capRow t) z where
   good : c.IsEquivariantProblem
 
+/-- The transmission solutions is `(e.prod c).sol (transmissionRow t h) U`. -/
 abbrev transmissionSolutions (h : ℝ) (U : Set (e.Configurations × c.Configurations)) :=
   (e.prod c).sol (transmissionRow t h) U
 
+/--
+The transmission degree is
+`(e.prod c).count? (transmissionCondition t) (transmissionRow t h) U`.
+-/
 abbrev transmissionDegree? (h : ℝ) (U : Set (e.Configurations × c.Configurations)) :=
   (e.prod c).count? (transmissionCondition t) (transmissionRow t h) U
 

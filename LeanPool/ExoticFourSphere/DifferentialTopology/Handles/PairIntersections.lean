@@ -26,12 +26,16 @@ variable {M : Type}
 variable {I : Type} [Finite I] [DecidableEq I] {i j : I}
  {l p : FramedTwoSpheres I M} {D : I → M → twoSphere}
 
+/--
+The framed dual data with `leftAdmissible`, `rightAdmissible`, `normalCollapse`, `basisMatrix`.
+-/
 structure FramedDualData (l p : FramedTwoSpheres I M) (D : I → M → twoSphere) : Prop where
  leftAdmissible : AdmissibleAttachingMaps l
  rightAdmissible : AdmissibleAttachingMaps p
  normalCollapse : ∀ i, NormalCollapse l i (D i)
  basisMatrix : ∀ j, intersectionMatrix D p j = basisVector j
 
+/-- The algebraically dual with `dimension`, `transverse`. -/
 structure AlgebraicallyDual (l p : FramedTwoSpheres I M) (D : I → M → twoSphere)
     : Prop extends FramedDualData l p D where
  dimension : HasDimension M 4
@@ -39,7 +43,7 @@ structure AlgebraicallyDual (l p : FramedTwoSpheres I M) (D : I → M → twoSph
    (coreSphere p j) x y
 
 def RegularAtNorth (f : twoSphere → twoSphere) :=
-  Continuous f ∧ ∀ x, f x=north→LocalDiffeoAt f x
+  Continuous f ∧ ∀ x, f x = north→LocalDiffeoAt f x
 
 lemma RegularAtNorth.exists_localDiffeo_preimages {f : twoSphere → twoSphere}
     (a : RegularAtNorth f) : ∃ K, LocalDiffeoAlong f K := by
@@ -79,6 +83,7 @@ lemma LocalDiffeoAlong.degree_eq_signed_card
        (by intro _ t; simp [(Int.units_eq_one_or _).resolve_left (Finset.mem_filter.mp t).2])]
  simp [positivePreimages, negativePreimages, sub_eq_add_neg]
 
+/-- Abbreviation for `{_x : Unit // i = j}`. -/
 abbrev diagonalIndex (i j : I) := {_x : Unit // i = j}
 
 omit [CompactSpace M] [Finite I] in
@@ -99,6 +104,7 @@ lemma AlgebraicallyDual.pair_opposite_signs (a : AlgebraicallyDual l p D) (i j :
  · subst i; rw [ite_eq_left rfl] at t; simp [diagonalIndex]; omega
  rw [ite_eq_right v] at t; simp [diagonalIndex, v]; omega
 
+/-- Abbreviation for `I ⊕ (N × Bool)`. -/
 abbrev intersectionIndex (I N : Type) := I ⊕ (N × Bool)
 def sphereIndex {I N : Type} (f : N → I) : intersectionIndex I N → I :=
    Sum.elim id (fun z => f z.1)
@@ -126,7 +132,9 @@ def pairSign {U : I → I → Type} : signedPairIndex i j U → ℤˣ
  | .inr (_, true) => 1
 
 variable (U : I → I → Type)
+/-- Abbreviation for `(i : I) × (j : I) × U i j`. -/
 abbrev intersectionPairs := (i : I) × (j : I) × U i j
+/-- Abbreviation for `(i : I) × (j : I) × signedPairIndex i j U`. -/
 abbrev allIntersections := (i : I) × (j : I) × signedPairIndex i j U
 
 def pairOfIndex : intersectionIndex I (intersectionPairs U) → allIntersections U

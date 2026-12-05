@@ -66,7 +66,7 @@ variable {E : Type} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-! ## Sections of configuration difference bundle -/
 
 @[aos]
-theorem RegularWithin.configDifferences [RegularModel X (n+1)] (h : B.RegularWithin n s x) :
+theorem RegularWithin.configDifferences [RegularModel X (n + 1)] (h : B.RegularWithin n s x) :
     B.configDifferences.RegularWithin n s x := by
   have ht : (tangentBundle X).RegularWithin n s x := (regular_tangentBundle X).regularWithin
   exact (ht.hom h.gaugeAlgebraBundle).sum h.positiveSpinors
@@ -197,15 +197,15 @@ theorem SmoothConfigOn.smoothConfigAt (h : B.SmoothConfigOn n z s) (hs : s ∈ �
     B.SmoothConfigAt n z x :=
   (h x (mem_of_mem_nhds hs)).smoothConfigAt hs
 
-variable [RegularModel X (n+1)]
+variable [RegularModel X (n + 1)]
 
 theorem SmoothConfigWithin.eventually (h : B.SmoothConfigWithin n z s x)
-    (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin (n+1) s x) :
+    (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin (n + 1) s x) :
     ∀ᶠ y in 𝓝[s] x, B.SmoothConfigWithin n z s y :=
   (h.A.eventually hs hB.adjointGaugeBundle).and (h.v.eventually (hB.positiveSpinors.of_le
     le_self_add))
 
-theorem SmoothConfigAt.eventually (h : B.SmoothConfigAt n z x) (hB : B.RegularAt (n+1) x) :
+theorem SmoothConfigAt.eventually (h : B.SmoothConfigAt n z x) (hB : B.RegularAt (n + 1) x) :
     ∀ᶠ y in 𝓝 x, B.SmoothConfigAt n z y := by
   simpa only [nhdsWithin_univ, smoothConfigWithin_univ] using SmoothConfigWithin.eventually h
     uniqueDiffOnLeaves_univ hB

@@ -34,9 +34,11 @@ abbrev ConnectionFamilyAt (P : Bundle X G) (n : ℕ∞) (A : T → Connection X 
   : Prop :=
   P.ConnectionFamilyWithin n A Set.univ p x
 
+/-- The connection family on condition `∀ p, ∀ x ∈ s, P.ConnectionFamilyWithin n A s p x`. -/
 def ConnectionFamilyOn (P : Bundle X G) (n : ℕ∞) (A : T → Connection X G) (s : Set X) : Prop :=
   ∀ p, ∀ x ∈ s, P.ConnectionFamilyWithin n A s p x
 
+/-- The connection family condition `∀ p x, P.ConnectionFamilyAt n A p x`. -/
 def ConnectionFamily (P : Bundle X G) (n : ℕ∞) (A : T → Connection X G) : Prop :=
   ∀ p x, P.ConnectionFamilyAt n A p x
 

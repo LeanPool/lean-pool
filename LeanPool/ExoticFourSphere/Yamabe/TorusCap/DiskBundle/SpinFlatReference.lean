@@ -121,7 +121,7 @@ theorem act_sym_referenceConfiguration {t : TorusAngles} {k : GaugeGroup}
   refine ContinuousLinearMap.ext fun v => ?_
   have du : Lie.logDerivativeWithin (g ∘ firstAngle)⁻¹ Set.univ x v
     = Lie.logDerivative g⁻¹ (firstAngle x) v.2.1 := by
-    show Manifolds.diff ((fun y => (g y)⁻¹) ∘ firstAngle) x v = _
+    change Manifolds.diff ((fun y => (g y)⁻¹) ∘ firstAngle) x v = _
     rw [diff_comp sg.ginv.smoothAt sa.smoothAt, ContinuousLinearMap.comp_apply, diff_a]
     rfl
   rw [add_apply, du]

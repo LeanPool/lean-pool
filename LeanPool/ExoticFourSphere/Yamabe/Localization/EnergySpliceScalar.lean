@@ -220,6 +220,7 @@ open MeasureTheory
 
 variable {X : Type*} [MeasurableSpace X]
 
+/-- The zero integral term with `integrable`, `zero`. -/
 structure ZeroIntegralTerm (μ : Measure X) (c : X → ℝ) : Prop where
   integrable : Integrable c μ
   zero : ∫ x, c x ∂μ = 0

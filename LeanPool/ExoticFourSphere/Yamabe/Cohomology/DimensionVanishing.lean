@@ -71,7 +71,7 @@ private theorem high_normed
     obtain ⟨q, b, hbc, hbs, hbd⟩ := (thom_unique o x W.isOpen hw (ha.2 hx) a ha.1 ha.2 hd).exists
     have htn : (cochainComplex E).p n (q • thom o x) = 0 := by
       rw [← ((is_thom o x).smul q).eq, (cochainComplex E).project_comp, ite_eq_right (ne_of_gt hn)]
-    refine ⟨_, (graded E).p (n-1) ⟨hbc, hbs⟩, ?_⟩
+    refine ⟨_, (graded E).p (n - 1) ⟨hbc, hbs⟩, ?_⟩
     rw [← (cochainComplex E).pd, hbd, map_sub, hp.eq, htn, sub_zero]
   · exact fun _ hu _ hv => Convex.inter hu hv
   · intro x hx

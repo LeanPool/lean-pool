@@ -37,12 +37,12 @@ lemma fit_chart
     (show DiffeoOn v {u x} from
       ⟨fun z p => (mem_singleton_iff.mp p).symm ▸ q.flip.localDiffeoAt, (injOn_singleton _ _)⟩)
     isCompact_singleton
-  have l : ∀ᶠ r in 𝓝 (0:ℝ), ∀ y∈K, u x+r • y∈U :=
+  have l : ∀ᶠ r in 𝓝 (0:ℝ), ∀ y∈K, u x + r • y∈U :=
     k.eventually_uniform_on_compact fun y _ => (continuousAt_const.add
       (continuousAt_fst.smul continuousAt_snd)).eventually
       (o.mem_nhds (by simp; exact n rfl))
   obtain ⟨r, a, y⟩ := exists_scale l
-  let f : E → E := fun z => u x+r • z
+  let f : E → E := fun z => u x + r • z
   let g : E → E := fun z => r⁻¹ • (z - u x)
   have w : LeftInverse g f := fun z => by simp [g, f, inv_smul_smul₀ (ne_of_gt a.1)]
   refine ⟨_, (show DiffeoOn f K from ⟨fun z _ => ?_, w.injective.injOn⟩).join c y⟩
@@ -51,10 +51,10 @@ lemma fit_chart
   exact this.immersionAt.localDiffeoAt_of_dim_eq (by rw [localDim_eq_finrank, localDim_eq_finrank])
 
 lemma fit_proper {n}
-    {K : Set (unitEuclideanSphere (n+1))}
+    {K : Set (unitEuclideanSphere (n + 1))}
     (k : IsCompact K) (ne : Kᶜ.Nonempty)
     (x : X) (d : localDim x = n) :
-    ∃ f : unitEuclideanSphere (n+1) → X, ∃ U, IsOpen U ∧ K ⊆ U ∧ DiffeoOn f U := by
+    ∃ f : unitEuclideanSphere (n + 1) → X, ∃ U, IsOpen U ∧ K ⊆ U ∧ DiffeoOn f U := by
   obtain ⟨u, m⟩ := ne
   obtain ⟨W, h⟩ := (splitLastAxis n).exists_pole u
   let p := W.reflect
@@ -98,7 +98,7 @@ lemma exists_surgery_from_chart [Nonempty M] [Nonempty S] [Nonempty X]
     {D : Set M} {U : Set S} {j : S → X}
     (v : range (attachingMap f) ⊆ D)
     (w : transferredRegion g f u D ⊆ U) (o : IsOpen U) (q : DiffeoOn j U)
-    (n : ∀ i, 0<k i) :
+    (n : ∀ i, 0 < k i) :
     ∃ Z : CompactLevel, ∃ E l f' g', ∃ c : Z → X,
       IsOpen E ∧ D ⊆ E ∧ CollarComparison f f' E l ∧ FramedSurgery f' g' c := by
   have ⟨b, t⟩ := a.targetAdmissible.collarComparison q ((a.transferredRegion_marks v).trans w)
@@ -115,13 +115,13 @@ lemma exists_surgery_from_chart [Nonempty M] [Nonempty S] [Nonempty X]
 abbrev HasCancelingPair (X : Type) [TopologicalSpace X] [SmoothRetract X] [CompactSpace X]
     (I : Type) [Finite I] (p q : ℕ) :=
   ∃ Z : CompactLevel, ∃ A : Trace X Z, ∃ B : Trace Z X,
-    HasSurgeryPresentation (constantIndex I p) (constantIndex I (q+1)) A ∧
-      HasSurgeryPresentation (constantIndex I (p+1)) (constantIndex I q) B ∧
+    HasSurgeryPresentation (constantIndex I p) (constantIndex I (q + 1)) A ∧
+      HasSurgeryPresentation (constantIndex I (p + 1)) (constantIndex I q) B ∧
     A •• B = cylinderTrace X
 
 /-- Introduce a cancelling pair. -/
 lemma exists_canceling_pair {J : Type} [Unique J] {p q : ℕ} (n : 0 < q)
-    (x : X) (d : localDim x = p+q) : HasCancelingPair X J p q := by
+    (x : X) (d : localDim x = p + q) : HasCancelingPair X J p q := by
   let t : 1 ∈ Ioc (0 : ℝ) 1 := right_mem_Ioc.mpr zero_lt_one
   let F := (lower_model (I := J) (lowerSplit p q)).resize t
   let G := (upper_model (I := J) (upperSplit p q)).resize t
@@ -138,7 +138,7 @@ lemma exists_canceling_pair {J : Type} [Unique J] {p q : ℕ} (n : 0 < q)
   obtain ⟨c, r⟩ := F.proper_transferredRegion subset_union_left w v
   obtain ⟨j, U, o, k, y⟩ := fit_proper c r x d
   have : Nonempty X := ⟨x⟩
-  have : Nonempty (unitEuclideanSphere (p+q+1)) := ⟨pole _⟩
+  have : Nonempty (unitEuclideanSphere (p + q + 1)) := ⟨pole _⟩
   have : Nonempty (centerPair p q) := ⟨v.some⟩
   obtain ⟨Z, E, l, f', g', _, i, y, e, f⟩ := exists_surgery_from_chart F subset_union_left k o y
     (fun _ => Nat.zero_lt_succ _)

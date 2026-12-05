@@ -62,6 +62,7 @@ private theorem contDiffOn_T : ContDiffOn ℝ ∞ T D := by
 public def gCLM (x : B) : Gram :=
   T x ^ 2 • dotGram + T x ^ 4 • (dotGram x).smulRight (dotGram x)
 
+/-- The area alt is `((if b then -1 else 1 : ℝ) * (T x ^ 3 / √3)) • detAlt`. -/
 public def areaAlt (b : Bool) (x : B) : Alternating :=
   ((if b then -1 else 1 : ℝ) * (T x ^ 3 / √3)) • detAlt
 

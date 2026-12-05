@@ -283,7 +283,7 @@ theorem smooth : SmoothOn ⊤
     simpa using! Modes.contDiff_evalAt (E := E) hs hsn
   refine ((heval.comp_smoothOn smoothOn_snd.snd).clm_apply
     ((h.smooth_field l hs n).comp (smoothOn_fst.prodMk smoothOn_snd.fst)
-      (fun x hx => ⟨hx.1, hx.2.1⟩))).congr ?_
+      (mapsTo_fst_prod.prodMk (mapsTo_fst_prod.comp mapsTo_snd_prod)))).congr ?_
   exact fun x hx => h.eval_eq l hs x.1 _ hx.2.1 _
 
 end Rapid

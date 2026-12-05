@@ -41,6 +41,9 @@ variable {w : RadialChart X} {S : Bundle X Spin4} {B B' : Bundle X SpinGaugeGrou
 def transition (n : Fin 3 → ℤ) : Sp1 → GaugeGroup :=
   GaugeGroup.proj ∘ clutchLift n
 
+/--
+The condition `∃ P : Bundle X GaugeGroup, B = S.spinCombine P ∧ w.Presents P (transition n)`.
+-/
 def HasClutchDegrees (w : RadialChart X) (S : Bundle X Spin4) (B : Bundle X SpinGaugeGroup)
     (n : Fin 3 → ℤ) : Prop :=
   ∃ P : Bundle X GaugeGroup, B = S.spinCombine P ∧ w.Presents P (transition n)
@@ -79,6 +82,7 @@ theorem HasClutchDegrees.adj (h : HasClutchDegrees w S B n) :
   rw [Bundle.adjointGaugeBundle_spinCombine]
   exact HasTransition.push h AdjointGaugeGroup.proj
 
+/-- The positive condition `o.Regular ∧ (Orientation.rn 4).PreservesOrientation o w.e`. -/
 def RadialChart.Positive (w : RadialChart X) (o : Orientation X) : Prop :=
   o.Regular ∧ (Orientation.rn 4).PreservesOrientation o w.e
 

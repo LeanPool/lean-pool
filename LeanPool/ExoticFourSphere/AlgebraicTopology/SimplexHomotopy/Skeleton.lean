@@ -48,37 +48,38 @@ lemma exists_zero (h : p 0 → NullHomotopicRelBoundary x 0) : Nonempty (Contrac
    Nat.eq_zero_of_le_zero l; rw [t]; exact c _ rfl v, by intro n v; omega⟩⟩
 -- higher prescription gluing
 variable (g : ContractionSystem x p n)
+/-- Face homotopy defined by `g.homotopy n (f.comp (facet i))`. -/
 def faceHomotopy (f : SingularSimplex X (n+1)) (i : Fin (n+2)) := g.homotopy n (f.comp (facet i))
 -- pair compatibility using ContractionSystem hypothesis and actual maps
-lemma faceHomotopies_agree (f : SingularSimplex X (n+1)) {i j : Fin (n+2)}
+lemma faceHomotopies_agree (f : SingularSimplex X (n + 1)) {i j : Fin (n + 2)}
     {t t' : DomainSimplex n} (h : facet i t = facet j t') (y : I) : faceHomotopy g f i
     (y, t) = faceHomotopy g f j (y, t') := by
  cases n with
  -- false spelling
- | zero=> by_cases t:i=j; subst j; rw [(Faces.isClosedEmbedding_facet i).injective h]; exact
+ | zero=> by_cases t:i = j; subst j; rw [(Faces.isClosedEmbedding_facet i).injective h]; exact
    (boundary_zero ▸ (Faces.mem_boundary_of_face_intersection t h)).elim
  | succ n =>
-   let H (i : Fin (n+3)) : C(DomainSimplex (n+1), X) := (faceHomotopy g f i).comp
+   let H (i : Fin (n + 3)) : C(DomainSimplex (n + 1), X) := (faceHomotopy g f i).comp
      (ContinuousMap.prodMk (.const _ y) (.id _)); refine agree_on_intersection (f := H) (V :=
      univ) ?_ i j _ (mem_univ _) (mem_univ _) _ h; intro i j l _ _; refine ContinuousMap.ext
      (fun z =>?_)
-   change g.homotopy (n+1) (f.comp (facet i.castSucc)) (y, facet j z)
-     = g.homotopy (n+1) (f.comp (facet j.succ)) (y, facet i z); rw [g.face_compat n le_rfl,
+   change g.homotopy (n + 1) (f.comp (facet i.castSucc)) (y, facet j z)
+     = g.homotopy (n + 1) (f.comp (facet j.succ)) (y, facet i z); rw [g.face_compat n le_rfl,
      g.face_compat n le_rfl, ContinuousMap.comp_assoc, ContinuousMap.comp_assoc, facet_facet l]
 -- `.. v y`
-def boundaryHomotopy (f : SingularSimplex X (n+1)) : C(I × boundary (n+1), X):=
+def boundaryHomotopy (f : SingularSimplex X (n + 1)) : C(I × boundary (n + 1), X):=
   (BoundaryGluing.extend_family univ (faceHomotopy g f) (fun _ _ _ _ y _ _ v=>
   faceHomotopies_agree g f v y)).choose.comp (ContinuousMap.prodMk (.fst) ⟨fun
-  p=>⟨p.2.val,(Set.ext_iff.mp (Faces.faceUnion_univ (n:=n+1)) _).2 p.2.prop⟩,by fun_prop⟩)
+  p=>⟨p.2.val,(Set.ext_iff.mp (Faces.faceUnion_univ (n:=n + 1)) _).2 p.2.prop⟩,by fun_prop⟩)
 include g
-lemma boundaryHomotopy_apply (f : SingularSimplex X (n+1)) (t : DomainSimplex n) (s : I) (i) :
+lemma boundaryHomotopy_apply (f : SingularSimplex X (n + 1)) (t : DomainSimplex n) (s : I) (i) :
     boundaryHomotopy g f (s, ⟨facet i t, facet_mem_boundary i t⟩) = faceHomotopy g f i (s, t) :=
     (BoundaryGluing.extend_family univ (faceHomotopy g f) (fun _a _ _b _ y _ _ v =>
       faceHomotopies_agree g f v y)).choose_spec s i (mem_univ i) t
-lemma exists_extended_homotopy (f : SingularSimplex X (n+1))
-    (h : p (n+1) → NullHomotopicRelBoundary x (n+1)) (w : p (n+1) → p n) : ∃ H
-      : C(I × DomainSimplex (n+1), X), (∀ x', H (0, x') = f x') ∧
-     (∀ i t s, H (t, facet i s) = faceHomotopy g f i (t, s)) ∧ (p (n+1) → ∀ t, H (1, t) = x) ∧
+lemma exists_extended_homotopy (f : SingularSimplex X (n + 1))
+    (h : p (n + 1) → NullHomotopicRelBoundary x (n + 1)) (w : p (n + 1) → p n) : ∃ H
+      : C(I × DomainSimplex (n + 1), X), (∀ x', H (0, x') = f x') ∧
+     (∀ i t s, H (t, facet i s) = faceHomotopy g f i (t, s)) ∧ (p (n + 1) → ∀ t, H (1, t) = x) ∧
        (f = ContinuousMap.const _ x → ∀ t, H t = x) := by
  by_cases v : f = ContinuousMap.const _ x; subst f; refine ⟨ContinuousMap.const _ x, fun t =>
    rfl, fun i t s => ?_, fun _ _ => rfl, fun _ _ => rfl⟩; exact (g.const n le_rfl _).symm
@@ -90,25 +91,25 @@ lemma exists_extended_homotopy (f : SingularSimplex X (n+1))
  refine ⟨a, k, fun i t s => (c _ ⟨_, facet_mem_boundary i s⟩).trans (boundaryHomotopy_apply g f
    s t i), u, fun p => (v p).elim⟩
 include g in
-lemma extend_succ (h : p (n+1) → NullHomotopicRelBoundary x (n+1)) (w : p (n+1) → p n) :
-    Nonempty (ContractionSystem x p (n+1)) := by
+lemma extend_succ (h : p (n + 1) → NullHomotopicRelBoundary x (n + 1)) (w : p (n + 1) → p n) :
+    Nonempty (ContractionSystem x p (n + 1)) := by
  choose H a b c t using (fun f => exists_extended_homotopy g f h w); let G : ∀ m,
-   SingularSimplex X m → C(I× DomainSimplex m, X) := Function.update g.homotopy (n+1) H
- have e : G (n+1) = H := update_self ..; have r (i) (h : i ≤ n) : G i = g.homotopy i :=
-   update_of_ne (by omega : i ≠ n+1) ..
+   SingularSimplex X m → C(I× DomainSimplex m, X) := Function.update g.homotopy (n + 1) H
+ have e : G (n + 1) = H := update_self ..; have r (i) (h : i ≤ n) : G i = g.homotopy i :=
+   update_of_ne (by omega : i ≠ n + 1) ..
  refine ⟨G, ?_, ?_, ?_,?_⟩
- · intro i v b x; by_cases l : i = n+1; subst i; rw [e]; exact a b x; rw [r i (by omega),
+ · intro i v b x; by_cases l : i = n + 1; subst i; rw [e]; exact a b x; rw [r i (by omega),
    g.at_zero i (by omega)]
- · intro i v c' f t'; by_cases l : i = n+1; subst i; rw [e]; exact c f c' t'; rw [r i (by
+ · intro i v c' f t'; by_cases l : i = n + 1; subst i; rw [e]; exact c f c' t'; rw [r i (by
    omega), g.at_one i (by omega) c']
- · intro i v t'; by_cases u : i = n+1; subst i; rw [e]; exact t _ rfl t'; rw [r i (by omega),
+ · intro i v t'; by_cases u : i = n + 1; subst i; rw [e]; exact t _ rfl t'; rw [r i (by omega),
    g.const i (by omega)]
  intro i v f u p y; by_cases l : i = n; subst i; rw [e, b f y u p,
-   r n le_rfl]; rfl; rw [r (i+1) (by omega), r i (by omega)]; exact g.face_compat i (by omega) _
+   r n le_rfl]; rfl; rw [r (i + 1) (by omega), r i (by omega)]; exact g.face_compat i (by omega) _
    _ _ _
 omit g
 lemma exists_through_dimension (h : ∀ i ≤ n, p i → NullHomotopicRelBoundary x i)
-    (w : ∀ i<n, p (i+1) → p i) : Nonempty
+    (w : ∀ i < n, p (i + 1) → p i) : Nonempty
     (ContractionSystem x p n) := by induction n with | zero => exact exists_zero (h 0 le_rfl)|
       succ n ih => exact ((ih (fun i b => h i (by omega)) (fun i b =>
       w i (by omega))).some).extend_succ (h _ le_rfl) (w _ (by omega))

@@ -27,12 +27,16 @@ variable {X Y A : Type}
 
 variable {I : Type}
 
+/-- Abbreviation for `EuclideanSpace ℝ (Fin n)`. -/
 abbrev euclidean (n : ℕ) := EuclideanSpace ℝ (Fin n)
 
 @[simp] lemma euclidean_rank (n : ℕ) : Module.finrank ℝ (euclidean n) = n := by simp [euclidean]
 
+/-- Abbreviation for `Σ i, attachingRegion (euclidean (k i)) (euclidean (m i))`. -/
 abbrev attachingRegions (k m : I → ℕ) := Σ i, attachingRegion (euclidean (k i)) (euclidean (m i))
+/-- Abbreviation for `Σ i, handleBlock (euclidean (k i)) (euclidean (m i))`. -/
 abbrev handleBlocks (k m : I → ℕ) := Σ i, handleBlock (euclidean (k i)) (euclidean (m i))
+/-- Abbreviation for `Σ i, commonBoundary (euclidean (k i)) (euclidean (m i))`. -/
 abbrev commonBoundaries (k m : I → ℕ) := Σ i, commonBoundary (euclidean (k i)) (euclidean (m i))
 
 abbrev attachingFaces (k m : I → ℕ) : attachingRegions k m → handleBlocks k m :=

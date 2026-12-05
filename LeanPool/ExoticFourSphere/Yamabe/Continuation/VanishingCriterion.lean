@@ -25,17 +25,17 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 variable {n : ℤ}
 
 /-- Explicit injectivity in homogeneous degree, with pullback notation. -/
-theorem CohomologyEquiv.pull_injective {f : C(X,Y)} (h : CohomologyEquiv f) {a b : H Y}
+theorem CohomologyEquiv.pull_injective {f : C(X, Y)} (h : CohomologyEquiv f) {a b : H Y}
     (ha : (cochainComplex Y).ClassHasDegree n a) (hb : (cochainComplex Y).ClassHasDegree n b)
     (he : H.pull f a = H.pull f b) : a = b :=
   (h.iso.inj n).eq ha hb he
 
-theorem CohomologyEquiv.pull_surjective {f : C(X,Y)} (h : CohomologyEquiv f) {a : H X}
+theorem CohomologyEquiv.pull_surjective {f : C(X, Y)} (h : CohomologyEquiv f) {a : H X}
     (ha : (cochainComplex X).ClassHasDegree n a) : ∃ b : H Y, (cochainComplex Y).ClassHasDegree
       n b ∧ H.pull f b = a :=
   h.iso.surj n a ha
 
-theorem cohomologyEquiv_of_pull (f : C(X,Y))
+theorem cohomologyEquiv_of_pull (f : C(X, Y))
     (hi : ∀ n (a : H Y), (cochainComplex Y).ClassHasDegree n a → H.pull f a = 0 → a = 0)
     (hs : ∀ n (a : H X), (cochainComplex X).ClassHasDegree n a → ∃ b, H.pull f b = a)
       : CohomologyEquiv f :=

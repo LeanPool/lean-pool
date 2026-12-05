@@ -25,6 +25,7 @@ variable {X Y : Type}
 variable {I : Type} [Finite I] {k h : I → ℕ}
   {f : AttachingMaps k h X} {g : AttachingMaps h k Y} {c : X → Y}
 
+/-- The glued on exterior condition `x ∈ closedExterior f ∧ c x = y`. -/
 def gluedOnExterior (f : AttachingMaps k h X) (c : X → Y) (x : X) (y : Y) : Prop :=
   x ∈ closedExterior f ∧ c x = y
 
@@ -52,6 +53,7 @@ lemma exists_trace :
   exact exists_surgeryTrace a.sourceAdmissible.attachment_pushout a.exterior_pushout
     (gluing_handleFaces k h)
 
+/-- Trace defined by `a.exists_trace.choose`. -/
 def trace (a : FramedSurgery f g c) : Trace X Y := a.exists_trace.choose
 
 omit [CompactSpace Y] in

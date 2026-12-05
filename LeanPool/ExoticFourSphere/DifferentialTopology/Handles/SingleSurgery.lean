@@ -23,7 +23,9 @@ variable {X Y : Type}
  [TopologicalSpace X] [SmoothRetract X] [CompactSpace X]
  [TopologicalSpace Y] [SmoothRetract Y] [CompactSpace Y]
 
+/-- Abbreviation for `attachingChartDomain p q → X`. -/
 abbrev SingleAttachingMap (p q : ℕ) (X : Type) := attachingChartDomain p q → X
+/-- Sends `_` to `f`. -/
 abbrev singletonAttachment {p q} (f : SingleAttachingMap p q X) : AttachingMaps
     (constantIndex Unit p) (constantIndex Unit q) X :=
  fun _ => f
@@ -38,7 +40,9 @@ def singletonFamilyEquiv (A : Type) [TopologicalSpace A] : A ≃ₜ (Σ _ : Unit
  continuous_toFun := (continuousInjection_sigma (fun _ : Unit => A) ()).continuous
  continuous_invFun := continuous_sigma_iff.mpr fun _ => continuous_id
 
+/-- Abbreviation for `f ∘ attachingCoordinates`. -/
 abbrev singleAttachingMap (f : SingleAttachingMap p q X) := f ∘ attachingCoordinates
+/-- Abbreviation for `a.edgeInExterior ⟨(), z⟩`. -/
 abbrev singleEdgeInExterior (a : AdmissibleAttachingMaps (singletonAttachment f))
     (z : commonBoundary (euclidean p) (euclidean q)) := a.edgeInExterior ⟨(), z⟩
 

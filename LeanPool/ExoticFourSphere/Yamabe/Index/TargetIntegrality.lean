@@ -50,7 +50,7 @@ omit [MeasurableSpace X] [BorelSpace X] in
 /-- Orientation also for Sobolev gauges. -/
 public theorem sphere_orientable (hs : DiffeomorphicSphere X)
     [hB : Fact (B.Regular ⊤)] (hq : q.RegularBackground B.rotationBundle) :
-    Degree.Orientable (configurationAction B (gaugeOrder+1)) (outputRepresentation B gaugeOrder)
+    Degree.Orientable (configurationAction B (gaugeOrder + 1)) (outputRepresentation B gaugeOrder)
       (monopoleMap B q gaugeOrder) :=
   Fredholm.orientable_of_preservesOrientation hq (fun _ hg => sphere_preservesOrientation hs
     hB.out hq hg)

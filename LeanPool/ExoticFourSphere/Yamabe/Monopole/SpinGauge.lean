@@ -25,6 +25,7 @@ instance : Unparameterized SpinGaugeGroup := plain _
 theorem proj0_smoothCover : SmoothCover proj0 := smoothCover _ proj0_surjective
 instance : SmoothGroup SpinGaugeGroup := proj0_smoothCover.smoothGroup
 
+/-- Projection defined by `⟨proj0, proj0_smoothCover.smooth⟩`. -/
 @[expose] def proj : Spin4 × GaugeGroup →G SpinGaugeGroup := ⟨proj0, proj0_smoothCover.smooth⟩
 
 theorem proj_eq_one (x : Spin4 × GaugeGroup) : proj x = 1 ↔ x = 1 ∨ x = (-1, GaugeGroup.z) :=
@@ -52,7 +53,9 @@ end
 
 @[simp] theorem proj_kernel : proj (-1, GaugeGroup.z) = 1 := (proj_eq_one _).mpr (.inr rfl)
 
+/-- Spin defined by `proj.comp (SmoothGroupHom.inl _ _)`. -/
 def spin : Spin4 →G SpinGaugeGroup := proj.comp (SmoothGroupHom.inl _ _)
+/-- Gauge defined by `proj.comp (SmoothGroupHom.inr _ _)`. -/
 def gauge : GaugeGroup →G SpinGaugeGroup := proj.comp (SmoothGroupHom.inr _ _)
 
 @[simp] theorem proj_inl (s : Spin4) : proj (s,1) = spin s := by rfl
@@ -86,6 +89,7 @@ theorem gauge_injective : Injective gauge := by
   · exact congrArg Prod.snd h
   · exact (minus (congrArg Prod.fst h.symm)).elim
 
+/-- Rot defined by `lift (Spin4.rot.comp (SmoothGroupHom.fst _ _)) (by simp)`. -/
 def rot : SpinGaugeGroup →G SO4 := lift (Spin4.rot.comp (SmoothGroupHom.fst _ _)) (by simp)
 def adj : SpinGaugeGroup →G AdjointGaugeGroup :=
     lift (AdjointGaugeGroup.proj.comp (SmoothGroupHom.snd _ _)) (by simp)
@@ -157,6 +161,7 @@ def splitWith (u : CoveringGaugeGroup) : SO4 →G SpinGaugeGroup :=
   obtain ⟨_, rfl⟩ := Spin4.surjective_rot r
   simp
 
+/-- Split defined by `splitWith 1`. -/
 def split : SO4 →G SpinGaugeGroup := splitWith 1
 
 @[simp] theorem splitWith_one : splitWith 1 = split := by rfl
@@ -174,6 +179,7 @@ private theorem vertExists (x : SpinGaugeGroup) :
     rw [rot_proj, ← splitWith_one, splitWith_rot, ← map_inv proj, ← map_mul, ← proj_inr]
     exact congrArg proj (Prod.ext (by simp) (by simp))
 
+/-- Vert defined by `(vertExists x).choose`. -/
 def vert (x : SpinGaugeGroup) : GaugeGroup := (vertExists x).choose
 
 theorem gauge_vert (x : SpinGaugeGroup) : gauge (vert x) = x * (split (rot x))⁻¹ :=
@@ -206,6 +212,7 @@ theorem smooth_vert : Smooth ⊤ vert := by
   simp only [vert_proj]
   exact smooth_snd.gmul (GaugeGroup.proj.smooth.comp ((diagonal 1).smooth.comp smooth_fst)).ginv
 
+/-- Abbreviation for `SO4.gl.comp rot`. -/
 abbrev rotRep : SpinGaugeGroup →G (E4 ≃L[ℝ] E4) := SO4.gl.comp rot
 
 end SpinGaugeGroup

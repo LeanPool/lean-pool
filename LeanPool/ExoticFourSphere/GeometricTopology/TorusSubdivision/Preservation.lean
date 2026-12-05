@@ -108,6 +108,7 @@ theorem mem_protectedRegion {x y} (m : x ∈ Rect.closed (3/2) (1/2))
   exact not_le_of_gt u ((mem_initialBand y).1 (p.landing.initial_remainder c ▸
     d.subset_initial_remainder (show i.val ∈ d.collapseFamily \ _ from ⟨i.prop, j⟩) g)).1
 
+/-- Protected subset defined by `strip (5/4) (5/2) innerRadius`. -/
 def protectedSubset := strip (5/4) (5/2) innerRadius
 lemma subset_annulus : protectedSubset ⊆ outerAnnulus :=
     annulus_mono (by norm_num) (by norm_num) (by norm_num [innerRadius, outerRadius])

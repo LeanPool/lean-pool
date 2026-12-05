@@ -38,6 +38,7 @@ def weightedTorsion (e : Form X ℂ 1) (a : Form X ℝ 1) (l : Alternating E ℝ
     Alternating E ℂ 2 :=
   exteriorDerivative e x + l ⋏ᵣ e x + Complex.I • (a x ⋏ᵣ e x)
 
+/-- The frame identities with `weight_pos`, `logDerivative`, `curvature`, `frame`. -/
 structure FrameIdentities (w : X → SurfaceCalibration E)
     (e : Form X ℂ 1) (a : Form X ℝ 1) (x : X) : Prop where
   weight_pos : 0 < (w x).weight
@@ -46,6 +47,7 @@ structure FrameIdentities (w : X → SurfaceCalibration E)
   frame : w x = ofFrame (e x) (w x).weight (w x).logDerivative (weightedTorsion e a (w
     x).logDerivative x)
 
+/-- The local frame with `smoothWeight`, `smoothFirst`, `smoothConnection`, `laws`. -/
 structure LocalFrame (w : P → X → SurfaceCalibration E)
     (e : P → Form X ℂ 1) (a : P → Form X ℝ 1) (p : P) (x : X) : Prop where
   smoothWeight : SmoothAt ⊤ (fun z : P × X => (w z.1 z.2).weight) (p, x)
@@ -53,12 +55,14 @@ structure LocalFrame (w : P → X → SurfaceCalibration E)
   smoothConnection : SmoothFormFamilyAt a p x
   laws : ∀ᶠ z in 𝓝 (p, x), FrameIdentities (w z.1) (e z.1) (a z.1) z.2
 
+/-- The regular at condition `∃ e a, LocalFrame w e a p x`. -/
 def RegularAt (w : P → X → SurfaceCalibration E) (p : P) (x : X) : Prop :=
   ∃ e a, LocalFrame w e a p x
 
 def pullField (g : X → Y) (w : Y → SurfaceCalibration F) (x : X) : SurfaceCalibration E :=
   pull (diff g x) (w (g x))
 
+/-- The pull family used in `SurfaceCalibration`, with type `X → SurfaceCalibration E`. -/
 def pullFamily (g : X → Y) (w : P → Y → SurfaceCalibration F) (p : P) : X → SurfaceCalibration E :=
   pullField g (w p)
 

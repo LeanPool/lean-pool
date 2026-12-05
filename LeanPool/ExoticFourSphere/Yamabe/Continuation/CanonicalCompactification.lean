@@ -65,7 +65,7 @@ private theorem rk_val_sum {A E : Type} [NormedAddCommGroup E] [NormedSpace ℝ 
 
 omit [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] in
 theorem forced_iff (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
-    (x : ConfigurationSpace B (m+1)) :
+    (x : ConfigurationSpace B (m + 1)) :
     forced g q w x = 0 ↔ perturb g q w B (configuration x) = 0 := by
   subst P
   rw [← HilbertSections.val_injective.eq_iff, HilbertSections.val_zero]
@@ -76,9 +76,9 @@ theorem forced_iff (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
 
 omit [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] in
 theorem act_solve (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
-    {x : ConfigurationSpace B (m+1)}
-    (hx : forced g q w x = 0) (a : SobolevGaugeGroup B (m+2)) :
-    forced g q w ((configurationAction B (m+1)).act a x) = 0 := by
+    {x : ConfigurationSpace B (m + 1)}
+    (hx : forced g q w x = 0) (a : SobolevGaugeGroup B (m + 2)) :
+    forced g q w ((configurationAction B (m + 1)).act a x) = 0 := by
   subst P
   have h : (outputRepresentation B m).lin a (forced g q w x) = 0 := by rw [hx, map_zero]
   simpa only [forced, map_add, map_sum, map_smul, Q_act B m hq,
@@ -86,25 +86,25 @@ theorem act_solve (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
 
 omit [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] in
 theorem lift_solve (hr : B.rotationBundle = P) (hq : q.RegularBackground P) {c : Configuration X}
-    (hc : SobolevConfig B (m+1) c) (hs : perturb g q w B c = 0) :
-    B.equationTarget.SobolevSection (m+1) (q.operator B c) := by
+    (hc : SobolevConfig B (m + 1) c) (hs : perturb g q w B c = 0) :
+    B.equationTarget.SobolevSection (m + 1) (q.operator B c) := by
   unfold perturb at hs
   rw [eq_neg_of_add_eq_zero_left hs]
-  change _ ∈ HilbertSections.submodule (B.equationTarget.SobolevSection (m+1))
+  change _ ∈ HilbertSections.submodule (B.equationTarget.SobolevSection (m + 1))
   exact Submodule.neg_mem _ (Submodule.sum_mem _ fun i _ =>
     Submodule.smul_mem _ _ ((g i).sobolev_eval Fact.out hr hq hc))
 
 def orbit (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] (m : ℕ) [HighOrder m]
     (c : Configuration X) :
-    (configurationAction B (m+1)).OrbitSpace :=
-  (configurationAction B (m+1)).orbitProjection (toConfigurationSpace B (m+1) c)
+    (configurationAction B (m + 1)).OrbitSpace :=
+  (configurationAction B (m + 1)).orbitProjection (toConfigurationSpace B (m + 1) c)
 
 omit [ConnectedSpace X] [MeasurableSpace X] [BorelSpace X] in
 theorem smooth_rep (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
-    {z : (configurationAction B (m+1)).OrbitSpace} (hz : SolvesPerturbedEquation g q w z) :
+    {z : (configurationAction B (m + 1)).OrbitSpace} (hz : SolvesPerturbedEquation g q w z) :
     ∃ c : Configuration X, B.SmoothConfig ⊤ c ∧ orbit B m c = z ∧ perturb g q w B c = 0 := by
   obtain ⟨x, rfl, hx⟩ := hz
-  have solve (a : SobolevGaugeGroup B (m+2)) :=
+  have solve (a : SobolevGaugeGroup B (m + 2)) :=
     (forced_iff hr hq _).1 (act_solve hr hq hx a)
   have freq := smooth_of_relift (q := q) (hr.symm ▸ hq) x (fun n hn a hc => by
     let : HighOrder n := ⟨(high_order m).trans hn⟩
@@ -128,11 +128,11 @@ omit [MeasurableSpace X] [BorelSpace X] [ConnectedSpace X] [Boundaryless X] in
 theorem orbit_eq {c d : Configuration X} (hc : B.SmoothConfig ⊤ c)
     {a : X → SpinGaugeGroup} (ha : B.Gauge B ⊤ a) (hd : B.act B a c = d) :
     orbit B m c = orbit B m d := by
-  let b : SobolevGaugeGroup B (m+2) :=
-    ⟨a, SobolevGaugeGroup.sobolevGauge_of_smooth B (m+2) ha.2 (ha.1.of_le le_top)⟩
-  apply (configurationAction B (m+1)).q_eq_q.mpr
+  let b : SobolevGaugeGroup B (m + 2) :=
+    ⟨a, SobolevGaugeGroup.sobolevGauge_of_smooth B (m + 2) ha.2 (ha.1.of_le le_top)⟩
+  apply (configurationAction B (m + 1)).q_eq_q.mpr
   refine ⟨b, ?_⟩
-  have h : configuration ((configurationAction B (m+1)).act b (toConfigurationSpace B (m+1) c))
+  have h : configuration ((configurationAction B (m + 1)).act b (toConfigurationSpace B (m + 1) c))
     = d := by
     rw [config_configurationAction_act, config_toConfigurationSpace (sobolevConfig_of_xSm hc)]
     exact hd
@@ -160,7 +160,7 @@ theorem orbit_tendsto {I : Type} {l : Filter I} {c : I → Configuration X} {c�
       ((hV.prod isOpen_univ).mem_nhds ⟨hm, Set.mem_univ x⟩)
     exact ⟨Bundle.connectionFamilyWithin_param_iff_smoothConnectionWithin.mpr hxa.A, hxa.v⟩
   have ht : Tendsto (fun i => orbit B m (c' i)) l (𝓝 (orbit B m c₀)) :=
-    ((configurationAction B (m+1)).continuous_q.tendsto _).comp (tendsto_toConfigurationSpace
+    ((configurationAction B (m + 1)).continuous_q.tendsto _).comp (tendsto_toConfigurationSpace
       Fact.out _ hx)
   refine ht.congr' (heav.mono ?_)
   rintro i ⟨a, ha, har, e⟩
@@ -173,8 +173,8 @@ omit [ConnectedSpace X] in
 theorem tri_nonzero (hr : B.rotationBundle = P)
     {q : Equation X} (hq : q.RegularBackground P) (hk : charge q.solderForm.orient
       B.adjointGaugeBundle ≤ target)
-    {g : L → Source P} {w : L → ℝ} {x : ConfigurationSpace B (m+1)} (hs : forced g q w x = 0) :
-    x ∈ trilinearLocus B (m+1) := by
+    {g : L → Source P} {w : L → ℝ} {x : ConfigurationSpace B (m + 1)} (hs : forced g q w x = 0) :
+    x ∈ trilinearLocus B (m + 1) := by
   by_contra hx
   subst P
   have hB : B.Regular ⊤ := Fact.out
@@ -206,14 +206,14 @@ section
 variable {r : RoundGeometry P} (G : Observations.SeparatingFamily P (Set.range r.canonical) m)
 
 def obs (k : K) : Orbit r m k → ℕ → ℝ :=
-  Quotient.lift (fun x : ConfigurationSpace (r.canonical k) (m+1) =>
+  Quotient.lift (fun x : ConfigurationSpace (r.canonical k) (m + 1) =>
     G.values (r.canonical k) (configuration x)) (by
     rintro x _ ⟨a, rfl⟩
     exact (G.invariant (r.canonical_rot k) a x).symm)
 
 omit [MeasurableSpace X] [BorelSpace X] [ConnectedSpace X] [Boundaryless X] in
 theorem continuous_obs (k : K) : Continuous (obs G k) := by
-  have h : IsQuotientMap (configurationAction (r.canonical k) (m+1)).orbitProjection :=
+  have h : IsQuotientMap (configurationAction (r.canonical k) (m + 1)).orbitProjection :=
     isQuotientMap_quotient_mk'
   exact h.continuous_iff.mpr (G.continuous (r.canonical_rot k))
 
@@ -221,7 +221,7 @@ omit [MeasurableSpace X] [BorelSpace X] [ConnectedSpace X] [Boundaryless X] in
 theorem obs_orbit (k : K) {c : Configuration X} (hc : (r.canonical k).SmoothConfig ⊤ c) :
     obs G k (orbit (r.canonical k) m c) = G.values (r.canonical k) c :=
   congrArg (G.values (r.canonical k)) (config_toConfigurationSpace (sobolevConfig_of_xSm (m :=
-    m+1) hc))
+    m + 1) hc))
 
 omit [ConnectedSpace X] in
 /-- Bundle-theoretic setting up to canonicalization. -/

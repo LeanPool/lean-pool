@@ -23,6 +23,7 @@ noncomputable section
 variable {f : AttachingRegion → Prop} {p : SubdivisionStage f} {δ : p.Index → ℝ} (k
   : SimultaneousRefinement p δ)
 
+/-- Abbreviation for `(k.pluggedBand u.1).plugImage u.2`. -/
 abbrev plugImage (u : k.ChildIndex) := (k.pluggedBand u.1).plugImage u.2
 
 lemma plug_subset_band (u : k.ChildIndex) : k.plugImage u ⊆ u.1.band :=
@@ -33,6 +34,7 @@ lemma disjoint_plugs : Pairwise (Disjoint on k.plugImage) := by
     = v from t]))
   exact Disjoint.mono (k.plug_subset_band _) (k.plug_subset_band _) (i.disjoint j m)
 
+/-- Abbreviation for `p.collapseSets ∪ range k.plugImage`. -/
 abbrev newCollapseSets := p.collapseSets ∪ range k.plugImage
 
 lemma union_newCollapseSets : ⋃₀ k.newCollapseSets = (⋃₀ p.collapseSets) ∪⋃ i, k.plugImage i :=

@@ -45,7 +45,7 @@ omit [RegularModel X ⊤] [FiniteDimensional ℝ E] [RegularModel Y ⊤] [Finite
 No regularity needed. -/
 theorem holonomy_congr
     {A' : Y → TangentFiber Y →L[ℝ] GaugeAlgebra} {γ' : ℝ → Y}
-    (he : ∀ t ∈ Icc (0:ℝ) 1,
+    (he : ∀ t ∈ Icc (0 : ℝ) 1,
       A (γ t) (diffWithin γ (Icc 0 1) t 1) =
       A' (γ' t) (diffWithin γ' (Icc 0 1) t 1)) :
     holonomy A γ = holonomy A' γ' :=
@@ -60,7 +60,7 @@ theorem holonomy_eq_of_eqOn (hγ : MapsTo γ (Icc 0 1) s)
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 /-- A loop (or path) with constant potential along it. -/
 theorem holonomy_const (ξ : GaugeAlgebra)
-    (hv : ∀ t ∈ Icc (0:ℝ) 1, A (γ t) (diffWithin γ (Icc 0 1) t 1) = ξ) :
+    (hv : ∀ t ∈ Icc (0 : ℝ) 1, A (γ t) (diffWithin γ (Icc 0 1) t 1) = ξ) :
     holonomy A γ = Lie.exp GaugeGroup (-ξ) :=
   pt_exp (G := GaugeGroup) ξ hv
 
@@ -99,7 +99,7 @@ theorem holonomy_gaugeW
     (hγ : SmoothOn 1 γ (Icc 0 1)) (hm : MapsTo γ (Icc 0 1) s)
     {u : X → AdjointGaugeGroup} (hu : SmoothOn 1 u s)
     {g : ℝ → GaugeGroup} (hg : ContinuousOn g (Icc 0 1))
-    (hp : ∀ t ∈ Icc (0:ℝ) 1, AdjointGaugeGroup.proj (g t) = u (γ t)) :
+    (hp : ∀ t ∈ Icc (0 : ℝ) 1, AdjointGaugeGroup.proj (g t) = u (γ t)) :
     holonomy ((1 : Bundle X AdjointGaugeGroup).gaugeWithin 1 u A s) γ = g 1 * holonomy A γ
       * (g 0)⁻¹ := by
   refine pt_cover AdjointGaugeGroup.proj AdjointGaugeGroup.proj_cover hs (fun a => a) ?_

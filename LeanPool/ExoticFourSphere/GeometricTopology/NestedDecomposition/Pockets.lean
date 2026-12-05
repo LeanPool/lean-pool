@@ -19,8 +19,7 @@ namespace GeometricTopology.NestedDecomposition
 open _root_.ExoticFourSphere.GeometricTopology.Shrinking Set Function Topology TopologicalSpace
   Metric Filter
 noncomputable section
-open Classical
-attribute [local instance] propDecidable
+attribute [local instance] Classical.propDecidable
 
 variable {Y Z : Type*} [MetricSpace Y] [MetricSpace Z] {K U : Set Y} {f : Y → Z}
 
@@ -89,7 +88,7 @@ theorem image_frontier {x : U} (t : x.val ∉ K) : p.proj x.val ∈ f '' (fronti
       (connectedComponentIn_subset ..) d⟩
   exact ⟨_, ⟨mem_front_of_open p.openU h, y.prop⟩, (p.projection_value t d k).symm⟩
 
-lemma locallyConstant_off {y : Y} (h : y∉K) : ∀ᶠ z in 𝓝 y, p.proj y = p.proj z := by
+lemma locallyConstant_off {y : Y} (h : y ∉ K) : ∀ᶠ z in 𝓝 y, p.proj y = p.proj z := by
   let x : U := ⟨_, p.compl_subset h⟩
   have k := (p.openU.isOpenMap_subtype_val _
     ((p.closed.preimage continuous_subtype_val).isOpen_compl.connectedComponentIn)).mem_nhds
@@ -99,7 +98,8 @@ lemma locallyConstant_off {y : Y} (h : y∉K) : ∀ᶠ z in 𝓝 y, p.proj y = p
 theorem at_design {x : Y} (h : x ∈ K) (N : Set Y) (m : N ∈ 𝓝 x) :
     ∀ᶠ z in 𝓝 x, ∃ y∈ K ∩ N, f y = p.proj z := by
   filter_upwards [m, p.access x h N m] with z hz t
-  by_cases g : z ∈ K; exact ⟨z, ⟨g, hz⟩, (p.use_proj z g).symm⟩
+  by_cases g : z ∈ K
+  · exact ⟨z, ⟨g, hz⟩, (p.use_proj z g).symm⟩
   obtain ⟨A, w, H, e, F⟩ := t g
   obtain ⟨y, b, l, i⟩ := exists_accessible_point (p.closed.preimage continuous_subtype_val) H w g F
   exact ⟨(y : Y), ⟨i, e b⟩, (p.projection_value (x := ⟨z, p.compl_subset g⟩) g l i).symm⟩
@@ -138,7 +138,8 @@ theorem null_fibers [CompactSpace Y] (d : HasNullFibers (K.domRestrict f)) :
     rintro _ ⟨k, v, rfl⟩; obtain ⟨x, a, m⟩ := mem_iUnion₂.mp (H v); exact ⟨x, a, Eq.symm m⟩
   apply (c.union (d u i)).subset
   rintro x ⟨y, z, k, e, r⟩
-  by_cases m : x ∈ p.proj '' (interior V)ᶜ; exact Or.inl m
+  by_cases m : x ∈ p.proj '' (interior V)ᶜ
+  · exact Or.inl m
   obtain ⟨a, b, q, f'⟩ := (show y ∈ V from interior_subset (by by_contra h; exact m ⟨y, h, k⟩))
   obtain ⟨c, d, v, w⟩ := (show z ∈ V from interior_subset (by by_contra h; exact m ⟨z, h, e⟩))
   refine Or.inr ⟨⟨a, b⟩, ⟨c, d⟩, f'.trans k, w.trans e, show u ≤ dist a c from ?_⟩

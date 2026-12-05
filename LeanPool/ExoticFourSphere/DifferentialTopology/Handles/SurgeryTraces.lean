@@ -105,7 +105,7 @@ def HasCommonPreimage (i : A → X) (j : A → Y) (x : X) (y : Y) := ∃ a, i a 
 
 omit [T2Space L] [CompactSpace X] [CompactSpace Z] [T2Space Z] [CompactSpace K] [T2Space K]
     [T2Space A] in
-lemma part {W : Type} [TopologicalSpace W] [CompactSpace W] [T2Space W]
+lemma part {W : Type} [TopologicalSpace W]
     {k : K → Z} {p : A → W} {q : Z → W}
     (a : CompactPushout kl ka l i) (e : ContinuousInjection f) (c : ∀ z, f (kl z) = k z)
     (b : CompactPushout ka k p q) :

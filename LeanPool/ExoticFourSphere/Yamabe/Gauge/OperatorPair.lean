@@ -52,6 +52,7 @@ variable (P : OperatorPair G X Y)
 /-- Augment defined by `P.D.prod B`. -/
 def augment (B : X →L[ℝ] G) : X →L[ℝ] Y × G := P.D.prod B
 
+/-- The admissible condition `IsCompactOperator (B.comp P.L - ContinuousLinearMap.id ℝ G)`. -/
 def Admissible (B : X →L[ℝ] G) : Prop :=
   IsCompactOperator (B.comp P.L - ContinuousLinearMap.id ℝ G)
 

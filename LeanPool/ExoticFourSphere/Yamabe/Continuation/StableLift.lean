@@ -54,6 +54,7 @@ variable {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
+/-- The split surjective condition `∃ R : Y →L[ℝ] X, ∀ y, f (R y) = y`. -/
 @[expose]
 def SplitSurjective (f : X →L[ℝ] Y) : Prop :=
   ∃ R : Y →L[ℝ] X, ∀ y, f (R y) = y
@@ -295,6 +296,9 @@ variable {J : Type} [Fintype J]
 def allowed (l : J → I) (q : Q) : Set (J → R) :=
   {v | ∀ x ∈ P.U, P.proj x = q → P.rough l x v = 0 ∧ (P.f x = 0 → v = 0)}
 
+/--
+The send obtained by composing `∑ j : J, P.a.flip (P.p (l j) x) ∘L ContinuousLinearMap.proj j`.
+-/
 @[expose]
 def send (l : J → I) (x : X) : (J → R) →L[ℝ] Y :=
   ∑ j : J, P.a.flip (P.p (l j) x) ∘L ContinuousLinearMap.proj j
@@ -455,6 +459,7 @@ theorem full_smooth (l : J → I) (m : S → I) : ContDiff ℝ 1 (P.full l m) :=
 def Along : (X × (S → ℝ)) →L[ℝ] X × (J → R) × (S → ℝ) :=
   .prod (.fst ..) (.prod 0 (.snd ..))
 
+/-- The regular obtained by composing `SplitSurjective (fderiv ℝ (P.full l m) u ∘L Along)`. -/
 @[expose]
 def Regular (l : J → I) (m : S → I) (u : X × (J → R) × (S → ℝ)) : Prop :=
   SplitSurjective (fderiv ℝ (P.full l m) u ∘L Along)
@@ -701,6 +706,7 @@ variable (P : LiftProblem I X Y R Q)
 
 variable {J S : Type} [Fintype J] [Fintype S]
 
+/-- The desc is `(P.proj u.1, u.2)`. -/
 @[expose]
 def desc (u : X × (J → R) × (S → ℝ)) :=
   (P.proj u.1, u.2)
@@ -709,6 +715,10 @@ omit [Fintype J] [Fintype S] in
 theorem continuous_desc : Continuous (P.desc (J := J) (S := S)) :=
   (P.continuous_projection.comp continuous_fst).prodMk continuous_snd
 
+/--
+The has regular lift condition
+`∃ u, u.1 ∈ P.U ∧ P.desc u = z ∧ P.full l m u = 0 ∧ P.Regular l m u`.
+-/
 @[expose]
 def HasRegularLift (l : J → I) (m : S → I) (z : Q × (J → R) × (S → ℝ)) : Prop :=
   ∃ u, u.1 ∈ P.U ∧ P.desc u = z ∧ P.full l m u = 0 ∧ P.Regular l m u

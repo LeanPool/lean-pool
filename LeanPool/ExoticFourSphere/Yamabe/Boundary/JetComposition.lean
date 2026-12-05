@@ -96,7 +96,7 @@ private theorem lift_post {u : Bulk m E} (h : SmoothNearSeam φ (field u)) :
   exact ⟨g,hs.continuousAt,hg⟩
 
 private lemma uniformize {P : Type} [TopologicalSpace P] {u : P} {Q : P → TorusCylinder → Prop}
-    (h : ∀ z ∈ seamK, ∀ᶠ p in 𝓝 (u,z), Q p.1 p.2) :
+    (h : ∀ z ∈ seamK, ∀ᶠ p in 𝓝 (u, z), Q p.1 p.2) :
     ∀ᶠ v in 𝓝 u, ∀ᶠ z in nb .both, Q v z := by
   have h' : ∀ᶠ v in 𝓝 u, ∀ z ∈ seamK, ∀ᶠ p in 𝓝 (v,z), Q p.1 p.2 :=
     compact_seamK.eventually_forall_of_forall_eventually
@@ -121,18 +121,18 @@ private theorem reg_post {u : Bulk m E} (h : SmoothNearSeam φ (field u)) :
   exact ⟨g u, hg.self_of_nhds⟩
 
 public theorem SobolevGerm.post_aux (hf : SobolevGerm m s f)
-    (hφ : ∀ y, SmoothAt ⊤ φ ((0,y), f (0,y))) :
+    (hφ : ∀ y, SmoothAt ⊤ φ ((0, y), f (0, y))) :
     SobolevGerm m s (fun z => φ (z, f z)) := by
   obtain ⟨u, hu⟩ := hf
   have h : SmoothNearSeam φ (field u) := SmoothNearSeam.transfer hφ hu
   exact ((reg_post h).side s).congr (post_congr hu)
 
 public theorem SobolevGerm.comp (hf : SobolevGerm m s f)
-    {ψ : E → F} (hψ : ∀ y, SmoothAt ⊤ ψ (f (0,y))) :
+    {ψ : E → F} (hψ : ∀ y, SmoothAt ⊤ ψ (f (0, y))) :
     SobolevGerm m s (fun z => ψ (f z)) :=
   hf.post_aux (φ := ψ ∘ Prod.snd) (fun y => (hψ y).comp_of_eq smoothAt_snd rfl)
 
-public theorem sobolevGerm_of_sa (s : Side) (hf : ∀ y, SmoothAt ⊤ f (0,y)) :
+public theorem sobolevGerm_of_sa (s : Side) (hf : ∀ y, SmoothAt ⊤ f (0, y)) :
     SobolevGerm m s f :=
   (sobolevGerm_zero (E := ℝ) m s).post_aux (φ := f ∘ Prod.fst) (fun y =>
     (hf y).comp_of_eq smoothAt_fst rfl)
@@ -204,7 +204,7 @@ private lemma hasDerivAt_dn {z : TorusCylinder} (hf : SmoothAt 1 f z) :
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 private lemma dn_post {z : TorusCylinder} (hf : SmoothAt 1 f z)
-    (hφ : SmoothAt 1 φ (z,f z)) :
+    (hφ : SmoothAt 1 φ (z, f z)) :
     dn .both (post φ f) z = post (dPost φ) (pair f) z := by
   let p (t : ℝ) := (t, f (t,z.2))
   have hp : HasDerivAt p (1,dn .both f z) z.1 :=
@@ -235,18 +235,18 @@ private lemma dn_post_eventually (hf : SobolevGerm m .both f)
 
 local instance instPostHigh : HighOrder 16 := ⟨le_rfl⟩
 
-private theorem post_high (h : MatchingJets (16+k) k .both f .both g)
+private theorem post_high (h : MatchingJets (16 + k) k .both f .both g)
     (hf : SmoothNearSeam φ f) (hg : SmoothNearSeam φ g) :
-    MatchingJets (16+k) k .both (post φ f) .both (post φ g) := by
+    MatchingJets (16 + k) k .both (post φ f) .both (post φ g) := by
   induction k generalizing E with
   | zero =>
     exact ⟨h.left.post_aux hf, h.right.post_aux hg, h.le, fun _ hi => (Nat.not_lt_zero _ hi).elim⟩
   | succ k ih =>
-    change MatchingJets ((16+k)+1) (k+1) .both f .both g at h
-    have hp : MatchingJets (16+k) k .both (pair f) .both (pair g) :=
+    change MatchingJets ((16 + k)+1) (k + 1) .both f .both g at h
+    have hp : MatchingJets (16 + k) k .both (pair f) .both (pair g) :=
       ((h.mono (Nat.le_succ _)).lower (Nat.le_add_left _ _) (Nat.le_succ _)).prodMk h.dn
     have hd := ih hp hf.dPost hg.dPost
-    refine match_of_dn (m := 16+k) (h.left.post_aux hf) (h.right.post_aux hg) ?_ ?_
+    refine match_of_dn (m := 16 + k) (h.left.post_aux hf) (h.right.post_aux hg) ?_ ?_
     · intro y
       rw [post, post, h.seam (Nat.zero_lt_succ _) y]
     · exact hd.congr (dn_post_eventually h.left hf) (dn_post_eventually h.right hg)
@@ -265,7 +265,7 @@ private lemma reg_rapid {u : Bulk m E} (hu : RapidDecay u.coef) (n : ℕ) :
 private lemma match_rapid {u v : Bulk m E} (hk : k ≤ m) (hu : RapidDecay u.coef)
     (hv : RapidDecay v.coef)
     (h : ∀ i < k, traceCoefficient u.coef i = traceCoefficient v.coef i) :
-    MatchingJets (16+k) k .both (field u) .both (field v) := by
+    MatchingJets (16 + k) k .both (field u) .both (field v) := by
   refine ⟨reg_rapid hu _, reg_rapid hv _, Nat.le_add_left _ _, fun i hi => ?_⟩
   rw [coeff_rep (EventuallyEq.refl _ (field u)) (hi.trans_le hk),
     coeff_rep (EventuallyEq.refl _ (field v)) (hi.trans_le hk)]
@@ -287,8 +287,8 @@ private theorem post_field {u v : Bulk m E} (hk : k ≤ m)
   exact (post_high (match_rapid hk ra rb he) han hbn).agrees i hi
 
 public theorem MatchingJets.post_aux (h : MatchingJets m k s f t g)
-    (hφ : ∀ y, SmoothAt ⊤ φ ((0,y), f (0,y)))
-    (hφ' : ∀ y, SmoothAt ⊤ φ ((0,y), g (0,y))) :
+    (hφ : ∀ y, SmoothAt ⊤ φ ((0, y), f (0, y)))
+    (hφ' : ∀ y, SmoothAt ⊤ φ ((0, y), g (0, y))) :
     MatchingJets m k s (fun z => φ (z, f z)) t (fun z => φ (z, g z)) := by
   obtain ⟨u, hu⟩ := h.left
   obtain ⟨v, hv⟩ := h.right
@@ -305,8 +305,8 @@ public theorem MatchingJets.post_aux (h : MatchingJets m k s f t g)
   exact hp'.congr (post_congr hu) (post_congr hv)
 
 public theorem MatchingJets.comp (h : MatchingJets m k s f t g)
-    {ψ : E → F} (hψ : ∀ y, SmoothAt ⊤ ψ (f (0,y)))
-    (hψ' : ∀ y, SmoothAt ⊤ ψ (g (0,y))) :
+    {ψ : E → F} (hψ : ∀ y, SmoothAt ⊤ ψ (f (0, y)))
+    (hψ' : ∀ y, SmoothAt ⊤ ψ (g (0, y))) :
     MatchingJets m k s (fun z => ψ (f z)) t (fun z => ψ (g z)) :=
   h.post_aux (φ := ψ ∘ Prod.snd)
     (fun y => (hψ y).comp_of_eq smoothAt_snd rfl) (fun y => (hψ' y).comp_of_eq smoothAt_snd rfl)
@@ -332,13 +332,13 @@ variable {E F : Type}
   {s t : Side} {f g : TorusCylinder → E}
 
 theorem SobolevGerm.post (hf : SobolevGerm m s f)
-    {φ : TorusCylinder × E → F} (hφ : ∀ y, SmoothAt ⊤ φ ((0,y), f (0,y))) :
+    {φ : TorusCylinder × E → F} (hφ : ∀ y, SmoothAt ⊤ φ ((0, y), f (0, y))) :
     SobolevGerm m s (fun z => φ (z, f z)) :=
   hf.post_aux hφ
 
 theorem MatchingJets.post (h : MatchingJets m k s f t g)
-    {φ : TorusCylinder × E → F} (hφ : ∀ y, SmoothAt ⊤ φ ((0,y), f (0,y)))
-    (hφ' : ∀ y, SmoothAt ⊤ φ ((0,y), g (0,y))) :
+    {φ : TorusCylinder × E → F} (hφ : ∀ y, SmoothAt ⊤ φ ((0, y), f (0, y)))
+    (hφ' : ∀ y, SmoothAt ⊤ φ ((0, y), g (0, y))) :
     MatchingJets m k s (fun z => φ (z, f z)) t (fun z => φ (z, g z)) :=
   h.post_aux hφ hφ'
 

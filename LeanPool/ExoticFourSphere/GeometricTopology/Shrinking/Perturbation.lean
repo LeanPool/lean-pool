@@ -40,6 +40,7 @@ theorem aut_closed (U : Set X) : IsClosed (SupportedHomeomorphisms U) := by
     continuous_const)
     continuous_const).inter (isClosed_eq (continuous_snd.eval continuous_const) continuous_const)
 
+/-- The act used in `Shrinking`, with type `X ≃ₜ X`. -/
 def act {S : Set X} (p : SupportedHomeomorphisms S) : X ≃ₜ X := {
   toFun := p.val.1
   invFun := p.val.2

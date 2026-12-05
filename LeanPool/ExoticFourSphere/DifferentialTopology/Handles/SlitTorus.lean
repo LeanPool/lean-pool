@@ -20,54 +20,58 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 lemma exists_radial_blowup_profile :
-    ∃ r : ℝ → ℝ, (∀ x ∈ Ioo (0 : ℝ) 1, IncreasingAt r x ∧ 0<r x) ∧
-       r =ᶠ[𝓝 0] id ∧ r =ᶠ[𝓝 1] fun x=>(1-x)⁻¹ :=by
- obtain ⟨b, s, i, j⟩ := increasingAt_pair (f := fun x => (1+x)⁻¹ * x) (x := 0) (g := fun y =>
-   (2-y)⁻¹) (y := 1)
+    ∃ r : ℝ → ℝ, (∀ x ∈ Ioo (0 : ℝ) 1, IncreasingAt r x ∧ 0 < r x) ∧
+       r =ᶠ[𝓝 0] id ∧ r =ᶠ[𝓝 1] fun x=>(1 - x)⁻¹ :=by
+ obtain ⟨b, s, i, j⟩ := increasingAt_pair (f := fun x => (1 + x)⁻¹ * x) (x := 0) (g := fun y =>
+   (2 - y)⁻¹) (y := 1)
       (show IncreasingAt _ _ from ⟨by fun_prop (disch := norm_num), by have : (1 : ℝ)+0 ≠ 0 :=
         (by norm_num); simp [differentialProc, tangentProjection_eq_id]⟩)
       (show IncreasingAt _ _ from ⟨by fun_prop (disch := norm_num), by have : (2 : ℝ)-1 ≠ 0 :=
         (by norm_num); simp [differentialProc, tangentProjection_eq_id]⟩)
       zero_lt_one (by norm_num)
- refine ⟨(fun y => (1-y)⁻¹*y) ∘ ⇑b,?_,?_,?_⟩
+ refine ⟨(fun y => (1 - y)⁻¹*y) ∘ ⇑b,?_,?_,?_⟩
  · have b0 : b 0 = 0 := by simpa using i.eq_of_nhds
    have b1 : b 1 = 1 := by norm_num [j.eq_of_nhds]
    intro x h
    have t : b x ∈ Ioo (0 : ℝ) 1 := ⟨b0 ▸ s.increasing h.1, b1 ▸ s.increasing h.2⟩
-   have u : 0<1-b x := sub_pos.mpr t.2
+   have u : 0 < 1 - b x := sub_pos.mpr t.2
    refine ⟨(s.increasingAt _).join ⟨by fun_prop (disch := positivity),?_⟩,
      mul_pos (inv_pos.mpr u) t.1⟩
-   have : 1-b x ≠ 0 := u.ne'
+   have : 1 - b x ≠ 0 := u.ne'
    simp [differentialProc, tangentProjection_eq_id]
    exact add_pos (inv_pos.mpr u) (mul_pos t.1 (by positivity))
 
  · filter_upwards [i, eventually_gt_nhds (by norm_num : (-1 : ℝ)<0)] with x e p
    simp only [comp_apply, e, id]
-   have q : 1+x ≠ 0 := by linarith
-   have v : 1-(1+x)⁻¹*x ≠ 0 := by field_simp; ring_nf; simp_all
+   have q : 1 + x ≠ 0 := by linarith
+   have v : 1-(1 + x)⁻¹*x ≠ 0 := by field_simp; ring_nf; simp_all
    field_simp
    ring
  filter_upwards [j, eventually_lt_nhds (one_lt_two : (1 : ℝ)<2)] with x e p
  simp only [comp_apply, e]
- have q : 2-x ≠ 0 := by linarith
+ have q : 2 - x ≠ 0 := by linarith
  field_simp
  ring
 
+/-- The subset of `x` satisfying `x.2 = 1`. -/
 def torusSlit : Set twoTorus := {x|x.2 = 1}
+/-- Cylinder param defined by `(u.1, circleParam u.2)`. -/
 def cylinderParam (u : unitCircle ×ℝ) : twoTorus := (u.1, circleParam u.2)
 @[simp] lemma cylinderParam_coordinateCircle (v) : cylinderParam (v, 0)
   = TorusFactor.first.coordinateCircle v := by simp [cylinderParam]
+/-- Slit domain defined by `torusChartSource \ torusSlit`. -/
 def slitDomain : Set twoTorus := torusChartSource \ torusSlit
 
 def radialSphereChart (r : ℝ → ℝ) : twoTorus → modelSphere :=
   splitSphere.stereographic ∘ fromPolar ∘ Prod.map id (r ∘ argumentLift 0)
 
+/-- The slit chart with `chart`, `avoids`, `positiveEnd`, `negativeEnd`. -/
 structure SlitChart (j : twoTorus → modelSphere) : Prop where
    chart : DiffeoOn j torusSlitᶜ
    avoids : ∀ x ∈ torusSlitᶜ, j x ≠ splitSphere.pole ∧ j x ≠ splitSphere.reflect.pole
-   positiveEnd : ∀ᶠt in 𝓝 (0:ℝ),∀u:unitCircle,0<t → j (cylinderParam
+   positiveEnd : ∀ᶠt in 𝓝 (0:ℝ),∀u:unitCircle,0 < t → j (cylinderParam
      (u,t))=splitSphere.stereographic (t • u.val)
-   negativeEnd: ∀ᶠt in 𝓝 (0:ℝ),∀u:unitCircle,t<0 → j (cylinderParam
+   negativeEnd: ∀ᶠt in 𝓝 (0:ℝ),∀u:unitCircle,t < 0 → j (cylinderParam
      (u,t))=splitSphere.reflect.stereographic (-t • u.val)
 
 lemma exists_slitChart : ∃ j, SlitChart j := by
@@ -97,12 +101,12 @@ lemma exists_slitChart : ∃ j, SlitChart j := by
      splitSphere.stereographic_ne _⟩
  · filter_upwards [i, eventually_lt_nhds (zero_lt_one : (0 : ℝ)<1)] with t e p u h
    simp [radialSphereChart, cylinderParam, fromPolar, argumentLift_circleParam (show t ∈ Ico (0
-     : ℝ) (0+1) by simpa using And.intro h.le p), e]
- have s : Tendsto (fun t => 1+t) (𝓝 (0 : ℝ)) (𝓝 1) := by simpa using (tendsto_id (x := 𝓝 (0
+     : ℝ) (0 + 1) by simpa using And.intro h.le p), e]
+ have s : Tendsto (fun t => 1 + t) (𝓝 (0 : ℝ)) (𝓝 1) := by simpa using (tendsto_id (x := 𝓝 (0
    : ℝ))).const_add 1
  filter_upwards [s.eventually k, eventually_gt_nhds (by norm_num : (-1 : ℝ)<0)] with t e p u h
 
- have e': argumentLift 0 (circleParam t) = 1+t := by rw [←one_mul (circleParam
+ have e': argumentLift 0 (circleParam t) = 1 + t := by rw [←one_mul (circleParam
    t),←circleParam_one,←circleParam_add, argumentLift_circleParam ⟨by linarith, by linarith⟩]
  have g : -t • u.val ≠ 0 := smul_ne_zero (neg_ne_zero.mpr h.ne) (unitSphere.ne _)
  rw [←splitSphere.reflect.reflect_stereographic g, inversion_smul]
@@ -159,8 +163,11 @@ lemma SlitChart.straighten_disk_chart {j} (q : SlitChart j) :
  exact ⟨_, s.join t.diffeo, fun _ p => (g.filter_mono (nhds_le_nhdsSet p)).eq_of_nhds⟩
 
 structure SlitCompactification where
+    /-- Chart of `SlitCompactification`, of type `twoTorus → ℂ`. -/
     chart : twoTorus → ℂ
+    /-- Positive side of `SlitCompactification`, of type `ℂ → ℂ`. -/
     positiveSide : ℂ → ℂ
+    /-- Negative side of `SlitCompactification`, of type `ℂ → ℂ`. -/
     negativeSide : ℂ → ℂ
     positiveSmooth : LocalDiffeoAt positiveSide 0
     negativeSmooth : LocalDiffeoAt negativeSide 0
@@ -169,13 +176,13 @@ structure SlitCompactification where
     embedding : DiffeoOn chart slitDomain
     mapsTo : ∀ x ∈ slitDomain, ‖chart x‖<2 ∧ chart x ≠ positiveSide 0 ∧ chart x ≠ negativeSide 0
     center : ∀ y ∈ openSeamAnnulus, chart (diskInTorus y) = sphereInversion y
-    positive_eq : ∀ᶠt in 𝓝 (0:ℝ),∀u:unitCircle,0<t → chart (cylinderParam (u,t))=positiveSide (t
+    positive_eq : ∀ᶠt in 𝓝 (0:ℝ),∀u:unitCircle,0 < t → chart (cylinderParam (u,t))=positiveSide (t
       • u.val)
-    negative_eq : ∀ᶠt in 𝓝 (0:ℝ),∀u:unitCircle,t<0 → chart (cylinderParam (u,t))=negativeSide
+    negative_eq : ∀ᶠt in 𝓝 (0:ℝ),∀u:unitCircle,t < 0 → chart (cylinderParam (u,t))=negativeSide
       (-t • u.val)
 
 -- image control lemma
-lemma projection_bound_off_reflected_disk {x : modelSphere} {r s : ℝ} (hp : 0<s) (iq : r = s⁻¹)
+lemma projection_bound_off_reflected_disk {x : modelSphere} {r s : ℝ} (hp : 0 < s) (iq : r = s⁻¹)
     (b : x ∉ splitSphere.reflect.stereographic '' closedDisk r) :
     x ≠ splitSphere.reflect.pole ∧ ‖splitSphere.projection x‖<s := by
  subst r

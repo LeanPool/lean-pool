@@ -40,7 +40,7 @@ variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} [Fact (B.bun
 include h
 
 omit [HasBoundaryCharts X ⊤] in
-lemma dn_gaugeLocal (g : SobolevGaugeGroup B.bundle (m+1)) (x : ConfigurationSpace B.bundle m)
+lemma dn_gaugeLocal (g : SobolevGaugeGroup B.bundle (m + 1)) (x : ConfigurationSpace B.bundle m)
     {z} (hz : z ∈ t.domain) :
     let M := fun w => (SpinGaugeGroup.pos (gaugeLocal t B g w)).toContinuousLinearMap
     Boundary.dn t.side M z =
@@ -61,7 +61,7 @@ lemma dn_gaugeLocal (g : SobolevGaugeGroup B.bundle (m+1)) (x : ConfigurationSpa
     (cutConfig t B (configuration x)) (1, 0)
 
 omit [HasBoundaryCharts X ⊤] in
-lemma n_variationLocal_velocity (ξ : B.bundle.gaugeAlgebraBundle.SobolevSections (m+1))
+lemma n_variationLocal_velocity (ξ : B.bundle.gaugeAlgebraBundle.SobolevSections (m + 1))
     (x : ConfigurationSpace B.bundle m) {z} (hz : z ∈ t.domain) :
     (variationLocal t B ((configurationAction B.bundle m).velocity x ξ) z).normal =
     -Boundary.dn t.side (lieLocal t B ξ) z +

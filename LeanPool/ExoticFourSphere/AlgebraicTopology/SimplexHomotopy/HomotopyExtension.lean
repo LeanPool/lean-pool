@@ -61,18 +61,21 @@ variable {X : Type} [TopologicalSpace X] (x : X) (n : ℕ)
 def NullHomotopicRelBoundary :=
     ∀ (f : BasedSimplex x n), f.act.HomotopicRel (BasedSimplex.constValue x n).act (boundary n)
 variable {x n} {p : ℕ → Prop}
-abbrev IsConstantAt (a : SingularSimplex X n) : Prop := ∀ y, a y=x  -- arg x implicit? simplify
+/-- The is constant at condition `∀ y, a y = x  -- arg x implicit? simplify`. -/
+abbrev IsConstantAt (a : SingularSimplex X n) : Prop := ∀ y, a y = x  -- arg x implicit? simplify
 -- binder
 -- arrangement up to degree k cells, compatible faces and preserving constants
+/-- The contraction system with `homotopy`. -/
 structure ContractionSystem (x : X) (p : ℕ → Prop) (m : ℕ) where
+    /-- Total but restrict. -/
     homotopy : ∀ n : ℕ, SingularSimplex X n → C(I × DomainSimplex n,X)  -- total but restrict
     -- props < budget.
     -- classical pick later.
     at_zero (n : ℕ) (v : n ≤ m) (f : SingularSimplex X n) (t) : homotopy n f (0, t) = f t
     at_one (n : ℕ) (v : n ≤ m) (u : p n) (f : SingularSimplex X n) (t) : homotopy n f (1, t) = x
     const (n : ℕ) (v : n ≤ m) (t) : homotopy n (ContinuousMap.const _ x) t = x
-    face_compat (n : ℕ) (v : n+1 ≤ m) (f : SingularSimplex X (n+1)) (t : I) (s
-      : DomainSimplex n) (i) : homotopy (n+1) f (t, facet i s) = homotopy n (f.comp (facet i))
+    face_compat (n : ℕ) (v : n + 1 ≤ m) (f : SingularSimplex X (n + 1)) (t : I) (s
+      : DomainSimplex n) (i) : homotopy (n + 1) f (t, facet i s) = homotopy n (f.comp (facet i))
       (t, s)
 
 section
@@ -82,7 +85,7 @@ variable (r : BasedSimplex x n)
 def terminalSlice (F : C(I× DomainSimplex n, X)) : C(DomainSimplex n, X) :=
     F.comp (ContinuousMap.prodMk (.const _ 1) (.id _))
 theorem extend_boundary_homotopy (d : SingularSimplex X n) (L : C(I×(boundary n), X))
-    (w : ∀ x:boundary n,d x.val=L (0,x)) (k : p n → ∀ x': boundary n,L (1,x')=x)
+    (w : ∀ x:boundary n,d x.val = L (0,x)) (k : p n → ∀ x': boundary n,L (1,x')=x)
     (h : p n→ NullHomotopicRelBoundary x n) : ∃ V:C(I×DomainSimplex n,X), (∀ x,V (0,x)=d x) ∧
     (∀ a:I, ∀ t : boundary n,V (a,t.val)=L (a,t)) ∧ (p n→ ∀ t: DomainSimplex n,V (1,t)=x) := by
  let z := RadialExpansion.Simplex.radialExpansion n; obtain ⟨g, F, H⟩ :=

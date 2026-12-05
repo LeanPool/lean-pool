@@ -29,14 +29,17 @@ def ConfigFamilyWithin (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : D → Con
   (B.positiveSpinors.pull Prod.snd).SmoothSectionWithin n (fun q : D × X =>
     (z q.1).v q.2) (Prod.snd ⁻¹' s) (p, x)
 
+/-- Config family at defined by `B.ConfigFamilyWithin n z Set.univ p x`. -/
 def ConfigFamilyAt (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : D → Configuration X) (p : D)
     (x : X) : Prop :=
   B.ConfigFamilyWithin n z Set.univ p x
 
+/-- The condition `∀ p x, x ∈ s → B.ConfigFamilyWithin n z s p x`. -/
 def ConfigFamilyOn (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : D → Configuration X)
     (s : Set X) : Prop :=
   ∀ p x, x ∈ s → B.ConfigFamilyWithin n z s p x
 
+/-- The config family condition `∀ p x, B.ConfigFamilyAt n z p x`. -/
 def ConfigFamily (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : D → Configuration X) : Prop :=
   ∀ p x, B.ConfigFamilyAt n z p x
 

@@ -119,7 +119,7 @@ lemma HasJunctionModel.transfer_boundaryModel (e : HasJunctionModel W χ) :
   have h : ContinuousAt (fun q : complexTwoSpace => q.1.im) (j z) := by fun_prop
   filter_upwards [(c _).continuousAt.eventually ((swap z).symm ▸ l), h.tendsto (Ioi_mem_nhds t.2.2)]
        with y r g
-  change 0<y.1.im at g
+  change 0 < y.1.im at g
   refine r.trans ⟨?_, fun v => Or.inr (by simp [transverseHalfPlane, j, v, g])⟩
   rintro (u | ⟨u, v, _⟩)
   · exact ((g).ne' <| congr_arg Complex.re (show (j y).2 = 0 from u)).elim

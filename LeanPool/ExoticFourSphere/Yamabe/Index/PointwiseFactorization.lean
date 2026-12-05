@@ -166,9 +166,11 @@ open Adjoint
   ∀ (s : Spin4) (g : CoveringGaugeGroup), IsAdjointAction g (fiberAction (SpinGaugeGroup.proj
     (s, GaugeGroup.proj g))).1
 
+/-- The node half action is `(left i g, positiveRestriction (J i) (ρ (nodeFactor i g)))`. -/
 def nodeHalfAction (i : Fin 3) (g : CoveringGaugeGroup) : SymbolAction :=
   (left i g, positiveRestriction (J i) (ρ (nodeFactor i g)))
 
+/-- Conjugating action defined by `(reflection, ρ g)`. -/
 def conjugatingAction (g : CoveringGaugeGroup) : SymbolAction := (reflection, ρ g)
 
 lemma H_one (i : Fin 3) : nodeHalfAction i 1 = 1 := by

@@ -48,6 +48,7 @@ def exp (x : CentralizerAlgebra s) : CentralizerGroup s :=
 theorem smooth_exp : Smooth ⊤ (exp s) :=
   smooth_iff.mpr ((Lie.smooth_exp GaugeGroup).comp (smooth_id.clm (CentralizerAlgebra s).subtypeL))
 
+/-- The log is `(CentralizerAlgebra s).orthogonalProjectionOnto (Lie.log GaugeGroup x)`. -/
 def log (x : CentralizerGroup s) : CentralizerAlgebra s :=
   (CentralizerAlgebra s).orthogonalProjectionOnto (Lie.log GaugeGroup x)
 

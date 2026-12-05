@@ -19,6 +19,7 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 variable {V W T U : Set complexTwoSpace}
+/-- The meridian neighborhood with `compact`, `inessentialNeighborhood`, `supportsMeridian`. -/
 structure MeridianNeighborhood (V W : Set complexTwoSpace) (x : complexTwoSpace)
     (L : Set complexTwoSpace)
    (p : Bool → circleMap) : Prop where
@@ -31,6 +32,7 @@ namespace CollaredTower
 variable {t : CollaredTower V} {d : t.TerminalFamily} {J : Type}
 
 open scoped Function
+/-- Translated support defined by `h '' (t.tower.attachingCircles ∪ T)`. -/
 def translatedSupport (t : CollaredTower V) (T : Set complexTwoSpace) (h : ambientSelfMap) :
     Set complexTwoSpace := h '' (t.tower.attachingCircles ∪ T)
 

@@ -22,6 +22,7 @@ variable (R : Type*) [CommRing R] {X Y Z : Type*} [TopologicalSpace X] [Topologi
   [TopologicalSpace Z]
 namespace Rel
 variable (U : Set X) (V : Set Y) (f : C(X, Y))
+/-- Abbreviation for `(subcomplexOf R U).quotientComplex`. -/
 abbrev relativeComplex := (subcomplexOf R U).quotientComplex
 def inducedRelativeMap (h : MapsTo f U V) : ChainMap (relativeComplex R U)
     (relativeComplex R V) := Subcomplex.quotientChainMap (A := subcomplexOf R U) (F :=
@@ -54,7 +55,7 @@ lemma inducedRelativeMap_comp (W : Set Z) (g : C(Y, Z)) (h : MapsTo f U V) (p : 
 open Excision
 variable {n : ℕ}
 lemma mem_subordinateChains_iff (i : IsEmbedding f) (x : Chains R Y n) : x ∈ smallChains R
-    (range f) V n ↔ ∃ y, x-pushforward R f n y ∈ supportedIn R V n := by
+    (range f) V n ↔ ∃ y, x - pushforward R f n y ∈ supportedIn R V n := by
  rw [smallChains_eq_sup, Submodule.mem_sup,← Set.image_univ,← Chains.exact_spatial R f
    i.isInducing]; constructor
  · rintro ⟨y, ⟨z, u, rfl⟩, w, t, rfl⟩; refine ⟨z,?_⟩; rwa [add_sub_cancel_left]
@@ -67,7 +68,7 @@ lemma exists_relative_preimage (p : IsOpen V) (i : IsOpenEmbedding f)
     (k : range f ∪ V = Set.univ) (x : Chains R Y n)
    (h : (coverComplex R (range f) V).quotientMap.f n x ∈ (coverComplex R (range f)
      V).quotientComplex.Z n) :
-     ∃ u t, x-boundary R n u-pushforward R f n t ∈ supportedIn R V n := by
+     ∃ u t, x - boundary R n u - pushforward R f n t ∈ supportedIn R V n := by
  obtain ⟨u, _, v⟩ := Excision.homologous_small i.isOpen_range p x (mem_chainsInUnion R V f p i k
    x) h; obtain ⟨w, h⟩ := (mem_subordinateChains_iff R V f i.isEmbedding _).1 v; exact ⟨u, w, h⟩
 variable {V}
@@ -79,27 +80,27 @@ theorem excision (p : IsOpen V) (i : IsOpenEmbedding f) (k : range f ∪ V = Set
  · apply (ChainMap.inj_H _ _).mpr; intro x hx b; obtain ⟨x, rfl⟩ :=
    A.shortExact.sur n x; change B.quotientMap.f _ (pushforward R f n x) ∈
    B.quotientComplex.boundarySubmodule n at b; obtain ⟨u, q⟩ := B.relative_boundary_iff.mp b;
-   change Chains R Y (n+1) at u; change Chains R X n at x; let d :=
-   coverComplex R (range f) V; have h : d.quotientMap.f (n+1) u ∈ d.quotientComplex.Z (n+1) :=
+   change Chains R Y (n + 1) at u; change Chains R X n at x; let d :=
+   coverComplex R (range f) V; have h : d.quotientMap.f (n + 1) u ∈ d.quotientComplex.Z (n + 1) :=
    d.relative_cycle_iff.mpr ((mem_subordinateChains_iff R V f i.isEmbedding (boundary R n
    u)).mpr ⟨x, (supportedIn R V n).neg_mem_iff.mp (by rw [neg_sub]; exact q)⟩)
    obtain ⟨y, t, v⟩ := exists_relative_preimage R V f p i k u h; apply
      A.relative_boundary_iff.mpr; refine ⟨t, mem_preimage_support R f i.isEmbedding _ ?_⟩; have
-     l : boundary R n (u-boundary R (n+1) y-pushforward R f (n+1) t) ∈ supportedIn R V n :=
+     l : boundary R n (u - boundary R (n + 1) y - pushforward R f (n + 1) t) ∈ supportedIn R V n :=
      B.domain v
    -- bd notation
-   rw [map_sub,map_sub, show boundary R n (boundary R (n+1) y)=0 from (singularComplex R Y).sq n
+   rw [map_sub,map_sub, show boundary R n (boundary R (n + 1) y)=0 from (singularComplex R Y).sq n
      y] at l
-   change pushforward R f n (x-boundary R n t) ∈ _; rw [map_sub,
-     commutes_boundary]; change (pushforward R f n x-boundary R n u) ∈ _ at q; exact Eq.mp (by
+   change pushforward R f n (x - boundary R n t) ∈ _; rw [map_sub,
+     commutes_boundary]; change (pushforward R f n x - boundary R n u) ∈ _ at q; exact Eq.mp (by
      congr 1; abel) (Submodule.add_mem _ q l)
  apply (ChainMap.sur_H _ n).mpr; intro y t; obtain ⟨x, rfl⟩ := B.shortExact.sur _ y; change
    Chains R Y n at x; let C := coverComplex R (range f) V; have le_c : B ≤ C :=
    le_sup_right; have v : C.quotientMap.f n x ∈ C.quotientComplex.Z n := by
    erw [← Subcomplex.extend_quotient le_c]; exact (Subcomplex.extend le_c).cycles t
  obtain ⟨u, z, e⟩ := exists_relative_preimage R V f p i k x v; have h
-   : B.quotientMap.f n (pushforward R f n z) = B.quotientMap.f n x-B.quotientMap.f n
-   ((singularComplex R Y).d n u) := (show B.quotientMap.f n (x-boundary R n u)
+   : B.quotientMap.f n (pushforward R f n z) = B.quotientMap.f n x - B.quotientMap.f n
+   ((singularComplex R Y).d n u) := (show B.quotientMap.f n (x - boundary R n u)
    = _ from B.quotientMap_eq_iff.mpr e).symm.trans (map_sub (B.quotientMap.f n) x
    ((singularComplex R Y).d n u))
  have w : B.quotientMap.f n (pushforward R f n z) ∈ B.quotientComplex.Z n

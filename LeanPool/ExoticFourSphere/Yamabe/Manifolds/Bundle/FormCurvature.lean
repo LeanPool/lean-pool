@@ -97,11 +97,11 @@ lemma covariantExteriorWithin_transportWithin [RegularModel X 1] {P : VectorBund
   covariantExteriorWithin_map_of_parallel hx hs hP hQ hu
     covariantDerivativeWithin_transportWithin_zero hα
 
-local instance regular_two_as_sum [RegularModel X 2] : RegularModel X (1+1) :=
+local instance regular_two_as_sum [RegularModel X 2] : RegularModel X (1 + 1) :=
   inferInstanceAs (RegularModel X 2)
-local instance regular_three_as_sum [RegularModel X 3] : RegularModel X (1+1+1) :=
+local instance regular_three_as_sum [RegularModel X 3] : RegularModel X (1 + 1 + 1) :=
   inferInstanceAs (RegularModel X 3)
-local instance regular_three_as_succ [RegularModel X 3] : RegularModel X (2+1) :=
+local instance regular_three_as_succ [RegularModel X 3] : RegularModel X (2 + 1) :=
   inferInstanceAs (RegularModel X 3)
 
 section Square
@@ -122,10 +122,10 @@ lemma eventually_covariantExteriorWithin_frame (A : VectorConnection X U) (hs
                   hα.eventually (hP.forms p)] with y hy hP' hg' hα'
   exact covariantExteriorWithin_frame A hy hs hP'.1 hg' hα'
 
-@[aos, jet] lemma SmoothSectionWithin.covariantExteriorWithin [RegularModel X (n+1)]
-    (hα : (P.forms p).SmoothSectionWithin (n+1) α s x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
+@[aos, jet] lemma SmoothSectionWithin.covariantExteriorWithin [RegularModel X (n + 1)]
+    (hα : (P.forms p).SmoothSectionWithin (n + 1) α s x) (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.RegularWithin 1 s x) (hA : P.SmoothConnectionWithin n A s x) :
-    (P.forms (p+1)).SmoothSectionWithin n (P.covariantExteriorWithin A α s) s x := by
+    (P.forms (p + 1)).SmoothSectionWithin n (P.covariantExteriorWithin A α s) s x := by
   rw [smoothSectionWithin_form_frame_iff]
   have h := eventually_covariantExteriorWithin_frame A hs hP smoothFrameWithin_frame (hα.of_le
     le_add_self)

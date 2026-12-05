@@ -32,14 +32,14 @@ variable {X Y Z E F H : Type}
 
 section
 variable {x : X} {f : X → Y} {g h : Y → X}
-lemma InverseGerms.unique (a:InverseGerms f g x)(b:LeftInverseGerm f h x): g =ᶠ[𝓝 (f x)] h:=by
+lemma InverseGerms.unique (a : InverseGerms f g x) (b : LeftInverseGerm f h x) : g =ᶠ[𝓝 (f x)] h:=by
  have c := a.inverseSmoothAt.continuousAt.tendsto; rw [a.leftInverse_apply] at c
  filter_upwards [c.eventually b.leftInverseNear, a.rightInverseNear] with y i j
  exact i.symm.trans (congrArg h j)
 
 open Classical in
 /-- Differential of the local inverse. -/
-def inverseDifferential (f:X→Y)(x:X) : Ambient Y→L[ℝ]Ambient X:=
+def inverseDifferential (f : X→Y) (x : X) : Ambient Y→L[ℝ]Ambient X:=
  if h :∃ g, InverseGerms f g x then differential h.choose (f x) else 0
 
 lemma InverseGerms.inverseDifferential_eq (a : InverseGerms f g x) :
@@ -73,7 +73,7 @@ lemma LocalDiffeoAt.inv_flat {x : E} {f : E → F} (a : LocalDiffeoAt f x) :
  rw[a.inv_right, a.iso.self_apply_inverse, tangentProjection_apply_vector]
 
 lemma LocalDiffeoAt.inv_comp {b : Y → Z} (a : LocalDiffeoAt f x) (c : LocalDiffeoAt b (f x)) :
-    inverseDifferential (b∘f) x=inverseDifferential f x ∘L inverseDifferential b (f x):=by
+    inverseDifferential (b∘f) x = inverseDifferential f x ∘L inverseDifferential b (f x):=by
  obtain ⟨g, d⟩ := a.inverseGerms; obtain ⟨h, l⟩ := c.inverseGerms
  rw[d.inverseDifferential_eq, l.inverseDifferential_eq, (d.join l).inverseDifferential_eq]
  simp only [comp_apply]; rw[differential_comp l.inverseSmoothAt (g :=
@@ -82,27 +82,27 @@ end
 
 section
 /-- A thickening extends the immersion germ in the normal directions. -/
-structure ThickeningAt (j : X×E → Y) (f : X → Y) (x : X) : Prop where
+structure ThickeningAt (j : X × E → Y) (f : X → Y) (x : X) : Prop where
  localDiffeoAt : LocalDiffeoAt j (x, 0)
- agreesOnZero : (fun u=>j (u,0)) =ᶠ[𝓝 x] f
+ agreesOnZero : (fun u=>j (u, 0)) =ᶠ[𝓝 x] f
 
-variable {x : X} {f : X → Y} {j : X×E → Y}
+variable {x : X} {f : X → Y} {j : X × E → Y}
 namespace ThickeningAt
 variable (a : ThickeningAt j f x)
 include a
 lemma apply_zero : j (x, 0) = f x := a.agreesOnZero.eq_of_nhds
 lemma smoothAt : SmoothAt j (x, 0) := a.localDiffeoAt.smoothAt
-lemma same : localDim x+finrank ℝ E = localDim
+lemma same : localDim x + finrank ℝ E = localDim
     (f x) := by rw[←a.apply_zero,←a.localDiffeoAt.same, localDim_split, localDim_eq_finrank]
 lemma near : ∀ᶠu in 𝓝 x, ThickeningAt j f u:= by
  filter_upwards[((continuousAt_id.prodMk continuousAt_const).tendsto).eventually
    a.localDiffeoAt.near,
      eventually_eventually_nhds.2 a.agreesOnZero] with _ b c using ThickeningAt.mk b c
 
-lemma congrNear {k:X×E→Y} (e:k =ᶠ[𝓝 (x,0)] j): ThickeningAt k f x:=
+lemma congrNear {k : X×E→Y} (e : k =ᶠ[𝓝 (x, 0)] j) : ThickeningAt k f x:=
  ⟨a.localDiffeoAt.congrNear e, (e.comp_tendsto (continuousAt_id.prodMk
    continuousAt_const)).trans a.agreesOnZero⟩
-lemma first {g:X→Y} (e:f =ᶠ[𝓝 x] g): ThickeningAt j g x:=
+lemma first {g : X→Y} (e : f =ᶠ[𝓝 x] g) : ThickeningAt j g x:=
  ⟨a.localDiffeoAt, a.agreesOnZero.trans e⟩
 
 lemma immersionAt : ImmersionAt f x :=
@@ -111,11 +111,11 @@ lemma immersionAt : ImmersionAt f x :=
      a.localDiffeoAt.toImmersionAt).congrNear a.agreesOnZero.symm
 
 lemma join {r : Y → Z} (b : LocalDiffeoAt r (f x)) : ThickeningAt (r ∘ j) (r ∘ f) x :=
- ⟨a.localDiffeoAt.join (a.apply_zero.symm ▸ b), by filter_upwards[a.agreesOnZero] with _ i using
-   congrArg r i⟩
+ ⟨a.localDiffeoAt.join (a.apply_zero.symm ▸ b), by
+   filter_upwards [a.agreesOnZero] with _ i using congrArg r i⟩
 end ThickeningAt
 
-lemma thickeningAt_diffeoOn {K : Set X} (a :∀ x ∈ K, ThickeningAt j f x) (i : InjOn f K) :
+lemma thickeningAt_diffeoOn {K : Set X} (a : ∀ x ∈ K, ThickeningAt j f x) (i : InjOn f K) :
     DiffeoOn j (K ×ˢ {0}) := by
  refine ⟨?_,?_⟩
  · rintro ⟨x, _⟩ ⟨m, rfl⟩; exact (a x m).localDiffeoAt
@@ -123,23 +123,26 @@ lemma thickeningAt_diffeoOn {K : Set X} (a :∀ x ∈ K, ThickeningAt j f x) (i 
    rw[(a x m).apply_zero, (a y n).apply_zero] at q
    exact Prod.ext (i m n q) rfl
 
-def normalCoordinate (j:X×E→Y)(x:X): Ambient Y→L[ℝ] E:= .snd ℝ _ E ∘L inverseDifferential j (x,0)
-lemma normalCoordinate_eq (j : X×E → Y) (x : X) (v : Ambient Y) : normalCoordinate j x v =
+/-- Normal coordinate defined by `.snd ℝ _ E ∘L inverseDifferential j (x,0)`. -/
+def normalCoordinate (j : X × E → Y) (x : X) : Ambient Y →L[ℝ] E :=
+  .snd ℝ _ E ∘L inverseDifferential j (x, 0)
+lemma normalCoordinate_eq (j : X × E → Y) (x : X) (v : Ambient Y) : normalCoordinate j x v =
     (inverseDifferential j (x, 0) v).2 := rfl
-def verticalDifferential (j:X×E→Y)(x:X): E→L[ℝ] Ambient Y:=differential (fun u=> j (x,u)) 0
+/-- Vertical differential defined by `differential (fun u=> j (x,u)) 0`. -/
+def verticalDifferential (j : X×E→Y) (x : X) : E→L[ℝ] Ambient Y:=differential (fun u=> j (x,u)) 0
 lemma verticalDifferential_eq (s : SmoothAt j (x, 0)) (v : E) :
     verticalDifferential j x v = differential j (x, 0) (0, v) := differential_apply_right s v
 
 namespace ThickeningAt
 variable (a : ThickeningAt j f x)
 include a
-lemma der (v : Ambient (X×E)) : differential j
+lemma der (v : Ambient (X × E)) : differential j
     (x, 0) v = differential f x v.1 + verticalDifferential j x v.2 := by
  rw[differential_apply_sum a.smoothAt, differential_congrNear a.agreesOnZero]; rfl
 lemma normalCoordinate_tangentProjection (v : Ambient Y) : normalCoordinate j x
     (tangentProjection (f x) v) = normalCoordinate j x v := by
  rw[normalCoordinate_eq,←a.apply_zero, a.localDiffeoAt.inv_tangentProjection]; rfl
-lemma normalCoordinate_differential (v : Ambient (X×E)) : normalCoordinate j x
+lemma normalCoordinate_differential (v : Ambient (X × E)) : normalCoordinate j x
     (differential j (x, 0) v) = v.2 := by
  rw [normalCoordinate_eq, a.localDiffeoAt.inv_left, tangentProjection_mk]; exact
    tangentProjection_apply_vector ..
@@ -162,12 +165,12 @@ lemma SmoothAt.verticalDifferential_smoothAt (s : SmoothAt j (x, 0)) : SmoothAt
     (verticalDifferential j) x :=
  s.d_right_smoothAt.left
 
-variable {k : X×F → Y}
+variable {k : X × F → Y}
 
 /-- Normal coordinates in k of the vertical vectors of j. -/
-def frameTransition (j:X×E→Y)(k:X×F→Y)(x:X):
+def frameTransition (j : X×E→Y) (k : X×F→Y) (x : X) :
     E→L[ℝ] F:=normalCoordinate k x ∘L verticalDifferential j x
-lemma frameTransition_eq (j : X×E → Y) (k : X×F → Y) (x : X) (v : E) :
+lemma frameTransition_eq (j : X × E → Y) (k : X × F → Y) (x : X) (v : E) :
     frameTransition j k x v = normalCoordinate k x (verticalDifferential j x v) := rfl
 
 namespace ThickeningAt
@@ -189,12 +192,12 @@ lemma frameTransition_normalCoordinate (v : Ambient Y) :
    b.normalCoordinate_base, a.normalCoordinate_verticalDifferential]
  simp only [zero_add]; rfl
 
-lemma frameTransition_vert {l : X×H → Y} (v : H) :
+lemma frameTransition_vert {l : X × H → Y} (v : H) :
     frameTransition j k x (frameTransition l j x v) = frameTransition l k x v :=
       a.frameTransition_normalCoordinate b _
 
-lemma frameTransition_comp (l : X×H → Y) :
-    frameTransition j k x ∘L frameTransition l j x=frameTransition l k
+lemma frameTransition_comp (l : X × H → Y) :
+    frameTransition j k x ∘L frameTransition l j x = frameTransition l k
       x:=ContinuousLinearMap.ext (a.frameTransition_vert b)
 
 lemma frameTransition_dual (v : F) : frameTransition j k x (frameTransition k j x v) = v :=
@@ -210,7 +213,7 @@ lemma frameTransition_inverse :
    (((a.invert b).self_apply_inverse _).trans (a.frameTransition_dual b v).symm)
 
 omit b
-lemma relative (s:SmoothAt k (x,0))(e:(fun u=>k (u,0)) =ᶠ[𝓝 x] f)
+lemma relative (s : SmoothAt k (x, 0)) (e : (fun u => k (u, 0)) =ᶠ[𝓝 x] f)
     (h : (frameTransition k j x).IsInvertible) : ThickeningAt k f x := by
  obtain ⟨d, t⟩ := h
  refine ⟨ImmersionAt.localDiffeoAt_of_dim_eq ⟨s,?_⟩ (by

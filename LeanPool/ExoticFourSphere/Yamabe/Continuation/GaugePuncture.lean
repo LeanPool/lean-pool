@@ -98,6 +98,7 @@ public structure EvaluationModel (b : X)
   ext : ∀ {s t}, (∀ x, ev x s = ev x t) → s = t
   /-- Val of `EvaluationModel`, of type `X → D →ₗ[ℝ] A`. -/
   val : X → D →ₗ[ℝ] A
+  /-- The `ρ` component of `EvaluationModel`, with type `C(G, A)`. -/
   ρ : C(G, A)
   /-- Encode of `EvaluationModel`, of type `C(S, D)`. -/
   encode : C(S, D)

@@ -25,6 +25,10 @@ variable {X Y Z S E : Type}
  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+/--
+The transverse coincidence with `sameImage`, `smoothLeft`, `smoothRight`,
+`surjectiveDifference`.
+-/
 structure TransverseCoincidence (f g : X → Y) (x : X) : Prop where
  sameImage : f x = g x
  smoothLeft : SmoothAt f x
@@ -66,7 +70,7 @@ lemma TransverseCoincidence.recover (a : TransverseCoincidence (h ∘ f) (h ∘ 
 
 lemma transverseCoincidence_euclid {f g : X → E} (a : SmoothAt f x) (b : SmoothAt g x)
     (e : f x = g x) :
-    TransverseCoincidence f g x ↔ SurjectiveDifferential (fun u => f u-g u) x := by
+    TransverseCoincidence f g x ↔ SurjectiveDifferential (fun u => f u - g u) x := by
  constructor
  · intro d w m
    obtain ⟨v, t⟩ := d.surjectiveDifference w (mem_tangentSpace_vector ..)

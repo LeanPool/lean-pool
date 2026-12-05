@@ -88,7 +88,7 @@ private theorem lap_eq {a b w : Fin 3 → Tor3 → R}
     zero_add]
 
 omit [NormedAlgebra ℝ R] in
-private theorem bound {a b : R} {δ : ℝ} (ha : ‖a‖ ≤ δ/2) (hb : ‖b‖ ≤ δ/2) (x : R) :
+private theorem bound {a b : R} {δ : ℝ} (ha : ‖a‖ ≤ δ / 2) (hb : ‖b‖ ≤ δ / 2) (x : R) :
     ‖x*a - b*x‖ ≤ δ * ‖x‖ := by
   calc
     _ ≤ ‖x‖ * ‖a‖ + ‖b‖ * ‖x‖ :=
@@ -99,7 +99,7 @@ private theorem bound {a b : R} {δ : ℝ} (ha : ‖a‖ ≤ δ/2) (hb : ‖b‖
 theorem div_iff {δ : ℝ} (hgap : Gap c δ) (a b w : Fin 3 → Tor3 → R)
     (ha : ∀ i, Smooth 1 (a i)) (hb : ∀ i, Smooth 1 (b i)) (hw : ∀ i, Smooth 1 (w i))
     (ha0 : ∀ y, div c a y = 0) (hb0 : ∀ y, div c b y = 0)
-    (haδ : ∀ i y, ‖a i y‖ ≤ δ/2) (hbδ : ∀ i y, ‖b i y‖ ≤ δ/2)
+    (haδ : ∀ i y, ‖a i y‖ ≤ δ / 2) (hbδ : ∀ i y, ‖b i y‖ ≤ δ / 2)
     (hQ : Smooth 1 Q)
     (h : ∀ i y, D c i Q y = Q y * a i y - b i y * Q y - w i y) :
     (∀ y, div c w y = 0) ↔ ∀ i y, D c i Q y = 0 := by

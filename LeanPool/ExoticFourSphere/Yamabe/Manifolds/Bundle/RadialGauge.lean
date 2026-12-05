@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 
+import Mathlib.Analysis.Calculus.Deriv.AffineMap
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.TransportDependence
 public import Mathlib.Analysis.Convex.Star
 import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Smooth.Operations
@@ -62,7 +63,7 @@ theorem SmoothBundleMapOn.smoothFrameOn_fixed
   simpa only [mul_one] using hf.act h₀
 
 theorem SmoothConnectionOn.smoothFrameOn_radial (hA : P.SmoothConnectionOn n A s)
-    (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n+1) s) (hc : StarConvex ℝ c s) :
+    (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n + 1) s) (hc : StarConvex ℝ c s) :
     P.SmoothFrameOn n (P.radial A c) s := by
   have h := hA.smoothBundleMapOn_parallelTransport (S := s) (γ := fun x =>
     AffineMap.lineMap c x) hs hP
@@ -96,7 +97,7 @@ theorem AdmissiblePath.horizontal_radial
     (fun _ ht => h.radial_lineMap ht) (fun _ _ => rfl)
 
 theorem SmoothConnectionOn.potentialWithin_radial (hA : P.SmoothConnectionOn n A s)
-    (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n+1) s) (hc : StarConvex ℝ c s)
+    (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n + 1) s) (hc : StarConvex ℝ c s)
     (hn : 1 ≤ n) (hx : x ∈ s) :
     P.potentialWithin (P.radial A c) A s x (x - c) = 0 := by
   let δ : ℝ → E := AffineMap.lineMap c x

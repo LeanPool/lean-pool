@@ -40,6 +40,10 @@ def RealizesCharacter {α : Type} (w : α → U) (src : α → (E ≃L[ℝ] E))
     (∀ t y, tgt t y = τ (w t) y) ∧
     (∀ (r : ℝ) u x, sig (r • unitVec u) x = r • τ (negSpin u) (b x))
 
+/--
+The model character condition
+`RealizesCharacter clutch m.sourceAction m.targetAction m.symbol χ`.
+-/
 def ModelCharacter (m : SymbolModel E F) (χ : U → ℝ) : Prop :=
   RealizesCharacter clutch m.sourceAction m.targetAction m.symbol χ
 
@@ -111,6 +115,7 @@ local notation "tr" => LinearMap.trace ℝ _
 
 variable (k : K)
 
+/-- Lift defined by `CoveringGaugeGroup.mk (fun i => ev (k i) g) 1`. -/
 def lift (g : U) : CoveringGaugeGroup := CoveringGaugeGroup.mk (fun i => ev (k i) g) 1
 
 def together (g : U) : SpinGaugeGroup :=
@@ -166,6 +171,7 @@ lemma rep_ss : Representation.IsSemisimpleRepresentation (rep k r) := by
   · intro g
     exact r.adj.iso' _
 
+/-- The base used in `Character`, with type `E ≃L[ℝ] F`. -/
 def base : E ≃L[ℝ] F :=
   .equivOfInverse (r.σ (unitVec 1)) (-r.ς (unitVec 1))
     (fun _ => by simp [r.cliff _])

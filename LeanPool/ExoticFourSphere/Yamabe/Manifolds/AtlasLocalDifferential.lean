@@ -49,6 +49,7 @@ theorem diff_right :
     Function.RightInverse (diffWithin g t (f x)) (diffWithin f s x) := by
   simpa only [Function.RightInverse, Function.LeftInverse, h.eq] using h.symm.diff_left ht
 
+/-- The diff equiv used in `LocalInverseWithin`, with type `E ≃L[ℝ] F`. -/
 def diffEquiv : E ≃L[ℝ] F :=
   ContinuousLinearEquiv.equivOfInverse' (diffWithin f s x) (diffWithin g t (f x))
     (ContinuousLinearMap.ext (h.diff_right ht))
@@ -70,6 +71,7 @@ namespace LocalInverseAt
 variable (h : LocalInverseAt 1 f g x)
 include h
 
+/-- The diff equiv used in `LocalInverseAt`, with type `E ≃L[ℝ] F`. -/
 def diffEquiv : E ≃L[ℝ] F :=
   h.localInverseWithin.diffEquiv (uniqueDiffOnLeaves_univ x trivial) (uniqueDiffOnLeaves_univ (f
     x) trivial)

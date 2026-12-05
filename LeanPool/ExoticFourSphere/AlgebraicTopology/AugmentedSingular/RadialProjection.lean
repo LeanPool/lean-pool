@@ -34,7 +34,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {S : Set E} {p : E}
 variable (r : ℝ) (P : p ∈ S)
 
-def displacement (x : Punct p) := x.1-p
+/-- Displacement defined by `x.1 - p`. -/
+def displacement (x : Punct p) := x.1 - p
 omit [NormedSpace ℝ E] in
 lemma continuous_displacement : Continuous (fun x : Punct p => displacement x) :=
     continuous_subtype_val.sub continuous_const
@@ -42,7 +43,8 @@ omit [NormedSpace ℝ E] in
 lemma norm_displacement_pos (x : Punct p) : 0<‖displacement x‖ :=
     norm_pos_iff.mpr (sub_ne_zero.mpr x.2)
 
-def radialPush (a : ℝ) (x : Punct p) := p+(1+a*r/‖displacement x‖) • displacement x
+/-- Radial push defined by `p+(1 + a*r/‖displacement x‖) • displacement x`. -/
+def radialPush (a : ℝ) (x : Punct p) := p+(1 + a*r/‖displacement x‖) • displacement x
 lemma continuous_radialPush : Continuous (fun w : I × Punct p => radialPush r w.1 w.2) := by
   unfold radialPush; apply Continuous.add continuous_const
   exact Continuous.smul (continuous_const.add (Continuous.div (f := fun w : I × Punct p =>
@@ -78,11 +80,11 @@ def retreat : C(Punct p,↥(Sᶜ)) := ⟨fun x => ⟨radialPush r 1 x, radialPus
 include G P K in
 lemma radialPush_notMem (x : Punct p) (hx : x.val ∉ S) (t : I) : radialPush r t x ∉ S :=
   fun p1 => by
-  let a := 1+t.val*r/‖displacement x‖
+  let a := 1 + t.val*r/‖displacement x‖
   have E : (1 : ℝ) ≤ a := le_add_of_nonneg_right (div_nonneg (mul_nonneg t.2.1 G) (norm_nonneg _))
   have A := lt_of_lt_of_le (by norm_num : (0 : ℝ)<1) E
-  have W : x.val = (1-a⁻¹) • p+a⁻¹ • radialPush r t x := by
-    rw [show radialPush r t x = p+a • (x.val-p) from rfl, smul_add, smul_smul,
+  have W : x.val = (1 - a⁻¹) • p + a⁻¹ • radialPush r t x := by
+    rw [show radialPush r t x = p + a • (x.val - p) from rfl, smul_add, smul_smul,
       inv_mul_cancel₀ A.ne', sub_smul, one_smul, one_smul]; abel
   exact hx (by rw [W]; exact K P p1 (sub_nonneg.mpr (inv_le_one_of_one_le₀ E)) (inv_pos.mpr
     A).le (sub_add_cancel ..))

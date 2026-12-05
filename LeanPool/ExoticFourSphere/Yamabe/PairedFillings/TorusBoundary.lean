@@ -35,6 +35,7 @@ structure PairedFillings where
   orientation : ∀ p, Orientation (filling p)
   /-- Exterior collar of `PairedFillings`, of type `Tube exterior Tor3`. -/
   exteriorCollar : Tube exterior Tor3
+  /-- The glue of `PairedFillings`, with type `Glue exterior DiskBundle (filling p) Tor3`. -/
   glue (p : Slope) : Glue exterior DiskBundle (filling p) Tor3
   compact_exterior : CompactSpace exterior
   connected_exterior : ConnectedSpace exterior

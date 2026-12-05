@@ -183,7 +183,7 @@ private lemma recover
       (u z.1).eval (torusQuotient (t z.2)) = f z.1 z.2)
     (hgrad : ∀ᶠ z in 𝓝[insert p s] p ×ˢ 𝓝 x,
       (g z.1).eval (torusQuotient (t z.2)) = (diff (f z.1) z.2).comp (R z.2)) :
-    ∃ w : P → Modes ι E ((m+1 : ℕ) : ℝ), SmoothWithin n w s p ∧
+    ∃ w : P → Modes ι E ((m + 1 : ℕ) : ℝ), SmoothWithin n w s p ∧
       ∀ᶠ z in 𝓝[insert p s] p ×ˢ 𝓝 x, (w z.1).eval (torusQuotient (t z.2)) = f z.1 z.2 := by
   obtain ⟨S, hS, V, hV, h⟩ := mem_prod_iff.mp (hval.and hgrad)
   have hU : ∀ᶠ z in 𝓝[{z | 0 ≤ L z}] (t x), ∀ q ∈ S,
@@ -207,7 +207,7 @@ private lemma step (e : D ≃L[ℝ] (ι → ℝ)) (hι : Fintype.card ι ≤ 4)
     (h : MixedRegularityWithin n m f s p x)
     (hd : ((tangentBundle X).hom (1 : VectorBundle X E)).MixedSectionWithin n m (fun q =>
       diff (f q)) s p x) :
-    MixedRegularityWithin n (m+1) f s p x := by
+    MixedRegularityWithin n (m + 1) f s p x := by
   obtain ⟨t, L, ht, hbij, hL, B, hB, hR⟩ := chart e x
   have hc : SmoothAt ⊤ (torusQuotient ∘ t) x := smooth_torusQuotient.smoothAt.comp ht
   have hb : Function.Bijective (diff (torusQuotient ∘ t) x) := by
@@ -231,7 +231,7 @@ public lemma gain
     (h : MixedRegularityWithin n m f s p x)
     (hd : ((tangentBundle X).hom (1 : VectorBundle X E)).MixedSectionWithin n m (fun q =>
       diff (f q)) s p x) :
-    MixedRegularityWithin n (m+1) f s p x :=
+    MixedRegularityWithin n (m + 1) f s p x :=
   step ((Module.finBasis ℝ D).equivFun.toContinuousLinearEquiv) (by simpa using
     dimension_le_four D) h hd
 

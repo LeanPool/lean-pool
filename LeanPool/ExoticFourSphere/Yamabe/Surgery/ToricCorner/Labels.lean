@@ -24,6 +24,7 @@ inductive PitchClass
 | deep | ordinary | special
 deriving DecidableEq
 
+/-- The bend with `neg`. -/
 inductive Bend
 | neg | zero | pos
 deriving DecidableEq
@@ -81,6 +82,7 @@ structure Sector where
   y : Ray
   /-- Frame of `Sector`, of type `Matrix (Fin 2) (Fin 2) ℤ`. -/
   frame : Matrix (Fin 2) (Fin 2) ℤ
+  /-- The exceptional of `Sector`, with type `Bool := false`. -/
   exceptional : Bool := false
 
 /-- The transition across x=0 to the adjacent quadrant, in corresponding
@@ -103,6 +105,7 @@ def Sector.swap (s : Sector) : Sector := ⟨s.y,s.x,s.frame * switchZ,s.exceptio
 noncomputable def Sector.basis (s : Sector) : Matrix (Fin 2) (Fin 2) ℝ :=
   .of fun i j => s.frame i j
 
+/-- The valid with `x`, `y`, `deep_x_of_special_y`, `deep_y_of_special_x`, `exceptionalX`. -/
 structure Sector.Valid (s : Sector) : Prop where
   x : s.x.Valid
   y : s.y.Valid
@@ -113,10 +116,12 @@ structure Sector.Valid (s : Sector) : Prop where
   small : ∀ i j, |s.frame i j| ≤ 3
   det : |s.frame 0 0 * s.frame 1 1 - s.frame 0 1 * s.frame 1 0| = 1
 
+/-- The match with `ray`, `frame`. -/
 structure Sector.Match (s t : Sector) : Prop where
   ray : t.x = s.x.rev
   frame : t.frame * s.x.seam.bend.crossZ = s.frame
 
+/-- The fits with `ray`, `exceptional`, `frame`. -/
 structure Sector.Fits (s t : Sector) : Prop where
   ray : t.x = s.x.rev
   exceptional : t.exceptional = s.exceptional

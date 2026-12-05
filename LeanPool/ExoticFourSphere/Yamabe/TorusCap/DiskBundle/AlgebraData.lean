@@ -55,11 +55,12 @@ lemma Radial.d2_apply (d : Radial) (v) : d.d2 v = d.frame (v.1 / 2, v.2) := by
 end DiskBundle
 open DiskBundle
 
+/-- The rotation identities with `rotCos_zero`, `rotSin_zero`. -/
 structure DiskBundle.RotationIdentities : Prop where
   rotCos_coe (t : ℝ) : rotCos t = Real.cos (2 * π * t)
   rotSin_coe (t : ℝ) : rotSin t = Real.sin (2 * π * t)
-  rotCos_add (u v) : rotCos (u+v) = rotCos u * rotCos v - rotSin u * rotSin v
-  rotSin_add (u v) : rotSin (u+v) = rotSin u * rotCos v + rotCos u * rotSin v
+  rotCos_add (u v) : rotCos (u + v) = rotCos u * rotCos v - rotSin u * rotSin v
+  rotSin_add (u v) : rotSin (u + v) = rotSin u * rotCos v + rotCos u * rotSin v
   rotCos_neg (u) : rotCos (-u) = rotCos u
   rotSin_neg (u) : rotSin (-u) = -rotSin u
   rotCos_zero : rotCos 0 = 1
@@ -72,18 +73,19 @@ structure DiskBundle.RotationIdentities : Prop where
   val_rot12SO (u x) : SO4.val (rot12SO u) x = rot12 u x
   det_rot01 (u) : (rot01 u).det = 1
   det_rot12 (u) : (rot12 u).det = 1
-  rot01_add (u v) : rot01 (u+v) = rot01 u * rot01 v
-  rot12_add (u v) : rot12 (u+v) = rot12 u * rot12 v
+  rot01_add (u v) : rot01 (u + v) = rot01 u * rot01 v
+  rot12_add (u v) : rot12 (u + v) = rot12 u * rot12 v
   rot01SO_zero : rot01SO 0 = 1
   rot12SO_zero : rot12SO 0 = 1
-  rot01SO_add (u v) : rot01SO (u+v) = rot01SO u * rot01SO v
-  rot12SO_add (u v) : rot12SO (u+v) = rot12SO u * rot12SO v
+  rot01SO_add (u v) : rot01SO (u + v) = rot01SO u * rot01SO v
+  rot12SO_add (u v) : rot12SO (u + v) = rot12SO u * rot12SO v
   rot01SO_neg (u) : rot01SO (-u) = (rot01SO u)⁻¹
   rot12SO_neg (u) : rot12SO (-u) = (rot12SO u)⁻¹
   rot_old : rot .old = 1
   firstPlaneGenerator_rot (u x) : firstPlaneGenerator (rot01 u x) = rot01 u (firstPlaneGenerator x)
   area01_rot (u x y) : area01 (rot01 u x) (rot01 u y) = area01 x y
 
+/-- The profile bounds with `secondLongitudeLength_pos`. -/
 structure DiskBundle.ProfileBounds : Prop where
   meridianLength_pos (p) : 0 < meridianLength p
   firstLongitudeLength_pos (p) : 0 < firstLongitudeLength p

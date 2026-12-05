@@ -49,7 +49,7 @@ private theorem rotation {z w : ℂ} {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1)
   · apply nonneg_of_mul_nonneg_right _ (sub_pos.mpr hlt)
     calc (0:ℝ) ≤ t * Complex.normSq w := mul_nonneg ht.1 (Complex.normSq_nonneg w)
       _ = (t • (Complex.normSq w : ℂ)).re := by simp
-      _ = ((1-t) • (w * z)).re := by
+      _ = ((1 - t) • (w * z)).re := by
             rw [← Complex.mul_conj, ← mul_smul_comm, ← h, mul_smul_comm]
       _ = _ := by simp
 
@@ -80,6 +80,7 @@ section
 
 variable (j : Fin n)
 
+/-- The smooth within at is `((x.1.1, fun i => if i = j then x.2 else x.1.2 i), x.1.2 j)`. -/
 def smoothWithinAt (x : Target Y n) : Target Y n :=
   ((x.1.1, fun i => if i = j then x.2 else x.1.2 i), x.1.2 j)
 
@@ -168,9 +169,11 @@ variable (D : Fin (n + 1) → Option ℕ) (B : Fin n → Option ℕ) (k : Fin (n
 def Left : Prop :=
   ∀ i : Fin n, i.val + 1 = k.val → B i = some 0
 
+/-- The right condition `∀ j : Fin n, j.val = k.val → B j = some 0`. -/
 def Right : Prop :=
   ∀ j : Fin n, j.val = k.val → B j = some 0
 
+/-- The rule with `slot`, `left`, `right`. -/
 structure Rule : Prop where
   none_left (i : Fin n) (hi : i.val + 1 = k.val) : D k = none ↔ B i = none
   none_right (j : Fin n) (hj : j.val = k.val) : D k = none ↔ B j = none
@@ -196,7 +199,7 @@ theorem zero_at (hr : ∀ k, Rule D B k) (i : Fin (n + 1))
   have l : ∀ k, k.val ≤ i.val → Left B k := by
     apply Fin.induction
     · intro _ _ _
-      have : (0 : Fin (n+1)).val = 0 := rfl
+      have : (0 : Fin (n + 1)).val = 0 := rfl
       omega
     · intro k ih hk j hj
       have h1 : k.castSucc.val = k.val := rfl

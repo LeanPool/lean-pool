@@ -31,10 +31,14 @@ abbrev attachingRegion (E F : Type) [NormedAddCommGroup E] [NormedAddCommGroup F
 abbrev commonBoundary (E F : Type) [NormedAddCommGroup E] [NormedAddCommGroup F] :=
     unitSphere E × unitSphere F
 
+/-- Attaching edge defined by `(z.1, sphereToDisk z.2)`. -/
 def attachingEdge (z : commonBoundary E F) : attachingRegion E F := (z.1, sphereToDisk z.2)
+/-- Abbreviation for `attachingEdge z.swap`. -/
 abbrev beltEdge (z : commonBoundary E F) := attachingEdge z.swap
 
+/-- Attaching face defined by `(sphereToDisk z.1, z.2)`. -/
 def attachingFace (z : attachingRegion E F) : handleBlock E F := (sphereToDisk z.1, z.2)
+/-- Abbreviation for `(attachingFace z).swap`. -/
 abbrev beltFace (z : attachingRegion F E) := (attachingFace z).swap
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [InnerProductSpace ℝ F] [FiniteDimensional ℝ
@@ -79,6 +83,7 @@ The enlarged handle is again the same disk product. -/
 def faceCollar (z : attachingRegion E F × timeParameter) : handleBlock E F :=
   (radialCollar (z.1.1, z.2), z.1.2)
 
+/-- The half block is `(halveRadius z.1, z.2)`. -/
 def halfBlock (z : handleBlock E F) : handleBlock E F :=
   (halveRadius z.1, z.2)
 

@@ -49,6 +49,7 @@ theorem smooth_lin_apply : Smooth ⊤ (fun p : G × E => ρ.lin p.1 p.2) := by
 
 variable [LieGroup G]
 
+/-- The d l is `(fderiv ℝ (fun ξ => (ρ.lin (Lie.exp G ξ) : E →L[ℝ] E)) 0).flip`. -/
 def dL : E →L[ℝ] Lie G →L[ℝ] E :=
   (fderiv ℝ (fun ξ => (ρ.lin (Lie.exp G ξ) : E →L[ℝ] E)) 0).flip
 
@@ -82,10 +83,10 @@ namespace AffineAction
 variable (a : AffineAction G E)
 
 theorem act_sub_act (g : G) (x y : E) :
-    a.act g x - a.act g y = a.lin g (x-y) := by simp [act]
+    a.act g x - a.act g y = a.lin g (x - y) := by simp [act]
 
 theorem act_add (g : G) (x v : E) :
-    a.act g (x+v) = a.act g x + a.lin g v := by
+    a.act g (x + v) = a.act g x + a.lin g v := by
   simp only [act, map_add]
   exact add_right_comm _ _ _
 
@@ -109,9 +110,9 @@ theorem hasFDerivAt_velocity (x : E) :
     x))))).differentiable
     (by simp) 0).hasFDerivAt
 
-theorem velocity_sub (x y : E) : a.velocity x - a.velocity y = a.d (x-y) := by
+theorem velocity_sub (x y : E) : a.velocity x - a.velocity y = a.d (x - y) := by
   have h := (a.hasFDerivAt_velocity x).sub (a.hasFDerivAt_velocity y)
-  exact h.unique ((a.hasFDerivAt_d (x-y)).congr_of_eventuallyEq
+  exact h.unique ((a.hasFDerivAt_d (x - y)).congr_of_eventuallyEq
     (Eventually.of_forall fun _ => a.act_sub_act _ _ _))
 
 theorem Regular.compact_velocity_sub {a : AffineAction G E} (ha : a.Regular) (x y : E) :
@@ -175,11 +176,11 @@ theorem compact_velocity_sub (ha : a.toSmoothRepresentation.CompactDerivative) (
   rw [a.velocity_sub]
   exact ha _
 
-theorem velocity_add (x v : E) : a.velocity (x+v) = a.velocity x + a.d v := by
+theorem velocity_add (x v : E) : a.velocity (x + v) = a.velocity x + a.d v := by
   rw [add_comm, add_comm (a.velocity x), ← sub_eq_iff_eq_add, velocity_sub, add_sub_cancel_right]
 
 theorem velocity_line (x y : E) (s : ℝ) :
-    a.velocity ((1-s) • x + s • y) = (1-s) • a.velocity x + s • a.velocity y := by
+    a.velocity ((1 - s) • x + s • y) = (1 - s) • a.velocity x + s • a.velocity y := by
   rw [sub_smul, one_smul, sub_add_eq_add_sub, add_sub_assoc, ← smul_sub,
     velocity_add, ← SmoothRepresentation.dL_apply, map_smul, SmoothRepresentation.dL_apply,
       ← velocity_sub,

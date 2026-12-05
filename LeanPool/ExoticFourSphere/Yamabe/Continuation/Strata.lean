@@ -51,22 +51,23 @@ variable {P : Bundle X SO4} (r : RoundGeometry P) (q : ℝ → Equation X)
 
 @[expose]
 def L (k : NegativeCharge) : EquationLayer (Source P) where
-  G := SobolevGaugeGroup (r.canonical k.val) (gaugeOrder+2)
-  X := ConfigurationSpace (r.canonical k.val) (gaugeOrder+1)
+  G := SobolevGaugeGroup (r.canonical k.val) (gaugeOrder + 2)
+  X := ConfigurationSpace (r.canonical k.val) (gaugeOrder + 1)
   Y := OutputSpace (r.canonical k.val) gaugeOrder
-  a := configurationAction (r.canonical k.val) (gaugeOrder+1)
+  a := configurationAction (r.canonical k.val) (gaugeOrder + 1)
   b := outputRepresentation (r.canonical k.val) gaugeOrder
   d := k.expectedDimension
   f t := monopoleMap (r.canonical k.val) (q t) gaugeOrder
   probe σ t := σ.configurationOperator (q t) (r.canonical k.val) gaugeOrder
-  U := freeLocus (r.canonical k.val) (gaugeOrder+1)
+  U := freeLocus (r.canonical k.val) (gaugeOrder + 1)
 
 /-- Region with trilinear spinor nonzero as a section; has two strata. -/
 @[expose]
-def T (k : NegativeCharge) : Set (L r q k).X := trilinearLocus (r.canonical k.val) (gaugeOrder+1)
+def T (k : NegativeCharge) : Set (L r q k).X := trilinearLocus (r.canonical k.val) (gaugeOrder + 1)
 
 variable {r q} (c : Compactification r q gaugeOrder)
 
+/-- Observation defined by `c.obs k.val`. -/
 def observation (k : NegativeCharge) : (L r q k).a.OrbitSpace → ℕ → ℝ := c.obs k.val
 
 variable (s : ParameterStage (Source P))

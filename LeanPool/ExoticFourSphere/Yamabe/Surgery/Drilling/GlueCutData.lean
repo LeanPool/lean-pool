@@ -108,6 +108,7 @@ def cutDom : Set (ℝ × Tor3) := Ioo (-(1/4)) (1/4) ×ˢ univ
 theorem cut_pos {v} (hv : v ∈ cutDom) : 0 < (DiskBundle.reverseRadius v).1 :=
   sub_pos.mpr (hv.1.2.trans (by norm_num))
 
+/-- The cut coords used in `CornerGluing`, with type `ℝ × Tor3 → AmbientCapPoint`. -/
 def cutCoords (p : Slope) : ℝ × Tor3 → AmbientCapPoint :=
     DiskBundle.markedPolar p ∘ DiskBundle.reverseRadius
 

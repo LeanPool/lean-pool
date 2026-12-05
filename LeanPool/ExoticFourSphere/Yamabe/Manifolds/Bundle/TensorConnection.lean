@@ -176,7 +176,8 @@ theorem covariantDerivativeWithin_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves 
       (fun y => (((P.hom Q).frame x y).symm (a y)) ((P.frame x y).symm (v y))) by
         funext y; simp,
     add_apply, diffWithin_clm_apply_apply hx hs ha hv]
-  simp [hP, hQ, VectorConnection.hom_apply]
+  rw [VectorConnection.hom_apply A B x z (a x)]
+  simp [hP, hQ]
   abel
 
 /-- Test connection equations on Hom bundles by applying regular sections. -/
@@ -206,7 +207,9 @@ theorem covariantDerivativeWithin_id :
       fun _ => ContinuousLinearMap.id ℝ V := by
     ext; simp
   rw [covariantDerivativeWithin, this, diffWithin_const]
-  ext; simp [VectorConnection.hom_apply]
+  ext z w
+  rw [VectorConnection.hom_apply A A x z (ContinuousLinearMap.id ℝ V)]
+  simp
 
 theorem covariantDerivativeWithin_comp (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.frame x x = 1) (hQ : Q.frame x x = 1) (hR : R.frame x x = 1)

@@ -45,6 +45,7 @@ def ShearLaw (d s : ℝ) (w : Pair → SignedCalibration (TangentFiber Pair)) (z
   SignedCalibration.FrameIdentities w (shearFrameE d s) (shearFrameF d s) (fun y =>
     ToricCorner.alpha (ToricCorner.momentum y)) z
 
+/-- The source conditions with `ok`. -/
 structure SourceConditions (e : Seam) (w : Panels) (B : ℝ) : Prop where
   ok : CollarConditions w B
   shear_cuff (i : Fin 3) {z : Pair} :

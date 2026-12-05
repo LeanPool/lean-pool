@@ -27,7 +27,7 @@ lemma block_muScale (s t : ℝ) (x : Modes (Fin 3) E s) (k) :
     Modes.block k (muScale s t x) = (mu k ^ (s - t)) • Modes.block k x := by
   apply CoefficientPair.ext <;> simp [coef_muScale]
 
-lemma block_muDrop (m) (x : Trace (m+1) E) (k) :
+lemma block_muDrop (m) (x : Trace (m + 1) E) (k) :
     Modes.block k (muDrop m x) = mu k • Modes.block k x := by
   apply CoefficientPair.ext <;> simp [coef_muDrop]
 

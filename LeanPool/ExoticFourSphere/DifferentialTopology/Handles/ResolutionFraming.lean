@@ -19,6 +19,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Complementary disk defined by `openHemisphereᶜ`. -/
 def complementaryDisk := openHemisphereᶜ
 lemma complementaryDisk_eq :
     complementaryDisk = splitSphere.reflect.stereographic '' closedUnitDisk := by
@@ -89,6 +90,7 @@ lemma HandleSites.exterior_thickening (a:EmbeddingOn g univ)
  filter_upwards [t, continuous_fst.continuousAt.eventually (d x m).leftInverseNear] with s a b3
  exact a.trans (congrArg j (Prod.ext b3 rfl))
 
+/-- The condition `∀ x ∈ unitCircleSet, ThickeningAt (w ∘ C.outletChart p .first 1) h x`. -/
 def HasFramedRim (C : HandleSites) (p : ScaledDisk) (w : C.ambientSurface× ℂ → complexTwoSpace)
     (h : ℂ → complexTwoSpace) : Prop :=
    ∀ x ∈ unitCircleSet, ThickeningAt (w ∘ C.outletChart p .first 1) h x

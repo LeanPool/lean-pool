@@ -23,32 +23,40 @@ open scoped TorusSubdivision InvarianceOfDomain.Point OnePoint
 noncomputable section
 
 @[ext] structure HeightInterval where
+  /-- A of `HeightInterval`, of type `ℝ`. -/
   a : ℝ
+  /-- Z of `HeightInterval`, of type `ℝ`. -/
   z : ℝ
-  lt_end : a<z
+  lt_end : a < z
 
 namespace HeightInterval
 variable (p q : HeightInterval)
+/-- Abbreviation for `Icc p.a p.z`. -/
 abbrev closedInterval := Icc p.a p.z
+/-- Abbreviation for `Ioo p.a p.z`. -/
 abbrev openInterval := Ioo p.a p.z
 lemma interior_interval : interior p.closedInterval = p.openInterval := interior_Icc
 lemma low : p.a ∈ p.closedInterval := ⟨le_rfl, p.lt_end.le⟩
 lemma high : p.z ∈ p.closedInterval := ⟨p.lt_end.le, le_rfl⟩
 lemma connected_interval : IsConnected p.closedInterval := isConnected_Icc p.lt_end.le
-abbrev length := p.z-p.a
-lemma pos : 0<p.length := sub_pos.mpr p.lt_end
+/-- Abbreviation for `p.z - p.a`. -/
+abbrev length := p.z - p.a
+lemma pos : 0 < p.length := sub_pos.mpr p.lt_end
 
 /-- schedule middle gap *near* the middle; all next-level choices still free -/
 structure Subinterval (p : HeightInterval) where
+  /-- Q of `Subinterval`, of type `HeightInterval`. -/
   q : HeightInterval
-  lo : p.a<q.a
-  hi : q.z<p.z
-  left_length_lt : q.a-p.a < (3/4)*p.length
-  right_length_lt : p.z-q.z < (3/4)*p.length
+  lo : p.a < q.a
+  hi : q.z < p.z
+  left_length_lt : q.a - p.a < (3/4)*p.length
+  right_length_lt : p.z - q.z < (3/4)*p.length
 
 namespace Subinterval
 variable {p : HeightInterval} (k : p.Subinterval)
+/-- Left interval defined by `⟨_, _, k.lo⟩`. -/
 def leftInterval : HeightInterval := ⟨_, _, k.lo⟩
+/-- Right interval defined by `⟨_, _, k.hi⟩`. -/
 def rightInterval : HeightInterval := ⟨_, _, k.hi⟩
 
 @[simp] lemma leftInterval_lo : k.leftInterval.a = p.a := rfl
@@ -77,10 +85,12 @@ abbrev IntervalSubdivision (p : HeightInterval) := Option p.Subinterval
 
 namespace IntervalSubdivision
 variable {p : HeightInterval}
+/-- Intervals defined by `match s with`. -/
 def intervals (s : IntervalSubdivision p) := match s with
 | none => {p}
 | some v => ({v.leftInterval, v.rightInterval} : Set HeightInterval)
 
+/-- Height union defined by `⋃ i ∈ s.intervals, i.closedInterval`. -/
 def heightUnion (s : IntervalSubdivision p) := ⋃ i ∈ s.intervals, i.closedInterval
 
 theorem disjoint (s : IntervalSubdivision p) :
@@ -110,12 +120,15 @@ end IntervalSubdivision
 namespace TorusChart
 variable (c d : TorusChart)
 
+/-- Abbreviation for `bandEmbedding (c.e r.1, r.2)`. -/
 abbrev map (r : BandSpace) : CompactifiedSpace := bandEmbedding (c.e r.1, r.2)
 
 theorem isOpenEmbedding_map : IsOpenEmbedding c.map :=
     isOpenEmbedding_bandEmbedding.comp (c.embeds.prodMap (IsOpenEmbedding.id (X := ℝ)))
 
+/-- Abbreviation for `c.map '' (solid ×ˢ A)`. -/
 abbrev region (A : Set ℝ) := c.map '' (solid ×ˢ A)
+/-- Abbreviation for `c.map '' (boundaryTorus ×ˢ A)`. -/
 abbrev boundaryBand (A : Set ℝ) := c.map '' (boundaryTorus ×ˢ A)
 
 lemma region_eq (A : Set ℝ) : c.region A = bandEmbedding '' (c.solidImage ×ˢ A) := by
@@ -159,12 +172,14 @@ end TorusChart
 variable {ι : Type} [Finite ι]
 
 structure DisjointTori (ι : Type) where
+  /-- Charts of `DisjointTori`, of type `ι → TorusChart`. -/
   charts : ι → TorusChart
   inside (i) : (charts i).solidImage ⊆ interior solid
   disjoint : Pairwise (Disjoint on TorusChart.solidImage ∘ charts)
 
 namespace DisjointTori
 variable (p : DisjointTori ι)
+/-- Drilled torus defined by `solid \ ⋃ i, interior (p.charts i).solidImage`. -/
 def drilledTorus := solid \ ⋃ i, interior (p.charts i).solidImage
 omit [Finite ι] in
 lemma floor_sub : p.drilledTorus ⊆ solid := sdiff_subset

@@ -136,7 +136,7 @@ theorem ex_lg : ∀ᶠ g in 𝓝 1, ex (lg g) = g := by
   exact ext hg hg'
 
 theorem ex_add_smul (r t : ℝ) (x : GaugeAlgebra) :
-    ex ((r+t) • x) = ex (r • x) * ex (t • x) := by
+    ex ((r + t) • x) = ex (r • x) * ex (t • x) := by
   apply ext
   · intro i; exact Lie.exp_add_smul Sp1 r t (GaugeAlgebra.pr i x)
   · exact Lie.exp_add_smul Circle r t (GaugeAlgebra.last x)

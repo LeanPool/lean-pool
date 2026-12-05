@@ -23,7 +23,7 @@ namespace Yamabe.Continuation.RationalCohomology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-theorem CohomologyEquiv.of_homotopic {f g : C(X,Y)} (he : f.Homotopic g)
+theorem CohomologyEquiv.of_homotopic {f g : C(X, Y)} (he : f.Homotopic g)
     (h : CohomologyEquiv g) : CohomologyEquiv f := by
   apply cohomologyEquiv_of_pull
   · intro n a ha h0

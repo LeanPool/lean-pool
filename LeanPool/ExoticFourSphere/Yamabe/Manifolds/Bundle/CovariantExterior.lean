@@ -85,7 +85,7 @@ variable (A : VectorConnection X U)
 
 lemma covariantExteriorWithin_conn_add (a : VectorConnection X U) (α : Form X U p) (s : Set X)
     (x : X) :
-    P.covariantExteriorWithin (A+a) α s x =
+    P.covariantExteriorWithin (A + a) α s x =
       P.covariantExteriorWithin A α s x +
         Alternating.castDegree (Nat.add_comm 1 p) (Alternating.wedge ap (Alternating.of1 (a x))
           (α x)) := by
@@ -250,7 +250,11 @@ lemma covariantExteriorWithin_sum {ι : Type*} {r : Finset ι} {α : ι → Form
       P.covariantExteriorWithin A (α i) s x := by
   simp only [covariantExteriorWithin_def, Alternating.map_sum_right,
     Alternating.wedge_sum_right, Alternating.castDegree_sum]
-  rw [exteriorDerivativeWithin_sum hx hs (fun i hi => (h i hi).form_frame), Finset.sum_add_distrib]
+  rw [exteriorDerivativeWithin_sum hx hs (fun i hi => (h i hi).form_frame),
+    ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rfl
 
 end First
 
@@ -341,7 +345,7 @@ lemma Alternating.wedge_action (A : E →L[ℝ] U →L[ℝ] U)
     (L : U →L[ℝ] V →L[ℝ] W)
     (h : ∀ z u v, C z (L u v) = L (A z u) v + L u (B z v))
     (a : Alternating E U p) (b : Alternating E V q) :
-    Alternating.castDegree (Nat.add_comm 1 (p+q)) (Alternating.wedge ap (Alternating.of1 C)
+    Alternating.castDegree (Nat.add_comm 1 (p + q)) (Alternating.wedge ap (Alternating.of1 C)
       (Alternating.wedge L a b)) =
       Alternating.castDegree (add_right_comm p 1 q)
         (Alternating.wedge L (Alternating.castDegree (Nat.add_comm 1 p) (Alternating.wedge ap
@@ -390,10 +394,15 @@ lemma covariantExteriorWithin_wedge_const {R : VectorBundle X W} (A : VectorConn
     apply (R.frame x y).injective
     rw [← hfr]
     simp
-  simp only [covariantExteriorWithin_def, he]
+  rw [covariantExteriorWithin_def P A, covariantExteriorWithin_def Q B,
+    covariantExteriorWithin_def R C]
+  simp only [he]
   rw [exteriorDerivativeWithin_wedge hx hs hα.form_frame hβ.form_frame L, hP, hQ,
       Alternating.wedge_action _ _ _ L hinf, Alternating.wedge_add_left,
       Alternating.wedge_add_right, Alternating.castDegree_add, smul_add]
+  rw [show (ContinuousLinearEquiv.symm (1 : U ≃L[ℝ] U)).toContinuousLinearMap = 1 from rfl,
+    show (ContinuousLinearEquiv.symm (1 : V ≃L[ℝ] V)).toContinuousLinearMap = 1 from rfl,
+    Alternating.map_one, Alternating.map_one]
   exact add_add_add_comm _ _ _ _
 
 lemma covariantExteriorWithin_wedge_apply (A : VectorConnection X U) (B : VectorConnection X V)
@@ -406,8 +415,9 @@ lemma covariantExteriorWithin_wedge_apply (A : VectorConnection X U) (B : Vector
       Alternating.castDegree (add_right_comm p 1 q)
         (Alternating.wedge ap ((P.hom Q).covariantExteriorWithin (A.hom B) α s x) (β x)) +
       (-1 : ℝ)^p • Alternating.wedge ap (α x) (P.covariantExteriorWithin A β s x) := by
-  apply covariantExteriorWithin_wedge_const (A.hom B) A B hx hs (by rw [frame_hom, hP,
-    hQ]; rfl) hP ap _ _ hα hβ
+  apply covariantExteriorWithin_wedge_const (A.hom B) A B hx hs (by
+    rw [frame_hom, hP, hQ]
+    rfl) hP ap _ _ hα hβ
   · intro y f v
     change Q.frame x y (f ((P.frame x y).symm (P.frame x y v))) = _
     rw [ContinuousLinearEquiv.symm_apply_apply]; rfl
@@ -479,8 +489,9 @@ lemma covariantExteriorWithin_wedge {R : VectorBundle X W} {A : VectorConnection
         (P.covariantExteriorWithin A α s x) (β x)) +
       (-1 : ℝ)^p • Alternating.wedge (L x) (α x) (Q.covariantExteriorWithin B β s x) := by
   have h := covariantExteriorWithin_wedge_apply B C hx hs hQ hR (hL.alternatingTensors_map hα) hβ
-  rw [covariantExteriorWithin_map_of_parallel hx hs hP (by rw [frame_hom, hQ,
-    hR]; rfl) hL hpar hα] at h
+  rw [covariantExteriorWithin_map_of_parallel hx hs hP (by
+    rw [frame_hom, hQ, hR]
+    rfl) hL hpar hα] at h
   simpa only [Alternating.wedge_map_left ap (L _) _ (fun _ _ => rfl)] using h
 
 lemma covariantExterior_wedge {R : VectorBundle X W} {A : VectorConnection X U}

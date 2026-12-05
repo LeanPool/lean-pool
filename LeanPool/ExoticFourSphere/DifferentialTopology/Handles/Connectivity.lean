@@ -24,14 +24,14 @@ variable {X Y : Type}
  [TopologicalSpace Y] [SmoothRetract Y] [CompactSpace Y]
 
 lemma height_euclideanSphere (n) : HasDimension (unitEuclideanSphere n)
-    (n-1) := by simpa using height_unitSphere (euclidean n)
+    (n - 1) := by simpa using height_unitSphere (euclidean n)
 
 variable {k h n : ℕ} {I : Type} [Finite I]
   {f : UniformAttachingMaps I k h X} {g : UniformAttachingMaps I h k Y} {c : X → Y}
 
 omit [CompactSpace X] in
 lemma AdmissibleAttachingMaps.parametrizedDimension (a : AdmissibleAttachingMaps f) :
-    CountablyParametrized (k-1) (coreImages f) := by
+    CountablyParametrized (k - 1) (coreImages f) := by
   refine ⟨range (fun i => parametrizeMap (coreSphere f i)), countable_range _,?_⟩
   intro x w
   obtain ⟨i, u, rfl⟩ := mem_iUnion.mp w
@@ -51,7 +51,7 @@ omit [CompactSpace Y] [CompactSpace X] in
 lemma FramedSurgery.keep_paths (a : FramedSurgery f g c)
     (e : HasDimension X n)
     (v : IsConnected (univ : Set X))
-    (small : 1+(k-1) < n) :
+    (small : 1+(k - 1) < n) :
     IsPathConnected (openExterior g) := by
   rw [← a.exteriorImage]
   apply IsPathConnected.image' _ a.diffeoOn.cont
@@ -63,7 +63,7 @@ lemma FramedSurgery.connected
     (a : FramedSurgery f g c)
     (e : HasDimension X n)
     (d : HasDimension Y n) (v : IsConnected (univ : Set X))
-    (small : 1+(k-1) < n) (small' : h-1 < n) :
+    (small : 1+(k - 1) < n) (small' : h - 1 < n) :
     IsConnected (univ : Set Y) := by
   have b := a.targetAdmissible.parametrizedDimension.dense d small'
   rw [← b.closure_eq]

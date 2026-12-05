@@ -55,8 +55,8 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensiona
 
 /-- Its linearization (really, the operator itself). -/
 def op (P : VectorBundle X V) (m : ℕ) (g : Riemannian X) (A : VectorConnection X V) (a : ℝ) :
-    P.SobolevSections (m+2) →L[ℝ] P.SobolevSections m :=
-  fderiv ℝ (fun u : P.SobolevSections (m+2) => P.toSobolev m (D P g A a u.val)) 0
+    P.SobolevSections (m + 2) →L[ℝ] P.SobolevSections m :=
+  fderiv ℝ (fun u : P.SobolevSections (m + 2) => P.toSobolev m (D P g A a u.val)) 0
 
 variable {m : ℕ} [HighOrder m] {P : VectorBundle X V} {a b : ℝ}
 variable {T : Type} [TopologicalSpace T] [Space T]
@@ -97,7 +97,7 @@ omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] in
 private theorem mix_codiv {x : X} {t : T}
     (hP : P.Regular ⊤) (hg : Riemannian.MetricFamilyAt ⊤ g t x) (hA : P.MixedConnection ⊤ m A t x)
     {α : T → X → Rn 4 →L[ℝ] V}
-    (h : ((tangentBundle X).hom P).MixedSection ⊤ (m+1) α t x) :
+    (h : ((tangentBundle X).hom P).MixedSection ⊤ (m + 1) α t x) :
     P.MixedSection ⊤ m (fun s => P.covariantDivergence (g s) (A s) (α s)) t x :=
   mix_trace hg ((mix_diffOneConn hP hg hA).covariantDerivative ((regular_tangentBundle X x).hom
     (hP x)) h)
@@ -105,10 +105,10 @@ private theorem mix_codiv {x : X} {t : T}
 omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] in
 private theorem mix_D {x : X} {t : T}
     (hP : P.Regular ⊤) (hg : Riemannian.MetricFamilyAt ⊤ g t x) (hA
-      : P.MixedConnection ⊤ (m+1) A t x)
-    (hu : P.MixedSection ⊤ (m+2) u t x) :
+      : P.MixedConnection ⊤ (m + 1) A t x)
+    (hu : P.MixedSection ⊤ (m + 2) u t x) :
     P.MixedSection ⊤ m (fun s => D P (g s) (A s) a (u s)) t x :=
-  ((hu.lower (show m ≤ m+2 by exact Nat.le_add_right ..)).const_smul a).sub
+  ((hu.lower (show m ≤ m + 2 by exact Nat.le_add_right ..)).const_smul a).sub
     (mix_codiv hP hg (hA.of_le le_rfl (Nat.le_succ m)) (hA.covariantDerivative (hP x) hu))
 
 omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] in
@@ -143,9 +143,9 @@ private theorem mix_codiv_sub {x : X} {t : T}
 omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] in
 private theorem mix_D_sub
     (hP : P.Regular ⊤) (hg : ∀ t x, Riemannian.MetricFamilyAt ⊤ g t x)
-    (hA : ∀ t x, P.MixedConnection ⊤ (m+1) A t x)
-    (hB : ∀ t x, P.MixedConnection ⊤ (m+1) B t x)
-    (hu : ∀ t x, P.MixedSection ⊤ (m+1) u t x)
+    (hA : ∀ t x, P.MixedConnection ⊤ (m + 1) A t x)
+    (hB : ∀ t x, P.MixedConnection ⊤ (m + 1) B t x)
+    (hu : ∀ t x, P.MixedSection ⊤ (m + 1) u t x)
     (t : T) (x : X) :
     P.MixedSection ⊤ m
       (fun s => D P (g s) (A s) a (u s) - D P (g s) (B s) b (u s)) t x := by
@@ -155,7 +155,7 @@ private theorem mix_D_sub
   have hdB s y := (hB' s y).covariantDerivative (hP y) (hu s y)
   have h₁ := mix_codiv_sub hP (hg t x) (hA' t x) (hB' t x) (hdA t x)
   have h₂ := mix_codiv hP (hg t x) (hB' t x) (mix_covD_sub (hA t x) (hB t x) (hu t x))
-  have h₃ := ((hu t x).lower (Nat.le_succ m)).const_smul (a-b)
+  have h₃ := ((hu t x).lower (Nat.le_succ m)).const_smul (a - b)
   refine MixedSectionWithin.congr (h₃.sub (h₁.add h₂)) (Filter.Eventually.of_forall fun z => ?_)
   unfold D Bundle.laplacian Bundle.laplacianWithin Bundle.covariantDivergence
   rw [Bundle.covariantDivergenceWithin_sub uniqueDiffOnLeaves_univ trivial ((hdA z.1 z.2).right
@@ -176,24 +176,24 @@ omit [MeasurableSpace X] [BorelSpace X] in
 /-- Smooth dependence. -/
 theorem smoothAt_op
     (hP : P.Regular ⊤) (hg : ∀ t x, Riemannian.MetricFamilyAt ⊤ g t x)
-    (hA : ∀ t x, P.MixedConnection ⊤ (m+1) A t x) (a : ℝ) (t : T) :
+    (hA : ∀ t x, P.MixedConnection ⊤ (m + 1) A t x) (a : ℝ) (t : T) :
     SmoothAt ⊤ (fun s => op P m (g s) (A s) a) t := by
   have h : SmoothAt ⊤
-      (fun z : T × P.SobolevSections (m+2) => P.toSobolev m (D P (g z.1) (A z.1) a z.2.val))
+      (fun z : T × P.SobolevSections (m + 2) => P.toSobolev m (D P (g z.1) (A z.1) a z.2.val))
         (t,0) := by
-    refine ((mixedSection_iff (F := fun z : T × P.SobolevSections (m+2) =>
+    refine ((mixedSection_iff (F := fun z : T × P.SobolevSections (m + 2) =>
       D P (g z.1) (A z.1) a z.2.val) hP).mp ?_).2
     intro x
-    have hg' : Riemannian.MetricFamilyAt ⊤ (fun z : T × P.SobolevSections (m+2) =>
+    have hg' : Riemannian.MetricFamilyAt ⊤ (fun z : T × P.SobolevSections (m + 2) =>
       g z.1) (t,0) x := by
       have hh := Bundle.SmoothFiberMetricWithin.comp
-        (f := fun z : (T × P.SobolevSections (m+2)) × X => (z.1.1,z.2))
+        (f := fun z : (T × P.SobolevSections (m + 2)) × X => (z.1.1,z.2))
         (y := ((t,0),x)) (u := Set.univ)
         (hg t x) (smoothWithin_id.fst.fst.prodMk smoothWithin_id.snd) (fun _ _ => trivial)
       exact hh
     exact mix_D hP hg' (MixedConnection.reparam (f := Prod.fst) (hA t x) smoothAt_id.fst)
       ((smoothAt_iff_mixedSection hP).mp smoothAt_id.snd x)
-  exact (h.fderiv_right (m := ⊤) le_top).comp (f := fun s => (s, (0 : P.SobolevSections (m+2))))
+  exact (h.fderiv_right (m := ⊤) le_top).comp (f := fun s => (s, (0 : P.SobolevSections (m + 2))))
     (smoothAt_id.prodMk smoothAt_const)
 
 end Param
@@ -210,14 +210,14 @@ private theorem rf_const (hg : g.SmoothMetric ⊤) (t : T) (x : X) :
 
 omit [MeasurableSpace X] [BorelSpace X] in
 /-- Since the operator is homogeneous, the linearization recovers it. -/
-theorem op_val (hP : P.Regular ⊤) (hg : g.SmoothMetric ⊤) (hA : P.SobolevConnection (m+1) A)
-    (u : P.SobolevSections (m+2)) :
+theorem op_val (hP : P.Regular ⊤) (hg : g.SmoothMetric ⊤) (hA : P.SobolevConnection (m + 1) A)
+    (u : P.SobolevSections (m + 2)) :
     (op P m g A a u).val = D P g A a u.val := by
-  have h (v : P.SobolevSections (m+2)) := (mixedSection_iff (F := fun v
-    : P.SobolevSections (m+2) => D P g A a v.val) hP).mp fun x =>
+  have h (v : P.SobolevSections (m + 2)) := (mixedSection_iff (F := fun v
+    : P.SobolevSections (m + 2) => D P g A a v.val) hP).mp fun x =>
     mix_D (a := a) hP (rf_const hg v x) hA.mixedConnectionWithin ((smoothAt_iff_mixedSection
       hP).mp smoothAt_id x)
-  have hh (v : P.SobolevSections (m+2)) := val_toSobolev (h v).1.self_of_nhds
+  have hh (v : P.SobolevSections (m + 2)) := val_toSobolev (h v).1.self_of_nhds
   rw [op, fderiv_homogeneous (h 0).2 _ u, hh]
   intro c v
   apply HilbertSections.val_injective
@@ -232,15 +232,15 @@ theorem op_val (hP : P.Regular ⊤) (hg : g.SmoothMetric ⊤) (hA : P.SobolevCon
 omit [MeasurableSpace X] [BorelSpace X] in
 /-- Compact difference, even if we vary the shift. -/
 theorem compact_op_sub (hP : P.Regular ⊤) (hg : g.SmoothMetric ⊤)
-    (hA : P.SobolevConnection (m+1) A) (hB : P.SobolevConnection (m+1) B) (a b : ℝ) :
+    (hA : P.SobolevConnection (m + 1) A) (hB : P.SobolevConnection (m + 1) B) (a b : ℝ) :
     IsCompactOperator ⇑(op P m g A a - op P m g B b) := by
-  let F := fun u : P.SobolevSections (m+1) => D P g A a u.val - D P g B b u.val
-  have h (u : P.SobolevSections (m+1)) := (mixedSection_iff (F := F) hP).mp
+  let F := fun u : P.SobolevSections (m + 1) => D P g A a u.val - D P g B b u.val
+  have h (u : P.SobolevSections (m + 1)) := (mixedSection_iff (F := F) hP).mp
     (mix_D_sub hP (rf_const hg) (fun _ _ => hA.mixedConnectionWithin) (fun _ _ =>
       hB.mixedConnectionWithin)
       (fun _ => (smoothAt_iff_mixedSection hP).mp smoothAt_id) u)
   have heq : ⇑(op P m g A a - op P m g B b) =
-      (fun u => P.toSobolev m (F u)) ∘ P.lower (m+2) (m+1) := by
+      (fun u => P.toSobolev m (F u)) ∘ P.lower (m + 2) (m + 1) := by
     funext u
     apply HilbertSections.val_injective
     change (op P m g A a u).val - (op P m g B b u).val = _

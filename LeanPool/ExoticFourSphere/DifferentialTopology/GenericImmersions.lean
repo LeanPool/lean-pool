@@ -30,7 +30,7 @@ variable {R:E→L[ℝ] Ambient X}{M:Ambient Y→L[ℝ] F}{f:X→Y}
     {n:X→S→L[ℝ] Ambient Y}{b:X→ℝ}{s:S}{x:X}{v:E}
 
 /-- Local dimension is locally constant. -/
-lemma eventually_dimension_eq (x:X):∀ᶠy in 𝓝 x, localDim y=localDim x:=by
+lemma eventually_dimension_eq (x:X):∀ᶠy in 𝓝 x, localDim y = localDim x:=by
  obtain ⟨p, q, e⟩ := inverseGerms_coordinate x
  exact e.near.mono fun _ a => a.localDiffeoAt.same.trans (localDim_eq_finrank _)
 
@@ -110,20 +110,21 @@ lemma generic_injectivity_on_subspace (f:X→Y)(d:PerturbationFamily n)(b:X→�
  exact h.mono fun _ w x v m n l g => by_contra fun e => w (x, v)
     ⟨m, n, by rwa [localDim_split, localDim_eq_finrank], g, e⟩
 
+/-- Spans tangent defined by `∀w∈tangentSpace x,∃v:E,tangentProjection x (R v)=w`. -/
 def SpansTangent (x:X) (R:E→L[ℝ]Ambient X):Prop:= ∀w∈tangentSpace x,∃v:E,tangentProjection x (R v)=w
 
 lemma spansTangent_near {x:X}(a:SpansTangent x R):∀ᶠy in 𝓝 x,SpansTangent y R:=by
  have : Nonempty X := ⟨x⟩
- let f (u : X×E) : X := retract (embed u.1+R u.2)
+ let f (u : X×E) : X := retract (embed u.1 + R u.2)
  have h (y : X) : SmoothAt f (y, 0) := by
-    exact (show SmoothAt (fun u => embed u.1+R u.2) (y, 0) from by fun_prop).thenComp (by simpa
+    exact (show SmoothAt (fun u => embed u.1 + R u.2) (y, 0) from by fun_prop).thenComp (by simpa
       using SmoothAt.smooth_retract y)
  have t (y : X) : SurjectiveDifferential (fun w => f (y, w)) 0 ↔ SpansTangent y R := by
     have g (v : E) : differential (fun w => f (y, w)) 0 v = tangentProjection y (R v) := by
-       have b : SmoothAt (retract (X := X)) (embed y+R 0) := by simpa using
+       have b : SmoothAt (retract (X := X)) (embed y + R 0) := by simpa using
          SmoothAt.smooth_retract y
-       have i : SmoothAt (fun (w : E) => embed y+R w) 0 := by fun_prop
-       rw [show (fun w => f (y, w)) = retract ∘ (fun w => embed y+R w) from rfl,
+       have i : SmoothAt (fun (w : E) => embed y + R w) 0 := by fun_prop
+       rw [show (fun w => f (y, w)) = retract ∘ (fun w => embed y + R w) from rfl,
          differential_apply_comp i b]
        simp [differentialProc, d_retract]
     show (∀ w ∈ tangentSpace (f (y, 0)), ∃ v, _) ↔ _

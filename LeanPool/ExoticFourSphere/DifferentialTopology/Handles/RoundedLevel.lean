@@ -48,6 +48,7 @@ lemma levelSet_diffeo {f : X → ℝ} {a : ℝ}
  change ImmersionAt (g ∘ Subtype.val) x
  exact (immersionAt_edge x).join (s.localDiffeoAt x.val x.prop).toImmersionAt
 
+/-- The spherical level with `existsSphereChart`. -/
 structure SphericalLevel (f : X → ℝ) (a : ℝ) : Prop where
  existsSphereChart : ∃ g : euclidean 5 → X, DiffeoOn g (sphere 0 1) ∧ levelSet f a = g '' sphere 0 1
 

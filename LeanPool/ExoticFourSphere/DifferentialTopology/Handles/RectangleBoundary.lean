@@ -18,12 +18,12 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 section
-variable {X Y : Type}[TopologicalSpace X][TopologicalSpace Y]
+variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
-omit [TopologicalSpace X][TopologicalSpace Y] in
+omit [TopologicalSpace X] [TopologicalSpace Y] in
 lemma concat_preserves_relation {p a : timeParameter → X} {q b : timeParameter → Y} {P : X → Y →
   Prop}
-  (j :∀ z, P (p z) (q z)) (k :∀ z, P (a z) (b z)) :
+  (j : ∀ z, P (p z) (q z)) (k : ∀ z, P (a z) (b z)) :
   ∀ z, P ((p |>+ a) z) ((q |>+ b) z) := by
  intro z; unfold concatPath; split
  · exact j _
@@ -74,11 +74,11 @@ variable {z : coordinatePlane}
 
 lemma rectangleLoop_avoids (m : z ∈ openRectangle x y) (n : z ∈ openRectangle p q)
     (s : timeParameter) :
-    ∀ t, (1-s.val) • rectangleLoop x y t+s.val • rectangleLoop p q t ≠ z := by
+    ∀ t, (1 - s.val) • rectangleLoop x y t + s.val • rectangleLoop p q t ≠ z := by
  have w : s.val ∈ Icc (0 : ℝ) 1 := s.prop
  have h := sub_nonneg.2 w.2
  have u := w.1
- let P := fun a b => (1-s.val) • (a : coordinatePlane)+s.val • (b : coordinatePlane) ≠ z
+ let P := fun a b => (1 - s.val) • (a : coordinatePlane)+s.val • (b : coordinatePlane) ≠ z
  refine concat_preserves_relation (P := P) ?_ (concat_preserves_relation (P :=
    P) ?_ (concat_preserves_relation (P := P) ?_ ?_))
  · have T := convex_Iio (𝕜 := ℝ) z.2 m.2.1 n.2.1 h u (by ring)
@@ -92,9 +92,9 @@ lemma rectangleLoop_avoids (m : z ∈ openRectangle x y) (n : z ∈ openRectangl
 
 variable {T : Type} [TopologicalSpace T] {J : (timeParameter → T) → G} {V : Set T}
 
-lemma IsPathTransport.conjugate_of_homotopy {f : timeParameter×timeParameter → T}
+lemma IsPathTransport.conjugate_of_homotopy {f : timeParameter × timeParameter → T}
     (k : IsPathTransport V J)
-   (a : ContinuousInto f V) (e :∀ t, f (0, t) = f (1, t)) :
+   (a : ContinuousInto f V) (e : ∀ t, f (0, t) = f (1, t)) :
    ∃ g ∈ transportValues V J (f (0, 0)) (f (0, 1)),
       J (fun t => f (t, 0)) = g ◁ₘ J (fun t => f (t, 1)) := by
   let p : ContinuousInto (fun t => f (0, t)) V := a.precomp (show Continuous (fun t => (0,
@@ -110,7 +110,7 @@ lemma PuncturedRectangle.minor (h : IsPathTransport U H)
    ∃ g ∈ transportValues U H (lowerLeft x y) (lowerLeft p q), boundaryTransport H x y
      = g ◁ₘ boundaryTransport H p q := by
  let f : timeParameter×timeParameter → coordinatePlane := fun u =>
-   (1-u.2.val) • rectangleLoop x y u.1+u.2.val • rectangleLoop p q u.1
+   (1 - u.2.val) • rectangleLoop x y u.1 + u.2.val • rectangleLoop p q u.1
  have m := a.puncturesInterior (Finset.mem_singleton_self _)
  have l := rectangleLoop_rectangle x y
  have r := (rectangleLoop_rectangle p q).mono d
@@ -130,31 +130,38 @@ lemma PuncturedRectangle.minor (h : IsPathTransport U H)
        sub_self, zero_smul, one_smul, add_zero, zero_add] using
        h.conjugate_of_homotopy u (by simp [f])
 
+/-- Symmetric interval defined by `⟨-1, 1, by norm_num⟩`. -/
 def symmetricInterval : Interval := ⟨-1, 1, by norm_num⟩
-def centeredInterval (x r : ℝ) (v : 0<r) : Interval := ⟨x-r, x+r, by linarith⟩
+/-- Centered interval defined by `⟨x - r, x + r, by linarith⟩`. -/
+def centeredInterval (x r : ℝ) (v : 0 < r) : Interval := ⟨x - r, x + r, by linarith⟩
 
-lemma round_closed {r : ℝ} (v : 0<r) (x : ℝ) : (centeredInterval x r v).closed = closedBall x r
+lemma round_closed {r : ℝ} (v : 0 < r) (x : ℝ) : (centeredInterval x r v).closed = closedBall x r
   := by
  ext y; simp only [centeredInterval, Interval.closed, mem_Icc, mem_closedBall, Real.dist_eq,
    abs_le]; constructor
  all_goals intro _; constructor <;> linarith
 
-lemma round_interior {r : ℝ} (v : 0<r) (x : ℝ) : (centeredInterval x r v).interior = ball x r := by
- ext y; simp [centeredInterval, Interval.interior, mem_ball, Real.dist_eq, abs_lt]; constructor
+lemma round_interior {r : ℝ} (v : 0 < r) (x : ℝ) :
+    (centeredInterval x r v).interior = ball x r := by
+ ext y
+ simp only [centeredInterval, Interval.interior, mem_Ioo, mem_ball, Real.dist_eq, abs_lt]
+ constructor
  all_goals intro _; constructor <;> linarith
-lemma rectangle_round {r : ℝ} (v : 0<r) (z : coordinatePlane) :
+lemma rectangle_round {r : ℝ} (v : 0 < r) (z : coordinatePlane) :
     rectangle (centeredInterval z.1 r v) (centeredInterval z.2 r v) = closedBall z r := by
  ext y; simp only [rectangle, round_closed, mem_closedBall, Prod.dist_eq, max_le_iff]; rfl
 
+/-- Unit square loop defined by `rectangleLoop symmetricInterval symmetricInterval`. -/
 def unitSquareLoop := rectangleLoop symmetricInterval symmetricInterval
 
 lemma comp_concat {X Y : Type} (f : X → Y) (p q : timeParameter → X) :
  f ∘ (p|>+q) = (f ∘ p)|>+(f ∘ q) := by
  ext; rw[comp_apply]; unfold concatPath; split <;> rfl
 
-def rescaleSquare (z : coordinatePlane) (r : ℝ) := fun y : coordinatePlane => z+r • y
+/-- Sends `y : coordinatePlane` to `z + r • y`. -/
+def rescaleSquare (z : coordinatePlane) (r : ℝ) := fun y : coordinatePlane => z + r • y
 
-lemma rectangleLoop_rescaleSquare (z : coordinatePlane) {r : ℝ} (d : 0<r) :
+lemma rectangleLoop_rescaleSquare (z : coordinatePlane) {r : ℝ} (d : 0 < r) :
     rescaleSquare z r ∘ unitSquareLoop = rectangleLoop (centeredInterval z.1 r d)
       (centeredInterval z.2 r d) := by
  unfold unitSquareLoop rectangleLoop
@@ -170,7 +177,7 @@ lemma rectangleLoop_rescaleSquare (z : coordinatePlane) {r : ℝ} (d : 0<r) :
 
 lemma contour_transportValue (h : IsPathTransport U H)
    (a : PuncturedRectangle U {z} x y)
-   (r : ℝ) (v : 0<r) (w : closedBall z r ⊆ rectangle x y) :
+   (r : ℝ) (v : 0 < r) (w : closedBall z r ⊆ rectangle x y) :
    ∃ g ∈ transportValues U H (lowerLeft x y) (rescaleSquare z r (unitSquareLoop 0)),
        boundaryTransport H x y = g ◁ₘ H (rescaleSquare z r ∘ unitSquareLoop) := by
  let p := centeredInterval z.1 r v
@@ -187,7 +194,7 @@ variable {K : Finset coordinatePlane} {D : Finset coordinatePlane → Set G}
 
 lemma rectangle_holonomy_small {b : coordinatePlane}
     (h : IsPathTransport U H) (t : DisjointProductRule K D)
-    (a:∀ z∈K,∀ᶠ r:ℝ in 𝓝[>] 0,
+    (a : ∀ z ∈ K, ∀ᶠ r : ℝ in 𝓝[>] 0,
          ∀ g ∈ transportValues U H b (rescaleSquare z r (unitSquareLoop 0)),
              (g ◁ₘ H (rescaleSquare z r ∘ unitSquareLoop)) ∈ D {z})
     (v : PuncturedRectangle U K x y) :

@@ -100,7 +100,7 @@ lemma generic_regular_slices (f : S×X → F) :
  exact d.mono fun _ p x n l c r => by_contra fun h => p _ ⟨n, l, c, r, h⟩
 
 lemma generic_slices_avoid_zero (f : S×X → F) :
-    ∀ᶠs in genericParameters S,∀x,localDim x<finrank ℝ F→SmoothAt f (s,x)→SurjectiveDifferential
+    ∀ᶠs in genericParameters S,∀x,localDim x < finrank ℝ F→SmoothAt f (s,x)→SurjectiveDifferential
       f (s,x)→f (s,x)≠0:=by
  filter_upwards [generic_regular_slices f] with _ a x m c h e
  have b := (a _ m.le e c h).localDim_le c.right

@@ -20,15 +20,20 @@ noncomputable section
 namespace DifferentialTopology
 
 structure ChartDomain (Y : Type) where
+  /-- Source space of `ChartDomain`, of type `Type`. -/
   sourceSpace : Type
   [topology : TopologicalSpace sourceSpace]
   [smoothRetract : @SmoothRetract sourceSpace topology]
+  /-- Parametrize of `ChartDomain`, of type `sourceSpace → Y`. -/
   parametrize : sourceSpace → Y
+  /-- Domain of `ChartDomain`, of type `Set sourceSpace`. -/
   domain : Set sourceSpace
+  /-- Core of `ChartDomain`, of type `Set sourceSpace`. -/
   core : Set sourceSpace
 
 attribute [instance] ChartDomain.topology ChartDomain.smoothRetract
 
+/-- Abbreviation for `⟨X, f, U, C⟩`. -/
 abbrev chartDomain {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
     {Y : Type} (f : X → Y) (U C : Set X) : ChartDomain Y :=
@@ -37,6 +42,7 @@ abbrev chartDomain {X : Type}
 variable {Y : Type}
 namespace ChartDomain
 
+/-- The valid with `domainOpen`, `coreCompact`, `coreSubset`, `injOn`. -/
 structure Valid (a : ChartDomain Y) : Prop where
   domainOpen : IsOpen a.domain
   coreCompact : IsCompact a.core
@@ -82,6 +88,7 @@ lemma overlap_disj {a b : ChartDomain Y} (o : IsOpen a.domain) (p : IsOpen b.dom
 
 variable {I : Type} [Finite I]
 
+/-- The gluing data with `valid`, `overlap`, `covers`. -/
 structure GluingData (d : I → ChartDomain Y) : Prop where
   valid : ∀ i, Valid (d i)
   overlap : ∀ i j, Overlap (d i) (d j)

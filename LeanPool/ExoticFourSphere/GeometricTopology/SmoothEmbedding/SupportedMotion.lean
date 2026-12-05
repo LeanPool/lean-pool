@@ -23,6 +23,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] {U V : Set E}
 
 structure SmoothHomeomorph (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- Homeomorph of `SmoothHomeomorph`, of type `E ≃ₜ E`. -/
   homeomorph : E ≃ₜ E
   regularAt (x) : RegularAt (⇑homeomorph) x
 
@@ -37,7 +38,9 @@ lemma regularEmbedding (U : Set E) : RegularEmbedding (⇑a) U :=
 lemma cont {n : WithTop ℕ∞} (u : n ≤ ∞) : ContDiff ℝ n (⇑a) :=
     (SmoothNear.contDiff (fun x => (a.regularAt x).smoothNear)).of_le u
 
+/-- Identity defined by `⟨.refl _, fun _ => RegularAt.id⟩`. -/
 def identity : SmoothHomeomorph E := ⟨.refl _, fun _ => RegularAt.id⟩
+/-- The compose used in `SmoothHomeomorph`, with type `SmoothHomeomorph E`. -/
 def compose : SmoothHomeomorph E :=
     ⟨a.homeomorph.trans b.homeomorph, fun x => (a.regularAt x).comp (b.regularAt _)⟩
 
@@ -64,6 +67,7 @@ lemma SupportedIn.compose (x : a.SupportedIn U) (y : b.SupportedIn U) :
 lemma supported_identity : identity.SupportedIn U :=
     ⟨∅, empty_subset _, isCompact_empty, fun _ _ => rfl⟩
 variable [CompleteSpace E]
+/-- The inverse used in `SmoothHomeomorph`, with type `SmoothHomeomorph E`. -/
 def inverse (a : SmoothHomeomorph E) : SmoothHomeomorph E := ⟨a.homeomorph.symm, fun x =>
  RegularAt.inverse (e := a.homeomorph.toOpenPartialHomeomorph) (fun x _ =>
    a.regularAt x) (mem_univ x)⟩
@@ -80,7 +84,7 @@ small constant. -/
 theorem from_lip [Nontrivial E] {V : E → E} (v : ContDiff ℝ ∞ V)
     {K : ℝ≥0} (w : LipschitzWith K V) (k : K < 1) : ∃ a : SmoothHomeomorph E, ∀ x, a x=x+V x := by
  let A := ContinuousLinearEquiv.refl ℝ E
- let f (x : E) := x+V x
+ let f (x : E) := x + V x
  have F : ApproximatesLinearOn f (A : E →L[ℝ] E) univ K := w.lipschitzOnWith |> fun t =>
    LipschitzOnWith.approximatesLinearOn (show LipschitzOnWith K (f-⇑(A:E→L[ℝ] E)) univ from
     (show f-⇑(A:E→L[ℝ] E)=V by ext; simp [f,A]).symm ▸ t)
@@ -101,9 +105,9 @@ theorem from_lip [Nontrivial E] {V : E → E} (v : ContDiff ℝ ∞ V)
 /-- Compile foreach small positive OR negative real amount. -/
 theorem exists_small_perturbation [Nontrivial E] {V : E → E} (v : ContDiff ℝ ∞ V)
     (s : HasCompactSupport V) (u : tsupport V ⊆ U) :
-    ∀ᶠ t : ℝ in 𝓝 (0:ℝ), ∃ b : SmoothHomeomorph E, b.SupportedIn U ∧ ∀ x, b x = x+t • V x := by
+    ∀ᶠ t : ℝ in 𝓝 (0:ℝ), ∃ b : SmoothHomeomorph E, b.SupportedIn U ∧ ∀ x, b x = x + t • V x := by
  obtain ⟨k, w⟩ := ContDiff.lipschitzWith_of_hasCompactSupport s v (by simp)
- have e : ∀ᶠ t:ℝ in 𝓝 0, ‖t‖₊*k<1 :=
+ have e : ∀ᶠ t:ℝ in 𝓝 0, ‖t‖₊*k < 1 :=
    (continuous_nnNorm.mul_const k).continuousAt.eventually_lt continuousAt_const (by simp)
  filter_upwards [e] with t e
  obtain ⟨b, v⟩ := from_lip (E := E) (show ContDiff ℝ ∞ (fun x =>

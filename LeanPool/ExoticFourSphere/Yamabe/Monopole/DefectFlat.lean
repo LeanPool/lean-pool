@@ -38,6 +38,7 @@ open Set
 variable {X : Type} [TopologicalSpace X] [Space X]
   {E : Type} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- The spin grad given by `fun x => Alternating.of1 (q.nabla 1 z.A z.v x)`. -/
 def spinGrad (q : Equation X) (z : Configuration X) : Form X Spinor 1 :=
   fun x => Alternating.of1 (q.nabla 1 z.A z.v x)
 

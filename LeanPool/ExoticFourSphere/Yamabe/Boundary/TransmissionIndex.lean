@@ -52,8 +52,8 @@ theorem laplace
     (hL : b.left.bundle.SmoothConnection ⊤ AL) (hR : b.right.bundle.SmoothConnection ⊤ AR) :
     let DL := r.sobolevLaplacian m (leftEq g b.rotationBundle q).solderForm b.left.bundle AL
     let DR := r.sobolevLaplacian m (rightEq g b.rotationBundle q).solderForm b.right.bundle AR
-    let trL := (b.left.push r.ρ).boundaryTrace g.leftTube (m+2)
-    let trR := (b.right.push r.ρ).boundaryTrace g.rightTube (m+2)
+    let trL := (b.left.push r.ρ).boundaryTrace g.leftTube (m + 2)
+    let trR := (b.right.push r.ρ).boundaryTrace g.rightTube (m + 2)
     let M := (DL.prodMap DR).prod (trL.prodMap trR)
     M.IsFredholm ∧ M.index = 0 :=
   TransmissionIndex.laplace r m h hL hR
@@ -75,11 +75,11 @@ theorem transmission
     (h : GluingCompatible g b q)
     (hL : b.left.bundle.SmoothConnection ⊤ AL) (hR : b.right.bundle.SmoothConnection ⊤ AR)
     (hX : b.whole.bundle.SmoothConnection ⊤ AX)
-    (B : Trace (m+1) S × Trace (m+1) S →L[ℝ] Z)
-    (aL aR : I →L[ℝ] Trace (m+1) S)
+    (B : Trace (m + 1) S × Trace (m + 1) S →L[ℝ] Z)
+    (aL aR : I →L[ℝ] Trace (m + 1) S)
     (principal :
-      let σhat := bhat (fun i => (-r.ς (E4.basis 0)) ∘L r.σ (E4.basis i.succ)) (m+1)
-      let ident := ContinuousLinearMap.id ℝ (Trace (m+1) S)
+      let σhat := bhat (fun i => (-r.ς (E4.basis 0)) ∘L r.σ (E4.basis i.succ)) (m + 1)
+      let ident := ContinuousLinearMap.id ℝ (Trace (m + 1) S)
       IsCompactOperator ((ident + σhat) ∘L aL) ∧
       IsCompactOperator ((ident - σhat) ∘L aR))
     (jump : (aL - aR).IsFredholm)
@@ -87,8 +87,8 @@ theorem transmission
     let DL := r.sobolevOperator m (leftEq g b.rotationBundle q).solderForm b.left.bundle AL
     let DR := r.sobolevOperator m (rightEq g b.rotationBundle q).solderForm b.right.bundle AR
     let DX := r.sobolevOperator m q.solderForm b.whole.bundle AX
-    let trL := (b.left.push r.ρ).boundaryTrace g.leftTube (m+1)
-    let trR := (b.right.push r.ρ).boundaryTrace g.rightTube (m+1)
+    let trL := (b.left.push r.ρ).boundaryTrace g.leftTube (m + 1)
+    let trR := (b.right.push r.ρ).boundaryTrace g.rightTube (m + 1)
     let M := (DL.prodMap DR).prod (B ∘L trL.prodMap trR)
     M.IsFredholm ∧
       M.index = DX.index + (B ∘L aL.prod aR).index - (aL - aR).index :=

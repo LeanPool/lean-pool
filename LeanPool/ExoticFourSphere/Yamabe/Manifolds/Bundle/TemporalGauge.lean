@@ -32,8 +32,8 @@ variable [RegularModel X 1] [RegularModel X 2]
 omit [RegularModel X 2] in
 theorem temporal
     (hx : x ∈ s) (ht : t ∈ I) (hs : UniqueDiffOnLeaves s) (hI : UniqueDiffOnLeaves I)
-    (hA : ((tangentBundle (X × ℝ)).hom 1).SmoothSectionWithin 1 A (s ×ˢ I) (x,t))
-    (h : ∀ᶠ z in 𝓝[s ×ˢ I] (x,t), A z (0,1) = 0) (v : E) :
+    (hA : ((tangentBundle (X × ℝ)).hom 1).SmoothSectionWithin 1 A (s ×ˢ I) (x, t))
+    (h : ∀ᶠ z in 𝓝[s ×ˢ I] (x, t), A z (0, 1) = 0) (v : E) :
     SmoothWithin 1 (fun t => A (x,t) (v,0)) I t ∧
     HasDerivWithinAt (fun t => A (x,t) (v,0))
       ((1 : Bundle (X × ℝ) G).curvatureWithin A (s ×ˢ I) (x,t) ![(0,1), (v,0)]) I t := by

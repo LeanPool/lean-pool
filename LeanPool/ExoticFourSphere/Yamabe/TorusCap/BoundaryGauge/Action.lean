@@ -38,7 +38,7 @@ private theorem lin_exists :
     ∃ ρ : SmoothRepresentation BoundaryGauges TangentialTrace, ρ.CompactDerivative ∧
       ∀ (g : BoundaryGauges) (u : TangentialTrace) (y : Tor3), ρ.lin g u y
         = TangentialFiber.uniformAct (g y) (u y) := by
-  obtain ⟨T, hT, he⟩ := GaugeTrace.exists_postcomp (gaugeOrder+2)
+  obtain ⟨T, hT, he⟩ := GaugeTrace.exists_postcomp (gaugeOrder + 2)
     (fun z => (TangentialFiber.uniformAct z).toContinuousLinearMap)
     (smooth_cle_iff.mp TangentialFiber.uniformAct.smooth)
   exact lift_rep (fun (g : BoundaryGauges) y => TangentialFiber.uniformAct (g y))
@@ -78,6 +78,7 @@ private theorem action_exists :
     exact congrFun (onGauge_mul (smooth_gauge g) (smooth_gauge h) 0) y
   exact ⟨⟨ρ, S, hS, hm⟩, hgood, hl, ha⟩
 
+/-- Trace gauge action defined by `action_exists.choose`. -/
 public def traceGaugeAction : AffineAction BoundaryGauges TangentialTrace := action_exists.choose
 
 public theorem traceGaugeAction_good : traceGaugeAction.toSmoothRepresentation.CompactDerivative :=

@@ -22,6 +22,7 @@ open scoped Yamabe.NormedInstances
 
 venues X E
 
+/-- The regular densities with `chi`, `spin`, `sd`, `asd`, `kineticDensity`. -/
 structure RegularDensities (b : HybridGeometry X) (q : Equation X) (B : Bundle X SpinGaugeGroup)
     (z : Configuration X) : Prop where
   chi : Continuous b.energyCutoff

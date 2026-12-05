@@ -22,12 +22,16 @@ namespace DifferentialTopology.Handles
 
 variable {I J : Type} [Fintype J]
 
+/-- Abbreviation for `J → I → ℤ`. -/
 abbrev integerColumns (I J : Type) := J → I → ℤ
 variable [DecidableEq I] {A : integerColumns I J}
 
+/-- Basis vector defined by `if u = i then 1 else 0`. -/
 def basisVector (i : I) (u : I) : ℤ := if u = i then 1 else 0
+/-- The column combination given by `fun i => ∑ j, t j * A j i`. -/
 def columnCombination (A : integerColumns I J) (t : J → ℤ) : I → ℤ :=
    fun i => ∑ j, t j * A j i
+/-- The condition `∀ i, ∃ t, columnCombination A t = basisVector i`. -/
 def SpansBasis (A : integerColumns I J) := ∀ i, ∃ t, columnCombination A t = basisVector i
 
 variable [Fintype I]
@@ -38,6 +42,9 @@ variable {M X Y : Type}
 
 variable {l : FramedTwoSpheres I M} {p : FramedTwoSpheres J M} {D : I → M → twoSphere}
 
+/--
+The intersection matrix given by `fun j i => degreeHom (D i) (sphereClass (coreSphere p j))`.
+-/
 def intersectionMatrix (D : I → M → twoSphere) (p : FramedTwoSpheres J M) : integerColumns I J :=
    fun j i => degreeHom (D i) (sphereClass (coreSphere p j))
 
@@ -68,6 +75,7 @@ structure ClosedUnderColumnOperations (P : integerColumns I J → Prop) [Decidab
  negClosed : ∀ {A}, P A → ∀ j, P (update A j (-A j))
  slideClosed : ∀ {A}, P A → ∀ j k, j ≠ k → P (update A j (A j + A k))
 
+/-- The condition `∀ i ∈ s, basisVector i ∈ range A`. -/
 def ContainsBasisVectors (A : integerColumns I J) (s : Finset I) := ∀ i ∈ s, basisVector i ∈ range A
 
 variable [DecidableEq J] {P : integerColumns I J → Prop}
@@ -101,7 +109,7 @@ lemma ContainsBasisVectors.preserved_by_update
 omit [DecidableEq I] [Fintype I] in
 lemma columnCombination_step (A : integerColumns I J)
  {j k} (q : j ≠ k) (u : ℤ) (t : J → ℤ) :
-   columnCombination (update A j (A j + fun r => u*A k r)) (update t k (t k-u*t j))
+   columnCombination (update A j (A j + fun r => u*A k r)) (update t k (t k - u*t j))
      = columnCombination A t := by
  unfold columnCombination; ext i
  have e (f : J → ℤ) := Finset.add_sum_erase Finset.univ f (Finset.mem_univ j)
@@ -119,11 +127,12 @@ lemma columnCombination_step (A : integerColumns I J)
 
 omit [Fintype I] in
 lemma exists_signed_difference_smaller {a b : ℤ} (p : a ≠ 0) (q : a.natAbs ≤ b.natAbs) :
-    ∃ u : ℤ, (u = 1 ∨ u = -1) ∧ (b-u*a).natAbs < b.natAbs := by
- by_cases v : (0<a ↔ 0<b)
+    ∃ u : ℤ, (u = 1 ∨ u = -1) ∧ (b - u*a).natAbs < b.natAbs := by
+ by_cases v : (0 < a ↔ 0 < b)
  · exact ⟨1,.inl rfl, by omega⟩
  exact ⟨-1,.inr rfl, by omega⟩
 
+/-- Sum nat abs defined by `∑ j, (t j).natAbs`. -/
 def sumNatAbs (t : J → ℤ) := ∑ j, (t j).natAbs
 
 omit [Fintype I] in

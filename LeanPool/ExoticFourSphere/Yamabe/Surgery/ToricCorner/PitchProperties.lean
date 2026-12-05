@@ -43,6 +43,7 @@ public noncomputable section
 open scoped ContDiff
 namespace Yamabe.Surgery.ToricCorner
 
+/-- The pitch conditions with `smooth`, `smooth_speed`. -/
 structure PitchConditions (S R : ℝ) (b : Bend) (p : PitchClass) (w : ℝ → ℝ → ℝ) : Prop where
   left {D D'} (h : D ≤ -(10 * S)) (h' : D' ≤ -(10 * S)) : w D = w D'
   right {D D'} (h : 10 * S ≤ D) (h' : 10 * S ≤ D') : w D = w D'

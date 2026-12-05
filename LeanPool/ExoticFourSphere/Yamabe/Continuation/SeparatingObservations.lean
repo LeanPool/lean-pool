@@ -33,6 +33,7 @@ They are gauge-invariant, separate smooth classes (when testing a bundle in `S`)
 and pass to limits in smooth gauge convergence off a finite set. -/
 structure SeparatingFamily (Q : Bundle X SO4) (S : Set (Bundle X SpinGaugeGroup)) (m : ℕ)
     [HighOrder m] where
+  /-- Values of `SeparatingFamily`, of type `Bundle X SpinGaugeGroup → Configuration X → ℕ → ℝ`. -/
   values : Bundle X SpinGaugeGroup → Configuration X → ℕ → ℝ
   continuous {B : Bundle X SpinGaugeGroup} [Fact (B.Regular ⊤)] (hr : B.rotationBundle = Q) :
     Continuous (fun x : ConfigurationSpace B (m + 1) => values B (configuration x))

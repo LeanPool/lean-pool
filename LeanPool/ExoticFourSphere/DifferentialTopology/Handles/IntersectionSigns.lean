@@ -22,7 +22,9 @@ namespace DifferentialTopology.Handles
 
 /-- Reference. -/
 abbrev planePair := euclidean 2 × euclidean 2
+/-- Abbreviation for `sphereOrientation.prod (Orientation.std (euclidean 2))`. -/
 abbrev attachmentOrientation := sphereOrientation.prod (Orientation.std (euclidean 2))
+/-- Abbreviation for `sphereOrientation.prod sphereOrientation`. -/
 abbrev productOrientation := sphereOrientation.prod sphereOrientation
 
 variable {M : Type}

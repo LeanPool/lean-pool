@@ -20,7 +20,9 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Abbreviation for `ℂ × ℂ`. -/
 abbrev complexTwoSpace := ℂ × ℂ
+/-- Closed unit disk defined by `closedBall 0 1`. -/
 def closedUnitDisk : Set ℂ := closedBall 0 1
 @[simp] lemma mem_closedUnitDisk_iff {z} : z ∈ closedUnitDisk ↔ ‖z‖ ≤ 1 := mem_closedBall_zero_iff
 
@@ -32,14 +34,19 @@ lemma dimension_complexTwoSpace : HasDimension complexTwoSpace 4 := localDim_com
 
 lemma isCompact_closedUnitDisk : IsCompact closedUnitDisk := isCompact_closedBall ..
 
+/-- Abbreviation for `complexTwoSpace → complexTwoSpace`. -/
 abbrev ambientSelfMap := complexTwoSpace → complexTwoSpace
+/-- Sends `z` to `d (z, 0)`. -/
 def diskMap (d : ambientSelfMap) : ℂ → complexTwoSpace := fun z => d (z, 0)
 
 variable {I : Type}
 
+/-- Disk parameters defined by `A ×ˢ closedUnitDisk`. -/
 def diskParameters (A : Set I) : Set (I× ℂ) := A ×ˢ closedUnitDisk
+/-- The evaluate disk family given by `fun s => diskMap (d s.1) s.2`. -/
 def evaluateDiskFamily (d : I → ambientSelfMap) : I× ℂ → complexTwoSpace := fun s =>
   diskMap (d s.1) s.2
+/-- The disk images is `(evaluateDiskFamily d) '' diskParameters A`. -/
 def diskImages (d : I → ambientSelfMap) (A : Set I) : Set complexTwoSpace :=
     (evaluateDiskFamily d) '' diskParameters A
 
@@ -48,6 +55,7 @@ def DoublePointCondition (d : I → ambientSelfMap) (A : Set I) (p q : I× ℂ) 
    TransverseAt (diskMap (d p.1)) (diskMap (d q.1)) p.2 q.2 ∧
    ∀ r ∈ diskParameters A, evaluateDiskFamily d r = evaluateDiskFamily d p → (r = p ∨ r = q)
 
+/-- The generic disk family with `localDiffeoAt`, `doublePoints`. -/
 structure GenericDiskFamily (d : I → ambientSelfMap) (A : Set I) (V : Set complexTwoSpace) :
     Prop where
    localDiffeoAt :∀ p ∈ diskParameters A, LocalDiffeoAt (d p.1) (p.2, 0)
@@ -103,6 +111,7 @@ lemma GenericDiskFamily.isCompact_diskImages [Finite I] (b : GenericDiskFamily d
 
 variable {f g : I → ambientSelfMap}
 
+/-- Same disk germ defined by `f p.1 =ᶠ[𝓝 (p.2, (0:ℂ))] d p.1`. -/
 def SameDiskGerm (d f:I→ambientSelfMap)(p:I× ℂ) := f p.1 =ᶠ[𝓝 (p.2, (0:ℂ))] d p.1
 
 lemma SameDiskGerm.eval_eq {p} (e : SameDiskGerm d f p) :

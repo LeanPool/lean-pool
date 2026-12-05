@@ -404,14 +404,14 @@ theorem frame_poly (h : d.Valid) (j : Fin 4) :
 theorem nabla_poly (h : d.Valid)
     (hX : d.bg.PolynomialOrder (SmoothGroupHom.trivialGL GaugeGroup E4) 0 X)
     (hu : d.bg.PolynomialOrder (restr τ) n u) :
-    d.bg.PolynomialOrder (restr τ) (n+1) (d.nabla τ X u) :=
+    d.bg.PolynomialOrder (restr τ) (n + 1) (d.nabla τ X u) :=
   ((hu.covariantDeriv h.good.valid h.good.grad hX).add
     ((h.corr_poly hX hu).mono (Nat.le_succ n))).congr
       (.of_forall fun _ _ _ => (d.nabla_eq _ _ _ _ _).symm)
 
 /-- The spin correction saves one power also in double derivatives. -/
 theorem second_corr (h : d.Valid) (hu : d.bg.PolynomialOrder (restr τ) n u) (j : Fin 4) :
-    d.bg.PolynomialOrder (restr τ) (n+1) (fun i x =>
+    d.bg.PolynomialOrder (restr τ) (n + 1) (fun i x =>
       d.nabla τ (d.s.X j) (d.nabla τ (d.s.X j) u) i x -
       d.s.δ (restr τ) j (d.s.δ (restr τ) j u) i x) := by
   have hc := h.corr_poly (h.frame_poly j) hu
@@ -660,7 +660,7 @@ theorem exists_interiorJetEstimate (ρ : SpinGaugeGroup →G (V ≃L[ℝ] V)) :
     · exact Pair.orth (fun _ _ => SpinGaugeGroup.norm_pos _ _) (fun _ _ => ho _ _)
     · exact GaugeGroup.norm_ad
     · intro t _ ht
-      refine ⟨C+C, hC.mono fun i hi x hx => ?_⟩
+      refine ⟨C + C, hC.mono fun i hi x hx => ?_⟩
       obtain ⟨hv, hy⟩ := hi x (region_mono ht.le hx)
       exact (Pair.norm_le _).trans (add_le_add hv hy)
     · exact he.mono fun i hi j x hx => (hi x hx j).trans (min_le_left ..)

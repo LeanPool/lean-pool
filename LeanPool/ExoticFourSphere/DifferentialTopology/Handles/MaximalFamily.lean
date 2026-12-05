@@ -34,6 +34,10 @@ lemma RegularSheetGerm.sUnion {J : Set (Set complexTwoSpace)}
  rintro x ⟨j, m, n⟩
  exact ((s _ m).2 _ n).mono fun _ e => ⟨fun w => ⟨_, m, e.mp w⟩, fun w => regularLocus_sub (t w)⟩
 
+/--
+Supports finite meridians defined by
+`RegularSheetGerm W P ∧ HasFiniteDisjointSupports V W S P`.
+-/
 def SupportsFiniteMeridians (V W : Set complexTwoSpace) (S : Set (Set complexTwoSpace))
     (P : Set complexTwoSpace) : Prop := RegularSheetGerm W P ∧ HasFiniteDisjointSupports V W S P
 
@@ -55,6 +59,7 @@ lemma exists_maximal_meridian_support (a : RegularSheetGerm W P)
  obtain ⟨u, m, w⟩ := r
  exact (n m).2 _ k w
 
+/-- The maximal meridian support condition `Maximal (SupportsFiniteMeridians V W S) P`. -/
 def MaximalMeridianSupport (V W : Set complexTwoSpace) (S : Set (Set complexTwoSpace))
     (P : Set complexTwoSpace) : Prop :=
      Maximal (SupportsFiniteMeridians V W S) P

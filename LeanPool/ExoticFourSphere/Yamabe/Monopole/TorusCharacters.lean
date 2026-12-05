@@ -65,6 +65,7 @@ private theorem exists_descend :
     exact p.smooth
   exact ⟨⟨q, hq⟩, eq⟩
 
+/-- The descend is `(exists_descend p h₁ h₂).choose`. -/
 def descend : CentralizerGroup ∅ →G Y :=
   (exists_descend p h₁ h₂).choose
 

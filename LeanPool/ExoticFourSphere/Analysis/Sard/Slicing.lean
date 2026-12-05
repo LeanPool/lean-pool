@@ -66,7 +66,7 @@ lemma criticalPoint_slice {S : Set (ℝ × E)} (o : IsOpen S) (f : ℝ×E → �
  obtain ⟨w, c⟩ := m (b-(Q (a, 0)).2)
  refine ⟨(a, 0)+z w, Prod.ext ?_ ?_⟩
  · change (Q _).1 = a; simp[r, z]
- · change (Q (_+_)).2 = _
+ · change (Q (_ + _)).2 = _
    rw [map_add, Prod.snd_add]
    change fderiv ℝ ((((snd ℝ ℝ F) : ℝ × F → F) ∘ f) ∘ Prod.mk I) x w = _ at c
    rw[J] at c; change (Q (z w)).2 = _ at c

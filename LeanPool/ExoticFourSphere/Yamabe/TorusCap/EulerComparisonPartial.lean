@@ -38,6 +38,7 @@ variable {G H : Type}
     {a : AffineAction G X} {b : SmoothRepresentation G Y} {σ : SmoothRepresentation H V}
     {f : X → Y} {r : X → V} {A : Set X} {i : ℤ}
 
+/-- The partial fixing with `split`, `good`, `target`, `sm`, `equiv`. -/
 structure PartialFixing (η : H →G G) (p : Lie G →L[ℝ] V) (a : AffineAction G X)
     (σ : SmoothRepresentation H V)
     (r : X → V) : Prop where

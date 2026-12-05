@@ -76,6 +76,7 @@ open Function Metric Set Filter Topology TopologicalSpace ContinuousMap Augmente
 open scoped unitInterval
 universe u
 variable {X : Type u} [TopologicalSpace X]
+/-- The integral homology sphere with `zero`, `four`, `vanishes`. -/
 structure IntegralHomologySphere (X : Type u) [TopologicalSpace X] : Prop where
   zero : Nonempty (homology ℤ X 0 ≃ₗ[ℤ] ℤ)
   four : Nonempty (homology ℤ X 4 ≃ₗ[ℤ] ℤ)
@@ -122,8 +123,8 @@ theorem homology_sphere_of_euler_two : IntegralHomologySphere X where
  vanishes n h p := by
    cases n with
    | zero => contradiction
-   | succ i => exact (vanishes_iff (n := i+2)).mp ((concentrated_degree_four P
-     e).vanishes_elsewhere (i+2) (by omega))
+   | succ i => exact (vanishes_iff (n := i + 2)).mp ((concentrated_degree_four P
+     e).vanishes_elsewhere (i + 2) (by omega))
 end AlgebraicTopology.AugmentedSingular.FourManifold
 
 end

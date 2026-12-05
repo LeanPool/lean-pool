@@ -21,7 +21,7 @@ open Function Metric Set Filter Topology TopologicalSpace ContinuousMap Augmente
   AugmentedComplex.Subcomplex Suspension
 universe u v
 variable {k : Type u} [CommRing k] {X : Type v} [TopologicalSpace X]
- {K L M : Set X} {n m : ℕ} {x : ChainGroup k X n} {a b c : ChainGroup k X (n+1)}
+ {K L M : Set X} {n m : ℕ} {x : ChainGroup k X n} {a b c : ChainGroup k X (n + 1)}
 
 lemma supported_compl_of_singletons (h : ∀ x' ∈ K, SupportedIn ({x'}ᶜ) x) : SupportedIn Kᶜ x :=
  (supportedComplex_eval ..).2 (fun z hz t hu => (((supportedComplex_eval ..).1 (h ((show Simplex
@@ -54,37 +54,38 @@ lemma primitive_union (h : IsPrimitive K x a) (p : IsPrimitive L x a) : IsPrimit
   (fun m => IsPrimitive.trim h (singleton_subset_iff.mpr m)) (fun m =>
     IsPrimitive.trim p (singleton_subset_iff.mpr m))
 lemma relative_cycle_of_primitives (h : IsPrimitive K x a) (p : IsPrimitive L x b) :
-    (awayFrom k (K ∩ L)).RelativeCycle (a-b) :=
+    (awayFrom k (K ∩ L)).RelativeCycle (a - b) :=
     IsPrimitive.diff (h.trim inter_subset_left) (p.trim inter_subset_right)
 
 lemma glue_primitives (P : IsClosed K) (Q : IsClosed L) (h : IsPrimitive K x a)
     (p : IsPrimitive L x b)
- (w : (awayFrom k (K ∩ L)).RelativeBoundary (a-b)) : ∃ c, IsPrimitive (K ∪ L) x c ∧
-   (awayFrom k K).RelativeBoundary (c-a) ∧ (awayFrom k L).RelativeBoundary (c-b) := by
+ (w : (awayFrom k (K ∩ L)).RelativeBoundary (a - b)) : ∃ c, IsPrimitive (K ∪ L) x c ∧
+   (awayFrom k K).RelativeBoundary (c - a) ∧ (awayFrom k L).RelativeBoundary (c - b) := by
  let T := cellUnion k Kᶜ Lᶜ; obtain ⟨d, H⟩ := relativeBoundary_iff_exists_primitive.mp w; let y
-   := (chain k X).d d-(a-b); change SupportedIn (K ∩ L)ᶜ y at H
+   := (chain k X).d d-(a - b); change SupportedIn (K ∩ L)ᶜ y at H
  have l := smallChain_approximation (k:=k) (A:=Kᶜ) (B:=Lᶜ) (by rw
    [P.isOpen_compl.interior_eq,Q.isOpen_compl.interior_eq])
  have V : T.RelativeCycle y := (T.relativeCycle_iff y).mpr (by
-   rw [show (chain k X).d y = -((chain k X).d a-x)+((chain k X).d b-x) by dsimp only [y]; rw
+   rw [show (chain k X).d y = -((chain k X).d a - x)+((chain k X).d b - x) by dsimp only [y]; rw
      [map_sub, (chain k X).sq, map_sub]; abel]
    exact (mem_sum_iff ..).mpr ⟨_, (supportedComplex k Kᶜ).S.neg_mem h, _, p, rfl⟩)
  rw [compl_inter] at H; obtain ⟨z, E, r⟩ := l.reduce_cycle H V; obtain ⟨i, hi, j, hj, bm⟩ :=
    (mem_sum_iff ..).mp r
- let c := b-j
- have J : c-b = -j := by dsimp only [c]; abel
- have E : c-a = (chain k X).d (z-d)+i := by dsimp only [y] at bm; rw [eq_sub_of_add_eq bm,
+ let c := b - j
+ have J : c - b = -j := by dsimp only [c]; abel
+ have E : c - a = (chain k X).d (z - d)+i := by dsimp only [y] at bm; rw [eq_sub_of_add_eq bm,
    map_sub]; dsimp only [c]; abel
- have u : (awayFrom k K).RelativeBoundary (c-a) := by rw [E]; exact RelativeBoundary.add
+ have u : (awayFrom k K).RelativeBoundary (c - a) := by rw [E]; exact RelativeBoundary.add
    (RelativeBoundary.of (IsBoundary.d _)) (RelativeBoundary.away hi)
- have v : (awayFrom k L).RelativeBoundary (c-b) := by rw [J]; exact RelativeBoundary.away
+ have v : (awayFrom k L).RelativeBoundary (c - b) := by rw [J]; exact RelativeBoundary.away
    ((awayFrom k L).S.neg_mem hj)
  exact ⟨c, primitive_union (h.change u) (p.change v), u, v⟩
 
+/-- The condition `∀ x : X, RankOneAt (relativeComplex k {x}) (m + 1)`. -/
 abbrev HasLocalOrientationModule (k : Type u) [CommRing k] (X : Type v) [TopologicalSpace X]
-    (m : ℕ) := ∀ x : X, RankOneAt (relativeComplex k {x}) (m+1)
+    (m : ℕ) := ∀ x : X, RankOneAt (relativeComplex k {x}) (m + 1)
 def LocallyDetectsBoundaries (k : Type u) [CommRing k] (m : ℕ) (K : Set X) : Prop :=
-    ∀ {n} (z : ChainGroup k X n), m<n → (∀ x ∈ K, (awayFrom k {x}).RelativeBoundary z) →
+    ∀ {n} (z : ChainGroup k X n), m < n → (∀ x ∈ K, (awayFrom k {x}).RelativeBoundary z) →
       (awayFrom k K).RelativeBoundary z
 lemma LocallyDetectsBoundaries.empty : LocallyDetectsBoundaries k m (∅ : Set X) := fun x _ _ =>
   RelativeBoundary.away (show SupportedIn (∅ᶜ) x by rw [compl_empty]; exact supportedIn_all _)
@@ -96,7 +97,7 @@ lemma OrientationPatch.above (w : OrientationPatch k m K) : LocallyDetectsBounda
    IsBoundary.cycle (q x hx))
  apply (relativeClass_zero e).mp; apply (w.stalk_iso x hx n).1; rw [restricts,
    map_zero]; exact (relativeClass_zero ..).2 (q x hx)
-lemma LocallyDetectsBoundaries.vanish (D : HasLocalOrientationModule k X m) (h : m+1<n)
+lemma LocallyDetectsBoundaries.vanish (D : HasLocalOrientationModule k X m) (h : m + 1 < n)
     (p : (awayFrom k K).RelativeCycle x) (q : LocallyDetectsBoundaries k m K) :
     (awayFrom k K).RelativeBoundary x :=
     q x (by omega) fun x' hx => (D x').vanishes_elsewhere n (by omega) _

@@ -85,7 +85,11 @@ def mapL : (U →L[ℝ] V) →L[ℝ] Alternating E U n →L[ℝ] Alternating E V
 def map (f : U →L[ℝ] V) (a : Alternating E U n) : Alternating E V n :=
   f.compContinuousAlternatingMap a
 
-def contractL : E →L[ℝ] Alternating E V (n+1) →L[ℝ] Alternating E V n :=
+/--
+The contract l used in `Alternating`, with type
+`E →L[ℝ] Alternating E V (n + 1) →L[ℝ] Alternating E V n`.
+-/
+def contractL : E →L[ℝ] Alternating E V (n + 1) →L[ℝ] Alternating E V n :=
   ContinuousAlternatingMap.curryLeftLI.toContinuousLinearMap.flip
 
 def contract (x : E) (a : Alternating E V (n + 1)) : Alternating E V n :=
@@ -107,8 +111,9 @@ def pull (f : E →L[ℝ] F) (a : GradedForm F V) : GradedForm E V := fun n => A
 /-- Sends `n` to `Alternating.map f (a n)`. -/
 def map (f : U →L[ℝ] V) (a : GradedForm E U) : GradedForm E V := fun n => Alternating.map f (a n)
 
+/-- The contract given by `fun n => Alternating.contract x (a (n + 1))`. -/
 def contract (x : E) (a : GradedForm E V) : GradedForm E V := fun n =>
-  Alternating.contract x (a (n+1))
+  Alternating.contract x (a (n + 1))
 
 /-- Sends `n` to `(-1 : ℝ)^n • a n`. -/
 def parity (a : GradedForm E V) : GradedForm E V := fun n => (-1 : ℝ)^n • a n
@@ -117,7 +122,7 @@ def parity (a : GradedForm E V) : GradedForm E V := fun n => (-1 : ℝ)^n • a 
 def wedgeRaw (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U) (b : GradedForm E V) :
     (n : ℕ) → (Fin n → E) → W
 | 0, _ => B (a 0 0) (b 0 0)
-| n+1, v =>
+| n + 1, v =>
   wedgeRaw B (contract (v 0) a) b n (fun i => v i.succ) +
   wedgeRaw B (parity a) (contract (v 0) b) n (fun i => v i.succ)
 
@@ -145,8 +150,8 @@ namespace Alternating
 
 /-- Wedge defined by `GradedForm.wedge B a.toGraded b.toGraded (m+n)`. -/
 @[expose] def wedge (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n) :
-    Alternating E W (m+n) :=
-  GradedForm.wedge B a.toGraded b.toGraded (m+n)
+    Alternating E W (m + n) :=
+  GradedForm.wedge B a.toGraded b.toGraded (m + n)
 
 /-- Scalar wedge. -/
 @[expose] def scalarWedge (a : Alternating E ℝ m) (b : Alternating E V n) : Alternating E V (m+n) :=

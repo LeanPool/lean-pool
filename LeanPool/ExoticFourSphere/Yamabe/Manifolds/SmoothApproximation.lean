@@ -147,7 +147,7 @@ private theorem modify (ht : IsOpen t) (c : Y) (b : X → ℝ)
 
 private theorem seq {α : Type*} {P : α → Prop} {a : α} (ha : P a)
     (R : ℕ → α → α → Prop) (h : ∀ i x, P x → ∃ y, P y ∧ R i x y) :
-    ∃ u : ℕ → α, u 0 = a ∧ (∀ i, P (u i)) ∧ ∀ i, R i (u i) (u (i+1)) := by
+    ∃ u : ℕ → α, u 0 = a ∧ (∀ i, P (u i)) ∧ ∀ i, R i (u i) (u (i + 1)) := by
   choose f hf hf' using h
   let u : ℕ → Subtype P :=
     Nat.rec ⟨a, ha⟩ (fun i x => ⟨f i x x.property, hf i x x.property⟩)
@@ -196,7 +196,7 @@ public theorem approx_smooth (hf : Continuous f) (hk : IsClosed k)
   -- The sequence stabilizes locally, thanks again to local finiteness.
   -- Each point enters the smooth locus at some stage, since each plateau
   -- is swallowed at the associated step.
-  have hlf : LocallyFinite fun i => {x | u (i+1) x ≠ u i x} :=
+  have hlf : LocallyFinite fun i => {x | u (i + 1) x ≠ u i x} :=
     b.locallyFinite_tsupport.subset fun i x hx => by
       by_contra h; exact hx ((hR i).1 x h).eq_of_nhds
   obtain ⟨g, hg⟩ := hlf.exists_forall_eventually_atTop_eventuallyEq

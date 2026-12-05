@@ -56,11 +56,17 @@ open Manifolds TorusCap
 open scoped Yamabe.NormedInstances
 open Monopole
 
+/-- Abbreviation for `(ℝ → DiskBundle) → GaugeGroup`. -/
 abbrev CapHolonomy := (ℝ → DiskBundle) → GaugeGroup
 
+/--
+The core pair is
+`(H (DiskBundle.core ∘ CoreTorus.loopA), H (DiskBundle.core ∘ CoreTorus.loopB))`.
+-/
 def corePair (H : CapHolonomy) : GaugeGroup × GaugeGroup :=
   (H (DiskBundle.core ∘ CoreTorus.loopA), H (DiskBundle.core ∘ CoreTorus.loopB))
 
+/-- The core power bounds condition `dist (x.1 ^ p.nat) GaugeGroup.z ≤ δ ∧ dist x.2 1 ≤ δ`. -/
 def CorePowerBounds (p : Slope) (x : GaugeGroup × GaugeGroup) (δ : ℝ) : Prop :=
   dist (x.1 ^ p.nat) GaugeGroup.z ≤ δ ∧ dist x.2 1 ≤ δ
 

@@ -23,6 +23,7 @@ open Manifolds Set
 local notation "QSpace" => Fin 4 → ℝ
 local notation "Q" => Icc (0 : Fin 4 → ℝ) 1
 
+/-- The stretch is `((2*w*x 0, x 1), (y/2 + (3*y/2)*x 2, x 3))`. -/
 @[expose] public def stretch (w y : ℝ) (x : QSpace) : CornerCoord :=
   ((2*w*x 0, x 1), (y/2 + (3*y/2)*x 2, x 3))
 

@@ -58,7 +58,7 @@ private theorem param_unit_smooth :
 private theorem smoothWithin_stretch
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (hI : Convex ℝ I) (hp : p ∈ S) {a : ℝ} (ha : a ∈ I)
-    {v : T → ℝ → V} (hv : SmoothWithin n (uncurry v) (S ×ˢ I) (p,a)) :
+    {v : T → ℝ → V} (hv : SmoothWithin n (uncurry v) (S ×ˢ I) (p, a)) :
     SmoothWithin n (fun z : T × ℝ => stretch (v z.1) a z.2) (S ×ˢ I) (p,a) := by
   unfold stretch
   refine SmoothWithin.curry_toContinuousMap ⟨hp,ha⟩ ?_
@@ -69,7 +69,6 @@ private theorem smoothWithin_stretch
     simp only [j, AffineMap.lineMap_apply_ring']
     exact smooth_fst.fst.prodMk (((param_unit_smooth.comp smooth_snd).mul
       (smooth_fst.snd.sub smooth_const)).add smooth_const)
-
   have jm : MapsTo j ((S ×ˢ I) ×ˢ univ) (S ×ˢ I) :=
     fun z hz => ⟨hz.1.1, hI.ordConnected.uIcc_subset ha hz.1.2
       (line_mem _ _ z.2.val.2)⟩
@@ -98,7 +97,7 @@ private theorem endpoint_step
 omit [Space T] in
 private theorem eventual_seg {a : ℝ} (ha : a ∈ I) (hc : Convex ℝ I)
     {R : T × ℝ → Prop}
-    (h : ∀ᶠ z in 𝓝[S ×ˢ I] (p,a), R z) :
+    (h : ∀ᶠ z in 𝓝[S ×ˢ I] (p, a), R z) :
     ∀ᶠ b in 𝓝[I] a, ∀ᶠ q in 𝓝[S] p, ∀ t ∈ uIcc a b, R (q,t) := by
   rw [nhdsWithin_prod_eq] at h
   obtain ⟨u,hu,v,hv,hm⟩ := mem_prod_iff.mp h
@@ -125,7 +124,7 @@ private theorem pair_self (P : Bundle X G) (n : ℕ∞)
   simp only [RegularPair, parallelTransportAlong_self]
   exact smoothBundleMapWithin_one
 
-variable [RegularModel X (n+1)]
+variable [RegularModel X (n + 1)]
 
 private theorem pair_loc (h : P.TransportFamily n A γ s S I)
     (hc : Convex ℝ I) (hu : UniqueDiffOnLeaves I)
@@ -137,7 +136,6 @@ private theorem pair_loc (h : P.TransportFamily n A γ s S I)
   let w (z : T × ℝ) := stretch (v z.1) a z.2
   have hv : SmoothWithin n (uncurry v) (S ×ˢ I) (p,a) := h.smoothWithin_radialVelocity hu hp ha
   have hw : SmoothWithin n w (S ×ˢ I) (p,a) := smoothWithin_stretch hc hp ha hv
-
   have hw0 : w (p,a) = 0 := stretch_same _ _
   have hk : SmoothWithin n (K.endpoint ∘ w) (S ×ˢ I) (p,a) := by
     apply SmoothAt.comp_smoothWithin _ hw
@@ -155,7 +153,7 @@ private theorem pair_loc (h : P.TransportFamily n A γ s S I)
   have hf (t : ℝ) (ht : t ∈ uIcc a b) :
       (P.pull (fun q => γ q t)).SmoothFrameWithin n (fun q => P.frame x (γ q t)) S p := by
     have ht' := hc.ordConnected.uIcc_subset ha hb ht
-    have htγ : SmoothWithin (n+1) (fun q => γ q t) S p :=
+    have htγ : SmoothWithin (n + 1) (fun q => γ q t) S p :=
       SmoothWithin.comp (f := fun q => (q,t)) (h.smooth_paths (p,t) ⟨hp,ht'⟩)
         (smoothWithin_id.prodMk smoothWithin_const) (fun _ hq => ⟨hq,ht'⟩)
     exact ((loc t ht).1.1.pull (a := fun q => γ q t) htγ
@@ -163,7 +161,6 @@ private theorem pair_loc (h : P.TransportFamily n A γ s S I)
   have hb_k : SmoothWithin n (fun q => (K.endpoint (w (q,b)))⁻¹) S p :=
     (SmoothWithin.comp (f := fun q => (q,b)) (loc b right_mem_uIcc).2.1.2
       (smoothWithin_id.prodMk smoothWithin_const) (fun _ hq => ⟨hq,hb⟩)).ginv
-
   have hw' := ((hf b right_mem_uIcc).mul hb_k).mul_inv (hf a left_mem_uIcc)
   have he : (fun q => P.parallelTransportAlong (A q) (γ q) a b)
       =ᶠ[𝓝[S] p]
@@ -207,12 +204,12 @@ theorem smoothBundleMapOn_parallelTransport (h : P.TransportFamily n A γ s S (I
 
 theorem smoothBundleMapOn_parallelTransportAlong_var (h : P.TransportFamily n A γ s S I)
     (hc : Convex ℝ I)
-    {a b : T → ℝ} (ha : SmoothOn (n+1) a S) (hb : SmoothOn (n+1) b S)
+    {a b : T → ℝ} (ha : SmoothOn (n + 1) a S) (hb : SmoothOn (n + 1) b S)
     (ma : MapsTo a S I) (mb : MapsTo b S I) :
     (P.pull (fun q => γ q (a q))).SmoothBundleMapOn (P.pull (fun q => γ q (b q))) n
       (fun q => P.parallelTransportAlong (A q) (γ q) (a q) (b q)) S := by
   let L (p : T) (t : ℝ) := AffineMap.lineMap (a p) (b p) t
-  have hl : SmoothOn (n+1) (uncurry L) (S ×ˢ Icc 0 1) := by
+  have hl : SmoothOn (n + 1) (uncurry L) (S ×ˢ Icc 0 1) := by
     simp only [L, uncurry_def, AffineMap.lineMap_apply_ring']
     have a' := ha.comp (s := S ×ˢ Icc (0 : ℝ) 1) smoothOn_fst (fun _ h => h.1)
     have b' := hb.comp (s := S ×ˢ Icc (0 : ℝ) 1) smoothOn_fst (fun _ h => h.1)
@@ -224,7 +221,6 @@ theorem smoothBundleMapOn_parallelTransportAlong_var (h : P.TransportFamily n A 
     ⟨h.uniqueDiffOnLeaves, h.regular, h.smooth_potentials,
       h.smooth_paths.comp (smoothOn_fst.prodMk hl) (fun _ hp => ⟨hp.1,ml hp⟩),
       fun z hp => h.maps_slice hp.1 (ml hp)⟩
-
   have h'' := h'.smoothBundleMapOn_parallelTransport
   rw [show (fun q => δ q 0) = (fun q => γ q (a q)) by funext; simp [δ,L],
       show (fun q => δ q 1) = (fun q => γ q (b q)) by funext; simp [δ,L]] at h''
@@ -238,13 +234,13 @@ theorem smoothBundleMapOn_parallelTransportAlong_var (h : P.TransportFamily n A 
 
 end TransportFamily
 
-variable [RegularModel X (n+1)]
+variable [RegularModel X (n + 1)]
 
 /-- Smooth dependence on paths. -/
 theorem SmoothConnectionOn.smoothBundleMapOn_parallelTransport {A : Connection X G}
     (hA : P.SmoothConnectionOn n A s)
-    (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n+1) s)
-    (hγ : SmoothOn (n+1) (uncurry γ) (S ×ˢ Icc 0 1))
+    (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n + 1) s)
+    (hγ : SmoothOn (n + 1) (uncurry γ) (S ×ˢ Icc 0 1))
     (hm : MapsTo (uncurry γ) (S ×ˢ Icc 0 1) s) :
     (P.pull (fun p => γ p 0)).SmoothBundleMapOn (P.pull (fun p => γ p 1)) n
       (fun p => P.parallelTransport A (γ p)) S :=
@@ -252,11 +248,11 @@ theorem SmoothConnectionOn.smoothBundleMapOn_parallelTransport {A : Connection X
 
 theorem SmoothConnectionOn.smoothBundleMapOn_parallelTransportAlong_var {A : Connection X G}
     (hA : P.SmoothConnectionOn n A s)
-    (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n+1) s)
-    (hγ : SmoothOn (n+1) (uncurry γ) (S ×ˢ I))
+    (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n + 1) s)
+    (hγ : SmoothOn (n + 1) (uncurry γ) (S ×ˢ I))
     (hm : MapsTo (uncurry γ) (S ×ˢ I) s)
     (hc : Convex ℝ I)
-    {a b : T → ℝ} (ha : SmoothOn (n+1) a S) (hb : SmoothOn (n+1) b S)
+    {a b : T → ℝ} (ha : SmoothOn (n + 1) a S) (hb : SmoothOn (n + 1) b S)
     (ma : MapsTo a S I) (mb : MapsTo b S I) :
     (P.pull (fun p => γ p (a p))).SmoothBundleMapOn (P.pull (fun p => γ p (b p))) n
       (fun p => P.parallelTransportAlong A (γ p) (a p) (b p)) S :=

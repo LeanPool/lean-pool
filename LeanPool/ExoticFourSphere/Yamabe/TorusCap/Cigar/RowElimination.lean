@@ -98,11 +98,11 @@ lemma near (hz : KernelElimination c req row z) (hc : c.IsEquivariantProblem) (h
     · change row (c.traceMap (c.action.act _ _)) = 0
       rw [hc.tr_action, ht ξ hξ, AffineAction.one_act]
       exact congrArg Prod.snd hz.zero
-  have hd := (smooth hc hr).contDiffAt (x := z) |>.hasStrictFDerivAt (by simp)
+  have hd := (smooth hc hr).contDiffAt (x := z) |>.hasStrictFDerivAt_fderiv (by simp)
   have h : ContDiff ℝ ∞ o :=
     (c.action.smooth_act.comp ((Lie.smooth_exp c.GaugeGroup).prodMk smooth_const)).contDiff
   have hl : HasStrictFDerivAt o (c.action.velocity z) 0 :=
-    h.contDiffAt.hasStrictFDerivAt (by simp)
+    h.contDiffAt.hasStrictFDerivAt_fderiv (by simp)
   filter_upwards [locally_orbit ho orb hd hl ac.aug ac.dir] with y hy h0
   obtain ⟨ξ, hξ, he⟩ := hy h0
   exact ⟨_, ht _ hξ, he⟩

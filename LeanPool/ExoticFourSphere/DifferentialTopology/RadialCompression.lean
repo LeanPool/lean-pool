@@ -66,7 +66,7 @@ lemma radialMap_inj (a : StrictMonoOn f (Ici 0)) (e : f 0 = 0) : Injective (radi
  by_cases n : y = 0
  · simpa [n] using h
  have p := norm_pos_iff.mpr n
- have : 0<f ‖y‖ := by
+ have : 0 < f ‖y‖ := by
     rw [←e]
     exact a (mem_Ici.mpr le_rfl) p.le p
  rw [radialMap, h, radialMap] at s
@@ -74,8 +74,9 @@ lemma radialMap_inj (a : StrictMonoOn f (Ici 0)) (e : f 0 = 0) : Injective (radi
 
 end Blow
 
+/-- The radial profile with `positiveSlope`, `linearNearZero`, `increasingAt`. -/
 structure RadialProfile (f : ℝ → ℝ) (s : ℝ) : Prop where
- positiveSlope : 0<s
+ positiveSlope : 0 < s
  linearNearZero:f=ᶠ[𝓝 0](fun t=>s*t)
  increasingAt :∀ r ≥ 0, IncreasingAt f r
 
@@ -99,7 +100,7 @@ lemma localDiffeoAt (x : E) :
    exact radialMap_same p
  have : Nonempty (unitSphere E) := ⟨normalize n⟩
  have w : 0<‖x‖ := by positivity
- have r : 0<f ‖x‖ := a.zero.ge.trans_lt (a.mono (mem_Ici.mpr le_rfl) w.le w)
+ have r : 0 < f ‖x‖ := a.zero.ge.trans_lt (a.mono (mem_Ici.mpr le_rfl) w.le w)
  have c := (((localDiffeoAt_toPolar n).join ((LocalDiffeoAt.id (radialDirection x)).prodMap
    (a.increasingAt _ w.le).localDiffeoAt)).join
     (localDiffeoAt_fromPolar (q := (radialDirection x, f ‖x‖)) r))
@@ -141,16 +142,16 @@ lemma smoothTransition_mem (t : ℝ) : Real.smoothTransition t ∈ timeInterval 
     ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
 
 /-- Linear interpolation in t. -/
-def interpolateProfile (f : ℝ → ℝ) (t : ℝ) (r : ℝ) := (1-t)*r+t*f r
-lemma lerp_pos {x t : ℝ} (p : 0<x) (q : t ∈ timeInterval) :
-    0<(1-t)+t*x := by rcases q.1.eq_or_lt with h|h <;> nlinarith [q.2]
+def interpolateProfile (f : ℝ → ℝ) (t : ℝ) (r : ℝ) := (1 - t)*r + t*f r
+lemma lerp_pos {x t : ℝ} (p : 0 < x) (q : t ∈ timeInterval) :
+    0<(1 - t)+t*x := by rcases q.1.eq_or_lt with h|h <;> nlinarith [q.2]
 
 namespace RadialProfile
 variable {f : ℝ → ℝ} {s : ℝ} (a : RadialProfile f s)
 
 include a
 lemma radialProfile_interpolateProfile {t : ℝ} (q : t ∈ timeInterval) :
-    RadialProfile (interpolateProfile f t) ((1-t)+t*s) where
+    RadialProfile (interpolateProfile f t) ((1 - t)+t*s) where
  positiveSlope := lerp_pos a.positiveSlope q
  linearNearZero := a.linearNearZero.mono (by intros x e; rw[interpolateProfile, e]; ring)
  increasingAt := by
@@ -199,7 +200,7 @@ lemma ambientIsotopy {R : ℝ} (v :∀ r>R, f r = r) :
 end RadialProfile
 
 /-- Uniform radial shrinking. -/
-lemma shrink_family {d R s : ℝ} (p : 0 ≤ d) (b : d<R) (u : 0<s) (v : s*d<R) :
+lemma shrink_family {d R s : ℝ} (p : 0 ≤ d) (b : d < R) (u : 0 < s) (v : s*d < R) :
     ∃f, RadialProfile f s ∧ EqOn f id (Ioi R) ∧ f=ᶠ[𝓝ˢ (Icc 0 d)](fun r=>s*r) :=by
  have c : (fun r => s*r) '' Icc 0 d ⊆ Iio R := by
     rintro _ ⟨x, h, rfl⟩
@@ -209,7 +210,7 @@ lemma shrink_family {d R s : ℝ} (p : 0 ≤ d) (b : d<R) (u : 0<s) (v : s*d<R) 
    (fun _ h => h.2.trans_lt b) (fun x _ => IncreasingAt.scale u x) (mapsTo_iff_image_subset.mpr c)
  exact ⟨_, ⟨u, w.filter_mono (nhds_le_nhdsSet (show 0 ∈ Icc (0 : ℝ) _ from left_mem_Icc.mpr p)),
    fun r _ => hi.increasingAt r⟩,
-    fun x h => hi.fixed_outside x (show ¬x<R from not_lt.mpr (le_of_lt h)), w⟩
+    fun x h => hi.fixed_outside x (show ¬x < R from not_lt.mpr (le_of_lt h)), w⟩
 
 end DifferentialTopology
 

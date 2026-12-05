@@ -36,20 +36,20 @@ theorem Coercive.mono (h : q.Coercive C x) (hC : 1 ≤ C) (hCD : C ≤ D) :
 
 theorem Coercive.mix (h₀ : q₀.Coercive C x) (h₁ : q₁.Coercive C x)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1)
-    (hr : ∀ v, q.prescription x v = (1-t) • q₀.prescription x v + t • q₁.prescription x v) :
+    (hr : ∀ v, q.prescription x v = (1 - t) • q₀.prescription x v + t • q₁.prescription x v) :
     q.Coercive C x := by
   intro v
   have := ht.1
   have := sub_nonneg.mpr ht.2
   rw [hr, inner_add_left, real_inner_smul_left, real_inner_smul_left]
-  linear_combination (1-t)*h₀ v + t*h₁ v
+  linear_combination (1 - t)*h₀ v + t*h₁ v
 
 theorem Growth.mono (h : q.Growth C x) (hCD : C ≤ D) : q.Growth D x :=
   fun v => (h v).trans (mul_le_mul_of_nonneg_right hCD (by positivity))
 
 theorem Growth.mix (h₀ : q₀.Growth C x) (h₁ : q₁.Growth C x)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1)
-    (hr : ∀ v, q.prescription x v = (1-t) • q₀.prescription x v + t • q₁.prescription x v) :
+    (hr : ∀ v, q.prescription x v = (1 - t) • q₀.prescription x v + t • q₁.prescription x v) :
     q.Growth C x := by
   intro v
   have ht0 := ht.1
@@ -57,7 +57,7 @@ theorem Growth.mix (h₀ : q₀.Growth C x) (h₁ : q₁.Growth C x)
   rw [hr]
   apply (norm_add_le ..).trans
   rw [norm_smul, norm_smul, Real.norm_of_nonneg ht0, Real.norm_of_nonneg ht']
-  linear_combination (1-t)*h₀ v + t*h₁ v
+  linear_combination (1 - t)*h₀ v + t*h₁ v
 
 /-- Control constant for ordinary curvature prescription. -/
 def momentBound : ℝ := Classical.epsilon fun C =>

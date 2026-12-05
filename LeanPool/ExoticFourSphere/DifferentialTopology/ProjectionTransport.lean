@@ -26,15 +26,16 @@ variable {E F : Type}
 
 section
 
+/-- Is projection defined by `∀v,m (m v)=m v`. -/
 def IsProjection (m:F→L[ℝ] F):Prop:=∀v,m (m v)=m v
 
 variable {p q:F→L[ℝ] F}
 
 omit [FiniteDimensional ℝ F] in
-lemma IsProjection.close (a : IsProjection p) (d :‖p-q‖<1)
+lemma IsProjection.close (a : IsProjection p) (d :‖p - q‖<1)
     {v : F} (e : q (p v) = 0) : p v = 0 := by
  by_contra m
- have s := ContinuousLinearMap.le_opNorm (p-q) (p v)
+ have s := ContinuousLinearMap.le_opNorm (p - q) (p v)
  rw[sub_apply, a v, e, sub_zero] at s
  exact (mul_lt_of_lt_one_left (norm_pos_iff.mpr m) d).not_ge s
 
@@ -45,7 +46,7 @@ variable {n:E→L[ℝ] F}
 
 omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F] in
 lemma InjectiveAfterProjection.tilt (h : InjectiveAfterProjection p n) (a : IsProjection p)
-    (d :‖p-q‖<1) :
+    (d :‖p - q‖<1) :
    InjectiveAfterProjection q (p ∘L n):=by
  intro v w e
  apply h
@@ -75,6 +76,10 @@ end
 section
 variable {X Y : Type}[TopologicalSpace X][TopologicalSpace Y]
   {m:Y→F→L[ℝ] F}{K:Set X}{U:Set Y}
+/--
+Has projected frame defined by
+`∃n:X→E→L[ℝ] F, ContinuousOn n K ∧ ∀x∈K, InjectiveAfterProjection (m (f x)) (n x)`.
+-/
 def HasProjectedFrame (m:Y→F→L[ℝ] F)(E:Type) [NormedAddCommGroup E][NormedSpace ℝ E]
     (K : Set X) (f : X → Y) : Prop :=
   ∃n:X→E→L[ℝ] F, ContinuousOn n K ∧ ∀x∈K, InjectiveAfterProjection (m (f x)) (n x)

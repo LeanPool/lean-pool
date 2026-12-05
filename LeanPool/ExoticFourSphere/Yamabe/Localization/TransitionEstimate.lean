@@ -69,6 +69,10 @@ structure TransitionBounds (g : Riemannian X) (largeTorsion : Set X) (R D maxDep
   initial : D = maxDepth → b = 0
   terminal : D ≤ 1.99 → r = 0
 
+/--
+The has transition bounds condition
+`∃ b r, TransitionBounds g largeTorsion R D maxDepth ε b r`.
+-/
 def HasTransitionBounds (g : Riemannian X) (largeTorsion : Set X) (R D maxDepth ε : ℝ) : Prop :=
   ∃ b r, TransitionBounds g largeTorsion R D maxDepth ε b r
 

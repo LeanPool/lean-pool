@@ -43,7 +43,7 @@ theorem stretch_eval {v : ℝ → E} {a b : ℝ} (hv : ContinuousOn v (uIcc a b)
   have hc : Continuous fun t : I => AffineMap.lineMap a b (t : ℝ) := by
     simp only [AffineMap.lineMap_apply_ring']
     fun_prop
-  exact toContinuousMap_eval ((continuous_const (y := b-a)).smul <|
+  exact toContinuousMap_eval ((continuous_const (y := b - a)).smul <|
     hv.comp_continuous hc (fun t => line_mem _ _ t.2)) t
 
 theorem solve_segment [CompleteSpace E] {w : E → E →L[ℝ] E}
@@ -66,12 +66,12 @@ theorem solve_segment [CompleteSpace E] {w : E → E →L[ℝ] E}
     rw [(((hasDerivAt_id' _).sub_const _).smul_const _).deriv]
     simp [h₀]
   have hn := sub_ne_zero.mpr hab.symm
-  let r (t : ℝ) := (t-a)/(b-a)
+  let r (t : ℝ) := (t - a)/(b - a)
   have hr : ContDiff ℝ 1 r := (contDiff_id.sub contDiff_const).div_const _
   refine ⟨y ∘ r, hy.comp hr, by simp [r,hy0], fun _ => by simp [r,hn,hy1], ?_⟩
   intro t ht
   have hd' := ((hy.differentiable (by simp)) (r t)).hasDerivAt
-  have hr' : HasDerivAt r (1 / (b-a)) t := ((hasDerivAt_id' t).sub_const _).div_const _
+  have hr' : HasDerivAt r (1 / (b - a)) t := ((hasDerivAt_id' t).sub_const _).div_const _
   rw [(hd'.scomp t hr').deriv, map_smul, Function.comp_apply]
   rw [← segment_eq_uIcc, segment_eq_image_lineMap] at ht
   obtain ⟨u, hu, rfl⟩ := ht

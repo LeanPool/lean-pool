@@ -27,7 +27,7 @@ variable {O W A : Set complexTwoSpace} {f : ℝ×X → complexTwoSpace} {M H : S
 lemma exists_oriented_chart_into (o : IsOpen O) (k : IsCompact M) (l : d ≤ 1)
     (s : DiffeoOn f (Icc d 1 ×ˢ M))
     (i : MapsTo f (Icc d 1 ×ˢ M) O)
-    (h:∀z∈Icc d 1×ˢM, ∀ᶠ y in 𝓝 z, f y∈A↔y.1≤1∧y.2∈H)
+    (h:∀z∈Icc d 1×ˢM, ∀ᶠ y in 𝓝 z, f y∈A↔y.1 ≤ 1∧y.2∈H)
     (b : A\W ⊆ f '' (Ioc d 1 ×ˢ M)) :
      ∃ q : SmoothHomeomorph complexTwoSpace, q.SupportedIn O ∧ MapsTo (⇑q) A W := by
 
@@ -58,10 +58,10 @@ lemma exists_oriented_chart_into (o : IsOpen O) (k : IsCompact M) (l : d ≤ 1)
         (show p (1, s, x) = p (1, t, x) from Prod.ext i (by rw[ρ, ρ])))) with h'|h'
     · exact h'
     obtain ⟨t, w⟩ := (j.image continuous_fst).bddAbove
-    have a' r (h : t<r) : p (1, r, x) = (r, x) := d'.supported _ _ (fun n => not_le.mpr h
+    have a' r (h : t < r) : p (1, r, x) = (r, x) := d'.supported _ _ (fun n => not_le.mpr h
        (w (mem_image_of_mem _ n)))
-    specialize h' (by linarith : t+1<t+2)
-    simp only[a' (t+1) (by linarith), a' (t+2) (by linarith)] at h'
+    specialize h' (by linarith : t + 1 < t + 2)
+    simp only[a' (t + 1) (by linarith), a' (t + 2) (by linarith)] at h'
     exfalso; linarith
 
  have g': K ⊆ G := g.trans ((Set.prod_mono (connectedComponentIn_subset _ _) Subset.rfl).trans c)
@@ -90,7 +90,7 @@ lemma exists_oriented_chart_into (o : IsOpen O) (k : IsCompact M) (l : d ≤ 1)
     rwa [show z = _ from d'.supported 1 _ c]
  rw[qq, J' _ one_mem_timeInterval _ i]
 
- have pz : z.1 ≤ 1+r r'*(d-1) := calc
+ have pz : z.1 ≤ 1 + r r'*(d - 1) := calc
     _ ≤ (p (1, 1, r')).1 := (mono r').monotone j'
     _ = _ := by simp[v']
  have zs : z.2 = r' := ρ ..
@@ -108,7 +108,7 @@ variable {K : Set complexTwoSpace}
 lemma compression_of_radial_parametrization
  (k : IsCompact A) (j : IsCompact K) (v : K ⊆ A)
  (s : DiffeoOn f (Ioc 0 1 ×ˢ M))
- (h:∀z∈Ioc 0 1×ˢM, ∀ᶠ y in 𝓝 z, f y∈A↔y.1≤1∧y.2∈M)
+ (h:∀z∈Ioc 0 1×ˢM, ∀ᶠ y in 𝓝 z, f y∈A↔y.1 ≤ 1∧y.2∈M)
  (b : f '' (Ioc 0 1 ×ˢ M) = A\K) :
    Compression A K := by
 
@@ -160,13 +160,16 @@ lemma eventually_mem_image_iff (s : DiffeoOn a D) (k : IsCompact D) {x : X} (m :
 end
 
 open TowerModel (collarFootprint)
+/-- Abbreviation for `ℝ × (ℂ × unitCircle)`. -/
 abbrev angularParameters := ℝ × (ℂ × unitCircle)
+/-- Normal polar map defined by `(z.2.1, fromPolar (z.2.2, z.1))`. -/
 def normalPolarMap (z : angularParameters) : complexTwoSpace := (z.2.1, fromPolar (z.2.2, z.1))
+/-- The subset of `p` satisfying `‖p.1‖= 1`. -/
 def unitCylinder : Set (ℂ×unitCircle) := {p|‖p.1‖= 1}
 
 lemma diffeoOn_normalPolarMap : DiffeoOn normalPolarMap (Ioc 0 1 ×ˢ unitCylinder) := by
  let g : complexTwoSpace → angularParameters := fun x => (‖x.2‖, x.1, radialDirection x.2)
- have v (x : angularParameters) (h : 0<x.1) : g (normalPolarMap x) = x :=
+ have v (x : angularParameters) (h : 0 < x.1) : g (normalPolarMap x) = x :=
    Prod.ext (norm_fromPolar h.le)
     (Prod.ext rfl (radialDirection_fromPolar h))
  refine ⟨fun z h =>?_, LeftInvOn.injOn (f₁' := g) (fun _ h => v _ h.1.1)⟩
@@ -176,7 +179,7 @@ lemma diffeoOn_normalPolarMap : DiffeoOn normalPolarMap (Ioc 0 1 ×ˢ unitCylind
       (continuousAt_fst.eventually (lt_mem_nhds h.1.1)).mono v⟩).localDiffeoAt_of_dim_eq
       (by simp[localDim_split, localDim_eq_finrank, size_unitCircle])
 
-lemma mem_collarFootprint_iff {x : angularParameters} (v : 0<x.1) :
+lemma mem_collarFootprint_iff {x : angularParameters} (v : 0 < x.1) :
     normalPolarMap x ∈ collarFootprint ↔ x.1 ≤ 1 ∧ x.2 ∈ unitCylinder := by
  rw[mem_prod, mem_closedBall_zero_iff, normalPolarMap]
  simp [GeometricTopology.TorusEmbedding.unitCircle, norm_fromPolar (q := (x.2.2, x.1)) v.le,

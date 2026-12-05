@@ -25,11 +25,17 @@ abbrev IsMarker (S Flat Except : Set CompactifiedSpace) (x : CompactifiedSpace) 
     x ∈ frontier S ∧ x ∈ Flat ∧ x ∉ Except
 
 structure SubdivisionCell where
+  /-- Chart of `SubdivisionCell`, of type `TorusChart`. -/
   chart : TorusChart
+  /-- I of `SubdivisionCell`, of type `HeightInterval`. -/
   I : HeightInterval
+  /-- Subdivision of `SubdivisionCell`, of type `IntervalSubdivision I`. -/
   subdivision : IntervalSubdivision I
+  /-- Region of `SubdivisionCell`, of type `AttachingRegion`. -/
   region : AttachingRegion
+  /-- Profile of `SubdivisionCell`, of type `RadiusProfile I`. -/
   profile : RadiusProfile I
+  /-- Ball of `SubdivisionCell`, of type `Set CompactifiedSpace`. -/
   ball : Set CompactifiedSpace
   coordinateBall : CoordinateBall 4 ball
   region_subset : region.carrier ⊆ interior ball
@@ -37,11 +43,16 @@ structure SubdivisionCell where
 namespace SubdivisionCell
 variable (g : SubdivisionCell)
 
+/-- Abbreviation for `g.chart.boundaryBand g.I.closedInterval`. -/
 abbrev lateralBoundary := g.chart.boundaryBand g.I.closedInterval
+/-- Abbreviation for `g.chart.region g.I.closedInterval`. -/
 abbrev wholeBand := g.chart.region g.I.closedInterval
+/-- Abbreviation for `g.chart.region g.subdivision.heightUnion`. -/
 abbrev remainder := g.chart.region g.subdivision.heightUnion
+/-- Abbreviation for `g.wholeBand ∩ x`. -/
 abbrev identifiedPart (x : Set CompactifiedSpace) := g.wholeBand ∩ x
 
+/-- The compatible with `wall`, `interior_disjoint`, `removed_subset`, `finite_heights`. -/
 structure Compatible (g : SubdivisionCell) {S V : Set CompactifiedSpace} (b : CompactGraph S V)
     (G : Set CompactifiedSpace) : Prop where
   boundary_match (x y : SquareBoundary) (k) (v : k ∈ g.I.closedInterval)
@@ -85,13 +96,19 @@ lemma Compatible.intersects_both : (S ∩ g.wholeBand).Nonempty ∧ (V ∩ g.reg
 end SubdivisionCell
 
 structure SubdivisionStage (f : AttachingRegion → Prop) where
+  /-- Model set of `SubdivisionStage`, of type `Set CompactifiedSpace`. -/
   modelSet : Set CompactifiedSpace
+  /-- Ambient set of `SubdivisionStage`, of type `Set CompactifiedSpace`. -/
   ambientSet : Set CompactifiedSpace
+  /-- Identification of `SubdivisionStage`, of type `CompactGraph modelSet ambientSet`. -/
   identification : CompactGraph modelSet ambientSet
   connected : IsConnected ambientSet
+  /-- Index of `SubdivisionStage`, of type `Type`. -/
   Index : Type
   [fin : Finite Index]
+  /-- Cells of `SubdivisionStage`, of type `Index → SubdivisionCell`. -/
   cells : Index → SubdivisionCell
+  /-- Collapse sets of `SubdivisionStage`, of type `Set (Set CompactifiedSpace)`. -/
   collapseSets : Set (Set CompactifiedSpace)
   finite_collapseSets : collapseSets.Finite
   compatible (i) : (cells i).Compatible identification (⋃₀ collapseSets)

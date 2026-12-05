@@ -32,6 +32,7 @@ section
 variable [NormedSpace ℝ E]
 variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- Pure tensor defined by `ofFun (fun i => t i • x)`. -/
 def pureTensor (t : DualityComponents ℝ) (x : E) : DualityComponents E := ofFun (fun i => t i • x)
 
 @[simp] lemma pureTensor_apply (t : DualityComponents ℝ) (x : E) (i : Fin 3) :
@@ -88,18 +89,18 @@ lemma inner_pure (t u : DualityComponents ℝ) (x y : E) :
   simp [inner_eq_sum, real_inner_smul_left, real_inner_smul_right,
     Finset.sum_mul, mul_assoc, mul_left_comm]
 
-lemma inner_mix (A : Mat) (hA : ∀ t u, ⟪A t,A u⟫ = ⟪t,u⟫) (x y : DualityComponents E) :
+lemma inner_mix (A : Mat) (hA : ∀ t u, ⟪A t, A u⟫ = ⟪t, u⟫) (x y : DualityComponents E) :
     ⟪mix A x, mix A y⟫ = ⟪x,y⟫ := by
   rw [← sum_pure x, ← sum_pure y]
   simp only [map_sum, sum_inner, inner_sum, mix_pure, inner_pure, hA]
 
-lemma norm_mix (A : Mat) (hA : ∀ t u, ⟪A t,A u⟫ = ⟪t,u⟫) (x : DualityComponents E) :
+lemma norm_mix (A : Mat) (hA : ∀ t u, ⟪A t, A u⟫ = ⟪t, u⟫) (x : DualityComponents E) :
     ‖mix A x‖ = ‖x‖ := by
   rw [norm_eq_sqrt_real_inner, inner_mix _ hA, ← norm_eq_sqrt_real_inner]
 
 end
 
-lemma dot_mix [NormedSpace ℝ E] (A : Mat) (hA : ∀ t u, ⟪A t,A u⟫ = ⟪t,u⟫)
+lemma dot_mix [NormedSpace ℝ E] (A : Mat) (hA : ∀ t u, ⟪A t, A u⟫ = ⟪t, u⟫)
     (x : DualityComponents E) (t : DualityComponents ℝ) :
     dot (mix A x) (A t) = dot x t := by
   rw [← sum_pure x]

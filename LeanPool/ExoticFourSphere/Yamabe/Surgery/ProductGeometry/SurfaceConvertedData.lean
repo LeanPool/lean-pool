@@ -39,8 +39,16 @@ def deltaV (p : ℝ) : ℝ := cutoff p * (hyperV Klein.C p - Real.log p)
 /-- The derivative given by `deriv deltaV p / p`. -/
 def deltaU (p : ℝ) : ℝ := deriv deltaV p / p
 
+/--
+The `U` construction is
+`(if 0 < s then ToricCorner.ExceptionalProfile.U s p else (p^2)⁻¹) + deltaU p`.
+-/
 def U (s p : ℝ) : ℝ := (if 0 < s then ToricCorner.ExceptionalProfile.U s p else (p^2)⁻¹) + deltaU p
 
+/--
+The `V` construction is
+`(if 0 < s then ToricCorner.ExceptionalProfile.V s p else Real.log p) + deltaV p`.
+-/
 def V (s p : ℝ) : ℝ := (if 0 < s then ToricCorner.ExceptionalProfile.V s p else Real.log p)
   + deltaV p
 

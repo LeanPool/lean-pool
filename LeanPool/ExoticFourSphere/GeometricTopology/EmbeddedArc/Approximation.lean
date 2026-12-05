@@ -22,7 +22,9 @@ open scoped NNReal ContDiff
 noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : parameterPlane → E}
 
+/-- Abbreviation for `parameterInterval ×ˢ parameterInterval`. -/
 abbrev parameterSquare := parameterInterval ×ˢ parameterInterval
+/-- Abbreviation for `({1} : Set ℝ) ×ˢ parameterInterval`. -/
 abbrev terminalEdge := ({1} : Set ℝ) ×ˢ parameterInterval
 lemma start_tick : (0 : ℝ) ∈ parameterInterval := left_mem_Icc.mpr zero_le_one
 lemma last_tick : (1 : ℝ) ∈ parameterInterval := right_mem_Icc.mpr zero_le_one

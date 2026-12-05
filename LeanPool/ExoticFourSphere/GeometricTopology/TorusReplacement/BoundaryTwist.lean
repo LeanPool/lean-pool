@@ -27,6 +27,7 @@ variable {ι : Type} [Finite ι]
 namespace TorusReplacement
 variable (C : TorusReplacement ι) (i : ι)
 
+/-- Single complement defined by `solid \ interiorImage (C.e i)`. -/
 def singleComplement := solid \ interiorImage (C.e i)
 
 omit [Finite ι] in
@@ -52,6 +53,7 @@ end TorusReplacement
 namespace CoreParametrization
 variable {C : TorusReplacement ι} {i : ι} (h : CoreParametrization (C.e i))
 
+/-- Inner cylinder defined by `closedBall 0 (1/2) ×ˢ closedBall 0 1`. -/
 def innerCylinder : Set ProductThreeSpace := closedBall 0 (1/2) ×ˢ closedBall 0 1
 lemma isCompact_innerCylinder : IsCompact innerCylinder :=
     (isCompact_closedBall ..).prod (isCompact_closedBall ..)
@@ -62,7 +64,9 @@ lemma innerCylinder_subset : innerCylinder ⊆ closedUnitBall ProductThreeSpace 
   mem_closedBall_zero_iff.mpr
   (max_le (le_trans ((mem_innerCylinder _).mp u).1 (by norm_num)) ((mem_innerCylinder _).mp u).2)
 
+/-- Inner tube defined by `h.tube '' innerCylinder`. -/
 def innerTube := h.tube '' innerCylinder
+/-- Tube complement defined by `C.singleComplement i \ h.tube '' ball 0 1`. -/
 def tubeComplement := C.singleComplement i \ h.tube '' ball 0 1
 
 omit [Finite ι] in
@@ -72,7 +76,8 @@ lemma isCompact_tubeComplement : IsCompact h.tubeComplement :=
    finrank_prod])) euclideanAt_openSolidTorus h.cont h.inj ball_subset_closedBall
    isOpen_ball).isClosed_compl
 
-def tubeRadius (s : ℝ) := (s+3)/4
+/-- Tube radius defined by `(s + 3)/4`. -/
+def tubeRadius (s : ℝ) := (s + 3)/4
 omit [Finite ι] in
 lemma exists_tube_coordinates (t : Plane) (y : SquareBoundary) (u :‖t‖ ≤ 1) :
     let z : ProductThreeSpace := (tubeRadius t.1 • circlePoint y, t.2)

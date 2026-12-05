@@ -70,7 +70,9 @@ structure Op where
   deriving Inhabited
 
 structure Ops where
+  /-- The ops of `Ops`, with type `NameMap Op := {}`. -/
   ops : NameMap Op := {}
+  /-- The wrappers of `Ops`, with type `NameMap DefinitionVal := {}`. -/
   wrappers : NameMap DefinitionVal := {}
   deriving Inhabited
 
@@ -79,9 +81,11 @@ structure Shape where
   op : Name
   /-- Nargs of `Shape`, of type `Nat`. -/
   nargs : Nat
+  /-- Outermost first. -/
   coes : List Nat := [] -- outermost first
   deriving Inhabited, Hashable, BEq
 
+/-- The key with `const`, `head`, `var`, `bvar`, `lam`. -/
 inductive Key where
   | const
   | head (name : Name) (nargs : Nat)
@@ -99,7 +103,7 @@ def headNorm (e : Expr) : Expr :=
 where
   go : Nat → Expr → Expr
     | 0, e => e
-    | n+1, e =>
+    | n + 1, e =>
       match e.getAppFn with
       | .lam .. => if e.isApp then go n e.headBeta else e
       | .letE _ _ v b _ => go n (mkAppN (b.instantiate1 v) e.getAppArgs)
@@ -142,7 +146,7 @@ def focus? (ops : Ops) (e : Expr) : Option Focus :=
 where
   go : Nat → Expr → Option Focus
   | 0, _ => none
-  | fuel+1, e => do
+  | fuel + 1, e => do
     let e := headNorm e
     let .const name us := e.getAppFn | none
     if let some op := ops.ops.get? name then
@@ -160,6 +164,7 @@ where
         e.getAppNumArgs :: p.shape.coes } }
     else none
 
+/-- The source with `decl`, `hyp`. -/
 inductive Source where
   | decl (name : Name)
   | hyp (id : FVarId)
@@ -182,6 +187,7 @@ structure Rule where
 structure Context extends Ops where
   /-- Config of `Context`, of type `Config`. -/
   config : Config
+  /-- The rules of `Context`, with type `Std.HashMap (Shape × Key) (List Rule) := {}`. -/
   rules : Std.HashMap (Shape × Key) (List Rule) := {}
   deriving Inhabited
 
@@ -190,7 +196,7 @@ def binderNames (type : Expr) : Expr × Array Name :=
 where
   go : Nat → Expr → Array Name → Expr × Array Name
     | 0, t, ns => (t, ns)
-    | fuel+1, t, ns =>
+    | fuel + 1, t, ns =>
       match headNorm t with
       | .forallE n _ b _ => go fuel b (ns.push n.eraseMacroScopes)
       | result => (result, ns)
@@ -278,6 +284,7 @@ def synthInsts (xs : Array Expr) (bis : Array BinderInfo) (allowStuck := false) 
       throwError "failed to synthesize{indentExpr pending}"
   throwError "failed to synthesize instances"
 
+/-- The arg with `val`, `side`. -/
 inductive Arg where
   | val (value : Expr)
   | side (type : Expr)
@@ -373,10 +380,10 @@ def chainSplit? (fn body : Expr) : MetaM (Option (Expr × Expr)) := do
   let varying := args[i]!
   let v := headNorm varying
   if v.isBVar || !v.hasLooseBVars then return none
-  if (args.extract (i+1)).any (·.hasLooseBVars) then return none
+  if (args.extract (i + 1)).any (·.hasLooseBVars) then return none
   let some dom ← binder? fn | return none
   let some mid ← binder? (mkAppN f (args.extract 0 i)) | return none
-  if i+1 < args.size && mid.bindingBody!.hasLooseBVars then return none
+  if i + 1 < args.size && mid.bindingBody!.hasLooseBVars then return none
   let inner := lam dom varying
   let outer := lam mid (mkAppN f (args.set! i (.bvar 0)))
   return some (inner.eta, outer.eta)
@@ -402,6 +409,7 @@ def step? (ctx : Context) (p : Focus) : MetaM (Option Step) := do
 
 /-! ## Traversal and proof -/
 
+/-- The rewrite with `rhs`. -/
 structure Rewrite where
   rhs : Expr
   /-- Proof of `old = rhs`. -/
@@ -417,16 +425,23 @@ def trans (old : Expr) (r : Rewrite) (s? : Option Rewrite) : MetaM Rewrite := do
 /-- Abbreviation for `Option FVarId × Expr`. -/
 abbrev CacheKey := Option FVarId × Expr
 
+/-- The status with `visiting`, `done`. -/
 inductive Status where
   | visiting
   | done (r? : Option Rewrite)
   deriving Inhabited
 
+/-- The state with `cache`, `reach`, `side`, `goals`, `steps`. -/
 structure State where
+  /-- The cache of `State`, with type `Std.HashMap CacheKey Status := {}`. -/
   cache : Std.HashMap CacheKey Status := {}
+  /-- The reach of `State`, with type `Std.HashMap Expr Bool := {}`. -/
   reach : Std.HashMap Expr Bool := {}
+  /-- The side of `State`, with type `Std.HashMap CacheKey Expr := {}`. -/
   side : Std.HashMap CacheKey Expr := {}
+  /-- The goals of `State`, with type `Array MVarId := #[]`. -/
   goals : Array MVarId := #[]
+  /-- The steps of `State`, with type `Nat := 0`. -/
   steps : Nat := 0
 
 /-- Abbreviation for `StateRefT State MetaM`. -/
@@ -443,7 +458,7 @@ def might (ctx : Context) (e : Expr) : M Bool :=
 where
   go : Nat → Expr → M Bool
     | 0, _ => return true
-    | fuel+1, e => do
+    | fuel + 1, e => do
       if let some b := (← get).reach.get? e then return b
       let yes ← match e with
         | .app f a => go fuel f <||> go fuel a
@@ -563,7 +578,7 @@ def visitCached (ctx : Context) (visit : Visit) (e : Expr) : M (Option Rewrite) 
 def visit (ctx : Context) (fuel : Nat) (e : Expr) : M (Option Rewrite) :=
   match fuel with
   | 0 => throwError "dy recursion depth exceeded"
-  | n+1 => visitCached ctx (visit ctx n) e
+  | n + 1 => visitCached ctx (visit ctx n) e
 
 def rewrite (ctx : Context) (e : Expr) : MetaM (Option Rewrite × Array MVarId) := do
   let e ← instantiateMVars e
@@ -577,6 +592,7 @@ open Lean.Parser.Tactic
 syntax dyArg := ("-" noWs)? ident
 syntax dyArgs := optConfig (&" only")? (" [" dyArg,* "]")?
 
+/-- Read the tactic options and rewrite-rule selection. -/
 def argsContext (args : TSyntax ``dyArgs) : TacticM Context := do
   let `(dyArgs| $cfg:optConfig $[only%$only]? $[[$args,*]]?) := args
     | throwUnsupportedSyntax

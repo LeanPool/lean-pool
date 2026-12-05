@@ -59,7 +59,7 @@ private theorem compose {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     SmoothAt.of_contDiffAt (hgy.of_le (WithTop.coe_le_coe.mpr hm)) (by simp)
   exact h.fits.comp (hy.of_le hm) (Eventually.of_forall fun _ => trivial) hys
 
-private theorem frame_pos [RegularModel X 1] (ho : o.RegularWithin s x) :
+private theorem positiveFrame [RegularModel X 1] (ho : o.RegularWithin s x) :
     ∀ᶠ y in 𝓝[insert x s] x,
       LinearOrientation.Pos (o x) (o y) ((tangentBundle X).frame x y).toContinuousLinearMap := by
   apply mem_nhdsWithin_insert.mpr
@@ -82,7 +82,7 @@ theorem SmoothSectionWithin_volumeForm (hx : Module.finrank ℝ E = n)
   refine (compose (fun q => Gram.volForm q (o x) n) hg' ?_).congr_of_eventuallyEq_insert ?_
   · filter_upwards [hg.2] with y hy
     exact Gram.contDiffAt_volForm _ hx (hy.pull ((tangentBundle X).frame x y).injective) _
-  · filter_upwards [frame_pos ho] with y hy
+  · filter_upwards [positiveFrame ho] with y hy
     exact (Gram.volForm_pull (g y) hx hy).symm
 
 theorem SmoothSectionOn_volumeForm (hx : Module.finrank ℝ E = n)
@@ -111,7 +111,7 @@ theorem SmoothSectionWithin_ratio (hx : Module.finrank ℝ E = n)
   refine (compose (fun q => Gram.ratio q.1 (o x) q.2)
     (hg'.prodMk hω') ?_).congr_of_eventuallyEq_insert ?_
   · exact him.mono fun _ hy => Gram.contDiffAt_ratio _ hx hy _ _
-  · filter_upwards [hg.2, him, frame_pos ho] with y hy hy' hp
+  · filter_upwards [hg.2, him, positiveFrame ho] with y hy hy' hp
     change B y (ratio g o ω y) =
       Gram.ratio (g' y) (o x) (Alternating.map (B y) (Alternating.pull (A y) (ω y)))
     rw [Gram.ratio_map _ hx hy']

@@ -46,8 +46,8 @@ theorem EquivariantSymbol.vw_operatorWithin_family (he : EquivariantSymbol rot �
     (hP : P.RegularWithin ⊤ s x)
     (hθ : Solder.RegularFamilyWithin (P.push rot) n θ s p x)
     (hA : P.ConnectionFamilyWithin n A s p x)
-    (hv : ((P.push ρ).pull Prod.snd).SmoothSectionWithin (n+1)
-      (fun z ↦ v z.1 z.2) (Prod.snd ⁻¹' s) (p,x)) :
+    (hv : ((P.push ρ).pull Prod.snd).SmoothSectionWithin (n + 1)
+      (fun z ↦ v z.1 z.2) (Prod.snd ⁻¹' s) (p, x)) :
     ((P.push τ).pull Prod.snd).SmoothSectionWithin n
       (fun z ↦ operatorWithin σ (θ z.1) ρ P (A z.1) (v z.1) s z.2) (Prod.snd ⁻¹' s) (p,x) := by
   have hc := he.vw_contract (P := P.pull Prod.snd) (R := (tangentBundle X).pull Prod.snd)

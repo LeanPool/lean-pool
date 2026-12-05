@@ -98,7 +98,7 @@ theorem Bundle.Regular.parallel_zero (hP : P.Regular 1) (hA : P.SmoothConnection
     rw [Bundle.covariantDerivative_pull hγ hv, h]
     funext t
     simp [Connection.pull, Connection.pullWithin]
-  have : RegularModel X (0+1) := (inferInstance : RegularModel X 1)
+  have : RegularModel X (0 + 1) := (inferInstance : RegularModel X 1)
   have hA' : (P.pull γ).SmoothConnection 0 (Connection.pull γ A) := hA.pull hγ hP
   have := zero_on_line (hP.pull hγ) hA' (hv.pull hγ) hvan
   simpa [h0, h1, hx] using this

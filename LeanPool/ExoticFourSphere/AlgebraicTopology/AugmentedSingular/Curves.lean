@@ -28,7 +28,9 @@ variable {k : Type u} [CommRing k] {X : Type v} {Y : Type w} [TopologicalSpace X
   [TopologicalSpace Y]
 variable {x y z : X}
 
+/-- Abbreviation for `basis (ContinuousMap.const _ x)`. -/
 abbrev pointChain (x : X) : ChainGroup k X 1 := basis (ContinuousMap.const _ x)
+/-- Abbreviation for `basis (ContinuousMap.const _ x)`. -/
 abbrev constantPathChain (x : X) : ChainGroup k X 2 := basis (ContinuousMap.const _ x)
 def pathChain (γ : Curve X) : ChainGroup k X 2 :=
     basis (γ.comp (show C(Δ 2, I) from
@@ -81,24 +83,25 @@ lemma square (H : ParamSquare X) : (chain k X).IsBoundary
       boundary_pathChain]; simp only [row_apply, col_apply]; abel))
  have W := (mapChains H).boundary Z; rw [map_sub, map_add, map_add, mapChains_pathChain,
    mapChains_pathChain, mapChains_pathChain, mapChains_pathChain] at W; exact W
+/-- Abbreviation for `pathChain p.toContinuousMap`. -/
 abbrev basedPathChain (p : Path x y) : ChainGroup k X 2 := pathChain p.toContinuousMap
 lemma isBoundary_sub_of_homotopic {p q : Path x y} (h : Path.Homotopic p q) :
-    (chain k X).IsBoundary (basedPathChain p-basedPathChain q) := by
+    (chain k X).IsBoundary (basedPathChain p - basedPathChain q) := by
  obtain ⟨H⟩ := h; let K : ParamSquare X := ⟨H, H.continuous⟩; let W := square K (k := k)
  rw [show row K 0 = p.toContinuousMap from ContinuousMap.ext H.map_zero_left,
      show row K 1 = q.toContinuousMap from ContinuousMap.ext H.map_one_left,
      show col K 1 = ContinuousMap.const _ y from ContinuousMap.ext (fun t => H.target t),
      show col K 0 = ContinuousMap.const _ x from ContinuousMap.ext (fun t => H.source t)] at W
- apply (show basedPathChain p-basedPathChain q = pathChain p.toContinuousMap+pathChain (.const I
+ apply (show basedPathChain p - basedPathChain q = pathChain p.toContinuousMap + pathChain (.const I
    y)-(pathChain (.const I x)+pathChain q.toContinuousMap)-(pathChain (.const I y) (k :=
-   k)-pathChain (.const I x)) by change pathChain _-pathChain _ = _; abel).symm ▸ W.sub
+   k)-pathChain (.const I x)) by change pathChain _ - pathChain _ = _; abel).symm ▸ W.sub
    ((boundary_constant y).sub (boundary_constant x))
 lemma isBoundary_trans_sub (p : Path x y) (q : Path y z) : (chain k X).IsBoundary
-    (basedPathChain p+basedPathChain q-basedPathChain (p.trans q)) := by
+    (basedPathChain p + basedPathChain q - basedPathChain (p.trans q)) := by
  have W := splitting (p.trans q).toContinuousMap halfI (k := k); rw [trans_left,
    trans_right] at W; exact W
 lemma boundary_basedPathChain (p : Path x y) : (chain k X).d
-    (basedPathChain p) = pointChain y-pointChain x := by simp [basedPathChain, boundary_pathChain]
+    (basedPathChain p) = pointChain y - pointChain x := by simp [basedPathChain, boundary_pathChain]
 -- street for all σ0.Rem augment
 lemma emptySimplex (v : Simplex X 1) : (chain k X).d (basis v) = basis
     (default : Simplex X 0) := by rw [boundary_basis]; simp [Subsingleton.elim (v.comp _)
@@ -106,6 +109,7 @@ lemma emptySimplex (v : Simplex X 1) : (chain k X).d (basis v) = basis
 -- compatibility of selected paths with basis
 variable (b : X)
 variable [PathConnectedSpace X]
+/-- Chosen path defined by `PathConnectedSpace.somePath b x`. -/
 def chosenPath (x : X) := PathConnectedSpace.somePath b x
 def pathContraction : ChainGroup k X 1 →ₗ[k] ChainGroup k X 2 :=
     linearExtension fun x => basedPathChain (chosenPath b (x (vertex 0)))

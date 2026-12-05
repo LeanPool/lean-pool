@@ -23,8 +23,11 @@ variable {k : Type u} [CommRing k]
 variable (A : AugmentedComplex.{u, v} k) (B : AugmentedComplex.{u, w} k) {C
   : AugmentedComplex.{u, w'} k}
 variable {n : ℕ}
-def directSum : AugmentedComplex.{u, max v w} k := { M := fun n => A.M n × B.M n, d :=
-  LinearMap.prodMap A.d B.d, sq := fun x => Prod.ext (A.sq x.1) (B.sq x.2) }
+/-- The direct sum of two augmented complexes with coordinatewise differentials. -/
+def directSum : AugmentedComplex.{u, max v w} k where
+  M := fun n => A.M n × B.M n
+  d := LinearMap.prodMap A.d B.d
+  sq x := Prod.ext (A.sq x.1) (B.sq x.2)
 namespace directSum
 def i₁ : A.Hom (A.directSum B) := ⟨inl k _ _, fun _ => Prod.ext rfl (map_zero B.d)⟩
 def i₂ : B.Hom (A.directSum B) := ⟨inr k _ _, fun _ => Prod.ext (map_zero A.d) rfl⟩
@@ -33,6 +36,7 @@ def π₂ : (A.directSum B).Hom B := ⟨snd k _ _, fun _ => rfl⟩
 variable {A B}
 def mk (f : Hom C A) (g : Hom C B) : Hom C (A.directSum B) :=
   ⟨f.f.prod g.f, fun x => Prod.ext (f.comm x) (g.comm x)⟩
+/-- The elim is `((π₁ _ _).compose f).add ((π₂ _ _).compose g)`. -/
 def elim (f : A.Hom C) (g : B.Hom C) : Hom (A.directSum B) C :=
   ((π₁ _ _).compose f).add ((π₂ _ _).compose g)
 -- biproduct identities imply same on homology
@@ -58,7 +62,7 @@ def homologyEquiv (n) : (A.directSum B).H n ≃ₗ[k] A.H n × B.H n :=
        ← Hom.homologyMap_comp, snd_inl, snd_inr, Hom.homologyMap_zero, Hom.homologyMap_id]
      exact zero_add _)
  (LinearMap.ext fun x => DFunLike.congr_fun (x:=x) (show (i₁ A B).homologyMap n ∘ₗ (π₁ A
-   B).homologyMap n + (i₂ A B).homologyMap n ∘ₗ (π₂ A B).homologyMap n=LinearMap.id from by
+   B).homologyMap n + (i₂ A B).homologyMap n ∘ₗ (π₂ A B).homologyMap n = LinearMap.id from by
    rw [← Hom.homologyMap_comp,← Hom.homologyMap_comp,← Hom.homologyMap_add,
      sum_projections_eq_id, Hom.homologyMap_id]))
 end directSum
@@ -72,7 +76,7 @@ def fromUnion : Hom (T.complex.directSum L.complex) (T.plus L).complex :=
 lemma fromUnionVal (x : (T.complex.directSum L.complex).M n) : (T.plus L).inclusion.f
     ((T.fromUnion L).f x) =
     T.inclusion.f ((directSum.π₁ _ _).f x)-L.inclusion.f ((directSum.π₂ _ _).f x)
-      := by change (x.1).1+(0-x.2.1) = x.1.1 -x.2.1; abel
+      := by change (x.1).1+(0 - x.2.1) = x.1.1 -x.2.1; abel
 
 lemma unionSeq : ShortExact (T.diagonal L) (T.fromUnion L) := by
   refine ⟨fun n x y h => Subtype.ext ?_, fun n y => ?_, fun n x => ?_⟩

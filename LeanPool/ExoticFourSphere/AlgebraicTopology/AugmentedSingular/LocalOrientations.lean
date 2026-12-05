@@ -61,7 +61,7 @@ lemma open_agreement {p : Ω ⊆ K} {q : U' ⊆ L} (o : IsOpen Ω) (v : IsOpen U
     {x | ∃ (u : x ∈ Ω) (w : x ∈ U'), toLocalHomology (p u) a = toLocalHomology (q w) b} := by
   obtain ⟨a, ha, rfl⟩ := exists_primitiveClass a; obtain ⟨b, hb, rfl⟩ := exists_primitiveClass b
   apply isOpen_iff_mem_nhds.mpr; rintro x ⟨u, w, e⟩
-  obtain ⟨M, H, D, Z⟩ := relativeBoundary_on_nhds (show (awayFrom k {x}).RelativeBoundary (a-b)
+  obtain ⟨M, H, D, Z⟩ := relativeBoundary_on_nhds (show (awayFrom k {x}).RelativeBoundary (a - b)
     from (primitiveClass_eq_iff (ha.trim (singleton_subset_iff.mpr (p u))) (hb.trim
     (singleton_subset_iff.mpr (q w)))).mp e)
   refine mem_of_superset (inter_mem (H.mem_nhds (D (mem_singleton _))) (inter_mem (o.mem_nhds u)
@@ -72,13 +72,17 @@ lemma open_agreement {p : Ω ⊆ K} {q : U' ⊆ L} (o : IsOpen Ω) (v : IsOpen U
 -- choose *one* site per point
 namespace EuclideanAtlas
 variable (p : EuclideanAtlas X m)
+/-- The chart is `(p x).choose -- f`. -/
 def chart (x : X) := (p x).choose -- f
 omit [T2Space X] in
 lemma isOpenEmbedding_chart (x) : IsOpenEmbedding (chart p x) := (p x).choose_spec.1
+/-- Center defined by `((p x).choose_spec.2).choose`. -/
 def center (x) := ((p x).choose_spec.2).choose
 omit [T2Space X] in
 lemma chart_center (x : X) : chart p x (center p x) = x := ((p x).choose_spec.2).choose_spec
+/-- Abbreviation for `chart p x '' ball (center p x) 1`. -/
 abbrev openPatch (x) := chart p x '' ball (center p x) 1
+/-- Abbreviation for `chart p x '' closedBall (center p x) 1`. -/
 abbrev closedPatch (x) := chart p x '' closedBall (center p x) 1
 omit [T2Space X] in
 lemma mem_openPatch (x) : x ∈ openPatch p x :=

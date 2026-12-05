@@ -26,13 +26,16 @@ variable {k : Type u} [CommRing k]
 variable {X : Type v} {Y : Type w} {Z : Type w'} [TopologicalSpace X] [TopologicalSpace Y]
   [TopologicalSpace Z]
 variable {n m : ℕ}
+/-- The simplex interpolation with `κ`, `map_vertex`, `map_face`, `const`. -/
 structure SimplexInterpolation (X : Type v) [TopologicalSpace X] where
+  /-- The `κ` component of `SimplexInterpolation`, with type `∀ {n}, (Fin n → X) → Simplex X n`. -/
   κ : ∀ {n}, (Fin n → X) → Simplex X n
   map_vertex : ∀ {n} (a) (i : Fin n), κ a (vertex i) = a i
-  map_face : ∀ {n} a (i : Fin (n+1)), (κ a).comp (faceInclusion i) = κ (deleteCoord i a)
+  map_face : ∀ {n} a (i : Fin (n + 1)), (κ a).comp (faceInclusion i) = κ (deleteCoord i a)
   const : ∀ {n} (x : X) (w : Δ n), κ (fun _ => x) w = x
 namespace SimplexInterpolation
 variable (A : SimplexInterpolation X) (B : SimplexInterpolation Y)
+/-- The condition `∀ n (a : Fin n → X) w, f (A.κ a w) = B.κ (f ∘ a) w`. -/
 def Respect (f : X → Y) := ∀ n (a : Fin n → X) w, f (A.κ a w) = B.κ (f ∘ a) w
 def realize : (complex k X).Hom (chain k X) := FaceSystem.map (f := fun _ => A.κ) (fun _ i x =>
   A.map_face x i)
@@ -45,7 +48,7 @@ lemma realize_basis (a : Fin n → X) : A.realize.f (Tuple.generator a) =
 variable {A B}
 lemma respect {f : C(X, Y)} (p : Respect A B f) (x : (complex k X).M n) : (mapChains f).f
     (A.realize.f x) = B.realize.f ((push f).f x) := by
-  refine DFunLike.congr_fun (show (mapChains f).f ∘ₗ A.realize.f=B.realize.f ∘ₗ (push f).f
+  refine DFunLike.congr_fun (show (mapChains f).f ∘ₗ A.realize.f = B.realize.f ∘ₗ (push f).f
     (n:=n) (k:=k) from ?_) x
   apply Tuple.ext_tupleMap; intro a
   rw [LinearMap.comp_apply, LinearMap.comp_apply, realize_basis, map_basis, push_axis,
@@ -60,8 +63,8 @@ def prod : SimplexInterpolation (X × Y) where
   map_face a i := by ext t : 1; apply Prod.ext; exacts [DFunLike.congr_fun (A.map_face _ i) t,
     DFunLike.congr_fun (B.map_face _ i) t]
   const x w := Prod.ext (A.const _ _) (B.const _ _)
-lemma prod_l (a : Fin n → X×Y) (w) : ((A.prod B).κ a w).1 = A.κ (Prod.fst ∘ a) w := rfl
-lemma prod_r (a : Fin n → X×Y) (w) : ((A.prod B).κ a w).2 = B.κ (Prod.snd ∘ a) w := rfl
+lemma prod_l (a : Fin n → X ×Y) (w) : ((A.prod B).κ a w).1 = A.κ (Prod.fst ∘ a) w := rfl
+lemma prod_r (a : Fin n → X ×Y) (w) : ((A.prod B).κ a w).2 = B.κ (Prod.snd ∘ a) w := rfl
 lemma Respect.prod {μ : SimplexInterpolation Z} {f : X → Y} (p : Respect A B f) : Respect
     (μ.prod A) (μ.prod B) (Prod.map _root_.id f) :=
   fun n a w => Prod.ext rfl (p n (Prod.snd ∘ a) w)
@@ -71,7 +74,7 @@ lemma embed (x : X) : Respect B (A.prod B) (fun y => (x, y)) :=
 section Convex
 variable {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] {U : Set E}
 open LinearMap
-nonrec def linearCombination (a : Fin n→ U) : (Fin n→ℝ) →ₗ[ℝ] E := ∑ i : Fin n,
+nonrec def linearCombination (a : Fin n → U) : (Fin n→ℝ) →ₗ[ℝ] E := ∑ i : Fin n,
   (LinearMap.proj i).smulRight (a i).val
 lemma linearCombination_apply (a : Fin n → U) (x : Fin n → ℝ) :
     linearCombination a x =∑ i, x i • (a i).val := by simp [linearCombination, LinearMap.sum_apply]
@@ -79,7 +82,7 @@ lemma linearCombination_vertex (a : Fin n → U) (i) : linearCombination a (vert
     (a i).1 := by change linearCombination a (Pi.single i 1) = _; simp [linearCombination_apply,
       Pi.single_apply]
 lemma ext_vertices {f g : (Fin n → ℝ) →ₗ[ℝ] E}
-    (w : ∀ i : Fin n, f (vertex i).val=g (vertex i).val) : f=g := by
+    (w : ∀ i : Fin n, f (vertex i).val = g (vertex i).val) : f = g := by
  apply LinearMap.pi_ext; intro i r
  rw [show Pi.single i r = r • (vertex i).val by change Pi.single i r = r • Pi.single i (1
    : ℝ); ext j; by_cases h : i = j <;> simp_all, map_smul, map_smul, w]
@@ -106,9 +109,10 @@ lemma ofConvex_apply (h : Convex ℝ U) (a : Fin n → U) (w : Δ n) :
     ((ofConvex h).κ a w).1 = linearCombination a w.val := rfl
 end Convex
 
+/-- Standard defined by `ofConvex (convex_simplexSet ..)`. -/
 def standard (n) : SimplexInterpolation (Δ n) := ofConvex (convex_simplexSet ..)
 lemma interpolate_vertices : (standard n).κ vertex = ContinuousMap.id _ := by
-  have q : linearCombination (U:=simplexSet (Fin n)) vertex=LinearMap.id :=
+  have q : linearCombination (U:=simplexSet (Fin n)) vertex = LinearMap.id :=
     ext_vertices fun i => linearCombination_vertex _ i
   apply ContinuousMap.ext; intro t; apply Subtype.ext; change linearCombination vertex t.1
     = t.val; rw [q]; rfl
@@ -121,7 +125,7 @@ lemma associative_convex {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (h : Convex ℝ U) : Associative (ofConvex h) := by
  intro n a m b w
  let c := ((ofConvex h).κ a ∘ b)
- have q : linearCombination c=linearCombination a ∘ₗ linearCombination b := by
+ have q : linearCombination c = linearCombination a ∘ₗ linearCombination b := by
    apply ext_vertices; intro i; rw [linearCombination_vertex, LinearMap.comp_apply,
      linearCombination_vertex]; rfl
  apply Subtype.ext; change linearCombination a (linearCombination b w.1)

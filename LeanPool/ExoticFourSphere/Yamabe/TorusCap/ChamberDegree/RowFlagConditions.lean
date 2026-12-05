@@ -31,6 +31,7 @@ open Chambers LowModes
 
 variable (c : Chamber) (t : TorusAngles)
 
+/-- Abbreviation for `WeakBoundaryTarget t × LowSpinor c t × LowTransverse t`. -/
 abbrev FlagD := WeakBoundaryTarget t × LowSpinor c t × LowTransverse t
 
 abbrev flagBoundaryTarget : BoundaryTarget torusSubgroup where

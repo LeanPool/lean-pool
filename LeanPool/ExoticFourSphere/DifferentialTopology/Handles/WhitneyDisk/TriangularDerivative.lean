@@ -19,6 +19,10 @@ noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
 variable {f : ℝ → unitCircle}
+/--
+The triangular differential is
+`(∀ w, (A w).1 = w.1) ∧ ∀ t, A (0, t) = normalRotation x (0, t)`.
+-/
 def TriangularDifferential (A:complexTwoSpace→L[ℝ]complexTwoSpace)(x:unitCircle):Prop:=
  (∀ w, (A w).1 = w.1) ∧ ∀ t, A (0, t) = normalRotation x (0, t)
 
@@ -48,7 +52,7 @@ lemma rotateNormal_triangularDifferential (z : complexTwoSpace) (h :∀ x, Smoot
 
 variable {x:unitCircle}{A:complexTwoSpace→L[ℝ] complexTwoSpace}
 lemma TriangularDifferential.triangular_interpolation (v : TriangularDifferential A x) (s : ℝ) :
-    TriangularDifferential (A+s • (normalRotation x - A)) x :=
+    TriangularDifferential (A + s • (normalRotation x - A)) x :=
   ⟨fun w => by
      simp [add_apply, smul_apply, sub_apply, v.1, normalRotation],
    fun t => by simp[v.2]⟩

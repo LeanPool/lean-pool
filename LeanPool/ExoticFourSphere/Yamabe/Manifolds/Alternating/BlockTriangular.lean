@@ -52,7 +52,7 @@ theorem wedge_pull_append (B : U →L[ℝ] V →L[ℝ] W)
         have hk : contract (v 0) (pull p b) = 0 := by
           rw [contract_pull, hv]; simp
         have ht :
-            (fun i : Fin (m + (n+1)) =>
+            (fun i : Fin (m + (n + 1)) =>
               Fin.append v w (i.cast (Nat.succ_add m n).symm).succ) =
                 Fin.append (fun i => v i.succ) w := by
           funext i
@@ -62,7 +62,7 @@ theorem wedge_pull_append (B : U →L[ℝ] V →L[ℝ] W)
             exact Fin.append_left v w j.succ
           · intro j
             have hj : ((Fin.natAdd m j).cast (Nat.succ_add m n).symm).succ =
-                Fin.natAdd (m+1) j := by ext; simp; omega
+                Fin.natAdd (m + 1) j := by ext; simp; omega
             rw [hj, Fin.append_right, Fin.append_right]
         rw [apply_eq_contract, h0, contract_wedge, hk, wedge_zero_right, smul_zero,
           add_zero, castDegree_apply]

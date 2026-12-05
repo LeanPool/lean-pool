@@ -26,7 +26,7 @@ lemma framedDisk_edges {J : Type} {d : J → ambientSelfMap} {V : Set complexTwo
 
 lemma PreservesBoundaryCollars.fin {J : Type}[Finite J] {d : J → ambientSelfMap}
     {V : Set complexTwoSpace} {r : ℝ}
-    (i : PreservesBoundaryCollars d r V) (v : r<1)
+    (i : PreservesBoundaryCollars d r V) (v : r < 1)
     (p :∀ j, FramedDisk (d j) V)
     (a : GenericDiskFamily d univ V) :
    (doublePointLocus d univ ∩ V).Finite := by
@@ -65,8 +65,10 @@ structure TerminalDisks (G : TowerFamily I V) (d : G.Terminal → ambientSelfMap
  boundaryMatches :∀ j, SameBoundaryGerm (d j) (G.terminalBoundary j).chart
  framed :∀ j, FramedDisk (d j) (V\G.support)
 
+/-- Capped support defined by `G.support ∪ diskImages d univ`. -/
 def cappedSupport (G : TowerFamily I V) (d : G.Terminal → ambientSelfMap) :
     Set complexTwoSpace := G.support ∪ diskImages d univ
+/-- Crossing locus defined by `doublePointLocus d univ ∩ (V\G.support)`. -/
 def crossingLocus (G : TowerFamily I V) (d : G.Terminal → ambientSelfMap) :
     Set complexTwoSpace := doublePointLocus d univ ∩ (V\G.support)
 

@@ -23,6 +23,7 @@ noncomputable section
 variable {f : AttachingRegion → Prop} {p : SubdivisionStage f} {U : Set CompactifiedSpace}
 
 variable (v : RefinementSystem p)
+/-- Abbreviation for `x.val`. -/
 abbrev collapseSet (x : v.collapseFamily) := x.val
 lemma initial_subset : p.collapseSets ⊆ v.collapseFamily := by
   intro t s; exact mem_iUnion.mpr ⟨0, by rw [v.initial]; exact s⟩
@@ -42,7 +43,7 @@ lemma first (A) (d : A ∈ v.collapseFamily) (k : ℕ) (u : A ∉ (v.stage k).co
   replace d := mem_iUnion.mp d
   generalize m : Nat.find d = n
   have v' : A ∈ (v.stage n).collapseSets := m ▸ Nat.find_spec d
-  have t : k<n := lt_of_not_ge (fun t => u (v.collapseSets_monotone t v'))
+  have t : k < n := lt_of_not_ge (fun t => u (v.collapseSets_monotone t v'))
   rcases n with _|n; omega
   exact ⟨n, Nat.le_of_lt_succ t, (v.refines n).new_collapseSet A ⟨v', Nat.find_min d (by omega)⟩⟩
 lemma subset_remainingBands (n) (g) (h : g ∈ v.collapseFamily \ (v.stage n).collapseSets) : g ⊆
@@ -119,9 +120,9 @@ theorem approximationData :
 theorem have_tableau (p : SubdivisionStage f) (h : Refinable f) : Nonempty (RefinementSystem p)
   := by
   choose a t T using fun (p : SubdivisionStage f) (x : ℕ) => p.exists_refinement h _ (show 0< (1
-    : ℝ)/(x+1) by positivity)
+    : ℝ)/(x + 1) by positivity)
   let g : ℕ → SubdivisionStage f := fun x => Nat.rec p (fun i w => a w i) x
-  have k (n) : ∃ L, (g n).Refinement (g (n+1)) L (1/(n+1)) := ⟨t (g n) n, T (g n) n⟩
+  have k (n) : ∃ L, (g n).Refinement (g (n + 1)) L (1/(n + 1)) := ⟨t (g n) n, T (g n) n⟩
   choose l L using k; exact ⟨⟨g, rfl, l, L⟩⟩
 
 end

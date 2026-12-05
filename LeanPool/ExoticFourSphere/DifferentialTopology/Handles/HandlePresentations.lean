@@ -30,6 +30,10 @@ variable {I J : Type} [Finite I] [Finite J]
     {k h : I → ℕ} {k' h' : J → ℕ}
     {u : Trace X Y} {v : Trace Y Z} {w : Trace X Z}
 
+/--
+The has surgery presentation condition
+`∃ f g c, ∃ a : FramedSurgery f g c (k := k) (h := h), u = a.trace.withCylinder`.
+-/
 def HasSurgeryPresentation (k h : I → ℕ) (u : Trace X Y) : Prop :=
   ∃ f g c, ∃ a : FramedSurgery f g c (k := k) (h := h), u = a.trace.withCylinder
 
@@ -65,7 +69,7 @@ lemma HasSurgeryPresentation.reindex (p : HasSurgeryPresentation k h u) (d : J �
 omit [CompactSpace Y] in
 lemma HasSurgeryPresentation.preserves_dimension (n) (p : HasSurgeryPresentation k h u)
     (a : HasDimension X n)
-    (d : ∀ i, k i + h i = n+1) : HasDimension Y n := by
+    (d : ∀ i, k i + h i = n + 1) : HasDimension Y n := by
   obtain ⟨_, _, _, b,-⟩ := p
   exact b.preserves_dimension a d
 

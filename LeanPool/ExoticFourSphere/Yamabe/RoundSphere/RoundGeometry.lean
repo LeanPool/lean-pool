@@ -25,38 +25,47 @@ open scoped Yamabe.NormedInstances
 
 variable {X : Type} [TopologicalSpace X] [Space X] [Model X E4]
 
+/-- Spin transition defined by `(unitQuaternion x, (unitQuaternion x)⁻¹)`. -/
 def spinTransition (x : E4) : Spin4 := (unitQuaternion x, (unitQuaternion x)⁻¹)
 
+/-- The round geometry with `spherical`. -/
 structure RoundGeometry (P : Bundle X SO4) where
   spherical : DiffeomorphicSphere X
+  /-- Solder form of `RoundGeometry`, of type `Solder X E4`. -/
   solderForm : Solder X E4
   smoothBundle : P.Regular ⊤
   smoothSolder : P.SmoothSolder ⊤ solderForm
+  /-- Positive chart of `RoundGeometry`, of type `StereographicCharts X`. -/
   positiveChart : StereographicCharts X
+  /-- Negative chart of `RoundGeometry`, of type `StereographicCharts X`. -/
   negativeChart : StereographicCharts X
   pos_zero : positiveChart.f 0 = negativeChart.pole
   neg_zero : negativeChart.f 0 = positiveChart.pole
   chartTransition_eq {x : E4} (hx : x ≠ 0) : negativeChart.f (chartTransition x) = positiveChart.f x
+  /-- Spin bundle of `RoundGeometry`, of type `Bundle X Spin4`. -/
   spinBundle : Bundle X Spin4
   spin_good : spinBundle.Regular ⊤
   spin_rot : spinBundle.push Spin4.rot = P
-  frame_pos : X → Spin4
-  frame_neg : X → Spin4
-  frame_pos_smooth : spinBundle.SmoothFrameOn ⊤ frame_pos positiveChart.region
-  frame_neg_smooth : spinBundle.SmoothFrameOn ⊤ frame_neg negativeChart.region
+  /-- Frame pos of `RoundGeometry`, of type `X → Spin4`. -/
+  positiveFrame : X → Spin4
+  /-- Frame neg of `RoundGeometry`, of type `X → Spin4`. -/
+  negativeFrame : X → Spin4
+  frame_pos_smooth : spinBundle.SmoothFrameOn ⊤ positiveFrame positiveChart.region
+  frame_neg_smooth : spinBundle.SmoothFrameOn ⊤ negativeFrame negativeChart.region
   conformal_pos (x v : E4) :
     solderForm (positiveChart.f x) (diff positiveChart.f x v) =
-      conformalFactor x • SO4.val (Spin4.rot (frame_pos (positiveChart.f x))) v
+      conformalFactor x • SO4.val (Spin4.rot (positiveFrame (positiveChart.f x))) v
   conformal_neg (x v : E4) :
     solderForm (negativeChart.f x) (diff negativeChart.f x v) =
-      conformalFactor x • SO4.val (Spin4.rot (frame_neg (negativeChart.f x))) v
+      conformalFactor x • SO4.val (Spin4.rot (negativeFrame (negativeChart.f x))) v
   clutch {x : E4} (hx : x ≠ 0) :
-    (frame_neg (positiveChart.f x))⁻¹ * frame_pos (positiveChart.f x) = spinTransition x
+    (negativeFrame (positiveChart.f x))⁻¹ * positiveFrame (positiveChart.f x) = spinTransition x
 
 namespace RoundGeometry
 
 variable {P : Bundle X SO4} (r : RoundGeometry P)
 
+/-- Abbreviation for `r.solderForm.metric`. -/
 abbrev g : Riemannian X := r.solderForm.metric
 
 theorem ne : r.positiveChart.pole ≠ r.negativeChart.pole := r.neg_zero ▸ r.negativeChart.ne 0

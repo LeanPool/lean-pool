@@ -29,6 +29,7 @@ namespace RadialExpansion
 namespace Simplex
 local notation "N" => Fin (n+1)
 local notation "F" => ((n:ℝ)+1)
+/-- Min coordinate defined by `Finset.univ.inf' Finset.univ_nonempty fun i : N => x i`. -/
 def minCoordinate (x : DomainSimplex n) := Finset.univ.inf' Finset.univ_nonempty fun i : N => x i
 lemma minCoordinate_le (x : DomainSimplex n) (i) : minCoordinate x ≤ x i :=
     Finset.inf'_le _ (Finset.mem_univ i)
@@ -37,7 +38,7 @@ lemma minCoordinate_nonneg (x : DomainSimplex n) : 0 ≤ minCoordinate x :=
 lemma continuous_minCoordinate (_x : DomainSimplex n) : Continuous (minCoordinate (n := n)) :=
     Continuous.finset_inf'_apply _ (fun i _ => (continuous_apply i).comp continuous_subtype_val)
 def scaledRadius (n) : C(DomainSimplex n, ℝ) where
- toFun x := 1-(n+1 : ℝ)*minCoordinate x
+ toFun x := 1-(n + 1 : ℝ)*minCoordinate x
  continuous_toFun := continuous_const.sub (Continuous.mul continuous_const
    (continuous_minCoordinate (vertex 0 : DomainSimplex n)))
 lemma gauge_nonneg (x : DomainSimplex n) : 0 ≤ scaledRadius n x := by
@@ -49,17 +50,17 @@ lemma scaledRadius_le (x : DomainSimplex n) : scaledRadius n x ≤ 1 := by
  have k := minCoordinate_nonneg x; change 1-F * minCoordinate x ≤ _; have i : 0 ≤ F := by positivity
  nlinarith
 local notation "c" => (F⁻¹)
-def expandedCoordinate (x : expansionDomain (scaledRadius n)) (i : Fin (n+1)) : ℝ :=
-    c+x.val.2*(x.val.1 i-c)
-lemma vertex_count_pos : 0<F := by positivity
+def expandedCoordinate (x : expansionDomain (scaledRadius n)) (i : Fin (n + 1)) : ℝ :=
+    c + x.val.2*(x.val.1 i - c)
+lemma vertex_count_pos : 0 < F := by positivity
 lemma mul_reciprocal_card : F*c = 1 := mul_inv_cancel₀ vertex_count_pos.ne'
 lemma expandedCoord_nonneg (x : expansionDomain (scaledRadius n)) (i) :
     0 ≤ expandedCoordinate x i := by
- have a := x.prop; obtain ⟨a, t⟩ := a; replace t : x.val.2*(1-F*minCoordinate x.val.1) ≤ 1 :=
+ have a := x.prop; obtain ⟨a, t⟩ := a; replace t : x.val.2*(1 - F*minCoordinate x.val.1) ≤ 1 :=
    t; unfold expandedCoordinate; apply le_of_mul_le_mul_left (a :=
    F) _ vertex_count_pos; rw [mul_add, mul_reciprocal_card, mul_left_comm F, mul_sub,
    mul_reciprocal_card, mul_zero];
- set L := (x.val.1 i); have h : x.val.2* (F*minCoordinate x.val.1 - 1) ≤ x.val.2*(F*L-1) :=
+ set L := (x.val.1 i); have h : x.val.2* (F*minCoordinate x.val.1 - 1) ≤ x.val.2*(F*L - 1) :=
    mul_le_mul_of_nonneg_left (by gcongr; exact minCoordinate_le ..) (zero_le_one.trans a)
  linarith
 def radialMap (n) : C(expansionDomain (scaledRadius n), DomainSimplex n) := by
@@ -78,7 +79,7 @@ lemma core_eq {t : DomainSimplex n} : t ∈ Faces.boundary n ↔ minCoordinate t
    (minCoordinate_nonneg t); intro k; obtain ⟨i,-, v⟩ := Finset.exists_mem_eq_inf'
    Finset.univ_nonempty fun i => t i; exact ⟨i, v.symm.trans k⟩
 lemma minCoordinate_expand (x : expansionDomain (scaledRadius n)) : minCoordinate
-    (radialMap n x) = c+x.val.2*(minCoordinate x.val.1 - c) := by
+    (radialMap n x) = c + x.val.2*(minCoordinate x.val.1 - c) := by
  obtain ⟨i,-, t⟩ := Finset.exists_mem_eq_inf' Finset.univ_nonempty fun i =>
    x.val.1 i; apply le_antisymm; exact (minCoordinate_le (radialMap n x) i).trans_eq (by rw
    [show minCoordinate x.val.1 = x.val.1 i from t]; rfl)
@@ -89,10 +90,10 @@ lemma minCoordinate_expand (x : expansionDomain (scaledRadius n)) : minCoordinat
 variable (n) in
 def radialExpansion  : RadialExpansion (Faces.boundary n) := by
  refine ⟨scaledRadius n, scaledRadius_le, gauge_nonneg,?_, radialMap n,?_,?_⟩; ext x; rw
-   [core_eq]; change _ ↔ 1-F*minCoordinate x = 1; exact ⟨fun y => by rw [y, mul_zero, sub_zero],
+   [core_eq]; change _ ↔ 1 - F*minCoordinate x = 1; exact ⟨fun y => by rw [y, mul_zero, sub_zero],
    fun h => (mul_eq_zero.mp (sub_eq_self.mp h)).resolve_left vertex_count_pos.ne'⟩
- · intro x; apply DFunLike.ext; intro i; change c+ 1*(x i-c) = x i; ring
- intro x; change 1-F*minCoordinate (radialMap n x) = _*(1-F*minCoordinate x.val.1); rw
+ · intro x; apply DFunLike.ext; intro i; change c+ 1*(x i - c) = x i; ring
+ intro x; change 1 - F*minCoordinate (radialMap n x) = _*(1 - F*minCoordinate x.val.1); rw
    [minCoordinate_expand x, mul_add, mul_reciprocal_card (n := n), mul_left_comm F, mul_sub,
    mul_reciprocal_card]; ring
 end Simplex
@@ -110,6 +111,7 @@ protected def pull (H : X ≃ₜ Y) (p : RadialExpansion V) (h : U = H ⁻¹' V)
    p.gauge_expand _
 
 -- clock I RadialExpansion at both endpoints; will allow HEP with edges fully fixed.
+/-- Abbreviation for `{0, 1}`. -/
 abbrev endpoints : Set (↥I) := {0, 1}
 def interval : RadialExpansion endpoints :=
     RadialExpansion.pull SingularChains.Paths.intervalHomeomorph.symm (Simplex.radialExpansion

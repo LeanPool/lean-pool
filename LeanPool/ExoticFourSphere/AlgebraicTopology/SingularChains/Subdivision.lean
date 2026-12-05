@@ -27,6 +27,7 @@ def simplexFaces : UniversalFaces.{0} :=
  { X := DomainSimplex
    j := facet
    face_comp_face := fun _ _ t => facet_facet t }
+/-- Barycentric contraction defined by `⟨barycenter, contractToBarycenter⟩`. -/
 def barycentricContraction : simplexFaces.ContractionData := ⟨barycenter, contractToBarycenter⟩
 def identityEvaluation : simplexFaces.Evaluation X X := ⟨fun {_} t=>t, fun _ _=> rfl⟩ -- binder
 
@@ -36,19 +37,20 @@ def identityChains : simplexFaces.Chain R where
    -- defeq topology instances?
    change boundary R n (generator _)=simplexFaces.alternatingPushforward R n n (generator _);
      erw [boundary_generator,simplexFaces.alternatingPushforward_apply R]; apply
-     Finset.sum_congr rfl; intro i w; exact congrArg (fun c : Chains R (DomainSimplex (n+1)) n
+     Finset.sum_congr rfl; intro i w; exact congrArg (fun c : Chains R (DomainSimplex (n + 1)) n
      => (-1:R)^i.val • c) (pushforward_generator R (facet i) (ContinuousMap.id (DomainSimplex
      n))).symm
 
 def subdivisionChains : simplexFaces.Chain R :=
     barycentricContraction.extension ((identityChains R).x 0)
+/-- Subdivided simplex defined by `(subdivisionChains R).x n`. -/
 def subdividedSimplex (n) : Chains R (DomainSimplex n) n := (subdivisionChains R).x n
 lemma subdividedSimplex_zero : subdividedSimplex R 0 = generator
     (ContinuousMap.id (DomainSimplex 0)) := rfl
-lemma subdividedSimplex_succ (n) : subdividedSimplex R (n+1) = cone R
-    (contractToBarycenter (n+1)) n
+lemma subdividedSimplex_succ (n) : subdividedSimplex R (n + 1) = cone R
+    (contractToBarycenter (n + 1)) n
     (∑ i, (-1 : R)^i.val • pushforward R (facet i) n (subdividedSimplex R n)) := by
- have h : (subdivisionChains R).x (n+1) = cone R (barycentricContraction.h (n+1)) n
+ have h : (subdivisionChains R).x (n + 1) = cone R (barycentricContraction.h (n + 1)) n
    (simplexFaces.alternatingPushforward R n n ((subdivisionChains R).x n))
    := by rw [show (subdivisionChains R).x = barycentricContraction.extendedChains
    ((identityChains R).x 0) from rfl, UniversalFaces.ContractionData.extendedChains]
@@ -56,6 +58,7 @@ lemma subdividedSimplex_succ (n) : subdividedSimplex R (n+1) = cone R
 
 def subdivision : ChainMap (singularComplex R X) (singularComplex R X) :=
     identityEvaluation.chainMap (subdivisionChains R)
+/-- Abbreviation for `(subdivision R).f n`. -/
 abbrev subdivide (n) : Chains R X n →ₗ[R] Chains R X n := (subdivision R).f n
 lemma subdivide_generator (f : SingularSimplex X n) : subdivide R n
     (generator f) = pushforward R f n (subdividedSimplex R n) :=
@@ -74,16 +77,17 @@ lemma augmentation_eq : Chains.augmentation R ((identityChains R).x 0)=Chains.au
 def subdivisionHomotopy :=
     (identityEvaluation (X := X)).chainHomotopy (identityChains R) (subdivisionChains R)
       barycentricContraction (augmentation_eq R)
-abbrev homotopyMap (n) : Chains R X n→ₗ[R] Chains R X (n+1) := (subdivisionHomotopy R).h n
+/-- Abbreviation for `(subdivisionHomotopy R).h n`. -/
+abbrev homotopyMap (n) : Chains R X n→ₗ[R] Chains R X (n + 1) := (subdivisionHomotopy R).h n
 lemma homotopy_zero (x : Chains R X 0) : x-subdivide R 0 x = boundary R 0 (homotopyMap R 0 x) := by
   have h := (subdivisionHomotopy R).zero x; rw [show ((identityEvaluation (X :=
     X)).chainMap (identityChains R)).f 0 = (ChainMap.id (singularComplex R X)).f 0 from congrArg
     (fun z => z.f 0) (base_old (X := X) R)] at h; exact h
-lemma homotopy_succ (x : Chains R X (n+1)) : x-subdivide R (n+1) x = boundary R _
+lemma homotopy_succ (x : Chains R X (n + 1)) : x - subdivide R (n + 1) x = boundary R _
     (homotopyMap R _ x) + homotopyMap R n (boundary R n x) := by
   have h := (subdivisionHomotopy R).suc n x; rw [show ((identityEvaluation (X :=
-    X)).chainMap (identityChains R)).f (n+1) = (ChainMap.id (singularComplex R X)).f (n+1) from
-    congrArg (fun z => z.f (n+1)) (base_old (X := X) R)] at h; exact h
+    X)).chainMap (identityChains R)).f (n + 1) = (ChainMap.id (singularComplex R X)).f (n + 1) from
+    congrArg (fun z => z.f (n + 1)) (base_old (X := X) R)] at h; exact h
 lemma evaluation_support (x : simplexFaces.modelChains R n m) (U : Set X) : supportedIn R U n ≤
     (supportedIn R U m).comap (identityEvaluation.evaluateChains x) := by
  apply carrier_le; intro f h; change identityEvaluation.evaluateChains x (generator f) ∈
@@ -91,7 +95,7 @@ lemma evaluation_support (x : simplexFaces.modelChains R n m) (U : Set X) : supp
    pushforward_support R (identityEvaluation.act f) (fun u _ => h u) m (mem_supportedIn_univ x)
 lemma subdivide_support (U : Set X) (n) : supportedIn R U n ≤ (supportedIn R U n).comap
     (subdivide R n) := evaluation_support R _ _
-lemma homotopy_support (U : Set X) (n) : supportedIn R U n ≤ (supportedIn R U (n+1)).comap
+lemma homotopy_support (U : Set X) (n) : supportedIn R U n ≤ (supportedIn R U (n + 1)).comap
     (homotopyMap R n) := evaluation_support R _ _
 
 lemma subdivide_pushforward (f : C(X, Y)) (x : Chains R X n) : subdivide R n
@@ -113,12 +117,12 @@ lemma subdivision_mem_smallSimplices (f : SingularSimplex (DomainSimplex m) n) (
  | succ n ih =>
    rw [subdividedSimplex_succ, map_sum]; apply Submodule.sum_mem; intro i _; rw [map_smul];
      apply Submodule.smul_mem
-   refine carrier_le (M := (smallSimplices R f (n+1) a).comap ((cone R (contractToBarycenter
-     (n+1)) n).comp (pushforward R (facet i) n))) ?_ (ih (f.comp (facet i)) (affine_comp _ _ h
+   refine carrier_le (M := (smallSimplices R f (n + 1) a).comap ((cone R (contractToBarycenter
+     (n + 1)) n).comp (pushforward R (facet i) n))) ?_ (ih (f.comp (facet i)) (affine_comp _ _ h
      (affine_face i)) (fun u v => z _ _))
    -- associativity defeq
    rintro t ⟨u,w⟩; change cone R _ _ (pushforward R (facet i) _ (generator t)) ∈ smallSimplices
-     R f (n+1) a; rw [pushforward_generator,cone_generator]; have H:=
+     R f (n + 1) a; rw [pushforward_generator,cone_generator]; have H:=
      affine_comp _ _ (affine_face i) u; exact of_generator ⟨affine_cone _ H,diameterLE_cone a
      ((facet i).comp t) f h z H w⟩
 
@@ -132,9 +136,10 @@ lemma subdivide_diameter (a : ℝ) : smallAffineChains R n m a ≤
    a h z); rintro t ⟨u, b⟩; change pushforward R f m (generator t) ∈ smallAffineChains R n m
    (meshRatio m*a); rw [pushforward_generator]; exact of_generator ⟨affine_comp _ _ h u, b⟩
 
+/-- Iterate defined by `subdivide R n ^ k`. -/
 def iterate (k n : ℕ) : Chains R X n →ₗ[R] Chains R X n := subdivide R n ^ k
 lemma iterate_zero (x : Chains R X n) : iterate R 0 n x = x := rfl
-lemma iterate_succ (k : ℕ) (x : Chains R X n) : iterate R (k+1) n x = subdivide R n
+lemma iterate_succ (k : ℕ) (x : Chains R X n) : iterate R (k + 1) n x = subdivide R n
     (iterate R k n x) := by unfold iterate; rw [pow_succ']; rfl
 lemma iterate_pushforward (k) (f : C(X, Y)) (x : Chains R X n) : iterate R k n
     (pushforward R f n x) = pushforward R f n (iterate R k n x) := by

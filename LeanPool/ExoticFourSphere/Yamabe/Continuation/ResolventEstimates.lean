@@ -196,8 +196,8 @@ private theorem chernSimons_push (hB : B.Regular ⊤) (hA : B.SobolevConnection 
 
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] [FiniteDimensional ℝ (Lie G)] in
 private theorem helm_h
-    (hB : B.Regular ⊤) (hg : g.SmoothMetric ⊤) (hA : B.SobolevConnection (m+1) A)
-    {a : ℝ} (hea : ε * a = 1) (u : (B.push ρ).SobolevSections (m+2)) :
+    (hB : B.Regular ⊤) (hg : g.SmoothMetric ⊤) (hA : B.SobolevConnection (m + 1) A)
+    {a : ℝ} (hea : ε * a = 1) (u : (B.push ρ).SobolevSections (m + 2)) :
     Helmholtz (B.push ρ) g (Connection.push ρ A) ε u.val =
       ε • (op (B.push ρ) m g (Connection.push ρ A) a u).val := by
   rw [op_val (hB.push ρ) hg (chernSimons_push hB hA), D, smul_sub, smul_smul, hea, one_smul]
@@ -206,7 +206,7 @@ private theorem helm_h
 section Inverse
 
 variable (hρ : ∀ k z, ‖ρ k z‖ = ‖z‖)
-  (hB : B.Regular ⊤) (hg : g.SmoothMetric ⊤) (hA : B.SobolevConnection (m+1) A)
+  (hB : B.Regular ⊤) (hg : g.SmoothMetric ⊤) (hA : B.SobolevConnection (m + 1) A)
 include hρ hB hg hA
 
 omit [MeasurableSpace X] [BorelSpace X] [FiniteDimensional ℝ (Lie G)] in
@@ -252,9 +252,9 @@ omit [MeasurableSpace X] [BorelSpace X] [FiniteDimensional ℝ (Lie G)] in
 /-- Sobolev inverse. -/
 theorem R_solution
     (hρ : ∀ k z, ‖ρ k z‖ = ‖z‖)
-    (hB : B.Regular ⊤) (hg : g.SmoothMetric ⊤) (hA : B.SobolevConnection (m+1) A) (he : 0 < ε)
+    (hB : B.Regular ⊤) (hg : g.SmoothMetric ⊤) (hA : B.SobolevConnection (m + 1) A) (he : 0 < ε)
     (hf : (B.push ρ).SobolevSection m f) :
-    (B.push ρ).SobolevSection (m+2) (resolvent (B.push ρ) g (Connection.push ρ A) ε f) ∧
+    (B.push ρ).SobolevSection (m + 2) (resolvent (B.push ρ) g (Connection.push ρ A) ε f) ∧
       Helmholtz (B.push ρ) g (Connection.push ρ A) ε
         (resolvent (B.push ρ) g (Connection.push ρ A) ε f) = f := by
   have h := sobolev_formula hρ hB hg hA he hf
@@ -268,9 +268,9 @@ theorem R_mix {T : Type} [TopologicalSpace T] [Space T]
     (hρ : ∀ k z, ‖ρ k z‖ = ‖z‖)
     (hB : B.Regular ⊤)
     (hg : ((tangentBundle X).pull Prod.snd).SmoothFiberMetric ⊤ (fun z => g z.1 z.2))
-    (hA : ∀ t x, B.MixedConnection ⊤ (m+1) A t x) (he : 0 < ε)
+    (hA : ∀ t x, B.MixedConnection ⊤ (m + 1) A t x) (he : 0 < ε)
     (hf : ∀ t x, (B.push ρ).MixedSection ⊤ m f t x) :
-    ∀ t x, (B.push ρ).MixedSection ⊤ (m+2)
+    ∀ t x, (B.push ρ).MixedSection ⊤ (m + 2)
       (fun s => resolvent (B.push ρ) (g s) (Connection.push ρ (A s)) ε (f s)) t x := by
   intro t x
   let P := B.push ρ
@@ -280,7 +280,7 @@ theorem R_mix {T : Type} [TopologicalSpace T] [Space T]
   have hf' s := (Bundle.mixedSection_iff hP).mp (hf s)
   have hg' s : (g s).SmoothMetric ⊤ :=
     fun y => (hg (s,y)).comp (smoothWithin_const.prodMk smoothWithin_id) (fun _ _ => trivial)
-  have hA' s : B.SobolevConnection (m+1) (A s) := fun y => (hA s y).slice
+  have hA' s : B.SobolevConnection (m + 1) (A s) := fun y => (hA s y).slice
   have hu : SmoothAt ⊤ u t :=
     ((smoothAt_op hP (fun s y => hg (s,y)) (fun s y => (hA s y).push (hB y) ρ) ε⁻¹ t).clm_inverse
       (invertible_op hρ hB (hg' t) (hA' t) (inv_pos.mpr he))).clm_apply

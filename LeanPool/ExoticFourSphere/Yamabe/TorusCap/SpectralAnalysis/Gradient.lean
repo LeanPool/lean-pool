@@ -33,7 +33,7 @@ lemma proj_longitudinal_eq_self_iff (t : TorusAngles) (u : TangentialTrace) :
   · have hs : projection t .low u = 0 := by
       rw [← h, proj_proj, ite_eq_right (by decide)]
     obtain ⟨x, hx⟩ := polar.solve (show lowMode t (ofTan u) = 0 by rw [lowMode_ofTan, hs, map_zero])
-    refine ⟨- ((muDrop (gaugeOrder+1)).symm (FullTrace.normal x)),
+    refine ⟨- ((muDrop (gaugeOrder + 1)).symm (FullTrace.normal x)),
       TangentialTrace.ext_block fun k => ?_⟩
     rw [TangentialTrace.block_grad, map_neg, block_up, FullTrace.normal, Modes.block_map]
     apply (slab k).solve (t := t) (y := Modes.block k x)

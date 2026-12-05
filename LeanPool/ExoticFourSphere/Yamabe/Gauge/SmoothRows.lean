@@ -39,7 +39,7 @@ theorem dense_rows (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] (m : ℕ
 
 theorem row_mem (hq : q.RegularBackground B.rotationBundle)
     (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
-    {x : ConfigurationSpace B (m+1)} (hx : B.SmoothConfig ⊤ (configuration x)) :
+    {x : ConfigurationSpace B (m + 1)} (hx : B.SmoothConfig ⊤ (configuration x)) :
     Row B q.solderForm A m x ∈ smoothRows B m := by
   have hB : B.Regular ⊤ := Fact.out
   have hs : B.configDifferences.SmoothSection ⊤ x.val := by
@@ -49,10 +49,10 @@ theorem row_mem (hq : q.RegularBackground B.rotationBundle)
     (solder hq) hA x)]
   exact fun p => (isOp_row hB (solder hq) hA).smooth (hs p)
 
-theorem zero_act (hq : q.RegularBackground B.rotationBundle) {x : ConfigurationSpace B (m+1)}
+theorem zero_act (hq : q.RegularBackground B.rotationBundle) {x : ConfigurationSpace B (m + 1)}
     (hx : monopoleMap B q m x = 0)
-    (g : SobolevGaugeGroup B (m+2)) :
-    monopoleMap B q m ((configurationAction B (m+1)).act g x) = 0 := by
+    (g : SobolevGaugeGroup B (m + 2)) :
+    monopoleMap B q m ((configurationAction B (m + 1)).act g x) = 0 := by
   rw [Q_act B m hq, hx, map_zero]
 
 end Yamabe.Gauge.Regularity

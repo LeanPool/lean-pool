@@ -104,12 +104,16 @@ lemma pathToLoopClass_homotopy (b : X) {x y} {p q : Path x y} (s : Path.Homotopy
 
 /-- Abbreviation for `timeParameter × timeParameter`. -/
 abbrev parameterSquare := timeParameter × timeParameter
+/-- The bottom path used in `Handles`, with type `Path ((0, 0) : parameterSquare) (1, 0)`. -/
 def bottomPath : Path ((0, 0) : parameterSquare) (1, 0) :=
  ⟨⟨fun t => (t, 0), by fun_prop⟩, rfl, rfl⟩
+/-- The right path used in `Handles`, with type `Path ((1, 0) : parameterSquare) (1, 1)`. -/
 def rightPath : Path ((1, 0) : parameterSquare) (1, 1) :=
  ⟨⟨fun t => (1, t), by fun_prop⟩, rfl, rfl⟩
+/-- The left path used in `Handles`, with type `Path ((0, 0) : parameterSquare) (0, 1)`. -/
 def leftPath : Path ((0, 0) : parameterSquare) (0, 1) :=
  ⟨⟨fun t => (0, t), by fun_prop⟩, rfl, rfl⟩
+/-- The top path used in `Handles`, with type `Path ((0, 1) : parameterSquare) (1, 1)`. -/
 def topPath : Path ((0, 1) : parameterSquare) (1, 1) :=
  ⟨⟨fun t => (t, 1), by fun_prop⟩, rfl, rfl⟩
 
@@ -152,6 +156,7 @@ lemma pathHomotopic_of_transportEquivalent {x y : X} {p q : Path x y}
 
 variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
+/-- The relative path homotopy with `left`, `right`, `startFixed`, `endFixed`. -/
 structure RelativePathHomotopy (U : Set X) (p q : timeParameter → X) (r : parameterSquare → X) :
     Prop extends ContinuousInto r U where
  left : ∀ t, r (0, t) = p t

@@ -24,9 +24,9 @@ namespace Rank
 variable {M N P : Type*} [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
  [Module R M] [Module R N] [Module R P]
 variable {f : M →ₗ[R] N} {g : N →ₗ[R] P}
-lemma eq_zero_of_subsingleton_domain [Subsingleton M] (f : M→ₗ[R] N) : f=0 :=
+lemma eq_zero_of_subsingleton_domain [Subsingleton M] (f : M→ₗ[R] N) : f = 0 :=
     LinearMap.ext fun x=> by rw [Subsingleton.elim x 0]; simp
-lemma eq_zero_of_subsingleton_codomain [Subsingleton N] (f : M→ₗ[R] N) : f=0 :=
+lemma eq_zero_of_subsingleton_codomain [Subsingleton N] (f : M→ₗ[R] N) : f = 0 :=
     LinearMap.ext fun _=> Subsingleton.elim ..
 lemma injective_of_exact (e : Exact f g) [Subsingleton M] : Injective g :=
     (LinearMap.injective_iff_eq_zero_of_exact e).mpr (eq_zero_of_subsingleton_domain f)
@@ -58,8 +58,8 @@ lemma vanish_maps [ContractibleSpace X] [ContractibleSpace Y] (f : C(X, Y)) :
     (inducedMap R f).IsQuasiIso := by
  intro n; cases n with
  | zero => exact both_pc R f
- | succ n => have : Subsingleton ((singularComplex R X).H (n+1)) :=
-   Chains.vanishes_of_contractible ..; have : Subsingleton ((singularComplex R Y).H (n+1)) :=
+ | succ n => have : Subsingleton ((singularComplex R X).H (n + 1)) :=
+   Chains.vanishes_of_contractible ..; have : Subsingleton ((singularComplex R Y).H (n + 1)) :=
    Chains.vanishes_of_contractible ..; exact ⟨fun x y _ => Subsingleton.elim .., fun x => ⟨0,
    Subsingleton.elim ..⟩⟩
 end Homology
@@ -72,6 +72,7 @@ lemma inclusion_subspaceEquiv (n x) : (subcomplexOf R U).inclusion.homologyMap n
     (subspaceHomologyEquiv R U n x) = Homology.inducedLinearMap R
     (incl U) n x := by unfold Homology.inducedLinearMap; rw [← take_site,
       ChainMap.homologyMap_comp]; rfl
+/-- Abbreviation for `(relativeComplex R U).H n`. -/
 abbrev relativeHomology (n) := (relativeComplex R U).H n
 lemma injective_inclusion_zero [PathConnectedSpace (↥U)] : Injective
     ((subcomplexOf R U).inclusion.homologyMap 0) := by
@@ -83,20 +84,20 @@ lemma surjective_inclusion_zero [Nonempty (↥U)] [PathConnectedSpace X] : Surje
  intro x; obtain ⟨x, rfl⟩ := Homology.sur_pc R (incl U) x; exact ⟨_,
    inclusion_subspaceEquiv R U 0 x⟩
 lemma vanishes_subcomplex [ContractibleSpace (↥U)] (n) : Subsingleton
-    ((subcomplexOf R U).complex.H (n+1)) := by have : Subsingleton (Homology R (↥U) (n+1)) :=
+    ((subcomplexOf R U).complex.H (n + 1)) := by have : Subsingleton (Homology R (↥U) (n + 1)) :=
       vanishes_of_contractible ..; exact (subspaceHomologyEquiv R U _).symm.injective.subsingleton
 
-def connectingEquiv [ContractibleSpace X] (n : ℕ) : relativeHomology R U (n+2) ≃ₗ[R] Homology R
+def connectingEquiv [ContractibleSpace X] (n : ℕ) : relativeHomology R U (n + 2) ≃ₗ[R] Homology R
     (↥U) (n+1) := (LinearEquiv.ofBijective ((subcomplexOf R U).shortExact.connectingMap (n+1)) (by
- have : Subsingleton ((singularComplex R X).H (n+1)) := vanishes_of_contractible ..; have
-   : Subsingleton ((singularComplex R X).H (n+2)) := vanishes_of_contractible ..; exact
+ have : Subsingleton ((singularComplex R X).H (n + 1)) := vanishes_of_contractible ..; have
+   : Subsingleton ((singularComplex R X).H (n + 2)) := vanishes_of_contractible ..; exact
    ⟨Rank.injective_of_exact ((subcomplexOf R U).shortExact.exact_right _),
    Rank.surjective_of_exact ((subcomplexOf R U).shortExact.exact_left _)⟩)).trans
    (subspaceHomologyEquiv R U _).symm
 -- quotient by a contractible subspace induces iso always >0
 lemma bijective_proj_positive_degree [ContractibleSpace (↥U)] (n) : Bijective
-    ((subcomplexOf R U).quotientMap.homologyMap (n+1)) := by
- have b : Subsingleton ((subcomplexOf R U).complex.H (n+1)) := vanishes_subcomplex R U n; apply
+    ((subcomplexOf R U).quotientMap.homologyMap (n + 1)) := by
+ have b : Subsingleton ((subcomplexOf R U).complex.H (n + 1)) := vanishes_subcomplex R U n; apply
    And.intro (Rank.injective_of_exact ((subcomplexOf R U).shortExact.exact_middle _)); apply
    (LinearMap.surjective_iff_eq_zero_of_exact ((subcomplexOf R U).shortExact.exact_right
    n)).mpr; cases n with
@@ -119,6 +120,9 @@ lemma vanishes_one [PathConnectedSpace (↥U)] [ContractibleSpace X] : Subsingle
 -- restrict maps of subspaces and compose to exact squares
 variable (V : Set Y) (f : C(X, Y)) (h : MapsTo f U V)
 -- name
+/--
+Restrict map defined by `⟨MapsTo.restrict _ _ _ h,f.continuous.continuousOn.mapsToRestrict h⟩`.
+-/
 def restrictMap : C(↥U,↥V) := ⟨MapsTo.restrict _ _ _ h,f.continuous.continuousOn.mapsToRestrict h⟩
 lemma inclusion_natural : (Subcomplex.mapSubcomplex (f := inducedMap R f) (A :=
   subcomplexOf R U) (F := subcomplexOf R V) (pushforward_support R f h)).comp (subspaceMap R U)

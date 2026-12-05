@@ -30,10 +30,11 @@ open scoped RealInnerProductSpace
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- The skew condition `∀ x y : E, ⟪A x, y⟫ = -⟪x, A y⟫`. -/
 @[expose] def Skew (A : E →L[ℝ] E) : Prop :=
   ∀ x y : E, ⟪A x, y⟫ = -⟪x, A y⟫
 
-theorem Skew.add {A B : E →L[ℝ] E} (hA : Skew A) (hB : Skew B) : Skew (A+B) := by
+theorem Skew.add {A B : E →L[ℝ] E} (hA : Skew A) (hB : Skew B) : Skew (A + B) := by
   intro x y
   rw [add_apply, add_apply,
     inner_add_left, inner_add_right, hA, hB, neg_add]
@@ -202,7 +203,7 @@ private theorem skew_right {A : E →L[ℝ] E} (hA : Skew A) (X Y) :
 
 /-- The commutator on endomorphisms is skew after lifting to Hilbert–Schmidt space. -/
 theorem skew_comm {A : E →L[ℝ] E} (hA : Skew A) (X Y) :
-    ⟪lift E (A*X-X*A), lift E Y⟫ = -⟪lift E X, lift E (A*Y-Y*A)⟫ := by
+    ⟪lift E (A*X - X*A), lift E Y⟫ = -⟪lift E X, lift E (A*Y - Y*A)⟫ := by
   rw [map_sub, map_sub, inner_sub_left, inner_sub_right, skew_left hA, skew_right hA]
   abel
 

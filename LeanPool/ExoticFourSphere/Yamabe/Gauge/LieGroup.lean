@@ -31,7 +31,6 @@ variable [CompactSpace X] (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] (
 
 /-- Smooth group operations and exponential coordinates for Sobolev gauges. -/
 theorem sound : LieGroupLaws B m :=
-  letI := MatrixModel.nonempty_tube
   MatrixModel.cert B m
 
 instance : Group (SobolevGaugeGroup B m) where

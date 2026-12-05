@@ -62,7 +62,7 @@ lemma cas_add_twrap (n : ι → ℤ) (x : UnitAddTorus ι) (y : ι → ℝ) :
 
 lemma abs_cas_le (n : ι → ℤ) (x : UnitAddTorus ι) : |cas n x| ≤ 2 := by
   obtain ⟨x,rfl⟩ := torusQuotient_surjective x
-  rw [cas_twrap, show (2:ℝ)=1+1 by norm_num]
+  rw [cas_twrap, show (2:ℝ)=1 + 1 by norm_num]
   exact (abs_add_le _ _).trans (add_le_add (Real.abs_cos_le_one _) (Real.abs_sin_le_one _))
 
 @[simp]
@@ -75,7 +75,7 @@ lemma cas_zero_arg (n : ι → ℤ) : cas n 0 = 1 := by
 
 lemma cas_mul_cas (m n : ι → ℤ) (x : UnitAddTorus ι) :
     cas m x * cas n x =
-      (cas (m-n) x + cas (n-m) x + cas (m+n) x - cas (-(m+n)) x) / 2 := by
+      (cas (m - n) x + cas (n - m) x + cas (m + n) x - cas (-(m + n)) x) / 2 := by
   simp only [cas, sub_eq_add_neg, mFourier_add, mFourier_neg,
     Complex.conj_re, Complex.conj_im, Complex.mul_re, Complex.mul_im]
   ring

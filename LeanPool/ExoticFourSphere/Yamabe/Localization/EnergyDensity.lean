@@ -49,6 +49,7 @@ def actionDensity (b : HybridGeometry X) (q : Equation X) (B : Bundle X SpinGaug
     (z : Configuration X) (x : X) : ℝ :=
   q.kineticDensity B z x + (1 - b.energyCutoff x) * (‖z.v x‖ ^ 4 + ‖q.Fplus B z.A x‖ ^ 2)
 
+/-- Action integral defined by `∫ x, actionDensity b q B z x ∂q.metric.volumeMeasure`. -/
 def actionIntegral (b : HybridGeometry X) (q : Equation X) (B : Bundle X SpinGaugeGroup)
     (z : Configuration X) : ℝ :=
   ∫ x, actionDensity b q B z x ∂q.metric.volumeMeasure
@@ -59,6 +60,7 @@ def transitionDensity (b : HybridGeometry X) (q : Equation X) (z : Configuration
   r x * b.energyCutoff x ^ 8 * max 0 ((b.kahlerData x).distRegularOrbit (q.solderForm x) (z.v x)
     - ρ)
 
+/-- Transition integral defined by `∫ x, transitionDensity b q z r ρ x ∂q.metric.volumeMeasure`. -/
 def transitionIntegral (b : HybridGeometry X) (q : Equation X) (z : Configuration X) (r : X → ℝ)
     (ρ : ℝ) : ℝ :=
   ∫ x, transitionDensity b q z r ρ x ∂q.metric.volumeMeasure

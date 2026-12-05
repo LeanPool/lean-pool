@@ -81,11 +81,13 @@ lemma exists_smooth_retract_on_level {K : Set X} {p : X → X}
      .of_eq (funext fun y => SmoothRetract.retract_embed y)⟩
  exact h.immersionAt
 
+/-- The morse data with `morsePresentation`, `sublevelChart`, `dimension`. -/
 class MorseData (f : X → ℝ) : Prop where
   morsePresentation : MorsePresentation f
   sublevelChart : OpenSublevelChart f
   dimension : HasDimension X 5
 
+/-- The regular level with `regular`. -/
 class RegularLevel (f : X → ℝ) (s : ℝ) : Prop where
   regular : RegularValue f s
 
@@ -129,6 +131,7 @@ lemma immersionAt_levelSet :
    exact i.trans (sub_add_cancel s (f y))
 
 namespace Levels
+/-- The `SmoothRetract ↥(levelSet f s)` instance used in this construction. -/
 scoped instance : SmoothRetract ↥(levelSet f s) := immersionAt_levelSet.choose
 end Levels
 
@@ -136,6 +139,7 @@ lemma levelSet_immersionAt (x : levelSet f s) : ImmersionAt Subtype.val x :=
  immersionAt_levelSet.choose_spec x
 
 open Classical in
+/-- The to subtype or default given by `if p : x ∈ K then ⟨x, p⟩ else d.some`. -/
 def toSubtypeOrDefault (K : Set X) [d : Nonempty K] (x : X) : K :=
    if p : x ∈ K then ⟨x, p⟩ else d.some
 

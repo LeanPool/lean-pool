@@ -31,6 +31,7 @@ variable {G X Y : Type}
   {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   {M : Type} [TopologicalSpace M]
 
+/-- The regular parameter at with `zero`, `free`, `sm`, `fredholm`, `index`. -/
 structure RegularParameterAt (a : AffineAction G X) (f : P → X → Y) (i : ℤ) (h : M →
   P × a.OrbitSpace)
     (p : P) (x : X) : Prop where

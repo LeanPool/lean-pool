@@ -30,7 +30,9 @@ variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
 variable (B : Bundle X SpinGaugeGroup) (θ : Solder X E4) (A : Connection X AdjointGaugeGroup)
 variable (m : ℕ)
 
+/-- Abbreviation for `(B.push fullSymbol.ρ).SobolevSections m`. -/
 abbrev diracDomain := (B.push fullSymbol.ρ).SobolevSections m
+/-- Abbreviation for `(B.push fullSymbol.τ).SobolevSections m`. -/
 abbrev diracTarget := (B.push fullSymbol.τ).SobolevSections m
 
 /-- Configuration bundle coordinates → Dirac source coordinates. -/
@@ -45,31 +47,31 @@ def sobolevTargetIdentification :
     B.equationTarget.sumSobolev B.gaugeAlgebraBundle m
 
 /-- Sobolev principal monopole operator. References LC spin and gauge A. -/
-def Principal : ConfigurationSpace B (m+1) →L[ℝ] OutputSpace B m :=
+def Principal : ConfigurationSpace B (m + 1) →L[ℝ] OutputSpace B m :=
   sobolevOperator m B.configDifferences B.equationTarget (principalOp B θ A)
 
 /-- Signed Coulomb row. -/
-def Row : ConfigurationSpace B (m+1) →L[ℝ] B.gaugeAlgebraBundle.SobolevSections m :=
+def Row : ConfigurationSpace B (m + 1) →L[ℝ] B.gaugeAlgebraBundle.SobolevSections m :=
   sobolevOperator m B.configDifferences B.gaugeAlgebraBundle (row B θ A)
 
 /-- Orbit derivative at (A,0). -/
 def sobolevOrbitDerivative : B.gaugeAlgebraBundle.SobolevSections
-    (m+1) →L[ℝ] ConfigurationSpace B m :=
+    (m + 1) →L[ℝ] ConfigurationSpace B m :=
   sobolevOperator m B.gaugeAlgebraBundle B.configDifferences (orbitDerivative B A)
 
 /-- Augmented operator. -/
 def sobolevAugmentedOperator : ConfigurationSpace B
-    (m+1) →L[ℝ] OutputSpace B m × B.gaugeAlgebraBundle.SobolevSections m :=
+    (m + 1) →L[ℝ] OutputSpace B m × B.gaugeAlgebraBundle.SobolevSections m :=
   (Principal B θ A m).prod (Row B θ A m)
 
 /-- Dirac operator modeling sobolevAugmentedOperator. -/
-abbrev fullDirac : diracDomain B (m+1) →L[ℝ] diracTarget B m :=
+abbrev fullDirac : diracDomain B (m + 1) →L[ℝ] diracTarget B m :=
   fullSymbol.sobolevOperator m θ B (joinedConnection B θ A)
 
 /-- Gauge pair of principal operator and reference orbit derivative. -/
-def principalPair : OperatorPair (B.gaugeAlgebraBundle.SobolevSections (m+2))
-    (ConfigurationSpace B (m+1)) (OutputSpace B m) where
-  L := sobolevOrbitDerivative B A (m+1)
+def principalPair : OperatorPair (B.gaugeAlgebraBundle.SobolevSections (m + 2))
+    (ConfigurationSpace B (m + 1)) (OutputSpace B m) where
+  L := sobolevOrbitDerivative B A (m + 1)
   D := Principal B θ A m
 
 end Yamabe.Gauge

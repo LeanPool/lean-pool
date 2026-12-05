@@ -113,7 +113,7 @@ theorem hyper_flat : (hyper c p).Flat := by rw [hyper_std]; exact flat
 theorem hyper_rep : (hyper c p).Representable := by rw [hyper_std]; exact rep
 
 theorem hyper_g (h : 0 < p^2 + c^2) (v w : B) :
-    (hyper c p).metric v w = (p^2+c^2)⁻¹ * v.1 * w.1 + (p^2+c^2) * v.2 * w.2 := by
+    (hyper c p).metric v w = (p^2 + c^2)⁻¹ * v.1 * w.1 + (p^2 + c^2) * v.2 * w.2 := by
   rw [hyper_std, g, inv_pow, hyperH, Real.sq_sqrt h.le]
 
 theorem hyper_area (h : 0 < p^2 + c^2) : (hyper c p).area = Cyl.area := by

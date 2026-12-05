@@ -38,7 +38,7 @@ namespace CoordinateBall
 
 theorem coordinateBall_image {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
-    (d : Module.finrank ℝ E = n) {e : E → X} (k : IsOpenEmbedding e) (x : E) {r : ℝ} (p : 0<r) :
+    (d : Module.finrank ℝ E = n) {e : E → X} (k : IsOpenEmbedding e) (x : E) {r : ℝ} (p : 0 < r) :
     CoordinateBall n (e '' closedBall x r) := by
   let f := (ContinuousLinearEquiv.ofFinrankEq (show Module.finrank ℝ E
     = Module.finrank ℝ (CoordinateSpace n) from

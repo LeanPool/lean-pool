@@ -52,6 +52,7 @@ lemma cancel_leading_one_handle [Nonempty A]
     by rw [t]; simp only [trace_assoc]⟩
 
 -- Short notation for complete middle connectivity.
+/-- The condition `∀ n, n ∈ Icc 1 2 → TraceExtensionProperty n p`. -/
 def LowDegreeExtension {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     [CompactSpace X] [T2Space X] [CompactSpace Y] [T2Space Y] (p : Trace X Y) :=
   ∀ n, n ∈ Icc 1 2 → TraceExtensionProperty n p

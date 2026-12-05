@@ -40,7 +40,9 @@ end Pi
 namespace SmoothChart
 variable {A : Set (SmoothChart X)}
 structure LocalChartData (u : SmoothChart X) where
+ /-- Coordinates of `LocalChartData`, of type `X → ℝ×Ambient u.targetSpace`. -/
  coordinates : X → ℝ×Ambient u.targetSpace
+ /-- Domain of `LocalChartData`, of type `Set X`. -/
  domain : Set X
  isOpen : IsOpen domain
  subsetSource : domain ⊆ u.domain

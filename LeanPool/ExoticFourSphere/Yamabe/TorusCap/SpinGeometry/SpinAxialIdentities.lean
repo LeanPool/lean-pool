@@ -35,7 +35,7 @@ theorem axialTransport_one (t : TorusAngles) : axialTransport t 1 = DiagonalToru
   rfl
 
 theorem axialTransport_add (t : TorusAngles) (r s : ℝ) : axialTransport t
-    (r+s) = axialTransport t r * axialTransport t s := by
+    (r + s) = axialTransport t r * axialTransport t s := by
   simp only [axialTransport, add_smul, TorusAngles.diag_add, map_mul]
 
 theorem axialTransport_natCast (t : TorusAngles) (n : ℕ) :

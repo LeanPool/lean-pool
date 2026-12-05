@@ -63,7 +63,7 @@ lemma df_coord_angle (c : UnitAddCircle) :
 lemma neg_angle : Smooth ⊤ (fun c : UnitAddCircle => -c) :=
   smooth_id.neg_circle
 
-lemma add_angle : Smooth ⊤ (fun p : UnitAddCircle × UnitAddCircle => p.1+p.2) :=
+lemma add_angle : Smooth ⊤ (fun p : UnitAddCircle × UnitAddCircle => p.1 + p.2) :=
   smooth_fst.add_circle smooth_snd
 
 private lemma df_aff_angle (d : ℤ) (c z : UnitAddCircle) (v : ℝ) :
@@ -116,6 +116,7 @@ open Set Filter Topology Manifolds
 variable {X E : Type*} [TopologicalSpace X] [Space X] [Model X E]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- The solves condition `SmoothAt 1 γ t ∧ diff γ t 1 = V (γ t)`. -/
 @[expose] public def Solves (V : X → E) (γ : ℝ → X) (t : ℝ) : Prop :=
   SmoothAt 1 γ t ∧ diff γ t 1 = V (γ t)
 

@@ -40,6 +40,7 @@ open Seam (rotLo)
 /-- Cuff momentum/angle valid inside a block. -/
 def strip : Set (ℝ × ℝ) := {x | x.1 ∈ Ico 0 Klein.width}
 
+/-- Front defined by `Pants.core ∩ side false`. -/
 def front : Set Pants := Pants.core ∩ side false
 
 def cornerMap (s : Sector) (x : (ℝ × ℝ) × ℝ × ℝ) : blockManifold :=
@@ -71,8 +72,11 @@ def arrival (s : Sector) (a q b : ℝ) : (ℝ × ℝ) × ℝ × ℝ :=
 structure PathRelations {G : Type} [Group G] (A : blockManifold → blockManifold → G)
     (S : Set blockManifold)
     extends Weights G where
+  /-- Corner section of `PathRelations`, of type `Sector → ((ℝ × ℝ) × ℝ × ℝ) → G`. -/
   cornerSection : Sector → ((ℝ × ℝ) × ℝ × ℝ) → G
+  /-- First section of `PathRelations`, of type `Seam → ((ℝ × ℝ) × Pants) → G`. -/
   firstSection : Seam → ((ℝ × ℝ) × Pants) → G
+  /-- Second section of `PathRelations`, of type `Seam → (Pants × (ℝ × ℝ)) → G`. -/
   secondSection : Seam → (Pants × (ℝ × ℝ)) → G
   cornerSection_hor (s) : Horizontal (pull A (cornerMap s)) (cornerDomain S s) (cornerSection s)
   firstSection_hor (e) : Horizontal (pull A (firstCollarMap e)) (firstCollarDomain S e)
@@ -80,7 +84,7 @@ structure PathRelations {G : Type} [Group G] (A : blockManifold → blockManifol
   secondSection_hor (e) : Horizontal (pull A (secondCollarMap e)) (secondCollarDomain S e)
     (secondSection e)
   cornerSection_period (s : Sector) (p a q b : ℝ) (m n : ℤ) :
-    cornerSection s ((p, a+m), q, b+n) =
+    cornerSection s ((p, a + m), q, b + n) =
       first s.edge ^ m * second ⟨s.edge.block, s.cuff⟩ ^ n * cornerSection s ((p,a), q,b)
   cornerSection_eq_firstSection (s : Sector) (x y : ℝ × ℝ) :
     |y.2 + mark s.cuff| ≤ 1/4 →

@@ -55,14 +55,14 @@ private theorem by_dual {m : TangentialTrace} (hm : Parallel r m) {k : ℂ}
   simpa [Measure.real, volume_pi, Measure.pi_univ, AddCircle.measure_univ] using hh
 
 theorem coeff_pos (i : ModeTest) (r t : TorusAngles) (u : TangentialTrace) :
-    i.coeff r (projection t .positive u) = if 0 < i.shift (t-r) then i.coeff r u else 0 := by
+    i.coeff r (projection t .positive u) = if 0 < i.shift (t - r) then i.coeff r u else 0 := by
   by_cases hi : i.Resonant r
   swap
   · simp [coeff_zero hi]
   apply ext_inner_right ℝ
   intro k
   obtain ⟨m,hm,hd,he⟩ := dual_mode hi k
-  have hsgn : 0 < 4 * π * i.shift (t-r) ↔ 0 < i.shift (t-r) :=
+  have hsgn : 0 < 4 * π * i.shift (t - r) ↔ 0 < i.shift (t - r) :=
     mul_pos_iff_of_pos_left (by positivity)
   rw [by_dual hm hd, l2inner_projection, projection_pos_eigen (he t)]
   simp only [hsgn]
@@ -70,6 +70,7 @@ theorem coeff_pos (i : ModeTest) (r t : TorusAngles) (u : TangentialTrace) :
   · exact (by_dual hm hd u).symm
   · simp
 
+/-- The close with `near`, `sub`. -/
 structure Close (r t : TorusAngles) : Prop where
   near : Nearby r t
   sub : ∀ {u}, projection t .low u = u → projection r .low u = u
@@ -85,7 +86,7 @@ theorem coeff_move_lowMode (h : Close r t) (i : ModeTest) {u : TangentialTrace}
   rw [coeff_eq, coeff_eq, h.sub hu, hu]
 
 theorem coeff_move (h : Close r t) (i : ModeTest) (u : TangentialTrace) :
-    i.coeff t u = if i.weight (t-r) = 0 then i.coeff r u else 0 := by
+    i.coeff t u = if i.weight (t - r) = 0 then i.coeff r u else 0 := by
   by_cases hi : i.Resonant t
   · rw [ite_eq_left ((h.near i).mp hi).2]
     apply ext_inner_right ℝ

@@ -46,7 +46,7 @@ lemma abs_circleLog (x : UnitAddCircle) : |circleLog x| = ‖x‖ := by
     one_ne_zero).mpr (by simpa using h)).symm
 
 lemma circleLog_add {x y : UnitAddCircle} (h : ‖x‖ + ‖y‖ < 1 / 2) :
-    circleLog (x+y) = circleLog x + circleLog y := by
+    circleLog (x + y) = circleLog x + circleLog y := by
   have h' : |circleLog x + circleLog y| < 1/2 :=
     (abs_add_le _ _).trans_lt (by simpa using h)
   simpa using circleLog_coe h'
@@ -58,7 +58,7 @@ lemma continuousAt_circleLog {x : UnitAddCircle} (h : ‖x‖ < 1 / 2) :
   refine ⟨min (1/2 - ‖x‖) ε, lt_min (sub_pos.mpr h) hε, ?_⟩
   intro y hy
   rw [dist_eq_norm, lt_min_iff] at hy
-  have h' : ‖y-x‖ + ‖x‖ < 1/2 := lt_sub_iff_add_lt.mp hy.1
+  have h' : ‖y - x‖ + ‖x‖ < 1/2 := lt_sub_iff_add_lt.mp hy.1
   have h'' := circleLog_add h'
   rw [sub_add_cancel] at h''
   rw [Real.dist_eq, h'', add_sub_cancel_right, abs_circleLog]
@@ -77,13 +77,13 @@ lemma torusQuotient_apply (x : ι → ℝ) (i : ι) : torusQuotient x i = (x i :
 lemma torusQuotient_zero : torusQuotient (0 : ι → ℝ) = 0 :=
   funext fun _ => AddCircle.coe_zero (1:ℝ)
 
-lemma torusQuotient_add (x y : ι → ℝ) : torusQuotient (x+y) = torusQuotient x + torusQuotient y :=
+lemma torusQuotient_add (x y : ι → ℝ) : torusQuotient (x + y) = torusQuotient x + torusQuotient y :=
   funext fun _ => AddCircle.coe_add (1:ℝ) _ _
 
 lemma torusQuotient_neg (x : ι → ℝ) : torusQuotient (-x) = -torusQuotient x :=
   funext fun _ => AddCircle.coe_neg (1:ℝ)
 
-lemma torusQuotient_sub (x y : ι → ℝ) : torusQuotient (x-y) = torusQuotient x - torusQuotient y :=
+lemma torusQuotient_sub (x y : ι → ℝ) : torusQuotient (x - y) = torusQuotient x - torusQuotient y :=
   funext fun _ => AddCircle.coe_sub (1:ℝ) _ _
 
 lemma torusQuotient_zsmul (n : ℤ) (x : ι → ℝ) : torusQuotient (n • x) = n • torusQuotient x :=
@@ -123,7 +123,7 @@ lemma norm_torusLog (x : UnitAddTorus ι) : ‖torusLog x‖ = ‖x‖ := by
       simpa [torusLog_apply] using norm_le_pi_norm (torusLog x) i
 
 lemma torusLog_add {x y : UnitAddTorus ι} (h : ‖x‖ + ‖y‖ < 1 / 2) :
-    torusLog (x+y) = torusLog x + torusLog y :=
+    torusLog (x + y) = torusLog x + torusLog y :=
   funext fun i => circleLog_add ((add_le_add (norm_le_pi_norm x i) (norm_le_pi_norm y
     i)).trans_lt h)
 

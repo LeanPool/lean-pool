@@ -30,8 +30,8 @@ structure ProductData (V : Type*) [AddCommGroup V] [Module ℚ V] where
   left (x : V) : mul e x = x
   right (x : V) : mul x e = x
   assoc (x y z : V) : mul (mul x y) z = mul x (mul y z)
-  mul_add (x y z : V) : mul x (y+z) = mul x y + mul x z
-  add_mul (x y z : V) : mul (x+y) z = mul x z + mul y z
+  mul_add (x y z : V) : mul x (y + z) = mul x y + mul x z
+  add_mul (x y z : V) : mul (x + y) z = mul x z + mul y z
   mul_smul (x y : V) (r : ℚ) : mul x (r • y) = r • mul x y
   smul_mul (x y : V) (r : ℚ) : mul (r • x) y = r • mul x y
 

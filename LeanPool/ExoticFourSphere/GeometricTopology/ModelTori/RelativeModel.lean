@@ -77,6 +77,7 @@ lemma continuous_childEmbedding (r) : Continuous
 
 variable (h : RelativeIdentification)
 
+/-- Relative graph defined by `h.graph.trans`. -/
 def relativeGraph : CompactGraph filledComplement.s solid := h.graph.trans
    (CompactGraph.ofInjection solid_compact includeBoundary cont_includeBoundary.continuousOn
      includeBoundary_image includeBoundary_inj.injOn).symm

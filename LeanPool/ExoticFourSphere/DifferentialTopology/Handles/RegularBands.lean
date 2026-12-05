@@ -23,10 +23,13 @@ variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 variable {f : X → ℝ} {E : Set X} {I : Set ℝ} {u v : ℝ × X → X} {a b c d : ℝ}
 
+/-- Restricted level defined by `E ∩ levelSet f a`. -/
 def restrictedLevel (E : Set X) (f : X → ℝ) (a : ℝ) := E ∩ levelSet f a
 
+/-- Sends `x` to `u (t, x)`. -/
 abbrev evaluateFlow (u : ℝ × X → X) (t : ℝ) := fun x => u (t, x)
 
+/-- The level trivialization with `closedRegion`, `connectedTimes`, `smoothAt`, `initial`. -/
 structure LevelTrivialization (f : X → ℝ) (E : Set X) (u : ℝ × X → X)
     (a : ℝ) (I : Set ℝ) : Prop where
  closedRegion : IsClosed E
@@ -43,7 +46,8 @@ variable [l : MorseData f]
 lemma restrictedLevel_compact (p : IsClosed E) (a) : IsCompact (restrictedLevel E f a) :=
  (levelSet_compact f a).inter_left p
 
-abbrev shift (a : ℝ) (u : ℝ × X → X) := fun z : ℝ × X => u (z.1-a, z.2)
+/-- Sends `z : ℝ × X` to `u (z.1 - a, z.2)`. -/
+abbrev shift (a : ℝ) (u : ℝ × X → X) := fun z : ℝ × X => u (z.1 - a, z.2)
 
 theorem exists_level_trivialization (p : IsClosed E)
    (s : ∀ x ∈ restrictedLevel E f c, TransverseFlow f v x)
@@ -53,8 +57,8 @@ theorem exists_level_trivialization (p : IsClosed E)
  let u := shift c v
  have k : IsCompact H := restrictedLevel_compact p _
  have covers : ∀ᶠ d in 𝓝 c, SurjOn (evaluateFlow u d) H (restrictedLevel E f d) := by
-    let K := E ∩ sublevelSet f (c+1)
-    have i : IsCompact K := (l.sublevelChart (c+1)).inter_left p
+    let K := E ∩ sublevelSet f (c + 1)
+    have i : IsCompact K := (l.sublevelChart (c + 1)).inter_left p
     have h := i.eventually_forall_fiber l.morsePresentation.cont.continuousOn (y := c)
       (p := fun y => y ∈ evaluateFlow u (f y) '' H) (by
         intro x m e
@@ -74,7 +78,7 @@ theorem exists_level_trivialization (p : IsClosed E)
         exact ⟨z.2, ⟨i.mpr (u.symm ▸ b.1), show f z.2 = c from by
               rw [t, u] at e; linarith⟩, by rw [show evaluateFlow _ _ _ = v (f y - c,
                 z.2) from rfl,←t]; exact u⟩)
-    filter_upwards [h, Iio_mem_nhds (show c < c+1 by simp)] with t a g
+    filter_upwards [h, Iio_mem_nhds (show c < c + 1 by simp)] with t a g
     rintro y ⟨m, e⟩
     have q : f y = t := e
     exact q ▸ a _ ⟨m, q.le.trans (le_of_lt g)⟩ e
@@ -84,7 +88,7 @@ theorem exists_level_trivialization (p : IsClosed E)
     f ∘ v =ᶠ[𝓝 (t,y)] (fun z => z.1 + f z.2) ∧ (y ∈ E ↔ v (t,y) ∈ E))
     fun x m => (o.eventually_mem (show ((0 : ℝ), x) ∈ U from h ⟨rfl, m⟩)).and
       ((eventually_eventuallyEq_nhds.mpr (s x m).shiftsLevel).and (j x m))
- have T : Tendsto (fun d => d-c) (𝓝 c) (𝓝 0) := by simpa using (tendsto_id (x := 𝓝 c)).sub_const c
+ have T : Tendsto (fun d => d - c) (𝓝 c) (𝓝 0) := by simpa using (tendsto_id (x := 𝓝 c)).sub_const c
  obtain ⟨a, b, q, ab⟩ := mem_nhds_iff_exists_Ioo_subset.mp (covers.and (T.eventually d))
  have i (t) (m : t ∈ Ioo a b) (x) (n : x ∈ H) := (ab m).2 x n
  refine ⟨_, isOpen_Ioo.mem_nhds q,
@@ -128,10 +132,12 @@ theorem LevelTrivialization.change_base_level [Nonempty X] (h : LevelTrivializat
      rw [comp_apply, show evaluateFlow u a _ = y from e] at k
      linarith)
 
+/-- Level restriction defined by `(Subtype.val : levelSet f t → X) ⁻¹' E`. -/
 def levelRestriction (E : Set X) (f : X → ℝ) (t : ℝ) := (Subtype.val : levelSet f t → X) ⁻¹' E
 
 variable [dB : Nonempty (levelSet f b)]
 
+/-- Level endpoint defined by `toSubtypeOrDefault _ (evaluateFlow u b x.val)`. -/
 def levelEndpoint (f : X → ℝ) (u : ℝ × X → X) (a b : ℝ)
     [Nonempty (levelSet f b)] (x : levelSet f a) : levelSet f b :=
  toSubtypeOrDefault _ (evaluateFlow u b x.val)

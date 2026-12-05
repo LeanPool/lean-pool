@@ -55,7 +55,7 @@ private theorem cap_small (x : DiskBundle) : ‖(DiskBundle.val x).1‖ ≤ 5/4 
   (show ‖(DiskBundle.val x).1‖ ≤ 1 from x.1.2).trans (by norm_num)
 
 private abbrev shell (x : ℝ × Tor3) : AmbientCapPoint :=
-  DiskBundle.markedPolar .old (1-x.1, x.2)
+  DiskBundle.markedPolar .old (1 - x.1, x.2)
 
 private theorem shell_smooth : Smooth 1 shell := by
   exact (tube_identities.sm_cyl .old).comp tube_identities.sm_revR
@@ -63,7 +63,7 @@ private theorem shell_smooth : Smooth 1 shell := by
 private theorem shell_hex (x : ℝ × Tor3) (hx : |x.1| < 1/4) :
     hexBase.g x = Gram.pull (diff shell x)
       (Solder.metric (DiskBundle.ambient .old) (shell x)) := by
-  have h : 3/5 ≤ 1-x.1 := by linarith [(abs_lt.mp hx).2]
+  have h : 3/5 ≤ 1 - x.1 := by linarith [(abs_lt.mp hx).2]
   exact (coframe_identities.metric_collar .old (z := x) h).symm
 
 private theorem diff_cap (k : PatchData (s.filling .old)) (x : DiskBundle) :
@@ -109,7 +109,7 @@ private theorem tube (x : ℝ × Tor3) (hx : x ∈ (s.glue .old).tube.domain) :
   have hw : ‖(shell x).1‖ ≤ 5/4 := by
     rw [shell, ← DiskBundle.radius, DiskBundle.radius_markedPolar]
     obtain ⟨h₁, h₂⟩ := abs_lt.mp hsmall
-    change |1-x.1| ≤ _
+    change |1 - x.1| ≤ _
     exact abs_le.mpr ⟨by linarith, by linarith⟩
   rw [show _ = k.c ∘ shell from align.tube]
   refine ⟨?_, (v.cut_end hw).symm, fun h => (lt_irrefl (0:ℝ) h).elim⟩

@@ -1077,9 +1077,13 @@ variable {X Y G H : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   {P Q R : Bundle X G} {P' Q' : Bundle X H}
   {s t : Set X} {x : X} {u : Set Y} {y : Y} {a b : Y → X}
 
+/--
+The agrees within condition `∀ᶠ y in 𝓝[insert x s] x, P.frame y =ᶠ[𝓝[insert x s] y] Q.frame y`.
+-/
 @[expose] def AgreesWithin (P Q : Bundle X G) (s : Set X) (x : X) : Prop :=
   ∀ᶠ y in 𝓝[insert x s] x, P.frame y =ᶠ[𝓝[insert x s] y] Q.frame y
 
+/-- The agrees on condition `∀ x ∈ s, P.AgreesWithin Q s x`. -/
 @[expose] def AgreesOn (P Q : Bundle X G) (s : Set X) : Prop :=
   ∀ x ∈ s, P.AgreesWithin Q s x
 

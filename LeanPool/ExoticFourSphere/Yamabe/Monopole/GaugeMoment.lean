@@ -41,9 +41,17 @@ theorem act_cliff' (t : GaugeAlgebra) (x : E4) (v : Spinor) :
     (LinearMap.toContinuousLinearMap.toLinearMap.comp
       (LinearMap.mk₂ ℝ (fun v w => DualityComponents.ofFun fun i => GaugeAlgebra.ofFun fun a =>
         -⟪cliff (E4.basis i.succ) (act (GaugeAlgebra.basis a) v), w⟫) ?_ ?_ ?_ ?_))
-  · intros; ext; simp [inner_add_left, add_comm]
+  · intros
+    ext
+    simp only [inner_add_left, E4.basis, map_add, DualityComponents.ofFun_apply,
+      GaugeAlgebra.ofFun_apply, DualityComponents.add_apply, GaugeAlgebra.add_apply, neg_add_rev]
+    exact add_comm _ _
   · intros; ext; simp [real_inner_smul_left]
-  · intros; ext; simp [inner_add_right, add_comm]
+  · intros
+    ext
+    simp only [inner_add_right, E4.basis, DualityComponents.ofFun_apply,
+      GaugeAlgebra.ofFun_apply, DualityComponents.add_apply, GaugeAlgebra.add_apply, neg_add_rev]
+    exact add_comm _ _
   · intros; ext; simp [real_inner_smul_right]
 
 /-- The quadratic moment map. -/
@@ -82,11 +90,11 @@ theorem moment_def : moment v = momentB v v := rfl
 @[simp] theorem moment_neg : moment (-v) = moment v := by simp [moment]
 
 theorem moment_add :
-    moment (v+w) = moment v + (2:ℝ) • momentB v w + moment w := by
+    moment (v + w) = moment v + (2:ℝ) • momentB v w + moment w := by
   simp [moment, momentB_comm w v, two_smul, add_assoc]
 
 theorem moment_sub :
-    moment (v-w) = moment v - (2:ℝ) • momentB v w + moment w := by
+    moment (v - w) = moment v - (2:ℝ) • momentB v w + moment w := by
   rw [sub_eq_add_neg, moment_add, map_neg, smul_neg, moment_neg, ← sub_eq_add_neg]
 
 @[simp] theorem moment_smul (r : ℝ) : moment (r • v) = r^2 • moment v := by

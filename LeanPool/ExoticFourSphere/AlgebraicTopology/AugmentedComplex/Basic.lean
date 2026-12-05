@@ -34,8 +34,8 @@ structure AugmentedComplex where
   [modA : ∀ n, AddCommGroup (M n)]
   [modB : ∀ n, Module k (M n)]
   /-- The differential from index `n + 1` to index `n`. -/
-  d : ∀ {n}, M (n+1) →ₗ[k] M n
-  sq : ∀ {n} (x : M (n+2)), d (d x) = 0
+  d : ∀ {n}, M (n + 1) →ₗ[k] M n
+  sq : ∀ {n} (x : M (n + 2)), d (d x) = 0
 
 attribute [instance] AugmentedComplex.modA AugmentedComplex.modB
 namespace AugmentedComplex
@@ -47,7 +47,7 @@ variable {i j n : ℕ}
 /-- The cycles, with every element a cycle at index zero. -/
 def Z (A : AugmentedComplex k) (n) : Submodule k (A.M n) := match n with
   | 0 => ⊤
-  | _+1 => ker A.d
+  | _ + 1 => ker A.d
 /-- Membership in the cycle submodule. -/
 abbrev Cycle (A : AugmentedComplex k) {n} (x : A.M n) := x ∈ A.Z n
 /-- A chain is a boundary if it is the differential of a chain one index higher. -/
@@ -61,16 +61,16 @@ lemma iff_d_eq_zero (x : A.M (n + 1)) : A.Cycle x ↔ A.d x = 0 := mem_ker
 lemma d (x : A.M (n + 1)) : A.Cycle (A.d x) := by cases n with
   | zero => exact degree_zero _
   | succ n => exact A.sq x
-lemma sub (h : A.Cycle x) (w : A.Cycle y) : A.Cycle (x-y) := (A.Z n).sub_mem h w
-lemma add (h : A.Cycle x) (w : A.Cycle y) : A.Cycle (x+y) := (A.Z n).add_mem h w
+lemma sub (h : A.Cycle x) (w : A.Cycle y) : A.Cycle (x - y) := (A.Z n).sub_mem h w
+lemma add (h : A.Cycle x) (w : A.Cycle y) : A.Cycle (x + y) := (A.Z n).add_mem h w
 lemma smul (h : A.Cycle x) (r : k) : A.Cycle (r • x) := (A.Z n).smul_mem r h
 lemma zero : A.Cycle (0 : A.M n) := (A.Z n).zero_mem
 end Cycle
 namespace IsBoundary
 lemma d (x : A.M (n + 1)) : A.IsBoundary (A.d x) := ⟨x, rfl⟩
-lemma sub (h : A.IsBoundary x) (w : A.IsBoundary y) : A.IsBoundary (x-y) :=
+lemma sub (h : A.IsBoundary x) (w : A.IsBoundary y) : A.IsBoundary (x - y) :=
     (LinearMap.range A.d).sub_mem h w
-lemma add (h : A.IsBoundary x) (w : A.IsBoundary y) : A.IsBoundary (x+y) :=
+lemma add (h : A.IsBoundary x) (w : A.IsBoundary y) : A.IsBoundary (x + y) :=
     (LinearMap.range A.d).add_mem h w
 lemma smul (h : A.IsBoundary x) (r : k) : A.IsBoundary (r • x) := (LinearMap.range A.d).smul_mem r h
 lemma zero : A.IsBoundary (0 : A.M n) := (LinearMap.range A.d).zero_mem
@@ -88,15 +88,15 @@ abbrev homologyClass (x : A.M n) (hx : A.Cycle x) : A.H n := (A.boundary n).mkQ 
 theorem eq_class (x : A.H n) : ∃ (z : _) (h : A.Cycle z), x = homologyClass z h :=
   Submodule.Quotient.induction_on _ x fun y => ⟨y, y.2, rfl⟩
 theorem class_eq (hx : A.Cycle x) (hy : A.Cycle y) :
-    homologyClass x hx = homologyClass y hy ↔ A.IsBoundary (x-y) :=
+    homologyClass x hx = homologyClass y hy ↔ A.IsBoundary (x - y) :=
   Submodule.Quotient.eq _
 theorem class_zero (hx : A.Cycle x) : homologyClass x hx = 0 ↔ A.IsBoundary x :=
     Submodule.Quotient.mk_eq_zero _
-lemma class_sub (hx : A.Cycle x) (hy : A.Cycle y) : homologyClass (x-y)
-    (hx.sub hy) = homologyClass x hx-homologyClass y hy :=
+lemma class_sub (hx : A.Cycle x) (hy : A.Cycle y) : homologyClass (x - y)
+    (hx.sub hy) = homologyClass x hx - homologyClass y hy :=
   map_sub (A.boundary n).mkQ (⟨x, hx⟩ : A.Z n) ⟨y, hy⟩
-lemma class_add (hx : A.Cycle x) (hy : A.Cycle y) : homologyClass (x+y)
-    (hx.add hy) = homologyClass x hx+homologyClass y hy :=
+lemma class_add (hx : A.Cycle x) (hy : A.Cycle y) : homologyClass (x + y)
+    (hx.add hy) = homologyClass x hx + homologyClass y hy :=
   map_add (A.boundary n).mkQ (⟨x, hx⟩ : A.Z n) ⟨y, hy⟩
 lemma class_smul (r : k) (hx : A.Cycle x) : homologyClass (r • x)
     (hx.smul r) = r • homologyClass x hx :=
@@ -115,13 +115,13 @@ lemma vanishes_iff : Vanishes A n ↔ Subsingleton (A.H n) :=
 structure Hom (A : AugmentedComplex.{u, v} k) (B : AugmentedComplex.{u, w} k) where
   /-- The linear map at each index. -/
   f : ∀ {n}, A.M n →ₗ[k] B.M n
-  comm : ∀ {n} (x : A.M (n+1)), B.d (f x) = f (A.d x)
+  comm : ∀ {n} (x : A.M (n + 1)), B.d (f x) = f (A.d x)
 
 namespace Hom
 variable (L L' : A.Hom B) (T : B.Hom C)
 -- d h etc.
 -- avoid CoeFun instance to have f control ∀ binders
-@[ext] lemma ext (h : ∀ n (x : A.M n), L.f x = L'.f x) : L=L' := by
+@[ext] lemma ext (h : ∀ n (x : A.M n), L.f x = L'.f x) : L = L' := by
   cases L; cases L'; congr; funext n; exact LinearMap.ext (h n)
 
 /-- Chain-map composition, applying `L` first. -/
@@ -163,10 +163,10 @@ lemma homologyMap_id : (id A).homologyMap n = LinearMap.id := by
 lemma homologyMap_zero : (zero : A.Hom B).homologyMap n = 0 := by
   apply LinearMap.ext; intro x; obtain ⟨x, hx, rfl⟩ := eq_class x; exact (class_zero _).mpr
     IsBoundary.zero
-lemma homologyMap_add : (L.add L').homologyMap n=L.homologyMap n+L'.homologyMap n := by
+lemma homologyMap_add : (L.add L').homologyMap n = L.homologyMap n + L'.homologyMap n := by
   apply LinearMap.ext; intro x; obtain ⟨x, hx, rfl⟩ := eq_class x; exact class_add (L.cycle hx)
     (L'.cycle hx)
-lemma homologyMap_sub : (L.sub L').homologyMap n=L.homologyMap n-L'.homologyMap n := by
+lemma homologyMap_sub : (L.sub L').homologyMap n = L.homologyMap n - L'.homologyMap n := by
   apply LinearMap.ext; intro x; obtain ⟨x, hx, rfl⟩ := eq_class x; exact class_sub (L.cycle hx)
     (L'.cycle hx)
 
@@ -184,7 +184,7 @@ theorem injective_iff : Injective (L.homologyMap n) ↔ ∀ x : A.M n, A.Cycle x
     = homologyClass _ (L.cycle hy) from e)
 
 theorem surjective_iff : Surjective (L.homologyMap n) ↔ ∀ x :
-    B.M n, B.Cycle x → ∃ y, A.Cycle y ∧ B.IsBoundary (L.f y-x) := by
+    B.M n, B.Cycle x → ∃ y, A.Cycle y ∧ B.IsBoundary (L.f y - x) := by
   constructor
   · intro h x e; obtain ⟨y, hy⟩ := h (homologyClass x e); obtain ⟨z, hz, rfl⟩ :=
     eq_class y; exact ⟨z, hz, (class_eq ..).mp (show homologyClass _ (L.cycle hz)

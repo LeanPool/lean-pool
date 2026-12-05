@@ -22,9 +22,10 @@ namespace DifferentialTopology.Handles
 variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 
+/-- Crossing coordinates defined by `((p.1, p.2.1.2), (p.1 - c p.2, p.2.2))`. -/
 def crossingCoordinates (c : normalThreeSpace → ℝ) (p : fingerCoordinates) :
     coordinatePlane×coordinatePlane :=
-   ((p.1, p.2.1.2), (p.1-c p.2, p.2.2))
+   ((p.1, p.2.1.2), (p.1 - c p.2, p.2.2))
 
 variable {c : normalThreeSpace → ℝ} {x : ℝ}
 
@@ -41,7 +42,7 @@ lemma crossingCoordinates_localDiffeoAt (t : ℝ)
  simp only[differentialProc] at h
  simp only [longitudinalAxis, tangentProjection_eq_id] at h
 
- change ((d, b), (d-differential c (longitudinalAxis x) ((u, b), e), e)) = ((0, 0), (0, 0)) at h
+ change ((d, b), (d - differential c (longitudinalAxis x) ((u, b), e), e)) = ((0, 0), (0, 0)) at h
 
  simp only [Prod.mk.injEq] at h
  obtain ⟨⟨rfl, rfl⟩, h, rfl⟩ := h
@@ -60,6 +61,7 @@ lemma fixedPanel_iff_fst_zero {p : fingerCoordinates} :
 lemma displacedPanel_iff_snd_zero {p : fingerCoordinates} :
     (crossingCoordinates c p).2 = 0 ↔ p ∈ displacedPanel c := displacedCoordinates_iff
 
+/-- The exterior model with `openExterior`, `incidence`. -/
 structure ExteriorModel (o : FingerChart X) (c : normalThreeSpace → ℝ) (U : Set X) : Prop
  extends RegularFingerChart o, AdmissibleHeight o c where
  openExterior : IsOpen U
@@ -90,12 +92,12 @@ lemma productPatch_of_sheet_chart {g : fingerCoordinates → X}
     {d : fingerCoordinates → coordinatePlane×coordinatePlane}
  (i : LocalDiffeoAt g p) (j : LocalDiffeoAt d p)
  (l : (d p).2 = 0)
- (e:∀ᶠq in 𝓝 p,g q∉U ↔ (d q).2=0):
+ (e:∀ᶠq in 𝓝 p,g q∉U ↔ (d q).2 = 0):
  HasProductPatch U (g p) := by
  obtain ⟨r, a⟩ := j.inverseGerms
  have y : d p = ((d p).1, 0) := Prod.ext rfl l
  have p': LocalDiffeoAt (g ∘ r) (d p) := a.flip.localDiffeoAt.join (a.leftInverse_apply.symm ▸ i)
- have e':∀ᶠv in 𝓝 (d p),(g∘r) v∉U↔v.2=0:=
+ have e':∀ᶠv in 𝓝 (d p),(g∘r) v∉U↔v.2 = 0:=
    ((a.inverseSmoothAt.continuousAt.eventually (a.leftInverse_apply.symm ▸ e)).and
      a.rightInverseNear).mono fun x z => by
       rw[comp_apply, z.1, show d (r x) = x from z.2]

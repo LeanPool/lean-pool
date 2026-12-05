@@ -21,9 +21,14 @@ namespace DifferentialTopology.Handles
 variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 
+/--
+The moving chord given by
+`fun t => o.chart (t.val * c (longitudinalAxis x), longitudinalAxis x)`.
+-/
 def movingChord (o : FingerChart X) (c : normalThreeSpace → ℝ) (x : ℝ) : timeParameter → X :=
  fun t => o.chart (t.val * c (longitudinalAxis x), longitudinalAxis x)
 
+/-- Original chord defined by `movingChord o (fun _ => 1)`. -/
 def originalChord (o : FingerChart X) : ℝ → timeParameter → X := movingChord o (fun _ => 1)
 
 omit [SmoothRetract X] [TopologicalSpace X] in lemma movingChord_eq_of_height_one {c
@@ -32,7 +37,8 @@ omit [SmoothRetract X] [TopologicalSpace X] in lemma movingChord_eq_of_height_on
  ext
  simp [originalChord, movingChord, e]
 
-def InPositiveRadius (o : FingerChart X) (x : ℝ) := 0 ≤ x ∧ x<o.radius
+/-- In positive radius defined by `0 ≤ x ∧ x < o.radius`. -/
+def InPositiveRadius (o : FingerChart X) (x : ℝ) := 0 ≤ x ∧ x < o.radius
 
 variable {o : FingerChart X} {c : normalThreeSpace → ℝ} {U V R B P : Set X}
  {x : ℝ}
@@ -42,7 +48,7 @@ omit [TopologicalSpace X] [SmoothRetract X] in lemma InPositiveRadius.axis_mem_b
   : InPositiveRadius o x) : longitudinalAxis x ∈ ball (0 : normalThreeSpace) o.radius := by
  rw[mem_ball, longitudinalAxis, Prod.dist_eq, Prod.dist_eq]
  simpa [max_lt_iff, abs_of_nonneg r.1] using (show
-    (x<o.radius ∧ 0<o.radius) ∧ 0<o.radius from ⟨⟨r.2, r.1.trans_lt r.2⟩, r.1.trans_lt r.2⟩)
+    (x < o.radius ∧ 0 < o.radius) ∧ 0 < o.radius from ⟨⟨r.2, r.1.trans_lt r.2⟩, r.1.trans_lt r.2⟩)
 
 omit [TopologicalSpace X] [SmoothRetract X] in lemma InPositiveRadius.mono {y : ℝ} (r
   : InPositiveRadius o x) (i : y ∈ Icc 0 x) :
@@ -93,13 +99,13 @@ lemma ExteriorModel.regularChord (n : ExteriorModel o c U) (r : InPositiveRadius
  intro t j
  by_contra h
  rcases (n.incidence _ (n.mem_fingerDomain r t)).mp h with b|b
- · exact mul_ne_zero (show 0<t.val from j.1).ne' e b.1
- exact (show t.val<1 from j.2).ne (mul_right_cancel₀ e (b.1.trans (one_mul _).symm))
+ · exact mul_ne_zero (show 0 < t.val from j.1).ne' e b.1
+ exact (show t.val < 1 from j.2).ne (mul_right_cancel₀ e (b.1.trans (one_mul _).symm))
 
 omit [SmoothRetract X] [TopologicalSpace X] in lemma AdmissibleHeight.exists_last_zero (m
   : AdmissibleHeight o c)
-   (a : 0 ≤ x) (b : c (longitudinalAxis 0)<0) (d : 0<c (longitudinalAxis x)) :
- ∃ r ∈ Icc 0 x, r<x ∧ c (longitudinalAxis r) = 0 ∧∀ y ∈ Ioc r x, c (longitudinalAxis y) ≠ 0 := by
+   (a : 0 ≤ x) (b : c (longitudinalAxis 0)<0) (d : 0 < c (longitudinalAxis x)) :
+ ∃ r ∈ Icc 0 x, r < x ∧ c (longitudinalAxis r) = 0 ∧∀ y ∈ Ioc r x, c (longitudinalAxis y) ≠ 0 := by
   let f := c ∘ longitudinalAxis
   have s : Continuous c := continuous_iff_continuousAt.mpr fun x => (m.smoothAt x).continuousAt
   have q : Continuous f := s.comp cont_longitudinalAxis
@@ -108,7 +114,7 @@ omit [SmoothRetract X] [TopologicalSpace X] in lemma AdmissibleHeight.exists_las
   obtain ⟨r, ⟨r₀, r₁⟩, y⟩ :=
     (isCompact_Icc.inter_right (isClosed_singleton.preimage q)).exists_isMaxOn
       ⟨t, u, show f t = 0 from v⟩ (f := id) continuousOn_id
-  have p : r<x := lt_of_le_of_ne r₀.2 (by
+  have p : r < x := lt_of_le_of_ne r₀.2 (by
      rintro rfl; exact d.ne' r₁)
   exact ⟨r, r₀, p, r₁, fun _ j e => not_le.mpr j.1 (y ⟨⟨r₀.1.trans j.1.le, j.2⟩, e⟩)⟩
 
@@ -116,7 +122,7 @@ lemma CreatesCrossing.chordRelation_of_crossing {p : FingerMove X} (t : CreatesC
     (n : ExteriorModel o p.height U)
   (i : InPositiveRadius o x) (e : p.height (longitudinalAxis x) = 1)
   (h : IsPathTransport U H) : HasChordRelation U H (originalChord o x) := by
-  have u : 0<p.height (longitudinalAxis x) := e.symm ▸ zero_lt_one
+  have u : 0 < p.height (longitudinalAxis x) := e.symm ▸ zero_lt_one
   obtain ⟨r, r₀, k, a, d⟩ := t.exists_last_zero i.1 (by simpa using t.negativeAtZero) u
   have s : Ioc r x ⊆ Icc 0 x := Ioc_subset_Icc_self.trans (Icc_subset_Icc_left r₀.1)
   have T :∀ y ∈ Ioc r x, RegularChord U (movingChord o p.height y) :=

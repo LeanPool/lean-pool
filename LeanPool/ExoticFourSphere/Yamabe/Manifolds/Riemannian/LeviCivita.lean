@@ -340,13 +340,13 @@ lemma Riemannian.parallel_pullWithin {h : Riemannian Y}
     hg.leviCivitaWithin_symm hx hs, sub_self, map_zero]
 
 lemma Bundle.SmoothFiberMetricWithin.smoothConnectionWithin_leviCivitaWithin (n : ℕ∞)
-    (hg : g.SmoothMetricWithin (n +1) s x)
+    (hg : g.SmoothMetricWithin (n + 1) s x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     (tangentBundle X).SmoothConnectionWithin n (g.leviCivitaWithin s) s x := by
   obtain ⟨A,hA,hsymm⟩ := Riemannian.exists_symmetric_ref x
   have ha : (tangentBundle X).SmoothConnectionWithin n A s x := (hA.smoothConnectionWithin hx hs
     (regular_tangentBundle X x)).of_le le_top
-  have hgram : (tangentBundle X).gram.RegularWithin (n+1) s x :=
+  have hgram : (tangentBundle X).gram.RegularWithin (n + 1) s x :=
     (regular_tangentBundle X).regularWithin.hom ((regular_tangentBundle X).regularWithin.hom
       regularWithin_one)
   have hb := (ha.gram hx hs (regular_tangentBundle X).regularWithin).covariantDerivativeWithin
@@ -377,17 +377,17 @@ lemma SmoothFiberMetricAt.diff_pairing (hg : g.SmoothMetricAt 1 x)
       g x (v x) ((tangentBundle X).covariantDerivative g.leviCivita w x z) :=
   SmoothFiberMetricWithin.diffWithin_pairing hg (mem_univ _) uniqueDiffOnLeaves_univ hv hw z
 
-lemma SmoothFiberMetricAt.smoothConnectionAt_leviCivita (n : ℕ∞) (hg : g.SmoothMetricAt (n +1) x) :
+lemma SmoothFiberMetricAt.smoothConnectionAt_leviCivita (n : ℕ∞) (hg : g.SmoothMetricAt (n + 1) x) :
     (tangentBundle X).SmoothConnectionAt n g.leviCivita x :=
   SmoothFiberMetricWithin.smoothConnectionWithin_leviCivitaWithin n hg (mem_univ _)
     uniqueDiffOnLeaves_univ
 
 lemma SmoothFiberMetricOn.smoothConnectionOn_leviCivitaWithin (n : ℕ∞)
-    (hg : g.SmoothMetricOn (n +1) s) (hs : UniqueDiffOnLeaves s) :
+    (hg : g.SmoothMetricOn (n + 1) s) (hs : UniqueDiffOnLeaves s) :
     (tangentBundle X).SmoothConnectionOn n (g.leviCivitaWithin s) s :=
   fun x hx => (hg x hx).smoothConnectionWithin_leviCivitaWithin n hx hs
 
-lemma SmoothFiberMetric.smoothConnection_leviCivita (n : ℕ∞) (hg : g.SmoothMetric (n +1)) :
+lemma SmoothFiberMetric.smoothConnection_leviCivita (n : ℕ∞) (hg : g.SmoothMetric (n + 1)) :
     (tangentBundle X).SmoothConnection n g.leviCivita :=
   fun x => (hg x).smoothConnectionAt_leviCivita n
 

@@ -24,6 +24,7 @@ def zeroSlice (P : Set ℂ) : Set complexTwoSpace := P ×ˢ {0}
 lemma isCompact_zeroSlice {P : Set ℂ} (k : IsCompact P) : IsCompact (zeroSlice P) :=
  k.prod isCompact_singleton
 
+/-- Unit circle set defined by `sphere 0 1`. -/
 def unitCircleSet : Set ℂ := sphere 0 1
 lemma isCompact_unitCircleSet : IsCompact unitCircleSet := isCompact_sphere _ _
 @[simp] lemma mem_unitCircleSet {x} : x ∈ unitCircleSet ↔ ‖x‖= 1 := mem_sphere_zero_iff_norm
@@ -32,7 +33,9 @@ lemma zeroSlice_unitCircleSet :
 
 variable {r s : ℝ} {z : ℂ}
 
+/-- The subset of `z` satisfying `r ≤‖z‖ ∧ ‖z‖ ≤ 1`. -/
 def closedUnitAnnulus (r : ℝ) : Set ℂ := {z | r ≤‖z‖ ∧ ‖z‖ ≤ 1}
+/-- Closed disk defined by `closedBall 0 r`. -/
 def closedDisk (r : ℝ) : Set ℂ := closedBall 0 r
 
 @[simp] lemma closedDisk_mem : z ∈ closedDisk r ↔ ‖z‖ ≤ r := mem_closedBall_zero_iff
@@ -71,6 +74,7 @@ lemma eventually_zeroSlice_subset
    rintro _ f ⟨x, _⟩ ⟨i, rfl⟩
    exact f x i
 
+/-- Radial scaling defined by `(r • (1:ℂ→L[ℝ] ℂ)).prodMap 1`. -/
 def radialScaling (r:ℝ) : complexTwoSpace→L[ℝ] complexTwoSpace:=(r • (1:ℂ→L[ℝ] ℂ)).prodMap 1
 lemma radialScaling_eq (u : complexTwoSpace) : radialScaling r u = (r • u.1, u.2) := rfl
 
@@ -88,6 +92,7 @@ lemma radialScaling_localDiffeoAt (a:r≠0)(u:complexTwoSpace):LocalDiffeoAt
     (by rw[ContinuousLinearMap.ext (differential_apply_lin (radialScaling r) u)]; exact
       radialScaling_iso a)
 
+/-- Scaled circle defined by `radialScaling r ∘ circleInPlane`. -/
 def scaledCircle (r : ℝ) : unitCircle → complexTwoSpace := radialScaling r ∘ circleInPlane
 @[simp] lemma scaledCircle_one : scaledCircle 1 = circleInPlane := funext fun _ =>
   Prod.ext (one_smul ℝ _) rfl
@@ -111,7 +116,7 @@ lemma homotopic_scaledCircles {a b : ℝ} {U : Set complexTwoSpace} {K : Set ℝ
  intro _ _; simp
 
 lemma HasNullFrameLoop.nullFrameLoop_after_scaling {f : ambientSelfMap} (v : HasNullFrameLoop f)
-   (a : 0<r) (i : r ≤ 1) (h :∀ x ∈ zeroSlice (closedUnitAnnulus r), LocalDiffeoAt f x) :
+   (a : 0 < r) (i : r ≤ 1) (h :∀ x ∈ zeroSlice (closedUnitAnnulus r), LocalDiffeoAt f x) :
    HasNullFrameLoop (f ∘ radialScaling r) := by
  have s := homotopic_scaledCircles (convex_Icc r (1 : ℝ)) ⟨le_rfl, i⟩ ⟨i, le_rfl⟩
     (fun _ m x => scaledCircle_zeroSlice m (a.le.trans m.1) x)
@@ -119,7 +124,7 @@ lemma HasNullFrameLoop.nullFrameLoop_after_scaling {f : ambientSelfMap} (v : Has
     (fun x m => (h x m).smoothAt.differential_smooth.continuousAt.continuousWithinAt)
     (S := isomorphismLocus complexTwoSpace complexTwoSpace) (fun x m => (h x m).iso)
  rw[scaledCircle_one] at t
- have e: differential (f∘radialScaling r) ∘ circleInPlane=fun x=>differential f (scaledCircle r
+ have e: differential (f∘radialScaling r) ∘ circleInPlane = fun x=>differential f (scaledCircle r
    x) ∘L radialScaling r:=by
    funext x
    erw[Function.comp_apply, differential_comp (radialScaling_localDiffeoAt a.ne' _).smoothAt

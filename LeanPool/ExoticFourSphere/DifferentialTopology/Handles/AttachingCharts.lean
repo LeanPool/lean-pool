@@ -21,35 +21,42 @@ namespace DifferentialTopology.Handles
 
 variable {p q : ℕ} {R t : ℝ}
 
-def transverseRadius (R t : ℝ) := Real.sqrt ((R-t)/2)
-def longitudinalRadius (R t : ℝ) (z : euclidean q) := Real.sqrt (t+((R-t)/2)*‖z‖^2)
-def radiusSqAt (R t r : ℝ) := t + (R-t)*r^2
+/-- Transverse radius defined by `Real.sqrt ((R - t)/2)`. -/
+def transverseRadius (R t : ℝ) := Real.sqrt ((R - t)/2)
+/-- Longitudinal radius defined by `Real.sqrt (t+((R - t)/2)*‖z‖^2)`. -/
+def longitudinalRadius (R t : ℝ) (z : euclidean q) := Real.sqrt (t+((R - t)/2)*‖z‖^2)
+/-- Radius sq at defined by `t + (R - t)*r^2`. -/
+def radiusSqAt (R t r : ℝ) := t + (R - t)*r^2
 
 @[simp] lemma radiusSqAt_one : radiusSqAt R t 1 = R := by simp [radiusSqAt]
 lemma transverseRadius_pos (l : t < R) : 0 < transverseRadius R t := Real.sqrt_pos.mpr (by linarith)
-lemma transverseRadius_sq (l : t < R) : transverseRadius R t ^ 2 = (R-t)/2 :=
+lemma transverseRadius_sq (l : t < R) : transverseRadius R t ^ 2 = (R - t)/2 :=
     Real.sq_sqrt (by linarith)
 
 lemma longitudinalRadius_pos (h : t ∈ Ioo 0 R) (z : euclidean q) : 0 < longitudinalRadius R t z :=
  Real.sqrt_pos.mpr (by
-    have : 0 < R-t := sub_pos.mpr h.2
+    have : 0 < R - t := sub_pos.mpr h.2
     have := h.1
     positivity)
 
 lemma longitudinalRadius_sq (h : t ∈ Ioo 0 R) (z : euclidean q) :
-    longitudinalRadius R t z ^ 2 = t+((R-t)/2)*‖z‖^2 :=
+    longitudinalRadius R t z ^ 2 = t+((R - t)/2)*‖z‖^2 :=
   Real.sq_sqrt (by
-    have : 0 < R-t := sub_pos.mpr h.2
+    have : 0 < R - t := sub_pos.mpr h.2
     have := h.1
     positivity)
 
+/--
+The level parametrization is
+`(longitudinalRadius R t y.2 • y.1.val, transverseRadius R t • y.2)`.
+-/
 def levelParametrization (R t : ℝ) (y : attachingChartDomain p q) : morseCoordinates p q :=
  (longitudinalRadius R t y.2 • y.1.val, transverseRadius R t • y.2)
 
 lemma levelParametrization_smoothAt (h : t ∈ Ioo 0 R) (y : attachingChartDomain p q) :
     SmoothAt (levelParametrization R t) y := by
  have := h.1
- have : 0 < R-t := sub_pos.mpr h.2
+ have : 0 < R - t := sub_pos.mpr h.2
  unfold levelParametrization longitudinalRadius; fun_prop (disch := positivity)
 
 lemma levelParametrization_norm (h : t ∈ Ioo 0 R) (y : attachingChartDomain p q) :
@@ -71,6 +78,7 @@ lemma levelParametrization_morseForm (h : t ∈ Ioo 0 R) (y : attachingChartDoma
  rw [morseForm, levelParametrization_norm h, levelParametrization_norm' h,
    longitudinalRadius_sq h, mul_pow, transverseRadius_sq h.2]; ring
 
+/-- Level coordinates defined by `(radialDirection z.1, (transverseRadius R t)⁻¹ • z.2)`. -/
 def levelCoordinates (R t : ℝ) [Nonempty (unitEuclideanSphere p)] (z : morseCoordinates p q) :
     attachingChartDomain p q :=
  (radialDirection z.1, (transverseRadius R t)⁻¹ • z.2)
@@ -119,8 +127,8 @@ lemma attach_radialCoordinates (h : t ∈ Ioo 0 R) (x : unitEuclideanSphere p)
     rw [longitudinalRadius, norm_snd_radialCoordinates _ _ u, levelRadius,
       radiusSqAt]; congr 1; ring
  have b : transverseRadius R t * r = levelRadius (radiusSqAt R t r) (-t) := by
-    rw [levelRadius, radiusSqAt, show (t + (R-t)*r^2+-t)/2 =
-        ((R-t)/2)*r^2 by ring, Real.sqrt_mul (show 0 ≤ (R-t)/2 by linarith [h.2]),
+    rw [levelRadius, radiusSqAt, show (t + (R - t)*r^2+-t)/2 =
+        ((R - t)/2)*r^2 by ring, Real.sqrt_mul (show 0 ≤ (R - t)/2 by linarith [h.2]),
         Real.sqrt_sq u]
     rfl
  exact Prod.ext (congr_arg (fun d => d • x.val) e)
@@ -129,17 +137,17 @@ lemma attach_radialCoordinates (h : t ∈ Ioo 0 R) (x : unitEuclideanSphere p)
 lemma levelParametrization_weak (h : t ∈ Ioo 0 R) (y : attachingChartDomain p q) :
    radiusSq (levelParametrization R t y) ≤ R ↔ ‖y.2‖ ≤ 1 := by
  rw [levelParametrization_length h, radiusSqAt]
- have : 0 < R-t := sub_pos.mpr h.2
+ have : 0 < R - t := sub_pos.mpr h.2
  rw [add_comm,← le_sub_iff_add_le]
- conv_lhs => rhs; rw [←mul_one (R-t)]
+ conv_lhs => rhs; rw [←mul_one (R - t)]
  rw [mul_le_mul_iff_right₀ this]
  exact sq_le_one_iff₀ (norm_nonneg _)
 lemma levelParametrization_strong (h : t ∈ Ioo 0 R) (y : attachingChartDomain p q) :
    radiusSq (levelParametrization R t y) < R ↔ ‖y.2‖ < 1 := by
  rw [levelParametrization_length h, radiusSqAt]
- have : 0 < R-t := sub_pos.mpr h.2
+ have : 0 < R - t := sub_pos.mpr h.2
  rw [add_comm,← lt_sub_iff_add_lt]
- conv_lhs => rhs; rw [←mul_one (R-t)]
+ conv_lhs => rhs; rw [←mul_one (R - t)]
  rw [mul_lt_mul_iff_right₀ this]
  simp
 

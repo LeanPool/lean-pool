@@ -23,6 +23,7 @@ open scoped CircleHomeomorphism
 
 /-- Map the unit disk into the shorter-than-unit part of the local transverse coords. -/
 structure LinearContraction where
+    /-- L of `LinearContraction`, of type `ℂ≃L[ℝ]Plane`. -/
     L:ℂ≃L[ℝ]Plane
     image_unitBall_subset {x} : ‖x‖ ≤ 1 →‖L x‖<1
 
@@ -30,6 +31,7 @@ namespace LinearContraction
 variable (p : LinearContraction)
 open RadialCoordinates
 
+/-- Radial factor defined by `‖p.L.symm s.val‖⁻¹`. -/
 def radialFactor (s : Directions Plane) : ℝ := ‖p.L.symm s.val‖⁻¹
 
 lemma norm_inverse_pos (s : Directions Plane) :
@@ -37,7 +39,7 @@ lemma norm_inverse_pos (s : Directions Plane) :
   have q : s.val = 0 := p.L.symm.injective (by simp[n])
   zero_ne_one ((norm_zero).symm.trans ((q ▸ norm_direction s) : ‖(0 : Plane)‖= 1))
 
-lemma inverse_rescaled_norm_eq_one (s : Directions Plane) : 0<p.radialFactor s ∧ ‖p.L.symm
+lemma inverse_rescaled_norm_eq_one (s : Directions Plane) : 0 < p.radialFactor s ∧ ‖p.L.symm
     (p.radialFactor s • s.val)‖= 1 :=
  have h := (p.norm_inverse_pos s)
  ⟨inv_pos.mpr h, by unfold radialFactor; rw[map_smul, norm_smul_of_nonneg (inv_pos.mpr h).le,
@@ -54,7 +56,9 @@ lemma radialFactor_bounds : PositiveRadii p.radialFactor (fun _ => chartRadius) 
 lemma one_good : PositiveRadii (fun _ : Directions Plane => 1) (fun _ => chartRadius) :=
   ⟨continuous_const, fun _ => zero_lt_one, fun _ => by norm_num [chartRadius], continuous_const⟩
 
+/-- Radial extension defined by `shift p.radialFactor_bounds one_good`. -/
 def radialExtension:Plane≃ₜPlane:=shift p.radialFactor_bounds one_good
+/-- Rescaled map defined by `p.L.toHomeomorph.trans p.radialExtension`. -/
 def rescaledMap:ℂ≃ₜ Plane:=p.L.toHomeomorph.trans p.radialExtension
 
 lemma radialExtension_spec : ∀ x : Plane,
@@ -91,12 +95,14 @@ lemma open_unit (x) :‖p.rescaledMap x‖<1 ↔ ‖x‖<1 :=
 lemma edge_unit (x) :‖p.rescaledMap x‖= 1 ↔ ‖x‖= 1 :=
  ((p.radialExtension_spec (p.L x)).2.2.2).trans (by rw[p.L.symm_apply_apply])
 
+/-- Boundary map defined by `circleEquiv |>.trans`. -/
 def boundaryMap : CircleHomeomorphism := circleEquiv |>.trans
     ((Homeomorph.subtype (p := fun z => z ∈ sphere 0 1) (q := fun z => z ∈ sphere 0 1)
        p.rescaledMap (fun _ => by simp [p.edge_unit])).trans boundaryEquivSphere.symm)
 lemma boundary_rescaling (x : SquareBoundary) : p.radialExtension
     (p.L (circleEquiv x).val) = circlePoint (p.boundaryMap x) := rfl
 
+/-- Fiber map defined by `p.radialExtension.prodCongr (Homeomorph.refl _)`. -/
 def fiberMap: OpenSolidTorus≃ₜ OpenSolidTorus:=p.radialExtension.prodCongr (Homeomorph.refl _)
 lemma mem_neighborhood_iff (x) : p.fiberMap x ∈ chartClosure ↔ x ∈ chartClosure :=
     (mem_closedSlot _ _).trans ((p.radialExtension_spec _).2.1 |>.trans (mem_closedSlot _ _).symm)
@@ -110,6 +116,7 @@ lemma image_neighborhood : p.fiberMap '' chartClosure = chartClosure := by
 end LinearContraction
 
 structure InsertionScales where
+  /-- Contractions of `InsertionScales`, of type `attachmentIndex→LinearContraction`. -/
   contractions:attachmentIndex→LinearContraction
 
 namespace InsertionScales
@@ -126,6 +133,7 @@ def do_slot (i : attachmentIndex) : CompactGraph (attachingChart i '' chartClosu
          (mapsTo_iff_image_subset.mpr
             (p.contractions i).image_neighborhood.le)).eq_iff v w).symm)
 
+/-- Cut defined by `⋃i ∈ (univ : Set attachmentIndex), attachingChart i '' chartClosure`. -/
 def cut := ⋃i ∈ (univ : Set attachmentIndex), attachingChart i '' chartClosure
 def localGraph : CompactGraph cut cut := CompactGraph.glueFamily finite_univ p.do_slot (by
  intros i _ j _
@@ -137,6 +145,7 @@ def localGraph : CompactGraph cut cut := CompactGraph.glueFamily finite_univ p.d
    (fun d => disjoint_left.mp (disjoint_portImages k) ((p.do_slot i).mem_target l) (d.symm ▸
      (p.do_slot j).mem_target r)))
 
+/-- Untouched region defined by `(⋃i, attachingChart i '' chartInterior)ᶜ`. -/
 def untouchedRegion : Set modelSpace := (⋃i, attachingChart i '' chartInterior)ᶜ
 lemma compact_untouchedRegion : IsCompact untouchedRegion :=
    (isOpen_iUnion (fun i => isOpen_portImage i le_rfl)).isClosed_compl.isCompact

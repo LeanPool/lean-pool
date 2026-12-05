@@ -101,7 +101,7 @@ nonrec theorem sard_property : SardProperty E F := by
    cases subsingleton_or_nontrivial G
    · intro μ m
      have : criticalPoints f U =∅ := Set.eq_empty_iff_forall_notMem.mpr (fun x v =>
-       v.2 (fun y => ⟨x-x, Subsingleton.elim _ _⟩))
+       v.2 (fun y => ⟨x - x, Subsingleton.elim _ _⟩))
      simp[this]
    intro μ inst
    have A := measure_image_rank_zero μ o h (fun K _ _ _ l => ih _ (l.trans_le (le_of_eq r)) K G rfl)

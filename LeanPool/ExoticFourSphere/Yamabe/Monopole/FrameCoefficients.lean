@@ -57,6 +57,7 @@ lemma fz_conn :
     = (SpinGaugeGroup.adj ∘ g)⁻¹ from funext fun x => map_inv _ _]
   rfl
 
+/-- The half spin is `(-(r/2)) • ImaginaryQuaternion.Z`. -/
 def halfSpin (r : ℝ) : ImaginaryQuaternion :=
   (-(r/2)) • ImaginaryQuaternion.Z
 

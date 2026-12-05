@@ -60,20 +60,20 @@ theorem tf_bound {x : ℝ × ℝ} (hx : x ∈ hex) (i : Fin 3) :
       _ = 16 := by norm_num
 
 theorem norm_bound {p : ℝ} (hp : |p| < width) (v : ℝ × ℝ) :
-    ‖v‖^2 ≤ 1000 * (v.1*v.1/(p^2+C^2) + (p^2+C^2)*v.2*v.2) := by
-  have ha : 1 ≤ p^2+C^2 := by nlinarith [C_gt]
-  have hb : p^2+C^2 ≤ 1000 := by
+    ‖v‖^2 ≤ 1000 * (v.1*v.1/(p^2 + C^2) + (p^2 + C^2)*v.2*v.2) := by
+  have ha : 1 ≤ p^2 + C^2 := by nlinarith [C_gt]
+  have hb : p^2 + C^2 ≤ 1000 := by
     rw [width, abs_lt] at hp
     nlinarith [C_gt, C_le]
-  have hv : 0 ≤ (p^2+C^2)*v.2*v.2 := by rw [mul_assoc, ← sq]; positivity
-  have hw : 0 ≤ v.1*v.1/(p^2+C^2) := by rw [← sq]; positivity
+  have hv : 0 ≤ (p^2 + C^2)*v.2*v.2 := by rw [mul_assoc, ← sq]; positivity
+  have hw : 0 ≤ v.1*v.1/(p^2 + C^2) := by rw [← sq]; positivity
   rw [Prod.norm_def, Real.norm_eq_abs, Real.norm_eq_abs]
   rcases le_total |v.1| |v.2| with h|h
   · rw [max_eq_right h, sq_abs]
     nlinarith [mul_le_mul_of_nonneg_right ha (sq_nonneg v.2)]
   · rw [max_eq_left h, sq_abs]
     have := mul_le_mul_of_nonneg_left hb hw
-    rw [div_mul_cancel₀ _ (by linarith : p^2+C^2 ≠ 0)] at this
+    rw [div_mul_cancel₀ _ (by linarith : p^2 + C^2 ≠ 0)] at this
     linarith
 
 end Yamabe.Surgery.HardyPoint

@@ -121,7 +121,7 @@ public theorem SmoothWithin.iteratedFDerivWithin_right {k : ℕ} (hf : SmoothWit
     simp_rw [iteratedFDerivWithin_succ_eq_comp_left]
     exact post_iso (G := E [×(k + 1)]→L[ℝ] F)
       ((ih hm').fderivWithin_right (m := m) le_rfl hs hx)
-      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k+1) => E) F).symm le_rfl
+      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) => E) F).symm le_rfl
 
 public theorem SmoothAt.iteratedFDeriv_right {k : ℕ} (hf : SmoothAt n f x)
     (hm : m + k ≤ n) :

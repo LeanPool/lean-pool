@@ -80,6 +80,10 @@ private theorem continuous_partial {f : Q → X → F} {q : Q} {x : X}
     (smoothWithin_id.prodMk (smoothWithin_const (y := coord x x)))
     (fun _ _ => mem_leafTarget x))
 
+/--
+The frame derivative is
+`(((tangentBundle X).hom (1 : VectorBundle X F)).frame x y).symm (diff f y)`.
+-/
 @[expose] public def frameDerivative (x : X) (f : X → F) (y : X) : E →L[ℝ] F :=
   (((tangentBundle X).hom (1 : VectorBundle X F)).frame x y).symm (diff f y)
 
@@ -89,7 +93,7 @@ private theorem closure_upgrade {f : Q → X → F} {g : Q → X → E →L[ℝ]
     {s : Set Q} {q : Q} {x : X} (hq : q ∈ closure s)
     (hf : MixedRegularity ⊤ m f q x) (hg : MixedRegularity ⊤ m g q x)
     (he : ∀ᶠ y in 𝓝 x, ∀ w ∈ s, frameDerivative x (f w) y = g w y) :
-    MixedRegularityWithin ⊤ (m+1) f (closure s) q x := by
+    MixedRegularityWithin ⊤ (m + 1) f (closure s) q x := by
   have hfd : MixedRegularityWithin ⊤ m (fun w => frameDerivative x (f w)) (closure s) q x := by
     refine hg.mixedRegularityWithin.congr ?_
     rw [Set.insert_eq_of_mem hq]
@@ -113,14 +117,16 @@ private theorem closure_upgrade {f : Q → X → F} {g : Q → X → E →L[ℝ]
 variable [CompactSpace X]
 variable {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
+/-- The framed is `(B.frame x y).symm (u y)`. -/
 @[expose] public def framed (B : VectorBundle X F) (x : X) (u : X → F) (y : X) : F :=
   (B.frame x y).symm (u y)
 
+/-- The bootstrap with `regular_bundle`, `framed_eq`. -/
 public structure Bootstrap (B : VectorBundle X F) (m : ℕ) (sol : P → (X → F) → Prop) : Prop where
   regular_bundle : B.Regular ⊤
   framed_eq : ∀ x : X, ∃ C : P → X → F →L[ℝ] E →L[ℝ] F,
     (∀ p, MixedRegularity ⊤ m C p x) ∧
-    (∀ y (r : ℝ) p, C (r • p) y + (r-1) • C 0 y = r • C p y) ∧
+    (∀ y (r : ℝ) p, C (r • p) y + (r - 1) • C 0 y = r • C p y) ∧
     (∀ᶠ y in 𝓝 x, ∀ p u, sol p u →
       frameDerivative x (framed B x u) y = C p y (framed B x u y))
 
@@ -154,7 +160,7 @@ private theorem partialFr_smul (x y : X) (u : X → F) (a : ℝ) :
 
 private theorem upgrade (h : Bootstrap B m sol)
     {z : Z B m P} (hz : z ∈ closure (scaled B m sol)) (x : X) :
-    B.MixedSectionWithin ⊤ (m+1) target (closure (scaled B m sol)) z x := by
+    B.MixedSectionWithin ⊤ (m + 1) target (closure (scaled B m sol)) z x := by
   have ht : MixedRegularity ⊤ m (fun w => framed B x (target w)) z x :=
     (Bundle.smoothAt_iff_mixedSection (g := fun w : Z B m P => w.1 • w.2.2) h.regular_bundle).mp
       ((smooth_iff.mpr (contDiff_fst.smul contDiff_snd.snd)) z) x
@@ -185,7 +191,7 @@ private theorem upgrade (h : Bootstrap B m sol)
 
 private theorem step (h : Bootstrap B m sol)
     {p : P} {u : X → F} (hs : sol p u) (hu : B.SobolevSection m u) :
-    B.SobolevSection (m+1) u := by
+    B.SobolevSection (m + 1) u := by
   let v : B.SobolevSections m := ⟨u, hu⟩
   have hz : (1, p, v) ∈ closure (scaled B m sol) :=
     subset_closure ⟨p, v, 1, 1, hs, by simp⟩
@@ -219,8 +225,8 @@ private theorem initial {u : X → F} (hB : B.Regular ⊤) (hu : B.SmoothSection
 
 public theorem regular (h : Bootstrap B m sol)
     {p : P} {u : X → F} (hs : sol p u) (hu : B.SmoothSection ((16 : ℕ) : ℕ∞) u) :
-    B.SobolevSection (m+1) u := by
-  have hup (k : ℕ) (hk : 16 ≤ k) (hkm : k ≤ m+1) : B.SobolevSection k u := by
+    B.SobolevSection (m + 1) u := by
+  have hup (k : ℕ) (hk : 16 ≤ k) (hkm : k ≤ m + 1) : B.SobolevSection k u := by
     induction k, hk using Nat.le_induction with
     | base => exact initial h.regular_bundle hu
     | succ k hk ih =>
@@ -230,9 +236,9 @@ public theorem regular (h : Bootstrap B m sol)
 
 public theorem estimate (h : Bootstrap B m sol)
     (hb : ∀ x, ∃ C : ℝ, ∀ p u, sol p u → ‖u x‖ ≤ C)
-    {sol' : P → B.SobolevSections (m+1) → Prop}
+    {sol' : P → B.SobolevSections (m + 1) → Prop}
     (hs : ∀ p u, sol' p u → sol p u.val) :
-    Estimate sol' (B.lower (m+1) m) := by
+    Estimate sol' (B.lower (m + 1) m) := by
   refine ⟨Bundle.compact_lower h.regular_bundle (Nat.lt_succ_self _), ?_, ?_⟩
   · intro v hv
     obtain ⟨x, hx⟩ : ∃ x, v x ≠ 0 := by
@@ -244,22 +250,22 @@ public theorem estimate (h : Bootstrap B m sol)
     · intro a ha w
       simp only [map_smul, norm_smul, Real.norm_of_nonneg ha]
     · intro p u hu
-      change ‖B.lower (m+1) m u x‖ ≤ C
+      change ‖B.lower (m + 1) m u x‖ ≤ C
       rw [Bundle.lower_apply h.regular_bundle (Nat.le_succ _)]
       exact hC _ _ (hs _ _ hu)
-  · have hsub : cone sol' (B.lower (m+1) m) ⊆ scaled B m sol := by
+  · have hsub : cone sol' (B.lower (m + 1) m) ⊆ scaled B m sol := by
       rintro _ ⟨p, u, r, a, hu, rfl⟩
-      refine ⟨p, B.lower (m+1) m u, r, a, ?_, rfl⟩
+      refine ⟨p, B.lower (m + 1) m u, r, a, ?_, rfl⟩
       change sol p _
       rw [Bundle.lower_val h.regular_bundle (Nat.le_succ _)]
       exact hs _ _ hu
-    refine ⟨(fun z => B.toSobolev (m+1) (target z)),
+    refine ⟨(fun z => B.toSobolev (m + 1) (target z)),
       ContinuousOn.mono ?_ (closure_mono hsub), ?_⟩
     · intro z hz
       exact ((Bundle.mixedSectionWithin_iff h.regular_bundle).mp (h.upgrade
         hz)).2.continuousWithinAt
     · intro p u r a _
-      change B.toSobolev (m+1) (r • a • (B.lower (m+1) m u).val) = _
+      change B.toSobolev (m + 1) (r • a • (B.lower (m + 1) m u).val) = _
       rw [Bundle.lower_val h.regular_bundle (Nat.le_succ _)]
       exact Bundle.toSobolev_val (r • a • u)
 
@@ -287,7 +293,7 @@ private theorem affine_framed_pot (T : Bundle X G) {A : P → Connection X G}
     (ha : ∀ (r : ℝ) p, A (r • p) - A 0 = r • (A p - A 0))
     (x y : X) (r : ℝ) (p : P) :
     let C := fun p => framed ((tangentBundle X).hom 1) x (T.potential (T.frame x) (A p)) y
-    C (r • p) + (r-1) • C 0 = r • C p := by
+    C (r • p) + (r - 1) • C 0 = r • C p := by
   intro C
   rw [sub_smul, one_smul, ← add_sub_assoc, add_sub_right_comm, ← eq_sub_iff_add_eq, ← smul_sub]
   unfold C framed Bundle.potential

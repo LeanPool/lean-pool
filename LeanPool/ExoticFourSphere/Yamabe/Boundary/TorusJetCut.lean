@@ -87,7 +87,7 @@ private def a (n : ℕ) := (n:ℝ) + 4
 
 private lemma a_ge (n : ℕ) : 4 ≤ a n := le_add_of_nonneg_left (by positivity)
 
-private def front (t : ℝ) := θ (8*t+3)
+private def front (t : ℝ) := θ (8*t + 3)
 private def endcap (n : ℕ) (t : ℝ) := θ (a n * t)
 
 private lemma theta_smooth : ContDiff ℝ ∞ θ := Real.smoothTransition.contDiff
@@ -258,7 +258,7 @@ public lemma contDiff_slope (i : I4) : ContDiff ℝ ∞ (slope i ∘ torusQuotie
   simp only [Function.comp_def, slope, torusQuotient_apply]
   split
   · exact (contDiff_clog small_front (slope_smooth front_smooth)).comp
-      (contDiff_apply ℝ ℝ (0 : I4))
+      (contDiff_apply ℝ (fun _ => ℝ) (0 : I4))
   · exact contDiff_const
 
 private lemma continuous_spike (i : I4) (n : ℕ) : Continuous (spike i n) := by
@@ -357,14 +357,14 @@ private lemma tends_spike {f : T4 → E} (hf : Continuous f) {B : ℝ} (hB : 0 �
 
 private def rough (f : C(T4, E)) := hartleyCoefficient (fun x => q x • f x)
 
-private lemma rough_add (f g : C(T4, E)) : rough (f+g) = rough f + rough g := by
+private lemma rough_add (f g : C(T4, E)) : rough (f + g) = rough f + rough g := by
   funext k
-  refine tendsto_nhds_unique (tends_prodN (f+g).continuous k) ?_
+  refine tendsto_nhds_unique (tends_prodN (f + g).continuous k) ?_
   refine ((tends_prodN f.continuous k).add (tends_prodN g.continuous k)).congr' ?_
   refine .of_forall fun n => ?_
-  have e : prodN n (f+g) = prodN n f + prodN n g :=
+  have e : prodN n (f + g) = prodN n f + prodN n g :=
     funext fun _ => smul_add ..
-  change _ = hartleyCoefficient (prodN n (f+g)) k
+  change _ = hartleyCoefficient (prodN n (f + g)) k
   rw [e, hartleyCoefficient_add (continuous_prodN n f.continuous) (continuous_prodN n g.continuous)]
   rfl
 

@@ -25,6 +25,9 @@ variable {ι : Type*} [Fintype ι]
 
 variable {E : Type*} [NormedAddCommGroup E]
 
+/--
+The weighted square summable condition `Summable (fun n => (frequencyWeight s n * ‖f n‖) ^ 2)`.
+-/
 @[expose] def WeightedSquareSummable (s : ℝ) (f : (ι → ℤ) → E) : Prop :=
   Summable (fun n => (frequencyWeight s n * ‖f n‖) ^ 2)
 

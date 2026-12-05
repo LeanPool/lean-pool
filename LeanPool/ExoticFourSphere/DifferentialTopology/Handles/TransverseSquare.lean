@@ -87,7 +87,7 @@ lemma DefiningSubmersion.exists_transverse_square (a : DefiningSubmersion U μ x
    b.leftInverseNear)
     (Eventually.frequently ?_)
  filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds h).filter_mono nhdsWithin_le_nhds]
-    with t (ht : 0<t) v
+    with t (ht : 0 < t) v
  obtain ⟨g, _, m⟩ := contour_transportValue n j t ht
     (by rw[rectangle_round]; exact closedBall_subset_closedBall v)
  rw [←rectangleLoop_val n j.admissibleBoundary,←e] at m

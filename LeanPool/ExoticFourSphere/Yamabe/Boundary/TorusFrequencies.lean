@@ -95,8 +95,9 @@ lemma bound_mu : ∃ C : ℝ, 0 < C ∧ ∀ k, 1 + ‖k‖ ≤ C * mu k := by
     ((pi_norm_le_iff_of_nonneg (mul_nonneg hp' (mu_pos k).le)).mpr fun i => ?_)
   calc
     ‖k i‖ ≤ |freq k (Pi.single i 1)| := by
-      simp [freq, Pi.single_apply, abs_mul, abs_of_pos Real.pi_pos, Int.norm_eq_abs]
-      exact le_mul_of_one_le_left (abs_nonneg _) (by linarith [Real.two_le_pi])
+      have h : |(k i : ℝ)| ≤ (2 * π) * |(k i : ℝ)| :=
+        le_mul_of_one_le_left (abs_nonneg _) (by linarith [Real.two_le_pi])
+      simpa [freq, Pi.single_apply, abs_mul, abs_of_pos Real.pi_pos, Int.norm_eq_abs] using h
     _ ≤ p i * mu k := by
       unfold p
       rw [freq_hex, Finset.sum_mul]

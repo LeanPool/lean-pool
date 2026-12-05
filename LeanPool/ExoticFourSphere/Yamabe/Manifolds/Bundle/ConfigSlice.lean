@@ -73,11 +73,11 @@ theorem dact_slice :
 
 variable {B z s p x}
 
-theorem SmoothConfigWithin.slice (hz : B.SmoothConfigWithin n z s (p,x)) :
+theorem SmoothConfigWithin.slice (hz : B.SmoothConfigWithin n z s (p, x)) :
     (B.pull (Prod.mk p)).SmoothConfigWithin n (z ∘ Prod.mk p) (Prod.mk p ⁻¹' s) x :=
   ⟨hz.A.slice, hz.v.pull (smoothWithin_const.prodMk smoothWithin_id) (fun _ h => h)⟩
 
-theorem SmoothConfigAt.slice (hz : B.SmoothConfigAt n z (p,x)) :
+theorem SmoothConfigAt.slice (hz : B.SmoothConfigAt n z (p, x)) :
     (B.pull (Prod.mk p)).SmoothConfigAt n (z ∘ Prod.mk p) x :=
   SmoothConfigWithin.slice (s := univ) hz
 

@@ -180,8 +180,8 @@ end DegreeProblem
 
 /-! ## Assembly -/
 
-theorem Rule.mid_degreeTriangle {D : Fin (n+1) → Option ℕ} {B : Fin n → Option ℕ}
-    {k : Fin (n+1)} (i j : Fin n) (hi : i.val + 1 = k.val) (hj : j.val = k.val)
+theorem Rule.mid_degreeTriangle {D : Fin (n + 1) → Option ℕ} {B : Fin n → Option ℕ}
+    {k : Fin (n + 1)} (i j : Fin n) (hi : i.val + 1 = k.val) (hj : j.val = k.val)
     (h : Divisor.DegreeTriangle (D k) (B i) (B j)) :
     Rule D B k := by
   rcases h with ⟨d,l,r⟩ | ⟨x,y,z,d,l,r,h⟩
@@ -205,16 +205,16 @@ group by characters.
 -/
 structure Diagram (F : DegreeProblem a Y) (inc : H →G G)
     (z : Line (a.pull inc))
-    (d : Fin (n+1) → Fin n → Line (a.pull inc)) : Prop where
+    (d : Fin (n + 1) → Fin n → Line (a.pull inc)) : Prop where
   pos : 0 < n
   adjacency (j i : Fin n) : i ≠ j → d j.castSucc i = d j.succ i
   initial_eulerConditions : EulerConditions inc z
   first (j : Fin n) : j.val = 0 → EulerConditions inc (d j.succ j)
   last (i : Fin n) : i.val + 1 = n → EulerConditions inc (d i.castSucc i)
-  outer (k : Fin (n+1)) : k = 0 ∨ k = .last n →
+  outer (k : Fin (n + 1)) : k = 0 ∨ k = .last n →
     Descends inc (d k) ∧
     ∀ x, F.equation x = 0 → band (d k) x = 0 → x ∈ F.constraintSet
-  inner (k : Fin (n+1)) (i j : Fin n) : i.val + 1 = k.val → j.val = k.val →
+  inner (k : Fin (n + 1)) (i j : Fin n) : i.val + 1 = k.val → j.val = k.val →
     let v := d i.castSucc i
     let w := d j.succ j
     (∀ g, z.χ g * v.χ g * w.χ g = 1) ∧
@@ -225,17 +225,19 @@ structure Diagram (F : DegreeProblem a Y) (inc : H →G G)
 namespace Diagram
 
 variable {F : DegreeProblem a Y} {z : Line (a.pull inc)}
-  {d : Fin (n+1) → Fin n → Line (a.pull inc)}
+  {d : Fin (n + 1) → Fin n → Line (a.pull inc)}
   (h : Diagram F inc z d)
 
-def problem (k : Fin (n+1)) := (F.up h.initial_eulerConditions).close (d k) z
+/-- Problem defined by `(F.up h.initial_eulerConditions).close (d k) z`. -/
+def problem (k : Fin (n + 1)) := (F.up h.initial_eulerConditions).close (d k) z
 
-def D (k : Fin (n+1)) := (h.problem k).absoluteDegree?
+/-- The `D` construction is `(h.problem k).absoluteDegree?`. -/
+def D (k : Fin (n + 1)) := (h.problem k).absoluteDegree?
 
 def B (j : Fin n) := ((F.up h.initial_eulerConditions).close (d j.castSucc) (d j.succ
   j)).absoluteDegree?
 
-theorem left_edge (k : Fin (n+1)) (i : Fin n) (hi : i.val + 1 = k.val)
+theorem left_edge (k : Fin (n + 1)) (i : Fin n) (hi : i.val + 1 = k.val)
     (ht : ((F.up h.initial_eulerConditions).close (d k) (d i.castSucc i)).ContainsZeros) :
     h.B i = ((F.up h.initial_eulerConditions).close (d k) (d i.castSucc i)).absoluteDegree? := by
   have he : k = i.succ := Fin.ext hi.symm
@@ -243,12 +245,12 @@ theorem left_edge (k : Fin (n+1)) (i : Fin n) (hi : i.val + 1 = k.val)
   exact ((F.up h.initial_eulerConditions).deg_swap _ _ i
     (fun l hl => (h.adjacency i l hl).symm) ht).symm
 
-theorem right_edge (k : Fin (n+1)) (j : Fin n) (hj : j.val = k.val) :
+theorem right_edge (k : Fin (n + 1)) (j : Fin n) (hj : j.val = k.val) :
     h.B j = ((F.up h.initial_eulerConditions).close (d k) (d j.succ j)).absoluteDegree? := by
   rw [show k = j.castSucc from Fin.ext hj.symm]
   rfl
 
-theorem at_start (k : Fin (n+1)) (hk : k.val = 0) (j : Fin n) (hj : j.val = k.val) :
+theorem at_start (k : Fin (n + 1)) (hk : k.val = 0) (j : Fin n) (hj : j.val = k.val) :
     (h.problem k).ContainsZeros ∧ Rule h.D h.B k := by
   obtain ⟨hd,hp⟩ := h.outer k (.inl (Fin.ext hk))
   obtain ⟨ht,_,hs⟩ := F.end_sync h.initial_eulerConditions _ _ (h.first j (hj.trans hk)) hd hp
@@ -256,7 +258,7 @@ theorem at_start (k : Fin (n+1)) (hk : k.val = 0) (j : Fin n) (hj : j.val = k.va
   rw [h.right_edge k j hj]
   exact hs
 
-theorem at_finish (k : Fin (n+1)) (hk : k.val = n) (i : Fin n) (hi : i.val + 1 = k.val) :
+theorem at_finish (k : Fin (n + 1)) (hk : k.val = n) (i : Fin n) (hi : i.val + 1 = k.val) :
     (h.problem k).ContainsZeros ∧ Rule h.D h.B k := by
   obtain ⟨hd,hp⟩ := h.outer k (.inr (Fin.ext hk))
   obtain ⟨ht,hl,hs⟩ := F.end_sync h.initial_eulerConditions _ _ (h.last i (hi.trans hk)) hd hp
@@ -264,7 +266,7 @@ theorem at_finish (k : Fin (n+1)) (hk : k.val = n) (i : Fin n) (hi : i.val + 1 =
   rw [h.left_edge k i hi hl]
   exact hs
 
-theorem at_mid (k : Fin (n+1)) (i j : Fin n) (hi : i.val + 1 = k.val) (hj : j.val = k.val) :
+theorem at_mid (k : Fin (n + 1)) (i j : Fin n) (hi : i.val + 1 = k.val) (hj : j.val = k.val) :
     (h.problem k).ContainsZeros ∧ Rule h.D h.B k := by
   obtain ⟨hc,κ,hκ,hp⟩ := h.inner k i j hi hj
   obtain ⟨ht,hl,hs⟩ :=
@@ -274,7 +276,7 @@ theorem at_mid (k : Fin (n+1)) (i j : Fin n) (hi : i.val + 1 = k.val) (hj : j.va
   rw [h.left_edge k i hi hl, h.right_edge k j hj]
   exact hs
 
-theorem at_slot (k : Fin (n+1)) : (h.problem k).ContainsZeros ∧ Rule h.D h.B k := by
+theorem at_slot (k : Fin (n + 1)) : (h.problem k).ContainsZeros ∧ Rule h.D h.B k := by
   by_cases hs : k.val = 0
   · exact h.at_start k hs ⟨0,h.pos⟩ hs.symm
   let i : Fin n := ⟨k.val - 1, by omega⟩
@@ -283,10 +285,10 @@ theorem at_slot (k : Fin (n+1)) : (h.problem k).ContainsZeros ∧ Rule h.D h.B k
   · exact h.at_finish k hf i hi
   exact h.at_mid k i ⟨k.val, by omega⟩ hi rfl
 
-theorem law_none (i j : Fin (n+1)) : h.D i = none → h.D j = none :=
+theorem law_none (i j : Fin (n + 1)) : h.D i = none → h.D j = none :=
   none_at (fun k => (h.at_slot k).2) i j
 
-theorem law_zero (i : Fin (n+1)) :
+theorem law_zero (i : Fin (n + 1)) :
     (∀ j, j ≠ i → h.D j = some 0) → h.D i = some 0 :=
   zero_at (fun k => (h.at_slot k).2) i
 

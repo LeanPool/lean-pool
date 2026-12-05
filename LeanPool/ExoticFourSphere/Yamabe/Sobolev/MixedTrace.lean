@@ -59,8 +59,8 @@ private theorem Factors.symm [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (h : Factors r a b x) (hr : r ≠ 0) (ha : ContinuousAt a x)
     (hd : Module.finrank ℝ V = Module.finrank ℝ W) :
     Factors r b a x := by
-  let := FiniteDimensional.complete ℝ V
-  let := FiniteDimensional.complete ℝ W
+  let := FiniteDimensional.completeSpace ℝ V
+  let := FiniteDimensional.completeSpace ℝ W
   obtain ⟨F, hF, hs, he⟩ := h
   let L := fderiv ℝ F (a x)
   have hi : Function.Injective L :=
@@ -72,7 +72,7 @@ private theorem Factors.symm [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
   have hdF : HasFDerivAt F (e : V →L[ℝ] W) (a x) := by
     rw [ContinuousLinearEquiv.coe_ofBijective]
     exact (hF.differentiableAt hr').hasFDerivAt
-  have hdF' := hF.hasStrictFDerivAt' hdF hr'
+  have hdF' := hF.hasStrictFDerivAt hdF hr'
   let G := hdF'.localInverse F e (a x)
   refine ⟨G, ?_, ?_, ?_⟩
   · rw [← he.self_of_nhds]

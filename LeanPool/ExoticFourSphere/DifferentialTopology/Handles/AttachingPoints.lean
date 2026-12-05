@@ -37,7 +37,7 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.EmbeddingOn.eventually_mem_im
   exact (t ⟨z, ⟨q, j⟩, e⟩).elim
 
 lemma frequently_outside {X : Type} [TopologicalSpace X][SmoothRetract X] {K : Set X} {t n : ℕ}
-   (a : CountablyParametrized t K) (s : HasDimension X n) (d : t<n)
+   (a : CountablyParametrized t K) (s : HasDimension X n) (d : t < n)
    (x : X) :
     ∃ᶠ y in 𝓝 x,y∉K:=by
 
@@ -53,6 +53,7 @@ lemma frequently_outside {X : Type} [TopologicalSpace X][SmoothRetract X] {K : S
 
 variable {W V K : Set complexTwoSpace} {x : complexTwoSpace}
 
+/-- The subset of `x` satisfying `RegularSheetPoint W x`. -/
 def regularLocus (W : Set complexTwoSpace) : Set complexTwoSpace := {x|RegularSheetPoint W x}
 lemma regularLocus_sub : regularLocus W ⊆ W := fun _ h => RegularSheetPoint.mem_support h
 lemma RegularSheetPoint.congrNear (a : RegularSheetPoint W x)

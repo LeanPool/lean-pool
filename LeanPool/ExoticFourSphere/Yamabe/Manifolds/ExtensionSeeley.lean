@@ -48,6 +48,7 @@ noncomputable section
 namespace Yamabe.Manifolds.Seeley
 open Filter Topology
 
+/-- Abbreviation for `Σ n : ℕ, Fin (n + 1)`. -/
 public abbrev Index := Σ n : ℕ, Fin (n + 1)
 
 structure MomentBlock (n : ℕ) where
@@ -61,7 +62,7 @@ structure MomentBlock (n : ℕ) where
 def moment {n : ℕ} (B : MomentBlock n) (k : ℕ) := ∑ i, B.weight i * B.node i ^ k
 
 lemma exists_momentBlock (n : ℕ) (m : ℝ) : ∃ B : MomentBlock n, moment B n = m := by
-  let v (i : Fin (n+1)) : ℝ := -(i.val + 1 : ℝ)
+  let v (i : Fin (n + 1)) : ℝ := -(i.val + 1 : ℝ)
   have hv (i) : v i ≤ -1 := by simp [v]
   have hu : IsUnit (Matrix.vandermonde v) := by
     rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, Matrix.det_vandermonde_ne_zero_iff]
@@ -101,7 +102,7 @@ lemma exists_momentBlock (n : ℕ) (m : ℝ) : ∃ B : MomentBlock n, moment B n
         rw [abs_mul, abs_of_pos hr]
         exact le_mul_of_one_le_right hr.le ((le_abs.mpr (.inr (by linarith [hv i]))))
       calc
-        _ ≤ |w i / r^n| * |r * v i| ^ (k+1) := by
+        _ ≤ |w i / r^n| * |r * v i| ^ (k + 1) := by
           rw [pow_succ, ← mul_assoc]
           gcongr
         _ ≤ |w i / r^n| * |r * v i| ^ n := by
@@ -117,7 +118,9 @@ def momentBlock (n : ℕ) : MomentBlock n :=
 termination_by n
 decreasing_by all_goals exact Fin.isLt _
 
+/-- Node defined by `(momentBlock i.1).node i.2`. -/
 public def node (i : Index) := (momentBlock i.1).node i.2
+/-- Weight defined by `(momentBlock i.1).weight i.2`. -/
 public def weight (i : Index) := (momentBlock i.1).weight i.2
 
 public theorem node_le (i : Index) : node i ≤ -1 :=
@@ -155,7 +158,7 @@ public theorem hasSum_moment (k : ℕ) : HasSum (fun i => weight i * node i ^ k)
   rw [hs.tsum_sigma]
   simp only [tsum_fintype]
   change ∑' n, moment (momentBlock n) k = 1
-  rw [tsum_eq_sum (s := Finset.range (k+1)), Finset.sum_range_succ,
+  rw [tsum_eq_sum (s := Finset.range (k + 1)), Finset.sum_range_succ,
       ← Fin.sum_univ_eq_sum_range]
   · conv_lhs => rhs; rw [momentBlock, (exists_momentBlock k _).choose_spec]
     exact add_sub_cancel _ _
@@ -181,7 +184,9 @@ variable {E F P : Type*}
 
 /-- Signed height and an inward vector along which to reflect. -/
 structure Face (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- Height function of `Face`, of type `E →ᴬ[ℝ] ℝ`. -/
   heightFunction : E →ᴬ[ℝ] ℝ
+  /-- Transverse vector of `Face`, of type `E`. -/
   transverseVector : E
   deriv_heightFunction : heightFunction.contLinear transverseVector = 1
 
@@ -189,10 +194,12 @@ namespace Face
 
 variable (D : Face E) {x : E}
 
+/-- The vertical used in `Face`, with type `E →ᴬ[ℝ] E`. -/
 def vertical : E →ᴬ[ℝ] E :=
   ((ContinuousLinearMap.id ℝ ℝ).smulRight D.transverseVector).toContinuousAffineMap.comp
     D.heightFunction
 
+/-- The sample used in `Face`, with type `E →ᴬ[ℝ] E`. -/
 def sample (b : ℝ) : E →ᴬ[ℝ] E :=
   ContinuousAffineMap.id ℝ E + (b - 1) • D.vertical
 
@@ -207,6 +214,7 @@ theorem heightFunction_sample (b : ℝ) (x : E) : D.heightFunction
   rw [sample_eq, add_comm, step, map_smul, D.deriv_heightFunction, smul_eq_mul]
   ring
 
+/-- The lift is `(D.sample b).prod (b^2 • D.heightFunction)`. -/
 def lift (b : ℝ) : E →ᴬ[ℝ] E × ℝ :=
   (D.sample b).prod (b^2 • D.heightFunction)
 
@@ -364,6 +372,7 @@ theorem χ_cd : ContDiff ℝ n χ :=
 def domain (s : Set E) : Set (E × ℝ) :=
   {z | |z.2| ≤ 2 → z.1 ∈ s}
 
+/-- Cut defined by `χ z.2 • f z.1`. -/
 def cut (f : E → F) (z : E × ℝ) := χ z.2 • f z.1
 
 def cutJet (f : P → E → F) (s : Set E) :=
@@ -494,8 +503,10 @@ def reflect (f : E → F) (x : E) :=
   if 0 ≤ D.heightFunction x then f x else ∑' i, D.term f i x
 
 def below (t : Set E) := t ∩ {x | D.heightFunction x ≤ 0}
+/-- Above defined by `t ∩ {x | 0 ≤ D.heightFunction x}`. -/
 def above (t : Set E) := t ∩ {x | 0 ≤ D.heightFunction x}
 
+/-- The sample domain with `above_subset`, `sample_mem`. -/
 structure SampleDomain (s t : Set E) : Prop where
   above_subset : D.above t ⊆ s
   sample_mem : ∀ x ∈ D.below t, ∀ b : ℝ, b ≤ -1 → |b^2 * D.heightFunction x| ≤ 2 → D.sample b x ∈ s
@@ -572,6 +583,7 @@ lemma normal (hf : ParametricOn n f u s) (hs : UniqueDiffOn ℝ s) (hh : D.Sampl
     · exact hb' i ‹_›
     · rw [inactive (hI' i ‹_›), norm_zero]
 
+/-- Sends `k` to `∑' i, D.termJet f s i p x k`. -/
 def negativeJet (D : Face E) (f : P → E → F) (s : Set E) (p : P) (x : E) :
     FormalMultilinearSeries ℝ E F := fun k => ∑' i, D.termJet f s i p x k
 

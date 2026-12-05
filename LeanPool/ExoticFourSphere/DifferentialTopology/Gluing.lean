@@ -27,6 +27,7 @@ variable {X Y E : Type}
 
 namespace OrientedGluing
 
+/-- The local rule with `transition`, `separated`. -/
 structure LocalRule (b : Orientation X E) (c : Orientation Y E) (U : Set X) (V : Set Y)
     (r : X → Y → Prop) : Prop where
   transition : ∀ ⦃x y⦄, x ∈ U → y ∈ V → r x y →
@@ -52,6 +53,7 @@ lemma LocalRule.flip (h : LocalRule b c U V r) :
  separated {y x} i j n :=
     (continuousAt_snd.prodMk_nhds continuousAt_fst).eventually (h.separated j i n)
 
+/-- The overlap with `uniqueRight`, `uniqueLeft`. -/
 structure Overlap (U : Set X) (V : Set Y) (r : X → Y → Prop) : Prop where
  uniqueRight : ∀ ⦃x y z⦄, x ∈ U → y ∈ V → z ∈ V → r x y → r x z → y = z
  uniqueLeft : ∀ ⦃x y z⦄, x ∈ U → y ∈ V → z ∈ U → r x y → r z y → x = z
@@ -110,6 +112,10 @@ lemma exists_gluing (u : U.Nonempty) (g : Overlap U V r) :
 
 end
 
+/--
+The condition
+`∀ N : Set H, IsOpen N ↔ ((∀x∈U, s x ∈ N → ∀ᶠu in 𝓝 x,s u∈N) ∧ (∀y∈V, t y ∈ N → ∀ᶠu in 𝓝 y,t u∈N))`.
+-/
 def HasFinalTopology [TopologicalSpace H] (U : Set X) (V : Set Y) (s : X → H)
     (t : Y → H) :=∀ N : Set H, IsOpen N ↔
    ((∀x∈U, s x ∈ N → ∀ᶠu in 𝓝 x,s u∈N) ∧ (∀y∈V, t y ∈ N → ∀ᶠu in 𝓝 y,t u∈N))

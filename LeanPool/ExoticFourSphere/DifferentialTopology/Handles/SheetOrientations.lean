@@ -49,9 +49,9 @@ lemma DefiningSubmersion.exists_patchInverse (a : DefiningSubmersion U μ x) (d 
  have e : q x = (k x, 0) := Prod.ext rfl a.zero
  have s : InverseGerms f q (k x, 0) := e ▸ v.flip
  have r := (v.inverseSmoothAt.continuousAt.eventually (show ∀ᶠt in 𝓝 (f (q x)),
-   t∉U↔μ t=0 from v.leftInverse_apply.symm ▸ a.exterior_iff)).and
+   t∉U↔μ t = 0 from v.leftInverse_apply.symm ▸ a.exterior_iff)).and
        v.flip.leftInverseNear
- have w:∀ᶠp in 𝓝 (k x,0),f p∉U↔p.2=0:=by
+ have w:∀ᶠp in 𝓝 (k x,0),f p∉U↔p.2 = 0:=by
    rw [←e]
    exact r.mono fun y j => j.1.trans (iff_of_eq
      (congr_arg (·= 0) (show μ (f y) = y.2 from congr_arg Prod.snd j.2)))
@@ -72,7 +72,7 @@ lemma DefiningSubmersion.exists_patchInverse (a : DefiningSubmersion U μ x) (d 
        (by rintro _ ⟨_, i, rfl⟩; exact (h (y i)).2.flip)⟩
 
 def LocalMeridianValue (μ : X → coordinatePlane) (H : (timeParameter → X) → G) (x : X) (g : G) :=
- ∀{f:coordinatePlane→X}{z},f z=x→ SmoothAt f z→LocalDiffeoAt (μ∘f) z→
+ ∀{f:coordinatePlane→X}{z},f z = x→ SmoothAt f z→LocalDiffeoAt (μ∘f) z→
    ∀ᶠr in 𝓝[>]0,H (f∘localSquareLoop z r)=g ^ (detSign (differential (μ∘f) z):ℤ)
 
 variable {g l : G}

@@ -73,7 +73,7 @@ theorem contDiffOn_curry_step {s : Set E} (hs : Convex ℝ s) (n : ℕ)
     {f : E → C(K, F)} {f' : E → C(K, E →L[ℝ] F)}
     (hd : ∀ k y, y ∈ s → HasFDerivWithinAt (fun z => f z k) (f' y k) s y)
     (hc : ContDiffOn ℝ n f' s) :
-    ContDiffOn ℝ (n+1) f s := by
+    ContDiffOn ℝ (n + 1) f s := by
   apply (contDiffOn_succ_iff_hasFDerivWithinAt (by simp)).mpr
   intro x hx
   refine ⟨s, by simpa only [insert_eq_of_mem hx] using self_mem_nhdsWithin,
@@ -100,7 +100,7 @@ theorem contDiffOn_curry_taylor {s : Set E} (hs : Convex ℝ s) {n : ℕ∞}
   let q (i : ℕ) (x : E) := toContinuousMap (fun k => p x k i)
   have qe (i : ℕ) (hi : i ≤ n) x (hx : x ∈ s) k : q i x k = p x k i :=
     toContinuousMap_eval (continuous_same (f := fun x k => p x k i) (hc i hi) hx) k
-  have claim (r i : ℕ) (hi : ↑(i+r) ≤ n) : ContDiffOn ℝ r (q i) s := by
+  have claim (r i : ℕ) (hi : ↑(i + r) ≤ n) : ContDiffOn ℝ r (q i) s := by
     induction r generalizing i with
     | zero =>
       rw [Nat.cast_zero, contDiffOn_zero]

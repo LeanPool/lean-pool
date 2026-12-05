@@ -117,7 +117,7 @@ theorem exp_bound
     (hf.comp (Lie.smooth_exp G)).of_le le_top
   obtain ⟨K,t,ht,hK⟩ :=
     hsm.contDiff.contDiffAt.exists_lipschitzOnWith (x := 0)
-  refine ⟨K+1, by positivity, ?_⟩
+  refine ⟨K + 1, by positivity, ?_⟩
   filter_upwards [ht] with x hx
   refine le_trans ?_ (mul_le_mul_of_nonneg_right
     (le_add_of_nonneg_right (a := (K:ℝ)) zero_le_one) (norm_nonneg _))

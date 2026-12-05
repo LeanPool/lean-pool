@@ -41,8 +41,11 @@ structure FingerDomain (U V R B P : Set X) (T : Set (timeParameter → X)) : Pro
   vanishing : ∀ p ∈ T, ContinuousInto p (U ∩ P)
 
 structure FingerRequest (U R B : Set X) where
+  /-- Left region of `FingerRequest`, of type `Set X`. -/
   leftRegion : Set X
+  /-- Right region of `FingerRequest`, of type `Set X`. -/
   rightRegion : Set X
+  /-- Path of `FingerRequest`, of type `timeParameter → X`. -/
   path : timeParameter → X
   leftPatch : SheetPatch U R leftRegion
   rightPatch : SheetPatch U B rightRegion

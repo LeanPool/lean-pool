@@ -24,6 +24,7 @@ variable {A B X Y : Type}
  [TopologicalSpace X]
  [TopologicalSpace Y]
 
+/-- The continuous into with `continuous`, `mapsInto`. -/
 structure ContinuousInto (f : A → X) (U : Set X) : Prop where
   continuous : Continuous f
   mapsInto : ∀ t, f t ∈ U
@@ -46,13 +47,14 @@ lemma ContinuousInto.comp {f : A → X} (a : ContinuousInto f U) {g : X → Y}
 lemma ContinuousInto.const {x} (w : x ∈ U) : ContinuousInto (fun _ : A => x) U :=
     ⟨continuous_const, fun _ => w⟩
 
+/-- The to path used in `Handles`, with type `Path (p 0) (p 1)`. -/
 def toPath (a : ContinuousInto p U) : Path (p 0) (p 1) :=
    ⟨⟨p, a.continuous⟩, rfl, rfl⟩
 
 def concatPath (p q : timeParameter → X) (t : timeParameter) :=
  if e : t.val ≤ 1/2 then p ⟨2*t.val, by obtain ⟨m, n⟩ := t.prop; constructor <;> simp at
    * <;> linarith⟩
- else q ⟨2*t.val-1, by obtain ⟨m, n⟩ := t.prop; constructor <;> simp at * <;> linarith⟩
+ else q ⟨2*t.val - 1, by obtain ⟨m, n⟩ := t.prop; constructor <;> simp at * <;> linarith⟩
 infixr:80 " |>+ " => concatPath
 
 omit [TopologicalSpace X] in
@@ -78,9 +80,9 @@ lemma ContinuousInto.link (a : ContinuousInto p U) (b : ContinuousInto q U) (e :
     · exact b.mapsInto _
 
 def intervalSegment (a b t : timeParameter) : timeParameter :=
- ⟨(1-t.val)*a.val + t.val*b.val,
+ ⟨(1 - t.val)*a.val + t.val*b.val,
    (convex_Icc _ _ (𝕜 := ℝ) a.prop b.prop
-    (a := 1-t.val) (b := t.val)
+    (a := 1 - t.val) (b := t.val)
     (sub_nonneg.mpr t.prop.2) t.prop.1 (by ring))⟩
 
 @[simp] lemma intervalSegment_l (a b) : intervalSegment a b 0 = a := by simp [intervalSegment]
@@ -96,6 +98,7 @@ def intervalSegment (a b t : timeParameter) : timeParameter :=
     (z : Continuous t) : Continuous (fun u => intervalSegment (a u) (b u) (t u)) := by
  unfold intervalSegment; fun_prop
 
+/-- The is path transport with `const`, `squareLaw`. -/
 structure IsPathTransport (U : Set X) (H : (timeParameter → X) → G) : Prop where
  const : ∀ x ∈ U, H (fun _ => x) = 1
  squareLaw : ∀ {p : timeParameter × timeParameter → X}, ContinuousInto p U →

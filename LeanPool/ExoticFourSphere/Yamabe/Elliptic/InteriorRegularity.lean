@@ -136,14 +136,14 @@ lemma LocalSobolev.cutoff {m : ℕ} [HighOrder m] {u : X → V} {r : X → ℝ}
 lemma regularity_triv [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [Boundaryless X]
     (hinj : ∀ x ξ, ξ ≠ 0 → Injective (σ x ξ))
     {m : ℕ} [HighOrder m] {u : X → V} {x : X}
-    (hu : LocalSobolev (m+1) u x) (hdu : LocalSobolev (m+1) (D u) x) :
-    LocalSobolev (m+2) u x := by
+    (hu : LocalSobolev (m + 1) u x) (hdu : LocalSobolev (m + 1) (D u) x) :
+    LocalSobolev (m + 2) u x := by
   obtain ⟨r, hr, hs, h1, _⟩ := HasSmoothBumps.bump (n := ⊤)
-    (s := {y | LocalSobolev (m+1) u y ∧ LocalSobolev (m+1) (D u) y}) (hu.eventually.and
+    (s := {y | LocalSobolev (m + 1) u y ∧ LocalSobolev (m + 1) (D u) y}) (hu.eventually.and
       hdu.eventually)
   have h := LocalSobolev.cutoff hD hr hs
   have hsm : (1 : VectorBundle X V).SmoothSection 1 (r • u) := fun y => (h y).1.sa1
-  have hd : (1 : VectorBundle X W).SobolevSection (m+1) (D (r • u)) :=
+  have hd : (1 : VectorBundle X W).SobolevSection (m + 1) (D (r • u)) :=
     sob_iff.mpr fun y => (h y).2
   have hreg := regularity hD Bundle.regular_one Bundle.regular_one hinj hsm hd
   apply LocalSobolev.congr (sob_iff.mp hreg x)
@@ -169,15 +169,15 @@ lemma via_triv [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpac
     (ht : ∀ᶠ y in 𝓝 x, ∀ u : Y → V, SmoothAt 1 u (φ y) →
       D (fun p => P.frame x p (u (φ p))) y = Q.frame x y (c • D' u (φ y)))
     {m : ℕ} [HighOrder m] {u : X → V} :
-    P.MixedSection ⊤ (m+1) (fun (_ : ℝ) => u) 0 x →
-    Q.MixedSection ⊤ (m+1) (fun (_ : ℝ) => D u) 0 x →
-    P.MixedSection ⊤ (m+2) (fun (_ : ℝ) => u) 0 x := by
+    P.MixedSection ⊤ (m + 1) (fun (_ : ℝ) => u) 0 x →
+    Q.MixedSection ⊤ (m + 1) (fun (_ : ℝ) => D u) 0 x →
+    P.MixedSection ⊤ (m + 2) (fun (_ : ℝ) => u) 0 x := by
   let f y := (P.frame x y).symm (u y)
   let g y := (Q.frame x y).symm (D u y)
-  change LocalSobolev (m+1) f x → LocalSobolev (m+1) g x → LocalSobolev (m+2) f x
+  change LocalSobolev (m + 1) f x → LocalSobolev (m + 1) g x → LocalSobolev (m + 2) f x
   intro hf hg
   let v z := f (ψ z)
-  have hv : LocalSobolev (m+1) v (φ x) := hf.pull' hinv
+  have hv : LocalSobolev (m + 1) v (φ x) := hf.pull' hinv
   have hev : (fun y => v (φ y)) =ᶠ[𝓝 x] f := by
     filter_upwards [hinv.left] with y hy using congrArg f hy
   have he : u =ᶠ[𝓝 x] (fun y => P.frame x y (v (φ y))) := by
@@ -190,7 +190,7 @@ lemma via_triv [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpac
       hinv.smoothAt.continuousAt.eventually hv.eventually] with y ht hu he hv
     unfold g
     rw [hD.congr hu he, ht _ hv.sa1, ContinuousLinearEquiv.symm_apply_apply]
-  have hd : LocalSobolev (m+1) (D' v) (φ x) := by
+  have hd : LocalSobolev (m + 1) (D' v) (φ x) := by
     apply ((hg.pull' hinv).smul (r := fun _ => c⁻¹) smoothAt_const).congr
     have hψ : Tendsto ψ (𝓝 (φ x)) (𝓝 x) := by
       simpa only [hinv.left.self_of_nhds] using hinv.inv_smoothAt.continuousAt.tendsto
@@ -202,9 +202,9 @@ lemma via_triv [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpac
 public theorem regularity_local [MeasurableSpace X] [BorelSpace X] {x : X} (hx : Inside x)
     (hinj : ∀ ξ, ξ ≠ 0 → Injective (σ x ξ))
     {m : ℕ} [HighOrder m] {u : X → V} :
-    P.MixedSection ⊤ (m+1) (fun (_ : ℝ) => u) 0 x →
-    Q.MixedSection ⊤ (m+1) (fun (_ : ℝ) => D u) 0 x →
-    P.MixedSection ⊤ (m+2) (fun (_ : ℝ) => u) 0 x := by
+    P.MixedSection ⊤ (m + 1) (fun (_ : ℝ) => u) 0 x →
+    Q.MixedSection ⊤ (m + 1) (fun (_ : ℝ) => D u) 0 x →
+    P.MixedSection ⊤ (m + 2) (fun (_ : ℝ) => u) 0 x := by
   obtain ⟨φ, ψ, c, D', σ', hinv, hc, hD', hi, ht⟩ :=
     hD.transplant hP hQ hx hinj
   have := (⟨dimension_le_four E⟩ : DimensionLEFour.IsSmall (Module.finrank ℝ E))

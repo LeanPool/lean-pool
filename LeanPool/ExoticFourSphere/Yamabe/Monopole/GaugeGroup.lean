@@ -26,6 +26,7 @@ instance : Unparameterized GaugeGroup := plain _
 theorem proj0_smoothCover : SmoothCover proj0 := smoothCover _ proj0_surjective
 instance : SmoothGroup GaugeGroup := proj0_smoothCover.smoothGroup
 
+/-- Projection defined by `⟨proj0, proj0_smoothCover.smooth⟩`. -/
 @[expose] def proj : CoveringGaugeGroup →G GaugeGroup := ⟨proj0, proj0_smoothCover.smooth⟩
 
 theorem proj_eq_one (x : CoveringGaugeGroup) : proj x = 1 ↔ x = 1 ∨ x = k1 ∨ x = k2 ∨ x = k1*k2 :=
@@ -55,7 +56,9 @@ end
 @[simp] theorem proj_k2 : proj k2 = 1 := proj0_k2
 @[simp] theorem proj_zLift : proj zLift = z := proj0_zLift
 
+/-- Circle defined by `proj.comp CoveringGaugeGroup.circleG`. -/
 def circle : Circle →G GaugeGroup := proj.comp CoveringGaugeGroup.circleG
+/-- Node defined by `proj.comp (CoveringGaugeGroup.inclG i)`. -/
 def node (i : Fin 3) : Sp1 →G GaugeGroup := proj.comp (CoveringGaugeGroup.inclG i)
 
 @[simp] theorem proj_circle (a : Circle) : proj (CoveringGaugeGroup.circle a) = circle a := by rfl
@@ -102,6 +105,7 @@ theorem node_injective (i : Fin 3) : Injective (node i) := by
     simpa [hi,k2] using congrArg (CoveringGaugeGroup.pr 1) h.symm
   · exact (d (by simpa [k1,k2] using congrArg CoveringGaugeGroup.last h.symm)).elim
 
+/-- Tri flip defined by `z * circle (-1)`. -/
 @[expose] def triFlip : GaugeGroup := z * circle (-1)
 
 theorem commute_triFlip (x : GaugeGroup) : Commute x triFlip :=
@@ -159,6 +163,7 @@ instance : Unparameterized AdjointGaugeGroup := plain _
 theorem proj0_smoothCover : SmoothCover proj0 := smoothCover _ proj0_surjective
 instance : SmoothGroup AdjointGaugeGroup := proj0_smoothCover.smoothGroup
 
+/-- Projection defined by `⟨proj0, proj0_smoothCover.smooth⟩`. -/
 @[expose] def proj : GaugeGroup →G AdjointGaugeGroup := ⟨proj0, proj0_smoothCover.smooth⟩
 
 theorem proj_eq_one (x : GaugeGroup) : proj x = 1 ↔ x = 1 ∨ x = GaugeGroup.z :=
@@ -187,7 +192,9 @@ end
 
 @[simp] theorem proj_z : proj GaugeGroup.z = 1 := (proj_eq_one _).mpr (.inr rfl)
 
+/-- Circle defined by `proj.comp GaugeGroup.circle`. -/
 def circle : Circle →G AdjointGaugeGroup := proj.comp GaugeGroup.circle
+/-- Node defined by `proj.comp (GaugeGroup.node i)`. -/
 def node (i : Fin 3) : Sp1 →G AdjointGaugeGroup := proj.comp (GaugeGroup.node i)
 
 @[simp] theorem proj_circle (a : Circle) : proj (GaugeGroup.circle a) = circle a := by rfl
@@ -203,6 +210,7 @@ theorem circle_injective : Injective circle := by
   · exact GaugeGroup.circle_injective (h.trans (map_one _).symm)
   · exact (GaugeGroup.circle_ne_z _ h).elim
 
+/-- D sq defined by `lift GaugeGroup.dSq GaugeGroup.dSq_z`. -/
 def dSq : AdjointGaugeGroup →G Circle := lift GaugeGroup.dSq GaugeGroup.dSq_z
 
 @[simp] theorem dSq_proj (x : GaugeGroup) : dSq (proj x) = GaugeGroup.dSq x := lift_proj _ _ _

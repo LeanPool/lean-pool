@@ -22,11 +22,13 @@ variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 
 section
+/-- The fixed coordinates is `((p.2.1.1, p.2.2), (p.1, p.2.1.2))`. -/
 def fixedCoordinates (p : fingerCoordinates) : coordinatePlane×coordinatePlane :=
     ((p.2.1.1, p.2.2), (p.1, p.2.1.2))
 
+/-- Displaced coordinates defined by `((p.2.1.1, p.2.1.2), (p.1 - c p.2, p.2.2))`. -/
 def displacedCoordinates (c : normalThreeSpace → ℝ) (p : fingerCoordinates) :
-    coordinatePlane×coordinatePlane := ((p.2.1.1, p.2.1.2), (p.1-c p.2, p.2.2))
+    coordinatePlane×coordinatePlane := ((p.2.1.1, p.2.1.2), (p.1 - c p.2, p.2.2))
 
 lemma fixedCoordinates_iff {p : fingerCoordinates} : (fixedCoordinates p).2 = 0 ↔ p ∈ fixedPanel :=
   ⟨fun e => ⟨congr_arg Prod.fst e, congr_arg Prod.snd e⟩, fun e => Prod.ext e.1 e.2⟩
@@ -45,7 +47,7 @@ lemma fixedCoordinates_localDiffeoAt : LocalDiffeoAt fixedCoordinates p :=
 
 lemma displacedCoordinates_localDiffeoAt {c : normalThreeSpace → ℝ} (a : SmoothAt c p.2) :
     LocalDiffeoAt (displacedCoordinates c) p := by
-  let q := fun z : coordinatePlane×coordinatePlane => (z.2.1+c (z.1, z.2.2), (z.1, z.2.2))
+  let q := fun z : coordinatePlane×coordinatePlane => (z.2.1 + c (z.1, z.2.2), (z.1, z.2.2))
   have : SmoothAt c ((displacedCoordinates c p).1, (displacedCoordinates c p).2.2) := a
   exact InverseGerms.localDiffeoAt (g := q)
    ⟨⟨by unfold displacedCoordinates; fun_prop, by unfold q; fun_prop,
@@ -69,6 +71,7 @@ lemma displacedCoordinates_endpointCoordinates : EndpointCoordinates
 
 end
 
+/-- The endpoint chart with `localDiffeoAt`, `center_mem`, `localModel`, `endpoint_iff`. -/
 structure EndpointChart (U A : Set X) (g : fingerCoordinates → X) (e : ℝ)
     (Z : Set fingerCoordinates) : Prop where
  localDiffeoAt : LocalDiffeoAt g (e, 0)
@@ -105,13 +108,14 @@ lemma IsProductPatch.exists_endpointChart (m : IsProductPatch U A)
      fun _ j => (n.zeroSection_iff _ j).trans (p.plane_iff _)
 
 variable {g h : fingerCoordinates → X}
+/-- Sends `t` to `g (t, 0)`. -/
 def arcParam (g : fingerCoordinates → X) : ℝ → X := fun t => g (t, 0)
 
 lemma EndpointChart.thickening (a : EndpointChart U A g e Z) : ThickeningAt g (arcParam g) e :=
   ⟨a.localDiffeoAt,.refl ..⟩
 
 lemma EndpointChart.eventually_outside_iff_endpoint (a : EndpointChart U A g e Z) :
- ∀ᶠt in 𝓝 e, arcParam g t∉U↔t=e:=
+ ∀ᶠt in 𝓝 e, arcParam g t∉U↔t = e:=
  ((show ContinuousAt (fun t : ℝ => (t, (0 : normalThreeSpace))) e from by fun_prop).eventually
    a.localModel).mono
    fun _ i => i.trans (a.endpoint_iff _)
@@ -121,8 +125,9 @@ lemma EndpointChart.of_eventuallyEq (a:EndpointChart U A g e Z)(y:h=ᶠ[𝓝 (e,
  ⟨a.localDiffeoAt.congrNear y, y.self_of_nhds.symm ▸ a.center_mem, (a.localModel.and y).mono
    fun _ ⟨i, c⟩ => c.symm ▸ i, a.endpoint_iff⟩
 
+/-- Negate operator defined by `(-1:ℝ)•1`. -/
 def negateOperator : normalThreeSpace→L[ℝ] normalThreeSpace:=(-1:ℝ)•1
-lemma negateOperator_neg : negateOperator.det<0 := by
+lemma negateOperator_neg : negateOperator.det < 0 := by
  change (LinearMap.det ((-1:ℝ) • 1:normalThreeSpace →ₗ[ℝ] normalThreeSpace))<0
  norm_num [LinearMap.det_smul, normalThreeSpace, coordinatePlane]
 

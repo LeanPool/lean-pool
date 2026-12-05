@@ -96,7 +96,7 @@ theorem eq_zero (hf : F.Flabby) (hz : F.Vanishes (n - 1))
     (loc : ∀ x ∈ U, ∃ V : Opens X, x ∈ V ∧ ∃ e : V ≤ U, (F.res e).onCohomology a = 0) :
     a = 0 := by
   obtain ⟨a,hpa,hd,rfl⟩ := ha.rep
-  let P V (e : V ≤ U) b := (F V).HasDegree (n-1) b ∧ (F V).d b = F.res e a
+  let P V (e : V ≤ U) b := (F V).HasDegree (n - 1) b ∧ (F V).d b = F.res e a
   obtain ⟨b,_,hb⟩ : ∃ b, P U le_rfl b := by
     refine global hf P ?_ ?_
     · intro V e b h
@@ -190,7 +190,7 @@ theorem z_of_loc (hf : F.Flabby) (hs : F.BoundedBelow)
   | zero => exact fun i _ hi U => hb U i (by simpa using hi)
   | succ k ih =>
     intro i hi hik U a ha
-    exact eq_zero hf (ih (i-1) (by omega) (by omega)) a ha (hl i hi U a ha)
+    exact eq_zero hf (ih (i - 1) (by omega) (by omega)) a ha (hl i hi U a ha)
 
 theorem z_of_basis (hf : F.Flabby) (hs : F.BoundedBelow)
     (hl : ∀ i ≤ n, ∀ x (U : Opens X), x ∈ U →

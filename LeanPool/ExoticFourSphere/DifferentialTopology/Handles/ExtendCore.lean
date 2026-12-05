@@ -21,10 +21,12 @@ namespace DifferentialTopology.Handles
 namespace HandleSites
 variable (C : HandleSites) {s : ℝ}
 
+/-- Scaled base chart defined by `C.thickenedBase ∘ radialScaling s⁻¹`. -/
 def scaledBaseChart (s : ℝ) := C.thickenedBase ∘ radialScaling s⁻¹
+/-- Scaled annulus defined by `C.scaledBaseChart s '' zeroSlice (closedUnitAnnulus s)`. -/
 def scaledAnnulus (s : ℝ) := C.scaledBaseChart s '' zeroSlice (closedUnitAnnulus s)
 
-lemma plus_margin (d : 0<s) {x} (a : x ∈ zeroSlice (closedUnitAnnulus s)) :
+lemma plus_margin (d : 0 < s) {x} (a : x ∈ zeroSlice (closedUnitAnnulus s)) :
   (radialScaling s⁻¹ x).1 ∈ C.puncturedPlane ∧ ‖(radialScaling s⁻¹ x).1‖ ≤ s⁻¹ := by
  rw[radialScaling_eq]
  have e :‖s⁻¹ • x.1‖ = s⁻¹ * ‖x.1‖ := by
@@ -37,7 +39,7 @@ lemma plus_margin (d : 0<s) {x} (a : x ∈ zeroSlice (closedUnitAnnulus s)) :
      exact not_lt.mpr a.1.1) C.puncturedPlane_mem_nhds_exterior),
     by simpa using mul_le_mul_of_nonneg_left a.1.2 (inv_pos.mpr d).le⟩
 
-lemma scaledBaseChart_diffeoOn (d : 0<s) : DiffeoOn (C.scaledBaseChart s)
+lemma scaledBaseChart_diffeoOn (d : 0 < s) : DiffeoOn (C.scaledBaseChart s)
     (zeroSlice (closedUnitAnnulus s)) := by
  rw [scaledBaseChart,←ScaledDisk.validScales_rescaled (inv_pos.mpr d)]
  exact (ScaledDisk.diffeoOn_extendNormal ..).join (C.diffeoOn_planeInclusion.prodMap
@@ -45,7 +47,7 @@ lemma scaledBaseChart_diffeoOn (d : 0<s) : DiffeoOn (C.scaledBaseChart s)
     by intro x i; rw[ScaledDisk.validScales_rescaled]; exact ⟨C.puncturedPlane_subset_chart
       (C.plus_margin d i).1, i.2⟩
 
-lemma scaled_entry (d : 0<s)
+lemma scaled_entry (d : 0 < s)
    {x} (h : x ∈ zeroSlice (closedUnitAnnulus s)) (k : C.scaledBaseChart s x ∈ C.zeroSection) :
      radialScaling s⁻¹ x ∈ attachingCircle := by
  have i := mem_closedUnitDisk_iff.mp ((C.planeInclusion_mem_surface_iff
@@ -55,7 +57,7 @@ lemma scaled_entry (d : 0<s)
     (by rw [norm_smul, Real.norm_of_nonneg (inv_pos.mpr d).le,
              le_inv_mul_iff₀ d, mul_one]; exact h.1.1), h.2⟩
 
-lemma full_zeroSectionOver (d : 0<s) (e : s ≤ 1) :
+lemma full_zeroSectionOver (d : 0 < s) (e : s ≤ 1) :
    C.zeroSectionOver (closedDisk s⁻¹) = C.zeroSection ∪ C.scaledAnnulus s := by
  apply Subset.antisymm
  · rintro ⟨z, y⟩ ⟨(⟨v, ⟨m, j⟩, rfl⟩|u), rfl⟩
@@ -83,7 +85,7 @@ namespace FramedSurface
 variable {t : FramedSurface} {f : ambientSelfMap} {s : ℝ}
 
 lemma pattern_ext
-   (d : 0<s) (e : s ≤ 1)
+   (d : 0 < s) (e : s ≤ 1)
    (c : DiffeoOn f (zeroSlice (closedUnitAnnulus s))) (u : HasNullFrameLoop f)
    (q : SameBoundaryGerm t.attachingBoundary.chart (f ∘ radialScaling s))
    (k : Disjoint t.interiorImage (boundaryAnnulus f s)) :
@@ -148,7 +150,7 @@ end FramedSurface
 namespace Tower
 lemma Admissible.expand
     {s : ℝ} {x : Tower} {f : ambientSelfMap}
-    (d : 0<s) (e : s ≤ 1)
+    (d : 0 < s) (e : s ≤ 1)
     (c : DiffeoOn f (zeroSlice (closedUnitAnnulus s))) (u : HasNullFrameLoop f)
     (a : x.Admissible) (b :¬x.IsTerminal)
     (q : SameBoundaryGerm x.attachingBoundary.chart (f ∘ radialScaling s))
@@ -181,7 +183,7 @@ lemma support_subset (a : BoundaryRestriction x y f s) : y.support ⊆ x.support
     a.union_eq.symm ▸ subset_union_left
 lemma collar_subset (a : BoundaryRestriction x y f s) : boundaryAnnulus f s ⊆ x.support :=
     a.union_eq.symm ▸ subset_union_right
-lemma edge_disj (a : BoundaryRestriction x y f s) (h : s<1) :
+lemma edge_disj (a : BoundaryRestriction x y f s) (h : s < 1) :
     Disjoint y.attachingBoundary.support x.attachingBoundary.support := by
  apply disjoint_left.mpr
  rintro _ ⟨u, m, rfl⟩ ⟨v, k, b⟩
@@ -194,7 +196,7 @@ lemma edge_disj (a : BoundaryRestriction x y f s) (h : s<1) :
    Real.norm_of_nonneg a.pos.le] at c
  exact h.ne c.1
 
-lemma enters (a : BoundaryRestriction x y f s) (h : s<1) :
+lemma enters (a : BoundaryRestriction x y f s) (h : s < 1) :
     y.support ⊆ x.interiorSupport := by
  refine subset_sdiff.mpr ⟨a.support_subset,?_⟩
  rw[y.support_eq_union, disjoint_union_left]

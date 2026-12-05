@@ -93,6 +93,7 @@ theorem profileBound (P : CornerProfile) : ∃ C, ProfileBound P C := by
     · exact (hB (mem_image_of_mem _ h)).trans ((le_max_right A _).trans (le_max_right 1 _))
     · rw [← out _ h, div_self (shape_pos ..).ne']; exact hC
 
+/-- The scale conditions with `one`, `reaches`, `inside`, `thin`, `thick`. -/
 structure ScaleConditions (δ C Cm CM R : ℝ) : Prop where
   one : 1 ≤ R
   reaches : 10 < reach R / 2
@@ -107,10 +108,10 @@ structure ScaleConditions (δ C Cm CM R : ℝ) : Prop where
 
 private lemma compare (A a B b : ℝ) (hB : 0 < B) (h : a < b) :
     ∀ᶠ R in atTop, A * exp (a*R) < B * exp (b*R) := by
-  have ht : Tendsto (fun R => B * exp ((b-a)*R)) atTop atTop :=
+  have ht : Tendsto (fun R => B * exp ((b - a)*R)) atTop atTop :=
     (Real.tendsto_exp_atTop.comp (tendsto_id.const_mul_atTop (sub_pos.mpr h))).const_mul_atTop hB
   filter_upwards [ht.eventually (eventually_gt_atTop A)] with R hR
-  change A < B * exp ((b-a)*R) at hR
+  change A < B * exp ((b - a)*R) at hR
   rw [sub_mul, Real.exp_sub, ← mul_div_assoc, lt_div_iff₀ (Real.exp_pos _)] at hR
   exact hR
 

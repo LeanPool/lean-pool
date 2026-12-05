@@ -22,6 +22,7 @@ variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
+/-- The sheet patch with `productPatch`, `subset`, `nonempty`. -/
 structure SheetPatch (U R W : Set X) : Prop where
    productPatch : IsProductPatch U W
    subset : W ⊆ R
@@ -39,6 +40,7 @@ variable {R V W : Set X} {b : X}
 structure CoveredByPatches (U V R : Set X) : Prop extends ThinDifference U V R where
  covers :∀ x ∈ V\U, x ∈ R →∃ W, SheetPatch U R W ∧ x ∈ W
 
+/-- The transported patch values with `transportedValues`. -/
 structure TransportedPatchValues (U R : Set X) (D : Set G) (H : (timeParameter → X) → G)
     (b : X) : Prop where
  transportedValues : ∀ {W}, SheetPatch U R W →∀ {x t}, t ∈ transportValues U H b x →
@@ -66,6 +68,7 @@ lemma TransportedPatchValues.allowedMeridians (m : TransportedPatchValues U R D 
    fun _ i _ u =>
   m.transportedValues a u _ ⟨_, i, rfl, by simp[localSquareLoop_closed], rfl⟩
 
+/-- The subset of `a` satisfying `Commute a q`. -/
 def commutant (q : G) := {a|Commute a q}
 lemma conjClosed_centralizer (q : G) : ConjugationClosedSubmonoid (commutant q) :=
     ⟨Commute.one_left _, fun u v => Commute.mul_left u v⟩

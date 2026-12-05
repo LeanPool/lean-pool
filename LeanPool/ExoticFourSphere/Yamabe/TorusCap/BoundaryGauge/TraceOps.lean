@@ -31,15 +31,15 @@ open Yamabe Manifolds Monopole Gauge Sobolev
 open scoped Yamabe.NormedInstances
 
 /-- Tangential trace order. -/
-abbrev FieldOrderTrace (E : Type) [NormedAddCommGroup E] := Boundary.Trace (gaugeOrder+1) E
+abbrev FieldOrderTrace (E : Type) [NormedAddCommGroup E] := Boundary.Trace (gaugeOrder + 1) E
 
 /-- Gauge trace order. -/
-abbrev GaugeOrderTrace (E : Type) [NormedAddCommGroup E] := Boundary.Trace (gaugeOrder+2) E
+abbrev GaugeOrderTrace (E : Type) [NormedAddCommGroup E] := Boundary.Trace (gaugeOrder + 2) E
 
 namespace TraceOps
 
-private abbrev lo : ℝ := ((gaugeOrder+1 : ℕ) : ℝ) - 1/2
-private abbrev hi : ℝ := ((gaugeOrder+2 : ℕ) : ℝ) - 1/2
+private abbrev lo : ℝ := ((gaugeOrder + 1 : ℕ) : ℝ) - 1/2
+private abbrev hi : ℝ := ((gaugeOrder + 2 : ℕ) : ℝ) - 1/2
 
 private theorem ord_lo : (Fintype.card (Fin 3) : ℝ)/2 < lo := TangentialTrace.ord
 
@@ -54,6 +54,7 @@ variable {E F G : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
 
+/-- Lower defined by `Modes.lower ord_lt.le`. -/
 def lower : GaugeOrderTrace E →L[ℝ] FieldOrderTrace E := Modes.lower ord_lt.le
 
 theorem compact_lower : IsCompactOperator (lower (E := E)) :=
@@ -96,6 +97,10 @@ private theorem toTr_apply (B : E →L[ℝ] F →L[ℝ] G) (L : G →L[ℝ] Tang
   change TangentialTrace.mapFrom L (prod B (f u) (g v)) y = _
   rw [TangentialTrace.mapFrom_apply, eval_prod]
 
+/--
+Lin defined by
+`toTangentialTrace (.id ℝ _) (.id ℝ _) (.id ℝ _) TangentialTrace.coeTrace.toContinuousLinearMap`.
+-/
 def lin : FieldOrderTrace (TangentialFiber →L[ℝ] TangentialFiber) →L[ℝ] TangentialTrace →L[ℝ]
   TangentialTrace :=
   toTangentialTrace (.id ℝ _) (.id ℝ _) (.id ℝ _) TangentialTrace.coeTrace.toContinuousLinearMap
@@ -116,6 +121,10 @@ private theorem sum_vec (b : Fin 3 → GaugeAlgebra) :
   · simp only [← TangentialFiber.vL_apply, map_sum]
     simp
 
+/--
+Shift defined by
+`∑ i, toTangentialTrace (ContinuousLinearMap.mul ℝ R) (TangentialFiber.vec i ∘L P) lower (der i)`.
+-/
 def shift (P : R →L[ℝ] GaugeAlgebra) :
     GaugeOrderTrace R →L[ℝ] GaugeOrderTrace R →L[ℝ] TangentialTrace :=
   ∑ i, toTangentialTrace (ContinuousLinearMap.mul ℝ R) (TangentialFiber.vec i ∘L P) lower (der i)

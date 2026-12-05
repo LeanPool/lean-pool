@@ -33,7 +33,7 @@ private theorem ramp_exists :
     ∃ F : ℝ → ℝ, ContDiff ℝ ∞ F ∧
       (∀ x, x ≤ 9/10 → F x = x) ∧ (∀ x, 1 ≤ x → F x = F 1) ∧
       Monotone F ∧ Antitone (deriv F) ∧ F 1 ≤ 1 := by
-  let f := fun x ↦ smoothTransition (10*(1-x))
+  let f := fun x ↦ smoothTransition (10*(1 - x))
   let F := fun x ↦ ∫ y in (0:ℝ)..x, f y
   have hf : ContDiff ℝ ∞ f := by unfold f; fun_prop
   have hc := hf.continuous

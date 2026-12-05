@@ -22,6 +22,7 @@ variable {x y p q : Interval}
 variable {U : Set coordinatePlane} {G : Type} [Group G] {H : (timeParameter → coordinatePlane) → G}
 
 variable {K : Finset coordinatePlane}
+/-- The punctured rectangle with `puncturesInterior`, `complementSubset`. -/
 structure PuncturedRectangle (U : Set coordinatePlane) (K : Finset coordinatePlane)
     (x y : Interval) : Prop where
    puncturesInterior : ↑K ⊆ openRectangle x y
@@ -54,8 +55,8 @@ lemma PuncturedRectangle.trim (s : PuncturedRectangle U K x y)
 
 lemma PuncturedRectangle.split_vertical (s : PuncturedRectangle U K x y) {r}
     (t : r ∈ x.interior) (a : ∀ z ∈ K, z.1 ≠ r) :
-  PuncturedRectangle U (K.filter fun z => z.1<r) (x.lower t) y ∧
-  PuncturedRectangle U (K.filter fun z =>¬z.1<r) (x.upper t) y := by
+  PuncturedRectangle U (K.filter fun z => z.1 < r) (x.lower t) y ∧
+  PuncturedRectangle U (K.filter fun z =>¬z.1 < r) (x.upper t) y := by
  refine ⟨s.trim (prod_mono (Interval.span t).left_subset Subset.rfl)
         (fun z i v => ⟨⟨(s.puncturesInterior i).1.1, v⟩, (s.puncturesInterior i).2⟩)
         (fun z i v => lt_of_le_of_ne v.1.2 (a z i)),
@@ -66,8 +67,8 @@ lemma PuncturedRectangle.split_vertical (s : PuncturedRectangle U K x y) {r}
 
 lemma PuncturedRectangle.split_horizontal (s : PuncturedRectangle U K x y) {r}
     (t : r ∈ y.interior) (a : ∀ z ∈ K, z.2 ≠ r) :
-  PuncturedRectangle U (K.filter fun z => z.2<r) x (y.lower t) ∧
-  PuncturedRectangle U (K.filter fun z =>¬z.2<r) x (y.upper t) := by
+  PuncturedRectangle U (K.filter fun z => z.2 < r) x (y.lower t) ∧
+  PuncturedRectangle U (K.filter fun z =>¬z.2 < r) x (y.upper t) := by
  refine ⟨s.trim (prod_mono Subset.rfl (Interval.span t).left_subset)
         (fun z i v => ⟨(s.puncturesInterior i).1, ⟨(s.puncturesInterior i).2.1, v⟩⟩)
         (fun z i v => lt_of_le_of_ne v.2.2 (a z i)),
@@ -78,12 +79,12 @@ lemma PuncturedRectangle.split_horizontal (s : PuncturedRectangle U K x y) {r}
 
 def HasSeparatingCut (x : Interval) (K : Finset coordinatePlane) (f : coordinatePlane → ℝ) :=
  ∃ r ∈ x.interior, (∀ z ∈ K, f z ≠ r) ∧
-    (K.filter fun z => f z<r) ⊂ K ∧
-    (K.filter fun z =>¬f z<r) ⊂ K
+    (K.filter fun z => f z < r) ⊂ K ∧
+    (K.filter fun z =>¬f z < r) ⊂ K
 
 lemma hasSeparatingCut_between {f : coordinatePlane → ℝ} (m : ∀ z ∈ K, f z ∈ x.interior)
     {a b : coordinatePlane} (i : a ∈ K) (j : b ∈ K) (h : f a ≠ f b) : HasSeparatingCut x K f := by
- wlog w : f a<f b generalizing a b
+ wlog w : f a < f b generalizing a b
  · exact this j i h.symm (lt_of_le_of_ne (le_of_not_gt w) h.symm)
  obtain ⟨r, s, t⟩ := (Ioo_infinite w).exists_notMem_finset (K.image f)
  refine ⟨r, ⟨(m _ i).1.trans s.1, s.2.trans (m _ j).2⟩, fun z n l => t (Finset.mem_image.mpr ⟨_,
@@ -101,6 +102,7 @@ lemma PuncturedRectangle.choose (s : PuncturedRectangle U K x y) (w : 1 < K.card
       (fun k => v (Prod.ext h k))
  exact .inl <| hasSeparatingCut_between (fun _ k => (s.puncturesInterior k).1) i j h
 
+/-- The disjoint product rule with `one`, `mul`. -/
 structure DisjointProductRule (K : Finset coordinatePlane)
     (D : Finset coordinatePlane → Set G) : Prop where
   one : 1 ∈ D ∅
@@ -110,7 +112,7 @@ variable {D : Finset coordinatePlane → Set G} {b : coordinatePlane}
 
 theorem rectangle_holonomy_mem_of_subdivision
  (h : IsPathTransport U H) (t : DisjointProductRule K D)
- (a : ∀ z ∈ K,∀ x y : Interval, PuncturedRectangle U {z} x y → ∀ g ∈ transportValues U H b
+ (a : ∀ z ∈ K, ∀ x y : Interval, PuncturedRectangle U {z} x y → ∀ g ∈ transportValues U H b
    (lowerLeft x y),
       (g ◁ₘ boundaryTransport H x y) ∈ D {z})
  (v : PuncturedRectangle U K x y) :

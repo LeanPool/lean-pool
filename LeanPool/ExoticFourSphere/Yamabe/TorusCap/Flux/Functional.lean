@@ -46,6 +46,7 @@ trilinear form on tangential fields.
 
 section Tri
 
+/-- Total defined by `(∑ i, charge u i) / 2 + spin u`. -/
 @[expose] def total (u : TangentialTrace) : ℝ := (∑ i, charge u i) / 2 + spin u
 
 @[simp] theorem total_referenceTrace (t : TorusAngles) : total (referenceTrace t) = 0
@@ -93,6 +94,7 @@ theorem tri_eq (x y z : TangentialFiber) :
     ← TangentialFiber.connectionComponent_apply, ← TangentialFiber.vL_apply]
   rfl
 
+/-- Cubic defined by `tri x x x`. -/
 @[expose] def cubic (x : TangentialFiber) : ℝ := tri x x x
 
 theorem cubic_eq (x : TangentialFiber) :

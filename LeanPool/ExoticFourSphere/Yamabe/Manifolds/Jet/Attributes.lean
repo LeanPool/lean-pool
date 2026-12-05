@@ -43,7 +43,9 @@ Rigid head uses the full name; generic pattern uses `none`. -/
 structure Key where
   /-- Pred of `Key`, of type `Name`. -/
   pred : Name
+  /-- The head of `Key`, with type `Option Name := none`. -/
   head? : Option Name := none
+  /-- The arity of `Key`, with type `Nat := 0`. -/
   arity : Nat := 0
   deriving Inhabited, BEq, Hashable
 
@@ -69,6 +71,7 @@ structure SplitRule where
   outerPrefix : Nat
   deriving Inhabited
 
+/-- The entry with `goal`, `wrapper`, `rule`, `split`. -/
 inductive Entry where
   | goal (pred : Name) (s : GoalSpec)
   | wrapper (pred : Name)
@@ -82,10 +85,15 @@ def Entry.name : Entry → Name
   | .rule r => r.name
   | .split r => r.name
 
+/-- The data with `goals`, `wrappers`, `rules`, `splits`. -/
 structure Data where
+  /-- The goals of `Data`, with type `NameMap GoalSpec := {}`. -/
   goals : NameMap GoalSpec := {}
+  /-- The wrappers of `Data`, with type `NameSet := {}`. -/
   wrappers : NameSet := {}
+  /-- The rules of `Data`, with type `PHashMap Key (List Rule) := {}`. -/
   rules : PHashMap Key (List Rule) := {}
+  /-- The splits of `Data`, with type `NameMap (List SplitRule) := {}`. -/
   splits : NameMap (List SplitRule) := {}
   deriving Inhabited
 
@@ -107,7 +115,7 @@ def headNorm (e : Expr) : Expr :=
 where
   go : Nat → Expr → Expr
   | 0, e => e
-  | n+1, e => match e.getAppFn with
+  | n + 1, e => match e.getAppFn with
     | .lam .. => if e.isApp then go n e.headBeta else e
     | .mdata _ f => go n (mkAppN f e.getAppArgs)
     | .letE _ _ v b _ => go n (mkAppN (b.instantiate1 v) e.getAppArgs)
@@ -119,7 +127,7 @@ def unwrap (d : Data) (e : Expr) : MetaM Expr := go 100 e
 where
   go : Nat → Expr → MetaM Expr
   | 0, e => pure e
-  | n+1, e => do
+  | n + 1, e => do
     let e := headNorm e
     let some c := e.getAppFn.constName? | return e
     unless d.wrappers.contains c do return e
@@ -135,7 +143,7 @@ def conclusion (d : Data) (ty : Expr) : MetaM (Expr × Array Name) :=
 where
   go : Nat → Expr → Array Name → MetaM (Expr × Array Name)
   | 0, ty, ns => pure (ty,ns)
-  | n+1, ty, ns => do
+  | n + 1, ty, ns => do
     match ← unwrap d ty with
     | .forallE k _ body _ => go n body (ns.push k)
     | ty' => return (ty',ns)
@@ -143,7 +151,7 @@ where
 /-- Body of the focused function in η-long form to `arity`. -/
 def etaBody (fn : Expr) (arity : Nat) : Expr :=
   headNorm <| mkAppN (fn.liftLooseBVars 0 arity)
-    (Array.ofFn (fun i : Fin arity => .bvar (arity-1-i.val)))
+    (Array.ofFn (fun i : Fin arity => .bvar (arity - 1 - i.val)))
 
 def goal? (d : Data) (ty : Expr) : Option (Name × GoalSpec × Expr) := do
   let c ← ty.getAppFn.constName?

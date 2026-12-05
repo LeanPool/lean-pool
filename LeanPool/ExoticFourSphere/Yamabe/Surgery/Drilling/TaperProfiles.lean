@@ -37,7 +37,7 @@ def expansionTime (t : ℝ) : ℝ := smoothTransition (3*t - 2)
 def blend (t r : ℝ) : ℝ := cigarTime t * smoothTransition (6 - r)
 
 def bump (r : ℝ) : ℝ :=
-  smoothTransition (4*(r-2)) * smoothTransition (4*(4-r))
+  smoothTransition (4*(r - 2)) * smoothTransition (4*(4 - r))
 
 /-- Radial length coefficient. -/
 def axial (R t r : ℝ) : ℝ :=
@@ -47,10 +47,10 @@ def axial (R t r : ℝ) : ℝ :=
 def smoothPosPart (x : ℝ) : ℝ := x * smoothTransition (4*x)
 
 /-- Smooth clipping to [0,R]. -/
-def smoothClip (R y : ℝ) : ℝ := smoothPosPart y + (R-y) - smoothPosPart (R-y)
+def smoothClip (R y : ℝ) : ℝ := smoothPosPart y + (R - y) - smoothPosPart (R - y)
 
 /-- Taper log-coordinate. -/
-def logCoord (R r : ℝ) : ℝ := R * (3.5-r)
+def logCoord (R r : ℝ) : ℝ := R * (3.5 - r)
 
 /-- Scale of torus. -/
 def torusScale (R t r : ℝ) : ℝ :=
@@ -68,7 +68,7 @@ def corner : Mat := (1/40:ℝ) • entryMatrix 8 3 (-3) (-1)
 def hex : Mat := entryMatrix (√3) 0 0 (2/√3)
 
 /-- Shape defined by `(1-a) • corner + a • hex`. -/
-def shape (a : ℝ) : Mat := (1-a) • corner + a • hex
+def shape (a : ℝ) : Mat := (1 - a) • corner + a • hex
 
 /-- Torus matrix in variables da/2,db. -/
 def frame (R t r : ℝ) : Mat := torusScale R t r • shape (blend t r)

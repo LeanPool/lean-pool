@@ -25,6 +25,7 @@ open Complex (I)
 
 open Filter Topology
 
+/-- Residual defined by `(F - k.prescription t h v, cliffSum w)`. -/
 def residual (k : Calibration.Coefficients) (t h : ℝ)
     (v : Spinor) (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra) :=
   (F - k.prescription t h v, cliffSum w)
@@ -32,6 +33,7 @@ def residual (k : Calibration.Coefficients) (t h : ℝ)
 variable {X : Type} [TopologicalSpace X] [Space X]
   {E : Type} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- The certificate with `good`, `weight`, `norm`, `kineticDensity`, `residual_eq`. -/
 structure Certificate (k : Calibration.Coefficients) (t H : ℝ) (a : X → TwistedAlmostKahler E)
     (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X)
     (J₁ J₂ : Form X ℝ 3) (x : X) (f : Frame X) : Prop where
@@ -83,7 +85,6 @@ lemma thetaNatural (hk : k.CalibrationConditions) :
   ⟨hk.smooth_theta, by simp_rw [← Spinor.gaugeLift_eq]; exact hk.theta_gaugeLift,
     hk.theta_phase, hk.theta_j⟩
 
-variable [InfinitesimalGaugePaths]
 
 lemma source_eq (hk : k.CalibrationConditions) (h : ℝ) (b : Calibration.WedgeCoefficients)
     (v : Spinor) (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra) :
@@ -103,8 +104,8 @@ private theorem scalar (hk : k.CalibrationConditions) {h L C t : ℝ}
     (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra)
     (hl : k.lowerThreshold ≤ h) (hu : h ≤ L) (hb : Calibration.Ramp h b)
     (hr : 1 + 2 * h ≤ C)
-    (hc : k.estimateConstant L * (1 + ‖v‖^2) * (1 + ‖b‖^2) ≤ C)
-    (hd : ‖fderiv ℝ k.auxiliaryForm v‖ ≤ C/2) :
+    (hc : k.estimateConstant L * (1 + ‖v‖ ^ 2) * (1 + ‖b‖ ^ 2) ≤ C)
+    (hd : ‖fderiv ℝ k.auxiliaryForm v‖ ≤ C / 2) :
     Scalar k t (k.estimateConstant L) C h b v w F where
   primary err he := by
     have hh : 0 ≤ h := le_trans (by norm_num) (hk.two_le_low.trans hl)
@@ -125,7 +126,7 @@ private theorem scalar (hk : k.CalibrationConditions) {h L C t : ℝ}
   secondary he := by
     have hF : F = k.prescription t h v := sub_eq_zero.mp (congrArg Prod.fst he)
     have hk0 : 0 ≤ k.estimateConstant L := zero_le_one.trans (hk.one_le_high L)
-    have hc' : k.estimateConstant L * (1 + ‖v‖^2) ≤ C :=
+    have hc' : k.estimateConstant L * (1 + ‖v‖^ 2) ≤ C :=
       le_trans (le_mul_of_one_le_right (by positivity) (le_add_of_nonneg_right (sq_nonneg _))) hc
     have hs := hk.secondary hl hu t v
     rw [← hF] at hs
@@ -137,7 +138,7 @@ lemma uniformScalar_exists (hk : k.CalibrationConditions) (L M D : ℝ) :
   obtain ⟨T,hT⟩ := (isCompact_closedBall (0 : Spinor) M).exists_bound_of_continuousOn
     (hk.smooth_theta.continuous_fderiv (by simp)).continuousOn
   obtain ⟨C,hC⟩ : ∃ C, max (max D (1 + 2*L)) (max
-      (k.estimateConstant L * (1 + M^2) * (1 + L/8)) (T * 2)) ≤ C := ⟨_, le_rfl⟩
+      (k.estimateConstant L * (1 + M^ 2) * (1 + L/8)) (T * 2)) ≤ C := ⟨_, le_rfl⟩
   simp only [max_le_iff] at hC
   obtain ⟨⟨hD, hr⟩, hc, ht⟩ := hC
   refine ⟨C, hD, ?_⟩

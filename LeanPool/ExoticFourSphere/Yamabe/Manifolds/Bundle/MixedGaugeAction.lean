@@ -52,7 +52,7 @@ variable {B' : Bundle X SpinGaugeGroup} {u : Z → X → SpinGaugeGroup}
 /-- Mixed regularity under gauge action. -/
 theorem MixedConfigWithin.act (h : B.MixedConfigWithin n m c s z x)
     (hB : B.RegularAt ⊤ x) (hB' : B'.RegularAt ⊤ x)
-    (hu : B.MixedMapWithin B' n (m+1) u s z x) :
+    (hu : B.MixedMapWithin B' n (m + 1) u s z x) :
     B'.MixedConfigWithin n m (fun w => B.act B' (u w) (c w)) s z x :=
   ⟨h.1.gauge hB.adjointGaugeBundle hB'.adjointGaugeBundle (hu.push SpinGaugeGroup.adj),
     (hu.lower (Nat.le_succ m)).act_push SpinGaugeGroup.pos h.2⟩

@@ -310,11 +310,11 @@ theorem ConfigFamilyOn.configFamilyAt (h : P.ConfigFamilyOn n A s) (hs : s ∈ �
     P.ConfigFamilyAt n A p x :=
   (h p x (mem_of_mem_nhds hs)).configFamilyAt hs
 
-variable [RegularModel X (n+1)]
+variable [RegularModel X (n + 1)]
 
 theorem ConfigFamilyWithin.eventually (h : P.ConfigFamilyWithin n A s p x) (hs
   : UniqueDiffOnLeaves s)
-    (hP : P.RegularWithin (n+1) s x) :
+    (hP : P.RegularWithin (n + 1) s x) :
     ∀ᶠ q in 𝓝[Prod.snd ⁻¹' s] (p, x), P.ConfigFamilyWithin n A s q.1 q.2 := by
   have hcfg : (P.configDifferences.pull Prod.snd).RegularWithin n (Prod.snd ⁻¹' s) (p, x) :=
     (hP.of_le le_self_add).configDifferences.pull smoothWithin_snd (mapsTo_preimage _ _)
@@ -324,7 +324,7 @@ theorem ConfigFamilyWithin.eventually (h : P.ConfigFamilyWithin n A s p x) (hs
     (h.sub h.smoothConfigWithin.configFamilyWithin).eventually hcfg] with q hq hdiff
   exact hq.configFamilyWithin.of_sub hdiff
 
-theorem ConfigFamilyAt.eventually (h : P.ConfigFamilyAt n A p x) (hP : P.RegularAt (n+1) x) :
+theorem ConfigFamilyAt.eventually (h : P.ConfigFamilyAt n A p x) (hP : P.RegularAt (n + 1) x) :
     ∀ᶠ q in 𝓝 (p, x), P.ConfigFamilyAt n A q.1 q.2 := by
   simpa using ConfigFamilyWithin.eventually h uniqueDiffOnLeaves_univ hP
 

@@ -116,13 +116,14 @@ namespace Alpha
 /-- Window supported on p < 1/4, equal to 1 for p ≤ width. -/
 @[expose] def windowFn (p : ℝ) : ℝ := Real.smoothTransition (2 - 8*p)
 
+/-- The baseline given by `if b then ∑ j, windowFn (toSeam j x).1 * (edgeJump e j : ℝ) else 0`. -/
 @[expose] def baseline (b : Bool) (x : B) : ℝ :=
   if b then ∑ j, windowFn (toSeam j x).1 * (edgeJump e j : ℝ)
   else 0
 
 @[expose] def affineCuff (b : Bool) (i : Fin 3) (t : ℝ) : ℝ :=
   e.twist i * cAngle b i t + e.shift i +
-    if b then (edgeJump e (i+1) : ℝ) else 0
+    if b then (edgeJump e (i + 1) : ℝ) else 0
 
 @[expose] def liftPanel (b : Bool) (x : B) : ℝ :=
   baseline e b x +

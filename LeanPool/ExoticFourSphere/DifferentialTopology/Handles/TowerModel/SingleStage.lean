@@ -43,7 +43,9 @@ lemma exists_single_stage (t : FramedSurface) (d : t.sites.sites =∅) (n : Stag
  rw[Tower.singleStage_W, TowerStage.support, union_eq_left]
  rintro _ ⟨e, p, h,-⟩; exact (f.false (⟨_, h⟩, TorusFactor.first)).elim
 
+/-- The condition `∃ n, x.HasLevels [n]`. -/
 def SingleLevel (x : Tower) : Prop :=∃ n, x.HasLevels [n]
+/-- The successor at with `freeFactor`, `cappedFactor`. -/
 structure SuccessorAt (a : r.Outlet → Tower) (i : r.surface.Outlet) (x : Tower) : Prop where
    freeFactor : ∀ d : IsFreeFactor m i.2, x = a ⟨_, d⟩
    cappedFactor : ¬IsFreeFactor m i.2 → SingleLevel x ∧ x.support = (r.cap i.1).image ∧
@@ -105,9 +107,11 @@ structure Successors (a : r.Outlet → Tower) (l : List StageType) (δ : ℝ) wh
   baseLevel : (∀ i, (a i).HasLevels l)
   regularChart : RegularChart r.surface δ
   ready i : OutletCompatibility r.surface δ i
+  /-- Full towers of `Successors`, of type `r.surface.Outlet → Tower`. -/
   fullTowers : r.surface.Outlet → Tower
   inside i : (fullTowers i).support ⊆ (attach r a).interiorSupport
   odds i : SuccessorAt a i (fullTowers i)
+  /-- Trimmed towers of `Successors`, of type `r.surface.Outlet → Tower`. -/
   trimmedTowers : r.surface.Outlet → Tower
   move i : (fullTowers i).BoundaryRestriction (trimmedTowers i) (r.surface.outgoingBoundary
     i).chart (1-δ)
@@ -130,6 +134,7 @@ theorem exists_successors (a : r.Outlet → Tower) (b : (attach r a).Admissible)
 
 /-- An admissible subtower at the prescribed levels, retaining its incoming boundary. -/
 structure CoreTower (x : Tower) (d : List StageType) where
+    /-- Tower of `CoreTower`, of type `Tower`. -/
     tower : Tower
     admissible : tower.Admissible
     levels : tower.HasLevels d

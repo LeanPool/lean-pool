@@ -28,12 +28,13 @@ abbrev AngularControl (l r δ : ℝ) (q : TorusChart) :=
       dist (q.e x) (coreAt (oscillatingProfile l r s)) ≤ δ
 
 def AdmitsAngularControl (u : Cut p ι) := ∀ a b : ℝ, a<b → b<a+1 → ∀ ε>0, ∃ C : DisjointTori ι,
-     u.Realizable C ∧ (∀ i, AngularControl a b ε (C.charts i) ∨ AngularControl b (a+1) ε
+     u.Realizable C ∧ (∀ i, AngularControl a b ε (C.charts i) ∨ AngularControl b (a + 1) ε
        (C.charts i))
 
 def AdmitsSmallTori (u : Cut p ι) := ∀ ε>0, ∃ C : DisjointTori ι,
      u.Realizable C ∧ (∀ i, ∀ x ∈ solid, dist ((C.charts i).e x) (0, x.2) ≤ ε)
 
+/-- The condition `∀ i, Nonempty (PlugTemplate C i)`. -/
 def HasPlugs (C : DisjointTori ι) := ∀ i, Nonempty (PlugTemplate C i)
 
 variable {M : Type*} [PseudoMetricSpace M] (f : OpenSolidTorus → M)
@@ -41,7 +42,7 @@ variable {M : Type*} [PseudoMetricSpace M] (f : OpenSolidTorus → M)
 /-- N available steps. -/
 def OscillationBound (f : OpenSolidTorus → M) (ε : ℝ) : ℕ → Prop
 | 0 => ∀ x ∈ solid,∀ y ∈ solid, dist (f x) (f y) ≤ ε
-| n+1 => ∃ a, SmallPartition (f ∘ coreAt) ε (n+1+(n+1)) a (a+1)
+| n + 1 => ∃ a, SmallPartition (f ∘ coreAt) ε (n + 1+(n + 1)) a (a + 1)
 
 namespace OscillationBound
 variable {n : ℕ} {q : Cut p ι} (h : ContinuousOn f solid) (e : ε < δ)
@@ -75,8 +76,8 @@ lemma exists_child_bound (u : AdmitsSmallTori q) (p : OscillationBound f ε n) :
      (m _ u _ i')
 
 omit h e in
-theorem child_bound {c : TorusChart} {v l r : ℝ} (p : l<r)
-    (m : SmallPartition (f ∘ coreAt) ε (n+1) l r) (c' : c.solidImage ⊆ interior solid)
+theorem child_bound {c : TorusChart} {v l r : ℝ} (p : l < r)
+    (m : SmallPartition (f ∘ coreAt) ε (n + 1) l r) (c' : c.solidImage ⊆ interior solid)
     (u : OscillationMargin f ε δ v) (w : AngularControl l r v c)
       : OscillationBound (f ∘ c.e) δ n := by
  have b : MapsTo c.e solid solid := image_subset_iff.mp (c'.trans interior_subset)
@@ -100,7 +101,7 @@ theorem child_bound {c : TorusChart} {v l r : ℝ} (p : l<r)
 omit [Finite ι] in
 
 omit [Finite ι] in
-lemma realize_with_bound (q' : AdmitsAngularControl q) (p : OscillationBound f ε (n+1)) :
+lemma realize_with_bound (q' : AdmitsAngularControl q) (p : OscillationBound f ε (n + 1)) :
     ∃ C, q.Realizable C ∧ ∀ i, OscillationBound (f ∘ (C.charts i).e) δ n := by
  obtain ⟨x, k⟩ := p; obtain ⟨t, b, e⟩ := exists_slack f h e
  obtain ⟨y, A, B⟩ := k.split

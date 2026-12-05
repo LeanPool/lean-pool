@@ -222,7 +222,7 @@ theorem MapConvergesOn.mul {D : Bundle X SpinGaugeGroup}
 omit [FiniteDimensional ℝ E] in
 theorem ConfigConvergesOn.actWithin (h : B.ConfigConvergesOn l n z z₀ s)
     (hB : B.RegularOn ⊤ s) (hC : C.RegularOn ⊤ s) (hs : UniqueDiffOnLeaves s)
-    (hg : B.MapConvergesOn C l (n+1) g g₀ s) :
+    (hg : B.MapConvergesOn C l (n + 1) g g₀ s) :
     C.ConfigConvergesOn l n (fun i => B.actWithin C (g i) (z i) s) (B.actWithin C g₀ z₀ s) s := by
   intro x hx
   rw [extend_actWithin]
@@ -233,7 +233,7 @@ theorem ConfigConvergesOn.actWithin (h : B.ConfigConvergesOn l n z z₀ s)
 omit [FiniteDimensional ℝ E] in
 theorem ConfigConvergesOn.act (h : B.ConfigConvergesOn l n z z₀ s)
     (hB : B.RegularOn ⊤ s) (hC : C.RegularOn ⊤ s) (hs : IsOpen s)
-    (hg : B.MapConvergesOn C l (n+1) g g₀ s) :
+    (hg : B.MapConvergesOn C l (n + 1) g g₀ s) :
     C.ConfigConvergesOn l n (fun i => B.act C (g i) (z i)) (B.act C g₀ z₀) s := by
   have he (u : X → SpinGaugeGroup) (w : Configuration X) :
       EqOn (B.act C u w) (B.actWithin C u w s) s :=
@@ -245,7 +245,7 @@ theorem ConfigConvergesOn.act (h : B.ConfigConvergesOn l n z z₀ s)
 omit [FiniteDimensional ℝ E] in
 theorem ConfigConverges.act (h : B.ConfigConverges l n z z₀)
     (hB : B.Regular ⊤) (hC : C.Regular ⊤)
-    (hg : B.MapConvergesOn C l (n+1) g g₀ univ) :
+    (hg : B.MapConvergesOn C l (n + 1) g g₀ univ) :
     C.ConfigConverges l n (fun i => B.act C (g i) (z i)) (B.act C g₀ z₀) :=
   ConfigConvergesOn.act h hB.regularOn hC.regularOn isOpen_univ hg
 

@@ -24,14 +24,21 @@ open Metric
 
 variable {I : Type} {n m : ℕ} {k h : I → ℕ}
 
+/-- Abbreviation for `unitSphere (euclidean n)`. -/
 abbrev unitEuclideanSphere (n : ℕ) := unitSphere (euclidean n)
+/-- Abbreviation for `unitEuclideanSphere n × euclidean m`. -/
 abbrev attachingChartDomain (n m : ℕ) := unitEuclideanSphere n × euclidean m
+/-- The subset of `p : attachingChartDomain n m` satisfying `‖p.2‖ ≤ 1`. -/
 abbrev closedAttachingDomain (n m : ℕ) := {p : attachingChartDomain n m | ‖p.2‖ ≤ 1}
+/-- Abbreviation for `(x, 0)`. -/
 abbrev coreInclusion (x : unitEuclideanSphere n) : attachingChartDomain n m := (x, 0)
+/-- The condition `∀ i, attachingChartDomain (k i) (h i) → X`. -/
 abbrev AttachingMaps (k h : I → ℕ) (X : Type) := ∀ i, attachingChartDomain (k i) (h i) → X
 
+/-- Abbreviation for `(z.1, z.2.val)`. -/
 abbrev attachingCoordinates (z : attachingRegion (euclidean n) (euclidean m)) :
     attachingChartDomain n m := (z.1, z.2.val)
+/-- Abbreviation for `(z.1, ⟨z.2, mem_closedBall_zero_iff.mpr w⟩)`. -/
 abbrev asAttachment (z : attachingChartDomain n m) (w : ‖z.2‖ ≤ 1) : attachingRegion
     (euclidean n) (euclidean m) :=
   (z.1, ⟨z.2, mem_closedBall_zero_iff.mpr w⟩)
@@ -53,6 +60,7 @@ lemma compact_closedAttachingDomain (n m : ℕ) : IsCompact (closedAttachingDoma
 
 def attachingMap (f : AttachingMaps k h X) (z : attachingRegions k h) :=
     f z.1 (attachingCoordinates z.2)
+/-- Indexed attachment defined by `⟨i, asAttachment z w⟩`. -/
 def indexedAttachment (_f : AttachingMaps k h X) (i : I) (z : attachingChartDomain (k i) (h i))
     (w : ‖z.2‖ ≤ 1) : attachingRegions k h :=
   ⟨i, asAttachment z w⟩
@@ -61,16 +69,21 @@ omit [TopologicalSpace X] in lemma attachingMap_indexedAttachment (f : Attaching
   : I) (z : attachingChartDomain (k i) (h i)) (w : ‖z.2‖ ≤ 1) :
     attachingMap f (indexedAttachment f i z w) = f i z := rfl
 
+/-- The core sphere given by `fun x : unitEuclideanSphere (k i) => f i (x, 0)`. -/
 abbrev coreSphere (f : AttachingMaps k h X) (i : I) := fun x : unitEuclideanSphere (k i) =>
   f i (x, 0)
+/-- Core images defined by `⋃ i, range (coreSphere f i)`. -/
 def coreImages (f : AttachingMaps k h X) := ⋃ i, range (coreSphere f i)
 
 -- Work in the complement of the open attaching regions.
+/-- Closed exterior defined by `(⋃ i, f i '' {z | ‖z.2‖ < 1})ᶜ`. -/
 def closedExterior (f : AttachingMaps k h X) := (⋃ i, f i '' {z | ‖z.2‖ < 1})ᶜ
+/-- Open exterior defined by `(coreImages f)ᶜ`. -/
 def openExterior (f : AttachingMaps k h X) := (coreImages f)ᶜ
 
 variable [SmoothRetract X]
 
+/-- The admissible attaching maps with `localDiffeoAt`, `injective`. -/
 structure AdmissibleAttachingMaps (f : AttachingMaps k h X) : Prop where
   localDiffeoAt : ∀ i, ∀ z : attachingChartDomain (k i) (h i), ‖z.2‖ ≤ 1 → LocalDiffeoAt (f i) z
   injective : Injective (attachingMap f)

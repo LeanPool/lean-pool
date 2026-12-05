@@ -48,6 +48,7 @@ variable {X Y : Type} [TopologicalSpace X] [Space X] (g : TwoChartAtlas X Y)
 /-- Target defined by `(g.chartEquiv i).symm ⁻¹' g.domain i`. -/
 def target (i : Bool) : Set Y := (g.chartEquiv i).symm ⁻¹' g.domain i
 
+/-- The chart compatibility with `ot`, `cont`, `symm`. -/
 structure ChartCompatibility [TopologicalSpace Y] : Prop where
   ot : ∀ i, IsOpen (g.target i)
   cont : ∀ i, ContinuousOn (g.chartEquiv i) (g.domain i)

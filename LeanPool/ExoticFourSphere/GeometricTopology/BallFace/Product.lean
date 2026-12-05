@@ -44,7 +44,7 @@ lemma prodComm_image (U : Set X) (V : Set Y) :
  ext; exact and_comm
 
 lemma prod_left (p : BallFace m V B D F) (w : BallPair n U A) :
-    BallFace (n+m) (U ×ˢ V) (U ×ˢ B)
+    BallFace (n + m) (U ×ˢ V) (U ×ˢ B)
        (A ×ˢ V ∪ U ×ˢ D) (A ×ˢ B ∪ U ×ˢ F) := by
  let i := EmbeddedArc.unitInterval
  let J : Set I := univ
@@ -71,7 +71,7 @@ lemma prod_left (p : BallFace m V B D F) (w : BallPair n U A) :
    (l.matchesSymm (l.matchesUnion (f.matchesTensor a t b) (f.matchesTensor a f.matches_all g)))
 
 lemma prod_right (p : BallFace n U A C E) (w : BallPair m V B) :
-   BallFace (n+m) (U ×ˢ V) (A ×ˢ V)
+   BallFace (n + m) (U ×ˢ V) (A ×ˢ V)
       (U ×ˢ B ∪ C ×ˢ V) (A ×ˢ B ∪ E ×ˢ V) := by
  let f := Homeomorph.prodComm Y X
  have h := (p.prod_left w).image _ f.continuous.continuousOn f.injective.injOn
@@ -80,7 +80,7 @@ lemma prod_right (p : BallFace n U A C E) (w : BallPair m V B) :
 lemma triple_prod (p : BallPair n U A) (q : BallPair m V B) (w : BallFace k R G H L) :
    let O := (U ×ˢ B) ×ˢ R ∪ (U ×ˢ V) ×ˢ G
    let N := (A ×ˢ V) ×ˢ R ∪ (U ×ˢ V) ×ˢ H
-   BallFace (n+m+k) ((U ×ˢ V) ×ˢ R) O N (O ∩ N) := by
+   BallFace (n + m + k) ((U ×ˢ V) ×ˢ R) O N (O ∩ N) := by
  let f := (Homeomorph.prodAssoc X Y Z).symm
  have s := ((w.swap_faces.prod_left q).swap_faces.prod_left p)
  have t := s.image _ f.continuous.continuousOn f.injective.injOn

@@ -22,6 +22,7 @@ namespace DifferentialTopology.Handles
 
 variable {I J X : Type} {k h : I → ℕ} {s t : J → ℕ}
 
+/-- Abbreviation for `Sum.elim k s`. -/
 abbrev sumIndex (k : I → ℕ) (s : J → ℕ) := Sum.elim k s
 infixr:64 " ⊕ᵢ " => sumIndex
 
@@ -45,11 +46,19 @@ def splitSigma {I J : Type} (P : I ⊕ J → Type) [∀ i, TopologicalSpace (P i
     exact ⟨continuous_sigma fun _ => continuous_sigmaMk,
            continuous_sigma fun _ => continuous_sigmaMk⟩
 
+/--
+Abbreviation for
+`splitSigma (fun z => attachingRegion (euclidean ((k ⊕ᵢ s) z)) (euclidean ((h ⊕ᵢ t) z)))`.
+-/
 abbrev splitRegions (k h : I → ℕ) (s t : J → ℕ) :
     attachingRegions (k ⊕ᵢ s) (h ⊕ᵢ t) ≃ₜ attachingRegions k h ⊕ attachingRegions s t :=
       splitSigma (fun z =>
       attachingRegion (euclidean ((k ⊕ᵢ s) z)) (euclidean ((h ⊕ᵢ t) z)))
 
+/--
+Abbreviation for
+`splitSigma (fun z => handleBlock (euclidean ((k ⊕ᵢ s) z)) (euclidean ((h ⊕ᵢ t) z)))`.
+-/
 abbrev splitBlocks (k h : I → ℕ) (s t : J → ℕ) :
     handleBlocks (k ⊕ᵢ s) (h ⊕ᵢ t) ≃ₜ handleBlocks k h ⊕ handleBlocks s t := splitSigma (fun z =>
       handleBlock (euclidean ((k ⊕ᵢ s) z)) (euclidean ((h ⊕ᵢ t) z)))
@@ -78,6 +87,7 @@ lemma splitSigma_marks : attachingMap (sumAttachingMaps f z) =
     Sum.elim (attachingMap f) (attachingMap z) ∘ splitRegions k h s t := by
   apply funext; rintro ⟨(_|_), _⟩ <;> rfl
 
+/-- The condition `∀ x y, attachingMap f x ≠ attachingMap z y`. -/
 def DisjointAttachments : Prop := ∀ x y, attachingMap f x ≠ attachingMap z y
 
 variable {f z}

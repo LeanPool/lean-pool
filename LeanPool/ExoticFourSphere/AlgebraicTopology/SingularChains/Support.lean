@@ -36,6 +36,7 @@ lemma mem_of_generators {M : Submodule R (Chains R X n)} (h : ∀ f, generator f
 lemma carrier_union : carrier R (S ∪ T) = carrier R S ⊔ carrier R T := Finsupp.supported_union ..
 -- cells contained in S.
 variable (A B : Set X)
+/-- The subset of `f` satisfying `∀ t, f t ∈ A`. -/
 def simplicesIn (n) : Set (SingularSimplex X n) := { f | ∀ t, f t ∈ A }
 variable (R)
 def subcomplexOf : Subcomplex (singularComplex R X) where
@@ -43,8 +44,10 @@ def subcomplexOf : Subcomplex (singularComplex R X) where
  domain n _ := by
    apply carrier_le (M := (carrier R (simplicesIn A n)).comap (boundary R n)); intro f z
    change boundary R n (generator f) ∈ carrier R (simplicesIn A n); rw [boundary_generator]
-   exact Submodule.sum_mem _ (fun i _ => Submodule.smul_mem _ _ (of_generator (by intro t; exact
-     z _)))
+   refine Submodule.sum_mem _ (fun i _ => Submodule.smul_mem _ _ (of_generator ?_))
+   intro t
+   exact z _
+/-- Abbreviation for `(subcomplexOf R A).scope n`. -/
 abbrev supportedIn (n) : Submodule R (Chains R X n) := (subcomplexOf R A).scope n
 variable {A B R}
 lemma subcomplex_mono {R : Type*} [CommRing R] (e : A ⊆ B) : subcomplexOf R A ≤ subcomplexOf R B
@@ -59,6 +62,7 @@ lemma mem_supportedIn_univ (x : Chains R X n) : x ∈ supportedIn R univ n := by
 
 -- support is precisely cellwise over union of all simplex ranges; not minimal under chain homotopy
 variable (x : Chains R X n)
+/-- Support set defined by `⋃ f ∈ x.support, range f`. -/
 def supportSet : Set X := ⋃ f ∈ x.support, range f
 lemma isCompact_supportSet : IsCompact (supportSet x) :=
     x.support.finite_toSet.isCompact_biUnion (fun f _ => isCompact_range f.continuous)
@@ -97,6 +101,7 @@ lemma mem_preimage_support {B : Set Y} (i : IsEmbedding f) (x : Chains R X n)
      pushforward_support R f (fun _ _ => mem_range_self _) n (mem_supportedIn_univ x)⟩)
  exact fwd_inj R f i.injective n v ▸ h
 variable (A)
+/-- Incl defined by `⟨Subtype.val, continuous_subtype_val⟩`. -/
 def incl : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
 -- MapsTo implicit
 lemma inclusion_mem_supportedIn (x : Chains R A n) : pushforward R (incl A) n x ∈ supportedIn R
@@ -111,10 +116,15 @@ def subspaceMap : ChainMap (singularComplex R (↥A)) (subcomplexOf R A).complex
  ⟨fun n => (pushforward R (incl A) n).codRestrict _ (inclusion_mem_supportedIn R A), fun n x =>
    Subtype.ext (commutes_boundary R (incl A) n x)⟩
 lemma b_on (n : ℕ) : Bijective ((subspaceMap R A).f n) := by
- constructor; intro x y h; exact fwd_inj R _ (show Injective (incl A) from
-   Subtype.val_injective) n (congrArg Subtype.val h)
- intro x; have h : x.val ∈ supportedIn R A n := x.property; erw [← range_incl] at h; obtain ⟨c,
-   h⟩ := h; exact ⟨c, Subtype.ext h⟩
+  constructor
+  · intro x y h
+    exact fwd_inj R _ (show Injective (incl A) from Subtype.val_injective) n
+      (congrArg Subtype.val h)
+  · intro x
+    have h : x.val ∈ supportedIn R A n := x.property
+    erw [← range_incl] at h
+    obtain ⟨c, h⟩ := h
+    exact ⟨c, Subtype.ext h⟩
 lemma q_on : (subspaceMap R A).IsQuasiIso := (subspaceMap R A).quasi_of_bij (b_on R A)
 theorem take_site : (subcomplexOf R A).inclusion.comp (subspaceMap R A) = inducedMap R
     (incl A) := ChainMap.ext rfl

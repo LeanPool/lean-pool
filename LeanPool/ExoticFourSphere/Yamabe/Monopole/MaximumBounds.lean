@@ -52,7 +52,7 @@ private theorem momentBound_spec :
     1 ≤ D ∧ ∀ v : Spinor,
       ‖v‖^4 ≤ D * ‖Spinor.moment v‖^2 ∧ ‖Spinor.moment v‖ ≤ D * ‖v‖^2)
   refine ⟨C^2, hc.trans hc', fun v => ⟨?_, ?_⟩⟩
-  · rw [show 4=2*2 from rfl, pow_mul, ← mul_pow]
+  · rw [show 4 = 2*2 from rfl, pow_mul, ← mul_pow]
     exact pow_le_pow_left₀ (sq_nonneg _) (h v).1 _
   · exact (h v).2.trans (mul_le_mul_of_nonneg_right hc' (sq_nonneg _))
 
@@ -105,11 +105,11 @@ private theorem norm_ad (a b : ImaginaryQuaternion) : ‖Lie.ad Sp1 a b‖ ≤ 2
 private theorem bound_delta {d : E4 →L[ℝ] ImaginaryQuaternion} {f : E4 →L[ℝ] ℝ} {t : ℝ}
     (ht : t ∈ Set.Icc (0:ℝ) 1) (hC : 1 ≤ C) (hd : ‖d‖ ≤ 2*C) (hf : ‖f‖ ≤ C)
     (a b : E4) :
-    ‖f a • d b - f b • d a + (t * (t-1)) • Lie.ad Sp1 (d a) (d b)‖ ≤
+    ‖f a • d b - f b • d a + (t * (t - 1)) • Lie.ad Sp1 (d a) (d b)‖ ≤
       12 * C^2 * (‖a‖ * ‖b‖) := by
   have d_le (x : E4) : ‖d x‖ ≤ 2*C * ‖x‖ := d.le_of_opNorm_le hd x
   have f_le (x : E4) : ‖f x‖ ≤ C * ‖x‖ := f.le_of_opNorm_le hf x
-  have t_le : ‖t * (t-1)‖ ≤ 1 := by
+  have t_le : ‖t * (t - 1)‖ ≤ 1 := by
     rw [norm_mul, Real.norm_of_nonneg ht.1, Real.norm_of_nonpos (sub_nonpos.mpr ht.2)]
     nlinarith [sq_nonneg (t - 1/2)]
   apply (norm_add_le ..).trans
@@ -126,7 +126,7 @@ private theorem spinCurvature_delta
     {t : X → ℝ} (ht : SmoothAt 1 t x) (ht' : t x ∈ Set.Icc (0:ℝ) 1)
     (hd : ‖Manifolds.diff t x ∘L (θ x).inverse‖ ≤ C) :
     ‖spinCurvature P θ (fun y => α₀ y + t y • (α₁ y - α₀ y)) x -
-      ((1-t x) • spinCurvature P θ α₀ x + t x • spinCurvature P θ α₁ x)‖ ≤ 12*C^2 := by
+      ((1 - t x) • spinCurvature P θ α₀ x + t x • spinCurvature P θ α₁ x)‖ ≤ 12*C^2 := by
   let d := SO4.posProj ∘L (α₁ x - α₀ x) ∘L (θ x).inverse
   have hδ : ‖d‖ ≤ 2*C := by
     have : d = spinDifference P θ α₁ x - spinDifference P θ α₀ x := by
@@ -156,12 +156,12 @@ private theorem spinCurvature_delta
 private theorem conv_norm {V : Type} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
     {a b : V} (ha : ‖a‖ ≤ C) (hb : ‖b‖ ≤ C)
     {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
-    ‖(1-t) • a + t • b‖ ≤ C := by
+    ‖(1 - t) • a + t • b‖ ≤ C := by
   have htp := ht.1
   have htm := sub_nonneg.mpr ht.2
   apply (norm_add_le ..).trans
   rw [norm_smul, norm_smul, Real.norm_of_nonneg htm, Real.norm_of_nonneg htp]
-  linear_combination (1-t)*ha + t*hb
+  linear_combination (1 - t)*ha + t*hb
 
 /-- Spin control along an interpolation with controlled cutoff derivative. -/
 theorem SpinControl.mix (h₀ : SpinControl P θ α₀ C x) (h₁ : SpinControl P θ α₁ C x)
@@ -186,10 +186,10 @@ theorem SpinControl.mix (h₀ : SpinControl P θ α₀ C x) (h₁ : SpinControl 
     module
   · obtain ⟨r₀, hr₀, hc₀⟩ := h₀.scalar
     obtain ⟨r₁, hr₁, hc₁⟩ := h₁.scalar
-    refine ⟨(1-t x) * r₀ + t x * r₁, ?_, ?_⟩
+    refine ⟨(1 - t x) * r₀ + t x * r₁, ?_, ?_⟩
     · have ht0 := ht'.1
       have ht1 := sub_nonneg.mpr ht'.2
-      linear_combination hCd + (1-t x)*hr₀ + t x*hr₁
+      linear_combination hCd + (1 - t x)*hr₀ + t x*hr₁
     · have hc := conv_norm hc₀ hc₁ ht'
       have he := spinCurvature_delta hC h₀.diff h₁.diff hP ha₀ ha₁ ht ht' hd
       have hb := (norm_add_le ..).trans (add_le_add he (hc.trans hCc))

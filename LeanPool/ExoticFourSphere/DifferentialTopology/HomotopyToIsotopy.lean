@@ -44,8 +44,8 @@ variable {p n m : ℕ}
 variable {r:T×X→S→L[ℝ] Ambient Y}{b:T×X→ℝ}
 
 lemma embeddingOn_perturbedTrack
-    (hT : HasDimension T p) (hX : HasDimension X n) (hY : HasDimension Y m) (h : p+2*n<m)
-    (d:PerturbationFamily r)(a:∀x,SmoothAt b x)(j:support b=Lᶜ)
+    (hT : HasDimension T p) (hX : HasDimension X n) (hY : HasDimension Y m) (h : p + 2*n < m)
+    (d:PerturbationFamily r)(a:∀x,SmoothAt b x)(j:support b = Lᶜ)
     (w : EmbeddingOn (track f) L) :
     ∀ᶠs in genericParameters S,∀K,(∀x∈K,RegularPerturbation f r b s x)→EmbeddingOn (track
       (perturbedMap f r b s)) K:=by
@@ -76,7 +76,7 @@ lemma FixedFirstJet.embeddingOn {f g : X → Y} {K : Set X} (a : FixedFirstJet f
 lemma exists_generalPosition_track (k : IsCompact K) (l : IsCompact L)
     {A : Set (ParametrizedMap Y)} (a : A.Countable)
     (c : ContinuousOn f K) (w : EmbeddingOn (track g) L) (q : EqOn g f (L ∩ K))
-    (hT : HasDimension T p) (hX : HasDimension X n) (hY : HasDimension Y m) (h : p+2*n<m) :
+    (hT : HasDimension T p) (hX : HasDimension X n) (hY : HasDimension Y m) (h : p + 2*n < m) :
     ∃ᶠs in compactOpenNhds K f, FixedFirstJet s g L ∧ GeneralPosition s K L A ∧
       EmbeddingOn (track s) K:=by
  obtain ⟨S, _, _, _, u, d⟩ := exists_perturbationFamily (T×X) (Ambient Y)
@@ -150,7 +150,7 @@ lemma smooth_family_with_endpoints (a : EmbeddingOn f K) (b : EmbeddingOn g K) (
    exact ((SmoothAt.snd _).thenComp (b.smoothAt _ m)).congrOfEqOnNhd (v x m)
 
 lemma HomotopicOn.ambient_isotopy (a : EmbeddingOn f K) (b : EmbeddingOn g K) (k : IsCompact K)
-    (hy : HasDimension Y m) (hx : HasDimension X n) (h : 1+2*n<m)
+    (hy : HasDimension Y m) (hx : HasDimension X n) (h : 1 + 2*n < m)
     (o : IsOpen U) (v : HomotopicOn f g K U) :
     AmbientIsotopicOn f g K U ∅ := by
  obtain ⟨q, t⟩ := v

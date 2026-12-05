@@ -275,8 +275,8 @@ private theorem full_estimates (M : ℝ) :
       (1 + ‖k‖) * ‖x‖ ≤ C * (‖hessianBlock t k x‖ + ‖x‖) :=
   symbol_estimates hessianBlock (hessianBlock_symm 0) hessianBlock_sq_origin
     (CoefficientPair.map ∘L potential)
-    (fun t k => by simpa only [zero_add, ContinuousLinearMap.comp_apply] using hessianBlock_add
-      0 t k) M
+    (fun t k => by
+      simpa only [zero_add, ContinuousLinearMap.comp_apply] using hessianBlock_add 0 t k) M
 
 /-! ## Normal and tangential components -/
 

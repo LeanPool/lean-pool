@@ -22,7 +22,9 @@ namespace FramedSurface
 variable (t : FramedSurface) (p : t.sites.sites)
 def thickenedTorusMap : thickenedTorus → t.sites.ambientSurface× ℂ :=
     Prod.map (t.sites.torusInclusion p) id
+/-- Torus chart defined by `t.chart ∘ t.thickenedTorusMap p`. -/
 def torusChart : thickenedTorus → complexTwoSpace := t.chart ∘ t.thickenedTorusMap p
+/-- Outgoing circles defined by `⋃u : TorusFactor, (t.outgoingBoundary (p, u)).support`. -/
 def outgoingCircles : Set complexTwoSpace :=⋃u : TorusFactor, (t.outgoingBoundary (p, u)).support
 
 lemma thickenedTorusMap_diffeoOn : DiffeoOn (t.thickenedTorusMap p) (axes ×ˢ (univ : Set ℂ)) :=
@@ -132,7 +134,7 @@ lemma disjoint_opposite_interiors {ps : List StageType}
 
  obtain ⟨δ, ⟨a, j, k, e⟩, ⟨c, w, n, f⟩, (s : 0<δ), (h : δ<1), y, q⟩ :=
    ((b TorusFactor.first).and <| (b TorusFactor.second).and <|
-       (show ∀ᶠx in 𝓝[>] (0:ℝ), 0<x from self_mem_nhdsWithin).and
+       (show ∀ᶠx in 𝓝[>] (0:ℝ), 0 < x from self_mem_nhdsWithin).and
        (Eventually.filter_mono nhdsWithin_le_nhds ((eventually_lt_nhds zero_lt_one).and z))).exists
 
  have mkt : CollarPair a.collar c.collar (r.surface.torusChart p) δ :=
@@ -198,6 +200,7 @@ lemma exists_disjoint_neighborhoods {I X : Type}[Finite I][TopologicalSpace X][N
  intro x t w
  exact t.2 (mem_iUnion₂.mpr ⟨j, e, subset_closure w.1⟩)
 
+/-- Abbreviation for `[.uncapped,.uncapped,.partiallyCapped,.partiallyCapped]`. -/
 abbrev cappingPattern : List StageType :=[.uncapped,.uncapped,.partiallyCapped,.partiallyCapped]
 variable {x : Tower} {U : Set complexTwoSpace}
 

@@ -23,12 +23,18 @@ noncomputable section
 
 namespace SubdivisionStage
 variable {f : AttachingRegion → Prop} (p : SubdivisionStage f)
+/-- Abbreviation for `⋃ i, (p.cells i).remainder`. -/
 abbrev remainingBands := ⋃ i, (p.cells i).remainder
+/-- Abbreviation for `⋃ i, (p.cells i).wholeBand`. -/
 abbrev allBands := ⋃ i, (p.cells i).wholeBand
+/-- Abbreviation for `⋃ i, interior (p.cells i).region.carrier`. -/
 abbrev regionInteriors := ⋃ i, interior (p.cells i).region.carrier
+/-- Abbreviation for `(p.cells i).chart.solidImage ×ˢ (p.cells i).I.closedInterval`. -/
 abbrev domainBand (i : p.Index) := (p.cells i).chart.solidImage ×ˢ (p.cells i).I.closedInterval
+/-- The condition `∀ i, (p.cells i).subdivision ≠ none`. -/
 def HasSubdivision := ∀ i, (p.cells i).subdivision ≠ none
 
+/-- The refinement with `extends_graph`, `collapse_mono`, `split`, `graph_subset`, `new_region`. -/
 structure Refinement (p q : SubdivisionStage f) (L : q.Index → p.Index) (ε : ℝ) : Prop where
   extends_graph : q.identification.Enlarges p.identification
   collapse_mono : p.collapseSets ⊆ q.collapseSets

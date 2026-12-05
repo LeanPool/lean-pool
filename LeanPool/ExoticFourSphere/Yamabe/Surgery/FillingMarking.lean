@@ -53,6 +53,7 @@ public structure DoubleFilling (X : MeasuredManifold.{0} (Rn 4)) where
   arc : ArcTorus.Coord → X
   arc_injective : InjOn arc ArcTorus.zone
   arc_localDiffeomorphismAt : ∀ w ∈ ArcTorus.zone, LocalDiffeomorphismAt ⊤ arc w
+  /-- Winding of `DoubleFilling`, of type `ℝ → ℝ → ℝ`. -/
   winding : ℝ → ℝ → ℝ
   upper : ∀ p u : ℝ, 0 ≤ u → (p, u) ≠ (0, 0) →
     ContinuousAt (Function.uncurry winding) (p, u)

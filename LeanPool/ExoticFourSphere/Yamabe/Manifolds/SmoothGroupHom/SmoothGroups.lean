@@ -68,7 +68,7 @@ theorem SmoothWithin.gzpow (hf : SmoothWithin n f s x) (k : ℤ) : SmoothWithin 
     (fun x ↦ f x ^ k) s x := by
   cases k with
   | ofNat k => simpa using hf.gpow k
-  | negSucc k => simpa [zpow_negSucc] using (hf.gpow (k+1)).ginv
+  | negSucc k => simpa [zpow_negSucc] using (hf.gpow (k + 1)).ginv
 
 theorem SmoothAt.gmul (hf : SmoothAt n f x) (hg : SmoothAt n g x) : SmoothAt n
     (fun x ↦ f x * g x) x :=

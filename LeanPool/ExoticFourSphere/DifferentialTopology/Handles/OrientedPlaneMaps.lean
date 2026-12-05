@@ -35,12 +35,12 @@ lemma det_inv_mul_pos {x : ℂ} (v : x ≠ 0) : 0< (ContinuousLinearMap.mul ℝ 
 section
 variable {a b:ℝ} {A B:ℂ→L[ℝ] ℂ}
 lemma det_convex_combination_pos (u : 0 < A.det) (v : 0 < B.det)
-   (x : ℂ) (s : A x = 1) (t : B x = 1) (r : 0 ≤ a) (q : 0 ≤ b) (h : a+b = 1) :
+   (x : ℂ) (s : A x = 1) (t : B x = 1) (r : 0 ≤ a) (q : 0 ≤ b) (h : a + b = 1) :
    0 < (a • A + b • B).det := by
  have m := iso_det.mpr u.ne'
  have n := iso_det.mpr v.ne'
  let d:= B ∘L A.inverse
- have p : 0<d.det := by
+ have p : 0 < d.det := by
    rw[← detSign_one_iff_det_pos (n.comp m.inverse), detSign_comp n m.inverse, detSign_inv m,
       (detSign_one_iff_det_pos m).mpr u, (detSign_one_iff_det_pos n).mpr v, mul_one]
  have i : d 1 = 1 := by
@@ -53,7 +53,7 @@ lemma det_convex_combination_pos (u : 0 < A.det) (v : 0 < B.det)
    by_cases w : b = 0
    · nlinarith
    nlinarith [mul_pos (q.lt_of_ne' w) e]
- have e:a•A+b•B= ((a • (1:ℂ→L[ℝ] ℂ)) + b•d) ∘L A:=ContinuousLinearMap.ext fun _=>by
+ have e:a•A + b•B= ((a • (1:ℂ→L[ℝ] ℂ)) + b•d) ∘L A:=ContinuousLinearMap.ext fun _=>by
     simp [d, m.inverse_apply_self]
  have l := iso_det.mpr j.ne'
  rw[e,←detSign_one_iff_det_pos (l.comp m), detSign_comp l m, (detSign_one_iff_det_pos l).mpr j,
@@ -90,6 +90,7 @@ lemma PositiveThickening.transition_sign_eq_one (h : PositiveThickening bX f j x
  have v := (orientationSign_frameTransition (bX.prod (.std _)) (.std _) h.1 t.1).symm
  rw[h.2, t.2, one_mul] at v; exact v
 
+/-- Abbreviation for `complexTwoSpace→L[ℝ] ℂ`. -/
 abbrev normalCovectors := complexTwoSpace→L[ℝ] ℂ
 def positiveCoframes (u : Orientation X ℂ) (f : X → complexTwoSpace) (x : X)
     (v : complexTwoSpace) : Set normalCovectors :=
@@ -114,6 +115,10 @@ lemma positiveCoframes_convex {v : complexTwoSpace} : Convex ℝ (positiveCofram
        ((positiveCoframes_agree m t.1 v).trans m.1) ((positiveCoframes_agree n t.1 v).trans n.1)
          a w i
 
+/--
+The coframe correction obtained by composing
+`ContinuousLinearMap.mul ℝ ℂ (normalCoordinate j x v)⁻¹ ∘L normalCoordinate j x`.
+-/
 def coframeCorrection (j : X× ℂ → complexTwoSpace) (x : X) (v : complexTwoSpace)
   : normalCovectors :=
    ContinuousLinearMap.mul ℝ ℂ (normalCoordinate j x v)⁻¹ ∘L normalCoordinate j x
@@ -161,7 +166,9 @@ lemma exists_positive_coframe (k : IsCompact K)
  filter_upwards[a.continuousAt.eventually t.positiveThickening_near,
    l.continuousAt.eventually_ne h] with z i j using coframeCorrection_mem_positiveCoframes i j
 
+/-- Abbreviation for `ℂ→L[ℝ] complexTwoSpace`. -/
 abbrev ProjectedFrame := ℂ→L[ℝ] complexTwoSpace
+/-- The normal frame with `leftInverse`, `projection_eq`. -/
 structure NormalFrame (m:complexTwoSpace→L[ℝ]
   complexTwoSpace)(d:normalCovectors)(n:ProjectedFrame) :Prop where
  leftInverse :∀ z, d (n z) = z
@@ -177,6 +184,10 @@ lemma normalFrame_convex {p:complexTwoSpace→L[ℝ] complexTwoSpace}{d:normalCo
         fun y => by rw [add_apply, smul_apply, smul_apply, i.projection_eq,
           j.projection_eq,←add_smul, h, one_smul]⟩
 
+/--
+Corrected vertical frame defined by
+`p ∘L verticalDifferential j x ∘L (d ∘L verticalDifferential j x).inverse`.
+-/
 def correctedVerticalFrame (p:complexTwoSpace→L[ℝ] complexTwoSpace) (d:normalCovectors)
     (j:X× ℂ→complexTwoSpace) (x:X):ProjectedFrame:=
  p ∘L verticalDifferential j x ∘L (d ∘L verticalDifferential j x).inverse

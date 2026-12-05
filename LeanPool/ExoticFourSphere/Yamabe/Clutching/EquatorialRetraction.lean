@@ -53,7 +53,9 @@ theorem hat_smoothOn : SmoothOn ⊤ unitQuaternion {0}ᶜ := by
 
 /-- One chart and contractibility away from its center. -/
 structure RadialChart (X : Type) [TopologicalSpace X] [Space X] where
+  /-- E of `RadialChart`, of type `E4 → X`. -/
   e : E4 → X
+  /-- Inverse of `RadialChart`, of type `X → E4`. -/
   inv : X → E4
   left : Function.LeftInverse inv e
   sm : Smooth ⊤ e
@@ -67,8 +69,11 @@ namespace RadialChart
 
 variable (w : RadialChart X)
 
+/-- Abbreviation for `range w.e`. -/
 abbrev chartImage : Set X := range w.e
+/-- Abbreviation for `{w.e 0}ᶜ`. -/
 abbrev punctured : Set X := {w.e 0}ᶜ
+/-- Abbreviation for `w.chartImage ∩ w.punctured`. -/
 abbrev overlap : Set X := w.chartImage ∩ w.punctured
 
 theorem outOpen [T1Space X] : IsOpen w.punctured :=
@@ -95,7 +100,9 @@ theorem inv_maps : MapsTo w.inv w.overlap {0}ᶜ := by
   intro x hx (he : w.inv x = 0)
   exact hx.2 ((w.right hx.1).symm.trans (congrArg w.e he))
 
+/-- Direction defined by `unitQuaternion ∘ w.inv`. -/
 def direction : X → Sp1 := unitQuaternion ∘ w.inv
+/-- Equator defined by `w.e ∘ sphereCoordinates`. -/
 def equator : Sp1 → X := w.e ∘ sphereCoordinates
 
 theorem direction_smoothOn : SmoothOn ⊤ w.direction w.overlap :=
@@ -147,6 +154,7 @@ theorem radial_maps : MapsTo w.radial (Icc 0 1 ×ˢ w.overlap) w.overlap := by
 
 variable {G : Type} [Group G] [TopologicalSpace G] [Space G] {P : Bundle X G}
 
+/-- The presents condition `HasTransition P w.chartImage w.punctured (f ∘ w.direction)`. -/
 def Presents (P : Bundle X G) (f : Sp1 → G) : Prop :=
   HasTransition P w.chartImage w.punctured (f ∘ w.direction)
 

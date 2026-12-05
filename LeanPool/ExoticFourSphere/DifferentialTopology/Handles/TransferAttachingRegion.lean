@@ -26,6 +26,10 @@ variable {I J : Type} [Finite I] [Finite J] {k h : I → ℕ} {s t : J → ℕ}
   {f : AttachingMaps k h X} {g : AttachingMaps h k Y} {c : X → Y}
   {z : AttachingMaps s t X} {j : AttachingMaps s t Y}
 
+/--
+The attachment transfer with `sourceAdmissible`, `targetAdmissible`, `sourceDisjoint`,
+`targetDisjoint`, `agrees`.
+-/
 structure AttachmentTransfer (a : FramedSurgery f g c) (z : AttachingMaps s t X)
     (j : AttachingMaps s t Y) : Prop where
   sourceAdmissible : AdmissibleAttachingMaps z

@@ -57,7 +57,7 @@ variable {Y : X → E} {α : X → E →L[ℝ] ℝ} {f : X → ℝ}
 
 omit [FiniteDimensional ℝ E] in
 @[aos] theorem SmoothWithin.smoothSectionWithin_dual_diffWithin {n : ℕ∞}
-    (hf : SmoothWithin (n+1) f s x) (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) :
+    (hf : SmoothWithin (n + 1) f s x) (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) :
     (tangentBundle X).dual.SmoothSectionWithin n (diffWithin f s) s x := by
   rw [show diffWithin f s = (1 : VectorBundle X ℝ).covariantDerivativeWithin 0 f s from
     funext (fun _ => Bundle.one_covariantDerivativeWithin_zero_conn.symm)]

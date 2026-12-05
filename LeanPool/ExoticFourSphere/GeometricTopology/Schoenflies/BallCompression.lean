@@ -18,14 +18,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {a d : ℝ}
 variable (ha : 0 < a) (had : a < d)
 noncomputable section
 /-- Factor defined by `d / (d+max 0 (t-a))`. -/
-def factor (a d t : ℝ) := d / (d+max 0 (t-a))
+def factor (a d t : ℝ) := d / (d + max 0 (t - a))
 include ha had
-lemma denominator_pos (t : ℝ) : 0 < d + max 0 (t-a) :=
+lemma denominator_pos (t : ℝ) : 0 < d + max 0 (t - a) :=
     add_pos_of_pos_of_nonneg (ha.trans had) (le_max_left ..)
 omit ha in
-lemma lt_denominator (t : ℝ) : t < d+max 0 (t-a) := by
- have := le_max_right 0 (t-a); linarith
-theorem factor_pos (t : ℝ) : 0<factor a d t := div_pos (ha.trans had) (denominator_pos ha had _)
+lemma lt_denominator (t : ℝ) : t < d + max 0 (t - a) := by
+ have := le_max_right 0 (t - a); linarith
+theorem factor_pos (t : ℝ) : 0 < factor a d t := div_pos (ha.trans had) (denominator_pos ha had _)
 theorem radius_lt (t : ℝ) : factor a d t*t < d := by
  rw [factor, ← mul_div_right_comm, div_lt_iff₀ (denominator_pos ha had _)]
  exact mul_lt_mul_of_pos_left (lt_denominator had _) (ha.trans had)
@@ -44,7 +44,7 @@ theorem compress_mem (x : E) : compress a d x ∈ ball (0 : E) d := mem_ball_zer
 /-- Target ball defined by `ball (0 : E) d`. -/
 def targetBall := ball (0 : E) d
 /-- Inverse factor defined by `max 1 ((d-a)/(d-‖y‖))`. -/
-def inverseFactor (y : E) := max 1 ((d-a)/(d-‖y‖))
+def inverseFactor (y : E) := max 1 ((d - a)/(d-‖y‖))
 def expand (y : (targetBall (E := E) (d := d) : Set E)) := @inverseFactor E _ a d y.val • y.val
 theorem forward_backward (x : E) : expand (a := a)
     (d := d) ⟨compress a d x, compress_mem ha had x⟩ = x := by
@@ -56,7 +56,7 @@ theorem forward_backward (x : E) : expand (a := a)
  have m := mem_ball_zero_iff.mp (compress_mem ha had x)
  rw [max_eq_right ((one_le_div (by linarith)).mpr (by linarith)), norm_compress ha had x,
    compress, factor, max_eq_right (sub_nonneg.mpr k.le), smul_smul]
- rw [show (d-a)/(d-d/(d+(‖x‖-a))*‖x‖)*(d/(d+(‖x‖-a))) = 1 from by
+ rw [show (d - a)/(d - d/(d+(‖x‖-a))*‖x‖)*(d/(d+(‖x‖-a))) = 1 from by
      field_simp [ne_of_gt (show 0 < d+(‖x‖-a) by linarith)]
      ring_nf
      field_simp [ne_of_gt (show -(d*a)+d^2>0 by nlinarith) ]; exact div_self (mul_ne_zero
@@ -64,16 +64,16 @@ theorem forward_backward (x : E) : expand (a := a)
 theorem backward_forward (y : (targetBall (E := E) (d := d) : Set E)) : compress a d
     (expand (a := a) (d := d) y) = y.val := by
  have m := mem_ball_zero_iff.mp y.prop
- have h := (show 0<d-‖y.val‖ by linarith)
+ have h := (show 0 < d-‖y.val‖ by linarith)
  unfold expand inverseFactor
  rcases le_or_gt ‖y.val‖ a with e|e
  · rw [max_eq_left ((div_le_one h).mpr (by linarith)), one_smul, compress_eq_self ha had e]
- have v : 1 ≤ (d-a)/(d-‖y.val‖) := (one_le_div h).mpr (by linarith)
- have u : a ≤ (d-a)/(d-‖y.val‖)*‖y.val‖ := e.le.trans (le_mul_of_one_le_left (norm_nonneg _) v)
+ have v : 1 ≤ (d - a)/(d-‖y.val‖) := (one_le_div h).mpr (by linarith)
+ have u : a ≤ (d - a)/(d-‖y.val‖)*‖y.val‖ := e.le.trans (le_mul_of_one_le_left (norm_nonneg _) v)
  rw [max_eq_right v, compress, factor, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith),
    max_eq_right (sub_nonneg.mpr u), smul_smul]
- rw [show d/(d+((d-a)/(d-‖y.val‖)*‖y.val‖-a))*((d-a)/(d-‖y.val‖)) = 1 from by
-      have A : d + ((d-a)/(d-‖y.val‖)*‖y.val‖-a) > 0 := by nlinarith
+ rw [show d/(d+((d - a)/(d-‖y.val‖)*‖y.val‖-a))*((d - a)/(d-‖y.val‖)) = 1 from by
+      have A : d + ((d - a)/(d-‖y.val‖)*‖y.val‖-a) > 0 := by nlinarith
       field_simp
       ring_nf
       field_simp [ne_of_gt (show -(d*a)+d^2>0 by nlinarith) ]; exact div_self (mul_ne_zero
@@ -103,7 +103,7 @@ theorem exists_compression_at (e : E) :
      add_assoc, neg_add_cancel, add_zero]
  rintro _ ⟨x, rfl⟩
  change compress a d (x+ -e) + e ∈ _
- have v := compress_mem ha had (x-e)
+ have v := compress_mem ha had (x - e)
  simpa [Metric.mem_ball, dist_eq_norm, sub_eq_add_neg] using v
 
 omit ha had

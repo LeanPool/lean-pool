@@ -35,7 +35,9 @@ lemma pushforward_comp (f : C(X, Y)) (g : C(Y, Z)) (x : ChainGroup k X n) : (map
     ((mapChains f).f x) = (mapChains (g.comp f)).f x :=
     congrArg (fun s => AugmentedComplex.Hom.f s x) (map_comp f g)
 
+/-- Cylinder map defined by `(ContinuousMap.id I).prodMap f`. -/
 def cylinderMap (f : C(X, Y)) : C(I × X, I × Y) := (ContinuousMap.id I).prodMap f
+/-- Time slice defined by `(ContinuousMap.const X t).prodMk (ContinuousMap.id _)`. -/
 def timeSlice (t : I) : C(X, I × X) := (ContinuousMap.const X t).prodMk (ContinuousMap.id _)
 lemma cylinderMap_timeSlice (f : C(X, Y)) (t : I) : (cylinderMap f).comp (timeSlice t) =
     (timeSlice t).comp f := rfl
@@ -64,16 +66,17 @@ lemma tupleHomotopy_natural (f : C(X, Y)) (x : (complex k X).M n) : (push (cylin
     x 0)) f (cylinderMap f) (fun _ _ => rfl) (a _) (a _) _
 
 variable (k)
+/-- Universal prism defined by `(SimplexInterpolation.prod cylinder (standard n)).realize.f`. -/
 def universalPrism (n) := (SimplexInterpolation.prod cylinder (standard n)).realize.f
   ((tupleHomotopy k (Δ n)).l (Tuple.generator vertex))
 variable {k}
-def prism (n : ℕ) : ChainGroup k X n →ₗ[k] ChainGroup k (I × X) (n+1) :=
+def prism (n : ℕ) : ChainGroup k X n →ₗ[k] ChainGroup k (I × X) (n + 1) :=
     linearExtension (fun x => (mapChains (cylinderMap x)).f (universalPrism k n))
 lemma prism_basis (x : Simplex X n) : prism n (basis x) = (mapChains (cylinderMap x)).f
     (universalPrism k n) := linearExtension_basis (k := k) _ _
 lemma prism_natural (f : C(X, Y)) (x : ChainGroup k X n) : (mapChains (cylinderMap f)).f
     (prism n x) = prism n ((mapChains f).f x) := by
-  refine DFunLike.congr_fun (show (mapChains (cylinderMap f)).f ∘ₗ prism n=prism n ∘ₗ (mapChains
+  refine DFunLike.congr_fun (show (mapChains (cylinderMap f)).f ∘ₗ prism n = prism n ∘ₗ (mapChains
     f).f (k:=k) from ?_) x
   apply ext_on_simplices; intro x; simp only [LinearMap.comp_apply, prism_basis,
     pushforward_comp, cylinderMap_comp, map_basis]
@@ -102,7 +105,7 @@ lemma prism_relation_zero (x : (complex k X).M 0) : (mapChains (timeSlice 1)).f
      (chain k (I × X)).d (prism 0 (A.realize.f x)) := by
   rw [timeSlice_realize A, timeSlice_realize A, prism_realize a, Hom.comm,←map_sub,
     (tupleHomotopy k X).homotopy_zero]
-lemma prism_relation_succ (x : (complex k X).M (n+1)) : (mapChains (timeSlice 1)).f
+lemma prism_relation_succ (x : (complex k X).M (n + 1)) : (mapChains (timeSlice 1)).f
     (A.realize.f x)-(mapChains (timeSlice 0)).f (A.realize.f x) =
      (chain k (I × X)).d (prism (n+1) (A.realize.f x))+prism n ((chain k X).d (A.realize.f x)) := by
   rw [timeSlice_realize A, timeSlice_realize A, prism_realize a, Hom.comm, Hom.comm,
@@ -122,7 +125,7 @@ def cylinderHomotopy : ChainHomotopy (mapChains (timeSlice 1 (X := X)) (k := k))
       pushforward_timeSlice, pushforward_timeSlice,← prism_natural x, Hom.comm,← map_sub,
       prism_relation_zero associative_standard]
   refine DFunLike.congr_fun (show (mapChains (timeSlice 1 (X:=X))).f-(mapChains (timeSlice
-    0)).f=(chain k _).d ∘ₗ prism (n+1)+prism n ∘ₗ (chain k _).d from ?_) x
+    0)).f=(chain k _).d ∘ₗ prism (n + 1)+prism n ∘ₗ (chain k _).d from ?_) x
   apply ext_on_simplices; intro x; rw [LinearMap.sub_apply, LinearMap.add_apply,
     LinearMap.comp_apply, LinearMap.comp_apply, universal x, pushforward_timeSlice,
     pushforward_timeSlice,← prism_natural x, Hom.comm, Hom.comm,←prism_natural x,←map_sub,
@@ -140,7 +143,7 @@ theorem map_eq_of_homotopic {f g : C(X, Y)} (h : Homotopic f g) :
 -- for Hurewicz proof will also want prism computes equivalence up to d H d on paths
 lemma homotopy_invariance {f : C(X, Y)} {g : C(Y, X)}
     (h : Homotopic (g.comp f) (ContinuousMap.id X)) :
-   (mapChains g (k:=k)).homologyMap n ∘ₗ (mapChains f).homologyMap n=LinearMap.id
+   (mapChains g (k:=k)).homologyMap n ∘ₗ (mapChains f).homologyMap n = LinearMap.id
      := by rw [← Hom.homologyMap_comp,map_comp,map_eq_of_homotopic h,map_id,Hom.homologyMap_id]
 lemma quasiIso_of_homotopy_inverse {f : C(X, Y)} {g : C(Y, X)}
     (h : Homotopic (g.comp f) (ContinuousMap.id X))

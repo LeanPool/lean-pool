@@ -22,20 +22,21 @@ open scoped TorusSubdivision InvarianceOfDomain.Point OnePoint
 noncomputable section
 
 lemma exists_rescaling (K : Set ℝ) (p : IsCompact K) {x : ℝ} {U : Set ℝ} (t : U ∈ 𝓝 x) :
-    ∃ k > (0 : ℝ), ∀ s ∈ K, k*s+x ∈ U := by
+    ∃ k > (0 : ℝ), ∀ s ∈ K, k*s + x ∈ U := by
   obtain ⟨δ, h, v⟩ := Metric.mem_nhds_iff.mp t
   obtain ⟨R, w⟩ := p.isBounded.exists_norm_le
-  let m := max (R+1) 1
-  have d : 0<m := zero_lt_one.trans_le (le_max_right ..)
+  let m := max (R + 1) 1
+  have d : 0 < m := zero_lt_one.trans_le (le_max_right ..)
   let k := δ/m
-  have l : 0<k := by unfold k; positivity
+  have l : 0 < k := by unfold k; positivity
   refine ⟨k, l, fun s s' => v ?_⟩
   rw [mem_ball, dist_eq_norm, add_sub_cancel_right, norm_mul, Real.norm_eq_abs, abs_of_pos l]
-  have i : R<m := lt_of_lt_of_le (by linarith) (le_max_left (R+1) 1)
+  have i : R < m := lt_of_lt_of_le (by linarith) (le_max_left (R + 1) 1)
   exact lt_of_lt_of_le (mul_lt_mul_of_pos_left ((w s s').trans_lt i) l)
     (le_of_eq (div_mul_cancel₀ _ d.ne'))
 
 namespace HeightInterval
+/-- Middle half defined by `Ioo (p.a + (1/3)*p.length) (p.a + (2/3)*p.length)`. -/
 def middleHalf (p : HeightInterval) : Set ℝ := Ioo (p.a + (1/3)*p.length) (p.a + (2/3)*p.length)
 lemma infinite_middle (p : HeightInterval) : p.middleHalf.Infinite :=
     Set.Ioo_infinite (by linarith [p.pos])
@@ -57,7 +58,7 @@ theorem exists_plug_in_heights {x : ℝ} (i : ι) {S : Set ℝ} (s : S ∈ 𝓝 
     (a := g.interval.a) (b := g.interval.z))) s
   let l : ℝ≃ₜℝ := affineHomeomorph k x t.ne'
   let T : HeightInterval := ⟨l g.interval.a, l g.interval.z, by
-     change k*_+x<k*_+x; linarith [mul_lt_mul_of_pos_left g.interval.lt_end t]⟩
+     change k*_ + x < k*_ + x; linarith [mul_lt_mul_of_pos_left g.interval.lt_end t]⟩
   have h : T.a ∈ p.middleHalf := v (v' _ (Or.inr g.interval.low))
   have d : T.z ∈ p.middleHalf := v (v' _ (Or.inr g.interval.high))
   have Z := T.lt_end
@@ -72,6 +73,7 @@ theorem exists_plug_in_heights {x : ℝ} (i : ι) {S : Set ℝ} (s : S ∈ 𝓝 
 /-- Reserve where the plugs will pass. At this point there's no cost to leaving only a very
 small middle gap (with controlled upper and lower bands so they shrink on each reschedule). -/
 structure DisjointPlacements (f : ∀ i : ι, PlugTemplate C i) (p : HeightInterval) (U : Set ℝ) where
+  /-- Placement of `DisjointPlacements`, of type `PlugPlacement p (f i)`. -/
   placement (i) : PlugPlacement p (f i)
   heights_avoid (i) : Prod.snd '' (placement i).plugImage ⊆ p.openInterval \ U
   disjoint_heights : Pairwise (Disjoint on fun i => Prod.snd '' (placement i).plugImage)

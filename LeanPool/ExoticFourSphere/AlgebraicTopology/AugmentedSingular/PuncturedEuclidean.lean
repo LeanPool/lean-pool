@@ -25,12 +25,16 @@ open scoped unitInterval
 universe u v
 variable {k : Type u} [CommRing k] {V : Type v} [TopologicalSpace V] {n : ℕ}
 variable (x : V)
+/-- Abbreviation for `{x}ᶜ`. -/
 abbrev punct : Set V := {x}ᶜ
+/-- Abbreviation for `↥(punct x)`. -/
 abbrev Punct := ↥(punct x)
+/-- Abbreviation for `Punct ((0 : ℝ), x)`. -/
 abbrev PuncturedProduct := Punct ((0 : ℝ), x)
 
 namespace PuncturedProduct
 -- x,y coordinates in factor order
+/-- The subset of `w : PuncturedProduct x` satisfying `e*w.val.1>0 ∨ w.val.2 ≠ x`. -/
 abbrev Side (e : ℝ) := {w : PuncturedProduct x | e*w.val.1>0 ∨ w.val.2 ≠ x}
 theorem open_s [T2Space V] (e : ℝ) : IsOpen (Side x e) :=
  (isOpen_lt continuous_const (continuous_const.mul continuous_subtype_val.fst)).union
@@ -52,18 +56,19 @@ def mk' {e : ℝ} (a : ℝ) (y : V) (p : e*a>0 ∨ y ≠ x) : Side x e :=
 variable (x)
 def projection (e : ℝ) : C(Side x e, V) :=
     ⟨fun z => z.val.val.2, (continuous_subtype_val.comp continuous_subtype_val).snd⟩
-variable {e : ℝ} (h : 0<e*e)
+variable {e : ℝ} (h : 0 < e*e)
 def constantSection : C(V, Side x e) where
  toFun y := mk' e y (Or.inl h)
  continuous_toFun := by
    apply Continuous.subtype_mk; apply Continuous.subtype_mk; fun_prop
 
-def slide {x : V} (a : ℝ) (y : Side x e) := (1-a)*e + a*y.val.val.1
+/-- Slide defined by `(1 - a)*e + a*y.val.val.1`. -/
+def slide {x : V} (a : ℝ) (y : Side x e) := (1 - a)*e + a*y.val.val.1
 include h in
 omit [TopologicalSpace V] in
 lemma slide_mem (y : Side x e) (t : I) : 0 < e*slide t y ∨ y.val.val.2 ≠ x := by
  rcases y.property with p|p
- · refine Or.inl ?_; rw [slide, mul_add, show e*((1-(t : ℝ))*e) = (1-t.val)*(e*e) by ring,
+ · refine Or.inl ?_; rw [slide, mul_add, show e*((1-(t : ℝ))*e) = (1 - t.val)*(e*e) by ring,
    show e*(t.val*_) = t.val*(e*y.val.val.1) by ring]
    by_cases u : t.val = 0; simp [u, h]
    exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr t.2.2) h.le) (mul_pos
@@ -111,9 +116,10 @@ def contractible_factor (V W : Type*) [TopologicalSpace V] [TopologicalSpace W]
  (((Homeomorph.prodComm Unit V).trans (Homeomorph.prodUnique V Unit)).toHomotopyEquiv)
 
 namespace Suspension
+/-- Abbreviation for `Fin n → ℝ`. -/
 abbrev EuclideanSpaceModel (n : ℕ) := Fin n → ℝ
 
-def splitCoordinates : EuclideanSpaceModel (n+1) ≃ₜ ℝ × EuclideanSpaceModel n where
+def splitCoordinates : EuclideanSpaceModel (n + 1) ≃ₜ ℝ × EuclideanSpaceModel n where
  toFun z := (z 0, z ∘ Fin.succ)
  invFun z := Fin.cons z.1 z.2
  left_inv y := by ext j; refine Fin.cases ?_ (fun i => ?_) j <;> simp
@@ -125,9 +131,9 @@ def splitCoordinates : EuclideanSpaceModel (n+1) ≃ₜ ℝ × EuclideanSpaceMod
      EuclideanSpaceModel n))) i)
 
 def puncturedHomeomorph {W : Type*} [TopologicalSpace W] (h : V ≃ₜ W) {x : V} {y : W}
-    (w : h x=y) : Punct x≃ₜ Punct y :=
+    (w : h x = y) : Punct x≃ₜ Punct y :=
  Homeomorph.subtype h (fun i => by subst y; exact (not_congr h.injective.eq_iff).symm)
-lemma splitCoordinates_zero : splitCoordinates (0 : EuclideanSpaceModel (n+1)) = (0, 0) := rfl
+lemma splitCoordinates_zero : splitCoordinates (0 : EuclideanSpaceModel (n + 1)) = (0, 0) := rfl
 
 theorem concentrated_at_origin : RankOneAt (chain k (Punct (0 : EuclideanSpaceModel n))) n := by
  induction n with

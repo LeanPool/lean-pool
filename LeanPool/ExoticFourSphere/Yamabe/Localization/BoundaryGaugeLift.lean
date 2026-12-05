@@ -48,7 +48,7 @@ private theorem lift_gauge (ht : T.Regular) (hB : B.Compatible T)
     ∃ g : SobolevGaugeGroup B.bundle (gaugeOrder + 2), g ∈ connectedComponent 1 ∧
       ExtendsBoundaryGauge (gaugeLocal T B g.val) k := by
   rw [← pathComponent_eq_connectedComponent] at hk
-  have hs : Function.Surjective (gaugeTrace T B (gaugeOrder+2)).dLie := by
+  have hs : Function.Surjective (gaugeTrace T B (gaugeOrder + 2)).dLie := by
     rw [dLie_gaugeTrace ht hB]
     exact lieTrace_surjective ht hB
   obtain ⟨g,hg,rfl⟩ := SmoothGroupHom.lift_joined_one _ hs hk
@@ -61,7 +61,7 @@ theorem lift_gaugedTrace (ht : T.Regular) (hside : T.side = .both) (hw : T.width
     (h : HasGaugedTrace cuffCore ρ t (cutConfig T B (configuration x))) :
     ∃ g : SobolevGaugeGroup B.bundle (gaugeOrder + 2), g ∈ connectedComponent 1 ∧
       SmallCoulombTrace ρ t (cutConfig T B (configuration ((configurationAction B.bundle
-        (gaugeOrder+1)).act g x))) := by
+        (gaugeOrder + 1)).act g x))) := by
   obtain ⟨k,hk,hfine⟩ := h
   obtain ⟨g,hg,he⟩ := lift_gauge ht hB hk
   have hsm : B.bundle.Gauge B.bundle 7 g.val := ⟨g.hSm (k := 7) (by rw [gaugeOrder,
@@ -103,9 +103,9 @@ omit [MeasurableSpace X] [BorelSpace X] [MeasurableSpace A] [BorelSpace A] [Meas
 theorem split_size (hm : m.Regular) (hb : b.Compatible m) (hw : 1/8 < m.tube.width)
     {x : ConfigurationSpace b.whole.bundle (gaugeOrder + 1)}
     (h : SmallCoulombTrace ρ t (cutConfig m.tube b.whole (configuration x))) :
-    tubeSize m.leftTube b.left t (configuration (configurationSplitting m b (gaugeOrder+1) x).1)
+    tubeSize m.leftTube b.left t (configuration (configurationSplitting m b (gaugeOrder + 1) x).1)
       < ρ ∧
-    tubeSize m.rightTube b.right t (configuration (configurationSplitting m b (gaugeOrder+1)
+    tubeSize m.rightTube b.right t (configuration (configurationSplitting m b (gaugeOrder + 1)
       x).2) < ρ := by
   unfold tubeSize
   constructor
@@ -130,12 +130,12 @@ omit [Fact (b.right.bundle.Regular ⊤)] [MeasurableSpace X] [BorelSpace X] [Mea
     [LocallyCompactSpace D] [BorelSpace D] [Unparameterized D] [RegularModel D ⊤]
       [Sobolev.DimensionLEFour ED] [CompactSpace D] in
 theorem split_clamp (hm : m.Regular) (hb : b.Compatible m) (c : Configuration A → ℝ)
-    (hc : ∀ g x, c (configuration ((configurationAction b.left.bundle (gaugeOrder+1)).act g x))
+    (hc : ∀ g x, c (configuration ((configurationAction b.left.bundle (gaugeOrder + 1)).act g x))
       = c (configuration x))
     (x : ConfigurationSpace b.whole.bundle (gaugeOrder + 1)) (g : SobolevGaugeGroup
       b.whole.bundle (gaugeOrder + 2)) :
-    c (configuration (configurationSplitting m b (gaugeOrder+1) ((configurationAction
-      b.whole.bundle (gaugeOrder+1)).act g x)).1) =
+    c (configuration (configurationSplitting m b (gaugeOrder + 1) ((configurationAction
+      b.whole.bundle (gaugeOrder + 1)).act g x)).1) =
       c ((b.whole.bundle.pull m.left).act b.left.bundle b.identifyLeft (Configuration.pull
         m.left (configuration x))) := by
   have hr := ok_leftRestriction hm hb

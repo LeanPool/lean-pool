@@ -31,11 +31,11 @@ namespace BoundaryGauge.Rigidity
 
 def Q : TangentialFiber →L[ℝ] TangentialFiber →L[ℝ] TangentialFiber :=
   ∑ i, ContinuousLinearMap.compL ℝ _ _ _ (TangentialFiber.vec i) ∘L
-    GaugeAlgebra.bracket.bilinearComp (TangentialFiber.connectionComponent (i+1))
-      (TangentialFiber.connectionComponent (i+2))
+    GaugeAlgebra.bracket.bilinearComp (TangentialFiber.connectionComponent (i + 1))
+      (TangentialFiber.connectionComponent (i + 2))
 
 theorem Q_a (x y : TangentialFiber) (i : Fin 3) :
-    (Q x y).connection i = GaugeAlgebra.bracket (x.connection (i+1)) (y.connection (i+2)) := by
+    (Q x y).connection i = GaugeAlgebra.bracket (x.connection (i + 1)) (y.connection (i + 2)) := by
   simp [Q, Pi.single_apply]
 
 theorem Q_v (x y : TangentialFiber) : (Q x y).spinor = 0 := by
@@ -52,7 +52,7 @@ theorem Q_action (g : GaugeGroup) (x y : TangentialFiber) :
 
 theorem curl (w : Fin 3 → TangentialFiber) (i : Fin 3) :
     (∑ j, TangentialFiber.sym j (w j)).connection i =
-      (w (i+1)).connection (i+2) - (w (i+2)).connection (i+1) := by
+      (w (i + 1)).connection (i + 2) - (w (i + 2)).connection (i + 1) := by
   simp only [TangentialFiber.a_sum, Finset.sum_apply, TangentialFiber.a_sym, Pi.sub_apply,
     Pi.single_apply]
   rw [Fin.sum_univ_three]
@@ -74,8 +74,8 @@ theorem b_flat (t : TorusAngles) (u : TangentialTrace) (hf : Flat u) (y : Tor3) 
   apply TangentialFiber.ext
   · intro i
     rw [curl (fun j => nablaTangentialFiber t j a y), TangentialFiber.a_neg, Pi.neg_apply, Q_a]
-    let j := i+1
-    let k := i+2
+    let j := i + 1
+    let k := i + 2
     simp only [nablaTangentialFiber, d, TangentialFiber.a_add, Pi.add_apply,
       TangentialFiber.a_adjoint]
     simp only [a, TangentialTrace.sub_apply, referenceTrace_apply, TangentialFiber.a_sub,

@@ -62,7 +62,7 @@ lemma drilledTorus_local (i : ι) {x} (b : x ∈ solid) : L.e i x ∈
 
 omit [Finite ι] [Finite κ] in
 lemma drilledTorus_compose :
-   (L.compose W).drilledTorus=L.drilledTorus ∪ ⋃i,L.e i '' (W i).drilledTorus:=by
+   (L.compose W).drilledTorus = L.drilledTorus ∪ ⋃i,L.e i '' (W i).drilledTorus:=by
  apply Subset.antisymm
  · intro y a
    by_cases k : y ∈⋃i, interiorImage (L.e i)

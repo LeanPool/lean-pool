@@ -58,6 +58,7 @@ private theorem radius_exists (t : TorusAngles) : ∃ r, IsSliceRadius t r := by
   obtain ⟨r, hr, h⟩ := Metric.eventually_nhds_iff.mp he
   exact ⟨r, hr, δ, hgap, fun i v hv => (h (by simpa using hv) i).le⟩
 
+/-- The slice radius is `(radius_exists t).choose`. -/
 public def sliceRadius (t : TorusAngles) : ℝ :=
   (radius_exists t).choose
 
@@ -106,7 +107,7 @@ private def mat (u : TangentialTrace) (i : Fin 3) (y : Tor3) : Mat := M i (u y)
 
 private theorem smooth (u : TangentialTrace) : Smooth 1 u := by
   rw [← TangentialTrace.eval_coeTrace]
-  have h : 1+2 < gaugeOrder+1 := by norm_num [gaugeOrder, baseOrder_eq]
+  have h : 1 + 2 < gaugeOrder + 1 := by norm_num [gaugeOrder, baseOrder_eq]
   simpa using! (Boundary.Trace.smooth_eval_joint (E := TangentialFiber) h).comp
     ((smooth_const (y := TangentialTrace.coeTrace u)).prodMk (smooth_id (X := Tor3)))
 
@@ -261,6 +262,7 @@ public noncomputable section
 namespace Yamabe.TorusCap
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Gauge Filter Topology
 
+/-- Slice radius defined by `BoundaryGauge.Slice.sliceRadius t`. -/
 def sliceRadius (t : TorusAngles) : ℝ := BoundaryGauge.Slice.sliceRadius t
 
 theorem sliceRadius_pos (t : TorusAngles) : 0 < sliceRadius t :=

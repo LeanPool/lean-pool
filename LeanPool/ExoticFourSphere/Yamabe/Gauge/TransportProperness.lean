@@ -35,7 +35,7 @@ variable {B : Bundle X SpinGaugeGroup} [Fact (B.Regular ⊤)] {m : ℕ} [HighOrd
 
 include E in
 omit [HasBoundaryCharts X ⊤] in
-private theorem reg (g : SobolevGaugeGroup B (m+1)) : B.SmoothBundleMap B 1 g.val :=
+private theorem reg (g : SobolevGaugeGroup B (m + 1)) : B.SmoothBundleMap B 1 g.val :=
   g.hSm (k := 1) (by have := high_order m; omega)
 
 private def sol (B : Bundle X SpinGaugeGroup) (m : ℕ)
@@ -67,7 +67,7 @@ private theorem bootstrap :
 
 private theorem estimate :
     Estimate (transport (configurationAction B m) SobolevGaugeGroup.matrix)
-      ((B.positiveSpinors.hom B.positiveSpinors).lower (m+1) m) := by
+      ((B.positiveSpinors.hom B.positiveSpinors).lower (m + 1) m) := by
   refine bootstrap.estimate ?_ ?_
   · intro x
     have hc : Continuous (fun u : SpinGaugeGroup => (SpinGaugeGroup.pos u).toContinuousLinearMap) :=
@@ -82,7 +82,7 @@ private theorem estimate :
 variable (B m) in
 public theorem configurationAction_good : (configurationAction B m).Regular := by
   obtain ⟨r, hr⟩ := exists_configurationAction_rep B m
-  obtain ⟨f, hf⟩ := SobolevGaugeGroup.exists_lower B (m+1) m (Nat.le_succ _)
+  obtain ⟨f, hf⟩ := SobolevGaugeGroup.exists_lower B (m + 1) m (Nat.le_succ _)
   refine estimate.good (SobolevGaugeGroup.isClosedEmbedding_matrix B _)
     (SobolevGaugeGroup.isClosedEmbedding_matrix B _)
     r ?_ (configurationAction_rep_good B m) (HasBumps.of_bump _)
@@ -93,7 +93,7 @@ public theorem configurationAction_good : (configurationAction B m).Regular := b
     SobolevGaugeGroup.matrix_apply, hf]
 
 public theorem configurationAction_unique [PreconnectedSpace X]
-    (x₀ : X) {g : SobolevGaugeGroup B (m+1)} {y : ConfigurationSpace B m}
+    (x₀ : X) {g : SobolevGaugeGroup B (m + 1)} {y : ConfigurationSpace B m}
     (h : (configurationAction B m).act g y = y) (hg : g x₀ = 1) :
     g = 1 :=
   SobolevGaugeGroup.val_injective (unique_stabilizer
@@ -103,7 +103,7 @@ public theorem configurationAction_unique [PreconnectedSpace X]
 public theorem lift_transport {c d : Configuration X} {u : X → SpinGaugeGroup}
     (hm : 20 ≤ m) (hc : SobolevConfig B m c) (hd : SobolevConfig B m d)
     (hu : B.SmoothBundleMap B 1 u) (hr : ∀ x, SpinGaugeGroup.rot (u x) = 1) (he : B.act B u c = d) :
-    ∃ g : SobolevGaugeGroup B (m+1), g.val = u := by
+    ∃ g : SobolevGaugeGroup B (m + 1), g.val = u := by
   have hs : sol B m (toConfigurationSpace B m c, toConfigurationSpace B m d) (fun x =>
     SpinGaugeGroup.pos (u x)) := by
     refine ⟨u, hu, hr, ?_, rfl⟩

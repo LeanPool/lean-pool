@@ -59,8 +59,10 @@ theorem dLie_splitWith (u : CoveringGaugeGroup) (X : Lie SO4) :
     have : (CoveringGaugeGroup.prG i).comp (diagonal 1) = SmoothGroupHom.fst _ _
       := by apply SmoothGroupHom.ext; intro; simp
     simpa using! DFunLike.congr_fun (congrArg SmoothGroupHom.dLie this) X
-  · have : CoveringGaugeGroup.lastG.comp (diagonal 1) = 1 := by apply SmoothGroupHom.ext; intro;
-    simp
+  · have : CoveringGaugeGroup.lastG.comp (diagonal 1) = 1 := by
+      apply SmoothGroupHom.ext
+      intro
+      simp
     simpa using! DFunLike.congr_fun (congrArg SmoothGroupHom.dLie this) X
 
 end Yamabe.Monopole.SpinGaugeGroup

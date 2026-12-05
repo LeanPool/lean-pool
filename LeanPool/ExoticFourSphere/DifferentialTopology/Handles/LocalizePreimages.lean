@@ -23,7 +23,9 @@ namespace DifferentialTopology.Handles
 variable {X : Type}
  [TopologicalSpace X]
 
+/-- Abbreviation for `(splitLastAxis 2).pole`. -/
 abbrev north : twoSphere := (splitLastAxis 2).pole
+/-- Abbreviation for `(splitLastAxis 2).reflect.pole`. -/
 abbrev south : twoSphere := (splitLastAxis 2).reflect.pole
 
 lemma north_ne_south : north ≠ south := by simpa [north, south] using (splitLastAxis
@@ -87,8 +89,8 @@ variable {b : X → ℝ} {f : X → twoSphere} {K : Set X}
 
 lemma isolate_preimages [SmoothRetract X]
     (k : IsCompact K)
-    (m : ∀ᶠ z in 𝓝ˢ K, ContinuousAt f z ∧ (f z=north ↔ z∈K)) :
-    ∃ g, Continuous g ∧ g=ᶠ[𝓝ˢ K] f ∧ ∀z,g z=north ↔ z∈K := by
+    (m : ∀ᶠ z in 𝓝ˢ K, ContinuousAt f z ∧ (f z = north ↔ z∈K)) :
+    ∃ g, Continuous g ∧ g=ᶠ[𝓝ˢ K] f ∧ ∀z,g z = north ↔ z∈K := by
  obtain ⟨b, v, u, e⟩ := exists_smooth_cutoff k (eventually_nhdsSet_iff_forall.mp m)
  let g z := collapseTowardPole (b z) (f z)
  have a : g =ᶠ[𝓝ˢ K] f := u.mono fun z t => by simp [g,t]
@@ -109,7 +111,8 @@ lemma isolate_preimages [SmoothRetract X]
    intro w
    exact (a.filter_mono (nhds_le_nhdsSet w)).eq_of_nhds.trans ((t x w).2.mpr w)
 
-def collapsePatch (b : X → ℝ) (f : X → twoSphere) (x : X) := collapseTowardPole (1-b x) (f x)
+/-- Collapse patch defined by `collapseTowardPole (1 - b x) (f x)`. -/
+def collapsePatch (b : X → ℝ) (f : X → twoSphere) (x : X) := collapseTowardPole (1 - b x) (f x)
 
 variable {x z : X}
 
@@ -125,7 +128,7 @@ lemma collapse_ne_north_of_one (u : b x = 1) : collapsePatch b f x ≠ north := 
  simpa [collapsePatch, u] using north_ne_south.symm
 
 lemma continuous_collapsePatch
-    (m : Continuous f) (u : ∀ᶠ z in 𝓝 x,b z=1)
+    (m : Continuous f) (u : ∀ᶠ z in 𝓝 x,b z = 1)
     (v : Continuous b)
     (w : ∀ z ∈ tsupport b, f z = north → z = x) :
     Continuous (collapsePatch b f) := by

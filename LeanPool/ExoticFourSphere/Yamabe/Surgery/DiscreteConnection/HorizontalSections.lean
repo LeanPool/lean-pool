@@ -32,9 +32,11 @@ def pull (A : X → X → G) (f : Y → X) : Y → Y → G := fun x y => A (f x)
 
 variable [TopologicalSpace X] [TopologicalSpace Y] [Group G]
 
+/-- The horizontal condition `∀ x ∈ s, ∀ᶠ y in 𝓝[s] x, p x * A x y = p y`. -/
 def Horizontal (A : X → X → G) (s : Set X) (p : X → G) : Prop :=
   ∀ x ∈ s, ∀ᶠ y in 𝓝[s] x, p x * A x y = p y
 
+/-- The flat condition `∀ x ∈ s, ∃ t ∈ 𝓝[s] x, ∃ p, Horizontal A t p`. -/
 def Flat (A : X → X → G) (s : Set X) : Prop :=
   ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, ∃ p, Horizontal A t p
 

@@ -64,6 +64,7 @@ theorem comm_h (f : F.Map G) (e : V ≤ U) (a : (F U).H) :
   rw [← RationalComplex.Hom.comp_h, ← RationalComplex.Hom.comp_h]
   rw [RationalComplex.Hom.ext ((G.res e).comp (f U)) ((f V).comp (F.res e)) (f.comm e)]
 
+/-- Composition is `(g U).comp (f U) comm e a := by simp [Map.comm]`. -/
 def comp (g : G.Map K) (f : F.Map G) : F.Map K where
   onSections U := (g U).comp (f U)
   comm e a := by simp [Map.comm]

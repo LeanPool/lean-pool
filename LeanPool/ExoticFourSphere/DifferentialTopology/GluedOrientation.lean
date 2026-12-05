@@ -23,6 +23,7 @@ variable {X Y E : Type}
  [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y]
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+/-- Abbreviation for `X → (E→L[ℝ] Ambient X) → ℤˣ`. -/
 abbrev FrameSign (X E : Type) [TopologicalSpace X] [SmoothRetract X] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E]:= X → (E→L[ℝ] Ambient X) → ℤˣ
 
@@ -42,7 +43,7 @@ variable {P : FrameSign X E} {x : X}
 
 lemma locallyStable_of_differential {f : X → Y} (a : LocalDiffeoAt f x)
     (b : Orientation Y E)
-    (h:∀ᶠu in 𝓝 x, ∀ A L, TangentFrame u A L → P u A=b.frameSign (f u) (differential f u ∘L A)):
+    (h:∀ᶠu in 𝓝 x, ∀ A L, TangentFrame u A L → P u A = b.frameSign (f u) (differential f u ∘L A)):
     LocallyStable P x := by
  constructor
  · intro A L v p q
@@ -168,6 +169,7 @@ lemma transition {w : H} (m : w ∈ e.target) (n : w ∈ p.target) :
    rw[comp_apply, (a.overlaps t o).mpr r, p.left_inv o]
  exact ⟨i.congrNear s, (orientationSign_congrNear _ _ s).trans t⟩
 
+/-- Abbreviation for `⟨X, e.symm⟩`. -/
 abbrev germ (e : OpenPartialHomeomorph X H) : SmoothChart H := ⟨X, e.symm⟩
 
 lemma compatible : (germ e).Compatible (germ p) :=

@@ -26,13 +26,16 @@ variable {X D : Type}
  [TopologicalSpace D]
 
 variable {I : Type}
+/-- Abbreviation for `Σ _ : I, D`. -/
 abbrev indexedCopies (I D : Type) := Σ _ : I, D
 
 open Classical
 
+/-- The select components given by `if x.1 ∈ s then f x.1 x.2 else f x.1 a`. -/
 def selectComponents (f : I → D → X) (a : D) (s : Finset I) (x : indexedCopies I D) :=
  if x.1 ∈ s then f x.1 x.2 else f x.1 a
 
+/-- The select component given by `if x.1 = i then x.2 else a`. -/
 def selectComponent (a : D) (i : I) (x : indexedCopies I D) :=
  if x.1 = i then x.2 else a
 

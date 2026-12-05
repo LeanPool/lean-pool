@@ -118,10 +118,10 @@ lemma scalarWedge_deg0_right (a : Alternating E ℝ m) (b : Alternating E ℝ 0)
   rw [scalarWedge_deg0_right_apply]
   exact mul_comm _ _
 
-lemma contract_scalarWedge (x : E) (a : Alternating E ℝ (m+1)) (b : Alternating E V (n+1)) :
+lemma contract_scalarWedge (x : E) (a : Alternating E ℝ (m + 1)) (b : Alternating E V (n + 1)) :
     contract x (scalarWedge a b :) =
       castDegree (Nat.succ_add m n).symm (scalarWedge (contract x a) b) +
-      (-1:ℝ)^(m+1) • scalarWedge a (contract x b) :=
+      (-1:ℝ)^(m + 1) • scalarWedge a (contract x b) :=
   contract_wedge x ρ a b
 
 lemma scalarWedge_one_one (a : Alternating E ℝ 1) (b : Alternating E V 1) (v : Fin 2 → E) :
@@ -129,19 +129,20 @@ lemma scalarWedge_one_one (a : Alternating E ℝ 1) (b : Alternating E V 1) (v :
       to1 a (v 0) • to1 b (v 1) - to1 a (v 1) • to1 b (v 0) :=
   wedge_one_one ρ a b v
 
+/-- Scalar wedge l defined by `wedgeL ρ`. -/
 @[expose] def scalarWedgeL : Alternating E ℝ m →L[ℝ] Alternating E V n →L[ℝ] Alternating E V
-  (m+n) := wedgeL ρ
+  (m + n) := wedgeL ρ
 
 @[simp] lemma scalarWedgeL_apply (a : Alternating E ℝ m) (b : Alternating E V n) :
     scalarWedgeL a b = scalarWedge a b := rfl
 
-lemma norm_scalarWedgeL_le : ‖scalarWedgeL (E := E) (V := V) (m := m) (n := n)‖ ≤ 2^(m+n) := by
+lemma norm_scalarWedgeL_le : ‖scalarWedgeL (E := E) (V := V) (m := m) (n := n)‖ ≤ 2^(m + n) := by
   unfold scalarWedgeL
   exact (norm_wedgeL_le _).trans (mul_le_of_le_one_right (by positivity)
     ContinuousLinearMap.opNorm_lsmul_le)
 
 lemma norm_scalarWedge_le (a : Alternating E ℝ m) (b : Alternating E V n) :
-    ‖scalarWedge a b‖ ≤ 2^(m+n) * ‖a‖ * ‖b‖ := by
+    ‖scalarWedge a b‖ ≤ 2^(m + n) * ‖a‖ * ‖b‖ := by
   refine ((scalarWedgeL (E := E) (V := V) (m := m) (n := n)).le_opNorm₂ a b).trans ?_
   gcongr
   exact norm_scalarWedgeL_le

@@ -18,8 +18,10 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Centered torus chart defined by `c (shiftedCircleParam z.1, shiftedCircleParam z.2)`. -/
 def centeredTorusChart (c : twoTorus → complexTwoSpace) (z : coordinatePlane) :
     complexTwoSpace := c (shiftedCircleParam z.1, shiftedCircleParam z.2)
+/-- Torus center defined by `centeredTorusChart c 0`. -/
 def torusCenter (c : twoTorus → complexTwoSpace) : complexTwoSpace := centeredTorusChart c 0
 def torusImage (c : twoTorus → complexTwoSpace) : Set complexTwoSpace :=
     centeredTorusChart c '' centeredSquare

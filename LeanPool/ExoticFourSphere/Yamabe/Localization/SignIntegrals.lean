@@ -150,8 +150,10 @@ variable (S : TestFields X V)
 def weightedExcess (r : X → ℝ) (ρ : ℝ) (x : X) :=
   r x * S.chi x ^ 8 * max 0 (S.reg x - ρ)
 
+/-- Weighted cutoff defined by `r x * S.orbitCutoff x ^ 4`. -/
 def weightedCutoff (r : X → ℝ) (x : X) := r x * S.orbitCutoff x ^ 4
 
+/-- The local bounds with `r_measurable`, `integrable`, `iK`, `integratedCutoffError`, `iR`. -/
 structure LocalBounds (C ρ ε e : ℝ) (K d r : X → ℝ) : Prop where
   action (x) : S.chi x * S.kineticDensity x ≤ K x
   cutoffError (x) : τ (S.chi x) ≤ d x

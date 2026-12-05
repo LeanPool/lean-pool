@@ -50,10 +50,12 @@ public lemma flow_zero (V : X → E) (x : X) : flow V (0,x) = x := by
 @[expose] public def field (x : X) : E :=
   Classical.epsilon (fun v => ∀ u, w x ![v,u] = -(diff a x u))
 
+/-- Hflow defined by `flow (field w a)`. -/
 @[expose] public def hflow : ℝ × X → X := flow (field w a)
 
 end Shear
 
+/-- Shear defined by `((z.1.1, z.1.2 + a z.2), Shear.hflow w a (z.1.1, z.2))`. -/
 @[expose] public def shear (w : X → Alternating E ℝ 2) (a : X → UnitAddCircle)
     (z : Collar X) : Collar X :=
   ((z.1.1, z.1.2 + a z.2), Shear.hflow w a (z.1.1, z.2))
@@ -63,7 +65,7 @@ public lemma shear_fst (w : X → Alternating E ℝ 2) (a : X → UnitAddCircle)
 
 public lemma shear_zero (w : X → Alternating E ℝ 2) (a : X → UnitAddCircle)
     (z : UnitAddCircle) (x : X) :
-    shear w a ((0,z),x) = ((0,z+a x),x) := by
+    shear w a ((0,z),x) = ((0,z + a x),x) := by
   simp [shear, Shear.hflow, Shear.flow_zero]
 
 end Yamabe.Surgery.ProductGeometry

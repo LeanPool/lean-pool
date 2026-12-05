@@ -72,7 +72,7 @@ variable [hB : Fact (B.Regular ⊤)]
 omit [MeasurableSpace X] [BorelSpace X] in
 public theorem monopoleMap_index (hq : q.RegularBackground B.rotationBundle) :
     Degree.FredholmEquation
-      (configurationAction B (gaugeOrder+1)) (outputRepresentation B gaugeOrder) (monopoleMap B
+      (configurationAction B (gaugeOrder + 1)) (outputRepresentation B gaugeOrder) (monopoleMap B
         q gaugeOrder) (monopoleIndex q B) := by
   rw [monopoleIndex, dite_eq_left hB]
   exact monopoleMap_fredholm hq
@@ -88,15 +88,15 @@ public theorem restricted_monopoleMap_index (hq : q.RegularBackground B.rotation
 
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] in
 private theorem preservesOrientation_iff (g : X → SpinGaugeGroup) :
-    PreservesOrientation q B g ↔ ∀ h : SobolevGaugeGroup B (gaugeOrder+2), h.val = g →
-      Degree.PreservesOrientation (configurationAction B (gaugeOrder+1)) (outputRepresentation B
+    PreservesOrientation q B g ↔ ∀ h : SobolevGaugeGroup B (gaugeOrder + 2), h.val = g →
+      Degree.PreservesOrientation (configurationAction B (gaugeOrder + 1)) (outputRepresentation B
         gaugeOrder) (monopoleMap B q gaugeOrder) h := by
   rw [PreservesOrientation, dite_eq_left hB]
 
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] in
-public theorem preservesOrientation_iff_monopoleMap (g : SobolevGaugeGroup B (gaugeOrder+2)) :
+public theorem preservesOrientation_iff_monopoleMap (g : SobolevGaugeGroup B (gaugeOrder + 2)) :
     PreservesOrientation q B g.val ↔
-      Degree.PreservesOrientation (configurationAction B (gaugeOrder+1)) (outputRepresentation B
+      Degree.PreservesOrientation (configurationAction B (gaugeOrder + 1)) (outputRepresentation B
         gaugeOrder) (monopoleMap B q gaugeOrder) g := by
   rw [preservesOrientation_iff]
   exact ⟨fun hp => hp g rfl, fun hp h he => (SobolevGaugeGroup.val_injective he).symm ▸ hp⟩
@@ -119,8 +119,8 @@ character is locally constant.
 private lemma pos_iff_sobolev (hq : q.RegularBackground B.rotationBundle)
     (hS : IsOpenGaugeCondition B S) :
     (∀ g, B.Gauge B ⊤ g → g ∈ S → PreservesOrientation q B g) ↔
-      ∀ g : SobolevGaugeGroup B (gaugeOrder+2), g.val ∈ S →
-        Degree.PreservesOrientation (configurationAction B (gaugeOrder+1)) (outputRepresentation
+      ∀ g : SobolevGaugeGroup B (gaugeOrder + 2), g.val ∈ S →
+        Degree.PreservesOrientation (configurationAction B (gaugeOrder + 1)) (outputRepresentation
           B gaugeOrder) (monopoleMap B q gaugeOrder) g := by
   constructor
   · intro hp
@@ -139,7 +139,7 @@ private lemma pos_iff_sobolev (hq : q.RegularBackground B.rotationBundle)
 omit [MeasurableSpace X] [BorelSpace X] in
 public theorem orientable_of_preservesOrientation (hq : q.RegularBackground B.rotationBundle)
     (hp : ∀ g, B.Gauge B ⊤ g → PreservesOrientation q B g) :
-    Degree.Orientable (configurationAction B (gaugeOrder+1)) (outputRepresentation B gaugeOrder)
+    Degree.Orientable (configurationAction B (gaugeOrder + 1)) (outputRepresentation B gaugeOrder)
       (monopoleMap B q gaugeOrder) := by
   intro g
   exact (pos_iff_sobolev hq (IsOpenGaugeCondition.univ B)).mp (fun g hg _ => hp g hg) g trivial
@@ -148,17 +148,17 @@ omit [MeasurableSpace X] [BorelSpace X] in
 private lemma integral_iff_sobolev (hq : q.RegularBackground B.rotationBundle)
     (hS : IsOpenGaugeCondition B S) :
     HasIntegralCount q B S ↔ monopoleIndex q B = 0 ∧
-      ∀ g : SobolevGaugeGroup B (gaugeOrder+2), g.val ∈ S →
-        Degree.PreservesOrientation (configurationAction B (gaugeOrder+1)) (outputRepresentation
+      ∀ g : SobolevGaugeGroup B (gaugeOrder + 2), g.val ∈ S →
+        Degree.PreservesOrientation (configurationAction B (gaugeOrder + 1)) (outputRepresentation
           B gaugeOrder) (monopoleMap B q gaugeOrder) g := by
   rw [integrality_iff, pos_iff_sobolev hq hS]
 
 omit [MeasurableSpace X] [BorelSpace X] in
 public theorem integrality_iff_monopoleMap (hq : q.RegularBackground B.rotationBundle) :
     HasIntegralCount q B univ ↔
-      Degree.FredholmEquation (configurationAction B (gaugeOrder+1)) (outputRepresentation B
+      Degree.FredholmEquation (configurationAction B (gaugeOrder + 1)) (outputRepresentation B
         gaugeOrder) (monopoleMap B q gaugeOrder) 0 ∧
-      Degree.Orientable (configurationAction B (gaugeOrder+1)) (outputRepresentation B
+      Degree.Orientable (configurationAction B (gaugeOrder + 1)) (outputRepresentation B
         gaugeOrder) (monopoleMap B q gaugeOrder) := by
   rw [integral_iff_sobolev hq (IsOpenGaugeCondition.univ B)]
   constructor
@@ -210,7 +210,7 @@ public theorem count?_eq_raw (hq : q.RegularBackground B.rotationBundle)
 private def fullIso (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] (q : Equation X) :
     Degree.EquationIso (cutConfigurationAction B univ) (cutOutputRepresentation B univ)
       (monopoleMap B q gaugeOrder)
-      (configurationAction B (gaugeOrder+1)) (outputRepresentation B gaugeOrder) (monopoleMap B
+      (configurationAction B (gaugeOrder + 1)) (outputRepresentation B gaugeOrder) (monopoleMap B
         q gaugeOrder) where
   groupHom := OpenSubgroup.inclG _
   inverseHom := (SmoothGroupHom.id _).codRestrictOpen _ (fun _ =>
@@ -234,7 +234,7 @@ private theorem restricted_isolatedLocus (hq : q.RegularBackground B.rotationBun
 omit [MeasurableSpace X] [BorelSpace X] in
 public theorem monopole_isolatedLocus (hq : q.RegularBackground B.rotationBundle)
     (hI : IsolatedLocus q B univ W) :
-    Degree.IsolatedLocus (configurationAction B (gaugeOrder+1)) (monopoleMap B q gaugeOrder)
+    Degree.IsolatedLocus (configurationAction B (gaugeOrder + 1)) (monopoleMap B q gaugeOrder)
       (sobolevLocus q B univ W) :=
   ((fullIso B q).isolatedLocus_iff (fun _ => .rfl)).mp
     (restricted_isolatedLocus hq (IsOpenGaugeCondition.univ _) hI)
@@ -244,7 +244,7 @@ public theorem count_eq_monopoleMap (hq : q.RegularBackground B.rotationBundle)
     (hi : HasIntegralCount q B univ)
     (hI : IsolatedLocus q B univ W) :
     count q B univ W = Degree.absoluteDegree
-      (configurationAction B (gaugeOrder+1)) (outputRepresentation B gaugeOrder) (monopoleMap B
+      (configurationAction B (gaugeOrder + 1)) (outputRepresentation B gaugeOrder) (monopoleMap B
         q gaugeOrder) (sobolevLocus q B univ W) := by
   rw [count_eq_raw hi]
   have hu := IsOpenGaugeCondition.univ B
@@ -261,7 +261,7 @@ variable {T : Type} [TopologicalSpace T] [Space T] [FirstCountableTopology T]
 
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] [FirstCountableTopology T] in
 private theorem familyC [Fact (B.Regular ⊤)] (hf : Equation.RegularFamily B.rotationBundle f)
-    (s : Set T) (t : s) (x : ConfigurationSpace B (gaugeOrder+1)) :
+    (s : Set T) (t : s) (x : ConfigurationSpace B (gaugeOrder + 1)) :
     Degree.SmoothFamilyAt (fun r : s => monopoleMap B (f r) gaugeOrder) t x :=
   Degree.SmoothFamilyAt.comp_param (f := fun r : T => monopoleMap B (f r) gaugeOrder)
     (.of_smooth (smooth_Q B gaugeOrder hf)) continuous_subtype_val.continuousAt
@@ -401,13 +401,13 @@ public theorem count_two (hB : B.Regular ⊤) (hq : q.RegularBackground B.rotati
   obtain ⟨h, hg, hpos, hact⟩ := hm
   have hz' : SolutionSet q B z' := hact ▸ hz.act hq rfl hg
 
-  let g : SobolevGaugeGroup B (gaugeOrder+2) := SobolevGaugeGroup.mk h
+  let g : SobolevGaugeGroup B (gaugeOrder + 2) := SobolevGaugeGroup.mk h
     (SobolevGaugeGroup.sobolevGauge_of_smooth B _ hg.rotationBundle (hg.of_le
     le_top).smoothBundleMap)
-  let a := configurationAction B (gaugeOrder+1)
+  let a := configurationAction B (gaugeOrder + 1)
   let b := outputRepresentation B gaugeOrder
-  let x := toConfigurationSpace B (gaugeOrder+1) z
-  let y := toConfigurationSpace B (gaugeOrder+1) z'
+  let x := toConfigurationSpace B (gaugeOrder + 1) z
+  let y := toConfigurationSpace B (gaugeOrder + 1) z'
   have ex : configuration x = z := config_toConfigurationSpace (sobolevConfig_of_xSm hz.1)
   have ey : configuration y = z' := config_toConfigurationSpace (sobolevConfig_of_xSm hz'.1)
   have act : a.act g x = y := by
@@ -420,7 +420,7 @@ public theorem count_two (hB : B.Regular ⊤) (hq : q.RegularBackground B.rotati
   rw [count_eq_raw hi]
   obtain ⟨hf, hp⟩ := (integrality_iff_raw hq hS).mp hi
   refine degree_two_orbits (u := a.lin g) (v := b.lin g) (w := Lie.Ad (SobolevGaugeGroup B
-    (gaugeOrder+2)) g)
+    (gaugeOrder + 2)) g)
     hf hp (hI.sobolev_isolatedLocus hq hS) hx hy ?_ ?_ ?_ ?_ ?_
   · -- the cut orbits are distinct by regularity of transporting gauges
     intro e
@@ -539,7 +539,7 @@ public theorem count_iso
 
   -- Compatibility of the gauge condition in the larger, Sobolev group follows by density.
   have hs : ∀ g, g ∈ cutSubgroup B S ↔ e.groupHom g ∈ cutSubgroup B' S' := by
-    let k : SobolevGaugeGroup B (gaugeOrder+2) ≃ₜ SobolevGaugeGroup B' (gaugeOrder+2) :=
+    let k : SobolevGaugeGroup B (gaugeOrder + 2) ≃ₜ SobolevGaugeGroup B' (gaugeOrder + 2) :=
       { toFun := e.groupHom
         invFun := e.inverseHom
         left_inv := e.left_inv

@@ -74,9 +74,12 @@ end FramedSurface
 
 namespace TowerStage
 variable {m : StageType} (r : TowerStage m) {p q : ScaledDisk} {V : Set complexTwoSpace}
+/-- Abbreviation for `{i : r.surface.Outlet // IsFreeFactor m i.2}`. -/
 abbrev Outlet := {i : r.surface.Outlet // IsFreeFactor m i.2}
 
+/-- Outlet circle defined by `r.surface.outgoingBoundary i.1`. -/
 def outletCircle (i : r.Outlet) : FramedCircle := r.surface.outgoingBoundary i.1
+/-- Support defined by `r.surface.image ∪ r.capInteriors`. -/
 def support := r.surface.image ∪ r.capInteriors
 lemma body : r.surface.image ⊆ r.support := subset_union_left
 lemma inlet_subset : r.surface.attachingBoundary.support ⊆ r.support :=

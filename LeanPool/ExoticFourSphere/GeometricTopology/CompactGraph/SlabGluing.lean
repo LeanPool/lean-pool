@@ -47,6 +47,7 @@ end CompactGraph
 namespace CubicalShelling
 variable {X Y : Type}[TopologicalSpace X][TopologicalSpace Y][CubicalPartition
   X][CubicalPartition Y]
+/-- Abbreviation for `CompactGraph p.s q.s`. -/
 abbrev Correspondence (p : EncodedSet X) (q : EncodedSet Y) := CompactGraph p.s q.s
 -- type abbrev?
 lemma agrees_of_match {u u' u'': EncodedSet X} {v v' v'': EncodedSet Y} {p : Correspondence u v}
@@ -72,6 +73,7 @@ def identifySeam : Correspondence seam squareBoundary :=
 
 -- vertical product with identity on an edge cup (or vertex)
 variable {U V : EncodedSet planePair}
+/-- Product identification defined by `j.prod (CompactGraph.refl c)`. -/
 def productIdentification {U : EncodedSet planePair} {p : EncodedSet Plane}
     (j : Correspondence U p) (q : EncodedSet Plane) (c : IsCompact q.s) :
     Correspondence (U ×ⁿ q) (p ×ⁿ q) :=
@@ -159,6 +161,7 @@ lemma agrees_top {r} {f : Correspondence secondEndFace square}
 /-- Whole thing including both torus handles is (as abstract 3-space) a solid torus.
    Posture uses left-right coordinate. -/
 structure RelativeIdentification where
+  /-- Graph of `RelativeIdentification`, of type `Correspondence filledComplement solidTorus`. -/
   graph : Correspondence filledComplement solidTorus
   boundary_fixed (w) : w ∈ torusBoundary.s → graph.rel (outerEmbedding w) w
   preserves_angle {z w} (e : graph.rel z w) : w.2.1 = z.2.1 ∧ (|z.2.1| ≠ 1 → w.2 = z.2)

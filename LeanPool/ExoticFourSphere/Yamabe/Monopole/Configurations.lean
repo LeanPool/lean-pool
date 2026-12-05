@@ -57,13 +57,16 @@ def SmoothConfigWithin (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : Configura
   B.adjointGaugeBundle.SmoothConnectionWithin n z.A s x ∧ B.positiveSpinors.SmoothSectionWithin
     n z.v s x
 
+/-- The smooth config at condition `B.SmoothConfigWithin n z Set.univ x`. -/
 def SmoothConfigAt (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : Configuration X) (x : X) : Prop :=
   B.SmoothConfigWithin n z Set.univ x
 
+/-- The condition `∀ x ∈ s, B.SmoothConfigWithin n z s x`. -/
 def SmoothConfigOn (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : Configuration X) (s : Set X)
   : Prop :=
   ∀ x ∈ s, B.SmoothConfigWithin n z s x
 
+/-- The smooth config condition `∀ x, B.SmoothConfigAt n z x`. -/
 def SmoothConfig (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (z : Configuration X) : Prop :=
   ∀ x, B.SmoothConfigAt n z x
 

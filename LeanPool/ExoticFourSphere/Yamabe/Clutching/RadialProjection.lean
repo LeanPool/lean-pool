@@ -47,6 +47,10 @@ theorem homotopic_mul {f₀ f₁ g₀ g₁ : C(X, S)} (hf : f₀.Homotopic f₁)
     fun x => congrArg₂ (· * ·) (F.map_zero_left x) (G.map_zero_left x),
     fun x => congrArg₂ (· * ·) (F.map_one_left x) (G.map_one_left x)⟩⟩
 
+/--
+The radially homotopic condition
+`∃ h : C(X, S), (∀ x, (h x : ℍ) = ‖f x‖⁻¹ • f x) ∧ h.Homotopic g`.
+-/
 @[expose] def RadiallyHomotopic (f : X → ℍ) (g : C(X, S)) : Prop :=
   ∃ h : C(X, S), (∀ x, (h x : ℍ) = ‖f x‖⁻¹ • f x) ∧ h.Homotopic g
 

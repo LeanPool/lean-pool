@@ -117,7 +117,7 @@ theorem actWithin_add :
     add_right_comm]
 
 theorem actWithin_sub_actWithin :
-    B.actWithin C k z s - B.actWithin C k z' s = Configuration.linAct k (z-z') := by
+    B.actWithin C k z s - B.actWithin C k z' s = Configuration.linAct k (z - z') := by
   rw [B.actWithin_eq_linAct_add C k z s, B.actWithin_eq_linAct_add C k z' s,
     Configuration.linAct_sub,
     add_sub_add_right_eq_sub]
@@ -130,7 +130,7 @@ theorem actWithin_eq {z z' : Configuration X} {x : X} (h : z x = z' x) :
 theorem act_add : B.act C k (z + z') = B.act C k z + Configuration.linAct k z' :=
   B.actWithin_add _ _ _ _ _
 
-theorem act_sub_act : B.act C k z - B.act C k z' = Configuration.linAct k (z-z') :=
+theorem act_sub_act : B.act C k z - B.act C k z' = Configuration.linAct k (z - z') :=
   B.actWithin_sub_actWithin _ _ _ _ _
 
 end Manifolds.Bundle

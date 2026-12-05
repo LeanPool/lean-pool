@@ -31,17 +31,23 @@ No demand yet on the widths any of these profiles will occupy and *in particular
 assumption. -/
 structure ReplacementStep (H : InvariantCondition) (p : TorusParametrization)
     (U : Set ComplexPlanePair) (n : ℕ) where
+  /-- V of `ReplacementStep`, of type `Set ComplexPlanePair`. -/
   V : Set ComplexPlanePair
+  /-- Lo of `ReplacementStep`, of type `ℝ`. -/
   lo : ℝ
+  /-- Hi of `ReplacementStep`, of type `ℝ`. -/
   hi : ℝ
-  pos : 0<lo
-  inner : lo<hi
+  pos : 0 < lo
+  inner : lo < hi
   top : hi ≤ 1
+  /-- Index of `ReplacementStep`, of type `Type`. -/
   Index : Type
   [fin : Finite Index]
+  /-- Cut of `ReplacementStep`, of type `Cut (p.scale hi (pos.trans inner) top) Index`. -/
   cut : Cut (p.scale hi (pos.trans inner) top) Index
   exterior_subset_attachment : cut.K \ U ⊆ attachingImage (p.scale hi (pos.trans inner) top)
   iterated : IteratedCut n cut
+  /-- Child of `ReplacementStep`, of type `Index → Set ComplexPlanePair`. -/
   child : Index → Set ComplexPlanePair
   ready Index : ReplacementSupport cut.K U H (cut.childEmbeddings Index) (child Index)
   disjoint_children : Pairwise (Disjoint on child)
@@ -64,7 +70,7 @@ theorem exists_replacement (δ : ℝ) (w : 0<δ)
    (Ioi_mem_nhds (by simpa [div_lt_iff₀ R] using x.inner))).and ((j _ (isClosed_closure (s :=
      x.V)).isOpen_compl x.closure_disjoint.symm.le_compl_right).and self_mem_nhdsWithin)).exists
  -- self_mem s<1
- obtain ⟨t, h, L⟩ := exists_between (show s<1 from l)
+ obtain ⟨t, h, L⟩ := exists_between (show s < 1 from l)
  obtain ⟨y, a', b⟩ := exists_between L
  let I : HeightInterval := ⟨t, y, a'⟩
  let a : RadiusProfile I := {
@@ -96,7 +102,7 @@ theorem exists_replacement (δ : ℝ) (w : 0<δ)
     (x.ready i).exists_embedding S o T; exact ⟨A, h, v, t.mono_right p'.patch_subset⟩ }
   disjoint_supports := x.disjoint_children }
  refine ⟨⟨_, _, G, x.lo, x.pos, ?_, _, x.region_subset, x.admissible,?_, x.admissible_inner⟩⟩
- · change x.lo<x.hi*t; exact (div_lt_iff₀ R).mp (m.trans h) |>.trans_le (mul_comm ..).le
+ · change x.lo < x.hi*t; exact (div_lt_iff₀ R).mp (m.trans h) |>.trans_le (mul_comm ..).le
  refine disjoint_union_right.mpr ⟨Disjoint.mono subset_closure g disjoint_compl_right,
    disjoint_iUnion_right.mpr x.disjoint_child⟩
 

@@ -188,13 +188,14 @@ theorem coord_pull (f : C(X, Fin n → ℝ)) (g : C(Y, X)) :
 
 theorem coord_zero (f : C(X, Fin 0 → ℝ)) : coord f = 1 := by simp [coord]
 
-@[expose] def head (f : C(X, Fin (n +1) → ℝ)) : C(X,ℝ) :=
+/-- The head is `(ContinuousMap.eval 0).comp f`. -/
+@[expose] def head (f : C(X, Fin (n + 1) → ℝ)) : C(X,ℝ) :=
   (ContinuousMap.eval 0).comp f
 
-@[expose] def tail (f : C(X, Fin (n +1) → ℝ)) : C(X, Fin n → ℝ) :=
+@[expose] def tail (f : C(X, Fin (n + 1) → ℝ)) : C(X, Fin n → ℝ) :=
   ContinuousMap.pi fun i => (ContinuousMap.eval i.succ).comp f
 
-theorem coord_succ (f : C(X, Fin (n +1) → ℝ)) :
+theorem coord_succ (f : C(X, Fin (n + 1) → ℝ)) :
     coord f = cochainComplex.pull (head f) edge * coord (tail f) := by
   rw [coord, List.ofFn_succ, List.prod_cons, coord]
   rfl
@@ -241,7 +242,7 @@ theorem coord_scale (f g : C(X, Fin n → ℝ))
         Fin.prod_univ_succ, smul_mul_smul_comm]
 
 theorem coord_add (f : C(X, Fin n → ℝ)) (g : C(X, Fin m → ℝ))
-    (p : C(X, Fin (n +m) → ℝ))
+    (p : C(X, Fin (n + m) → ℝ))
     (hf : ∀ x i, p x (Fin.castAdd m i) = f x i)
     (hg : ∀ x i, p x (Fin.natAdd n i) = g x i) :
     coord p = coord f * coord g := by
@@ -264,6 +265,7 @@ theorem coord_add (f : C(X, Fin n → ℝ)) (g : C(X, Fin m → ℝ))
 theorem vec_apply (b : Basis (Fin n) ℝ E) (f : C(X, E)) (x : X) :
     vec b f x = b.equivFun (f x) := rfl
 
+/-- Signed coord defined by `(o /ₛ LinearOrientation.basis b) • coord (vec b f)`. -/
 @[expose] def signedCoord (o : LinearOrientation E) (b : Basis (Fin n) ℝ E) (f : C(X, E))
   : cochainComplex X :=
   (o /ₛ LinearOrientation.basis b) • coord (vec b f)

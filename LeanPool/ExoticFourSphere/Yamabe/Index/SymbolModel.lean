@@ -29,8 +29,11 @@ open Monopole
 structure SymbolModel (E F : Type)
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] where
+  /-- Source action of `SymbolModel`, of type `Sp1 → (E ≃L[ℝ] E)`. -/
   sourceAction : Sp1 → (E ≃L[ℝ] E)
+  /-- Target action of `SymbolModel`, of type `Sp1 → (F ≃L[ℝ] F)`. -/
   targetAction : Sp1 → (F ≃L[ℝ] F)
+  /-- Symbol of `SymbolModel`, of type `Rn 4 → E →L[ℝ] F`. -/
   symbol : Rn 4 → E →L[ℝ] F
 
 namespace SymbolModel

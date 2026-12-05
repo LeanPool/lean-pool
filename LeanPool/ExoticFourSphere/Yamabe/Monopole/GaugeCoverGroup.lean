@@ -77,6 +77,7 @@ instance : SmoothGroup UniversalGaugeCover where
     have a : Smooth ⊤ (fun x : ℝ => -x) := .of_contDiff (by fun_prop)
     exact smooth_iff.mpr ⟨fun i => (smooth_pr i).ginv, a.comp smooth_last⟩
 
+/-- Pr g defined by `⟨pr i, smooth_pr i⟩`. -/
 def prG (i : Fin 3) : UniversalGaugeCover →G Sp1 := ⟨pr i, smooth_pr i⟩
 @[simp] theorem prG_apply (i : Fin 3) (g : UniversalGaugeCover) : prG i g = pr i g := rfl
 
@@ -118,7 +119,7 @@ theorem ex_lg : ∀ᶠ g in 𝓝 1, ex (lg g) = g := by
   field_simp
 
 theorem ex_add_smul (r t : ℝ) (x : GaugeAlgebra) :
-    ex ((r+t) • x) = ex (r • x) * ex (t • x) := by
+    ex ((r + t) • x) = ex (r • x) * ex (t • x) := by
   apply ext
   · intro i; exact Lie.exp_add_smul Sp1 r t (GaugeAlgebra.pr i x)
   · simp only [last_mul, ex, last_mk, add_smul, map_add, add_div]

@@ -38,10 +38,12 @@ namespace Yamabe.Gauge
 local notation "T" => UnitAddTorus (Fin 3)
 local notation "M" => Spinor →L[ℝ] Spinor
 
+/-- Abbreviation for `(Spinor.gauge g).toContinuousLinearMap`. -/
 abbrev GaugeTrace.rep (g : GaugeGroup) : M := (Spinor.gauge g).toContinuousLinearMap
 
 /-- Boundary gauge transformations at `H^(m-1/2)`. Use at high `m`. -/
 structure GaugeTrace (m : ℕ) where
+  /-- Underlying function of `GaugeTrace`, of type `T → GaugeGroup`. -/
   toFun : T → GaugeGroup
   isTrace : IsTrace m (fun y => GaugeTrace.rep (toFun y))
 
@@ -145,6 +147,7 @@ instance : One (GaugeTrace m) := ⟨ofSmooth m (fun _ => 1) smooth_const⟩
 lemma one_apply (y : T) : (1 : GaugeTrace m) y = 1 := rfl
 
 open Classical in
+/-- The pack given by `if hg : IsTrace m (fun y => rep (g y)) then ⟨g, hg⟩ else 1`. -/
 def pack (m : ℕ) [HighOrder m] (g : T → GaugeGroup) : GaugeTrace m :=
   if hg : IsTrace m (fun y => rep (g y)) then ⟨g, hg⟩ else 1
 
@@ -250,6 +253,7 @@ lemma continuous (g : GaugeTrace m) : Continuous g := g.smooth_one.continuous
 lemma continuous_apply : Continuous (fun z : GaugeTrace m × T => z.1 z.2) :=
   (smooth_apply (k := 0) (by have := high_order m; omega)).continuous
 
+/-- Toprod complex defined by `⟨g, g.continuous⟩`. -/
 def toprodComplex (g : GaugeTrace m) : C(T, GaugeGroup) := ⟨g, g.continuous⟩
 
 /-! ## Lie group -/
@@ -263,6 +267,7 @@ lemma plotA_exp (x : Trace m GaugeAlgebra) :
 lemma plotA_log : TraceFamilyAt ⊤ m (fun g : GaugeTrace m => fun y => Lie.log GaugeGroup (g y)) 1 :=
   plotA_map _ _ (fun _ => Lie.smoothAt_log GaugeGroup)
 
+/-- The local log used in `GaugeTrace`, with type `Trace m GaugeAlgebra`. -/
 def localLog (g : GaugeTrace m) : Trace m GaugeAlgebra :=
   Trace.pack m (fun y => Lie.log GaugeGroup (g y))
 

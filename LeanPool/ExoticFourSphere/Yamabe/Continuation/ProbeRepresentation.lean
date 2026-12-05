@@ -50,6 +50,7 @@ def ad : AuxiliaryFiber →L[ℝ] GaugeAlgebra :=
 def pos : AuxiliaryFiber →L[ℝ] Spinor :=
   ContinuousLinearMap.snd .. |>.comp equiv.toContinuousLinearMap
 
+/-- Tri defined by `Spinor.tri.comp pos`. -/
 def tri : AuxiliaryFiber →L[ℝ] Spinor := Spinor.tri.comp pos
 
 theorem tri_apply (u : AuxiliaryFiber) : tri u = Spinor.tri (pos u) := by rfl
@@ -82,10 +83,12 @@ namespace ProbeTuple
 
 variable {ι : Type}
 
+/-- Get defined by `WithLp.ofLp v i`. -/
 def get (v : ProbeTuple ι) (i : ι) : AuxiliaryFiber := WithLp.ofLp v i
 
 instance : CoeFun (ProbeTuple ι) (fun _ => ι → AuxiliaryFiber) := ⟨get⟩
 
+/-- Constructor defined by `WithLp.toLp 2 u`. -/
 def mk (u : ι → AuxiliaryFiber) : ProbeTuple ι := WithLp.toLp 2 u
 
 @[simp] theorem mk_apply (u : ι → AuxiliaryFiber) (i : ι) : mk u i = u i := by rfl
@@ -110,11 +113,11 @@ instance : CompleteSpace (ProbeTuple ι) := by infer_instance
 
 @[simp] theorem zero_apply (i : ι) : (0 : ProbeTuple ι) i = 0 := by rfl
 
-@[simp] theorem add_apply (v w : ProbeTuple ι) (i : ι) : (v+w) i = v i + w i := by rfl
+@[simp] theorem add_apply (v w : ProbeTuple ι) (i : ι) : (v + w) i = v i + w i := by rfl
 
 @[simp] theorem neg_apply (v : ProbeTuple ι) (i : ι) : (-v) i = -v i := by rfl
 
-@[simp] theorem sub_apply (v w : ProbeTuple ι) (i : ι) : (v-w) i = v i - w i := by rfl
+@[simp] theorem sub_apply (v w : ProbeTuple ι) (i : ι) : (v - w) i = v i - w i := by rfl
 
 @[simp] theorem smul_apply (r : ℝ) (v : ProbeTuple ι) (i : ι) : (r • v) i = r • v i := by rfl
 
@@ -167,8 +170,10 @@ abbrev InputFiber := DualityComponents GaugeAlgebra × Spinor
 abbrev inRep : SpinGaugeGroup →G (InputFiber ≃L[ℝ] InputFiber) :=
     SpinGaugeGroup.selfDual.prodGL SpinGaugeGroup.pos
 
+/-- Abbreviation for `SpinGaugeGroup.out`. -/
 abbrev outRep : SpinGaugeGroup →G (EquationFiber ≃L[ℝ] EquationFiber) := SpinGaugeGroup.out
 
+/-- Abbreviation for `SpinGaugeGroup.pos.prodGL (manyRep ι)`. -/
 abbrev finishRep (ι : Type) [Fintype ι] :
     SpinGaugeGroup →G ((Spinor × ProbeTuple ι) ≃L[ℝ] (Spinor × ProbeTuple ι)) :=
   SpinGaugeGroup.pos.prodGL (manyRep ι)

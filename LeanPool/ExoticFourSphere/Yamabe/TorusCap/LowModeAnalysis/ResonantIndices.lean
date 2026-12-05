@@ -23,6 +23,7 @@ namespace ExoticFourSphere
 namespace Yamabe.TorusCap.LowModeAnalysis
 open Yamabe.Monopole LowModes Chambers Filter Topology
 
+/-- The mode test with `axial`, `transverse`, `spin`. -/
 inductive ModeTest
 | axial (a : Axis)
 | transverse (a : Axis)
@@ -60,8 +61,9 @@ def Keep (c : Chamber) (t : TorusAngles) : ModeTest → Prop
 /-- Resonant defined by `i.char t.diag = 1`. -/
 def Resonant (i : ModeTest) (t : TorusAngles) : Prop := i.char t.diag = 1
 
+/-- The nearby condition `∀ i : ModeTest, i.Resonant t ↔ i.Resonant r ∧ i.weight (t - r) = 0`. -/
 def Nearby (r t : TorusAngles) : Prop :=
-  ∀ i : ModeTest, i.Resonant t ↔ i.Resonant r ∧ i.weight (t-r) = 0
+  ∀ i : ModeTest, i.Resonant t ↔ i.Resonant r ∧ i.weight (t - r) = 0
 
 theorem eventually_nearby (r : TorusAngles) : ∀ᶠ t in 𝓝 r, Nearby r t := by
   filter_upwards [Signs.eventually_axes r, Signs.eventually_res r] with t ha hw
@@ -76,7 +78,7 @@ theorem eventually_nearby (r : TorusAngles) : ∀ᶠ t in 𝓝 r, Nearby r t := 
 theorem keep_displacement {c : Chamber} {r t : TorusAngles} (hr : r ∈ c.cell) (ht : t ∈ c.cell)
     {i : ModeTest} (hi : i.Resonant r) :
     i.Keep c r ↔
-      0 < i.shift (t-r) ∨ (i.weight (t-r) = 0 ∧ i.Keep c t) := by
+      0 < i.shift (t - r) ∨ (i.weight (t - r) = 0 ∧ i.Keep c t) := by
   have aux (x : ℝ) (P Q : Prop) (h : P ↔ x < 0 ∨ (x = 0 ∧ Q)) :
       ¬ P ↔ 0 < x ∨ (x = 0 ∧ ¬ Q) := by
     rw [h]
@@ -87,10 +89,10 @@ theorem keep_displacement {c : Chamber} {r t : TorusAngles} (hr : r ∈ c.cell) 
   cases i with
   | axial a => simp [Keep, shift]
   | transverse a =>
-      exact aux (a.eval (t-r)) _ _
+      exact aux (a.eval (t - r)) _ _
         (Signs.lows_displacement hr.1 ht.1 (mem_axes.mpr hi))
   | spin j =>
-      exact aux (j.eval (t-r)) _ _
+      exact aux (j.eval (t - r)) _ _
         (Signs.minus_displacement hr ht (TorusAngles.mem_res_iff.mpr hi))
 
 end ModeTest

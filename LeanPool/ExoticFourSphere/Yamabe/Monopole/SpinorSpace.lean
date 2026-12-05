@@ -105,6 +105,7 @@ theorem finrank : Module.finrank ℂ Spinor = 20 := by
 theorem finrank_real : Module.finrank ℝ Spinor = 40 := by
   rw [← Module.finrank_mul_finrank ℝ ℂ, finrank, Complex.finrank_real_complex]
 
+/-- The basis is `(EuclideanSpace.basisFun Weight ℂ).map vec.symm`. -/
 def basis : OrthonormalBasis Weight ℂ Spinor :=
   (EuclideanSpace.basisFun Weight ℂ).map vec.symm
 

@@ -23,6 +23,7 @@ namespace HandleSites
 variable (T : HandleSites) (a : ScaledDisk → HandleSites)
 -- T specifies the sites where the smaller surfaces are inserted.
 
+/-- Nested sites defined by `⋃p ∈ T.sites, p.compose '' (a p).sites`. -/
 def nestedSites := ⋃p ∈ T.sites, p.compose '' (a p).sites
 
 lemma inside_compose {p q} (i : q ∈ (a p).sites) :
@@ -98,9 +99,11 @@ lemma compatible_assembledSites (i : p ∈ T.sites) : (a p).CompatibleSites (T.a
  sitesMapTo _ := T.continuousInto a i
  contained _ w := (T.mem_assembled_puncturedPlane_iff a i w.1).mpr w.2
 
+/-- Base image defined by `(T.assemble a).planeInclusion ''`. -/
 def baseImage : Set (T.assemble a).ambientSurface := (T.assemble a).planeInclusion ''
   T.puncturedDisk
 
+/-- The insert surface is `(a p).inclusion (T.assemble a) p`. -/
 def insertSurface (p : ScaledDisk) : (a p).ambientSurface → (T.assemble a).ambientSurface :=
     (a p).inclusion (T.assemble a) p
 def insertedImage (p : ScaledDisk) : Set (T.assemble a).ambientSurface :=

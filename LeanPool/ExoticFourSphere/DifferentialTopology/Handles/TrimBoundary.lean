@@ -24,6 +24,7 @@ def zeroSectionOver (C : HandleSites) (A : Set ℂ) : Set (C.ambientSurface × �
 end HandleSites
 
 namespace FramedSurface
+/-- The local sheet model with `fits`, `chart`, `frameLoop`, `boundaryMatches`, `fixed`. -/
 structure LocalSheetModel (t : FramedSurface) (z : ScaledDisk) (f : ambientSelfMap)
     (A : Set complexTwoSpace)
     (w : t.sites.ambientSurface × ℂ → complexTwoSpace) : Prop where
@@ -113,10 +114,14 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Boundary annulus defined by `f '' zeroSlice (closedUnitAnnulus s)`. -/
 def boundaryAnnulus (f : ambientSelfMap) (s : ℝ) := f '' zeroSlice (closedUnitAnnulus s)
 
+/--
+The boundary restriction with `pos`, `le_one`, `diffeoOn`, `initialBoundary`, `finalBoundary`.
+-/
 structure Tower.BoundaryRestriction (x y : Tower) (f : ambientSelfMap) (s : ℝ) : Prop where
-   pos : 0<s
+   pos : 0 < s
    le_one : s ≤ 1
    diffeoOn : DiffeoOn f (zeroSlice (closedUnitAnnulus s))
    initialBoundary : SameBoundaryGerm x.attachingBoundary.chart f
@@ -125,22 +130,23 @@ structure Tower.BoundaryRestriction (x y : Tower) (f : ambientSelfMap) (s : ℝ)
    disjoint : Disjoint y.interiorSupport (boundaryAnnulus f s)
 
 variable {s : ℝ}
-def ScaledDisk.centered (d : 0<s) : ScaledDisk := ⟨0, s, d⟩
+/-- Centered defined by `⟨0, s, d⟩`. -/
+def ScaledDisk.centered (d : 0 < s) : ScaledDisk := ⟨0, s, d⟩
 lemma ScaledDisk.validScales_rescaled (d : 0<s) : (centered d).extendNormal = radialScaling s := by
   ext x <;> simp [extendNormal, parametrize, centered, radialScaling_eq]
-lemma ScaledDisk.closedDisk_centered (d : 0<s) : (centered d).closedDisk = Handles.closedDisk s
+lemma ScaledDisk.closedDisk_centered (d : 0 < s) : (centered d).closedDisk = Handles.closedDisk s
   := by
   ext x
   rw[closedDisk, mem_image_iff, mem_closedUnitDisk_iff, closedDisk_mem]
   simp [inverse, parametrize, centered, abs_of_pos d]
   rw[inv_mul_le_iff₀ d, mul_one]
 
-lemma mem_trimmedDisk (d : 0<s) (u : s ≤ 1) :
+lemma mem_trimmedDisk (d : 0 < s) (u : s ≤ 1) :
    MapsTo (radialScaling s) attachingCircle (zeroSlice (closedUnitAnnulus s)) := by
    rintro _ ⟨x, rfl⟩
    exact scaledCircle_zeroSlice ⟨le_rfl, u⟩ d.le _
 
-lemma small_line (d : 0<s) {x : complexTwoSpace} (m : x ∈ zeroSlice (closedUnitAnnulus s))
+lemma small_line (d : 0 < s) {x : complexTwoSpace} (m : x ∈ zeroSlice (closedUnitAnnulus s))
     (n :‖x.1‖ ≤ s) : x ∈ radialScaling s '' attachingCircle := by
  refine ⟨radialScaling s⁻¹ x, attachingCircle_iff.mpr ⟨?_, m.2⟩, radialScaling_rinv d.ne' _⟩
  rw[radialScaling_eq]
@@ -194,12 +200,13 @@ lemma trimmed_cover {y : C.ambientSurface × ℂ} (v : y ∈ C.zeroSection) :
 end HandleSites
 namespace Tower
 variable {m : StageType} {r : TowerStage m} {h : r.Outlet → Tower} {f : ambientSelfMap}
+/-- The condition `∀ l, x.HasLevels l → y.HasLevels l`. -/
 def PreservesLevels (x y : Tower) : Prop :=∀ l, x.HasLevels l → y.HasLevels l
 
 lemma shrink
    (u : (attach r h).Admissible)
    (v : SameBoundaryGerm r.surface.attachingBoundary.chart f)
-   (d : 0<s) (l : s ≤ 1)
+   (d : 0 < s) (l : s ≤ 1)
    (c : r.surface.sites.FitsInside (ScaledDisk.centered d))
    (e :∀ z ∈ closedUnitAnnulus s, z ∈ r.surface.sites.puncturedDisk ∧
      r.surface.sites.planeInclusion z ∉ r.surface.sites.handles)
@@ -256,6 +263,7 @@ lemma shrink
    exact z ⟨_, h₂, w.eqOn_attachingCircle h₂⟩
  exact disjoint_left.mp (dis_upperStages r h u) (maps m) a
 
+/-- Is terminal defined by `x.HasLevels []`. -/
 def IsTerminal (x : Tower) : Prop := x.HasLevels []
 
 lemma Admissible.trim {x : Tower} (a : x.Admissible) (b :¬x.IsTerminal)
@@ -275,7 +283,7 @@ lemma Admissible.trim {x : Tower} (a : x.Admissible) (b :¬x.IsTerminal)
       self_mem_nhdsWithin,
       r.surface.sites.trimmed_margin.filter_mono nhdsWithin_le_nhds,
       n.filter_mono nhdsWithin_le_nhds]
-    with z u (d : z<1) e p
+    with z u (d : z < 1) e p
     exact shrink a h u.1 d.le (u.2 u.1) e p
 
 end Tower

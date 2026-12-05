@@ -63,7 +63,7 @@ public theorem SphereThickening.nonempty (h : SphereThickening n X) : Nonempty X
 
 private theorem chart (a : sphereEucl n) :
     Nonempty (({a}ᶜ : Set (sphereEucl n)) ≃ₜ Rn n) := by
-  have : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n+1))) = n+1) := ⟨by simp⟩
+  have : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) := ⟨by simp⟩
   have h := (stereographic' n a).toHomeomorphSourceTarget
   rw [stereographic'_source, stereographic'_target] at h
   exact ⟨h.trans (Homeomorph.Set.univ _)⟩
@@ -107,7 +107,7 @@ public theorem SphereThickening.cover_zero (h : SphereThickening 0 X) :
   obtain ⟨u, v, hu, hv, huv, cu, cv, D, _, _, ⟨e⟩⟩ := cover_sphereThickening h
   exact ⟨u, v, hu, hv, huv, cu, cv, ⟨fun x => (e x).1.2 (Subsingleton.elim _ _)⟩⟩
 
-public theorem SphereThickening.cover_succ (h : SphereThickening (n+1) X) :
+public theorem SphereThickening.cover_succ (h : SphereThickening (n + 1) X) :
     ∃ u v : Set X, IsOpen u ∧ IsOpen v ∧ u ∪ v = univ ∧
       ContractibleSpace u ∧ ContractibleSpace v ∧ SphereThickening n ↥(u ∩ v) := by
   obtain ⟨u, v, hu, hv, huv, cu, cv, D, _, _, ⟨e⟩⟩ := cover_sphereThickening h
@@ -142,17 +142,17 @@ variable {p : C(X, F)} {u v : Set X} {s : H X}
 
 private theorem SphereBasis.inj (h : SphereBasis n p s) : Function.Injective (H.pull p) := by
   intro a b hab
-  exact sub_eq_zero.mp (h.ker (a := a-b) (b := 0) (by simp [hab])).1
+  exact sub_eq_zero.mp (h.ker (a := a - b) (b := 0) (by simp [hab])).1
 
 public theorem SphereBasis.span_on (h : SphereBasis n p s) {k : ℤ} {x : H X}
     (hx : (cochainComplex X).ClassHasDegree k x) :
-    ∃ a b, (cochainComplex F).ClassHasDegree k a ∧ (cochainComplex F).ClassHasDegree (k-n) b ∧
+    ∃ a b, (cochainComplex F).ClassHasDegree k a ∧ (cochainComplex F).ClassHasDegree (k - n) b ∧
       H.pull p a + s * H.pull p b = x := by
   obtain ⟨a, b, rfl⟩ := h.span x
-  have m := H.π_π_mul n (k-n) s (H.pull p b)
+  have m := H.π_π_mul n (k - n) s (H.pull p b)
   rw [add_sub_cancel, h.deg.eq] at m
   refine ⟨_, _, (cochainComplex F).classHasDegree_π k a, (cochainComplex F).classHasDegree_π
-    (k-n) b, Eq.trans ?_ hx.eq⟩
+    (k - n) b, Eq.trans ?_ hx.eq⟩
   rw [map_add, m, H.π_pull, H.π_pull]
 
 private theorem trivial_empty [IsEmpty X] : Subsingleton (H X) := by
@@ -197,7 +197,7 @@ private theorem frame_succ [NormalSpace X] (c : Cover u v)
     (hu : Function.Bijective (H.pull (p.comp (incl u))))
     (hv : Function.Bijective (H.pull (p.comp (incl v))))
     {t : H ↥(u ∩ v)} (hw : SphereBasis n (p.comp (incl (u ∩ v))) t) :
-    SphereBasis (n+1) p (c.δ t) := by
+    SphereBasis (n + 1) p (c.δ t) := by
   let W := H.pull (p.comp (incl (u ∩ v)))
   have wl (x) : H.pull (L u v) (H.pull (p.comp (incl u)) x) = W x := (H.pull_comp ..).symm
   have wr (x) : H.pull (R u v) (H.pull (p.comp (incl v)) x) = W x := (H.pull_comp ..).symm
@@ -228,7 +228,7 @@ private theorem frame_succ [NormalSpace X] (c : Cover u v)
     obtain ⟨m, rfl⟩ := hu.2 l
     obtain ⟨k, rfl⟩ := hv.2 r
     rw [wl, wr] at hlr
-    have ek : W (k-m) + t * W b = 0 := by rw [← hlr, ← map_sub, ← map_add]; simp
+    have ek : W (k - m) + t * W b = 0 := by rw [← hlr, ← map_sub, ← map_add]; simp
     exact ⟨rfl, (hw.ker ek).2⟩
 
 /-- Homotopy invariance input. -/

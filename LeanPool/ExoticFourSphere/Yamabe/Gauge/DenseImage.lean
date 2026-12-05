@@ -188,7 +188,7 @@ theorem fredholm_estimate (L : E →L[ℝ] F)
   calc
     ‖x‖ ≤ ‖x - y‖ + ‖y‖ := norm_le_norm_sub_add _ _
     _ ≤ B * ‖w (x - y)‖ + A * ‖L x‖ :=
-      add_le_add (hker ⟨x-y, by change L _ = 0; rw [map_sub, hLy, sub_self]⟩) hy'
+      add_le_add (hker ⟨x - y, by change L _ = 0; rw [map_sub, hLy, sub_self]⟩) hy'
     _ ≤ B * (‖w x‖ + ‖w‖ * (A * ‖L x‖)) + A * ‖L x‖ := by
       rw [map_sub]
       apply add_le_add_left

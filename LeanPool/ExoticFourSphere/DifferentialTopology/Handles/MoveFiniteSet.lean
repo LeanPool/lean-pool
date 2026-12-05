@@ -46,7 +46,7 @@ theorem ambientIsotopy_finite {X : Type}[TopologicalSpace X][SmoothRetract X]
    exact r1.fixed_outside _ (fun m => m.2 (mem_image_of_mem _ s))
 
 lemma ScaledDisk.exists_radius_doubleDisk_subset {z : ℂ} {U} (h : U ∈ 𝓝 z) :
-   ∀ᶠr in 𝓝 (0:ℝ),∀q:ScaledDisk,q.center=z → q.radius≤r → q.doubleDisk⊆U:=by
+   ∀ᶠr in 𝓝 (0:ℝ),∀q:ScaledDisk,q.center = z → q.radius ≤ r → q.doubleDisk⊆U:=by
  obtain ⟨e, i, t⟩ := Metric.mem_nhds_iff.mp h
  filter_upwards [eventually_lt_nhds (half_pos i)] with r m
  rintro q rfl s _ ⟨x, g, rfl⟩
@@ -81,7 +81,7 @@ lemma exists_handleSites_with_small_radii {s : Set I} (k : s.Finite) {z : I → 
   ∀ᶠr in 𝓝 (0:ℝ),∀b:I→ScaledDisk,(∀j∈s,(b j).center=z j∧(b j).radius≤r)→∃C:HandleSites,C.sites=b
     '' s:=by
  obtain ⟨U, o, v⟩ := exists_pairwiseDisjoint_point_neighborhoods k i
- have h:∀ᶠr in 𝓝 (0:ℝ),∀j∈s,∀p:ScaledDisk,p.center=z j→p.radius≤r→p.doubleDisk⊆U j∩ball 0 1:=
+ have h:∀ᶠr in 𝓝 (0:ℝ),∀j∈s,∀p:ScaledDisk,p.center = z j→p.radius ≤ r→p.doubleDisk⊆U j∩ball 0 1:=
     (eventually_all_finite k).mpr fun j a => ScaledDisk.exists_radius_doubleDisk_subset
       (inter_mem (o _ a) (isOpen_ball.mem_nhds (m a)))
  filter_upwards [h] with r a b y
@@ -113,7 +113,7 @@ lemma exists_handleSites_indexed_by {s : Set I} (k : s.Finite) [Nonempty I] :
     rw[m _ u, m _ v] at e
     exact congrArg Subtype.val (inj (y.injective (Subtype.ext e)))
 
- obtain ⟨r,a,t⟩:=((show ∀ᶠr in 𝓝[>] (0:ℝ),0<r from self_mem_nhdsWithin).and
+ obtain ⟨r,a,t⟩:=((show ∀ᶠr in 𝓝[>] (0:ℝ),0 < r from self_mem_nhdsWithin).and
     (nhdsWithin_le_nhds (exists_handleSites_with_small_radii k n (fun _ u =>
       m _ u ▸ (y _).property)))).exists
  let f (x : I) : ScaledDisk := ⟨z x, r, a⟩

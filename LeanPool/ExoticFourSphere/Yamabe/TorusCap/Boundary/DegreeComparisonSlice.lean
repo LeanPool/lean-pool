@@ -53,8 +53,11 @@ with gauge redundancy precisely `w.K`. The predicate `small` in the application
 means "in the slice and sufficiently close to the center in sup norm".
 No smallness of derivatives is required. -/
 structure Slice (r : BoundaryTarget w) (row : p.TraceSpace → r.Target) where
+  /-- Center of `Slice`, of type `p.TraceSpace`. -/
   center : p.TraceSpace
+  /-- Projection of `Slice`, of type `p.TraceSpace →L[ℝ] r.Target`. -/
   proj : p.TraceSpace →L[ℝ] r.Target
+  /-- Small of `Slice`, of type `p.TraceSpace → Prop`. -/
   small : p.TraceSpace → Prop
   row_eq : ∀ u, row u = proj (u - center)
   valid : r.Valid row

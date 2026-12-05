@@ -22,13 +22,16 @@ namespace GeometricTopology
 open TorusSubdivision InvarianceOfDomain
 
 structure TorusReplacement (ι : Type) where
+  /-- E of `TorusReplacement`, of type `ι → OpenSolidTorus → OpenSolidTorus`. -/
   e : ι → OpenSolidTorus → OpenSolidTorus
   mapsTo_interior (i) : MapsTo (e i) solid (interior solid)
   inj (i) : InjOn (e i) solid
   cont (i) : ContinuousOn (e i) solid
   disjoint_images : Pairwise (Disjoint on fun i => e i '' solid)
 
+/-- Solid image defined by `f '' solid`. -/
 def solidImage (f : OpenSolidTorus → OpenSolidTorus) := f '' solid
+/-- Interior image defined by `f '' interior solid`. -/
 def interiorImage (f : OpenSolidTorus → OpenSolidTorus) := f '' interior solid
 
 variable {ι : Type} [Finite ι]
@@ -40,6 +43,7 @@ lemma interior_solidImage : interior (solidImage (p.e i)) = interiorImage (p.e i
     interior_image_of_injOn euclideanAt_openSolidTorus euclideanAt_openSolidTorus solid_compact
       (p.cont i) (p.inj i)
 
+/-- Drilled torus defined by `solid \ ⋃i, interiorImage (p.e i)`. -/
 def drilledTorus := solid \ ⋃i, interiorImage (p.e i)
 omit [Finite ι] in
 lemma drilledTorus_compact : IsCompact p.drilledTorus :=
@@ -116,6 +120,7 @@ lemma halveRadius_inj : Injective halveRadius := by
 
 namespace TorusReplacement
 
+/-- Radial contraction defined by `Prod.map halveRadius id`. -/
 def radialContraction : OpenSolidTorus → OpenSolidTorus := Prod.map halveRadius id
 
 lemma radialContraction_solid (x) : radialContraction x ∈ solid :=
@@ -150,6 +155,7 @@ lemma restrictedChart_apply (i : ι) (x : OpenSolidTorus) (h : x ∈ solid) :
 
 /-- inner parameter ball for narrowed cage -/
 def inner : Set OpenSolidTorus := closedBall 0 (1/2) ×ˢ univ
+/-- The subset of `x` satisfying `‖x.1‖ ∈ Icc (1/2) 1`. -/
 def annularCollar : Set OpenSolidTorus := {x|‖x.1‖ ∈ Icc (1/2) 1}
 
 @[simp] lemma mem_inner (x) : x ∈ inner ↔ ‖x.1‖ ≤ 1/2 := by simp [inner]

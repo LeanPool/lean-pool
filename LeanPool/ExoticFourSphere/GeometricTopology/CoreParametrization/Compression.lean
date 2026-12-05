@@ -22,10 +22,12 @@ namespace GeometricTopology
 
 open TorusSubdivision _root_.ExoticFourSphere.GeometricTopology.Shrinking TorusCompression
 
-def rescaleRectangle (r s : ℝ) : Plane := (4*r-3, s)
+/-- Rescale rectangle defined by `(4*r - 3, s)`. -/
+def rescaleRectangle (r s : ℝ) : Plane := (4*r - 3, s)
 
 /-- The cylinder family filling each weakening's attaching curve. -/
 structure CoreParametrization (e : OpenSolidTorus → OpenSolidTorus) where
+  /-- Tube of `CoreParametrization`, of type `ProductThreeSpace → OpenSolidTorus`. -/
   tube : ProductThreeSpace → OpenSolidTorus
   cont : ContinuousOn tube (closedUnitBall ProductThreeSpace)
   inj : InjOn tube (closedUnitBall ProductThreeSpace)
@@ -51,8 +53,11 @@ theorem of_postcomposition {f g : OpenSolidTorus → OpenSolidTorus}
          [j.1, j.2]) l)
     rw[comp_apply, h.agrees_on_annulus j l y, k a]; rfl⟩
 
+/-- The subset of `x` satisfying `‖x.1‖ ≤ 5/8 ∧ x.2 = 0`. -/
 def coreDisk : Set PlaneProduct := {x | ‖x.1‖ ≤ 5/8 ∧ x.2 = 0}
+/-- The subset of `x` satisfying `‖x.1‖ ∈ Icc (5/8) (7/8) ∧ ‖x.2‖ ≤ 1/2`. -/
 def outerShell : Set PlaneProduct := {x| ‖x.1‖ ∈ Icc (5/8) (7/8) ∧ ‖x.2‖ ≤ 1/2}
+/-- The subset of `x` satisfying `x.val ∈ coreDisk ∪ outerShell`. -/
 def plugRegion : Set (Ball PlaneProduct) := {x|x.val ∈ coreDisk ∪ outerShell}
 
 lemma plug_subset_openBall : coreDisk ∪ outerShell ⊆ ball 0 1 := fun _ u => mem_ball_zero_iff.mpr <|
@@ -81,6 +86,7 @@ lemma profile : PluggedTorus.Profile plugRegion (5/8) := by
  · exact Or.inl ⟨s.trans x.1, by rw[v, x.2]; simp⟩
  exact Or.inr ⟨⟨d, s.trans x.1.2⟩, w.trans x.2⟩
 
+/-- Height interval defined by `⟨-(1/2), 1/2, by norm_num⟩`. -/
 def heightInterval : HeightInterval := ⟨-(1/2), 1/2, by norm_num⟩
 
 /-- lift tube over an independent height -/
@@ -101,6 +107,7 @@ lemma injOn_extendedChart : InjOn h.extendedChart (closedUnitBall PlaneProduct) 
  have t := congrArg Prod.snd k; rcases Prod.ext_iff.mp u with ⟨a,
    b⟩; exact Prod.ext a (Prod.ext b t)
 
+/-- Plug chart defined by `(closedUnitBall PlaneProduct).domRestrict h.extendedChart`. -/
 def plugChart := (closedUnitBall PlaneProduct).domRestrict h.extendedChart
 
 lemma isEmbedding_plugChart : IsEmbedding h.plugChart :=
@@ -127,7 +134,7 @@ lemma image_outerShell : h.extendedChart '' outerShell =
  · rintro _ ⟨⟨v, w⟩, d, rfl⟩
    let r :=‖v‖
    have k : r ∈ Icc (5/8 : ℝ) (7/8) := d.1
-   have p : 0<r := by linarith[k.1]
+   have p : 0 < r := by linarith[k.1]
    let z : SquareBoundary := boundaryEquivSphere.symm (RadialCoordinates.direction (show v ≠ 0
      from norm_pos_iff.mp p))
    have u : v = r • circlePoint z := RadialCoordinates.show_dir (norm_pos_iff.mp p)
@@ -141,7 +148,7 @@ lemma image_outerShell : h.extendedChart '' outerShell =
     rfl⟩
  rintro ⟨_, t⟩ ⟨⟨⟨⟨a, s⟩, y⟩, i, rfl⟩, v⟩
  have l : |a| ≤ 1/2 ∧ |s| ≤ 1/2 := max_le_iff.mp ((TorusReplacement.mem_inner _).mp i)
- let r := (a+3)/4
+ let r := (a + 3)/4
 
  have p : r ∈ Icc (5/8 : ℝ) (7/8) := by
    unfold r; constructor<;>linarith[(abs_le.mp l.1).1, (abs_le.mp l.1).2]
@@ -151,7 +158,7 @@ lemma image_outerShell : h.extendedChart '' outerShell =
  unfold extendedChart; dsimp
  rw [h.agrees_on_annulus (by constructor <;> linarith[p.1, p.2]) (by linarith[l.2])]
  unfold rescaleRectangle
- rw [show 4*r-3 = a by unfold r; ring]
+ rw [show 4*r - 3 = a by unfold r; ring]
 
 variable {ι : Type}[Finite ι]
 

@@ -39,7 +39,7 @@ namespace GradedForm
 
 @[expose] def alternatingUncurry (f : E → GradedForm E V) : (n : ℕ) → (Fin n → E) → V
   | 0, _ => 0
-  | n+1, v => ∑ i : Fin (n+1), (-1 : ℝ)^i.val • f (v i) n (i.removeNth v)
+  | n + 1, v => ∑ i : Fin (n + 1), (-1 : ℝ)^i.val • f (v i) n (i.removeNth v)
 
 /-- `a` equals the alternatized uncurry of `f`. -/
 @[expose] def IsAlternatingUncurry (f : E → GradedForm E V) (a : GradedForm E V) : Prop :=
@@ -56,13 +56,13 @@ lemma alternatingUncurry_add (f g : E → GradedForm E V) (v : Fin n → E) :
       + alternatingUncurry g n v := by
   cases n <;> simp [alternatingUncurry, smul_add, Finset.sum_add_distrib]
 
-private lemma remove_cons {A : Type*} (x : A) (v : Fin (n+1) → A) (i : Fin (n+1)) :
-    i.succ.removeNth (Fin.cons x v : Fin (n+2) → A) = Fin.cons x (i.removeNth v) := by
+private lemma remove_cons {A : Type*} (x : A) (v : Fin (n + 1) → A) (i : Fin (n + 1)) :
+    i.succ.removeNth (Fin.cons x v : Fin (n + 2) → A) = Fin.cons x (i.removeNth v) := by
   funext j
   cases j using Fin.cases <;> simp [Fin.removeNth]
 
 lemma alternatingUncurry_cons (f : E → GradedForm E V) (x : E) (v : Fin n → E) :
-    alternatingUncurry f (n+1) (Fin.cons x v) =
+    alternatingUncurry f (n + 1) (Fin.cons x v) =
       f x n v - alternatingUncurry (fun y => contract x (f y)) n v := by
   cases n with
   | zero => simp [alternatingUncurry]
@@ -135,8 +135,8 @@ namespace Alternating
 open ContinuousAlternatingMap
 local notation "AU" => ContinuousAlternatingMap.alternatizeUncurryFin
 
-lemma alternatingUncurry_apply (f : E →L[ℝ] Alternating E V n) (v : Fin (n+1) → E) :
-    AU f v = ∑ i : Fin (n+1), (-1 : ℝ)^i.val • f (v i) (i.removeNth v) := by
+lemma alternatingUncurry_apply (f : E →L[ℝ] Alternating E V n) (v : Fin (n + 1) → E) :
+    AU f v = ∑ i : Fin (n + 1), (-1 : ℝ)^i.val • f (v i) (i.removeNth v) := by
   rw [alternatizeUncurryFin_apply]
   apply Finset.sum_congr rfl
   intro i _
@@ -180,7 +180,7 @@ lemma alternatingUncurry_wedge_right (B : U →L[ℝ] V →L[ℝ] W) (a : Altern
   simpa only [GradedForm.parity_mix, GradedForm.wedge_smul_left] using (isAlternatingUncurry
     f).wedge_right B (toGraded a)
 
-lemma contract_alternatingUncurry (x : E) (f : E →L[ℝ] Alternating E V (n+1)) :
+lemma contract_alternatingUncurry (x : E) (f : E →L[ℝ] Alternating E V (n + 1)) :
     contract x (AU f) = f x - AU (contractL x ∘L f) := by
   rw [eq_sub_iff_add_eq, add_comm (contract x (AU f)), ← eq_sub_iff_add_eq]
   apply ext_toGraded
@@ -218,16 +218,16 @@ lemma alternatingUncurry_map (A : E →L[ℝ] U →L[ℝ] V) (a : Alternating E 
   rfl
 
 lemma wedge_one_left_apply (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U 1) (b : Alternating E V n)
-    (v : Fin (n+1) → E) :
+    (v : Fin (n + 1) → E) :
     castDegree (Nat.add_comm 1 n) (wedge B a b) v =
-      ∑ i : Fin (n+1), (-1:ℝ)^i.val • B (to1 a (v i)) (b (i.removeNth v)) := by
+      ∑ i : Fin (n + 1), (-1:ℝ)^i.val • B (to1 a (v i)) (b (i.removeNth v)) := by
   rw [wedge_one_left, castDegree_castDegree, castDegree_rfl, alternatingUncurry_apply]
   rfl
 
 lemma wedge_one_right_apply (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U n) (b : Alternating E V 1)
-    (v : Fin (n+1) → E) :
+    (v : Fin (n + 1) → E) :
     wedge B a b v =
-      ∑ i : Fin (n+1), (-1:ℝ)^(n+i.val) • B (a (i.removeNth v)) (to1 b (v i)) := by
+      ∑ i : Fin (n + 1), (-1:ℝ)^(n + i.val) • B (a (i.removeNth v)) (to1 b (v i)) := by
   rw [wedge_comm, ContinuousAlternatingMap.smul_apply, wedge_one_left_apply,
     Finset.smul_sum]
   simp only [Nat.mul_one, pow_add, mul_smul, ContinuousLinearMap.flip_apply]

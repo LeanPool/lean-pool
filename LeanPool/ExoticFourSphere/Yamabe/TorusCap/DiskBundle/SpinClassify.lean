@@ -39,6 +39,7 @@ section
 variable {X : Type} [TopologicalSpace X] [Space X]
   {E : Type} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- The is iso with `sm`, `gauge`. -/
 structure IsIso (A B : Connection X GaugeGroup) (g : X → GaugeGroup) : Prop where
   sm : Smooth ⊤ g
   gauge : Bundle.gauge 1 1 g A = B
@@ -81,6 +82,7 @@ theorem path (h : IsIso A B f) (hA : (1 : Bundle X GaugeGroup).SmoothConnection 
 end IsIso
 end
 
+/-- The is flat with `connection_smooth`, `curvature`. -/
 structure IsFlat (A : Connection DiskBundle GaugeGroup) : Prop where
   connection_smooth : (1 : Bundle DiskBundle GaugeGroup).SmoothConnection ⊤ A
   curvature : (1 : Bundle DiskBundle GaugeGroup).curvature A = 0

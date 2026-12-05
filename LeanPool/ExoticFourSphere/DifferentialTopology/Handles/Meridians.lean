@@ -71,7 +71,7 @@ lemma exists_regular_trivialMeridian_neighborhood {g : FramedCircle}
       h.tendsto (Ioi_mem_nhds (a := 0) (by simp))] with y d t
    rw[comp_apply, d]
    simp only [zeroSlice, mem_prod, χ, comp_apply, mem_ofPred_eq,
-     outletCorner_norm (show 0<1-(-y).2.re from t),
+     outletCorner_norm (show 0 < 1-(-y).2.re from t),
       show (outletCorner (-y)).2 = toComplex (-y).1.im (-y).2.im from rfl]
    simp [closedTransverseHalfPlane, Complex.ext_iff, and_comm, and_assoc]
  have e : (g.chart ∘ χ) 0 = g.circle halfTurn := congr_arg g.chart z

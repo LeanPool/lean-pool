@@ -21,11 +21,14 @@ namespace DifferentialTopology.Handles
 /-- Short, outer end removed. -/
 def halfOpenAnnulus (s : ℝ) : Set complexTwoSpace := zeroSlice (closedUnitAnnulus s) \
   attachingCircle
+/-- Outer collar defined by `f '' halfOpenAnnulus s`. -/
 def outerCollar (f : ambientSelfMap) (s : ℝ) := f '' halfOpenAnnulus s
 variable {f : ambientSelfMap} {s : ℝ} {x : complexTwoSpace}
 
+/-- Open annulus defined by `zeroSlice {z|s<‖z‖ ∧ ‖z‖<1}`. -/
 def openAnnulus (s : ℝ) : Set complexTwoSpace := zeroSlice {z|s<‖z‖ ∧ ‖z‖<1}
-def inwardRadialMap (z : unitCircle × ℝ) : complexTwoSpace := scaledCircle (1-z.2) z.1
+/-- Inward radial map defined by `scaledCircle (1 - z.2) z.1`. -/
+def inwardRadialMap (z : unitCircle × ℝ) : complexTwoSpace := scaledCircle (1 - z.2) z.1
 
 lemma openAnnulus_sub : openAnnulus s ⊆ zeroSlice (closedUnitAnnulus s) :=
     zeroSlice_mono fun _ i => ⟨i.1.le, i.2.le⟩
@@ -33,7 +36,7 @@ lemma halfOpenAnnulus_mem : x ∈ halfOpenAnnulus s ↔ (s ≤‖x.1‖ ∧ ‖x
  simp only[halfOpenAnnulus, Set.mem_sdiff, attachingCircle_iff, zeroSlice, mem_prod,
    mem_singleton_iff, closedUnitAnnulus, mem_ofPred_eq]; grind
 
-lemma onto_openAnnulus (h : 0<s) : openAnnulus s = inwardRadialMap '' cylinderOver (Ioo 0 (1-s))
+lemma onto_openAnnulus (h : 0 < s) : openAnnulus s = inwardRadialMap '' cylinderOver (Ioo 0 (1 - s))
   := by
  ext x
  constructor
@@ -41,32 +44,32 @@ lemma onto_openAnnulus (h : 0<s) : openAnnulus s = inwardRadialMap '' cylinderOv
    exact ⟨(radialDirection x.1, 1-‖x.1‖), ⟨trivial, by simp; constructor<;>linarith⟩,
       Prod.ext (by simp[inwardRadialMap, scaledCircle, radialScaling_eq, circleInPlane,
         scale_radialDirection]) e.symm⟩
- rintro ⟨z, ⟨-, (m : z.2 ∈ Ioo 0 (1-s))⟩, rfl⟩
+ rintro ⟨z, ⟨-, (m : z.2 ∈ Ioo 0 (1 - s))⟩, rfl⟩
  have l := m.1
  have n := m.2
- have := abs_of_pos (show 0<1-z.2 by linarith)
+ have := abs_of_pos (show 0 < 1 - z.2 by linarith)
  exact ⟨by
     simp only[inwardRadialMap, scaledCircle, comp_apply, radialScaling_eq, norm_smul,
       circleInPlane, mem_ofPred_eq]
     simp [this]; constructor<;>linarith, rfl⟩
 
-lemma onto_halfOpenAnnulus (h : 0<s) : halfOpenAnnulus s = inwardRadialMap '' cylinderOver
-    (Ioc 0 (1-s)) := by
+lemma onto_halfOpenAnnulus (h : 0 < s) : halfOpenAnnulus s = inwardRadialMap '' cylinderOver
+    (Ioc 0 (1 - s)) := by
  ext x; rw[halfOpenAnnulus_mem]
  constructor
  · rintro ⟨⟨(i : s ≤‖x.1‖), (j :‖x.1‖<1)⟩, (e : x.2 = 0)⟩
    exact ⟨(radialDirection x.1, 1-‖x.1‖), ⟨trivial, by simp; constructor<;>linarith⟩,
       Prod.ext (by simp[inwardRadialMap, scaledCircle, radialScaling_eq, circleInPlane,
         scale_radialDirection]) e.symm⟩
- rintro ⟨z, ⟨-, (m : z.2 ∈ Ioc 0 (1-s))⟩, rfl⟩
+ rintro ⟨z, ⟨-, (m : z.2 ∈ Ioc 0 (1 - s))⟩, rfl⟩
  have l := m.1
  have n := m.2
- have := abs_of_pos (show 0<1-z.2 by linarith)
+ have := abs_of_pos (show 0 < 1 - z.2 by linarith)
  exact ⟨by
     simp only[inwardRadialMap, scaledCircle, comp_apply, radialScaling_eq, norm_smul, circleInPlane]
     simp [this]; constructor<;>linarith, rfl⟩
 
-variable (a : DiffeoOn f (zeroSlice (closedUnitAnnulus s))) (d : 0<s) (l : s<1)
+variable (a : DiffeoOn f (zeroSlice (closedUnitAnnulus s))) (d : 0 < s) (l : s < 1)
 
 include d l in lemma rescale_mapsTo_annulus : MapsTo (radialScaling s) attachingCircle
   (halfOpenAnnulus s) := by
@@ -165,8 +168,8 @@ include a in lemma outerCollar_proper
 /-- Records matching germs. -/
 structure ExteriorStrip (V : Set complexTwoSpace) (b : Collar V) (f : ambientSelfMap) (s : ℝ) :
     Prop where
- positiveRadius : 0<s
- smallRadius : s<1
+ positiveRadius : 0 < s
+ smallRadius : s < 1
  diffeoOn : DiffeoOn f (zeroSlice (closedUnitAnnulus s))
  nullFrameLoop : HasNullFrameLoop f
  disjoint : Disjoint (f '' attachingCircle) V
@@ -176,7 +179,7 @@ structure ExteriorStrip (V : Set complexTwoSpace) (b : Collar V) (f : ambientSel
 namespace Tower.BoundaryRestriction
 variable {x y : Tower}
 
-lemma exists_collaredTower (t : x.BoundaryRestriction y f s) (l : s<1)
+lemma exists_collaredTower (t : x.BoundaryRestriction y f s) (l : s < 1)
    (a : y.Admissible) (u : x.interiorSupport ⊆ V) (v : Disjoint x.attachingBoundary.support V)
      (o : IsOpen V) :
    ∃ b : CollaredTower V, b.tower = y ∧ ExteriorStrip V b.collar f s ∧ b.support

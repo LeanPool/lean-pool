@@ -23,6 +23,7 @@ open scoped Topology
 
 variable {X E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- The orthogonal splitting with `orth`, `total`, `comm`. -/
 structure OrthogonalSplitting (p : X → SpectralComponent → E →L[ℝ] E) : Prop where
   orth : ∀ t s r x, p t s (p t r x) = if s = r then p t s x else 0
   total : ∀ t x, p t .positive x + p t .negative x + p t .longitudinal x + p t .low x = x

@@ -17,6 +17,7 @@ namespace Yamabe.Sobolev
 variable {X E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 open Classical in
+/-- The fallback rk given by `if HasHilbertTopology p then p else (· = 0)`. -/
 def fallbackRK (p : (X → E) → Prop) : (X → E) → Prop :=
   if HasHilbertTopology p then p else (· = 0)
 

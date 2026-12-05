@@ -28,9 +28,13 @@ noncomputable section
 /-- Fixed data in a family of guarded tests. A cap is always included,
 even for Solo (insert a dummy solution). -/
 structure PairedProblem where
+  /-- S of `PairedProblem`, of type `CountTransfer`. -/
   s : CountTransfer
+  /-- E of `PairedProblem`, of type `FramedBundle s.exterior Tor3 SpinGaugeGroup`. -/
   e : FramedBundle s.exterior Tor3 SpinGaugeGroup
+  /-- P of `PairedProblem`, of type `Slope`. -/
   p : Slope
+  /-- The `φ` component of `PairedProblem`, with type `TorusAngles`. -/
   φ : TorusAngles
   ρ : ℝ
   pos : 0 < ρ
@@ -41,9 +45,13 @@ structure PairedProblem where
   label : φ ∈ p.labels
 
 -- Constant cap spaces
+/-- Abbreviation for `(1 : Bundle DiskBundle SpinGaugeGroup)`. -/
 abbrev trivialCapBundle := (1 : Bundle DiskBundle SpinGaugeGroup)
+/-- Abbreviation for `ConfigurationSpace trivialCapBundle (gaugeOrder + 1)`. -/
 abbrev CapConfigurations := ConfigurationSpace trivialCapBundle (gaugeOrder + 1)
+/-- Abbreviation for `SobolevGaugeGroup trivialCapBundle (gaugeOrder + 2)`. -/
 abbrev CapGaugeGroup := SobolevGaugeGroup trivialCapBundle (gaugeOrder + 2)
+/-- The cap act is `(configurationAction trivialCapBundle (gaugeOrder + 1)).act`. -/
 abbrev capAct : CapGaugeGroup → CapConfigurations → CapConfigurations :=
     (configurationAction trivialCapBundle (gaugeOrder + 1)).act
 
@@ -54,22 +62,33 @@ variable (P : PairedProblem)
 -- Should only trigger on projections.
 attribute [instance] PairedProblem.fact
 
+/-- Abbreviation for `ConfigurationSpace P.e.bundle (gaugeOrder + 1)`. -/
 abbrev ExteriorSpace := ConfigurationSpace P.e.bundle (gaugeOrder + 1)
+/-- Abbreviation for `SobolevGaugeGroup P.e.bundle (gaugeOrder + 2)`. -/
 abbrev ExteriorGaugeGroup := SobolevGaugeGroup P.e.bundle (gaugeOrder + 2)
+/-- The act e is `(configurationAction P.e.bundle (gaugeOrder + 1)).act`. -/
 abbrev actE : P.ExteriorGaugeGroup → P.ExteriorSpace → P.ExteriorSpace :=
     (configurationAction P.e.bundle (gaugeOrder + 1)).act
 
+/-- Abbreviation for `P.s.exteriorCollar`. -/
 abbrev tubeE := P.s.exteriorCollar
+/-- Abbreviation for `DiskBundle.tube P.p`. -/
 abbrev tubeC := DiskBundle.tube P.p
+/-- Abbreviation for `DiskBundle.framedSpinBundle P.p P.φ`. -/
 abbrev cap := DiskBundle.framedSpinBundle P.p P.φ
+/-- Abbreviation for `DiskBundle.equation P.p`. -/
 abbrev qC := DiskBundle.equation P.p
 
+/-- The condition `∀ z, g (P.tubeE.centralSlice z) = 1`. -/
 def dirE (g : P.ExteriorGaugeGroup) : Prop := ∀ z, g (P.tubeE.centralSlice z) = 1
+/-- The condition `∀ z, k (P.tubeC.centralSlice z) = 1`. -/
 def dirC (k : CapGaugeGroup) : Prop := ∀ z, k (P.tubeC.centralSlice z) = 1
 
+/-- Clamp defined by `P.s.clamp P.e.bundle (configuration x)`. -/
 def clamp (x : P.ExteriorSpace) : ℝ := P.s.clamp P.e.bundle (configuration x)
 def exteriorSize (θ : TorusAngles) (x : P.ExteriorSpace) : ℝ :=
     tubeSize P.tubeE P.e θ (configuration x)
+/-- Cap size defined by `tubeSize P.tubeC P.cap P.φ (configuration y)`. -/
 def capSize (y : CapConfigurations) : ℝ := tubeSize P.tubeC P.cap P.φ (configuration y)
 
 def exteriorTrace (x : P.ExteriorSpace) : TangentialTrace :=
@@ -77,8 +96,12 @@ def exteriorTrace (x : P.ExteriorSpace) : TangentialTrace :=
 def capTrace (y : CapConfigurations) : TangentialTrace :=
     TangentialTrace.coeTrace.symm (configurationTrace P.tubeC P.cap (gaugeOrder + 1) y)
 
+/--
+The solves exterior condition `monopoleMap P.e.bundle P.s.exteriorEquation gaugeOrder x = 0`.
+-/
 def solvesExterior (x : P.ExteriorSpace) : Prop :=
     monopoleMap P.e.bundle P.s.exteriorEquation gaugeOrder x = 0
+/-- Solves cap defined by `monopoleMap trivialCapBundle P.qC gaugeOrder y = 0`. -/
 def solvesCap (y : CapConfigurations) : Prop := monopoleMap trivialCapBundle P.qC gaugeOrder y = 0
 
 /-- Paired Sobolev solutions of transmission (`tx = true`) or supported

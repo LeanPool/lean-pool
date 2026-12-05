@@ -24,6 +24,7 @@ variable {W X Y Z P : Type}
    Y] [SmoothRetract Y] [TopologicalSpace Z] [SmoothRetract Z] [TopologicalSpace P]
    [SmoothRetract P]
 
+/-- The transverse at with `sameImage`, `smoothLeft`, `smoothRight`, `spansTangent`. -/
 structure TransverseAt (f : X → Z) (g : Y → Z) (x : X) (y : Y) : Prop where
  sameImage : f x = g y
  smoothLeft : SmoothAt f x
@@ -59,7 +60,7 @@ lemma TransverseAt.swap (a : TransverseAt f g x y) : TransverseAt g f y x := by
  obtain ⟨u, v, t⟩ := a.spansTangent _ (neg_mem (a.sameImage.symm ▸ m))
  exact ⟨v, u, by rw [←neg_sub, t, neg_neg]⟩
 lemma TransverseAt.size_le (a : TransverseAt f g x y) : localDim
-    (f x) ≤ localDim x+localDim y := by rw [←localDim_split (x, y)]; exact
+    (f x) ≤ localDim x + localDim y := by rw [←localDim_split (x, y)]; exact
       a.transverseCoincidence_prod.size_le
 
 lemma TransverseAt.join (a : TransverseAt f g x y) {p : Z → W} (h : SmoothAt p (f x))
@@ -116,8 +117,8 @@ lemma TransverseAt.exists_product_chart (a : TransverseAt f g x y)
  exact ⟨p, transverseAt_localDiffeoAt a (le_antisymm n a.size_le) j (Eventually.of_forall u)
    (Eventually.of_forall v), u, v⟩
 
-lemma TransverseAt.sep (a : TransverseAt f g x y) (n : localDim x+localDim y ≤ localDim (f x)) :
-   ∀ᶠp:X×Y in 𝓝 (x,y), f p.1=g p.2→p=(x,y):=by
+lemma TransverseAt.sep (a : TransverseAt f g x y) (n : localDim x + localDim y ≤ localDim (f x)) :
+   ∀ᶠp:X×Y in 𝓝 (x,y), f p.1 = g p.2→p=(x,y):=by
  obtain ⟨q, i, u, v⟩ := a.exists_product_chart n
  obtain ⟨l, k⟩ := i.toImmersionAt.exists_leftInverseGerm
  filter_upwards [
@@ -152,7 +153,7 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.finite_of_locally_unique {X
   : Type}[TopologicalSpace X] {K
   : Set X}
     (k : IsCompact K)
-    {p:X→Prop}(a:∀x∈K,∀ᶠw in 𝓝[K] x, p w→w=x):{x∈K|p x}.Finite:=by
+    {p:X→Prop}(a:∀x∈K,∀ᶠw in 𝓝[K] x, p w→w = x):{x∈K|p x}.Finite:=by
  refine k.induction_on (p:=fun L=>{x∈L|p x}.Finite) (by simp) (fun _ _ h => fun d=> d.subset
     (fun _ m => ⟨h m.1, m.2⟩)) (fun s t b c => (b.union c).subset (by rintro x; simp only
       [mem_ofPred_eq, mem_union]; tauto)) ?_
@@ -160,7 +161,7 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.finite_of_locally_unique {X
 
 lemma transverseAt_finite {K : Set X} {L : Set Y} (k : IsCompact K) (l : IsCompact L)
     (b:∀x∈K,SmoothAt f x)(c:∀y∈L,SmoothAt g y)
-    (a:∀x∈K,∀y∈L,f x=g y→localDim x+localDim y ≤ localDim (f x)∧TransverseAt f g x y):
+    (a:∀x∈K,∀y∈L,f x = g y→localDim x + localDim y ≤ localDim (f x)∧TransverseAt f g x y):
     {p ∈ K ×ˢ L|f p.1 = g p.2}.Finite := by
  refine finite_of_locally_unique (k.prod l) ?_
  rintro ⟨x, y⟩ ⟨m, n⟩; apply Eventually.filter_mono nhdsWithin_le_nhds
@@ -170,7 +171,7 @@ lemma transverseAt_finite {K : Set X} {L : Set Y} (k : IsCompact K) (l : IsCompa
     ((c y n).continuousAt.comp continuousAt_snd)).mp e] using fun _ d z => (d z).elim
 lemma transverseAt_self_finite {K : Set X} (k : IsCompact K)
     (b :∀ x ∈ K, ImmersionAt f x)
-    (a :∀ x ∈ K,∀ y ∈ K, x ≠ y → f x = f y → localDim x+localDim y ≤ localDim (f x) ∧
+    (a :∀ x ∈ K,∀ y ∈ K, x ≠ y → f x = f y → localDim x + localDim y ≤ localDim (f x) ∧
       TransverseAt f f x y) :
     {p ∈ K ×ˢ K|p.1 ≠ p.2 ∧ f p.1 = f p.2}.Finite := by
  refine finite_of_locally_unique (k.prod k) ?_

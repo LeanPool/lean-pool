@@ -19,7 +19,7 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 /-- Radial deformation toward the edges of the square. -/
-def retractRadially (t : ℝ) (z : coordinatePlane) : coordinatePlane := ((1-t)+t*(1/2/‖z‖)) • z
+def retractRadially (t : ℝ) (z : coordinatePlane) : coordinatePlane := ((1 - t)+t*(1/2/‖z‖)) • z
 
 def retractSquare (t : ℝ) (x : ℂ) : ℂ :=
     retractToPuncturedSquare (retractRadially t (centeredCoords x))

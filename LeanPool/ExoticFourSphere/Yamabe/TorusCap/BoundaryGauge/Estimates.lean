@@ -126,7 +126,7 @@ private theorem diff_bound {a s p n : E} {δ : ℝ}
   have : 0 ≤ δ := (norm_nonneg _).trans ha
   refine (real_inner_le_norm ..).trans ?_
   have hd : ‖-Q a a + Q s s‖ ≤ (2 * ‖Q‖ * δ) * ‖p + n‖ := by
-    rw [show -Q a a + Q s s = -(Q a (a-s) + Q (a-s) s) by
+    rw [show -Q a a + Q s s = -(Q a (a - s) + Q (a - s) s) by
       rw [map_sub, map_sub, sub_apply]; abel, norm_neg, h]
     refine (norm_add_le ..).trans ((add_le_add (Q.le_opNorm₂ ..) (Q.le_opNorm₂ ..)).trans ?_)
     calc

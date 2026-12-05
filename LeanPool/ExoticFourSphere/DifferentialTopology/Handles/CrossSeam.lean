@@ -32,6 +32,7 @@ lemma mem_circle_of_transition_norms {x} (i : x ∈ closedSeamAnnulus) (h : 1 �
 namespace HandleSites
 variable (C : HandleSites)
 
+/-- Plane inclusion defined by `C.sphereInclusion ∘ splitSphere.stereographic`. -/
 def planeInclusion : ℂ → C.ambientSurface := C.sphereInclusion ∘ splitSphere.stereographic
 lemma diffeoOn_planeInclusion : DiffeoOn C.planeInclusion C.planeChartSource :=
     (splitSphere.diffeoOn_stereographic.mono (subset_univ _)).join C.diffeoOn_sphereInclusion
@@ -85,7 +86,9 @@ lemma torusInclusion_eq (a : p ∈ C.sites) (b : q ∈ C.sites) (u : t ∈ torus
       ⟨_, v, e.symm⟩)
  exact ⟨rfl, (C.diffeoOn_torusInclusion a).injOn u v e⟩
 
+/-- Handles defined by `⋃p ∈ C.sites, C.torusInclusion p '' puncturedTorus`. -/
 def handles : Set C.ambientSurface := ⋃p ∈ C.sites, C.torusInclusion p '' puncturedTorus
+/-- Surface defined by `C.planeInclusion '' C.puncturedDisk ∪ C.handles`. -/
 def surface : Set C.ambientSurface := C.planeInclusion '' C.puncturedDisk ∪ C.handles
 
 lemma isCompact_handles : IsCompact C.handles := C.finite.isCompact_biUnion
@@ -140,6 +143,7 @@ lemma torusInclusion_mem_surface (a : p ∈ C.sites) (h : t ∈ torusChartSource
     (mem_closedUnitDisk_iff.mpr (C.norm_parametrize_lt_one a (openSeamAnnulus_closedSeamAnnulus
       u)).le)
 
+/-- Boundary defined by `C.planeInclusion '' unitCircleSet`. -/
 def boundary : Set C.ambientSurface := C.planeInclusion '' unitCircleSet
 lemma isCompact_boundary : IsCompact C.boundary :=
     isCompact_unitCircleSet.image_of_continuousOn (C.diffeoOn_planeInclusion.cont.mono
@@ -162,6 +166,7 @@ lemma torusInclusion_boundary (a : p ∈ C.sites) (h : t ∈ torusChartSource) :
  exact (C.norm_parametrize_lt_one a (openSeamAnnulus_closedSeamAnnulus d)).ne
    (mem_unitCircleSet.mp i)
 
+/-- Interior defined by `C.surface \ C.boundary`. -/
 def interior : Set C.ambientSurface := C.surface \ C.boundary
 
 lemma planeInclusion_mem_interior_iff (a : z ∈ C.planeChartSource) :

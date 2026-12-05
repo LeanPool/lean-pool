@@ -31,8 +31,8 @@ structure ChainComplex where
  [addC : ∀ n, AddCommGroup (M n)]
  [moduleC : ∀ n, Module R (M n)]
  /-- Differential in the form `∀ n, M (n+1) →ₗ[R] M n`. -/
- d : ∀ n, M (n+1) →ₗ[R] M n
- sq : ∀ n x, d n (d (n+1) x) = 0
+ d : ∀ n, M (n + 1) →ₗ[R] M n
+ sq : ∀ n x, d n (d (n + 1) x) = 0
 
 attribute [instance] ChainComplex.addC ChainComplex.moduleC
 variable {R}
@@ -42,12 +42,12 @@ variable (A B C : ChainComplex R)
 /-- Kernel of degree -1 differential. -/
 def Z : ∀ n, Submodule R (A.M n)
 | 0 => ⊤
-| n+1 => LinearMap.ker (A.d n)
+| n + 1 => LinearMap.ker (A.d n)
 /-- The image given by `LinearMap.range (A.d n)`. -/
 abbrev boundarySubmodule (n) := LinearMap.range (A.d n)
 
 @[simp] lemma cycle_zero (x) : x ∈ A.Z 0 := Submodule.mem_top
-lemma cycle_succ_iff (n x) : x ∈ A.Z (n+1) ↔ A.d n x = 0 := Iff.rfl
+lemma cycle_succ_iff (n x) : x ∈ A.Z (n + 1) ↔ A.d n x = 0 := Iff.rfl
 @[simp] lemma bound_cycle (n x) : A.d n x ∈ A.Z n := by
  cases n with
  | zero => simp
@@ -67,14 +67,14 @@ lemma exists_representative (n) (x : A.H n) : ∃ c h, A.cl c h = x := by
 
 /-- Construction of maps on homology will be entirely by these classes. -/
 lemma class_eq_iff {n : ℕ} {x y} (hx : x ∈ A.Z n) (hy : y ∈ A.Z n) :
-    A.cl x hx = A.cl y hy ↔ x-y ∈ A.boundarySubmodule n :=
+    A.cl x hx = A.cl y hy ↔ x - y ∈ A.boundarySubmodule n :=
      Submodule.Quotient.eq _
 lemma class_eq_zero_iff {n x} (hx : x ∈ A.Z n) : A.cl x hx = 0 ↔ x ∈ A.boundarySubmodule n :=
     Submodule.Quotient.mk_eq_zero _
 @[simp] lemma cl_zero (n) (h) : A.cl (n := n) 0 h = 0 := map_zero _
-lemma add_cl {n x y} (hx : x ∈ A.Z n) (hy : y ∈ A.Z n) : A.cl (x+y)
+lemma add_cl {n x y} (hx : x ∈ A.Z n) (hy : y ∈ A.Z n) : A.cl (x + y)
     (Submodule.add_mem _ hx hy) = A.cl x hx + A.cl y hy := map_add (A.classMap n) ⟨x, hx⟩ ⟨y, hy⟩
-lemma sub_cl {n x y} (hx : x ∈ A.Z n) (hy : y ∈ A.Z n) : A.cl (x-y)
+lemma sub_cl {n x y} (hx : x ∈ A.Z n) (hy : y ∈ A.Z n) : A.cl (x - y)
     (Submodule.sub_mem _ hx hy) = A.cl x hx - A.cl y hy := map_sub (A.classMap n) ⟨x, hx⟩ ⟨y, hy⟩
 lemma sc_cl {n x} (r : R) (hx : x ∈ A.Z n) : A.cl (r • x)
     (Submodule.smul_mem _ _ hx) = r • A.cl x hx := map_smul (A.classMap n) r ⟨x, hx⟩
@@ -91,7 +91,7 @@ variable {A B C : ChainComplex R}
 @[ext] structure ChainMap (A B : ChainComplex R) where
  /-- F in the form `∀ n, A.M n →ₗ[R] B.M n`. -/
  f : ∀ n, A.M n →ₗ[R] B.M n
- comm (n) x : f n (A.d n x) = B.d n (f (n+1) x)
+ comm (n) x : f n (A.d n x) = B.d n (f (n + 1) x)
 
 namespace ChainMap
 variable (g : ChainMap B C) (f l : ChainMap A B)
@@ -156,9 +156,9 @@ theorem quasi_of_bij (e : ∀ n, Bijective (f.f n)) : f.IsQuasiIso := by
 
 structure Homotopy where
  /-- H in the form `∀ n, A.M n →ₗ[R] B.M (n+1)`. -/
- h : ∀ n, A.M n →ₗ[R] B.M (n+1)
+ h : ∀ n, A.M n →ₗ[R] B.M (n + 1)
  zero : ∀ x, f.f 0 x - l.f 0 x = B.d 0 (h 0 x)
- suc : ∀ n x, f.f (n+1) x-l.f (n+1) x = B.d _ (h (n+1) x) + h n (A.d n x)
+ suc : ∀ n x, f.f (n + 1) x - l.f (n + 1) x = B.d _ (h (n + 1) x) + h n (A.d n x)
 theorem homologous (h : f.Homotopy l) (n) : f.homologyMap n = l.homologyMap n := by
  apply LinearMap.ext; intro x; obtain ⟨c, t, rfl⟩ := A.exists_representative n x; rw [f.on_cl,
    l.on_cl, B.class_eq_iff]; refine ⟨h.h n c,?_⟩; cases n with

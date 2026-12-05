@@ -56,7 +56,7 @@ namespace Frame
 public theorem continuous_act (f : Frame) : Continuous f.act := by unfold act; fun_prop
 
 private def mul (f g : Frame) : Frame :=
-  ⟨f.a*g.a+f.b*g.c, f.a*g.b+f.b*g.d, f.c*g.a+f.d*g.c, f.c*g.b+f.d*g.d, f.sign*g.sign⟩
+  ⟨f.a*g.a + f.b*g.c, f.a*g.b + f.b*g.d, f.c*g.a + f.d*g.c, f.c*g.b + f.d*g.d, f.sign*g.sign⟩
 
 private def one : Frame := ⟨1,0,0,1,1⟩
 
@@ -227,9 +227,9 @@ private theorem two_step_aux (m n D E : ℝ)
     (hm : 0 ≤ m) (hn : 0 ≤ n) (ha : 0 ≤ -m - E * (n - D * m))
     (hb : 0 ≤ -(n - D * m)) (h : D ≤ 0 ∨ E ≤ 0) :
     m = 0 ∧ n = 0 := by
-  have he : E * (n-D*m) ≥ 0 := by
+  have he : E * (n - D*m) ≥ 0 := by
     rcases h with h|h
-    · have hz : n-D*m = 0 := le_antisymm (nonpos_of_neg_nonneg hb)
+    · have hz : n - D*m = 0 := le_antisymm (nonpos_of_neg_nonneg hb)
         (sub_nonneg.mpr ((mul_nonpos_of_nonpos_of_nonneg h hm).trans hn))
       simp [hz]
     · exact mul_nonneg_of_nonpos_of_nonpos h (nonpos_of_neg_nonneg hb)

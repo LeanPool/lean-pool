@@ -50,7 +50,7 @@ lemma swap_two
 
 variable {j : AttachingMaps s t Y} {l : AttachingMaps t s Z} {d : Y → Z}
 lemma FramedSurgery.flip [Nonempty X] (a : FramedSurgery f g c) (b : FramedSurgery j l d)
-    (m : DisjointAttachments g j) (n : ∀ i, 0<t i) :
+    (m : DisjointAttachments g j) (n : ∀ i, 0 < t i) :
     ∃ W : CompactLevel, ∃ z, ∃ t' : AttachingMaps t s W, ∃ v, ∃ r : FramedSurgery z t' v,
     ∃ w : Trace W Z, AttachmentTransfer a z j ∧ HasSurgeryPresentation k h w ∧
       a.trace.withCylinder •• b.trace.withCylinder = r.trace.withCylinder •• w := by

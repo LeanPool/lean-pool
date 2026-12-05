@@ -138,7 +138,7 @@ private theorem approaches_of_arrive {u : I → DiskBundle → SpinGaugeGroup}
     have good : (overlap).Regular ⊤ := Fact.out
     exact arr.conv.act good.regularOn good.regularOn isOpen_univ
       (Bundle.MapConvergesOn.const (hg.smoothBundleMap.of_le le_top).smoothBundleMapOn)
-  have lim' : Tendsto (fun i => toConfigurationSpace overlap (gaugeOrder+1) (r i)) l (𝓝
+  have lim' : Tendsto (fun i => toConfigurationSpace overlap (gaugeOrder + 1) (r i)) l (𝓝
     (Cigar.capField φ)) :=
     lim.tendsto_toXC _
   obtain ⟨k,hk⟩ := into_GG hg
@@ -148,7 +148,7 @@ private theorem approaches_of_arrive {u : I → DiskBundle → SpinGaugeGroup}
   refine ⟨k * j, ?_, ?_⟩
   · intro y
     simp [hk, hj, hd, hgdir]
-  · have hr : r i = configuration ((configurationAction overlap (gaugeOrder+1)).act (k*j) (z i))
+  · have hr : r i = configuration ((configurationAction overlap (gaugeOrder + 1)).act (k*j) (z i))
     := by
       rw [AffineAction.mul_act, config_configurationAction_act, config_configurationAction_act,
         hk, hj]
@@ -232,11 +232,17 @@ venues X E
 
 variable (X) in
 structure SeamData where
+  /-- Angles of `SeamData`, of type `TorusAngles`. -/
   angles : TorusAngles
+  /-- H of `SeamData`, of type `ℝ`. -/
   h : ℝ
+  /-- U of `SeamData`, of type `TangentialTrace`. -/
   u : TangentialTrace
+  /-- V of `SeamData`, of type `TangentialTrace`. -/
   v : TangentialTrace
+  /-- X of `SeamData`, of type `Configuration X`. -/
   x : Configuration X
+  /-- Y of `SeamData`, of type `CField`. -/
   y : CField
 
 section
@@ -244,6 +250,7 @@ section
 variable (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup) (q : Equation X)
   (K : Set TorusAngles) (p : Slope) (tx : Bool) (φ : TorusAngles) (L ρ : ℝ)
 
+/-- The valid with `mem`, `smooth`, `solves`, `smallEnergy`, `smoothC`. -/
 structure Valid (δ : ℝ) (T : SeamData X) : Prop where
   mem : T.angles ∈ K
   smooth : B.bundle.SmoothConfig ⊤ T.x

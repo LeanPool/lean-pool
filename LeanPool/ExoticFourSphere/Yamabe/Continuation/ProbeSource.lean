@@ -53,7 +53,7 @@ theorem Source.mul_eval (σ : Source P) {a : X → ℝ} (ha : Smooth ⊤ a)
 @[expose]
 def Source.configurationOperator (σ : Source P) (q : Equation X) (B
   : Bundle X SpinGaugeGroup) (m : ℕ)
-    (x : ConfigurationSpace B (m+1)) : OutputSpace B m :=
+    (x : ConfigurationSpace B (m + 1)) : OutputSpace B m :=
   B.equationTarget.toSobolev m (σ.eval q B (configuration x))
 
 end Yamabe.Continuation.ResolventProbe

@@ -45,9 +45,9 @@ lemma collapse' : ∃ p : C(X, Z), (∀ x : s.interiorImage, p x.val = (H x).val
  let L:Set (puncturedSet z):= subtypePreimage Sᶜ (puncturedSet z); let g:L→ X:= fun x=>
    (H.symm x.val).val; have t : IsCompact (Sᶜ:Set Z):= u.isClosed_compl.isCompact; let
    angularLength : L≃ₜ (Sᶜ:Set Z):= nestedSubtypeHomeomorph (fun x t=> fun b=>
-   t ((show x=z from b) ▸ v)); let : CompactSpace (↥(Sᶜ:Set Z)) :=
+   t ((show x = z from b) ▸ v)); let : CompactSpace (↥(Sᶜ:Set Z)) :=
    isCompact_iff_compactSpace.mp t; let : CompactSpace L:= angularLength.symm.compactSpace; have
-   D : range g=f ⁻¹' Sᶜ:= by
+   D : range g = f ⁻¹' Sᶜ:= by
    ext x; constructor; rintro ⟨y, rfl⟩; change f (H.symm (y.val)).val ∈ Sᶜ; rw [h,
      Homeomorph.apply_symm_apply]; exact y.prop
    intro t; by_cases u : x ∈ s.interiorImage; let F : s.interiorImage := ⟨x,
@@ -98,27 +98,28 @@ lemma homotopyEquiv_of_collapse (x : s.exterior) (p : ContractionTo x) : Nonempt
    ?_⟩⟩; refine ⟨M, ?_,?_⟩; intro z; obtain ⟨x, rfl⟩ := g z; exact (a 0 x).trans (congrArg F (p0
    x)); intro z; obtain ⟨x, rfl⟩ := g z; exact (a 1 x).trans (congrArg F (v x).symm)
 
+/-- Abbreviation for `↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1)`. -/
 abbrev Sphere : Type := ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1)
 local notation "Space4" => EuclideanSpace ℝ (Fin 4)
 omit H [CompactSpace X] [T2Space X] in
 theorem homeomorphic_punctured_sphere : ∃ x: Sphere, Nonempty
     ((↥s.interiorImage) ≃ₜ (↥(puncturedSet x))):= by
- let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 5)) = 4+1) := ⟨by simp⟩; obtain ⟨p, w⟩ :=
+ let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 5)) = 4 + 1) := ⟨by simp⟩; obtain ⟨p, w⟩ :=
    (NormedSpace.sphere_nonempty.mpr zero_le_one : (sphere (0 : EuclideanSpace ℝ (Fin 5))
    1).Nonempty)
  let x: Sphere:=⟨p,w⟩; let f:= stereographic' 4 x; let e : (↥(puncturedSet x))≃ₜ Space4:=
    ((Homeomorph.setCongr (by rw [show f.source={x}ᶜ from stereographic'_source ..])).trans
-   f.toHomeomorphSourceTarget).trans ((Homeomorph.setCongr (show f.target=univ from
+   f.toHomeomorphSourceTarget).trans ((Homeomorph.setCongr (show f.target = univ from
    stereographic'_target ..)).trans (Homeomorph.Set.univ _))
  let g : fourSpace≃ₜ Space4:= (ContinuousLinearEquiv.ofFinrankEq (show Module.finrank ℝ
-   fourSpace=Module.finrank ℝ Space4 from by simp [fourSpace, Module.finrank_prod]):
+   fourSpace = Module.finrank ℝ Space4 from by simp [fourSpace, Module.finrank_prod]):
    fourSpace≃L[ℝ] Space4).toHomeomorph; exact ⟨x,⟨(s.openEmbedding.isEmbedding.homeomorphImage
    openUnitBall).symm.trans (Homeomorph.unitBall.symm.trans (g.trans e.symm))⟩⟩
 
 omit H
 variable [SecondCountableTopology X] [SimplyConnectedSpace X] [LocallyPathConnectedSpace X]
-variable (h : LocalHomology.HasEuclideanAtlas X (3+1)) (k : ∀ i, i+1 ≠ 4 →
-  Subsingleton (Homology ℤ X (i+1)))
+variable (h : LocalHomology.HasEuclideanAtlas X (3 + 1)) (k : ∀ i, i + 1 ≠ 4 →
+  Subsingleton (Homology ℤ X (i + 1)))
 include h k
 -- actual result
 lemma homotopy_sphere_of_homology : Nonempty (ContinuousMap.HomotopyEquiv X Sphere) := by

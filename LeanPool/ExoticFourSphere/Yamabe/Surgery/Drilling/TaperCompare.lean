@@ -161,7 +161,7 @@ private theorem smoothClip_left {y : ℝ} (h : 1 / 4 ≤ R - y) : smoothClip R y
   rw [smoothClip, smoothPosPart_linear h]; ring
 
 private theorem smoothClip_right {y : ℝ} (h : 1 / 4 ≤ y) : smoothClip R y = R - smoothPosPart
-    (R-y) := by
+    (R - y) := by
   rw [smoothClip, smoothPosPart_linear h]; ring
 
 private theorem smoothClip_linear {y : ℝ} (h : 1 / 4 ≤ y) (h' : 1 / 4 ≤ R - y) :
@@ -169,18 +169,18 @@ private theorem smoothClip_linear {y : ℝ} (h : 1 / 4 ≤ y) (h' : 1 / 4 ≤ R 
 
 private theorem smoothClip_match (hR : 1 ≤ R) {y : ℝ} (hy : y ∈ Icc 0 R) :
     ∃ y' ∈ Icc (0:ℝ) 1, ∃ k : ℝ, ∀ w ∈ Icc (-1/4:ℝ) (1/4),
-      smoothClip R (y+w) = k + smoothClip 1 (y'+w) := by
+      smoothClip R (y + w) = k + smoothClip 1 (y'+w) := by
   rcases le_total y (1/2) with h|h
   · refine ⟨y, ⟨hy.1, by linarith⟩, 0, ?_⟩
     rintro w ⟨hw,hw'⟩
     rw [smoothClip_left (by linarith), smoothClip_left (by linarith), zero_add]
-  rcases le_total (R-y) (1/2) with h'|h'
-  · refine ⟨1-(R-y), ⟨by linarith, by linarith [hy.2]⟩, R-1, ?_⟩
+  rcases le_total (R - y) (1/2) with h'|h'
+  · refine ⟨1-(R - y), ⟨by linarith, by linarith [hy.2]⟩, R - 1, ?_⟩
     rintro w ⟨hw,hw'⟩
     rw [smoothClip_right (by linarith), smoothClip_right (by linarith),
-      show 1-(1-(R-y)+w) = R-(y+w) by ring]
+      show 1-(1-(R - y)+w) = R-(y + w) by ring]
     ring
-  · refine ⟨1/2, ⟨by norm_num, by norm_num⟩, y-1/2, ?_⟩
+  · refine ⟨1/2, ⟨by norm_num, by norm_num⟩, y - 1/2, ?_⟩
     rintro w ⟨hw,hw'⟩
     rw [smoothClip_linear (by linarith) (by linarith), smoothClip_linear (by linarith) (by
       linarith)]
@@ -194,19 +194,19 @@ private theorem torusScale_match (hR : 1 ≤ R) (t : ℝ) (hr : r ∈ Icc 2.5 3.
   have hy : logCoord R r ∈ Icc 0 R :=
     ⟨mul_nonneg hR0 (sub_nonneg.mpr hr.2), mul_le_of_le_one_right hR0 (by linarith [hr.1])⟩
   obtain ⟨y',hy',k,hk⟩ := smoothClip_match hR hy
-  let g := fun x ↦ (3.5-y') + R*(x-r)
-  refine ⟨exp (1-R + expansionTime t*k), g, exp_pos _, by unfold g; fun_prop, ?_, ?_, ?_⟩
+  let g := fun x ↦ (3.5 - y') + R*(x - r)
+  refine ⟨exp (1 - R + expansionTime t*k), g, exp_pos _, by unfold g; fun_prop, ?_, ?_, ?_⟩
   · simp only [g, sub_self, mul_zero, add_zero]
     exact ⟨by linarith [hy'.2], by linarith [hy'.1]⟩
   · intro x
-    have hd := (((hasDerivAt_id' x).sub_const r).const_mul R).const_add (3.5-y')
+    have hd := (((hasDerivAt_id' x).sub_const r).const_mul R).const_add (3.5 - y')
     simpa only [mul_one] using hd.deriv
-  · have he : ∀ᶠ x in 𝓝 r, R*(r-x) ∈ Icc (-1/4:ℝ) (1/4) := by
-      exact (show ContinuousAt (fun x ↦ R*(r-x)) r by fun_prop).eventually
+  · have he : ∀ᶠ x in 𝓝 r, R*(r - x) ∈ Icc (-1/4:ℝ) (1/4) := by
+      exact (show ContinuousAt (fun x ↦ R*(r - x)) r by fun_prop).eventually
         (Icc_mem_nhds (by norm_num) (by norm_num))
     filter_upwards [he] with x hx
-    have he₁ : logCoord R x = logCoord R r + R*(r-x) := by unfold logCoord; ring
-    have he₂ : logCoord 1 (g x) = y' + R*(r-x) := by unfold logCoord g; ring
+    have he₁ : logCoord R x = logCoord R r + R*(r - x) := by unfold logCoord; ring
+    have he₂ : logCoord 1 (g x) = y' + R*(r - x) := by unfold logCoord g; ring
     rw [torusScale, torusScale, he₁, he₂, hk _ hx, ← exp_add]
     congr 1
     ring

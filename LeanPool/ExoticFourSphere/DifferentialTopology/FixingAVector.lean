@@ -23,7 +23,8 @@ variable {E F : Type}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-def stabilizer (v:E) := {A:E→L[ℝ] E|A.IsInvertible ∧ A v=v}
+/-- The subset of `A:E→L[ℝ] E` satisfying `A.IsInvertible ∧ A v = v`. -/
+def stabilizer (v:E) := {A:E→L[ℝ] E|A.IsInvertible ∧ A v = v}
 
 open scoped Quaternion in
 lemma stabilizer_retract (h : finrank ℝ E = 4) {v : E} (w : v ≠ 0) :

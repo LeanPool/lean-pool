@@ -42,6 +42,7 @@ variable {G X B T : Type} [TopologicalSpace G] [Group G] [TopologicalSpace X]
 instance : TopologicalSpace (P.AssociatedBundle i) :=
   (inferInstance : TopologicalSpace (Quotient (P.assocSetoid i)))
 
+/-- Associated class defined by `Quotient.mk _`. -/
 @[expose] def associatedClass : X × T → P.AssociatedBundle i := Quotient.mk _
 
 theorem mk_quot : IsQuotientMap (P.associatedClass i) :=

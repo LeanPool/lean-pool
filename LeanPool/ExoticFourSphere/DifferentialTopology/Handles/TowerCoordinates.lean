@@ -27,6 +27,7 @@ lemma FramedCircle.postcompose (g : FramedCircle) (h : IsDiffeomorphism f) : Has
    ((NullhomotopicIn.to p.swap trivial).front g.continuous_circle.continuousOn (mapsTo_univ
      ..))).mpr g.nullFrameLoop
 
+/-- The map used in `FramedCircle`, with type `FramedCircle`. -/
 def FramedCircle.map (g : FramedCircle) (h : IsDiffeomorphism f) : FramedCircle :=
     ⟨_, g.diffeoOn.join (h.diffeoOn univ) (mapsTo_univ ..), g.postcompose h⟩
 

@@ -80,8 +80,8 @@ public theorem uniform_penalty {A B d : X → ℝ} (S : Set X)
     (ca : Continuous A) (cb : Continuous B) (cd : Continuous d) (hb : ∀ x, 0 ≤ B x)
     (hpos : ∀ x ∉ S, B x = 0 → 0 < A x)
     (hl : ∀ x ∈ S, ∃ p : ℝ, 1 ≤ p ∧ ∀ᶠ y in 𝓝 x,
-      p⁻¹*(d y)^2 ≤ A y + p*B y)
-    (hi : ∀ᶠ x in cocompact X, (d x)^2 ≤ A x + B x) :
+      p⁻¹ * (d y) ^ 2 ≤ A y + p * B y)
+    (hi : ∀ᶠ x in cocompact X, (d x) ^ 2 ≤ A x + B x) :
     ∃ p : ℝ, 1 ≤ p ∧ ∀ x, p⁻¹*(d x)^2 ≤ A x + p*B x := by
   apply patch_global (fun p x ↦ p⁻¹*(d x)^2 ≤ A x + p*B x)
   · intro p q hp hpq x hx
@@ -105,13 +105,13 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : E → F} {L : E →L[ℝ] F} {x : E} {ε : ℝ}
 
 public theorem linearize_sq (hf : HasFDerivAt f L x) (he : 0 < ε) :
-    ∀ᶠ v in 𝓝 0, ‖f (x+v) - f x - L v‖^2 ≤ ε * ‖v‖^2 := by
+    ∀ᶠ v in 𝓝 0, ‖f (x + v) - f x - L v‖^2 ≤ ε * ‖v‖^2 := by
   filter_upwards [(hasFDerivAt_iff_isLittleO_nhds_zero.mp hf).bound (Real.sqrt_pos.2 he)]
     with v hv
   simpa only [mul_pow, Real.sq_sqrt he.le] using pow_le_pow_left₀ (norm_nonneg _) hv 2
 
 private theorem lower_sq (hf : HasFDerivAt f L x) (he : 0 < ε) :
-    ∀ᶠ v in 𝓝 0, ‖L v‖^2 ≤ ‖f (x+v) - f x‖^2 + ε * ‖v‖^2 := by
+    ∀ᶠ v in 𝓝 0, ‖L v‖^2 ≤ ‖f (x + v) - f x‖^2 + ε * ‖v‖^2 := by
   let δ := ε / (2*‖L‖ + 1)
   have hd : 0 < δ := by dsimp [δ]; positivity
   have hd' : δ * (2*‖L‖ + 1) = ε := div_mul_cancel₀ _ (by positivity)
@@ -119,18 +119,18 @@ private theorem lower_sq (hf : HasFDerivAt f L x) (he : 0 < ε) :
   rw [norm_sub_rev] at hv
   have h := (norm_sub_norm_le _ _).trans hv
   linear_combination
-    2*‖L v‖*h + sq_nonneg (‖L v‖ - ‖f (x+v) - f x‖) +
+    2*‖L v‖*h + sq_nonneg (‖L v‖ - ‖f (x + v) - f x‖) +
     2*δ*‖v‖ * L.le_opNorm v + ‖v‖^2*hd' + δ*sq_nonneg ‖v‖
 
 public theorem compare_sq {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (hf : HasFDerivAt f L x) (P : F →L[ℝ] G) (he : 0 < ε) :
-    ∀ᶠ v in 𝓝 0, ‖P (L v)‖^2 ≤ ‖P (f (x+v)) - P (f x)‖^2 + ε * ‖v‖^2 :=
+    ∀ᶠ v in 𝓝 0, ‖P (L v)‖^2 ≤ ‖P (f (x + v)) - P (f x)‖^2 + ε * ‖v‖^2 :=
   lower_sq (P.hasFDerivAt.comp x hf) he
 
 public theorem upper_linear (hf : HasFDerivAt f L x) :
-    ∃ C : ℝ, 0 < C ∧ ∀ᶠ v in 𝓝 0, ‖f (x+v) - f x‖ ≤ C * ‖v‖ := by
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ v in 𝓝 0, ‖f (x + v) - f x‖ ≤ C * ‖v‖ := by
   obtain ⟨C, hC, h⟩ := hf.isBigO_sub.exists_pos
-  have ht : Tendsto (fun v ↦ x+v) (𝓝 0) (𝓝 x) := by
+  have ht : Tendsto (fun v ↦ x + v) (𝓝 0) (𝓝 x) := by
     simpa using (tendsto_const_nhds (x := x)).add
       (tendsto_id : Tendsto (fun v : E ↦ v) (𝓝 0) (𝓝 0))
   refine ⟨C, hC, ?_⟩
@@ -327,7 +327,7 @@ public theorem bias_bound [NormedSpace ℂ V] (hh : 1 ≤ h)
 variable [InnerProductSpace ℂ V]
 
 /-- Split two entries into P and Q. -/
-private theorem pair_eq (hadd : ∀ x y, σ (x+y) = σ x + σ y)
+private theorem pair_eq (hadd : ∀ x y, σ (x + y) = σ x + σ y)
     (hi : ∀ x, σ (I • x) = I * σ x) (a b : ℂ) (x y : V) :
     2 * (a * σ x + b * σ y) =
       (a + I*b)*σ (x - I • y) + (a - I*b)*σ (x + I • y) := by
@@ -338,7 +338,7 @@ private theorem pair_eq (hadd : ∀ x y, σ (x+y) = σ x + σ y)
 
 private theorem pair_le (hh : 1 ≤ h)
     (hσ : ∀ x, ‖σ x‖ ≤ A * ‖x‖)
-    (hadd : ∀ x y, σ (x+y) = σ x + σ y)
+    (hadd : ∀ x y, σ (x + y) = σ x + σ y)
     (hi : ∀ x, σ (I • x) = I * σ x)
     (a b : ℂ) (x y : V) :
     -(2*h * (a * σ x + b * σ y).re) ≤
@@ -371,12 +371,12 @@ private theorem cost_le (hh : 0 ≤ h) {N : WedgeCoefficients} (hN : Ramp h N) :
 paid for at a cost of (3/4) h² A² together with 15/16 of the kinetic energy. -/
 public theorem bias_sharp (hh : 1 ≤ h) {N : WedgeCoefficients} (hN : Ramp h N)
     (hσ : ∀ x, ‖σ x‖ ≤ A * ‖x‖)
-    (hadd : ∀ x y, σ (x+y) = σ x + σ y)
+    (hadd : ∀ x y, σ (x + y) = σ x + σ y)
     (hi : ∀ x, σ (I • x) = I * σ x)
     (w : Fin 4 → V) :
     bias h N σ w ≤ 15/16 * kinetic h w + 3/4*h^2*A^2 := by
   have hh₀ : 0 ≤ h := zero_le_one.trans hh
-  rw [bias, Fin.sum_univ_four, add_assoc (_+_), Complex.add_re, kinetic, Fin.sum_univ_four]
+  rw [bias, Fin.sum_univ_four, add_assoc (_ + _), Complex.add_re, kinetic, Fin.sum_univ_four]
   linear_combination
     pair_le hh hσ hadd hi (N 0) (N 1) (w 0) (w 1) +
     pair_le hh hσ hadd hi (N 2) (N 3) (w 2) (w 3) +
@@ -432,7 +432,7 @@ public theorem adjusted_equivariant (hφ : ContDiff ℝ ∞ φ)
   simp only [adjusted, _root_.sub_apply, omegaR_apply, ho, eq, map_sub]
 
 public theorem adjusted_phase (hφ : ContDiff ℝ ∞ φ) (z : ℂ)
-    (he : ∀ x, φ (z • x) = z^2 * φ x)
+    (he : ∀ x, φ (z • x) = z ^ 2 * φ x)
     (v u : Spinor) :
     adjusted φ (z • v) (z • u) = z^2 * adjusted φ v u :=
   adjusted_equivariant hφ (ContinuousLinearMap.lsmul ℝ ℂ z)
@@ -484,9 +484,9 @@ private theorem scale_le (hh : 1 ≤ h) (hL : h ≤ L) (hN : Ramp h N) :
 
 private theorem spend (hh : 1 ≤ h) (hL : h ≤ L) (hN : Ramp h N)
     {S : Spinor →L[ℝ] ℂ} {a : Spinor} {m : DualityComponents GaugeAlgebra}
-    {ε Δ : ℝ} (hΔ : (3/4*L^2 + 2*L^3)*ε ≤ Δ)
-    (herr : ‖S - omegaR a‖^2 ≤ ε)
-    (ha : ‖a‖^2 ≤ 1.1*‖crossPart (partB m)‖^2 + 300*‖partH m‖^2 + ε)
+    {ε Δ : ℝ} (hΔ : (3 / 4 * L ^ 2 + 2 * L ^ 3) * ε ≤ Δ)
+    (herr : ‖S - omegaR a‖ ^ 2 ≤ ε)
+    (ha : ‖a‖ ^ 2 ≤ 1.1 * ‖crossPart (partB m)‖ ^ 2 + 300 * ‖partH m‖ ^ 2 + ε)
     (w : Fin 4 → Spinor) :
     bias h N S w ≤ 31/32 * kinetic h w + reserve h m + Δ := by
   have hε : 0 ≤ ε := (sq_nonneg _).trans herr
@@ -508,8 +508,8 @@ public theorem sharp_cost {J : GaugeAlgebra}
     (hφ : ContDiff ℝ ∞ φ) (hz : adjusted φ o = 0)
     (A : Spinor →L[ℝ] Spinor)
     (hd : ∀ ξ u, fderiv ℝ (fderiv ℝ φ) o ξ u = Spinor.omega (ξ - A ξ) u)
-    (ha : ∀ ξ, ‖A ξ‖^2 ≤ 1.1*‖partB (crossPart (dμ ξ))‖^2 +
-                            300*‖partH (crossPart (dμ ξ))‖^2)
+    (ha : ∀ ξ, ‖A ξ‖ ^ 2 ≤ 1.1 * ‖partB (crossPart (dμ ξ))‖ ^ 2 +
+                            300 * ‖partH (crossPart (dμ ξ))‖ ^ 2)
     (hL : 0 < L) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ ξ in 𝓝 0, ∀ h, 1 ≤ h → h ≤ L → ∀ N, Ramp h N → ∀ w : Fin 4 → Spinor,
       bias h N (adjusted φ (o+ξ)) w ≤
@@ -533,7 +533,7 @@ open Complex (I)
 
 private theorem theta_lower {C T : ℝ} (hc : 0 ≤ C)
     {v : Spinor} {F : DualityComponents GaugeAlgebra} {θ : Spinor →L[ℝ] ℝ}
-    (hF : ‖F‖ ≤ C * (1 + ‖v‖^2)) (hθ : ‖θ‖ ≤ T) :
+    (hF : ‖F‖ ≤ C * (1 + ‖v‖ ^ 2)) (hθ : ‖θ‖ ≤ T) :
     -θ (act (F 0) v - I • v) ≤ T * (‖act‖ * C + 1) * (1 + ‖v‖^2)^2 := by
   have hx : ‖v‖ ≤ 1 + ‖v‖^2 := by nlinarith only [sq_nonneg (‖v‖ - 1/2)]
   have h1 : 1 ≤ 1 + ‖v‖^2 := le_add_of_nonneg_right (sq_nonneg _)
@@ -554,7 +554,7 @@ private theorem relative_sq {x d r : ℝ} (hx : 0 ≤ x) (hr : 0 < r) (hd : r �
     (h : x ≤ d + 1) :
     1 + x^2 ≤ (2 + 3/r^2) * d^2 := by
   have he : (3/r^2)*r^2 = (3:ℝ) := div_mul_cancel₀ _ (by positivity)
-  linear_combination pow_le_pow_left₀ hx h 2 + sq_nonneg (d-1) +
+  linear_combination pow_le_pow_left₀ hx h 2 + sq_nonneg (d - 1) +
     (3/r^2) * pow_le_pow_left₀ hr.le hd 2 - he
 
 /-- Away from the unit orbit, the secondary estimate holds for trivial

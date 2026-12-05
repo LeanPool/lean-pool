@@ -95,6 +95,7 @@ private lemma ChartParametrization.cov (hp : ChartParametrization p c q) (hd : d
   rw [h', diffWithin_comp hx' ua (hp.smoothOn _ (mqf hx')) (hqf _ hx') mqf, hd _ (mem_univ _)]
   rfl
 
+/-- The reference with `dim`, `continuous_jacobian`. -/
 structure Reference (d : Density X n ℝ) : Prop extends RegularPositiveOn d univ where
   dim : Module.finrank ℝ E = n
   continuous_jacobian : ∀ {f s}, UniqueDiffOnLeaves s → SmoothOn 1 f s →

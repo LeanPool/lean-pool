@@ -102,7 +102,7 @@ theorem d_prism (f g : X → Y) (a) :
   simp [prism, d_k]
 
 theorem prism_p (f g : X → Y) (i : ℤ) (a) :
-    prism f g (p i a) = p (i-1) (prism f g a) := by simp [prism, k_p]
+    prism f g (p i a) = p (i - 1) (prism f g a) := by simp [prism, k_p]
 
 theorem pull_prism (h : W → X) (f g : X → Y) (a) :
     pull h (prism f g a) = prism (f ∘ h) (g ∘ h) a := by simp [prism, pull_k]

@@ -35,12 +35,18 @@ open Manifolds Monopole TorusCap TorusCap.Boundary.Collar TorusCap.Boundary.Temp
   Filter Topology
 open Manifolds.Bundle
 
+/-- The extends boundary gauge condition `∀ y, a (0,y) = SpinGaugeGroup.gauge (g y)`. -/
 def ExtendsBoundaryGauge (a : Cyl → SpinGaugeGroup) (g : BoundaryGauges) : Prop :=
   ∀ y, a (0,y) = SpinGaugeGroup.gauge (g y)
 
+/--
+The connected boundary gauge condition
+`∃ g : BoundaryGauges, g ∈ connectedComponent 1 ∧ ExtendsBoundaryGauge a g`.
+-/
 def ConnectedBoundaryGauge (a : Cyl → SpinGaugeGroup) : Prop :=
   ∃ g : BoundaryGauges, g ∈ connectedComponent 1 ∧ ExtendsBoundaryGauge a g
 
+/-- The small coulomb trace with `neg`, `pos`, `coulomb`. -/
 structure SmallCoulombTrace (ρ : ℝ) (t : TorusAngles) (w : Configuration Cyl) : Prop where
   neg : size .neg t w < ρ
   pos : size .pos t w < ρ

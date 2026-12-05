@@ -46,6 +46,7 @@ def TraceFamilyWithin (n : ℕ∞) (m : ℕ) (f : P → T → E) (s : Set P) (p 
   ∃ a : P → Trace m E, SmoothWithin n a s p ∧
     ∀ᶠ q in 𝓝[insert p s] p, (a q).eval = f q
 
+/-- The trace family at condition `TraceFamilyWithin n m f Set.univ p`. -/
 abbrev TraceFamilyAt (n : ℕ∞) (m : ℕ) (f : P → T → E) (p : P) : Prop :=
   TraceFamilyWithin n m f Set.univ p
 
@@ -168,6 +169,7 @@ lemma traceFamilyWithin_eval_iff {a : P → Trace m E} :
   refine ⟨fun h => ?_, traceFamilyWithin_eval⟩
   simpa only [Trace.pack_eval] using h.pack
 
+/-- The eval l is `(ContinuousMap.evalCLM ℝ x) ∘L Modes.toContinuous (Trace.bound m)`. -/
 def Trace.evalL (x : T) : Trace m E →L[ℝ] E :=
   (ContinuousMap.evalCLM ℝ x) ∘L Modes.toContinuous (Trace.bound m)
 

@@ -45,6 +45,7 @@ def frameOrientation (L : E →L[ℝ] F) (c : V →L[ℝ] F) (r : (E × V) →L[
 def defaultColumn (L : E →L[ℝ] F) : Σ n : ℕ, (Fin n → ℝ) →L[ℝ] F :=
   Classical.epsilon fun c => Surjective (L.coprod c.2)
 
+/-- The default row used in `DetOrientation`, with type `E →L[ℝ] L.ker`. -/
 def defaultRow (L : E →L[ℝ] F) : E →L[ℝ] L.ker :=
   Classical.epsilon fun r => ∀ x : L.ker, r x = x
 

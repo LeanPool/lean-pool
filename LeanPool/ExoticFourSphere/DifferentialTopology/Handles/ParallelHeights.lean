@@ -33,6 +33,7 @@ lemma HeightTranslation.PreservesHeight.comp {X Y Z : Type}
 namespace FramedSurface
 variable (t : FramedSurface) {q : HeightTranslation}
 
+/-- The adapted surface condition `∀ x ∈ t.sites.zeroSection, q.HeightChart t.chart x`. -/
 def AdaptedSurface (q : HeightTranslation) : Prop :=∀ x ∈ t.sites.zeroSection,
   q.HeightChart t.chart x
 
@@ -62,7 +63,7 @@ lemma AdaptedSurface.read_zero_near_outlet (m : t.AdaptedSurface q) (i : t.Outle
    {L : Set complexTwoSpace} {B : Set ℂ}
    (w : BoundaryModel (t.outgoingBoundary i) L B)
    {x : complexTwoSpace} (h : x ∈ (t.outgoingBoundary i).support) :
-   ∀ᶠy in 𝓝 x,y∈L→q.height y=0:=by
+   ∀ᶠy in 𝓝 x,y∈L→q.height y = 0:=by
  obtain ⟨z, n, rfl⟩ := h
  let l := t.sites.outletChart i.1 i.2 (t.outletRotation i)
  have a : q.HeightChart t.chart (l z) := m _ (t.sites.outletChart_maps i.2 i.1.prop n)
@@ -92,7 +93,7 @@ lemma exists_adapted_translation :∃ q :
  rw [r.support_eq_caps_union e, biUnion_eq_iUnion]
  refine ⟨s.translates,?_⟩
  intro x u
- have b(p:r.surface.sites.sites):∀ᶠy in 𝓝 x,y∈(r.cap p).image→q.height y=0:=by
+ have b(p:r.surface.sites.sites):∀ᶠy in 𝓝 x,y∈(r.cap p).image→q.height y = 0:=by
    by_cases v : x ∈ (r.cap p).image
    case neg => filter_upwards[(r.cap p).isCompact_image.isClosed.compl_mem_nhds v] with y n w
      using False.elim (n w)

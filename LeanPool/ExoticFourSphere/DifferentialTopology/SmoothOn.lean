@@ -34,7 +34,7 @@ structure SmoothCutoff (b : X → ℝ) : Prop where
  compactSupport : HasCompactSupport b
 
 lemma exists_smooth_cutoff (k:IsCompact K){p:X→Prop}(e:∀x∈K,∀ᶠ y in 𝓝 x,p y) :
-    ∃b:X→ℝ, SmoothCutoff b ∧ (∀ᶠx in 𝓝ˢ K,b x=1) ∧ ∀x∈tsupport b,p x:=by
+    ∃b:X→ℝ, SmoothCutoff b ∧ (∀ᶠx in 𝓝ˢ K,b x = 1) ∧ ∀x∈tsupport b,p x:=by
  obtain ⟨V, m, o, d⟩ := mem_nhdsSet.mp (eventually_nhdsSet_iff_forall.mpr e)
  obtain ⟨W, w, q, c, l⟩ := exists_open_between_and_isCompact_closure k o d
  obtain ⟨U, u, a⟩ := (SmoothRetract.isEmbedding (X := X)).isInducing.isOpen_iff.mp w
@@ -56,7 +56,8 @@ lemma trivialMeridian (o : IsOpen U) :
  exact ⟨g ∘ embed, fun x => (SmoothAt.smooth_embed x).thenComp (SmoothAt.of_contDiff h),
    fun _ => w (mem_range_self _), by rw[←k]; rfl⟩
 
-def interpolateWith (b : X → ℝ) (f g : X → E) (x : X) := f x + b x • (g x-f x)
+/-- Interpolate with defined by `f x + b x • (g x - f x)`. -/
+def interpolateWith (b : X → ℝ) (f g : X → E) (x : X) := f x + b x • (g x - f x)
 
 variable {b : X → ℝ} {f g : X → E} {x : X}
 
@@ -153,8 +154,8 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.eventually_forall_fiber [T2Sp
     {y : Y} {p : X → Prop}
     (k : IsCompact K)
     (c : ContinuousOn f K)
-    (e:∀ x∈K,f x=y → ∀ᶠ w in 𝓝[K] x, p w) :
-    ∀ᶠ z in 𝓝 y,∀x∈K, f x=z→p x:=by
+    (e:∀ x∈K,f x = y → ∀ᶠ w in 𝓝[K] x, p w) :
+    ∀ᶠ z in 𝓝 y,∀x∈K, f x = z→p x:=by
  let H := {x|x ∈ K → p x}
  have n : y ∉ f '' (K \ interior H) := by
    rintro ⟨x, h, d⟩; exact h.2 (mem_interior_iff_mem_nhds.2
@@ -172,7 +173,7 @@ lemma EmbeddingOn.exists_leftInvOn [Nonempty X] (a : EmbeddingOn f K) (k : IsCom
     rintro _ ⟨x, m, rfl⟩
     obtain ⟨g, r⟩ := (a.immersionAt x m).exists_leftInverseGerm
     refine ⟨g, r.inverseSmoothAt, eventually_nhdsWithin_iff.2 ?_⟩
-    have q: ∀ᶠ z in 𝓝 (f x), ∀w∈K,f w=z→g (f w)=w:=
+    have q: ∀ᶠ z in 𝓝 (f x), ∀w∈K,f w = z→g (f w)=w:=
        eventually_forall_fiber k a.cont fun v n e => (show v = x from a.injOn n m e).symm ▸
          (eventually_nhdsWithin_of_eventually_nhds r.leftInverseNear)
     filter_upwards[q] with _ q

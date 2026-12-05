@@ -26,7 +26,7 @@ local notation "V" => ℝ × ℝ
 
 private theorem angle_localDiffeomorphismAt (i : Fin 3) (b : Bool) (t : ℝ) :
     LocalDiffeomorphismAt ⊤ (cAngle b i) t := by
-  let l : ℝ → ℝ := fun y => if b then 1/2 - (y+mark i) else y+mark i
+  let l : ℝ → ℝ := fun y => if b then 1/2 - (y + mark i) else y + mark i
   have h₁ : ContDiff ℝ ∞ (cAngle b i) := by
     unfold cAngle; cases b <;> simp <;> fun_prop
   have h₂ : ContDiff ℝ ∞ l := by

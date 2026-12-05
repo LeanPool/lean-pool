@@ -28,6 +28,7 @@ variable {H : Type} [TopologicalSpace H]
   (I : ModelWithCorners ℝ E H) [I.Boundaryless]
   {X : Type} [TopologicalSpace X] [ChartedSpace H X]
 
+/-- The extended chart used in `DifferentialTopology`, with type `SmoothChart X`. -/
 def extendedChart (x : X) : SmoothChart X :=
  SmoothChart.mk E {
    toPartialEquiv := extChartAt I x

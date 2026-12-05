@@ -62,7 +62,9 @@ variable (X)
 
 /-- The reference path, cap chart and scale parameter. -/
 structure PatchData extends DrillingDomain X where
+  /-- Scale of `PatchData`, of type `ℝ`. -/
   scale : ℝ
+  /-- Geometry of `PatchData`, of type `ℝ → HybridGeometry X`. -/
   geometry : ℝ → HybridGeometry X
 
 end
@@ -80,6 +82,7 @@ structure Valid (o : Orientation X) : Prop where
   initial : ∀ t, EqOn (Riemannian.pull k.c (k.geometry t).g)
     (Solder.metric (Taper.flat k.scale)) (disk 10)
 
+/-- The metric is `(k.geometry t).g`. -/
 def g (t : ℝ) : Riemannian X := (k.geometry t).g
 
 def f (t : ℝ) : Solder AmbientCapPoint E4 := Taper.solder k.scale (yaw t)
@@ -105,7 +108,7 @@ namespace DrillingDomain.Patchable
 private theorem freeze {X F : Type} [TopologicalSpace X] [Space X]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (P : VectorBundle X F) (f : ℝ × X → F) (t : ℝ) (x : X)
-    (hf : (P.pull Prod.snd).SmoothSectionAt ⊤ f (1,x)) :
+    (hf : (P.pull Prod.snd).SmoothSectionAt ⊤ f (1, x)) :
     (P.pull Prod.snd).SmoothSectionAt ⊤ (fun q => f (1,q.2)) (t,x) := by
   exact Bundle.SmoothSectionAt.pull (p := fun q : ℝ × X => (1, q.2)) (y :=
     (t,x)) hf (smoothAt_const.prodMk smoothAt_snd)
@@ -324,7 +327,7 @@ public theorem augmented (t : ℝ) :
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
-public theorem early {t : ℝ} (ht : t ≤ 1/4) :
+public theorem early {t : ℝ} (ht : t ≤ 1 /4) :
     k.out t = k.geometry t := by
   have hy : yaw t ≤ 0 := yaw_nonpos (ht.trans (by norm_num))
   apply base_ext

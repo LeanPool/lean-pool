@@ -21,6 +21,7 @@ namespace Yamabe.Clutching.Hopf
 open Quaternion ContinuousMap
 open scoped Quaternion unitInterval
 
+/-- The homotopic to power condition `∃ n : ℤ, RadiallyHomotopic f (ContinuousMap.id S ^ n)`. -/
 @[expose] public def HomotopicToPower (f : S → ℍ) : Prop :=
   ∃ n : ℤ, RadiallyHomotopic f (ContinuousMap.id S ^ n)
 
@@ -33,7 +34,7 @@ public theorem mul {f g : S → ℍ} (hf : HomotopicToPower f) (hg : HomotopicTo
     HomotopicToPower (fun x => f x * g x) := by
   obtain ⟨m, hm⟩ := hf
   obtain ⟨n, hn⟩ := hg
-  exact ⟨m+n, by rw [zpow_add]; exact hm.mul hn⟩
+  exact ⟨m + n, by rw [zpow_add]; exact hm.mul hn⟩
 
 public theorem deform {f a : S → ℍ} (ha : HomotopicToPower a) (F : I × S → ℍ) (c : Continuous F)
     (h0 : ∀ x, F (0, x) = f x) (h1 : ∀ x, F (1, x) = a x)

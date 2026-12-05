@@ -32,6 +32,7 @@ variable {P Q X Y Z : Type*} [TopologicalSpace P] [TopologicalSpace Q]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 variable {f : P → X → Y} {p : P} {x : X}
 
+/-- The smooth family near condition `∀ᶠ w in 𝓝 (p,x), SmoothFamilyAt f w.1 w.2`. -/
 abbrev SmoothFamilyNear (f : P → X → Y) (p : P) (x : X) : Prop :=
   ∀ᶠ w in 𝓝 (p,x), SmoothFamilyAt f w.1 w.2
 

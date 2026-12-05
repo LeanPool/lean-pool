@@ -106,8 +106,11 @@ theorem chernWeil_congr {P : Bundle X AdjointGaugeGroup} (h : A =ᶠ[𝓝 x] B) 
 
 end
 
+/-- Abbreviation for `Connection E4 AdjointGaugeGroup`. -/
 abbrev Potential := Connection E4 AdjointGaugeGroup
+/-- Abbreviation for `E4 → AdjointGaugeGroup`. -/
 abbrev Clutch := E4 → AdjointGaugeGroup
+/-- Abbreviation for `Node → ℝ`. -/
 abbrev Weight := Node → ℝ
 
 def density (A : Potential) (i : Node) (x : E4) : ℝ :=

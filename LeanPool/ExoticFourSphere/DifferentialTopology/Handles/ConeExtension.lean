@@ -22,6 +22,10 @@ variable {P X Y : Type}
  [TopologicalSpace X] [CompactSpace X] [T2Space X]
  [TopologicalSpace Y] [CompactSpace Y] [T2Space Y]
 
+/--
+The radial gauge with `continuous`, `center_iff`, `endpoint`, `injectiveAwayFromCenter`,
+`covers`.
+-/
 structure RadialGauge {Z : Type} [TopologicalSpace Z]
     (K : Set Z) (o : Z) (c : K × timeParameter → Z) : Prop where
   continuous : Continuous c
@@ -48,6 +52,7 @@ namespace RadialGauge
 
 variable (a : RadialGauge K o c) (f : ∀ x, p x ∈ K)
 
+/-- The radial boundary point is `(⟨p z.1, f z.1⟩, z.2)`. -/
 abbrev radialBoundaryPoint (f : ∀ x, p x ∈ K) (z : P × timeParameter) : K × timeParameter :=
     (⟨p z.1, f z.1⟩, z.2)
 

@@ -31,6 +31,7 @@ variable {X Y X' Y' : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   {μ : Measure X} {ν : Measure Y} [SFinite μ] [SFinite ν]
   {f : X → X'} {g : Y → Y'}
 
+omit [SFinite μ] in
 lemma map_prod_map_ae (hf : AEMeasurable f μ) (hg : AEMeasurable g ν) :
     (μ.map f).prod (ν.map g) = (μ.prod ν).map (Prod.map f g) := by
   rw [Measure.map_congr hf.ae_eq_mk, Measure.map_congr hg.ae_eq_mk,
@@ -46,7 +47,6 @@ lemma prod {μ' : Measure X'} {ν' : Measure Y'} [SFinite μ'] [SFinite ν']
     ChangeOfVariables (μ.prod ν) (μ'.prod ν') (Prod.map f g) (s ×ˢ t) (fun p => w p.1 * v p.2) := by
   let e := MeasurableEquiv.Set.prod s t
   have hm := hf.measurableSet.prod hg.measurableSet
-
   refine of_map_restrict hm
     ((hf.embedding.prodMap hg.embedding).comp e.measurableEmbedding)
     ((hf.measurable.comp e.measurable.fst).mul (hg.measurable.comp e.measurable.snd))
@@ -103,10 +103,10 @@ namespace Density
 
 section
 
-variable {d : Density X n ℝ} {b : Density Y m ℝ} {r : Density (X × Y) (n+m) ℝ}
+variable {d : Density X n ℝ} {b : Density Y m ℝ} {r : Density (X × Y) (n + m) ℝ}
   (hx : Module.finrank ℝ E = n) (hy : Module.finrank ℝ F = m)
   (hd : d.RegularPositiveOn univ) (hb : b.RegularPositiveOn univ) (hr : r.RegularPositiveOn univ)
-  (ha : ∀ x y e f, r (x,y) (append e f) = d x e * b y f)
+  (ha : ∀ x y e f, r (x, y) (append e f) = d x e * b y f)
 
 local notation "vol" => MeasureTheory.volume
 
@@ -135,8 +135,8 @@ lemma volume_prod : r.volume = d.volume.prod b.volume := by
   symm
   apply ((hd.cov_plaque hx hp).prod (hb.cov_plaque hy hq)).target_unique
   have hso : SmoothOn 1 (Prod.map p q) (s ×ˢ t) :=
-    (hp.smoothOn.comp smoothOn_fst (fun _ h => h.1)).prodMk (hq.smoothOn.comp smoothOn_snd (fun
-      _ h => h.2))
+    (hp.smoothOn.comp smoothOn_fst mapsTo_fst_prod).prodMk
+      (hq.smoothOn.comp smoothOn_snd mapsTo_snd_prod)
   have hn : Module.finrank ℝ (E × F) = n + m := by rw [Module.finrank_prod, hx, hy]
   refine (((UnitFrame.id n).append (UnitFrame.id m)).cov hn (hp.uniqueDiffOnLeaves.prod
     hq.uniqueDiffOnLeaves)
@@ -221,7 +221,7 @@ lemma integral_prod_frame {l : ℕ} {ρ : Density (X × Y) l V} {s : Set X} {t :
   have := hg.isLocallyFiniteMeasure
   have := hh.isLocallyFiniteMeasure
   have hn : Module.finrank ℝ (E × F) = n + m := by rw [Module.finrank_prod, hx, hy]
-  have hc := ((hg.cross_zero hh).density_goodPosOn (n+m)).mono (subset_univ (s ×ˢ t))
+  have hc := ((hg.cross_zero hh).density_goodPosOn (n + m)).mono (subset_univ (s ×ˢ t))
   have ht' := (hh.density_goodPosOn m).mono (subset_univ t)
   rw [hc.integrable_iff hn (hs.prod ht), Riemannian.volume_density hn,
     Riemannian.volumeMeasure_cross hg hh] at hi
@@ -236,7 +236,7 @@ lemma integral_prod_frame {l : ℕ} {ρ : Density (X × Y) l V} {s : Set X} {t :
     Riemannian.density_append hg, mul_inv, ←smul_smul]
   rfl
 
-lemma integral_prod {ρ : Density (X × Y) (n+m) V} {s : Set X} {t : Set Y}
+lemma integral_prod {ρ : Density (X × Y) (n + m) V} {s : Set X} {t : Set Y}
     (hx : Module.finrank ℝ E = n) (hy : Module.finrank ℝ F = m)
     (hs : MeasurableSet s) (ht : MeasurableSet t)
     (hρ : ρ.EquivariantOn (s ×ˢ t)) (hi : ρ.Integrable (s ×ˢ t)) :
@@ -265,7 +265,7 @@ lemma UnitFrame.integral_prod [MeasurableSpace E] [BorelSpace E]
     (h.trans (setIntegral_congr_fun hs fun x hx => ?_))
   exact smul_inv_smul₀ (hd.positiveOn x hx e he.bijective).ne' (f x)
 
-lemma integral_slice {ρ : Density (ℝ × Y) (m+1) V} {s : Set ℝ} {t : Set Y}
+lemma integral_slice {ρ : Density (ℝ × Y) (m + 1) V} {s : Set ℝ} {t : Set Y}
     (hy : Module.finrank ℝ F = m)
     (hs : MeasurableSet s) (ht : MeasurableSet t)
     (hρ : ρ.EquivariantOn (s ×ˢ t)) (hi : ρ.Integrable (s ×ˢ t)) :

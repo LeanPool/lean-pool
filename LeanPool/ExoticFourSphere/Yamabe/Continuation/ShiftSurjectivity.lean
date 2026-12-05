@@ -65,13 +65,13 @@ theorem exists_surjective (hP : P.Regular ⊤) (hg : g.SmoothMetric ⊤)
   refine ⟨a, ha, fun f => ?_⟩
   obtain ⟨u, rfl⟩ := hs f
   refine ⟨u, HilbertSections.val_injective ?_⟩
-  have hd : (sobolevOperator (m+1) P ((tangentBundle X).hom P) (P.covariantDerivative A) u).val
+  have hd : (sobolevOperator (m + 1) P ((tangentBundle X).hom P) (P.covariantDerivative A) u).val
     = P.covariantDerivative A u.val :=
     funext (h.sobolevOperator_apply hP hQ u)
   rw [op_val hP hg hA.cSob]
   funext x
   rw [add_apply, smul_apply, ContinuousLinearMap.comp_apply]
-  change _ = a • P.lower (m+2) m u x + _
+  change _ = a • P.lower (m + 2) m u x + _
   rw [Bundle.lower_apply hP (Nat.le_add_right ..), h'.sobolevOperator_apply hQ hP, hd]
   exact sub_eq_add_neg (a • u.val x) _
 

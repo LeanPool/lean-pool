@@ -28,8 +28,10 @@ namespace Yamabe.TorusCap.BoundaryGauge
 open Yamabe Manifolds Monopole Boundary.Collar
 open scoped Yamabe.NormedInstances
 
+/-- Abbreviation for `Spinor →L[ℝ] Spinor`. -/
 abbrev Mat := Spinor →L[ℝ] Spinor
 
+/-- The rep is `(Spinor.gauge g).toContinuousLinearMap`. -/
 abbrev rep (g : GaugeGroup) : Mat :=
   (Spinor.gauge g).toContinuousLinearMap
 

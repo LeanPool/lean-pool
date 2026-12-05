@@ -60,7 +60,7 @@ theorem surjective_jets :
 omit [FiniteDimensional ℝ F] in
 theorem surjective_mapped_jets {A : Type} {u : A → P.bundle.SobolevSections m}
     (hu : Surjective u) (e : E ≃L[ℝ] F)
-    {j : A → (i : Fin m) → Trace (m-i) F}
+    {j : A → (i : Fin m) → Trace (m - i) F}
     (hj : ∀ x (i : Fin m), j x i = Modes.mapEquiv e (P.normalJet t m i (u x))) :
     Surjective j := by
   intro z

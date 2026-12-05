@@ -58,13 +58,13 @@ variable {D : T → (X → V) → X → W} {σ : T → X → (E →L[ℝ] ℝ) �
 public theorem mix (h : FirstOrderFamilyOn P Q D σ s)
     (hP : P.Regular ⊤) (_hQ : Q.Regular ⊤)
     {n : ℕ∞} {t : T} (ht : t ∈ s) {x : X} {u : T → X → V}
-    (hu : P.MixedSectionWithin n (m+1) u s t x) :
+    (hu : P.MixedSectionWithin n (m + 1) u s t x) :
     Q.MixedSectionWithin n m (fun p => D p (u p)) s t x := by
   let e (y : X) := (P.frame x y).toContinuousLinearMap
   let w (p : T) (y : X) := (P.frame x y).symm (u p y)
   have he : ((1 : VectorBundle X V).hom P).SmoothSectionAt ⊤ e x :=
     Bundle.smoothFrameAt_frame.smoothBundleMapAt.smoothSectionAt
-  have hw : MixedRegularityWithin n (m+1) w s t x := hu
+  have hw : MixedRegularityWithin n (m + 1) w s t x := hu
   have hdw : ((tangentBundle X).hom P).MixedSectionWithin n m (fun p y =>
     e y ∘L diff (w p) y) s t x := by
     -- Frame on Hom(T,P) cancels the P-frame e.
@@ -94,8 +94,8 @@ public theorem mix (h : FirstOrderFamilyOn P Q D σ s)
     continuous_snd.continuousWithinAt
   filter_upwards [self_mem_nhdsWithin, hw_ev,
     hsnd.eventually (he.eventually (Bundle.regular_one.hom hP _))] with ⟨p,y⟩ hz hwy hey
-  have hy : SmoothAt 1 (w p) y := hwy.right (show 1 + 3 ≤ m+1 from le_trans (by decide)
-    (high_order (m+1)))
+  have hy : SmoothAt 1 (w p) y := hwy.right (show 1 + 3 ≤ m + 1 from le_trans (by decide)
+    (high_order (m + 1)))
   have eq : u p = (fun b => e b (w p b)) :=
     funext fun b => ((P.frame x b).apply_symm_apply _).symm
   rw [eq]
@@ -106,7 +106,7 @@ variable [CompactSpace X]
 /-- On a family, unrestricted parameter set. -/
 private theorem sm_action (h : FirstOrderFamily P Q D σ)
     (hP : P.Regular ⊤) (hQ : Q.Regular ⊤)
-    {u : T → P.SobolevSections (m+1)} (hu : Smooth ⊤ u) :
+    {u : T → P.SobolevSections (m + 1)} (hu : Smooth ⊤ u) :
     Smooth ⊤ (fun t => Q.toSobolev m (D t (u t))) := by
   intro t
   exact ((Bundle.mixedSection_iff hQ).mp
@@ -116,10 +116,10 @@ public theorem smooth
     (h : FirstOrderFamilyOn P Q D σ s) (hP : P.Regular ⊤) (hQ : Q.Regular ⊤) :
     SmoothOn ⊤ (fun t => sobolevOperator m P Q (D t)) s := by
   -- Apply the previous lemma on the space s × H, then differentiate on H.
-  let a (z : s × P.SobolevSections (m+1)) := z.1.val
+  let a (z : s × P.SobolevSections (m + 1)) := z.1.val
   have h' : FirstOrderFamily P Q (D ∘ a) (σ ∘ a) :=
     h.compose (smooth_subtype_val.comp smooth_fst).smoothOn (fun z _ => z.1.property)
-  let f (z : s × P.SobolevSections (m+1)) := Q.toSobolev m (D (a z) z.2)
+  let f (z : s × P.SobolevSections (m + 1)) := Q.toSobolev m (D (a z) z.2)
   have hf : Smooth ⊤ f := sm_action h' hP hQ smooth_snd
   simp_rw [sobolevOperator_def]
   apply smooth_restrict_iff.mp
@@ -133,19 +133,19 @@ variable [CompactSpace X]
 variable {D : (X → V) → X → W} {σ : X → (E →L[ℝ] ℝ) → V → W}
 
 public theorem sobolev (h : FirstOrder P Q D σ) (hP : P.Regular ⊤) (hQ : Q.Regular ⊤)
-    {u : X → V} (hu : P.SobolevSection (m+1) u) :
+    {u : X → V} (hu : P.SobolevSection (m + 1) u) :
     Q.SobolevSection m (D u) := by
   rw [Bundle.sob_iff hP] at hu
   rw [Bundle.sob_iff hQ]
   exact fun x => mix h.family hP hQ (mem_univ _) (hu x)
 
 public theorem apply (h : FirstOrder P Q D σ) (hP : P.Regular ⊤) (hQ : Q.Regular ⊤)
-    (u : P.SobolevSections (m+1)) (x : X) :
+    (u : P.SobolevSections (m + 1)) (x : X) :
     sobolevOperator m P Q D u x = D u x := by
-  let f (u : P.SobolevSections (m+1)) := Q.toSobolev m (D u)
-  have val (u : P.SobolevSections (m+1)) : (f u).val = D u := Bundle.val_toSobolev (sobolev h hP
+  let f (u : P.SobolevSections (m + 1)) := Q.toSobolev m (D u)
+  have val (u : P.SobolevSections (m + 1)) : (f u).val = D u := Bundle.val_toSobolev (sobolev h hP
     hQ u.property)
-  have add : ∀ u v, f (u+v) = f u + f v := by
+  have add : ∀ u v, f (u + v) = f u + f v := by
     intro u v
     apply HilbertSections.val_injective
     rw [val, HilbertSections.val_add u v, HilbertSections.val_add, val, val]
@@ -163,10 +163,10 @@ public theorem compact (h : FirstOrder P Q D σ) (hP : P.Regular ⊤) (hQ : Q.Re
     (hσ : σ = 0) :
     IsCompactOperator (sobolevOperator m P Q D) := by
   let M := pointMap P D
-  let G := P.mapSobolev Q (m+1) M
-  have hM : (P.hom Q).SobolevSection (m+1) M :=
+  let G := P.mapSobolev Q (m + 1) M
+  have hM : (P.hom Q).SobolevSection (m + 1) M :=
     (h.pointMap_smooth hP hσ).sob (hP.hom hQ)
-  have eq : ⇑(sobolevOperator m P Q D) = Q.lower (m+1) m ∘ G := by
+  have eq : ⇑(sobolevOperator m P Q D) = Q.lower (m + 1) m ∘ G := by
     funext u
     apply HilbertSections.ext
     intro x
@@ -222,7 +222,7 @@ variable {D : T → (X → V) → X → W} {σ : T → X → (E →L[ℝ] ℝ) �
 theorem FirstOrderFamilyOn.mix (h : FirstOrderFamilyOn P Q D σ s)
     (hP : P.Regular ⊤) (hQ : Q.Regular ⊤)
     {n : ℕ∞} {t : T} (ht : t ∈ s) {x : X} {u : T → X → V}
-    (hu : P.MixedSectionWithin n (m+1) u s t x) :
+    (hu : P.MixedSectionWithin n (m + 1) u s t x) :
     Q.MixedSectionWithin n m (fun p => D p (u p)) s t x :=
   SobolevRealization.mix (m := m) h hP hQ ht hu
 
@@ -238,14 +238,14 @@ variable [CompactSpace X]
 variable {D : (X → V) → X → W} {σ : X → (E →L[ℝ] ℝ) → V → W}
 
 theorem FirstOrder.sobolev (h : FirstOrder P Q D σ) (hP : P.Regular ⊤) (hQ : Q.Regular ⊤)
-    {u : X → V} (hu : P.SobolevSection (m+1) u) :
+    {u : X → V} (hu : P.SobolevSection (m + 1) u) :
     Q.SobolevSection m (D u) :=
   SobolevRealization.sobolev (m := m) h hP hQ hu
 
 /-- Pointwise action of the Sobolev realization. -/
 theorem FirstOrder.sobolevOperator_apply (h : FirstOrder P Q D σ) (hP : P.Regular ⊤)
     (hQ : Q.Regular ⊤)
-    (u : P.SobolevSections (m+1)) (x : X) :
+    (u : P.SobolevSections (m + 1)) (x : X) :
     sobolevOperator m P Q D u x = D u x :=
   SobolevRealization.apply (m := m) h hP hQ u x
 

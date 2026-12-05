@@ -38,7 +38,11 @@ lemma fromV_val (T : Transport X G) (i) (p : P.SideGroup i) : T.loops _ (P.fromV
 lemma connectingPath_val (T : Transport X G) (i j) : T.val (P.connectingPath i j) =
     (T.pull (into P.U)).val (P.leftPath i j) * ((T.pull (into (P.V i))).val (P.rightPath i j))⁻¹
       := by
-  unfold connectingPath; simp
+  let a : Arrow P.basepoint ((P.overlapBasepoint i j : P.E i j) : X) :=
+    (P.leftPath i j).map (into P.U)
+  let b : Arrow (P.sidePoint i) ((P.overlapBasepoint i j : P.E i j) : X) :=
+    (P.rightPath i j).map (into (P.V i))
+  exact (T.val_trans a b.symm).trans (congrArg (T.val a * ·) (T.val_symm b))
 
 lemma stableLetter_val (T : Transport X G) (i j) : T.loops _ (P.stableLetter i j) =
     T.val (P.connectingPath i j) * (T.val (P.connectingPath i P.preferred))⁻¹

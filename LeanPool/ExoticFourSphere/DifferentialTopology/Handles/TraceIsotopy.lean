@@ -27,6 +27,7 @@ namespace DifferentialTopology.Handles
 variable {E : Type}
  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
+/-- Abbreviation for `(e.toContinuousLinearEquiv : E →L[ℝ] E)`. -/
 abbrev asContinuousLinearMap (e : E ≃ₗᵢ[ℝ] E) := (e.toContinuousLinearEquiv : E →L[ℝ] E)
 
 lemma orthogonal_parity (M : E →L[ℝ] E) :

@@ -28,6 +28,7 @@ variable {X Y E F : Type}
 section
 variable {x : X} {f : X → Y} {j : X×E → Y}
 
+/-- Change normal frame defined by `j (p.1, M p.1 p.2)`. -/
 def changeNormalFrame (j:X×E→Y)(M:X→F→L[ℝ] E) (p:X×F) : Y:=j (p.1, M p.1 p.2)
 omit [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y]
   [FiniteDimensional ℝ E]
@@ -40,7 +41,7 @@ variable (a:ThickeningAt j f x){M:X→F→L[ℝ] E}(m:SmoothAt M x)
 include a
 
 lemma frameTransition_changeNormalFrame (M:X→F→L[ℝ] E): frameTransition
-    (DifferentialTopology.changeNormalFrame j M) j x=M x:=by
+    (DifferentialTopology.changeNormalFrame j M) j x = M x:=by
  apply ContinuousLinearMap.ext; intro v
  rw[frameTransition_eq, verticalDifferential]
  have s := a.smoothAt.right
@@ -69,7 +70,7 @@ lemma mix_at {g : X → Y} {b : X → ℝ}
 lemma differential_apply_mix_at {g : X → Y} {b : X → ℝ}
     (a : SmoothAt f x) (d : SmoothAt g x) (e : f x = g x) (q : SmoothAt b x) (v : Ambient X) :
     differential (fun x => interpolatePoints (b x) (f x) (g x)) x v =
-    differential f x v+b x • (differential g x v-differential f x v) := by
+    differential f x v + b x • (differential g x v - differential f x v) := by
  have : Nonempty Y := ⟨f x⟩
  let p (x : X) : Ambient Y := embed (f x)+b x • (embed (g x)-embed (f x))
  have s : SmoothAt p x := by unfold p; fun_prop
@@ -107,11 +108,11 @@ variable {x : X} {f : X → Y} {K L : Set X} {j : X×E → Y} {h g : X×F → Y}
 
 omit [SmoothRetract X] in
 lemma verticalDifferential_congrNear (e:h =ᶠ[𝓝 (x,0)] g) :
-    verticalDifferential h x=verticalDifferential g x:=
+    verticalDifferential h x = verticalDifferential g x:=
  differential_congrNear (e.comp_tendsto (continuousAt_const.prodMk continuousAt_id))
 
 lemma frameTransition_congr_left (e:h =ᶠ[𝓝 (x,0)] g)(j:X×E→Y):
-    frameTransition h j x=frameTransition g j x:=by
+    frameTransition h j x = frameTransition g j x:=by
  rw[frameTransition, frameTransition, verticalDifferential_congrNear e]
 
 /-- Extend a prescribed thickening, given extension in GL. -/

@@ -26,6 +26,7 @@ namespace Yamabe.Surgery.ProductGeometry.DehnTwist
 open Yamabe.Manifolds Set
 open scoped ContDiff
 
+/-- Abbreviation for `(ℝ × ℝ) × ℝ × ℝ`. -/
 abbrev V := (ℝ × ℝ) × ℝ × ℝ
 
 /-- Full rotation. -/

@@ -34,12 +34,14 @@ open scoped Yamabe.NormedInstances
 venue X (Rn 4)
 variable [CompactSpace X] [Boundaryless X]
 
+/-- The smooth with `coord`, `back`. -/
 structure ConvexChart.Smooth (T : ConvexChart X) : Prop where
   coord : SmoothOn ⊤ T.coord T.image
   back : SmoothOn ⊤ T.back T.target
 
 /-- A testing ground: convex charts and measure. -/
 structure FiniteChartCover (X : Type) [TopologicalSpace X] [MeasurableSpace X] [Space X] where
+  /-- The `μ` component of `FiniteChartCover`, with type `Measure X`. -/
   μ : Measure X
   [finite_μ : IsFiniteMeasure μ]
   [positive : μ.IsOpenPosMeasure]

@@ -160,7 +160,8 @@ variable {n : ℕ∞}
 
 theorem SmoothConfigWithin.actionDerivativeWithin (hz : B.SmoothConfigWithin n z s x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hB : B.RegularWithin (n+1) s x) (hξ : B.gaugeAlgebraBundle.SmoothSectionWithin (n+1) ξ s x) :
+    (hB : B.RegularWithin (n + 1) s x)
+    (hξ : B.gaugeAlgebraBundle.SmoothSectionWithin (n + 1) ξ s x) :
     B.configDifferences.SmoothSectionWithin n (B.actionDerivativeWithin ξ z s) s x := by
   have hA := hz.A.ad hx hs ((hB.push SpinGaugeGroup.adj).of_le le_add_self)
   have ha : (B.gaugeAlgebraBundle.hom (B.positiveSpinors.hom
@@ -169,8 +170,8 @@ theorem SmoothConfigWithin.actionDerivativeWithin (hz : B.SmoothConfigWithin n z
   exact (hA.covariantDerivativeWithin hx hs (hB.push SpinGaugeGroup.adGauge) hξ).neg.prodMk
     ((ha.clm_apply (hξ.of_le le_self_add)).clm_apply hz.v)
 
-theorem SmoothConfig.actionDerivative (hz : B.SmoothConfig n z) (hB : B.Regular (n+1))
-    (hξ : B.gaugeAlgebraBundle.SmoothSection (n+1) ξ) :
+theorem SmoothConfig.actionDerivative (hz : B.SmoothConfig n z) (hB : B.Regular (n + 1))
+    (hξ : B.gaugeAlgebraBundle.SmoothSection (n + 1) ξ) :
     B.configDifferences.SmoothSection n (B.actionDerivative ξ z) :=
   fun x => SmoothConfigWithin.actionDerivativeWithin (hz x) (mem_univ _) uniqueDiffOnLeaves_univ
     (hB x) (hξ x)

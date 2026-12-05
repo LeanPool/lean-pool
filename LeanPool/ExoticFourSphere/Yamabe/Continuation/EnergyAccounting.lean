@@ -27,9 +27,13 @@ namespace Yamabe.Continuation.PerturbedEquations.Compactness
 
 /-- Real charge vector and two energy densities for each component. -/
 structure EnergyProfile (X : Type) [MeasurableSpace X] (N : Type) where
+  /-- Vol of `EnergyProfile`, of type `Measure X`. -/
   vol : Measure X
+  /-- Plus of `EnergyProfile`, of type `N → X → ℝ`. -/
   plus  : N → X → ℝ
+  /-- Minus of `EnergyProfile`, of type `N → X → ℝ`. -/
   minus : N → X → ℝ
+  /-- K of `EnergyProfile`, of type `N → ℝ`. -/
   k     : N → ℝ
 
 end

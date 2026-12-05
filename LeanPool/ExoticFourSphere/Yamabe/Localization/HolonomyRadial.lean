@@ -69,7 +69,7 @@ open Manifolds Monopole Set
 /-- A rotation fixing the angular directions is identity. -/
 theorem fixing {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] {m : ℝ × F →L[ℝ] E4} (hm : m.IsInvertible)
-    {r : SO4} (he : ∀ v, SO4.gl r (m (0,v)) = m (0,v)) :
+    {r : SO4} (he : ∀ v, SO4.gl r (m (0, v)) = m (0, v)) :
     r = 1 := by
   obtain ⟨e, rfl⟩ := hm
   have eq : SO4.val r = 1 := by
@@ -96,7 +96,7 @@ theorem extend_plain
     (hB : B.Regular ⊤)
     {A : Connection X SpinGaugeGroup} (hA : B.SmoothConnectionOn ⊤ A univ)
     (ht : T.Regular B) (hu : T.dom = univ)
-    (htf : T.f = fun y => f (a,y)) :
+    (htf : T.f = fun y => f (a, y)) :
     ∃ k : ℝ × Y → SpinGaugeGroup,
       let T' : FrameTest X (ℝ × Y) := ⟨ℰ, f, k⟩
       T'.Regular B ∧ T'.pull (Prod.mk a) = T := by
@@ -125,8 +125,8 @@ unchanged, use that the coframes agree tangentially there. -/
 theorem extend_correct
     (hab : a < b)
     {k : ℝ × Y → SpinGaugeGroup} {σ : Solder X E4} {τ : Solder (ℝ × Y) E4}
-    (he : ∀ y v, T.θ σ y v = τ (a,y) (0,v))
-    (hi : ∀ y, (τ (a,y)).IsInvertible)
+    (he : ∀ y v, T.θ σ y v = τ (a, y) (0, v))
+    (hi : ∀ y, (τ (a, y)).IsInvertible)
     {r : ℝ × Y → SO4} (hr : SmoothOn ⊤ r ℰ) :
     let T' : FrameTest X (ℝ × Y) := ⟨ℰ, f, k⟩
     T'.Regular B → T'.pull (Prod.mk a) = T →
@@ -219,8 +219,8 @@ theorem extend_radial
     (hg : EqOn (Riemannian.pullWithin f (Icc a b ×ˢ univ) q.metric) τ.metric (Icc a b ×ˢ univ))
     (hp : Orientation.PreservesOrientationOn τ.orient q.solderForm.orient f (Icc a b ×ˢ univ))
     {T : FrameTest X Y} (ht : T.Regular B) (hu : T.dom = univ)
-    (htf : T.f = fun y => f (a,y))
-    (he : ∀ y v, T.θ q.solderForm y v = τ (a,y) (0,v)) :
+    (htf : T.f = fun y => f (a, y))
+    (he : ∀ y v, T.θ q.solderForm y v = τ (a, y) (0, v)) :
     ∃ k : ℝ × Y → SpinGaugeGroup,
       let T' : FrameTest X (ℝ × Y) := ⟨Icc a b ×ˢ univ, f, k⟩
       T'.Regular B ∧ EqOn (T'.θ q.solderForm) τ T'.dom ∧ T'.pull (fun y => (a,y)) = T := by

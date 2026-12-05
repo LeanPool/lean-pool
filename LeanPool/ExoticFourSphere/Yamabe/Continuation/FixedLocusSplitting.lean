@@ -155,6 +155,10 @@ end
 
 variable {W : Type}
 
+/--
+The charge family is
+`(L k).a.OrbitSpace observation := obs accepts k := IsSolutionOrbit (L k) s`.
+-/
 @[expose]
 def chargeFamily (L : NegativeCharge → EquationLayer I) (obs : ∀ k, (L k).a.OrbitSpace → W)
     (s : ParameterStage I) :

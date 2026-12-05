@@ -41,7 +41,7 @@ omit [FiniteDimensional ℝ E] [RegularModel X ⊤] [FiniteDimensional ℝ V] in
   rw [Bundle.derivativeOneFormWithin, Bundle.covariantDerivativeWithin_zero, Pi.zero_apply]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [RegularModel X ⊤] in
-@[aos A] theorem Bundle.derivativeOneFormWithin_const_smul [RegularModel X ⊤] (hs
+@[aos A] theorem Bundle.derivativeOneFormWithin_const_smul [RegularModel X 0] (hs
   : UniqueDiffOnLeaves s) (hx : x ∈ s) (c : ℝ) :
     P.derivativeOneFormWithin g A (c • v) s x = c • P.derivativeOneFormWithin g A v s x :=
   Bundle.covariantDerivativeWithin_const_smul hx hs c
@@ -118,7 +118,7 @@ omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
     ContinuousLinearMap.toLinearMap_zero, map_zero]
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
-@[aos A] theorem divergenceWithin_const_smul [RegularModel X ⊤] (hs : UniqueDiffOnLeaves s) (hx
+@[aos A] theorem divergenceWithin_const_smul [RegularModel X 0] (hs : UniqueDiffOnLeaves s) (hx
   : x ∈ s) (c : ℝ) :
     divergenceWithin g (c • v) s x = c • divergenceWithin g v s x := by
   unfold divergenceWithin

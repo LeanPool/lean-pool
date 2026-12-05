@@ -26,6 +26,7 @@ variable {X Y : Type}
 def circleIsometry : ℂ ≃ₗᵢ[ℝ] euclidean 2 :=
   (splitOfDim (by simp) : OrthogonalSplit ℂ (euclidean 1) ℝ).transition (splitLastAxis 1)
 
+/-- Plane circle param defined by `sphereIsometry circleIsometry (circleParam t)`. -/
 def planeCircleParam (t : timeParameter) := sphereIsometry circleIsometry (circleParam t)
 
 @[fun_prop] lemma planeCircleParam_cont : Continuous planeCircleParam :=

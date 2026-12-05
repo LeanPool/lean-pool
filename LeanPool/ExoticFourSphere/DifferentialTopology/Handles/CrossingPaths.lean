@@ -20,6 +20,7 @@ namespace DifferentialTopology.Handles
 
 namespace CollarPair
 
+/-- Crossing annulus defined by `χ ∘ crossingParam r η`. -/
 def crossingAnnulus (χ : thickenedTorus → complexTwoSpace) (r η : ℝ) :
     unitCircle×ℝ → complexTwoSpace := χ ∘ crossingParam r η
 def crossingBand (χ : thickenedTorus → complexTwoSpace) (r η : ℝ) : Set complexTwoSpace :=
@@ -117,7 +118,7 @@ lemma puncturedSquare_mapsTo : MapsTo (crossingChart χ r η) (punctureOrigin ce
  exact m.2 (Prod.ext (parameter_eq_zero m.1 g.1) g.2)
 
 lemma local_sheet_eq :
-    ∀ᶠ y in 𝓝 (crossingCoordinatesLift r η 0), χ y∈W↔ y.1.2=1 ∧ y.2.im=0:=by
+    ∀ᶠ y in 𝓝 (crossingCoordinatesLift r η 0), χ y∈W↔ y.1.2 = 1 ∧ y.2.im = 0:=by
  have j : (0 : coordinatePlane) ∈ centeredSquare := zero_mem_parameterSquare
  have k := p.mapsTo_panel_of_square e h j
  obtain ⟨N, u, l, s⟩ := p.chart.extends_to_open (isCompact_thickenedAxes _)

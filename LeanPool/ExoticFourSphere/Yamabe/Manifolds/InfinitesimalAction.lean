@@ -29,6 +29,7 @@ def Manifolds.Bundle.actionDerivativeWithin (B : Bundle X SpinGaugeGroup) (ξ : 
     (-B.gaugeAlgebraBundle.covariantDerivativeWithin (Connection.ad AdjointGaugeGroup z.A) ξ s)
     (fun x => Spinor.act (ξ x) (z.v x))
 
+/-- Abbreviation for `B.actionDerivativeWithin ξ z Set.univ`. -/
 abbrev Manifolds.Bundle.actionDerivative (B : Bundle X SpinGaugeGroup) (ξ : X → GaugeAlgebra)
     (z : Configuration X) : Configuration X :=
   B.actionDerivativeWithin ξ z Set.univ

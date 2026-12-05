@@ -29,13 +29,13 @@ lemma immersionAt_cancel {f : A → B} {g : B → X} {y : A} (b : SmoothAt f y) 
 variable {a : A} {b : B} {f : A → X} {g : B → X}
 
 lemma immersionAt_snd_of_fst_zero {f : A → coordinatePlane×coordinatePlane}
-  (s:ImmersionAt f a)(e:∀ᶠv in 𝓝 a,(f v).1=0):
+  (s:ImmersionAt f a)(e:∀ᶠv in 𝓝 a,(f v).1 = 0):
   ImmersionAt (Prod.snd ∘ f) a :=
  immersionAt_cancel (s.smoothAt.thenComp (SmoothAt.snd _)) (g := fun t : coordinatePlane => (0, t))
     (by fun_prop) (s.congrNear (e.mono fun _ t => Prod.ext t.symm rfl))
 
 lemma immersionAt_fst_of_snd_zero {f : A → coordinatePlane×coordinatePlane}
-  (s:ImmersionAt f a)(e:∀ᶠv in 𝓝 a,(f v).2=0):
+  (s:ImmersionAt f a)(e:∀ᶠv in 𝓝 a,(f v).2 = 0):
   ImmersionAt (Prod.fst ∘ f) a :=
  immersionAt_cancel (s.smoothAt.thenComp (SmoothAt.fst _)) (g := fun t : coordinatePlane => (t, 0))
     (by fun_prop) (s.congrNear (e.mono fun _ t => Prod.ext rfl t.symm))
@@ -44,8 +44,8 @@ lemma transverse_of_coordinate_planes {h : X → coordinatePlane×coordinatePlan
  (s : ImmersionAt f a) (t : ImmersionAt g b) (e : f a = g b) (d : localDim a = 2) (p
    : localDim b = 2)
  (k : LocalDiffeoAt h (f a))
- (l:∀ᶠu in 𝓝 a,(h (f u)).1=0)
- (r:∀ᶠv in 𝓝 b,(h (g v)).2=0):
+ (l:∀ᶠu in 𝓝 a,(h (f u)).1 = 0)
+ (r:∀ᶠv in 𝓝 b,(h (g v)).2 = 0):
   TransverseAt f g a b := by
  obtain ⟨w, y⟩ := k.inverseGerms
  let j := h ∘ f
@@ -69,6 +69,7 @@ lemma transverse_of_coordinate_planes {h : X → coordinatePlane×coordinatePlan
       (Prod.ext rfl (by change (h _).2 = (h (f a)).2; rw[h₀, e, r.self_of_nhds])))
 
 variable {o : FingerChart X} {p : FingerMove X} {q : fingerCoordinates}
+/-- Sheet image defined by `o.chart '' (o.domain ∩ Z)`. -/
 def sheetImage (o : FingerChart X) (Z : Set fingerCoordinates) : Set X := o.chart '' (o.domain ∩ Z)
 omit [TopologicalSpace X] [SmoothRetract X] in lemma sheetImage_subset {Z : Set fingerCoordinates} :
    sheetImage o Z ⊆ o.image := image_mono inter_subset_left

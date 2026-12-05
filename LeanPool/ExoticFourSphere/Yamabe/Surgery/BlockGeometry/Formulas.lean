@@ -71,9 +71,11 @@ variable
   {x : X} {K : Set X} {L : Set Y}
   {f : X → Y} {g : Y → Z}
 
+/-- The along given by `fun R => SignedCalibration.pullFamily f (v R)`. -/
 def along (f : X → Y) (v : CalibrationFamily Y) : CalibrationFamily X :=
   fun R => SignedCalibration.pullFamily f (v R)
 
+/-- The mark sign given by `fun D x => (v D x).signed s`. -/
 def markSign (s : ℤ) (v : CalibrationField X) : CalibrationField X :=
   fun D x => (v D x).signed s
 
@@ -196,8 +198,12 @@ open scoped Matrix ContDiff
 open SignedCalibration (pullFamily)
 open ToricCorner (momentum momentumComponent angularComponent)
 
+/--
+Abbreviation for `ToricCorner.Sector → ℝ → ToricCorner.Vec → ToricCorner.MetricCoefficients`.
+-/
 abbrev SectorFamily := ToricCorner.Sector → ℝ → ToricCorner.Vec → ToricCorner.MetricCoefficients
 
+/-- The toric given by `fun D z => ToricCorner.signedCalibration (f a D) (momentum z)`. -/
 def toric (f : SectorFamily) (a : ToricCorner.Sector) : CalibrationField CornerCoord :=
   fun D z => ToricCorner.signedCalibration (f a D) (momentum z)
 
@@ -278,6 +284,7 @@ theorem toric_swap (hf : ToricCorner.SectorConditions C S R ε δ f) (ha : a.Val
   have h := toric_change hf affine_swap ha.swap (swap_quad hz) (hf.swap ha hz.1 hz.2)
   exact h.symm
 
+/-- The crossed is `(s.turn z).swap`. -/
 def crossed (s : Sector) (z : CornerCoord) : CornerCoord :=
   (s.turn z).swap
 
@@ -451,6 +458,7 @@ theorem sector_maps (s : Sector) {z : CornerCoord} (hz : z ∈ box width) :
 
 /-! ### Classification -/
 
+/-- The stratum with `bulk`, `edge`, `tip`. -/
 inductive Stratum
 | bulk
 | edge (e : Edge)
@@ -525,14 +533,19 @@ open Klein (width)
 We have toric constructions uniformly for all sufficiently large R,
 using overlap parameter δ possibly depending on R but converging to 0. -/
 structure Parameters where
+  /-- Collars of `Parameters`, of type `CollarSystem.MatchedCollars`. -/
   collars : CollarSystem.MatchedCollars
+  /-- C of `Parameters`, of type `ℝ`. -/
   C : ℝ
   hC : 1 ≤ C
+  /-- S of `Parameters`, of type `ℝ`. -/
   S : ℝ
   hS : 100 ≤ S
   ε : ℝ
+  /-- The `δ` component of `Parameters`, with type `ℝ → ℝ`. -/
   δ : ℝ → ℝ
   shrink : Tendsto δ atTop (𝓝 0)
+  /-- F of `Parameters`, of type `ℝ → SectorFamily`. -/
   f : ℝ → SectorFamily
   toric : ∀ᶠ R in atTop, ToricCorner.SectorConditions C S R ε (δ R) (f R)
 

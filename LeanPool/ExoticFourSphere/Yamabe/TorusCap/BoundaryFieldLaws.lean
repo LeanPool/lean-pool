@@ -28,14 +28,14 @@ theorem inner_sym (i w v) :
 private theorem a_sym_sym (i j k) (w : TangentialFiber) :
     (sym i (sym j w)).connection k = (if k = j then w.connection i else 0) -
       (if i = j then w.connection k else 0) := by
-  obtain ⟨j,rfl⟩ : ∃ j', j = i+j' := ⟨j-i, by abel⟩
-  obtain ⟨k,rfl⟩ : ∃ k', k = i+k' := ⟨k-i, by abel⟩
+  obtain ⟨j,rfl⟩ : ∃ j', j = i + j' := ⟨j - i, by abel⟩
+  obtain ⟨k,rfl⟩ : ∃ k', k = i + k' := ⟨k - i, by abel⟩
   simp only [a_sym, Pi.sub_apply, Pi.single_apply, add_assoc, add_right_inj, left_eq_add]
   fin_cases j <;> fin_cases k <;> simp +decide
 
 theorem sym_anticomm (i j w) :
     sym i (sym j w) + sym j (sym i w) =
-      vec i (w.connection j) + vec j (w.connection i) - (if i = j then w+w else 0) := by
+      vec i (w.connection j) + vec j (w.connection i) - (if i = j then w + w else 0) := by
   apply ext
   · intro k
     simp only [a_add, a_sub, a_vec, Pi.sub_apply, Pi.add_apply, a_sym_sym, Pi.single_apply,
@@ -52,7 +52,7 @@ theorem sym_anticomm (i j w) :
 
 theorem a_sym_anticomm (i j w) :
     (sym i w).connection j + (sym j w).connection i = 0 := by
-  obtain ⟨j,rfl⟩ : ∃ j', j = i+j' := ⟨j-i, by abel⟩
+  obtain ⟨j,rfl⟩ : ∃ j', j = i + j' := ⟨j - i, by abel⟩
   simp only [a_sym, Pi.sub_apply, Pi.single_apply, add_assoc, add_right_inj, left_eq_add]
   fin_cases j <;> simp +decide
 
@@ -101,7 +101,8 @@ theorem bracket_center (t i r j) :
   have h : GaugeAlgebra.bracket (TorusAngles.lie t) (TorusAngles.lie r) = 0 := by
     apply GaugeAlgebra.ext_pr
     · intro k
-      simp
+      simp only [GaugeAlgebra.pr_bracket, TorusAngles.pr_lie, map_smul, smul_apply,
+        map_zero, smul_eq_zero]
       exact .inr (.inr (Lie.ad_self Sp1 ImaginaryQuaternion.Z))
     · simp
   by_cases hi : i = 0 <;> by_cases hj : j = 0 <;> simp [hi, hj, h]

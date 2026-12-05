@@ -27,9 +27,11 @@ variable {I : Type}
 
 /-- A second layer describing the stratum left over inside a larger open set. -/
 structure FixedStratum (l : EquationLayer I) (Utri : Set l.X) where
+  /-- Layer of `FixedStratum`, of type `EquationLayer I`. -/
   layer : EquationLayer I
   regular_equation : layer.RegularEquation
   negative_index : layer.index < 0
+  /-- Map of `FixedStratum`, of type `layer.Configuration → l.a.OrbitSpace`. -/
   map : layer.Configuration → l.a.OrbitSpace
   embedding : IsEmbedding map
   image : Set.range map = l.a.orbitProjection '' (Utri \ l.U)

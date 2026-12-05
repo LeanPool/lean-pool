@@ -28,6 +28,7 @@ variable {I J : Type} [Finite I] [Finite J]
     {u : Trace X Y} {v : Trace Y Z} {w : Trace X Z}
 
 structure CompactLevel where
+  /-- Space of `CompactLevel`, of type `Type`. -/
   space : Type
   [topology : TopologicalSpace space]
   [smoothRetract : @SmoothRetract space topology]
@@ -37,6 +38,7 @@ structure CompactLevel where
 attribute [instance] CompactLevel.topology CompactLevel.smoothRetract CompactLevel.compact
   CompactLevel.nonempty
 instance : CoeSort CompactLevel Type := ⟨CompactLevel.space⟩
+/-- Abbreviation for `⟨X⟩`. -/
 abbrev compactLevel (X : Type) [TopologicalSpace X] [SmoothRetract X] [CompactSpace X]
     [Nonempty X] : CompactLevel := ⟨X⟩
 
@@ -55,9 +57,11 @@ lemma HasSurgeryPresentation.permute_summands (p : HasSurgeryPresentation (k ⊕
   rwa [show (k ⊕ᵢ k') ∘ _ = (k' ⊕ᵢ k) from funext (Sum.rec (fun _ => rfl) (fun _ => rfl)),
     show (h ⊕ᵢ h') ∘ _ = (h' ⊕ᵢ h) from funext (Sum.rec (fun _ => rfl) (fun _ => rfl))] at v
 
+/-- The left family given by `fun i => f (.inl i)`. -/
 def leftFamily (f : AttachingMaps (k ⊕ᵢ k') (h ⊕ᵢ h') X) : AttachingMaps k h X :=
   fun i => f (.inl i)
 
+/-- The right family given by `fun i => f (.inr i)`. -/
 def rightFamily (f : AttachingMaps (k ⊕ᵢ k') (h ⊕ᵢ h') X) : AttachingMaps k' h' X :=
   fun i => f (.inr i)
 
@@ -98,7 +102,7 @@ lemma exists_scale {p : ℝ → Prop} (a : ∀ᶠ t in 𝓝 (0:ℝ), p t) : ∃ 
   Filter.Eventually.exists (inter_mem (Ioc_mem_nhdsGT zero_lt_one)
     (a.filter_mono nhdsWithin_le_nhds))
 
-lemma HasSurgeryPresentation.combine {n} (e : HasDimension Y n) (p : ∀ i j, h i + k' j ≤ n+1)
+lemma HasSurgeryPresentation.combine {n} (e : HasDimension Y n) (p : ∀ i j, h i + k' j ≤ n + 1)
     [Nonempty Y] (a : HasSurgeryPresentation k h u) (b : HasSurgeryPresentation k' h' v) :
     HasSurgeryPresentation (k ⊕ᵢ k') (h ⊕ᵢ h') (u •• v) := by
   obtain ⟨f, g, c, d, rfl⟩ := a
@@ -116,7 +120,7 @@ lemma HasSurgeryPresentation.combine {n} (e : HasDimension Y n) (p : ∀ i j, h 
   exact g
 
 lemma HasSurgeryPresentation.exchange_order {n} (e : HasDimension Y n)
-    (p : ∀ i j, h i + k' j ≤ n+1) (d : ∀ j, 0 < h' j)
+    (p : ∀ i j, h i + k' j ≤ n + 1) (d : ∀ j, 0 < h' j)
     [Nonempty Y] (a : HasSurgeryPresentation k h u) (b : HasSurgeryPresentation k' h' v) :
     ∃ (W : CompactLevel) (q : Trace X W) (r : Trace W Z), HasSurgeryPresentation k' h' q ∧
       HasSurgeryPresentation k h r ∧

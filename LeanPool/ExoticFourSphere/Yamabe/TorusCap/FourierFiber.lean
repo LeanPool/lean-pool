@@ -65,15 +65,31 @@ def mkCLM : (GaugeAlgebra × TangentialFiber) ≃L[ℝ] BoundaryFiber :=
     map_add' := fun _ _ => rfl
     map_smul' := fun _ _ => rfl }
 
+/--
+The normal l obtained by composing
+`ContinuousLinearMap.fst ℝ _ _ ∘L mkCLM.symm.toContinuousLinearMap`.
+-/
 def normalL : BoundaryFiber →L[ℝ] GaugeAlgebra :=
   ContinuousLinearMap.fst ℝ _ _ ∘L mkCLM.symm.toContinuousLinearMap
 
+/--
+The tan l obtained by composing
+`ContinuousLinearMap.snd ℝ _ _ ∘L mkCLM.symm.toContinuousLinearMap`.
+-/
 def tanL : BoundaryFiber →L[ℝ] TangentialFiber :=
   ContinuousLinearMap.snd ℝ _ _ ∘L mkCLM.symm.toContinuousLinearMap
 
+/--
+The of normal obtained by composing
+`mkCLM.toContinuousLinearMap ∘L ContinuousLinearMap.inl ℝ _ _`.
+-/
 def ofNormal : GaugeAlgebra →L[ℝ] BoundaryFiber :=
   mkCLM.toContinuousLinearMap ∘L ContinuousLinearMap.inl ℝ _ _
 
+/--
+The of tan obtained by composing
+`mkCLM.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ _ _`.
+-/
 def ofTan : TangentialFiber →L[ℝ] BoundaryFiber :=
   mkCLM.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ _ _
 

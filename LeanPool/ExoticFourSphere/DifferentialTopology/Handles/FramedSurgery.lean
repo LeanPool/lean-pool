@@ -25,6 +25,7 @@ variable {X Y : Type}
 variable [SmoothRetract X] [SmoothRetract Y]
 variable {I : Type} {n m : ℕ} {k h : I → ℕ}
 
+/-- Abbreviation for `(x, r • y.val)`. -/
 abbrev radialCoordinates (x : unitEuclideanSphere n) (y : unitEuclideanSphere m) (r : ℝ) :
     attachingChartDomain n m := (x, r • y.val)
 
@@ -37,6 +38,10 @@ lemma radialCoordinates_mem (x : unitEuclideanSphere n) (y : unitEuclideanSphere
     ‖(radialCoordinates x y r).2‖ ≤ 1 :=
   (norm_snd_radialCoordinates x y d.1.le).le.trans d.2
 
+/--
+The framed surgery with `sourceAdmissible`, `targetAdmissible`, `diffeoOn`, `exteriorImage`,
+`switchesRadialCoordinates`.
+-/
 structure FramedSurgery (f : AttachingMaps k h X) (g : AttachingMaps h k Y) (c : X → Y) : Prop where
   sourceAdmissible : AdmissibleAttachingMaps f
   targetAdmissible : AdmissibleAttachingMaps g

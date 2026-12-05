@@ -171,12 +171,12 @@ theorem off_edge_zero (i : Fin 3) (q b : ℝ) (hw : |q| < width)
     cuffL i (q, b) ∉ edge 0 := by
   intro he
   rcases (cuff_edge i 0 (x := (q, b)) hw).mp he with ⟨hi, hb⟩ | ⟨hi, hb⟩
-  · have hi' : i = 2 := (by decide : ∀ j : Fin 3, 0 = j+1 → j=2) _ hi
+  · have hi' : i = 2 := (by decide : ∀ j : Fin 3, 0 = j + 1 → j = 2) _ hi
     subst i
     have := abs_lt.mp (ha (by decide))
     change (b : UnitAddCircle) = ↑((1/4 - -(1/4)) : ℝ) at hb
     exact angle_ne (by linarith) (by linarith) hb
-  · have hi' : i = 1 := (by decide : ∀ j : Fin 3, 0 = j-1 → j=1) _ hi
+  · have hi' : i = 1 := (by decide : ∀ j : Fin 3, 0 = j - 1 → j = 1) _ hi
     subst i
     have := abs_lt.mp (ha (by decide))
     change (b : UnitAddCircle) = ↑((-(1/4) - 1/4) : ℝ) at hb
@@ -243,7 +243,9 @@ local notation "Pair" => Pants × Pants
 
 /-- Projection of blocks and exterior inclusions used in the jump calculation. -/
 structure QuotientMaps (X : Type) [TopologicalSpace X] where
+  /-- Projection of `QuotientMaps`, of type `Bool → (Pair) → X`. -/
   proj : Bool → (Pair) → X
+  /-- S of `QuotientMaps`, of type `Set X`. -/
   S : Set X
   proj_continuous (b) : ContinuousOn (proj b) (core ×ˢ core)
   inside (b) : MapsTo (proj b) (interior core ×ˢ interior core) S
@@ -283,6 +285,10 @@ theorem flat (hA : Flat A R.S) (b : Bool) :
 end QuotientMaps
 
 structure BlockSections (R : QuotientMaps X) (A : X → X → G) where
+  /--
+  The sections of `BlockSections`, with type
+  `HorizontalSection (R.zone b) (pull A (R.proj b))`.
+  -/
   sections (b : Bool) : HorizontalSection (R.zone b) (pull A (R.proj b))
 
 theorem lo_pos : 0 < rotLo := by norm_num [rotLo]
@@ -293,6 +299,7 @@ theorem hi_width : rotHi < Klein.width := by norm_num [rotHi, Klein.width]
 theorem ribbon_zero (a : ℝ) : (0, a) ∈ ribbon :=
   ⟨le_rfl, hi_pos.trans hi_width⟩
 
+/-- Basepoint defined by `launch rotHi 0`. -/
 def basepoint : Pants := launch rotHi 0
 
 theorem basepoint_mem : basepoint ∈ thick rotHi :=
@@ -450,6 +457,7 @@ def Slit (e : Seam) (j : Fin 3) : Prop :=
 def arcAngle (e : Seam) (j : Fin 3) (q b : ℝ) : ℝ :=
   if e = ⟨false, 0⟩ then destBase e j q b else b
 
+/-- The allowed condition `Slit e j → |arcAngle e j q b| < 1/2`. -/
 def Allowed (e : Seam) (j : Fin 3) (q b : ℝ) : Prop :=
   Slit e j → |arcAngle e j q b| < 1/2
 

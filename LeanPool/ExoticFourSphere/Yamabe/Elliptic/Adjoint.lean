@@ -276,7 +276,7 @@ private theorem smooth (hv : Q.SmoothSectionAt ⊤ v x) :
   intro ξ hξ
   let u (y) := (h y).inverse (ξ y)
   have hu : P.SmoothSectionAt ⊤ u x := by
-    have : CompleteSpace V := FiniteDimensional.complete ℝ V
+    have : CompleteSpace V := FiniteDimensional.completeSpace ℝ V
     have hh : (P.hom P.dual).SmoothSectionAt ⊤ h x := (S.hh x).1
     exact (hh.clm_inverse (S.hh.isGram x).isInvertible).clm_apply hξ
   have hr : SmoothAt ⊤ (residual g k D σ u v) x := by
@@ -453,7 +453,7 @@ private theorem l2Pairing_pos (hu : P.SmoothSection 0 u) (hv : P.SmoothSection 0
     (hn : ∀ x, 0 ≤ h x (u x) (v x)) {x : X} (hp : 0 < h x (u x) (v x)) :
     0 < l2Pairing g h u v := by
   have : g.volumeMeasure.IsOpenPosMeasure := hg.isOpenPosMeasure
-  exact integral_pos_of_integrable_nonneg_nonzero (continuous_gram hh hu hv)
+  exact integral_pos_of_integrable_nonneg_ne_zero (continuous_gram hh hu hv)
     (integrable_gram hg hP hh hu hv) hn hp.ne'
 
 omit [FiniteDimensional ℝ V] in
@@ -651,13 +651,13 @@ theorem integrable_gram (hu : P.SmoothSection 0 u) (hv : P.SmoothSection 0 v) :
 omit [FiniteDimensional ℝ V] in
 theorem l2Pairing_add_left (hu : P.SmoothSection 0 u) (hv : P.SmoothSection 0 v)
     (hw : P.SmoothSection 0 w) :
-    l2Pairing g h (u+v) w = l2Pairing g h u w + l2Pairing g h v w :=
+    l2Pairing g h (u + v) w = l2Pairing g h u w + l2Pairing g h v w :=
   IntegrationByParts.l2Pairing_add_left hg hP hh hu hv hw
 
 omit [FiniteDimensional ℝ V] in
 theorem l2Pairing_add_right (hu : P.SmoothSection 0 u) (hv : P.SmoothSection 0 v)
     (hw : P.SmoothSection 0 w) :
-    l2Pairing g h u (v+w) = l2Pairing g h u v + l2Pairing g h u w :=
+    l2Pairing g h u (v + w) = l2Pairing g h u v + l2Pairing g h u w :=
   IntegrationByParts.l2Pairing_add_right hg hP hh hu hv hw
 
 omit [FiniteDimensional ℝ V] in

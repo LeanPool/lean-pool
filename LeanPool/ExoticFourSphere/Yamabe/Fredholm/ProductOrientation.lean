@@ -117,13 +117,13 @@ private theorem basis_assoc
   refine Fin.addCases (Fin.addCases (fun i => ?U) (fun i => ?V)) (fun i => ?W)
   case U =>
     rw [show Fin.cast h (Fin.castAdd k (Fin.castAdd m i)) =
-        Fin.castAdd (m+k) i from rfl]
+        Fin.castAdd (m + k) i from rfl]
     simp
   case V =>
     rw [show Fin.cast h (Fin.castAdd k (Fin.natAdd n i)) =
         Fin.natAdd n (Fin.castAdd k i) from rfl]
     simp
-  · rw [show Fin.cast h (Fin.natAdd (n+m) i) =
+  · rw [show Fin.cast h (Fin.natAdd (n + m) i) =
         Fin.natAdd n (Fin.natAdd m i) by ext; simp [Nat.add_assoc]]
     simp
 
@@ -214,7 +214,7 @@ private theorem rot_val (k : ℕ) (i : Fin n) :
 
 theorem sign_finAddFlip (n m : ℕ) :
     Equiv.Perm.sign (finAddFlip.trans (finCongr (Nat.add_comm m n))) = (-1) ^ (n * m) := by
-  have hf : finAddFlip.trans (finCongr (Nat.add_comm m n)) = finRotate (n+m) ^ m := by
+  have hf : finAddFlip.trans (finCongr (Nat.add_comm m n)) = finRotate (n + m) ^ m := by
     apply Equiv.ext
     refine Fin.addCases (fun i => ?_) (fun i => ?_)
     · apply Fin.ext
@@ -222,7 +222,7 @@ theorem sign_finAddFlip (n m : ℕ) :
           Fin.val_natAdd, rot_val, Fin.val_castAdd, Nat.mod_eq_of_lt (by omega), Nat.add_comm]
     · apply Fin.ext
       rw [Equiv.trans_apply, finAddFlip_apply_natAdd, finCongr_apply, Fin.val_cast,
-          Fin.val_castAdd, rot_val, Fin.val_natAdd, show n + i.val + m = i.val + (n+m) by omega,
+          Fin.val_castAdd, rot_val, Fin.val_natAdd, show n + i.val + m = i.val + (n + m) by omega,
           Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
   rw [hf, map_pow, sign_finRotate, ← pow_mul]
   cases m with

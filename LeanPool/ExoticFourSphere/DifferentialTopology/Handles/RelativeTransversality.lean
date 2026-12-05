@@ -26,6 +26,7 @@ variable {X : Type}
 
 variable {K L : Set X} {V : Set complexTwoSpace}
    {f g : X → complexTwoSpace}
+/-- The generic immersion with `immersionAt`, `doublePoints`. -/
 structure GenericImmersion (f : X → complexTwoSpace) (K : Set X) (V : Set complexTwoSpace) :
     Prop where
  immersionAt :∀ x ∈ K, ImmersionAt f x

@@ -29,15 +29,19 @@ abbrev UniformAttachingMaps (I : Type) (p q : ℕ) :=
     AttachingMaps (constantIndex I p) (constantIndex I q)
 
 variable {p q : ℕ} {I : Type} [Finite I]
- {f : UniformAttachingMaps I (q+1) p M} {g : UniformAttachingMaps I (p+1) q M}
-variable {fx : UniformAttachingMaps I p (q+1) X} {gy : UniformAttachingMaps I q (p+1) Y}
+ {f : UniformAttachingMaps I (q + 1) p M} {g : UniformAttachingMaps I (p + 1) q M}
+variable {fx : UniformAttachingMaps I p (q + 1) X} {gy : UniformAttachingMaps I q (p + 1) Y}
  {u : M → X} {v : M → Y}
 
-def AlignedAttachingMaps (f : UniformAttachingMaps I (q+1) p M)
-    (g : UniformAttachingMaps I (p+1) q M) (s : ℝ) :=
+def AlignedAttachingMaps (f : UniformAttachingMaps I (q + 1) p M)
+    (g : UniformAttachingMaps I (p + 1) q M) (s : ℝ) :=
   MatchesModel (attachingMap f) (attachingMap g) (stereographicCap (splitLastAxis p) s)
     (stereographicCap (splitLastAxis q) s)
 
+/--
+The condition
+`∀ z, z ∈ closedExterior f → k.symm z ∈ closedExterior g → e (u z) = v (k.symm z)`.
+-/
 def MatchesOnOverlap (f : UniformAttachingMaps I (q+1) p M) (g : UniformAttachingMaps I (p+1) q M)
     (u : M → X) (v : M → Y) (k : M ≃ₜ M) (e : X ≃ₜ Y) :=
   ∀ z, z ∈ closedExterior f → k.symm z ∈ closedExterior g → e (u z) = v (k.symm z)
@@ -74,7 +78,7 @@ lemma AlignedAttachingMaps.trace
 
 def FramedNormalForm (f : UniformAttachingMaps I (q+1) p M) (g : UniformAttachingMaps I (p+1) q M)
     (s : ℝ) :=
-  ∀ (i j : I) (x : unitEuclideanSphere (p+1)) (y : unitEuclideanSphere (q+1)) z w,
+  ∀ (i j : I) (x : unitEuclideanSphere (p + 1)) (y : unitEuclideanSphere (q + 1)) z w,
     ‖z‖ ≤ s → ‖w‖ ≤ s →
     (f i (y, z) = g j (x, w) ↔ i = j ∧ x = (splitLastAxis p).stereographic z ∧ y
       = (splitLastAxis q).stereographic w)
@@ -83,8 +87,8 @@ omit [TopologicalSpace M] [SmoothRetract M] [CompactSpace M] [Finite I] in
 lemma FramedNormalForm.normal_form
     (h : FramedNormalForm f g s)
     {i j}
-    {z : attachingChartDomain (q+1) p}
-    {w : attachingChartDomain (p+1) q}
+    {z : attachingChartDomain (q + 1) p}
+    {w : attachingChartDomain (p + 1) q}
     (u : ‖z.2‖ ≤ s) (v : ‖w.2‖ ≤ s) :
     f i z = g j w ↔
     i = j ∧ w.1 = (splitLastAxis p).stereographic z.2 ∧ z.1 = (splitLastAxis q).stereographic w.2 :=

@@ -33,18 +33,17 @@ theorem frame_one (x : Cyl) :
       (gt_mem_nhds (by norm_num))
   filter_upwards [hn] with y hy
   let a : B := (0, circleLog (y.2 - x.2))
-  have e : coord x =ᶠ[𝓝 y] (fun v : B => v+a) ∘ coord y := by
+  have e : coord x =ᶠ[𝓝 y] (fun v : B => v + a) ∘ coord y := by
     filter_upwards [((continuousAt_snd.sub continuousAt_const).norm.add
         continuousAt_const).eventually
       (gt_mem_nhds (show ‖y.2 - y.2‖ + ‖y.2 - x.2‖ < 1/2 by simpa using hy))]
       with z hz
     refine Prod.ext (add_zero _).symm ?_
     change circleLog (z.2 - x.2) = circleLog (z.2 - y.2) + circleLog (y.2 - x.2)
-    change ‖z.2-y.2‖ + ‖y.2-x.2‖ < 1/2 at hz
+    change ‖z.2 - y.2‖ + ‖y.2 - x.2‖ < 1/2 at hz
     rw [← circleLog_add hz, sub_add_sub_cancel]
-
   have d : diff (coord x) y = ContinuousLinearMap.id ℝ (B) := by
-    have sa : SmoothAt 1 (fun v : B => v+a) (coord y y) :=
+    have sa : SmoothAt 1 (fun v : B => v + a) (coord y y) :=
       SmoothAt.of_contDiff (contDiff_id.add contDiff_const)
     rw [diff_congr e, diff_comp sa (smoothAt_coord_self y), diff_coord_self, diff_selfModel,
       fderiv_add_const, fderiv_fun_id]
@@ -75,7 +74,6 @@ theorem dr_cyl {w : ℝ → Alternating (B) F 1} {v : Alternating (B) F 1}
       =ᶠ[𝓝 x] w ∘ Prod.fst := by
     filter_upwards [frame_one x] with y hy
     rw [hy]; rfl
-
   unfold exteriorDerivative exteriorDerivativeWithin
   rw [← diff, diff_congr e, diff_comp h smoothAt_id.fst, diff_prod1, diff_selfModel,
     hd.hasFDerivAt.fderiv]

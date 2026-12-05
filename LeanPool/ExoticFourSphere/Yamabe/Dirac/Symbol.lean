@@ -61,9 +61,13 @@ structure AdjointSymbols (rot : K →G (E ≃L[ℝ] E))
 /-- Possibly nonsquare Clifford symbol package. -/
 structure CliffordAction (rot : K →G (E ≃L[ℝ] E)) (S T : Type)
     [NormedAddCommGroup S] [NormedSpace ℝ S] [NormedAddCommGroup T] [NormedSpace ℝ T] where
+  /-- The `ρ` component of `CliffordAction`, with type `K →G (S ≃L[ℝ] S)`. -/
   ρ : K →G (S ≃L[ℝ] S)
+  /-- The `τ` component of `CliffordAction`, with type `K →G (T ≃L[ℝ] T)`. -/
   τ : K →G (T ≃L[ℝ] T)
+  /-- The `σ` component of `CliffordAction`, with type `E →L[ℝ] S →L[ℝ] T`. -/
   σ : E →L[ℝ] S →L[ℝ] T
+  /-- The `ς` component of `CliffordAction`, with type `E →L[ℝ] T →L[ℝ] S`. -/
   ς : E →L[ℝ] T →L[ℝ] S
   /-- G of `CliffordAction`, of type `Gram S`. -/
   g : Gram S

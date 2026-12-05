@@ -25,8 +25,12 @@ variable {M : Type}
 
 variable {N : Type}
 
+/--
+The compatible charts is `(J x ∈ A ↔ OnUpperSheet x) ∧ (J x ∈ B ↔ OnLowerSheet x) ∧ J x ∉ D`.
+-/
 def CompatibleCharts (A B D : Set M) (J : complexTwoSpace → M) (x : complexTwoSpace) : Prop :=
     (J x ∈ A ↔ OnUpperSheet x) ∧ (J x ∈ B ↔ OnLowerSheet x) ∧ J x ∉ D
+/-- The sheet neighborhood with `homeoOn`, `agreesNear`, `disjoint`, `coversIntersections`. -/
 structure SheetNeighborhood (A B D : Set M) (J : N → complexTwoSpace → M)
     (U : Set complexTwoSpace) : Prop where
  homeoOn :∀ i, HomeoOn (J i) U
@@ -34,6 +38,7 @@ structure SheetNeighborhood (A B D : Set M) (J : N → complexTwoSpace → M)
  disjoint : Pairwise (Disjoint on fun i => J i '' U)
  coversIntersections : A ∩ B ⊆ D ∪ ⋃i, (range ((J i) ∘ cornerPoint))
 
+/-- The whitney neighborhood with `joint`, `smoothBoundary`. -/
 structure WhitneyNeighborhood (A B D : Set M) (J : N → complexTwoSpace → M) : Prop where
  joint : SheetNeighborhood A B D J (inFirstPlane bigonBoundary)
  smoothBoundary :∀ i, DiffeoOn (J i) (inFirstPlane bigonBoundary)
@@ -67,6 +72,7 @@ lemma SheetNeighborhood.exists_open_sheetNeighborhood (c : SheetNeighborhood A B
        (image_subset_iff.mpr (fun _ e => (r e _).2.1)),
     c.coversIntersections⟩
 
+/-- The separates sheets condition `⇑k =ᶠ[𝓝ˢ D] id ∧ A∩k '' B⊆D`. -/
 def SeparatesSheets (A B D:Set M)(k:M≃ₜM):Prop:=
    ⇑k =ᶠ[𝓝ˢ D] id ∧ A∩k '' B⊆D
 
@@ -76,7 +82,7 @@ lemma SheetNeighborhood.exists_separation [CompactSpace M]
  obtain ⟨U, o, b, g⟩ := c.exists_open_sheetNeighborhood isCompact_planarBigon
  obtain ⟨ε, v, (p : 0<ε), l⟩ :=
    ((pushRegion_small (o.mem_nhdsSet.mpr b)).filter_mono nhdsWithin_le_nhds
-     |>.and ((show ∀ᶠt in 𝓝[>] (0:ℝ),0<t from self_mem_nhdsWithin).and
+     |>.and ((show ∀ᶠt in 𝓝[>] (0:ℝ),0 < t from self_mem_nhdsWithin).and
       ((eventually_le_nhds zero_lt_one).filter_mono nhdsWithin_le_nhds))).exists
  obtain ⟨h, f, z⟩ := homeoOn_push (h := fun _ => pushMap ε)
    (fun _ => o) g.homeoOn g.disjoint (fun _ => isCompact_pushRegion l) (fun _ => v)

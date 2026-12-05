@@ -25,6 +25,7 @@ namespace DifferentialTopology.Handles
 variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 
+/-- Quadratic lift defined by `f w.1 + w.2 ^ 2`. -/
 def quadraticLift (f : X → ℝ) (w : X × ℝ) := f w.1 + w.2 ^ 2
 
 variable {x : X} {f : X → ℝ} {s : ℝ}
@@ -32,12 +33,12 @@ variable {x : X} {f : X → ℝ} {s : ℝ}
 lemma HasMorseChart.liftChart (c : HasMorseChart f x) : HasMorseChart (quadraticLift f)
     (x, 0) := by
  obtain ⟨p, q, v, h, e, t⟩ := c
- let a : OrthogonalSplit (euclidean (q+1)) (euclidean q) ℝ := splitOfDim (by simp)
+ let a : OrthogonalSplit (euclidean (q + 1)) (euclidean q) ℝ := splitOfDim (by simp)
  let L := ((ContinuousLinearEquiv.refl ℝ (euclidean p)).prodCongr a.equiv).trans
     (ContinuousLinearEquiv.prodAssoc ℝ (euclidean p) (euclidean q) ℝ).symm
- refine ⟨p, q+1, (Prod.map v id) ∘ L, (LocalDiffeoAt.lin L _).join (by rw [map_zero]; exact
+ refine ⟨p, q + 1, (Prod.map v id) ∘ L, (LocalDiffeoAt.lin L _).join (by rw [map_zero]; exact
    h.prodMap (InverseGerms.identity _).localDiffeoAt), by simp; exact Prod.ext e rfl,?_⟩
- have w := t.comp_tendsto (show Tendsto (Prod.fst ∘ L) (𝓝 (0 : euclidean p × euclidean (q+1)))
+ have w := t.comp_tendsto (show Tendsto (Prod.fst ∘ L) (𝓝 (0 : euclidean p × euclidean (q + 1)))
    (𝓝 0) by
      simpa using (continuous_fst.comp L.continuous).tendsto 0)
  filter_upwards [w] with z i
@@ -100,9 +101,13 @@ lemma OpenSublevelChart.quadraticLift [CompactSpace X] (a : MorsePresentation f)
      intro z m
      have b : t ≤ f z.1 := d (mem_range_self _)
      have h : f z.1 + z.2^2 ≤ s := m
-     have n := le_abs_self (s-t)
+     have n := le_abs_self (s - t)
      exact ⟨mem_univ _, show -r ≤ z.2 ∧ z.2 ≤ r from by dsimp [r]; constructor <;> nlinarith⟩)
 
+/--
+The punctured sublevel with `dimension`, `morsePresentation`, `lt`, `lowerRegular`,
+`upperRegular`.
+-/
 structure PuncturedSublevel (f : X → ℝ) (a b : ℝ) (c : euclidean 4 → X) : Prop where
  dimension : HasDimension X 4
  morsePresentation : MorsePresentation f

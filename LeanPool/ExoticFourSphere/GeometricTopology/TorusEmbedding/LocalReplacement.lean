@@ -23,10 +23,18 @@ open scoped TorusSubdivision InvarianceOfDomain.Point
 noncomputable section
 
 structure InvariantCondition where
+ /--
+ Condition of `InvariantCondition`, of type
+ `TorusParametrization → Set ComplexPlanePair → Prop`.
+ -/
  condition : TorusParametrization → Set ComplexPlanePair → Prop
  invariant {p U} : condition p U → ∀ g : SmoothHomeomorph ComplexPlanePair,
    condition (p.composeMotion g) (g '' U)
 
+/--
+The supported embedding with `satisfies`, `admissible`, `isCompact`, `maps_into`,
+`avoids_interior`.
+-/
 structure SupportedEmbedding (H : InvariantCondition) (p : TorusParametrization)
     (K : Set ComplexPlanePair) : Prop where
  satisfies : H.condition p (interior K)
@@ -38,6 +46,7 @@ structure SupportedEmbedding (H : InvariantCondition) (p : TorusParametrization)
 variable {K U V : Set ComplexPlanePair} {p : TorusParametrization} {H
   : InvariantCondition} {bars Z : HeightInterval}
 
+/-- Abbreviation for `Icc (a.r bars.a) (a.r bars.z)`. -/
 abbrev radiusInterval (a : RadiusProfile bars) := Icc (a.r bars.a) (a.r bars.z)
 lemma radius_mem (a : RadiusProfile bars) (s : ℝ) (h : s ∈ bars.closedInterval) : a.r s ∈ Ioo 0 1 :=
  ⟨lt_of_lt_of_le a.pos (a.strictMonoOn.monotoneOn bars.low h h.1),
@@ -64,6 +73,10 @@ structure BoundaryIdentification (p : TorusParametrization) {ι : Type} [Finite 
     (C : DisjointTori ι) (a : RadiusProfile bars) (K U : Set ComplexPlanePair)
     (w : ι → TorusParametrization)
   (b : ι → RadiusProfile bars) where
+ /--
+ Identification of `BoundaryIdentification`, of type
+ `CompactGraph (C.drilledTorus ×ˢ bars.closedInterval) K`.
+ -/
  identification : CompactGraph (C.drilledTorus ×ˢ bars.closedInterval) K
  outer_boundary (x y : SquareBoundary) (s) (h : s ∈ bars.closedInterval)
    : identification.rel ((circlePoint x, y), s) (radialPoint p x y (a.r s))
@@ -72,6 +85,7 @@ structure BoundaryIdentification (p : TorusParametrization) {ι : Type} [Finite 
  outside_subset : K\U ⊆ {k|∃ (x y : SquareBoundary) (s : ℝ), s ∈ bars.closedInterval ∧ k
    = radialPoint p x y (a.r s)}
 
+/-- The replacement support with `movable`. -/
 structure ReplacementSupport (K U : Set ComplexPlanePair) (H : InvariantCondition)
     (w : TorusParametrization) (Displaceable : Set ComplexPlanePair) : Prop where
  movable : EmbeddedArc.Displaceable U Displaceable
@@ -80,15 +94,22 @@ structure ReplacementSupport (K U : Set ComplexPlanePair) (H : InvariantConditio
 
 structure BandReplacement (p : TorusParametrization) (U : Set ComplexPlanePair)
     (H : InvariantCondition) {s : HeightInterval} (a : RadiusProfile s) (δ : ℝ) where
+ /-- Index of `BandReplacement`, of type `Type`. -/
  Index : Type
  [fin : Finite Index]
+ /-- Tori of `BandReplacement`, of type `DisjointTori Index`. -/
  tori : DisjointTori Index
+ /-- K of `BandReplacement`, of type `Set ComplexPlanePair`. -/
  K : Set ComplexPlanePair
+ /-- Child of `BandReplacement`, of type `Index → TorusParametrization`. -/
  child : Index → TorusParametrization
+ /-- The profiles of `BandReplacement`, with type `RadiusProfile s`. -/
  profiles (i : Index) : RadiusProfile s
+ /-- Patch of `BandReplacement`, of type `BoundaryIdentification p tori a K U child profiles`. -/
  patch : BoundaryIdentification p tori a K U child profiles
  diameter_bound (i : Index) : HasSmallImage δ id (tori.charts i).solidImage
  has_plug (i : Index) : Nonempty (PlugTemplate tori i)
+ /-- Supports of `BandReplacement`, of type `Index → Set ComplexPlanePair`. -/
  supports : Index → Set ComplexPlanePair
  supported (i) : ReplacementSupport K U H (child i) (supports i)
  disjoint_supports : Pairwise (Disjoint on supports)
@@ -98,12 +119,17 @@ attribute [instance] BandReplacement.fin
 /-- With back ignition. The constructor of this is still a geometric hypothesis. -/
 structure IteratedReplacement (p : TorusParametrization) (U : Set ComplexPlanePair)
     (H : InvariantCondition) (δ : ℝ) where
+ /-- Interval of `IteratedReplacement`, of type `HeightInterval`. -/
  interval : HeightInterval
+ /-- Profile of `IteratedReplacement`, of type `RadiusProfile interval`. -/
  profile : RadiusProfile interval
+ /-- Replacement of `IteratedReplacement`, of type `BandReplacement p U H profile δ`. -/
  replacement : BandReplacement p U H profile δ
+ /-- Proportion of `IteratedReplacement`, of type `ℝ`. -/
  proportion : ℝ
  pos : 0 < proportion
  bound : proportion < profile.r interval.a
+ /-- Inner support of `IteratedReplacement`, of type `Set ComplexPlanePair`. -/
  innerSupport : Set ComplexPlanePair
  inside : innerSupport ⊆ U
  opens : (p.scale proportion pos ((bound.trans (radius_mem profile interval.a

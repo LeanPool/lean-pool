@@ -76,6 +76,7 @@ def first (k : Fin 5) : Sector :=
 
 end Sector
 
+/-- The developed sector with `base`, `extra0`, `extra1`. -/
 inductive DevelopedSector where
   | base (s : Sector)
   | extra0

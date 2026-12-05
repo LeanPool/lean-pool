@@ -26,6 +26,7 @@ noncomputable section
 namespace Yamabe.TorusCap.Boundary.Collar
 open Yamabe.Manifolds Yamabe.Monopole
 
+/-- Abbreviation for `ℝ × Tor3`. -/
 abbrev Cyl := ℝ × Tor3
 
 /-- The flat ordinary equation in hexagonal coordinates. -/
@@ -66,6 +67,7 @@ def leftEq (g : Glue L R X Tor3) (s : BundleGluing L R X Tor3 SO4) (q : Equation
 def rightEq (g : Glue L R X Tor3) (s : BundleGluing L R X Tor3 SO4) (q : Equation X) : Equation R :=
   Equation.frame (s.whole.bundle.pull g.right) s.right.bundle s.identifyRight (q.pull g.right)
 
+/-- The gluing compatible with `glue`, `bundle`, `validEquation`, `equation_on_collar`. -/
 structure GluingCompatible (g : Glue L R X Tor3) (b : BundleGluing L R X Tor3 SpinGaugeGroup)
     (q : Equation X) : Prop where
   glue : g.Regular

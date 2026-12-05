@@ -82,7 +82,7 @@ public theorem sobolevGerm_zero (m : ℕ) [HighOrder m] (s : Side) : SobolevGerm
 
 private lemma represents_add {a b : Modes (Fin 4) E m}
     (ha : f =ᶠ[nb s] a.eval ∘ periodize) (hb : g =ᶠ[nb s] b.eval ∘ periodize) :
-    (fun z => f z + g z) =ᶠ[nb s] (a+b).eval ∘ periodize := by
+    (fun z => f z + g z) =ᶠ[nb s] (a + b).eval ∘ periodize := by
   rw [Modes.eval_add (half_lt m)]
   exact ha.add hb
 
@@ -90,7 +90,7 @@ public theorem SobolevGerm.add (hf : SobolevGerm m s f) (hg : SobolevGerm m s g)
     SobolevGerm m s (fun z => f z + g z) := by
   obtain ⟨a, ha⟩ := hf
   obtain ⟨b, hb⟩ := hg
-  exact ⟨a+b, represents_add ha hb⟩
+  exact ⟨a + b, represents_add ha hb⟩
 
 public theorem SobolevGerm.coeff_add (hf : SobolevGerm m s f) (hg : SobolevGerm m s g) (hi : i
   < m) :
@@ -116,7 +116,7 @@ public theorem SobolevGerm.coeff_clm (hf : SobolevGerm m s f) (L : E →L[ℝ] F
   rw [coeff_eq_tr (represents_clm ha L) hi, coeff_eq_tr ha hi]
   exact funext (traceCoefficient_map hi a L)
 
-private lemma step (m : ℕ) : (m : ℝ) + 1 ≤ ((m+1 : ℕ) : ℝ) := by simp
+private lemma step (m : ℕ) : (m : ℝ) + 1 ≤ ((m + 1 : ℕ) : ℝ) := by simp
 
 private lemma smooth_eval (a : Bulk m E) : Smooth 1 a.eval := by
   rw [smooth_via_torus_iff, smooth_iff]
@@ -130,14 +130,14 @@ public theorem SobolevGerm.eventually_sw (hf : SobolevGerm m s f) :
   filter_upwards [eventually_eventually_nb ha, slab_mem_nb s] with z he hz
   exact hs.smoothWithin.congr_of_eventuallyEq_of_mem he hz
 
-private lemma diff_eval_axis (a : Bulk (m+1) E) (x : UnitAddTorus (Fin 4)) (j : Fin 4) :
+private lemma diff_eval_axis (a : Bulk (m + 1) E) (x : UnitAddTorus (Fin 4)) (j : Fin 4) :
     Manifolds.diff a.eval x (Pi.single j 1) = (Modes.derivative (step m) j a).eval x := by
   have hd : Manifolds.diff a.eval x = (Modes.spatial (step m) a).eval x := by
     rw [← torusQuotient_torusLog x, diff_at_torusQuotient]
     exact (Modes.hasFDerivAt_eval a (step m) (half_lt m) (torusLog x)).fderiv
   rw [hd, Modes.eval_spatial_axis (step m) (half_lt m)]
 
-private lemma diff_eval_apply (a : Bulk (m+1) E) (x : UnitAddTorus (Fin 4)) (w : Fin 4 → ℝ) :
+private lemma diff_eval_apply (a : Bulk (m + 1) E) (x : UnitAddTorus (Fin 4)) (w : Fin 4 → ℝ) :
     Manifolds.diff a.eval x w = (∑ j, w j • Modes.derivative (step m) j a).eval x := by
   have hw : w = ∑ j, w j • (Pi.single j 1 : Fin 4 → ℝ) := by
     ext i
@@ -146,7 +146,7 @@ private lemma diff_eval_apply (a : Bulk (m+1) E) (x : UnitAddTorus (Fin 4)) (w :
   rw [← Modes.evalAt_apply (half_lt m) x (∑ j, w j • Modes.derivative (step m) j a)]
   simp only [map_sum, map_smul, diff_eval_axis, Modes.evalAt_apply]
 
-private lemma diff_eval_periodize (a : Bulk (m+1) E) {z : TorusCylinder} (hz : z ∈ slab s)
+private lemma diff_eval_periodize (a : Bulk (m + 1) E) {z : TorusCylinder} (hz : z ∈ slab s)
     (r : ℝ) (v : Fin 3 → ℝ) :
     diffWithin (a.eval ∘ periodize) (slab s) z (r,v) =
       (∑ j, (@Fin.cons 3 (fun _ => ℝ) r v j) • Modes.derivative (step m) j a).eval (periodize z)
@@ -156,7 +156,7 @@ private lemma diff_eval_periodize (a : Bulk (m+1) E) {z : TorusCylinder} (hz : z
   rw [diffWithin_eq_diff hz (ud_slab s) (ha.comp hc), diff_comp ha hc,
     ContinuousLinearMap.comp_apply, diff_periodize, diff_eval_apply]
 
-private lemma represents_dn {a : Bulk (m+1) E}
+private lemma represents_dn {a : Bulk (m + 1) E}
     (ha : f =ᶠ[nb s] a.eval ∘ periodize) :
     dn s f =ᶠ[nb s] (Modes.derivative (step m) 0 a).eval ∘ periodize := by
   filter_upwards [diffWithin_congr ha, slab_mem_nb s] with z he hz
@@ -164,7 +164,7 @@ private lemma represents_dn {a : Bulk (m+1) E}
   rw [Fin.sum_univ_succ]
   simp
 
-private lemma represents_dt {a : Bulk (m+1) E}
+private lemma represents_dt {a : Bulk (m + 1) E}
     (ha : f =ᶠ[nb s] a.eval ∘ periodize) (v : Fin 3 → ℝ) :
     dt s f v =ᶠ[nb s] (∑ j : Fin 3, v j • Modes.derivative (step m) j.succ a).eval ∘ periodize := by
   filter_upwards [diffWithin_congr ha, slab_mem_nb s] with z he hz
@@ -172,24 +172,24 @@ private lemma represents_dt {a : Bulk (m+1) E}
   rw [Fin.sum_univ_succ]
   simp
 
-public theorem SobolevGerm.dn (hf : SobolevGerm (m+1) s f) :
+public theorem SobolevGerm.dn (hf : SobolevGerm (m + 1) s f) :
     SobolevGerm m s (Boundary.dn s f) := by
   obtain ⟨a, ha⟩ := hf
   exact ⟨_, represents_dn ha⟩
 
-public theorem SobolevGerm.coeff_dn (hf : SobolevGerm (m+1) s f) (hi : i < m) :
-    coeff s (Boundary.dn s f) i = coeff s f (i+1) := by
+public theorem SobolevGerm.coeff_dn (hf : SobolevGerm (m + 1) s f) (hi : i < m) :
+    coeff s (Boundary.dn s f) i = coeff s f (i + 1) := by
   obtain ⟨a, ha⟩ := hf
   have hi' := Nat.succ_lt_succ hi
   rw [coeff_eq_tr (represents_dn ha) hi, coeff_eq_tr ha hi']
   exact traceCoefficient_der_normal hi' a (step m)
 
-public theorem SobolevGerm.dt (hf : SobolevGerm (m+1) s f) (v : Fin 3 → ℝ) :
+public theorem SobolevGerm.dt (hf : SobolevGerm (m + 1) s f) (v : Fin 3 → ℝ) :
     SobolevGerm m s (Boundary.dt s f v) := by
   obtain ⟨a, ha⟩ := hf
   exact ⟨_, represents_dt ha v⟩
 
-public theorem SobolevGerm.coeff_dt (hf : SobolevGerm (m+1) s f) (v : Fin 3 → ℝ) (hi : i < m) :
+public theorem SobolevGerm.coeff_dt (hf : SobolevGerm (m + 1) s f) (v : Fin 3 → ℝ) (hi : i < m) :
     coeff s (Boundary.dt s f v) i = fun k : Fin 3 → ℤ =>
       (∑ j, v j * (-(2 * π * (k j : ℝ)))) • coeff s f i (-k) := by
   obtain ⟨a, ha⟩ := hf

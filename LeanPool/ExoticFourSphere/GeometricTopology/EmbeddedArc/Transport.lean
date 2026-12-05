@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 lemma exists_small_motion {t : ℝ} {V : ℝ → E → E} (h : ContDiff ℝ ∞ (uncurry V))
     (k : IsCompact K) (u : ∀ x, support (V x) ⊆ K)
     (g : V t = fun _=> 0) : ∀ᶠ t' in 𝓝 t, ∃ b : SmoothHomeomorph E, b.SupportedIn K ∧
-      ∀y,b y=y+V t' y := by
+      ∀y,b y = y + V t' y := by
  let X : ℝ≥0 := 1/2
  have i : 0 < X := by unfold X; norm_num
  have V' (t' : ℝ) : ContDiff ℝ ∞ (V t') := h.comp (f := fun x => (t',
@@ -36,13 +36,16 @@ lemma exists_small_motion {t : ℝ} {V : ℝ → E → E} (h : ContDiff ℝ ∞ 
      h.comp (f := fun x : (ℝ × E) × E => (x.1.1, x.2)) ((contDiff_fst.comp contDiff_fst).prodMk
        contDiff_snd)
  let J : ℝ × E → ℝ≥0 := fun z=> ‖fderiv ℝ (V z.1) z.2‖₊
- have Q : Continuous J := v'.continuous.nnnorm
+ have Q : Continuous J := v'.continuous.nnNorm
  have W (y : E) : J (t, y) = 0 := by dsimp only [J]; rw [g, fderiv_fun_const]; simp
- have k' (y : E) : ∀ᶠ x in 𝓝 (t,y), J x≤ X := by filter_upwards [Q.continuousAt.eventually_lt
-   continuousAt_const (x₀:=(t,y)) (show J (t,y)<X from (W y).trans_lt i)] with x v; exact v.le
- have b : ∀ᶠ t' in 𝓝 t, ∀ y∈K,J (t',y)≤X := k.eventually_forall_of_forall_eventually (fun y _=>k' y)
+ have k' (y : E) : ∀ᶠ x in 𝓝 (t, y), J x ≤ X := by
+   have bound : J (t, y) < X := (W y).trans_lt i
+   filter_upwards [Q.continuousAt.eventually_lt continuousAt_const bound] with x v
+   exact v.le
+ have b : ∀ᶠ t' in 𝓝 t, ∀ y ∈ K, J (t', y) ≤ X :=
+   k.eventually_forall_of_forall_eventually (fun y _ => k' y)
  filter_upwards [b] with z w
- obtain ⟨b, t⟩ := SmoothHomeomorph.from_lip (V' z) (K := X) (lipschitzWith_of_nnnorm_fderiv_le
+ obtain ⟨b, t⟩ := SmoothHomeomorph.from_lip (V' z) (K := X) (lipschitzWith_of_nnNorm_fderiv_le
    ((V' z).differentiable (by simp))
     (fun y => by
       by_cases h : y ∈ K; exact w _ h
@@ -69,7 +72,7 @@ lemma symm (d : CanSlide U f a b) : CanSlide U f b a := by
 theorem eventually_canSlide (u : IsOpen U) (k : a ∈ parameterInterval)
     (h : ∀ x ∈ parameterInterval ×ˢ parameterInterval, SmoothNear (uncurry f) x)
   (d : SmoothArc (f a)) (n : P ⊆ parameterInterval) (i : IsCompact P) (s : MapsTo (f a) P U)
-  (q : ∀ x∈parameterInterval,∀ y∈parameterInterval \ P, f x y=f a y)
+  (q : ∀ x ∈ parameterInterval, ∀ y ∈ parameterInterval \ P, f x y = f a y)
     : ∀ᶠ x in 𝓝[parameterInterval] a, CanSlide U f a x := by
  obtain ⟨r, A, H⟩ := d.exists_smooth_leftInverse
  obtain ⟨g, G, t⟩ := exists_smooth_near_compact (isCompact_Icc.prod isCompact_Icc) h
@@ -94,7 +97,7 @@ theorem slide_endpoints (u : IsOpen U)
     (h : ∀ x ∈ parameterInterval ×ˢ parameterInterval, SmoothNear (uncurry f) x) (i : IsCompact P)
     (n : P ⊆ parameterInterval)
    (d : ∀ x ∈ parameterInterval, SmoothArc (f x)) (L : ∀ x ∈ parameterInterval,
-     MapsTo (f x) P U) (w : ∀ x ∈ parameterInterval, EqOn (f x) (f 0) (parameterInterval\P)) :
+     MapsTo (f x) P U) (w : ∀ x ∈ parameterInterval, EqOn (f x) (f 0) (parameterInterval \ P)) :
    CanSlide U f 0 1 := isPreconnected_Icc.induction₂ _ (fun _x t =>
      eventually_canSlide u t h (d _ t) n i (L _ t)
      (fun _y s _z m => (w _ s m).trans (w _ t m).symm)) (fun _ _ _ _ _ _ =>

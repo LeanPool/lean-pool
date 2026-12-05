@@ -74,6 +74,7 @@ open Classical in
 def inclusion (v : C.ambientSurface) : D.ambientSurface :=
     if h :∃ w, InclusionRelation C D z v w then h.choose else D.sphereInclusion splitSphere.pole
 
+/-- The subset of `v` satisfying `∃ w, InclusionRelation C D z v w`. -/
 def inclusionDomain : Set C.ambientSurface := {v |∃ w, InclusionRelation C D z v w}
 
 variable {C z}

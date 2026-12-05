@@ -28,6 +28,7 @@ variable {M X Y : Type}
 
 variable {l : FramedTwoSpheres I M} {p : FramedTwoSpheres J M} {D : I → M → twoSphere}
 
+/-- The sphere classes given by `fun j => sphereClass (coreSphere p j)`. -/
 def sphereClasses (p : FramedTwoSpheres J M) : J → reducedH₂ M := fun j =>
   sphereClass (coreSphere p j)
 

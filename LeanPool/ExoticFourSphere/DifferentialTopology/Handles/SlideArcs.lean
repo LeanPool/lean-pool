@@ -24,12 +24,18 @@ namespace DifferentialTopology.Handles
 variable {Y : Type}
  [TopologicalSpace Y] [SmoothRetract Y]
 
+/-- Abbreviation for `euclidean 2 × euclidean 1`. -/
 abbrev normalSlideSpace := euclidean 2 × euclidean 1
+/-- Abbreviation for `ℝ × normalSlideSpace`. -/
 abbrev slideSpace := ℝ × normalSlideSpace
 
 def transverseEquiv : (ℝ × euclidean 1) ≃L[ℝ] euclidean 2 :=
     ContinuousLinearEquiv.ofFinrankEq (by simp)
 
+/--
+The initial slide chart is
+`((splitLastAxis 2).stereographic z.2.1, transverseEquiv (z.1, z.2.2))`.
+-/
 def initialSlideChart (z : slideSpace) : attachingChartDomain 3 2 :=
     ((splitLastAxis 2).stereographic z.2.1, transverseEquiv (z.1, z.2.2))
 
@@ -40,30 +46,31 @@ lemma localDiffeoAt_initialSlideChart : LocalDiffeoAt initialSlideChart (0, 0) :
  exact d.localDiffeoAt.join ((OrthogonalSplit.inverseGerms_stereographic (splitLastAxis 2)
    _).localDiffeoAt.prodMap (LocalDiffeoAt.lin transverseEquiv _))
 
+/-- Outer pole defined by `(2 : ℝ) • north.val`. -/
 def outerPole : euclidean 3 := (2 : ℝ) • north.val
 @[simp] lemma framedDisk_norm : ‖outerPole‖= 2 := by rw [outerPole, norm_smul,
   unitSphere.unit]; norm_num
 
 def terminalSlideChart (z : slideSpace) : attachingChartDomain 2 3 :=
     ((splitLastAxis 1).stereographic z.2.2, fromPolar ((splitLastAxis 2).stereographic z.2.1,
-      z.1+1) - outerPole)
+      z.1 + 1) - outerPole)
 
 lemma localDiffeoAt_terminalSlideChart : LocalDiffeoAt terminalSlideChart (1, 0) := by
- have u : InverseGerms (fun z : slideSpace => (z.2.2, z.2.1, z.1+1))
-    (fun z => (z.2.2-1, z.2.1, z.1)) (1, 0) := by
+ have u : InverseGerms (fun z : slideSpace => (z.2.2, z.2.1, z.1 + 1))
+    (fun z => (z.2.2 - 1, z.2.1, z.1)) (1, 0) := by
    refine ⟨⟨by fun_prop, by fun_prop, Eventually.of_forall ?_⟩, Eventually.of_forall ?_⟩ <;>
      simp
  have v : LocalDiffeoAt (fun z : euclidean 3 => z - outerPole) (fromPolar ((splitLastAxis
-   2).stereographic 0, 1+1)) := by
-   have d : InverseGerms (fun z => z-outerPole) (fun z => z+outerPole) (fromPolar
-     ((splitLastAxis 2).stereographic 0, 1+1)) :=
+   2).stereographic 0, 1 + 1)) := by
+   have d : InverseGerms (fun z => z - outerPole) (fun z => z + outerPole) (fromPolar
+     ((splitLastAxis 2).stereographic 0, 1 + 1)) :=
       ⟨⟨by fun_prop, by fun_prop, Eventually.of_forall (by simp)⟩, Eventually.of_forall (by simp)⟩
    exact d.localDiffeoAt
  exact u.localDiffeoAt.join (((splitLastAxis 1).inverseGerms_stereographic
    _).localDiffeoAt.prodMap (((((splitLastAxis 2).inverseGerms_stereographic
    _).localDiffeoAt.prodMap
             (InverseGerms.identity _).localDiffeoAt).join (localDiffeoAt_fromPolar (q :=
-              ((splitLastAxis 2).stereographic 0, 1+1)) (by norm_num))).join v))
+              ((splitLastAxis 2).stereographic 0, 1 + 1)) (by norm_num))).join v))
 
 lemma initialSlideChart_axis (u : euclidean 2) :
    initialSlideChart (0, u, 0) = ((splitLastAxis 2).stereographic u, 0)
@@ -77,6 +84,7 @@ lemma initialSlideChart_mem_core (z : slideSpace) (e : (initialSlideChart z).2 =
  Prod.mk.inj (show (z.1, z.2.2) = 0 from transverseEquiv.injective (e.trans (map_zero
    transverseEquiv).symm))
 
+/-- Circle pole defined by `(splitLastAxis 1).pole`. -/
 def circlePole := (splitLastAxis 1).pole
 
 @[simp] lemma terminalSlideChart_endpoint : terminalSlideChart (1, 0) = (circlePole, 0) := by
@@ -85,10 +93,10 @@ def circlePole := (splitLastAxis 1).pole
 lemma terminalSlideChart_mem_core : ∀ᶠz in 𝓝 ((1,0) : slideSpace),
    (terminalSlideChart z).2 = 0 → z.1 = 1 ∧ z.2.1 = 0 := by
  filter_upwards [(continuous_fst).tendsto ((1, 0) : slideSpace)
-                  (Ioi_mem_nhds (show 0<(1 : ℝ) by norm_num))] with z (w : 0<z.1) e
+                  (Ioi_mem_nhds (show 0<(1 : ℝ) by norm_num))] with z (w : 0 < z.1) e
  have p := sub_eq_zero.mp e
  have l := Prod.mk.inj ((diffeoOn_fromPolar (euclidean 3)).injOn
-     (by show 0<z.1+1; positivity)
+     (by show 0 < z.1 + 1; positivity)
      (show (north, (2 : ℝ)) ∈ _ from by show 0<(2 : ℝ); positivity)
      p)
  exact ⟨by linarith [l.2],
@@ -98,11 +106,11 @@ lemma terminalSlideChart_mem_core : ∀ᶠz in 𝓝 ((1,0) : slideSpace),
 lemma exists_orientation_reversing_fiberMap
  {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [Nontrivial F] :
- ∃ M : E×F →L[ℝ] E×F, M.det<0 ∧
+ ∃ M : E×F →L[ℝ] E×F, M.det < 0 ∧
    ∀ N ∈ ({1, M} : Set _), (∀ z : E×F, (N z).1 = z.1) ∧ ∀ x : E, N (x, 0) = (x, 0) := by
  obtain ⟨p, h⟩ := flip_det (E := F)
  let P:F→L[ℝ] F:=p.toContinuousLinearEquiv
- have b : P.det<0 := by exact_mod_cast h
+ have b : P.det < 0 := by exact_mod_cast h
  let i:E→L[ℝ] E:=1
  refine ⟨i.prodMap P, ?_, ?_⟩
  · have w := detSign_prod (iso_one E) (iso_det.2 b.ne)
@@ -119,6 +127,7 @@ variable {I J : Type} [Finite I] [Finite J]
   {i : I} {j : J}
 
 variable {g : slideSpace → Y} {z : slideSpace}
+/-- The slide endpoint conditions with `initialIncidence`, `terminalIncidence`. -/
 structure SlideEndpointConditions (p : FramedTwoSpheres J Y) (l : UniformAttachingMaps I 2 3 Y)
     (j : J) (g : slideSpace → Y) (z : slideSpace) : Prop where
    initialIncidence : ∀ k x, g z = coreSphere p k x → k = j ∧ z.1 = 0 ∧ z.2.2 = 0 ∧ x
@@ -130,7 +139,9 @@ lemma SlideEndpointConditions.initial_time_of_mem_core (v : SlideEndpointConditi
  obtain ⟨k, x, w⟩ := mem_iUnion.1 e
  exact (v.initialIncidence _ _ w.symm).2.1
 
+/-- Source slide defined by `p j ∘ initialSlideChart`. -/
 def sourceSlide (p : FramedTwoSpheres J Y) (j : J) := p j ∘ initialSlideChart
+/-- Target slide defined by `l i ∘ terminalSlideChart`. -/
 def targetSlide (l : UniformAttachingMaps I 2 3 Y) (i : I) := l i ∘ terminalSlideChart
 
 omit [Finite J] in lemma AdmissibleAttachingMaps.sourceSlide_localDiffeoAt (a
@@ -201,6 +212,7 @@ variable {I J : Type} [Finite I] [Finite J]
   {l : UniformAttachingMaps I 2 3 Y} {p : FramedTwoSpheres J Y}
   {i : I} {j : J}
 
+/-- Sends `t : ℝ` to `g (t, 0)`. -/
 abbrev centralArc (g : slideSpace → Y) := fun t : ℝ => g (t, 0)
 variable [CompactSpace Y]
 omit [CompactSpace Y] in
@@ -245,6 +257,10 @@ lemma exists_slide_path (a : AdmissibleAttachingMaps p) (b : AdmissibleAttaching
 
 variable {A : Set ℝ} {W : Set normalSlideSpace} {g : slideSpace → Y}
 
+/--
+The slide path with `openTimes`, `connectedTimes`, `openDomain`, `containsUnitInterval`,
+`containsZero`.
+-/
 structure SlidePath (p : FramedTwoSpheres J Y) (l : UniformAttachingMaps I 2 3 Y) (j : J)
     (i : I) (g : slideSpace → Y)
      (A : Set ℝ) (W : Set normalSlideSpace) : Prop where
@@ -256,7 +272,7 @@ structure SlidePath (p : FramedTwoSpheres J Y) (l : UniformAttachingMaps I 2 3 Y
    diffeoOn : DiffeoOn g (A ×ˢ W)
    endpointConditions : ∀ z ∈ A ×ˢ W, SlideEndpointConditions p l j g z
    sourceChart : g=ᶠ[𝓝 (0,0)] sourceSlide p j
-   targetChart : ∀ᶠz in 𝓝 (1,0), z.2.2=0 → g z=targetSlide l i z
+   targetChart : ∀ᶠz in 𝓝 (1,0), z.2.2 = 0 → g z = targetSlide l i z
 
 omit [CompactSpace Y] in
 lemma exists_slidePath_with_charts (a : AdmissibleAttachingMaps p)

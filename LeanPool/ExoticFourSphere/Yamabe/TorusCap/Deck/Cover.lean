@@ -222,7 +222,7 @@ private theorem hM_inl (v : Spinor) (a b c : Fin 2) :
     hM v (.inl (a, b, c)) =
       if b = c then v (.inl (a, b, c)) else -v (.inl (a, b, c)) := by
   rw [hM_lift, Spinor.gaugeLift_inl]
-  simp [-Fin.sum_univ_two, baseLift, mat_sign, mat_i]
+  simp only [baseLift, mat_sign, mat_i, Fin.isValue, Fin.sum_univ_two]
   fin_cases b <;> fin_cases c <;> simp [phase]
 
 private theorem hM_inr (v : Spinor) (a : Fin 2) (b : Fin 3) (d : Fin 2) :

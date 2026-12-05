@@ -24,9 +24,9 @@ section
 variable [TopologicalSpace I][DiscreteTopology I]
          {R : I× ℂ → complexTwoSpace}
 lemma index_locally_constant {p : I× ℂ} :
-   ∀ᶠq in 𝓝[diskParameters A] p,q.1=p.1:=
+   ∀ᶠq in 𝓝[diskParameters A] p,q.1 = p.1:=
   Eventually.filter_mono nhdsWithin_le_nhds (continuousAt_fst.eventually
-      (show ∀ᶠx in 𝓝 p.1,x=p.1 by simp))
+      (show ∀ᶠx in 𝓝 p.1,x = p.1 by simp))
 
 lemma continuity_diskParameters (t :∀ i ∈ A, ContinuousOn (fun z => R (i, z)) closedUnitDisk) :
   ContinuousOn R (diskParameters A) := by
@@ -102,6 +102,7 @@ lemma GenericDiskFamily.exists_generic_diskFamily [Finite I]
        (fun _ k => w (x := (i, _)) ⟨trivial, k⟩)))⟩
 
 variable {J : Type} {r : J → I} {c : J → ambientSelfMap}
+/-- Reindex samples defined by `(r p.1, p.2)`. -/
 def reindexSamples (r : J → I) (p : J× ℂ) : I× ℂ := (r p.1, p.2)
 
 lemma diskParameters_cast (r : J → I) : diskParameters

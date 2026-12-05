@@ -59,7 +59,7 @@ lemma curvatureTerm_map {U : Type} [NormedAddCommGroup U] [NormedSpace ℝ U]
   rfl
 
 lemma curvatureTerm_add (w' : V →L[ℝ] S →L[ℝ] S) :
-    curvatureTerm σ ς (w+w') = curvatureTerm σ ς w + curvatureTerm σ ς w' := by
+    curvatureTerm σ ς (w + w') = curvatureTerm σ ς w + curvatureTerm σ ς w' := by
   ext A u
   simp only [add_apply, curvatureTerm_apply (stdOrthonormalBasis ℝ E), map_add,
     Finset.sum_add_distrib, smul_add]

@@ -26,9 +26,13 @@ variable {X : Type*} [MetricSpace X] {bX U A : Set X} {x : X}
 maps. Use open patches and specify both rims. `destination` is an arbitrarily small open
 set in the coordinator. -/
 structure NestedCompression (bX A destination : Set X) (x : X) where
+  /-- Outer closed of `NestedCompression`, of type `Set X`. -/
   outerClosed : Set X
+  /-- Outer open of `NestedCompression`, of type `Set X`. -/
   outerOpen : Set X
+  /-- Inner closed of `NestedCompression`, of type `Set X`. -/
   innerClosed : Set X
+  /-- Inner open of `NestedCompression`, of type `Set X`. -/
   innerOpen : Set X
   isClosed_outer : IsClosed outerClosed
   isClosed_inner : IsClosed innerClosed
@@ -41,6 +45,7 @@ structure NestedCompression (bX A destination : Set X) (x : X) where
   mem_inner : x ∈ innerOpen
   disjoint_outerShell : Disjoint (outerClosed \ outerOpen) A
   disjoint_innerShell : Disjoint (innerClosed \ innerOpen) A
+  /-- The `τ` component of `NestedCompression`, with type `X → X`. -/
   τ : X → X
   embed : IsClosedEmbedding τ
   range_compression : range τ = outerClosed
@@ -52,22 +57,24 @@ structure NestedCompression (bX A destination : Set X) (x : X) where
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 -- Pinch helper
-def radiusMap (a b : ℝ) (t : ℝ) := min t (a + ((b - a)/(1 - a)) * (t-a))
+/-- Radius map defined by `min t (a + ((b - a)/(1 - a)) * (t - a))`. -/
+def radiusMap (a b : ℝ) (t : ℝ) := min t (a + ((b - a)/(1 - a)) * (t - a))
+/-- Radial compression defined by `(radiusMap a b ‖z‖ / ‖z‖) • z`. -/
 def radialCompression (a b : ℝ) (z : E) := (radiusMap a b ‖z‖ / ‖z‖) • z
 
 variable {a b : ℝ} (d : 0 < a) (v : a < b) (h : b < 1)
 include d v h
 omit d in
 theorem high : radiusMap a b 1 = b := by
-  have e : 0 < 1-a := by linarith
+  have e : 0 < 1 - a := by linarith
   unfold radiusMap; rw [div_mul_cancel₀ _ e.ne', add_sub_cancel, min_eq_right h.le]
 theorem low {t} (g : t ≤ a) : radiusMap a b t = t := by
-  have f : (b-a)/(1-a) < 1 := (div_lt_one (by linarith)).mpr (by linarith)
+  have f : (b - a)/(1 - a) < 1 := (div_lt_one (by linarith)).mpr (by linarith)
   apply min_eq_left; nlinarith
 omit d in
 theorem strictMono_radiusMap : StrictMono (radiusMap a b) := by
   intro t s k; unfold radiusMap
-  have f : 0 < (b-a)/(1-a) := div_pos (by linarith) (by linarith)
+  have f : 0 < (b - a)/(1 - a) := div_pos (by linarith) (by linarith)
   apply lt_min ((min_le_left ..).trans_lt k)
   exact (min_le_right ..).trans_lt (by gcongr)
 omit [FiniteDimensional ℝ E] in

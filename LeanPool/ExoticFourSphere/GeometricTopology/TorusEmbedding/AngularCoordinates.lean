@@ -25,6 +25,7 @@ noncomputable section
 section
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
+/-- Norm preserving map defined by `(‖x‖/‖f x‖) • f x`. -/
 def normPreservingMap (f : E ≃L[ℝ] F) (x : E) := (‖x‖/‖f x‖) • f x
 variable (f : E≃L[ℝ] F) (x : E)
 theorem norm_cast' : ‖normPreservingMap f x‖=‖x‖ := by
@@ -54,6 +55,7 @@ def radialHomeomorph : E≃ₜ F :=
       f,continuous_cast _⟩
 end
 
+/-- Square homeomorph defined by `radialHomeomorph Complex.equivRealProdCLM`. -/
 def squareHomeomorph : ℂ≃ₜ Plane := radialHomeomorph Complex.equivRealProdCLM
 @[simp] theorem norm_meter (x : ℂ) : ‖squareHomeomorph x‖=‖x‖ := norm_cast' _ _
 @[simp] theorem norm_ameter (x : Plane) : ‖squareHomeomorph.symm x‖=‖x‖
@@ -73,6 +75,7 @@ across corners! (Doesn't matter how it relates to the linear structure defined f
 space.) -/
 abbrev squareCoordinates : ComplexPlanePair≃ₜ PlaneProduct :=
     squareHomeomorph.prodCongr squareHomeomorph
+/-- Abbreviation for `point (squareCoordinates x)`. -/
 abbrev compactify (x : ComplexPlanePair) : CompactifiedSpace := point (squareCoordinates x)
 lemma isOpenEmbedding_compactify : IsOpenEmbedding compactify :=
     OnePoint.isOpenEmbedding_coe.comp squareCoordinates.isOpenEmbedding

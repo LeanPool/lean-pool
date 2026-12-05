@@ -108,6 +108,7 @@ namespace SpinGaugeGroup
 
 variable (i : Fin 3)
 
+/-- The ad node is `(AdjointGaugeGroup.adNode i).comp adj`. -/
 @[expose] def adNode : SpinGaugeGroup →G (ImaginaryQuaternion ≃L[ℝ] ImaginaryQuaternion) :=
   (AdjointGaugeGroup.adNode i).comp adj
 

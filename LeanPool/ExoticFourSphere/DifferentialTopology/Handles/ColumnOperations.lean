@@ -34,7 +34,7 @@ lemma TwoAttachmentTrace.realizes_column_addition
  {L : FramedTwoSpheres I M} {P : FramedTwoSpheres J M}
  (a : TwoAttachmentTrace s L P) (i : I) (j : J) :
     ∃L' P', TwoAttachmentTrace s L' P' ∧ sphereClasses L'=sphereClasses L ∧
-       sphereClasses P'= update (sphereClasses P) j (sphereClasses P j+sphereClasses L i) := by
+       sphereClasses P'= update (sphereClasses P) j (sphereClasses P j + sphereClasses L i) := by
  obtain ⟨f, g, m, a, rfl⟩ := a
  obtain ⟨Z, l, c, r, p, _, t, u, _, y⟩ := a.split_first (fun _ => by norm_num [constantIndex])
  have z': HasDimension (↥Z) 4 := r.preserves_dimension h fun _ => by norm_num [constantIndex]

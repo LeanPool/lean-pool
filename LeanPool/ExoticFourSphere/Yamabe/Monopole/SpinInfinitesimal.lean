@@ -139,7 +139,7 @@ lemma gl_dLie_planeGen (x y z : E4) :
   module
 
 lemma surj_gl_dLie (A : E4 →L[ℝ] E4)
-    (h : ∀ x y, ⟪A x,y⟫ + ⟪x,A y⟫ = 0) : ∃ X, D X = A := by
+    (h : ∀ x y, ⟪A x, y⟫ + ⟪x, A y⟫ = 0) : ∃ X, D X = A := by
   refine ⟨(1/2:ℝ) • ∑ i, planeGen (e i) (A (e i)), ?_⟩
   ext x : 1
   have ha y : ⟪A y,x⟫ = -⟪y,A x⟫ := eq_neg_of_add_eq_zero_left (h y x)

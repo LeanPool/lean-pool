@@ -101,12 +101,12 @@ private theorem positive
     {B : Bundle X SpinGaugeGroup} {θ : Solder X E4} {A : Connection X SpinGaugeGroup}
     (hB : B.Regular ⊤) (hθ : θ.Regular (B.push SpinGaugeGroup.rotRep) ⊤)
     (hA : B.SmoothConnection ⊤ A) (hlc : Dirac.LeviCivitaCompatible SpinGaugeGroup.rotRep θ B A)
-    (m : ℕ) [HighOrder m] (u : (B.push r.ρ).SobolevSections (m+2))
+    (m : ℕ) [HighOrder m] (u : (B.push r.ρ).SobolevSections (m + 2))
     (hlap : r.sobolevLaplacian m θ B A u = 0)
     (hz : ∀ x, ¬ Inside x → u x = 0) :
     r.operator θ B A u = 0 := by
-  let v := r.sobolevOperator (m+1) θ B A u
-  have hop : r.operator θ B A u = v.val := (r.H_apply (m+1) hB hθ hA u).symm
+  let v := r.sobolevOperator (m + 1) θ B A u
+  have hop : r.operator θ B A u = v.val := (r.H_apply (m + 1) hB hθ hA u).symm
   have hneg : r.neg θ B A v = 0 := (r.oppositeSobolev_apply m hB hθ hA v).symm.trans
     (congrArg HilbertSections.val hlap)
   rw [hop]
@@ -172,7 +172,7 @@ private theorem injective
     (m : ℕ) [HighOrder m] :
     Injective ((gradientSymbol.sobolevLaplacian m q.solderForm B.bundle (joinedConnection
       B.bundle q.solderForm A)).prod
-      ((B.push gradientSymbol.ρ).boundaryTrace t (m+2))) := by
+      ((B.push gradientSymbol.ρ).boundaryTrace t (m + 2))) := by
   have hb := h.bundle.regular_bundle
   have hs := solder h
   have hga : (B.push gradientSymbol.ρ).Compatible t := ok_ga h.tube h.bundle
@@ -210,8 +210,8 @@ private theorem both
         sobolevOrbitDerivative b.left.bundle AL (m+1)).prod (lieTrace g.leftTube b.left (m+2))) ∧
     Function.Bijective
       ((Row b.right.bundle (rightEq g b.rotationBundle q).solderForm AR m ∘L
-        sobolevOrbitDerivative b.right.bundle AR (m+1)).prod (lieTrace g.rightTube b.right
-          (m+2))) := by
+        sobolevOrbitDerivative b.right.bundle AR (m + 1)).prod (lieTrace g.rightTube b.right
+          (m + 2))) := by
   borelize L R X
   have bl := h.left.bundle.regular_bundle
   have br := h.right.bundle.regular_bundle

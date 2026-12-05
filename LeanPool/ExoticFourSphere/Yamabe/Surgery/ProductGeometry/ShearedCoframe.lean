@@ -37,6 +37,7 @@ variable (data : X → SurfaceCalibration Plane) (s : ℝ) (f : ℝ → ℝ) (z 
 
 def dp : Alternating Four ℝ 1 := Cyl.dp.pull (.fst ℝ _ _)
 def dt : Alternating Four ℝ 1 := Cyl.dt.pull (.fst ℝ _ _)
+/-- D a defined by `Alternating.of1 (da a z)`. -/
 def dA : Alternating Four ℝ 1 := Alternating.of1 (da a z)
 
 /-- Corrected normal projection. -/
@@ -45,8 +46,10 @@ def proj : Four →L[ℝ] Plane := tilt a (deriv f z.1.1) z
 /-- Corrected normal angle form. -/
 def δ : Alternating Four ℝ 1 := dt + deriv f z.1.1 • dA a z
 
+/-- Potential defined by `z.1.1 • dt + f z.1.1 • dA a z`. -/
 def potential : Alternating Four ℝ 1 := z.1.1 • dt + f z.1.1 • dA a z
 
+/-- The frame is `(Profile.frame (ToricCorner.ExceptionalProfile.U s) z.1.1).pull (proj a f z)`. -/
 def frame : Alternating Four ℂ 1 :=
   (Profile.frame (ToricCorner.ExceptionalProfile.U s) z.1.1).pull (proj a f z)
 
@@ -97,6 +100,7 @@ lemma proj_dt : Cyl.dt.pull (proj a f z) = δ a f z := by
   ext v
   exact congrArg Prod.snd (tilt_apply a (deriv f z.1.1) z (v 0))
 
+/-- Size defined by `Real.sqrt (ToricCorner.ExceptionalProfile.U s p)`. -/
 def size (s p : ℝ) := Real.sqrt (ToricCorner.ExceptionalProfile.U s p)
 
 lemma frame_eq :
@@ -123,7 +127,7 @@ variable {w a data s f z}
 
 lemma area_patch (hd : DriftBounds w a f z)
     (hn : (pinchedCollar s z.1.1).area = Cyl.area)
-    (hc : ∀ u v, Cyl.area ![u,v] = det u v)
+    (hc : ∀ u v, Cyl.area ![u, v] = det u v)
     (ht : (data (drift w a f z)).area = w (drift w a f z)) :
     (patch w a data s f z).area = productArea Cyl.area (w z.2) := by
   rw [patch, SurfaceCalibration.area_pair, area_normal, hn, across,

@@ -30,6 +30,7 @@ open Manifolds BlockPoint
 open Klein (width)
 open Pants (seamChart cuff)
 
+/-- The glue with `pos`, `small`, `rot`. -/
 structure Glue (r : ℝ) : Prop where
   pos : 0 < r
   small : r < width

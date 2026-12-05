@@ -34,7 +34,6 @@ theorem atom_apply (ξ : E4) (a : Source W) (v : Fin 2 → E4) :
     atom ξ a v = ⟪ξ, v 0⟫ • a (v 1) - ⟪ξ, v 1⟫ • a (v 0) := by
   rw [atom, ContinuousAlternatingMap.alternatizeUncurryFin_apply]
   simp [Fin.sum_univ_two, of1_apply, sub_eq_add_neg]
-
   rfl
 
 local notation "e" => Rn.basis 4

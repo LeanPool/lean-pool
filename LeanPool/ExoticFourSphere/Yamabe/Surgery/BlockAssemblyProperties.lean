@@ -38,6 +38,7 @@ end BlockPoint
 Used to package the construction. The block quotient is defined in
 `ExoticFourSphere.Yamabe.Surgery.BlockAssembly`. -/
 structure BlockQuotient where
+  /-- Manifold of `BlockQuotient`, of type `Type`. -/
   manifold : Type
   [topo : TopologicalSpace manifold]
   [t2 : T2Space manifold]
@@ -48,6 +49,7 @@ structure BlockQuotient where
   [plain : Unparameterized manifold]
   [reg : RegularModel manifold ⊤]
   [full : Boundaryless manifold]
+  /-- Block map of `BlockQuotient`, of type `BlockPoint → manifold`. -/
   blockMap : BlockPoint → manifold
   blockMap_surjective (x : manifold) : ∃ y ∈ core, blockMap y = x
   la_blockMap {x} (hx : x ∈ core) : LocalDiffeomorphismAt ⊤ blockMap x

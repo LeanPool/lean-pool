@@ -25,14 +25,14 @@ variable {X : Type*} [TopologicalSpace X] [Space X]
 
 theorem exteriorDerivativeWithin_param (α : Form (Param T × X) V p) (s : Set (Param T × X))
     (t : Param T) (x : X) :
-    exteriorDerivativeWithin α s (t,x) = exteriorDerivativeWithin (α ∘ Prod.mk t) (Prod.mk t ⁻¹'
-      s) x := by
+    exteriorDerivativeWithin α s (t, x) =
+      exteriorDerivativeWithin (X := X) (α ∘ Prod.mk t) (Prod.mk t ⁻¹' s) x := by
   unfold exteriorDerivativeWithin
   rw [diffWithin_param, tangentBundle_param]
   rfl
 
 theorem exteriorDerivative_param (α : Form (Param T × X) V p) (t : Param T) (x : X) :
-    exteriorDerivative α (t,x) = exteriorDerivative (α ∘ Prod.mk t) x :=
+    exteriorDerivative α (t, x) = exteriorDerivative (X := X) (α ∘ Prod.mk t) x :=
   exteriorDerivativeWithin_param α Set.univ t x
 
 end Yamabe.Manifolds

@@ -103,6 +103,7 @@ theorem σ_pull (f : C(X, Y)) (a : cochainComplex Y) : σ (pull f a) = pull f (�
   induction a using cochainComplex.induction with | of a =>
   rw [pull_of, σ_of, σ_of, pull_of, TupleCochain.pull_σ]
 
+/-- The pullback hom is `(pull f).toLinearMap d := d_pull f p := p_pull f`. -/
 @[expose] def pullbackHom (f : C(X, Y)) : RationalComplex.Hom (cochainComplex Y) (cochainComplex
   X) where
   f := (pull f).toLinearMap
@@ -143,14 +144,14 @@ theorem p_negative (n : ℤ) (hn : n < 0) (a : cochainComplex X) : (cochainCompl
   rw [p_of, TupleCochain.p_neg_index hn, map_zero]
 
 theorem p_p_mul (m n : ℤ) (a b : cochainComplex X) :
-    (cochainComplex X).p (m+n) ((cochainComplex X).p m a * b) = (cochainComplex X).p m a
+    (cochainComplex X).p (m + n) ((cochainComplex X).p m a * b) = (cochainComplex X).p m a
       * (cochainComplex X).p n b := by
   induction a using cochainComplex.induction with | of a =>
   induction b using cochainComplex.induction with | of b =>
   rw [p_of, ← map_mul, p_of, TupleCochain.p_mul_left, add_sub_cancel_left, map_mul, p_of]
 
 theorem p_mul_p (m n : ℤ) (a b : cochainComplex X) :
-    (cochainComplex X).p (m+n) (a * (cochainComplex X).p n b) = (cochainComplex X).p m a
+    (cochainComplex X).p (m + n) (a * (cochainComplex X).p n b) = (cochainComplex X).p m a
       * (cochainComplex X).p n b := by
   induction a using cochainComplex.induction with | of a =>
   induction b using cochainComplex.induction with | of b =>
@@ -163,7 +164,7 @@ public section
 
 theorem RationalComplex.HasDegree.mul {m n : ℤ} {a b : cochainComplex X}
     (ha : (cochainComplex X).HasDegree m a) (hb : (cochainComplex X).HasDegree n b) :
-    (cochainComplex X).HasDegree (m+n) (a*b) := by
+    (cochainComplex X).HasDegree (m + n) (a*b) := by
   rw [RationalComplex.HasDegree]
   simpa only [ha.eq,hb.eq] using cochainComplex.p_p_mul m n a b
 
@@ -206,7 +207,7 @@ theorem ext (h : ∀ x, GermEq x a b) : a = b := by
   rw [← of_rep a, ← of_rep b]
   exact of_eq.mpr h
 
-theorem add (h : GermEq x a a') (k : GermEq x b b') : GermEq x (a+b) (a'+b') := by
+theorem add (h : GermEq x a a') (k : GermEq x b b') : GermEq x (a + b) (a'+b') := by
   rw [GermEq,map_add,map_add]
   exact TupleCochain.GermEq.add h k
 
@@ -214,11 +215,11 @@ theorem neg (h : GermEq x a a') : GermEq x (-a) (-a') := by
   rw [GermEq,map_neg,map_neg]
   exact TupleCochain.GermEq.neg h
 
-theorem sub (h : GermEq x a a') (k : GermEq x b b') : GermEq x (a-b) (a'-b') := by
+theorem sub (h : GermEq x a a') (k : GermEq x b b') : GermEq x (a - b) (a'-b') := by
   rw [sub_eq_add_neg,sub_eq_add_neg]
   exact h.add k.neg
 
-theorem sub_zero : GermEq x (a-b) 0 ↔ GermEq x a b :=
+theorem sub_zero : GermEq x (a - b) 0 ↔ GermEq x a b :=
   ⟨fun h => by simpa using h.add (refl (a:=b)),fun h => by simpa using h.sub (refl (a:=b))⟩
 
 theorem smul (h : GermEq x a a') (r : ℚ) : GermEq x (r • a) (r • a') := by
@@ -298,7 +299,7 @@ theorem isClosed_supp (a : cochainComplex X) : IsClosed (supp a) :=
 theorem supp_eq_empty {a : cochainComplex X} : supp a = ∅ ↔ a = 0 :=
   ⟨fun h => GermEq.ext fun _ => notMem_supp.mp (by simp [h]), by rintro rfl; exact supp_zero⟩
 
-theorem supp_add (a b : cochainComplex X) : supp (a+b) ⊆ supp a ∪ supp b := by
+theorem supp_add (a b : cochainComplex X) : supp (a + b) ⊆ supp a ∪ supp b := by
   apply compl_subset_compl.mp
   intro x h
   apply notMem_supp.mpr
@@ -310,7 +311,7 @@ theorem supp_add (a b : cochainComplex X) : supp (a+b) ⊆ supp a ∪ supp b := 
     compl_subset_compl.mp fun _ hx => notMem_supp.mpr (by simpa using (notMem_supp.mp hx).neg)
   exact Subset.antisymm (h a) (by simpa using h (-a))
 
-theorem supp_sub (a b : cochainComplex X) : supp (a-b) ⊆ supp a ∪ supp b := by
+theorem supp_sub (a b : cochainComplex X) : supp (a - b) ⊆ supp a ∪ supp b := by
   rw [sub_eq_add_neg]
   simpa using supp_add a (-b)
 

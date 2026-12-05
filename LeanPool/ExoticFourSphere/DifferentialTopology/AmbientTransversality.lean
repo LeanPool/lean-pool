@@ -27,7 +27,7 @@ variable {X Y Z S : Type}
 
 def InGeneralPosition (e : Y → Y) (R : Set Y) (A B : Set (ParametrizedMap Y)) : Prop :=
  ∀ f ∈ A,∀ g ∈ B,∀ x : f.source,∀ z : g.source, SmoothAt f.map x → SmoothAt g.map z →
-   f.map x ∈ R → localDim x+localDim z ≤ localDim (g.map z) →
+   f.map x ∈ R → localDim x + localDim z ≤ localDim (g.map z) →
    e (f.map x) = g.map z → TransverseAt (e ∘ f.map) g.map x z
 
 variable {n:Y→S→L[ℝ] Ambient Y}{A B:Set (ParametrizedMap Y)}
@@ -72,7 +72,7 @@ lemma perturbation_compactDeformation {b : Y → ℝ} (d : PerturbationFamily n)
 lemma frequently_transverse_fixed_outside {R U : Set Y} (o : IsOpen R)
     (k : IsCompact (closure R)) (i : closure R ⊆ U)
     (c : A.Countable) (m : B.Countable) :
-    ∃ᶠg in compactOpenNhds (univ:Set Y) id, ∃e:Y≃ₜY,⇑e=g ∧ IsAmbientIsotopyEnd e U ∧
+    ∃ᶠg in compactOpenNhds (univ:Set Y) id, ∃e:Y≃ₜY,⇑e = g ∧ IsAmbientIsotopyEnd e U ∧
       FixedFirstJet ⇑e id Rᶜ ∧ InGeneralPosition ⇑e R A B:=by
  obtain ⟨S, _, _, _, n, d⟩ := exists_perturbationFamily Y (Ambient Y)
  obtain ⟨b, a, _, w⟩ := trivialMeridian o
@@ -99,7 +99,7 @@ variable {R K U : Set Y}
 lemma InGeneralPosition.disjoint {L : Set Y} {m n d : ℕ} {g : Y → Y}
     (h : InGeneralPosition g R A B)
     (a : HasParametrizedCover m K A) (b : HasParametrizedCover n L B) (j : K ⊆ R)
-    (r : m+n<d) (y : HasDimension Y d) : Disjoint (g '' K) L := by
+    (r : m + n < d) (y : HasDimension Y d) : Disjoint (g '' K) L := by
  apply disjoint_left.mpr
  rintro _ ⟨t, i, rfl⟩ l
  obtain ⟨p, u, x, f, m', rfl⟩ := a _ i
@@ -109,7 +109,7 @@ lemma InGeneralPosition.disjoint {L : Set Y} {m n d : ℕ} {g : Y → Y}
 
 lemma frequently_transverse_isotopy (k : IsCompact K) (u : U ∈ 𝓝ˢ K)
     (a : A.Countable) (b : B.Countable) :
-    ∃ᶠg in compactOpenNhds (univ:Set Y) id,∃e:Y≃ₜY,⇑e=g ∧ IsAmbientIsotopyEnd e U ∧
+    ∃ᶠg in compactOpenNhds (univ:Set Y) id,∃e:Y≃ₜY,⇑e = g ∧ IsAmbientIsotopyEnd e U ∧
       InGeneralPosition ⇑e K A B:=by
  obtain ⟨r, c, w, j⟩ := exists_smooth_cutoff k (p := fun x => x ∈ U) (mem_nhdsSet_iff_forall.1 u)
  have t : K ⊆ support r := fun x l => mem_support.2 (by rw[w.self_of_nhdsSet x l]; exact

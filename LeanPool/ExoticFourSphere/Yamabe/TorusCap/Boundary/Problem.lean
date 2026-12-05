@@ -61,23 +61,23 @@ variable (s B q A) in
 private abbrev model : LinearizedModel (collarProblem s B q) where
   Z := B.bundle.gaugeAlgebraBundle.SobolevSections gaugeOrder
   d := Principal B.bundle q.solderForm A gaugeOrder
-  t := TangentialTrace.coeTrace.symm.toContinuousLinearMap ∘L variationTrace s B (gaugeOrder+1)
+  t := TangentialTrace.coeTrace.symm.toContinuousLinearMap ∘L variationTrace s B (gaugeOrder + 1)
   v := Row B.bundle q.solderForm A gaugeOrder
-  l := sobolevOrbitDerivative B.bundle A (gaugeOrder+1)
+  l := sobolevOrbitDerivative B.bundle A (gaugeOrder + 1)
 
 private lemma model_sound (h : CollarCompatible s B q)
     (hA : B.bundle.adjointGaugeBundle.SmoothConnection ⊤ A)
     (hd : Function.Bijective
       ((Row B.bundle q.solderForm A gaugeOrder ∘L sobolevOrbitDerivative B.bundle A
-        (gaugeOrder+1)).prod (lieTrace s B (gaugeOrder+2)))) :
+        (gaugeOrder + 1)).prod (lieTrace s B (gaugeOrder + 2)))) :
     (model s B q A).ModelsLinearization where
   tr_eq x :=
     (TangentialTrace.coeTrace.symm.hasFDerivAt.comp x (configurationTrace s B
-      (gaugeOrder+1)).hasFDerivAt).fderiv
+      (gaugeOrder + 1)).hasFDerivAt).fderiv
   cmp_velocity x := (near_principalPair hA h.validEquation x).gauge
   cmp_deriv x := (near_principalPair hA h.validEquation x).eqn
   dir := by
-    have e : (collarProblem s B q).gaugeTrace.dLie = lieTrace s B (gaugeOrder+2) :=
+    have e : (collarProblem s B q).gaugeTrace.dLie = lieTrace s B (gaugeOrder + 2) :=
       dLie_gaugeTrace h.tube h.bundle _
     rw [e]
     exact hd

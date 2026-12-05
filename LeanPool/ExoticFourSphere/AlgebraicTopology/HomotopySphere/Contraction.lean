@@ -30,8 +30,10 @@ noncomputable section
 variable {X : Type} [TopologicalSpace X]
 section
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-variable {n : ℕ} (p : Fin (n+1) → V) (K : Set V) (r : ℝ)
-abbrev SupportsNear (H : DomainSimplex n) (x : V) := ∀ i : Fin (n+1), H i ≠ 0 → p i ∈ ball x r
+variable {n : ℕ} (p : Fin (n + 1) → V) (K : Set V) (r : ℝ)
+/-- The condition `∀ i : Fin (n + 1), H i ≠ 0 → p i ∈ ball x r`. -/
+abbrev SupportsNear (H : DomainSimplex n) (x : V) := ∀ i : Fin (n + 1), H i ≠ 0 → p i ∈ ball x r
+/-- The subset of `x : DomainSimplex n` satisfying `∃ y ∈ K, SupportsNear p r x y`. -/
 def nerve := {x : DomainSimplex n| ∃ y ∈ K, SupportsNear p r x y }
 omit [NormedSpace ℝ V] in
 lemma nerve_coveredByFaces : FaceEmbedding.CoveredByFaces (nerve p K r) := by
@@ -39,6 +41,7 @@ lemma nerve_coveredByFaces : FaceEmbedding.CoveredByFaces (nerve p K r) := by
    refine ⟨k, f, ⟨a, H.symm⟩,?_⟩; rintro _ ⟨c, rfl⟩; refine ⟨y, v, fun i t =>?_⟩; by_cases v
    : i ∈ range f; obtain ⟨j, rfl⟩ := v; exact h _ (by rw [H, faceMap_coord]; exact fun t =>
    b ⟨_, t⟩); exact (t (coord_zero_of_notMem f c v)).elim
+/-- Barycentric map defined by `∑ i, x i • p i`. -/
 def barycentricMap (x : DomainSimplex n) := ∑ i, x i • p i
 lemma continuous_barycentricMap : Continuous
     (barycentricMap p) := by apply continuous_finsetSum; intro i _; exact (((continuous_apply
@@ -52,8 +55,8 @@ lemma barycentricMap_mem_ball (x : DomainSimplex n) (v : V) (t : SupportsNear p 
 namespace Approximation
 variable {K r} {p}
 omit [NormedSpace ℝ V] in
-lemma exists_finite_ball_cover (t : IsCompact K) (v : K.Nonempty) (r : ℝ) (h : 0<r) : ∃ n :
-    ℕ,∃ p : Fin (n+1) → V, ∀ y ∈ K,∃ i, y ∈ ball (p i) r := by
+lemma exists_finite_ball_cover (t : IsCompact K) (v : K.Nonempty) (r : ℝ) (h : 0 < r) : ∃ n :
+    ℕ,∃ p : Fin (n + 1) → V, ∀ y ∈ K,∃ i, y ∈ ball (p i) r := by
  classical
  obtain ⟨x, l⟩ := v; obtain ⟨W, k⟩ := t.elim_finite_subcover (fun y : K =>
    ball y.val r) (fun _ => isOpen_ball) (fun y p => mem_iUnion.mpr ⟨⟨y, p⟩, mem_ball_self h⟩)
@@ -66,7 +69,7 @@ lemma exists_finite_ball_cover (t : IsCompact K) (v : K.Nonempty) (r : ℝ) (h :
 omit [NormedSpace ℝ V] in
 lemma exists_nerve_map (t : IsCompact K) (h : ∀ y ∈ K,∃ i, y ∈ ball (p i) r) : ∃ f : C(K,
   DomainSimplex n), ∀ x : K, SupportsNear (n := n) p r (f x) x.val := by
- let : CompactSpace (↥K) := isCompact_iff_compactSpace.mp t; let U (i : Fin (n+1)) := {x
+ let : CompactSpace (↥K) := isCompact_iff_compactSpace.mp t; let U (i : Fin (n + 1)) := {x
    : K| x.val ∈ ball (p i) r}; obtain ⟨f, u⟩ := PartitionOfUnity.exists_isSubordinate (X :=↥K)
    isClosed_univ U (fun i => isOpen_ball.preimage continuous_subtype_val) (fun x _ =>
    mem_iUnion.mpr (h x.val x.prop));
@@ -90,7 +93,7 @@ lemma approximate_by_nerve {U : Set V} (e : IsOpen U) (a : IsCompact K) (c : K.N
    continuous_subtype_val⟩; let L : C(K, B) := ⟨fun x => ⟨f x, x.val, x.prop, u x⟩,
    f.continuous.subtype_mk _⟩; have M (v : K) : (g (L v)).val ∈ ball v.val r :=
    barycentricMap_mem_ball p r _ _ (u v)
- let Q (x : I× K) : U := ⟨(1-x.1.val) • x.2.val+x.1.val • (g (L x.2)).val,
+ let Q (x : I× K) : U := ⟨(1 - x.1.val) • x.2.val + x.1.val • (g (L x.2)).val,
    H x.2 (convex_ball x.2.val r (mem_ball_self w) (M x.2) (unitInterval.one_minus_nonneg _)
    x.1.prop.1 (by simp))⟩
  refine ⟨n, B, nerve_coveredByFaces p K r, L, g, ?_⟩
@@ -103,7 +106,7 @@ variable (x : X)
 omit [NormedSpace ℝ V] in
 -- cast name
 lemma homotopy_of_empty (f : C(K,X)) (h: K=∅) : Nonempty (f.Homotopy (ContinuousMap.const _
-  x)):= by subst K; have r:f=ContinuousMap.const _ x:= ContinuousMap.ext (fun v=>False.elim
+  x)):= by subst K; have r:f = ContinuousMap.const _ x:= ContinuousMap.ext (fun v=>False.elim
   v.prop); exact ⟨(ContinuousMap.Homotopy.refl f).cast rfl r⟩
 lemma exists_nullHomotopy (f : C(K, X)) (k : IsCompact K) (v : LocallyEuclidean X)
     (t : ∀ n, Nonempty (ContractionSystem x (fun _ => True) n)) : Nonempty
@@ -140,7 +143,7 @@ theorem nullHomotopic_of_contractions
  exact (A ▸ ContinuousMap.Homotopic.comp (Approximation.exists_nullHomotopy x F (isCompact_range
    angularLength.continuous) p t) (ContinuousMap.Homotopic.refl w))
 variable [SimplyConnectedSpace X]
-lemma nullHomotopic_of_acyclic (puncture : ∀ i, Subsingleton (Homology ℤ X (i+1)))
+lemma nullHomotopic_of_acyclic (puncture : ∀ i, Subsingleton (Homology ℤ X (i + 1)))
     (f : C(Z, X)) : Nonempty (f.Homotopy (ContinuousMap.const _ x)) :=
     p.nullHomotopic_of_contractions x (SkeletalHomotopy.exists_contractionSystem x puncture) f
 end LocallyEuclidean

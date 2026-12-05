@@ -29,6 +29,7 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.GeneralPosition.only {X Y : T
     fun _ i n => h.avoidsSharedValues _ i (fun l => n (d ⟨i, l⟩))⟩
 
 variable {I : Type} {d : I → ambientSelfMap} {V : Set complexTwoSpace} {r : ℝ}
+/-- Boundary parameters defined by `univ ×ˢ closedUnitAnnulus r`. -/
 def boundaryParameters (I : Type) (r : ℝ) : Set (I× ℂ) := univ ×ˢ closedUnitAnnulus r
 def PreservesBoundaryCollars (d : I → ambientSelfMap) (r : ℝ) (V : Set complexTwoSpace) :
     Prop :=∀ p ∈ boundaryParameters I r,∀ q ∈ boundaryParameters I r,
@@ -45,7 +46,7 @@ lemma framedDisk_samples (t :∀ i, FramedDisk (d i) V)
 /-- Rel given collars, bring caps in an open set simultaneously into
 general position. -/
 lemma PreservesBoundaryCollars.perturb [Finite I]
-   (h : PreservesBoundaryCollars d r V) (a : 0<r) (v : r<1)
+   (h : PreservesBoundaryCollars d r V) (a : 0 < r) (v : r < 1)
    (o : IsOpen V)
    (t :∀ i, FramedDisk (d i) V) :
  ∃ g, GenericDiskFamily g univ V ∧ (∀ i, SameBoundaryGerm (g i) (d i)) ∧ (∀ i,

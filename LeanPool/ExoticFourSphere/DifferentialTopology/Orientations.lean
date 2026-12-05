@@ -45,7 +45,7 @@ lemma frameSign_comp {C:E→L[ℝ] Ambient X}
 omit [FiniteDimensional ℝ E] in
 lemma frameSign_self {C:E→L[ℝ] Ambient X}
     (c : TangentFrame x C (L x)) (t : X → ℤˣ) : frameSign L t x C = t x := by
- rw[frameSign,show L x ∘L C=1 from ContinuousLinearMap.ext c.leftInverse,detSign_one,mul_one]
+ rw[frameSign,show L x ∘L C = 1 from ContinuousLinearMap.ext c.leftInverse,detSign_one,mul_one]
 
 namespace Orientation
 
@@ -132,10 +132,10 @@ lemma isomorphismLocus_tri {P:E→L[ℝ] E}{Q:F→L[ℝ] F}
     (v :∀ w, L (w, 0) = (P w, 0)) (q :∀ w, (L w).2 = Q w.2) : L.IsInvertible := by
  apply iso_inj
  intro u w r
- have s : L (u-w) = 0 := (map_sub _ _ _).trans (sub_eq_zero.mpr r)
- have e : (u-w).2 = 0 := b.injective (by rw[← q, s, map_zero]; rfl)
- have t : L ((u-w).1, 0) = 0 := (congrArg L (Prod.ext rfl e.symm : ((u-w).1, (0 : F))
-   = u-w)).trans s
+ have s : L (u - w) = 0 := (map_sub _ _ _).trans (sub_eq_zero.mpr r)
+ have e : (u - w).2 = 0 := b.injective (by rw[← q, s, map_zero]; rfl)
+ have t : L ((u - w).1, 0) = 0 := (congrArg L (Prod.ext rfl e.symm : ((u - w).1, (0 : F))
+   = u - w)).trans s
  exact sub_eq_zero.mp (Prod.ext (a.injective
     (by rw[v] at t; rw[Prod.fst_zero, map_zero]; exact congrArg Prod.fst t)) e)
 
@@ -145,7 +145,7 @@ lemma detSign_tri {P:E→L[ℝ] E}{Q:F→L[ℝ] F}
     (v :∀ w, L (w, 0) = (P w, 0)) (q :∀ w, (L w).2 = Q w.2) :
     detSign L = detSign P*detSign Q := by
  let B := P.prodMap Q
- let A(t:ℝ):=L+t • (B-L)
+ let A(t:ℝ):=L + t • (B - L)
  have e (u : E×F) : (B u).2 = Q u.2 := rfl
  have r (t) : (A t).IsInvertible := by
 

@@ -44,7 +44,9 @@ namespace BundleGluing
 
 variable (b : BundleGluing L R X Y SpinGaugeGroup)
 
+/-- Rotation bundle defined by `b.push SpinGaugeGroup.rot`. -/
 def rotationBundle : BundleGluing L R X Y SO4 := b.push SpinGaugeGroup.rot
+/-- Gauge algebra bundle defined by `b.push SpinGaugeGroup.adGauge`. -/
 def gaugeAlgebraBundle : VectorBundleGluing L R X Y GaugeAlgebra := b.push SpinGaugeGroup.adGauge
 
 @[simp] theorem left_rotationBundle : b.rotationBundle.left = b.left.rotationBundle := rfl

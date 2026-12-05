@@ -63,7 +63,7 @@ private theorem coefY (hi : i < m) (x : OutputSpace B.bundle m) :
 
 theorem outputJets_spec (hi : i < m) :
     ∀ x, (outputJets t B m i x).coef = Jet.coeff t.side (outputLocal t B x) i := by
-  apply Classical.epsilon_spec (p := fun f : OutputSpace B.bundle m →L[ℝ] Trace (m-i)
+  apply Classical.epsilon_spec (p := fun f : OutputSpace B.bundle m →L[ℝ] Trace (m - i)
     TangentialFiber =>
     ∀ x, (f x).coef = Jet.coeff t.side (outputLocal t B x) i)
   exact ⟨(Modes.mapEquiv packOut).toContinuousLinearMap ∘L (B.push SpinGaugeGroup.out).normalJet
@@ -82,7 +82,7 @@ private theorem coefG (hi : i < m) (x : SobolevGaugeGroup B.bundle m) :
 theorem gaugeJets_spec (hi : i < m) :
     ∀ x, (gaugeJets t B m i x).coef = Jet.coeff t.side (cutMatrix t B x) i := by
   apply Classical.epsilon_spec (p := fun f : SobolevGaugeGroup B.bundle m →
-    Trace (m-i) (Spinor →L[ℝ] Spinor) =>
+    Trace (m - i) (Spinor →L[ℝ] Spinor) =>
     ∀ x, (f x).coef = Jet.coeff t.side (cutMatrix t B x) i)
   exact ⟨fun x => (B.push box).normalJet t m i x.matrix, coefG ht hB hi⟩
 

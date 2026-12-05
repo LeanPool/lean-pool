@@ -63,12 +63,14 @@ structure LocalFrame (w : P → X → SignedCalibration E)
   smoothConnection : SmoothFormFamilyAt a p x
   laws : ∀ᶠ z in 𝓝 (p, x), FrameIdentities (w z.1) (e z.1) (f z.1) (a z.1) z.2
 
+/-- The regular at condition `∃ e f a, LocalFrame w e f a p x`. -/
 def RegularAt (w : P → X → SignedCalibration E) (p : P) (x : X) : Prop :=
   ∃ e f a, LocalFrame w e f a p x
 
 def pullField (g : X → Y) (w : Y → SignedCalibration F) (x : X) : SignedCalibration E :=
   pull (diff g x) (w (g x))
 
+/-- The pull family used in `SignedCalibration`, with type `X → SignedCalibration E`. -/
 def pullFamily (g : X → Y) (w : P → Y → SignedCalibration F) (p : P) : X → SignedCalibration E :=
   pullField g (w p)
 
@@ -83,6 +85,7 @@ def RegularAt (w : P → X → CalibrationClass E) (p : P) (x : X) : Prop :=
 def pullField (g : X → Y) (w : Y → CalibrationClass F) (x : X) : CalibrationClass E :=
   pull (diff g x) (w (g x))
 
+/-- The pull family used in `CalibrationClass`, with type `X → CalibrationClass E`. -/
 def pullFamily (g : X → Y) (w : P → Y → CalibrationClass F) (p : P) : X → CalibrationClass E :=
   pullField g (w p)
 

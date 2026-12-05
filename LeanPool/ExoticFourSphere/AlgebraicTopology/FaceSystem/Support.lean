@@ -26,6 +26,7 @@ variable {x : (A.chain k).M n} {u : A.C n}
 variable (S S' : Set (A.C n))
 -- avoid directly using Finsupp lemmas everywhere
 
+/-- Carrier defined by `Finsupp.supported k k S`. -/
 def carrier : Submodule k ((A.chain k).M n) := Finsupp.supported k k S
 lemma carrier_def (x : (A.chain k).M n) : x ∈ carrier S ↔
     ((x : A.Chains k n).support : Set (A.C n)) ⊆ S := Iff.rfl
@@ -52,13 +53,13 @@ lemma mem_of_support (f : (A.chain k).M n →ₗ[k] W) (L : Submodule k W)
  maps_support _ f L (fun x _ => h x) (show x ∈ carrier univ by rw [support_univ]; exact
    Submodule.mem_top)
 lemma equal_on (f g : (A.chain k).M n →ₗ[k] W)
-    (h : ∀ x ∈ S, f (basisVector x)=g (basisVector x)) (w : x∈ carrier S) : f x=g x :=
- sub_eq_zero.mp (show (f-g) x = 0 from support_le S (L := ker (f-g)) (fun x s =>
+    (h : ∀ x ∈ S, f (basisVector x) = g (basisVector x)) (w : x ∈ carrier S) : f x = g x :=
+ sub_eq_zero.mp (show (f - g) x = 0 from support_le S (L := ker (f - g)) (fun x s =>
    mem_ker.mpr (sub_eq_zero.mpr (h x s))) w)
 
 def SupportedOn (P : ∀ n, Set (A.C n))
-    (h : ∀ n (i : Fin (n+1)), MapsTo (A.face i) (P (n+1)) (P n)) : Subcomplex (A.chain k) :=
-  ⟨carrier (P _), fun {n x} hx => maps_support (P (n+1)) (L := carrier (P n)) (f := (A.chain k).d)
+    (h : ∀ n (i : Fin (n + 1)), MapsTo (A.face i) (P (n + 1)) (P n)) : Subcomplex (A.chain k) :=
+  ⟨carrier (P _), fun {n x} hx => maps_support (P (n + 1)) (L := carrier (P n)) (f := (A.chain k).d)
      (fun z hz => by rw [d_basis]; exact Submodule.sum_mem _ fun i _ =>
        Submodule.smul_mem _ _ (basis_mem_support _ (h n i hz))) hx⟩
 end AlgebraicTopology.FaceSystem

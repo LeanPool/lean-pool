@@ -148,7 +148,7 @@ private lemma square_contract (hc : Clifford σ ς)
     {w : V →L[ℝ] S →L[ℝ] S} {f : Alternating F V 2} {v : S}
     {a : F →L[ℝ] V} {d : F →L[ℝ] S}
     {H H' : F →L[ℝ] F →L[ℝ] S} {L : F →L[ℝ] T}
-    (hc₁ : ∀ i j, w (f ![i,j]) v = H i j - H j i)
+    (hc₁ : ∀ i j, w (f ![i, j]) v = H i j - H j i)
     (hc₂ : ∀ i j, H' i j = H i j - w (a i) (d j))
     (hL : ∀ i, L i = contract σ θ (H' i)) :
     contract ς θ L = -g.trace H +
@@ -282,7 +282,6 @@ theorem lichnerowicz (ho : ∀ k e f, ⟪rot k e, rot k f⟫ = ⟪e,f⟫)
   have hi : IsGramIso (θ.metric x) (Gram.std E) (θ x) :=
     .of_pull _ (hθ.2.self_of_nhdsWithin (mem_insert _ _))
   have he : IsGramFrame (θ.metric x) e := hi.frame b
-
   -- Convert the spin-action formula to Riemann components.
   have spin (i j : ι) : w (P.curvatureWithin A s x ![e i,e j]) a =
       (4 : ℝ)⁻¹ • ∑ k, ∑ l,
@@ -292,7 +291,6 @@ theorem lichnerowicz (ho : ∀ k e f, ⟪rot k e, rot k f⟫ = ⟪e,f⟫)
     refine congrArg (_ • ·) (Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun l _ ↦ ?_)
     have h (i : ι) : θ x (e i) = b i := hi.self_apply_inverse _
     rw [← hi.map, ← curvature_eq hx hs ho hP hθ hA hlc, h, h, Gram.std_apply]
-
   rw [curvatureTerm_apply b]
   dsimp only [e] at spin
   simp only [pull_pair, spin, map_smul, map_sum, ← Finset.smul_sum]

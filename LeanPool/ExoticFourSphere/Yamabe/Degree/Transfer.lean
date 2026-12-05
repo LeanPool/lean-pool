@@ -37,6 +37,7 @@ variable (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : X → Y) (K 
 def sheets (y : X') : Set a.OrbitSpace :=
     a.orbitProjection '' {x ∈ K | a'.orbitProjection (F x) = a'.orbitProjection y}
 
+/-- The covers condition `∀ y ∈ K', (sheets a K a' F y).Finite ∧ (sheets a K a' F y).ncard = d`. -/
 def Covers : Prop :=
   ∀ y ∈ K', (sheets a K a' F y).Finite ∧ (sheets a K a' F y).ncard = d
 

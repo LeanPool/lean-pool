@@ -19,6 +19,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
+/-- The range given by `Set.range (fun t : Icc (-1 : ℝ) 1 => (toComplex t.val 0))`. -/
 def realSegment := Set.range (fun t : Icc (-1 : ℝ) 1 => (toComplex t.val 0))
 lemma isCompact_realSegment : IsCompact realSegment := isCompact_range (by unfold toComplex;
   fun_prop)
@@ -30,6 +31,7 @@ lemma mem_realSegment {z} : z ∈ realSegment ↔ z.re ∈ Icc (-1 : ℝ) 1 ∧ 
   · rintro ⟨t, rfl⟩; exact ⟨t.2, rfl⟩
   exact fun ⟨w, t⟩ => ⟨⟨z.re, w⟩, Complex.ext rfl t.symm⟩
 
+/-- Signed endpoint defined by `toComplex (endpointSign s) 0`. -/
 def signedEndpoint (s) := toComplex (endpointSign s) 0
 
 @[simp] lemma re_signedEndpoint (s) : (signedEndpoint s).re = endpointSign s := rfl
@@ -37,10 +39,12 @@ def signedEndpoint (s) := toComplex (endpointSign s) 0
 lemma signedEndpoint_realSegment s : signedEndpoint s ∈ realSegment :=
     mem_realSegment.mpr <| by cases s<;> simp[endpointSign]
 
+/-- The upper chart is `(toComplex x.1.re (1 - x.2.re), toComplex x.1.im x.2.im)`. -/
 def upperChart (x : complexTwoSpace) : complexTwoSpace :=
-   (toComplex x.1.re (1-x.2.re), toComplex x.1.im x.2.im)
+   (toComplex x.1.re (1 - x.2.re), toComplex x.1.im x.2.im)
+/-- The upper coordinates is `(toComplex x.1.re x.2.re, toComplex (1 - x.1.im) x.2.im)`. -/
 def upperCoordinates (x : complexTwoSpace) : complexTwoSpace :=
-   (toComplex x.1.re x.2.re, toComplex (1-x.1.im) x.2.im)
+   (toComplex x.1.re x.2.re, toComplex (1 - x.1.im) x.2.im)
 @[simp] lemma upperCoordinates_upperChart x : upperCoordinates (upperChart x) = x
   := by simp[upperChart, upperCoordinates]
 @[simp] lemma upperChart_upperCoordinates x : upperChart (upperCoordinates x) = x
@@ -113,20 +117,25 @@ lemma segmentImage_cornerPoint {x} (a : x ∈ segmentImage upperChart)
  exact ⟨true, Prod.ext (Complex.ext (by simp[cornerPoint, endpointSign]; nlinarith) t) z⟩
 
 -- Charts with specified axes
-def signedRootChart (s : Bool) (z : ℂ) : ℂ := toComplex (endpointSign s * Real.sqrt (1-z.re)) z.im
+/-- Signed root chart defined by `toComplex (endpointSign s * Real.sqrt (1 - z.re)) z.im`. -/
+def signedRootChart (s : Bool) (z : ℂ) : ℂ := toComplex (endpointSign s * Real.sqrt (1 - z.re)) z.im
 @[simp] lemma signedRootChart_zero s : signedRootChart s 0 = signedEndpoint s
   := by simp [signedRootChart, signedEndpoint]
 
 lemma signedRootChart_localDiffeoAt (s) : LocalDiffeoAt (signedRootChart s) 0 := by
- have a : 0<1-(0 : ℂ).re := by simp
- refine (show LeftInverseGerm (signedRootChart s) (fun z => toComplex (1-z.re^2) z.im) 0 from
+ have a : 0 < 1-(0 : ℂ).re := by simp
+ refine (show LeftInverseGerm (signedRootChart s) (fun z => toComplex (1 - z.re^2) z.im) 0 from
     ⟨by unfold signedRootChart; fun_prop (disch := positivity), by
       fun_prop,?_⟩).immersionAt.localDiffeoAt_of_dim_eq (by simp)
  filter_upwards[((continuous_const.sub Complex.continuous_re).tendsto 0).eventually
         (eventually_ge_nhds a)] with z t
- change 0 ≤ 1-z.re at t
+ change 0 ≤ 1 - z.re at t
  simp [signedRootChart, mul_pow, Real.sq_sqrt t]
 
+/--
+Straighten corner defined by
+`Prod.map (signedRootChart s) (signedRootChart s) ∘ cornerCoordinates`.
+-/
 def straightenCorner (s) := Prod.map (signedRootChart s) (signedRootChart s) ∘ cornerCoordinates
 lemma straightenCorner_localDiffeoAt (s) : LocalDiffeoAt (straightenCorner s) (cornerPoint s) :=
  (cornerCoordinates_localDiffeoAt s).join <| by rw [cornerCoordinates_cornerPoint]; exact
@@ -137,8 +146,8 @@ lemma straightenCorner_localDiffeoAt (s) : LocalDiffeoAt (straightenCorner s) (c
   cornerPoint]
 
 lemma eventual_signedRootChart (s) :
-     ∀ᶠz in 𝓝 (signedEndpoint s), signedRootChart s (toComplex (1-z.re^2) z.im)=z:=by
- have l (z : ℂ) (h : 0<endpointSign s*z.re) : toComplex (endpointSign s * |z.re|) z.im = z :=
+     ∀ᶠz in 𝓝 (signedEndpoint s), signedRootChart s (toComplex (1 - z.re^2) z.im)=z:=by
+ have l (z : ℂ) (h : 0 < endpointSign s*z.re) : toComplex (endpointSign s * |z.re|) z.im = z :=
     Complex.ext (by
        simp
        cases s
@@ -148,7 +157,7 @@ lemma eventual_signedRootChart (s) :
        rfl
 
  filter_upwards[((continuous_const.mul Complex.continuous_re).tendsto (signedEndpoint s)).eventually
-        (eventually_gt_nhds <| show 0<endpointSign s * (signedEndpoint s).re by cases
+        (eventually_gt_nhds <| show 0 < endpointSign s * (signedEndpoint s).re by cases
           s<;>norm_num [endpointSign])]
      with z u
  simpa [signedRootChart, Real.sqrt_sq_eq_abs] using l z u
@@ -162,8 +171,10 @@ lemma straightenCorner_restoreParabola(s) : ∀ᶠz in 𝓝 (signedEndpoint s), 
  filter_upwards [eventual_signedRootChart s] with z h
  simp [straightenCorner, restoreParabola, cornerCoordinates, h]
 
+/-- The standard orientation is `(Orientation.std ℂ).prod (.std ℂ)`. -/
 def standardOrientation : Orientation complexTwoSpace complexTwoSpace :=
     (Orientation.std ℂ).prod (.std ℂ)
+/-- Real reflection defined by `(-1:ℝ) • (Complex.conjCLE : ℂ →L[ℝ] ℂ)`. -/
 def realReflection : ℂ→L[ℝ] ℂ:= (-1:ℝ) • (Complex.conjCLE : ℂ →L[ℝ] ℂ)
 lemma iso_realReflection : realReflection.IsInvertible :=
    iso_smul (iso_iso _) (by norm_num)

@@ -30,6 +30,7 @@ open scoped ContDiff
 open GeometricTopology.TorusCompression
 
 variable {p q : TorusParametrization} {U X : Set complexTwoSpace}
+/-- Abbreviation for `GeometricTopology.TorusEmbedding.ReplacementSupport`. -/
 abbrev modelCollar := GeometricTopology.TorusEmbedding.ReplacementSupport
 lemma exists_plugs_of_depth_zero {I : Type}[Finite I] {p} {a : Cut p I} (g : IteratedCut 0 a) :
       ∃ C, a.Realizable C ∧ HasPlugs C := by
@@ -41,7 +42,7 @@ lemma exists_plugs_of_depth_zero {I : Type}[Finite I] {p} {a : Cut p I} (g : Ite
 lemma iteratedCut_compose {I : Type}[Finite I] {J : I → Type}[∀ i, Finite (J i)] {a : Cut p I}
   {b : GeometricTopology.TorusCompression.ChildCuts (κ := J) a} (w
     : GeometricTopology.TorusCompression.CompatibleCuts a b) {n m}
-  (k : (m = 0 ∧ n = 0 ∧∃ C, a.Realizable C) ∨ (m = n+1 ∧ AdmitsAngularControl a))
+  (k : (m = 0 ∧ n = 0 ∧∃ C, a.Realizable C) ∨ (m = n + 1 ∧ AdmitsAngularControl a))
   (t :∀ i, IteratedCut n (b i)) :
    IteratedCut m (w.composeCuts a b) := by
  rcases k with ⟨rfl, rfl, C, h⟩|⟨rfl, h⟩
@@ -52,13 +53,16 @@ lemma iteratedCut_compose {I : Type}[Finite I] {J : I → Type}[∀ i, Finite (J
 
 /-- A realization of a tower at a prescribed depth covering the protected set. -/
 structure StageRealization (p : TorusParametrization) (U X : Set complexTwoSpace) (n : ℕ) where
+    /-- Index of `StageRealization`, of type `Type`. -/
     Index : Type
     [finite : Finite Index]
+    /-- Cut of `StageRealization`, of type `Cut p Index`. -/
     cut : Cut p Index
     depth : IteratedCut n cut
     exteriorSubset : cut.K\U ⊆ attachingImage p
     covers : X ⊆ cut.K
     disjointFromBoundary : Disjoint cut.boundary X
+    /-- Neighborhoods of `StageRealization`, of type `Index → Set complexTwoSpace`. -/
     neighborhoods : Index → Set complexTwoSpace
     admissible :∀ j, modelCollar cut.K U SupportsTower (cut.childEmbeddings j) (neighborhoods j)
     pairwiseDisjoint : Pairwise (Disjoint on neighborhoods)
@@ -96,8 +100,10 @@ variable {I : Type}[Finite I] {a : Cut p I}
 variable {N Y : I → Set complexTwoSpace}
 variable (b :∀ j, StageRealization (a.childEmbeddings j) (N j\a.K) (Y j) n)
 abbrev extendedCut := GeometricTopology.TorusCompression.ChildCuts (κ := fun j => (b j).Index) a
+/-- Sends `j` to `(b j).cut`. -/
 abbrev cutFamily : extendedCut b := fun j => (b j).cut
 
+/-- The cut neighborhoods with `contained`, `containsAttachments`, `openSets`, `disjoint`. -/
 structure CutNeighborhoods (a : Cut p I) (U : Set complexTwoSpace)
     (N : I → Set complexTwoSpace) : Prop where
     contained : ∀ i, N i ⊆ U
@@ -118,7 +124,7 @@ lemma compatibleCuts : GeometricTopology.TorusCompression.CompatibleCuts a (cutF
 theorem glue_realizations
   (u : X ⊆ a.K) (s : Disjoint a.boundary X)
   (r : a.K\U ⊆ attachingImage p)
-  (k : (m = 0 ∧ n = 0 ∧∃ C, a.Realizable C) ∨ (m = n+1 ∧ AdmitsAngularControl a))
+  (k : (m = 0 ∧ n = 0 ∧∃ C, a.Realizable C) ∨ (m = n + 1 ∧ AdmitsAngularControl a))
   (w :∀ i, attachingImage (a.childEmbeddings i) ∩ X ⊆ Y i)
   (v :∀ i, a.K ∩ Y i ⊆ X) :
    Nonempty (StageRealization p U (X ∪⋃i, Y i) m) := by

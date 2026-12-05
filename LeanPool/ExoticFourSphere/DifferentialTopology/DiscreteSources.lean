@@ -23,16 +23,16 @@ variable {I X Y : Type}
  [TopologicalSpace I] [SmoothRetract I] [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace
    Y] [SmoothRetract Y]
 
-lemma exists_smoothRetract_discrete (I : Type)[TopologicalSpace I][DiscreteTopology I][Countable
-  I] :
+lemma exists_smoothRetract_discrete (I : Type) [TopologicalSpace I] [DiscreteTopology I]
+    [Countable I] :
    Nonempty (SmoothRetract I) := by
  obtain ⟨f, h⟩ := Countable.exists_injective_nat I
- let q {a : Nonempty I} : ℝ → I := fun x => invFun f ⌊x+1/2⌋₊
- have j (i:I)(a:Nonempty I) : ∀ᶠt in 𝓝 (f i:ℝ), @q a t=i:=by
+ let q {a : Nonempty I} : ℝ → I := fun x => invFun f ⌊x + 1/2⌋₊
+ have j (i:I)(a:Nonempty I) : ∀ᶠt in 𝓝 (f i:ℝ), @q a t = i:=by
    filter_upwards[Ioo_mem_nhds (by linarith : (f i : ℝ)-1/2<f i) (by linarith : (f i : ℝ)<f i+1/2)]
       with t m
    rcases m with ⟨m, n⟩
-   have e :⌊t+1/2⌋₊= f i := (Nat.floor_eq_iff (by linarith)).2 ⟨by linarith, by linarith⟩
+   have e :⌊t + 1/2⌋₊= f i := (Nat.floor_eq_iff (by linarith)).2 ⟨by linarith, by linarith⟩
    unfold q; rw[e, Function.leftInverse_invFun h]
  refine ⟨{Ambient := ℝ, embed := fun i => f i, retract :=@q,
           retract_embed := fun i => (j i ⟨i⟩).self_of_nhds, isEmbedding :=?_,
@@ -56,16 +56,17 @@ lemma dimension_discrete : HasDimension I 0 := by
  have k := (inverseGerms_prod_discrete i (0 : ℝ)).localDiffeoAt.same
  simp [localDim_split] at k; omega
 
-@[implicit_reducible] def discreteRetract (I : Type)[TopologicalSpace I][DiscreteTopology
-  I][Countable I] : SmoothRetract I :=
+/-- Discrete retract defined by `Classical.choice (exists_smoothRetract_discrete I)`. -/
+@[implicit_reducible] def discreteRetract (I : Type) [TopologicalSpace I] [DiscreteTopology
+  I] [Countable I] : SmoothRetract I :=
    Classical.choice (exists_smoothRetract_discrete I)
 
-lemma smoothAt_of_discrete_slice {g : I×X → Y} {i : I} {x : X}
+lemma smoothAt_of_discrete_slice {g : I × X → Y} {i : I} {x : X}
     (a : SmoothAt (fun u => g (i, u)) x) : SmoothAt g (i, x) :=
  ((SmoothAt.snd (i, x)).thenComp a).congrOfEqOnNhd (((inverseGerms_prod_discrete i
    x).rightInverseNear.mono fun _ e => congrArg g e.symm))
 
-lemma immersionAt_discrete_slice_iff {g : I×X → Y} {i : I} {x : X} :
+lemma immersionAt_discrete_slice_iff {g : I × X → Y} {i : I} {x : X} :
     ImmersionAt g (i, x) ↔ ImmersionAt (fun u => g (i, u)) x := by
  constructor
  · exact (inverseGerms_prod_discrete i x).localDiffeoAt.toImmersionAt.join

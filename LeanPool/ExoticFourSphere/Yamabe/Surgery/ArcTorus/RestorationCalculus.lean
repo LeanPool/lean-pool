@@ -376,7 +376,7 @@ theorem shape_speed :
   have hd := (dial.contDiff (n:=1)).differentiable (by simp)
   let y := fraction S R x
   have ds : HasDerivAt (shape S R)
-      (-((R-logCutoff) * (deriv dial y * (-(x⁻¹) / (S*R))))) x :=
+      (-((R - logCutoff) * (deriv dial y * (-(x⁻¹) / (S*R))))) x :=
     (((hd y).hasDerivAt.comp x dy).const_mul _).const_sub _
   rw [ds.deriv, abs_neg, abs_mul, abs_mul, abs_div, abs_neg, abs_inv, abs_of_pos hx,
       abs_of_pos (mul_pos hS hp), abs_of_nonneg (sub_nonneg.mpr hR)]

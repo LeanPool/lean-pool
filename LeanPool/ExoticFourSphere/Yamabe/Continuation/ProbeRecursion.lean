@@ -25,6 +25,7 @@ variable {X : Type} [TopologicalSpace X] [Space X]
 /-- A starting prescription for a resolvent probe. Its eventual inputs will
 be self-dual curvature and positive spinor. -/
 structure InitialSource (P : Bundle X SO4) where
+  /-- F of `InitialSource`, of type `X → InputFiber → AuxiliaryFiber`. -/
   f : X → InputFiber → AuxiliaryFiber
   regular_source : Prescription.SmoothEquivariantOn P inRep uRep f Set.univ
   bounded : ∃ C : ℝ, ∀ x y, ‖f x y‖ ≤ C
@@ -40,13 +41,16 @@ inductive IteratedProbe (P : Bundle X SO4)
 It accepts positive spinor and a finite tuple of probe results, and must
 vanish when all probe trilinear values are zero as well as for large spinor. -/
 structure OutputFunction (P : Bundle X SO4) (ι : Type) [Fintype ι] where
+  /-- F of `OutputFunction`, of type `X → Spinor × ProbeTuple ι → EquationFiber`. -/
   f : X → Spinor × ProbeTuple ι → EquationFiber
   regular_output : Prescription.SmoothEquivariantOn P (finishRep ι) outRep f Set.univ
   vanish : ∀ x (y : Spinor × ProbeTuple ι), (∀ i, AuxiliaryFiber.tri (y.2 i) = 0) → f x y = 0
   large : ∃ M : ℝ, ∀ x (y : Spinor × ProbeTuple ι), M < ‖y.1‖ → f x y = 0
 
 structure Source (P : Bundle X SO4) where
+  /-- Seeds of `Source`, of type `Finset (IteratedProbe P)`. -/
   seeds : Finset (IteratedProbe P)
+  /-- Finish of `Source`, of type `OutputFunction P (↥seeds)`. -/
   finish : OutputFunction P (↥seeds)
 
 namespace IteratedProbe

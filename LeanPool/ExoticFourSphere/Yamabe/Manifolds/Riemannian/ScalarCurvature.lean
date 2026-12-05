@@ -227,23 +227,23 @@ lemma curvatureWithin_pair (hg : g.SmoothMetricWithin 2 s x) (hx : x ∈ s) (hs
     rw [← add_apply, ← map_add, ← add_apply, ← map_add, hg.curvatureWithin_cyclic hx hs,
         map_zero, zero_apply]
 
-lemma smoothSectionWithin_curvatureWithin (n : ℕ∞) (hg : g.SmoothMetricWithin (n+1+1) s x)
+lemma smoothSectionWithin_curvatureWithin (n : ℕ∞) (hg : g.SmoothMetricWithin (n + 1 + 1) s x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     ((tangentBundle X).hom ((tangentBundle X).hom ((tangentBundle X).hom (tangentBundle
       X)))).SmoothSectionWithin n (g.curvatureWithin s) s x := by
-  have h := (hg.smoothConnectionWithin_leviCivitaWithin (n+1) hx hs).curvatureWithin n hx hs
+  have h := (hg.smoothConnectionWithin_leviCivitaWithin (n + 1) hx hs).curvatureWithin n hx hs
     (regular_tangentBundle X).regularWithin
   rw [ad_gl] at h
   exact Riemannian.smoothSectionWithin_curvatureWithin_of_curvatureWithin (p := id) (g :=
     fun _ => g) h
 
-lemma smoothSectionWithin_ricciWithin (n : ℕ∞) (hg : g.SmoothMetricWithin (n+1+1) s x)
+lemma smoothSectionWithin_ricciWithin (n : ℕ∞) (hg : g.SmoothMetricWithin (n + 1 + 1) s x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     (tangentBundle X).gram.SmoothSectionWithin n (g.ricciWithin s) s x :=
   Riemannian.smoothSectionWithin_ricciWithin_of_curvatureWithin (p := id) (g := fun _ => g)
     (hg.of_le (le_self_add.trans le_self_add)) (hg.smoothSectionWithin_curvatureWithin n hx hs)
 
-lemma smoothWithin_scalarWithin (n : ℕ∞) (hg : g.SmoothMetricWithin (n+1+1) s x)
+lemma smoothWithin_scalarWithin (n : ℕ∞) (hg : g.SmoothMetricWithin (n + 1 + 1) s x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     SmoothWithin n (g.scalarWithin s) s x :=
   Riemannian.smoothWithin_scalarWithin_of_ricciWithin (p := id) (g := fun _ => g)
@@ -269,23 +269,23 @@ lemma curvature_pair (hg : g.SmoothMetricAt 2 x) (u v w z : E) :
     g x (g.curvature x u v w) z = g x (g.curvature x w z u) v :=
   hg.curvatureWithin_pair (mem_univ _) uniqueDiffOnLeaves_univ u v w z
 
-lemma smoothSectionAt_curvature (n : ℕ∞) (hg : g.SmoothMetricAt (n+1+1) x) :
+lemma smoothSectionAt_curvature (n : ℕ∞) (hg : g.SmoothMetricAt (n + 1 + 1) x) :
     ((tangentBundle X).hom ((tangentBundle X).hom ((tangentBundle X).hom (tangentBundle
       X)))).SmoothSectionAt n g.curvature x :=
   hg.smoothSectionWithin_curvatureWithin n (mem_univ _) uniqueDiffOnLeaves_univ
 
-lemma smoothAt_scalar (n : ℕ∞) (hg : g.SmoothMetricAt (n+1+1) x) :
+lemma smoothAt_scalar (n : ℕ∞) (hg : g.SmoothMetricAt (n + 1 + 1) x) :
     SmoothAt n g.scalar x :=
   hg.smoothWithin_scalarWithin n (mem_univ _) uniqueDiffOnLeaves_univ
 
 end Bundle.SmoothFiberMetricAt
 
 lemma Bundle.SmoothFiberMetricOn.smoothOn_scalarWithin (n : ℕ∞)
-    (hg : g.SmoothMetricOn (n+1+1) s) (hs : UniqueDiffOnLeaves s) :
+    (hg : g.SmoothMetricOn (n + 1 + 1) s) (hs : UniqueDiffOnLeaves s) :
     SmoothOn n (g.scalarWithin s) s :=
   fun y hy => (hg y hy).smoothWithin_scalarWithin n hy hs
 
-lemma Bundle.SmoothFiberMetric.smooth_scalar (n : ℕ∞) (hg : g.SmoothMetric (n+1+1)) :
+lemma Bundle.SmoothFiberMetric.smooth_scalar (n : ℕ∞) (hg : g.SmoothMetric (n + 1 + 1)) :
     Smooth n g.scalar :=
   fun y => (hg y).smoothAt_scalar n
 

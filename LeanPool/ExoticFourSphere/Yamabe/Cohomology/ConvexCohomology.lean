@@ -73,13 +73,13 @@ public theorem crossing (ha : SupportGenerator K a)
     (e : cochainComplex X) (heu : supp e ∩ K ⊆ U) (hev : supp (1 - e) ∩ K ⊆ V) :
     SupportGenerator (U ∩ V) ((cochainComplex X).d e * a) := by
   have hde : supp ((cochainComplex X).d e) ∩ K ⊆ U ∩ V := by
-    have h : supp ((cochainComplex X).d e) ⊆ supp (1-e) := by
-      have h' := supp_d (1-e)
+    have h : supp ((cochainComplex X).d e) ⊆ supp (1 - e) := by
+      have h' := supp_d (1 - e)
       rwa [map_sub, cochainComplex.d_one, zero_sub, supp_neg] at h'
     exact fun _ hx => ⟨heu ⟨supp_d _ hx.1,hx.2⟩, hev ⟨h hx.1,hx.2⟩⟩
   have hsU (b : cochainComplex X) (hb : supp b ⊆ K) : supp (e * b) ⊆ U :=
     (supp_mul ..).trans (fun _ h => heu ⟨h.1,hb h.2⟩)
-  have hsV (b : cochainComplex X) (hb : supp b ⊆ K) : supp ((1-e) * b) ⊆ V :=
+  have hsV (b : cochainComplex X) (hb : supp b ⊆ K) : supp ((1 - e) * b) ⊆ V :=
     (supp_mul ..).trans (fun _ h => hev ⟨h.1,hb h.2⟩)
   constructor
   · exact (supp_mul ..).trans (fun _ h => hde ⟨h.1,ha.supported h.2⟩)
@@ -96,7 +96,7 @@ public theorem crossing (ha : SupportGenerator K a)
     refine CohomologousOn.trans ?_ ((hq.mul_left (by simp)).mono hde)
     refine ⟨p - e * b, subset_inter ?_ ?_, ?_⟩
     · exact (supp_sub ..).trans (union_subset hp (hsU b hb))
-    · have h : p - e * b = r + (1-e) * b := by rw [sub_mul, one_mul]; unfold b; abel
+    · have h : p - e * b = r + (1 - e) * b := by rw [sub_mul, one_mul]; unfold b; abel
       rw [h]
       exact (supp_add ..).trans (union_subset hr (hsV b hb))
     · rw [map_sub, dp, sub_zero, cochainComplex.d_mul, db, mul_zero, add_zero]
@@ -112,10 +112,10 @@ public theorem crossing (ha : SupportGenerator K a)
     have hp : supp p ⊆ U :=
       (supp_sub ..).trans (union_subset (hsU b hb) (hc.trans inter_subset_left))
     have dp : (cochainComplex X).d p = 0 := by simp [p,cochainComplex.d_mul,db,dc]
-    have hr : supp (b-p) ⊆ V := by
-      rw [show b-p = (1-e)*b+c by rw [sub_mul, one_mul]; unfold p; abel]
+    have hr : supp (b - p) ⊆ V := by
+      rw [show b - p = (1 - e)*b + c by rw [sub_mul, one_mul]; unfold p; abel]
       exact (supp_add ..).trans (union_subset (hsV b hb) (hc.trans inter_subset_right))
-    have h := ((hv (b-p) hr (by simp [db,dp])).mono hV).add ((hu p hp dp).mono hU)
+    have h := ((hv (b - p) hr (by simp [db,dp])).mono hV).add ((hu p hp dp).mono hU)
     simpa using h
 
 private theorem one [ContractibleSpace X] : SupportGenerator univ (1 : cochainComplex X) := by
@@ -208,9 +208,9 @@ public theorem coord_box (f : X ≃ₜ (Fin n → ℝ)) (r : ℝ) (hr : 0 ≤ r)
         = cochainComplex.pull (p i) edge := by rw [cochainComplex.d_pull, d_step]
       rw [huv, List.map_cons, List.prod_cons, ← hd]
       refine (ih hl).crossing inter_subset_left inter_subset_left ?_ ?_ _ ?_ ?_
-      · exact acyclic f r hi (Ici (-r)) (by simpa using convex_Iio (-r)) (-r-1)
+      · exact acyclic f r hi (Ici (-r)) (by simpa using convex_Iio (-r)) (-r - 1)
           (not_le_of_gt (sub_one_lt (-r)))
-      · exact acyclic f r hi (Iic r) (by simpa using convex_Ioi r) (r+1)
+      · exact acyclic f r hi (Iic r) (by simpa using convex_Ioi r) (r + 1)
           (not_le_of_gt (lt_add_one r))
       · rintro x ⟨hx,hk⟩
         have hp : 0 ≤ p i x := supp_step (supp_pull _ _ hx)
@@ -307,7 +307,7 @@ public theorem thom_unique (o : LinearOrientation E) (x : E) {U : Set E}
     exact ⟨b,hb,hb',db.trans dp⟩
   · rintro q' ⟨p',pk',_,dp'⟩
     apply sub_eq_zero.mp
-    exact thom_indep o x _ (p-p')
+    exact thom_indep o x _ (p - p')
       ((pk.union pk').of_isClosed_subset (isClosed_supp _) (supp_sub ..))
       (by rw [map_sub, dp, dp', sub_smul]; abel)
 

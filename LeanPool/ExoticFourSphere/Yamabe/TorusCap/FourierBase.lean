@@ -74,9 +74,17 @@ namespace FullTrace
 @[expose] def tan : FullTrace →L[ℝ] TangentialTrace :=
   TangentialTrace.coeTrace.symm.toContinuousLinearMap ∘L Modes.map BoundaryFiber.tanL
 
+/--
+The of normal used in `FullTrace`, with type
+`Trace (gaugeOrder + 1) GaugeAlgebra →L[ℝ] FullTrace`.
+-/
 @[expose] def ofNormal : Trace (gaugeOrder + 1) GaugeAlgebra →L[ℝ] FullTrace :=
   Modes.map BoundaryFiber.ofNormal
 
+/--
+The of tan obtained by composing
+`Modes.map BoundaryFiber.ofTan ∘L TangentialTrace.coeTrace.toContinuousLinearMap`.
+-/
 @[expose] def ofTan : TangentialTrace →L[ℝ] FullTrace :=
   Modes.map BoundaryFiber.ofTan ∘L TangentialTrace.coeTrace.toContinuousLinearMap
 

@@ -48,12 +48,14 @@ variable (A : Connection X AdjointGaugeGroup)
 def FplusWithin (s : Set X) : X → DualityComponents GaugeAlgebra :=
   q.solderForm.sd (B.adjointGaugeBundle.curvatureWithin A s)
 
+/-- Abbreviation for `q.FplusWithin B A univ`. -/
 abbrev Fplus := q.FplusWithin B A univ
 
 /-- Anti-self-dual gauge curvature. -/
 def FminusWithin (s : Set X) : X → DualityComponents GaugeAlgebra :=
   q.solderForm.asd (B.adjointGaugeBundle.curvatureWithin A s)
 
+/-- Abbreviation for `q.FminusWithin B A univ`. -/
 abbrev Fminus := q.FminusWithin B A univ
 
 variable (v : X → Spinor)
@@ -62,12 +64,14 @@ variable (v : X → Spinor)
 def nablaW (s : Set X) : X → TangentFiber X →L[ℝ] Spinor :=
   B.positiveSpinors.covariantDerivativeWithin (Connection.push SpinGaugeGroup.pos (q.conn A)) v s
 
+/-- Abbreviation for `q.nablaW B A v univ`. -/
 abbrev nabla := q.nablaW B A v univ
 
 /-- Positive Dirac operator with gauge potential `A`. -/
 def diracWithin (s : Set X) : X → Spinor :=
   Dirac.operatorWithin Spinor.cliff q.solderForm SpinGaugeGroup.pos B (q.conn A) v s
 
+/-- Abbreviation for `q.diracWithin B A v univ`. -/
 abbrev dirac := q.diracWithin B A v univ
 
 end
@@ -76,6 +80,7 @@ end
 def operatorWithin (z : Configuration X) (s : Set X) : Output X :=
   fun x => (q.FplusWithin B z.A s x - q.prescription x (z.v x), q.diracWithin B z.A z.v s x)
 
+/-- Abbreviation for `q.operatorWithin B z univ`. -/
 abbrev operator (z : Configuration X) := q.operatorWithin B z univ
 
 theorem operatorWithin_eq_zero (z : Configuration X) (s : Set X) (x : X) :

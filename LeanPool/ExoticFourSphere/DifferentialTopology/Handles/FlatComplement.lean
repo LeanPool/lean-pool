@@ -60,7 +60,7 @@ lemma immersionWithDoublePoints_of_generalPosition {g : modelSphere → complexT
         localDim_complexTwoSpace]; decide)
       (a _ _ (Ne.symm q.1) p.symm) e.symm
 
-theorem exists_stage_from_complementary_disk {r : ℝ} (d : 0<r) (u : r<1)
+theorem exists_stage_from_complementary_disk {r : ℝ} (d : 0 < r) (u : r < 1)
     (a : EmbeddingOn f univ) (o : IsOpen U)
     (extn : MapsTo f complementaryDisk Uᶜ)
     (live : ∀ z : ℂ, r ≤‖z‖→‖z‖<1 → f (splitSphere.stereographic z) ∈ U)
@@ -139,6 +139,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Abbreviation for `ℂ×ℝ`. -/
 abbrev complexLineTimesReal := ℂ×ℝ
 
 lemma exists_orientation_reversing_diffeomorphism (x : complexLineTimesReal) :

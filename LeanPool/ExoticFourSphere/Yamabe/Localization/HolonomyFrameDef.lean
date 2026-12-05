@@ -30,7 +30,9 @@ open Set
 the pulled-back combined principal bundle. Raw; smoothness separate. -/
 @[ext]
 structure FrameTest (X Y : Type) where
+  /-- Dom of `FrameTest`, of type `Set Y`. -/
   dom : Set Y
+  /-- F of `FrameTest`, of type `Y → X`. -/
   f : Y → X
   /-- Map *to* the trivial bundle. -/
   k : Y → SpinGaugeGroup
@@ -44,20 +46,28 @@ variable {Y F : Type} [TopologicalSpace Y] [Space Y] [Model Y F]
 
 variable {Z : Type}
 
+/-- The pull w used in `FrameTest`, with type `FrameTest X Z`. -/
 def pullW (T : FrameTest X Y) (p : Z → Y) (s : Set Z) : FrameTest X Z :=
   ⟨s, T.f ∘ p, T.k ∘ p⟩
 
+/-- Pullback used in `FrameTest`, with type `FrameTest X Z`. -/
 abbrev pull (T : FrameTest X Y) (p : Z → Y) : FrameTest X Z :=
   T.pullW p univ
 
+/-- The reframe used in `FrameTest`, with type `FrameTest X Y`. -/
 def reframe (T : FrameTest X Y) (h : Y → SpinGaugeGroup) : FrameTest X Y :=
   ⟨T.dom, T.f, fun y => h y * T.k y⟩
 
+/-- The regular with `ud`, `so`, `ho`. -/
 structure Regular (T : FrameTest X Y) (B : Bundle X SpinGaugeGroup) : Prop where
   ud : UniqueDiffOnLeaves T.dom
   so : SmoothOn ⊤ T.f T.dom
   ho : (B.pull T.f).SmoothBundleMapOn 1 ⊤ T.k T.dom
 
+/--
+Configuration defined by
+`(B.pull T.f).actWithin 1 T.k (Configuration.pullW T.f z T.dom) T.dom`.
+-/
 def configuration (T : FrameTest X Y) (B : Bundle X SpinGaugeGroup) (z : Configuration X) :
     Configuration Y :=
   (B.pull T.f).actWithin 1 T.k (Configuration.pullW T.f z T.dom) T.dom
@@ -66,6 +76,7 @@ def θ (T : FrameTest X Y) (σ : Solder X E4) : Solder Y E4 :=
   fun y => (SO4.gl (SpinGaugeGroup.rot (T.k y))).toContinuousLinearMap ∘L
     Solder.pullWithin T.f T.dom σ y
 
+/-- Abbreviation for `Holonomy.holonomy (T.configuration B z).A γ`. -/
 abbrev holonomy (T : FrameTest X Y) (B : Bundle X SpinGaugeGroup) (z : Configuration X)
     (γ : ℝ → Y) : GaugeGroup :=
   Holonomy.holonomy (T.configuration B z).A γ

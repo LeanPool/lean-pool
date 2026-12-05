@@ -26,13 +26,17 @@ variable {K U V : Set ComplexPlanePair} {p : TorusParametrization} {H : Invarian
 
 namespace DisjointReplacements
 variable (q : DisjointReplacements k p U H δ a)
+/-- Abbreviation for `Σ i : k.intervals, (q.replacement i).Index`. -/
 abbrev ChildIndex := Σ i : k.intervals, (q.replacement i).Index
 instance finite_subintervals : Finite ↥k.intervals := k.finite
 instance : Finite q.ChildIndex :=
     inferInstanceAs (Finite (Σ i : k.intervals, (q.replacement i).Index))
 
+/-- Abbreviation for `(q.replacement i.1).supports i.2`. -/
 abbrev childCore (i : q.ChildIndex) := (q.replacement i.1).supports i.2
+/-- Abbreviation for `(q.replacement i.1).child i.2`. -/
 abbrev childMap (i : q.ChildIndex) := (q.replacement i.1).child i.2
+/-- Abbreviation for `(q.replacement i).K`. -/
 abbrev patch (i : k.intervals) := (q.replacement i).K
 def SupportedMotions (_q : DisjointReplacements k p U H δ a) :=
     {r : SmoothHomeomorph ComplexPlanePair // r.SupportedIn U}
@@ -46,13 +50,15 @@ theorem apart_anchor (i j : q.ChildIndex) (h : i ≠ j) : Disjoint (q.childCore 
    ((subset_iUnion (q.replacement j).supports y).trans subset_union_right)
 
 structure SupportedMotions.DisjointBallSupports (d : SupportedMotions q) where
+ /-- The regions of `DisjointBallSupports`, with type `Set ComplexPlanePair`. -/
  regions (i : q.ChildIndex) : Set ComplexPlanePair
  bank i : SupportedEmbedding H ((q.childMap i).composeMotion d.val) (regions i)
  low i : Disjoint (d.val '' q.patch i.1) (interior (regions i))
  upper i j : i.1 ≠ j → Disjoint (regions i) (d.val '' q.patch j)
+ /-- Center of `DisjointBallSupports`, of type `q.ChildIndex → ComplexPlanePair`. -/
  center : q.ChildIndex → ComplexPlanePair
  radius (i : q.ChildIndex) : ℝ
- pos i : 0<radius i
+ pos i : 0 < radius i
  bin i : closedBall (center i) (radius i) ⊆ U
  width i : HasSmallImage δ compactify (closedBall (center i) (radius i))
  service i : regions i ⊆ ball (center i) (radius i)
@@ -70,7 +76,7 @@ lemma exists_disjointEnclosures (v : 0<δ) (h : IsOpen U) : ∃ d : SupportedMot
    V) (fun i => (f i).movable) a h (fun i => inter_subset_right) KU
     (fun i j t => Disjoint.mono inter_subset_left inter_subset_left (W t)) (by simp
       [ComplexPlanePair])
- choose r u Y g using show ∀ i : q.ChildIndex, ∃ r : ℝ, 0<r ∧ closedBall (w i) r ⊆ V i ∧
+ choose r u Y g using show ∀ i : q.ChildIndex, ∃ r : ℝ, 0 < r ∧ closedBall (w i) r ⊆ V i ∧
    HasSmallImage δ compactify (closedBall (w i) r) from fun i => by
    obtain ⟨r, u, m⟩ := Metric.mem_nhds_iff.mp (inter_mem ((a i).mem_nhds (H i))
      (isOpenEmbedding_compactify.continuous.continuousAt.preimage_mem_nhds (ball_mem_nhds

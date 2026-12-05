@@ -31,11 +31,15 @@ namespace Yamabe.MomentMap
 open Finset
 noncomputable section
 
+/-- Abbreviation for `Fin 4 → ℝ`. -/
 abbrev Diagonal := Fin 4 → ℝ
+/-- Abbreviation for `Submodule ℝ Diagonal`. -/
 abbrev DiagonalSpace := Submodule ℝ Diagonal
 
+/-- Bit defined by `if i = 0 then 1 else -1`. -/
 def bit (i : Fin 2) : ℝ := if i = 0 then 1 else -1
 
+/-- Sym weight defined by `![2, 0, -2] i`. -/
 def symWeight (i : Fin 3) : ℝ := ![2, 0, -2] i
 
 /-- Diagonal eigenvalues on the full complex coefficient representation. -/
@@ -54,9 +58,15 @@ theorem act_diagonal (z : Diagonal) (v : CoefficientSpace) (w : Weight) :
       diagonalLieCoordinates,
       diagValue, bit, symWeight] <;> ring
 
+/-- The condition `∀ z ∈ t, diagValue z w = 0`. -/
 def zeroWeight (t : DiagonalSpace) (w : Weight) : Prop := ∀ z ∈ t, diagValue z w = 0
 
+/-- The condition `∀ z ∈ t, z k = 0`. -/
 def axisZero (t : DiagonalSpace) (k : Fin 4) : Prop := ∀ z ∈ t, z k = 0
+
+/-- Classical decidability for vanishing of a diagonal coordinate on the subspace. -/
+local instance decideAxisZero (t : DiagonalSpace) (k : Fin 4) : Decidable (axisZero t k) :=
+  Classical.propDecidable _
 
 def fixedWeights (t : DiagonalSpace) : Finset Weight := by
   classical
@@ -69,18 +79,23 @@ def freeFactors (t : DiagonalSpace) : Finset (Fin 3) := by
 variable (t : DiagonalSpace)
 
 /-- One weight from each quaternionic pair, grouped by the C or D sign. -/
-def tri (c : Fin 2) : Finset (Fin 2) :=
-  univ.filter (fun b => zeroWeight t (.inl (0, b, c)))
+def tri (c : Fin 2) : Finset (Fin 2) := by
+  classical
+  exact univ.filter (fun b => zeroWeight t (.inl (0, b, c)))
 
-def charged (d : Fin 2) : Finset (Fin 3) :=
-  univ.filter (fun b => zeroWeight t (.inr (0, b, d)))
+/-- Vanishing charged weights in a fixed sign sector. -/
+def charged (d : Fin 2) : Finset (Fin 3) := by
+  classical
+  exact univ.filter (fun b => zeroWeight t (.inr (0, b, d)))
 
 theorem tri_eq {c b} (h : b ∈ tri t c) {z} (hz : z ∈ t) :
     z 0 + bit b * z 1 + bit c * z 2 = 0 := by
+  classical
   simpa [diagValue, bit] using (mem_filter.mp h).2 z hz
 
 theorem charged_eq {d b} (h : b ∈ charged t d) {z} (hz : z ∈ t) :
     z 0 + symWeight b * z 1 + bit d * z 3 = 0 := by
+  classical
   simpa [diagValue, bit] using (mem_filter.mp h).2 z hz
 
 theorem both_tri (hp : (tri t 0).Nonempty) (hn : (tri t 1).Nonempty) :
@@ -145,8 +160,8 @@ theorem card_charged_le (d : Fin 2) :
   fin_cases i <;> fin_cases j <;> simp [symWeight] at hne h₁ h₂ <;> linarith
 
 def opposite : Weight → Weight
-  | .inl (a,b,c) => .inl (1-a,1-b,1-c)
-  | .inr (a,b,d) => .inr (1-a,2-b,1-d)
+  | .inl (a,b,c) => .inl (1 - a,1 - b,1 - c)
+  | .inr (a,b,d) => .inr (1 - a,2 - b,1 - d)
 
 theorem diagValue_opposite (z : Diagonal) (w : Weight) :
     diagValue z (opposite w) = -diagValue z w := by
@@ -159,14 +174,21 @@ theorem zeroWeight_opposite (w : Weight) : zeroWeight t (opposite w) ↔ zeroWei
 theorem count_pairs :
     (fixedWeights t).card =
       2 * ((tri t 0).card + (tri t 1).card + (charged t 0).card + (charged t 1).card) := by
+  classical
   have h₁ (b c : Fin 2) :
-      zeroWeight t (.inl (1, b, c)) ↔ zeroWeight t (.inl (0, 1-b, 1-c)) :=
+      zeroWeight t (.inl (1, b, c)) ↔ zeroWeight t (.inl (0, 1 - b, 1 - c)) :=
     (zeroWeight_opposite t (.inl (1, b, c))).symm
   have h₂ (b : Fin 3) (d : Fin 2) :
-      zeroWeight t (.inr (1, b, d)) ↔ zeroWeight t (.inr (0, 2-b, 1-d)) :=
+      zeroWeight t (.inr (1, b, d)) ↔ zeroWeight t (.inr (0, 2 - b, 1 - d)) :=
     (zeroWeight_opposite t (.inr (1, b, d))).symm
+  have triPair (b c : Fin 2) :
+      (if zeroWeight t (.inl (1, b, c)) then 1 else 0 : ℕ) =
+        (if zeroWeight t (.inl (0, 1 - b, 1 - c)) then 1 else 0) := if_congr (h₁ b c) rfl rfl
+  have chargedPair (b : Fin 3) (d : Fin 2) :
+      (if zeroWeight t (.inr (1, b, d)) then 1 else 0 : ℕ) =
+        (if zeroWeight t (.inr (0, 2 - b, 1 - d)) then 1 else 0) := if_congr (h₂ b d) rfl rfl
   simp only [fixedWeights, tri, charged, card_filter, Fintype.sum_sum_type,
-    Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_three, h₁, h₂]
+    Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_three, triPair, chargedPair]
   simp only [sub_zero, sub_self, show (2 : Fin 3) - 1 = 1 by decide]
   ring
 
@@ -176,6 +198,9 @@ def keep : Fin 4 → Prop :=
     ¬axisZero t 1,
     ¬axisZero t 2 ∧ ¬((tri t 0).Nonempty ∨ (tri t 1).Nonempty),
     ¬((charged t 0).Nonempty ∨ (charged t 1).Nonempty)]
+
+/-- Classical decidability for the reconstructed-coordinate predicate. -/
+local instance decideKeep (k : Fin 4) : Decidable (keep t k) := Classical.propDecidable _
 
 def restrictDiag : t →ₗ[ℝ] ({k // keep t k} → ℝ) where
   toFun z k := z.val k.val
@@ -222,10 +247,12 @@ theorem count_tri :
     (tri t 0).card + (tri t 1).card + (if keep t 2 then 1 else 0) ≤
       (if axisZero t 1 then 2 else if axisZero t 0 then 2 else 1) +
         (if axisZero t 2 then 2 else 0) := by
+  classical
   have h₀ := card_tri_le t 0
   have h₁ := card_tri_le t 1
   have he := both_tri t
-  rw [show keep t 2 = (¬axisZero t 2 ∧ ¬((tri t 0).Nonempty ∨ (tri t 1).Nonempty)) from rfl]
+  change _ + _ + @ite ℕ (¬axisZero t 2 ∧ ¬((tri t 0).Nonempty ∨ (tri t 1).Nonempty))
+    (Classical.propDecidable _) 1 0 ≤ _
   simp only [← card_pos] at he ⊢
   grind
 
@@ -233,13 +260,16 @@ theorem count_charged :
     (charged t 0).card + (charged t 1).card + (if keep t 0 then 1 else 0) +
       (if keep t 3 then 1 else 0) ≤
         if axisZero t 1 then (if axisZero t 0 then 6 else 4) else 2 := by
+  classical
   have h₀ := card_charged_le t 0
   have h₁ := card_charged_le t 1
   have he (hp : (charged t 0).Nonempty) (hn : (charged t 1).Nonempty)
       (h : axisZero t 1) : axisZero t 0 := fun z hz => both_charged t hp hn hz (h z hz)
-  rw [show keep t 0 = (¬axisZero t 0 ∧ ¬((charged t 0).Nonempty ∧
-    (charged t 1).Nonempty)) from rfl,
-    show keep t 3 = ¬((charged t 0).Nonempty ∨ (charged t 1).Nonempty) from rfl]
+  change _ + _ +
+    @ite ℕ (¬axisZero t 0 ∧ ¬((charged t 0).Nonempty ∧ (charged t 1).Nonempty))
+      (Classical.propDecidable _) 1 0 +
+    @ite ℕ (¬((charged t 0).Nonempty ∨ (charged t 1).Nonempty))
+      (Classical.propDecidable _) 1 0 ≤ _
   simp only [← card_pos] at he ⊢
   grind
 
@@ -247,13 +277,15 @@ theorem count_charged :
 minus the diagonal stabilizer dimension. -/
 theorem fixed_weight_bound :
     (fixedWeights t).card + 2 * Module.finrank ℝ t ≤ 2 * (4 + 2 * (freeFactors t).card) := by
+  classical
   have hT := count_tri t
   have hD := count_charged t
   have hd := dimension_le t
   rw [count_pairs, freeFactors, card_filter, Fin.sum_univ_three]
   change _ ≤ 2 * (4 + 2 * ((if axisZero t 0 then 1 else 0) +
     (if axisZero t 1 then 1 else 0) + (if axisZero t 2 then 1 else 0)))
-  rw [show keep t 1 = ¬axisZero t 1 from rfl] at hd
+  change _ ≤ (if keep t 0 then 1 else 0) + @ite ℕ (¬axisZero t 1) (Classical.propDecidable _) 1 0 +
+    (if keep t 2 then 1 else 0) + (if keep t 3 then 1 else 0) at hd
   grind
 
 end

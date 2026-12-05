@@ -45,7 +45,6 @@ variable {x : X} {f : X → E}
  have e : ambientMap (fun z => p z + q z) = (fun z => ambientMap p z + ambientMap q z)
    := by rw [ambientMap_eq_comp, ambientMap_eq_comp p, ambientMap_eq_comp q]; rfl
  rw [differential, e]; have h := (a.hasFDerivAt_ambientMap.fun_add b.hasFDerivAt_ambientMap).fderiv
-
  rw [h]; rfl
 
 @[fun_prop] lemma SmoothAt.sub {p : X → E} {q : X → E} (a : SmoothAt p x) (b : SmoothAt q x) :
@@ -59,7 +58,6 @@ variable {x : X} {f : X → E}
  have e : ambientMap (fun z => p z - q z) = (fun z => ambientMap p z - ambientMap q z)
    := by rw [ambientMap_eq_comp, ambientMap_eq_comp p, ambientMap_eq_comp q]; rfl
  rw [differential, e]; have h := (a.hasFDerivAt_ambientMap.fun_sub b.hasFDerivAt_ambientMap).fderiv
-
  rw [h]; rfl
 
 @[fun_prop] lemma SmoothAt.smul {p : X → ℝ} {q : X → E} (a : SmoothAt p x) (b : SmoothAt q x) :
@@ -77,12 +75,13 @@ variable {x : X} {f : X → E}
  rw[ambientMap_embed, ambientMap_embed] at h
  rw [h]; rfl
 
-@[fun_prop] lemma SmoothAt.clm {p:X→E→L[ℝ] F}{q:X→E}(a:SmoothAt p x)(b:SmoothAt q x) :
+@[fun_prop] lemma SmoothAt.clm {p : X → E →L[ℝ] F} {q : X → E}
+    (a : SmoothAt p x) (b : SmoothAt q x) :
     SmoothAt (fun z => (p z) (q z)) x := by
  apply (a.mk b).thenComp (g := fun v => (v.1) (v.2))
  apply SmoothAt.of_contDiff; fun_prop
-@[tangent_differential] lemma differential_apply_clm {p:X→E→L[ℝ] F}{q:X→E}(a:SmoothAt p
-  x)(b:SmoothAt q x)(v:Ambient X) :
+@[tangent_differential] lemma differential_apply_clm {p : X → E →L[ℝ] F} {q : X → E}
+    (a : SmoothAt p x) (b : SmoothAt q x) (v : Ambient X) :
     differential (fun z => (p z) (q z)) x v = (p x) (differential q x v)
       + (differential p x v) (q x) := by
  have : Nonempty X := ⟨x⟩
@@ -93,12 +92,14 @@ variable {x : X} {f : X → E}
  rw[ambientMap_embed, ambientMap_embed] at h
  rw [h]; rfl
 
-@[fun_prop] lemma SmoothAt.clm_comp {p:X→F→L[ℝ] G}{q:X→E→L[ℝ] F}(a:SmoothAt p x)(b:SmoothAt q x) :
+@[fun_prop] lemma SmoothAt.clm_comp {p : X → F →L[ℝ] G} {q : X → E →L[ℝ] F}
+    (a : SmoothAt p x) (b : SmoothAt q x) :
     SmoothAt (fun z => (p z).comp (q z)) x := by
  apply (a.mk b).thenComp (g := fun v => (v.1).comp (v.2))
  apply SmoothAt.of_contDiff; fun_prop
-@[tangent_differential] lemma differential_apply_clm_comp {p:X→F→L[ℝ] G}{q:X→E→L[ℝ]
-  F}(a:SmoothAt p x)(b:SmoothAt q x)(v:Ambient X) :
+@[tangent_differential] lemma differential_apply_clm_comp
+    {p : X → F →L[ℝ] G} {q : X → E →L[ℝ] F}
+    (a : SmoothAt p x) (b : SmoothAt q x) (v : Ambient X) :
     differential (fun z => (p z).comp (q z)) x v = (p x).comp (differential q x v)+(differential
       p x v).comp (q x) := by
  have : Nonempty X := ⟨x⟩
@@ -129,23 +130,30 @@ variable {A : Type} [NormedCommRing A] [NormedAlgebra ℝ A] [FiniteDimensional 
 @[tangent_differential] lemma differential_apply_neg (a : SmoothAt f x) (v : Ambient X) :
     differential (fun z => -f z) x v = -differential f x v := by
  have : Nonempty X := ⟨x⟩
- have e : ambientMap (fun z => -f z) = (fun z => -ambientMap f z) := by rw[ambientMap_eq_comp,
-   ambientMap_eq_comp]; rfl
+ have e : ambientMap (fun z => -f z) = (fun z => -ambientMap f z) := by
+   rw [ambientMap_eq_comp, ambientMap_eq_comp]
+   rfl
  rw [differential, e, a.hasFDerivAt_ambientMap.fun_neg.fderiv]; rfl
 
-@[fun_prop] lemma SmoothAt.lin (M:E →L[ℝ] F) (u:E) : SmoothAt M u:=SmoothAt.of_contDiff M.contDiff
-lemma differential_lin (M:E →L[ℝ] F) (u:E) : differential M u=M := by
- rw [differential_eq_fderiv]
- exact M.hasFDerivAt.fderiv
-@[tangent_differential] lemma differential_apply_lin (M:E →L[ℝ] F)(u v:E)
-  : differential M u v=M v:=by rw [differential_lin];try rfl
+@[fun_prop] lemma SmoothAt.lin (M : E →L[ℝ] F) (u : E) : SmoothAt M u :=
+  SmoothAt.of_contDiff M.contDiff
 
-@[fun_prop] lemma SmoothAt.iso (M:E ≃L[ℝ] F) (u:E) : SmoothAt M u:=SmoothAt.of_contDiff M.contDiff
-lemma differential_iso (M:E ≃L[ℝ] F) (u:E) : differential M u=↑M := by
+lemma differential_lin (M : E →L[ℝ] F) (u : E) : differential M u = M := by
  rw [differential_eq_fderiv]
  exact M.hasFDerivAt.fderiv
-@[tangent_differential] lemma differential_apply_iso (M:E ≃L[ℝ] F)(u v:E)
-  : differential M u v=M v:=by rw [differential_iso];try rfl
+@[tangent_differential] lemma differential_apply_lin (M : E →L[ℝ] F) (u v : E)
+  : differential M u v = M v := by rw [differential_lin]
+
+@[fun_prop] lemma SmoothAt.iso (M : E ≃L[ℝ] F) (u : E) : SmoothAt M u :=
+  SmoothAt.of_contDiff M.contDiff
+
+lemma differential_iso (M : E ≃L[ℝ] F) (u : E) : differential M u = ↑M := by
+ rw [differential_eq_fderiv]
+ exact M.hasFDerivAt.fderiv
+@[tangent_differential] lemma differential_apply_iso (M : E ≃L[ℝ] F) (u v : E)
+  : differential M u v = M v := by
+  rw [differential_iso]
+  rfl
 
 open Lean Meta Mathlib.Meta.FunProp
 private meta def derivativeOf? : Name → Option Name
@@ -187,7 +195,6 @@ simproc_decl differentialProc (_) := fun e => withConfig (fun _ => {}) do
           disch := fun e => do tacticToDischarge (← `(tactic| assumption)) e
           constToUnfold := .ofArray defaultNamesToUnfold _}
     let (r?, _) ← funProp (Lean.mkAppN (mkConst ``SmoothAt) p.getAppArgs) ctx |>.run s
-
     let some r := r? | return .continue
     let f := r.proof.headBeta.consumeMData
     let some c := f.getAppFn.constName? | return .continue
@@ -197,7 +204,6 @@ simproc_decl differentialProc (_) := fun e => withConfig (fun _ => {}) do
     let cert := Lean.mkAppN (mkConst n) (f.getAppArgs.push (e.getArg! 5))
     let some (_, lhs, rhs) := (← inferType cert).eq? | return .continue
     unless ← isDefEq lhs e do return .continue
-
     return .visit {expr := rhs, proof? := some cert}
 
 end DifferentialTopology

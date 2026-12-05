@@ -82,7 +82,7 @@ theorem limitDifferences {ι : Type*} (l : Filter ι) [l.NeBot] :
         exact ⟨-z, h.mono fun i hi => by rw [← hi, neg_sub]⟩
       trans := by
         rintro a b c ⟨z, h⟩ ⟨w, k⟩
-        exact ⟨z+w, (h.and k).mono fun i hi => by rw [← hi.1, ← hi.2, sub_add_sub_cancel]⟩
+        exact ⟨z + w, (h.and k).mono fun i hi => by rw [← hi.1, ← hi.2, sub_add_sub_cancel]⟩
     }
   }
   have aux (a : ι → M) : ∃ z, ∀ᶠ i in l, a i - (Quotient.mk s a).out i = z :=
@@ -117,7 +117,7 @@ theorem heights {c : M} {g : D} (h : Injective (fun k : ℤ => g ^ k • c)) :
         exact ⟨-k, by rw [zpow_neg, inv_smul_smul]⟩
       trans := by
         rintro a b c ⟨k, rfl⟩ ⟨l, rfl⟩
-        exact ⟨k+l, by rw [zpow_add, mul_smul]⟩
+        exact ⟨k + l, by rw [zpow_add, mul_smul]⟩
     }
   }
   -- Choose k with basepoint = g^k • a; height = -k
@@ -138,7 +138,7 @@ theorem heights {c : M} {g : D} (h : Injective (fun k : ℤ => g ^ k • c)) :
 
 /-- Bi-infinite recursion. -/
 theorem recursion (g : D) (z : M) :
-    ∃ p : ℤ → M, (∀ k, g • p (k+1) = p k + z) ∧ ∀ h : D, h • z = z → ∀ k, h • p k = p k := by
+    ∃ p : ℤ → M, (∀ k, g • p (k + 1) = p k + z) ∧ ∀ h : D, h • z = z → ∀ k, h • p k = p k := by
   let t : Equiv.Perm M := {
     toFun a := g⁻¹ • (a + z)
     invFun b := g • b - z
@@ -146,7 +146,7 @@ theorem recursion (g : D) (z : M) :
     right_inv b := by dsimp only; rw [sub_add_cancel, inv_smul_smul]
   }
   let p (k : ℤ) := (t ^ k) 0
-  have hp (k : ℤ) : g • p (k+1) = p k + z := by
+  have hp (k : ℤ) : g • p (k + 1) = p k + z := by
     dsimp only [p]
     rw [add_comm, zpow_add, zpow_one, Equiv.Perm.mul_apply]
     exact smul_inv_smul g _
@@ -158,7 +158,7 @@ theorem recursion (g : D) (z : M) :
     dsimp only
     rw [smul_comm g h, hp, smul_add, ih, hh]
   | pred k _ ih =>
-    have e := hp (k-1)
+    have e := hp (k - 1)
     rw [sub_add_cancel] at e
     rw [eq_sub_iff_add_eq.mpr e.symm, smul_sub, smul_comm h g, ih, hh]
 
@@ -263,7 +263,7 @@ theorem exists_invariant (hd : IntegratesDiff D M)
   simp_rw [iff]
   refine allDifferences hd P fun a g => ?_
   obtain ⟨w, hw, hwe⟩ := step d hd de (c - d a) (hom _ (by rw [map_sub, hc, dd, sub_self])) g
-  refine ⟨a+w, ?_, fun h hh => ?_⟩
+  refine ⟨a + w, ?_, fun h hh => ?_⟩
   · rwa [← iff, map_add, ← sub_sub]
   · rw [smul_add, hwe h ((iff h a).mpr hh), add_sub_add_right_eq_sub]
 
@@ -374,7 +374,7 @@ us to check the required identities simultaneously near each point for
 all the labels occurring there, despite potentially infinitely many sheets. -/
 theorem integrates {D X : Type*} [CommGroup D] [TopologicalSpace X]
     [DistribMulAction D (cochainComplex X)]
-    (t : D → C(X,X)) (act : ∀ g a, g • a = cochainComplex.pull (t g) a)
+    (t : D → C(X, X)) (act : ∀ g a, g • a = cochainComplex.pull (t g) a)
     (L : X → D) (eq : ∀ g x, L (t g x) = g * L x)
     (fin : ∀ x, ∃ S : Set D, S.Finite ∧ ∀ᶠ y in 𝓝 x, L y ∈ S) :
     IntegratesDiff D (cochainComplex X) := by
@@ -402,7 +402,7 @@ theorem integrates {D X : Type*} [CommGroup D] [TopologicalSpace X]
   simpa only [TupleCochain.sub_run, TupleCochain.pull_run, b, eq] using e
 
 public theorem invariant {D X : Type*} [CommGroup D] [TopologicalSpace X]
-    (t : D → C(X,X)) (one : t 1 = .id X)
+    (t : D → C(X, X)) (one : t 1 = .id X)
     (mul : ∀ g h, t (g * h) = (t g).comp (t h))
     (L : X → D) (eq : ∀ g x, L (t g x) = g * L x)
     (fin : ∀ x, ∃ S : Set D, S.Finite ∧ ∀ᶠ y in 𝓝 x, L y ∈ S)

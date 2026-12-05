@@ -34,13 +34,17 @@ theorem simple_punct (d : Module.finrank ℝ E = 4) : IsSimplyConnected ({0}ᶜ 
   exact h.toHomotopyEquiv.simplyConnectedSpace_iff.mpr
     AlgebraicTopology.HomotopySphere.puncturedSpace.simplyConnected
 
+/--
+The prod homotopy equiv used in `InvarianceOfDomain`, with type
+`ContinuousMap.HomotopyEquiv (X × Y) X`.
+-/
 def prod_homotopyEquiv (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
   [ContractibleSpace Y] :
     ContinuousMap.HomotopyEquiv (X × Y) X :=
   (Homeomorph.prodComm _ _).toHomotopyEquiv.trans
     (AlgebraicTopology.AugmentedSingular.contractible_factor X Y)
 
-theorem simplyConnected_prod_interval (d : Module.finrank ℝ E = 4) {a b : ℝ} (k : a<b) :
+theorem simplyConnected_prod_interval (d : Module.finrank ℝ E = 4) {a b : ℝ} (k : a < b) :
     SimplyConnectedSpace (S × Ioo a b) := by
   let : ContractibleSpace ↥(Ioo a b) := (convex_Ioo ..).contractibleSpace (nonempty_Ioo.mpr k)
   let : ContractibleSpace ↥(Ioi (0 : ℝ)) := (convex_Ioi ..).contractibleSpace (nonempty_Ioi)
@@ -49,6 +53,7 @@ theorem simplyConnected_prod_interval (d : Module.finrank ℝ E = 4) {a b : ℝ}
     (prod_homotopyEquiv _ _)).simplyConnectedSpace_iff.mp (simple_punct d))
 
 -- also API for later geometric torus attachment.
+/-- Abbreviation for `Ioi (0 : ℝ)`. -/
 abbrev positiveRadii := Ioi (0 : ℝ)
 
 def polarHomeomorph (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -63,7 +68,7 @@ theorem spin_range : range (polarHomeomorph E) = ({0}ᶜ : Set E) := by
   change range (Subtype.val ∘ (homeomorphUnitSphereProd E).symm) = _
   rw [range_comp, (homeomorphUnitSphereProd E).symm.surjective.range_eq]; simp; rfl
 
-theorem simple_annulus (d : Module.finrank ℝ E = 4) {a b : ℝ} (h : 0 ≤ a) (k : a<b) :
+theorem simple_annulus (d : Module.finrank ℝ E = 4) {a b : ℝ} (h : 0 ≤ a) (k : a < b) :
     IsSimplyConnected (ball (0 : E) b \ closedBall 0 a) := by
   let B := S × Ioo a b
   have h' : Ioo a b ⊆ Ioi 0 := fun x c => lt_of_le_of_lt h c.1
@@ -71,7 +76,7 @@ theorem simple_annulus (d : Module.finrank ℝ E = 4) {a b : ℝ} (h : 0 ≤ a) 
   have rr : range f = ball (0 : E) b \ closedBall 0 a := by
     ext x; constructor
     · rintro ⟨⟨u, v⟩, rfl⟩; rw [Set.mem_sdiff, mem_ball_zero_iff, mem_closedBall_zero_iff]
-      dsimp [f, polarHomeomorph]; rw [norm_smul_of_nonneg (le_of_lt (show 0<v.val from h'
+      dsimp [f, polarHomeomorph]; rw [norm_smul_of_nonneg (le_of_lt (show 0 < v.val from h'
         v.prop)), mem_sphere_zero_iff_norm.mp u.prop, mul_one]; exact ⟨v.prop.2,
         not_le.mpr v.prop.1⟩
     rintro ⟨v, t⟩; have w : a<‖x‖ := lt_of_not_ge (mt mem_closedBall_zero_iff.mpr t)

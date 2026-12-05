@@ -85,7 +85,7 @@ private lemma op_sq {h y : ℝ} (v : Fin 4 → ℝ)
   have sqs : (∑ i, v i)^2 ≤ 4 * ∑ i, v i ^ 2 := by
     simpa using Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun _ => (1:ℝ)) v
   linear_combination
-    pow_le_pow_left₀ hy hy' 2 + sq_nonneg (h-0.0001 * ∑ i, v i) +
+    pow_le_pow_left₀ hy hy' 2 + sq_nonneg (h - 0.0001 * ∑ i, v i) +
       0.00000025 * sqs + 0.00000023 * sq_nonneg (∑ i, v i)
 
 private def pairFun (c : Fin 4 → V →L[ℝ] V)

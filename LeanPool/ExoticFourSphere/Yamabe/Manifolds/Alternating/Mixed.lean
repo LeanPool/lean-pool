@@ -38,7 +38,7 @@ lemma map_apply (f : U →L[ℝ] V) (a : GradedForm E U) (n : ℕ) : map f a n =
     (a n) := rfl
 
 lemma contract_apply (x : E) (a : GradedForm E V) (n : ℕ) :
-    contract x a n = Alternating.contract x (a (n+1)) := rfl
+    contract x a n = Alternating.contract x (a (n + 1)) := rfl
 
 lemma parity_apply (a : GradedForm E V) (n : ℕ) : parity a n = (-1:ℝ)^n • a n := rfl
 
@@ -50,7 +50,7 @@ lemma parity_apply (a : GradedForm E V) (n : ℕ) : parity a n = (-1:ℝ)^n • 
     map f a n v = f (a n v) := rfl
 
 @[simp] lemma contract_eval (x : E) (a : GradedForm E V) (v : Fin n → E) :
-    contract x a n v = a (n+1) (Fin.cons x v) := rfl
+    contract x a n v = a (n + 1) (Fin.cons x v) := rfl
 
 @[simp] lemma parity_eval (a : GradedForm E V) (v : Fin n → E) :
     parity a n v = (-1:ℝ)^n • a n v := rfl
@@ -105,22 +105,22 @@ lemma step {a b : GradedForm E V} (h : ∀ x, contract x a n = contract x b n) :
   funext fun n => Alternating.map_smul_right f c (a n)
 
 @[simp] lemma contract_zero_left (a : GradedForm E V) : contract (0 : E) a = 0 :=
-  funext fun n => Alternating.contract_zero_left (a (n+1))
+  funext fun n => Alternating.contract_zero_left (a (n + 1))
 
 @[simp] lemma contract_add_left (x x' : E) (a : GradedForm E V) : contract (x + x') a
   = contract x a + contract x' a :=
-  funext fun n => Alternating.contract_add_left x x' (a (n+1))
+  funext fun n => Alternating.contract_add_left x x' (a (n + 1))
 
 @[simp] lemma contract_neg_left (x : E) (a : GradedForm E V) : contract (-x) a = -contract x a :=
-  funext fun n => Alternating.contract_neg_left x (a (n+1))
+  funext fun n => Alternating.contract_neg_left x (a (n + 1))
 
 @[simp] lemma contract_sub_left (x x' : E) (a : GradedForm E V) : contract (x - x') a
   = contract x a - contract x' a :=
-  funext fun n => Alternating.contract_sub_left x x' (a (n+1))
+  funext fun n => Alternating.contract_sub_left x x' (a (n + 1))
 
 @[simp] lemma contract_smul_left (c : ℝ) (x : E) (a : GradedForm E V) : contract (c • x) a
   = c • contract x a :=
-  funext fun n => Alternating.contract_smul_left c x (a (n+1))
+  funext fun n => Alternating.contract_smul_left c x (a (n + 1))
 
 @[simp] lemma contract_zero_right (x : E) : contract x (0 : GradedForm E V) = 0 := rfl
 
@@ -172,17 +172,17 @@ lemma pull_map (f : E →L[ℝ] F) (g : U →L[ℝ] V) (a : GradedForm F U) :
 
 lemma contract_pull (x : E) (f : E →L[ℝ] F) (a : GradedForm F V) :
     contract x (pull f a) = pull f (contract (f x) a) :=
-  funext fun n => Alternating.contract_pull x f (a (n+1))
+  funext fun n => Alternating.contract_pull x f (a (n + 1))
 
 lemma contract_map (x : E) (f : U →L[ℝ] V) (a : GradedForm E U) :
     contract x (map f a) = map f (contract x a) := rfl
 
 @[simp] lemma contract_contract (x : E) (a : GradedForm E V) : contract x (contract x a) = 0 :=
-  funext fun n => Alternating.contract_contract x (a (n+2))
+  funext fun n => Alternating.contract_contract x (a (n + 2))
 
 lemma contract_swap (x y : E) (a : GradedForm E V) : contract x (contract y a) = -contract y
     (contract x a) :=
-  funext fun n => Alternating.contract_swap x y (a (n+2))
+  funext fun n => Alternating.contract_swap x y (a (n + 2))
 
 @[simp] lemma parity_parity (a : GradedForm E V) : parity (parity a) = a := by
   funext n

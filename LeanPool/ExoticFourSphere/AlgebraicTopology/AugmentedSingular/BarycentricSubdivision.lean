@@ -28,30 +28,33 @@ variable {X : Type v} {Y : Type w} {Z : Type w'} [TopologicalSpace X] [Topologic
 variable {n : ℕ}
 variable (A : SimplexInterpolation X)
 
-abbrev center : Δ (n+1) := simplexSet.barycenter
-abbrev barycenterImage (a : Fin (n+1) → X) := A.κ a center
+/-- Abbreviation for `simplexSet.barycenter`. -/
+abbrev center : Δ (n + 1) := simplexSet.barycenter
+/-- Abbreviation for `A.κ a center`. -/
+abbrev barycenterImage (a : Fin (n + 1) → X) := A.κ a center
 
 def subdivideTuples : ∀ n, (complex k X).M n →ₗ[k] (complex k X).M n
  | 0 => LinearMap.id
- | n+1 => linearExtend fun a => cone (barycenterImage A a) (subdivideTuples n ((complex k X).d
+ | n + 1 => linearExtend fun a => cone (barycenterImage A a) (subdivideTuples n ((complex k X).d
    (Tuple.generator a)))
-lemma subdivideTuples_axis (a : Fin (n+1) → X) : subdivideTuples A (n+1)
+lemma subdivideTuples_axis (a : Fin (n + 1) → X) : subdivideTuples A (n + 1)
     (Tuple.generator a) = cone (barycenterImage A a)
     (subdivideTuples A n ((complex k X).d (Tuple.generator a))) := by rw [subdivideTuples,
       linearExtend_apply]
 
-lemma commutes_boundary (x : (complex k X).M (n+1)) : (complex k X).d
-    (subdivideTuples A (n+1) x) = subdivideTuples A n ((complex k X).d x) := by
+lemma commutes_boundary (x : (complex k X).M (n + 1)) : (complex k X).d
+    (subdivideTuples A (n + 1) x) = subdivideTuples A n ((complex k X).d x) := by
  induction n with
  | zero => refine DFunLike.congr_fun (show (complex k X).d ∘ₗ subdivideTuples A
-   1=subdivideTuples A 0 ∘ₗ (complex k X).d from ?_) x; apply Tuple.ext_tupleMap; intro y; simp
+   1 = subdivideTuples A 0 ∘ₗ (complex k X).d from ?_) x; apply Tuple.ext_tupleMap; intro y; simp
    [subdivideTuples_axis,boundary_cone_zero]
  | succ n ih =>
-   refine DFunLike.congr_fun (show (complex k X).d ∘ₗ subdivideTuples A (n+1+1)=subdivideTuples
-     A (n+1) ∘ₗ (complex k X).d from ?_) x
+   refine DFunLike.congr_fun (show (complex k X).d ∘ₗ subdivideTuples A (n + 1 + 1)=subdivideTuples
+     A (n + 1) ∘ₗ (complex k X).d from ?_) x
    apply Tuple.ext_tupleMap; intro y; rw [LinearMap.comp_apply, LinearMap.comp_apply,
      subdivideTuples_axis, boundary_cone_cycle]; apply (Cycle.iff_d_eq_zero _).mpr; rw [ih,
      (complex k X).sq, map_zero]
+/-- Tuple subdivision defined by `⟨subdivideTuples A _, commutes_boundary A⟩`. -/
 def tupleSubdivision : Hom (complex k X) (complex k X) := ⟨subdivideTuples A _, commutes_boundary A⟩
 def tupleHomotopy : ChainHomotopy (Hom.id _) (tupleSubdivision A (k := k)) :=
     Fill.chainHomotopy (Hom.id _) (tupleSubdivision A) (fun _ =>
@@ -64,11 +67,11 @@ lemma subdivideTuples_move (x : (complex k X).M n) : (push f).f
  induction n with
  | zero => rw [subdivideTuples, subdivideTuples]; rfl
  | succ n ih =>
-   refine DFunLike.congr_fun (show (push f).f ∘ₗ subdivideTuples A (k:=k) (n+1)=subdivideTuples
-     B (n+1) ∘ₗ (push f).f from ?_) x
+   refine DFunLike.congr_fun (show (push f).f ∘ₗ subdivideTuples A (k:=k) (n + 1)=subdivideTuples
+     B (n + 1) ∘ₗ (push f).f from ?_) x
    apply Tuple.ext_tupleMap; intro x; rw [LinearMap.comp_apply, LinearMap.comp_apply,
      subdivideTuples_axis, push_cone, ih,←(push f).comm, push_axis, subdivideTuples_axis,
-     show f (barycenterImage A x) = barycenterImage B _ from h (n+1) x _]
+     show f (barycenterImage A x) = barycenterImage B _ from h (n + 1) x _]
 lemma tupleSubdivision_natural : (tupleSubdivision (k := k) A).compose (push f) =
     (push f).compose (tupleSubdivision B) := Hom.ext _ _ fun _ x => subdivideTuples_move A B h x
 lemma tupleSubdivision_natural_apply (x : (complex k X).M n) : (push f).f
@@ -78,7 +81,7 @@ lemma tupleHomotopy_move (x : (complex k X).M n) : (push f).f ((tupleHomotopy A)
     (tupleHomotopy B).l ((push f).f x) :=
  Fill.homotopy_natural (Hom.id _) (tupleSubdivision A) (fun _ =>
    barycenterImage A) (Hom.id _) (tupleSubdivision B) (fun _ => barycenterImage B) f f (fun n a
-   => (h (n+1) a _).symm) (Hom.ext _ _ fun _ _ => rfl) (tupleSubdivision_natural A B h) _
+   => (h (n + 1) a _).symm) (Hom.ext _ _ fun _ _ => rfl) (tupleSubdivision_natural A B h) _
 end AlgebraicTopology.AugmentedSingular.Subdivide
 
 end

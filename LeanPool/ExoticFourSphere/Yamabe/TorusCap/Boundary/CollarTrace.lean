@@ -55,12 +55,12 @@ include h
 
 omit EX h in
 private theorem surjective_tan {Z : Type} {m : ℕ} [HighOrder m]
-    (j : Z → (i : Fin m) → Trace (m-i) BoundaryFiber)
+    (j : Z → (i : Fin m) → Trace (m - i) BoundaryFiber)
     (hj : Function.Surjective j) :
     Function.Surjective (fun x => Modes.map BoundaryFiber.tanL (j x ⟨0,level_pos⟩)) := by
   rintro y
   let a : Fin m := ⟨0,level_pos⟩
-  let w : (i : Fin m) → Trace (m-i) BoundaryFiber := Function.update 0 a (Modes.map
+  let w : (i : Fin m) → Trace (m - i) BoundaryFiber := Function.update 0 a (Modes.map
     BoundaryFiber.ofTan y)
   obtain ⟨x, hx⟩ := hj w
   refine ⟨x, ?_⟩

@@ -39,7 +39,7 @@ namespace Yamabe.Fredholm
 
 open Module
 
-@[irreducible] private noncomputable def orient (V : Type*) [AddCommGroup V] [Module ℝ V] :
+@[irreducible] private noncomputable def orient (V : Type*) [AddCommGroup V] :
     Σ T : Type, Torsor ℤˣ T := ⟨ℤˣ, inferInstance⟩
 
 public section
@@ -98,7 +98,7 @@ def fmap (f : V →ₗ[ℝ] W) : LinearOrientation V →ₛ LinearOrientation W 
 
 /-- Concatenation of bases. -/
 def basisProd {n m : ℕ} (b : Basis (Fin n) ℝ V) (c : Basis (Fin m) ℝ W) :
-    Basis (Fin (n+m)) ℝ (V × W) :=
+    Basis (Fin (n + m)) ℝ (V × W) :=
   (b.prod c).reindex finSumFinEquiv
 
 /-- Product orientation: first factor first. -/

@@ -41,6 +41,7 @@ lemma outletChart_on_circle (p) (a) (v) :
    = circleInPlane v from rotateNormal_base .., r.outletCoordinates_coordinateCircle]
  rfl
 
+/-- Zero section defined by `C.surface ×ˢ {0}`. -/
 def zeroSection : Set (C.ambientSurface × ℂ) := C.surface ×ˢ {0}
 lemma isCompact_zeroSection : IsCompact C.zeroSection := C.isCompact_surface.prod
   isCompact_singleton
@@ -91,10 +92,13 @@ abbrev HandleSites.Outlet (C : HandleSites) := (↥C.sites) × TorusFactor
 
 /-- A disk with handles and a framed tubular neighborhood along its zero section. -/
 structure FramedSurface where
+  /-- Sites of `FramedSurface`, of type `HandleSites`. -/
   sites : HandleSites
+  /-- Chart of `FramedSurface`, of type `sites.ambientSurface × ℂ → complexTwoSpace`. -/
   chart : sites.ambientSurface × ℂ → complexTwoSpace
   diffeoOn : DiffeoOn chart sites.zeroSection
   boundaryFraming : HasNullFrameLoop (chart ∘ sites.thickenedBase)
+  /-- Twists of `FramedSurface`, of type `ScaledDisk → TorusFactor → unitCircle → unitCircle`. -/
   twists : ScaledDisk → TorusFactor → unitCircle → unitCircle
   smoothTwists : ∀ p ∈ sites.sites,∀ r x, SmoothAt (twists p r) x
   outletFraming : ∀ p ∈ sites.sites,∀ r, HasNullFrameLoop (chart ∘ sites.outletChart p r (twists
@@ -103,12 +107,16 @@ structure FramedSurface where
 namespace FramedSurface
 variable (t : FramedSurface)
 
+/-- Abbreviation for `t.sites.Outlet`. -/
 abbrev Outlet := t.sites.Outlet
 
+/-- The attaching boundary used in `FramedSurface`, with type `FramedCircle`. -/
 def attachingBoundary : FramedCircle :=
     ⟨_, t.sites.diffeoOn_thickenedBase_attachingCircle.join t.diffeoOn
       t.sites.thickenedBase_mapsTo_zeroSection, t.boundaryFraming⟩
+/-- Outlet rotation defined by `t.twists i.1 i.2`. -/
 def outletRotation (i : t.Outlet) : unitCircle → unitCircle := t.twists i.1 i.2
+/-- The outgoing boundary used in `FramedSurface`, with type `FramedCircle`. -/
 def outgoingBoundary (i : t.Outlet) : FramedCircle :=
   ⟨_, (t.sites.outletChart_diffeoOn _ i.1.prop (t.smoothTwists _ i.1.prop i.2)).join
      t.diffeoOn (t.sites.outletChart_maps _ i.1.prop), t.outletFraming _ i.1.prop i.2⟩
@@ -117,8 +125,11 @@ lemma attachingBoundary_eq : t.attachingBoundary.chart = t.chart ∘ t.sites.thi
 lemma outgoingBoundary_eq (i : t.Outlet) :
     (t.outgoingBoundary i).chart = t.chart ∘ t.sites.outletChart i.1 i.2 (t.outletRotation i) := rfl
 
+/-- Parametrization defined by `t.chart (x, 0)`. -/
 def parametrization (x : t.sites.ambientSurface) : complexTwoSpace := t.chart (x, 0)
+/-- Image defined by `t.parametrization '' t.sites.surface`. -/
 def image : Set complexTwoSpace := t.parametrization '' t.sites.surface
+/-- Interior image defined by `t.image \ t.attachingBoundary.support`. -/
 def interiorImage := t.image \ t.attachingBoundary.support
 
 lemma image_eq : t.image = t.chart '' t.sites.zeroSection := by

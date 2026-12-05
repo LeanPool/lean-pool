@@ -35,7 +35,7 @@ def capChart (_a : LocalResolution f χ U r t) (p : ScaledDisk) : ℂ → comple
 
 include a
 
-lemma radius_pos : 0<r := a.pos.trans a.lt_radius
+lemma radius_pos : 0 < r := a.pos.trans a.lt_radius
 lemma closedStrip_subset_openStrip : closedStrip t ⊆ openStrip r := fun x (h : |x.2| ≤ t) =>
   h.trans_lt a.lt_radius
 lemma closedStrip_mono : closedStrip t ⊆ closedStrip r := fun x (h : |x.2| ≤ t) =>
@@ -79,11 +79,11 @@ lemma compactOpenNhds_openStrip (i : p ∈ C.sites) (u : b ∈ openStrip r) :
    (openStrip_subset_closedStrip y)
 
 lemma resolutionCylinder_mem_ball (h : b ∈ closedStrip r) :
-    resolutionCylinder t b ∈ closedBall 0 (r+r) :=
+    resolutionCylinder t b ∈ closedBall 0 (r + r) :=
  mem_closedBall_zero_iff.mpr ((norm_resolutionCylinder_le a.pos _).trans (add_le_add h
    a.lt_radius.le))
 
-lemma capParam_mem_ball (h : z ∈ closedUnitDisk) : capParam t z ∈ closedBall 0 (r+r) :=
+lemma capParam_mem_ball (h : z ∈ closedUnitDisk) : capParam t z ∈ closedBall 0 (r + r) :=
  mem_closedBall_zero_iff.mpr
     ((norm_capParam_le a.pos h).trans (by linarith [a.pos, a.lt_radius]))
 
@@ -103,7 +103,7 @@ lemma immersionAt (x : C.ambientSurface) : ImmersionAt a.resolutionMap x := by
    (a.eventuallyEq_off_resolvedRegion u)
 
 /-- Isolate contacts with χ applied to the moving neighborhood. -/
-lemma exists_cylinder_preimage (i : p ∈ C.sites) {w} (m :‖w‖ ≤ t+t) (e : a.resolutionMap x
+lemma exists_cylinder_preimage (i : p ∈ C.sites) {w} (m :‖w‖ ≤ t + t) (e : a.resolutionMap x
   = χ p w) :
     ∃ b, x = C.cylinderMap p b ∧ resolutionCylinder t b = w := by
  have v : x ∉ C.stripExterior r := fun h => a.avoids _ i _ h _ m

@@ -45,19 +45,23 @@ def variationLocal (v : Configuration X) : Cyl → BoundaryFiber :=
 def outputLocal (f : Output X) : Cyl → TangentialFiber :=
   packOut ∘ Output.act B.frame⁻¹ (f ∘ t.embedding)
 
+/-- The gauge local is `(B.frame p)⁻¹ * u (t p) * B.frame p`. -/
 def gaugeLocal (u : X → SpinGaugeGroup) (p : Cyl) : SpinGaugeGroup :=
   (B.frame p)⁻¹ * u (t p) * B.frame p
 
+/-- Lie local defined by `B.gaugeAlgebraBundle.inTubeFrame t ξ`. -/
 def lieLocal (ξ : X → GaugeAlgebra) : Cyl → GaugeAlgebra := B.gaugeAlgebraBundle.inTubeFrame t ξ
 
 /-- Value of tangential components at seam. -/
 def configurationPointwiseTrace (z : Configuration X) (y : Tor3) : TangentialFiber :=
     (configurationLocal t B z (0,y)).tan
 
+/-- The variation pointwise trace is `(variationLocal t B v (0,y)).tan`. -/
 def variationPointwiseTrace (v : Configuration X) (y : Tor3) : TangentialFiber :=
     (variationLocal t B v (0,y)).tan
 def gaugePointwiseTrace (u : X → SpinGaugeGroup) (y : Tor3) : SpinGaugeGroup :=
   gaugeLocal t B u (0,y)
+/-- Lie pointwise trace defined by `lieLocal t B ξ (0,y)`. -/
 def liePointwiseTrace (ξ : X → GaugeAlgebra) (y : Tor3) : GaugeAlgebra := lieLocal t B ξ (0,y)
 
 /-- Import tubular-frame configuration; specified only on `t.range`. -/

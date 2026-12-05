@@ -37,15 +37,18 @@ lemma paste_closed (p : IsClosed U) (q : IsClosed V) (h : U ∪ V = univ) (f : C
    V.domRestrict l = g from funext k]; exact map_continuous _)
  exact ⟨⟨l, continuousOn_univ.mp (h ▸ C.union_of_isClosed D p q)⟩, a, k⟩
 
+/-- The subset of `x` satisfying `1 ≤ x.2 ∧ x.2*f x.1 ≤ 1`. -/
 abbrev expansionDomain (f : X → ℝ) : Set (X×ℝ) := {x|1 ≤ x.2 ∧ x.2*f x.1 ≤ 1}
 def unitScale {f : X → ℝ} (x : X) (p : f x ≤ 1) : expansionDomain f :=
     ⟨(x, 1), le_rfl, by change 1*f x ≤ 1; rwa [one_mul]⟩
 /-- Precise HEP tool. No issue with corners. -/
 structure RadialExpansion (U : Set X) where
+ /-- Gauge of `RadialExpansion`, of type `C(X, ℝ)`. -/
  gauge : C(X, ℝ)
  le (x : X) : gauge x ≤ 1
  lower (x : X) : 0 ≤ gauge x
  rim : U = {x | gauge x = 1}
+ /-- Expand of `RadialExpansion`, of type `C(expansionDomain (gauge), X)`. -/
  expand : C(expansionDomain (gauge), X)
  expand_unit (x : X) : expand (unitScale x (le x)) = x
  gauge_expand (x : expansionDomain gauge) : gauge (expand x) = x.val.2 * gauge x.val.1
@@ -76,11 +79,14 @@ def product : RadialExpansion (U ×ˢ (univ : Set Y) ∪ univ ×ˢ V) := by
    = _; rw [p.gauge_expand (f x), q.gauge_expand (h x)]; exact (mul_max_of_nonneg _ _
    (zero_le_one.trans x.prop.1)).symm
 -- cylinder boundary-bottom.Y not assumed compact.
+/-- The subset of `x : I × X` satisfying `x.1 = 0 ∨ x.2 ∈ U`. -/
 def relativeCylinder (U : Set X) := {x : I × X| x.1 = 0 ∨ x.2 ∈ U}
+/-- Scale defined by `max (2-(x.1 : ℝ)) (2*p.gauge x.2)`. -/
 def scale (x : I × X) := max (2-(x.1 : ℝ)) (2*p.gauge x.2)
+/-- Scale factor defined by `2/(scale p x)`. -/
 def scaleFactor (x : I×X) := 2/(scale p x)
-lemma scale_lower (x : I×X) : 0<scale p x :=
-    lt_of_lt_of_le (by linarith [x.1.prop.2] : (0 : ℝ)<2-x.1.val) (le_max_left _ _)
+lemma scale_lower (x : I×X) : 0 < scale p x :=
+    lt_of_lt_of_le (by linarith [x.1.prop.2] : (0 : ℝ)<2 - x.1.val) (le_max_left _ _)
 lemma scale_upper (x : I×X) : scale p x ≤ 2 :=
     max_le (by linarith [x.1.prop.1]) (by linarith [p.le x.2])
 lemma factor_mul_scale (x : I×X) : scaleFactor p x*scale p x = 2 :=
@@ -89,14 +95,14 @@ lemma one_le_factor (x : I×X) :
     1 ≤ scaleFactor p x := by unfold scaleFactor; apply (le_div_iff₀ (scale_lower p x)).mpr;
       simpa using scale_upper p x
 lemma scaled_gauge_le_one (x : I×X) : scaleFactor p x*p.gauge x.2 ≤ 1 := by
- have L := mul_le_mul_of_nonneg_left (le_max_right (2-x.1.val) (2*p.gauge x.2))
+ have L := mul_le_mul_of_nonneg_left (le_max_right (2 - x.1.val) (2*p.gauge x.2))
    (zero_le_one.trans (one_le_factor p x)); change scaleFactor p x*(2*_ )
    ≤ scaleFactor p x*scale p x at L; rw [factor_mul_scale] at L; linarith
 def scaledPoint (x : I× X) : expansionDomain p.gauge :=
     ⟨(x.2, scaleFactor p x), one_le_factor .., scaled_gauge_le_one ..⟩
 def timeChange (x : I×X) : I := by
  refine ⟨2- scaleFactor p x*(2-(x.1 : ℝ)), ?_,?_⟩; have L := (mul_le_mul_of_nonneg_left
-   (le_max_left (2-x.1.val) (2*p.gauge x.2)) (zero_le_one.trans (one_le_factor p x))).trans_eq
+   (le_max_left (2 - x.1.val) (2*p.gauge x.2)) (zero_le_one.trans (one_le_factor p x))).trans_eq
    (factor_mul_scale p x); linarith
  have k := one_le_factor p x; have i : 1 ≤ (2 : ℝ)-x.1 := by linarith [x.1.prop.2]
  nlinarith
@@ -104,7 +110,7 @@ def timeChange (x : I×X) : I := by
 def retraction : C(I × X, relativeCylinder U) := by
  let g (x : I× X) := (timeChange p x, p.expand (scaledPoint p x)); have G (x : I× X)
    : g x ∈ relativeCylinder U := by
-   have k := factor_mul_scale p x; rcases le_total (2-x.1.val) (2*p.gauge x.2) with h|h; swap;
+   have k := factor_mul_scale p x; rcases le_total (2 - x.1.val) (2*p.gauge x.2) with h|h; swap;
      unfold scale at k; rw [max_eq_left h] at k; exact Or.inl (Subtype.ext (sub_eq_zero.mpr k.symm))
    unfold scale at k; rw [max_eq_right h] at k; apply Or.inr; apply (mem_iff_gauge_eq_one p
      _).2; change p.gauge (p.expand (scaledPoint p x)) = 1; rw [p.gauge_expand]; change
@@ -117,10 +123,10 @@ def retraction : C(I × X, relativeCylinder U) := by
 theorem retreat_rim {x : I×X} (t : x ∈ relativeCylinder U) : p.retraction x =⟨x, t⟩ := by
  have k : scale p x = 2 := le_antisymm (scale_upper p x) (by
    obtain h|h := t; have l : x.1.val = 0 := congrArg (fun x : I => x.val) h; simp [scale, l]
-   apply le_trans _ (le_max_right (2-x.1.val) (2*p.gauge x.2)); rw [show p.gauge x.2
+   apply le_trans _ (le_max_right (2 - x.1.val) (2*p.gauge x.2)); rw [show p.gauge x.2
      = 1 from (mem_iff_gauge_eq_one p _).1 h]; norm_num)
  have i : scaleFactor p x = 1 := by rw [scaleFactor, k]; norm_num
- refine Subtype.ext (Prod.ext (Subtype.ext (show 2-scaleFactor p x*(2-x.1.val)
+ refine Subtype.ext (Prod.ext (Subtype.ext (show 2 - scaleFactor p x*(2 - x.1.val)
    = x.1.val from by rw [i]; ring)) ?_); change p.expand (scaledPoint p x)
    = x.2; rw [show scaledPoint p x = unitScale x.2 (p.le _) from Subtype.ext (Prod.ext rfl i),
    p.expand_unit]

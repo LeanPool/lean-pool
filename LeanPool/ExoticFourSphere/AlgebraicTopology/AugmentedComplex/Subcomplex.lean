@@ -25,13 +25,16 @@ variable {A : AugmentedComplex.{u, v} k} {B : AugmentedComplex.{u, w} k} {C
 variable {n : ℕ}
 
 structure Subcomplex (A : AugmentedComplex.{u, v} k) where
+  /-- S in the form `∀ {n}, Submodule k (A.M n)`. -/
   S : ∀ {n}, Submodule k (A.M n)
-  d_mem : ∀ {n} {x : A.M (n+1)}, x ∈ S → A.d x ∈ S
+  d_mem : ∀ {n} {x : A.M (n + 1)}, x ∈ S → A.d x ∈ S
 
 namespace Subcomplex
 variable (T L : A.Subcomplex) (U : B.Subcomplex) (V : C.Subcomplex)
 variable {x y : A.M n}
+/-- The condition `∀ n, @T.S n ≤ U.S`. -/
 abbrev ContainedIn (T U : Subcomplex A) := ∀ n, @T.S n ≤ U.S
+/-- The condition `∀ n, @T.S n ≤ U.S.comap f.f`. -/
 abbrev MapsInto (T : A.Subcomplex) (U : B.Subcomplex) (f : A.Hom B) := ∀ n, @T.S n ≤ U.S.comap f.f
 
 theorem MapsInto.comp {f : A.Hom B} {g : B.Hom C} {T U V} (p : MapsInto T U f)
@@ -43,7 +46,9 @@ def complex : AugmentedComplex.{u, v} k where
   d := (A.d ∘ₗ T.S.subtype).codRestrict _ fun x => T.d_mem x.2
   sq x := Subtype.ext (A.sq x.1)
 
+/-- Inclusion defined by `⟨T.S.subtype, fun _ => rfl⟩`. -/
 def inclusion : T.complex.Hom A := ⟨T.S.subtype, fun _ => rfl⟩
+/-- Abbreviation for `⟨x, e⟩`. -/
 abbrev term (x : A.M n) (e : x ∈ T.S) : T.complex.M n := ⟨x, e⟩
 theorem cycle (h : x ∈ T.S) : T.complex.Cycle (T.term x h) ↔ A.Cycle x :=
   ⟨fun e => T.inclusion.cycle e, fun e => by cases n with
@@ -57,13 +62,14 @@ def quotientComplex : AugmentedComplex.{u, v} k where
     = T.S.mkQ 0 from
     congrArg _ (A.sq y)
 
+/-- Quotient map defined by `⟨T.S.mkQ, fun _ => rfl⟩`. -/
 def quotientMap : A.Hom T.quotientComplex := ⟨T.S.mkQ, fun _ => rfl⟩
 theorem shortExact : ShortExact T.inclusion T.quotientMap :=
   ⟨fun _ => Subtype.val_injective, fun _ => Submodule.mkQ_surjective _, fun n =>
     exact_subtype_mkQ (@T.S n)⟩
 
 theorem reduced_ker : T.quotientMap.f x = 0 ↔ x ∈ T.S := Submodule.Quotient.mk_eq_zero _
-theorem reduced_eq : T.quotientMap.f x = T.quotientMap.f y ↔ x-y ∈ T.S := Submodule.Quotient.eq _
+theorem reduced_eq : T.quotientMap.f x = T.quotientMap.f y ↔ x - y ∈ T.S := Submodule.Quotient.eq _
 theorem exists_lift (x : T.quotientComplex.M n) : ∃ w, T.quotientMap.f w = x :=
   T.shortExact.surj n x
 
@@ -103,6 +109,7 @@ lemma inc_comp_inclusionMap {p : ContainedIn T L} :
     (inclusionMap p).compose L.inclusion = T.inclusion := Hom.ext _ _ fun _ _ => rfl
 
 -- representation of relative classes
+/-- Abbreviation for `T.quotientComplex.Cycle (T.quotientMap.f x)`. -/
 abbrev RelativeCycle (T : Subcomplex A) (x : A.M n) := T.quotientComplex.Cycle (T.quotientMap.f x)
 abbrev RelativeBoundary (T : Subcomplex A) (x : A.M n) :=
     T.quotientComplex.IsBoundary (T.quotientMap.f x)
@@ -110,7 +117,7 @@ variable (T)
 theorem relativeCycle_iff (x : A.M (n + 1)) :
     T.RelativeCycle x ↔ A.d x ∈ T.S := by rw [RelativeCycle, Cycle.iff_d_eq_zero,
       T.quotientMap.comm, T.reduced_ker]
-theorem relativeBoundary_iff (x : A.M n) : T.RelativeBoundary x ↔ ∃ y, A.d y-x ∈ T.S := by
+theorem relativeBoundary_iff (x : A.M n) : T.RelativeBoundary x ↔ ∃ y, A.d y - x ∈ T.S := by
   constructor
   · intro hx; obtain ⟨y, r⟩ := hx; obtain ⟨z, rfl⟩ := T.exists_lift y; exact ⟨z,
     T.reduced_eq.mp ((T.quotientMap.comm _).symm.trans r)⟩
@@ -129,18 +136,18 @@ lemma RelativeCycle.mono (e : T.RelativeCycle x) (p : ContainedIn T L) : L.Relat
 lemma RelativeBoundary.mono (e : T.RelativeBoundary x) (p : ContainedIn T L) :
     L.RelativeBoundary x := (relativeInclusion p).boundary e
 lemma RelativeCycle.sub (hx : T.RelativeCycle x) (hy : T.RelativeCycle y) : T.RelativeCycle
-    (x-y) := by rw [RelativeCycle, map_sub]; exact Cycle.sub hx hy
+    (x - y) := by rw [RelativeCycle, map_sub]; exact Cycle.sub hx hy
 lemma RelativeCycle.add (hx : T.RelativeCycle x) (hy : T.RelativeCycle y) : T.RelativeCycle
-    (x+y) := by rw [RelativeCycle, map_add]; exact Cycle.add hx hy
+    (x + y) := by rw [RelativeCycle, map_add]; exact Cycle.add hx hy
 lemma RelativeCycle.smul (hx : T.RelativeCycle x) (r : k) : T.RelativeCycle
     (r • x) := by rw [RelativeCycle, map_smul]; exact Cycle.smul hx r
 lemma RelativeBoundary.of (hx : A.IsBoundary x) : T.RelativeBoundary x := T.quotientMap.boundary hx
 lemma RelativeBoundary.away (hx : x ∈ T.S) :
     T.RelativeBoundary x := by rw [RelativeBoundary, T.reduced_ker.mpr hx]; exact IsBoundary.zero
 lemma RelativeBoundary.sub (hx : T.RelativeBoundary x) (hy : T.RelativeBoundary y) :
-    T.RelativeBoundary (x-y) := by rw [RelativeBoundary, map_sub]; exact IsBoundary.sub hx hy
+    T.RelativeBoundary (x - y) := by rw [RelativeBoundary, map_sub]; exact IsBoundary.sub hx hy
 lemma RelativeBoundary.add (hx : T.RelativeBoundary x) (hy : T.RelativeBoundary y) :
-    T.RelativeBoundary (x+y) := by rw [RelativeBoundary, map_add]; exact IsBoundary.add hx hy
+    T.RelativeBoundary (x + y) := by rw [RelativeBoundary, map_add]; exact IsBoundary.add hx hy
 lemma RelativeBoundary.smul (hx : T.RelativeBoundary x) (r : k) : T.RelativeBoundary
     (r • x) := by rw [RelativeBoundary, map_smul]; exact IsBoundary.smul hx r
 
@@ -148,7 +155,7 @@ abbrev relativeClass (x : A.M n) (hx : T.RelativeCycle x) : T.quotientComplex.H 
     homologyClass (T.quotientMap.f x) hx
 lemma relativeClass_eq (hx : T.RelativeCycle x) (hy : T.RelativeCycle y) :
     relativeClass x hx = relativeClass y hy ↔ T.RelativeBoundary
-    (x-y) := by rw [relativeClass, relativeClass, class_eq,← map_sub]
+    (x - y) := by rw [relativeClass, relativeClass, class_eq,← map_sub]
 lemma relativeClass_zero (hx : T.RelativeCycle x) :
     relativeClass x hx = 0 ↔ T.RelativeBoundary x := class_zero hx
 lemma relativeClass_mv (e : T.RelativeCycle x) : (relativeMap h).homologyMap n
@@ -158,12 +165,12 @@ lemma relativeClass_up (e : T.RelativeCycle x) (p : ContainedIn T L) :
 lemma exists_representative (x : T.quotientComplex.H n) : ∃ (z : A.M n)
     (hz : T.RelativeCycle z), relativeClass z hz = x := by
   obtain ⟨z, hz, rfl⟩ := eq_class x; obtain ⟨x, rfl⟩ := T.exists_lift z; exact ⟨x, hz, rfl⟩
-lemma relativeClass_sub (hx : T.RelativeCycle x) (hy : T.RelativeCycle y) : relativeClass (x-y)
-    (hx.sub hy) = relativeClass x hx-relativeClass y hy := by
+lemma relativeClass_sub (hx : T.RelativeCycle x) (hy : T.RelativeCycle y) : relativeClass (x - y)
+    (hx.sub hy) = relativeClass x hx - relativeClass y hy := by
   rw [relativeClass, relativeClass, relativeClass, ← class_sub hx hy, class_eq]; rw [map_sub,
     sub_self]; exact IsBoundary.zero
-lemma relativeClass_add (hx : T.RelativeCycle x) (hy : T.RelativeCycle y) : relativeClass (x+y)
-    (hx.add hy) = relativeClass x hx+relativeClass y hy := by
+lemma relativeClass_add (hx : T.RelativeCycle x) (hy : T.RelativeCycle y) : relativeClass (x + y)
+    (hx.add hy) = relativeClass x hx + relativeClass y hy := by
   rw [relativeClass, relativeClass, relativeClass, ← class_add hx hy, class_eq]; rw [map_add,
     sub_self]; exact IsBoundary.zero
 lemma relativeClass_smul (hx : T.RelativeCycle x) (r : k) : relativeClass (r • x)
@@ -182,8 +189,9 @@ def plus : Subcomplex A :=
   ⟨T.S⊔L.S, fun h => by
     obtain ⟨x, hx, y, hy, rfl⟩ := Submodule.mem_sup.mp h; rw [map_add]; exact
       Submodule.mem_sup.mpr ⟨_, T.d_mem hx, _, L.d_mem hy, rfl⟩⟩
+/-- Inter defined by `⟨T.S⊓L.S, fun ⟨hx, hy⟩ => ⟨T.d_mem hx, L.d_mem hy⟩⟩`. -/
 def inter : Subcomplex A := ⟨T.S⊓L.S, fun ⟨hx, hy⟩ => ⟨T.d_mem hx, L.d_mem hy⟩⟩
-lemma mem_plus : x ∈ (T.plus L).S ↔ ∃ a ∈ T.S, ∃ b ∈ L.S, a+b = x := Submodule.mem_sup
+lemma mem_plus : x ∈ (T.plus L).S ↔ ∃ a ∈ T.S, ∃ b ∈ L.S, a + b = x := Submodule.mem_sup
 lemma left_le_sum : ContainedIn T (T.plus L) := fun _ => le_sup_left
 lemma right_le_sum : ContainedIn L (T.plus L) := fun _ => le_sup_right
 lemma inter_le_left : ContainedIn (T.inter L) T := fun _ => inf_le_left

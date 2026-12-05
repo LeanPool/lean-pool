@@ -33,6 +33,7 @@ lemma range_coordinateCircle :
 
 namespace SlitCompactification
 
+/-- The gluing relation with `start`, `whisk`. -/
 inductive GluingRelation (l : SlitCompactification) (C : HandleSites) : C.ambientSurface →
   modelSphere → Prop where
  | start {w} (i : w ∈ C.sphereChartSource) : GluingRelation l C (C.sphereInclusion w) w
@@ -77,6 +78,9 @@ lemma GluingRelation.eq_iff_of_gluingRelation {v u s} (a : GluingRelation l C v 
  rfl
 
 open Classical in
+/--
+Glued map defined by `if h :∃ w, GluingRelation l C v w then h.choose else splitSphere.pole`.
+-/
 def gluedMap (l : SlitCompactification) (C : HandleSites) (v : C.ambientSurface) :
     modelSphere := if h :∃ w, GluingRelation l C v w then h.choose else splitSphere.pole
 
@@ -95,6 +99,7 @@ end SlitCompactification
 namespace HandleSites
 variable (C : HandleSites) {z : C.ambientSurface} {v : modelSphere} {x : ℂ} {u : twoTorus} {p
   : ScaledDisk}
+/-- Slits defined by `⋃p ∈ C.sites, C.torusInclusion p '' torusSlit`. -/
 def slits : Set C.ambientSurface := ⋃p ∈ C.sites, C.torusInclusion p '' torusSlit
 
 lemma isCompact_slits : IsCompact C.slits := C.finite.isCompact_biUnion (fun _ i =>
@@ -225,11 +230,13 @@ lemma cylinderParam_mem_chart: ∀ᶠt in 𝓝 (0:ℝ),∀u:unitCircle,
  refine ⟨a _ trivial, fun n => ⟨a _ trivial,?_⟩⟩
  change circleParam t ≠ 1
  rw [←circleParam_zero]
- exact mt (circleParam_eq_of_close (by simpa using b :|t-0|<1)).mp n
+ exact mt (circleParam_eq_of_close (by simpa using b :|t - 0|<1)).mp n
 
+/-- Abbreviation for `unitCircle × ℝ`. -/
 abbrev openCylinder := unitCircle × ℝ
 namespace HandleSites
 variable (C : HandleSites) (p : ScaledDisk)
+/-- Cylinder map defined by `C.torusInclusion p ∘ cylinderParam`. -/
 def cylinderMap : openCylinder → C.ambientSurface := C.torusInclusion p ∘ cylinderParam
 @[simp] lemma cylinderMap_zero (u) : C.cylinderMap p (u, 0) = C.generatingCircle p .first u
   := by simp [cylinderMap, generatingCircle]
@@ -243,8 +250,8 @@ lemma SlitCompactification.gluedMap_cylinder_formula
     (l:SlitCompactification)(C:HandleSites){p:ScaledDisk}(i:p∈C.sites): ∀ᶠt in 𝓝
       (0:ℝ),∀u:unitCircle,
     (t ≠ 0 → C.cylinderMap p (u, t) ∉ C.slits)
-     ∧ (0<t → l.gluedMap C (C.cylinderMap p (u, t)) = l.positiveChart p (t • u.val))
-     ∧ (t<0 → l.gluedMap C (C.cylinderMap p (u, t)) = l.negativeChart p (-t • u.val)) := by
+     ∧ (0 < t → l.gluedMap C (C.cylinderMap p (u, t)) = l.positiveChart p (t • u.val))
+     ∧ (t < 0 → l.gluedMap C (C.cylinderMap p (u, t)) = l.negativeChart p (-t • u.val)) := by
  filter_upwards [cylinderParam_mem_chart, l.positive_eq, l.negative_eq] with t w a b u
  exact ⟨fun n h => (w u|>.2 n).2 ((C.torusInclusion_slits i (w u).1).mp h),
    fun h => by rw[HandleSites.cylinderMap, comp_apply, l.from_torusInclusion i ((w u).2 h.ne'),

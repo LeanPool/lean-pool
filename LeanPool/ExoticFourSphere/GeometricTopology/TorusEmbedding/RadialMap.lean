@@ -25,8 +25,10 @@ noncomputable section
 /-- Ordering all the bands simultaneously, moving the tower in its open set. This really does
 warp the tower (at arbitrary strict radii); `AmbientIsotopy M` on the end manifolds is later. -/
 structure RadiusChange (p : TorusParametrization) (U : Set ComplexPlanePair) where
+ /-- Motion of `RadiusChange`, of type `SmoothHomeomorph ComplexPlanePair`. -/
  motion : SmoothHomeomorph ComplexPlanePair
  preserves_set (x : ComplexPlanePair) : motion x ∈ U ↔ x ∈ U
+ /-- The `θ` component of `RadiusChange`, with type `ℝ ≃o ℝ`. -/
  θ : ℝ ≃o ℝ
  fixes_zero : θ 0 = 0
  fixes_one : θ 1 = 1
@@ -63,6 +65,7 @@ def inv : RadiusChange p U where
      a.θ.apply_symm_apply]; rwa [a.θ.apply_symm_apply]
 
 -- Collar tube helper for finite radial rectangles
+/-- Radii defined by `(‖x.1‖^2, ‖x.2‖^2)`. -/
 def radii (x : ComplexPlanePair) : ℝ × ℝ := (‖x.1‖^2, ‖x.2‖^2)
 theorem rad_sm : ContDiff ℝ ∞ radii := ((contDiff_norm_sq ℂ).comp contDiff_fst).prodMk
   ((contDiff_norm_sq ℂ).comp contDiff_snd)
@@ -96,6 +99,7 @@ theorem preimage_small_ball_subset (y : ℝ × ℝ) {v : Set ComplexPlanePair} (
  by_contra a; exact m (closedBall_subset_ball εr t) (mem_image_of_mem _ (show x ∈ K\_ from
    ⟨preimage_mono (closedBall_subset_closedBall v.le) t, a⟩))
 
+/-- Radius pair defined by `(1, r^2)`. -/
 def radiusPair (r : ℝ) : ℝ × ℝ := (1, r^2)
 lemma radii_polar (x y) (r) : radii (polarPoint x y r) = radiusPair r := by simp [radii, radiusPair]
 
@@ -124,7 +128,7 @@ theorem change_nearby {p U} (h : TorusParametrization.AdmissibleRegion p U) {s r
      mem_ball_zero_iff.mpr (a.2.trans_lt j)⟩
    exact ⟨mem_interior_iff_mem_nhds.mpr (h.near_inner z k), x0 (cap_in k)⟩
  obtain ⟨ε, v, d, a, b⟩ : ∃ ε : ℝ, 0 < ε ∧ radii ⁻¹' closedBall y ε ⊆ interior w ∩ e.source ∧
-     ε < 1 - r^2 ∧ ε < r^2-s^2 := by
+     ε < 1 - r^2 ∧ ε < r^2 - s^2 := by
    refine ((show ∀ᶠ a in 𝓝[>] (0:ℝ), 0 < a from self_mem_nhdsWithin).and (nhdsWithin_le_nhds
      (Eventually.and (preimage_small_ball_subset y (isOpen_interior.inter e.open_source) R)
        (Eventually.and (gt_mem_nhds ?_) (gt_mem_nhds ?_))))).exists
@@ -143,20 +147,20 @@ theorem change_nearby {p U} (h : TorusParametrization.AdmissibleRegion p U) {s r
    by_contra v; exact (smul_ne_zero (sub_ne_zero.mpr v) (norm_ne_zero_iff.mp ((circleCoord_norm
      x).symm ▸ one_ne_zero))) (by rw [sub_smul, p, sub_self])
  -- parameter r' comes from r+t r
- filter_upwards [(show ContinuousAt (fun u : ℝ => (u-r)/r) r from by fun_prop).eventually (by
-     change ∀ᶠ i in 𝓝 ((r-r)/r), _; simpa using H)] with u U'
+ filter_upwards [(show ContinuousAt (fun u : ℝ => (u - r)/r) r from by fun_prop).eventually (by
+     change ∀ᶠ i in 𝓝 ((r - r)/r), _; simpa using H)] with u U'
  obtain ⟨m, h', p'⟩ := U'
- let z := (u-r)/r; let F (i : ℝ) : ℝ := i + z*(A (radiusPair i)*i)
+ let z := (u - r)/r; let F (i : ℝ) : ℝ := i + z*(A (radiusPair i)*i)
  have move x y i : m (polarPoint x y i) = polarPoint x y (F i) := by
-   rw [show m (polarPoint x y i) = polarPoint x y i+z • V _ from p' _ _]; dsimp only [V]; rw
+   rw [show m (polarPoint x y i) = polarPoint x y i + z • V _ from p' _ _]; dsimp only [V]; rw
      [radii_polar]; simp [polarPoint, torusPoint, F, add_smul, mul_smul]
  have same {i : ℝ} (q : i^2 ≤ s^2 ∨ 1 ≤ i^2) : F i = i := by
    have d : A (radiusPair i) = 0 := A.zero_of_le_dist (by
-     have G : |r^2-i^2| ≤ dist (radiusPair r) (radiusPair i) := le_max_right (dist (1
+     have G : |r^2 - i^2| ≤ dist (radiusPair r) (radiusPair i) := le_max_right (dist (1
        : ℝ) 1) (dist (r^2) (i^2))
      change ε ≤ _; rw [dist_comm]; apply le_trans ?_ G
-     rcases q with w|w; · linarith [le_abs_self (r^2-i^2)]
-     linarith [neg_le_abs (r^2-i^2)] )
+     rcases q with w|w; · linarith [le_abs_self (r^2 - i^2)]
+     linarith [neg_le_abs (r^2 - i^2)] )
    unfold F; simp [d]
  have J := same (i := 1) (Or.inr (by norm_num)); have X := same (i := 0) (Or.inl (by nlinarith))
  let S : UnitCircle := ⟨1, by simp [unitCircle, radiusCircle]⟩
@@ -193,8 +197,8 @@ theorem change_nearby {p U} (h : TorusParametrization.AdmissibleRegion p U) {s r
     · simpa [polarPoint, abs_of_nonneg w.1] using w.2
  }
  refine ⟨C, (show F r = u from ?_), fun i d => same (i := i) (Or.inl ?_)⟩
- · have E : A (radiusPair r) = 1 := A.one_of_mem_closedBall (mem_closedBall_self (by change 0
-   ≤ ε/2; positivity))
+ · have hz : 0 ≤ ε / 2 := by positivity
+   have E : A (radiusPair r) = 1 := A.one_of_mem_closedBall (mem_closedBall_self hz)
    unfold F z; rw [E]; field_simp; ring
  obtain ⟨x, y⟩ := d; nlinarith
 end RadiusChange

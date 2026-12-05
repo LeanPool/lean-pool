@@ -21,6 +21,7 @@ variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
+/-- The product patch with `openBase`, `openFiber`, `convexBase`, `convexFiber`, `containsZero`. -/
 structure ProductPatch (f : coordinatePlane×coordinatePlane → X) (U : Set X)
     (A B : Set coordinatePlane) : Prop where
  openBase : IsOpen A
@@ -31,11 +32,14 @@ structure ProductPatch (f : coordinatePlane×coordinatePlane → X) (U : Set X)
  diffeoOn : DiffeoOn f (A ×ˢ B)
  zeroSection_iff : ∀ z ∈ A ×ˢ B, f z ∉ U ↔ z.2 = 0
 
+/-- The condition `∃ A B f, ProductPatch f U A B ∧ f '' (A ×ˢ B) = W`. -/
 def IsProductPatch (U W : Set X) : Prop :=∃ A B f, ProductPatch f U A B ∧ f '' (A ×ˢ B) = W
 
+/-- Punctured product defined by `A ×ˢ punctureOrigin B`. -/
 def puncturedProduct (A B : Set coordinatePlane) := A ×ˢ punctureOrigin B
 def patchImage (f : coordinatePlane×coordinatePlane → X) (A B : Set coordinatePlane) :=
   f '' (A ×ˢ B)
+/-- Patch exterior defined by `U ∩ patchImage f A B`. -/
 def patchExterior (f : coordinatePlane×coordinatePlane → X) (A B : Set coordinatePlane)
     (U : Set X) := U ∩ patchImage f A B
 
@@ -57,6 +61,7 @@ lemma ProductPatch.image (m : ProductPatch f U A B) :
     fun _ i => ⟨not_not.mp (fun j => i.2.2 ((m.zeroSection_iff _ (puncturedProduct_sub i)).mp j)),
                mem_image_of_mem _ (puncturedProduct_sub i)⟩
 
+/-- The patch inverse with `mapsInto`, `inverseGerms`, `rightInverse`. -/
 structure PatchInverse (f : coordinatePlane×coordinatePlane → X) (U : Set X)
     (A B : Set coordinatePlane) (q : X → coordinatePlane×coordinatePlane) :
     Prop extends ProductPatch f U A B where
@@ -107,6 +112,7 @@ lemma IsProductPatch.definingSubmersion (m : IsProductPatch U W) {x} (u : x ∈ 
    obtain ⟨q, n⟩ := a.exists_patchInverse
    exact ⟨_, n.definingSubmersion u v⟩
 
+/-- The transverse slice given by `fun y => f (d, y)`. -/
 def transverseSlice (f : coordinatePlane×coordinatePlane → X) (d : coordinatePlane) := fun y =>
   f (d, y)
 variable {d : coordinatePlane}
@@ -120,7 +126,7 @@ lemma ProductPatch.puncturedSlice_mapsTo (m : ProductPatch f U A B) (j : d ∈ A
 lemma PatchInverse.homotopicOn (m : PatchInverse f U A B q) (j : d ∈ A) :
     HomotopicOn id (Handles.transverseSlice f d ∘ Prod.snd ∘ q)
      (patchExterior f A B U) (patchExterior f A B U) := by
-  let g : ℝ×X → coordinatePlane×coordinatePlane := fun s => ((1-s.1) • (q s.2).1 + s.1 • d,
+  let g : ℝ×X → coordinatePlane×coordinatePlane := fun s => ((1 - s.1) • (q s.2).1 + s.1 • d,
     (q s.2).2)
   have n : MapsTo g (timeInterval ×ˢ patchExterior f A B U) (puncturedProduct A B) := by
      intro v i
@@ -160,7 +166,7 @@ lemma ProductPatch.trivialHolonomy (m : ProductPatch f U A B) (j : d ∈ A) (h :
   rwa[k, map_one] at v
 
 lemma eventually_mem_complement {U': Set X} {p : coordinatePlane → X} {z : coordinatePlane}
-   (a:SmoothAt p z) (w:U∈𝓝 (p z)) (k:∀ᶠ t in 𝓝 z,p t∉U'→t=z):
+   (a:SmoothAt p z) (w:U∈𝓝 (p z)) (k:∀ᶠ t in 𝓝 z,p t∉U'→t = z):
    ∀ᶠr in 𝓝[>]0,ContinuousInto (p∘localSquareLoop z r) (U'∩U):=by
   let S := {t| SmoothAt p t ∧ p t ∈ U' ∩ U}
   have j : S ∈ 𝓝[≠]z := eventually_punctured_iff.mpr <| ((a.eventually.and

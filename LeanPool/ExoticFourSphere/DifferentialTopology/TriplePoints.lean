@@ -34,8 +34,10 @@ def ParameterSubmersion : Prop :=∀ v ∈ tangentSpace (f (s, x)),
        differential (fun t => g (t, y)) s q = 0 ∧
        differential (fun t => h (t, z)) s q = 0
 
+/-- First pair defined by `(f (p.1, p.2.1), g (p.1, p.2.2.1))`. -/
 def firstPair (p : S×X×Y×Z) := (f (p.1, p.2.1), g (p.1, p.2.2.1))
 
+/-- Second pair defined by `(g (p.1, p.2.2.1), h (p.1, p.2.2.2))`. -/
 def secondPair (p : S×X×Y×Z) := (g (p.1, p.2.2.1), h (p.1, p.2.2.2))
 
 lemma tangentProjection_applied (x : X×Y) (v : Ambient (X×Y)) : tangentProjection x v =
@@ -69,7 +71,7 @@ lemma triple_point_exclusion (f : S×X → W) (g : S×Y → W) (h : S×Z → W) 
         SmoothAt f (s, x) → SmoothAt g (s, y) → SmoothAt h (s, z) →
         TransverseAt (fun u => g (s, u)) (fun v => h (s, v)) y z →
         ParameterSubmersion f g h s x y z →
-        localDim x+localDim y+localDim z < 2*localDim (f (s, x)) →
+        localDim x + localDim y + localDim z < 2*localDim (f (s, x)) →
         f (s, x) ≠ g (s, y) := by
  filter_upwards[transverseCoincidence_strict (firstPair (Z := Z) f g) (secondPair g h)] with s A
    x y z a b d c n m e
@@ -83,7 +85,7 @@ lemma genericParameters_triples :
     ∀ᶠs in genericParameters S,∀x y z:X,
       RegularPerturbation f n b s x → RegularPerturbation f n b s y →
         RegularPerturbation f n b s z →
-      localDim x+localDim y+localDim z < 2*localDim (perturbedMap f n b s x) →
+      localDim x + localDim y + localDim z < 2*localDim (perturbedMap f n b s x) →
       b x ≠ 0 → x ≠ y → x ≠ z →
       TransverseAt (perturbedMap f n b s) (perturbedMap f n b s) y z →
       perturbedMap f n b s x ≠ perturbedMap f n b s y := by
@@ -98,7 +100,7 @@ include d in
 lemma genericParameters_triple_transverse (g : Z → W) :
     ∀ᶠs in genericParameters S,∀x y:X,∀z:Z,
       RegularPerturbation f n b s x → RegularPerturbation f n b s y →
-      localDim x+localDim y+localDim z < 2*localDim (perturbedMap f n b s x) →
+      localDim x + localDim y + localDim z < 2*localDim (perturbedMap f n b s x) →
       b x ≠ 0 → x ≠ y →
       TransverseAt (perturbedMap f n b s) g y z →
       perturbedMap f n b s x ≠ perturbedMap f n b s y := by

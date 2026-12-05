@@ -54,6 +54,9 @@ section Single
 
 variable (r : CliffordAction SpinGaugeGroup.rotRep S T)
 
+/--
+The gradient is `(base.push r.ρ).covariantDerivative (Connection.push r.ρ (connection p A)) u`.
+-/
 abbrev grad (u : DiskBundle → S) :=
   (base.push r.ρ).covariantDerivative (Connection.push r.ρ (connection p A)) u
 

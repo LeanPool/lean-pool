@@ -44,6 +44,7 @@ namespace Yamabe.Uhlenbeck.Estimates.DiracClosure
 ## Clifford operator on four-tuples
 -/
 
+/-- The cycle with `one`, `two`, `three`. -/
 inductive Cycle : Fin 4 → Fin 4 → Fin 4 → Prop where
   | one   : Cycle 1 2 3
   | two   : Cycle 2 3 1
@@ -82,6 +83,7 @@ theorem on_pairs (p : Fin 4 → Fin 4 → Prop)
     · exact symm (pos .one)
     · exact diag _
 
+/-- Abbreviation for `PiLp 2 (fun _ : Fin 4 => E)`. -/
 abbrev FourComponents (E : Type) := PiLp 2 (fun _ : Fin 4 => E)
 
 namespace FourComponents
@@ -170,10 +172,12 @@ theorem cliff_diag {ι E F : Type} [Fintype ι]
 
 /-! ## Hilbert products in the block symbol -/
 
+/-- Abbreviation for `WithLp 2 (E × F)`. -/
 abbrev Pair (E F : Type) := WithLp 2 (E × F)
 
 namespace Pair
 
+/-- Abbreviation for `WithLp.toLp 2 (u,v)`. -/
 abbrev mk {E F : Type} (u : E) (v : F) : Pair E F := WithLp.toLp 2 (u,v)
 
 theorem ext {E F : Type} {x y : Pair E F}
@@ -184,15 +188,18 @@ variable (E F : Type)
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- Cle defined by `WithLp.prodContinuousLinearEquiv ..`. -/
 @[expose] def cle : Pair E F ≃L[ℝ] E × F := WithLp.prodContinuousLinearEquiv ..
 
 @[expose] def fstL : Pair E F →L[ℝ] E := WithLp.fstL ..
 
 @[expose] def sndL : Pair E F →L[ℝ] F := WithLp.sndL ..
 
+/-- The inl is `(cle E F).symm.toContinuousLinearMap.comp (ContinuousLinearMap.inl ..)`. -/
 @[expose] def inl : E →L[ℝ] Pair E F :=
   (cle E F).symm.toContinuousLinearMap.comp (ContinuousLinearMap.inl ..)
 
+/-- The inr is `(cle E F).symm.toContinuousLinearMap.comp (ContinuousLinearMap.inr ..)`. -/
 @[expose] def inr : F →L[ℝ] Pair E F :=
   (cle E F).symm.toContinuousLinearMap.comp (ContinuousLinearMap.inr ..)
 
@@ -214,6 +221,7 @@ end Pair
 
 namespace FourComponents
 
+/-- Abbreviation for `WithLp.toLp 2 u`. -/
 abbrev mk {E : Type} (u : Fin 4 → E) : FourComponents E := WithLp.toLp 2 u
 
 variable (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -221,8 +229,10 @@ variable (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
 @[expose] def cle : FourComponents E ≃L[ℝ] (Fin 4 → E) :=
   PiLp.continuousLinearEquiv ..
 
+/-- Projection defined by `PiLp.proj 2 _ j`. -/
 @[expose] def proj (j : Fin 4) : FourComponents E →L[ℝ] E := PiLp.proj 2 _ j
 
+/-- The single used in `FourComponents`, with type `E →L[ℝ] FourComponents E`. -/
 @[expose] def single (j : Fin 4) : E →L[ℝ] FourComponents E :=
   (cle E).symm.toContinuousLinearMap.comp (ContinuousLinearMap.single ℝ (fun _ => E) j)
 
@@ -265,10 +275,11 @@ end FourComponents
 Used on Lie algebras so that the Mathlib IPS instance extends the Lie-algebra
 module structure definitionally even with the gauge group left generic. -/
 class HasInnerProduct (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- Ip of `HasInnerProduct`, of type `E → E → ℝ`. -/
   ip : E → E → ℝ
   norm_sq_eq (x : E) : ‖x‖ ^ 2 = ip x x
   symm (x y : E) : ip y x = ip x y
-  add (x y z : E) : ip (x+y) z = ip x z + ip y z
+  add (x y z : E) : ip (x + y) z = ip x z + ip y z
   smul (x y : E) (r : ℝ) : ip (r • x) y = r * ip x y
 
 namespace HasInnerProduct
@@ -316,10 +327,12 @@ section Products
 
 variable {G : Type} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 
+/-- Abbreviation for `G →G (T ≃L[ℝ] T)`. -/
 abbrev Rho (G T : Type) [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
     [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T] :=
   G →G (T ≃L[ℝ] T)
 
+/-- The condition `∀ g u, ‖τ g u‖ = ‖u‖`. -/
 def IsOrthogonal {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T]
     (τ : Rho G T) : Prop :=
   ∀ g u, ‖τ g u‖ = ‖u‖
@@ -328,6 +341,7 @@ variable {E F : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
+/-- The intertwines condition `∀ g u, L (τ g u) = σ g (L u)`. -/
 def Intertwines (τ : Rho G E) (σ : Rho G F) (L : E →L[ℝ] F) : Prop :=
   ∀ g u, L (τ g u) = σ g (L u)
 
@@ -452,14 +466,23 @@ abbrev lieIPS (G : Type) [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 
 structure DiracFamily (ι G Q : Type) [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
     [NormedAddCommGroup Q] [InnerProductSpace ℝ Q] [FiniteDimensional ℝ Q] where
+  /-- L of `DiracFamily`, of type `Filter ι`. -/
   l : Filter ι
+  /-- Punctured of `DiracFamily`, of type `Bool`. -/
   punctured : Bool
+  /-- R of `DiracFamily`, of type `ℝ`. -/
   r : ℝ
+  /-- E of `DiracFamily`, of type `Fin 4 → FilterLimit l × E4 → E4`. -/
   e : Fin 4 → FilterLimit l × E4 → E4
+  /-- Co of `DiracFamily`, of type `Fin 4 → Fin 4 → FilterLimit l × E4 → ℝ`. -/
   co : Fin 4 → Fin 4 → FilterLimit l × E4 → ℝ
+  /-- P of `DiracFamily`, of type `ι → Bundle E4 G`. -/
   P : ι → Bundle E4 G
+  /-- A of `DiracFamily`, of type `ι → Connection E4 G`. -/
   A : ι → Connection E4 G
+  /-- The `ρ` component of `DiracFamily`, with type `Rho G Q`. -/
   ρ : Rho G Q
+  /-- Q of `DiracFamily`, of type `ι → E4 → Q`. -/
   q : ι → E4 → Q
 
 namespace DiracFamily
@@ -477,8 +500,10 @@ def blockRep (ρ : Rho G Q) : Rho G (FourComponents (Pair Q (Lie G))) :=
 
 variable (s : DiracFamily ι G Q)
 
+/-- Abbreviation for `blockRep s.ρ`. -/
 abbrev σ := blockRep s.ρ
 
+/-- Abbreviation for `region s.punctured s.r`. -/
 abbrev dom := region s.punctured s.r
 
 /-- Frame fields on each slice. -/
@@ -513,6 +538,7 @@ def w (i : ι) (x : E4) : FourComponents (Pair Q (Lie G)) :=
   q := s.q
   w := s.w
 
+/-- The regular with `fields`, `frame`, `coframe`, `expansion`. -/
 structure Regular : Prop where
   fields : ∀ᶠ i in s.l, RegularConnection (s.P i) (s.A i) s.dom ∧
     SmoothSection (s.P i) s.ρ (s.q i) s.dom
@@ -612,7 +638,7 @@ theorem grad (h : s.Regular) : s.bg.PolynomialGradient := by
 
 theorem delta (h : s.Regular) {τ : Rho G T} {n : ℕ} {u : ι → E4 → T}
     (hu : s.bg.PolynomialOrder τ n u) (j : Fin 4) :
-    s.bg.PolynomialOrder τ (n+1) (s.δ τ j u) :=
+    s.bg.PolynomialOrder τ (n + 1) (s.δ τ j u) :=
   hu.covariantDeriv h.valid h.grad (h.frame j).field
 
 end Regular

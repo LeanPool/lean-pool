@@ -23,7 +23,9 @@ open TorusSubdivision TorusCompression SquareCircle
 open CircleHomeomorphism
 local notation "J" => Icc (0:ℝ) 1
 
+/-- Horizontal coord defined by `(circlePoint y).1`. -/
 def horizontalCoord (y : SquareBoundary) : ℝ := (circlePoint y).1
+/-- Vertical coord defined by `(circlePoint y).2`. -/
 def verticalCoord (y : SquareBoundary) : ℝ := (circlePoint y).2
 
 @[fun_prop] lemma continuous_horizontalCoord : Continuous horizontalCoord :=
@@ -39,33 +41,33 @@ namespace AngleCompression
 variable {s a b : ℝ}
 -- tilt warp
 def compressAngle (a b s : ℝ) :=
-  a + (b-a)*edgeParameter 0 s + (a+1-b)*edgeParameter 2 s
+  a + (b - a)*edgeParameter 0 s + (a + 1 - b)*edgeParameter 2 s
 @[fun_prop] lemma continuous_compressAngle (a b) : Continuous (compressAngle a b)
   := by unfold compressAngle edgeParameter; fun_prop
 @[simp] lemma compressAngle_zero (a b) : compressAngle a b 0 = a := by
  rw [compressAngle, edgeParameter_of_le (by norm_num), edgeParameter_of_le (by norm_num)]; ring
-@[simp] lemma compressAngle_one (a b) : compressAngle a b 1 = a+1 := by
+@[simp] lemma compressAngle_one (a b) : compressAngle a b 1 = a + 1 := by
  rw[compressAngle, edgeParameter_of_ge (by norm_num), edgeParameter_of_ge (by norm_num)]; ring
 
 def compressionFamily (a b : ℝ) (p : unitInterval) : SquareBoundary → SquareBoundary :=
- periodicCurve_squarePath.push (fun s => circleAt (interpolate p (compressAngle a b s) (a+s)))
+ periodicCurve_squarePath.push (fun s => circleAt (interpolate p (compressAngle a b s) (a + s)))
 
 lemma endpoints_eq (p : unitInterval) (a b) : circleAt (interpolate p (compressAngle a b 0) (a+0)) =
-  circleAt (interpolate p (compressAngle a b 1) (a+1)) := by
+  circleAt (interpolate p (compressAngle a b 1) (a + 1)) := by
  simp only [compressAngle_zero, compressAngle_one, add_zero, interpolate_diag]
  exact congrArg Prod.snd (periodic_coreAt a).symm
 
 @[fun_prop] lemma continuous_compressionFamily (a b) : Continuous (uncurry (compressionFamily a
   b)) :=
   periodicCurve_squarePath.push_family (m := fun p s => circleAt (interpolate p (compressAngle a
-    b s) (a+s))) (fun p => endpoints_eq p a b)
+    b s) (a + s))) (fun p => endpoints_eq p a b)
     (Continuous.continuousOn (by unfold uncurry interpolate; fun_prop))
 lemma compression_zero_apply (a b) (i : s ∈ J) : compressionFamily a b 0
     (squarePath s) = circleAt (compressAngle a b s) := by
  rw[compressionFamily, periodicCurve_squarePath.push_apply _ (endpoints_eq 0 a b) i,
    interpolate_none]
 
-lemma monotone_compressAngle (u : a<b) (v : b<a+1) : Monotone (compressAngle a b) := by
+lemma monotone_compressAngle (u : a < b) (v : b < a + 1) : Monotone (compressAngle a b) := by
  intro s t k
  unfold compressAngle
  exact add_le_add
@@ -73,23 +75,23 @@ lemma monotone_compressAngle (u : a<b) (v : b<a+1) : Monotone (compressAngle a b
       u.le)) _)
     (mul_le_mul_of_nonneg_left (monotone_edgeParameter _ k) (sub_nonneg.mpr v.le))
 
-lemma exists_homeomorph_of_pos (u : a<b) (v : b<a+1) (p : unitInterval) (i : 0<p.val) :
+lemma exists_homeomorph_of_pos (u : a < b) (v : b < a + 1) (p : unitInterval) (i : 0 < p.val) :
     ∃ b': CircleHomeomorphism, (b': SquareBoundary → SquareBoundary) = compressionFamily a b p := by
- have h : IncreasingLift fun r => interpolate p (compressAngle a b r) (a+r) :=
+ have h : IncreasingLift fun r => interpolate p (compressAngle a b r) (a + r) :=
      ⟨by unfold interpolate; exact Continuous.continuousOn (by fun_prop),
       fun _ _ _ _ k => interpolate_soft i (monotone_compressAngle u v k.le) (add_lt_add_right k a),
       by simp⟩
  exact ⟨ periodicCurve_squarePath.homeomorphOfParametrizations h.periodicCurve_squareBoundary, rfl⟩
 
-lemma compressAngle_half (r) : compressAngle 0 (1/2) r = (edgeParameter 0 r+edgeParameter 2 r)/2
+lemma compressAngle_half (r) : compressAngle 0 (1/2) r = (edgeParameter 0 r + edgeParameter 2 r)/2
   := by
  rw [compressAngle]; ring
 lemma horizontalCoord_of_angle (y : SquareBoundary) (l : s ∈ J)
-    (e : compressionFamily 0 (1/2) 0 y = circleAt s) : horizontalCoord y = 4*min s (1-s)-1 := by
+    (e : compressionFamily 0 (1/2) 0 y = circleAt s) : horizontalCoord y = 4*min s (1 - s)-1 := by
  obtain ⟨r, i, rfl⟩ := periodicCurve_squarePath.surj y
  rw [compression_zero_apply _ _ i] at e
- have l0 := clamp_mem (4*r-0)
- have l1 := clamp_mem (4*r-2)
+ have l0 := clamp_mem (4*r - 0)
+ have l1 := clamp_mem (4*r - 2)
  rw[mem_Icc,←edgeParameter] at l0 l1
  have x := (increasingLift_add 0).periodicCurve_squareBoundary.eq_iff (s :=
    compressAngle 0 (1/2) r) (t := s)
@@ -105,16 +107,16 @@ lemma horizontalCoord_of_angle (y : SquareBoundary) (l : s ∈ J)
  rw[zero_add]
  unfold SameAngle at e
  simp only[]
- rcases le_total s (1-s) with h|h
+ rcases le_total s (1 - s) with h|h
  · rw[min_eq_left h]; grind
  rw[min_eq_right h]; grind
 
 variable {q y : SquareBoundary}
-lemma circleAt_add_one (r : ℝ) : circleAt (r+1) = circleAt r := congrArg Prod.snd
+lemma circleAt_add_one (r : ℝ) : circleAt (r + 1) = circleAt r := congrArg Prod.snd
   (periodic_coreAt r)
 lemma upperParameter_of_lowerEdge {r : ℝ} (i : r ∈ J) (d : LowerEdgeAngle y (squarePath r)) :
     edgeParameter 2 r = 1 ∨ edgeParameter 2 r = 0 := by
- rcases le_or_gt (2+1) (4*r) with h|h
+ rcases le_or_gt (2 + 1) (4*r) with h|h
  · exact Or.inl (edgeParameter_of_ge h)
  rcases le_or_gt (4*r) 2 with k|k
  · exact Or.inr (edgeParameter_of_le k)
@@ -127,7 +129,7 @@ lemma upperParameter_of_lowerEdge {r : ℝ} (i : r ∈ J) (d : LowerEdgeAngle y 
 
 lemma lowerParameter_of_upperEdge {r : ℝ} (i : r ∈ J) (d : UpperEdgeAngle y (squarePath r)) :
     edgeParameter 0 r = 1 ∨ edgeParameter 0 r = 0 := by
- rcases le_or_gt (0+1) (4*r) with h|h
+ rcases le_or_gt (0 + 1) (4*r) with h|h
  · exact Or.inl (edgeParameter_of_ge h)
  rcases le_or_gt (4*r) 0 with k|k
  · exact Or.inr (edgeParameter_of_le k)
@@ -143,30 +145,30 @@ lemma compressed_lowerEdge (a b) (l : s ∈ J) (e : compressionFamily 0 (1/2) 0 
  compressionFamily a b 0 q = circleAt (oscillatingProfile a b s) := by
  obtain ⟨r, i, rfl⟩ := periodicCurve_squarePath.surj q
  rw [compression_zero_apply _ _ i, compressAngle, oscillatingProfile]
- have j : 2*min s (1-s) = edgeParameter 0 r-edgeParameter 2 r := by
+ have j : 2*min s (1 - s) = edgeParameter 0 r - edgeParameter 2 r := by
    have m := d.1
    rw [horizontalCoord_of_angle _ l e, horizontalCoord, squarePath_apply i, squareCoordinates,
      edgeDifference, zero_add] at m
    dsimp only at m; linarith
- rw [(show ∀ x : ℝ, 2*x*min s (1-s) = x*(2*min s (1-s)) from fun _ => by ring), j]
+ rw [(show ∀ x : ℝ, 2*x*min s (1 - s) = x*(2*min s (1 - s)) from fun _ => by ring), j]
  rcases upperParameter_of_lowerEdge i d with h | h
- · rw [h]; rw [← circleAt_add_one (a+_)]; congr 1; ring
+ · rw [h]; rw [← circleAt_add_one (a + _)]; congr 1; ring
  rw [h]; congr 1; ring
 
 lemma compressed_upperEdge (a b) (l : s ∈ J) (e : compressionFamily 0 (1/2) 0 y = circleAt s)
     (d : UpperEdgeAngle y q) :
-  compressionFamily a b 0 q = circleAt (oscillatingProfile b (a+1) s) := by
+  compressionFamily a b 0 q = circleAt (oscillatingProfile b (a + 1) s) := by
  obtain ⟨r, i, rfl⟩ := periodicCurve_squarePath.surj q
  rw[compression_zero_apply _ _ i, compressAngle, oscillatingProfile]
- have j : 2*min s (1-s) = 1-(edgeParameter 0 r-edgeParameter 2 r) := by
+ have j : 2*min s (1 - s) = 1-(edgeParameter 0 r - edgeParameter 2 r) := by
    have m := d.1
    rw [horizontalCoord_of_angle _ l e, horizontalCoord, squarePath_apply i, squareCoordinates,
      edgeDifference, zero_add] at m
    dsimp only at m; linarith
- rw [(show ∀ x : ℝ, 2*x*min s (1-s) = x*(2*min s (1-s)) from fun _ => by ring), j]
+ rw [(show ∀ x : ℝ, 2*x*min s (1 - s) = x*(2*min s (1 - s)) from fun _ => by ring), j]
  rcases lowerParameter_of_upperEdge i d with h | h
  · rw[h]; congr 1; ring
- rw[h,← circleAt_add_one (a+_+_)]; congr 1; ring
+ rw[h,← circleAt_add_one (a + _ + _)]; congr 1; ring
 
 lemma isClosed_lowerEdgeAngle : IsClosed
     {z : SquareBoundary×SquareBoundary|LowerEdgeAngle z.1 z.2} := by
@@ -223,9 +225,9 @@ def AngleControl (a b ε : ℝ) (Q : SquareBoundary → SquareBoundary → Prop)
     (clock child : CircleHomeomorphism) : Prop :=
     ∀ (t y : SquareBoundary) (r : ℝ), Q y t → r ∈ J → child y = circleAt r →
        dist (clock t) (circleAt (oscillatingProfile a b r)) < ε
-lemma exists_angleControl (u : a<b) (w : b<a+1) {ε : ℝ} (e : 0<ε) :
+lemma exists_angleControl (u : a < b) (w : b < a + 1) {ε : ℝ} (e : 0<ε) :
    ∃ clock child, AngleControl a b ε LowerEdgeAngle clock child ∧
-     AngleControl b (a+1) ε UpperEdgeAngle clock child := by
+     AngleControl b (a + 1) ε UpperEdgeAngle clock child := by
  have v := (uniform_approximation (R := fun z => LowerEdgeAngle z.1 z.2) isClosed_lowerEdgeAngle
    (fun _ _ r h j => compressed_lowerEdge a b r.prop h j) e).and
    (uniform_approximation (R := fun z => UpperEdgeAngle z.1 z.2) isClosed_upperEdgeAngle (fun _
@@ -266,7 +268,9 @@ def verticalReflection : CircleHomeomorphism :=
    (horizontalCoord z,- -verticalCoord z) = _ from Prod.ext rfl (neg_neg _))
  ⟨⟨negateVertical, negateVertical, u, u⟩, k, k⟩
 
+/-- East defined by `mkPoint 1 0 (by simp)`. -/
 def east := mkPoint 1 0 (by simp)
+/-- South defined by `mkPoint 0 (-1) (by simp)`. -/
 def south := mkPoint 0 (-1) (by simp)
 
 lemma isReflection_horizontal : Reflection horizontalReflection :=
@@ -295,14 +299,14 @@ lemma lowerEdge_verticalReflection (d : LowerEdgeAngle y q) : LowerEdgeAngle
 lemma upperEdge_verticalReflection (d : UpperEdgeAngle y q) : UpperEdgeAngle
     (verticalReflection y) q := d
 
-theorem exists_angleControl_joined (u : a<b) (w : b<a+1) {ε : ℝ} (e : 0<ε) (M
+theorem exists_angleControl_joined (u : a < b) (w : b < a + 1) {ε : ℝ} (e : 0<ε) (M
   : CircleHomeomorphism) :
   ∃ clock, Joined clock M ∧ ∀ p : CircleHomeomorphism, ∃ child, Joined child p ∧
-      AngleControl a b ε LowerEdgeAngle clock child ∧ AngleControl b (a+1) ε UpperEdgeAngle
+      AngleControl a b ε LowerEdgeAngle clock child ∧ AngleControl b (a + 1) ε UpperEdgeAngle
         clock child := by
  obtain ⟨c, y, r, l⟩ := exists_angleControl u w e
  have z : ∃ clock child, Joined clock M ∧
-      AngleControl a b ε LowerEdgeAngle clock child ∧ AngleControl b (a+1) ε UpperEdgeAngle
+      AngleControl a b ε LowerEdgeAngle clock child ∧ AngleControl b (a + 1) ε UpperEdgeAngle
         clock child :=
    (either_joined isReflection_horizontal c M).elim (fun h => ⟨_, _, h, r, l⟩)
       (fun h => ⟨_, horizontalReflection.trans y, h,

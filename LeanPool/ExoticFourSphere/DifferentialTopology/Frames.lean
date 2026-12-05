@@ -63,7 +63,7 @@ lemma same : localDim x = finrank ℝ E := by
 
 variable {B:F→L[ℝ] Ambient X}{M:Ambient X→L[ℝ] F}
 omit [FiniteDimensional ℝ F] in
-lemma leads (b:TangentFrame x B M): A ∘L L ∘L B=B:=
+lemma leads (b:TangentFrame x B M): A ∘L L ∘L B = B:=
  ContinuousLinearMap.ext fun _ => (a.tangentProjection_eq _).trans (b.after _)
 
 omit [FiniteDimensional ℝ F] in
@@ -75,7 +75,7 @@ lemma link (b:TangentFrame x B M) : (L ∘L B).IsInvertible:=
    M (A u)) (a.transverse_inv b),
    RightInverse.surjective (g := fun u => M (A u)) (b.transverse_inv a)⟩
 
-lemma link_inv (b:TangentFrame x B M) : (L ∘L B).inverse=M ∘L A:=
+lemma link_inv (b:TangentFrame x B M) : (L ∘L B).inverse = M ∘L A:=
  ContinuousLinearMap.ext fun v => (a.link b).injective <|
    ((a.link b).self_apply_inverse v).trans (b.transverse_inv a _).symm
 
@@ -119,6 +119,7 @@ lemma LocalDiffeoAt.coordinate {f : X → E} (m : LocalDiffeoAt f x) : TangentFr
 /-- Orientation modelled on E. -/
 structure Orientation (X E : Type) [TopologicalSpace X] [SmoothRetract X] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] where
+ /-- Frame sign of `Orientation`, of type `X→(E→L[ℝ] Ambient X)→ℤˣ`. -/
  frameSign : X→(E→L[ℝ] Ambient X)→ℤˣ
  transformationRule : ∀{x A L}, TangentFrame x A L→∀{p:E→L[ℝ] E}, p.IsInvertible→
            frameSign x (A ∘L p)=frameSign x A * detSign p
@@ -137,7 +138,7 @@ lemma height : HasDimension X (finrank ℝ E) :=
 
 lemma change_frame (a : TangentFrame x A L)
     {B:E→L[ℝ] Ambient X}{M:Ambient X→L[ℝ] E}(r:TangentFrame x B M):
-    b.frameSign x B=b.frameSign x A * detSign (L ∘L B):=
+    b.frameSign x B = b.frameSign x A * detSign (L ∘L B):=
  (congrArg (b.frameSign x) (a.leads r)).symm.trans (b.transformationRule a (a.link r))
 
 lemma orientation {S : Type*} {m : Filter S}
@@ -181,7 +182,7 @@ def Orientation.rebase (b:Orientation X E) {D:F→L[ℝ] E}(d:D.IsInvertible): O
        simp [d.inverse_apply_self]]
  localFrame x := by
     obtain ⟨P, L, r, s, t⟩ := b.localFrame x
-    have e(u:X):(P u ∘L D) ∘L D.inverse=P u:=by ext; simp [d.self_apply_inverse]
+    have e(u:X):(P u ∘L D) ∘L D.inverse = P u:=by ext; simp [d.self_apply_inverse]
     exact ⟨_, _, r.clm_comp continuousAt_const, continuousAt_const.clm_comp s,
        t.mono fun u a => ⟨a.1.rebase d, by rw[e, e]; exact a.2⟩⟩
 
@@ -196,14 +197,14 @@ omit [FiniteDimensional ℝ E] in
 lemma TangentFrame.glue {B:E→L[ℝ]Ambient X}{M:Ambient X→L[ℝ] E}
     {A:E→L[ℝ]Ambient X}{L:Ambient X→L[ℝ] E}
     (a : TangentFrame x A L) (_ : TangentFrame x B M) (p : LocalDiffeoAt f x) :
-   (M ∘L inverseDifferential f x) ∘L differential f x ∘L A=M ∘L A:=
+   (M ∘L inverseDifferential f x) ∘L differential f x ∘L A = M ∘L A:=
  ContinuousLinearMap.ext fun v => show M (inverseDifferential f x (differential f x (A v)))
    = M (A v) from by
     rw[p.inv_left, a.after]
 
 lemma orientationSign_eq {A:E→L[ℝ]Ambient X}{L:Ambient X→L[ℝ] E} (m:LocalDiffeoAt f x)
     (a:TangentFrame x A L):
-   orientationSign b c f x=b.frameSign x A * c.frameSign (f x) (differential f x ∘L A):=by
+   orientationSign b c f x = b.frameSign x A * c.frameSign (f x) (differential f x ∘L A):=by
  have r := (b.exists_frame x).choose_spec.choose_spec
  rw[b.change_frame r a, c.change_frame (r.forward m) (a.forward m), a.glue r m, mul_mul_mul_comm,
     Int.units_mul_self, mul_one]; rfl
@@ -219,7 +220,7 @@ lemma orientationSign_join (a : LocalDiffeoAt f x) (r : LocalDiffeoAt g (f x)) :
 
 @[simp] lemma orientationSign_id (x : X) : orientationSign b b id x = 1 := by
  obtain ⟨A, L, t⟩ := b.exists_frame x
- rw[orientationSign_eq _ _ (LocalDiffeoAt.id _) t,show differential id x ∘L A=A from
+ rw[orientationSign_eq _ _ (LocalDiffeoAt.id _) t,show differential id x ∘L A = A from
    ContinuousLinearMap.ext t.after]
  exact Int.units_mul_self _
 
@@ -256,7 +257,7 @@ lemma orientationSign_tendsto {S : Type*} {m : Filter S}
  rw[orientationSign_eq _ _ d y.1, orientationSign_eq _ _ a q, y.2]; exact congrArg _ z
 
 lemma LocalDiffeoAt.orientationSign_near
-    (a:LocalDiffeoAt f x):∀ᶠy in 𝓝 x,orientationSign b c f y=orientationSign b c f x:=
+    (a:LocalDiffeoAt f x):∀ᶠy in 𝓝 x,orientationSign b c f y = orientationSign b c f x:=
  orientationSign_tendsto b c (j := fun _ => f) a a.near tendsto_id a.smoothAt.continuousAt
    a.smoothAt.differential_smooth.continuousAt
 
@@ -270,7 +271,7 @@ lemma orientationSign_constant_on {K : Set X} (k : IsPreconnected K) (a :∀ x �
 variable {j : Z×X → Y}
 
 lemma orientationSign_track {p : Z×X} (a : LocalDiffeoAt (track j) p) :
-    ∀ᶠq in 𝓝 p,orientationSign b c (fun x=>j (q.1,x)) q.2=orientationSign b c (fun x=>j (p.1,x))
+    ∀ᶠq in 𝓝 p,orientationSign b c (fun x=>j (q.1,x)) q.2 = orientationSign b c (fun x=>j (p.1,x))
       p.2:=
  have t := track_smoothAt.mp a.smoothAt
  orientationSign_tendsto b c (j := fun (q : Z×X) x => j (q.1, x)) a.of_track

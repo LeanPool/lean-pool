@@ -37,6 +37,7 @@ variable {ι E V X : Type*}
 lemma inner_move {f : E →L[ℝ] E} (h : f.IsSymmetric) (x y) :
     ⟪f x, y⟫ = ⟪x, f y⟫ := h x y
 
+/-- The polar with `ext`, `sym`, `pos`, `sym_q`, `sym_s`. -/
 structure Polar (b : ι → E →L[ℝ] V) (D : X → ι → V →L[ℝ] V)
     (w : ι → ℝ) (q s a : X → E →L[ℝ] E) : Prop where
   ext : ∀ {x y}, (∀ i, b i x = b i y) → x = y

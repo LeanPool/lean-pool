@@ -28,8 +28,15 @@ private def decodeA (a : GaugeAlgebra) (b : Fin 3 → GaugeAlgebra) :
     TangentFiber Cyl →L[ℝ] GaugeAlgebra :=
   LinearMap.toContinuousLinearMap {
     toFun y := y.1 • a + ∑ i : Fin 3, (Hexagonal.hex y.2 i) • b i
-    map_add' := by intro x y; simp [add_smul, Finset.sum_add_distrib]; abel
-    map_smul' := by intro c x; simp [mul_smul, smul_add, Finset.smul_sum]
+    map_add' := by
+      rintro ⟨x₁, x₂⟩ ⟨y₁, y₂⟩
+      change (x₁ + y₁) • a + ∑ i, Hexagonal.hex (x₂ + y₂) i • b i = _
+      simp only [map_add, Pi.add_apply, add_smul, Finset.sum_add_distrib]
+      abel
+    map_smul' := by
+      rintro c ⟨x₁, x₂⟩
+      change (c * x₁) • a + ∑ i, Hexagonal.hex (c • x₂) i • b i = _
+      simp [mul_smul, smul_add, Finset.smul_sum]
   }
 
 private theorem decodeA_apply (a : GaugeAlgebra) (b : Fin 3 → GaugeAlgebra) (y : TangentFiber Cyl) :
@@ -47,7 +54,13 @@ private theorem decodeA_encodeA (A : TangentFiber Cyl →L[ℝ] GaugeAlgebra) :
   refine ContinuousLinearMap.ext fun x => ?_
   simp only [decodeA_apply, ← map_smul, ← map_sum, ← map_add]
   congr 1
-  apply Prod.ext <;> simp [Prod.fst_sum, Prod.snd_sum, sum_e]
+  change x.1 • (1, 0) + ∑ i, Hexagonal.hex x.2 i • (0, Hexagonal.e i) =
+    ((x.1, x.2) : ℝ × (Fin 3 → ℝ))
+  apply Prod.ext
+  · rw [Prod.fst_add, Prod.fst_sum]
+    simp
+  · rw [Prod.snd_add, Prod.snd_sum]
+    simp [sum_e]
 
 /-- Read components in physical frame: normal, then tangential gauge plus matter. -/
 def pack : ConfigurationFiber Cyl ≃L[ℝ] BoundaryFiber :=

@@ -22,6 +22,7 @@ variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
+/-- Rectangle boundary defined by `rectangle x y\openRectangle x y`. -/
 def rectangleBoundary (x y : Interval) := rectangle x y\openRectangle x y
 
 lemma admissibleBoundary_rectangleBoundary (x y : Interval) : AdmissibleBoundary
@@ -122,7 +123,9 @@ lemma rectangle_holonomy_mem_of_thinDifference
    refine rectangle_holonomy_mem_of_transverse h i o.swap.maps a.innerOpen (R := R ∩ V)
     (fun z q h => ⟨⟨(j _ q h).1, t q⟩, (j _ q h).2⟩) d l _ (h.chain m u)
 
+/-- Unit parameter interval defined by `⟨0, 1, zero_lt_one⟩`. -/
 def unitParameterInterval : Interval := ⟨0, 1, zero_lt_one⟩
+/-- Clamp t defined by `(projIcc (0 : ℝ) 1 zero_le_one)`. -/
 def clampT := (projIcc (0 : ℝ) 1 zero_le_one)
 
 lemma clampUnit_walk (t : timeParameter) : clampT

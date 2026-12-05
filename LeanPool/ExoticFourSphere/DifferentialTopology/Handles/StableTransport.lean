@@ -126,6 +126,7 @@ lemma chordRestriction_homotopy {r : timeParameter → X} (h : IsPathTransport U
     = _ from (funext d).symm]
   exact (h.squareLaw i).symm)
 
+/-- The condition `∃ A, x ∈ A ∧ IsProductPatch U A`. -/
 def HasProductPatch (U : Set X) (x : X) :=∃ A, x ∈ A ∧ IsProductPatch U A
 
 lemma eventually_hasChordRelation_iff (k : ExteriorChord U f) (o : IsOpen U)
@@ -161,6 +162,7 @@ lemma eventually_hasChordRelation_iff (k : ExteriorChord U f) (o : IsOpen U)
  exact chordRestriction_homotopy h (W.comp u.1 u.2) (fun t => v ⟨t.prop, by simp⟩)
     (fun t => z ⟨t.prop, by simp⟩) (by simp) (by simp)
 
+/-- The regular chord with `startPatch`, `endPatch`. -/
 structure RegularChord (U : Set X) (f : timeParameter → X) : Prop extends ExteriorChord U f where
  startPatch : HasProductPatch U (f 0)
  endPatch : HasProductPatch U (f 1)

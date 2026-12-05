@@ -152,8 +152,8 @@ def scalar : ℍ →ₐ[ℝ] Spinor →L[ℝ] Spinor where
     abel
   map_add' p q := by
     ext v : 1
-    simp [left_apply, show ca (p+q) = ca p + ca q from rfl,
-      show cb (p+q) = cb p + cb q from rfl, add_smul]
+    simp [left_apply, show ca (p + q) = ca p + ca q from rfl,
+      show cb (p + q) = cb p + cb q from rfl, add_smul]
     abel
   commutes' r := by
     ext v : 1

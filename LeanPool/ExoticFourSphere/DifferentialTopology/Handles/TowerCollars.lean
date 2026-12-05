@@ -22,7 +22,7 @@ namespace DifferentialTopology.Handles
 /-- A point where a local smooth chart identifies the sheet with a coordinate plane. -/
 def RegularSheetPoint (W : Set complexTwoSpace) (x : complexTwoSpace) : Prop :=∃
     (f : ambientSelfMap) (z : complexTwoSpace), f z = x ∧
-    LocalDiffeoAt f z ∧ z.2=0 ∧ (∀ᶠ y in 𝓝 z, (f y∈W ↔ y.2=0))
+    LocalDiffeoAt f z ∧ z.2 = 0 ∧ (∀ᶠ y in 𝓝 z, (f y∈W ↔ y.2 = 0))
 
 lemma RegularSheetPoint.mem_support {W : Set complexTwoSpace} {x : complexTwoSpace}
     (a : RegularSheetPoint W x) : x ∈ W := by
@@ -30,7 +30,9 @@ lemma RegularSheetPoint.mem_support {W : Set complexTwoSpace} {x : complexTwoSpa
 
 /-- Exterior collar; it can be open-ended. -/
 structure Collar (V : Set complexTwoSpace) where
+  /-- Boundary of `Collar`, of type `FramedCircle`. -/
   boundary : FramedCircle
+  /-- Support of `Collar`, of type `Set complexTwoSpace`. -/
   support : Set complexTwoSpace
   containsBoundary : boundary.support ⊆ support
   subset : support ⊆ V
@@ -41,7 +43,9 @@ structure Collar (V : Set complexTwoSpace) where
 
 /-- A tower with an exterior collar inside V. -/
 structure CollaredTower (V : Set complexTwoSpace) where
+  /-- Collar of `CollaredTower`, of type `Collar V`. -/
   collar : Collar V
+  /-- Tower of `CollaredTower`, of type `Tower`. -/
   tower : Tower
   admissible : tower.Admissible
   sameBoundary : SameBoundaryGerm tower.attachingBoundary.chart collar.boundary.chart
@@ -56,12 +60,14 @@ def terminalTower (s : Collar V) : CollaredTower V where
  admissible := trivial
  sameBoundary :=.refl
  occupiesExterior := by simp
+/-- Interior support defined by `s.support\s.boundary.support`. -/
 def interiorSupport (s : Collar V) : Set complexTwoSpace := s.support\s.boundary.support
 end Collar
 
 namespace CollaredTower
 variable (t : CollaredTower V)
 
+/-- Support defined by `t.collar.support ∪ t.tower.support`. -/
 def support : Set complexTwoSpace := t.collar.support ∪ t.tower.support
 lemma collarAgreement : t.collar.support ⊆ t.support := subset_union_left
 lemma image : t.tower.support ⊆ t.support := subset_union_right
@@ -108,10 +114,13 @@ abbrev TowerFamily (I : Type) (V : Set complexTwoSpace) := I → CollaredTower V
 namespace TowerFamily
 variable {I : Type}[Finite I] (G : TowerFamily I V)
 
+/-- Terminal defined by `Σi : I, (G i).tower.Terminal`. -/
 def Terminal := Σi : I, (G i).tower.Terminal
 instance : Finite G.Terminal := by unfold Terminal; infer_instance
+/-- Terminal boundary defined by `(G j.1).tower.terminalBoundary j.2`. -/
 def terminalBoundary (j : G.Terminal) : FramedCircle := (G j.1).tower.terminalBoundary j.2
 
+/-- Support defined by `⋃i, (G i).support`. -/
 def support :=⋃i, (G i).support
 
 omit [Finite I] in lemma wall (i : I) : (G i).support ⊆ G.support := subset_iUnion (fun j =>
@@ -125,6 +134,7 @@ lemma proper (o : IsOpen V) : IsOpen (V\G.support) := by
 omit [Finite I] in lemma outlet_subset (j : G.Terminal) : (G.terminalBoundary j).support ⊆
   G.support := ((G j.1).outlet_subset j.2).trans (G.wall _)
 
+/-- Pairwise disjoint defined by `Pairwise (fun i j => Disjoint (G i).support (G j).support)`. -/
 def PairwiseDisjoint : Prop := Pairwise (fun i j => Disjoint (G i).support (G j).support)
 variable {G}
 

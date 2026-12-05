@@ -20,9 +20,10 @@ open Set Function Topology Filter TopologicalSpace Metric SingularChains Chains 
 open RelativeChains PrimitiveGerms
 noncomputable section
 variable {R X : Type*} [CommRing R] [TopologicalSpace X] [T2Space X] {n : ℕ}
-variable (z : Chains R X n) (H : HasEuclideanAtlas X (n+1)) {K L : Set X}
+variable (z : Chains R X n) (H : HasEuclideanAtlas X (n + 1)) {K L : Set X}
 namespace PrimitiveClass
 variable {z}
+/-- The represents section condition `∀ x (h : x ∈ K), ofClass z K x h a = F x`. -/
 def RepresentsSection (F : C(X, PrimitiveGerms z)) {K} (a : PrimitiveClass z K) : Prop :=
     ∀ x (h : x ∈ K), ofClass z K x h a = F x
 variable (F : C(X, PrimitiveGerms z))
@@ -30,6 +31,7 @@ omit [T2Space X] in
 lemma represents_restriction {a : PrimitiveClass z K} (e : L ⊆ K) (h : RepresentsSection F a)
   : RepresentsSection F (restrictClass z e a) := fun x k => by rw [← h x (e k)]; apply
   (PrimitiveGerms.mk_eq_iff z).2; exact restriction_comp z _ e _
+/-- The condition `∃ a : PrimitiveClass z K, RepresentsSection F a`. -/
 def HasRepresentative (K) := ∃ a : PrimitiveClass z K, RepresentsSection F a
 include H in
 lemma represented_union (a : IsCompact K) (b : IsCompact L) (p : HasRepresentative F K)

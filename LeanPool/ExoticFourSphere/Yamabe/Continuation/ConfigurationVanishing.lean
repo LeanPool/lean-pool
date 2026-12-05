@@ -36,7 +36,7 @@ sobModel X (Rn 4)
 public theorem even_config_aux [CompactSpace X] [Boundaryless X]
     (h : RoundSphere.DiffeomorphicSphere X)
     (P : Bundle X SpinGaugeGroup) [Fact (P.Regular ⊤)]
-    (m : ℕ) [HighOrder m] (a : AffineAction (SobolevGaugeGroup P (m+1)) (ConfigurationSpace P m))
+    (m : ℕ) [HighOrder m] (a : AffineAction (SobolevGaugeGroup P (m + 1)) (ConfigurationSpace P m))
     (ha : a.Regular)
     (hu : IsOpen (freeLocus P m))
     (hs : a.Stable (freeLocus P m))
@@ -49,7 +49,7 @@ public theorem even_config_aux [CompactSpace X] [Boundaryless X]
   exact oddVanishes_orbitImage_of_diffeomorphicSphere acyclic_loop3 h P.configDifferences hb m
     (freeLocus P m)
     a ha hu hs (fun z hz => ha.has_slice (hf z hz)) (fun _ hz => hz)
-    (fun b => Puncture.gauge_model b h P (m+1))
+    (fun b => Puncture.gauge_model b h P (m + 1))
 
 end Yamabe.Continuation.RationalCohomology
 
@@ -72,7 +72,7 @@ sections) in the spherical, free-action case.
 public theorem even_config [CompactSpace X] [Boundaryless X]
     (h : RoundSphere.DiffeomorphicSphere X)
     (P : Bundle X SpinGaugeGroup) [Fact (P.Regular ⊤)]
-    (m : ℕ) [HighOrder m] (a : AffineAction (SobolevGaugeGroup P (m+1)) (ConfigurationSpace P m))
+    (m : ℕ) [HighOrder m] (a : AffineAction (SobolevGaugeGroup P (m + 1)) (ConfigurationSpace P m))
     (ha : a.Regular)
     (hu : IsOpen (freeLocus P m))
     (hs : a.Stable (freeLocus P m))

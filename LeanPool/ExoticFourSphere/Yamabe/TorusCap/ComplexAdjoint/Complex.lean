@@ -123,9 +123,15 @@ private theorem mkLin_bijective : Function.Bijective mkLin := by
 def mkL : (GaugeAlgebra × GaugeAlgebra) ≃L[ℝ] ComplexAdjoint :=
   (LinearEquiv.ofBijective mkLin mkLin_bijective).toContinuousLinearEquiv
 
+/--
+The `re` construction is `(ContinuousLinearMap.fst ℝ GaugeAlgebra GaugeAlgebra) ∘L mkL.symm`.
+-/
 def re : ComplexAdjoint →L[ℝ] GaugeAlgebra :=
     (ContinuousLinearMap.fst ℝ GaugeAlgebra GaugeAlgebra) ∘L mkL.symm
 
+/--
+The `im` construction is `(ContinuousLinearMap.snd ℝ GaugeAlgebra GaugeAlgebra) ∘L mkL.symm`.
+-/
 def im : ComplexAdjoint →L[ℝ] GaugeAlgebra :=
     (ContinuousLinearMap.snd ℝ GaugeAlgebra GaugeAlgebra) ∘L mkL.symm
 
@@ -145,7 +151,7 @@ theorem ext_re_im {z z' : ComplexAdjoint} (hr : re z = re z') (hi : im z = im z'
 
 @[simp] theorem mk_zero : mk 0 0 = 0 := mkL.map_zero
 
-theorem mk_add (x y x' y' : GaugeAlgebra) : mk (x+x') (y+y') = mk x y + mk x' y' :=
+theorem mk_add (x y x' y' : GaugeAlgebra) : mk (x + x') (y + y') = mk x y + mk x' y' :=
   mkL.map_add (x,y) (x',y')
 
 theorem mk_smul (r : ℝ) (x y : GaugeAlgebra) : mk (r • x) (r • y) = r • mk x y :=

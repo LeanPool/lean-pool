@@ -44,6 +44,7 @@ open Yamabe.Manifolds Yamabe.Monopole Yamabe.Sobolev Yamabe.Boundary Jet Yamabe.
 
 open Collar
 
+/-- Abbreviation for `BoundaryFiber →L[ℝ] BoundaryFiber →L[ℝ] TangentialFiber`. -/
 abbrev Bil := BoundaryFiber →L[ℝ] BoundaryFiber →L[ℝ] TangentialFiber
 
 def frame (R : Bil) : Frame traceAction where
@@ -67,17 +68,18 @@ def collarJetTraces : JetTraces (collarProblem t B q) where
   side := t.side
   fieldsOnCollar x := configurationLocal t B (configuration x)
   outputsOnCollar y := outputLocal t B (y : OutputSpace B.bundle M).val
-  gaugesOnCollar g := cutMatrix t B (g : SobolevGaugeGroup B.bundle (M+2))
-  lieFieldsOnCollar ξ := lieLocal t B (ξ : B.bundle.gaugeAlgebraBundle.SobolevSections (M+2))
-  configurationJets := configurationJets t B (M+1)
+  gaugesOnCollar g := cutMatrix t B (g : SobolevGaugeGroup B.bundle (M + 2))
+  lieFieldsOnCollar ξ := lieLocal t B (ξ : B.bundle.gaugeAlgebraBundle.SobolevSections (M + 2))
+  configurationJets := configurationJets t B (M + 1)
   outputJets := outputJets t B M
-  gaugeJets := gaugeJets t B (M+2)
-  lieJets := lieJets t B (M+2)
+  gaugeJets := gaugeJets t B (M + 2)
+  lieJets := lieJets t B (M + 2)
 
+/-- The compatible traces with `infinitesimal`. -/
 structure CompatibleTraces : Prop where
-  gauge (g : SobolevGaugeGroup B.bundle (M+2)) :
-    (gaugeTrace t B _ g).matrix = gaugeJets t B (M+2) 0 g
-  infinitesimal : (gaugeTrace t B (M+2)).dLie = lieTrace t B (M+2)
+  gauge (g : SobolevGaugeGroup B.bundle (M + 2)) :
+    (gaugeTrace t B _ g).matrix = gaugeJets t B (M + 2) 0 g
+  infinitesimal : (gaugeTrace t B (M + 2)).dLie = lieTrace t B (M + 2)
 
 omit E [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace X]
     [Space X] [Model X E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
@@ -95,7 +97,7 @@ variable {t B q}
 
 omit [MeasurableSpace X] [BorelSpace X] [HasBoundaryCharts X ⊤] in
 private theorem evolution (h : CollarCompatible t B q) {R : Bil} (hR : Compactness.Formula R)
-    (x : ConfigurationSpace B.bundle (M+1)) :
+    (x : ConfigurationSpace B.bundle (M + 1)) :
     Evolution BoundaryFiber.tanL (frame R).J (frame R).e R t.side
       (configurationLocal t B (configuration x)) (outputLocal t B (monopoleMap B.bundle q M x))
         := by
@@ -111,12 +113,12 @@ private theorem evolution (h : CollarCompatible t B q) {R : Bil} (hR : Compactne
   rfl
 
 omit [MeasurableSpace X] [BorelSpace X] [HasBoundaryCharts X ⊤] in
-private theorem normal (x : ConfigurationSpace B.bundle (M+1)) (z : Cyl) :
+private theorem normal (x : ConfigurationSpace B.bundle (M + 1)) (z : Cyl) :
     (collarJetTraces t B q).normalField x z = (configurationLocal t B (configuration x) z).normal :=
   BoundaryFiber.normalL_apply _
 
 omit [MeasurableSpace X] [BorelSpace X] [HasBoundaryCharts X ⊤] in
-private theorem velocity (x : ConfigurationSpace B.bundle (M+1)) (z : Cyl) :
+private theorem velocity (x : ConfigurationSpace B.bundle (M + 1)) (z : Cyl) :
     (collarJetTraces t B q).normalField x z - (collarJetTraces t B q).normalField 0 z
       = (variationLocal t B x z).normal := by
   rw [normal, normal]
@@ -125,8 +127,8 @@ private theorem velocity (x : ConfigurationSpace B.bundle (M+1)) (z : Cyl) :
   rw [e, configurationLocal_add, Pi.add_apply, BoundaryFiber.normal_add, add_sub_cancel_left]
 
 omit [MeasurableSpace X] [BorelSpace X] [HasBoundaryCharts X ⊤] in
-private theorem inverse (g : SobolevGaugeGroup B.bundle (M+2)) (z : Cyl) :
-    cutMatrix t B g z * cutMatrix t B (g⁻¹ : SobolevGaugeGroup B.bundle (M+2)) z = 1 := by
+private theorem inverse (g : SobolevGaugeGroup B.bundle (M + 2)) (z : Cyl) :
+    cutMatrix t B g z * cutMatrix t B (g⁻¹ : SobolevGaugeGroup B.bundle (M + 2)) z = 1 := by
   have e : gaugeLocal t B g z * gaugeLocal t B (g⁻¹ : SobolevGaugeGroup _ _) z = 1 := by
     simp [gaugeLocal, mul_assoc]
   exact congrArg (fun u : Spinor ≃L[ℝ] Spinor => u.toContinuousLinearMap)
@@ -195,10 +197,10 @@ omit [HasBoundaryCharts X ⊤] [HasBoundaryCharts L ⊤] [HasBoundaryCharts R �
   [BorelSpace X] [MeasurableSpace L]
     [BorelSpace L] [MeasurableSpace R] [BorelSpace R] in
 theorem splice (h : GluingCompatible g b q)
-    (left : ∀ u : SobolevGaugeGroup b.whole.bundle (M+2),
+    (left : ∀ u : SobolevGaugeGroup b.whole.bundle (M + 2),
       gaugeTrace g.leftTube b.left _ ((leftRestriction g b).pullbackGauge _ u)
         = gaugeTrace g.tube b.whole _ u)
-    (right : ∀ u : SobolevGaugeGroup b.whole.bundle (M+2),
+    (right : ∀ u : SobolevGaugeGroup b.whole.bundle (M + 2),
       gaugeTrace g.rightTube b.right _ ((rightRestriction g b).pullbackGauge _ u)
         = gaugeTrace g.tube b.whole _ u) :
     JetTraces.Splice
@@ -214,8 +216,8 @@ theorem splice (h : GluingCompatible g b q)
     (congrArg TangentialTrace.coeTrace.symm (h.configurationTrace_pullXC_right x))
   tr_gauge u := Prod.ext (left u) (right u)
   configuration_act u x := Prod.ext
-    ((ok_leftRestriction h.glue h.bundle).pullbackConfig_act (M+1) u x)
-    ((ok_rightRestriction h.glue h.bundle).pullbackConfig_act (M+1) u x)
+    ((ok_leftRestriction h.glue h.bundle).pullbackConfig_act (M + 1) u x)
+    ((ok_rightRestriction h.glue h.bundle).pullbackConfig_act (M + 1) u x)
   target_act u y := Prod.ext
     ((ok_leftRestriction h.glue h.bundle).pullbackOutput_lin M u y)
     ((ok_rightRestriction h.glue h.bundle).pullbackOutput_lin M u y)

@@ -40,7 +40,7 @@ public structure RationalComplex where
   d : carrier →ₗ[ℚ] carrier
   project_comp (m n : ℤ) (x : carrier) : p m (p n x) = if m = n then p m x else 0
   d_comp_d (x : carrier) : d (d x) = 0
-  d_project (n : ℤ) (x : carrier) : d (p n x) = p (n+1) (d x)
+  d_project (n : ℤ) (x : carrier) : d (p n x) = p (n + 1) (d x)
 
 namespace RationalComplex
 
@@ -95,6 +95,7 @@ public structure CohomologyModel (X : RationalComplex.{u}) where
 instance : AddCommGroup X.H := X.representation.add
 instance : Module ℚ X.H := X.representation.mod
 
+/-- The cohomology class used in `RationalComplex`, with type `X →ₗ[ℚ] X.H`. -/
 def cl : X →ₗ[ℚ] X.H := X.representation.cl
 /-- Representative defined by `X.representation.representative`. -/
 def representative : X.H →ₗ[ℚ] X := X.representation.representative
@@ -130,7 +131,7 @@ theorem induction {motive : X.H → Prop} (a : X.H)
   obtain ⟨x,hx,rfl⟩ := X.cl_surjective a
   exact of_cl x hx
 
-theorem pd (n : ℤ) (x : X) : X.p n (X.d x) = X.d (X.p (n-1) x) := by
+theorem pd (n : ℤ) (x : X) : X.p n (X.d x) = X.d (X.p (n - 1) x) := by
   rw [X.d_project, sub_add_cancel]
 
 def π (n : ℤ) : X.H →ₗ[ℚ] X.H := X.cl ∘ₗ X.p n ∘ₗ X.representative
@@ -167,10 +168,10 @@ variable {X} {n : ℤ}
 theorem HasDegree.eq {x : X} (h : X.HasDegree n x) : X.p n x = x := h
 
 theorem HasDegree.add {x y : X} (hx : X.HasDegree n x) (hy : X.HasDegree n y) :
-    X.HasDegree n (x+y) := by rw [HasDegree, map_add, hx.eq, hy.eq]
+    X.HasDegree n (x + y) := by rw [HasDegree, map_add, hx.eq, hy.eq]
 
 theorem HasDegree.sub {x y : X} (hx : X.HasDegree n x) (hy : X.HasDegree n y) :
-    X.HasDegree n (x-y) := by rw [HasDegree, map_sub, hx.eq, hy.eq]
+    X.HasDegree n (x - y) := by rw [HasDegree, map_sub, hx.eq, hy.eq]
 
 theorem HasDegree.neg {x : X} (hx : X.HasDegree n x) : X.HasDegree n
     (-x) := by rw [HasDegree, map_neg, hx.eq]
@@ -181,10 +182,10 @@ theorem HasDegree.smul {x : X} (hx : X.HasDegree n x) (c : ℚ) : X.HasDegree n 
 theorem ClassHasDegree.eq {x : X.H} (h : X.ClassHasDegree n x) : X.π n x = x := h
 
 theorem ClassHasDegree.add {x y : X.H} (hx : X.ClassHasDegree n x) (hy : X.ClassHasDegree n y) :
-    X.ClassHasDegree n (x+y) := by rw [ClassHasDegree, map_add, hx.eq, hy.eq]
+    X.ClassHasDegree n (x + y) := by rw [ClassHasDegree, map_add, hx.eq, hy.eq]
 
 theorem ClassHasDegree.sub {x y : X.H} (hx : X.ClassHasDegree n x) (hy : X.ClassHasDegree n y) :
-    X.ClassHasDegree n (x-y) := by rw [ClassHasDegree, map_sub, hx.eq, hy.eq]
+    X.ClassHasDegree n (x - y) := by rw [ClassHasDegree, map_sub, hx.eq, hy.eq]
 
 theorem ClassHasDegree.neg {x : X.H} (hx : X.ClassHasDegree n x) : X.ClassHasDegree n
     (-x) := by rw [ClassHasDegree, map_neg, hx.eq]
@@ -193,7 +194,7 @@ theorem ClassHasDegree.smul {x : X.H} (hx : X.ClassHasDegree n x) (c : ℚ) : X.
     (c • x) := by
   rw [ClassHasDegree, map_smul, hx.eq]
 
-theorem HasDegree.d {x : X} (hx : X.HasDegree n x) : X.HasDegree (n+1)
+theorem HasDegree.d {x : X} (hx : X.HasDegree n x) : X.HasDegree (n + 1)
     (X.d x) := by rw [HasDegree, ← X.d_project, hx.eq]
 
 theorem HasDegree.cl {x : X} (h : X.HasDegree n x) (hx : X.d x = 0) : X.ClassHasDegree n
@@ -205,9 +206,9 @@ theorem ClassHasDegree.rep {a : X.H} (ha : X.ClassHasDegree n a) :
   ⟨_, X.hasDegree_p n (X.representative a), by rw [X.d_project, X.dr, map_zero], ha⟩
 
 theorem HasDegree.primitive {x : X} (h : X.HasDegree n x) (hx : X.d x = 0) (h0 : X.cl x = 0) :
-    ∃ z, X.HasDegree (n-1) z ∧ X.d z = x := by
+    ∃ z, X.HasDegree (n - 1) z ∧ X.d z = x := by
   obtain ⟨z,hz⟩ := (X.cl_zero hx).mp h0
-  exact ⟨_, X.hasDegree_p (n-1) z, by rw [← X.pd, hz, h.eq]⟩
+  exact ⟨_, X.hasDegree_p (n - 1) z, by rw [← X.pd, hz, h.eq]⟩
 
 variable (X)
 
@@ -294,6 +295,10 @@ instance : Zero (X.Hom Y) := ⟨⟨0, by simp, by simp⟩⟩
 /-- The condition `∀ a, X.ClassHasDegree n a → f.onCohomology a = 0 → a = 0`. -/
 def InjectiveAt (n : ℤ) : Prop := ∀ a, X.ClassHasDegree n a → f.onCohomology a = 0 → a = 0
 
+/--
+The surjective at condition
+`∀ b, Y.ClassHasDegree n b → ∃ a, X.ClassHasDegree n a ∧ f.onCohomology a = b`.
+-/
 def SurjectiveAt (n : ℤ) : Prop :=
     ∀ b, Y.ClassHasDegree n b → ∃ a, X.ClassHasDegree n a ∧ f.onCohomology a = b
 

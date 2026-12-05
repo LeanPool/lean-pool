@@ -61,6 +61,9 @@ variable (u v : ImaginaryQuaternion) (i : Fin 3)
 @[simp] theorem sub_apply : (u - v) i = u i - v i := rfl
 @[simp] theorem smul_apply (r : ℝ) : (r • u) i = r * u i := rfl
 
+/--
+The proj is `(EuclideanSpace.proj i).comp vec.toContinuousLinearEquiv.toContinuousLinearMap`.
+-/
 def proj (i : Fin 3) : ImaginaryQuaternion →L[ℝ] ℝ :=
   (EuclideanSpace.proj i).comp vec.toContinuousLinearEquiv.toContinuousLinearMap
 

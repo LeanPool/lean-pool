@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 /-- Both compact support and a full neighborhood shut on. -/
 theorem exists_smooth_cutoff (k : IsCompact K) (u : IsOpen U) (d : K ⊆ U) :
     ∃ b : E → ℝ, ContDiff ℝ ∞ b ∧ tsupport b ⊆ U ∧ HasCompactSupport b ∧
-      (∀ᶠ x in 𝓝ˢ K, b x=1) ∧ ∀x,b x∈ Icc 0 1 := by
+      (∀ᶠ x in 𝓝ˢ K, b x = 1) ∧ ∀x,b x∈ Icc 0 1 := by
  obtain ⟨V, h, v, t, a⟩ := exists_open_between_and_isCompact_closure k u d
  obtain ⟨b, j, w, s⟩ := exists_contMDiffMap_one_nhds_of_subset_interior (n :=⊤) 𝓘(ℝ,
    E) k.isClosed (h.interior_eq.symm ▸ v)
@@ -38,10 +38,10 @@ namespace SmoothNear
 variable {x : E} {f g : E → F} {b : E → ℝ}
 omit [FiniteDimensional ℝ E] in
 lemma add (h : SmoothNear f x) (j : SmoothNear g x) : SmoothNear
-    (fun x => f x+g x) x := by filter_upwards [h, j] with y h j; exact ContDiffAt.add h j
+    (fun x => f x + g x) x := by filter_upwards [h, j] with y h j; exact ContDiffAt.add h j
 omit [FiniteDimensional ℝ E] in
 lemma sub (h : SmoothNear f x) (j : SmoothNear g x) : SmoothNear
-    (fun x => f x-g x) x := by filter_upwards [h, j] with y h j; exact ContDiffAt.sub h j
+    (fun x => f x - g x) x := by filter_upwards [h, j] with y h j; exact ContDiffAt.sub h j
 omit [FiniteDimensional ℝ E] in
 lemma smul (h : SmoothNear b x) (j : SmoothNear g x) : SmoothNear
     (fun x => b x • g x) x := by filter_upwards [h, j] with y h j; exact ContDiffAt.smul h j
@@ -65,7 +65,7 @@ theorem exists_smooth_extension (k : IsCompact K) {f : E → F}
  classical
  choose g U xs hd w ox using show ∀ x : K, ∃ (g : E → F) (U : Set E),
     x.val ∈ U ∧ (∀ z ∈ U, SmoothNear g z) ∧ EqOn g f (U ∩ K) ∧ IsOpen U from fun ⟨x, x'⟩ => by
-      obtain ⟨g,d,H⟩:=h x x'; have B : ∀ᶠ y in 𝓝 x, SmoothNear g y ∧ (y∈K→g y=f y) :=
+      obtain ⟨g,d,H⟩:=h x x'; have B : ∀ᶠ y in 𝓝 x, SmoothNear g y ∧ (y∈K→g y = f y) :=
         d.neighborhood.and
         (eventually_nhdsWithin_iff.mp H)
       obtain ⟨u, u', v, r⟩ := _root_.mem_nhds_iff.mp B; exact ⟨g, u, r, fun _ k => (u' k).1,
@@ -84,16 +84,16 @@ theorem exists_smooth_extension (k : IsCompact K) {f : E → F}
  | @insert x i d IH =>
    obtain ⟨q, a, B⟩ := IH
    obtain ⟨b, b', u,-, z0,-⟩ := exists_smooth_cutoff (z x) (ox x) (y x)
-   refine ⟨fun e => q e+b e • (g x e-q e),?_,?_⟩
+   refine ⟨fun e => q e + b e • (g x e - q e),?_,?_⟩
    · apply SmoothNear.contDiff; intro e; by_cases H : e ∈ tsupport b
      · exact (SmoothNear.of a).add ((SmoothNear.of b').smul ((hd x _ (u H)).sub (SmoothNear.of a)))
      apply (SmoothNear.of a).congr_eventuallyEq; filter_upwards [(isClosed_tsupport
        b).compl_mem_nhds H] with t w; simp [image_eq_zero_of_notMem_tsupport w]
    intro t l e k
-   rcases Finset.mem_insert.mp l with rfl|l; · change q e+_ = _; rw [z0.self_of_nhdsSet _
+   rcases Finset.mem_insert.mp l with rfl|l; · change q e + _ = _; rw [z0.self_of_nhdsSet _
      (subset_closure k.1), w _ ⟨y _ (subset_closure k.1), k.2⟩]; simp
    by_cases H : e ∈ tsupport b
-   · change q e+_ = _; rw [w x ⟨u H, k.2⟩, B _ l k]; simp
+   · change q e + _ = _; rw [w x ⟨u H, k.2⟩, B _ l k]; simp
    simp [image_eq_zero_of_notMem_tsupport H, B _ l k]
 
 end

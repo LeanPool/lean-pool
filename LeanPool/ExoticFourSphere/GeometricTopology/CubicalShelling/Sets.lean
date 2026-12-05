@@ -20,10 +20,13 @@ namespace GeometricTopology.CubicalShelling
 
 /-- Least significant coordinates on left; trits. -/
 class CubicalPartition (X : Type) where
+  /-- Size of `CubicalPartition`, of type `ℕ`. -/
   size : ℕ
+  /-- Carrier of `CubicalPartition`, of type `Set X`. -/
   carrier : Set X
+  /-- Pos of `CubicalPartition`, of type `X → ℕ`. -/
   pos : X → ℕ
-  legal (x) : pos x<size
+  legal (x) : pos x < size
 
 variable {X Y : Type} [CubicalPartition X] [CubicalPartition Y]
 open CubicalPartition
@@ -32,7 +35,10 @@ instance : CubicalPartition ℝ where
  size := 3
  carrier := Icc (-1) 1
  pos x := if x = -1 then 0 else if x = 1 then 2 else 1
- legal _ := by split; simp; split<;>simp
+ legal _ := by
+   split
+   · simp
+   · split <;> simp
 
 instance : CubicalPartition (X×Y) where
  size := size X * size Y
@@ -44,13 +50,15 @@ instance : CubicalPartition (X×Y) where
    linarith [CubicalPartition.legal x.1]
 
 structure EncodedSet (X : Type) [CubicalPartition X] where
+  /-- S of `EncodedSet`, of type `Set X`. -/
   s : Set X
+  /-- Bits of `EncodedSet`, of type `ℕ`. -/
   bits : ℕ
   mem_iff : ∀ x, x ∈ s ↔ x ∈ carrier ∧ bits.testBit (pos x)
 
 def productBits (r u a : ℕ) : ℕ → ℕ → ℕ
 | 0, _ => 0
-| n+1, b => ((if b.testBit 0 then a%u else 0) ||| (productBits r u a n (b >>> 1)) <<< r)
+| n + 1, b => ((if b.testBit 0 then a%u else 0) ||| (productBits r u a n (b >>> 1)) <<< r)
 
 lemma testBit_productBits {i j r n a b : ℕ} (m : i < r) (h : j < n) :
  (productBits r (2^r) a n b).testBit (i + r*j) = (a.testBit i && b.testBit j) := by
@@ -62,8 +70,8 @@ lemma testBit_productBits {i j r n a b : ℕ} (m : i < r) (h : j < n) :
    | zero =>
      cases e : b.testBit 0 <;> simp [Nat.testBit_mod_two_pow, m, m.not_ge]
    | succ j =>
-     have q : r ≤ i+r*j.succ := by rw [Nat.mul_succ]; omega
-     have c : i + r*j.succ - r = i+r*j := by rw [Nat.mul_succ]; omega
+     have q : r ≤ i + r*j.succ := by rw [Nat.mul_succ]; omega
+     have c : i + r*j.succ - r = i + r*j := by rw [Nat.mul_succ]; omega
      rw[c, IH (Nat.lt_of_succ_lt_succ h), Nat.testBit_shiftRight, add_comm 1]
      split_ifs
      · rw [Nat.testBit_mod_two_pow]
@@ -76,7 +84,7 @@ def prod (p : EncodedSet X) (q : EncodedSet Y) : EncodedSet (X×Y) where
  s := p.s ×ˢ q.s
  bits := productBits (size X) (2^size X) p.bits (size Y) q.bits
  mem_iff x := by
-    change _ ↔ x ∈ carrier ×ˢ carrier ∧ (productBits ..).testBit (pos x.1+size X*pos x.2)
+    change _ ↔ x ∈ carrier ×ˢ carrier ∧ (productBits ..).testBit (pos x.1 + size X*pos x.2)
     rw [testBit_productBits (legal _) (legal _), mem_prod, p.mem_iff, q.mem_iff, mem_prod,
       Bool.and_eq_true]
     tauto
@@ -101,6 +109,7 @@ instance : Union (EncodedSet X) := ⟨union⟩
 instance : Inter (EncodedSet X) := ⟨inter⟩
 instance : SDiff (EncodedSet X) := ⟨diff⟩
 
+/-- Empty defined by `⟨∅, 0, by simp⟩`. -/
 def empty (X) [CubicalPartition X] : EncodedSet X := ⟨∅, 0, by simp⟩
 
 lemma eq (p q : EncodedSet X) (h : p.bits = q.bits) :

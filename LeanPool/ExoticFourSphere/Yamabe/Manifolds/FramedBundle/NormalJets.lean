@@ -36,7 +36,7 @@ def NormalJetSpec (m i : ℕ) (L : P.bundle.SobolevSections m →L[ℝ] Trace (m
   ∀ u : P.bundle.SobolevSections m, (L u).coef = coeff t.side (P.inTubeFrame t u) i
 
 /-- i-th normal jet at the seam. Valid for i < m. -/
-def normalJet (m i : ℕ) : P.bundle.SobolevSections m →L[ℝ] Trace (m-i) E :=
+def normalJet (m i : ℕ) : P.bundle.SobolevSections m →L[ℝ] Trace (m - i) E :=
   Classical.epsilon (P.NormalJetSpec t m i)
 
 theorem normalJet_spec_of (m i : ℕ) (h : ∃ L, P.NormalJetSpec t m i L) :

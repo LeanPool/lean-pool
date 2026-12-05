@@ -27,6 +27,7 @@ namespace Yamabe.Continuation.PerturbedEquations
 open Yamabe Manifolds Gauge Sobolev Monopole
 open scoped Yamabe.NormedInstances
 
+/-- The out sign is `(ContinuousLinearMap.id ℝ _).prodMap (Spinor.tri - Spinor.charged)`. -/
 def outSign : EquationFiber →L[ℝ] EquationFiber :=
   (ContinuousLinearMap.id ℝ _).prodMap (Spinor.tri - Spinor.charged)
 
@@ -41,11 +42,13 @@ def gaugeCircle : Circle →G SobolevGaugeGroup B m :=
   Classical.epsilon fun c : Circle →G SobolevGaugeGroup B m => ∀ z x, c z x
     = SpinGaugeGroup.gauge (GaugeGroup.circle z)
 
+/-- The cfg sign is `(configurationAction B m).lin (gaugeCircle B (m + 1) (-1))`. -/
 def cfgSign : ConfigurationSpace B m →L[ℝ] ConfigurationSpace B m :=
-  (configurationAction B m).lin (gaugeCircle B (m+1) (-1))
+  (configurationAction B m).lin (gaugeCircle B (m + 1) (-1))
 
+/-- The eq sign is `(outputRepresentation B m).lin (gaugeCircle B (m + 2) (-1))`. -/
 def eqSign : OutputSpace B m →L[ℝ] OutputSpace B m :=
-  (outputRepresentation B m).lin (gaugeCircle B (m+2) (-1))
+  (outputRepresentation B m).lin (gaugeCircle B (m + 2) (-1))
 
 end Yamabe.Continuation.PerturbedEquations
 

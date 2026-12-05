@@ -18,19 +18,21 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Quarter turn arc defined by `circleParam '' Ioo (1/8 : ℝ) (3/8)`. -/
 def quarterTurnArc := circleParam '' Ioo (1/8 : ℝ) (3/8)
 lemma isOpen_quarterTurnArc : IsOpen quarterTurnArc := by
  unfold quarterTurnArc
  exact isOpen_iff_mem_nhds.mpr (by rintro _ ⟨x, m, rfl⟩; exact (localDiffeoAt_circleParam
    x).image_mem_nhds (isOpen_Ioo.mem_nhds m))
 lemma quarterTurnArc_nonempty : quarterTurnArc.Nonempty :=
-    (nonempty_Ioo.mpr (by norm_num : (1 : ℝ)/8<3/8)).image _
+    (nonempty_Ioo.mpr (by norm_num : (1 : ℝ)/8 < 3/8)).image _
 lemma one_not_mem_quarterTurnArc : 1 ∉ quarterTurnArc := by
  rintro ⟨x, ⟨h, k⟩, e⟩
  exact circleParam_ne_one_of_interior ⟨by linarith, by linarith⟩ e
 
 namespace TorusFactor
 variable (r : TorusFactor)
+/-- Project defined by `Prod.fst ∘ r.permute`. -/
 def project : twoTorus → unitCircle := Prod.fst ∘ r.permute
 @[simp] lemma project_coordinateCircle (x) : r.project (r.coordinateCircle x) = x
   := by simp[project, coordinateCircle]
@@ -41,7 +43,7 @@ lemma disk_projection_avoids_arc {x : ℂ} (h :‖x‖ ≤ 2) : r.project
     (diskInTorus x) ∉ quarterTurnArc := by
  rintro ⟨x', i, h'⟩
  have aux {z} (u : z ∈ Icc ((7 : ℝ)/16) (9/16)) (v : circleParam x'= circleParam z) : False := by
-   have e : z = x' := (circleParam_eq_of_close (show |z-x'|<1 from abs_lt.mpr
+   have e : z = x' := (circleParam_eq_of_close (show |z - x'|<1 from abs_lt.mpr
       ⟨by linarith [i.2, u.1], by linarith[i.1, u.2]⟩)).mp v.symm
    linarith [u.1, i.2]
  cases r
@@ -127,18 +129,19 @@ end HandleSites
 
 namespace TorusFactor
 variable (r : TorusFactor)
+/-- Annulus chart defined by `r.permute (radialDirection z, circleParam (‖z‖-1))`. -/
 def annulusChart (z : ℂ) : twoTorus := r.permute (radialDirection z, circleParam (‖z‖-1))
 lemma annulusChart_coordinateCircle (x : unitCircle) :
     r.annulusChart x.val = r.coordinateCircle x := by simp [annulusChart, radialDirection_at,
       coordinateCircle]
 lemma localDiffeoAt_annulusChart (v : unitCircle) : LocalDiffeoAt r.annulusChart v.val := by
- let g := fun t : ℝ => circleParam (t-1)
+ let g := fun t : ℝ => circleParam (t - 1)
  have a := ((inverseGerms_fromPolar (q := (radialDirection v.val,‖v.val‖)) (by
    simp)).flip.localDiffeoAt)
  have w : fromPolar (radialDirection v.val,‖v.val‖) = v.val := scale_radialDirection _
  have u y : LocalDiffeoAt g y :=
-   (LocalDiffeoAt.of_iso (f := fun t : ℝ => t-1) (x := y) (by fun_prop)
-      (by have h : differential (fun t : ℝ => t-1) y = 1 := by
+   (LocalDiffeoAt.of_iso (f := fun t : ℝ => t - 1) (x := y) (by fun_prop)
+      (by have h : differential (fun t : ℝ => t - 1) y = 1 := by
               ext; simp [differentialProc, tangentProjection_eq_id]
           rw[h]; exact iso_one _)).join (localDiffeoAt_circleParam _)
  exact ((w ▸ a).join (LocalDiffeoAt.prodMap (LocalDiffeoAt.id _) (u _))).join (r.inverseGerms

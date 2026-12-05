@@ -128,10 +128,10 @@ public theorem gaugeCircle_central (z : Circle) (g : SobolevGaugeGroup B m) :
 /-! ## Action on configurations -/
 
 private theorem config_action (z : Circle) (v : ConfigurationSpace B m) (x : X) :
-    (configurationAction B m).act (gaugeCircle B (m+1) z) v x =
+    (configurationAction B m).act (gaugeCircle B (m + 1) z) v x =
       ((v x).1, Spinor.gauge (GaugeGroup.circle z) (v x).2) := by
-  have h := config_configurationAction_act (gaugeCircle B (m+1) z) v
-  rw [show (gaugeCircle B (m+1) z).val = _ from funext (gaugeCircle_apply B (m+1) z)] at h
+  have h := config_configurationAction_act (gaugeCircle B (m + 1) z) v
+  rw [show (gaugeCircle B (m + 1) z).val = _ from funext (gaugeCircle_apply B (m + 1) z)] at h
   apply Prod.ext
   · have hA := congrArg Configuration.A h
     rw [Bundle.act_A_circle] at hA
@@ -140,15 +140,15 @@ private theorem config_action (z : Circle) (v : ConfigurationSpace B m) (x : X) 
     exact congrFun (congrArg Configuration.v h) x
 
 public theorem gaugeCircle_noshift (z : Circle) :
-    (configurationAction B m).shift (gaugeCircle B (m+1) z) = 0 := by
-  suffices (configurationAction B m).act (gaugeCircle B (m+1) z) 0 = 0 by
+    (configurationAction B m).shift (gaugeCircle B (m + 1) z) = 0 := by
+  suffices (configurationAction B m).act (gaugeCircle B (m + 1) z) 0 = 0 by
     simpa [AffineAction.act] using this
   apply HilbertSections.ext; intro x
   rw [config_action]
   exact Prod.ext rfl (map_zero _)
 
 private theorem config_lin (z : Circle) (v : ConfigurationSpace B m) (x : X) :
-    (configurationAction B m).lin (gaugeCircle B (m+1) z) v x =
+    (configurationAction B m).lin (gaugeCircle B (m + 1) z) v x =
       ((v x).1, Spinor.gauge (GaugeGroup.circle z) (v x).2) := by
   simpa only [AffineAction.act, gaugeCircle_noshift, add_zero] using config_action B m z v x
 
@@ -175,7 +175,7 @@ public theorem cfgSign_fixed_iff (v : ConfigurationSpace B m) :
     exact Prod.ext rfl ((sign_eq _).mpr (h x))
 
 public theorem cfgSign_fixed_circle (v : Fixed (cfgSign B m)) (z : Circle) :
-    (configurationAction B m).lin (gaugeCircle B (m+1) z) v = v := by
+    (configurationAction B m).lin (gaugeCircle B (m + 1) z) v = v := by
   apply HilbertSections.ext; intro x
   rw [config_lin]
   exact Prod.ext rfl (Spinor.fixed_circle z ((cfgSign_fixed_iff B m v.val).mp v.2 x))
@@ -189,7 +189,7 @@ public theorem freeLocus_split :
 /-! ## Action on equations -/
 
 private theorem eq_lin (z : Circle) (v : OutputSpace B m) (x : X) :
-    (outputRepresentation B m).lin (gaugeCircle B (m+2) z) v x =
+    (outputRepresentation B m).lin (gaugeCircle B (m + 2) z) v x =
       ((v x).1, Spinor.gauge (GaugeGroup.circle z) (v x).2) := by
   rw [outputRepresentation_lin, Output.act, gaugeCircle_apply]
   exact out_action z _
@@ -206,7 +206,7 @@ public theorem eqSign_fixed_iff (v : OutputSpace B m) :
   simp only [HilbertSections.ext_iff, eqSign_apply, outSign_fixed_iff]
 
 public theorem eqSign_fixed_circle (v : Fixed (eqSign B m)) (z : Circle) :
-    (outputRepresentation B m).lin (gaugeCircle B (m+2) z) v = v := by
+    (outputRepresentation B m).lin (gaugeCircle B (m + 2) z) v = v := by
   apply HilbertSections.ext; intro x
   rw [eq_lin]
   exact Prod.ext rfl (Spinor.fixed_circle z ((eqSign_fixed_iff B m v.val).mp v.2 x))

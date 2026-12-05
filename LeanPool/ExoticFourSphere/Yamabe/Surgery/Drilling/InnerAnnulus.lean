@@ -175,7 +175,7 @@ theorem seam (tube : Tube X Tor3)
   refine ⟨s.annulus 1, s.valid hr le_rfl, ?_, ?_⟩
   · intro y
     rw [Tube.centralSlice, he]
-    change s.ann (1,y) = s.ann (1-0,y)
+    change s.ann (1,y) = s.ann (1 - 0,y)
     rw [sub_zero]
   · intro y v
     let z : Cyl := (1,y)

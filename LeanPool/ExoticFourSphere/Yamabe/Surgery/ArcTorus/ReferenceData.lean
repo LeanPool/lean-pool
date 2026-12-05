@@ -42,7 +42,9 @@ structure InitialReference (B C η S R r : ℝ) (cap : ExceptionalChart X) where
   /-- Cut-wall bijection, independent of threshold D.
   This is NOT the punctured marking `op.mark`. -/
   ι : blockManifold ≃ X
+  /-- Wall of `InitialReference`, of type `Set X`. -/
   wall : Set X
+  /-- Differential of `InitialReference`, of type `ℝ`. -/
   d : ℝ
   depth : ToricCorner.thin R (0.55 * S) < d
   hardy (D) :

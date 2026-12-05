@@ -242,15 +242,15 @@ lemma covariantDerivativeWithin_alternatingTensors_eq_of_apply (hx : x ∈ s)
 
 lemma covariantDerivativeWithin_alternatingTensors_contract (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.frame x x = 1) (hQ : Q.frame x x = 1)
-    {a : X → Alternating U V (p+1)} {v : X → U}
+    {a : X → Alternating U V (p + 1)} {v : X → U}
     (hv : P.SmoothSectionWithin 1 v s x) (ha : (P.alternatingTensors Q
-      (p+1)).SmoothSectionWithin 1 a s x)
+      (p + 1)).SmoothSectionWithin 1 a s x)
     (A : VectorConnection X U) (B : VectorConnection X V) (z : E) :
     (P.alternatingTensors Q p).covariantDerivativeWithin (VectorConnection.alt A B p) (fun y =>
       Alternating.contract (v y) (a y)) s x z =
       Alternating.contract (P.covariantDerivativeWithin A v s x z) (a x) +
-      Alternating.contract (v x) ((P.alternatingTensors Q (p+1)).covariantDerivativeWithin
-        (VectorConnection.alt A B (p+1)) a s x z) := by
+      Alternating.contract (v x) ((P.alternatingTensors Q (p + 1)).covariantDerivativeWithin
+        (VectorConnection.alt A B (p + 1)) a s x z) := by
   refine covariantDerivativeWithin_alternatingTensors_eq_of_apply hx hs hP hQ
     (hv.alternatingTensors_contract ha) fun w hw => ?_
   have hw' i : P.SmoothSectionWithin 1 (fun y => (Fin.cons (v y) (w y) : Fin (p+1) → U) i) s x := by

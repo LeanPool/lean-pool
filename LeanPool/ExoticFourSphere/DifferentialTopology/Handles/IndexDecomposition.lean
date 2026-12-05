@@ -75,6 +75,10 @@ lemma PuncturedSublevel.upperLevel_extends_disks (h : PuncturedSublevel f a b g)
  exact p.sphereExtensionProperty
 end
 
+/--
+The sphere trace with `parametrizesSource`, `sourceDim`, `targetDim`, `targetPaths`,
+`targetDisks`.
+-/
 structure SphereTrace {Y Z : Type} [TopologicalSpace Y] [SmoothRetract Y] [CompactSpace Y]
    [TopologicalSpace Z] [SmoothRetract Z] [CompactSpace Z] (p : Trace Y Z) : Prop where
  parametrizesSource : ∃ h : unitEuclideanSphere 5 → Y, IsDiffeomorphism h

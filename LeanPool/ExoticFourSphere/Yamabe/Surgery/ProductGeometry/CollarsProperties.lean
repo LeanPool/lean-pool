@@ -37,9 +37,12 @@ def ToricConditions (w : Panels) (amt : Fin 3 → ℝ) : Prop :=
 Both sides in face coordinates (normal, transverse). Both indexed by
 the directed seam. -/
 structure MatchedCollars where
+  /-- B of `MatchedCollars`, of type `ℝ`. -/
   B : ℝ
   hB : 1 ≤ B
+  /-- Source of `MatchedCollars`, of type `Seam → Panels`. -/
   source : Seam → Panels
+  /-- Target of `MatchedCollars`, of type `Seam → Panels`. -/
   target : Seam → Panels
   source_ok (e : Seam) : CollarConditions (source e) B
   target_ok (e : Seam) : CollarConditions (target e) B

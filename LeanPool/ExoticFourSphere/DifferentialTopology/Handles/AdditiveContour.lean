@@ -70,7 +70,7 @@ lemma prod_meridian_eq_one
   let A := T ∪ (K : Set coordinatePlane)
   obtain ⟨u, j⟩ := ((l.union K.finite_toSet.isCompact).isBounded.subset_ball (0 : coordinatePlane))
   let r := max u 1
-  have y : 0<r := zero_lt_one.trans_le (le_max_right ..)
+  have y : 0 < r := zero_lt_one.trans_le (le_max_right ..)
   let z := centeredInterval 0 r y
   have m : A ⊆ openRectangle z z := fun x k => by
     have L := ball_subset_ball (le_max_left u 1) (j k)

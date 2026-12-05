@@ -40,7 +40,7 @@ variable (q : Equation X) (B : Bundle X SpinGaugeGroup) (S : GaugeCondition X) (
 @[expose] def monopoleIndex : ℤ :=
   if h : Fact (B.Regular ⊤) then
     letI := h
-    (Degree.linearization (configurationAction B (gaugeOrder+1)) (monopoleMap B q gaugeOrder)
+    (Degree.linearization (configurationAction B (gaugeOrder + 1)) (monopoleMap B q gaugeOrder)
       0).index
   else 0
 
@@ -48,8 +48,8 @@ variable (q : Equation X) (B : Bundle X SpinGaugeGroup) (S : GaugeCondition X) (
 @[expose] def PreservesOrientation (h : X → SpinGaugeGroup) : Prop :=
   if hB : Fact (B.Regular ⊤) then
     letI := hB
-    ∀ g : SobolevGaugeGroup B (gaugeOrder+2), g.val = h →
-      Degree.PreservesOrientation (configurationAction B (gaugeOrder+1)) (outputRepresentation B
+    ∀ g : SobolevGaugeGroup B (gaugeOrder + 2), g.val = h →
+      Degree.PreservesOrientation (configurationAction B (gaugeOrder + 1)) (outputRepresentation B
         gaugeOrder) (monopoleMap B q gaugeOrder) g
   else True
 

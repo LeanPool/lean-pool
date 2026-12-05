@@ -24,6 +24,7 @@ variable {X Y E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimen
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+/-- Has lower hausdorff dimension defined by `dimH U < finrank ℝ X`. -/
 def HasLowerHausdorffDimension (U : Set X) := dimH U < finrank ℝ X
 namespace HasLowerHausdorffDimension
 variable {U V : Set X}
@@ -32,8 +33,9 @@ lemma mono (h : HasLowerHausdorffDimension V) (u : U ⊆ V) : HasLowerHausdorffD
     lt_of_le_of_lt (dimH_mono u) h
 omit [FiniteDimensional ℝ X] in
 lemma union (h : HasLowerHausdorffDimension V) (u : HasLowerHausdorffDimension U) :
-    HasLowerHausdorffDimension (V ∪ U) := by rw [HasLowerHausdorffDimension,
-      dimH_union]; exact max_lt h u
+    HasLowerHausdorffDimension (V ∪ U) := by
+  rw [HasLowerHausdorffDimension, dimH_union]
+  exact max_lt h u
 omit [FiniteDimensional ℝ X] in
 lemma dense (h : HasLowerHausdorffDimension U) : Dense Uᶜ := dense_compl_of_dimH_lt_finrank h
 omit [FiniteDimensional ℝ Y] in
@@ -54,7 +56,7 @@ lemma exceptionalPairs {U : Set X} {f : X → E} {a b : X → ℝ} (p : ∀ x �
       = a x • y.1 + b x • y.2} := by
  let A := U \ a⁻¹' {0}; let B := U \ b⁻¹' {0}
  let F (z : X × E) := ( (a z.1)⁻¹ • (f z.1 - b z.1 • z.2), z.2)
- let G (z : X × E) := (z.2, (b z.1)⁻¹ • (f z.1-a z.1 • z.2))
+ let G (z : X × E) := (z.2, (b z.1)⁻¹ • (f z.1 - a z.1 • z.2))
  have t {x} (d : x ∈ A ×ˢ (univ : Set E)) : ContDiffAt ℝ 1 F x :=
    ((((q _ d.1.1).inv (show a x.1 ≠ 0 from d.1.2)).comp x contDiffAt_fst).smul (((p _
      d.1.1).comp x contDiffAt_fst).sub

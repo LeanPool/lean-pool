@@ -47,7 +47,7 @@ omit [RegularModel X ⊤] [FiniteDimensional ℝ E] [RegularModel Y ⊤] [Finite
 No regularity needed. -/
 theorem liftedHolonomy_congr
     {A' : Y → TangentFiber Y →L[ℝ] GaugeAlgebra} {γ' : ℝ → Y}
-    (he : ∀ t ∈ Icc (0:ℝ) 1,
+    (he : ∀ t ∈ Icc (0 : ℝ) 1,
       A (γ t) (diffWithin γ (Icc 0 1) t 1) =
       A' (γ' t) (diffWithin γ' (Icc 0 1) t 1)) :
     liftedHolonomy A γ = liftedHolonomy A' γ' :=
@@ -62,7 +62,7 @@ theorem liftedHolonomy_eq_of_eqOn (hγ : MapsTo γ (Icc 0 1) s)
 omit [RegularModel X ⊤] [FiniteDimensional ℝ E] in
 /-- A loop (or path) with constant potential along it. -/
 theorem liftedHolonomy_const (ξ : GaugeAlgebra)
-    (hv : ∀ t ∈ Icc (0:ℝ) 1, A (γ t) (diffWithin γ (Icc 0 1) t 1) = ξ) :
+    (hv : ∀ t ∈ Icc (0 : ℝ) 1, A (γ t) (diffWithin γ (Icc 0 1) t 1) = ξ) :
     liftedHolonomy A γ = Lie.exp UniversalGaugeCover (-ξ) :=
   pt_exp (G := UniversalGaugeCover) ξ hv
 
@@ -88,7 +88,7 @@ theorem liftedHolonomy_gaugeW
     (hγ : SmoothOn 1 γ (Icc 0 1)) (hm : MapsTo γ (Icc 0 1) s)
     {u : X → AdjointGaugeGroup} (hu : SmoothOn 1 u s)
     {g : ℝ → UniversalGaugeCover} (hg : ContinuousOn g (Icc 0 1))
-    (hp : ∀ t ∈ Icc (0:ℝ) 1, AdjointGaugeGroup.proj (UniversalGaugeCover.toGaugeGroup (g t))
+    (hp : ∀ t ∈ Icc (0 : ℝ) 1, AdjointGaugeGroup.proj (UniversalGaugeCover.toGaugeGroup (g t))
       = u (γ t)) :
     liftedHolonomy ((1 : Bundle X AdjointGaugeGroup).gaugeWithin 1 u A s) γ = g 1
       * liftedHolonomy A γ * (g 0)⁻¹ := by
@@ -131,7 +131,7 @@ theorem liftedHolonomy_gaugeW_loop
     (hγ : SmoothOn 1 γ (Icc 0 1)) (hm : MapsTo γ (Icc 0 1) s)
     {u : X → AdjointGaugeGroup} (hu : SmoothOn 1 u s)
     {g : ℝ → GaugeGroup} (hg : ContinuousOn g (Icc 0 1))
-    (hp : ∀ t ∈ Icc (0:ℝ) 1, AdjointGaugeGroup.proj (g t) = u (γ t))
+    (hp : ∀ t ∈ Icc (0 : ℝ) 1, AdjointGaugeGroup.proj (g t) = u (γ t))
     (hg1 : g 1 = g 0)
     {b : UniversalGaugeCover} (hb : UniversalGaugeCover.toGaugeGroup b = g 0) :
     liftedHolonomy ((1 : Bundle X AdjointGaugeGroup).gaugeWithin 1 u A s) γ =

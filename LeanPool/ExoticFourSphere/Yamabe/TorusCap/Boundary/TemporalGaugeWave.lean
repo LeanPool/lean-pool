@@ -36,7 +36,7 @@ variable {n : ℕ∞} {side : Side}
 /-! ## Iterated tangential derivatives -/
 
 public theorem covIter_succ (θ : TorusAngles) (i : Fin 3) (k : ℕ) (v : Tor3 → TangentialFiber) :
-    covIter θ i (k+1) v = nablaTangentialFiber θ i (covIter θ i k v) :=
+    covIter θ i (k + 1) v = nablaTangentialFiber θ i (covIter θ i k v) :=
   Function.iterate_succ_apply' ..
 
 section
@@ -45,8 +45,8 @@ variable {P : Type} [TopologicalSpace P] [Space P]
 
 private theorem smoothOn_covIter {θ : P → TorusAngles} {v : P → Tor3 → TangentialFiber} {s : Set P}
     (i : Fin 3) {k : ℕ}
-    (hθ : SmoothOn (n+k) θ s)
-    (hv : SmoothOn (n+k) (Function.uncurry v) (s ×ˢ univ)) :
+    (hθ : SmoothOn (n + k) θ s)
+    (hv : SmoothOn (n + k) (Function.uncurry v) (s ×ˢ univ)) :
     SmoothOn n (fun p => covIter (θ p.1) i k (v p.1) p.2) (s ×ˢ univ) := by
   induction k generalizing n with
   | zero =>
@@ -86,7 +86,7 @@ private theorem smoothOn_test {θ : P → TorusAngles} {z : P → Configuration 
     intro x _
     rw [BoundaryFiber.tanL_apply]
     rfl
-  have hk' : (1 : ℕ∞) + k ≤ 5 := by exact_mod_cast (by omega : 1+k ≤ 5)
+  have hk' : (1 : ℕ∞) + k ≤ 5 := by exact_mod_cast (by omega : 1 + k ≤ 5)
   exact (smoothOn_covIter i ((ht.of_le hk').smoothOn) (hv.of_le hk')).comp
     ((smoothOn_id.fst.prodMk smoothOn_id.snd.fst).prodMk smoothOn_id.snd.snd)
     (fun _ hp => ⟨⟨hp.1, hp.2.1⟩, hp.2.2⟩)

@@ -40,7 +40,7 @@ def tangentSpace (x : X) : Submodule ℝ (Ambient X) := (tangentProjection x).ra
 lemma SmoothAt.differential_mem_tangentSpace (a : SmoothAt f x) (v : Ambient X) :
     differential f x v ∈ tangentSpace (f x) := tangentSpace_eq.mpr (a.project_differential v)
 
-lemma tangentSpace_split {x : X} {y : Y} {p : Ambient (X×Y)} :
+lemma tangentSpace_split {x : X} {y : Y} {p : Ambient (X × Y)} :
     p ∈ tangentSpace (x, y) ↔ p.1 ∈ tangentSpace x ∧ p.2 ∈ tangentSpace y := by
  rw[tangentSpace_eq, tangentSpace_eq, tangentSpace_eq, tangentProjection_mk]; exact ⟨fun e =>
    ⟨congrArg Prod.fst e, congrArg Prod.snd e⟩, fun ⟨a, b⟩ => Prod.ext a b⟩
@@ -48,11 +48,13 @@ lemma mem_tangentSpace_vector (x : E) (v : E) : v ∈ tangentSpace x :=
     tangentSpace_eq.2 (tangentProjection_apply_vector x v)
 lemma tangentSpace_vector (x : E) : tangentSpace x =⊤ :=
  top_unique (fun z _ => mem_tangentSpace_vector x z)
+/-- Local dim defined by `finrank ℝ (tangentSpace x)`. -/
 def localDim (x : X) : ℕ := finrank ℝ (tangentSpace x)
+/-- The has dimension condition `∀ x : X, localDim x = n`. -/
 def HasDimension (X : Type) [TopologicalSpace X] [SmoothRetract X] (n : ℕ) : Prop :=∀ x :
     X, localDim x = n
 
-def tangentPair (x:X)(y:Y) : tangentSpace (x,y) ≃ₗ[ℝ] tangentSpace x × tangentSpace y where
+def tangentPair (x : X) (y : Y) : tangentSpace (x, y) ≃ₗ[ℝ] tangentSpace x × tangentSpace y where
  toFun p := (⟨p.val.1, (tangentSpace_split.mp p.property).1⟩, ⟨p.val.2,
    (tangentSpace_split.mp p.property).2⟩)
  invFun u := ⟨(u.1.val, u.2.val), tangentSpace_split.mpr ⟨u.1.property, u.2.property⟩⟩
@@ -61,22 +63,22 @@ def tangentPair (x:X)(y:Y) : tangentSpace (x,y) ≃ₗ[ℝ] tangentSpace x × ta
  map_add' _ _ := rfl
  map_smul' _ _ := rfl
 
-lemma localDim_split (u : X×Y) : localDim u = localDim u.1+localDim u.2 :=
+lemma localDim_split (u : X × Y) : localDim u = localDim u.1 + localDim u.2 :=
  (tangentPair u.1 u.2).finrank_eq.trans finrank_prod
 lemma localDim_eq_finrank (x : E) :
     localDim x = finrank ℝ E := by unfold localDim; rw[tangentSpace_vector]; exact finrank_top ..
 
 lemma HasDimension.prod {n m : ℕ} (a : HasDimension X n) (b : HasDimension Y m) : HasDimension
-    (X×Y) (n+m) := by
+    (X×Y) (n + m) := by
  intro p; rw [localDim_split, a _, b _]
 
 lemma HasDimension.flat : HasDimension E (finrank ℝ E) := localDim_eq_finrank
 
-def projectTangent (x:X): Ambient X →L[ℝ] tangentSpace x:=
+def projectTangent (x : X) : Ambient X →L[ℝ] tangentSpace x :=
  (tangentProjection x).codRestrict (tangentSpace x) (fun _ => tangentSpace_eq.2
    (tangentProjection_tangentProjection _ _))
 
-def SmoothAt.tangentMap (a:SmoothAt f x): tangentSpace x →ₗ[ℝ] tangentSpace (f x):=
+def SmoothAt.tangentMap (a : SmoothAt f x) : tangentSpace x →ₗ[ℝ] tangentSpace (f x) :=
  ((differential f x).toLinearMap.codRestrict _ a.differential_mem_tangentSpace).comp
    (tangentSpace x).subtype
 
@@ -100,7 +102,7 @@ lemma SmoothAt.injective_tangentMap_iff (a : SmoothAt f x) :
  constructor
  · intro h u v d
    apply Subtype.ext; rw [←sub_eq_zero]
-   exact h _ (u-v).property (show differential f x (u.val - v.val) = 0 by
+   exact h _ (u - v).property (show differential f x (u.val - v.val) = 0 by
      rw [map_sub, show differential f x u.val = differential f x v.val from congrArg Subtype.val
        d, sub_self])
  · intro h w l e
@@ -121,7 +123,7 @@ lemma InjectiveDifferential.tangentProjection_eq_zero (h : InjectiveDifferential
     tangentProjection x v = 0 := h _ (tangentSpace_eq.2 (tangentProjection_tangentProjection
       ..)) ((a.differential_project _).trans e)
 lemma InjectiveDifferential.of_leftInverse {M : Ambient Y → Ambient X}
-    (h :∀ v, M (differential f x v) = tangentProjection x v) : InjectiveDifferential f x := by
+    (h : ∀ v, M (differential f x v) = tangentProjection x v) : InjectiveDifferential f x := by
  intro v m b
  rw [←tangentSpace_eq.1 m,←h]
  calc
@@ -129,12 +131,12 @@ lemma InjectiveDifferential.of_leftInverse {M : Ambient Y → Ambient X}
   _ = 0 := (h _).trans (map_zero _)
 
 omit [FiniteDimensional ℝ E] in
-lemma split_left (f:E→ₗ[ℝ] F)(h:Injective f): ∃g:F→L[ℝ] E, ∀ v,g (f v)=v:=by
+lemma split_left (f : E →ₗ[ℝ] F) (h : Injective f) : ∃ g : F →L[ℝ] E, ∀ v, g (f v) = v := by
  obtain ⟨g, e⟩ := f.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.mpr h)
  exact ⟨g.toContinuousLinearMap, LinearMap.congr_fun e⟩
 
 omit [FiniteDimensional ℝ E] in
-lemma split_right (f:E→ₗ[ℝ] F)(h:Surjective f): ∃g:F→L[ℝ] E, ∀ v,f (g v)=v:=by
+lemma split_right (f : E →ₗ[ℝ] F) (h : Surjective f) : ∃ g : F →L[ℝ] E, ∀ v, f (g v) = v := by
  obtain ⟨g, e⟩ := f.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr h)
  exact ⟨g.toContinuousLinearMap, LinearMap.congr_fun e⟩
 
@@ -146,7 +148,7 @@ lemma InjectiveDifferential.split (h : InjectiveDifferential f x) (a : SmoothAt 
  have m : projectTangent (f x) (differential f x v) = a.tangentMap (projectTangent x v) :=
    Subtype.ext <|
     (a.project_differential v).trans (a.differential_project v).symm
- show (g (projectTangent (f x) (differential f x v))).val = _
+ change (g (projectTangent (f x) (differential f x v))).val = _
  rw [m, p]; rfl
 
 lemma SurjectiveDifferential.split (h : SurjectiveDifferential f x) (a : SmoothAt f x) :

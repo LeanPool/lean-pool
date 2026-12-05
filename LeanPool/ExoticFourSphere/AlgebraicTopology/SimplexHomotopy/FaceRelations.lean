@@ -43,27 +43,28 @@ noncomputable section
 variable {Y : Type}
 
 /-- Sends `j : ℕ` to `if j < i then F i j else F i (j+1)`. -/
-def deleteDiagonal (F : ℕ → ℕ → Y) (i : ℕ) := fun j : ℕ => if j < i then F i j else F i (j+1)
+def deleteDiagonal (F : ℕ → ℕ → Y) (i : ℕ) := fun j : ℕ => if j < i then F i j else F i (j + 1)
 -- fill blocks using slot range
 /-- Abbreviation for `o ≤ i ∧ i<o+m`. -/
-abbrev InBlock (o m i : ℕ) := o ≤ i ∧ i<o+m
+abbrev InBlock (o m i : ℕ) := o ≤ i ∧ i < o + m
+/-- The insert block given by `if InBlock o m i then r (i - o) else v i`. -/
 def insertBlock (v : ℕ → Y) (o m : ℕ) (r : ℕ → Y) (i : ℕ) : Y :=
-    if InBlock o m i then r (i-o) else v i
+    if InBlock o m i then r (i - o) else v i
 lemma into_d (v : ℕ → Y) {o m : ℕ} (x : ℕ → Y) {i : ℕ} (h : i < m) : insertBlock v o m x
-    (o+i) = x i := by have k : InBlock o m (o+i) := ⟨by omega, by omega⟩; simp [insertBlock, k]
+    (o + i) = x i := by have k : InBlock o m (o + i) := ⟨by omega, by omega⟩; simp [insertBlock, k]
 lemma insertBlock_of_notMem {v : ℕ → Y} {o m : ℕ} {x : ℕ → Y} {i} (w : ¬ InBlock o m i) :
     insertBlock v o m x i = v i := by rw [insertBlock, ite_eq_right w]
 lemma into_e {v : ℕ → Y} {o m : ℕ} {x : ℕ → Y} {i} (w : InBlock o m i) :
-    insertBlock v o m x i = x (i-o) := ite_eq_left w
+    insertBlock v o m x i = x (i - o) := ite_eq_left w
 structure ShellRelation (Y : Type) (k : ℕ) where
  /-- Z of `ShellRelation`, of type `Y`. -/
  z : Y
  /-- R of `ShellRelation`, of type `(ℕ → Y) → Prop`. -/
  R : (ℕ → Y) → Prop
- congr {x y} (r : ∀ i<k, x i = y i) : R x ↔ R y
- fill (x) (v : ℕ) (h : v<k) : ∃! y : Y, R (Function.update x v y)
+ congr {x y} (r : ∀ i < k, x i = y i) : R x ↔ R y
+ fill (x) (v : ℕ) (h : v < k) : ∃! y : Y, R (Function.update x v y)
  zero_relation : R (fun _ => z)
- adjacent_equal (i : ℕ) (k : i+2 ≤ k) (f : Y) : R (insertBlock (fun _ => z) i 2 (fun _ => f))
+ adjacent_equal (i : ℕ) (k : i + 2 ≤ k) (f : Y) : R (insertBlock (fun _ => z) i 2 (fun _ => f))
  shell_condition (f : ℕ → ℕ → Y) (u : ∀ i,∀ j, i ≤ k → j ≤ k → f i j = f j i) (i : ℕ) (b : i
    ≤ k) (h : ∀ j ≤ k, i ≠ j → R (deleteDiagonal f j)) : R (deleteDiagonal f i)
 namespace ShellRelation
@@ -76,10 +77,10 @@ variable (b : ℕ → ℕ → Y) (v : ℕ → Y) (m h o : ℕ)
 -- m+1 rows; h,h+1 to be large rows. `part` puts whole offset matrix in, Outside are all
 -- connected only to h,h+1 and both entries same context. Need neighbor receding.
 /-- Partial array defined by `if InBlock o (m+1) i then`. -/
-def partialArray (i j : ℕ) : Y := if InBlock o (m+1) i then
-    if InBlock o (m+1) j then b (i-o) (j-o) else if InBlock (o+h) 2 i then v (if j< i then j
-      else j-1) else p.z
-    else if InBlock o (m+1) j then if InBlock (o+h) 2 j then v (if i< j then i else i-1) else
+def partialArray (i j : ℕ) : Y := if InBlock o (m + 1) i then
+    if InBlock o (m + 1) j then b (i - o) (j - o) else if InBlock (o + h) 2 i then v (if j< i then j
+      else j - 1) else p.z
+    else if InBlock o (m + 1) j then if InBlock (o + h) 2 j then v (if i< j then i else i - 1) else
       p.z else p.z
 local notation "Y₀" => partialArray p b v m h o
 lemma symmetric_partialArray (u : ∀ i ≤ m, ∀ j ≤ m, b i j = b j i) i j : Y₀ i j = Y₀ j i := by
@@ -87,7 +88,7 @@ lemma symmetric_partialArray (u : ∀ i ≤ m, ∀ j ≤ m, b i j = b j i) i j :
 -- inside rows reading equals stuffing whole
 def insertedRow (i : ℕ) := insertBlock (if InBlock h 2 i then v else p.zero) o m (deleteDiagonal
   b i)
-lemma into_b (i j : ℕ) (t : i ≤ m) : deleteDiagonal Y₀ (o+i) j = insertedRow p b v m h o i j := by
+lemma into_b (i j : ℕ) (t : i ≤ m) : deleteDiagonal Y₀ (o + i) j = insertedRow p b v m h o i j := by
   have k : InBlock o (m + 1) (o + i) := ⟨by omega, by omega⟩
   have K : InBlock (o + h) 2 (o + i) ↔ InBlock h 2 i := by
     unfold InBlock
@@ -104,10 +105,10 @@ lemma into_b (i j : ℕ) (t : i ≤ m) : deleteDiagonal Y₀ (o+i) j = insertedR
   · rw [ite_eq_right t, partialArray, ite_eq_left k, ite_eq_right (by unfold InBlock at *; omega)]
     split_ifs <;> (try rfl) <;> (unfold InBlock at *; omega)
 /-- Updated index defined by `if i<o then o+h-1 else o+h`. -/
-def updatedIndex (i : ℕ) := if i<o then o+h-1 else o+h
-def adjacentRow (i : ℕ) := insertBlock p.zero (updatedIndex h o i) 2 (fun _=>v (if i<o then i
-  else i-1))
-lemma off_b (i j : ℕ) (w : h < m) (t : ¬ InBlock o (m+1) i) :
+def updatedIndex (i : ℕ) := if i < o then o + h - 1 else o + h
+def adjacentRow (i : ℕ) := insertBlock p.zero (updatedIndex h o i) 2 (fun _=>v (if i < o then i
+  else i - 1))
+lemma off_b (i j : ℕ) (w : h < m) (t : ¬ InBlock o (m + 1) i) :
     deleteDiagonal Y₀ i j = adjacentRow p v h o i j := by
  unfold deleteDiagonal partialArray adjacentRow updatedIndex insertBlock; split_ifs <;> (try
    rfl) <;> unfold InBlock at * <;> omega
@@ -117,10 +118,10 @@ lemma relation_insert_adjacent (u : ∀ i ≤ m, ∀ j ≤ m, b i j = b j i) (q 
     (insertedRow p b v m h o i) := by
  apply (p.congr (fun j _ => into_b p b v m h o i j t)).1; apply p.shell_condition Y₀ (fun i j _
    _ => symmetric_partialArray p b v m h o u i j) _ (by omega); intro x k e; by_cases r
-   : InBlock o (m+1) x
- · obtain ⟨s, t⟩ := r; have a : x-o ≤ m := by omega
-   have l := D (x-o) a (by omega); apply p.congr (x := deleteDiagonal Y₀ x) _ |>.2 l; intro j k;
-     convert into_b p b v m h o (x-o) j a using 2; omega
+   : InBlock o (m + 1) x
+ · obtain ⟨s, t⟩ := r; have a : x - o ≤ m := by omega
+   have l := D (x - o) a (by omega); apply p.congr (x := deleteDiagonal Y₀ x) _ |>.2 l; intro j k;
+     convert into_b p b v m h o (x - o) j a using 2; omega
  apply (p.congr (fun j _ => off_b p b v m h o x j w r)).2; apply p.adjacent_equal; unfold
    updatedIndex InBlock at *; split_ifs <;> omega
 -- abbreviated when all outside block zero

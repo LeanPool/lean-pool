@@ -22,25 +22,32 @@ variable {f : AttachingRegion → Prop} {p : SubdivisionStage f} {U : Set Compac
 
 /-- An itinerary of arbitrarily many windy levels. -/
 structure RefinementSystem (p : SubdivisionStage f) where
+  /-- Stage of `RefinementSystem`, of type `ℕ → SubdivisionStage f`. -/
   stage : ℕ → SubdivisionStage f
   initial : stage 0 = p
-  parent (n) : (stage (n+1)).Index → (stage n).Index
-  refines (n) : (stage n).Refinement (stage (n+1)) (parent n) (1/(n+1))
+  /-- Parent of `RefinementSystem`, of type `(stage (n + 1)).Index → (stage n).Index`. -/
+  parent (n) : (stage (n + 1)).Index → (stage n).Index
+  refines (n) : (stage n).Refinement (stage (n + 1)) (parent n) (1/(n + 1))
 
 namespace RefinementSystem
 
 variable (v : RefinementSystem p)
+/-- Abbreviation for `(v.stage n).cells i`. -/
 abbrev cell (n) (i) := (v.stage n).cells i
+/-- The closure given by `closure (⋃ i, (v.stage i).modelSet)`. -/
 abbrev modelLimit := closure (⋃ i, (v.stage i).modelSet)
+/-- The closure given by `closure (⋃ i, (v.stage i).ambientSet)`. -/
 abbrev ambientLimit := closure (⋃ i, (v.stage i).ambientSet)
+/-- Abbreviation for `⋃ i, (v.stage i).collapseSets`. -/
 abbrev collapseFamily := ⋃ i, (v.stage i).collapseSets
+/-- Abbreviation for `NestedBalls.limit (fun n i => (v.cell n i).ball)`. -/
 abbrev ballLimit := NestedBalls.limit (fun n i => (v.cell n i).ball)
-lemma balls_nested (n) (i : (v.stage (n+1)).Index) : (v.cell (n+1) i).ball ⊆ interior
+lemma balls_nested (n) (i : (v.stage (n + 1)).Index) : (v.cell (n + 1) i).ball ⊆ interior
     (v.cell n (v.parent n i)).ball :=
   (v.refines n).balls_nested i |>.trans (interior_mono ((v.cell _ _).region_subset.trans
     interior_subset))
-lemma regions_nested (n) (i : (v.stage (n+1)).Index) :
-    (v.cell (n+1) i).region.carrier ⊆ interior (v.cell n (v.parent n i)).region.carrier :=
+lemma regions_nested (n) (i : (v.stage (n + 1)).Index) :
+    (v.cell (n + 1) i).region.carrier ⊆ interior (v.cell n (v.parent n i)).region.carrier :=
   ((v.cell _ _).region_subset.trans interior_subset).trans ((v.refines n).balls_nested _)
 
 lemma interiors_antitone : Antitone (fun n => (v.stage n).regionInteriors) :=
@@ -49,18 +56,18 @@ lemma interiors_antitone : Antitone (fun n => (v.stage n).regionInteriors) :=
     interior ((v.stage n).cells i).region.carrier) (v.parent n i))))
 
 lemma geometric_height_bound (q) (m : ∀ i, ((v.cell 1 i).I).length ≤ q) (n)
-    (i : (v.stage (n+1)).Index) :
-    (v.cell (n+1) i).I.length ≤ (3/4)^n*q := by
+    (i : (v.stage (n + 1)).Index) :
+    (v.cell (n + 1) i).I.length ≤ (3/4)^n*q := by
   induction n with
   | zero => rw [pow_zero, one_mul]; exact m i
   | succ n ih =>
     rw [pow_succ', mul_assoc]
-    exact le_trans ((v.refines (n+1)).height_bound i (v.refines n).split)
+    exact le_trans ((v.refines (n + 1)).height_bound i (v.refines n).split)
       (mul_le_mul_of_nonneg_left (ih (v.parent _ i)) (by norm_num))
 
-theorem small {b : ℕ→ Prop} (p : ∀ᶠ i in atTop,b (i+1)) : ∀ᶠ i in atTop,b i := by
+theorem small {b : ℕ→ Prop} (p : ∀ᶠ i in atTop,b (i + 1)) : ∀ᶠ i in atTop,b i := by
   obtain ⟨i, h⟩ := eventually_atTop.mp p
-  filter_upwards [eventually_ge_atTop (i+1)] with j x
+  filter_upwards [eventually_ge_atTop (i + 1)] with j x
   rcases j with _|j; omega; exact h _ (by omega)
 theorem eventually_reciprocal_lt (ε:ℝ) (h : 0<ε) : ∀ᶠ n : ℕ in atTop, 1 / ((n:ℝ)+1)< ε :=
   tendsto_one_div_add_atTop_nhds_zero_nat.eventually_lt tendsto_const_nhds h
@@ -85,8 +92,8 @@ lemma model_mesh (ε : ℝ) (u : 0<ε) : ∀ᶠ n in atTop, ∀ i, HasSmallImage
     simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (show (0 : ℝ)
       ≤ 3/4 by norm_num) (by norm_num)).mul_const R
   filter_upwards [eventually_reciprocal_lt δ p, i.eventually_lt tendsto_const_nhds p] with n s k i
-  let g := v.cell (n+1) i
-  have b : (v.stage (n+1)).domainBand i ⊆ A 0 := (subset_iUnion _ i).trans (t (Nat.zero_le _))
+  let g := v.cell (n + 1) i
+  have b : (v.stage (n + 1)).domainBand i ⊆ A 0 := (subset_iUnion _ i).trans (t (Nat.zero_le _))
   unfold SubdivisionCell.wholeBand; rw [TorusChart.region_eq]
   rintro _ ⟨x, h, rfl⟩ _ ⟨y, m, rfl⟩
   refine w x (b h) y (b m) (show max (dist x.1 y.1) (dist x.2 y.2)<δ from max_lt
@@ -95,7 +102,7 @@ lemma model_mesh (ε : ℝ) (u : 0<ε) : ∀ᶠ n in atTop, ∀ i, HasSmallImage
     rw [Real.dist_eq]; exact abs_le.mpr (by
       have t : x.2 ∈ g.I.closedInterval := h.2
       have w : y.2 ∈ g.I.closedInterval := m.2
-      change -(g.I.z-_) ≤ _ ∧ _ ≤ g.I.z-_
+      change -(g.I.z - _) ≤ _ ∧ _ ≤ g.I.z - _
       exact ⟨by linarith [t.1, w.2], by linarith [t.2, w.1]⟩)
   exact V.trans_lt ((v.geometric_height_bound R H n i).trans_lt k)
 
@@ -121,7 +128,7 @@ theorem compatibleRefinements : CompatibleRefinements (fun i => (v.stage i).mode
       disjoint n := (v.stage n).disjoint_models
       shrink := v.model_mesh }
     intro n x h; obtain ⟨y, h⟩ := (v.stage n).identification.source_iff.mpr h; exact (v.stage
-      (n+1)).identification.mem_source ((m n).extends_graph.maps h)
+      (n + 1)).identification.mem_source ((m n).extends_graph.maps h)
   refine {
     monotone := monotone_nat_of_le_succ ?_
     closed n i := (v.cell n i).region.compact.isClosed
@@ -132,7 +139,7 @@ theorem compatibleRefinements : CompatibleRefinements (fun i => (v.stage i).mode
     disjoint n := (v.stage n).regions_disjoint
     shrink := fun ε k => ?_ }
   · intro n x h; obtain ⟨y, h⟩ := (v.stage n).identification.target_iff.mpr h; exact (v.stage
-    (n+1)).identification.mem_target ((m n).extends_graph.maps h)
+    (n + 1)).identification.mem_target ((m n).extends_graph.maps h)
   filter_upwards [v.finite_mesh ε k] with n s i
   exact fun x m y t => s i x (interior_subset ((v.cell _ _).region_subset m)) y (interior_subset
     ((v.cell _ _).region_subset t))

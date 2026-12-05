@@ -98,7 +98,7 @@ theorem inner_cliff' : ⟪cliff' x v, w⟫ = -⟪v, cliff x w⟫ := by
 
 theorem cliff'_cliff_add :
     cliff' x (cliff y v) + cliff' y (cliff x v) = (-2 * ⟪x, y⟫) • v := by
-  have h := cliff'_cliff (x+y) v
+  have h := cliff'_cliff (x + y) v
   simp only [norm_add_sq_real, map_add, _root_.add_apply, cliff'_cliff,
     add_smul] at h
   rw [neg_mul, neg_smul]
@@ -106,7 +106,7 @@ theorem cliff'_cliff_add :
 
 theorem cliff_cliff'_add :
     cliff x (cliff' y v) + cliff y (cliff' x v) = (-2 * ⟪x, y⟫) • v := by
-  have h := cliff_cliff' (x+y) v
+  have h := cliff_cliff' (x + y) v
   simp only [norm_add_sq_real, map_add, _root_.add_apply, cliff_cliff',
     add_smul] at h
   rw [neg_mul, neg_smul]

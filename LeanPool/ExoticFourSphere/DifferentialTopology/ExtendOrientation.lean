@@ -24,6 +24,7 @@ variable {X Y E : Type}
  [TopologicalSpace X] [SmoothRetract X] [TopologicalSpace Y] [SmoothRetract Y]
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+/-- The induced sign obtained by composing `b.frameSign (f x) (differential f x ∘L A)`. -/
 def inducedSign (b : Orientation Y E) (f : X → Y) (x : X) (A : E →L[ℝ] Ambient X) :=
    b.frameSign (f x) (differential f x ∘L A)
 
@@ -56,7 +57,7 @@ lemma eventually_inducedSign_eq
      r => ⟨r, r.symm⟩
 
 lemma CountablyParametrized.exists_orientationGerm {k} (t : CountablyParametrized k K)
-   (small : 1+k<finrank ℝ E)
+   (small : 1 + k < finrank ℝ E)
    (d : HasDimension X (finrank ℝ E))
    (b : Orientation Y E)
    (e : ∀ x, x ∉ K → LocalDiffeoAt f x)
@@ -98,7 +99,7 @@ lemma OrientationGerm.compare
    k)), p.glue v (e z k)]
 
 lemma CountablyParametrized.extends_orientation {k}
-    (t : CountablyParametrized k K) (small : 1+k<finrank ℝ E)
+    (t : CountablyParametrized k K) (small : 1 + k < finrank ℝ E)
     (d : HasDimension X (finrank ℝ E))
     (b : Orientation Y E)
     (e : ∀ x, x ∉ K → LocalDiffeoAt f x) :

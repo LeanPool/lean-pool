@@ -64,7 +64,7 @@ private theorem continuous_matchingDistance (hB : B.Regular ⊤) (hr : B.rotatio
 
 omit [BorelSpace X] [Boundaryless X] in
 private theorem matchingDistance_invariant [hB : Fact (B.Regular ⊤)] (hr : B.rotationBundle = Q)
-    (g : SobolevGaugeGroup B (m+1)) (x : ConfigurationSpace B m) (w
+    (g : SobolevGaugeGroup B (m + 1)) (x : ConfigurationSpace B m) (w
       : TransportValues X SpinGaugeGroup Spinor) :
     s.transportData.matchingDistance (s.out B (configuration ((configurationAction B m).act g
       x))) w =

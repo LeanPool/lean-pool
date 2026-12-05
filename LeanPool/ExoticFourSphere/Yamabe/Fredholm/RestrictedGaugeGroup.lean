@@ -35,13 +35,21 @@ variable (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] (S : GaugeConditio
 
 /-- The open subgroup of Sobolev gauges given by a cut.
 Characterization `mem_cutSubgroup` under `IsOpenGaugeCondition`. -/
-def cutSubgroup : OpenSubgroup (SobolevGaugeGroup B (gaugeOrder+2)) :=
-  @Classical.epsilon (OpenSubgroup _) ⟨⊤⟩ fun H => ∀ g : SobolevGaugeGroup B (gaugeOrder+2),
+def cutSubgroup : OpenSubgroup (SobolevGaugeGroup B (gaugeOrder + 2)) :=
+  @Classical.epsilon (OpenSubgroup _) ⟨⊤⟩ fun H => ∀ g : SobolevGaugeGroup B (gaugeOrder + 2),
     g ∈ H ↔ g.val ∈ S
 
+/--
+The cut configuration action is
+`(configurationAction B (gaugeOrder + 1)).pull (cutSubgroup B S).inclG`.
+-/
 def cutConfigurationAction : AffineAction (cutSubgroup B S) (ConfigurationSpace B (gaugeOrder+1)) :=
-  (configurationAction B (gaugeOrder+1)).pull (cutSubgroup B S).inclG
+  (configurationAction B (gaugeOrder + 1)).pull (cutSubgroup B S).inclG
 
+/--
+The cut output representation is
+`(outputRepresentation B gaugeOrder).pull (cutSubgroup B S).inclG`.
+-/
 def cutOutputRepresentation : SmoothRepresentation (cutSubgroup B S) (OutputSpace B gaugeOrder) :=
   (outputRepresentation B gaugeOrder).pull (cutSubgroup B S).inclG
 
@@ -50,9 +58,9 @@ end
 /-- Sobolev gauge saturation of the chosen smooth solutions. -/
 def sobolevLocus (q : Equation X) (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)]
     (S : GaugeCondition X) (W : Configuration X → Prop) : Set (ConfigurationSpace B
-      (gaugeOrder+1)) :=
+      (gaugeOrder + 1)) :=
   {x | ∃ c, SolutionSet q B c ∧ W c ∧
-    ∃ g, x = (cutConfigurationAction B S).act g (toConfigurationSpace B (gaugeOrder+1) c)}
+    ∃ g, x = (cutConfigurationAction B S).act g (toConfigurationSpace B (gaugeOrder + 1) c)}
 
 end Yamabe.Fredholm
 

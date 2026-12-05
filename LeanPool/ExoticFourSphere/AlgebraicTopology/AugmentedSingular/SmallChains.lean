@@ -33,7 +33,7 @@ namespace SmallChains
 
 def iterateTuples (n : ℕ) : ℕ → (complex k (Δ n)).M n
  | 0 => Tuple.generator vertex
- | t+1 => subdivideTuples (standard n) n (iterateTuples n t)
+ | t + 1 => subdivideTuples (standard n) n (iterateTuples n t)
 lemma iterate_basis (x : Simplex X n) (t : ℕ) : (iterateSubdivision t).f (basis x) =
     (mapChains x).f ((standard n).realize.f (iterateTuples n t (k := k))) := by
  induction t with
@@ -71,7 +71,7 @@ lemma tile_smaller (x : Simplex X n) (u v : Set (Δ n)) (uo : IsOpen u) (vo : Is
    have P : ∀ i, IsOpen (c i) := Bool.rec uo vo
    obtain ⟨δ, E, G⟩ := lebesgue_number_lemma_of_metric isCompact_univ P (fun w _ =>
      (W w).elim (fun h => mem_iUnion.mpr ⟨false, h⟩) (fun h => mem_iUnion.mpr ⟨true, h⟩))
-   refine ((tendsto_pow_atTop_nhds_zero_of_lt_one (meshRatio_pos (n+1)) (meshRatio_lt
+   refine ((tendsto_pow_atTop_nhds_zero_of_lt_one (meshRatio_pos (n + 1)) (meshRatio_lt
      _)).eventually (gt_mem_nhds E)).mono fun t ht => ?_
    rw [iterate_basis]
    apply maps_support (L:=((supportedComplex k A).plus (supportedComplex k B)).S)
@@ -81,7 +81,7 @@ lemma tile_smaller (x : Simplex X n) (u v : Set (Δ n)) (uo : IsOpen u) (vo : Is
      _).realize.f (Tuple.generator d)) ∈ _
    rw [realize_basis, map_basis]
    obtain ⟨j, l⟩ := G (d 0) (mem_univ _)
-   have J (y : Δ (n+1)) : (standard _).κ d y ∈ c j := l (by
+   have J (y : Δ (n + 1)) : (standard _).κ d y ∈ c j := l (by
      rw [mem_ball,←(standard _).map_vertex d 0]
      exact lt_of_le_of_lt (diameter_interpolation (convex_simplexSet ..) h y _) ht)
    cases j

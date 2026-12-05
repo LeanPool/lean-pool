@@ -209,7 +209,7 @@ theorem boundary_exists_band : boundary y < width → ∃ i, y ∈ band i := by
   rintro ⟨i, _, h⟩
   exact ⟨i, h⟩
 
-private lemma labels : j = i ∨ j = i+1 ∨ j = i-1 := by
+private lemma labels : j = i ∨ j = i + 1 ∨ j = i - 1 := by
   revert i j
   decide
 
@@ -222,7 +222,7 @@ theorem fromCuff_half (p t : ℝ) :
 
 private lemma fromCuff_seam (p t : ℝ) (hp : p < width) :
     q j (fromCuff i (p, t)) = -1 ↔
-      j = i+1 ∧ t = 1/4 ∨ j = i-1 ∧ t = -(1/4) := by
+      j = i + 1 ∧ t = 1/4 ∨ j = i - 1 ∧ t = -(1/4) := by
   have md := fromCuff_mem_D i (p, t)
   rw [← toSeam_zero j md]
   constructor
@@ -367,16 +367,16 @@ theorem cuff_side :
 
 theorem cuff_edge :
     |x.1| < width → (cuff i x ∈ edge j ↔
-      j = i+1 ∧ x.2 = ((1/4 - mark i : ℝ) : A) ∨
-      j = i-1 ∧ x.2 = ((-(1/4) - mark i : ℝ) : A)) := by
+      j = i + 1 ∧ x.2 = ((1/4 - mark i : ℝ) : A) ∨
+      j = i - 1 ∧ x.2 = ((-(1/4) - mark i : ℝ) : A)) := by
   obtain ⟨p, a⟩ := x
   obtain ⟨b, t, ht, rfl⟩ := exists_cAngle i a
   intro hx
   rw [cuff_half i b hx ht, panel_edge_iff b (half_subset_W (fromCuff_half i _ _ hx ht)),
     fromCuff_seam i j p t (abs_lt.mp hx).2]
   change _ ↔
-    j = i+1 ∧ (cAngle b i t : A) = cAngle false i (1/4) ∨
-    j = i-1 ∧ (cAngle b i t : A) = cAngle false i (-(1/4))
+    j = i + 1 ∧ (cAngle b i t : A) = cAngle false i (1/4) ∨
+    j = i - 1 ∧ (cAngle b i t : A) = cAngle false i (-(1/4))
   rw [angle_eq i ht (by norm_num), angle_eq i ht (by norm_num)]
   tauto
 
@@ -397,11 +397,11 @@ theorem cuff_panel (p t : ℝ) :
     rw [ha, cuff_half i _ hp hu, ← hr, panel_reflect _ hw (hneg.trans_lt width_pos),
         Bool.not_not]
   rcases le_total (1/4) t with ht | ht
-  · refine across (i+1) _ ?_ (reflect_fromCuff_next i _) (angle_across_plus i b t)
+  · refine across (i + 1) _ ?_ (reflect_fromCuff_next i _) (angle_across_plus i b t)
     rw [toSeam_fromCuff_next, ← not_lt, bd_pos]
     exact not_lt.mpr ht
   rcases le_total (1/4) (-t) with ht' | ht'
-  · refine across (i-1) _ ?_ (reflect_fromCuff_prev i _) ?_
+  · refine across (i - 1) _ ?_ (reflect_fromCuff_prev i _) ?_
     · rw [toSeam_fromCuff_prev, ← not_lt, bd_pos]
       exact not_lt.mpr ht'
     · simpa only [neg_div] using angle_across_minus i b t
@@ -536,12 +536,12 @@ private lemma pt_seamChart (hz : z ∈ seamDomain) :
 private lemma bd_abs (p t : ℝ) : bd |p| t = bd p t := by simp [bd]
 
 theorem depth_seamChart_start :
-    z ∈ seamDomain → depth (i+1) (seamChart i z) = bd z.1 (-z.2) := by
+    z ∈ seamDomain → depth (i + 1) (seamChart i z) = bd z.1 (-z.2) := by
   intro hz
   rw [depth, pt_seamChart i hz, toCuff_fromSeam_next, bd_abs]
 
 theorem depth_seamChart_finish :
-    z ∈ seamDomain → depth (i-1) (seamChart i z) = bd z.1 z.2 := by
+    z ∈ seamDomain → depth (i - 1) (seamChart i z) = bd z.1 z.2 := by
   intro hz
   rw [depth, pt_seamChart i hz, toCuff_fromSeam_prev, bd_abs, neg_neg]
 
@@ -592,11 +592,11 @@ private lemma panel_cuff_iff {u : B} (hu : u ∈ W) (hx : |x.1| < width) :
 
 theorem seamChart_eq_cuff_start :
     z ∈ seamDomain → |x.1| < width →
-    (seamChart i z = cuff (i+1) x ↔
-       x.1 = bd z.1 (-z.2) ∧ x.2 = ((-(1/4) - dev z.1 x.1 - mark (i+1) : ℝ) : A)) := by
+    (seamChart i z = cuff (i + 1) x ↔
+       x.1 = bd z.1 (-z.2) ∧ x.2 = ((-(1/4) - dev z.1 x.1 - mark (i + 1) : ℝ) : A)) := by
   intro hz hx
-  rw [seamChart, panel_cuff_iff (i+1) (fromSeam_mem i hz) hx]
-  have ht := toSeam_fromCuff_prev (i+1) (toCuff (i+1) (fromSeam i (-z)))
+  rw [seamChart, panel_cuff_iff (i + 1) (fromSeam_mem i hz) hx]
+  have ht := toSeam_fromCuff_prev (i + 1) (toCuff (i + 1) (fromSeam i (-z)))
   rw [add_sub_cancel_right, fromCuff_toCuff _ (fromSeam_mem_D _ _), toSeam_fromSeam,
     Prod.fst_neg, eq_comm,
       bd_eq_iff, neg_div, Real.arsinh_neg, neg_div, sub_neg_eq_add,
@@ -606,11 +606,11 @@ theorem seamChart_eq_cuff_start :
 
 theorem seamChart_eq_cuff_finish :
     z ∈ seamDomain → |x.1| < width →
-    (seamChart i z = cuff (i-1) x ↔
-       x.1 = bd z.1 z.2 ∧ x.2 = ((1/4 + dev z.1 x.1 - mark (i-1) : ℝ) : A)) := by
+    (seamChart i z = cuff (i - 1) x ↔
+       x.1 = bd z.1 z.2 ∧ x.2 = ((1/4 + dev z.1 x.1 - mark (i - 1) : ℝ) : A)) := by
   intro hz hx
-  rw [seamChart, panel_cuff_iff (i-1) (fromSeam_mem i hz) hx]
-  have ht := toSeam_fromCuff_next (i-1) (toCuff (i-1) (fromSeam i (-z)))
+  rw [seamChart, panel_cuff_iff (i - 1) (fromSeam_mem i hz) hx]
+  have ht := toSeam_fromCuff_next (i - 1) (toCuff (i - 1) (fromSeam i (-z)))
   rw [sub_add_cancel, fromCuff_toCuff _ (fromSeam_mem_D _ _), toSeam_fromSeam, Prod.fst_neg,
     eq_comm,
       bd_eq_iff, neg_div, Real.arsinh_neg, neg_div, sub_neg_eq_add] at ht
@@ -692,7 +692,13 @@ theorem map_cuff : |x.1| < width → (𝓝 x).map (cuff i) = 𝓝 (cuff i x) := 
     cases b
     · exact isOpenMap_sub_right _
     · exact (isOpenMap_sub_right _).comp (isOpenMap_sub_left _)
-  have hc : Continuous (cAngle b i) := by unfold cAngle; cases b <;> simp <;> fun_prop
+  have hc : Continuous (cAngle b i) := by
+    unfold cAngle
+    cases b
+    · simp only [Bool.false_eq_true, ↓reduceIte]
+      fun_prop
+    · simp only [↓reduceIte, one_div]
+      fun_prop
   have he : cuff i ∘ (fun w : B => (w.1, (cAngle b i w.2 : A))) =ᶠ[𝓝 (p, t)] panel b ∘ fromCuff i :=
     cuff_panel_local i b _ hp ht
   have md := fromCuff_mem_D i (p, t)

@@ -130,6 +130,7 @@ public theorem metricRaw_top :
     (inferInstance : TopologicalSpace (G ⧸ K)) = (metricRaw K).toUniformSpace.toTopologicalSpace :=
   by rfl
 
+/-- The metric is `(metricRaw K).replaceTopology (metricRaw_top K)`. -/
 @[expose, reducible] public def metric : MetricSpace (G ⧸ K) :=
   (metricRaw K).replaceTopology (metricRaw_top K)
 
@@ -144,6 +145,7 @@ namespace Yamabe.Monopole.FiniteQuotient
 
 variable {G : Type} [Group G]
 
+/-- The is sign with `sq`, `commute`. -/
 structure IsSign (a : G) : Prop where
   sq : a * a = 1
   commute : ∀ b, a * b = b * a

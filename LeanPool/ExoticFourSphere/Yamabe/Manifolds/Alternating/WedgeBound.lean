@@ -32,8 +32,8 @@ variable {E F G U V W : Type*}
 lemma wedge_bound_on (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n)
     {S : Set E} {c : ℝ}
     (h : ∀ x y, (∀ i, x i ∈ S) → (∀ i, y i ∈ S) → ‖B (a x) (b y)‖ ≤ c)
-    (v : Fin (m+n) → E) (hv : ∀ i, v i ∈ S) :
-    ‖wedge B a b v‖ ≤ (m+n).choose m * c := by
+    (v : Fin (m + n) → E) (hv : ∀ i, v i ∈ S) :
+    ‖wedge B a b v‖ ≤ (m + n).choose m * c := by
   induction m generalizing n with
   | zero =>
     rw [wedge_deg0_left, castDegree_apply, map_apply,
@@ -43,11 +43,11 @@ lemma wedge_bound_on (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b 
     induction n with
     | zero =>
       rw [wedge_deg0_right, map_apply, ContinuousLinearMap.flip_apply,
-        Nat.choose_self (m+1), Nat.cast_one, one_mul]
+        Nat.choose_self (m + 1), Nat.cast_one, one_mul]
       exact h _ _ hv (fun i => Fin.elim0 i)
     | succ n jh =>
-      let v' : Fin (m + (n+1)) → E := fun i => v ((i.cast (Nat.succ_add m n).symm).succ)
-      have left : ‖wedge B (contract (v 0) a) b v'‖ ≤ (m + (n+1)).choose m * c := by
+      let v' : Fin (m + (n + 1)) → E := fun i => v ((i.cast (Nat.succ_add m n).symm).succ)
+      have left : ‖wedge B (contract (v 0) a) b v'‖ ≤ (m + (n + 1)).choose m * c := by
         apply ih
         · intro x y hx hy
           rw [contract_apply]
@@ -76,10 +76,10 @@ lemma wedge_bound_on (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b 
       exact le_rfl
 
 lemma wedge_bound (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n)
-    (v : Fin (m+n) → E) {ca cb : ℝ}
-    (ha : ∀ j : Fin m → Fin (m+n), ‖a (fun i => v (j i))‖ ≤ ca)
-    (hb : ∀ j : Fin n → Fin (m+n), ‖b (fun i => v (j i))‖ ≤ cb) :
-    ‖wedge B a b v‖ ≤ (m+n).choose m * ‖B‖ * ca * cb := by
+    (v : Fin (m + n) → E) {ca cb : ℝ}
+    (ha : ∀ j : Fin m → Fin (m + n), ‖a (fun i => v (j i))‖ ≤ ca)
+    (hb : ∀ j : Fin n → Fin (m + n), ‖b (fun i => v (j i))‖ ≤ cb) :
+    ‖wedge B a b v‖ ≤ (m + n).choose m * ‖B‖ * ca * cb := by
   rw [mul_assoc, mul_assoc, ← mul_assoc ‖B‖]
   apply wedge_bound_on _ _ _ _ v (fun i => Set.mem_range_self i)
   intro x y hx hy
@@ -93,10 +93,10 @@ lemma wedge_bound (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : A
   · exact hb _
 
 lemma scalarWedge_bound (a : Alternating E ℝ m) (b : Alternating E V n)
-    (v : Fin (m+n) → E) {ca cb : ℝ}
-    (ha : ∀ j : Fin m → Fin (m+n), ‖a (fun i => v (j i))‖ ≤ ca)
-    (hb : ∀ j : Fin n → Fin (m+n), ‖b (fun i => v (j i))‖ ≤ cb) :
-    ‖scalarWedge a b v‖ ≤ (m+n).choose m * ca * cb := by
+    (v : Fin (m + n) → E) {ca cb : ℝ}
+    (ha : ∀ j : Fin m → Fin (m + n), ‖a (fun i => v (j i))‖ ≤ ca)
+    (hb : ∀ j : Fin n → Fin (m + n), ‖b (fun i => v (j i))‖ ≤ cb) :
+    ‖scalarWedge a b v‖ ≤ (m + n).choose m * ca * cb := by
   have hca : 0 ≤ ca := (norm_nonneg _).trans (ha (Fin.castAdd n))
   have hcb : 0 ≤ cb := (norm_nonneg _).trans (hb (Fin.natAdd m))
   refine (wedge_bound (ContinuousLinearMap.lsmul ℝ ℝ) a b v ha hb).trans ?_

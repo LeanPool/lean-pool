@@ -37,7 +37,7 @@ lemma cycle_of_image_cycle {n x} (h : f.f n x ∈ B.Z n) : x ∈ A.Z n := by
  | succ n => rw [B.cycle_succ_iff,← f.comm] at h; exact s.inj _ (h.trans (map_zero _).symm)
 lemma preimage_cycle (n x) (y : B.M (n + 1)) (hx : f.f n x = B.d n y) : x ∈ A.Z n :=
     s.cycle_of_image_cycle (hx.symm ▸ B.bound_cycle n y)
-lemma image_cycle (n x) (y : B.M (n + 1)) (hx : f.f n x = B.d n y) : g.f _ y ∈ C.Z (n+1) := by
+lemma image_cycle (n x) (y : B.M (n + 1)) (hx : f.f n x = B.d n y) : g.f _ y ∈ C.Z (n + 1) := by
  rw [C.cycle_succ_iff,← g.comm,← hx, s.zero]
 
 def ConnectingRelation (n) (z : C.H (n + 1)) (a : A.H n) := ∃ x y, ∃ (h : f.f n x = B.d n y),
@@ -51,7 +51,7 @@ lemma unique_connecting_class {n z a b} (h : s.ConnectingRelation n z a)
  obtain ⟨x, y, h, rfl, rfl⟩ := h; obtain ⟨x', y', k, e, rfl⟩ := k
  apply (A.class_eq_iff _ _).mpr; rw [C.class_eq_iff] at e; obtain ⟨v, hv⟩ := e; obtain ⟨c, rfl⟩
    := s.sur _ v; rw [← g.comm] at hv
- obtain ⟨w, hw⟩ := (s.exactD (n+1) (y-y'-B.d _ c)).1 (by rw [map_sub, map_sub, hv,
+ obtain ⟨w, hw⟩ := (s.exactD (n + 1) (y - y'-B.d _ c)).1 (by rw [map_sub, map_sub, hv,
    sub_self]); refine ⟨w, s.inj n ?_⟩; rw [f.comm, hw, map_sub, map_sub, B.sq, sub_zero,
    map_sub, h, k]
 /-- Connecting fun defined by `(s.exists_connecting_class n z).choose`. -/
@@ -60,14 +60,14 @@ lemma iff_fly {n z a} : s.connectingFun n z = a ↔ s.ConnectingRelation n z a :
     ⟨fun hh => hh ▸ (s.exists_connecting_class n z).choose_spec, fun e =>
       s.unique_connecting_class (s.exists_connecting_class n z).choose_spec e⟩
 /-- connecting morphism without sign correction; usual homological convention. -/
-def connectingMap (n) : C.H (n+1) →ₗ[R] A.H n where
+def connectingMap (n) : C.H (n + 1) →ₗ[R] A.H n where
  toFun := s.connectingFun n
  map_add' x y := by
    apply s.iff_fly.mpr
    -- keep fly unchanged through substitution
    obtain ⟨c, d, e, v, w⟩ := s.iff_fly.mp (show s.connectingFun n x = _ from rfl); obtain ⟨c',
      d', e', v', w'⟩ := s.iff_fly.mp (show s.connectingFun n y = _ from rfl)
-   refine ⟨c+c', d+d', by rw [map_add, map_add, e, e'],?_,?_⟩
+   refine ⟨c + c', d + d', by rw [map_add, map_add, e, e'],?_,?_⟩
    · rw [v, v',← C.add_cl]; congr 1; exact (map_add ..).symm
    rw [w, w',← A.add_cl]
  map_smul' r x := by
@@ -91,7 +91,7 @@ lemma exact_middle (n) : Exact (f.homologyMap n) (g.homologyMap n) := by
  intro y; constructor
  · obtain ⟨y, v, rfl⟩ := B.exists_representative n y; rw [g.on_cl,
    C.class_eq_zero_iff]; rintro ⟨x, e⟩; obtain ⟨z, rfl⟩ := s.sur _ x; rw [← g.comm] at e
-   obtain ⟨x, h⟩ := (s.exactD n (y-B.d n z)).1 (by rw [map_sub, e, sub_self]); have w
+   obtain ⟨x, h⟩ := (s.exactD n (y - B.d n z)).1 (by rw [map_sub, e, sub_self]); have w
      : x ∈ A.Z n := s.cycle_of_image_cycle (h.symm ▸ (B.Z n).sub_mem v (B.bound_cycle n z));
      refine ⟨_, (f.on_cl w).trans ((B.class_eq_iff _ _).2 ⟨-z,?_⟩)⟩; rw [map_neg, h]; abel
  rintro ⟨x, rfl⟩; obtain ⟨x, h, rfl⟩ := A.exists_representative n x; rw [f.on_cl, g.on_cl,
@@ -100,12 +100,12 @@ lemma connectingMap_image (n x) (h : x ∈ B.Z (n + 1)) : s.connectingMap n (C.c
   = 0 :=
     (s.connectingMap_class (by exact (map_zero (f.f n)).trans ((B.cycle_succ_iff ..).1
       h).symm)).trans (A.cl_zero ..)
-lemma exact_right (n) : Exact (g.homologyMap (n+1)) (s.connectingMap n) := by
+lemma exact_right (n) : Exact (g.homologyMap (n + 1)) (s.connectingMap n) := by
  intro x; constructor
  · intro h; obtain ⟨c, d, e, rfl, v⟩ := s.iff_fly.mp h; rw [eq_comm,
    A.class_eq_zero_iff] at v; obtain ⟨z, rfl⟩ := v
    rw [f.comm] at e -- graph output dependent?
-   have t : (d-f.f (n+1) z) ∈ B.Z (n+1) := by rw [B.cycle_succ_iff, map_sub, e, sub_self]
+   have t : (d - f.f (n + 1) z) ∈ B.Z (n + 1) := by rw [B.cycle_succ_iff, map_sub, e, sub_self]
    refine ⟨_, (g.on_cl t).trans ?_⟩; congr 1; rw [map_sub, s.zero, sub_zero]
  rintro ⟨y, rfl⟩; obtain ⟨c, h, rfl⟩ := B.exists_representative _ y; exact s.connectingMap_image
    n c h
@@ -118,14 +118,14 @@ variable {f' : ChainMap A' B'} {g' : ChainMap B' C'} (t : ShortExact f' g') {a
   : ChainMap A A'} {b : ChainMap B B'}
  {c : ChainMap C C'}
 lemma connecting_natural (k : f'.comp a = b.comp f) (l : g'.comp b = c.comp g) (n : ℕ) :
-     (t.connectingMap n).comp (c.homologyMap (n+1)) = (a.homologyMap n).comp (s.connectingMap n)
+     (t.connectingMap n).comp (c.homologyMap (n + 1)) = (a.homologyMap n).comp (s.connectingMap n)
        := by
  apply LinearMap.ext; intro x; obtain ⟨u, v, e, rfl, _⟩ := s.iff_fly.mp (show s.connectingFun n
    x = _ from rfl)
  simp only [LinearMap.comp_apply, c.on_cl, s.connectingMap_class e, a.on_cl]
  have r {w} : f'.f n (a.f n w) = b.f n (f.f n w) := DFunLike.congr_fun (congrFun (congrArg
    ChainMap.f k) _) _
- have y : f'.f n (a.f n u) = B'.d n (b.f (n+1) v) := by rw [r, e, b.comm]
+ have y : f'.f n (a.f n u) = B'.d n (b.f (n + 1) v) := by rw [r, e, b.comm]
  rw [← t.connectingMap_class y]; congr 2; exact (DFunLike.congr_fun (congrFun (congrArg
    ChainMap.f l) _) v).symm
 include t in
@@ -159,7 +159,7 @@ theorem quasiIso_iff_acyclic : f.IsQuasiIso ↔ ∀ n, Subsingleton (C.H n) := b
  intro v n; constructor
  · apply (LinearMap.injective_iff_eq_zero_of_exact (s.exact_left n)).mpr; apply LinearMap.ext;
    intro x
-   have h : x = 0 := by have := v (n+1); exact Subsingleton.elim ..
+   have h : x = 0 := by have := v (n + 1); exact Subsingleton.elim ..
    rw [h]; simp
  apply (LinearMap.surjective_iff_eq_zero_of_exact (s.exact_middle n)).mpr; have :=
    v n; apply LinearMap.ext; intro x; exact Subsingleton.elim ..

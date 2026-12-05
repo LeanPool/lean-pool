@@ -18,6 +18,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Centered square defined by `rectangle halfInterval halfInterval`. -/
 def centeredSquare := rectangle halfInterval halfInterval
 lemma parameterSquare_eq : centeredSquare = closedBall (0 : coordinatePlane) (1/2) := by
  simpa only[Prod.fst_zero, Prod.snd_zero, zero_sub, zero_add, centeredInterval, centeredSquare,
@@ -31,6 +32,7 @@ lemma square_crossing : PuncturedRectangle (punctureOrigin centeredSquare)
    ⟨by norm_num [halfInterval, openRectangle, Interval.interior], fun _ i => ⟨i.1,
      by simpa using i.2⟩⟩
 
+/-- The transverse square with `continuousOn`, `center_eq`, `avoids`, `smoothAt`, `transverse`. -/
 structure TransverseSquare (W : Set complexTwoSpace) (x : complexTwoSpace)
     (f : coordinatePlane → complexTwoSpace) : Prop where
  continuousOn : ContinuousOn f centeredSquare
@@ -76,7 +78,7 @@ lemma trivialMeridian
  have g := t h
  filter_upwards [self_mem_nhdsWithin, (eventually_le_nhds (show (0
    : ℝ)<1/2 by norm_num)).filter_mono
-    nhdsWithin_le_nhds] with r (b : 0<r) w
+    nhdsWithin_le_nhds] with r (b : 0 < r) w
  obtain ⟨_, _, q⟩ := contour_transportValue l square_crossing r b ((closedBall_subset_closedBall
    w).trans (le_of_eq parameterSquare_eq.symm))
  rw[q] at g
@@ -114,7 +116,7 @@ lemma exists_complement_chart
    {μ : complexTwoSpace → coordinatePlane} (w : SmoothAt f 0)
    (s : SmoothAt μ (f 0))
    (z : μ (f 0) = 0)
-   (p:∀ᶠy in 𝓝 (f 0), y∈W ↔ μ y=0)
+   (p:∀ᶠy in 𝓝 (f 0), y∈W ↔ μ y = 0)
    (t : LocalDiffeoAt (μ ∘ f) 0) :
    ∃ μ, DefiningSubmersion Wᶜ μ (f 0) ∧ LocalDiffeoAt (μ ∘ f) 0 := by
  refine ⟨μ, ⟨s,?_, z, p.mono fun _ e => not_not.trans e⟩, t⟩
@@ -127,7 +129,7 @@ lemma exists_composition_chart {X : Type}[TopologicalSpace X][SmoothRetract X]
    {χ : X → complexTwoSpace}
    {μ : X → coordinatePlane} {e : coordinatePlane → X}
    (c : LocalDiffeoAt χ (e 0))
-   (v:∀ᶠy in 𝓝 (e 0),χ y∈W ↔ μ y=0)
+   (v:∀ᶠy in 𝓝 (e 0),χ y∈W ↔ μ y = 0)
    (w : SmoothAt e 0)
    (s : SmoothAt μ (e 0))
    (z : μ (e 0) = 0)
@@ -143,14 +145,15 @@ lemma exists_composition_chart {X : Type}[TopologicalSpace X][SmoothRetract X]
  exact q.congrNear ((w.continuousAt.eventually u.leftInverseNear).mono (fun _ i => congr_arg μ i))
 
 end TransverseSquare
-def shiftedCircleParam (s : ℝ) := circleParam (1/2+s)
+/-- Shifted circle param defined by `circleParam (1/2 + s)`. -/
+def shiftedCircleParam (s : ℝ) := circleParam (1/2 + s)
 @[simp] lemma windingAt_upper : shiftedCircleParam halfInterval.upperEndpoint = 1
   := by norm_num [shiftedCircleParam, halfInterval]
 @[simp] lemma windingAt_lower : shiftedCircleParam halfInterval.lowerEndpoint = 1
   := by norm_num [shiftedCircleParam, halfInterval]
 @[simp] lemma windingAt_path (t) : shiftedCircleParam (halfInterval.parametrize t)
   = parametrizeCircle t := by
-   rw[shiftedCircleParam, show 1/2+halfInterval.parametrize t = t.val from by unfold
+   rw[shiftedCircleParam, show 1/2 + halfInterval.parametrize t = t.val from by unfold
      halfInterval Interval.parametrize; ring]
    rfl
 

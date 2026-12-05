@@ -53,10 +53,10 @@ instance : Module ℚ (TupleCochain X) := fast_instance%
     (M := X → List X → ℚ) ⟨⟨run, rfl⟩, fun _ _ => rfl⟩ run_injective (fun _ _ => rfl)
 
 @[simp] lemma zero_run (x : X) (l) : (0 : TupleCochain X).run x l = 0 := rfl
-@[simp] lemma add_run (a b : TupleCochain X) (x l) : (a+b).run x l = a.run x l + b.run x l := rfl
+@[simp] lemma add_run (a b : TupleCochain X) (x l) : (a + b).run x l = a.run x l + b.run x l := rfl
 @[simp] lemma neg_run (a : TupleCochain X) (x l) : (-a).run x l = -a.run x l := rfl
 
-@[simp] lemma sub_run (a b : TupleCochain X) (x l) : (a-b).run x l = a.run x l - b.run x l := rfl
+@[simp] lemma sub_run (a b : TupleCochain X) (x l) : (a - b).run x l = a.run x l - b.run x l := rfl
 @[simp] lemma smul_run (r : ℚ) (a : TupleCochain X) (x l) : (r • a).run x l = r * a.run x l := rfl
 
 @[expose] def prepend (x : X) : TupleCochain X →ₗ[ℚ] TupleCochain X where
@@ -84,7 +84,7 @@ instance : Mul (TupleCochain X) := ⟨fun a b => ⟨mulAux a b⟩⟩
 @[simp] lemma S_mul (x : X) (a b : TupleCochain X) :
     prepend x (a*b) = prepend x a * b + a.run x [] • prepend x b := rfl
 
-lemma add_mul' (a b c : TupleCochain X) : (a+b)*c = a*c+b*c := by
+lemma add_mul' (a b c : TupleCochain X) : (a + b)*c = a*c + b*c := by
   ext x l
   induction l generalizing x a b with
   | nil => simp [add_mul]
@@ -92,7 +92,7 @@ lemma add_mul' (a b c : TupleCochain X) : (a+b)*c = a*c+b*c := by
     simp [run_cons, ih, add_smul]
     abel
 
-lemma mul_add' (a b c : TupleCochain X) : a*(b+c)=a*b+a*c := by
+lemma mul_add' (a b c : TupleCochain X) : a*(b + c)=a*b + a*c := by
   ext x l
   induction l generalizing x a with
   | nil => simp [mul_add]
@@ -100,7 +100,7 @@ lemma mul_add' (a b c : TupleCochain X) : a*(b+c)=a*b+a*c := by
     simp [run_cons, ih]
     abel
 
-lemma smul_mul' (r : ℚ) (a b : TupleCochain X) : (r • a)*b=r • (a*b) := by
+lemma smul_mul' (r : ℚ) (a b : TupleCochain X) : (r • a)*b = r • (a*b) := by
   ext x l
   induction l generalizing x a with
   | nil => simp [mul_assoc]
@@ -114,14 +114,14 @@ lemma mul_smul' (r : ℚ) (a b : TupleCochain X) : a*(r • b)=r • (a*b) := by
   | cons y l ih =>
     simp [run_cons, ih, mul_add, mul_left_comm]
 
-lemma zero_mul' (a : TupleCochain X) : 0*a=0 := by
+lemma zero_mul' (a : TupleCochain X) : 0*a = 0 := by
   ext x l
   induction l generalizing x with
   | nil => simp
   | cons y l ih =>
     simp [run_cons, ih]
 
-lemma mul_zero' (a : TupleCochain X) : a*0=0 := by
+lemma mul_zero' (a : TupleCochain X) : a*0 = 0 := by
   ext x l
   induction l generalizing x a with
   | nil => simp
@@ -334,14 +334,14 @@ lemma d_mul (a b : TupleCochain X) : d (a * b) = d a * b + σ a * d b := by
 lemma p_nil (i : ℤ) (a : TupleCochain X) (x) :
     (p i a).run x [] = if i = 0 then a.run x [] else 0 := p_run ..
 
-@[simp] lemma S_p (x : X) (i : ℤ) (a) : prepend x (p i a) = p (i-1) (prepend x a) := by
+@[simp] lemma S_p (x : X) (i : ℤ) (a) : prepend x (p i a) = p (i - 1) (prepend x a) := by
   ext y l; rw [← run_cons, p_run, p_run]
   simp [run_cons, sub_eq_iff_eq_add]
 
 lemma p_one (i : ℤ) : p i (1 : TupleCochain X) = if i = 0 then 1 else 0 := by
   ext x l; split <;> cases l <;> simp_all [run_cons, p_nil]
 
-lemma d_p (i : ℤ) (a : TupleCochain X) : d (p i a) = p (i+1) (d a) := by
+lemma d_p (i : ℤ) (a : TupleCochain X) : d (p i a) = p (i + 1) (d a) := by
   ext x l
   induction l generalizing x i a <;> simp [run_cons, *, p_one, p_nil]
 
@@ -373,7 +373,7 @@ lemma p_neg_index {i : ℤ} (hi : i < 0) (a : TupleCochain X) : p i a = 0 := by
   simp [p_run, show i ≠ l.length by omega]
 
 lemma p_mul_left (i j : ℤ) (a b : TupleCochain X) :
-    p i (p j a * b) = p j a * p (i-j) b := by
+    p i (p j a * b) = p j a * p (i - j) b := by
   ext x l
   induction l generalizing x i j a with
   | nil =>
@@ -383,7 +383,7 @@ lemma p_mul_left (i j : ℤ) (a b : TupleCochain X) :
     by_cases h : j = 0 <;> simp [h]
 
 lemma p_mul_right (i j : ℤ) (a b : TupleCochain X) :
-    p i (a * p j b) = p (i-j) a * p j b := by
+    p i (a * p j b) = p (i - j) a * p j b := by
   ext x l
   induction l generalizing x i a with
   | nil => by_cases h : j = 0 <;> simp [p_nil, h]
@@ -391,6 +391,7 @@ lemma p_mul_right (i j : ℤ) (a b : TupleCochain X) :
     simp [run_cons, ih, p_nil, p_p, sub_right_comm]
     by_cases h : i = j <;> simp [h, sub_eq_zero]
 
+/-- The vanish condition `∀ x ∈ s, ∀ l, (∀ y ∈ l, y ∈ s) → a.run x l = 0`. -/
 @[expose] def vanish (a : TupleCochain X) (s : Set X) : Prop :=
   ∀ x ∈ s, ∀ l, (∀ y ∈ l, y ∈ s) → a.run x l = 0
 

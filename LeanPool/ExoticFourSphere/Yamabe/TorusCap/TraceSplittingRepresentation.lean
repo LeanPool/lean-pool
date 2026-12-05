@@ -55,6 +55,10 @@ theorem projection_parallelInclusion (s : SpectralComponent) (g : CentralizerGro
       = traceGaugeAction.lin (parallelInclusion t g) (projection t s u) :=
   proj_lin _ (parallelInclusion_act_reference t g) s u
 
+/--
+The part rep used in `TangentialTrace`, with type
+`SmoothRepresentation (CentralizerGroup t.roots) (part t s)`.
+-/
 def partRep (s : SpectralComponent) : SmoothRepresentation (CentralizerGroup t.roots) (part t s) :=
   (traceGaugeAction.toSmoothRepresentation.pull (parallelInclusion t)).retract (component t s)
     (part t s).subtypeL
@@ -77,6 +81,7 @@ theorem component_equiv (s : SpectralComponent) (g : CentralizerGroup t.roots) (
   apply Subtype.ext
   rw [coe_component, coe_partRep_lin, coe_component, projection_parallelInclusion]
 
+/-- Abbreviation for `partRep t .positive`. -/
 abbrev posRep : SmoothRepresentation (CentralizerGroup t.roots) (pos t) := partRep t .positive
 
 theorem p_equiv (g : CentralizerGroup t.roots) (u : TangentialTrace) :
@@ -84,6 +89,7 @@ theorem p_equiv (g : CentralizerGroup t.roots) (u : TangentialTrace) :
       = (posRep t).lin g (positiveProjection t u) :=
   component_equiv ..
 
+/-- Abbreviation for `partRep t .negative`. -/
 abbrev negRep : SmoothRepresentation (CentralizerGroup t.roots) (neg t) := partRep t .negative
 
 theorem n_equiv (g : CentralizerGroup t.roots) (u : TangentialTrace) :
@@ -91,6 +97,10 @@ theorem n_equiv (g : CentralizerGroup t.roots) (u : TangentialTrace) :
       = (negRep t).lin g (negativeProjection t u) :=
   component_equiv ..
 
+/--
+The longitudinal rep used in `TangentialTrace`, with type
+`SmoothRepresentation (CentralizerGroup t.roots) (longitudinal t)`.
+-/
 abbrev longitudinalRep : SmoothRepresentation (CentralizerGroup t.roots) (longitudinal t) :=
     partRep t .longitudinal
 

@@ -63,8 +63,8 @@ theorem compact_velocity_sub_sobolevOrbitDerivative (x : ConfigurationSpace B m)
   exact (configurationAction B m).compact_velocity_sub (configurationAction_rep_good B m) _ _
 
 theorem near_principalPair {q : Equation X} (hq : q.RegularBackground B.rotationBundle)
-    (x : ConfigurationSpace B (m+1)) :
-    (Degree.linearization (configurationAction B (m+1)) (monopoleMap B q m)
+    (x : ConfigurationSpace B (m + 1)) :
+    (Degree.linearization (configurationAction B (m + 1)) (monopoleMap B q m)
       x).AgreeModuloCompact (principalPair B q.solderForm A m) :=
   ⟨compact_velocity_sub_sobolevOrbitDerivative hA x, compact_fderiv_Q_sub_Principal B m hq hA x⟩
 
@@ -77,28 +77,28 @@ theorem principalPair_compact :
   let q : Equation X := Equation.ordinary B.rotationBundle θ
   have hB : B.Regular ⊤ := Fact.out
   have hq : q.RegularBackground B.rotationBundle := Equation.good_ordinary hB.rotationBundle hθ
-  have hd : Degree.Equivariant (configurationAction B (m+1)) (outputRepresentation B m)
+  have hd : Degree.Equivariant (configurationAction B (m + 1)) (outputRepresentation B m)
     (monopoleMap B q m) :=
     Q_act B m hq
-  exact (near_principalPair hA hq (0 : ConfigurationSpace B (m+1))).compact (hd.compact
+  exact (near_principalPair hA hq (0 : ConfigurationSpace B (m + 1))).compact (hd.compact
     (outputRepresentation_good B m) 0)
 
 variable [Boundaryless X]
 
 theorem fredholm_row_sobolevOrbitDerivative :
-    (Row B θ A m ∘L sobolevOrbitDerivative B A (m+1)).IsFredholm := by
+    (Row B θ A m ∘L sobolevOrbitDerivative B A (m + 1)).IsFredholm := by
   have hB : B.Regular ⊤ := Fact.out
   rw [row_sobolevOrbitDerivative hB hθ hA]
   exact (gradientSymbol.lap_fredholm m hB hθ (joinedConnection_cSm hB hθ hA)).1
 
 theorem index_row_sobolevOrbitDerivative :
-    (Row B θ A m ∘L sobolevOrbitDerivative B A (m+1)).index = 0 := by
+    (Row B θ A m ∘L sobolevOrbitDerivative B A (m + 1)).index = 0 := by
   have hB : B.Regular ⊤ := Fact.out
   rw [row_sobolevOrbitDerivative hB hθ hA]
   exact (gradientSymbol.lap_fredholm m hB hθ (joinedConnection_cSm hB hθ hA)).2
 
-theorem fredholm_row_velocity (x : ConfigurationSpace B (m+1)) :
-    (Row B θ A m ∘L (configurationAction B (m+1)).velocity x).IsFredholm := by
+theorem fredholm_row_velocity (x : ConfigurationSpace B (m + 1)) :
+    (Row B θ A m ∘L (configurationAction B (m + 1)).velocity x).IsFredholm := by
   refine (fredholm_row_sobolevOrbitDerivative hθ hA).of_compact_sub ?_
   rw [← ContinuousLinearMap.comp_sub]
   exact (compact_velocity_sub_sobolevOrbitDerivative hA x).clm_comp _
@@ -106,7 +106,7 @@ theorem fredholm_row_velocity (x : ConfigurationSpace B (m+1)) :
 omit [Boundaryless X] in
 private theorem quasi_aug :
     (sobolevAugmentedOperator B θ A m).IsQuasiIso (fullDirac B θ A m)
-      (sobolevDomainIdentification B θ (m+1)) (sobolevTargetIdentification B m) :=
+      (sobolevDomainIdentification B θ (m + 1)) (sobolevTargetIdentification B m) :=
   .of_bijective (bijective_sobolevDomainIdentification Fact.out hθ)
     (bijective_sobolevTargetIdentification Fact.out)
     (fun u => DFunLike.congr_fun (full_aug Fact.out hθ hA) u)
@@ -127,7 +127,7 @@ theorem index_principalPair :
     (principalPair B θ A m).index = (fullDirac B θ A m).index := by
   calc
     _ = (sobolevAugmentedOperator B θ A m).index - (Row B θ A m ∘L sobolevOrbitDerivative B A
-      (m+1)).index :=
+      (m + 1)).index :=
       (principalPair_good hθ hA).index_of_row (fredholm_row_sobolevOrbitDerivative hθ hA)
     _ = _ := by rw [index_row_sobolevOrbitDerivative hθ hA, sub_zero]; exact (quasi_aug hθ
       hA).index_eq

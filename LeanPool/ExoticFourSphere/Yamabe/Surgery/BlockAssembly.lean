@@ -206,6 +206,7 @@ namespace Yamabe.Surgery
 
 open Set Filter Topology TopologicalSpace BlockPoint Manifolds
 
+/-- Chosen defined by `blockQuotient_exists.some`. -/
 def BlockQuotient.chosen : BlockQuotient := blockQuotient_exists.some
 
 /-- Smooth manifold obtained by the closed-block identifications. -/

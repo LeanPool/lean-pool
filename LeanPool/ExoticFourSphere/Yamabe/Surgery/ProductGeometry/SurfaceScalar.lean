@@ -32,7 +32,7 @@ lemma hyperV_contDiffAt (h : 0 < p ^ 2 + c ^ 2) : ContDiffAt ℝ ∞ (hyperV c) 
 
 lemma hyperV_deriv (h : 0 < p ^ 2 + c ^ 2) : HasDerivAt (hyperV c) (p * hyperU c p) p := by
   have H := Real.sqrt_pos.mpr h
-  have d : HasDerivAt (fun r : ℝ => r^2+c^2) (2*p) p := by
+  have d : HasDerivAt (fun r : ℝ => r^2 + c^2) (2*p) p := by
     simpa using (hasDerivAt_pow 2 p).add_const (c^2)
   convert! (d.sqrt h.ne').log H.ne' using 1
   unfold hyperU
@@ -40,8 +40,8 @@ lemma hyperV_deriv (h : 0 < p ^ 2 + c ^ 2) : HasDerivAt (hyperV c) (p * hyperU c
   rw [Real.sq_sqrt h.le]
 
 lemma hyperU_deriv (h : 0 < p ^ 2 + c ^ 2) :
-    HasDerivAt (hyperU c) (-(2*p)/(p^2+c^2)^2) p := by
-  have d : HasDerivAt (fun r : ℝ => r^2+c^2) (2*p) p := by
+    HasDerivAt (hyperU c) (-(2*p)/(p^2 + c^2)^2) p := by
+  have d : HasDerivAt (fun r : ℝ => r^2 + c^2) (2*p) p := by
     simpa using (hasDerivAt_pow 2 p).add_const (c^2)
   exact d.inv h.ne'
 
@@ -177,7 +177,7 @@ lemma staticU_pos (hp : p ≠ 0) : 0 < (p^2)⁻¹ + deltaU p := by
   rw [deltaU, d.deriv]
   convert! add_pos_of_pos_of_nonneg
     (add_pos_of_pos_of_nonneg (show 0 < hyperU c₀ p from inv_pos.mpr h)
-      (mul_nonneg (show 0 ≤ 1-cutoff p from sub_nonneg.mpr (Real.smoothTransition.le_one _))
+      (mul_nonneg (show 0 ≤ 1 - cutoff p from sub_nonneg.mpr (Real.smoothTransition.le_one _))
         (show 0 ≤ (p^2)⁻¹ - hyperU c₀ p from sub_nonneg.mpr
           (inv_anti₀ (sq_pos_of_ne_zero hp) (le_add_of_nonneg_right (sq_nonneg _))))))
     (mul_nonneg hcut hgap) using 1

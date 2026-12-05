@@ -24,6 +24,7 @@ namespace Yamabe.Surgery.ToricCorner.ExceptionalProfile
 
 open scoped Matrix ContDiff
 
+/-- Block defined by `MetricCoefficients.pack !![u,0;0,w] t`. -/
 @[expose] def block (u w t : ℝ) : MetricCoefficients := MetricCoefficients.pack !![u,0;0,w] t
 
 theorem block_smooth {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -80,7 +81,7 @@ theorem congr (J : Jet p s t h x y) (e : Filter.EventuallyEq (nhds p) g h) :
    by rw [← J.snd, grad2, grad2, e.fderiv_eq]⟩
 
 theorem add (J : Jet p s t h x y) (K : Jet p s t g u w) :
-    Jet p s t (fun z => h z + g z) (x+u) (y+w) := by
+    Jet p s t (fun z => h z + g z) (x + u) (y + w) := by
   rw [← J.fst, ← J.snd, ← K.fst, ← K.snd]
   refine ⟨J.diff.add K.diff, ?_, ?_⟩ <;>
     simp [grad2, fderiv_fun_add J.diff K.diff, add_mul]
@@ -227,7 +228,7 @@ theorem deriv_ell_tail {z : ℝ} (hz : 1 < |z|) : deriv ell z = 0 := by
 
 theorem inv_U_upper {s : ℝ} (hs : 0 < s) (x : ℝ) :
     s^2 / j (x/s) ≤ 2 * (max |x| s)^2 := by
-  have h : (U s x)⁻¹ ≤ x^2+s^2 := by
+  have h : (U s x)⁻¹ ≤ x^2 + s^2 := by
     simpa using inv_anti₀ (by positivity) (U_lower hs x)
   rw [U, inv_div] at h
   refine h.trans ?_

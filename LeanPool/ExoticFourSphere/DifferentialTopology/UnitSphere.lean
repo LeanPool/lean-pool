@@ -65,8 +65,9 @@ lemma radialDirection_val_smoothAt [Nonempty (unitSphere E)] (p : z ≠ 0) :
  retract := radialDirection
  retract_embed x := by have : Nonempty (unitSphere E) := ⟨x⟩; exact radialDirection_at x
  isEmbedding := IsEmbedding.subtypeVal
- smoothProjection x := by have : Nonempty (unitSphere E) := ⟨x⟩; exact smoothAt_iff.mp
-   (radialDirection_val_smoothAt x.ne)
+ smoothProjection x := by
+   have : Nonempty (unitSphere E) := ⟨x⟩
+   exact smoothAt_iff.mp (radialDirection_val_smoothAt x.ne)
 
 @[fun_prop] lemma SmoothAt.sphere_inclusion (x : unitSphere E) : SmoothAt Subtype.val x
   :=.smooth_embed x
@@ -109,14 +110,14 @@ omit [FiniteDimensional ℝ E]
 lemma norm_fromPolar (p : 0 ≤ q.2) : ‖fromPolar q‖= q.2 := by
  rw [fromPolar, norm_smul, q.1.unit, Real.norm_of_nonneg p, mul_one]
 
-lemma fromPolar_ne (p : 0<q.2) :
+lemma fromPolar_ne (p : 0 < q.2) :
     fromPolar q ≠ 0 := by rw [←norm_pos_iff, norm_fromPolar p.le]; exact p
 
-lemma radialDirection_fromPolar [Nonempty (unitSphere E)] (p : 0<q.2) : radialDirection
+lemma radialDirection_fromPolar [Nonempty (unitSphere E)] (p : 0 < q.2) : radialDirection
     (fromPolar q) = q.1 := by
  apply Subtype.ext
  rw [radialDirection_val (fromPolar_ne p), norm_fromPolar p.le, fromPolar, inv_smul_smul₀ p.ne']
-lemma lift_fromPolar [Nonempty (unitSphere E)] (p : 0<q.2) : toPolar (fromPolar q) = q :=
+lemma lift_fromPolar [Nonempty (unitSphere E)] (p : 0 < q.2) : toPolar (fromPolar q) = q :=
  Prod.ext (radialDirection_fromPolar p) (norm_fromPolar p.le)
 @[simp] lemma scale_radialDirection [Nonempty (unitSphere E)] (u : E)
   : ‖u‖ • (radialDirection u).val = u := by
@@ -126,7 +127,7 @@ lemma lift_fromPolar [Nonempty (unitSphere E)] (p : 0<q.2) : toPolar (fromPolar 
 @[simp] lemma fromPolar_lift [Nonempty (unitSphere E)] (x : E) : fromPolar (toPolar x) = x :=
   scale_radialDirection x
 
-lemma radialDirection_smul [Nonempty (unitSphere E)] {t : ℝ} (h : 0<t) (x : E) :
+lemma radialDirection_smul [Nonempty (unitSphere E)] {t : ℝ} (h : 0 < t) (x : E) :
     radialDirection (t • x) = radialDirection x := by
  by_cases p : x = 0
  · simp[p]
@@ -137,34 +138,34 @@ lemma radialDirection_smul [Nonempty (unitSphere E)] {t : ℝ} (h : 0<t) (x : E)
 
 end Rad
 
-@[fun_prop] lemma SmoothAt.fromPolar_smoothAt (q : unitSphere E×ℝ) : SmoothAt fromPolar q
+@[fun_prop] lemma SmoothAt.fromPolar_smoothAt (q : unitSphere E × ℝ) : SmoothAt fromPolar q
   := by unfold fromPolar; fun_prop
 @[tangent_differential] lemma SmoothAt.fromPolar_smoothAt.differentialRule (q
-  : unitSphere E×ℝ) (v : E×ℝ) :
+  : unitSphere E×ℝ) (v : E × ℝ) :
     differential fromPolar q v = q.2 • tangentProjection q.1 v.1 + v.2 • q.1.val := by
  unfold fromPolar; simp [differentialProc, tangentProjection_eq_id]; rw
    [tangentProjection_tangentProjection]
 @[fun_prop] lemma SmoothAt.toPolar_smoothAt [Nonempty (unitSphere E)] (p : z ≠ 0) :
     SmoothAt toPolar z := .mk (.radialDirection_smoothAt p) (.norm' p)
 
-lemma inverseGerms_fromPolar [Nonempty (unitSphere E)] (p : 0<q.2) :
+lemma inverseGerms_fromPolar [Nonempty (unitSphere E)] (p : 0 < q.2) :
     InverseGerms fromPolar toPolar q := ⟨⟨.fromPolar_smoothAt q,.toPolar_smoothAt (fromPolar_ne p),
      (((continuous_snd.continuousAt.eventually (lt_mem_nhds p))).mono fun _ h => lift_fromPolar h)⟩,
      Eventually.of_forall (fromPolar_lift ·)⟩
 
-lemma localDiffeoAt_fromPolar (p : 0<q.2) :
+lemma localDiffeoAt_fromPolar (p : 0 < q.2) :
     LocalDiffeoAt fromPolar q := by
  have : Nonempty (unitSphere E) := ⟨q.1⟩
  exact (inverseGerms_fromPolar p).localDiffeoAt
 
 omit [FiniteDimensional ℝ E] in
-lemma fromPolar_inj {c : unitSphere E × ℝ} (p : 0<q.2) (t : 0<c.2)
+lemma fromPolar_inj {c : unitSphere E × ℝ} (p : 0 < q.2) (t : 0 < c.2)
     (e : fromPolar q = fromPolar c) : q = c := by
  have : Nonempty (unitSphere E) := ⟨q.1⟩
  rw [←lift_fromPolar p, e, lift_fromPolar t]
 lemma diffeoOn_fromPolar (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] :
-    DiffeoOn fromPolar {x : unitSphere E × ℝ|0<x.2} := ⟨fun _ h => localDiffeoAt_fromPolar h,
+    DiffeoOn fromPolar {x : unitSphere E × ℝ|0 < x.2} := ⟨fun _ h => localDiffeoAt_fromPolar h,
       fun _ a _ b => fromPolar_inj a b⟩
 
 lemma size_unitSphere (x : unitSphere E) : localDim x + 1 = finrank ℝ E := by
@@ -173,7 +174,7 @@ lemma size_unitSphere (x : unitSphere E) : localDim x + 1 = finrank ℝ E := by
 
 lemma height_unitSphere (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] :
-    HasDimension (unitSphere E) (finrank ℝ E-1) := fun x => by rw [←size_unitSphere x,
+    HasDimension (unitSphere E) (finrank ℝ E - 1) := fun x => by rw [←size_unitSphere x,
       Nat.add_sub_cancel]
 
 lemma localDiffeoAt_toPolar [Nonempty (unitSphere E)] (p : z ≠ 0) :

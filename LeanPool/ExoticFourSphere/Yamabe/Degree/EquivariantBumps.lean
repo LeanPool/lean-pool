@@ -163,7 +163,8 @@ public theorem exists_column (ha : a.Regular) (b : SmoothRepresentation G Y)
         (((isCompactOperator_id (E := ℝ)).comp_clm (fderiv ℝ φ z)).clm_comp
           ((ContinuousLinearMap.id ℝ ℝ).smulRight (f z)))
     · rw [(off z hz).fderiv_eq]
-      simp; exact isCompactOperator_zero
+      simp only [fderiv_zero, Pi.zero_apply, FunLike.coe_zero]
+      exact isCompactOperator_zero
 
 end Transversality
 

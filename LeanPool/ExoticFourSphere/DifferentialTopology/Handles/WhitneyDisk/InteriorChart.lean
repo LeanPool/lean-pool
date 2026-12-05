@@ -28,7 +28,7 @@ lemma nullFrameLoop_after_rotation {G : ambientSelfMap}
     (b : DiffeoOn G (lowerNeighborhood U))
     (s : δ<1/4)
     (h : lowerPole ∈ lowerArc r δ)
-    (p : 0<r)
+    (p : 0 < r)
     (g :∀ x, straightenedBoundary r x ∈ rotationChartDomain δ)
     (w :∀ x, straightenedBoundary r x ∈ lowerNeighborhood U) :
     ∃ f : ℝ → unitCircle, SupportedRotation δ f ∧ HasNullFrameLoop (G ∘ localizedRotation δ f ∘
@@ -83,7 +83,7 @@ omit [Finite N] in lemma exists_framedNeighborhood {δ}
      ((diffeoOn_restoreParabola (lowerNeighborhood U)).join (m i) (fun _ x =>
        x.1)).join v.diffeoOn <|
      fun _ x => fun t => x.2 (((j.agreesNear i).self_of_nhdsSet _ x.1).1.mp t)
-  obtain ⟨r, k, t, (w : 0<r)⟩ :=
+  obtain ⟨r, k, t, (w : 0 < r)⟩ :=
     ((lowerPole_in a.radius_pos).and ((truncatedBigon_thin
       (a.isOpen_rotationDomain.mem_nhdsSet.mpr a.subset_rotationDomain)).and
        (eventually_gt_atTop _))).exists

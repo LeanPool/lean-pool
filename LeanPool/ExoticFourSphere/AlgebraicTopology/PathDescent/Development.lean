@@ -139,7 +139,7 @@ lemma IsPartialTransport.extend {D : LocalTransports X ι G} {v : I → G} {a b 
     group
 
 theorem subdivide (γ : Curve X) : ∃ (t : ℕ → I), t 0 = 0 ∧ Monotone t ∧ (∃ n, t n = 1) ∧
-    (∀ n, ∃ i, D.InChart i (part γ (t n) (t (n+1)))) := by
+    (∀ n, ∃ i, D.InChart i (part γ (t n) (t (n + 1)))) := by
   obtain ⟨t, ht, mon, ⟨n, hn⟩, H⟩ := exists_monotone_Icc_subset_open_cover_unitInterval
     (fun i ↦ (D.opens i).preimage γ.continuous) (fun t _ ↦ Set.mem_iUnion.2 (D.cover (γ t)))
   exact ⟨t, ht, mon, ⟨n, hn n le_rfl⟩, fun m => by

@@ -30,17 +30,22 @@ namespace Yamabe.Localization.Seam.SeamRestriction
 open Manifolds Monopole TorusCap TorusCap.Boundary.Collar Set Filter Topology
 open Manifolds.Bundle
 
+/-- Abbreviation for `1`. -/
 abbrev trivialB : Bundle Cyl SpinGaugeGroup := 1
 
+/-- Shadow defined by `(pack (w (0,y))).tan`. -/
 def shadow (w : Configuration Cyl) (y : Tor3) : TangentialFiber := (pack (w (0,y))).tan
 
+/-- Edge defined by `a (0,y)`. -/
 def edge (a : Cyl → SpinGaugeGroup) (y : Tor3) := a (0,y)
 
+/-- Abbreviation for `trivialB.act trivialB a w`. -/
 abbrev adjust (a : Cyl → SpinGaugeGroup) (w : Configuration Cyl) := trivialB.act trivialB a w
 
 abbrev GaugeOnCollar (s : Set Cyl) (n : ℕ∞) (a : Cyl → SpinGaugeGroup) :=
     trivialB.GaugeOn trivialB n a s
 
+/-- The gauge convergence with `sound`, `conv`. -/
 structure GaugeConvergence (s : Set Cyl) (l : Filter ℕ) (w : ℕ → Configuration Cyl)
     (a : ℕ → Cyl → SpinGaugeGroup) (z : Configuration Cyl) : Prop where
   sound : ∀ᶠ i in l, GaugeOnCollar s ⊤ (a i)

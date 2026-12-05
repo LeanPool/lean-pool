@@ -30,12 +30,14 @@ variable {W X Y Z : Type*} [TopologicalSpace W] [TopologicalSpace X] [Topologica
 /-- An arrow representing a path (in general not relatively-based, so endpoints included below). -/
 def pathClass (c : Curve X) : PathClass (c 0) (c 1) := Path.Homotopic.Quotient.mk (asPath c)
 
+/-- The chosen path class used in `PathDescent`, with type `PathClass a b`. -/
 def chosenPathClass [PathConnectedSpace X] (a b : X) : PathClass a b :=
     Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath a b)
 lemma joined_iff_nonempty_pathClass {x y : X} : Joined x y ↔ Nonempty (PathClass x y) :=
   ⟨fun ⟨p⟩ => ⟨Path.Homotopic.Quotient.mk p⟩, fun ⟨a⟩ => (Path.Homotopic.Quotient.mk_surjective
     a).nonempty⟩
 
+/-- The normalized path system constructed in `PathDescent` with result type `PathSystem x`. -/
 def normalizedPathSystem [PathConnectedSpace X] (x : X) : PathSystem x := by
   classical
   exact fun u => if h : u = x then (refl x).cast rfl h else chosenPathClass x u
@@ -93,6 +95,7 @@ lemma rep_refl_eq_id [PathConnectedSpace X] (x : X) :
   apply LoopGroup.ext; simp
 
 variable {A T B}
+/-- The gauge condition `∀ c : Curve X, A.read c = v (c 0) * T.read c * (v (c 1))⁻¹`. -/
 def Gauge (v : X → G) (A T : Transport X G) : Prop := ∀ c : Curve X,
   A.read c = v (c 0) * T.read c * (v (c 1))⁻¹
 

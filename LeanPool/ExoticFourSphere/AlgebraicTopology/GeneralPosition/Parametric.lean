@@ -105,9 +105,9 @@ lemma full_slice (A : J × Θ →L[ℝ] M) (ha : Surjective A)
   intro y
   obtain ⟨⟨x, θ⟩, rfl⟩ := ha y
   obtain ⟨⟨x', θ'⟩, hv, rfl⟩ := h θ
-  refine ⟨x-x', ?_⟩
-  change A (x-x', (0 : Θ)) = _
-  rw [show (x-x', (0 : Θ)) = (x, θ') - (x', θ') from (by simp), map_sub, hv, sub_zero]
+  refine ⟨x - x', ?_⟩
+  change A (x - x', (0 : Θ)) = _
+  rw [show (x - x', (0 : Θ)) = (x, θ') - (x', θ') from (by simp), map_sub, hv, sub_zero]
 
 /-- Local chart proof. Use a single critical set for multiple coincident sheets.
 `hø`: on neighbouring bad points, `g` is the same witness AND those points are
@@ -134,11 +134,11 @@ lemma local_measure {B : Set (J × Θ)} {g : J × Θ → M} {z : J × Θ}
   let q := A.prod p0
   have k : Injective q := by
     intro a b e
-    let m : E := ⟨a-b, by
+    let m : E := ⟨a - b, by
       rw [LinearMap.mem_ker, map_sub, show A a = A b from congrArg Prod.fst e, sub_self]⟩
     have w : m = 0 := by
       rw [← LinearMap.id_apply (R := ℝ) m, ←j0]
-      change p0 (a-b) = _
+      change p0 (a - b) = _
       rw [map_sub, show p0 a = p0 b from congrArg Prod.snd e, sub_self]
     exact sub_eq_zero.mp (congrArg Subtype.val w)
   let c := (LinearEquiv.ofBijective q ⟨k, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank

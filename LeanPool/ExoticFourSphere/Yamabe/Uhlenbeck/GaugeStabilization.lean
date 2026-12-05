@@ -86,7 +86,6 @@ theorem stable_configuration
   let b (p : Param T × X) := u p.2 * k p
   let C := B₁.pull (Prod.snd : Param T × X → X)
   let z' : Configuration (Param T × X) := B.act C b z
-
   -- Compose the stabilization with the given iso; joint gauge change.
   have good (x : X) (hx : x ∈ K) :
       ∀ᶠ p in 𝓝 (t₀, x), B.SmoothBundleMapAt C ⊤ b p ∧ C.SmoothConfigAt ⊤ z' p := by
@@ -98,7 +97,6 @@ theorem stable_configuration
     have gz : C.SmoothConfigAt ⊤ z' (t₀, x) :=
       (hz x hx).act (hB x hx) gc hb
     exact (hb.eventually (hB x hx) gc).and (gz.eventually gc)
-
   -- Restrict to tube and pass to slices.
   obtain ⟨U, hU, hKU, ht⟩ := FilterLimit.exists_eventually_forall_of_isCompact hK good
   obtain ⟨V, hgood, hV, htv⟩ := mem_nhds_iff.mp ht

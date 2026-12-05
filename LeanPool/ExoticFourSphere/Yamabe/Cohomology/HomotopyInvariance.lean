@@ -26,9 +26,9 @@ open unitInterval
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 private lemma slant_germ {a b : TupleCochain (I × X)} {x : X}
-    (h : ∀ t, TupleCochain.GermEq (t,x) a b) :
+    (h : ∀ t, TupleCochain.GermEq (t, x) a b) :
     TupleCochain.GermEq x (TupleCochain.slant a) (TupleCochain.slant b) := by
-  have ha (t : I) : ∃ s ∈ nhds (t,x), (a-b).vanish s := by
+  have ha (t : I) : ∃ s ∈ nhds (t,x), (a - b).vanish s := by
     obtain ⟨s, hs, hh⟩ := h t
     exact ⟨s, hs, fun y hy l hl => sub_eq_zero.mpr (TupleCochain.agrees_iff.mp hh y hy l hl)⟩
   obtain ⟨s,hs,hh⟩ := TupleCochain.vanish_slant_nhds ha
@@ -55,11 +55,11 @@ theorem d_slant (a : cochainComplex (I × X)) :
   rfl
 
 theorem p_slant (n : ℤ) (a : cochainComplex (I × X)) :
-    (cochainComplex X).p n (slant a) = slant ((cochainComplex _).p (n+1) a) := by
+    (cochainComplex X).p n (slant a) = slant ((cochainComplex _).p (n + 1) a) := by
   induction a using cochainComplex.induction with | of a =>
   rw [slant_of, p_of, p_of, slant_of, TupleCochain.slant_p, add_sub_cancel_right]
 
-theorem pull_slant (f : C(X,Y)) (a : cochainComplex (I × Y)) :
+theorem pull_slant (f : C(X, Y)) (a : cochainComplex (I × Y)) :
     pull f (slant a) = slant (pull (.prodMap (.id I) f) a) := by
   induction a using cochainComplex.induction with | of a =>
   rw [slant_of, pull_of, pull_of, slant_of, TupleCochain.pull_slant]
@@ -71,7 +71,7 @@ theorem pull_slant (f : C(X,Y)) (a : cochainComplex (I × Y)) :
   change of (TupleCochain.slant (TupleCochain.pull Prod.snd a)) = 0
   rw [TupleCochain.slant_pull_snd, map_zero]
 
-theorem d_slant_pull {f g : C(X,Y)} (F : f.Homotopy g) (a : cochainComplex Y) :
+theorem d_slant_pull {f g : C(X, Y)} (F : f.Homotopy g) (a : cochainComplex Y) :
     (cochainComplex X).d (slant (pull F.toContinuousMap a)) +
       slant (pull F.toContinuousMap ((cochainComplex Y).d a)) = pull g a - pull f a := by
   rw [← d_pull, d_slant, ← pull_comp, ← pull_comp]
@@ -85,10 +85,10 @@ end cochainComplex
 
 theorem RationalComplex.HasDegree.slant {n : ℤ} {a : cochainComplex (I × X)}
     (ha : (cochainComplex _).HasDegree n a) :
-    (cochainComplex X).HasDegree (n-1) (cochainComplex.slant a) := by
+    (cochainComplex X).HasDegree (n - 1) (cochainComplex.slant a) := by
   rw [RationalComplex.HasDegree, cochainComplex.p_slant, sub_add_cancel, ha.eq]
 
-theorem GermEq.slant {x : X} {a b : cochainComplex (I × X)} (h : ∀ t, GermEq (t,x) a b) :
+theorem GermEq.slant {x : X} {a b : cochainComplex (I × X)} (h : ∀ t, GermEq (t, x) a b) :
     GermEq x (cochainComplex.slant a) (cochainComplex.slant b) := by
   induction a using cochainComplex.induction with | of a =>
   induction b using cochainComplex.induction with | of b =>
@@ -103,7 +103,7 @@ theorem cochainComplex.supp_slant (a : cochainComplex (I × X)) : supp
 
 namespace H
 
-theorem pull_homotopic {f g : C(X,Y)} (h : f.Homotopic g) (a : H Y) :
+theorem pull_homotopic {f g : C(X, Y)} (h : f.Homotopic g) (a : H Y) :
     pull f a = pull g a := by
   obtain ⟨F⟩ := h
   obtain ⟨a, ha, rfl⟩ := (cochainComplex Y).cl_surjective a

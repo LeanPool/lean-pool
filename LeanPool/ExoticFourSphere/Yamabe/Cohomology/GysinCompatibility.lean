@@ -119,7 +119,7 @@ private def pair (t : TraceAtlas D X) : cochainComplex X →ₗ[ℚ] cochainComp
     map_add' := by intros; rw [add_mul, map_add]
     map_smul' := by intros; rw [smul_mul_assoc, map_smul]; rfl }
   map_add' u v := LinearMap.ext (fun a => by
-    change t.trace (a * (u+v)) = t.trace (a*u) + t.trace (a*v)
+    change t.trace (a * (u + v)) = t.trace (a*u) + t.trace (a*v)
     rw [mul_add, map_add])
   map_smul' q v := LinearMap.ext (fun a => by
     change t.trace (a * (q • v)) = q • t.trace (a * v)
@@ -240,6 +240,7 @@ variable {X : Type*} [TopologicalSpace X] [MetrizableSpace X]
   {D' : ℤ} {u : TraceAtlas D' Y}
   (i : C(X,Y)) (g : C(Y,E))
 
+/-- The good lift with `disjoint`, `compact`, `range`. -/
 structure GoodLift (b : cochainComplex Y) : Prop where
   disjoint : Disjoint (supp ((cochainComplex Y).d b)) (g ⁻¹' {0})
   compact : IsCompact (supp b ∩ g ⁻¹' {0})
@@ -259,8 +260,8 @@ lemma zero : GoodLift i g 0 :=
 variable {i g} {a b : cochainComplex Y}
 
 omit [MetrizableSpace X] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetrizableSpace Y] in
-lemma add (ha : GoodLift i g a) (hb : GoodLift i g b) : GoodLift i g (a+b) := by
-  have hs : supp (a+b) ∩ g ⁻¹' {0} ⊆ supp a ∩ g ⁻¹' {0} ∪ supp b ∩ g ⁻¹' {0} := by
+lemma add (ha : GoodLift i g a) (hb : GoodLift i g b) : GoodLift i g (a + b) := by
+  have hs : supp (a + b) ∩ g ⁻¹' {0} ⊆ supp a ∩ g ⁻¹' {0} ∪ supp b ∩ g ⁻¹' {0} := by
     rw [← union_inter_distrib_right]
     exact inter_subset_inter (supp_add ..) subset_rfl
   refine ⟨?_, (ha.compact.union hb.compact).of_isClosed_subset (isClosed_meet ..) hs,
@@ -281,7 +282,7 @@ lemma smul (ha : GoodLift i g a) (q : ℚ) : GoodLift i g (q • a) :=
   ha.mono_supp (supp_smul ..) (by rw [map_smul]; exact supp_smul ..)
 
 omit [MetrizableSpace X] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetrizableSpace Y] in
-lemma sub (ha : GoodLift i g a) (hb : GoodLift i g b) : GoodLift i g (a-b) := by
+lemma sub (ha : GoodLift i g a) (hb : GoodLift i g b) : GoodLift i g (a - b) := by
   simpa [sub_eq_add_neg] using ha.add (hb.smul (-1))
 
 omit [MetrizableSpace X] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetrizableSpace Y] in
@@ -299,6 +300,7 @@ lemma closed_pull (hb : GoodLift i g b) (h : t.ProductCharts u i g o) :
 
 end GoodLift
 
+/-- Fiber incl defined by `⟨_, continuous_subtype_val⟩`. -/
 @[expose] def fiberIncl : C(↥(g ⁻¹' ({0} : Set E)), Y) := ⟨_, continuous_subtype_val⟩
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetrizableSpace Y] in
@@ -536,8 +538,8 @@ private def transported (t : TraceAtlas D X) (u : TraceAtlas D' Y)
   zero_mem' := ⟨0, GoodLift.zero .., by simp, 0, compactSupport.zero, by simp⟩
   add_mem' := by
     rintro a a' ⟨b, hb, ht, p, hp, he⟩ ⟨b', hb', ht', p', hp', he'⟩
-    exact ⟨b+b', hb.add hb', by rw [add_mul, map_add, map_add, ht, ht'],
-      p+p', hp.add hp', by rw [map_add, he, he', map_add, add_sub_add_comm]⟩
+    exact ⟨b + b', hb.add hb', by rw [add_mul, map_add, map_add, ht, ht'],
+      p + p', hp.add hp', by rw [map_add, he, he', map_add, add_sub_add_comm]⟩
   smul_mem' := by
     rintro q a ⟨b, hb, ht, p, hp, he⟩
     exact ⟨q • b, hb.smul q, by rw [smul_mul_assoc, map_smul, map_smul, ht],

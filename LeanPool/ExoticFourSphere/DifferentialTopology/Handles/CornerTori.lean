@@ -19,6 +19,7 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 variable {V : Set complexTwoSpace} {I : Type}[Finite I]
+/-- Collar union defined by `⋃i, (a i).support`. -/
 def collarUnion (a : I → Collar V) : Set complexTwoSpace :=⋃i, (a i).support
 
 /-- Conditions on the ambient open set and the family of attaching collars. -/
@@ -37,6 +38,7 @@ variable {a : I → Collar V}
 
 namespace TowerFamily
 variable {G : TowerFamily I V}
+/-- The condition `∀ i, (G i).collar = a i`. -/
 def HasCollars (G : TowerFamily I V) (a : I → Collar V) : Prop :=∀ i, (G i).collar = a i
 omit [Finite I] in lemma HasCollars.collarUnion_subset (u : G.HasCollars a)
   : collarUnion a ⊆ G.support := iUnion_mono fun i => u i ▸ (G i).collarAgreement
@@ -71,6 +73,7 @@ lemma HasCollars.exists_terminalDisks_with_meridian_lifts (u : G.HasCollars a)
       fun _ n => or_iff_left n
  exact a.trivialMeridian p.openDomain a.inessentialNeighborhood.subset_ambient
 
+/-- Empty obstacles defined by `{∅}`. -/
 def emptyObstacles : Set (Set complexTwoSpace) := {∅}
 lemma TerminalDisks.supportConditions_cappedSupport (p : G.TerminalDisks d) (o : IsOpen V) :
     SupportConditions V (G.cappedSupport d) emptyObstacles :=

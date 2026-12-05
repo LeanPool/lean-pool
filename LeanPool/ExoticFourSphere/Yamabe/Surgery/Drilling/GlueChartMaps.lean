@@ -20,6 +20,7 @@ namespace Yamabe.Surgery.Drilling
 
 open Manifolds TorusCap
 
+/-- The chart compatibility with `cornerChart`, `right`, `tube`. -/
 structure ChartCompatibility (s : PairedFillings) (c : AmbientCapPoint → s.filling .old)
   : Prop where
   cornerChart : CornerChart 10 c

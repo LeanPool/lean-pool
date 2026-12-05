@@ -24,7 +24,7 @@ def signedValue : ℝ → Bool → ℝ := fun x =>
 
 @[simp] lemma signedValue_true (x) : signedValue x true = x := rfl
 @[simp] lemma signedValue_false (x) : signedValue x false =-x := rfl
-lemma signedValue_pos_eq {x y} {u v : Bool} (s : 0<x) (t : 0<y)
+lemma signedValue_pos_eq {x y} {u v : Bool} (s : 0 < x) (t : 0 < y)
     (e : signedValue x u = signedValue y v) : x = y ∧ u = v := by
  cases u<;>cases v<;>simp at *<;>linarith
 
@@ -52,7 +52,7 @@ lemma disjointCopies_of_disjoint_translates {x : ℝ → complexTwoSpace}
  obtain ⟨d, b, w⟩ := exists_distinct_representatives (s := (univ
    : Set J)) finite_univ (fun _ _ => m) finite_empty
  have p j : d j ∈ U := (w j trivial).1.1.1
- have n j : 0<d j := pos (p j)
+ have n j : 0 < d j := pos (p j)
  refine ⟨fun i => signedValue (d i.1) i.2, x ∘ d, L ∘ d,
     ⟨fun _ => l _ (p _), fun i j n => a (p _) (p _) (fun w => n (b trivial trivial w)),
      fun _ _ => f _ (p _) _, fun j i n => k _ (p _) _ (p _) (fun w => n (b trivial trivial w))⟩,
@@ -104,6 +104,7 @@ lemma MeridianNeighborhood.meridianNeighborhood_of_extension {c : unitCircle →
 
 /-- Cylinder notation. -/
 def cylinderOver (I : Set ℝ) : Set (unitCircle×ℝ) := univ ×ˢ I
+/-- Sends `v` to `c (v, t)`. -/
 def circleAtHeight (c : unitCircle×ℝ → complexTwoSpace) (t : ℝ) : circleMap := fun v => c (v, t)
 lemma compact_band (a b : ℝ) : IsCompact (cylinderOver (Icc a b)) :=
   isCompact_univ.prod isCompact_Icc
@@ -114,7 +115,7 @@ lemma mapsTo_band {X : Type}[TopologicalSpace X] {K : Set X} {a b : ℝ}
    (h : ContinuousOn f K) (i : ContinuousOn g K)
    (m : MapsTo f K (Icc a b)) (n : MapsTo g K (Icc a b)) :
    HomotopicOn (fun x => (u x, f x)) (fun x => (u x, g x)) K (cylinderOver (Icc a b)) := by
- refine HomotopicOn.intro (fun z => (u z.2, f z.2 + z.1*(g z.2-f z.2))) ?_
+ refine HomotopicOn.intro (fun z => (u z.2, f z.2 + z.1*(g z.2 - f z.2))) ?_
     (fun _ l => ⟨trivial, (convex_Icc _ _).add_smul_sub_mem (m l.2) (n l.2) l.1⟩)
     (by intro; simp)
     (by intro; simp)

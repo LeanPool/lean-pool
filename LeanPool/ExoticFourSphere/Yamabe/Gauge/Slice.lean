@@ -43,7 +43,7 @@ theorem implicit_gauge {B : E →L[ℝ] F} {s : F →L[ℝ] Lie G}
     (h : B ∘L a.velocity x ∘L s = .id ℝ _) :
     ∃ f : E → F, f x = 0 ∧ SmoothAt ⊤ f x ∧ ∀ᶠ p in 𝓝 (x, (0 : F)),
       B (a.act (Lie.exp G (s p.2)) p.1 - x) = 0 ↔ f p.1 = p.2 := by
-  have hx : Smooth ⊤ (fun y => B (y-x)) :=
+  have hx : Smooth ⊤ (fun y => B (y - x)) :=
     smooth_iff.mpr (B.contDiff.comp (contDiff_id.sub contDiff_const))
   have hf : Smooth ⊤ (fun p : E × F => Lie.exp G (s p.2)) :=
     (Lie.smooth_exp G).comp (smooth_iff.mpr (s.contDiff.comp contDiff_snd))
@@ -115,14 +115,14 @@ theorem Free.eventually_connecting (hx : a.Free x) (hp : a.SequentiallyProper)
 private theorem local_slice (hp : a.SequentiallyProper) (hx : a.Free x)
     (h : B ∘L a.velocity x = .id ℝ _) :
     ∃ f : E → G, ∃ s : Set E, IsOpen s ∧ x ∈ s ∧
-      (∀ y ∈ s, SmoothAt ⊤ f y ∧ B (a.act (f y)⁻¹ y - x) = 0 ∧ (f y = 1 ↔ B (y-x)=0)) ∧
+      (∀ y ∈ s, SmoothAt ⊤ f y ∧ B (a.act (f y)⁻¹ y - x) = 0 ∧ (f y = 1 ↔ B (y - x)=0)) ∧
       ∀ y ∈ s, ∀ g, a.act g y ∈ s → f (a.act g y) = g * f y := by
   obtain ⟨f, hf, h0, he⟩ := local_gauge h
   have ht : Tendsto f (𝓝 x) (𝓝 1) := by rw [← h0]; exact hf.continuousAt
   have he₁ : ∀ᶠ y in 𝓝 x, B (a.act (f y) y - x) = 0 := by
     filter_upwards [(tendsto_id.prodMk_nhds ht).eventually he] with _ k
     exact k.mpr rfl
-  have he₂ : ∀ᶠ y in 𝓝 x, B (y-x)=0 ↔ f y = 1 := by
+  have he₂ : ∀ᶠ y in 𝓝 x, B (y - x)=0 ↔ f y = 1 := by
     filter_upwards [(tendsto_id.prodMk_nhds tendsto_const_nhds).eventually he] with y k
     simpa using k
   have he₃ : ∀ᶠ p in 𝓝 (x,(1 : G)), f p.1 = f (a.act p.2 p.1) * p.2 := by
@@ -243,7 +243,7 @@ theorem proj_mem (hy : y ∈ s.U) : s.proj y ∈ s.U :=
 theorem proj_aligned (hy : y ∈ s.U) : B (s.proj y - x) = 0 :=
   s.aligned hy
 
-theorem eventually_proj : ∀ᶠ y in 𝓝 x, B (y-x) = 0 → s.proj y = y := by
+theorem eventually_proj : ∀ᶠ y in 𝓝 x, B (y - x) = 0 → s.proj y = y := by
   filter_upwards [s.local_iff] with y h k
   simp [proj, h.mpr k]
 

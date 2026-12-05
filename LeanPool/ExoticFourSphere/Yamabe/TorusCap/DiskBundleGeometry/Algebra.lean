@@ -20,11 +20,11 @@ open DiskBundle Monopole
 open scoped Real
 
 private lemma cos_add (u v) :
-    rotCos (u+v) = rotCos u * rotCos v - rotSin u * rotSin v := by
+    rotCos (u + v) = rotCos u * rotCos v - rotSin u * rotSin v := by
   simp [rotCos, rotSin, AddCircle.toCircle_add]
 
 private lemma sin_add (u v) :
-    rotSin (u+v) = rotSin u * rotCos v + rotCos u * rotSin v := by
+    rotSin (u + v) = rotSin u * rotCos v + rotCos u * rotSin v := by
   simp [rotCos, rotSin, AddCircle.toCircle_add, add_comm]
 
 private lemma cos_zero : rotCos 0 = 1 := by simp [rotCos]
@@ -37,7 +37,7 @@ private lemma trig (u) : rotCos u ^ 2 + rotSin u ^ 2 = 1 := by
 local notation "End4" => E4 →L[ℝ] E4
 
 private structure IsRotation (T : UnitAddCircle → End4) : Prop where
-  add (u v) : T (u+v) = T u * T v
+  add (u v) : T (u + v) = T u * T v
   zero : T 0 = 1
   norm_sq (u x) : ‖T u x‖^2 = ‖x‖^2
 
@@ -92,7 +92,7 @@ private lemma lift_zero (h : IsRotation T) : liftSO T 0 = 1 :=
   SO4.mat_injective (by rw [h.mat, h.zero, map_one])
 
 private lemma lift_add (h : IsRotation T) (u v) :
-    liftSO T (u+v) = liftSO T u * liftSO T v :=
+    liftSO T (u + v) = liftSO T u * liftSO T v :=
   SO4.mat_injective (by rw [map_mul, h.mat, h.mat, h.mat, h.add])
 
 private lemma lift_neg (h : IsRotation T) (u) : liftSO T (-u) = (liftSO T u)⁻¹ :=

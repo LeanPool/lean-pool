@@ -27,15 +27,16 @@ structure Interval where
  lowerEndpoint : ℝ
  /-- Upper endpoint of `Interval`, of type `ℝ`. -/
  upperEndpoint : ℝ
- lt : lowerEndpoint<upperEndpoint
+ lt : lowerEndpoint < upperEndpoint
 
 namespace Interval
 /-- Abbreviation for `Icc c.lowerEndpoint c.upperEndpoint`. -/
 abbrev closed (c : Interval) := Icc c.lowerEndpoint c.upperEndpoint
 /-- Abbreviation for `Ioo c.lowerEndpoint c.upperEndpoint`. -/
 abbrev interior (c : Interval) := Ioo c.lowerEndpoint c.upperEndpoint
+/-- The parametrize is `(1 - t.val)*c.lowerEndpoint + t.val*c.upperEndpoint`. -/
 def parametrize (c : Interval) (t : timeParameter) :=
-  (1-t.val)*c.lowerEndpoint+t.val*c.upperEndpoint
+  (1 - t.val)*c.lowerEndpoint + t.val*c.upperEndpoint
 
 variable {q c d : Interval}
 
@@ -49,6 +50,7 @@ lemma right_mem (q : Interval) : q.upperEndpoint ∈ q.closed := right_mem_Icc.2
 lemma closed_parametrize (q : Interval) (t : timeParameter) : q.parametrize t ∈ q.closed :=
  convex_Icc _ _ (𝕜 := ℝ) q.left_mem q.right_mem (sub_nonneg.mpr t.prop.2) t.prop.1 (by ring)
 
+/-- The subdivision with `seam`, `left`, `right`. -/
 structure Subdivision (q c d : Interval) : Prop where
  seam : c.upperEndpoint = d.lowerEndpoint
  left : q.lowerEndpoint = c.lowerEndpoint
@@ -62,7 +64,7 @@ lemma Subdivision.paths (h : Subdivision q c d) :
   rw [←h.left] at a
   rw [←h.right,←h.seam] at b
   have p := sub_pos.mpr q.lt
-  refine ⟨⟨(c.upperEndpoint-q.lowerEndpoint)/(q.upperEndpoint-q.lowerEndpoint), ⟨by positivity,
+  refine ⟨⟨(c.upperEndpoint - q.lowerEndpoint)/(q.upperEndpoint - q.lowerEndpoint), ⟨by positivity,
     (div_le_one p).mpr (by linarith)⟩⟩,?_,?_⟩ <;>
     ext <;> simp [parametrize, intervalSegment,←h.right,←h.left,←h.seam] <;>
     field_simp <;> ring
@@ -92,6 +94,7 @@ def horizontalPath (x : Interval) (a : ℝ) := fun t => (x.parametrize t, a)
 /-- Sends `t` to `(a, x.parametrize t)`. -/
 def verticalPath (x : Interval) (a : ℝ) := fun t => (a, x.parametrize t)
 
+/-- The admissible boundary with `bottom`, `right`, `top`, `left`. -/
 structure AdmissibleBoundary (U : Set coordinatePlane) (x y : Interval) : Prop where
    bottom : ContinuousInto (horizontalPath x y.lowerEndpoint) U
    right : ContinuousInto (verticalPath y x.upperEndpoint) U

@@ -45,6 +45,7 @@ lemma EquivariantOn.pullWithin (h : σ.EquivariantOn u) (hm : MapsTo f s u) :
     (σ.pullWithin f s).EquivariantOn s :=
   fun _ hx => (h _ (hm hx)).pullWithin _
 
+/-- The regular positive on with `positiveOn`. -/
 structure RegularPositiveOn (d : Density X n ℝ) (s : Set X) : Prop extends RegularOn d s where
   positiveOn : PositiveOn d s
 

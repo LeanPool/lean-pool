@@ -53,9 +53,10 @@ structure SmoothDomain (B : Bundle X G) (s : Set X) (x : X) : Prop where
 
 /-- Exterior covariant derivative on adjoint-valued forms. -/
 private abbrev twist (B : Bundle X G) (A : Connection X G)
-    (a : Form X (Lie G) p) : Set X → Form X (Lie G) (p+1) :=
+    (a : Form X (Lie G) p) : Set X → Form X (Lie G) (p + 1) :=
   B.ad.covariantExteriorWithin (Connection.ad G A) a
 
+/-- Scalar curvature is `(1 : VectorBundle X ℝ).forms p`. -/
 abbrev scal (X : Type) [TopologicalSpace X] [Space X] [Model X E] (p : ℕ) :=
   (1 : VectorBundle X ℝ).forms p
 
@@ -66,7 +67,7 @@ omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
 private theorem vw_w
     (ha : (B.ad.forms p).SmoothSectionWithin n a s x)
     (hb : (B.ad.forms q).SmoothSectionWithin n b s x) :
-    (scal X (p+q)).SmoothSectionWithin n (P.w a b) s x :=
+    (scal X (p + q)).SmoothSectionWithin n (P.w a b) s x :=
   Bundle.SmoothSectionWithin.alternatingTensors_wedge_equivariant (Q := B) (ρ := Lie.Ad G) (σ :=
     Lie.Ad G)
     ha hb 1 P.pair P.invariant
@@ -83,7 +84,7 @@ private theorem dw (ctx : SmoothDomain B s x) (A : Connection X G)
 
 omit [FiniteDimensional ℝ E] in
 private theorem vw_curv (n : ℕ∞) (ctx : SmoothDomain B s x)
-    (h : B.SmoothConnectionWithin (n+1) A s x) :
+    (h : B.SmoothConnectionWithin (n + 1) A s x) :
     (B.ad.forms 2).SmoothSectionWithin n (B.curvatureWithin A s) s x :=
   h.curvatureWithin n ctx.hx ctx.ud (ctx.regular_bundle.of_le le_top)
 
@@ -94,7 +95,7 @@ private theorem vw_delta (h0 : B.SmoothConnectionWithin n A₀ s x)
   (h1.sub h0).alternatingTensors_of1
 
 omit [FiniteDimensional ℝ E] in
-theorem vw_four (ctx : SmoothDomain B s x) (h : B.SmoothConnectionWithin (n+1) A s x) :
+theorem vw_four (ctx : SmoothDomain B s x) (h : B.SmoothConnectionWithin (n + 1) A s x) :
     (scal X 4).SmoothSectionWithin n (P.characteristicForm B A s) s x :=
   (P.vw_w (vw_curv n ctx h) (vw_curv n ctx h)).const_smul _
 
@@ -234,10 +235,10 @@ private theorem edge_germ (ctx : SmoothDomain B s x)
 
 omit [FiniteDimensional ℝ E] in
 theorem vw_edge (ctx : SmoothDomain B s x)
-    (h0 : B.SmoothConnectionWithin (n+1) A₀ s x) (h1 : B.SmoothConnectionWithin (n+1) A₁ s x) :
+    (h0 : B.SmoothConnectionWithin (n + 1) A₀ s x) (h1 : B.SmoothConnectionWithin (n + 1) A₁ s x) :
     (scal X 3).SmoothSectionWithin n (P.transgressionForm B A₀ A₁ s) s x := by
-  have hn : 1 ≤ n+1 := le_add_self
-  have ha := (vw_delta h0 h1).of_le (show n ≤ n+1 from self_le_add_right _ _)
+  have hn : 1 ≤ n + 1 := le_add_self
+  have ha := (vw_delta h0 h1).of_le (show n ≤ n + 1 from self_le_add_right _ _)
   apply Bundle.SmoothSectionWithin.congr_of_eventuallyEq_of_mem _
     (P.edge_germ ctx (h0.of_le hn) (h1.of_le hn)) ctx.hx
   have vf := P.vw_w ha (vw_curv n ctx h0)

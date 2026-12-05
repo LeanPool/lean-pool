@@ -52,8 +52,9 @@ lemma diffWithin_coe_circle_comp {f : X → ℝ}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 1 f s x) :
     diffWithin (fun y => (f y : UnitAddCircle)) s x = diffWithin f s x := by
-  exact (diffWithin_comp_smoothAt hx hs (smooth_coe_circle _) hf).trans (by rw
-    [diff_coe_circle]; rfl)
+  apply (diffWithin_comp_smoothAt hx hs (smooth_coe_circle _) hf).trans
+  rw [diff_coe_circle]
+  rfl
 
 @[dy]
 lemma diffWithin_coe_circle_comp_apply {f : X → ℝ}
@@ -64,14 +65,15 @@ lemma diffWithin_coe_circle_comp_apply {f : X → ℝ}
 
 @[aos A]
 lemma diffWithin_circleLog_comp (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1/2) :
+    (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1 /2) :
     diffWithin (fun y => circleLog (f y)) s x = diffWithin f s x := by
-  exact (diffWithin_comp_smoothAt hx hs (smoothAt_circleLog h) hf).trans (by rw [diff_circleLog
-    h]; rfl)
+  apply (diffWithin_comp_smoothAt hx hs (smoothAt_circleLog h) hf).trans
+  rw [diff_circleLog h]
+  rfl
 
 @[dy]
 lemma diffWithin_circleLog_comp_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1/2) (v : E) :
+    (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1 / 2) (v : E) :
     diffWithin (fun y => circleLog (f y)) s x v = diffWithin f s x v := by
   rw [diffWithin_circleLog_comp hx hs hf h]
 
@@ -178,8 +180,9 @@ lemma diffWithin_torusQuotient_comp {f : X → ι → ℝ}
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hf : SmoothWithin 1 f s x) :
     diffWithin (fun y => (torusQuotient (f y) : UnitAddTorus ι)) s x = diffWithin f s x := by
-  exact (diffWithin_comp_smoothAt hx hs (smooth_torusQuotient _) hf).trans (by rw
-    [diff_torusQuotient]; rfl)
+  apply (diffWithin_comp_smoothAt hx hs (smooth_torusQuotient _) hf).trans
+  rw [diff_torusQuotient]
+  rfl
 
 @[dy]
 lemma diffWithin_torusQuotient_comp_apply {f : X → ι → ℝ}
@@ -190,14 +193,15 @@ lemma diffWithin_torusQuotient_comp_apply {f : X → ι → ℝ}
 
 @[aos A]
 lemma diffWithin_torusLog_comp (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1/2) :
+    (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1 /2) :
     diffWithin (fun y => torusLog (f y)) s x = diffWithin f s x := by
-  exact (diffWithin_comp_smoothAt hx hs (smoothAt_torusLog h) hf).trans (by rw [diff_torusLog
-    h]; rfl)
+  apply (diffWithin_comp_smoothAt hx hs (smoothAt_torusLog h) hf).trans
+  rw [diff_torusLog h]
+  rfl
 
 @[dy]
 lemma diffWithin_torusLog_comp_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1/2) (v : E) :
+    (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1 / 2) (v : E) :
     diffWithin (fun y => torusLog (f y)) s x v = diffWithin f s x v := by
   rw [diffWithin_torusLog_comp hx hs hf h]
 

@@ -174,9 +174,11 @@ open Yamabe.Monopole
 
 variable (t : TorusAngles)
 
+/-- The low mode coord is `(exists_lowModeCoord t).choose`. -/
 def lowModeCoord : TangentialTrace →L[ℝ] LowModes.ModeCoordinates t :=
   (exists_lowModeCoord t).choose
 
+/-- The low mode incl is `(exists_lowModeCoord t).choose_spec.choose`. -/
 def lowModeIncl : LowModes.ModeCoordinates t →L[ℝ] TangentialTrace :=
     (exists_lowModeCoord t).choose_spec.choose
 

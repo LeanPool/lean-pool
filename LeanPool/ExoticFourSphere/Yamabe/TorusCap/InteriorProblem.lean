@@ -156,6 +156,7 @@ structure InteriorProblem.IsEquivariantProblem : Prop where
 
 variable {w : BoundarySubgroup p}
 
+/-- The valid with `contDiff`. -/
 structure BoundaryTarget.Valid (r : BoundaryTarget w) (row : p.TraceSpace → r.Target) : Prop where
   contDiff : ContDiff ℝ ∞ row
   equiv (g : w.GroupType) (x : p.TraceSpace) : row (p.action.act (w.traceHom g) x)

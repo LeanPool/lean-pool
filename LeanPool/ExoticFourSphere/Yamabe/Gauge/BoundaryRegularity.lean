@@ -49,15 +49,15 @@ theorem smoothable_of_dirichlet (h : CollarCompatible t B q)
     (m : ℕ) [HighOrder m]
     (hb : ∀ A : Connection X AdjointGaugeGroup, B.bundle.adjointGaugeBundle.SmoothConnection ⊤ A →
       Function.Bijective
-        ((Row B.bundle q.solderForm A m ∘L sobolevOrbitDerivative B.bundle A (m+1)).prod
-          (lieTrace t B (m+2)))) :
+        ((Row B.bundle q.solderForm A m ∘L sobolevOrbitDerivative B.bundle A (m + 1)).prod
+          (lieTrace t B (m + 2)))) :
     Smoothable B.bundle q t.seam m := by
   intro _ _ x hx
   have hA := ref_smooth B.bundle
   refine (orbit_hit_dirichlet (configurationAction B.bundle (m+1)) _ (dense_rows B.bundle m) x _ _ _
     (hb _ hA)
     (compact_velocity_sub_sobolevOrbitDerivative hA x)
-    (fun g => ∀ p ∈ t.seam, g p = 1) (exp_dirichlet h (m+2))).mono ?_
+    (fun g => ∀ p ∈ t.seam, g p = 1) (exp_dirichlet h (m + 2))).mono ?_
   intro g hg
   exact ⟨hg.1, exact_boot h.validEquation hA (zero_act h.validEquation hx g) hg.2⟩
 

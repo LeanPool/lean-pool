@@ -48,6 +48,10 @@ lemma productChart_first (a : unitSphere F×G) :
     (p.equiv (p.productChart a).val).1 ≠ 0 := by
  simp [lin_productChart, p.pair_ne_zero a, a.1.ne]
 
+/--
+The inverse product chart is
+`(radialDirection (p.equiv x.val).1,‖(p.equiv x.val).1‖⁻¹ • (p.equiv x.val).2)`.
+-/
 def inverseProductChart [Nonempty (unitSphere F)] (x : unitSphere E) : unitSphere F×G :=
  (radialDirection (p.equiv x.val).1,‖(p.equiv x.val).1‖⁻¹ • (p.equiv x.val).2)
 
@@ -110,7 +114,7 @@ lemma diffeoOn_productChart : DiffeoOn p.productChart univ := ⟨
    _).localDiffeoAt,
  p.productChart_inj.injOn⟩
 
-lemma productChart_swap {t : ℝ} (n : 0<t) (u : unitSphere F) (v : unitSphere G) :
+lemma productChart_swap {t : ℝ} (n : 0 < t) (u : unitSphere F) (v : unitSphere G) :
     p.productChart (u, t • v.val) = p.swap.productChart (v, t⁻¹ • u.val) := by
  have : Nonempty (unitSphere E) := ⟨p.productChart (u, 0)⟩
  rw[p.swap.productChart_radialDirection, p.lin_swap_symm,←radialDirection_smul n,

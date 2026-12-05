@@ -84,10 +84,14 @@ variable {G : TowerFamily I V} {d : G.Terminal → ambientSelfMap}
 /-- A family of disjoint meridian supports keeping a marked point on each collar. -/
 structure CrossingResolution (G : TowerFamily I V) (d : G.Terminal → ambientSelfMap)
     (Y : Set complexTwoSpace) where
+  /-- Charts in the form `∀ b : G.Crossing d, CrossingChart G d b.val`. -/
   charts :∀ b : G.Crossing d, CrossingChart G d b.val
+  /-- Shifts of `CrossingResolution`, of type `G.Crossing d → ℝ`. -/
   shifts : G.Crossing d → ℝ
   admissible :∀ b, (charts b).AdmissibleShift (shifts b)
+  /-- Regions of `CrossingResolution`, of type `G.Crossing d → Set complexTwoSpace`. -/
   regions : G.Crossing d → Set complexTwoSpace
+  /-- Supports of `CrossingResolution`, of type `G.Crossing d → Set complexTwoSpace`. -/
   supports : G.Crossing d → Set complexTwoSpace
   supportAt :∀ b, MeridianSupport V (G.cappedSupport d) ((charts b).chart (transversePoint
     (shifts b))) (supports b)

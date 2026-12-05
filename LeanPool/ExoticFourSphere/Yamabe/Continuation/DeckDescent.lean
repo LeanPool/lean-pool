@@ -26,7 +26,7 @@ namespace Yamabe.Continuation.RationalCohomology.Orbit
 
 variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B]
 
-theorem descends (D : Type) [Group D] (p : C(E,B)) [MulAction D E]
+theorem descends (D : Type) [Group D] (p : C(E, B)) [MulAction D E]
     [ContinuousConstSMul D E] [MetrizableSpace B]
     (hp : IsLocalHomeomorph p) (hs : Surjective p)
     (hr : ∀ x y, p x = p y ↔ ∃ g : D, g • y = x)
@@ -80,7 +80,7 @@ namespace Yamabe.Continuation.RationalCohomology.Orbit
 
 variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B]
 
-theorem pull_injective (p : C(E,B)) (hp : IsLocalHomeomorph p) (hs : Surjective p) :
+theorem pull_injective (p : C(E, B)) (hp : IsLocalHomeomorph p) (hs : Surjective p) :
     Injective (cochainComplex.pull p) := by
   intro a b e
   apply GermEq.ext

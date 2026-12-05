@@ -32,6 +32,7 @@ structure SlitEmbedding (f : C.ambientSurface → complexTwoSpace)
   localModel : ∀p∈C.sites, ∀ᶠr in 𝓝 (0:ℝ),∀u:unitCircle, r≠0→f (C.cylinderMap p (u,r))= χ p
     (resolutionCylinder 0 (u,r))
 
+/-- The subset of `z` satisfying `∀ r ∈ C.sites, r ≠ p → dist z (χ p 0)<dist z (χ r 0)`. -/
 def closestChartRegion (C : HandleSites) (χ : ScaledDisk → ambientSelfMap) (p : ScaledDisk) :
     Set complexTwoSpace :=
   {z|∀ r ∈ C.sites, r ≠ p → dist z (χ p 0)<dist z (χ r 0)}
@@ -53,7 +54,9 @@ lemma SlitEmbedding.closestChartRegion_mem_nhds (a : SlitEmbedding f χ U) (i : 
           fun _ x _ => x
    filter_upwards; tauto
 
+/-- The subset of `t` satisfying `|t.2| ≤ r`. -/
 abbrev closedStrip (r : ℝ) : Set openCylinder := {t| |t.2| ≤ r}
+/-- The subset of `t` satisfying `|t.2|<r`. -/
 abbrev openStrip (r : ℝ) : Set openCylinder := {t| |t.2|<r}
 lemma isCompact_closedStrip (r : ℝ) : IsCompact (closedStrip r) := by
    rw [show closedStrip r = univ ×ˢ Icc (-r) r from Set.ext fun _ => by simp [closedStrip, abs_le]]
@@ -66,10 +69,10 @@ lemma openStrip_open (r) : IsOpen (openStrip r) :=
 structure CrossingCharts (f : C.ambientSurface → complexTwoSpace)
     (χ : ScaledDisk → ambientSelfMap) (U : Set complexTwoSpace) (r : ℝ) : Prop where
   radius_lt : r < 1/4
-  diffeoOn_charts : ∀ p ∈ C.sites, DiffeoOn (χ p) (closedBall 0 (r+r))
+  diffeoOn_charts : ∀ p ∈ C.sites, DiffeoOn (χ p) (closedBall 0 (r + r))
   preimage : ∀ p ∈ C.sites,∀ x ∈ closedStrip r, cylinderParam x ∈ torusChartSource ∧ (x.2 ≠ 0 →
     f (C.cylinderMap p x) = χ p (resolutionCylinder 0 x))
-  mapsTo : ∀ p ∈ C.sites, MapsTo (χ p) (closedBall 0 (r+r)) (closestChartRegion C χ p ∩ U)
+  mapsTo : ∀ p ∈ C.sites, MapsTo (χ p) (closedBall 0 (r + r)) (closestChartRegion C χ p ∩ U)
 
 variable {r t : ℝ}
 
@@ -79,7 +82,7 @@ lemma SlitEmbedding.exists_crossingCharts (m : SlitEmbedding f χ U) :
       ((eventually_all_finite C.finite).mpr m.localModel))
  have a:∀ᶠ r in 𝓝 (0:ℝ), CrossingCharts f χ U r:=by
     have b:∀ᶠr in 𝓝 (0:ℝ),∀p∈C.sites,
-      DiffeoOn (χ p) (closedBall 0 (r+r)) ∧ MapsTo (χ p) (closedBall 0 (r+r))
+      DiffeoOn (χ p) (closedBall 0 (r + r)) ∧ MapsTo (χ p) (closedBall 0 (r + r))
        (closestChartRegion C χ p ∩ U) := (eventually_all_finite C.finite).mpr fun p i => by
          have j := m.smoothAtSlits _ i
          obtain ⟨V, o, s, g⟩ := (show DiffeoOn (χ p) {0} from
@@ -89,7 +92,7 @@ lemma SlitEmbedding.exists_crossingCharts (m : SlitEmbedding f χ U) :
                 (j.smoothAt.continuousAt (inter_mem (m.closestChartRegion_mem_nhds i)
                   (m.containsNeighborhood _ i))))
          filter_upwards [eventually_lt_nhds (_root_.half_pos n)] with r hr
-         have k := closedBall_subset_closedBall (x := (0 : complexTwoSpace)) (show r+r
+         have k := closedBall_subset_closedBall (x := (0 : complexTwoSpace)) (show r + r
            ≤ e by linarith)
          exact ⟨g.mono (fun _ u => (c (k u)).1), fun _ u => (c (k u)).2⟩
 
@@ -99,14 +102,14 @@ lemma SlitEmbedding.exists_crossingCharts (m : SlitEmbedding f χ U) :
     rintro p i ⟨u, a⟩ (v : |a| ≤ r)
     have k := w (mem_closedBall_zero_iff.mpr (by simpa using v.trans e.le : ‖a‖ ≤ d))
     exact ⟨(k.1 u).1, k.2 p i u⟩
- obtain ⟨r,t,e⟩:= ((show ∀ᶠr in 𝓝[>] (0:ℝ),0<r from self_mem_nhdsWithin).and
+ obtain ⟨r,t,e⟩:= ((show ∀ᶠr in 𝓝[>] (0:ℝ),0 < r from self_mem_nhdsWithin).and
     (nhdsWithin_le_nhds a)).exists
  exact ⟨r, t, e⟩
 
 namespace CrossingCharts
 variable (s : CrossingCharts f χ U r)
 include s
-lemma chart_mem_closest_region (i : p ∈ C.sites) {z : complexTwoSpace} (h :‖z‖ ≤ r+r) :
+lemma chart_mem_closest_region (i : p ∈ C.sites) {z : complexTwoSpace} (h :‖z‖ ≤ r + r) :
     χ p z ∈ closestChartRegion C χ p ∩ U :=
   s.mapsTo _ i (mem_closedBall_zero_iff.mpr h)
 
@@ -118,7 +121,7 @@ lemma cylinderMap_eq (i : p ∈ C.sites) (j : q ∈ C.sites) {x y}
   have d := congrArg Prod.fst g.2
   have e := congrArg Prod.snd g.2
   ⟨g.1, Prod.ext d ((circleParam_eq_of_close
-     (show |x.2-y.2|<1 from abs_lt.mpr (by
+     (show |x.2 - y.2|<1 from abs_lt.mpr (by
        rcases abs_le.mp (show |x.2| ≤ r from a) with ⟨_, _⟩; rcases abs_le.mp (show |y.2|
          ≤ r from b) with ⟨_, _⟩
        constructor<;>linarith))).mp e)⟩
@@ -134,6 +137,7 @@ lemma cylinderMap_mapsTo_interior (i : p ∈ C.sites) : MapsTo (C.cylinderMap p)
 
 end CrossingCharts
 
+/-- The strip exterior is `(⋃p ∈ C.sites, C.cylinderMap p '' openStrip r)ᶜ`. -/
 def HandleSites.stripExterior (C : HandleSites) (r : ℝ) : Set C.ambientSurface :=
     (⋃p ∈ C.sites, C.cylinderMap p '' openStrip r)ᶜ
 
@@ -143,7 +147,7 @@ lemma CrossingCharts.isCompact_stripExterior (s : CrossingCharts f χ U r) : IsC
      (show openStrip r ⊆ closedStrip r from fun x (u : |x.2| < r) => u.le)).image
        (openStrip_open r)).isClosed_compl.isCompact
 
-lemma HandleSites.stripExterior_avoids_slits (C : HandleSites) (h : 0<r) :
+lemma HandleSites.stripExterior_avoids_slits (C : HandleSites) (h : 0 < r) :
     C.stripExterior r ⊆ C.slitsᶜ := by
  rw[C.slits_range]
  apply compl_subset_compl.mpr
@@ -155,9 +159,9 @@ lemma HandleSites.stripExterior_avoids_slits (C : HandleSites) (h : 0<r) :
 structure LocalResolution (f : C.ambientSurface → complexTwoSpace)
     (χ : ScaledDisk → ambientSelfMap) (U : Set complexTwoSpace) (r t : ℝ)
     : Prop extends CrossingCharts f χ U r where
- pos : 0<t
- lt_radius : t<r
- avoids : ∀ p ∈ C.sites,∀ x ∈ C.stripExterior r,∀ z, ‖z‖ ≤ t+t → f x ≠ χ p z
+ pos : 0 < t
+ lt_radius : t < r
+ avoids : ∀ p ∈ C.sites,∀ x ∈ C.stripExterior r,∀ z, ‖z‖ ≤ t + t → f x ≠ χ p z
  embeddingAway : EmbeddingOn f C.slitsᶜ
 
 lemma SlitEmbedding.exists_localResolution (m : SlitEmbedding f χ U) :
@@ -165,7 +169,7 @@ lemma SlitEmbedding.exists_localResolution (m : SlitEmbedding f χ U) :
  obtain ⟨r, u, b⟩ := m.exists_crossingCharts
  have k := (b.isCompact_stripExterior.image_of_continuousOn (m.embedding.mono
    (C.stripExterior_avoids_slits u)).cont)
- have a:∀ᶠt in 𝓝 (0:ℝ), ∀p∈C.sites,∀x∈C.stripExterior r,∀z, ‖z‖≤t+t → f x≠χ p z:=
+ have a:∀ᶠt in 𝓝 (0:ℝ), ∀p∈C.sites,∀x∈C.stripExterior r,∀z, ‖z‖≤t + t → f x≠χ p z:=
    (eventually_all_finite C.finite).mpr fun p i => by
      have n : χ p 0 ∉ f '' C.stripExterior r := fun ⟨x, v, e⟩ =>
        m.avoids p i x (C.stripExterior_avoids_slits u v) e

@@ -19,11 +19,14 @@ namespace Yamabe.Monopole
 def CalibratedOrbit.orbit (i : CalibratedOrbit) : Set Spinor :=
   Set.range fun g : CoveringGaugeGroup => Spinor.gaugeLift0 g i.v
 
+/-- All defined by `⋃ i : CalibratedOrbit, i.orbit`. -/
 def CalibratedOrbit.all : Set Spinor := ⋃ i : CalibratedOrbit, i.orbit
 
+/-- Abbreviation for `Metric.infDist v`. -/
 abbrev Spinor.distRegularOrbit (v : Spinor) : ℝ := Metric.infDist v
   CalibratedOrbit.regularOrbit.orbit
 
+/-- Abbreviation for `Metric.infDist v CalibratedOrbit.all`. -/
 abbrev Spinor.distCalibratedOrbits (v : Spinor) : ℝ := Metric.infDist v CalibratedOrbit.all
 
 end Yamabe.Monopole

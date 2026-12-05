@@ -171,7 +171,7 @@ private theorem adjust_eq_of_center {a : TwistedAlmostKahler E} {θ : E →L[ℝ
     {g : Gram E} {N₀ N : Alternating E ℂ 3}
     (h : Represents g a θ N₀ N) (T : HolonomyTransfer) (hneg : ∀ x, (T x).2 = 0)
     (ho : ∀ x y z, cycle θ T (omega θ) x y z = 0)
-    (hb : ∀ x y z, cycle θ T (beta θ) x y z = -N₀ ![x,y,z]) :
+    (hb : ∀ x y z, cycle θ T (beta θ) x y z = -N₀ ![x, y, z]) :
     adjust a θ = T := by
   suffices hf : Fits a θ T from adjust_eq hf (fun _ ht => unique h _ _ ht hf)
   refine ⟨hneg, ?_⟩
@@ -226,8 +226,8 @@ theorem solve_center {a : TwistedAlmostKahler E} {θ : E →L[ℝ] E4}
     {g : Gram E} {N₀ N : Alternating E ℂ 3}
     (h : Represents g a θ N₀ N) (A : HolonomyTransfer) (α : Alternating E ℝ 1)
     (ho : ∀ x y z, cycle θ A (omega θ) x y z = 0)
-    (hb : ∀ x y z, N₀ ![x,y,z] =
-      cycle θ A (beta θ) x y z + I * Alternating.scalarWedge α (beta θ) ![x,y,z]) :
+    (hb : ∀ x y z, N₀ ![x, y, z] =
+      cycle θ A (beta θ) x y z + I * Alternating.scalarWedge α (beta θ) ![x, y, z]) :
     adjust a θ = up ∘L ((gen ∘L Alternating.to1 α) - (posProj ∘L A)) := by
   let T := up ∘L ((gen ∘L Alternating.to1 α) - (posProj ∘L A))
   have ha (x : E) : posProj ((T + A) x) = gen (Alternating.to1 α x) := by

@@ -32,9 +32,9 @@ variable {X : Type}
 omit [FiniteDimensional ℝ E] in
 lemma HomotopicOn.linspace {K : Set X} {A : Set E} {f g : X → E}
    (c : ContinuousOn f K) (d : ContinuousOn g K) (m :∀ x ∈ K,∀ t ∈ timeInterval,
-     f x+t • (g x-f x) ∈ A) :
+     f x + t • (g x - f x) ∈ A) :
    HomotopicOn f g K A := by
- refine HomotopicOn.intro (fun z => f z.2+z.1 • (g z.2-f z.2)) ?_ (fun _ w => m _ w.2 _ w.1)
+ refine HomotopicOn.intro (fun z => f z.2 + z.1 • (g z.2 - f z.2)) ?_ (fun _ w => m _ w.2 _ w.1)
    (fun _ _ => by simp) (fun _ _ => by simp)
  have e : MapsTo Prod.snd (timeInterval ×ˢ K) K := fun _ w => w.2
  fun_prop
@@ -51,7 +51,7 @@ omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F] in
   := by unfold secondBlock; fun_prop
 
 omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F] in
-lemma snd_eq_secondBlock {B:E→L[ℝ] E}(h:∀r,A (r,0)=(B r,0))(v:E×F):(A v).2=secondBlock A v.2:=by
+lemma snd_eq_secondBlock {B:E→L[ℝ] E}(h:∀r,A (r,0)=(B r,0))(v:E×F):(A v).2 = secondBlock A v.2:=by
  calc
    _ = (A (v.1, 0)+A (0, v.2)).2 := by rw [← map_add]; simp
    _ = _ := by rw [h, Prod.snd_add, zero_add]; rfl
@@ -83,15 +83,15 @@ end
 section
 open ContinuousLinearMap
 lemma invertible_one_add_squareZero {N:E→L[ℝ] E}
-    (a :∀ u, N (N u) = 0) : (1+N).IsInvertible := by
- have e : (1+N)*(1-N) = 1 := by
+    (a :∀ u, N (N u) = 0) : (1 + N).IsInvertible := by
+ have e : (1 + N)*(1 - N) = 1 := by
    rw [add_mul, one_mul, mul_sub, mul_one, show N*N = 0 from ext a, sub_zero, sub_add_cancel]
- have d : (1-N)*(1+N) = 1 := by
+ have d : (1 - N)*(1 + N) = 1 := by
    rw [mul_add, mul_one, sub_mul, one_mul, show N*N = 0 from ext a, sub_zero, sub_add_cancel]
  exact iso_unit.mpr ⟨⟨_, _, e, d⟩, rfl⟩
 lemma homotopy_one_add_squareZero {N:X→E→L[ℝ] E}
     (c : Continuous N) (a :∀ x u, N x (N x u) = 0) :
-    HomotopicOn (fun _ => 1) (fun x => 1+N x) univ (isomorphismLocus E E) := by
+    HomotopicOn (fun _ => 1) (fun x => 1 + N x) univ (isomorphismLocus E E) := by
  apply HomotopicOn.linspace continuousOn_const (by fun_prop)
  intro x _ t _
  rw [add_sub_cancel_left]
@@ -129,7 +129,7 @@ local notation "EL" => ℝ×F →L[ℝ] ℝ×F
 open ContinuousLinearMap (fst snd inl inr lsmul)
 lemma homotopic_shear (v : X → F) (c : Continuous v) :
    ∃ M : X → EL, HomotopicOn (fun _ => 1) M univ (isomorphismLocus _ _) ∧
-     ∀ x p, M x p = (p.1, p.2+p.1 • v x) :=
+     ∀ x p, M x p = (p.1, p.2 + p.1 • v x) :=
  let y (x:X): ℝ→L[ℝ] F:= (lsmul ℝ ℝ).flip (v x)
  ⟨fun x=>1+ inr .. ∘L y x ∘L fst ..,
    homotopy_one_add_squareZero (by unfold y; fun_prop)

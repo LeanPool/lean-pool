@@ -42,6 +42,7 @@ variable {P H L : Type*}
 public def cone (sol : P → H → Prop) (i : H →L[ℝ] L) : Set (ℝ × P × L) :=
   {z | ∃ (p : P) (u : H) (r a : ℝ), sol p u ∧ z = (r, r • p, a • i u)}
 
+/-- The estimate with `compact`, `detect`, `recover`. -/
 public structure Estimate (sol : P → H → Prop) (i : H →L[ℝ] L) : Prop where
   compact : IsCompactOperator i
   detect : ∀ v : L, v ≠ 0 →

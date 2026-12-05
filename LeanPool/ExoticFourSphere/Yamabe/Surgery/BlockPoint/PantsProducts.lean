@@ -113,12 +113,14 @@ abbrev CollarProduct := (ℝ × UnitAddCircle) × Pants
 def firstMap (e : Seam) (x : CollarProduct) : BlockPoint :=
   mk e.block (Pants.cuff e.cuff x.1, x.2)
 
+/-- The first get is `(Pants.inverseCollar e.cuff z.coordinates.1, z.coordinates.2)`. -/
 def firstGet (e : Seam) (z : BlockPoint) : CollarProduct :=
   (Pants.inverseCollar e.cuff z.coordinates.1, z.coordinates.2)
 
 def secondMap (e : Seam) (x : CollarProduct) : BlockPoint :=
   mk e.block (x.2, Pants.cuff e.cuff x.1)
 
+/-- The second get is `(Pants.inverseCollar e.cuff z.coordinates.2, z.coordinates.1)`. -/
 def secondGet (e : Seam) (z : BlockPoint) : CollarProduct :=
   (Pants.inverseCollar e.cuff z.coordinates.2, z.coordinates.1)
 

@@ -76,12 +76,15 @@ variable [TopologicalSpace X] [Space X] [TopologicalSpace G] [Space G]
 def SmoothFrameWithin (P : Bundle X G) (n : ℕ∞) (f : X → G) (s : Set X) (x : X) : Prop :=
   SmoothWithin n (fun y => (P.frame x y)⁻¹ * f y) s x
 
+/-- The smooth frame at condition `P.SmoothFrameWithin n f univ x`. -/
 def SmoothFrameAt (P : Bundle X G) (n : ℕ∞) (f : X → G) (x : X) : Prop :=
   P.SmoothFrameWithin n f univ x
 
+/-- The smooth frame on condition `∀ x ∈ s, P.SmoothFrameWithin n f s x`. -/
 def SmoothFrameOn (P : Bundle X G) (n : ℕ∞) (f : X → G) (s : Set X) : Prop :=
   ∀ x ∈ s, P.SmoothFrameWithin n f s x
 
+/-- The smooth frame condition `∀ x, P.SmoothFrameAt n f x`. -/
 def SmoothFrame (P : Bundle X G) (n : ℕ∞) (f : X → G) : Prop :=
   ∀ x, P.SmoothFrameAt n f x
 
@@ -89,12 +92,15 @@ def SmoothFrame (P : Bundle X G) (n : ℕ∞) (f : X → G) : Prop :=
 def SmoothBundleMapWithin (P Q : Bundle X G) (n : ℕ∞) (g : X → G) (s : Set X) (x : X) : Prop :=
   SmoothWithin n (fun y => (Q.frame x y)⁻¹ * g y * P.frame x y) s x
 
+/-- The smooth bundle map at condition `P.SmoothBundleMapWithin Q n g univ x`. -/
 def SmoothBundleMapAt (P Q : Bundle X G) (n : ℕ∞) (g : X → G) (x : X) : Prop :=
   P.SmoothBundleMapWithin Q n g univ x
 
+/-- The smooth bundle map on condition `∀ x ∈ s, P.SmoothBundleMapWithin Q n g s x`. -/
 def SmoothBundleMapOn (P Q : Bundle X G) (n : ℕ∞) (g : X → G) (s : Set X) : Prop :=
   ∀ x ∈ s, P.SmoothBundleMapWithin Q n g s x
 
+/-- The smooth bundle map condition `∀ x, P.SmoothBundleMapAt Q n g x`. -/
 def SmoothBundleMap (P Q : Bundle X G) (n : ℕ∞) (g : X → G) : Prop :=
   ∀ x, P.SmoothBundleMapAt Q n g x
 
@@ -106,12 +112,15 @@ def RegularWithin (P : Bundle X G) (n : ℕ∞) (s : Set X) (x : X) : Prop :=
   P.frame x x = 1 ∧
   ∀ᶠ y in 𝓝[s] x, P.frame y y = 1 ∧ P.SmoothFrameWithin n (P.frame x) (insert x s) y
 
+/-- The regular at condition `P.RegularWithin n univ x`. -/
 def RegularAt (P : Bundle X G) (n : ℕ∞) (x : X) : Prop :=
   P.RegularWithin n univ x
 
+/-- The regular on condition `∀ x ∈ s, P.RegularWithin n s x`. -/
 def RegularOn (P : Bundle X G) (n : ℕ∞) (s : Set X) : Prop :=
   ∀ x ∈ s, P.RegularWithin n s x
 
+/-- The regular condition `∀ x, P.RegularAt n x`. -/
 def Regular (P : Bundle X G) (n : ℕ∞) : Prop :=
   ∀ x, P.RegularAt n x
 

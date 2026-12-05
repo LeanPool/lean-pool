@@ -45,10 +45,14 @@ class Model (X : Type*) [outParam (TopologicalSpace X)] [outParam (Space X)]
 
 export Model (coord fromCoords)
 
-/-- The model type. Equivalent to writing `E`, but more explicit about
-instances (in particular to ensure inclusion of `[Model X E]` argument). -/
+/-- Coordinate maps on `X`, packaged with their model codomain. -/
+abbrev chartData (X : Type*) [TopologicalSpace X] [Space X] {E : Type*} [Model X E] :
+    Σ F : Type _, X → X → F :=
+  ⟨E, Model.coord⟩
+
+/-- The coordinate codomain of the chosen model for the tangent fibers of `X`. -/
 abbrev TangentFiber (X : Type*) [TopologicalSpace X] [Space X] {E : Type*} [Model X E] : Type _ :=
-  E
+  (chartData X (E := E)).1
 
 variable {X E : Type*} [TopologicalSpace X] [Space X] [Model X E]
 

@@ -33,12 +33,14 @@ noncomputable section
 
 @[expose] public section
 
+/-- Sends `_` to `ContinuousLinearMap.id ℝ E4`. -/
 def e : Solder E4 E4 := fun _ => ContinuousLinearMap.id ℝ E4
 
 def potentialL : E4 →L[ℝ] Alternating E4 ℝ 1 :=
   (Rn.proj 0).smulRight (Alternating.of1 (Rn.proj 1)) +
   (Rn.proj 2).smulRight (Alternating.of1 (Rn.proj 3))
 
+/-- Potential defined by `potentialL`. -/
 def potential : Form E4 ℝ 1 := potentialL
 
 theorem potential_apply (x : E4) (v : Fin 1 → E4) :
@@ -98,7 +100,7 @@ public theorem modelPresents (P : CornerProfile) (x : E4) :
       potential x := by
   refine ⟨?_,?_,?_,?_⟩
   · rw [tangentBundle_self]
-    show SmoothAt ⊤ e x
+    change SmoothAt ⊤ e x
     exact smoothAt_const
   · have hp : Smooth ⊤ potential := smooth_iff.mpr potentialL.contDiff
     unfold Bundle.forms
@@ -121,7 +123,7 @@ private theorem regularFamily_model (P : CornerProfile) : HybridGeometry.Regular
   refine ⟨?_,?_, fun _ => ((modelPresents P x).const i).valid⟩
   · rw [tangentBundle_self]
     refine ⟨?_, Eventually.of_forall (fun _ => IsGram.std _)⟩
-    show SmoothAt ⊤ (fun _ => Gram.std E4) (i,x)
+    change SmoothAt ⊤ (fun _ => Gram.std E4) (i,x)
     exact smoothAt_const
   · exact smoothAt_fst
 

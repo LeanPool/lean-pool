@@ -251,9 +251,9 @@ variable {G L E : Type*} [Group G] [TopologicalSpace G]
 theorem hasDerivAt_flow (x : E) (v : L) (t : ℝ) :
     HasDerivAt (fun s : ℝ => R.act (R.exp (s • v)) x)
       (R.act (R.exp (t • v)) (R.differential x v)) t := by
-  have ha : HasDerivAt (fun s => (s-t) • v) v t := by
+  have ha : HasDerivAt (fun s => (s - t) • v) v t := by
     simpa using ((hasDerivAt_id' t).sub_const t).smul_const v
-  have hb : HasDerivAt (fun s => R.act (R.exp ((s-t) • v)) x) (R.differential x v) t :=
+  have hb : HasDerivAt (fun s => R.act (R.exp ((s - t) • v)) x) (R.differential x v) t :=
     HasFDerivAt.comp_hasDerivAt (l := fun v => R.act (R.exp v) x) (l' := R.differential x)
       t (by simpa using R.hasFDerivAt_act x) ha
   have hc := (R.act (R.exp (t • v))).hasFDerivAt.comp_hasDerivAt t hb

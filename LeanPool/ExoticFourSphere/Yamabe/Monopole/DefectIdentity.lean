@@ -47,12 +47,15 @@ variable {φ : Spinor → ℂ}
 section
 variable (f)
 
+/-- The `Y` construction given by `fun x => Alternating.map (B (f.v x)) (f.U x)`. -/
 def Y (B : Spinor → Spinor →L[ℝ] V) : Form X V 1 :=
   fun x => Alternating.map (B (f.v x)) (f.U x)
 
+/-- The `Jr` construction given by `fun x => rpiece B (f.W x) (f.v x) (f.U x)`. -/
 def Jr (B : Spinor → Spinor →L[ℝ] ℝ) : Form X ℝ 3 :=
   fun x => rpiece B (f.W x) (f.v x) (f.U x)
 
+/-- The `Jc` construction given by `fun x => spinorWedgeTerm B (f.H x) (f.v x) (f.U x)`. -/
 def Jc (B : Spinor → Spinor →L[ℝ] ℂ) : Form X ℂ 3 :=
   fun x => spinorWedgeTerm B (f.H x) (f.v x) (f.U x)
 
@@ -85,7 +88,7 @@ private lemma W_entries (h : f.FrameIdentitiesAt x) :
   simp [W, TwistedAlmostKahler.omega_apply, e_frame h]
 
 private lemma w_delta (h : f.FrameIdentitiesAt x) {Z : Alternating E ℝ 2}
-    (hz : ∀ p q, Z ![p,q] = f.rhsY θ x p q) :
+    (hz : ∀ p q, Z ![p, q] = f.rhsY θ x p q) :
     Alternating.scalarWedge (f.W x) Z (f.e.frame x) = delta θ (f.v x) (f.w x) (f.F x) := by
   obtain ⟨a,b,c,d,e,g⟩ := W_entries h
   let p := f.e.frame x
@@ -99,7 +102,7 @@ private lemma w_delta (h : f.FrameIdentitiesAt x) {Z : Alternating E ℝ 2}
 local notation "cwedge" => Alternating.wedge (ContinuousLinearMap.mul ℝ ℂ)
 
 private lemma w_gamma (h : f.FrameIdentitiesAt x) {Z : Alternating E ℂ 2}
-    (hz : ∀ p q, Z ![p,q] = f.rhsY C x p q) :
+    (hz : ∀ p q, Z ![p, q] = f.rhsY C x p q) :
     cwedge (TwistedAlmostKahler.beta (f.e x)) Z (f.e.frame x) =
       gamma C (f.v x) (f.w x) (f.F x) := by
   obtain ⟨_,_,c,d,e,g⟩ := W_entries h
@@ -188,7 +191,6 @@ private lemma dy {B : Spinor → Spinor →L[ℝ] V} (h : f.FrameIdentitiesAt x)
   rw [aux]
   exact current_eq (he p) (he q) _ _ _ _ (h.nab p) (h.nab q) (h.curv p q)
 
-variable [InfinitesimalGaugePaths]
 
 omit [FiniteDimensional ℝ E] in
 private lemma dr_jr (h : f.FrameIdentitiesAt x) (hθ : NaturalReal θ) :

@@ -34,6 +34,7 @@ class SmoothRetract (X : Type) [TopologicalSpace X] where
  [finiteDimensional : FiniteDimensional ℝ Ambient]
  /-- Embed of `DifferentialTopology`, of type `X → Ambient`. -/
  embed : X → Ambient
+ /-- The retract of `DifferentialTopology`, with type `Ambient → X`. -/
  retract [h : Nonempty X] : Ambient → X
  retract_embed (x : X) : retract (h := ⟨x⟩) (embed x) = x
  isEmbedding : IsEmbedding embed

@@ -42,7 +42,7 @@ theorem contDiff_affineEquiv (e : X ≃ᴬ[ℝ] Y) : ContDiff ℝ ∞ e :=
 
 theorem linearPart_sub (e : X ≃ᴬ[ℝ] Y) (x y : X) :
     linearPart e (x - y) = e x - e y :=
-  e.toContinuousAffineMap.contLinear_map_vsub x y
+  e.toContinuousAffineMap.contLinear_apply_vsub x y
 
 theorem fderiv_square {f : X → Y} {f' : X' → Y'}
     (u : X ≃ᴬ[ℝ] X') (v : Y ≃ᴬ[ℝ] Y')

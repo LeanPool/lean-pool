@@ -22,6 +22,7 @@ variable {X Y : Type}
  [TopologicalSpace Y]
 variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
+/-- The abelian holonomy with `commute`. -/
 structure AbelianHolonomy (U : Set X) (H : (timeParameter → X) → G) : Prop where
  commute : ∀ {x a b}, a ∈ transportValues U H x x → b ∈ transportValues U H x x → Commute a b
 
@@ -46,7 +47,9 @@ lemma AbelianHolonomy.hasChordRelation {f : timeParameter → X}
  simp only[comp_def, intervalSegment_self, h.const _ (b.interiorMapsTo d), conj_one_left]
  exact m.commute p q
 
+/-- Abbreviation for `ℂ × ℂ`. -/
 abbrev complexPlanePair := ℂ × ℂ
+/-- The subset of `z` satisfying `z.1 ≠ 0 ∧ z.2 ≠ 0`. -/
 def complexAxesComplement : Set complexPlanePair := {z | z.1 ≠ 0 ∧ z.2 ≠ 0}
 
 variable {K : (timeParameter → complexPlanePair) → G}
@@ -83,7 +86,9 @@ lemma AbelianHolonomy.recover {N : Set Y} {g : Y → X}
     = q from funext fun x => e (j.mapsInto x)] at t
   exact t
 
+/-- Abbreviation for `coordinatePlane×coordinatePlane`. -/
 abbrev coordinatePlanePair := coordinatePlane×coordinatePlane
+/-- The subset of `z` satisfying `z.1 ≠ 0 ∧ z.2 ≠ 0`. -/
 def coordinateAxesComplement : Set coordinatePlanePair := {z|z.1 ≠ 0 ∧ z.2 ≠ 0}
 
 variable {J : (timeParameter → coordinatePlanePair) → G}
@@ -105,11 +110,11 @@ lemma coordinateAxesComplement.abelianHolonomy
 
 /-- Radial retraction onto a box. -/
 def retractBall (r : ℝ) (x : coordinatePlanePair) := (r/max r ‖x‖) • x
-lemma rescaling_mapsTo {r : ℝ} (v : 0<r) :
+lemma rescaling_mapsTo {r : ℝ} (v : 0 < r) :
   Continuous (retractBall r) ∧ (∀ x, retractBall r x ∈ closedBall 0 r) ∧
   EqOn (retractBall r) id (closedBall 0 r) ∧ MapsTo (retractBall r) coordinateAxesComplement
     coordinateAxesComplement := by
-  have z (x : coordinatePlanePair) : 0<max r ‖x‖ := lt_max_of_lt_left v
+  have z (x : coordinatePlanePair) : 0 < max r ‖x‖ := lt_max_of_lt_left v
   refine ⟨by unfold retractBall; fun_prop (disch := intro x; exact (z x).ne'),?_,?_,?_⟩
   · intro x
     rw [mem_closedBall_zero_iff, retractBall, norm_smul, Real.norm_of_nonneg (div_pos v (z x)).le,
@@ -123,7 +128,7 @@ lemma rescaling_mapsTo {r : ℝ} (v : 0<r) :
 variable [SmoothRetract X]
 theorem transverse_abelianHolonomy {x : X} {f : X → coordinatePlanePair}
  (h : IsPathTransport U H)
- (n:LocalDiffeoAt f x)(e:f x=0)(l:∀ᶠy in 𝓝 x,y∈U ↔f y∈coordinateAxesComplement):
+ (n:LocalDiffeoAt f x)(e:f x = 0)(l:∀ᶠy in 𝓝 x,y∈U ↔f y∈coordinateAxesComplement):
    ∃ W, IsOpen W ∧ x ∈ W ∧ AbelianHolonomy (U ∩ W) H := by
   obtain ⟨g, i⟩ := n.inverseGerms
   obtain ⟨t, v, d⟩ := nhds_basis_closedBall.mem_iff.mp (show

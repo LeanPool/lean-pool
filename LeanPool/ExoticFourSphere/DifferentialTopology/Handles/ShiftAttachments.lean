@@ -23,6 +23,7 @@ namespace DifferentialTopology.Handles
 namespace CollaredTower
 variable {V O : Set complexTwoSpace} {t : CollaredTower V} {d : t.TerminalFamily}
 
+/-- The crossing path with `path`, `auxiliaryPaths`, `implication`, `boundsDisks`. -/
 structure CrossingPath (S F : Set complexTwoSpace) (z : circleMap) (a : Finset circleMap)
   : Prop where
     path : ContinuousInto z S
@@ -132,7 +133,7 @@ lemma FramedSurface.parametrizable_image (c : FramedSurface) : CountablyParametr
  have e := (c.diffeoOn.localDiffeoAt (x, 0) ⟨n, rfl⟩).same
  rw[localDim_split, localDim_eq_finrank, Complex.finrank_real_complex,
    localDim_complexTwoSpace] at e
- change localDim x+2 = 4 at e; omega
+ change localDim x + 2 = 4 at e; omega
 
 lemma Tower.parametrizable_sheets (x : Tower) : CountablyParametrized 2 x.attachingCircles := by
  induction x with

@@ -42,7 +42,7 @@ lemma euclideanAt_complexCircle (x : DifferentialTopology.unitCircle) :
       (isOpenMap_fourierCharacter.comp e.isOpenMap)
    intro u v j
    apply e.injective
-   exact (circleParam_eq_of_close (show |g u-g v|<1 by
+   exact (circleParam_eq_of_close (show |g u - g v|<1 by
      unfold g; rw[abs_lt]; constructor<;>linarith[(k u).prop.1, (k u).prop.2, (k v).prop.1,
        (k v).prop.2])).mp j
 
@@ -57,7 +57,7 @@ variable {X Y : Type} [TopologicalSpace X][TopologicalSpace Y] {m n : ℕ}
 
 /-- Combine two local Euclidean claims. -/
 lemma euclideanAt_prod {x : X} {y : Y} (u : EuclideanAt m x) (v : EuclideanAt n y) : EuclideanAt
-    (m+n) (x, y) := by
+    (m + n) (x, y) := by
  rcases u with ⟨f, a, t, rfl⟩
  rcases v with ⟨g, b, s, rfl⟩
  exact EuclideanAt.of_model (by simp [CoordinateSpace]) (a.prodMap b) (t, s)

@@ -430,7 +430,7 @@ theorem square (x y r : ℝ) :
 theorem metric_num (x y H t a C : ℝ) (hH : H ≠ 0)
     (hC : 3 + 2*(t*H^2*a)^2 ≤ C) :
     (H⁻¹*x)^2 + (H*(y + t*a*x))^2 ≤ C * ((H⁻¹*x)^2 + (H*y)^2) := by
-  rw [show H*(y+t*a*x) = H*y + (t*H^2*a)*(H⁻¹*x) by field_simp]
+  rw [show H*(y + t*a*x) = H*y + (t*H^2*a)*(H⁻¹*x) by field_simp]
   exact (square _ _ _).trans (mul_le_mul_of_nonneg_right hC (by positivity))
 
 theorem gram_pair {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -29,7 +29,9 @@ variable {T X : Type*} [TopologicalSpace T] [TopologicalSpace X]
 /-- A neighbourhood basis (allowing membership in a larger lattice of
 opens); `shadow` can typically be taken as interior. -/
 structure LocalBasis (p : C(T, X)) where
+  /-- Basis of `LocalBasis`, of type `Set (Opens T)`. -/
   basis : Set (Opens T)
+  /-- Base open of `LocalBasis`, of type `{U // U ∈ basis} → Opens X`. -/
   baseOpen : {U // U ∈ basis} → Opens X
   ne : ∀ U, ∃ x, x ∈ baseOpen U
   sub : ∀ U, Opens.comap p (baseOpen U) ≤ U.val
@@ -38,10 +40,12 @@ structure LocalBasis (p : C(T, X)) where
 
 variable {p : C(T, X)}
 
+/-- Abbreviation for `{U // U ∈ B.basis}`. -/
 abbrev LocalBasis.Index (B : LocalBasis p) := {U // U ∈ B.basis}
 
 /-- A compatible family of classes on windows. -/
 structure CompatibleClasses (F : Presheaf T) (B : LocalBasis p) (n : ℤ) where
+  /-- Val in the form `∀ U : B.Index, (F U.val).H`. -/
   val : ∀ U : B.Index, (F U.val).H
   homogeneous : ∀ U, (F U.val).ClassHasDegree n (val U)
   comm : ∀ U V (e : V.val ≤ U.val), (F.res e).onCohomology (val U) = val V
@@ -143,7 +147,7 @@ theorem cone_localBasis_zero [PreconnectedSpace X] (hf : F.Spreads B)
     (hz : ∀ s : f.cone.CompatibleClasses B n, ∀ U, s.val U = 0)
     (U : B.Index) : (f.cone U.val).Vanishes n := by
   -- cokernels spread, so they must vanish
-  have surj (V : B.Index) : (f V.val).SurjectiveAt (n-1) := by
+  have surj (V : B.Index) : (f V.val).SurjectiveAt (n - 1) := by
     intro b hb
     obtain ⟨s,rfl⟩ := hg V _ b hb
     exact ((f _).atY_classHasDegree hb).mp (hz (f.sendSections n s) V)
@@ -229,21 +233,21 @@ theorem Map.iso_localBasis [PreconnectedSpace X] (f : F.Map G)
     (f U.val).QuasiIso := by
   have fl : (f.cone.push p).Flabby := (f.push p).cone_flabby hf.flabby hg.flabby
   have sf : (f.cone.push p).BoundedBelow := (f.push p).cone_safe hf.bounded_below hg.bounded_below
-  have step (m) (hz : (f.cone.push p).Vanishes (m-1)) :
+  have step (m) (hz : (f.cone.push p).Vanishes (m - 1)) :
       ∀ W : B.Index, (f.cone W.val).Vanishes m :=
     f.cone_localBasis_zero hf.spreads hg.spreads hg.separating
       (section_zero fl hz ((f ⊤).iso_iff_cone.mp ht m)
         (f.cone_separating hf.spreads hg.separating hf.separating))
   obtain ⟨b,hb⟩ := sf
-  have ind (k : ℕ) : ∀ m < b+k, (f.cone.push p).Vanishes m := by
+  have ind (k : ℕ) : ∀ m < b + k, (f.cone.push p).Vanishes m := by
     induction k with
     | zero => exact fun _ hm V => hb V _ (by simpa using hm)
     | succ k ih =>
       intro m hm
-      have hz := ih (m-1) (by omega)
+      have hz := ih (m - 1) (by omega)
       exact z_of_localBasis fl hz (step m hz)
   exact (f U.val).iso_iff_cone.mpr (fun m =>
-    step m (ind (m-b).toNat (m-1) (by omega)) U)
+    step m (ind (m - b).toNat (m - 1) (by omega)) U)
 
 end Yamabe.Cohomology.AlexanderSpanier.Presheaf
 

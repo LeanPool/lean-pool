@@ -32,6 +32,7 @@ variable {p q : BoundaryAction}
 
 /-- Alongside an interior, a linear model including an auxiliary row. -/
 structure LinearizedModel (i : InteriorProblem p) where
+  /-- Z of `LinearizedModel`, of type `Type`. -/
   Z : Type
   [ZGroup : NormedAddCommGroup Z]
   [ZSpace : NormedSpace ℝ Z]
@@ -264,7 +265,6 @@ private lemma aug_fredholm [CompleteSpace H] (hb : b.ModelsLinearization)
     (hr : ContDiff ℝ ∞ row) (hu : u.Admissible row) (x : i.Configurations) :
     ((fderiv ℝ (i.equationWithTrace row) x).prod b.v).IsFredholm := by
   rw [deriv_eq hb hi hr x]
-
   let r := fderiv ℝ row (i.traceMap x)
   have base : ((b.d.prod (r ∘L b.t)).prod b.v).IsFredholm :=
     fredholm_post (hf r (hu (i.traceMap x))) (rearrange ..) (fun _ => rfl)

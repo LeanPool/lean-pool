@@ -40,7 +40,7 @@ scoped instance (priority := low) : LocallyPathConnectedSpace X := by
 variable {K U : Set X}
 
 lemma isAmbientIsotopyEnd_local (x : X) (u : U ∈ 𝓝 x) :
-   ∀ᶠy in 𝓝 x, ∃e:X≃ₜX,IsAmbientIsotopyEnd e U∧ e x=y:=by
+   ∀ᶠy in 𝓝 x, ∃e:X≃ₜX,IsAmbientIsotopyEnd e U∧ e x = y:=by
  have p : EmbeddingOn (fun _ : Fin 0 → ℝ => x) {0} :=
     ⟨fun _ _ => ⟨SmoothAt.const _ _, fun _ _ _ => Subsingleton.elim ..⟩, injOn_singleton ..⟩
  have b := extend_isotopy (f := Prod.fst) p (fun _ _ => SmoothAt.fst _) isCompact_singleton
@@ -51,7 +51,7 @@ lemma isAmbientIsotopyEnd_local (x : X) (u : U ∈ 𝓝 x) :
 
 lemma isAmbientIsotopyEnd_point (c : IsPreconnected K) (u : U ∈ 𝓝ˢ K)
    {x y : X} (v : x ∈ K) (w : y ∈ K) :
-   ∃e:X≃ₜX, IsAmbientIsotopyEnd e U ∧ e x=y:=by
+   ∃e:X≃ₜX, IsAmbientIsotopyEnd e U ∧ e x = y:=by
  refine c.induction₂' (fun x y =>∃ e, IsAmbientIsotopyEnd e U ∧ e x = y) ?_ ?_ v w
  · intro p m
    exact ((isAmbientIsotopyEnd_local p (nhds_le_nhdsSet m u)).filter_mono

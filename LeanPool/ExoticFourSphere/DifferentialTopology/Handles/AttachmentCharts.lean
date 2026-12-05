@@ -23,8 +23,10 @@ namespace TowerFamily
 variable {I : Type} {V : Set complexTwoSpace} {G : TowerFamily I V} {d : G.Terminal →
   ambientSelfMap}
 
+/-- Abbreviation for `↥(G.crossingLocus d)`. -/
 abbrev Crossing (G : TowerFamily I V) (d : G.Terminal → ambientSelfMap) := ↥(G.crossingLocus d)
 
+/-- Sends `z` to `(w + z.1, z.2)`. -/
 def translateFirst (w : ℂ) : complexTwoSpace → complexTwoSpace := fun z => (w + z.1, z.2)
 lemma chart_translation (w) (x) : LocalDiffeoAt (translateFirst w) x :=
   (show InverseGerms (translateFirst w) (translateFirst (-w)) x from by
@@ -36,15 +38,19 @@ lemma chart_translation (w) (x) : LocalDiffeoAt (translateFirst w) x :=
 
 structure CrossingChart (G : TowerFamily I V) (d : G.Terminal → ambientSelfMap)
     (x : complexTwoSpace) where
+ /-- First param of `CrossingChart`, of type `G.Terminal× ℂ`. -/
  firstParam : G.Terminal× ℂ
+ /-- Second param of `CrossingChart`, of type `G.Terminal× ℂ`. -/
  secondParam : G.Terminal× ℂ
  first_mem : firstParam ∈ diskParameters univ
  second_mem : secondParam ∈ diskParameters univ
  distinct : firstParam ≠ secondParam
+ /-- Chart of `CrossingChart`, of type `ambientSelfMap`. -/
  chart : ambientSelfMap
- firstAxis : ∀ z, chart (z, 0) = diskMap (d firstParam.1) (firstParam.2+z)
- secondAxis : ∀ z, chart (0, z) = diskMap (d secondParam.1) (secondParam.2+z)
+ firstAxis : ∀ z, chart (z, 0) = diskMap (d firstParam.1) (firstParam.2 + z)
+ secondAxis : ∀ z, chart (0, z) = diskMap (d secondParam.1) (secondParam.2 + z)
  imageCenter : chart 0 = x
+ /-- Domain of `CrossingChart`, of type `Set complexTwoSpace`. -/
  domain : Set complexTwoSpace
  isOpen : IsOpen domain
  containsOrigin : (0 : complexTwoSpace) ∈ domain
@@ -52,29 +58,31 @@ structure CrossingChart (G : TowerFamily I V) (d : G.Terminal → ambientSelfMap
  incidence :∀ z ∈ domain, chart z ∈ V\G.support ∧ (chart z ∈ G.cappedSupport d ↔ z.1 = 0 ∨ z.2
    = 0) ∧
       ∀ r ∈ diskParameters univ, evaluateDiskFamily d r = chart z →
-        ((z.2 = 0 ∧ r = (firstParam.1, firstParam.2+z.1)) ∨ (z.1 = 0 ∧ r = (secondParam.1,
-          secondParam.2+z.2)))
+        ((z.2 = 0 ∧ r = (firstParam.1, firstParam.2 + z.1)) ∨ (z.1 = 0 ∧ r = (secondParam.1,
+          secondParam.2 + z.2)))
 
+/-- The in first sheet condition `z.2 = 0 ∧ j = (p.1, p.2 + z.1)`. -/
 def InFirstSheet (p j : G.Terminal× ℂ) (z : complexTwoSpace) : Prop :=
- z.2 = 0 ∧ j = (p.1, p.2+z.1)
+ z.2 = 0 ∧ j = (p.1, p.2 + z.1)
+/-- Rev defined by `(z.2, z.1)`. -/
 def rev (z : complexTwoSpace) : complexTwoSpace := (z.2, z.1)
 
 lemma transport_side {χ : ambientSelfMap}
    (a : LocalDiffeoAt χ 0)
    {p : G.Terminal× ℂ} {i : G.Terminal} {x : ℂ}
    (n : (i, x) = p)
-   (k :∀ w, χ (w, 0) = diskMap (d p.1) (p.2+w)) :
+   (k :∀ w, χ (w, 0) = diskMap (d p.1) (p.2 + w)) :
    ∀ᶠzx in 𝓝 ((0:complexTwoSpace),x),
       diskMap (d i) zx.2 = χ zx.1 → InFirstSheet p (i, zx.2) zx.1 := by
  subst p
  obtain ⟨T, m, t⟩ := a.toImmersionAt.inj
- have g (w) : χ (w-x, 0) = diskMap (d i) w := by simpa using k (w-x)
+ have g (w) : χ (w - x, 0) = diskMap (d i) w := by simpa using k (w - x)
  filter_upwards[continuousAt_fst.eventually m,
-    (show Continuous (fun w : complexTwoSpace× ℂ => (w.2-x, (0 : ℂ))) from by
+    (show Continuous (fun w : complexTwoSpace× ℂ => (w.2 - x, (0 : ℂ))) from by
       fun_prop).continuousAt.eventually
-      (show T ∈ 𝓝 (x-x, 0) from by rw[sub_self]; exact m)]
+      (show T ∈ 𝓝 (x - x, 0) from by rw[sub_self]; exact m)]
    with zx u v h
- have l : (zx.2-x, (0 : ℂ)) = zx.1 := t v u (Eq.trans (g _) h)
+ have l : (zx.2 - x, (0 : ℂ)) = zx.1 := t v u (Eq.trans (g _) h)
  exact ⟨l ▸ rfl, Prod.ext rfl (by rw[←l]; simp)⟩
 
 lemma rev_localDiffeoAt (z) : LocalDiffeoAt rev z :=
@@ -92,9 +100,9 @@ lemma TerminalDisks.exists_crossingChart [Finite I] (h : G.TerminalDisks d)
  have a : LocalDiffeoAt χ 0 := by
      exact ((((rev_localDiffeoAt _).join (chart_translation ..)).join (rev_localDiffeoAt
        _)).join (chart_translation ..)).join
-       (show LocalDiffeoAt φ (p.2+0, q.2+0) from by simpa)
- have rp (z) : χ (z, 0) = diskMap (d p.1) (p.2+z) := by simp [χ, translateFirst, rev, r]
- have rq (z) : χ (0, z) = diskMap (d q.1) (q.2+z) := by simp [χ, translateFirst, rev, s]
+       (show LocalDiffeoAt φ (p.2 + 0, q.2 + 0) from by simpa)
+ have rp (z) : χ (z, 0) = diskMap (d p.1) (p.2 + z) := by simp [χ, translateFirst, rev, r]
+ have rq (z) : χ (0, z) = diskMap (d q.1) (q.2 + z) := by simp [χ, translateFirst, rev, s]
  have E : χ 0 = b.val := by
    rw [←e]
    exact (rp 0).trans (by rw[add_zero]; rfl)
@@ -120,10 +128,10 @@ lemma TerminalDisks.exists_crossingChart [Finite I] (h : G.TerminalDisks d)
        (inter_mem (a.smoothAt.continuousAt.eventually ((G.proper o).eventually_mem (E.symm ▸ j)))
        (inter_mem
         ((continuous_const.add continuous_fst).tendsto (0 : complexTwoSpace)
-            (show closedUnitDisk ∈ 𝓝 (p.2+0) from by rw[add_zero]; exact closedUnitDisk_nhds
+            (show closedUnitDisk ∈ 𝓝 (p.2 + 0) from by rw[add_zero]; exact closedUnitDisk_nhds
               (h.edges _ t (e ▸ j))))
         ((continuous_const.add continuous_snd).tendsto (0 : complexTwoSpace)
-            (show closedUnitDisk ∈ 𝓝 (q.2+0) from by rw[add_zero]; exact closedUnitDisk_nhds
+            (show closedUnitDisk ∈ 𝓝 (q.2 + 0) from by rw[add_zero]; exact closedUnitDisk_nhds
               (h.edges _ u (g ▸ j)))))))))
 
  refine ⟨⟨p, q, t, u, n, χ, rp, rq, E, A, y, w, ⟨fun z j => (i j).2.2.1, b1.mono (fun _ j =>
@@ -137,8 +145,8 @@ lemma TerminalDisks.exists_crossingChart [Finite I] (h : G.TerminalDisks d)
  · change u = 0 ∨ v = 0 → _
    intro z; apply Or.inr
    rcases z with t|t
-   · subst u; exact ⟨(q.1, q.2+v), ⟨trivial, eq⟩, (rq v).symm⟩
-   subst v; exact ⟨(p.1, p.2+u), ⟨trivial, ep⟩, (rp u).symm⟩
+   · subst u; exact ⟨(q.1, q.2 + v), ⟨trivial, eq⟩, (rq v).symm⟩
+   subst v; exact ⟨(p.1, p.2 + u), ⟨trivial, ep⟩, (rp u).symm⟩
 
 namespace CrossingChart
 variable {x : complexTwoSpace} (c : G.CrossingChart d x)
@@ -150,12 +158,13 @@ lemma second_preimage : evaluateDiskFamily d c.secondParam = x := by
    0); rw[c.secondAxis, add_zero]
 include c
 lemma mem_diskUnion : x ∈ G.cappedSupport d := Or.inr ⟨_, c.first_mem, c.surjectiveDifferential⟩
+/-- First disk map defined by `d c.firstParam.1 ∘ translateFirst c.firstParam.2`. -/
 def firstDiskMap : ambientSelfMap := d c.firstParam.1 ∘ translateFirst c.firstParam.2
 lemma thickening (h : G.TerminalDisks d) : ThickeningAt c.firstDiskMap (diskMap c.chart) 0 := by
  have u := h.genericDisks.localDiffeoAt _ c.first_mem
  refine ⟨(chart_translation ..).join ?_, Eventually.of_forall fun z => (c.firstAxis z).symm⟩
  simp [translateFirst, u]
-lemma outside_diskUnion {z : complexTwoSpace} (w : z ∈ c.domain) (n : z.1 ≠ 0) (r : 0<z.2.re) :
+lemma outside_diskUnion {z : complexTwoSpace} (w : z ∈ c.domain) (n : z.1 ≠ 0) (r : 0 < z.2.re) :
  c.chart z ∉ G.cappedSupport d := mt (c.incidence _ w).2.1.mp
    (not_or.mpr ⟨n, fun h => by simp [h] at r⟩)
 
@@ -181,8 +190,9 @@ def segment (s : ℝ) : Set complexTwoSpace :=
 omit c in
 lemma continuous_transversePoint : Continuous transversePoint := by unfold transversePoint; fun_prop
 
+/-- The admissible shift with `pos`, `staysIn`, `hasInessentialNeighborhood`. -/
 structure AdmissibleShift (c : G.CrossingChart d x) (s : ℝ) : Prop where
- pos : 0<s
+ pos : 0 < s
  staysIn :∀ z ∈ timeInterval, transversePoint (z*s) ∈ c.domain
  hasInessentialNeighborhood : HasInessentialNeighborhood V (c.segment s)
 

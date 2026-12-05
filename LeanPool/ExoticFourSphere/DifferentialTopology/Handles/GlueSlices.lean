@@ -56,6 +56,10 @@ variable {a b : ℝ} {f : X → ℝ}
  {c : levelSet f a → levelSet f b}
  {E : Set X} {u : ℝ × X → X} {I : Set ℝ}
 
+/--
+Moving boundary defined by
+`u (affineTime a b w.2, (singleAttachingMap L (attachingEdge w.1)).val)`.
+-/
 def movingBoundary (u : ℝ × X → X) (a b : ℝ) (f : X → ℝ)
     (L : SingleAttachingMap p q (levelSet f a)) (w : commonBoundary (euclidean p) (euclidean q)
       × timeParameter) : X :=

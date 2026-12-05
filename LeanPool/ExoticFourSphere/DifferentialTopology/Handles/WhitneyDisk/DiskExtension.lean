@@ -78,7 +78,7 @@ lemma agrees_on_disk [Nonempty M]
   rw[inverseDiskChart_scaledDiskChart n,←l]
   exact ⟨a ▸ e.map_target m, e.right_inv m⟩
 
-omit h in lemma mem_collar_or_inner_disk (p : 0<r) {x} (u : x ∈ inFirstPlane closedBigon) :
+omit h in lemma mem_collar_or_inner_disk (p : 0 < r) {x} (u : x ∈ inFirstPlane closedBigon) :
   x ∈ truncatedBigon r ∨ ∃ z ∈ ball 0 1, scaledDiskChart r (z, 0) = x := by
  rw[←scaledDiskChart_closedBigon p] at u
  rcases u with h|⟨⟨z, w⟩, ⟨i, m⟩, rfl⟩

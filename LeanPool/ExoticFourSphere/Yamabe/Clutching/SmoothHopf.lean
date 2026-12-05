@@ -33,7 +33,7 @@ theorem hopf_smooth_gau {k} (f : Sp1 → GaugeGroup) (sf : Smooth k f) :
 theorem smooth_homotopy_gau {k} {f g : Sp1 → GaugeGroup}
     (sf : Smooth k f) (sg : Smooth k g)
     {H : I × Sp1 → GaugeGroup} (c : Continuous H)
-    (h₀ : ∀ x, H (0,x) = f x) (h₁ : ∀ x, H (1,x) = g x) :
+    (h₀ : ∀ x, H (0, x) = f x) (h₁ : ∀ x, H (1, x) = g x) :
     ∃ h : ℝ × Sp1 → GaugeGroup, Smooth k h ∧ (∀ t ≤ 0, ∀ x, h (t,x) = f x) ∧
       ∀ t ≥ 1, ∀ x, h (t,x) = g x :=
   UniversalGaugeCover.smooth_homotopy_quot UniversalGaugeCover.cover sf sg c h₀ h₁

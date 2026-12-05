@@ -30,7 +30,7 @@ lemma straighten_collar (g:FramedCircle):∃ e:complexTwoSpace ≃ₜ complexTwo
  have q : EmbeddingOn g.circle univ := p.join g.diffeoOn.embeddingOn (fun x _ =>
    circleInPlane_attachingCircle x)
  have y : HomotopicOn g.circle circleInPlane univ univ := ⟨fun z =>
-   z.1 • circleInPlane z.2+(1-z.1) • g.circle z.2,
+   z.1 • circleInPlane z.2+(1 - z.1) • g.circle z.2,
      Continuous.continuousOn (by fun_prop), mapsTo_univ .., by simp, by simp, by simp⟩
  obtain ⟨e, a, _, v⟩ := HomotopicOn.ambient_isotopy q p isCompact_univ localDim_complexTwoSpace
     (n := 1) size_unitCircle (by norm_num) isOpen_univ y

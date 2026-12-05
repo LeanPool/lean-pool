@@ -33,14 +33,18 @@ namespace Yamabe.TorusCap.CigarArea
 open Monopole Manifolds Gauge Dirac DiskBundle
 open scoped Yamabe.NormedInstances
 
+/-- Abbreviation for `1`. -/
 abbrev base : Bundle DiskBundle SpinGaugeGroup := 1
 
 variable (p : Slope) (A : Connection DiskBundle AdjointGaugeGroup)
 
+/-- Abbreviation for `DiskBundle.coframe p`. -/
 abbrev frame : Solder DiskBundle E4 := DiskBundle.coframe p
+/-- Abbreviation for `joinedConnection base (frame p) A`. -/
 abbrev connection : Connection DiskBundle SpinGaugeGroup := joinedConnection base (frame p) A
 abbrev curvature (x : DiskBundle) :=
     Alternating.pull (frame p x).inverse (base.curvature (connection p A) x)
+/-- Abbreviation for `gauss p (radius (val x))`. -/
 abbrev kappa (x : DiskBundle) := gauss p (radius (val x))
 
 theorem kappa_nonneg (x : DiskBundle) : 0 ≤ kappa p x :=

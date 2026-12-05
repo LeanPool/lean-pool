@@ -21,14 +21,19 @@ open Function Set Topology TopologicalSpace Metric Filter
 open scoped TorusSubdivision InvarianceOfDomain.Point OnePoint
 noncomputable section
 
+/-- Abbreviation for `3/4`. -/
 abbrev outerRadius : ℝ := 3/4
+/-- Abbreviation for `5/8`. -/
 abbrev innerRadius : ℝ := 5/8
 
 namespace InitialBand
+/-- Inner set defined by `Rect.closed 1 innerRadius`. -/
 def innerSet := Rect.closed 1 innerRadius
+/-- Exterior set defined by `(Rect.openBoxes 3 outerRadius)ᶜ`. -/
 def exteriorSet := (Rect.openBoxes 3 outerRadius)ᶜ
 def strip (a b c : ℝ) := point '' ((closedBall (0 : Plane) b \ ball 0 a) ×ˢ closedBall (0
   : Plane) c)
+/-- Outer annulus defined by `strip 1 3 outerRadius`. -/
 def outerAnnulus := strip 1 3 outerRadius
 
 abbrev standardAttachment (v : SquareBoundary × Disk) : CompactifiedSpace :=
@@ -117,7 +122,7 @@ open InitialBand
 /-- initial factory footprint: annulus mount requested only for P use (not in this structure). -/
 structure InitialAttachment (H : AttachingRegion) : Prop where
   chart : H.attachingMap = standardAttachment
-  placement : ∃ r : ℝ, 0<r ∧ H.carrier ⊆ point '' Metric.ball (0 : PlaneProduct) r
+  placement : ∃ r : ℝ, 0 < r ∧ H.carrier ⊆ point '' Metric.ball (0 : PlaneProduct) r
   interior_disjoint : Disjoint (interior H.carrier) outerAnnulus
 
 namespace InitialAttachment
@@ -138,8 +143,10 @@ def initialCell : SubdivisionCell := {
    exact h.placement.choose_spec.2
 }
 variable {f : AttachingRegion → Prop} (u : f H)
+/-- Abbreviation for `CompactGraph.refl (show IsCompact outerAnnulus from isCompact_strip ..)`. -/
 abbrev initialGraph := CompactGraph.refl (show IsCompact outerAnnulus from isCompact_strip ..)
 
+/-- Initial collapse sets defined by `({innerSet, exteriorSet} : Set (Set CompactifiedSpace))`. -/
 def initialCollapseSets := ({innerSet, exteriorSet} : Set (Set CompactifiedSpace))
 lemma union_collapseSets :
     ⋃₀ initialCollapseSets = innerSet ∪ exteriorSet := by simp [initialCollapseSets]
@@ -179,6 +186,7 @@ theorem join_pro : h.initialCell.Compatible initialGraph (⋃₀ initialCollapse
   exact ((Real.log_exp z.2) ▸ congrArg Real.log q)
 
 -- choose marker x coordinates (‖x‖ =1, v=0 on center); cold infinity and large
+/-- Abbreviation for `point (t • circlePoint markedAngle, (0 : Plane))`. -/
 abbrev radialPoint (t : ℝ) : CompactifiedSpace := point (t • circlePoint markedAngle, (0 : Plane))
 theorem bright_mark {t a b c} (p : 0 ≤ t) : radialPoint t ∈ strip a b c ↔
     (t ≤ b ∧ a ≤ t) ∧ 0 ≤ c := by

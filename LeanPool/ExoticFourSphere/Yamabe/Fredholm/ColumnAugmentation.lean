@@ -338,6 +338,7 @@ end
 
 namespace ColumnSplitting
 
+/-- The kernel projection is `(LinearMap.snd ℝ E V).comp (L.coprod C).ker.subtype`. -/
 abbrev kernelProjection (L : E →L[ℝ] F) (C : V →L[ℝ] F) : (L.coprod C).ker →ₗ[ℝ] V :=
   (LinearMap.snd ℝ E V).comp (L.coprod C).ker.subtype
 

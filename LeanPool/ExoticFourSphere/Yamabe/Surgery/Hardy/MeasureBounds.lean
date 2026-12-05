@@ -86,6 +86,7 @@ end SumPush
 
 /-! ## Carrying with mass bounds -/
 
+omit [MeasureTheory.SFinite μ] in
 theorem map_prod_map₀
     {α β γ δ : Type*} [MeasurableSpace α] [MeasurableSpace β]
     [MeasurableSpace γ] [MeasurableSpace δ]
@@ -156,10 +157,13 @@ end Carries
 
 section
 
+/-- Abbreviation for `ℝ × UnitAddCircle`. -/
 abbrev CuffCoords := ℝ × UnitAddCircle
 
+/-- Interval measure defined by `volume.restrict (Ioo 0 a)`. -/
 def intervalMeasure (a : ℝ) : Measure ℝ := volume.restrict (Ioo 0 a)
 
+/-- Cuff measure defined by `(intervalMeasure a).prod volume`. -/
 def cuffMeasure (a : ℝ) : Measure CuffCoords := (intervalMeasure a).prod volume
 
 /-- Angle normal to seam and location in transverse cuff. -/

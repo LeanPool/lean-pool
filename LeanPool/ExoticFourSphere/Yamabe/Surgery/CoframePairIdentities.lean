@@ -69,7 +69,7 @@ variable (a b : SurfaceCalibration E)
 lemma pair_ofFrame (e : Alternating E ℂ 1) (q : ℝ) (l : Alternating E ℝ 1) (n : Alternating E ℂ 2)
     (f : Alternating E ℂ 1) (r : ℝ) (k : Alternating E ℝ 1) (m : Alternating E ℂ 2) :
     pair (ofFrame e q l n) (ofFrame f r k m) =
-      SignedCalibration.ofFrame e f (q*r) (l+k) (fuse e f n m) := by
+      SignedCalibration.ofFrame e f (q*r) (l + k) (fuse e f n m) := by
   refine SignedCalibration.ext rfl rfl rfl rfl ?_
   ext p : 1
   constructor

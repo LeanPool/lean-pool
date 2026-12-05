@@ -72,10 +72,14 @@ def Detect (η : ℝ) : Prop :=
     regularOrbitIntegral b q z ≤ η → FreePoint z
 
 structure BootstrapConstants (A C : ℝ) where
+  /-- L of `BootstrapConstants`, of type `ℝ`. -/
   L : ℝ
   ρ : ℝ
+  /-- P of `BootstrapConstants`, of type `ℝ`. -/
   P : ℝ
+  /-- Q of `BootstrapConstants`, of type `ℝ`. -/
   Q : ℝ
+  /-- H of `BootstrapConstants`, of type `ℝ`. -/
   H : ℝ
   η : ℝ
   hA : 1 ≤ A
@@ -92,7 +96,9 @@ structure BootstrapConstants (A C : ℝ) where
   works : IntegralTerms.BootstrapEstimate P Q H η
 
 structure ChargeTerms extends IntegralTerms where
+  /-- Asd of `ChargeTerms`, of type `ℝ`. -/
   asd : ℝ
+  /-- Cw of `ChargeTerms`, of type `Node → ℝ`. -/
   cw : Node → ℝ
 
 namespace ChargeTerms
@@ -103,6 +109,7 @@ instance : Add ChargeTerms where
 def surplus (a : ChargeTerms) (i : Node) : ℝ :=
   a.cw i + volumeTarget * target i
 
+/-- The balance with `asd`, `total`, `b`, `h`. -/
 structure Balance (a : ChargeTerms) : Prop where
   asd : 0 ≤ a.asd
   total : ∑ i, a.cw i = a.sdB + a.sdH - a.asd
@@ -111,14 +118,17 @@ structure Balance (a : ChargeTerms) : Prop where
 
 variable {A C : ℝ}
 
+/-- The contribution with `spliced`, `balance`. -/
 structure Contribution (a : ChargeTerms) (s : BootstrapConstants A C) (t : ℝ) : Prop where
   spliced : a.IntegratedBounds s.P (Real.exp (-t))
   balance : a.Balance
 
+/-- The mass and error bounds with `mass`, `transitionError`. -/
 structure MassAndErrorBounds (a : ChargeTerms) (η w : ℝ) : Prop where
   mass : a.mass ≤ volumeTarget + η * w
   transitionError : a.transitionError ≤ η * w
 
+/-- The small integrals with `action`, `clamp`, `asd`. -/
 structure SmallIntegrals (a : ChargeTerms) (w : ℝ) : Prop where
   action : a.action ≤ w
   clamp : a.clamp ≤ w / 2

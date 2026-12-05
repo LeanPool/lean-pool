@@ -125,7 +125,7 @@ theorem SobolevSection.smoothSection (hf : V.SobolevSection m u) (hV : V.Regular
   | top => simp at hk
   | coe k =>
     exact MixedSectionWithin.right ((sob_iff hV).mp hf x)
-      ((show k+3 ≤ k+4 by omega).trans (by exact_mod_cast hk))
+      ((show k + 3 ≤ k + 4 by omega).trans (by exact_mod_cast hk))
 
 theorem smoothSection_of_sob (hV : V.Regular ⊤) (a : ℕ) (hf : ∀ k, a ≤ k → V.SobolevSection k u) :
     V.SmoothSection ⊤ u := by
@@ -135,8 +135,8 @@ theorem smoothSection_of_sob (hV : V.Regular ⊤) (a : ℕ) (hf : ∀ k, a ≤ k
   filter_upwards [CoordinateCover.eventually_frame hV x] with y hy
   apply fits_top.mpr
   intro k
-  have : HighOrder (a+k+16) := ⟨by omega⟩
-  have hm := (sob_iff hV).mp (hf (a+k+16) (by omega)) y
+  have : HighOrder (a + k + 16) := ⟨by omega⟩
+  have hm := (sob_iff hV).mp (hf (a + k + 16) (by omega)) y
   have ht := (MixedSectionWithin.frame (SmoothWithin.of_le hy le_top)).mp hm
   exact SmoothAt.fits (ht.right (r := k) (by omega))
 
@@ -204,7 +204,7 @@ theorem denseRange_lower (hV : V.Regular ⊤) (h : l ≤ m) :
 
 theorem secondCountableTopology_H (m : ℕ) [HighOrder m] (hV : V.Regular ⊤) :
     SecondCountableTopology (V.SobolevSections m) :=
-  secondCountableTopology_of_compact_denseRange (V.lower (m+1) m)
+  secondCountableTopology_of_compact_denseRange (V.lower (m + 1) m)
     (compact_lower hV (Nat.lt_succ_self _))
     (denseRange_lower hV (Nat.le_succ _))
 

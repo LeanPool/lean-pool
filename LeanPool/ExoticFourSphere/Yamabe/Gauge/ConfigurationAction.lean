@@ -164,22 +164,22 @@ private theorem configRep :
 /-! ## Shift -/
 
 private theorem configShift :
-    ∃ s : SobolevGaugeGroup B (m+1) → ConfigurationSpace B m, Smooth ⊤ s ∧
+    ∃ s : SobolevGaugeGroup B (m + 1) → ConfigurationSpace B m, Smooth ⊤ s ∧
       ∀ g, configuration (s g) = B.act B g.val (referenceConfig B) := by
-  let c (g : SobolevGaugeGroup B (m+1)) := B.act B g.val (referenceConfig B)
+  let c (g : SobolevGaugeGroup B (m + 1)) := B.act B g.val (referenceConfig B)
   have href : SobolevConfig B m (referenceConfig B) := by rw [← config_zero (m :=
     m)]; exact sobolevConfig_config _
   have hB : B.Regular ⊤ := Fact.out
-  have hc (g : SobolevGaugeGroup B (m+1)) (x : X) : B.MixedConfig ⊤ m c g x :=
+  have hc (g : SobolevGaugeGroup B (m + 1)) (x : X) : B.MixedConfig ⊤ m c g x :=
     Bundle.MixedConfigWithin.act href.xMixW (hB x) (hB x)
       (SobolevGaugeGroup.smoothAt_iff_mixedMap.mp smoothAt_id x)
   exact ⟨fun g => toConfigurationSpace B m (c g), fun g => (xMix_iff.mp (hc g)).2,
     fun g => config_toConfigurationSpace (xMix_iff.mp (hc g)).1.self_of_nhds⟩
 
-private theorem affordAct {r : SmoothRepresentation (SobolevGaugeGroup B (m+1))
+private theorem affordAct {r : SmoothRepresentation (SobolevGaugeGroup B (m + 1))
   (ConfigurationSpace B m)}
     (hr : ∀ g z, (r.lin g z).val = Configuration.linAct g.val z.val) :
-    ∃ a : AffineAction (SobolevGaugeGroup B (m+1)) (ConfigurationSpace B m),
+    ∃ a : AffineAction (SobolevGaugeGroup B (m + 1)) (ConfigurationSpace B m),
       a.toSmoothRepresentation = r ∧
       ∀ g z, configuration (a.act g z) = B.act B g.val (configuration z) := by
   obtain ⟨s, hs, he⟩ := configShift B m
@@ -191,7 +191,7 @@ private theorem affordAct {r : SmoothRepresentation (SobolevGaugeGroup B (m+1))
     rw [he, ha, he]
     have hB : B.Regular ⊤ := Fact.out
     have h1 : B.Regular 1 := hB.of_le le_top
-    have hk (u : SobolevGaugeGroup B (m+1)) : B.SmoothBundleMap B 1 u.val := by
+    have hk (u : SobolevGaugeGroup B (m + 1)) : B.SmoothBundleMap B 1 u.val := by
       simpa using u.hSm (k := 1) (by have := high_order m; omega)
     exact Bundle.act_mul h1 h1 h1 (hk h) (hk g) _
   exact ⟨⟨r, s, hs, hm⟩, rfl, ha⟩
@@ -199,12 +199,12 @@ private theorem affordAct {r : SmoothRepresentation (SobolevGaugeGroup B (m+1))
 /-! ## Velocity formula -/
 
 private theorem velocity_formula
-    {a : AffineAction (SobolevGaugeGroup B (m+1)) (ConfigurationSpace B m)}
+    {a : AffineAction (SobolevGaugeGroup B (m + 1)) (ConfigurationSpace B m)}
     (ha : ∀ g z, configuration (a.act g z) = B.act B g.val (configuration z))
-    (z : ConfigurationSpace B m) (ξ : B.gaugeAlgebraBundle.SobolevSections (m+1)) :
+    (z : ConfigurationSpace B m) (ξ : B.gaugeAlgebraBundle.SobolevSections (m + 1)) :
     (a.velocity z ξ).val = B.actionDerivative ξ.val (configuration z) := by
   funext x
-  let g (t : ℝ) := Lie.exp (SobolevGaugeGroup B (m+1)) (t • ξ)
+  let g (t : ℝ) := Lie.exp (SobolevGaugeGroup B (m + 1)) (t • ξ)
   have hd : HasDerivAt (fun t => (a.act (g t) z).val x) ((a.velocity z ξ).val x) 0 :=
     (HilbertSections.eval x).hasFDerivAt.comp_hasDerivAt 0 (a.hasDerivAt_exp_smul z ξ)
   have hd' : HasDerivAt (fun t => B.act B (g t).val (configuration z) x) ((a.velocity z ξ).val
@@ -215,21 +215,21 @@ private theorem velocity_formula
   have hB : B.Regular ⊤ := Fact.out
   have hξ : B.gaugeAlgebraBundle.SmoothSection 1 ξ.val := ξ.property.smoothSection
     hB.gaugeAlgebraBundle (by
-    exact_mod_cast (show 1 + 4 ≤ m+1 by have := high_order m; omega))
+    exact_mod_cast (show 1 + 4 ≤ m + 1 by have := high_order m; omega))
   exact Bundle.hasDerivAt_act_exp (hξ x) (configuration z)
 
 public theorem configurationAction_exists :
-    ∃ a : AffineAction (SobolevGaugeGroup B (m+1)) (ConfigurationSpace B m),
+    ∃ a : AffineAction (SobolevGaugeGroup B (m + 1)) (ConfigurationSpace B m),
       (∀ g z, configuration (a.act g z) = B.act B g.val (configuration z)) ∧
       (∀ g z, (a.lin g z).val = Configuration.linAct g.val z.val) ∧
-      (∀ z (ξ : B.gaugeAlgebraBundle.SobolevSections (m+1)), (a.velocity z ξ).val
+      (∀ z (ξ : B.gaugeAlgebraBundle.SobolevSections (m + 1)), (a.velocity z ξ).val
         = B.actionDerivative ξ.val (configuration z)) ∧
       a.toSmoothRepresentation.CompactDerivative ∧
       (∃ r : SmoothRepresentation (SobolevGaugeGroup B m) (ConfigurationSpace B m),
-         ∀ (g : SobolevGaugeGroup B (m+1)) (h : SobolevGaugeGroup B m), g.val = h.val → a.lin g
+         ∀ (g : SobolevGaugeGroup B (m + 1)) (h : SobolevGaugeGroup B m), g.val = h.val → a.lin g
            = r.lin h) := by
   obtain ⟨r, hr⟩ := configRep B m
-  let ι := SobolevGaugeGroup.lower B (m+1) m (by omega)
+  let ι := SobolevGaugeGroup.lower B (m + 1) m (by omega)
   have hi (g) : (ι g).val = g.val := SobolevGaugeGroup.val_lower ..
   have hr' (g z) :
       ((r.pull ι).lin g z).val = Configuration.linAct g.val z.val :=
@@ -267,10 +267,10 @@ private theorem outputRep :
     (SobolevGaugeGroup.smoothAt_iff_mixedMap.mp (smoothAt_fst (p := p)) x)
 
 public theorem outputRepresentation_exists :
-    ∃ r : SmoothRepresentation (SobolevGaugeGroup B (m+2)) (OutputSpace B m),
+    ∃ r : SmoothRepresentation (SobolevGaugeGroup B (m + 2)) (OutputSpace B m),
       (∀ g y, (r.lin g y).val = Output.act g.val y.val) ∧ r.CompactDerivative := by
   obtain ⟨r, hr⟩ := outputRep B m
-  let ι := SobolevGaugeGroup.lower B (m+2) m (by omega)
+  let ι := SobolevGaugeGroup.lower B (m + 2) m (by omega)
   have hi (g) : (ι g).val = g.val := SobolevGaugeGroup.val_lower ..
   exact ⟨r.pull ι, fun g y => (hr (ι g) y).trans (by rw [hi]),
     r.compactDerivative_pull_of_compact ι (SobolevGaugeGroup.compact_dLie_lower B (by omega))⟩
@@ -322,7 +322,7 @@ variable [CompactSpace X]
   (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] (m : ℕ) [HighOrder m]
 
 /-- Gauge action on configurations. -/
-def configurationAction : AffineAction (SobolevGaugeGroup B (m+1)) (ConfigurationSpace B m) :=
+def configurationAction : AffineAction (SobolevGaugeGroup B (m + 1)) (ConfigurationSpace B m) :=
   (configurationAction_exists B m).choose
 
 theorem configurationAction_rep_good :
@@ -332,23 +332,23 @@ theorem configurationAction_rep_good :
 /-- Linear part extends to gauges of one less derivative. -/
 theorem exists_configurationAction_rep :
     ∃ r : SmoothRepresentation (SobolevGaugeGroup B m) (ConfigurationSpace B m),
-      ∀ (g : SobolevGaugeGroup B (m+1)) (h : SobolevGaugeGroup B m),
+      ∀ (g : SobolevGaugeGroup B (m + 1)) (h : SobolevGaugeGroup B m),
         g.val = h.val → (configurationAction B m).lin g = r.lin h :=
   (configurationAction_exists B m).choose_spec.2.2.2.2
 
 variable {B} {m}
 
-theorem config_configurationAction_act (g : SobolevGaugeGroup B (m+1)) (z
+theorem config_configurationAction_act (g : SobolevGaugeGroup B (m + 1)) (z
   : ConfigurationSpace B m) :
     configuration ((configurationAction B m).act g z) = B.act B g.val (configuration z) :=
   (configurationAction_exists B m).choose_spec.1 g z
 
-theorem configurationAction_lin (g : SobolevGaugeGroup B (m+1)) (z : ConfigurationSpace B m) :
+theorem configurationAction_lin (g : SobolevGaugeGroup B (m + 1)) (z : ConfigurationSpace B m) :
     ((configurationAction B m).lin g z).val = Configuration.linAct g.val z.val :=
   (configurationAction_exists B m).choose_spec.2.1 g z
 
 theorem configurationAction_velocity (z : ConfigurationSpace B m)
-    (ξ : B.gaugeAlgebraBundle.SobolevSections (m+1)) :
+    (ξ : B.gaugeAlgebraBundle.SobolevSections (m + 1)) :
     ((configurationAction B m).velocity z ξ).val = B.actionDerivative ξ.val (configuration z) :=
   (configurationAction_exists B m).choose_spec.2.2.1 z ξ
 
@@ -359,7 +359,7 @@ variable [CompactSpace X]
   (B : Bundle X SpinGaugeGroup) [Fact (B.Regular ⊤)] (m : ℕ) [HighOrder m]
 
 /-- Gauge representation on the equation space. -/
-def outputRepresentation : SmoothRepresentation (SobolevGaugeGroup B (m+2)) (OutputSpace B m) :=
+def outputRepresentation : SmoothRepresentation (SobolevGaugeGroup B (m + 2)) (OutputSpace B m) :=
   (outputRepresentation_exists B m).choose
 
 theorem outputRepresentation_good : (outputRepresentation B m).CompactDerivative :=
@@ -367,7 +367,7 @@ theorem outputRepresentation_good : (outputRepresentation B m).CompactDerivative
 
 variable {B} {m}
 
-theorem outputRepresentation_lin (g : SobolevGaugeGroup B (m+2)) (y : OutputSpace B m) :
+theorem outputRepresentation_lin (g : SobolevGaugeGroup B (m + 2)) (y : OutputSpace B m) :
     ((outputRepresentation B m).lin g y).val = Output.act g.val y.val :=
   (outputRepresentation_exists B m).choose_spec.1 g y
 

@@ -101,9 +101,11 @@ section
 ## Added rows
 -/
 
+/-- The stack given by `fun x => (f x, r x)`. -/
 abbrev stack (f : X → Y) (r : X → V) : X → Y × V :=
   fun x => (f x, r x)
 
+/-- Abbreviation for `(b.pull η).prod σ`. -/
 abbrev target (η : H →G G) (b : SmoothRepresentation G Y) (σ : SmoothRepresentation H V) :
     SmoothRepresentation H (Y × V) :=
   (b.pull η).prod σ

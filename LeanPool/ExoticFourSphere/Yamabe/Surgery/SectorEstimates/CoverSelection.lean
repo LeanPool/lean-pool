@@ -34,6 +34,7 @@ private structure SectorRectangle (C S R D : ℝ) (g : Riemannian BlockPoint) wh
   y : ℝ
   wit : Witness C S R D g i w y
 
+/-- The box image is `(q ∘ plot i) '' box w y`. -/
 @[expose] public def boxImage (q : BlockPoint → X) (i : Index) (w y : ℝ) :=
   (q ∘ plot i) '' box w y
 

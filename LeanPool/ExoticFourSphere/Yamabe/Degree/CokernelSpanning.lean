@@ -29,12 +29,14 @@ variable {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensiona
 
 namespace Transversality
 
+/-- The perturbation with `sm`. -/
 public structure Perturbation (a : AffineAction G X) (b : SmoothRepresentation G Y)
     (ν : X → P →L[ℝ] Y) : Prop where
   sm : ContDiff ℝ ∞ ν
   equiv (p : P) : Equivariant a b (fun x => ν x p)
   compact (p : P) (x : X) : IsCompactOperator (fderiv ℝ (fun y => ν y p) x)
 
+/-- The spans condition `Surjective ((ν x).coprod (fderiv ℝ f x))`. -/
 @[expose] public def Spans (f : X → Y) (ν : X → P →L[ℝ] Y) (x : X) : Prop :=
   Surjective ((ν x).coprod (fderiv ℝ f x))
 

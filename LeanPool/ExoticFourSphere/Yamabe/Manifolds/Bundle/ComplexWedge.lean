@@ -61,7 +61,7 @@ variable {X E : Type*}
 @[jet, aos A] lemma Bundle.SmoothSectionWithin.cwedge
     (he : (P.alternatingTensors 1 m).SmoothSectionWithin k e s x) (hf
       : (P.alternatingTensors 1 n).SmoothSectionWithin k f s x) :
-    (P.alternatingTensors 1 (m+n)).SmoothSectionWithin k (fun y => e y ⋏ᵢ f y) s x :=
+    (P.alternatingTensors 1 (m + n)).SmoothSectionWithin k (fun y => e y ⋏ᵢ f y) s x :=
   he.alternatingTensors_wedge_one (L := fun _ => ContinuousLinearMap.mul ℝ ℂ) hf smoothWithin_const
 
 @[jet, aos A] lemma Bundle.SmoothSectionWithin.areaC

@@ -47,12 +47,18 @@ def angularReparametrization : CircleHomeomorphism :=
 lemma circlePoint_inverseRotation (x) : circlePoint
     (angularReparametrization x) = quarterTurn.symm (circlePoint x) := rfl
 
+/-- Abbreviation for `GeometricTopology.TorusEmbedding.squareHomeomorph`. -/
 abbrev parameterSquare := GeometricTopology.TorusEmbedding.squareHomeomorph
+/-- Abbreviation for `Complex.equivRealProdCLM.symm`. -/
 abbrev toComplex := Complex.equivRealProdCLM.symm
 
+/--
+The interpolate square given by
+`let u := quarterTurn z (1 - r) • parameterSquare.symm u + r • toComplex u`.
+-/
 def interpolateSquare (r : ℝ) (z : Plane) : ℂ :=
   let u := quarterTurn z
-  (1-r) • parameterSquare.symm u+r • toComplex u
+  (1 - r) • parameterSquare.symm u + r • toComplex u
 @[fun_prop] lemma continuous_interpolateSquare : Continuous (uncurry interpolateSquare)
   := by unfold uncurry interpolateSquare; fun_prop
 
@@ -80,7 +86,7 @@ lemma interpolateSquare_one_boundary x : interpolateSquare 1
       := by rw [interpolateSquare_end]; rfl
 
 lemma interpolateSquare_factor {r : ℝ} (h : r ∈ Icc 0 1) (z : Plane) :
-   ∃ t : ℝ, 0<t ∧ interpolateSquare r z = t • toComplex (quarterTurn z) := by
+   ∃ t : ℝ, 0 < t ∧ interpolateSquare r z = t • toComplex (quarterTurn z) := by
  by_cases n : z = 0
  · subst z; exact ⟨1, zero_lt_one, by simp [interpolateSquare_null, show quarterTurn 0
    = 0 by simp [quarterTurn]]⟩
@@ -88,9 +94,9 @@ lemma interpolateSquare_factor {r : ℝ} (h : r ∈ Icc 0 1) (z : Plane) :
  have p : 0<‖quarterTurn z‖ := by simp [n]
  have k : 0<‖toComplex (quarterTurn z)‖ := norm_pos_iff.mpr
     ((EmbeddingLike.map_ne_zero_iff (f := toComplex)).mpr (norm_pos_iff.mp p))
- have u : 0<a := div_pos p k
+ have u : 0 < a := div_pos p k
  obtain ⟨l, d⟩ := h
- refine ⟨(1-r)*a+r,?_, Eq.symm (show _ = _ by rw[add_smul, mul_smul]; rfl)⟩
+ refine ⟨(1 - r)*a + r,?_, Eq.symm (show _ = _ by rw[add_smul, mul_smul]; rfl)⟩
  rcases l.eq_or_lt with b|b
  · rw[← b]; simpa
  exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr d) u.le) b
@@ -119,6 +125,7 @@ lemma interpolateSquare_inj {r} (h : r ∈ Icc 0 1) : Injective (interpolateSqua
    exact (c m.symm n).symm
  exact c m n
 
+/-- Abbreviation for `GeometricTopology.TorusEmbedding.radialPoint`. -/
 abbrev designatedDirection := GeometricTopology.TorusEmbedding.radialPoint
 
 lemma exists_cutoff (C : HandleSites) :∃ m : C.ambientSurface → ℝ, Continuous m ∧
@@ -130,6 +137,7 @@ lemma exists_cutoff (C : HandleSites) :∃ m : C.ambientSurface → ℝ, Continu
    C.isCompact_handles.isClosed r
  exact ⟨_, f.2, c, a, b⟩
 
+/-- Abbreviation for `(exists_cutoff C).choose`. -/
 abbrev interpolationCoefficient (C : HandleSites) := (exists_cutoff C).choose
 @[fun_prop] lemma interpolationCoefficient_cont (C : HandleSites)
   : Continuous (interpolationCoefficient C) := (exists_cutoff C).choose_spec.1
@@ -141,6 +149,10 @@ lemma coefficient_eq_one (C) {a} (h : a ∈ C.handles) : interpolationCoefficien
     (exists_cutoff C).choose_spec.2.2.2 h
 
 variable (t : FramedSurface)
+/--
+Scaled normal map defined by
+`(u.1, δ • interpolateSquare (interpolationCoefficient C u.1) u.2)`.
+-/
 def scaledNormalMap (C : HandleSites) (δ : ℝ) (u : C.ambientSurface×Plane) :
     C.ambientSurface × ℂ := (u.1, δ • interpolateSquare (interpolationCoefficient C u.1) u.2)
 def normalChart (δ : ℝ) : t.sites.ambientSurface×Plane → complexTwoSpace :=
@@ -151,6 +163,7 @@ lemma exists_chart_neighborhood
  obtain ⟨e, k, u, r⟩ := t.diffeoOn.extends_to_partialHomeomorph t.sites.isCompact_zeroSection
  exact ⟨e.source, e.open_source, k, r ▸ u⟩
 
+/-- Abbreviation for `(exists_chart_neighborhood t).choose`. -/
 abbrev chosenNeighborhood := (exists_chart_neighborhood t).choose
 lemma chartOn_domain : DiffeoOn t.chart (chosenNeighborhood t) :=
     (exists_chart_neighborhood t).choose_spec.2.2
@@ -158,10 +171,12 @@ lemma surface_subset_domain : t.sites.zeroSection ⊆ chosenNeighborhood t :=
     (exists_chart_neighborhood t).choose_spec.2.1
 lemma isOpen_domain : IsOpen (chosenNeighborhood t) := (exists_chart_neighborhood t).choose_spec.1
 
+/-- Abbreviation for `C.surface ×ˢ closedBall (0 : Plane) 1`. -/
 abbrev unitNeighborhood (C : HandleSites) := C.surface ×ˢ closedBall (0 : Plane) 1
 lemma isCompact_unitNeighborhood (C : HandleSites) : IsCompact (unitNeighborhood C) :=
     C.isCompact_surface.prod (isCompact_closedBall ..)
 
+/-- The regular chart with `pos`, `lt_one`, `mapsTo`. -/
 structure RegularChart (t : FramedSurface) (δ : ℝ) : Prop where
   pos : 0<δ
   lt_one : δ<1
@@ -188,12 +203,17 @@ lemma eventually_regularChart : ∀ᶠδ in 𝓝[>] 0,RegularChart t δ:=by
  filter_upwards [z.filter_mono nhdsWithin_le_nhds, Ioo_mem_nhdsGT zero_lt_one] with _ h d
  exact ⟨d.1, d.2, fun _ u => h _ u⟩
 
+/-- Abbreviation for `C.surface ×ˢ univ`. -/
 abbrev normalDomain (C : HandleSites) : Set (boundaryProduct C) := C.surface ×ˢ univ
+/-- The normal circle is `(x.1, circlePoint x.2)`. -/
 def normalCircle (C : HandleSites) (x : boundaryProduct C) : C.ambientSurface×Plane :=
     (x.1, circlePoint x.2)
 
+/-- Thickened image defined by `normalChart t δ '' unitNeighborhood t.sites`. -/
 def thickenedImage (δ : ℝ) : Set complexTwoSpace := normalChart t δ '' unitNeighborhood t.sites
+/-- Boundary chart defined by `normalChart t δ ∘ normalCircle t.sites`. -/
 def boundaryChart (δ) := normalChart t δ ∘ normalCircle t.sites
+/-- Lateral surface defined by `boundaryChart t δ '' normalDomain t.sites`. -/
 def lateralSurface (δ) := boundaryChart t δ '' normalDomain t.sites
 
 lemma isCompact_normalDomain (C : HandleSites) : IsCompact (normalDomain C) :=

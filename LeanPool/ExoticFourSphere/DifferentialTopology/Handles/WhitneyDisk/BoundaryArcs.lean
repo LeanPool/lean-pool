@@ -89,6 +89,7 @@ lemma thickening_of_germ {f : ℂ → M} {j k : complexTwoSpace → M} {p q}
    fun _ m => (v _ m).congrNear ((a _).smoothAt.continuousAt.eventually
       (e.filter_mono (nhds_le_nhdsSet <| mem_image_of_mem (fun x : ℂ => p (x, 0)) m)))
 
+/-- The boundary framing with `upperFrame`, `lowerFrame`. -/
 structure BoundaryFraming (f g : ℂ → M) (j : complexTwoSpace → M) : Prop where
  upperFrame :∀ z ∈ realSegment, ThickeningAt (j ∘ upperChart) f z
  lowerFrame :∀ z ∈ realSegment, ThickeningAt (j ∘ restoreParabola) g z
@@ -158,6 +159,7 @@ namespace DifferentialTopology.Handles.WhitneyDisk
 variable {M : Type}
  [TopologicalSpace M] [SmoothRetract M]
 
+/-- The parametrizes arc condition `∀x,f x∈A ∧ ∀U∈𝓝 x,∀ᶠv in 𝓝 (f x),v∈A→v∈f '' U`. -/
 def ParametrizesArc (f : ℂ → M) (A : Set M) : Prop :=
    ∀x,f x∈A ∧ ∀U∈𝓝 x,∀ᶠv in 𝓝 (f x),v∈A→v∈f '' U
 
@@ -165,7 +167,7 @@ variable {N : Type} {A B D : Set M} {f g : ℂ → M} {i j : complexTwoSpace →
 
 lemma ParametrizesArc.eventually_mem_sheet_iff (a : ParametrizesArc f A) {x}
     (t : ThickeningAt i f x) :
-   ∀ᶠv in 𝓝 (x,0),i v∈A ↔ v.2=0:=by
+   ∀ᶠv in 𝓝 (x,0),i v∈A ↔ v.2 = 0:=by
 
  obtain ⟨_, r⟩ := t.localDiffeoAt.inverseGerms
  have b := ((a x).2 _
@@ -217,6 +219,7 @@ lemma BoundaryFraming.localDiffeoAt_boundary (c : BoundaryFraming f g j) {x}
  exact (c.lowerFrame _ d).localDiffeoAt.of_comp_localDiffeoAt (inverseGerms_restoreParabola
    _).localDiffeoAt
 
+/-- The intersection arc with `arcOnSheet`, `intersections`, `avoids`. -/
 structure IntersectionArc (A B D : Set M) (f : ℂ → M) : Prop where
   arcOnSheet : ParametrizesArc f A
   intersections :∀ x ∈ realSegment, f x ∈ B → ∃ s, x = signedEndpoint s
@@ -275,6 +278,7 @@ lemma BoundaryFraming.compatibleCharts_boundary (c : BoundaryFraming f g j) (u :
 
 variable {F G : N → ℂ → M} {J : N → complexTwoSpace → M}
 
+/-- The disjoint arcs with `arcs`, `disjoint`. -/
 structure DisjointArcs (A B D : Set M) (F : N → ℂ → M) : Prop where
  arcs :∀ n, IntersectionArc A B D (F n)
  disjoint :∀ {x}, x ∈ realSegment →∀ {y}, y ∈ realSegment →∀ {n m}, F n x = F m y → n = m ∧ x = y

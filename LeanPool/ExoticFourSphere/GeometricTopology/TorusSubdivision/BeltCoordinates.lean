@@ -24,9 +24,13 @@ open scoped InvarianceOfDomain.Point OnePoint
 
 noncomputable section
 
+/-- Abbreviation for `Plane × Plane`. -/
 abbrev PlaneProduct := Plane × Plane
+/-- Abbreviation for `Plane × SquareBoundary`. -/
 abbrev OpenSolidTorus := Plane × SquareBoundary
+/-- Abbreviation for `OpenSolidTorus × ℝ`. -/
 abbrev BandSpace := OpenSolidTorus × ℝ
+/-- Abbreviation for `OnePoint PlaneProduct`. -/
 abbrev CompactifiedSpace := OnePoint PlaneProduct
 
 @[simp] theorem finrank_planeProduct : Module.finrank ℝ PlaneProduct = 4
@@ -55,8 +59,10 @@ scoped instance : PathConnectedSpace SquareBoundary := by
 def markedAngle : SquareBoundary :=
     boundaryEquivSphere.symm ⟨(1, 0), mem_sphere_zero_iff_norm.mpr (by simp)⟩
 
+/-- The `Inhabited SquareBoundary` instance used in this construction. -/
 scoped instance : Inhabited SquareBoundary := ⟨markedAngle⟩
 
+/-- Abbreviation for `Real.exp v.2 • circlePoint v.1`. -/
 abbrev expPolar (v : SquareBoundary × ℝ) : Plane := Real.exp v.2 • circlePoint v.1
 
 theorem cone_open : IsOpenEmbedding expPolar := spin_open.comp
@@ -76,8 +82,10 @@ theorem isOpenEmbedding_bandEmbedding : IsOpenEmbedding bandEmbedding :=
   OnePoint.isOpenEmbedding_coe.comp ((IsOpenEmbedding.id.prodMap cone_open).comp
     (Homeomorph.prodAssoc Plane SquareBoundary ℝ).isOpenEmbedding)
 
+/-- Solid defined by `closedUnitBall Plane ×ˢ univ`. -/
 def solid : Set OpenSolidTorus := closedUnitBall Plane ×ˢ univ
 
+/-- Boundary torus defined by `unitSphereSet Plane ×ˢ univ`. -/
 def boundaryTorus : Set OpenSolidTorus := unitSphereSet Plane ×ˢ univ
 
 @[simp] theorem mem_solid (x : OpenSolidTorus) : x ∈ solid ↔ ‖x.1‖ ≤ 1 :=
@@ -137,16 +145,21 @@ theorem minus_open {X : Type*} [TopologicalSpace X] {A B : Set X} (h : IsPreconn
 
 -- thickenings of knot regions for one band.
 structure TorusChart where
+  /-- E of `TorusChart`, of type `OpenSolidTorus → OpenSolidTorus`. -/
   e : OpenSolidTorus → OpenSolidTorus
   embeds : IsOpenEmbedding e
 
 namespace TorusChart
 
+/-- Identity map defined by `⟨_root_.id, IsOpenEmbedding.id⟩`. -/
 def id : TorusChart := ⟨_root_.id, IsOpenEmbedding.id⟩
+/-- Composition defined by `⟨c.e ∘ d.e, c.embeds.comp d.embeds⟩`. -/
 def compose (c d : TorusChart) : TorusChart := ⟨c.e ∘ d.e, c.embeds.comp d.embeds⟩
 variable (c : TorusChart)
 
+/-- Abbreviation for `c.e '' solid`. -/
 abbrev solidImage := c.e '' solid
+/-- Abbreviation for `c.e '' boundaryTorus`. -/
 abbrev boundaryImage := c.e '' boundaryTorus
 lemma solidImage_compact : IsCompact c.solidImage := solid_compact.image c.embeds.continuous
 lemma boundaryImage_compact : IsCompact c.boundaryImage :=

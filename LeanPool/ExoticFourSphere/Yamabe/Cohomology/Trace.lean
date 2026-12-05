@@ -23,6 +23,7 @@ open Topology TopologicalSpace Set Yamabe.Fredholm
 
 variable {X : Type*} [TopologicalSpace X] {d : ℤ}
 
+/-- Incl defined by `⟨_, continuous_subtype_val⟩`. -/
 @[expose] def incl (U : Opens X) : C(U, X) := ⟨_, continuous_subtype_val⟩
 
 variable (t : TraceAtlas d X)
@@ -37,6 +38,7 @@ Thom cocycle by some positive chart. -/
     t.positive o f x ∧ x ∈ U ∧ (∀ z, c z = f z.val) ∧ IsOpenEmbedding c ∧
       cochainComplex.pull (incl U) a = cochainComplex.pull c (thom o (f x))
 
+/-- The is trace with `normalized`, `coboundary`, `homogeneous`. -/
 structure IsTrace (τ : cochainComplex X →ₗ[ℚ] ℚ) : Prop where
   normalized : ∀ {x a}, t.LocalGenerator x a → τ a = 1
   coboundary : ∀ {a : cochainComplex X}, IsCompact (supp a) → τ ((cochainComplex X).d a) = 0

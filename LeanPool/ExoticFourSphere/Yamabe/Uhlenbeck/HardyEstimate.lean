@@ -38,6 +38,7 @@ public structure SobolevEstimate (S : ℝ) : Prop where
     (h : LpBound (volume.restrict s) 1 g B) :
     LpBound (volume.restrict s) 2 f (S*B)
 
+/-- Threshold defined by `1 / (400 * (1 + S))`. -/
 @[expose] public def threshold (S : ℝ) := 1 / (400 * (1 + S))
 
 public lemma threshold_pos {S : ℝ} (hS : 0 ≤ S) : 0 < threshold S := by
@@ -88,7 +89,7 @@ private lemma density_mem : MemLp (density φ w u) 2 (μ r) := by
     exact le_max_right ..
 
 omit h hw hc in
-private lemma absorb {B D C : ℝ} (hS : 0 ≤ S) (hB : 0 ≤ B) (hD : D ≤ S*B)
+private lemma absorb {B D C : ℝ} (hS : 0 ≤ S) (hB : 0 ≤ B) (hD : D ≤ S * B)
     (eqn : B = C + 200 * (threshold S * D)) : B ≤ 2*C := by
   have pos := threshold_pos hS
   have small : 400 * threshold S * S ≤ 1 := by
@@ -114,7 +115,7 @@ private lemma local_estimate (sob : SobolevEstimate S)
     (hf : LpBound (μ r) 1 (fun x => w x * f x) F)
     (hk : LpBound (μ r) 2 k (threshold S))
     {K : Set E4} (hK : IsCompact K) (hKs : K ⊆ region true r)
-    (hφ : ∀ x ∈ K, 1/2 ≤ φ x) :
+    (hφ : ∀ x ∈ K, 1 / 2 ≤ φ x) :
     LpBound (volume.restrict K) 1 (fun x => w x * v x) (4 * (2 * cost E U F)) ∧
     LpBound (volume.restrict K) 2 (fun x => w x * u x) (4 * (S * (2 * cost E U F))) := by
   obtain ⟨he, hd⟩ := global h hw hc sob hu hf hk
@@ -147,7 +148,7 @@ private lemma punctured_measure (punc : Bool) (s : ℝ) :
   have h : ∀ᵐ x : E4, x ≠ 0 := by
     simp [ae_iff]
   exact Measure.restrict_congr_set (h.mono fun x hx =>
-    propext ⟨fun hx' => ⟨hx'.1, fun _ => hx⟩, fun hx' => ⟨hx'.1, fun _ => hx⟩⟩)
+    ⟨fun hx' => ⟨hx'.1, fun _ => hx⟩, fun hx' => ⟨hx'.1, fun _ => hx⟩⟩)
 
 local notation "ν" p:max r:max => volume.restrict (region p r)
 
@@ -209,7 +210,7 @@ variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {p q : ℝ≥0∞}
 
 public lemma ulp_of_sq {I V : Type*} [NormedAddCommGroup V]
     {l : Filter I} {f : I → X → V}
-    (h : UniformLpBound l μ p (fun i x => ‖f i x‖^2)) (hq : p*2 = q) :
+    (h : UniformLpBound l μ p (fun i x => ‖f i x‖ ^ 2)) (hq : p * 2 = q) :
     UniformLpBound l μ q f := by
   obtain ⟨B,h⟩ := h
   rw [← hq]
@@ -217,6 +218,7 @@ public lemma ulp_of_sq {I V : Type*} [NormedAddCommGroup V]
 
 end
 
+/-- Sob const defined by `(32 * gnsConst)^2`. -/
 public def sobConst : ℝ := (32 * gnsConst)^2
 
 public lemma sob_actual : SobolevEstimate sobConst where
@@ -305,8 +307,8 @@ private def force (C M H : ℝ) := C*(1+‖H‖) + (500*(C + 16*C*M))^2
 
 private lemma scalarJet {Q H a : ℝ} {q : Fin 4 → ℝ}
     (hC : 0 ≤ C)
-    (hq : ∀ i, |q i| ≤ 4 * (C*a*M))
-    (div : a^2 ≤ Q + 16*(C*a*M) + C*(1+a+H)) :
+    (hq : ∀ i, |q i| ≤ 4 * (C * a * M))
+    (div : a ^ 2 ≤ Q + 16 * (C * a * M) + C * (1 + a + H)) :
     let D := force C M H + 10^(-6:ℤ)*a^2
     Jet (size C M) (a^2) D (fun _ => 0) q ∧ a^2 ≤ Q + D := by
   intro D

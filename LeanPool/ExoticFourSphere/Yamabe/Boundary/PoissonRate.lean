@@ -82,12 +82,12 @@ local notation:arg "Trace " m:arg E:arg =>
   Modes (Fin 3) E (((m : ℕ) : ℝ) - 1/2)
 
 /-- The positive scalar rate, as an operator dropping regularity by one. -/
-def muDrop (m : ℕ) : Trace (m+1) E ≃L[ℝ] Trace m E :=
+def muDrop (m : ℕ) : Trace (m + 1) E ≃L[ℝ] Trace m E :=
   muScale _ _
 
-lemma coef_muDrop (m : ℕ) (x : Trace (m+1) E) :
+lemma coef_muDrop (m : ℕ) (x : Trace m.succ E) :
     (muDrop m x).coef = fun k => mu k • x.coef k := by
-  have h : ((m+1 : ℕ) : ℝ) - 1/2 - (m - 1/2) = 1 := by push_cast; ring
+  have h : ((m + 1 : ℕ) : ℝ) - 1/2 - (m - 1/2) = 1 := by push_cast; ring
   rw [muDrop, coef_muScale, h]
   simp
 

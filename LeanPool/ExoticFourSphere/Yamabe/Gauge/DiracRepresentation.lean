@@ -26,7 +26,9 @@ namespace Yamabe.Gauge
 
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Dirac
 
+/-- Abbreviation for `AntiSelfDual.Source GaugeAlgebra × Spinor`. -/
 abbrev AugmentedDomain := AntiSelfDual.Source GaugeAlgebra × Spinor
+/-- Abbreviation for `AntiSelfDual.Target GaugeAlgebra × Spinor`. -/
 abbrev AugmentedTarget := AntiSelfDual.Target GaugeAlgebra × Spinor
 
 /-- Anti-self-dual Dirac representation twisted by gauge adjoint. -/

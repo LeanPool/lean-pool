@@ -29,18 +29,22 @@ lemma tube_lemma {X T : Type*} [TopologicalSpace X] [TopologicalSpace T] [Compac
   (isCompact_univ.eventually_forall_of_forall_eventually (P := P)
       (fun x _ => h x)).mono fun _ ht x => ht x (Set.mem_univ _)
 
+/-- Abbreviation for `Spinor →L[ℝ] Spinor`. -/
 abbrev MatrixSpace := Spinor →L[ℝ] Spinor
 
+/-- Abbreviation for `SpinGaugeGroup.pos g`. -/
 abbrev matrix (g : SpinGaugeGroup) : MatrixSpace := SpinGaugeGroup.pos g
 
 abbrev matrixAction : SpinGaugeGroup →G (MatrixSpace ≃L[ℝ] MatrixSpace) :=
   SpinGaugeGroup.pos.arrowGL SpinGaugeGroup.pos
 
 structure ProjectionNeighborhood where
+  /-- W of `ProjectionNeighborhood`, of type `Set MatrixSpace`. -/
   W : Set MatrixSpace
   isOpen : IsOpen W
   mem (g : SpinGaugeGroup) (hg : SpinGaugeGroup.rot g = 1) : matrix g ∈ W
   stable (c : SpinGaugeGroup) {A : MatrixSpace} : A ∈ W → matrixAction c A ∈ W
+  /-- R of `ProjectionNeighborhood`, of type `MatrixSpace → SpinGaugeGroup`. -/
   r : MatrixSpace → SpinGaugeGroup
   smooth : SmoothOn ⊤ r W
   rot (A : MatrixSpace) : SpinGaugeGroup.rot (r A) = 1
@@ -48,7 +52,9 @@ structure ProjectionNeighborhood where
   equivariant (c : SpinGaugeGroup) {A : MatrixSpace} : A ∈ W →
     r (matrixAction c A) = c * r A * c⁻¹
 
+/-- Exp ga defined by `Lie.exp SpinGaugeGroup (0, v)`. -/
 def expGA (v : GaugeAlgebra) : SpinGaugeGroup := Lie.exp SpinGaugeGroup (0, v)
+/-- Log ga defined by `(Lie.log SpinGaugeGroup g).2`. -/
 def logGA (g : SpinGaugeGroup) : GaugeAlgebra := (Lie.log SpinGaugeGroup g).2
 
 theorem smooth_expGA : Smooth ⊤ expGA :=

@@ -31,7 +31,7 @@ def prism : UniversalFaces.{0} :=
    face_comp_face := fun _ _ a => ContinuousMap.ext fun w => Prod.ext (Eq.refl w.1)
      (DFunLike.congr_fun (facet_facet a) w.2) }
 instance contractible_simplex (n) : ContractibleSpace (DomainSimplex n) :=
-    (convex_simplexSet _).contractibleSpace ⟨_, (vertex (0 : Fin (n+1))).prop⟩
+    (convex_simplexSet _).contractibleSpace ⟨_, (vertex (0 : Fin (n + 1))).prop⟩
 instance contractible_interval : ContractibleSpace I :=
     (convex_Icc (𝕜 := ℝ) 0 (1 : ℝ)).contractibleSpace (nonempty_Icc.mpr zero_le_one)
 lemma nullHomotopic_prism (n) : (ContinuousMap.id (prism.X n)).Nullhomotopic :=
@@ -45,7 +45,7 @@ def sliceChain (t : I) : prism.Chain R where
  -- type
  boundary_eq_alternatingPushforward n := by erw
    [boundary_generator,prism.alternatingPushforward_apply R]; apply Finset.sum_congr rfl; intro
-   i w; exact DFunLike.congr_arg (LinearMap.lsmul R (Chains R (prism.X (n+1)) n) ((-1:R)^i.val))
+   i w; exact DFunLike.congr_arg (LinearMap.lsmul R (Chains R (prism.X (n + 1)) n) ((-1:R)^i.val))
    (pushforward_generator R (prism.j i) (timeSlice t n)).symm
 lemma augmentation_face (t : I) : Chains.augmentation R ((sliceChain R t).x 0) = 1 :=
     augmentation_generator R (timeSlice t 0)
@@ -75,41 +75,42 @@ lemma homologyMap_eq (n) : (inducedMap R f).homologyMap n =
 
 -- movement in pairs
 variable {U : Set X} {V : Set Y} (k : ∀ t : I, ∀ x ∈ U, T (t, x) ∈ V)
-abbrev prismOperator (n) : Chains R X n→ₗ[R] Chains R Y (n+1) := (prismHomotopy R T).h n
-lemma homotopy_eq_zero_degree (x) : pushforward R f 0 x-pushforward R g 0 x = boundary R 0
+/-- Abbreviation for `(prismHomotopy R T).h n`. -/
+abbrev prismOperator (n) : Chains R X n→ₗ[R] Chains R Y (n + 1) := (prismHomotopy R T).h n
+lemma homotopy_eq_zero_degree (x) : pushforward R f 0 x - pushforward R g 0 x = boundary R 0
     (prismOperator R T 0 x) := by
  have e := (prismHomotopy R T).zero x; rw [show ((prismEvaluation T).chainMap (sliceChain R
    0)).f 0 = (inducedMap R f).f 0 from congrArg (fun z => z.f 0) (map_zero R T),
    show ((prismEvaluation T).chainMap (sliceChain R 1)).f 0 = (inducedMap R g).f 0 from congrArg
    (fun z => z.f 0) (map_one R T)] at e; exact e
-lemma homotopy_eq_succ_degree (n x) : pushforward R f (n+1) x-pushforward R g
-    (n+1) x = boundary R (n+1) (prismOperator R T (n+1) x) + prismOperator R T n (boundary R n
+lemma homotopy_eq_succ_degree (n x) : pushforward R f (n + 1) x - pushforward R g
+    (n + 1) x = boundary R (n + 1) (prismOperator R T (n + 1) x) + prismOperator R T n (boundary R n
       x) := by
  have e := (prismHomotopy R T).suc n x; rw [show ((prismEvaluation T).chainMap (sliceChain R
-   0)).f (n+1) = (inducedMap R f).f _ from congrArg (fun z => z.f (n+1)) (map_zero R T),
-   show ((prismEvaluation T).chainMap (sliceChain R 1)).f (n+1) = (inducedMap R g).f _ from
-   congrArg (fun z => z.f (n+1)) (map_one R T)] at e; exact e
+   0)).f (n + 1) = (inducedMap R f).f _ from congrArg (fun z => z.f (n + 1)) (map_zero R T),
+   show ((prismEvaluation T).chainMap (sliceChain R 1)).f (n + 1) = (inducedMap R g).f _ from
+   congrArg (fun z => z.f (n + 1)) (map_one R T)] at e; exact e
 include k in
-lemma preserves_support (n) : supportedIn R U n ≤ (supportedIn R V (n+1)).comap
+lemma preserves_support (n) : supportedIn R U n ≤ (supportedIn R V (n + 1)).comap
     (prismOperator R T n) := by
  apply carrier_le; intro u w; change (prismEvaluation T).evaluateChains _ (generator u) ∈
-   supportedIn R V (n+1); rw [UniversalFaces.Evaluation.evaluate_generator]; exact
+   supportedIn R V (n + 1); rw [UniversalFaces.Evaluation.evaluate_generator]; exact
    pushforward_support R ((prismEvaluation T).act u) (fun t _ =>
    k t.1 (u t.2) (w _)) _ (mem_supportedIn_univ _)
 variable (p : MapsTo f U V) (q : MapsTo g U V) (n : ℕ)
 def relativeHomotopy : ChainMap.Homotopy (Rel.inducedRelativeMap R U V f p)
     (Rel.inducedRelativeMap R U V g q) where
- h n := (supportedIn R U n).mapQ (supportedIn R V (n+1)) (prismOperator R T n)
+ h n := (supportedIn R U n).mapQ (supportedIn R V (n + 1)) (prismOperator R T n)
    (preserves_support R T k n)
  zero x := by obtain ⟨x, rfl⟩ := (subcomplexOf R U).shortExact.sur _ x; change (supportedIn R V
    0).mkQ (pushforward R f 0 x)-(supportedIn R V 0).mkQ (pushforward R g 0 x)
    = (supportedIn R V 0).mkQ (boundary R 0 (prismOperator R T 0 x)); erw [← map_sub,
    homotopy_eq_zero_degree R T]
  suc n x := by
-   obtain ⟨x, rfl⟩ := (subcomplexOf R U).shortExact.sur _ x; change (supportedIn R V (n+1)).mkQ
-     (pushforward R f (n+1) x)-(supportedIn R V (n+1)).mkQ (pushforward R g (n+1) x)
+   obtain ⟨x, rfl⟩ := (subcomplexOf R U).shortExact.sur _ x; change (supportedIn R V (n + 1)).mkQ
+     (pushforward R f (n + 1) x)-(supportedIn R V (n + 1)).mkQ (pushforward R g (n + 1) x)
      = (supportedIn R V (n+1)).mkQ (boundary R (n+1) (prismOperator R T (n+1) x))+(supportedIn R
-     V (n+1)).mkQ (prismOperator R T n (boundary R n x)); erw [← map_sub,
+     V (n + 1)).mkQ (prismOperator R T n (boundary R n x)); erw [← map_sub,
      homotopy_eq_succ_degree R T, map_add]
 
 include k in
@@ -118,6 +119,7 @@ theorem relativeHomologyMap_eq : (Rel.inducedRelativeMap R U V f p).homologyMap 
     ChainMap.homologous _ _ (relativeHomotopy R T k p q) n
 end Prism
 namespace Homology
+/-- The induced linear map is `(inducedMap R f).homologyMap n`. -/
 abbrev inducedLinearMap (f : C(X,Y)) (n) : Homology R X n→ₗ[R] Homology R Y n :=
     (inducedMap R f).homologyMap n
 lemma m_comp (f : C(X, Y)) (g : C(Y, Z)) (n) : inducedLinearMap R (g.comp f) n =
@@ -125,7 +127,7 @@ lemma m_comp (f : C(X, Y)) (g : C(Y, Z)) (n) : inducedLinearMap R (g.comp f) n =
     (inducedLinearMap R f n) := by simp only [inducedLinearMap, inducedMap_comp,
       ChainMap.homologyMap_comp]
 lemma m_id (X : Type*) [TopologicalSpace X] (n) : inducedLinearMap R
-    (ContinuousMap.id X) n=LinearMap.id := by rw
+    (ContinuousMap.id X) n = LinearMap.id := by rw
       [inducedLinearMap,inducedMap_id,ChainMap.homologyMap_id]
 lemma map_eq_of_homotopy (h : ContinuousMap.Homotopic f g) (n) :
     inducedLinearMap R f n = inducedLinearMap R g n := Prism.homologyMap_eq R h.some n

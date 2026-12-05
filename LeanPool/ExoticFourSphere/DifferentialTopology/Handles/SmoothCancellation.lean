@@ -25,15 +25,15 @@ variable {M X Y : Type}
  [TopologicalSpace X] [SmoothRetract X] [CompactSpace X]
  [TopologicalSpace Y] [SmoothRetract Y] [CompactSpace Y]
 variable {p q : ℕ} {I : Type} [Unique I]
- {f : UniformAttachingMaps I (q+1) p M} {g : UniformAttachingMaps I (p+1) q M}
-variable {fx : UniformAttachingMaps I p (q+1) X} {gy : UniformAttachingMaps I q (p+1) Y}
+ {f : UniformAttachingMaps I (q + 1) p M} {g : UniformAttachingMaps I (p + 1) q M}
+variable {fx : UniformAttachingMaps I p (q + 1) X} {gy : UniformAttachingMaps I q (p + 1) Y}
  {u : M → X} {v : M → Y}
 
 variable {t : ℝ} {m : ℕ}
 
 lemma agrees_on_model_overlap
-    (P : OrthogonalSplit (euclidean m) (euclidean (q+1)) (euclidean p))
-    (Q : OrthogonalSplit (euclidean m) (euclidean (p+1)) (euclidean q))
+    (P : OrthogonalSplit (euclidean m) (euclidean (q + 1)) (euclidean p))
+    (Q : OrthogonalSplit (euclidean m) (euclidean (p + 1)) (euclidean q))
     (n : 1 < m)
     (r : t ∈ Ioc (0 : ℝ) 1) :
     ∃ e : unitEuclideanSphere m ≃ₜ unitEuclideanSphere m, IsDiffeomorphism ⇑e ∧
@@ -62,14 +62,14 @@ lemma cancels_model {S} {r}
     {d : M → X} {z : M → Y}
     (a : FramedSurgery f fx d)
     (b : FramedSurgery g gy z)
-    (n : 0 < p+q)
+    (n : 0 < p + q)
     (m : t ∈ Ioc (0 : ℝ) 1) :
     CompositeIsDiffeomorphism a.trace.withCylinder.reverse b.trace.withCylinder := by
   let P := lowerSplit p q
   let Q := upperSplit p q
   obtain ⟨e, i, h⟩ := agrees_on_model_overlap (I := I) P Q (by omega) m
-  have : Nonempty (unitEuclideanSphere (q+1)) := ⟨pole q⟩
-  have : Nonempty (unitEuclideanSphere (p+1)) := ⟨pole p⟩
+  have : Nonempty (unitEuclideanSphere (q + 1)) := ⟨pole q⟩
+  have : Nonempty (unitEuclideanSphere (p + 1)) := ⟨pole p⟩
   exact (model_framedNormalForm.rescale_to_normal_form m).composite_diffeomorphism u v o
     ((lower_model (I := I) P).resize m)
     ((upper_model (I := I) Q).resize m) a b i h m.1
@@ -77,7 +77,7 @@ lemma cancels_model {S} {r}
 /-- Smooth cancellation of a single geometrically cancelling pair. -/
 lemma GeometricCancellation.cancels [Nonempty M] {l r}
     (h : GeometricCancellation f g (.refl _) l r)
-    (n : 0 < p+q)
+    (n : 0 < p + q)
     (a : FramedSurgery f fx u)
     (b : FramedSurgery g gy v) :
     CompositeIsDiffeomorphism a.trace.withCylinder.reverse b.trace.withCylinder := by

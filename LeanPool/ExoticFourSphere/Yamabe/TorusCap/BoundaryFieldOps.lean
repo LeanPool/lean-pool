@@ -34,6 +34,7 @@ def boundaryDiv (t : TorusAngles) (u : Tor3 → TangentialFiber) (y : Tor3) : Ga
 def Coulomb (t : TorusAngles) (u : Tor3 → TangentialFiber) : Prop :=
   ∀ y, boundaryDiv t u y = 0
 
+/-- The parallel condition `∀ i y, nablaTangentialFiber t i u y = 0`. -/
 def Parallel (t : TorusAngles) (u : Tor3 → TangentialFiber) : Prop :=
   ∀ i y, nablaTangentialFiber t i u y = 0
 

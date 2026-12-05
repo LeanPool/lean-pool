@@ -112,7 +112,7 @@ theorem covariantDerivativeWithin_connectionCoefficient {y : X} (hy : y ∈ s)
 
 omit [CompleteSpace V] in
 theorem smoothWithin_diffWithin_right_famW {u : T × X → V}
-    (hu : SmoothWithin (n +1) u (Prod.snd ⁻¹' s) (p, x))
+    (hu : SmoothWithin (n + 1) u (Prod.snd ⁻¹' s) (p, x))
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) :
     SmoothWithin n (fun z => diffWithin (fun y => u (z.1,y)) s z.2 ∘L
       ((tangentBundle X).frame x z.2).toContinuousLinearMap) (Prod.snd ⁻¹' s) (p,x) := by
@@ -132,17 +132,18 @@ private theorem sliceVW {v : T → X → V}
 theorem ConnectionFamilyWithin.covariantDerivativeWithin (h : P.ConnectionFamilyWithin n A s p x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x)
     {v : T → X → V}
-    (hv : (P.pull Prod.snd).SmoothSectionWithin (n +1) (fun z => v z.1 z.2) (Prod.snd ⁻¹' s) (p, x)) :
+    (hv : (P.pull Prod.snd).SmoothSectionWithin (n + 1)
+      (fun z => v z.1 z.2) (Prod.snd ⁻¹' s) (p, x)) :
     (((tangentBundle X).hom P).pull Prod.snd).SmoothSectionWithin n
       (fun z => P.covariantDerivativeWithin (A z.1) (v z.1) s z.2) (Prod.snd ⁻¹' s) (p,x) := by
-  have hv' : SmoothWithin (n+1) (fun z => (P.frame x z.2).symm (v z.1 z.2)) (Prod.snd ⁻¹' s)
+  have hv' : SmoothWithin (n + 1) (fun z => (P.frame x z.2).symm (v z.1 z.2)) (Prod.snd ⁻¹' s)
     (p,x) := hv
   unfold SmoothSectionWithin
   refine ((smoothWithin_diffWithin_right_famW hv' hx hs).add
       (h.coeff.clm_flip.clm_apply (hv'.of_le (by simp))))
     |>.congr_of_eventuallyEq_of_mem ?_ hx
   have ht := tendsto_snd_famW p (s := s) (x := x)
-  have hg : (P.pull Prod.snd).RegularWithin (n+1) (Prod.snd ⁻¹' s) (p,x) :=
+  have hg : (P.pull Prod.snd).RegularWithin (n + 1) (Prod.snd ⁻¹' s) (p,x) :=
     (hP.of_le le_top).pull smoothWithin_id.snd (fun _ h => h)
   filter_upwards [eventually_mem_nhdsWithin, ht.eventually hP.eventually,
       ht.eventually hP.eventually_frame, hv.eventually hg]
@@ -162,7 +163,7 @@ theorem ConnectionFamilyWithin.transportWithin (h : P.ConnectionFamilyWithin n A
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) (hQ
       : Q.RegularWithin ⊤ s x)
     {u : T → X → V ≃L[ℝ] W}
-    (hu : ((P.hom Q).pull Prod.snd).SmoothSectionWithin (n +1)
+    (hu : ((P.hom Q).pull Prod.snd).SmoothSectionWithin (n + 1)
       (fun z => (u z.1 z.2).toContinuousLinearMap) (Prod.snd ⁻¹' s) (p, x)) :
     Q.ConnectionFamilyWithin n (fun t => P.transportWithin Q (u t) (A t) s) s p x := by
   let v := fun t y => (u t y).toContinuousLinearMap

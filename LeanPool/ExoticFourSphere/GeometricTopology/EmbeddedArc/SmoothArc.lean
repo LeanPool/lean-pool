@@ -22,10 +22,14 @@ open scoped unitInterval NNReal ContDiff
 noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- Abbreviation for `Icc (0 : ℝ) 1`. -/
 abbrev parameterInterval := Icc (0 : ℝ) 1
+/-- Abbreviation for `Ioo (0 : ℝ) 1`. -/
 abbrev openInterval := Ioo (0 : ℝ) 1
+/-- Abbreviation for `f '' parameterInterval`. -/
 abbrev arcImage (f : ℝ → E) := f '' parameterInterval
 
+/-- The smooth arc with `smoothNear`, `deriv_ne_zero`, `injective`. -/
 structure SmoothArc (f : ℝ → E) : Prop where
  smoothNear : ∀ x ∈ parameterInterval, SmoothNear f x
  deriv_ne_zero : ∀ x ∈ parameterInterval, deriv f x ≠ 0
@@ -62,13 +66,19 @@ theorem local_leftInverse [FiniteDimensional ℝ E] {x : ℝ} (u : x ∈ paramet
    (mem_singleton_iff.mp y).symm ▸ b, fun _ h _ h' _ => (mem_singleton_iff.mp h).trans
    (mem_singleton_iff.mp h').symm⟩) isCompact_singleton
  have i : x ∈ e.source := h rfl
- refine ⟨e.symm ∘ L,SmoothNear.comp (f:=L) (SmoothNear.of (ContinuousLinearMap.contDiff L))
-   (show SmoothNear _ (L (f x)) by rw [show L (f x)=e x from (congrFun t x).symm]; exact
-   (r.regularAt _ (e.map_source i)).smoothNear),?_⟩
- have K := (isCompact_Icc.inter_right e.open_source.isClosed_compl).image_of_continuousOn
-   (p.cont.mono inter_subset_left)
- filter_upwards [nhdsWithin_le_nhds (K.isClosed.compl_mem_nhds (x := f x) (by rintro ⟨y, v,
-   t⟩; exact v.2 ((p.injective v.1 u t).symm ▸ i))), self_mem_nhdsWithin] with y k l
+ have hs : SmoothNear e.symm (L (f x)) := by
+   rw [show L (f x) = e x from (congrFun t x).symm]
+   exact (r.regularAt _ (e.map_source i)).smoothNear
+ refine ⟨e.symm ∘ L, (SmoothNear.of (ContinuousLinearMap.contDiff L)).comp hs, ?_⟩
+ let K := f '' (Icc 0 1 ∩ e.sourceᶜ)
+ have compactK : IsCompact K :=
+   (isCompact_Icc.inter_right e.open_source.isClosed_compl).image_of_continuousOn
+     (p.cont.mono inter_subset_left)
+ have hK : f x ∉ K := by
+   rintro ⟨y, v, t⟩
+   exact v.2 ((p.injective v.1 u t).symm ▸ i)
+ filter_upwards [nhdsWithin_le_nhds (compactK.isClosed.compl_mem_nhds hK), self_mem_nhdsWithin]
+   with y k l
  obtain ⟨x, w, rfl⟩ := l; rw [Function.comp_apply, show L (f x) = e x from (congrFun t x).symm,
    e.left_inv ?_, p.injective.leftInvOn_invFunOn w];
  exact Classical.byContradiction (fun v => k (mem_image_of_mem f (show x ∈ parameterInterval ∩

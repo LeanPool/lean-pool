@@ -24,7 +24,9 @@ variable {X : Type}
  [TopologicalSpace X]
 
 variable {V U K : Set X}
+/-- Sends `t` to `circleParam t.val`. -/
 def parametrizeCircle : timeParameter → unitCircle := fun t => circleParam t.val
+/-- Circle path defined by `a ∘ parametrizeCircle`. -/
 def circlePath (a : unitCircle → X) : timeParameter → X := a ∘ parametrizeCircle
 
 @[simp] lemma parametrizeCircle_zero : parametrizeCircle 0 = 1 := circleParam_zero
@@ -36,6 +38,7 @@ def circlePath (a : unitCircle → X) : timeParameter → X := a ∘ parametrize
 theorem parametrizeCircle_surj : Surjective parametrizeCircle := fun w =>
  let ⟨x, h, k⟩ := circleParam_Ico 0 w; ⟨⟨x, h.1, by simpa using h.2.le⟩, k⟩
 
+/-- The trivial boundary transport with `trivialTransport`. -/
 structure TrivialBoundaryTransport (V : Set X) (a : unitCircle → X) :
     Prop extends ContinuousInto a V where
  trivialTransport : TrivialForAllTransports V (circlePath a)
@@ -49,8 +52,10 @@ lemma TrivialBoundaryTransport.mono (d : TrivialBoundaryTransport V a) (u : V �
     TrivialBoundaryTransport U a :=
    ⟨d.toContinuousInto.mono u, fun _ h => d.trivialTransport _ (h.restrict u)⟩
 
+/-- Restricted family defined by `d ∘ Subtype.val`. -/
 def restrictedFamily (d : ℂ → X) : unitCircle → X := d ∘ Subtype.val
 
+/-- The spanning disk with `continuousOn`, `mapsTo`, `boundary_eq`. -/
 structure SpanningDisk (V : Set X) (a : unitCircle → X) (d : ℂ → X) : Prop where
  continuousOn : ContinuousOn d closedUnitDisk
  mapsTo : MapsTo d closedUnitDisk V

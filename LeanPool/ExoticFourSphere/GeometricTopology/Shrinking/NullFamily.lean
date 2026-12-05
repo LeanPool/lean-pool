@@ -26,7 +26,9 @@ noncomputable section
 variable {X Y Z ι : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
  {f : X → Y} {A B U : Set X} {C : Set (Set X)} {h : X → X}
 
+/-- The condition `∀ x ∈ A, ∀ y ∈ A, dist (f x) (f y) < δ`. -/
 def HasSmallImage (δ : ℝ) (f : X → Y) (A : Set X) := ∀ x ∈ A, ∀ y ∈ A, dist (f x) (f y) < δ
+/-- Small or fixed defined by `HasSmallImage δ f A ∨ EqOn f id A`. -/
 def SmallOrFixed (δ : ℝ) (f : X → X) (A : Set X) := HasSmallImage δ f A ∨ EqOn f id A
 
 structure DisjointNullFamily (A : Set X) (S : Set (Set X)) : Prop where

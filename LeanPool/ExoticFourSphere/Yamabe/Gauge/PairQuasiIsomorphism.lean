@@ -112,10 +112,15 @@ chain complexes, the conditions compare the two homology groups at these
 positions.
 -/
 
+/-- The intertwines with `square`, `gauge`. -/
 structure Intertwines : Prop where
   square : ∀ x, Q.D (a x) = b (P.D x)
   gauge : ∀ g, ∃ h, Q.L h = a (P.L g)
 
+/--
+The quasi iso with `kernel_injective`, `kernel_surjective`, `cokernel_injective`,
+`cokernel_surjective`.
+-/
 structure QuasiIso : Prop extends Intertwines P Q a b where
   kernel_injective : ∀ x, P.D x = 0 → (∃ h, Q.L h = a x) → ∃ g, P.L g = x
   kernel_surjective : ∀ x', Q.D x' = 0 → ∃ x, P.D x = 0 ∧ ∃ h, Q.L h = x' - a x
@@ -240,9 +245,9 @@ private theorem cok_iff (w : Y × G) :
   obtain ⟨x,hx⟩ := h.cok_val w
   constructor
   · rintro ⟨y,hy⟩
-    exact ⟨x+y, by rw [map_add, hy, hx, sub_add_cancel]⟩
+    exact ⟨x + y, by rw [map_add, hy, hx, sub_add_cancel]⟩
   · rintro ⟨y,hy⟩
-    exact ⟨y-x, by rw [map_sub, hy, hx, sub_sub_cancel]⟩
+    exact ⟨y - x, by rw [map_sub, hy, hx, sub_sub_cancel]⟩
 
 private theorem cok_sub_iff (w : Y × G) (w' : Y' × G') :
     (∃ x', Q.augment C x' = w' - t w) ↔ ∃ x', Q.D x' = w'.1 - b w.1 := by
@@ -250,9 +255,9 @@ private theorem cok_sub_iff (w : Y × G) (w' : Y' × G') :
   obtain ⟨x,hx⟩ := h.cok_val w
   constructor
   · rintro ⟨y,hy⟩
-    exact ⟨y-x, by rw [map_sub, hy, hx]; abel⟩
+    exact ⟨y - x, by rw [map_sub, hy, hx]; abel⟩
   · rintro ⟨y,hy⟩
-    exact ⟨y+x, by rw [map_add, hy, hx]; abel⟩
+    exact ⟨y + x, by rw [map_add, hy, hx]; abel⟩
 
 theorem quasi_iff : (P.augment B).IsQuasiIso (Q.augment C) s t ↔ P.QuasiIso Q a b := by
   rw [ContinuousLinearMap.isQuasiIso_iff_points h.square_augment]
@@ -391,7 +396,7 @@ theorem Augments.trans (h : P.Augments Q a b B C s t) (k : Q.Augments R a' b' C 
     obtain ⟨u,hu⟩ := h.ker x hx
     obtain ⟨v,hv⟩ := k.ker (s x) (by rw [h.square_augment, hx, map_zero])
     obtain ⟨w,hw⟩ := k.gauge u
-    exact ⟨w+v, by rw [map_add,hw,hv,hu,map_sub,sub_add_sub_cancel]; rfl⟩
+    exact ⟨w + v, by rw [map_add,hw,hv,hu,map_sub,sub_add_sub_cancel]; rfl⟩
   cok y := by
     obtain ⟨x,hx⟩ := h.cok y
     obtain ⟨z,hz⟩ := k.cok_val (t (y,0))

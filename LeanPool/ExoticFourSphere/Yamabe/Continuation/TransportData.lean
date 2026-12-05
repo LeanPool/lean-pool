@@ -58,8 +58,10 @@ private theorem co_param {G : Type} [Group G] [TopologicalSpace G] [Space G] [Li
 /-- Basis for readings. -/
 structure FramedCover (Q : Bundle X SO4) where
   regular_bundle : Q.Regular ⊤
+  /-- The `α` component of `FramedCover`, with type `Connection X SO4`. -/
   α : Connection X SO4
   smooth : Q.SmoothConnection ⊤ α
+  /-- Cover of `FramedCover`, of type `FiniteChartCover X`. -/
   cover : FiniteChartCover X
 
 namespace FramedCover
@@ -74,6 +76,7 @@ def transportData : TransportData X SpinGaugeGroup SO4 Spinor where
   iso g := Isometry.of_dist_eq fun v w => by
     rw [dist_eq_norm, ← map_sub, SpinGaugeGroup.norm_pos, dist_eq_norm]
 
+/-- Out defined by `transportValues B (joinConn s.α u.A) u.v`. -/
 def out (B : Bundle X SpinGaugeGroup) (u : Configuration X) :
     TransportValues X SpinGaugeGroup Spinor :=
   transportValues B (joinConn s.α u.A) u.v

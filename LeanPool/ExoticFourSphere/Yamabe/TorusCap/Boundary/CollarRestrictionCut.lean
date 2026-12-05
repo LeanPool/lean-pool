@@ -41,9 +41,9 @@ omit [FiniteDimensional ℝ EX] [MeasurableSpace X] [T2Space X] [SecondCountable
     [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] [RegularModel X ⊤] in
 private theorem variationLocal_diff (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup)
     {m : ℕ} (x y : ConfigurationSpace B.bundle m) (p : Cyl) :
-    variationLocal t B (x-y).val p = configurationLocal t B (configuration x) p -
+    variationLocal t B (x - y).val p = configurationLocal t B (configuration x) p -
       configurationLocal t B (configuration y) p := by
-  have e : configuration x = configuration y + (x-y).val := by rw [← config_sub_config,
+  have e : configuration x = configuration y + (x - y).val := by rw [← config_sub_config,
     add_sub_cancel]
   rw [e, configurationLocal_add, Pi.add_apply, add_sub_cancel_left]
 

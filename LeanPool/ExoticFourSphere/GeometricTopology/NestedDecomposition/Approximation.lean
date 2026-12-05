@@ -21,7 +21,7 @@ open Set Function Topology TopologicalSpace Metric Filter
   InvarianceOfDomain
 noncomputable section
 variable {X Y : Type} [MetricSpace X] [CompactSpace X] [MetricSpace Y] [CompactSpace Y]
-    {D : ℕ → Type} [∀ n, Finite (D n)] {L : ∀ n, D (n+1) → D n}
+    {D : ℕ → Type} [∀ n, Finite (D n)] {L : ∀ n, D (n + 1) → D n}
 
 namespace CompatibleRefinements
 variable {c : ∀ n, D n → Set X} {d B : ∀ n, D n → Set Y} {s : ℕ → Set X} {v : ℕ → Set Y} {p

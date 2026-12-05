@@ -63,8 +63,8 @@ lemma localize_circleMap {p : unitCircle → unitCircle} (c : Continuous p) {U :
    (fun _ w => w.2.elim))⟩
 
 /-- The determinant in one dimension is the image of the unit vector. -/
-lemma det_line {A:ℝ→L[ℝ] ℝ}:A.det=A 1:=by
- have h:A.toLinearMap=A 1 • LinearMap.id:=LinearMap.ext fun v=>by
+lemma det_line {A:ℝ→L[ℝ] ℝ}:A.det = A 1:=by
+ have h:A.toLinearMap = A 1 • LinearMap.id:=LinearMap.ext fun v=>by
    nth_rw 1 [show v = v • (1 : ℝ) by simp]
    rw[map_smul]
    simp [mul_comm]
@@ -72,17 +72,18 @@ lemma det_line {A:ℝ→L[ℝ] ℝ}:A.det=A 1:=by
  rw[h, LinearMap.det_smul]; simp
 
 lemma homotopic_identity_of_pos {B:X→(ℝ→L[ℝ] ℝ)}
-   (c : Continuous B) (i :∀ x, 0<B x 1) : HomotopicOn B (fun _ => 1) univ (isomorphismLocus _ _)
+   (c : Continuous B) (i :∀ x, 0 < B x 1) : HomotopicOn B (fun _ => 1) univ (isomorphismLocus _ _)
      := by
  apply HomotopicOn.linspace c.continuousOn continuousOn_const; intro x _ t u
  apply iso_det.mpr
  rw[det_line, add_apply, smul_apply, sub_apply, smul_eq_mul]
- change B x 1 + t * (1-_ ) ≠ 0
+ change B x 1 + t * (1 - _ ) ≠ 0
  exact ne_of_gt (by by_cases z : t = 1
                     · subst t; ring_nf; norm_num
                     nlinarith [i x, u.1, u.2.lt_of_ne z, mul_pos (sub_pos.mpr (u.2.lt_of_ne z))
                       (i x)])
 
+/-- Sends `x` to `(ContinuousLinearMap.mul ℝ ℂ) x.1`. -/
 def planeRotation : unitCircle → ℂ→L[ℝ] ℂ:=fun x=>(ContinuousLinearMap.mul ℝ ℂ) x.1
 lemma planeRotation_apply (x : unitCircle) (v : ℂ) : planeRotation x v = x.val * v := rfl
 @[simp] lemma planeRotation_one : planeRotation 1 = 1 := ContinuousLinearMap.ext fun _ => one_mul _
@@ -101,6 +102,10 @@ variable {E F : Type}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
+/--
+The conjugate operator obtained by composing
+`M.toContinuousLinearMap ∘L (A ∘L M.symm.toContinuousLinearMap)`.
+-/
 def conjugateOperator (M:E≃L[ℝ] F)(A:E→L[ℝ] E) : F→L[ℝ] F:=
  M.toContinuousLinearMap ∘L (A ∘L M.symm.toContinuousLinearMap)
 variable {M:E≃L[ℝ] F}{A:E→L[ℝ] E}
@@ -128,12 +133,12 @@ end
 
 lemma primary_planeRotation {A:X→ℂ→L[ℝ] ℂ} {r:X→ℝ}
    (c : Continuous A) (a :∀ x, (A x).IsInvertible) (u :∀ x, detSign (A x) = 1)
-   (d : Continuous r) (w :∀ x, 0<r x) (j :∀ x, A x 1 = r x • 1) :
+   (d : Continuous r) (w :∀ x, 0 < r x) (j :∀ x, A x 1 = r x • 1) :
    HomotopicOn A (fun _ => 1) univ (isomorphismLocus ℂ ℂ) := by
  let M := Complex.equivRealProdCLM
  let G := fun x => conjugateOperator M (A x)
  let B:=fun x=>r x • (1:ℝ→L[ℝ] ℝ)
- have b x : 0<B x 1 := by simp [B, w]
+ have b x : 0 < B x 1 := by simp [B, w]
  have bi x : (B x).IsInvertible := iso_det.mpr (det_line.trans rfl ▸ ne_of_gt (b x))
  have h (x : X) (s : ℝ) : G x (s, 0) = (B x s, 0) := by
    have v : M 1 = (1, 0) := rfl
@@ -146,7 +151,7 @@ lemma primary_planeRotation {A:X→ℂ→L[ℝ] ℂ} {r:X→ℝ}
  have e := homotopicOn_blockDiagonal g (B := B) (by unfold B; fun_prop) (fun x =>
    conjugateOperator_invertible (a x)) bi h
 
- have pos (x : X) : 0<secondBlock (G x) 1 := by
+ have pos (x : X) : 0 < secondBlock (G x) 1 := by
    have l := secondBlock_invertible (conjugateOperator_invertible (M := M) (a x)) (h x)
    have m := e.detSign_eq (mem_univ x)
    specialize u x

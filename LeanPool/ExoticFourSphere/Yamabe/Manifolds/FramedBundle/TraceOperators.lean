@@ -115,7 +115,7 @@ private lemma exists_lift_compact {K : Set TorusCylinder} (hc : IsCompact K)
   rw [Function.comp_apply, t.inv_embedding (hk hz)] at he
   exact he.symm
 
-private lemma exists_lift_strip {r : ℝ} (hr : r < t.width) (hr' : r < 1/2) :
+private lemma exists_lift_strip {r : ℝ} (hr : r < t.width) (hr' : r < 1 / 2) :
     ∃ L : P.bundle.SobolevSections m →L[ℝ] Modes (Fin 4) E m,
       ∀ u : P.bundle.SobolevSections m, ∀ z ∈ slab t.side, |z.1| ≤ r → P.inTubeFrame t u z
         = (L u).eval (periodize z) := by
@@ -127,7 +127,7 @@ private lemma exists_lift_strip {r : ℝ} (hr : r < t.width) (hr' : r < 1/2) :
   exact ⟨L, fun u z hz hzr => hL u z ⟨⟨abs_le.mp hzr, hz.1⟩, trivial⟩⟩
 
 public theorem exists_modes (u : P.bundle.SobolevSections m) {r : ℝ} (hr : r < t.width)
-    (hr' : r < 1/2) :
+    (hr' : r < 1 / 2) :
     ∃ a : Modes (Fin 4) E m,
       ∀ z ∈ slab t.side, |z.1| ≤ r → P.inTubeFrame t u z = a.eval (periodize z) := by
   obtain ⟨L, hL⟩ := exists_lift_strip (m := m) ht hP hr hr'
@@ -293,7 +293,7 @@ public lemma exists_periodic_germ_extension :
   rw [inTubeFrame_insertModes ht hP hκ hs a hz, hz', one_smul, Function.comp_apply]
 
 public theorem exists_normalJet_section (hi : i < m) :
-    ∃ L : Trace (m-i) E →L[ℝ] P.bundle.SobolevSections m,
+    ∃ L : Trace (m - i) E →L[ℝ] P.bundle.SobolevSections m,
       (∀ a, P.normalJet t m i (L a) = a) ∧
       (∀ j < m, j ≠ i → ∀ a, P.normalJet t m j (L a) = 0) := by
   obtain ⟨R, hR⟩ := exists_periodic_germ_extension (m := m) ht hP
@@ -315,7 +315,7 @@ public theorem surjective_boundaryTrace :
     Function.Surjective (P.boundaryTrace t m) :=
   surjective_normalJet ht hP (lt_of_lt_of_le (by decide) (high_order m))
 
-public theorem exists_jets (a : (i : ℕ) → Trace (m-i) E) :
+public theorem exists_jets (a : (i : ℕ) → Trace (m - i) E) :
     ∃ u : P.bundle.SobolevSections m, ∀ i < m, P.normalJet t m i u = a i := by
   choose L hL hL' using fun i : Fin m => exists_normalJet_section ht hP i.isLt
   refine ⟨∑ i : Fin m, L i (a i), fun j hj => ?_⟩

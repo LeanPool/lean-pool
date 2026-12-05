@@ -32,8 +32,10 @@ The cross product uses the same pairing.
 
 section
 
+/-- Abbreviation for `Fin 3 → ℂ`. -/
 abbrev S := Fin 3 → ℂ
 
+/-- Sym defined by `x 0 * y 2 - x 1 * y 1 + x 2 * y 0`. -/
 def sym (x y : S) : ℂ := x 0 * y 2 - x 1 * y 1 + x 2 * y 0
 
 def cross (x y : S) : S := ![
@@ -42,8 +44,10 @@ def cross (x y : S) : S := ![
   x 1 * y 2 - x 2 * y 1
 ]
 
+/-- Sq s defined by `(x 0).normSq + (x 1).normSq + (x 2).normSq`. -/
 def sqS (x : S) : ℝ := (x 0).normSq + (x 1).normSq + (x 2).normSq
 
+/-- High defined by `x 1 = 0 ∧ x 2 = 0`. -/
 def high (x : S) : Prop := x 1 = 0 ∧ x 2 = 0
 
 theorem sqS_nonneg (x : S) : 0 ≤ sqS x :=
@@ -148,19 +152,27 @@ section
 def P (z : CoefficientSpace) (a b : Fin 2) := z (.inl (a, b, 0))
 def Q (z : CoefficientSpace) (a b : Fin 2) := z (.inl (a, b, 1))
 
+/-- Sends `i` to `z (.inr (0, i, 0))`. -/
 def x (z : CoefficientSpace) : S := fun i => z (.inr (0, i, 0))
+/-- Sends `i` to `z (.inr (1, i, 0))`. -/
 def u (z : CoefficientSpace) : S := fun i => z (.inr (1, i, 0))
+/-- Sends `i` to `z (.inr (0, i, 1))`. -/
 def y (z : CoefficientSpace) : S := fun i => z (.inr (0, i, 1))
+/-- Sends `i` to `z (.inr (1, i, 1))`. -/
 def v (z : CoefficientSpace) : S := fun i => z (.inr (1, i, 1))
 
+/-- Tri a defined by `z (.inl (a, b, c))`. -/
 def triA (z : CoefficientSpace) (a b c : Fin 2) := z (.inl (a, b, c))
+/-- Tri b defined by `z (.inl (a, b, c))`. -/
 def triB (z : CoefficientSpace) (b a c : Fin 2) := z (.inl (a, b, c))
 
+/-- Det defined by `p 0 0 * p 1 1 - p 0 1 * p 1 0`. -/
 def det (p : Fin 2 → Fin 2 → ℂ) := p 0 0 * p 1 1 - p 0 1 * p 1 0
 
 def mixed (p q : Fin 2 → Fin 2 → ℂ) :=
   p 0 0 * q 1 1 - p 0 1 * q 1 0 - p 1 0 * q 0 1 + p 1 1 * q 0 0
 
+/-- Wedge defined by `cross (x z) (v z) - cross (u z) (y z)`. -/
 def wedge (z : CoefficientSpace) := cross (x z) (v z) - cross (u z) (y z)
 
 theorem omega_expansion (z : CoefficientSpace) (T : LieCoordinates) :
@@ -179,9 +191,11 @@ theorem omega_expansion (z : CoefficientSpace) (T : LieCoordinates) :
     sign, doublet, triplet, P, Q, triA, triB, det, mixed, sym, wedge, cross, x, u, y, v]
   ring
 
+/-- The sq p is `(p 0 0).normSq + (p 0 1).normSq + (p 1 0).normSq + (p 1 1).normSq`. -/
 def sqP (p : Fin 2 → Fin 2 → ℂ) :=
   (p 0 0).normSq + (p 0 1).normSq + (p 1 0).normSq + (p 1 1).normSq
 
+/-- Gap defined by `2 * ((s 0).normSq - (s 2).normSq)`. -/
 def gap (s : S) := 2 * ((s 0).normSq - (s 2).normSq)
 
 theorem norm_expansion (z : CoefficientSpace) :
@@ -300,9 +314,12 @@ section
 /-- Each canonical shape has only three possibly occupied trilinear coordinates:
 a in (+, -, +), b in (-, +, +), c in (+, +, -), with `a*b=0`. -/
 abbrev a (z : CoefficientSpace) := P z 0 1
+/-- Abbreviation for `P z 1 0`. -/
 abbrev b (z : CoefficientSpace) := P z 1 0
+/-- Abbreviation for `Q z 0 0`. -/
 abbrev c (z : CoefficientSpace) := Q z 0 0
 
+/-- The coordinate normal form with `constrained`, `p00`, `p11`, `q01`, `q10`. -/
 structure CoordinateNormalForm (z : CoefficientSpace) : Prop where
   constrained : constrained z
   p00 : P z 0 0 = 0
@@ -344,6 +361,7 @@ private theorem shape_of_Q {z : CoefficientSpace} (hz : constrained z)
 
 /-- Any nonempty turn-closed family of constrained spinors. -/
 structure RotationInvariantFamily where
+  /-- Mem of `RotationInvariantFamily`, of type `CoefficientSpace → Prop`. -/
   mem : CoefficientSpace → Prop
   exists_mem : ∃ z, mem z
   closure : ∀ k g {z}, mem z → mem (turn k g z)
@@ -400,6 +418,7 @@ theorem CoordinateNormalForm.turnA {z : CoefficientSpace} (s : CoordinateNormalF
   have hc := constrained_turn 2 h (constrained_turn 0 g s.constrained)
   refine ⟨h, shape_of_Q hc ?_ hh ?_, ?_⟩ <;> simp [a, P, Q, turn, spin2, hz]
 
+/-- The condition `∀ i j k : Fin 2, z (.inl (i, j, k)) = 0`. -/
 def triZero (z : CoefficientSpace) : Prop := ∀ i j k : Fin 2, z (.inl (i, j, k)) = 0
 
 theorem triZero_turn {z : CoefficientSpace} {k : Fin 3} {g : SpecialUnitaryRotation} :
@@ -474,8 +493,8 @@ theorem sym_xv_uy (s : CoordinateNormalForm z) : sym (x z) (v z) = 0 ∧ sym (u 
   have d := omega_constrained s.constrained (direction (.inr ()))
   simp [omega_expansion, diagonalCoefficient, raise, lower, circle, direction, s.mixA] at h d
   constructor
-  · linear_combination (-h-d)/2
-  · linear_combination (-h+d)/2
+  · linear_combination (-h - d)/2
+  · linear_combination (-h + d)/2
 
 theorem wedge0 (s : CoordinateNormalForm z) : Real.sqrt 2 * wedge z 0 = b z * c z := by
   have h := omega_constrained s.constrained (direction (.inl (1, 2)))
@@ -538,6 +557,7 @@ end
 
 section
 
+/-- The nonzero leading coefficient with `a_ne`, `x_low`, `y_low`, `u_high`, `v_high`. -/
 structure NonzeroLeadingCoefficient (z : CoefficientSpace) : Prop extends CoordinateNormalForm z
   where
   a_ne : a z ≠ 0
@@ -546,6 +566,7 @@ structure NonzeroLeadingCoefficient (z : CoefficientSpace) : Prop extends Coordi
   u_high : high (u z)
   v_high : high (v z)
 
+/-- The zero leading coefficient with `a_zero`, `u_zero`, `y_zero`, `x_low`, `v_low`. -/
 structure ZeroLeadingCoefficient (z : CoefficientSpace) : Prop extends CoordinateNormalForm z where
   a_zero : a z = 0
   u_zero : u z = 0
@@ -677,6 +698,7 @@ end
 
 section
 
+/-- Abbreviation for `realMoment z (.inl (1, 0))`. -/
 abbrev mz (z : CoefficientSpace) := realMoment z (.inl (1, 0))
 
 variable {z : CoefficientSpace}
@@ -743,6 +765,7 @@ theorem calibrated_of (hc : constrained z) (hn : normSq z = 1)
     rw [ite_eq_right this]
     exact hc.1 i hi
 
+/-- The rotation equivalent with `refl`. -/
 inductive RotationEquivalent (z : CoefficientSpace) : CoefficientSpace → Prop where
   | refl : RotationEquivalent z z
   | step {w} : RotationEquivalent z w → (k : Fin 3) → (g : SpecialUnitaryRotation) →
@@ -779,10 +802,10 @@ theorem sharp (hz : constrained z) : normSq z ^ 2 ≤ bNormSq z := by
 
 /-- `k` selects whether the +, + slot carries positive or negative D weight. -/
 def singular (k : Fin 2) (f g h l : ℂ) : CoefficientSpace
- | .inl (a, b, c) => if b=0 ∧ a=0 ∧ c=1 then f else if b=0 ∧ a=1 ∧ c=0 then g else 0
+ | .inl (a, b, c) => if b = 0 ∧ a = 0 ∧ c = 1 then f else if b = 0 ∧ a = 1 ∧ c = 0 then g else 0
  | .inr (a, b, d) =>
-   if d=k then (if a=0 ∧ b=0 then h else 0)
-   else (if a=1 ∧ b=1 then l else 0)
+   if d = k then (if a = 0 ∧ b = 0 then h else 0)
+   else (if a = 1 ∧ b = 1 then l else 0)
 
 theorem NonzeroLeadingCoefficient.regular_support (s : NonzeroLeadingCoefficient z)
     (h : mz z = normSq z) :

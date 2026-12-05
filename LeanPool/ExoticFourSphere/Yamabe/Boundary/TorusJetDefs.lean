@@ -55,8 +55,8 @@ Well-defined even at low regularity `m ≥ 1`, when the field needn't be continu
 open scoped Classical in
 /-- Trace operator for the `i`th normal derivative.
 Used only in range `i < m`. -/
-def traceL (m i : ℕ) : Bulk m E →L[ℝ] Edge (m-i) E :=
-  if h : ∃ L : Bulk m E →L[ℝ] Edge (m-i) E, ∀ u, (L u).coef = traceCoefficient u.coef i
+def traceL (m i : ℕ) : Bulk m E →L[ℝ] Edge (m - i) E :=
+  if h : ∃ L : Bulk m E →L[ℝ] Edge (m - i) E, ∀ u, (L u).coef = traceCoefficient u.coef i
   then h.choose else 0
 
 theorem coef_traceL_of_exists {m i : ℕ}
@@ -69,7 +69,7 @@ theorem coef_traceL_of_exists {m i : ℕ}
 preserving smoothness. -/
 @[expose] def HasJointExtension (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] : Prop :=
   ∀ m i : ℕ, i < m →
-    ∃ L : Edge (m-i) E →L[ℝ] Bulk m E,
+    ∃ L : Edge (m - i) E →L[ℝ] Bulk m E,
       (∀ x j, j < m → traceCoefficient (L x).coef j = if j = i then x.coef else 0) ∧
       ∀ x, RapidDecay x.coef → RapidDecay (L x).coef
 

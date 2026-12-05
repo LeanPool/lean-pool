@@ -51,6 +51,7 @@ theorem inner_operator (A : Mat) (v w : Spinor) :
   rw [Finset.sum_comm]
   simp [mul_assoc, mul_left_comm]
 
+/-- The commutes j condition `∀ v : Spinor, operator A (j v) = j (operator A v)`. -/
 @[expose] def CommutesJ (A : Mat) : Prop :=
   ∀ v : Spinor, operator A (j v) = j (operator A v)
 
@@ -67,7 +68,7 @@ theorem commutesJ_of {A : Mat}
   rw [j_apply, ← mul_assoc, h, mul_assoc, ← map_mul]
   rfl
 
-theorem CommutesJ.add {A B : Mat} (h : CommutesJ A) (h' : CommutesJ B) : CommutesJ (A+B) := by
+theorem CommutesJ.add {A B : Mat} (h : CommutesJ A) (h' : CommutesJ B) : CommutesJ (A + B) := by
   intro v
   rw [map_add, _root_.add_apply, _root_.add_apply, h v, h' v, map_add]
 
@@ -83,6 +84,7 @@ abbrev M₃ := Matrix (Fin 3) (Fin 3) ℂ
     | .inr (a,b,d), .inr (u,v,w) => A a u * S b v * D d w
     | _, _ => 0
 
+/-- The flip real condition `∀ i k, A i k * s k = s i * conj (A i.rev k.rev)`. -/
 @[expose] def FlipReal {n : ℕ} (s : Fin n → ℂ) (A : Matrix (Fin n) (Fin n) ℂ) : Prop :=
   ∀ i k, A i k * s k = s i * conj (A i.rev k.rev)
 
@@ -219,7 +221,7 @@ private theorem infMat_adj (x : GaugeAlgebra) : (infMat x)ᴴ = -infMat x := by
   rintro (⟨a,b,c⟩ | ⟨a,b,d⟩) (⟨u,v,w⟩ | ⟨u,v,w⟩) <;>
     simp <;> abel
 
-private theorem infMat_add (x y : GaugeAlgebra) : infMat (x+y) = infMat x + infMat y := by
+private theorem infMat_add (x y : GaugeAlgebra) : infMat (x + y) = infMat x + infMat y := by
   simpa only [one_smul] using infMat_linearization 1 x y
 
 /-- The skew infinitesimal gauge action. -/

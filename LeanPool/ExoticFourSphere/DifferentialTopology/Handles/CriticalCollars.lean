@@ -21,6 +21,7 @@ namespace DifferentialTopology.Handles
 
 variable {p q : ℕ} {R δ : ℝ}
 
+/-- The subset of `z : morseCoordinates p q` satisfying `radiusSq z ≤ R ∧ |morseForm z| ≤ δ`. -/
 def criticalBlock (p q) (R δ : ℝ) := {z : morseCoordinates p q | radiusSq z ≤ R ∧ |morseForm z| ≤ δ}
 def blockBoundary (p q : ℕ) (R δ) :=
    {z : criticalBlock p q R δ | radiusSq z.val = R ∨ |morseForm z.val| = δ}
@@ -60,6 +61,7 @@ lemma radialBody_blockBoundary (p q : ℕ) (h : δ ∈ Ioo 0 R) :
 variable {X : Type} [TopologicalSpace X] [SmoothRetract X] {c : ℝ}
  {g : morseCoordinates p q → X} {f : X → ℝ}
 
+/-- The morse block with `radius_pos`, `diffeoOn`, `localForm`, `regularOutside`, `dimension`. -/
 structure MorseBlock (f : X → ℝ) (g : morseCoordinates p q → X) (c R : ℝ) : Prop where
    radius_pos : 0 < R
    diffeoOn : DiffeoOn g (closedCoordinateBall p q R)
@@ -77,6 +79,7 @@ lemma mem {z : morseCoordinates p q} (a : MorseBlock f g c R) (w : radiusSq z �
     obtain rfl := a.diffeoOn.injOn (show u ∈ _ from (show radiusSq u < R from m).le) w i
     exact e.ge.not_gt m⟩
 
+/-- Block embedding defined by `g v.val`. -/
 def blockEmbedding (g : morseCoordinates p q → X) (R δ : ℝ) (v : criticalBlock p q R δ) := g v.val
 lemma band {z : morseCoordinates p q} (a : MorseBlock f g c R) (w : radiusSq z ≤ R) :
     g z ∈ levelBand f (c-δ) (c+δ) ↔ z ∈ criticalBlock p q R δ := by
@@ -127,6 +130,7 @@ variable {p q : ℕ} {R c δ : ℝ}
 
 namespace MorseBlock
 
+/-- Side chart defined by `g (z (affineTime (c-δ) (c+δ) i.2 - c) i.1)`. -/
 def sideChart (g : morseCoordinates p q → X) (c δ : ℝ)
     (z : ℝ → cornerSphereProduct p q → morseCoordinates p q)
     (i : cornerSphereProduct p q × timeParameter) : X :=
@@ -180,7 +184,7 @@ theorem realize_surgery (a : MorseBlock f g c R) (d : δ ∈ Ioo 0 R)
    rw [i, g, h _ _]
    · simp [abs_of_pos d.1]
    · unfold radiusSqAt; nlinarith [mul_nonneg (show 0 ≤ R-δ by linarith [d.2]) (show 0
-     ≤ r^2-1 by nlinarith)]
+     ≤ r^2 - 1 by nlinarith)]
  · have p := a.diffeoOn
    exact ⟨p.cont.comp_continuous continuous_subtype_val (fun x => x.prop.1),
      fun x y z => Subtype.ext (p.injOn x.prop.1 y.prop.1 z)⟩
@@ -245,7 +249,7 @@ theorem trivialize_exterior_band
  have r {u} (q : |u| ≤ δ) := e v (D (show u ∈ _ by
     rw [Metric.mem_ball, Real.dist_eq, sub_zero]; exact q.trans_lt d')) z trivial
  have a := r (u := -δ) (by simp [abs_of_pos m])
- have Q := L (c+y) _ (a.2 n)
+ have Q := L (c + y) _ (a.2 n)
  simp only [shift, sub_sub_cancel_left, add_sub_cancel_left] at Q
  rw [← a.1,←(r b).1]; exact Q
 

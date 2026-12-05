@@ -33,7 +33,7 @@ variable {E : Type}[NormedAddCommGroup E][NormedSpace ℝ E]
 lemma convex_inessentialIn {V : Set E} (a : Convex ℝ V) : InessentialIn V V := by
   intro G _ J h p i e
   have := i.continuous
-  let f : timeParameter×timeParameter → E := fun z => (1-z.2.val) • p z.1+z.2.val • p 0
+  let f : timeParameter×timeParameter → E := fun z => (1 - z.2.val) • p z.1 + z.2.val • p 0
   have u : ContinuousInto f V := ⟨by unfold f; fun_prop, fun z => a (i.mapsInto _) (i.mapsInto _)
      (sub_nonneg.mpr z.2.prop.2) z.2.prop.1 (by ring)⟩
   obtain ⟨l,-, d⟩ := h.conjugate_of_homotopy u (fun t => by simp [f, e])
@@ -49,9 +49,9 @@ lemma concentric_loops_conjugate (h : IsPathTransport U H) (k : U ∈ 𝓝[≠] 
        H (localSquareLoop 0 r) = g ◁ₘ H (localSquareLoop 0 s) := by
     obtain ⟨δ, m, j⟩ := nhds_basis_closedBall.mem_iff.mp (eventually_punctured_iff.mp k)
     filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds m).filter_mono nhdsWithin_le_nhds]
-      with r (d : 0<r) a
+      with r (d : 0 < r) a
     filter_upwards[self_mem_nhdsWithin, (eventually_le_nhds d).filter_mono nhdsWithin_le_nhds]
-      with s (e : 0<s) b
+      with s (e : 0 < s) b
     have w : PuncturedRectangle U {0} (centeredInterval (0 : coordinatePlane).1 r d)
       (centeredInterval (0 : coordinatePlane).2 r d) := by
        constructor
@@ -65,6 +65,7 @@ lemma concentric_loops_conjugate (h : IsPathTransport U H) (k : U ∈ 𝓝[≠] 
     exact contour_transportValue h w s e (by rw [rectangle_round]; exact
       closedBall_subset_closedBall b)
 
+/-- Puncture origin defined by `U\{0}`. -/
 def punctureOrigin (U : Set coordinatePlane) := U\{0}
 lemma definingSubmersion_id (u : U ∈ 𝓝 (0 : coordinatePlane)) : DefiningSubmersion
     (punctureOrigin U) id 0 := by

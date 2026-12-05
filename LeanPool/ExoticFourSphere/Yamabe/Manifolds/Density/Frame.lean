@@ -33,6 +33,7 @@ lemma piRing_apply : ContinuousLinearEquiv.piRing (𝕜 := ℝ) (E := E) (Fin n)
 lemma col_injective : Injective (col (n := n) (E := E)) :=
   (ContinuousLinearEquiv.piRing (𝕜 := ℝ) (E := E) (Fin n)).injective
 
+/-- The of col is `(ContinuousLinearEquiv.piRing (𝕜 := ℝ) (E := E) (Fin n)).symm v`. -/
 def ofCol (v : Fin n → E) : (Fin n → ℝ) →L[ℝ] E :=
     (ContinuousLinearEquiv.piRing (𝕜 := ℝ) (E := E) (Fin n)).symm v
 
@@ -46,12 +47,14 @@ lemma apply_eq_sum (x : Fin n → ℝ) : e x = ∑ i, x i • col e i := by
   conv_lhs => rw [←(Pi.basisFun ℝ (Fin n)).sum_equivFun x]
   simp [col]
 
+/-- The frame equiv is `(LinearEquiv.ofBijective e.toLinearMap he).toContinuousLinearEquiv`. -/
 def frameEquiv (he : Bijective e) : (Fin n → ℝ) ≃L[ℝ] E :=
   (LinearEquiv.ofBijective e.toLinearMap he).toContinuousLinearEquiv
 
 @[simp] lemma frameEquiv_toCLM (he : Bijective e) :
     (frameEquiv e he).toContinuousLinearMap = e := rfl
 
+/-- The frame basis is `(Pi.basisFun ℝ _).map (frameEquiv e he).toLinearEquiv`. -/
 def frameBasis (he : Bijective e) : Module.Basis (Fin n) ℝ E :=
   (Pi.basisFun ℝ _).map (frameEquiv e he).toLinearEquiv
 

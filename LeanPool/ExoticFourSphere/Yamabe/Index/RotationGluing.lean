@@ -259,14 +259,12 @@ theorem varTest (sp : RoundGeometry P) (r : SymbolData E F) (k l : Fin 3 → ℤ
     (fun x hx => v.mem_nhds ((sp.cover x).resolve_left hx))
   have w₀ (x) (hx : x ∉ sp.negativeChart.region) : w =ᶠ[𝓝 x] 0 :=
     notMem_tsupport_iff_eventuallyEq.mp fun h => hx (supp h)
-
   let g (m : Fin 3 → ℤ) (x : X) := gamma m (sp.eqQuat x)
   have hg (m) : SmoothOn ⊤ (g m) (sp.positiveChart.region ∩ sp.negativeChart.region) :=
     (smooth_gamma m).comp_smoothOn sp.eqQuat_so
   have eqv (m x v z) : r.τ (g m x) (r.σ v z) = r.σ v (r.ρ (g m x) z) := by
     dsimp only [g]
     rw [← r.adj.equiv, rot_gamma]
-
   refine ⟨fun x => north (w x) (r.ρ (g k x)), fun x => north (w x) (r.τ (g k x)),
     fun x => south (w x) (r.ρ (g l x)), fun x => south (w x) (r.τ (g l x)),
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩

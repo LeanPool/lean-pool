@@ -40,6 +40,7 @@ lemma TraceExtensionProperty.of_withCylinder {p : Trace X Y} {n}
    m.rightInjection.continuous u e)
 
 variable {I J : Type}
+/-- Abbreviation for `attachingRegion (euclidean 3) (euclidean 2)`. -/
 abbrev attachingRegion32 := attachingRegion (euclidean 3) (euclidean 2)
 
 variable [Fintype I] {l : UniformAttachingMaps I 3 2 M}
@@ -50,7 +51,7 @@ lemma attachment_class_formula (a : AdmissibleAttachingMaps l)
  inducedMapH₂ (fun x => attachingMap l ⟨i, x⟩) z =
     sphereHomologyEquiv (inducedMapH₂ Prod.fst z) • sphereClass (coreSphere l i) := by
  let p (t : timeParameter × attachingRegion32) : indexedCopies I attachingRegion32 :=
-   ⟨i, t.2.1, ⟨(1-t.1.val) • t.2.2.val, by
+   ⟨i, t.2.1, ⟨(1 - t.1.val) • t.2.2.val, by
      rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by simpa using
        t.1.prop.2)]
      exact le_trans (mul_le_of_le_one_left (norm_nonneg _) (by simpa using t.1.prop.1))

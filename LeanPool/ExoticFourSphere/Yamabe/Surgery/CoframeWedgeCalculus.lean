@@ -69,10 +69,12 @@ local notation "A" => Alternating E ℝ
 
 @[expose] def z (i : ℕ) : A i := 0
 @[expose] def sc (x : ℝ) : A 0 := Alternating.of0 x
-@[expose] def hor (i j : ℕ) (a : A i) (p : A j) (r : A (i+j)) : A (i+j) :=
+@[expose] def hor (i j : ℕ) (a : A i) (p : A j) (r : A (i + j)) : A (i + j) :=
   a ⋏ᵣ p + r
 
+/-- Coef defined by `a.to0`. -/
 @[expose] def coef (a : A 0) : ℝ := a.to0
+/-- Sgn defined by `(-1:ℝ) ^ (i*j)`. -/
 @[expose] def sgn (i j : ℕ) : ℝ := (-1:ℝ) ^ (i*j)
 
 /-! ## Normalizing subexpressions -/
@@ -90,18 +92,18 @@ lemma normAdd (i : ℕ) (a b p q t : A i)
     (ha : a = p) (hb : b = q) (h : p + q = t) : a + b = t := ha ▸ hb ▸ h
 
 lemma normNeg (i : ℕ) (a p t : A i)
-    (ha : a = p) (h : (-1:ℝ) • p = t) : -a = t := by
+    (ha : a = p) (h : (-1 : ℝ) • p = t) : -a = t := by
   rw [ha, ← h, neg_one_smul]
 
 lemma normSub (i : ℕ) (a b p q u t : A i)
-    (ha : a = p) (hb : b = q) (hu : (-1:ℝ) • q = u) (ht : p + u = t) :
+    (ha : a = p) (hb : b = q) (hu : (-1 : ℝ) • q = u) (ht : p + u = t) :
     a - b = t := by
   rw [ha, hb, ← ht, ← hu, neg_one_smul, sub_eq_add_neg]
 
 lemma normSmul (i : ℕ) (c : ℝ) (a p t : A i)
     (ha : a = p) (h : c • p = t) : c • a = t := ha ▸ h
 
-lemma normWedge (i j : ℕ) (a : A i) (b : A j) (p : A i) (q : A j) (t : A (i+j))
+lemma normWedge (i j : ℕ) (a : A i) (b : A j) (p : A i) (q : A j) (t : A (i + j))
     (ha : a = p) (hb : b = q) (h : p ⋏ᵣ q = t) : a ⋏ᵣ b = t := ha ▸ hb ▸ h
 
 /-! ## Addition -/
@@ -110,18 +112,18 @@ lemma addZL (i : ℕ) (q : A i) : z i + q = q := zero_add q
 
 lemma addZR (i : ℕ) (p : A i) : p + z i = p := add_zero p
 
-lemma addSc (x y : ℝ) : sc x + sc y = sc (E := E) (x+y) := rfl
+lemma addSc (x y : ℝ) : sc x + sc y = sc (E := E) (x + y) := rfl
 
-lemma addSame (i j : ℕ) (a : A i) (p : A j) (r : A (i+j)) (q : A j) (s : A (i+j))
-    (u : A j) (v : A (i+j)) (hu : p + q = u) (hv : r + s = v) :
+lemma addSame (i j : ℕ) (a : A i) (p : A j) (r : A (i + j)) (q : A j) (s : A (i + j))
+    (u : A j) (v : A (i + j)) (hu : p + q = u) (hv : r + s = v) :
     hor i j a p r + hor i j a q s = hor i j a u v := by
   rw [← hu, ← hv, hor, hor, hor, Alternating.scalarWedge_add_right, add_add_add_comm]
 
-lemma addLT (i j : ℕ) (a : A i) (p : A j) (r q v : A (i+j)) (hv : r + q = v) :
+lemma addLT (i j : ℕ) (a : A i) (p : A j) (r q v : A (i + j)) (hv : r + q = v) :
     hor i j a p r + q = hor i j a p v := by
   rw [hor, hor, add_assoc, hv]
 
-lemma addGT (i j : ℕ) (a : A i) (p : A j) (r q v : A (i+j)) (hv : q + r = v) :
+lemma addGT (i j : ℕ) (a : A i) (p : A j) (r q v : A (i + j)) (hv : q + r = v) :
     q + hor i j a p r = hor i j a p v := by
   rw [hor, hor, add_left_comm, hv]
 
@@ -131,7 +133,7 @@ lemma smulZ (i : ℕ) (c : ℝ) : c • z i = z (E := E) i := smul_zero c
 
 lemma smulSc (c x : ℝ) : c • sc x = sc (E := E) (c*x) := rfl
 
-lemma smulHor (i j : ℕ) (c : ℝ) (a : A i) (p : A j) (r : A (i+j)) (u : A j) (v : A (i+j))
+lemma smulHor (i j : ℕ) (c : ℝ) (a : A i) (p : A j) (r : A (i + j)) (u : A j) (v : A (i + j))
     (hu : c • p = u) (hv : c • r = v) :
     c • hor i j a p r = hor i j a u v := by
   rw [← hu, ← hv, hor, hor, smul_add, Alternating.scalarWedge_smul_right]
@@ -153,9 +155,9 @@ private lemma cross {i j k : ℕ} (a : A i) (b : A j) (c : A k) :
     Alternating.castDegree_castDegree, Alternating.scalarWedge_smul_right]
   rfl
 
-lemma wedgeZL (i j : ℕ) (q : A j) : z i ⋏ᵣ q = z (i+j) := by simp [z]
+lemma wedgeZL (i j : ℕ) (q : A j) : z i ⋏ᵣ q = z (i + j) := by simp [z]
 
-lemma wedgeZR (i j : ℕ) (p : A i) : p ⋏ᵣ z j = z (i+j) := by simp [z]
+lemma wedgeZR (i j : ℕ) (p : A i) : p ⋏ᵣ z j = z (i + j) := by simp [z]
 
 lemma wedgeScL (j : ℕ) (c : ℝ) (q u : A j) (hu : c • q = u) :
     Alternating.castDegree (zero_add _) (sc c ⋏ᵣ q) = u := by
@@ -165,8 +167,8 @@ lemma wedgeScL (j : ℕ) (c : ℝ) (q u : A j) (hu : c • q = u) :
 lemma wedgeScR (i : ℕ) (c : ℝ) (p u : A i) (hu : c • p = u) :
     p ⋏ᵣ sc c = u := by simpa [sc, Alternating.scalarWedge_deg0_right]
 
-lemma wedgeHor (i j k : ℕ) (a : A i) (p : A j) (r : A (i+j)) (q : A k)
-    (u : A (j+k)) (v : A (i+j+k)) (w : A (i+(j+k))) (t : A (i+j+k))
+lemma wedgeHor (i j k : ℕ) (a : A i) (p : A j) (r : A (i + j)) (q : A k)
+    (u : A (j + k)) (v : A (i + j + k)) (w : A (i + (j + k))) (t : A (i + j + k))
     (hu : p ⋏ᵣ q = u) (hv : r ⋏ᵣ q = v)
     (hw : a ⋏ᵣ u = w) (ht : Alternating.castDegree (add_assoc ..).symm w + v = t) :
     hor i j a p r ⋏ᵣ q = t := by
@@ -175,18 +177,18 @@ lemma wedgeHor (i j k : ℕ) (a : A i) (p : A j) (r : A (i+j)) (q : A k)
 /-! ## Left wedge by a single atom -/
 
 lemma insertFirst (i j : ℕ) (a : A i) (q : A j) :
-    a ⋏ᵣ q = hor i j a q (z (i+j)) := (add_zero _).symm
+    a ⋏ᵣ q = hor i j a q (z (i + j)) := (add_zero _).symm
 
-lemma insertSameOdd (m j : ℕ) (a : A (2*m+1)) (p : A j) (r : A (2*m+1+j))
-    (u : A (2*m+1+(2*m+1+j))) (hu : a ⋏ᵣ r = u) :
+lemma insertSameOdd (m j : ℕ) (a : A (2 * m + 1)) (p : A j) (r : A (2 * m + 1 + j))
+    (u : A (2 * m + 1 + (2 * m + 1 + j))) (hu : a ⋏ᵣ r = u) :
     a ⋏ᵣ hor _ _ a p r = u := by
   rw [hor, Alternating.scalarWedge_add_right, reassoc, Alternating.scalarWedge_self_odd a
     ⟨m,rfl⟩, Alternating.scalarWedge_zero_left,
       Alternating.castDegree_zero, zero_add, hu]
 
-lemma insertLater (i j k : ℕ) (a : A i) (b : A j) (p : A k) (r : A (j+k))
-    (u : A (i+k)) (v : A (i+(j+k))) (w : A (i+k))
-    (t : A (j+(i+k)))
+lemma insertLater (i j k : ℕ) (a : A i) (b : A j) (p : A k) (r : A (j + k))
+    (u : A (i + k)) (v : A (i + (j + k))) (w : A (i + k))
+    (t : A (j + (i + k)))
     (hu : a ⋏ᵣ p = u) (hv : a ⋏ᵣ r = v)
     (hw : sgn i j • u = w)
     (ht : hor _ _ b w (Alternating.castDegree (add_left_comm i j k) v) = t) :
@@ -194,13 +196,13 @@ lemma insertLater (i j k : ℕ) (a : A i) (b : A j) (p : A k) (r : A (j+k))
   rw [hor, Alternating.scalarWedge_add_right, Alternating.castDegree_add, cross, hu, hv, hw]
   exact ht
 
-lemma prune (i j : ℕ) (a : A i) (r : A (i+j)) : hor i j a (z j) r = r := by simp [hor,z]
+lemma prune (i j : ℕ) (a : A i) (r : A (i + j)) : hor i j a (z j) r = r := by simp [hor,z]
 
 lemma same (i : ℕ) (a : A i) : a = a := rfl
 
 /-! ## Closing -/
 
-lemma closeHor (i j : ℕ) (a : A i) (p : A j) (r : A (i+j)) (hp : p = 0) (hr : r = 0) :
+lemma closeHor (i j : ℕ) (a : A i) (p : A j) (r : A (i + j)) (hp : p = 0) (hr : r = 0) :
     hor i j a p r = 0 := by rw [hp, hr]; exact prune i j a _
 
 lemma closeZ (i : ℕ) : z (E := E) i = 0 := rfl
@@ -225,22 +227,33 @@ namespace Yamabe.Surgery.WedgeIdentities.Tactic
 open Lean Meta Elab Tactic Manifolds
 
 structure Context where
+  /-- Level of `Context`, of type `Level`. -/
   level : Level
+  /-- Args of `Context`, of type `Array Expr`. -/
   args : Array Expr
+  /-- Zero element of `Context`, of type `Expr`. -/
   zero : Expr
+  /-- Unit element of `Context`, of type `Expr`. -/
   one : Expr
+  /-- Neg one of `Context`, of type `Expr`. -/
   negOne : Expr
+  /-- Addition of `Context`, of type `Expr`. -/
   add : Expr
+  /-- Multiplication of `Context`, of type `Expr`. -/
   mul : Expr
 
 def Context.app (c : Context) (n : Name) (xs : Array Expr) : Expr :=
   mkAppN (mkAppN (mkConst n [c.level]) c.args) xs
 
 structure Atom where
+  /-- Identity map of `Atom`, of type `Nat`. -/
   id : Nat
+  /-- E of `Atom`, of type `Expr`. -/
   e : Expr
+  /-- Differential of `Atom`, of type `Nat`. -/
   d : Nat
 
+/-- The normal form with `zero`, `sca`, `hor`. -/
 inductive NormalForm where
 | zero (e : Expr) (d : Nat)
 | sca (e x : Expr)
@@ -254,6 +267,7 @@ def NormalForm.d : NormalForm → Nat
 | .zero _ d | .hor _ d .. => d
 | .sca .. => 0
 
+/-- Lit defined by `mkNatLit`. -/
 def lit := mkNatLit
 def Atom.i (a : Atom) := lit a.d
 def NormalForm.i (p : NormalForm) := lit p.d
@@ -272,7 +286,7 @@ def Context.h (c : Context) (a : Atom) (p r : NormalForm) : NormalForm :=
 abbrev Res := NormalForm × Expr
 
 def plus (c : Context) (fuel : Nat) (l r : NormalForm) : MetaM Res := do
-  let fuel+1 := fuel | throwError "blade: expression too deep"
+  let fuel + 1 := fuel | throwError "blade: expression too deep"
   Core.checkSystem "blade"
   match l, r with
   | .zero .., _ => return (r, c.app ``addZL #[r.i,r.e])
@@ -295,7 +309,7 @@ def plus (c : Context) (fuel : Nat) (l r : NormalForm) : MetaM Res := do
 termination_by structural fuel
 
 def scale (c : Context) (fuel : Nat) (x : Expr) (q : NormalForm) : MetaM Res := do
-  let fuel+1 := fuel | throwError "blade: expression too deep"
+  let fuel + 1 := fuel | throwError "blade: expression too deep"
   match q with
   | .zero .. => return (q, c.app ``smulZ #[q.i,x])
   | .sca _ y => return (c.s (mkApp2 c.mul x y), c.app ``smulSc #[x,y])
@@ -315,7 +329,7 @@ def smart (c : Context) (a : Atom) (p r : NormalForm) : Res :=
     (u, c.app ``same #[u.i,u.e])
 
 def insAtom (c : Context) (fuel : Nat) (a : Atom) (q : NormalForm) : MetaM Res := do
-  let fuel+1 := fuel | throwError "blade: expression too deep"
+  let fuel + 1 := fuel | throwError "blade: expression too deep"
   if let .zero .. := q then
     return (c.z (a.d + q.d), c.app ``wedgeZR #[a.i,q.i,a.e])
   if let .hor _ _ b p r := q then
@@ -336,7 +350,7 @@ def insAtom (c : Context) (fuel : Nat) (a : Atom) (q : NormalForm) : MetaM Res :
 termination_by structural fuel
 
 def times (c : Context) (fuel : Nat) (l q : NormalForm) : MetaM Res := do
-  let fuel+1 := fuel | throwError "blade: expression too deep"
+  let fuel + 1 := fuel | throwError "blade: expression too deep"
   match l, q with
   | .zero .., _ => return (c.z (l.d + q.d), c.app ``wedgeZL #[l.i,q.i,q.e])
   | _, .zero .. => return (c.z (l.d + q.d), c.app ``wedgeZR #[l.i,q.i,l.e])
@@ -355,10 +369,14 @@ def times (c : Context) (fuel : Nat) (l q : NormalForm) : MetaM Res := do
       #[a.i,p.i,q.i,a.e,p.e,r.e,q.e,u.e,v.e,w.e,t.e,hu,hv,hw,ht])
 termination_by structural fuel
 
+/-- The state with `atoms`, `cache`. -/
 structure State where
+  /-- The atoms of `State`, with type `Array Atom := #[]`. -/
   atoms : Array Atom := #[]
+  /-- The cache of `State`, with type `Std.HashMap Expr Res := {}`. -/
   cache : Std.HashMap Expr Res := {}
 
+/-- Abbreviation for `StateRefT State MetaM`. -/
 abbrev M := StateRefT State MetaM
 
 def atomic (c : Context) (d : Nat) (e : Expr) : M Res := do
@@ -381,7 +399,7 @@ def degree (d : Expr) : MetaM Nat := do
 /-- Recognize the supported syntactic operations on real forms and
 normalize recursively. -/
 def normalize (c : Context) (fuel d : Nat) (e : Expr) : M Res := do
-  let fuel+1 := fuel | throwError "blade: expression too deep"
+  let fuel + 1 := fuel | throwError "blade: expression too deep"
   let e := e.consumeMData.headBeta.consumeMData
   if let some res := (← get).cache[e]? then return res
   let i := lit d

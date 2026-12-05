@@ -26,13 +26,18 @@ namespace Yamabe.Monopole.Calibration
 
 /-- Functions built using tubes around the three orbits. -/
 structure OrbitFunctions where
+  /-- Chi of `OrbitFunctions`, of type `Spinor → ℝ`. -/
   chi : Spinor → ℝ
+  /-- Grade of `OrbitFunctions`, of type `Spinor → GaugeAlgebra`. -/
   grade : Spinor → GaugeAlgebra
+  /-- Phi of `OrbitFunctions`, of type `Spinor → ℂ`. -/
   phi : Spinor → ℂ
+  /-- Theta of `OrbitFunctions`, of type `Spinor → Spinor →L[ℝ] ℝ`. -/
   theta : Spinor → Spinor →L[ℝ] ℝ
 
 open CalibratedOrbit (regularOrbit)
 
+/-- The orbit conditions with `chi_smooth`, `chi_compact`. -/
 structure OrbitFunctions.OrbitConditions (s : OrbitFunctions) : Prop where
   chi_smooth : ContDiff ℝ ∞ s.chi
   chi_compact : HasCompactSupport s.chi

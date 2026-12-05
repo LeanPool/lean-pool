@@ -36,6 +36,7 @@ def ordinaryW (P : Bundle X SO4) (θ : Solder X E4) (s : Set X) : Equation X whe
   rotationConnection := θ.leviCivitaWithin P s
   prescription := fun _ => Spinor.moment
 
+/-- Abbreviation for `ordinaryW P θ univ`. -/
 abbrev ordinary (P : Bundle X SO4) (θ : Solder X E4) := ordinaryW P θ univ
 
 end Equation

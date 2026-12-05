@@ -45,13 +45,16 @@ open Filter Topology
 
 namespace Yamabe.Surgery.ToricCorner.Center
 
+/-- Width defined by `r.bend.scale`. -/
 def width (r : Seam) : ℝ := r.bend.scale
 
 /-- Height beyond which the rim is visible. -/
 def outerCutoff : ℝ := 10 * ExceptionalProfile.cut
 
+/-- Shift defined by `r.amt * shearShift (width r) x`. -/
 def shift (r : Seam) (x : ℝ) : ℝ := r.amt * shearShift (width r) x
 
+/-- Rise defined by `p 1 + shift r (p 0)`. -/
 def rise (r : Seam) (p : Vec) : ℝ := p 1 + shift r (p 0)
 
 def rim (r : Seam) (p : Vec) : ℝ :=
@@ -267,7 +270,7 @@ private lemma outer_grows (s : Sector) :
   have ha := half_pos ExceptionalProfile.a_pos
   obtain ⟨C, hC⟩ := shifted_lower s.x.seam s.y.seam _ ha
   obtain ⟨D, hD⟩ := shifted_lower s.y.seam s.x.seam _ ha
-  refine ⟨C+D, fun p hx hy => ?_⟩
+  refine ⟨C + D, fun p hx hy => ?_⟩
   unfold outer
   linarith [hC _ (p 1) hx, hD _ (p 0) hy]
 
@@ -304,13 +307,14 @@ private lemma gap (M : ℝ) {s : Sector} (hs : s.Valid) :
     ∀ᶠ B in atTop, ∀ p : Vec, 0 ≤ p 0 → B ≤ p 1 → innerPotential M s p + 1 < outer s p := by
   obtain ⟨C, hC⟩ := outer_grows s
   obtain ⟨D, hD⟩ := innerPotential_grows M hs
-  filter_upwards [eventually_ge_atTop 0, eventually_gt_atTop ((C+D+1)/(ExceptionalProfile.a/4))]
+  filter_upwards [eventually_ge_atTop 0, eventually_gt_atTop ((C + D + 1)/(ExceptionalProfile.a/4))]
     with B hB h p hx hy
   have hy' := hB.trans hy
   have h' := h.trans_le (hy.trans (le_add_of_nonneg_left hx))
   rw [div_lt_iff₀ (by linarith [ExceptionalProfile.a_pos])] at h'
   linarith [hC p hx hy', hD p hx hy']
 
+/-- Square defined by `Set.Icc 0 (fun _ => R)`. -/
 def square (R : ℝ) : Set Vec := Set.Icc 0 (fun _ => R)
 
 lemma square_compact (R : ℝ) : IsCompact (square R) := isCompact_Icc

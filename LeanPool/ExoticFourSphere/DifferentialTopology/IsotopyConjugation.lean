@@ -80,6 +80,7 @@ variable {X Y : Type}
 
 variable {p : ℝ × X → X} {U K : Set X}
 
+/-- The supported isotopy with `jointlySmooth`, `diffeo`, `initial`, `supported`. -/
 structure SupportedIsotopy (p : ℝ × X → X) (K : Set X) : Prop where
  jointlySmooth : ∀ s ∈ timeInterval,∀ x, SmoothAt p (s, x)
  diffeo : ∀ s ∈ timeInterval, IsDiffeomorphism (fun x => p (s, x))
@@ -93,7 +94,7 @@ lemma SupportedIsotopy.maps (w : SupportedIsotopy p K) (s : ℝ) (y : s ∈ time
 lemma SupportedIsotopy.ambientIsotopy
  (w : SupportedIsotopy p K) (o : IsOpen U) (k : IsCompact K) (i : K ⊆ U)
  {s : ℝ} (y : s ∈ timeInterval) :
- ∃ e : X ≃ₜ X, IsAmbientIsotopyEnd e U ∧ ∀x,e x=p (s,x) := by
+ ∃ e : X ≃ₜ X, IsAmbientIsotopyEnd e U ∧ ∀x,e x = p (s,x) := by
  have d t (z : t ∈ timeInterval) : EmbeddingFamily p t K := ⟨((w.diffeo t z).diffeoOn
    _).embeddingOn, fun x _ => w.jointlySmooth t z x⟩
  have f t (z : t ∈ timeInterval) : FixedGermCondition p t K Kᶜ := by
@@ -171,8 +172,8 @@ variable {A : Set ℝ} {W : Set X} {b : X → ℝ}
 
 lemma IsAmbientIsotopyEnd.interpolate_diffeomorphisms {e : ℝ ≃ₜ ℝ} (m : IsAmbientIsotopyEnd e A)
     {t : ℝ} (d : t∈timeInterval) :
-    IsDiffeomorphism (fun r => r+t*(e r-r)) := by
- have h (r) : IncreasingAt (fun z => z+t*(e z-z)) r := by
+    IsDiffeomorphism (fun r => r + t*(e r - r)) := by
+ have h (r) : IncreasingAt (fun z => z + t*(e z - z)) r := by
     have q := m.smoothAt r
     refine ⟨by fun_prop,?_⟩
     simp [differentialProc, tangentProjection_eq_id]
@@ -192,7 +193,7 @@ lemma IsAmbientIsotopyEnd.interpolate_diffeomorphisms {e : ℝ ≃ₜ ℝ} (m : 
       (u.monotone (show e.symm r ≤ z from le_max_right ..))
  exact intermediate_value_univ a z (continuous_iff_continuousAt.mpr fun _ =>
    (h _).smoothAt.continuousAt)
-    (show a+t*(e a-a) ≤ r ∧ r ≤ z+t*(e z-z) by
+    (show a + t*(e a - a) ≤ r ∧ r ≤ z + t*(e z - z) by
        have := (show 0 ≤ t ∧ t ≤ 1 from d)
        have := min_le_left r (e.symm r)
        have := le_max_left r (e.symm r)
@@ -207,7 +208,7 @@ lemma exists_supported_vertical_isotopy
  (v : r ∈ A) (w : t ∈ A) (y : SmoothCutoff b) (l : tsupport b ⊆ W) :
  ∃ (p : ℝ × (ℝ × X) → ℝ × X), ∃ K : Set (ℝ × X),
    IsCompact K ∧ K ⊆ A ×ˢ W ∧ SupportedIsotopy p K ∧
-   (∀ s x, p (s, r, x) = (r+s*b x*(t-r), x)) ∧
+   (∀ s x, p (s, r, x) = (r + s*b x*(t - r), x)) ∧
    ∀ s z x, (p (s, z, x)).2 = x := by
  obtain ⟨e, m, u⟩ := isAmbientIsotopyEnd_point c (o.mem_nhdsSet.mpr Subset.rfl) v w
  obtain ⟨K, k, i, f⟩ := m.trim
@@ -218,7 +219,7 @@ lemma exists_supported_vertical_isotopy
  have q := y.smoothAt
  have a := m.smoothAt
  refine ⟨by unfold p; fun_prop, fun s d => ?_, by simp [p],?_⟩
- · let h (z : X × ℝ) := z.2+s*b z.1*(e z.2-z.2)
+ · let h (z : X × ℝ) := z.2 + s*b z.1*(e z.2 - z.2)
    have n := IsDiffeomorphism.track (h := h) (fun x =>
       m.interpolate_diffeomorphisms (show s*b x ∈ timeInterval from by
         have v := y.values x

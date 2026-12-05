@@ -82,7 +82,7 @@ theorem operatorWithin_zero : operatorWithin σ θ ρ P A 0 s = 0 := by
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ T] [FiniteDimensional ℝ F] in
 theorem operatorWithin_add (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hu : (P.push ρ).SmoothSectionWithin 1 u s x) (hv : (P.push ρ).SmoothSectionWithin 1 v s x) :
-    operatorWithin σ θ ρ P A (u+v) s x =
+    operatorWithin σ θ ρ P A (u + v) s x =
       operatorWithin σ θ ρ P A u s x + operatorWithin σ θ ρ P A v s x := by
   simp only [operatorWithin]
   rw [Bundle.covariantDerivativeWithin_add hx hs hu hv, map_add]
@@ -90,7 +90,7 @@ theorem operatorWithin_add (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ T] [FiniteDimensional ℝ F] in
 theorem operatorWithin_sub (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hu : (P.push ρ).SmoothSectionWithin 1 u s x) (hv : (P.push ρ).SmoothSectionWithin 1 v s x) :
-    operatorWithin σ θ ρ P A (u-v) s x =
+    operatorWithin σ θ ρ P A (u - v) s x =
       operatorWithin σ θ ρ P A u s x - operatorWithin σ θ ρ P A v s x := by
   simp only [operatorWithin]
   rw [Bundle.covariantDerivativeWithin_sub hx hs hu hv, map_sub]

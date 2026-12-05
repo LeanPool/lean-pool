@@ -87,6 +87,10 @@ theorem exact_v : Function.Exact (δ L C).ker.subtype (δ L C).rangeRestrict := 
   · rintro ⟨k, rfl⟩
     exact Subtype.ext k.property
 
+/--
+The cokernel quotient used in `ColumnSplitting`, with type
+`F ⧸ L.range →ₗ[ℝ] F ⧸ (L.coprod C).range`.
+-/
 def cokernelQuotient : F ⧸ L.range →ₗ[ℝ] F ⧸ (L.coprod C).range :=
   L.range.liftQ (L.coprod C).range.mkQ (by
     rintro _ ⟨e, rfl⟩

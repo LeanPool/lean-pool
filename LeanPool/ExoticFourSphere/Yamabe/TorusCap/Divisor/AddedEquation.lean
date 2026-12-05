@@ -67,7 +67,6 @@ private theorem row_linear
     obtain ⟨B, hb, hf⟩ := hp.exists_fredholm_augmentation
     rw [factor] at hf
     have hf' := hπ.of_comp_left hf
-
     have hb' := (adm B).mp hb
     have hq : Q.IsFredholm := ⟨hc', B, hb', hf'⟩
     refine ⟨hq, ?_⟩
@@ -93,7 +92,6 @@ private theorem global_row_aux (ha : a.Regular)
     have h := ((hs.differentiable (by simp) x).hasFDerivAt.fst).fderiv
     exact DFunLike.congr_fun h v
   have h (x) := row_linear (i := i) _ _ rfl (hD x) (he.compact hb x) (he'.compact hc x)
-
   constructor
   · intro hf
     have hh (x) := (h x).mp ⟨hf.fredholm x, hf.index x⟩

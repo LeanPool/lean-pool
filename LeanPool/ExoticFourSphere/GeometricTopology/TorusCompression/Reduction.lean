@@ -23,10 +23,13 @@ noncomputable section
 
 variable {M : Type*} [PseudoMetricSpace M] {a b x y ε δ : ℝ} {f g : ℝ → M}
 
-def oscillatingProfile (a b s : ℝ) := a+ (2*(b-a)) * min s (1-s)
-def ascendingParameter (a b x : ℝ) := (x-a)/(2*(b-a))
-def descendingParameter (a b x : ℝ) := 1-ascendingParameter a b x
-variable (h : a<b)
+/-- Oscillating profile defined by `a+ (2*(b - a)) * min s (1 - s)`. -/
+def oscillatingProfile (a b s : ℝ) := a+ (2*(b - a)) * min s (1 - s)
+/-- Ascending parameter defined by `(x - a)/(2*(b - a))`. -/
+def ascendingParameter (a b x : ℝ) := (x - a)/(2*(b - a))
+/-- Descending parameter defined by `1 - ascendingParameter a b x`. -/
+def descendingParameter (a b x : ℝ) := 1 - ascendingParameter a b x
+variable (h : a < b)
 include h
 theorem strictMono_ascendingParameter : StrictMono (ascendingParameter a b) := fun x y k =>
   by unfold ascendingParameter; gcongr
@@ -51,7 +54,7 @@ lemma decreasing_branch {c d : ℝ} (p : a ≤ c) (q : d ≤ b) : ∀ x ∈ Icc
     (descendingParameter a b d) (descendingParameter a b c),
     x ∈ EmbeddedArc.parameterInterval ∧ oscillatingProfile a b x ∈ Icc c d := by
  rintro x ⟨l, m⟩; unfold descendingParameter at l m
- obtain ⟨⟨i, e⟩, f⟩ := increasing_branch h p q (1-x) ⟨by linarith, by linarith⟩
+ obtain ⟨⟨i, e⟩, f⟩ := increasing_branch h p q (1 - x) ⟨by linarith, by linarith⟩
  exact ⟨⟨by linarith, by linarith⟩, (by simpa [oscillatingProfile, min_comm] using f)⟩
 lemma upper_arc {x} (_q : x ≤ b) : ∀ z ∈ Icc (ascendingParameter a b x) (descendingParameter a b x),
     z ∈ Icc (ascendingParameter a b x) (ascendingParameter a b b) ∨
@@ -68,9 +71,9 @@ theorem mem_radius_interval {x} (t : x ∈ EmbeddedArc.parameterInterval) :
      (decreasing_branch h le_rfl le_rfl _ v).2)
 omit h in
 lemma lower_arc {x} (_q : x ≤ b) : ∀ z ∈ Icc (descendingParameter a b x) (ascendingParameter a b
-  x+1),
+  x + 1),
     z ∈ Icc (descendingParameter a b x) (descendingParameter a b a) ∨
-      z-1 ∈ Icc (ascendingParameter a b a) (ascendingParameter a b x) := by
+      z - 1 ∈ Icc (ascendingParameter a b a) (ascendingParameter a b x) := by
  rintro z ⟨u, v⟩; rw [show descendingParameter a b a = 1 from (by rw [descendingParameter,
    first (a := a) (b := b), sub_zero]), first (a := a) (b := b)]; rcases le_total z 1 with H|H
  · exact Or.inl ⟨u, H⟩
@@ -78,12 +81,12 @@ lemma lower_arc {x} (_q : x ≤ b) : ∀ z ∈ Icc (descendingParameter a b x) (
 
 /-- Split into two paths at marked points. One applies this to **each** half,
 an operation reducing the total number of marks so some finite depth works. -/
-theorem SmallPartition.mirror_fold {n} (u : SmallPartition f ε (n+2) a b) (v : Periodic g 1)
+theorem SmallPartition.mirror_fold {n} (u : SmallPartition f ε (n + 2) a b) (v : Periodic g 1)
     (w : ∀ l r, SmallOscillation f ε l r → ∀ x ∈ EmbeddedArc.parameterInterval,∀ y ∈
       EmbeddedArc.parameterInterval, oscillatingProfile a b x ∈ Icc l r →
       oscillatingProfile a b y ∈ Icc l r → dist (g x) (g y) ≤ δ) :
-    ∃ c, SmallPartition g δ ((n+1)+(n+1)) c (c+1) := by
- obtain ⟨x, s, p⟩ := (show SmallPartition f ε (1+(n+1)) a b by convert u using 1; omega).split
+    ∃ c, SmallPartition g δ ((n + 1)+(n + 1)) c (c + 1) := by
+ obtain ⟨x, s, p⟩ := (show SmallPartition f ε (1+(n + 1)) a b by convert u using 1; omega).split
  obtain ⟨y, U, t⟩ := p.split (m := n) (n := 1)
  have F := s.lt; have G := U.le; have E := t.lt
  have S := first (a := a) (b := b); have B := last h
@@ -97,22 +100,22 @@ theorem SmallPartition.mirror_fold {n} (u : SmallPartition f ε (n+2) a b) (v : 
    SmallPartition.antitone_reparam (strictAnti_descendingParameter h) U
    (fun l r z _ m u => J l r u _ (decreasing_branch h (le_trans F.le z) (m.trans E.le)))
  have T := strictMono_ascendingParameter h E; have W := strictMono_ascendingParameter h F
- let C := (Icc (descendingParameter a b x) (ascendingParameter a b x+1))
+ let C := (Icc (descendingParameter a b x) (ascendingParameter a b x + 1))
  have w0 : ∀ z ∈ C,∃ t ∈ EmbeddedArc.parameterInterval, g t = g z ∧
    oscillatingProfile a b t ∈ Icc a x := fun z k => by
    rcases lower_arc (G.trans E.le) z k with u|u
    · have U := decreasing_branch h (a := a) le_rfl (G.trans E.le) z u; exact ⟨_, U.1, rfl, U.2⟩
-   have U := increasing_branch h le_rfl (G.trans E.le) (z-1) u; exact ⟨_, U.1, v.sub_eq z, U.2⟩
+   have U := increasing_branch h le_rfl (G.trans E.le) (z - 1) u; exact ⟨_, U.1, v.sub_eq z, U.2⟩
  have p3 : SmallPartition g δ 1 (ascendingParameter a b y) (descendingParameter a b y) :=
    .put (by unfold descendingParameter; linarith) (J _ _ t.smallOscillation_of_one _
     (fun x e => (upper_arc h E.le x e).elim (increasing_branch h (F.le.trans G) le_rfl x)
       (decreasing_branch h (F.le.trans G) le_rfl x))) (.nil _)
- have p4 : SmallOscillation g δ (descendingParameter a b x) (ascendingParameter a b x+1) :=
+ have p4 : SmallOscillation g δ (descendingParameter a b x) (ascendingParameter a b x + 1) :=
    fun u m v n => by
    obtain ⟨l, r, z, k⟩ := w0 u m; obtain ⟨L, R, Z, K⟩ := w0 v n
    rw [← z,← Z]; exact w _ _ s.smallOscillation_of_one _ r _ R k K
  have p4':= SmallPartition.put (by unfold descendingParameter; linarith) p4 (.nil _) -- binder
- exact ⟨_, (show n+1+n+1 = n+1+(n+1) by omega) ▸ (((p1.append p3).append p2).append p4')⟩
+ exact ⟨_, (show n + 1 + n + 1 = n + 1+(n + 1) by omega) ▸ (((p1.append p3).append p2).append p4')⟩
 end
 end GeometricTopology.TorusCompression
 

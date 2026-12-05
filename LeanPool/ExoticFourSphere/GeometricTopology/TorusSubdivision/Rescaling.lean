@@ -24,6 +24,7 @@ noncomputable section
 variable {ι : Type} [Finite ι] {C : DisjointTori ι} {p : HeightInterval} {i j : ι}
 
 namespace PlugTemplate
+/-- Abbreviation for `h.chart '' h.shape`. -/
 abbrev plugImage (h : PlugTemplate C i) : Set BandSpace := h.chart '' h.shape
 
 variable (f : PlugTemplate C i)
@@ -55,6 +56,7 @@ lemma maps_frontier {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f :
 lemma changeHeight_apply (b : ℝ ≃ₜ ℝ) (x: OpenSolidTorus) (s:ℝ) :
     ((Homeomorph.refl OpenSolidTorus).prodCongr b : BandSpace≃ₜ _) (x,s)=(x,b s) := rfl
 
+/-- Change height defined by `(Homeomorph.refl _).prodCongr e`. -/
 def changeHeight (e : ℝ≃ₜℝ) : BandSpace≃ₜ BandSpace := (Homeomorph.refl _).prodCongr e
 
 lemma transport_img (v : ℝ ≃ₜ ℝ) (B : Set OpenSolidTorus) (z : Set ℝ) :
@@ -71,13 +73,17 @@ lemma height_image (v : ℝ ≃ₜ ℝ) (B : Set BandSpace) : Prod.snd '' (chang
 /-- Transport a plug template into a specified BAND; individually. -/
 structure PlugPlacement (p : HeightInterval) {C : DisjointTori ι} {i : ι} (f
   : PlugTemplate C i) where
+  /-- T of `PlugPlacement`, of type `HeightInterval.Subinterval p`. -/
   t : HeightInterval.Subinterval p
+  /-- The `η` component of `PlugPlacement`, with type `ℝ ≃ₜ ℝ`. -/
   η : ℝ ≃ₜ ℝ
   image_interval : t.q.closedInterval = η '' f.interval.closedInterval
 
 namespace PlugPlacement
 variable {f : PlugTemplate C i} (v : PlugPlacement p f)
+/-- Abbreviation for `(C.charts i).solidImage ×ˢ v.t.q.closedInterval`. -/
 abbrev half := (C.charts i).solidImage ×ˢ v.t.q.closedInterval
+/-- Abbreviation for `changeHeight v.η '' f.plugImage`. -/
 abbrev plugImage := changeHeight v.η '' f.plugImage
 
 omit [Finite ι] in

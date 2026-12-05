@@ -23,6 +23,7 @@ namespace DifferentialTopology.Handles
 
 /-- Circle in the zeroth slice. -/
 def circleInPlane (x : unitCircle) : complexTwoSpace := (x.val, 0)
+/-- Attaching circle defined by `range circleInPlane`. -/
 def attachingCircle : Set complexTwoSpace := range circleInPlane
 
 lemma circleInPlane_attachingCircle (x : unitCircle) : circleInPlane x ∈ attachingCircle :=
@@ -67,11 +68,13 @@ lemma hasNullFrameLoop_same_sign (a : HasNullFrameLoop f) (b : HasNullFrameLoop 
 local notation "R" => ℝ × ℂ
 local notation "T" => unitCircle × (ℝ × ℂ)
 
-def circleCollar (p : T) : complexTwoSpace := ((1+p.2.1) • p.1.val, p.2.2)
+/-- Circle collar defined by `((1 + p.2.1) • p.1.val, p.2.2)`. -/
+def circleCollar (p : T) : complexTwoSpace := ((1 + p.2.1) • p.1.val, p.2.2)
 @[simp] lemma circleCollar_zero (x : unitCircle) : circleCollar (x, 0) = circleInPlane x :=
   Prod.ext (by simp[circleCollar, circleInPlane]) rfl
+/-- Collar coordinates defined by `(radialDirection x.1, ‖x.1‖-1, x.2)`. -/
 def collarCoordinates (x : complexTwoSpace) : T := (radialDirection x.1, ‖x.1‖-1, x.2)
-lemma collarCoordinates_circleCollar {x : T} (p : 0<1+x.2.1) : collarCoordinates
+lemma collarCoordinates_circleCollar {x : T} (p : 0 < 1 + x.2.1) : collarCoordinates
     (circleCollar x) = x := by
  refine Prod.ext ((radialDirection_smul p _).trans (radialDirection_at _)) (Prod.ext ?_ rfl)
  simp only [circleCollar, collarCoordinates, norm_smul, unitSphere.unit, Real.norm_eq_abs,
@@ -92,6 +95,10 @@ lemma thickening_circleCollar (x : unitCircle) : ThickeningAt circleCollar circl
 
 local notation "D" => ℝ × (ℝ × ℂ)
 
+/--
+The boundary frame obtained by composing
+`differential J (x,0) ∘L (circleFrame x).prodMap (1:R→L[ℝ] R)`.
+-/
 def boundaryFrame (J:T→complexTwoSpace)(x:unitCircle) : D→L[ℝ] complexTwoSpace:=
  differential J (x,0) ∘L (circleFrame x).prodMap (1:R→L[ℝ] R)
 lemma boundaryFrame_smoothAt (J : T → complexTwoSpace) {x : unitCircle}
@@ -192,7 +199,7 @@ lemma hasNullFrameLoop_iff_join (a :∀ x ∈ attachingCircle, LocalDiffeoAt f x
    (b :∀ x ∈ U, LocalDiffeoAt g x) (p : NullhomotopicIn U (f ∘ circleInPlane))
      : HasNullFrameLoop (g ∘ f) ↔ HasNullFrameLoop f := by
  have v := null_differential p b
- have e:differential (g∘f) ∘ circleInPlane=fun x=>differential g (f (circleInPlane x)) ∘L
+ have e:differential (g∘f) ∘ circleInPlane = fun x=>differential g (f (circleInPlane x)) ∘L
    differential f (circleInPlane x):=
     funext fun x => differential_comp (a _ <|circleInPlane_attachingCircle _).smoothAt (b _
       (p.maps <| mem_univ x)).smoothAt

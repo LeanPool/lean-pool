@@ -26,7 +26,7 @@ variable {Y E : Type}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [SmoothRetract Y] in lemma glue_over_intervals {a b c d : ℝ}
-    (ab : a ≤ b) (bc : b<c) (cd : c ≤ d)
+    (ab : a ≤ b) (bc : b < c) (cd : c ≤ d)
     {f g j : ℝ → Y} (l : ContinuousOn f (Icc a b))
     (r : ContinuousOn g (Icc c d)) (m : ContinuousOn j (Icc b c))
     (v : f b = j b) (w : j c = g c) :
@@ -45,9 +45,9 @@ omit [SmoothRetract Y] in lemma glue_over_intervals {a b c d : ℝ}
 
 variable {f g : ℝ → Y}
 lemma interval_nhds {x:ℝ} {p:ℝ→Prop}(a:∀ᶠy in 𝓝 x, p y):
-    ∃ u v : ℝ, u<x ∧ x<v ∧ ∀ y ∈ Icc u v, p y := by
+    ∃ u v : ℝ, u < x ∧ x < v ∧ ∀ y ∈ Icc u v, p y := by
   obtain ⟨r, b, h⟩ := Metric.mem_nhds_iff.1 a
-  refine ⟨x-r/2, x+r/2, by linarith, by linarith, fun y k => h ?_⟩
+  refine ⟨x - r/2, x + r/2, by linarith, by linarith, fun y k => h ?_⟩
   rw [mem_ball, Real.dist_eq]
   exact abs_lt.mpr ⟨by linarith [k.1], by linarith [k.2]⟩
 
@@ -60,25 +60,26 @@ lemma smoothAt_bridge (a : SmoothAt f 0) (b : SmoothAt g 1)
    : ℝ) by norm_num)))
  have y := t.le.trans u.le
  have z := v.le.trans w.le
- have h : m<n := lt_trans (p _ ⟨y, le_rfl⟩).2 (q _ ⟨le_rfl, z⟩).2
+ have h : m < n := lt_trans (p _ ⟨y, le_rfl⟩).2 (q _ ⟨le_rfl, z⟩).2
  obtain ⟨d⟩ := c (f m) (g n)
- have u': n-m ≠ 0 := sub_ne_zero.mpr h.ne.symm
+ have u': n - m ≠ 0 := sub_ne_zero.mpr h.ne.symm
  obtain ⟨k, cc, A, B, _⟩ := glue_over_intervals (f := f) (g := g) y h z
    (fun i j => (p i j).1.continuousAt.continuousWithinAt) (fun i j =>
      (q i j).1.continuousAt.continuousWithinAt)
-   (j := fun s => d.extend ((s-m)/(n-m)))
+   (j := fun s => d.extend ((s - m)/(n - m)))
    (by fun_prop) (by simp) (by simp [u'])
  exact ⟨k, cc.mono (Icc_subset_Icc t.le w.le),
     mem_of_superset (Icc_mem_nhds t u) (fun {_} j => A j),
     mem_of_superset (Icc_mem_nhds v w) (fun {_} j => B j)⟩
 
+/-- Sends `x : ℝ` to `p x ∈ R → x = 0 ∨ x = 1`. -/
 def MeetsOnlyAtEnds (p : ℝ → Y) (R : Set Y) := fun x : ℝ => p x ∈ R → x = 0 ∨ x = 1
 
 variable {m n : ℕ} {R : Set Y}
 lemma arc_position (c : ContinuousOn f timeInterval)
     (a : ImmersionAt f 0) (b : ImmersionAt f 1) (e : f 0 ≠ f 1)
-    (d : HasDimension Y m) (s : 2<m)
-    (j : CountablyParametrized n R) (w : n+1<m)
+    (d : HasDimension Y m) (s : 2 < m)
+    (j : CountablyParametrized n R) (w : n + 1 < m)
     (l:∀ᶠx in 𝓝 0,MeetsOnlyAtEnds f R x) (r:∀ᶠx in 𝓝 1,MeetsOnlyAtEnds f R x):
     ∃ᶠg in compactOpenNhds timeInterval f, EmbeddingOn g timeInterval ∧ g=ᶠ[𝓝 0] f ∧ g=ᶠ[𝓝 1] f ∧
          ∀ x ∈ timeInterval, MeetsOnlyAtEnds g R x := by
@@ -108,8 +109,8 @@ lemma arc_position (c : ContinuousOn f timeInterval)
 variable {j h:ℝ×E→Y}{M:E→L[ℝ] E}
 
 lemma EmbeddingOn.exists_framed_arc (p : EmbeddingOn f timeInterval)
-    (d : HasDimension Y (1+finrank ℝ E))
-    (a : ThickeningAt j f 0) (b : ThickeningAt h f 1) (c : M.det<0) :
+    (d : HasDimension Y (1 + finrank ℝ E))
+    (a : ThickeningAt j f 0) (b : ThickeningAt h f 1) (c : M.det < 0) :
     ∃ N ∈ ({1, M} : Set _),∃ q, (∀ x ∈ timeInterval, ThickeningAt q f x) ∧
        q=ᶠ[𝓝 (0,0)] j ∧ q=ᶠ[𝓝 (1,0)] changeNormalFrame h (fun _=>N):=by
  obtain ⟨w, r⟩ := frame_thickeningAt E isCompact_Icc p.immersionAt

@@ -30,6 +30,7 @@ variable {k : Type u} [CommRing k]
  {n i : ℕ} {A : AugmentedComplex.{u, v} k} {B : AugmentedComplex.{u, w} k} {C
    : AugmentedComplex.{u, w'} k}
 namespace AugmentedComplex
+/-- The rank one at with `vanishes_elsewhere`, `rank_one`. -/
 structure RankOneAt (A : AugmentedComplex k) (n : ℕ) : Prop where
  vanishes_elsewhere : ∀ i, i ≠ n → A.Vanishes i
  rank_one : Nonempty (A.H n ≃ₗ[k] k)
@@ -40,7 +41,7 @@ lemma Hom.rank_one_iff {f : A.Hom B} (h : f.QuasiIso) : RankOneAt A n ↔ RankOn
  intro q; exact ⟨fun i w => (f.vanishes_iff (h i)).mpr (q.vanishes_elsewhere i w),
    q.rank_one.map fun e => (f.equiv (h n)).trans e⟩
 lemma shift_rank_one {f : A.Hom B} {g : B.Hom C} (s : ShortExact f g) (e : RankOneAt A n)
-    (a : ∀ i, B.Vanishes i) : RankOneAt C (n+1) := by
+    (a : ∀ i, B.Vanishes i) : RankOneAt C (n + 1) := by
  let l (m) := LinearEquiv.ofBijective (s.δ m) (s.bij_of_vanishes a)
  refine ⟨?_, e.rank_one.map (fun t => (l n).trans t)⟩
  rintro (_ | k) h
@@ -103,7 +104,7 @@ lemma vanishes_augmentation_of_nonempty [Nonempty X] : (chain k X).Vanishes 0 :=
  refine ⟨basis c,?_⟩; rw [boundary_basis]; simp [Subsingleton.elim (c.comp _) (show Simplex X 0
    from a)]
 
-lemma eq_zero_of_empty [IsEmpty X] (x : ChainGroup k X (n+1)) : x = 0 := by
+lemma eq_zero_of_empty [IsEmpty X] (x : ChainGroup k X (n + 1)) : x = 0 := by
   have : (Set.univ : Set X) =∅ := Set.eq_empty_of_isEmpty _
   exact (vanish_empty x).mp (this ▸ supportedIn_all x)
 lemma empty [IsEmpty X] : (chain k X).RankOneAt 0 := by
@@ -122,7 +123,7 @@ lemma empty [IsEmpty X] : (chain k X).RankOneAt 0 := by
 -- MV resulting case
 lemma suspension {A B : Set X} (p : Set.univ ⊆ interior A ∪ interior B)
     (a : ∀ i, (chain k A).Vanishes i) (b : ∀ i, (chain k B).Vanishes i)
-    (c : RankOneAt (chain k ↥(A ∩ B)) n) : RankOneAt (chain k X) (n+1) := by
+    (c : RankOneAt (chain k ↥(A ∩ B)) n) : RankOneAt (chain k X) (n + 1) := by
  apply (Hom.rank_one_iff (quasiIso_of_interior_cover p)).mp
  apply shift_rank_one (unionSeq (supportedComplex k A) (supportedComplex k B))
  · rw [← meet]; exact (Hom.rank_one_iff (subspaceInclusion_iso (A ∩ B))).mp c

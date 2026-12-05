@@ -151,7 +151,7 @@ theorem continuousAt_cmm_of_apply {m : ℕ} {A : P → E [×m]→L[ℝ] F}
     apply (continuousMultilinearCurryFin0 ℝ E F).toHomeomorph.isInducing.continuousAt_iff.mpr
     exact h _
   | succ m ih =>
-    let L := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (m+1) => E) F
+    let L := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (m + 1) => E) F
     apply L.toHomeomorph.isInducing.continuousAt_iff.mpr
     change ContinuousAt (fun q => (L (A q) : E →L[ℝ] E [×m]→L[ℝ] F)) p
     refine continuousAt_clm_apply.mpr fun x => ih fun v => ?_

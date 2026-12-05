@@ -25,11 +25,14 @@ open Stabilizer Complex Finset
 open scoped ComplexConjugate
 noncomputable section
 
+/-- The condition `∃ h, i = .inl (1, h)`. -/
 def isB (i : Axis) : Prop := ∃ h, i = .inl (1, h)
 
+/-- The constrained is `(∀ i, ¬isB i → realMoment v i = 0) ∧ ∀ i, complexMoment v i = 0`. -/
 def constrained (v : CoefficientSpace) : Prop :=
   (∀ i, ¬isB i → realMoment v i = 0) ∧ ∀ i, complexMoment v i = 0
 
+/-- B norm sq defined by `∑ h, realMoment v (.inl (1, h)) ^ 2`. -/
 def bNormSq (v : CoefficientSpace) : ℝ := ∑ h, realMoment v (.inl (1, h)) ^ 2
 
 /-- Complex-linear coefficients against the diagonal, raising and lowering

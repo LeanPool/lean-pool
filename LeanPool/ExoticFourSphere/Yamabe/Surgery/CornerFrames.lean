@@ -39,6 +39,7 @@ private theorem f_developedSector :
   simp only [f, Function.comp_apply, developedSectorMap, DevelopedSector.sector_first,
     DevelopedSector.develop_first]
 
+/-- The is developed chart at with `small`, `chart`, `agrees`, `fiber`. -/
 structure IsDevelopedChartAt (x : CornerCoord) : Prop where
   small : x ∈ box Klein.width
   chart : LocalDiffeomorphismAt ⊤ f x
@@ -75,6 +76,7 @@ private theorem exists_radius :
   exact ⟨min r Klein.width, lt_min hr (by norm_num [Klein.width]), min_le_right _ _,
     fun x hx => h x (box_mono (min_le_left _ _) hx)⟩
 
+/-- Radius defined by `exists_radius.choose`. -/
 def radius : ℝ := exists_radius.choose
 
 theorem radius_spec : 0 < radius ∧ radius ≤ Klein.width ∧

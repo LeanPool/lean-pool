@@ -22,6 +22,7 @@ open scoped ContDiff unitInterval
 variable {X : Type}[TopologicalSpace X][SmoothRetract X]
   {f : ℝ → X} {T : Set ℝ} {A : Set X}
 
+/-- The locally immersed into condition `∃g, ImmersionAt g x∧g x∈A ∧ f=ᶠ[𝓝[≠] x]g`. -/
 def LocallyImmersedInto (f : ℝ → X) (A : Set X) (x : ℝ) : Prop :=
    ∃g, ImmersionAt g x∧g x∈A ∧ f=ᶠ[𝓝[≠] x]g
 
@@ -66,7 +67,7 @@ lemma approaches_axes_at_center (d : p ∈ C.sites) (h : p.center = ray x t) :
 
  let y := p.radius⁻¹ • x.val
  have n : y ≠ 0 := smul_ne_zero (inv_ne_zero p.radius_pos.ne') (unitSphere.ne x)
- have e (u) : ray x u = p.parametrize ((u-t) • y) := by
+ have e (u) : ray x u = p.parametrize ((u - t) • y) := by
     rw[ScaledDisk.parametrize, h, ray, smul_comm p.radius, smul_inv_smul₀ p.radius_pos.ne']
     rw[sub_smul, ray]; abel
 
@@ -75,10 +76,10 @@ lemma approaches_axes_at_center (d : p ∈ C.sites) (h : p.center = ray x t) :
     ((C.diffeoOn_torusInclusion d).embeddingOn.immersionAt _ (puncturedTorus_subset_chart
       (axes_subset_puncturedTorus r)))
 
- let f (w : ℝ) := w-t
+ let f (w : ℝ) := w - t
  have v : f t = 0 := sub_self _
  have u : ImmersionAt f t :=
-    LeftInverseGerm.immersionAt (g := fun r => r+t)
+    LeftInverseGerm.immersionAt (g := fun r => r + t)
       ⟨by unfold f; fun_prop, by fun_prop, Eventually.of_forall fun z => sub_add_cancel ..⟩
  refine ⟨_, u.join (v ▸ a :
     ImmersionAt (C.torusInclusion p ∘ g) (f t)), ?_,?_⟩
@@ -130,6 +131,7 @@ lemma mapsTo_radialPath (x) : MapsTo (radialPath C x) timeInterval C.surface := 
    u).2.1.mpr
    (by rw[norm_ray, abs_of_nonneg j.1]; exact j.2)
 
+/-- Radial image defined by `radialPath C x '' timeInterval`. -/
 def radialImage (x) := radialPath C x '' timeInterval
 lemma isCompact_radialImage (x) : IsCompact (radialImage C x) :=
    isCompact_Icc.image (continuous_radialPath C x)
@@ -161,6 +163,7 @@ lemma finite_radialImage_inter_axes (x) : (radialImage C x ∩ C.axisCircles).Fi
   rw [(radialPath_eq_off_centers C x).2.2 k] at g
   exact (C.mem_filling_iff_norm_le_one k).2.2 g
 
+/-- Radial images defined by `⋃i ∈ P, radialImage C i`. -/
 def radialImages (P : Set unitCircle) :=⋃i ∈ P, radialImage C i
 
 lemma isCompact_radialImages {P} (f : P.Finite) : IsCompact (radialImages C P) :=

@@ -47,7 +47,7 @@ private def run (f : Z → Z) : ℕ → Z :=
 
 omit [NormedSpace ℝ Z] in
 private theorem run_succ (f : Z → Z) (n : ℕ) :
-    run f (n+1) = run f n - f (run f n) := by rw [run, iterate_succ_apply']; rfl
+    run f (n + 1) = run f n - f (run f n) := by rw [run, iterate_succ_apply']; rfl
 
 /-- Newton iteration with constant identity preconditioner, initial point zero.
 On non-convergence it returns zero. -/
@@ -67,7 +67,6 @@ theorem newton_zero {f : Z → Z} (h : f 0 = 0) : newton f = 0 := by
   have (n : ℕ) : run f n = 0 := by induction n with
   | zero => rfl
   | succ n ih => rw [run_succ, ih, h, sub_self]
-
   apply newton_eq
   rw [show run f = fun _ => 0 from funext this]
   exact tendsto_const_nhds
@@ -103,7 +102,7 @@ private theorem cd_of_root [CompleteSpace X] [CompleteSpace Y] [CompleteSpace Z]
     {F : X × Z → Y} {r : X → Z} {x : X}
     (hF : ContDiffAt ℝ ∞ F (x, r x))
     (hi : (fderiv ℝ F (x, r x) ∘L .inr ℝ X Z).IsInvertible)
-    (hr : ContinuousAt r x) (he : ∀ᶠ y in 𝓝 x, F (y, r y) = F (x,r x)) :
+    (hr : ContinuousAt r x) (he : ∀ᶠ y in 𝓝 x, F (y, r y) = F (x, r x)) :
     ContDiffAt ℝ ∞ r x := by
   have hz : ∞ ≠ (0:ℕ∞ω) := by decide
   apply (hF.contDiffAt_implicitFunction hz hi).congr_of_eventuallyEq
@@ -113,8 +112,8 @@ private theorem cd_of_root [CompleteSpace X] [CompleteSpace Y] [CompleteSpace Z]
 
 theorem implicit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace Z]
     {F : X × Z → Y} {x : X} {z : Z}
-    (hF : ∀ᶠ v in 𝓝 (x,z), ContDiffAt ℝ ∞ F v)
-    (hi : Bijective (fderiv ℝ (fun w => F (x,w)) z)) :
+    (hF : ∀ᶠ v in 𝓝 (x, z), ContDiffAt ℝ ∞ F v)
+    (hi : Bijective (fderiv ℝ (fun w => F (x, w)) z)) :
     ∃ r : X → Z, r x = z ∧
       (∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ r y) ∧
       (∀ᶠ y in 𝓝 x, F (y, r y) = F (x,z)) ∧
@@ -151,8 +150,8 @@ theorem implicit [CompleteSpace X] [CompleteSpace Y] [CompleteSpace Z]
 
 omit [NormedSpace ℝ Z] in
 private theorem newton_dist
-    {f : Z → Z} {z : Z} {r : ℝ} (hz : ‖z‖ < r/2)
-    (hf : ∀ w, ‖w‖ < r → dist (w - f w) z ≤ (1/2) * dist w z) :
+    {f : Z → Z} {z : Z} {r : ℝ} (hz : ‖z‖ < r / 2)
+    (hf : ∀ w, ‖w‖ < r → dist (w - f w) z ≤ (1 / 2) * dist w z) :
     newton f = z := by
   apply newton_eq
   have h (n : ℕ) : dist (run f n) z ≤ (1/2)^n * ‖z‖ := by
@@ -175,7 +174,7 @@ private theorem newton_dist
 
 theorem newton_local [CompleteSpace X] [CompleteSpace Z]
     {f : X → Z → Z} {x : X}
-    (hF : ∀ᶠ v in 𝓝 (x,0), ContDiffAt ℝ ∞ (uncurry f) v)
+    (hF : ∀ᶠ v in 𝓝 (x, 0), ContDiffAt ℝ ∞ (uncurry f) v)
     (h0 : f x 0 = 0)
     (hd : HasFDerivAt (f x) (.id ℝ Z) 0) :
     ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ (fun y => newton (f y)) y ∧ f y (newton (f y)) = 0 := by
@@ -186,7 +185,7 @@ theorem newton_local [CompleteSpace X] [CompleteSpace Z]
     hr0 ▸ hr.self_of_nhds.continuousAt.tendsto
   let D := fderiv ℝ (uncurry f) (x,0)
   have hs : HasStrictFDerivAt (uncurry f) D (x,0) :=
-    hF.self_of_nhds.hasStrictFDerivAt (by decide)
+    hF.self_of_nhds.hasStrictFDerivAt_fderiv (by decide)
   have hiD : D ∘L .inr ℝ X Z = .id ℝ Z := by
     have hw : HasFDerivAt (fun z => (x,z)) (.inr ℝ X Z) 0 :=
       (hasFDerivAt_const x 0).prodMk (hasFDerivAt_id 0)
@@ -198,9 +197,9 @@ theorem newton_local [CompleteSpace X] [CompleteSpace Z]
     filter_upwards [hT.eventually (hs.isLittleO.bound (by norm_num : (0:ℝ) < 1/2)),
       continuousAt_fst.tendsto.eventually he] with p hp hep
     rcases p with ⟨y,w⟩
-    have hD : D (0,w-r y) = w-r y :=
-      DFunLike.congr_fun hiD (w-r y)
-    change ‖f y w - f y (r y) - D (y-y,w-r y)‖ ≤ (1/2) * ‖(y-y,w-r y)‖ at hp
+    have hD : D (0,w - r y) = w - r y :=
+      DFunLike.congr_fun hiD (w - r y)
+    change ‖f y w - f y (r y) - D (y - y,w - r y)‖ ≤ (1/2) * ‖(y - y,w - r y)‖ at hp
     change f y (r y) = 0 at hep
     rw [hep, sub_zero, sub_self, hD, norm_sub_rev, sub_right_comm] at hp
     simpa [dist_eq_norm, Prod.norm_def] using hp
@@ -417,7 +416,7 @@ omit [CompleteSpace Y] [CompleteSpace X'] in
 private theorem correction_local
     (h : Transfer a b f K a' b' (g 0) K' ρ F A d)
     (hr : Solver a b K a' b' (g 0) ρ F A r)
-    (sg : ∀ x' ∈ K', ∀ᶠ w in 𝓝 (0,x'), ContDiffAt ℝ ∞ (uncurry g) w)
+    (sg : ∀ x' ∈ K', ∀ᶠ w in 𝓝 (0, x'), ContDiffAt ℝ ∞ (uncurry g) w)
     {x : X} (hx : x ∈ K) :
     ∀ᶠ w in 𝓝 (0,x),
       ContDiffAt ℝ ∞ (fun w => PerturbationLift.newton (error F A r g w)) w ∧
@@ -465,7 +464,7 @@ theorem lift_correction
     (hv : OrientedEquation a b f K o)
     (hr : Solver a b K a' b' (g 0) ρ F A r)
     (eg : ∀ p, Equivariant a' b' (g p))
-    (sg : ∀ x' ∈ K', ∀ᶠ w in 𝓝 (0,x'), ContDiffAt ℝ ∞ (uncurry g) w) :
+    (sg : ∀ x' ∈ K', ∀ᶠ w in 𝓝 (0, x'), ContDiffAt ℝ ∞ (uncurry g) w) :
     ∃ (l : P → X → Y) (m : P → X → X'),
       l 0 = f ∧ m 0 = F ∧
       (∀ p, Equivariant a b (l p)) ∧
@@ -478,7 +477,7 @@ theorem lift_correction
   have zero x : R (0,x) = 0 := by
     have : z (0,x) = 0 := PerturbationLift.newton_zero (by simp [error])
     simp [R,this]
-  have affine u x y : a'.act u x + a'.lin u y = a'.act u (x+y) := by
+  have affine u x y : a'.act u x + a'.lin u y = a'.act u (x + y) := by
     rw [AffineAction.act,AffineAction.act,map_add]; abel
   have equiv p u x : R (p,a.act u x) =
       (b.lin u (R (p,x)).1, a'.lin (ρ u) (R (p,x)).2) := by

@@ -128,11 +128,11 @@ theorem canonicalExterior_frame : (r.canonical n).SmoothFrameOn ⊤
   exact (r.frame_neg_smooth.prod ((neg_frame r n).push GaugeGroup.proj)).push SpinGaugeGroup.proj
 
 theorem canonicalBall_rot (x : X) :
-    SpinGaugeGroup.rot (r.canonicalBall n x) = Spin4.rot (r.frame_pos x) := by
+    SpinGaugeGroup.rot (r.canonicalBall n x) = Spin4.rot (r.positiveFrame x) := by
   exact SpinGaugeGroup.rot_spin _
 
 theorem canonicalExterior_rot (x : X) :
-    SpinGaugeGroup.rot (r.canonicalExterior n x) = Spin4.rot (r.frame_neg x) := by
+    SpinGaugeGroup.rot (r.canonicalExterior n x) = Spin4.rot (r.negativeFrame x) := by
   exact SpinGaugeGroup.rot_proj _
 
 theorem canonical_transition {x : X} (hx : x ∈ r.positiveChart.region ∩ r.negativeChart.region) :

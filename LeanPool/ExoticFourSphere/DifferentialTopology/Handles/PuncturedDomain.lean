@@ -40,7 +40,7 @@ lemma lift_homotopy_to_subtype {Z : Type} [TopologicalSpace Z] {f g : Z → U}
 lemma HasDiskExtension.extend_in_complement {r d : ℕ}
     (k : CountablyParametrized r U)
     (b : IsClosed U)
-    (h : HasDimension X d) (t : n+r<d)
+    (h : HasDimension X d) (t : n + r < d)
     {f : unitEuclideanSphere n → ↥Uᶜ}
     (w : HasDiskExtension (Subtype.val ∘ f)) :
     HasDiskExtension f := by
@@ -71,7 +71,7 @@ lemma HasDiskExtension.extend_in_complement {r d : ℕ}
 lemma SphereExtensionProperty.extend_in_complement {r d : ℕ}
     (k : CountablyParametrized r U)
     (b : IsClosed U)
-    (h : HasDimension X d) (t : n+r<d)
+    (h : HasDimension X d) (t : n + r < d)
     (q : SphereExtensionProperty X n) :
     SphereExtensionProperty ↥Uᶜ n := fun _ u => (q _ (continuous_subtype_val.comp
       u)).extend_in_complement k b h t

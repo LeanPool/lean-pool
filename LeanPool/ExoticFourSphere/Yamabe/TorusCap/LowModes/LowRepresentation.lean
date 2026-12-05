@@ -24,14 +24,17 @@ open Yamabe.Manifolds Yamabe.Monopole Yamabe.Gauge Chambers
 abbrev transverseCharacter (t : TorusAngles) (i : ↥t.roots) : CentralizerGroup ∅ →G Circle :=
   Axis.tchar (lowerAxis t i)
 
+/-- Abbreviation for `Weight.tchar i`. -/
 abbrev spinorCharacter (c : Chamber) (t : TorusAngles) (i : ↥(t.res \ c.plus t)) :
     CentralizerGroup ∅ →G Circle :=
   Weight.tchar i
 
+/-- Abbreviation for `diagonalRepresentation (transverseCharacter t)`. -/
 abbrev lowTransverseRepresentation (t : TorusAngles) : SmoothRepresentation (CentralizerGroup ∅)
     (LowTransverse t) :=
   diagonalRepresentation (transverseCharacter t)
 
+/-- Abbreviation for `diagonalRepresentation (spinorCharacter c t)`. -/
 abbrev lowSpinorRepresentation (c : Chamber) (t : TorusAngles) : SmoothRepresentation
     (CentralizerGroup ∅) (LowSpinor c t) :=
   diagonalRepresentation (spinorCharacter c t)

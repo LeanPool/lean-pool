@@ -29,7 +29,7 @@ variable {X Y E : Type}
 variable {U : Set Y}
 
 omit [SmoothRetract X] in
-lemma HomotopicOn.single {x:X}{A:E→L[ℝ] E}(m:A.IsInvertible)(s:detSign A=1) :
+lemma HomotopicOn.single {x:X}{A:E→L[ℝ] E}(m:A.IsInvertible)(s:detSign A = 1) :
     HomotopicOn (1:X→E→L[ℝ] E) (fun _=>A) {x} (isomorphismLocus E E):=
  detSign_homotopicOn (iso_one _) m (s.trans (detSign_one E).symm)
 
@@ -61,7 +61,7 @@ lemma pointed {f g : E → Y}
  exact z.comp_tendsto ((continuousAt_const (x := (0 : E)) (y := ())).prodMk continuousAt_id)
 
 lemma InverseGerms.translate (x y : E) :
-    InverseGerms (fun u => u+x) (fun v => v-x) y :=
+    InverseGerms (fun u => u + x) (fun v => v - x) y :=
  ⟨⟨by fun_prop, by fun_prop, Filter.Eventually.of_forall fun _ => add_sub_cancel_right ..⟩,
    Filter.Eventually.of_forall fun _ => sub_add_cancel ..⟩
 

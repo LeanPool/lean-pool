@@ -46,7 +46,7 @@ namespace Sobolev
 variable {ι : Type} [Fintype ι] {c : X → UnitAddTorus ι} {K : Set X}
 
 omit [HighOrder m] in
-private theorem bump_mode (h : (Fintype.card ι:ℝ) / 2 < m)
+private theorem bump_mode (h : (Fintype.card ι : ℝ) / 2 < m)
     (t : UnitAddTorus ι) (U : Set (UnitAddTorus ι)) (hU : U ∈ 𝓝 t) :
     ∃ b : Modes ι ℝ (m:ℝ), (∀ᶠ y in 𝓝 t, b.eval y = 1) ∧ ∀ y ∉ U, b.eval y = 0 := by
   obtain ⟨f,hf,hs,h1,-⟩ := HasSmoothBumps.bump (n := ⊤) hU
@@ -55,7 +55,7 @@ private theorem bump_mode (h : (Fintype.card ι:ℝ) / 2 < m)
   exact ⟨h1, fun y hy => image_eq_zero_of_notMem_tsupport (fun he => hy (hs he))⟩
 
 omit [HighOrder m] in
-private theorem cut_modes (h : (Fintype.card ι:ℝ) / 2 < m)
+private theorem cut_modes (h : (Fintype.card ι : ℝ) / 2 < m)
     (t : UnitAddTorus ι) (U : Set (UnitAddTorus ι)) (hU : U ∈ 𝓝 t) :
     ∃ (φ : UnitAddTorus ι → ℝ) (L : Modes ι E (m:ℝ) →L[ℝ] Modes ι E (m:ℝ)),
       (∀ᶠ y in 𝓝 t, φ y = 1) ∧ (∀ y ∉ U, φ y = 0) ∧
@@ -104,7 +104,7 @@ theorem exists_modes_of_mixedRegularityWithin {P : Type} [TopologicalSpace P] [S
   obtain ⟨B,⟨hBK,hB⟩,hBU⟩ := hK.nhdsSet_basis_isCompact.mem_iff.mp (inter_mem hU ho)
   -- Canonical lift on B.
   let M := Modes ι E (m:ℝ)
-  have hreg : (Fintype.card ι:ℝ) / 2 < m := highReg hι
+  have hreg : (Fintype.card ι: ℝ) / 2 < m := highReg hι
   let ev (t) : M →L[ℝ] E := mev hreg t
   obtain ⟨Z, _, _, ⟨e⟩⟩ := Hilbertizable.exists_equiv M
   have : CompleteSpace Z := Hilbertizable.completeSpace_codomain e

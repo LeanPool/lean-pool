@@ -45,6 +45,7 @@ abbrev span := Ico 0 len
 /-- False on the left half, true on the right. -/
 @[expose] def side (b : Bool) : Side := if b then .pos else .neg
 
+/-- Sign defined by `if b then 1 else -1`. -/
 @[expose] def sign (b : Bool) : ℝ := if b then 1 else -1
 
 theorem sign_norm (b : Bool) : ‖sign b‖ = 1 := by cases b <;> simp [sign]

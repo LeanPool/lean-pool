@@ -355,7 +355,7 @@ theorem FramesAug.eventually (h : FramesAug D d C pOri K o)
     (hd : DeterminantLimit l Ds ds D d)
     (hc : Tendsto Cs l (𝓝 C)) (hk : Tendsto Ks l (𝓝 K)) :
     ∀ᶠ i in l, FramesAug (Ds i) (ds i) (Cs i) pOri (Ks i) o := by
-  let := FiniteDimensional.complete ℝ P
+  let := FiniteDimensional.completeSpace ℝ P
   unfold FramesAug at h
   filter_upwards [((hd.aug hc pOri).kernel hs).eventually_readout
     (rs := fun i => DetOrientation.row _ (Ks i)) h.bij
@@ -568,7 +568,7 @@ theorem sliced (hm : h m = (p, a.orbitProjection x)) :
   base := hm
   zero := by simp only [w.reg.zero, sub_self, map_zero]; rfl
   deriv := by
-    have hd := w.reg.sm.hasStrictFDerivAt (by simp)
+    have hd := w.reg.sm.hasStrictFDerivAt_fderiv (by simp)
     let e := ContinuousLinearEquiv.prodComm ℝ X P
     have h1 := hd.comp (x, p) e.hasStrictFDerivAt
     have h2 := (linearization a (f p) x).leftInverse.hasStrictFDerivAt.comp (x, p)
@@ -627,10 +627,10 @@ end Over
 
 theorem OrientsChart.chart (hk : OrientsChart o pOri p x k oE) (w : Over r p x)
     (hm : h m = (p, a.orbitProjection x)) : LocalChart (k ∘ h) m := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   have := w.fred.ker_finiteDimensional
   obtain ⟨t, ht, _⟩ := hk.frame.exists_equiv
-  exact (w.sliced hm).chart (hk.sm.hasStrictFDerivAt (by simp)) t ht
+  exact (w.sliced hm).chart (hk.sm.hasStrictFDerivAt_fderiv (by simp)) t ht
 
 omit [FiniteDimensional ℝ E] in
 theorem OrientsChart.dim (hk : OrientsChart o pOri p x k oE) (w : Over r p x) :
@@ -641,19 +641,19 @@ theorem OrientsChart.dim (hk : OrientsChart o pOri p x k oE) (w : Over r p x) :
 
 open Asymptotics in
 theorem OrientsChart.compare (hk : OrientsChart o pOri p x k oE)
-    {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {oF : LinearOrientation F} {k' : P × a.OrbitSpace → F}
     (hk' : OrientsChart o pOri p x k' oF) (w : Over r p x) (hm : h m = (p, a.orbitProjection x)) :
     ∃ e : E ≃L[ℝ] F, LinearOrientation.map e.toLinearEquiv oE = oF ∧
       (fun n => k' (h n) - k' (h m) - e (k (h n) - k (h m))) =o[𝓝 m]
         fun n => k (h n) - k (h m) := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   have := w.fred.ker_finiteDimensional
   obtain ⟨t, ht, hto⟩ := hk.frame.exists_equiv
   obtain ⟨t', ht', hto'⟩ := hk'.frame.exists_equiv
   refine ⟨t.symm.trans t', ?_, (w.sliced hm).compare
-    (hk.sm.hasStrictFDerivAt (by simp)) t ht
-    (hk'.sm.hasStrictFDerivAt (by simp)) t' ht'⟩
+    (hk.sm.hasStrictFDerivAt_fderiv (by simp)) t ht
+    (hk'.sm.hasStrictFDerivAt_fderiv (by simp)) t' ht'⟩
   change LinearOrientation.map (t.toLinearEquiv.symm.trans t'.toLinearEquiv) oE = _
   rw [← hto, LinearOrientation.map_trans_apply, LinearOrientation.map_symm_map, hto']
 

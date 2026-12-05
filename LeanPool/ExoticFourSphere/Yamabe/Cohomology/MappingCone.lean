@@ -28,7 +28,7 @@ variable {X : RationalComplex} {Y : RationalComplex} (f : X.Hom Y)
 /-- Relative cone. -/
 @[implicit_reducible] def cone : RationalComplex where
   carrier := X × Y
-  p n := LinearMap.prodMap (X.p n) (Y.p (n-1))
+  p n := LinearMap.prodMap (X.p n) (Y.p (n - 1))
   d := (X.d ∘ₗ LinearMap.fst ..).prod
       ((f.f ∘ₗ LinearMap.fst ..) - (Y.d ∘ₗ LinearMap.snd ..))
   project_comp m n z := by
@@ -42,7 +42,7 @@ theorem cone_d (z : f.cone) :
     f.cone.d z = (X.d z.1, f z.1 - Y.d z.2) := rfl
 
 theorem cone_p (n : ℤ) (z : f.cone) :
-    f.cone.p n z = (X.p n z.1, Y.p (n-1) z.2) := rfl
+    f.cone.p n z = (X.p n z.1, Y.p (n - 1) z.2) := rfl
 
 theorem cone_cocycle (z : f.cone) :
     f.cone.d z = 0 ↔ X.d z.1 = 0 ∧ Y.d z.2 = f z.1 := by
@@ -50,7 +50,7 @@ theorem cone_cocycle (z : f.cone) :
   exact and_congr Iff.rfl (sub_eq_zero.trans eq_comm)
 
 theorem cone_hasDegree (n : ℤ) (z : f.cone) :
-    f.cone.HasDegree n z ↔ X.HasDegree n z.1 ∧ Y.HasDegree (n-1) z.2 := by
+    f.cone.HasDegree n z ↔ X.HasDegree n z.1 ∧ Y.HasDegree (n - 1) z.2 := by
   rw [HasDegree,cone_p,Prod.ext_iff]; rfl
 
 def fst : f.cone.Hom X where
@@ -67,7 +67,7 @@ theorem inr_apply (y : Y) : f.inr y = (0,y) := rfl
 theorem d_inr (y : Y) : f.cone.d (f.inr y) = f.inr (-Y.d y) := by
   rw [cone_d, inr_apply, inr_apply]; simp
 
-theorem p_inr (n : ℤ) (y : Y) : f.cone.p n (f.inr y) = f.inr (Y.p (n-1) y) := by
+theorem p_inr (n : ℤ) (y : Y) : f.cone.p n (f.inr y) = f.inr (Y.p (n - 1) y) := by
   rw [cone_p, inr_apply, inr_apply]; simp
 
 theorem dx_inr {y : Y} (dy : Y.d y = 0) : f.cone.d (f.inr y) = 0 := by
@@ -84,13 +84,13 @@ theorem send_cl {y : Y} (dy : Y.d y = 0) : f.send (Y.cl y) = f.cone.cl (f.inr y)
   rw [← neg_neg (Y.d z), map_neg, ← d_inr, map_neg, RationalComplex.cl_d, neg_zero]
 
 theorem π_send (n : ℤ) (b : Y.H) :
-    f.cone.π n (f.send b) = f.send (Y.π (n-1) b) := by
+    f.cone.π n (f.send b) = f.send (Y.π (n - 1) b) := by
   obtain ⟨y,dy,rfl⟩ := Y.cl_surjective b
   rw [Y.π_cl _ dy, send_cl _ dy, f.cone.π_cl _ (f.dx_inr dy),
     send_cl _ (by rw [Y.d_project, dy, map_zero]), p_inr]
 
 theorem classHasDegree_send {n : ℤ} {b : Y.H} (hb : Y.ClassHasDegree n b) :
-    f.cone.ClassHasDegree (n+1) (f.send b) := by
+    f.cone.ClassHasDegree (n + 1) (f.send b) := by
   rw [ClassHasDegree,π_send,add_sub_cancel_right,hb.eq]
 
 theorem classHasDegree_send' {n : ℤ} {b : Y.H} (hb : Y.ClassHasDegree (n - 1) b) :
@@ -167,11 +167,11 @@ theorem atY_classHasDegree {b} (hb : Y.ClassHasDegree n b) :
     exact ⟨_,ha⟩
 
 theorem atCone_classHasDegree {c} (hc : f.cone.ClassHasDegree n c) :
-    f.fst.onCohomology c = 0 ↔ ∃ b, Y.ClassHasDegree (n-1) b ∧ f.send b = c := by
+    f.fst.onCohomology c = 0 ↔ ∃ b, Y.ClassHasDegree (n - 1) b ∧ f.send b = c := by
   rw [atCone]
   constructor
   · rintro ⟨b,hb⟩
-    exact ⟨_,Y.classHasDegree_π (n-1) b,by rw [← π_send,hb,hc.eq]⟩
+    exact ⟨_,Y.classHasDegree_π (n - 1) b,by rw [← π_send,hb,hc.eq]⟩
   · rintro ⟨b,_,hb⟩
     exact ⟨_,hb⟩
 
@@ -180,7 +180,7 @@ theorem fst_injective (hs : f.SurjectiveAt (n - 1)) : f.fst.InjectiveAt n := by
   obtain ⟨b,hb,rfl⟩ := (f.atCone_classHasDegree hc).mp e
   exact (f.atY_classHasDegree hb).mpr (hs _ hb)
 
-theorem cone_vanishes_iff : f.cone.Vanishes n ↔ f.InjectiveAt n ∧ f.SurjectiveAt (n-1) := by
+theorem cone_vanishes_iff : f.cone.Vanishes n ↔ f.InjectiveAt n ∧ f.SurjectiveAt (n - 1) := by
   constructor
   · intro h
     constructor
@@ -199,7 +199,7 @@ theorem cone_vanishes (hx : X.Vanishes n) (hy : Y.Vanishes (n - 1)) : f.cone.Van
 theorem iso_iff_cone : f.QuasiIso ↔ ∀ i, f.cone.Vanishes i := by
   simp only [cone_vanishes_iff]
   exact ⟨fun h i => ⟨(h i).1,(h _).2⟩,
-      fun h i => ⟨(h i).1,by simpa using (h (i+1)).2⟩⟩
+      fun h i => ⟨(h i).1,by simpa using (h (i + 1)).2⟩⟩
 
 section
 variable {X' : RationalComplex} {Y' : RationalComplex} (g : X'.Hom Y')
@@ -281,7 +281,7 @@ theorem cone_flabby (hf : F.Flabby) (hg : G.Flabby) : f.cone.Flabby where
 theorem cone_safe (hf : F.BoundedBelow) (hg : G.BoundedBelow) : f.cone.BoundedBelow := by
   obtain ⟨m,hm⟩ := hf
   obtain ⟨n,hn⟩ := hg
-  exact ⟨min m n, fun U i hi => (f U).cone_vanishes (hm U i (by omega)) (hn U (i-1) (by omega))⟩
+  exact ⟨min m n, fun U i hi => (f U).cone_vanishes (hm U i (by omega)) (hn U (i - 1) (by omega))⟩
 
 end Presheaf.Map
 end Yamabe.Cohomology.AlexanderSpanier

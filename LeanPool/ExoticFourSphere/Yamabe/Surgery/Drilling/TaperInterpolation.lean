@@ -67,7 +67,7 @@ theorem bump_inner (hr : r ≤ 2) : bump r = 0 := by
   rw [bump, smoothTransition.zero_of_nonpos (by linarith), zero_mul]
 
 theorem bump_outer (hr : 4 ≤ r) : bump r = 0 := by
-  have h : 4*(4-r) ≤ 0 := by linarith
+  have h : 4*(4 - r) ≤ 0 := by linarith
   rw [bump, smoothTransition.zero_of_nonpos h, mul_zero]
 
 theorem bump_one (hr : r ∈ Icc 2.25 3.75) : bump r = 1 := by
@@ -146,8 +146,8 @@ theorem det_smul (a : ℝ) (m : Mat) : (a • m).det = a^2 * m.det := by
 
 theorem shape_det (a : ℝ) :
     (shape a).det =
-      (1-a)^2 * (1/40)^2 +
-      ((1-a) * (1/40) * a) * (8*(2/√3) - √3) +
+      (1 - a)^2 * (1/40)^2 +
+      ((1 - a) * (1/40) * a) * (8*(2/√3) - √3) +
       a^2 * (√3 * (2/√3)) := by
   rw [det_formula]
   simp [shape, corner, hex, entryMatrix]
@@ -158,7 +158,7 @@ theorem shape_det_pos {a : ℝ} (ha : a ∈ Icc 0 1) : 0 < (shape a).det := by
     have h : 0 < √3 := by positivity
     rw [← mul_div_assoc, sub_nonneg, le_div_iff₀ h, mul_self_sqrt (by norm_num)]
     norm_num
-  have hone : 0 ≤ 1-a := sub_nonneg.mpr ha.2
+  have hone : 0 ≤ 1 - a := sub_nonneg.mpr ha.2
   rw [shape_det]
   rcases ha.1.eq_or_lt with h|h
   · subst a

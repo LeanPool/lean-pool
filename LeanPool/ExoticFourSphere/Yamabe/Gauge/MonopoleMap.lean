@@ -31,12 +31,12 @@ variable {X E : Type} [TopologicalSpace X] [Space X] [Model X E]
 
 /-- Monopole map on Sobolev configurations. -/
 def monopoleMap (B : Bundle X SpinGaugeGroup) (q : Equation X) (m : ℕ)
-    (x : ConfigurationSpace B (m+1)) : OutputSpace B m :=
+    (x : ConfigurationSpace B (m + 1)) : OutputSpace B m :=
   B.equationTarget.toSobolev m (q.operator B (configuration x))
 
 omit [FiniteDimensional ℝ E] in
 theorem Q_def (B : Bundle X SpinGaugeGroup) (q : Equation X) (m : ℕ)
-    (x : ConfigurationSpace B (m+1)) :
+    (x : ConfigurationSpace B (m + 1)) :
     monopoleMap B q m x = B.equationTarget.toSobolev m (q.operator B (configuration x)) := by rfl
 
 end Yamabe.Gauge

@@ -122,7 +122,7 @@ public theorem poly_loop
     (hG : Nonempty (G ≃ₜ sphereEucl 3)) :
     ∃ x : H (Loop G), (cochainComplex (Loop G)).ClassHasDegree 2 x ∧ ∀ k : ℤ,
       (∀ y : H (Loop G), (cochainComplex (Loop G)).ClassHasDegree k y → x*y = 0 → y = 0) ∧
-      (k+2 ≥ 1 → ∀ z : H (Loop G), (cochainComplex (Loop G)).ClassHasDegree (k+2) z →
+      (k + 2 ≥ 1 → ∀ z : H (Loop G), (cochainComplex (Loop G)).ClassHasDegree (k + 2) z →
         ∃ y : H (Loop G), (cochainComplex (Loop G)).ClassHasDegree k y ∧ x*y = z) := by
   have := hG.some.isEmbedding.metrizableSpace
   exact (clutched_trail hG).periodic hi hc

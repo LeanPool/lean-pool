@@ -36,11 +36,14 @@ namespace PluggedTorus
 local notation "B" => Ball (E × F)
 variable {r : ℝ} (h : 0 < r) (d : r < 1)
 
-def radialScale (r t : ℝ) (s : ℝ) := t+(1-t) * ((max 0 (s-r))/(1-r))/(max r s)
+/-- Radial scale defined by `t+(1 - t) * ((max 0 (s - r))/(1 - r))/(max r s)`. -/
+def radialScale (r t : ℝ) (s : ℝ) := t+(1 - t) * ((max 0 (s - r))/(1 - r))/(max r s)
 
+/-- Pushforward defined by `(radialScale r ‖x.2‖ ‖x.1‖ • x.1, x.2)`. -/
 def push (r : ℝ) (x : E × F) : E × F := (radialScale r ‖x.2‖ ‖x.1‖ • x.1, x.2)
 
-def collapsedRadius (r t s : ℝ) := t*s+(1-t) * (max 0 (s-r)/(1-r))
+/-- Collapsed radius defined by `t*s+(1 - t) * (max 0 (s - r)/(1 - r))`. -/
+def collapsedRadius (r t s : ℝ) := t*s+(1 - t) * (max 0 (s - r)/(1 - r))
 include h d
 
 lemma scale_nonneg {s t} (p : 0 ≤ t) (q : t ≤ 1) :
@@ -59,7 +62,7 @@ omit h in
 theorem monotone_radius {t} (p : 0 ≤ t) (q : t ≤ 1) : Monotone (collapsedRadius r t) :=
   fun x y hx => by unfold collapsedRadius; gcongr
 omit h in
-theorem strictMono_radius (t) (p : 0<t) (q : t ≤ 1) : StrictMono (collapsedRadius r t) := by
+theorem strictMono_radius (t) (p : 0 < t) (q : t ≤ 1) : StrictMono (collapsedRadius r t) := by
   intro x y k
   apply add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_left k p)
   gcongr
@@ -82,6 +85,7 @@ lemma push_map (x : B) : push r x.val ∈ Metric.closedBall 0 1 := by
   exact ⟨ (norm_push h d g.2) ▸ ((monotone_radius d (norm_nonneg _) g.2) g.1 |>.trans (le_of_eq
     (collapsedRadius_one d))), g.2⟩
 
+/-- Collapse map defined by `⟨push r x.val, push_map h d x⟩`. -/
 def collapseMap (x : B) : B := ⟨push r x.val, push_map h d x⟩
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
@@ -98,7 +102,7 @@ lemma norm_first_coord (x : B) :
   ((le_max_right ..).trans (ball_bound x))
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-lemma from_range (x : B) (s : ℝ) (m : 0<s) (u : s ≤ 1) (p : collapsedRadius r ‖x.val.2‖ s
+lemma from_range (x : B) (s : ℝ) (m : 0 < s) (u : s ≤ 1) (p : collapsedRadius r ‖x.val.2‖ s
   = ‖x.val.1‖)
     (o : x.val.1 ≠ 0) : ∃ y : B, collapseMap h d y = x ∧ y.val.1 = (s/‖x.val.1‖) • x.val.1 ∧
       ‖y.val.1‖= s ∧ y.val.2 = x.val.2 := by
@@ -134,6 +138,7 @@ theorem surj : Surjective (collapseMap (E := E) (F := F) h d) := by
   exact lt_of_le_of_ne a.1 (by intro l; rw [← l, collapsedRadius_zero h] at b; exact
     (norm_pos_iff.mpr e).ne b)
 
+/-- The subset of `x` satisfying `‖x.val.1‖ ≤ r ∧ x.val.2 = 0`. -/
 def centralDisk (r : ℝ) : Set B := {x | ‖x.val.1‖ ≤ r ∧ x.val.2 = 0}
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
@@ -213,9 +218,9 @@ include h d
 theorem radius_scaling_bound (x : ℝ) (m : r ≤ x) {k b : ℝ} (_u : 0 ≤ k) (w : k ≤ 1) (_t : 0 ≤ b) :
     k * collapsedRadius r b x ≤ collapsedRadius r (k*b) x := by
   unfold collapsedRadius; rw [max_eq_right (sub_nonneg.mpr m)]
-  let a := (x-r)/(1-r); have i : 0 ≤ a := by unfold a; positivity
-  change k*(b*x+(1-b)*a) ≤ _
-  change _ ≤ _ + (1-k*b)*a; nlinarith
+  let a := (x - r)/(1 - r); have i : 0 ≤ a := by unfold a; positivity
+  change k*(b*x+(1 - b)*a) ≤ _
+  change _ ≤ _ + (1 - k*b)*a; nlinarith
 
 include p
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
@@ -241,7 +246,7 @@ lemma radiallyClosed_image : RadiallyClosed (collapseMap h d '' A) := by
     by_contra a
     apply v; apply (mem_centerFiber h d u).1
     refine ⟨le_of_not_ge a, Classical.byContradiction (fun w => a (p.radius_bound u m w))⟩
-  have k : 0<t.val := lt_of_le_of_ne t.prop.1 (Ne.symm v0)
+  have k : 0 < t.val := lt_of_le_of_ne t.prop.1 (Ne.symm v0)
   have l : ‖y.val.1‖ ∈ Icc (collapsedRadius r ‖y.val.2‖ r) (collapsedRadius r ‖y.val.2‖
     ‖u.val.1‖) := by
     rw [R, L]; refine ⟨?_, radius_scaling_bound h d _ Y t.prop.1 t.prop.2 (norm_nonneg _)⟩

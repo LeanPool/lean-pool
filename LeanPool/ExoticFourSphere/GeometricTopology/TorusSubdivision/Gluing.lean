@@ -29,11 +29,14 @@ scoped instance : Finite (BandIndex p) := by unfold BandIndex; infer_instance
 
 namespace BandIndex
 variable (v : BandIndex p)
+/-- Abbreviation for `p.cells v.1`. -/
 abbrev cell := p.cells v.1
+/-- Abbreviation for `v.2.val`. -/
 abbrev interval : HeightInterval := v.2.val
 lemma subset_heightUnion : v.interval.closedInterval ⊆ v.cell.subdivision.heightUnion :=
   subset_iUnion₂ (s := fun j (_ : j ∈ v.cell.subdivision.intervals) =>
   j.closedInterval) v.interval v.2.prop
+/-- Abbreviation for `v.cell.chart.region v.interval.closedInterval`. -/
 abbrev band := v.cell.chart.region v.interval.closedInterval
 lemma subset_remainder : v.band ⊆ v.cell.remainder := TorusChart.region_mono _ v.subset_heightUnion
 variable (w : BandIndex p)
@@ -82,7 +85,9 @@ theorem side_connect (s t : BandIndex p) : ((k.pluggedBand s).boundaryGraph).Agr
  rintro rfl; exact disjoint_left.mp (k.patch_apart _ _ h) ((k.pluggedBand
    _).boundaryGraph.mem_target v) ((k.pluggedBand _).boundaryGraph.mem_target l)
 
+/-- Abbreviation for `⋃ t : BandIndex p, (k.pluggedBand t).boundaryPiece`. -/
 abbrev modelPatches := ⋃ t : BandIndex p, (k.pluggedBand t).boundaryPiece
+/-- Abbreviation for `⋃ t : BandIndex p, (k.pluggedBand t).perforatedBand.patch`. -/
 abbrev ambientPatches := ⋃ t : BandIndex p, (k.pluggedBand t).perforatedBand.patch
 def patchGraph : CompactGraph k.modelPatches k.ambientPatches :=
   (CompactGraph.glueFamily (I := Set.univ) finite_univ (fun i =>
@@ -90,7 +95,9 @@ def patchGraph : CompactGraph k.modelPatches k.ambientPatches :=
     (by simp [modelPatches]) (by simp [ambientPatches])
 lemma link_r (x y) : k.patchGraph.rel x y ↔ ∃ i, (k.pluggedBand i).boundaryGraph.rel x y := by
   change (∃ i ∈ univ, _) ↔ _; simp
+/-- Abbreviation for `p.modelSet ∪ k.modelPatches`. -/
 abbrev model := p.modelSet ∪ k.modelPatches
+/-- Abbreviation for `p.ambientSet ∪ k.ambientPatches`. -/
 abbrev ambientUnion := p.ambientSet ∪ k.ambientPatches
 
 def gluedGraph : CompactGraph k.model k.ambientUnion := p.identification.glueUnion k.patchGraph (by
@@ -113,6 +120,7 @@ lemma ambient_connected : IsConnected k.ambientUnion := by
 abbrev ChildIndex := Σ i : BandIndex p, (k.pluggedBand i).perforatedBand.Index
 scoped instance finite_childIndex : Finite k.ChildIndex := by unfold ChildIndex; infer_instance
 variable (u v : k.ChildIndex)
+/-- Abbreviation for `(k.pluggedBand u.1).child u.2`. -/
 abbrev childCell := (k.pluggedBand u.1).child u.2
 
 lemma mass_sub : (k.childCell u).ball ⊆ interior u.1.cell.region.carrier :=

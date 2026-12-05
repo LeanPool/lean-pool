@@ -21,12 +21,16 @@ namespace DifferentialTopology.Handles
 namespace HandleSites
 
 structure GluedSurface (C : HandleSites) where
+ /-- Carrier of `GluedSurface`, of type `Type`. -/
  carrier : Type
  [topology : TopologicalSpace carrier]
  [smoothRetract : SmoothRetract carrier]
  [compact : CompactSpace carrier]
+ /-- Orientation of `GluedSurface`, of type `Orientation carrier ℂ`. -/
  orientation : Orientation carrier ℂ
+ /-- Sphere inclusion of `GluedSurface`, of type `modelSphere → carrier`. -/
  sphereInclusion : modelSphere → carrier
+ /-- Torus inclusion of `GluedSurface`, of type `ScaledDisk → twoTorus → carrier`. -/
  torusInclusion : ScaledDisk → twoTorus → carrier
  sphereChart : DiffeoOn sphereInclusion C.sphereChartSource
  torusCharts : ∀ p ∈ C.sites, DiffeoOn (torusInclusion p) torusChartSource
@@ -52,6 +56,7 @@ lemma exists_gluedSurface_empty : Nonempty (GluedSurface empty) := by
 
 section indexed
 
+/-- Abbreviation for `SeamRelation t.1.val v t.2`. -/
 abbrev seamGluing (v : modelSphere) (t : C.sites × twoTorus) := SeamRelation t.1.val v t.2
 lemma gluing_conditions : OrientedGluing.Overlap C.sphereChartSource
     (univ ×ˢ torusChartSource) C.seamGluing where
@@ -122,7 +127,7 @@ lemma exists_oriented_gluing_rule : ∃ b : Orientation
    exact continuousAt_fst.prodMk (continuous_snd.continuousAt.comp continuousAt_snd)
  have r : Tendsto (fun z : modelSphere × C.sites × twoTorus => z.2.1) (𝓝 (v, p, h)) (𝓝 p) :=
    continuousAt_fst.comp continuousAt_snd
- filter_upwards [n.eventually d,r.eventually (show ∀ᶠq in 𝓝 p,q=p by simp)]
+ filter_upwards [n.eventually d,r.eventually (show ∀ᶠq in 𝓝 p,q = p by simp)]
  rintro ⟨_, _, _⟩ a e
  cases e
  exact a
@@ -186,8 +191,10 @@ instance : Nonempty (GluedSurface C) := by
  rw[show C = empty from HandleSites.ext (not_nonempty_iff_eq_empty.mp h)]
  exact exists_gluedSurface_empty
 
+/-- Realization defined by `Classical.choice (inferInstance : Nonempty (GluedSurface C))`. -/
 def realization := Classical.choice (inferInstance : Nonempty (GluedSurface C))
 
+/-- Ambient surface defined by `C.realization.carrier`. -/
 def ambientSurface : Type := C.realization.carrier
 
 instance : TopologicalSpace C.ambientSurface := C.realization.topology
@@ -195,12 +202,15 @@ instance : SmoothRetract C.ambientSurface := C.realization.smoothRetract
 instance : CompactSpace C.ambientSurface := C.realization.compact
 instance : Nonempty C.ambientSurface := ⟨C.realization.sphereInclusion splitSphere.pole⟩
 
+/-- Orientation defined by `C.realization.orientation`. -/
 def orientation : Orientation C.ambientSurface ℂ := C.realization.orientation
 
 lemma surface_dimension : HasDimension C.ambientSurface 2 :=
    Complex.finrank_real_complex ▸ C.orientation.height
 
+/-- Sphere inclusion defined by `C.realization.sphereInclusion`. -/
 def sphereInclusion : modelSphere → C.ambientSurface := C.realization.sphereInclusion
+/-- Torus inclusion defined by `C.realization.torusInclusion`. -/
 def torusInclusion : ScaledDisk → twoTorus → C.ambientSurface := C.realization.torusInclusion
 
 lemma diffeoOn_sphereInclusion : DiffeoOn C.sphereInclusion C.sphereChartSource :=

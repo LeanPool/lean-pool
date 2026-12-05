@@ -37,9 +37,9 @@ variable {P : Bundle X SO4} {B : Bundle X SpinGaugeGroup} {q : Equation X} {m : 
 public theorem hit_aux (hs : DiffeomorphicSphere X)
     (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
     (hn : ∀ i : Fin 3, charge q.solderForm.orient B.adjointGaugeBundle (some i) < 0)
-    {x : ConfigurationSpace B (m+1)} (hx : x ∈ trilinearLocus B (m+1))
+    {x : ConfigurationSpace B (m + 1)} (hx : x ∈ trilinearLocus B (m + 1))
     (y : X) (w : EquationFiber)
-    (hw : x ∉ freeLocus B (m+1) → Spinor.charged w.2 = 0) :
+    (hw : x ∉ freeLocus B (m + 1) → Spinor.charged w.2 = 0) :
     ∃ σ : Source P, σ.configurationOperator q B m x y = w := by
   -- Choose probes exhibiting sufficient rank.
   obtain ⟨S, ⟨s₀, hs₀, hn₀⟩, hstab⟩ := exists_stab_tuple hs hB hr hq hn (sobolevConfig_config x)
@@ -60,7 +60,7 @@ public theorem hit_aux (hs : DiffeomorphicSphere X)
       intro s hs'
       simpa only [finishRep_apply, manyRep_apply, v, ProbeTuple.mk_apply] using
         congrArg (fun p : Spinor × ProbeTuple (↥S) => p.2 ⟨s, hs'⟩) hg
-    by_cases hc : x ∈ freeLocus B (m+1)
+    by_cases hc : x ∈ freeLocus B (m + 1)
     · rw [(hstab g hg').2 hc.2, map_one, map_one]
       rfl
     · obtain ⟨z, rfl⟩ := (hstab g hg').1
@@ -100,9 +100,9 @@ the charged component must vanish.
 theorem pointwise_span (hs : DiffeomorphicSphere X)
     (hB : B.Regular ⊤) (hr : B.rotationBundle = P) (hq : q.RegularBackground P)
     (hn : ∀ i : Fin 3, charge q.solderForm.orient B.adjointGaugeBundle (some i) < 0)
-    {x : ConfigurationSpace B (m+1)} (hx : x ∈ trilinearLocus B (m+1))
+    {x : ConfigurationSpace B (m + 1)} (hx : x ∈ trilinearLocus B (m + 1))
     (y : X) (w : EquationFiber)
-    (hw : x ∉ freeLocus B (m+1) → Spinor.charged w.2 = 0) :
+    (hw : x ∉ freeLocus B (m + 1) → Spinor.charged w.2 = 0) :
     ∃ σ : Source P, σ.configurationOperator q B m x y = w :=
   hit_aux hs hB hr hq hn hx y w hw
 

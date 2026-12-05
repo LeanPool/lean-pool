@@ -58,6 +58,10 @@ structure Estimates (p : Profiles V) (z : V) (x r d k C ρ L : ℝ) : Prop where
   rough : x^8 * max 0 (r - ρ) ≤ L * (x * r^2)
   orbitCutoff_speed : SpeedBound p.orbitCutoff z x k C (L * errA x r k)
 
+/--
+The profile conditions with `label_smooth`, `orbitCutoff_smooth`, `orbitCutoff_inv`,
+`label_inv`, `label_flip`.
+-/
 structure ProfileConditions (p : Profiles V) (R P N A : Set V) (B C ρ L : ℝ) : Prop where
   label_smooth : ContDiff ℝ ∞ p.label
   orbitCutoff_smooth : ContDiff ℝ ∞ p.orbitCutoff
@@ -99,7 +103,7 @@ lemma ψ_sq_le (hx : x ∈ Icc (0 : ℝ) 1) : ψ x ^ 2 ≤ 3 * x := by
     _ ≤ ψ x := pow_le_of_le_one h0 h1 (by decide)
     _ ≤ x^2 * 3 := by
       exact mul_le_mul_of_nonneg_left (by linarith only [hx.1]) (sq_nonneg _)
-    _ ≤ 3 * x := by linarith only [show 0 ≤ x * (1-x) from τ_nonneg hx]
+    _ ≤ 3 * x := by linarith only [show 0 ≤ x * (1 - x) from τ_nonneg hx]
 
 lemma x_le (hx : x ∈ Icc (0 : ℝ) 1) : x ≤ 3 * τ x + ψ x ^ 2 := by
   have h : 1 + x + x^2 ≤ 3 := by

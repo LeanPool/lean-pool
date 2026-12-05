@@ -208,7 +208,7 @@ private theorem vw_via_aux
       ∀ ω, via (a ∘L A) (Alternating.pull A ω) = via a ω)
     (gauge : ∀ {a : E →L[ℝ] E4} (g : SO4) (h : V ≃L[ℝ] V) ω,
       via ((SO4.gl g).toContinuousLinearMap ∘L a)
-        (Alternating.map h.toContinuousLinearMap ω) = act (g,h) (via a ω)) :
+        (Alternating.map h.toContinuousLinearMap ω) = act (g, h) (via a ω)) :
     ((U.alternatingTensors Q 2).hom ((P.prod Q).push act)).SmoothSectionWithin n
       (fun y => via (c y)) s x := by
   -- Write the coframe in the bundles' center frames.

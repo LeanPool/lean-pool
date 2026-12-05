@@ -90,6 +90,7 @@ def mapEquiv (e : E ≃L[ℝ] F) : Modes ι E s ≃L[ℝ] Modes ι F s where
 @[simp] lemma mapEquiv_symm (e : E ≃L[ℝ] F) :
     (mapEquiv (ι:=ι) (s:=s) e).symm = mapEquiv e.symm := by rfl
 
+/-- The single constructed in `Modes` with result type `E →L[ℝ] Modes ι E s`. -/
 def single (n : ι → ℤ) : E →L[ℝ] Modes ι E s := by
   classical
   exact weighted.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp

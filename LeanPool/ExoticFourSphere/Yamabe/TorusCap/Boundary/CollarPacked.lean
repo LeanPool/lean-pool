@@ -85,7 +85,7 @@ theorem configurationLocal_base {a : ConfigurationSpace B.bundle m}
     (h : configurationLocal t B (configuration a) =ᶠ[Jet.nb t.side] 0)
     (x : ConfigurationSpace B.bundle m) :
     configurationLocal t B (configuration x) =ᶠ[Jet.nb t.side] variationLocal t B (x - a).val := by
-  have he : configuration x = configuration a + (x-a).val := by rw [← config_sub_config,
+  have he : configuration x = configuration a + (x - a).val := by rw [← config_sub_config,
     add_sub_cancel]
   rw [he, configurationLocal_add]
   exact (h.add (EventuallyEq.refl _ _)).trans (EventuallyEq.of_eq (zero_add _))
@@ -93,7 +93,7 @@ theorem configurationLocal_base {a : ConfigurationSpace B.bundle m}
 omit [MeasurableSpace X] [BorelSpace X] in
 /-- A linear formula for variation jets also determines absolute jets. -/
 theorem jets_of_linear (ht : t.Regular) (hB : B.Compatible t)
-    (J : ConfigurationSpace B.bundle m →L[ℝ] Trace (m-i) BoundaryFiber)
+    (J : ConfigurationSpace B.bundle m →L[ℝ] Trace (m - i) BoundaryFiber)
     (hJ : ∀ x : ConfigurationSpace B.bundle m, (J x).coef = Jet.coeff t.side (variationLocal t B
       x) i) :
     (∀ x, (configurationJets t B m i x).coef = Jet.coeff t.side (configurationLocal t B
@@ -101,7 +101,7 @@ theorem jets_of_linear (ht : t.Regular) (hB : B.Compatible t)
     variationJets t B m i = J := by
   obtain ⟨a, ha⟩ := exists_basepoint ht hB m
   let A := J.toContinuousAffineMap - ContinuousAffineMap.const ℝ _ (J a)
-  let P (A : ConfigurationSpace B.bundle m →ᴬ[ℝ] Trace (m-i) BoundaryFiber) :=
+  let P (A : ConfigurationSpace B.bundle m →ᴬ[ℝ] Trace (m - i) BoundaryFiber) :=
     ∀ x, (A x).coef = Jet.coeff t.side (configurationLocal t B (configuration x)) i
   have hA : P A := by
     intro x
@@ -168,7 +168,7 @@ theorem variationLocal_rep (x : ConfigurationSpace B.bundle m) :
 
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem coefV (hi : i < m) (x : ConfigurationSpace B.bundle m) :
-    (Bochner.configurationTrace (m-i)
+    (Bochner.configurationTrace (m - i)
       ((B.push fullSymbol.ρ).normalJet t m i (sobolevDomainIdentification B.bundle q.solderForm
         m x))).coef =
       Jet.coeff t.side (variationLocal t B x) i :=
@@ -180,7 +180,7 @@ theorem jets_packed (hi : i < m) :
     (∀ x, (configurationJets t B m i x).coef = Jet.coeff t.side (configurationLocal t B
       (configuration x)) i) ∧
       variationJets t B m i =
-        (Bochner.configurationTrace (m-i)).toContinuousLinearMap ∘L
+        (Bochner.configurationTrace (m - i)).toContinuousLinearMap ∘L
           (B.push fullSymbol.ρ).normalJet t m i ∘L sobolevDomainIdentification B.bundle
             q.solderForm m :=
   jets_of_linear h.tube h.bundle _ (coefV h hi)
@@ -188,7 +188,7 @@ theorem jets_packed (hi : i < m) :
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem variationJets_eq (hi : i < m) (x : ConfigurationSpace B.bundle m) :
     variationJets t B m i x =
-      Bochner.configurationTrace (m-i) ((B.push fullSymbol.ρ).normalJet t m i
+      Bochner.configurationTrace (m - i) ((B.push fullSymbol.ρ).normalJet t m i
         (sobolevDomainIdentification B.bundle q.solderForm m x)) := by
   rw [(jets_packed h hi).2]; rfl
 

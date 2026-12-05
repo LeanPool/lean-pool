@@ -319,6 +319,7 @@ theorem compact (G : StarGlue Z) (h : IsCompact G.K) : CompactSpace G.M := by
 
 /-! ### Stars with at most two petals -/
 
+/-- The centers condition `∃ s : G.Star, ∀ z, (∃ i, s.h i s.t = z) ↔ p z`. -/
 def Centers (G : StarGlue Z) (p : Z → Prop) : Prop :=
   ∃ s : G.Star, ∀ z, (∃ i, s.h i s.t = z) ↔ p z
 

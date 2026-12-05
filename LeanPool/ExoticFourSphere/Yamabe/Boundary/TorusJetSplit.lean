@@ -53,7 +53,7 @@ private def VanishesToOrder (k : ℕ) (u : Bulk m E) :=
   ∀ i < k, traceCoefficient u.coef i = 0
 
 private lemma van_sub {u v : Bulk m E} (hk : k ≤ m) :
-    VanishesToOrder k (u-v) ↔ ∀ i < k, traceCoefficient u.coef i = traceCoefficient v.coef i := by
+    VanishesToOrder k (u - v) ↔ ∀ i < k, traceCoefficient u.coef i = traceCoefficient v.coef i := by
   unfold VanishesToOrder
   refine forall_congr' fun i => forall_congr' fun hi => ?_
   rw [← coef_traceL (hi.trans_le hk), map_sub, Modes.coef_sub,
@@ -95,7 +95,7 @@ public theorem exists_approx_pair (h : HasJointExtension E) (u v : Bulk m E)
     ∃ f g : ℕ → Bulk m E, Tendsto f atTop (𝓝 u) ∧ Tendsto g atTop (𝓝 v) ∧
       ∀ n, RapidDecay (f n).coef ∧ RapidDecay (g n).coef ∧
         ∀ i < k, traceCoefficient (f n).coef i = traceCoefficient (g n).coef i := by
-  obtain ⟨f, hf, hf'⟩ := approx h hk (u-v) ((van_sub hk).mpr huv)
+  obtain ⟨f, hf, hf'⟩ := approx h hk (u - v) ((van_sub hk).mpr huv)
   obtain ⟨g, hg, hg'⟩ := mem_closure_iff_seq_limit.mp (dense_rapid v)
   refine ⟨_, g, by simpa using hf.add hg', hg', fun n => ⟨?_, hg n, ?_⟩⟩
   · rw [Modes.coef_add]
@@ -121,7 +121,7 @@ private lemma van_eval {u : Bulk m E} (hu : RapidDecay u.coef)
 private lemma lipschitz {u : Bulk m E} (hu : RapidDecay u.coef) (hz : traceCoefficient u.coef 0
   = 0) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ x, ‖u.eval x‖ ≤ B * ‖x 0‖ := by
-  let v : Modes I4 E (3+1) := ⟨_, hu (3+1)⟩
+  let v : Modes I4 E (3 + 1) := ⟨_, hu (3 + 1)⟩
   obtain ⟨B, hb⟩ := isCompact_univ.exists_bound_of_continuousOn
     ((Modes.spatial le_rfl v).continuous_eval threshold).continuousOn
   refine ⟨B, (norm_nonneg _).trans (hb 0 (mem_univ _)), fun x => ?_⟩
@@ -139,7 +139,7 @@ private lemma der_rapid {t : ℝ} {u : Modes I4 E s} (hu : RapidDecay u.coef)
     RapidDecay (Modes.derivative hs i u).coef ∧
       ∀ x, HasDerivAt (fun r : ℝ => u.eval (x + torusQuotient (Pi.single i r)))
         ((Modes.derivative hs i u).eval x) 0 := by
-  let v t : Modes I4 E (t+1) := ⟨_, hu (t+1)⟩
+  let v t : Modes I4 E (t + 1) := ⟨_, hu (t + 1)⟩
   have e t : (Modes.derivative hs i u).coef = (Modes.derivative le_rfl i (v t)).coef := by
     funext n
     rw [Modes.coef_derivative, Modes.coef_derivative]
@@ -152,8 +152,8 @@ private lemma der_rapid {t : ℝ} {u : Modes I4 E s} (hu : RapidDecay u.coef)
     rw [e 3]
     exact (v 3).hasDerivAt_eval le_rfl threshold x i
 
-private lemma van_derive {u : Bulk (m+1) E} (hu : VanishesToOrder (m+1) u)
-    (hs : (m:ℝ) + 1 ≤ ((m+1 : ℕ):ℝ)) (i : I4) :
+private lemma van_derive {u : Bulk (m + 1) E} (hu : VanishesToOrder (m + 1) u)
+    (hs : (m : ℝ) + 1 ≤ ((m + 1 : ℕ) : ℝ)) (i : I4) :
     VanishesToOrder m (Modes.derivative hs i u) := by
   intro j hj
   have hj' : j + 1 < m + 1 := Nat.succ_lt_succ hj
@@ -209,7 +209,7 @@ private lemma splice (m : ℕ) :
     obtain ⟨L, hL⟩ := ih
     choose M hM using slope_multiplier (E := E) m
     have hs := Nat.cast_succ (R := ℝ) m
-    have hm : (m:ℝ) ≤ ((m+1 : ℕ):ℝ) := by rw [hs]; linarith
+    have hm : (m:ℝ) ≤ ((m + 1 : ℕ):ℝ) := by rw [hs]; linarith
     let D i := L.comp (Modes.derivative hs.ge i) + (M i).comp (Modes.lower hm)
     refine ⟨(Modes.ungraph hs.le).comp
         ((L.comp (Modes.lower hm)).prod (ContinuousLinearMap.pi D)),
@@ -260,15 +260,15 @@ public theorem exists_glue (h : HasJointExtension E) (hm : 3 ≤ m) (u v : Bulk 
           : UnitAddCircle) y)) := by
   have hs : (Fintype.card I4 : ℝ) / 2 < m := threshold.trans_le (by exact_mod_cast hm)
   have hm' : 0 < m := by omega
-  obtain ⟨z, hz⟩ := splice_eval h hs hm' (u-v) ((van_sub le_rfl).mpr huv)
+  obtain ⟨z, hz⟩ := splice_eval h hs hm' (u - v) ((van_sub le_rfl).mpr huv)
   have ht : ∀ᶠ t in 𝓝 (0 : ℝ), |t| < 1/4 :=
     continuousAt_id.abs.eventually (gt_mem_nhds (by norm_num))
-  have e (x : T4) : (z+v).eval x = q x • (u.eval x - v.eval x) + v.eval x := by
+  have e (x : T4) : (z + v).eval x = q x • (u.eval x - v.eval x) + v.eval x := by
     rw [Modes.eval_add hs, Pi.add_apply, hz]
     have h' := map_sub (Modes.evalAt hs x) u v
     simp only [Modes.evalAt_apply] at h'
     rw [← h']
-  refine ⟨z+v, ?_, ?_⟩
+  refine ⟨z + v, ?_, ?_⟩
   · filter_upwards [ht.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin]
       with t ht' ht0 y
     rw [e, q_near ht' (Fin.cons_zero ..), ite_eq_left (show t ≤ 0 from ht0), one_smul,

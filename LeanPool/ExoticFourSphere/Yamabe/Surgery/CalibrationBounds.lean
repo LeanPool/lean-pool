@@ -30,7 +30,7 @@ lemma wedge {U V : Type} [NormedAddCommGroup U] [NormedSpace ℝ U]
     (B : U →L[ℝ] V →L[ℝ] F) (hB : ‖B‖ ≤ 1)
     {a : Alternating E U m} {b : Alternating E V n}
     (ha : UnitBallBound g C a) (hb : UnitBallBound g D b) :
-    UnitBallBound g ((Nat.choose (m+n) m : ℝ) * C * D) (Alternating.wedge B a b) := by
+    UnitBallBound g ((Nat.choose (m + n) m : ℝ) * C * D) (Alternating.wedge B a b) := by
   intro v hv
   refine (Alternating.wedge_bound B a b v
     (fun j => ha _ (fun i => hv (j i)))
@@ -40,13 +40,13 @@ lemma wedge {U V : Type} [NormedAddCommGroup U] [NormedSpace ℝ U]
 
 lemma swedge {a : Alternating E ℝ m} {b : Alternating E F n}
     (ha : UnitBallBound g C a) (hb : UnitBallBound g D b) :
-    UnitBallBound g ((Nat.choose (m+n) m : ℝ) * C * D) (a ⋏ᵣ b) := by
+    UnitBallBound g ((Nat.choose (m + n) m : ℝ) * C * D) (a ⋏ᵣ b) := by
   refine ha.wedge (ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] F →L[ℝ] F) ?_ hb
   exact ContinuousLinearMap.opNorm_lsmul_le
 
 lemma complexWedge {a : Alternating E ℂ m} {b : Alternating E ℂ n}
     (ha : UnitBallBound g C a) (hb : UnitBallBound g D b) :
-    UnitBallBound g ((Nat.choose (m+n) m : ℝ) * C * D) (a ⋏ᵢ b) := by
+    UnitBallBound g ((Nat.choose (m + n) m : ℝ) * C * D) (a ⋏ᵢ b) := by
   refine ha.wedge (ContinuousLinearMap.mul ℝ ℂ) ?_ hb
   exact ContinuousLinearMap.opNorm_mul_le ..
 

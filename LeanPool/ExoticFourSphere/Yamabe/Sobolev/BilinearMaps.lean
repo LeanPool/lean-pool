@@ -102,15 +102,24 @@ variable {X E F : Type} [TopologicalSpace X] [Space X]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   (V : VectorBundle X E) (W : VectorBundle X F) (m : ℕ)
 
+/-- Smul sobolev defined by `HilbertSections.map₂ (fun _ => ContinuousLinearMap.lsmul ℝ ℝ)`. -/
 @[expose] def smulSobolev : (1 : VectorBundle X ℝ).SobolevSections m →L[ℝ] V.SobolevSections m
   →L[ℝ] V.SobolevSections m :=
   HilbertSections.map₂ (fun _ => ContinuousLinearMap.lsmul ℝ ℝ)
 
+/--
+Smul right sobolev defined by
+`HilbertSections.map₂ (fun _ => ContinuousLinearMap.smulRightL ℝ E F)`.
+-/
 @[expose] def smulRightSobolev :
     (V.hom (1 : VectorBundle X ℝ)).SobolevSections m →L[ℝ] W.SobolevSections m →L[ℝ] (V.hom
       W).SobolevSections m :=
   HilbertSections.map₂ (fun _ => ContinuousLinearMap.smulRightL ℝ E F)
 
+/--
+Apply sobolev defined by
+`HilbertSections.map₂ (fun _ => ContinuousLinearMap.id ℝ (E →L[ℝ] F))`.
+-/
 @[expose] def applySobolev : (V.hom W).SobolevSections m →L[ℝ] V.SobolevSections m →L[ℝ]
   W.SobolevSections m :=
   HilbertSections.map₂ (fun _ => ContinuousLinearMap.id ℝ (E →L[ℝ] F))

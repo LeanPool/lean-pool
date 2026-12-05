@@ -39,13 +39,13 @@ public theorem MixedRegularityWithin.succ
     (h : MixedRegularityWithin n m f s p x)
     (hd : ((tangentBundle X).hom (1 : VectorBundle X E)).MixedSectionWithin n m (fun q =>
       diff (f q)) s p x) :
-    MixedRegularityWithin n (m+1) f s p x := (Cone.gain h hd)
+    MixedRegularityWithin n (m + 1) f s p x := (Cone.gain h hd)
 
 public theorem MixedRegularity.succ
     (h : MixedRegularity n m f p x)
     (hd : ((tangentBundle X).hom (1 : VectorBundle X E)).MixedSection n m (fun q =>
       diff (f q)) p x) :
-    MixedRegularity n (m+1) f p x := MixedRegularityWithin.succ h hd
+    MixedRegularity n (m + 1) f p x := MixedRegularityWithin.succ h hd
 
 end Yamabe.Sobolev
 

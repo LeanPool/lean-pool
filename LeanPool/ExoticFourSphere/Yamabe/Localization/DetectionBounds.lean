@@ -35,6 +35,7 @@ venues Y F
 def FreePoint (z : Configuration X) : Prop :=
   ∃ x, ∀ g : SpinGaugeGroup, SpinGaugeGroup.rot g = 1 → SpinGaugeGroup.pos g (z.v x) = z.v x → g = 1
 
+/-- The auxiliary hypotheses with `good`, `orient`, `ordinary`, `bundle`, `config`. -/
 structure AuxiliaryHypotheses (o : Orientation X) (q : Equation X) (B : Bundle X SpinGaugeGroup)
     (z : Configuration X) : Prop where
   good : q.RegularBackground B.rotationBundle
@@ -56,11 +57,13 @@ def heatFlux (q : Equation X) (z : Configuration X) : ℝ :=
 
 end
 
+/-- The small with `scale`, `slack`, `smoothing`. -/
 structure Small (η ε e t : ℝ) : Prop where
   scale : ε ∈ Ioc 0 η
   slack : e ∈ Icc 0 η
   smoothing : Real.exp (-t) ≤ η
 
+/-- The estimate constants with `A_one`, `A_le`, `L_one`, `eta_pos`, `eta_le`. -/
 structure EstimateConstants (A C L η : ℝ) : Prop where
   A_one : 1 ≤ A
   A_le : A ≤ C

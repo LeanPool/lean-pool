@@ -59,6 +59,7 @@ theorem topo_patch : (patch a).Topological :=
   ⟨a.open_target, fun _ hx ↦ a.right_inv hx, a.symm.continuousOn,
     by rw [tgt_patch]; exact a.continuousOn⟩
 
+/-- The admits condition `a.source ⊆ s ∧ q = a`. -/
 def Admits (q : Z → X) (s : Set Z) (a : OpenPartialHomeomorph Z X) : Prop :=
   a.source ⊆ s ∧ q = a
 
@@ -103,6 +104,7 @@ variable {E : Type u} [Model Z E]
 /-- Lift point defined by `(h.localEquiv x).symm x`. -/
 def liftPoint (x : X) : Z := (h.localEquiv x).symm x
 
+/-- The descended chart is `(patch (h.localEquiv x)).trans (coordPatch (h.liftPoint x))`. -/
 def descendedChart (x : X) : Patch X E :=
   (patch (h.localEquiv x)).trans (coordPatch (h.liftPoint x))
 

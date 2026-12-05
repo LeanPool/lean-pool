@@ -24,7 +24,9 @@ variable {X : Type}
 
 /-- Normal coordinates to an arc, written as ((x, u), v). -/
 abbrev normalThreeSpace := coordinatePlane×ℝ
+/-- Abbreviation for `ℝ×normalThreeSpace`. -/
 abbrev fingerCoordinates := ℝ×normalThreeSpace
+/-- Finger axis segment defined by `timeInterval ×ˢ {0}`. -/
 def fingerAxisSegment : Set fingerCoordinates := timeInterval ×ˢ {0}
 
 /-- The stationary sheet has t = u = 0. -/
@@ -34,7 +36,9 @@ def movingPanel : Set fingerCoordinates := {p|p.1 = 1 ∧ p.2.2 = 0}
 /-- At displacement c the moving sheet has t = c and v = 0. -/
 def displacedPanel (c : normalThreeSpace → ℝ) : Set fingerCoordinates := {p|p.1 = c p.2 ∧ p.2.2 = 0}
 
+/-- Arc image defined by `g '' fingerAxisSegment`. -/
 def arcImage (g : fingerCoordinates → X) : Set X := g '' fingerAxisSegment
+/-- Sends `t` to `g (t.val, 0)`. -/
 def axisPath (g : fingerCoordinates → X) : timeParameter → X := fun t => g (t.val, 0)
 
 variable {U V R B P E : Set X} {g : fingerCoordinates → X}
@@ -48,24 +52,36 @@ structure HasPanelIncidence (U V R B P : Set X) (g : fingerCoordinates → X)
  movingSheet : p ∈ movingPanel → g p ∈ B
 
 structure FingerChart (X : Type) where
+ /-- Chart of `FingerChart`, of type `fingerCoordinates → X`. -/
  chart : fingerCoordinates → X
+ /-- Interval of `FingerChart`, of type `Set ℝ`. -/
  interval : Set ℝ
+ /-- Radius of `FingerChart`, of type `ℝ`. -/
  radius : ℝ
+/-- Domain defined by `o.interval ×ˢ ball 0 o.radius`. -/
 def FingerChart.domain (o : FingerChart X) : Set fingerCoordinates := o.interval ×ˢ ball 0 o.radius
+/-- Image defined by `o.chart '' o.domain`. -/
 def FingerChart.image (o : FingerChart X) : Set X := o.chart '' o.domain
+/-- Axis defined by `axisPath o.chart`. -/
 def FingerChart.axis (o : FingerChart X) : timeParameter → X := axisPath o.chart
 
+/--
+The regular finger chart with `openInterval`, `connectedInterval`, `containsUnitInterval`,
+`radius_pos`, `diffeoOn`.
+-/
 structure RegularFingerChart (o : FingerChart X) : Prop where
  openInterval : IsOpen o.interval
  connectedInterval : IsPreconnected o.interval
  containsUnitInterval : timeInterval ⊆ o.interval
- radius_pos : 0<o.radius
+ radius_pos : 0 < o.radius
  diffeoOn : DiffeoOn o.chart o.domain
 
+/-- The admissible with `incidence`. -/
 structure FingerChart.Admissible (U V R B P : Set X) (o : FingerChart X) :
     Prop extends RegularFingerChart o where
  incidence : ∀ p ∈ o.domain, HasPanelIncidence U V R B P o.chart p
 
+/-- The framed finger arc with `diffeoOn`, `incidence`, `chord`. -/
 structure FramedFingerArc (U V R B P : Set X) (g : fingerCoordinates → X) : Prop where
  diffeoOn : DiffeoOn g fingerAxisSegment
  incidence:∀x∈fingerAxisSegment,∀ᶠp in 𝓝 x,HasPanelIncidence U V R B P g p

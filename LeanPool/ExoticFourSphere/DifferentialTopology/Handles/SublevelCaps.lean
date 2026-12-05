@@ -28,6 +28,7 @@ variable {X E : Type}
 /-- Proper from below. -/
 def OpenSublevelChart (f : X → ℝ) := ∀ s, IsCompact {x | f x ≤ s}
 
+/-- The sublevel chart with `openEmbedding`, `sublevelImage`, `levelImage`. -/
 structure SublevelChart {n : ℕ} (f : X → ℝ) (s : ℝ) (c : euclidean n → X) : Prop where
  openEmbedding : IsOpenEmbedding c
  sublevelImage : {x | f x < s} = c '' ball 0 1

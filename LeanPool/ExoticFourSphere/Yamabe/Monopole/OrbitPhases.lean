@@ -137,6 +137,7 @@ matched by a diagonal gauge transformation. -/
 
 section
 
+/-- Phased defined by `↑(Weight.char i d) * z i`. -/
 def phased (d : DiagonalTorus) (z : CoefficientSpace) (i : Weight) : ℂ := ↑(Weight.char i d) * z i
 
 theorem phased_regular (a b c d : Circle) (f g u s l t : ℂ) :
@@ -150,7 +151,7 @@ theorem phased_regular (a b c d : Circle) (f g u s l t : ℂ) :
     simp [Weight.char, Weight.coeff, DiagonalTorus.pairing, Fin.prod_univ_four, zpow_ofNat]
 
 theorem phased_singular (a b c d : Circle) (k : Fin 2) (f g h l : ℂ) :
-    phased ![a, b, c, if k=0 then d else d⁻¹] (singular k f g h l) =
+    phased ![a, b, c, if k = 0 then d else d⁻¹] (singular k f g h l) =
       singular k ((a:ℂ) * b * (c:ℂ)⁻¹ * f) ((a:ℂ)⁻¹ * b * c * g)
         ((a:ℂ) * (b:ℂ)^2 * d * h) ((a:ℂ)⁻¹ * (d:ℂ)⁻¹ * l) := by
   funext i
@@ -239,7 +240,7 @@ theorem singular_phase {k : Fin 2} {f g h l : ℂ}
   obtain ⟨b, c, d, hf, hg, hh⟩ := three F G H
   rw [hf] at hF; rw [hg] at hG; rw [hh] at hH
   have h0 : (Real.sqrt 2 : ℂ)*h ≠ 0 := by rw [hH]; simp [ht]
-  refine ⟨![1, b, c, if k=0 then d else d⁻¹], ?_⟩
+  refine ⟨![1, b, c, if k = 0 then d else d⁻¹], ?_⟩
   rw [singular_momentCoordinates, phased_singular]
   simp only [Circle.coe_one, inv_one, one_mul, ← hF, ← hG, ← hH]
   congr 1

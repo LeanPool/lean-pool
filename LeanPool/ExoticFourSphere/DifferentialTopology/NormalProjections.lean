@@ -78,11 +78,11 @@ lemma tangentNormalMap_iso : Bijective a.tangentNormalMap := by
  show differential f x (tangentProjection x u) + _ = _
  rw [a.immersionAt.smoothAt.differential_project]; exact d.symm
 
-lemma same : localDim x+finrank ℝ M.range = localDim (f x) := by
+lemma same : localDim x + finrank ℝ M.range = localDim (f x) := by
  unfold localDim; rw [←(LinearEquiv.ofBijective _ a.tangentNormalMap_iso).finrank_eq, finrank_prod]
 
 lemma injectiveProjection (E : Type) [NormedAddCommGroup E][NormedSpace ℝ E][FiniteDimensional ℝ E]
-    (d : localDim x+finrank ℝ E = localDim (f x)) :
+    (d : localDim x + finrank ℝ E = localDim (f x)) :
     ∃n:E→L[ℝ] Ambient Y,InjectiveAfterProjection M n:=
  injectiveAfterProjection_exists a.projection (Nat.add_left_cancel (a.same.trans d.symm))
 
@@ -96,6 +96,10 @@ lemma convex_leftInverses : Convex ℝ (leftInverses f x) := by
  intro m u n i r t _ _ q v
  rw [add_apply, smul_apply, smul_apply, u v, i v,←add_smul, q, one_smul]
 
+/--
+The normal projection obtained by composing
+`tangentProjection (f x)-differential f x ∘L m ∘L tangentProjection (f x)`.
+-/
 def normalProjection (f:X→Y)(x:X)(m:Ambient Y→L[ℝ] Ambient X):Ambient Y→L[ℝ]Ambient Y:=
  tangentProjection (f x)-differential f x ∘L m ∘L tangentProjection (f x)
 
@@ -103,7 +107,7 @@ lemma normalProjection_leftInverses
     (a:ImmersionAt f x){m:Ambient Y→L[ℝ] Ambient X}(e:m∈leftInverses f x):
     NormalProjection (normalProjection f x m) f x := by
 
- have g (v) : normalProjection f x m v = tangentProjection (f x) v-differential f x (m
+ have g (v) : normalProjection f x m v = tangentProjection (f x) v - differential f x (m
    (tangentProjection (f x) v)) := rfl
  exact ⟨a, (fun v => by rw[g, a.smoothAt.project_differential, e v,
    a.smoothAt.differential_project, sub_self]),
@@ -159,7 +163,7 @@ lemma verticalDifferential_normalExtension (f:X→Y)(n:X→E→L[ℝ] Ambient Y)
 
 lemma NormalProjection.thickening_normalExtension {M:Ambient Y→L[ℝ] Ambient Y}
     (a:NormalProjection M f x)
-    (m : SmoothAt n x) (s : localDim x+finrank ℝ E = localDim (f x)) (w
+    (m : SmoothAt n x) (s : localDim x + finrank ℝ E = localDim (f x)) (w
       : InjectiveAfterProjection M (n x)) :
     ThickeningAt (DifferentialTopology.normalExtension f n) f x := by
  have z := a.immersionAt.smoothAt.normalExtension m
@@ -179,7 +183,7 @@ end
 section
 lemma immersionAt_thickening (a : ImmersionAt f x) (E : Type)
     [NormedAddCommGroup E][NormedSpace ℝ E][FiniteDimensional ℝ E]
-    (s : localDim x+finrank ℝ E = localDim (f x)) :
+    (s : localDim x + finrank ℝ E = localDim (f x)) :
     ∃ j : X×E → Y, ThickeningAt j f x := by
  obtain ⟨l, d⟩ := a.injectiveDifferential.split a.smoothAt
  have c := normalProjection_leftInverses (m := l) a d
@@ -191,7 +195,7 @@ variable (E) {K : Set X}
 /-- Thicken an immersed contractible compactum.
 (No condition that the contraction is smooth.) -/
 lemma frame_thickeningAt (k : IsCompact K) (a :∀ x ∈ K, ImmersionAt f x)
-    (s :∀ x ∈ K, localDim x+finrank ℝ E = localDim (f x)) (p : HomotopicOn (fun _ => x) id K K) :
+    (s :∀ x ∈ K, localDim x + finrank ℝ E = localDim (f x)) (p : HomotopicOn (fun _ => x) id K K) :
     ∃ j : X×E → Y,∀ y ∈ K, ThickeningAt j f y := by
  rcases K.eq_empty_or_nonempty with e|⟨y, i⟩
  · exact ⟨fun z => f z.1, fun _ i => by simp [e] at i⟩

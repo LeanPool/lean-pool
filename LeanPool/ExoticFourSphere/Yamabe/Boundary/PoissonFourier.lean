@@ -25,6 +25,7 @@ namespace Yamabe.Boundary.Poisson
 open Filter MeasureTheory Set
 open scoped ContDiff Real ComplexConjugate
 
+/-- The cut with `smooth`, `sub`. -/
 structure Cut (f : ℝ → ℝ) : Prop where
   smooth : ContDiff ℝ ∞ f
   sub : tsupport f ⊆ Ioo (-(1/2)) (1/2)
@@ -62,29 +63,29 @@ private lemma lift_coe {t} (ht : t ∈ Ioc a (a + 1)) :
   AddCircle.liftIoc_coe_apply ht
 
 private lemma coeff_int (f) (n) : coeff f n =
-    ∫ t in a..a+1, fourier (-n) (t : AddCircle (1 : ℝ)) * (f t : ℂ) := by
+    ∫ t in a..a + 1, fourier (-n) (t : AddCircle (1 : ℝ)) * (f t : ℂ) := by
   rw [coeff, fourierCoeff_eq_intervalIntegral _ _ a, div_one, one_smul,
-      intervalIntegral.integral_of_le (by linarith : a ≤ a+1),
-      intervalIntegral.integral_of_le (by linarith : a ≤ a+1)]
+      intervalIntegral.integral_of_le (by linarith : a ≤ a + 1),
+      intervalIntegral.integral_of_le (by linarith : a ≤ a + 1)]
   exact setIntegral_congr_fun measurableSet_Ioc fun t ht => by rw [lift_coe ht]; rfl
 
 lemma coeff_neg (f) (n) : coeff f (-n) = conj (coeff f n) := by
-  rw [coeff_int, coeff_int, intervalIntegral.integral_of_le (by linarith : a ≤ a+1),
-      intervalIntegral.integral_of_le (by linarith : a ≤ a+1), ← integral_conj]
+  rw [coeff_int, coeff_int, intervalIntegral.integral_of_le (by linarith : a ≤ a + 1),
+      intervalIntegral.integral_of_le (by linarith : a ≤ a + 1), ← integral_conj]
   simp only [fourier_neg, map_mul, Complex.conj_ofReal]
 
 lemma Cut.coeff_sq (hf : Cut f) :
     HasSum (fun n => ‖coeff f n‖ ^ 2) (∫ t in (-(1/2) : ℝ)..(1/2), f t ^ 2) := by
   let g := fun t => (f t : ℂ)
   have hc : Continuous g := hf.ct
-  have hm : MemLp g 2 (volume.restrict (Ioc a (a+1))) :=
+  have hm : MemLp g 2 (volume.restrict (Ioc a (a + 1))) :=
     (memLp_two_iff_integrable_sq_norm hc.aestronglyMeasurable).mpr
       ((hc.norm.pow 2).integrableOn_Icc.mono_set Ioc_subset_Icc_self)
   unfold coeff lift
   simp_rw [fourierCoeff_liftIoc_eq]
   change HasSum _ (∫ t in a..(1/2), f t ^ 2)
   rw [← a_add]
-  have h := hasSum_sq_fourierCoeffOn (by linarith : a < a+1) hm
+  have h := hasSum_sq_fourierCoeffOn (by linarith : a < a + 1) hm
   simpa [g, sq_abs] using h
 
 lemma Cut.coeff_der (hf : Cut f) (n) :
@@ -100,7 +101,7 @@ lemma Cut.coeff_der (hf : Cut f) (n) :
     ((hf.smooth.differentiable (by simp) t).hasDerivAt).ofReal_comp
   have ec : Continuous e := continuous_iff_continuousAt.mpr fun t => (de t).continuousAt
   have h0 : f a = 0 := hf.zero (by simp [a])
-  have h1 : f (a+1) = 0 := hf.zero (by simp [a_add])
+  have h1 : f (a + 1) = 0 := hf.zero (by simp [a_add])
   rw [coeff_int, coeff_int, intervalIntegral.integral_mul_deriv_eq_deriv_mul
     (fun t _ => de t) (fun t _ => df t)
     ((continuous_const.mul ec).intervalIntegrable ..)
@@ -131,7 +132,7 @@ lemma Cut.synth (hf : Cut f) {t : ℝ} (ht : |t| < 1 / 2) :
   have h := has_pointwise_sum_fourier_series_of_summable (f := F) (coeff_summable hf)
     (t : AddCircle (1 : ℝ))
   change HasSum (fun n => coeff f n * fourier n (t : AddCircle (1 : ℝ))) (lift f t) at h
-  have ht' : t ∈ Ioc a (a+1) := by
+  have ht' : t ∈ Ioc a (a + 1) := by
     rw [a_add]
     exact ⟨(abs_lt.mp ht).1, (abs_lt.mp ht).2.le⟩
   rw [lift_coe ht'] at h
@@ -173,6 +174,7 @@ lemma exists_cut :
     exact abs_lt.mp (this.trans_lt (by norm_num))
   · exact b.one_of_mem_closedBall (by simpa [b] using ht)
 
+/-- The profile with `smooth`, `left`, `right`. -/
 structure Profile (φ : ℝ → ℝ) : Prop where
   smooth : ContDiff ℝ ∞ φ
   left : ∃ c : ℝ, ∀ t, t < -2 → φ t = c * Real.exp t

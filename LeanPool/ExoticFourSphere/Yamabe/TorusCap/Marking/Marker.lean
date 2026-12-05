@@ -25,6 +25,7 @@ open scoped Yamabe.NormedInstances
 variable {X : Type} [TopologicalSpace X] [Space X]
   {E : Type} [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- Marked defined by `W z ∧ Label.MarkedConfiguration p t (restriction j B v z)`. -/
 def marked (p : Slope) (t : TorusAngles) (j : DiskBundle → X) (B : Bundle X SpinGaugeGroup)
     (v : DiskBundle → SpinGaugeGroup)
     (W : Configuration X → Prop) (z : Configuration X) : Prop :=

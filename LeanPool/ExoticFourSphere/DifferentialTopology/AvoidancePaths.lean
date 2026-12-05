@@ -41,7 +41,7 @@ lemma frequently_smooth_avoiding (k : IsCompact K) (c : ContinuousOn f K)
    fun _ z => ⟨z.1, fun _ n => z.2.2 _ n (notMem_empty _)⟩
 
 lemma exists_smooth_path_avoiding (h : CountablyParametrized t R) (dy : HasDimension Y m) (v
-  : 1+t<m)
+  : 1 + t < m)
     (o : IsOpen U)
     {f : ℝ → Y} (c : ContinuousOn f timeInterval) (j : MapsTo f timeInterval U)
     (q : f 0 ∉ R) (r : f 1 ∉ R) :
@@ -104,7 +104,7 @@ lemma CountablyParametrized.point (h : CountablyParametrized t R) (dy : HasDimen
  exact ⟨_, u rfl, d.2 rfl⟩
 
 lemma CountablyParametrized.isPathConnected_complement (h : CountablyParametrized t R)
-    (dy : HasDimension Y m) (v : 1+t<m)
+    (dy : HasDimension Y m) (v : 1 + t < m)
     (o : IsOpen U) (d : IsConnected U) : IsPathConnected (U\R) :=
  isPathConnected_iff.mpr
    ⟨h.point dy (by omega) o d.nonempty, fun _ q _ r =>

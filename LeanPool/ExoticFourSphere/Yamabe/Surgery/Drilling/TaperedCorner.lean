@@ -25,7 +25,9 @@ open TorusCap Set Real
 
 venue X E4
 
+/-- Abbreviation for `ℝ × Tor3`. -/
 abbrev Cyl := ℝ × Tor3
+/-- Abbreviation for `DiskBundle.markedPolar .old`. -/
 abbrev cyl : Cyl → AmbientCapPoint := DiskBundle.markedPolar .old
 
 lemma norm_cyl {z : Cyl} (hz : 0 < z.1) : ‖(cyl z).1‖ = z.1 :=
@@ -33,20 +35,31 @@ lemma norm_cyl {z : Cyl} (hz : 0 < z.1) : ‖(cyl z).1‖ = z.1 :=
 
 /-- Context for all estimates; b₀ pure reference, b actual base. -/
 structure TaperedCorner (X : Type) [TopologicalSpace X] [Space X] [Model X E4] where
+  /-- P of `TaperedCorner`, of type `CornerProfile`. -/
   P : CornerProfile
   δ : ℝ
+  /-- R of `TaperedCorner`, of type `ℝ`. -/
   R : ℝ
+  /-- Raw of `TaperedCorner`, of type `AmbientCapPoint → X`. -/
   raw : AmbientCapPoint → X
+  /-- O of `TaperedCorner`, of type `Orientation X`. -/
   o : Orientation X
+  /-- B of `TaperedCorner`, of type `HybridGeometry X`. -/
   b₀ : HybridGeometry X
+  /-- B of `TaperedCorner`, of type `HybridGeometry X`. -/
   b : HybridGeometry X
+  /-- Act of `TaperedCorner`, of type `ℝ`. -/
   act : ℝ
+  /-- Corner chart of `TaperedCorner`, of type `ℝ`. -/
   cornerChart : ℝ
   doubleChart : DoubleCornerChart δ raw
   reference : P.LocalModel δ R raw o b₀
   aug : Augmented (capped (k R) raw) act cornerChart (Taper.solder R cornerChart) b₀ b
+  /-- C of `TaperedCorner`, of type `ℝ`. -/
   C : ℝ
+  /-- Cm of `TaperedCorner`, of type `ℝ`. -/
   Cm : ℝ
+  /-- Cm of `TaperedCorner`, of type `ℝ`. -/
   CM : ℝ
   profile : ProfileBound P C
   mer (r : ℝ) : r ∈ Icc 0 10 → r ≤ Cm * (Taper.profile R cornerChart r).mer
@@ -58,11 +71,13 @@ namespace TaperedCorner
 
 variable (s : TaperedCorner X)
 
+/-- Cap defined by `capped (k s.R) s.raw`. -/
 def cap : AmbientCapPoint → X := capped (k s.R) s.raw
 
 /-- Corridor annulus. -/
 def ann : Cyl → X := s.cap ∘ cyl
 
+/-- Taper defined by `Taper.solder s.R s.cornerChart`. -/
 def taper : Solder AmbientCapPoint E4 := Taper.solder s.R s.cornerChart
 
 /-- Inner coframe given by rotating pulled taper coframe. -/
@@ -99,6 +114,7 @@ structure Frame (z : Cyl) : Prop where
 /-- Working zone for cap fit. -/
 def radius : ℝ := s.δ / k s.R
 
+/-- The fits with `pos`, `small`. -/
 structure Fits (z : Cyl) : Prop where
   pos : 0 < z.1
   small : z.1 < s.radius

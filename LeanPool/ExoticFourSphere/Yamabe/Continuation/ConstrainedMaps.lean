@@ -190,7 +190,7 @@ def Loop.equivKer : Loop G ≃ₜ* (BasedPath.endpoint (G := G)).ker where
     (show Continuous ((RelativeMap.val : BasedPath G → _) ∘ Subtype.val)
       from RelativeMap.isEmbedding_val.continuous.comp continuous_subtype_val)
 
-@[simp] theorem Loop.equivKer_apply (f : Loop G) : (Loop.equivKer f).val = Loop.incl f := rfl
+theorem Loop.equivKer_apply (f : Loop G) : (Loop.equivKer f).val = Loop.incl f := rfl
 
 end
 

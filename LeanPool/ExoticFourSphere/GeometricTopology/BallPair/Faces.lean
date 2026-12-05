@@ -31,7 +31,7 @@ variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalS
 It isn't permitted to only specify the one face that one wants to glue along.
 -/
 structure BallFace (n : ℕ) (U A C E : Set X) : Prop where
-  whole : BallPair (n+1) U (A ∪ C)
+  whole : BallPair (n + 1) U (A ∪ C)
   face : BallPair n A E
   other : BallPair n C E
   seam : A ∩ C = E
@@ -142,7 +142,7 @@ theorem image (f : X → Y) (u : ContinuousOn f U) (k : InjOn f U) :
     (image_mono (subset_trans p.face.1 p.face_sub)) (h _ p.face_sub) (h _ p.swap_faces.face_sub)
     (h _ (subset_trans p.face.1 p.face_sub))
 
-omit [T2Space Y] in
+omit [T2Space X] [T2Space Y] in
 theorem prism (p : BallPair n U A) {a b : Y} (q : EmbeddedArc V a b) :
     BallFace n (U ×ˢ V) (U ×ˢ {a}) ((U ×ˢ {b}) ∪ (A ×ˢ V)) (A ×ˢ {a}) := by
   have ne := q.ne
@@ -168,9 +168,11 @@ theorem opposite {A C C' U U' E : Set X}
     (p : BallFace n U A C E) (q : BallFace n U' A C' E) (s : U ∩ U' ⊆ A) :
     U ∩ (C ∪ C') = C := by
   ext x; constructor
-  · rintro ⟨a, b|b⟩; exact b
-    apply p.other.1
-    rw [← q.seam]; exact ⟨s ⟨a, q.swap_faces.face_sub b⟩, b⟩
+  · rintro ⟨a, b | b⟩
+    · exact b
+    · apply p.other.1
+      rw [← q.seam]
+      exact ⟨s ⟨a, q.swap_faces.face_sub b⟩, b⟩
   exact fun t => ⟨p.swap_faces.face_sub t, Or.inl t⟩
 
 include p in

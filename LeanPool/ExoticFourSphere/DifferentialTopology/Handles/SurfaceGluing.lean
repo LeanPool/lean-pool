@@ -100,6 +100,7 @@ lemma diffeoOn_clusters {I : Type} {J : Set I} {A : Set X} {B : I → Set X}
 
 namespace ScaledDisk
 
+/-- Extend normal defined by `Prod.map p.parametrize id`. -/
 def extendNormal (p : ScaledDisk) : ambientSelfMap := Prod.map p.parametrize id
 lemma diffeoOn_extendNormal (p : ScaledDisk) (K) : DiffeoOn p.extendNormal K :=
  ⟨fun x _ => ((p.inverseGerms x.1).prodMap (InverseGerms.identity x.2)).localDiffeoAt,
@@ -115,6 +116,7 @@ end ScaledDisk
 namespace HandleSites
 variable (T : HandleSites) (a : ScaledDisk → HandleSites) {p q : ScaledDisk}
 
+/-- Thickened inclusion defined by `Prod.map (T.insertSurface a p) id`. -/
 def thickenedInclusion (p : ScaledDisk) : (a p).ambientSurface × ℂ →
     (T.assemble a).ambientSurface × ℂ :=
    Prod.map (T.insertSurface a p) id
@@ -135,7 +137,9 @@ lemma thickenedInclusion_agrees_on_base (i : p ∈ T.sites) {x : complexTwoSpace
 lemma diffeoOn_assembledBase : DiffeoOn (T.assemble a).thickenedBase (zeroSlice T.puncturedDisk) :=
     (T.assemble a).thickenedBase_diffeoOn.mono (zeroSlice_mono (T.puncturedDisk_subset_assembled a))
 
+/-- Base region defined by `(T.assemble a).thickenedBase '' zeroSlice T.puncturedDisk`. -/
 def baseRegion := (T.assemble a).thickenedBase '' zeroSlice T.puncturedDisk
+/-- Handle region defined by `T.thickenedInclusion a p '' (a p).zeroSection`. -/
 def handleRegion (p : ScaledDisk) := T.thickenedInclusion a p '' (a p).zeroSection
 
 lemma isCompact_baseRegion : IsCompact (T.baseRegion a) :=

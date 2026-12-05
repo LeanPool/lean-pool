@@ -47,12 +47,15 @@ def unifyLevels (e v : Expr) : MetaM Unit := do
     unless a == b || (← isLevelDefEq a b) do
       throwError "can't unify levels {a} and {b}"
 
+/-- The pattern with `head`. -/
 structure Pattern where
+  /-- The head of `Pattern`, with type `Expr`. -/
   head : Expr -- predicate
   /-- Args of `Pattern`, of type `Array Expr`. -/
   args : Array Expr
   /-- Spec of `Pattern`, of type `GoalSpec`. -/
   spec : GoalSpec
+  /-- Focal expression in context extended by `arity` bound variables. -/
   body : Expr -- focal expression in context extended by `arity` bound variables
 
 /-- Type defined by `mkAppN p.head p.args`. -/
@@ -92,7 +95,7 @@ def openRule (d : Data) (fn : Expr) : MetaM OpenRule := do
 where
   go : Nat → Array Expr → Array MVarId → Expr → MetaM OpenRule
   | 0, _, _, _ => throwError "rule too large"
-  | n+1, xs, insts, ty => do
+  | n + 1, xs, insts, ty => do
     match ← unwrap d ty with
     | .forallE _ dom tail bi =>
       let x ← mkFreshExprMVar (dom.instantiateRev xs) (.natural)
@@ -105,12 +108,12 @@ where
 
 /-- After matching an open rule, run instance synthesis. -/
 def OpenRule.finish (r : OpenRule) : MetaM Expr := do
-  go (r.insts.size+1) r.insts
+  go (r.insts.size + 1) r.insts
   return mkAppN r.fn r.xs
 where
   go : Nat → Array MVarId → MetaM Unit
   | 0, _ => throwError "synthesis out of fuel"
-  | n+1, ms => do
+  | n + 1, ms => do
     let mut postponed := #[]
     for m in ms do
       if ← m.isAssignedOrDelayedAssigned then continue
@@ -184,7 +187,7 @@ def matchFocus (p t : Expr) (xs : Array Expr) : MetaM Unit := do
     if suff > t.getAppNumArgs then throwError "arity mismatch"
 
     let targs := t.getAppArgs
-    let suffixPairs := (args.extract (args.size-suff)).zip (targs.extract (targs.size-suff))
+    let suffixPairs := (args.extract (args.size - suff)).zip (targs.extract (targs.size - suff))
     for (a,b) in suffixPairs do
       if !a.hasLooseBVars && b.hasLooseBVars then throwError "varying suffix"
     unify ((p.getBoundedAppFn suff).instantiateRev xs) ((t.getBoundedAppFn suff).instantiateRev xs)
@@ -288,7 +291,7 @@ def headProj (e : Expr) : Expr := (go 1024 1024 e).1
 where
   go : Nat → Nat → Expr → Expr × Nat
   | 0, _, e | _, 0, e => (e, 0)
-  | n+1, fuel+1, e =>
+  | n + 1, fuel + 1, e =>
     let e := headNorm e
     if let some (fst, z, extra) := prodProj? e then
       let (z, fuel) := go n fuel z
@@ -299,9 +302,13 @@ where
 
 /-- Abbreviation for `List Bool`. -/
 abbrev Access := List Bool
+/-- The scan with `left`, `seen`, `paths`. -/
 structure Scan where
+  /-- The left component of `Scan`, with type `Nat := 2048`. -/
   left : Nat := 2048
+  /-- The seen of `Scan`, with type `Std.HashSet (Nat × Access × Expr) := {}`. -/
   seen : Std.HashSet (Nat × Access × Expr) := {}
+  /-- The paths of `Scan`, with type `List Access := []`. -/
   paths : List Access := []
 
 /-- Find projection paths used at rigid positions in a pattern,
@@ -310,16 +317,16 @@ def accesses (e : Expr) : List Access := (go 128 0 [] e {}).paths
 where
   go : Nat → Nat → Access → Expr → Scan → Scan
   | 0, _, _, _, s => s
-  | n+1, i, path, e, s => Id.run do
+  | n + 1, i, path, e, s => Id.run do
     unless s.left != 0 && e.looseBVarRange > i do return s
     if s.seen.contains (i,path,e) then return s
-    let s := {s with left := s.left-1, seen := s.seen.insert (i,path,e)}
+    let s := {s with left := s.left - 1, seen := s.seen.insert (i,path,e)}
     let e := headNorm e
     if let some (fst,z,0) := prodProj? e then
       return go n i (fst::path) z s
     return match e with
       | .bvar j => if i == j then {s with paths := path::s.paths} else s
-      | .lam _ _ b _ => go n (i+1) [] b s
+      | .lam _ _ b _ => go n (i + 1) [] b s
       | .proj _ _ v => go n i [] v s
       | .app f a =>
         if f.getAppFn.isMVar then s else go n i [] f (go n i [] a s)
@@ -347,7 +354,7 @@ def matchComp (p t X Y : Expr) : MetaM Expr := do
 where
   go : Nat → Expr → List Access → MetaM Expr
   | 0, _, _ => throwError "access too deep"
-  | n+1, T, paths => do
+  | n + 1, T, paths => do
     let l := paths.filterMap fun | true::p => some p | _ => none
     let r := paths.filterMap fun | false::p => some p | _ => none
     if l.isEmpty || r.isEmpty || paths.contains [] then
@@ -379,6 +386,9 @@ def Candidate.le (a b : Candidate) : Bool :=
 /-- Local discrimination key optionally indexes on fvar head too. -/
 abbrev LocalKey := Key × Option (FVarId × Nat)
 
+/--
+The local key is `(key p.pred p.body, p.body.getAppFn.fvarId?.map (·, p.body.getAppNumArgs))`.
+-/
 def localKey (p : Pattern) : LocalKey :=
   (key p.pred p.body, p.body.getAppFn.fvarId?.map (·, p.body.getAppNumArgs))
 
@@ -412,7 +422,9 @@ structure Config where
   fast : Pattern → Option (MetaM Expr) := fun _ => none
   /-- Also unfolded on fallback (with transparency bumped to default). -/
   unfold : List Name := []
+  /-- The transparency of `Config`, with type `TransparencyMode := .instances`. -/
   transparency : TransparencyMode := .instances
+  /-- The fuel of `Config`, with type `Nat := 64`. -/
   fuel : Nat := 64
 
 def unfoldEarly (n : Name) : Bool :=
@@ -515,9 +527,13 @@ abbrev CacheKey := ContextKey × Expr
 def contextKey : MetaM ContextKey := do
   return (← getLCtx).foldl (fun a d => a.push (d.fvarId, d.type, d.value?, d.kind)) #[]
 
+/-- The state with `goals`, `cache`, `indices`. -/
 structure State where
+  /-- The goals of `State`, with type `Array MVarId := #[]`. -/
   goals : Array MVarId := #[]
+  /-- The cache of `State`, with type `Std.HashMap CacheKey (Option MVarId) := {}`. -/
   cache : Std.HashMap CacheKey (Option MVarId) := {}
+  /-- The indices of `State`, with type `Std.HashMap ContextKey Index := {}`. -/
   indices : Std.HashMap ContextKey Index := {}
 
 /-- Abbreviation for `StateRefT State MetaM`. -/
@@ -544,7 +560,7 @@ def exactAssumption (g : MVarId) (ty : Expr) : MetaM Bool := do
 /-- Run defined by `(ctx, ty)`. -/
 def run (cfg : Config) (d : Data) : Nat → MVarId → M Unit
   | 0, g => leave g
-  | fuel+1, g => do
+  | fuel + 1, g => do
     if ← g.isAssignedOrDelayedAssigned then return
     g.withContext do
       let ty ← instantiateMVars (← g.getType)

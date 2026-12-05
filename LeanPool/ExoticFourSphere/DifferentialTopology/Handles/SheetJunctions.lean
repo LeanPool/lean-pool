@@ -18,9 +18,12 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- The subset of `z` satisfying `z.2 = 0`. -/
 def horizontalPlane : Set complexTwoSpace := {z|z.2 = 0}
-def upperHalfPlane : Set complexTwoSpace := {z|z.2 = 0 ∧ 0<z.1.im}
-def lowerHalfPlane : Set complexTwoSpace := {z|z.2 = 0 ∧ z.1.im<0}
+/-- The subset of `z` satisfying `z.2 = 0 ∧ 0 < z.1.im`. -/
+def upperHalfPlane : Set complexTwoSpace := {z|z.2 = 0 ∧ 0 < z.1.im}
+/-- The subset of `z` satisfying `z.2 = 0 ∧ z.1.im < 0`. -/
+def lowerHalfPlane : Set complexTwoSpace := {z|z.2 = 0 ∧ z.1.im < 0}
 
 lemma linear_im_fst : IsLinearMap ℝ (fun z : complexTwoSpace => z.1.im) :=
     ⟨fun _ _ => by simp, fun _ _ => by simp⟩
@@ -83,6 +86,7 @@ lemma HasJunctionModel.exists_connected_thirdSheet (a : HasJunctionModel W χ) :
    ((h i).1.mp u).resolve_left t⟩),
      fun j => regularLocus_sub (s j)⟩
 
+/-- The sheet junction with `first_mem`, `second_mem`, `center_mem`, `sheets`. -/
 structure SheetJunction (χ : ambientSelfMap) (W L : Set complexTwoSpace)
     (x y : complexTwoSpace) : Prop where
  first_mem:x∈L

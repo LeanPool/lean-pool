@@ -90,10 +90,10 @@ public theorem smooth_foliation_chart [CompleteSpace E] [CompleteSpace F]
   constructor
   · rintro a b he
     have ⟨he₁, he₂⟩ := Prod.mk.inj he
-    let z : K := ⟨a-b, show L (a-b) = 0 by rw [map_sub, he₁, sub_self]⟩
+    let z : K := ⟨a - b, show L (a - b) = 0 by rw [map_sub, he₁, sub_self]⟩
     have hz : z = 0 := by
       rw [←hp z]
-      change p (a-b) = 0
+      change p (a - b) = 0
       rw [map_sub, he₂, sub_self]
     exact sub_eq_zero.mp (congrArg Subtype.val hz)
   · rintro ⟨a, b⟩
@@ -207,7 +207,7 @@ public theorem transverse_parameters [CompleteSpace E] [CompleteSpace F]
   change HasFDerivAt (f p) _ x at dx
   rw [dx.fderiv]
   change L (0, a.2 - v.2) = _
-  rw [show ((0 : P), a.2 - v.2) = a-v from Prod.ext (by simp [hu]) rfl, map_sub, hv, sub_zero]
+  rw [show ((0 : P), a.2 - v.2) = a - v from Prod.ext (by simp [hu]) rfl, map_sub, hv, sub_zero]
   exact ha
 
 private theorem finite_extend [FiniteDimensional ℝ P]

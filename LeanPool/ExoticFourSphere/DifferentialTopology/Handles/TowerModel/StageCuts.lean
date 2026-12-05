@@ -26,7 +26,9 @@ open scoped ContDiff
 
 variable {δ ρ : ℝ}
 variable (t : FramedSurface)
+/-- Sends `p r` to `t.outletRotation (p, r)`. -/
 abbrev outletFraming : angleMaps t.sites := fun p r => t.outletRotation (p, r)
+/-- The scaled outlet given by `fun z => (t.outgoingBoundary i).chart ((1-δ) • z.1, z.2)`. -/
 abbrev scaledOutlet (δ : ℝ) (i : t.Outlet) : complexTwoSpace → complexTwoSpace := fun z =>
   (t.outgoingBoundary i).chart ((1-δ) • z.1, z.2)
 variable (s : ValidScales δ ρ)
@@ -48,7 +50,7 @@ lemma scaledOutlet_attachingRegion (d : δ<1) (i : t.Outlet) (x : SquareBoundary
 
  apply congrArg t.chart
  change (_, _) = _
- have m : 0<1-δ := sub_pos.mpr d
+ have m : 0 < 1-δ := sub_pos.mpr d
 
  change (g.1, δ • interpolateSquare (interpolationCoefficient t.sites g.1) (circlePoint g.2))
    = t.sites.outletChart _ _ (t.outletRotation i) ((1-δ) • ((circleEquiv x : unitCircle) : ℂ),
@@ -61,6 +63,7 @@ lemma scaledOutlet_attachingRegion (d : δ<1) (i : t.Outlet) (x : SquareBoundary
  erw [radialDirection_at]
  simp
 
+/-- The stage chart with `regularChart`, `agreesAtBase`. -/
 structure StageChart (t : FramedSurface) (p : TorusParametrization) (s : ValidScales δ ρ)
     (f : t.Outlet → TorusParametrization) where
   regularChart : RegularChart t δ
@@ -138,6 +141,10 @@ end StageChart
 abbrev boundaryImage (t : FramedSurface) (s : ValidScales δ ρ) :=
     boundaryChart t δ '' (stageModel t s).boundarySet
 
+/--
+The untwisted outlets condition
+`∀ i : t.Outlet, (i.2 = TorusFactor.second ∨ u) → t.outletRotation i = 1`.
+-/
 def UntwistedOutlets (t : FramedSurface) (u : Prop) : Prop :=∀ i : t.Outlet,
     (i.2 = TorusFactor.second ∨ u) → t.outletRotation i = 1
 
@@ -185,7 +192,7 @@ lemma radialExpansion_inj (C : HandleSites) : InjOn (radialExpansion C)
  have L := congrArg Norm.norm e
  rw[norm_smul_of_nonneg j.le, norm_smul_of_nonneg (GeometricTopology.ExitCollar.noon_us
    d.2).1.le, norm_ring, norm_ring, mul_one, mul_one] at L
- obtain rfl:m=r:=L
+ obtain rfl:m = r:=L
  obtain rfl := GeometricTopology.injective_circlePoint (smul_right_injective _ j.ne' e)
  rfl
 
@@ -209,6 +216,7 @@ lemma inverse_boundaryChart {x} (h : x ∈ normalDomain t.sites) :
 
 abbrev surfaceCylinder (_ : RegularChart t δ) :=
     lateralSurface t δ ×ˢ GeometricTopology.upperHalfInterval
+/-- Collar map defined by `normalChart t δ ∘ radialExpansion t.sites ∘ Prod.map`. -/
 def collarMap := normalChart t δ ∘ radialExpansion t.sites ∘ Prod.map
   w.surfaceParametrization.extension id
 
@@ -316,6 +324,7 @@ lemma exists_stageCut {u} (d : UntwistedOutlets t u) :
  rw[one_smul]
  exact (c.retract i x _ j).symm
 
+/-- Abbreviation for `scaledOutlet t δ i '' Handles.attachingCircle`. -/
 abbrev attachingCircle (t : FramedSurface) (δ i) := scaledOutlet t δ i '' Handles.attachingCircle
 lemma retract_middle (i) : attachingCircle t δ i ⊆
     (f i) '' GeometricTopology.TorusEmbedding.openFiberTorus := by

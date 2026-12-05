@@ -53,8 +53,8 @@ lemma FingerPath.path_mapsTo_domain (k : FingerPath d p) (m : FingerDomain U V R
 omit [SmoothRetract X] [TopologicalSpace X] in lemma interior_avoids_obstacles {M
   : Set X} (i :∀ t ∈ timeInterval, MeetsOnlyAtEnds p M t) (y : timeParameter) (j
   : y ∈ interiorTimes) : p y.val ∉ M :=
- fun z => (i _ y.prop z).elim (show y.val ≠ 0 from (show 0<y.val from j.1).ne')
-    (show y.val ≠ 1 from (show y.val<1 from j.2).ne)
+ fun z => (i _ y.prop z).elim (show y.val ≠ 0 from (show 0 < y.val from j.1).ne')
+    (show y.val ≠ 1 from (show y.val < 1 from j.2).ne)
 
 /-- A smooth representative of the prescribed chord. -/
 lemma FingerRequest.exists_embedded_path (m : FingerDomain U V R B P T)
@@ -105,9 +105,9 @@ lemma FingerPath.panel_incidence_near_axis (m : FingerDomain U V R B P T)
  obtain rfl : w = 0 := r
  change t ∈ timeInterval at u
  have h : ContinuousAt g (t, 0) := (e _ u).localDiffeoAt.smoothAt.continuousAt
- have a:∀ᶠp:fingerCoordinates in 𝓝 (t,0),(p∈fixedPanel→t=0) ∧ (p∈movingPanel→t=1):=by
+ have a:∀ᶠp:fingerCoordinates in 𝓝 (t,0),(p∈fixedPanel→t = 0) ∧ (p∈movingPanel→t = 1):=by
     simp only[fixedPanel, movingPanel, mem_ofPred_eq]
-    have k (w:ℝ): ∀ᶠp:fingerCoordinates in 𝓝 (t,0), p.1=w→t=w:=by
+    have k (w:ℝ): ∀ᶠp:fingerCoordinates in 𝓝 (t,0), p.1 = w→t = w:=by
        by_cases i : t = w
        · exact .of_forall fun _ _ => i
        exact (continuous_fst.continuousAt.eventually (eventually_ne_nhds i)).mono
@@ -155,7 +155,7 @@ lemma FingerRequest.exists_disjoint_framed_arc (d : FingerRequest U R B)
       (m.thinObstacle.union (l.mono (by decide)))
       (fun e => e.elim (m.firstSubset (d.leftPatch.subset i.1)).2 (fun u => r ⟨u, i.2⟩))
       (fun e => e.elim (m.secondSubset (d.rightPatch.subset j.1)).2 (fun u => t.2 ⟨u, j.2⟩))
- have e : HasDimension X (1+finrank ℝ normalThreeSpace) := by simpa[normalThreeSpace,
+ have e : HasDimension X (1 + finrank ℝ normalThreeSpace) := by simpa[normalThreeSpace,
    coordinatePlane] using m.dimension
  obtain ⟨N, d', g, h', f, u⟩ := h.exists_framed_arc e v k negateOperator_neg
 

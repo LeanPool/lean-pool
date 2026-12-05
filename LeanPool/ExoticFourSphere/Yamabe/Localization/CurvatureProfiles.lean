@@ -55,8 +55,10 @@ lemma bound_of_le (h : SmallEnergy s d ε) {f : E4 → ℝ} (hc : ContinuousOn f
 
 end SmallEnergy
 
+/-- Abbreviation for `ball 0 1`. -/
 abbrev unit : Set E4 := ball 0 1
 
+/-- Zoom defined by `c + r • x`. -/
 def zoom (c : E4) (r : ℝ) (x : E4) := c + r • x
 
 lemma zoom_deriv (c : E4) (r : ℝ) (x : E4) :
@@ -173,7 +175,7 @@ open MeasureTheory Filter Set Metric Topology
 namespace SmallEnergy
 
 lemma localize {X : Type} [TopologicalSpace X] [CompactSpace X]
-    [T2Space X] [MeasurableSpace X] [BorelSpace X]
+ [MeasurableSpace X] [BorelSpace X]
     (μ : Measure X) [IsFiniteMeasure μ]
     {D : X → ℝ} {ε : ℝ}
     (hc : Continuous D) (hn : ∀ x, 0 ≤ D x) (hb : (∫ x, D x ∂μ) ≤ ε)
@@ -228,6 +230,7 @@ lemma leakage_limit (L : ℝ) : Tendsto (leakage L) atTop (𝓝 0) := by
 
 variable {X : Type} [TopologicalSpace X] [MeasurableSpace X]
 
+/-- The density bounds with `sd_cont`, `asd_cont`, `χ_cont`, `χ_bound`, `sd_bound`. -/
 structure DensityBounds (μ : Measure X) (sd asd χ : X → ℝ) (L R : ℝ) : Prop where
   sd_cont : Continuous sd
   asd_cont : Continuous asd
@@ -260,7 +263,6 @@ theorem DensityBounds.smallEnergy {μ : Measure X} [IsFiniteMeasure μ]
     apply SmallEnergy.localize μ (hP.add (h.asd_cont.pow _))
       (fun x => add_nonneg (hP0 x) (sq_nonneg _)) _ hf
       (fun K hK hs => hcv K hK hs _)
-
     simp only [Pi.add_apply]
     rw [integral_add
       (hP.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))

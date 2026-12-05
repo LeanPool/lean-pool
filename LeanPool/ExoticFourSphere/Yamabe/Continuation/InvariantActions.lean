@@ -34,6 +34,7 @@ variable {K G : Type}
   {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {u : E →L[ℝ] E}
 
+/-- The lifted representation with `invol`. -/
 structure LiftedRepresentation (d : CircleQuotient c) (ρ : SmoothRepresentation G E)
     (ρ' : SmoothRepresentation d.H (Fixed u)) : Prop where
   invol : Function.Involutive u

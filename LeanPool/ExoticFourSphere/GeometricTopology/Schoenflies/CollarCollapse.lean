@@ -15,23 +15,27 @@ namespace ExoticFourSphere
 @[expose] public section
 namespace GeometricTopology.Schoenflies
 open Topology Filter Set Function Metric Bornology TopologicalSpace
+/-- Abbreviation for `Ici (0 : ℝ)`. -/
 abbrev Ray := Ici (0 : ℝ)
+/-- Abbreviation for `sphere (0 : E) 1`. -/
 abbrev UnitSphere (E : Type*) [NormedAddCommGroup E] := sphere (0 : E) 1
 noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace RadialCollapse
-variable {r : ℝ} (p : 0 <r)
-def rate (r : ℝ) (t : Ray) : ℝ := (r-t.val)/r
+variable {r : ℝ} (p : 0 < r)
+/-- Rate defined by `(r - t.val)/r`. -/
+def rate (r : ℝ) (t : Ray) : ℝ := (r - t.val)/r
 def inward (r : ℝ) (x : UnitSphere E × Ray) : OnePoint E :=
   OnePoint.some (max 0 (rate r x.2) • x.1.val)
-def outward (r : ℝ) (x : UnitSphere E × Ray) : OnePoint E := if x.2.val<r then
+/-- Outward defined by `if x.2.val < r then`. -/
+def outward (r : ℝ) (x : UnitSphere E × Ray) : OnePoint E := if x.2.val < r then
   OnePoint.some ((rate r x.2)⁻¹ • x.1.val) else OnePoint.infty
 omit [NormedSpace ℝ E] in
 @[simp] theorem norm_eq_one (x : UnitSphere E) : ‖x.val‖= 1 := mem_sphere_zero_iff_norm.mp x.prop
 theorem continuous_inward : Continuous
     (@inward E _ _ r) := by unfold inward rate; refine OnePoint.continuous_coe.comp ?_; fun_prop
 include p
-lemma rate_pos {t : Ray} (e : t.val <r) : 0 < rate r t := div_pos (sub_pos.mpr e) p
+lemma rate_pos {t : Ray} (e : t.val < r) : 0 < rate r t := div_pos (sub_pos.mpr e) p
 lemma rate_le_one (t : Ray) : rate r t ≤ 1 := (div_le_one p).mpr (sub_le_self _ t.prop)
 lemma eq_zero_of_rate_eq_one (t : Ray) (e : 1 = rate r t) : t.val = 0 := by
  rw [rate, eq_div_iff (ne_of_gt p)] at e; linarith
@@ -41,7 +45,7 @@ lemma rate_injective {t t' : Ray} (e : rate r t = rate r t') : t = t' := by
 
 theorem continuous_outward : Continuous (@outward E _ _ r) := by
  apply continuous_iff_continuousAt.mpr; intro z
- by_cases h : z.2.val<r
+ by_cases h : z.2.val < r
  · apply ContinuousAt.congr_of_eventuallyEq (f := fun z : UnitSphere E × Ray =>
      OnePoint.some ((rate r z.2)⁻¹ • z.1.val))
    · apply OnePoint.continuous_coe.continuousAt.comp
@@ -58,7 +62,7 @@ theorem continuous_outward : Continuous (@outward E _ _ r) := by
  apply OnePoint.hasBasis_nhds_infty.ge_iff.mpr
  intro K v
  obtain ⟨R, e⟩ := (Metric.isBounded_iff_subset_closedBall 0).1 v.2.isBounded
- let d := max 1 (R+1)
+ let d := max 1 (R + 1)
  have b : 0 < d := lt_of_lt_of_le zero_lt_one (le_max_left ..)
  have u : R < d := lt_of_lt_of_le (lt_add_one _) (le_max_right ..)
  have t : rate r z.2 < (1/d) := lt_of_le_of_lt
@@ -75,7 +79,7 @@ theorem continuous_outward : Continuous (@outward E _ _ r) := by
    have q := mem_closedBall_zero_iff.mp (e k)
    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by exact inv_pos.mpr (rate_pos p H)),
      norm_eq_one, mul_one] at q
-   change rate r x.2<1/d at hx
+   change rate r x.2 < 1/d at hx
    have I : d<(rate r x.2)⁻¹ := by
      rw [← one_div, lt_div_iff₀ (rate_pos p H), mul_comm]
      exact (lt_div_iff₀ b).mp hx
@@ -98,18 +102,18 @@ theorem constant_tail_outward (x : UnitSphere E × Ray) (h : r ≤ x.2.val) :
 
 omit p in
 theorem formula_outward (x : UnitSphere E × Ray) (e : outward r x ≠ OnePoint.infty) :
-  outward r x = OnePoint.some ((rate r x.2)⁻¹ • x.1.val) ∧ x.2.val<r := by
- by_cases h : x.2.val<r; exact ⟨ite_eq_left h, h⟩
+  outward r x = OnePoint.some ((rate r x.2)⁻¹ • x.1.val) ∧ x.2.val < r := by
+ by_cases h : x.2.val < r; exact ⟨ite_eq_left h, h⟩
  exact (e (constant_tail_outward x (not_lt.mp h))).elim
 
 theorem formula_inward (x : UnitSphere E × Ray) (e : inward r x ≠ OnePoint.some (0 : E)) :
-  inward r x = OnePoint.some (rate r x.2 • x.1.val) ∧ x.2.val<r := by
- by_cases h : x.2.val<r
+  inward r x = OnePoint.some (rate r x.2 • x.1.val) ∧ x.2.val < r := by
+ by_cases h : x.2.val < r
  · refine ⟨?_, h⟩; unfold inward; rw [max_eq_right (rate_pos p h).le]
  exact (e (constant_tail_inward p x (not_lt.mp h))).elim
 
 omit p in
-theorem polar_unique {x y : UnitSphere E} {a b : ℝ} (ha : 0 <a) (hb : 0 <b)
+theorem polar_unique {x y : UnitSphere E} {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
     (k : a • x.val = b • y.val) :
     a = b ∧ x = y := by
  have s := congrArg norm k
@@ -154,11 +158,11 @@ theorem overlap {x y : UnitSphere E × Ray} (e : outward r x = inward r y) :
  exact ⟨_, Prod.ext k (Subtype.ext (eq_zero_of_rate_eq_one p _ j.symm)),
    Prod.ext rfl (Subtype.ext (eq_zero_of_rate_eq_one p _ s.symm))⟩
 
-def direction {x : E} (h : 0 <‖x‖) : UnitSphere E :=
+def direction {x : E} (h : 0 < ‖x‖) : UnitSphere E :=
  ⟨‖x‖⁻¹ • x, mem_sphere_zero_iff_norm.mpr (by rw [norm_smul, Real.norm_eq_abs,
    abs_of_nonneg (by positivity), inv_mul_cancel₀ h.ne'])⟩
 omit p in
-theorem norm_smul_direction {x : E} (h : 0 <‖x‖) : ‖x‖ • (direction h).val = x := by
+theorem norm_smul_direction {x : E} (h : 0 < ‖x‖) : ‖x‖ • (direction h).val = x := by
  rw [direction, smul_smul, mul_inv_cancel₀ h.ne', one_smul]
 
 theorem inward_or_outward [Nonempty (UnitSphere E)] (v : OnePoint E) :
@@ -175,7 +179,7 @@ theorem inward_or_outward [Nonempty (UnitSphere E)] (v : OnePoint E) :
      let t := 1-‖x‖
      let y : UnitSphere E × Ray := (direction u, ⟨r*t, mul_nonneg p.le (sub_nonneg.mpr q)⟩)
      refine ⟨y,?_⟩
-     have : rate r y.2 =‖x‖ := by change (r-r*(1-‖x‖))/r = _; field_simp; ring
+     have : rate r y.2 =‖x‖ := by change (r - r*(1-‖x‖))/r = _; field_simp; ring
      rw [inward, this, max_eq_right u.le, show y.1 = direction u from rfl, norm_smul_direction]
    let u := zero_lt_one.trans q
    let t := 1-‖x‖⁻¹
@@ -184,9 +188,9 @@ theorem inward_or_outward [Nonempty (UnitSphere E)] (v : OnePoint E) :
      simpa [← one_div] using one_div_lt_one_div_of_lt (zero_lt_one (α := ℝ)) q
    let y : UnitSphere E × Ray := (direction u, ⟨r*t, (mul_pos p w).le⟩)
    refine Or.inl ⟨y,?_⟩
-   have : rate r y.2 =‖x‖⁻¹ := by change (r-r*(1-‖x‖⁻¹))/r = _; field_simp; ring
-   have b : y.2.val<r := by
-     change r*t<r
+   have : rate r y.2 =‖x‖⁻¹ := by change (r - r*(1-‖x‖⁻¹))/r = _; field_simp; ring
+   have b : y.2.val < r := by
+     change r*t < r
      exact mul_lt_of_lt_one_right p (sub_lt_self _ (by positivity))
    rw [outward, ite_eq_left b, this, inv_inv, show y.1 = direction u from rfl, norm_smul_direction]
 end RadialCollapse

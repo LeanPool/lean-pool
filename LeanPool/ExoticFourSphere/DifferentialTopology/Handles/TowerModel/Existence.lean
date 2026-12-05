@@ -29,7 +29,7 @@ variable {U V : Set complexTwoSpace} {p : TorusParametrization} {n : ℕ}
 
 lemma exists_rescaled_root (v : p.AdmissibleRegion U) (o : IsOpen V) (h
   : p '' attachingCircle ⊆ V) :
- ∀ᶠs:ℝ in 𝓝[>] 0,∀(a:0<s)(b:s≤1),(p.scale s a b).AdmissibleRegion (U∩V):=by
+ ∀ᶠs:ℝ in 𝓝[>] 0,∀(a:0 < s)(b:s ≤ 1),(p.scale s a b).AdmissibleRegion (U∩V):=by
  have q:∀ᶠx in 𝓝ˢ attachingCircle,p x∈U∩V ↔ ‖x.1‖<1:= by
    apply eventually_nhdsSet_iff_forall.mpr
    intro x b
@@ -57,7 +57,7 @@ theorem exists_scaled_realization (fern : CompressionCriterion) (n) (v : p.Admis
     (f : SupportsTower.condition p U) :
    ∃ (x : Tower), x.Admissible ∧ x.interiorSupport ⊆ U ∧ (∃ d, x.HasLevels (paddedPattern d)) ∧
      AgreesOnCollar p x.attachingBoundary.chart ∧
-   ∃ (hi : ℝ) (h : 0<hi) (q : hi ≤ 1), Nonempty (StageRealization (p.scale hi h q) U x.support
+   ∃ (hi : ℝ) (h : 0 < hi) (q : hi ≤ 1), Nonempty (StageRealization (p.scale hi h q) U x.support
      n) := by
  obtain ⟨x, b, u, l, ps, g⟩ := f
  obtain ⟨d, r⟩ := exists_pattern_realizing_depth n

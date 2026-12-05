@@ -46,6 +46,7 @@ lemma Axial.congr {F F' : B → ℝ} {z : B} {w rhs : ℝ} (h : Axial F z w rhs)
   rw [he.fderiv_eq]
   exact h.2
 
+/-- The rect speed condition `∀ z ∈ s, Axial F z (z.1 - l) (A * E z)`. -/
 def RectSpeed (s : Set B) (l A : ℝ) (F E : B → ℝ) : Prop :=
   ∀ z ∈ s, Axial F z (z.1 - l) (A * E z)
 
@@ -60,7 +61,7 @@ lemma rectangle {l r d u A : ℝ} (hx : l < r) (hy : d < u)
   have heq : volume.restrict (I ×ˢ J) = μ.prod ν := (Measure.prod_restrict _ _).symm
   change HasPoincare (volume.restrict (I ×ˢ J)) _
   rw [heq]
-  let S := Ioo ((l+r)/2) r
+  let S := Ioo ((l + r)/2) r
   have sub : S ⊆ I := Ioo_subset_Ioo (by linarith only [hx]) le_rfl
   have hc : 0 < μ.real S := by
     rw [Measure.real, show μ = volume.restrict I from rfl,
@@ -92,7 +93,7 @@ lemma rectangle {l r d u A : ℝ} (hx : l < r) (hy : d < u)
         ((hasDerivAt_const y x).prodMk (hasDerivAt_id' y))
     refine ⟨hd.differentiableAt, ?_⟩
     rw [hd.deriv]
-    have hle : |(y-d)/4| ≤ x-l := by
+    have hle : |(y - d)/4| ≤ x - l := by
       rw [abs_le]
       constructor <;> linarith only [aspect, hx'.1, hy'.1, hy'.2]
     have bound := (h.shrink hle).2 (0,1) (.inr rfl)

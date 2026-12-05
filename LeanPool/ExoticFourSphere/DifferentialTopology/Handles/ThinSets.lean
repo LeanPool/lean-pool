@@ -22,17 +22,18 @@ variable {X : Type}
  [TopologicalSpace X] [SmoothRetract X]
 variable {U V : Set X} {x : X}
 
+/-- The defining submersion with `smoothAt`, `surjectiveDifferential`, `zero`, `exterior_iff`. -/
 structure DefiningSubmersion (U : Set X) (μ : X → coordinatePlane) (x : X) : Prop where
  smoothAt : SmoothAt μ x
  surjectiveDifferential : SurjectiveDifferential μ x
  zero : μ x = 0
- exterior_iff : ∀ᶠ y in 𝓝 x, y∉U ↔ μ y=0
+ exterior_iff : ∀ᶠ y in 𝓝 x, y∉U ↔ μ y = 0
 
 lemma localDim_coordinatePlane (x : coordinatePlane) :
     localDim x = 2 := by rw[localDim_split, localDim_eq_finrank, localDim_eq_finrank, finrank_self]
 
 def ParametrizedCodimTwo (U : Set X) (p : ParametrizedMap X) (x : X) : Prop :=
- ∃ a:p.source,p.map a=x∧2+localDim a=localDim x ∧ SmoothAt p.map a ∧ ∀ᶠv in 𝓝 a, p.map v∉U
+ ∃ a:p.source,p.map a = x∧2 + localDim a = localDim x ∧ SmoothAt p.map a ∧ ∀ᶠv in 𝓝 a, p.map v∉U
 
 variable {μ : X → coordinatePlane}
 
@@ -58,12 +59,13 @@ lemma DefiningSubmersion.locally_parametrized (h : DefiningSubmersion U μ x) :
    j.eventually d.leftInverseNear] with v c z
  exact c.mpr (congr_arg Prod.fst z)
 
+/-- The thin difference with `innerOpen`, `outerOpen`, `subset`, `regularPart`, `thinRemainder`. -/
 structure ThinDifference (U V G : Set X) : Prop where
  innerOpen : IsOpen U
  outerOpen : IsOpen V
  subset : U ⊆ V
  regularPart :∀ x ∈ V\U, x ∈ G →∃ μ, DefiningSubmersion U μ x
- thinRemainder : ∃ n, CountablyParametrized n ((V \ U) \ G) ∧ ∀ x ∈ (V \ U) \ G, 2+n<localDim x
+ thinRemainder : ∃ n, CountablyParametrized n ((V \ U) \ G) ∧ ∀ x ∈ (V \ U) \ G, 2 + n < localDim x
 
 variable {R : Set X}
 
@@ -87,6 +89,7 @@ lemma ThinDifference.exists_countable_parametrizations (a : ThinDifference U V R
    obtain ⟨u, z, w⟩ := mem_iUnion₂.mp (d ⟨v, r⟩)
    exact ⟨_, mem_image_of_mem p z, w v.2⟩
 
+/-- The transverse puncture with `smoothAt`, `hasDefiningFunction`, `transverse`. -/
 structure TransversePuncture (U : Set X) (f : coordinatePlane → X) (z : coordinatePlane)
   : Prop where
  smoothAt : SmoothAt f z
@@ -97,7 +100,7 @@ variable {f : coordinatePlane → X} {z : coordinatePlane}
 
 lemma ParametrizedCodimTwo.pierce {p : ParametrizedMap X} (u :∃ μ, DefiningSubmersion U μ (f z))
     (b : ParametrizedCodimTwo U p (f z))
-    (m :∀ t : p.source, SmoothAt p.map t → localDim z+localDim t ≤ localDim (f z) → f z
+    (m :∀ t : p.source, SmoothAt p.map t → localDim z + localDim t ≤ localDim (f z) → f z
       = p.map t → TransverseAt f p.map z t) :
     TransversePuncture U f z := by
     obtain ⟨t, r, h, a, c⟩ := b
@@ -112,7 +115,7 @@ lemma ParametrizedCodimTwo.pierce {p : ParametrizedMap X} (u :∃ μ, DefiningSu
       (B.smoothLeft.thenComp j.smoothAt) (by rw [localDim_coordinatePlane,
       localDim_coordinatePlane])).2 i⟩, i⟩
 
-lemma TransversePuncture.isolated (a:TransversePuncture U f z): ∀ᶠy in 𝓝 z, f y∉U→y=z:=by
+lemma TransversePuncture.isolated (a:TransversePuncture U f z): ∀ᶠy in 𝓝 z, f y∉U→y = z:=by
  obtain ⟨μ, u⟩ := a.hasDefiningFunction
  obtain ⟨T, l, j⟩ := (a.transverse _ u).toImmersionAt.inj
  filter_upwards[l, a.smoothAt.continuousAt.eventually u.exterior_iff] with y r s w

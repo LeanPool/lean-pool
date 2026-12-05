@@ -35,8 +35,8 @@ private theorem freq_top : Tendsto (fun k : K => ∑ i, (freq k (Hexagonal.e i))
   apply tendsto_atTop.2
   intro b
   filter_upwards [tendsto_norm_cocompact_atTop.eventually
-    (eventually_ge_atTop (C * (1+b)))] with k hk
-  have hm : 1+b ≤ mu k :=
+    (eventually_ge_atTop (C * (1 + b)))] with k hk
+  have hm : 1 + b ≤ mu k :=
     le_of_mul_le_mul_left (hk.trans ((le_add_of_nonneg_left zero_le_one).trans (hc k))) hC
   have hsq : mu k ≤ (mu k)^2 := by
     rw [sq]; exact le_mul_of_one_le_right (mu_pos k).le (one_le_mu k)

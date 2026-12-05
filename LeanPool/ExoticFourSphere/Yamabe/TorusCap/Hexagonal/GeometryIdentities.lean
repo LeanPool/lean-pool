@@ -24,8 +24,9 @@ namespace Yamabe.TorusCap.Hexagonal
 open Fredholm Manifolds Monopole
 open scoped Yamabe.NormedInstances
 
+/-- The geometry identities with `orient`. -/
 structure GeometryIdentities : Prop where
-  frame_pos (z) : ((Orientation.prod Orientation.real threeTorusOrientation) z).Pos
+  positiveFrame (z) : ((Orientation.prod Orientation.real threeTorusOrientation) z).Pos
     (LinearOrientation.coordinateOrientation 4) (frame z)
   orient : Solder.orient frame = Orientation.prod Orientation.real threeTorusOrientation
   goodVB {n} : Solder.Regular 1 n frame

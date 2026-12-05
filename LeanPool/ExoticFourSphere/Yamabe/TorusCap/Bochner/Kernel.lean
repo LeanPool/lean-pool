@@ -187,7 +187,7 @@ private theorem tilt_DiskBundle (p : Slope) (t : TorusAngles) :
 
 public theorem capKer_packConfiguration (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
     (hr : t.res = ∅)
-    (x : ((P).push fullSymbol.ρ).SobolevSections (gaugeOrder+1))
+    (x : ((P).push fullSymbol.ρ).SobolevSections (gaugeOrder + 1))
     (hx : fullSymbol.sobolevOperator gaugeOrder θ P K x = 0)
     (hb :
       let u := configurationTrace _ (((F).push fullSymbol.ρ).boundaryTrace I _ x)
@@ -214,7 +214,7 @@ public theorem capKer_packConfiguration (ht : DiagonalTorus.gauge t.diag ^ p.nat
     (hc _).1 (hc _).2.1 _ (hv 0) (FullTrace.primal_axial hr hb.2.2 (hz hd))))
 
 public theorem capKer_packEquation (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
-    (x : ((P).push fullSymbol.τ).SobolevSections (gaugeOrder+1))
+    (x : ((P).push fullSymbol.τ).SobolevSections (gaugeOrder + 1))
     (hx : fullSymbol.oppositeSobolev gaugeOrder θ P K x = 0)
     (hb :
       let u := equationTrace _ (((F).push fullSymbol.τ).boundaryTrace I _ x)
@@ -287,8 +287,8 @@ theorem ker_left {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q :
     (h : CollarCompatible t B q) (hc : t.Covers) (hs : t.side = .neg) (ha
       : B.bundle.adjointGaugeBundle.SmoothConnection ⊤ A)
     (m : ℕ) [HighOrder m]
-    (x : (B.bundle.push fullSymbol.ρ).SobolevSections (m+1))
-    (y : (B.bundle.push fullSymbol.τ).SobolevSections (m+1))
+    (x : (B.bundle.push fullSymbol.ρ).SobolevSections (m + 1))
+    (y : (B.bundle.push fullSymbol.τ).SobolevSections (m + 1))
     (hx : fullSymbol.sobolevOperator m q.solderForm B.bundle (joinedConnection B.bundle
       q.solderForm A) x = (B.bundle.push fullSymbol.τ).lower _ _ y)
     (hy : fullSymbol.oppositeSobolev m q.solderForm B.bundle (joinedConnection B.bundle
@@ -309,7 +309,7 @@ local notation "P" => (1 : Bundle DiskBundle SpinGaugeGroup)
 /-- Cigar primal kernel vanishing. -/
 theorem capKer_packConfiguration (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
     (hr : t.res = ∅)
-    (x : ((P).push fullSymbol.ρ).SobolevSections (gaugeOrder+1))
+    (x : ((P).push fullSymbol.ρ).SobolevSections (gaugeOrder + 1))
     (hx :
       let θ := (DiskBundle.equation p).solderForm
       fullSymbol.sobolevOperator gaugeOrder θ P (joinedConnection P θ
@@ -325,7 +325,7 @@ theorem capKer_packConfiguration (ht : DiagonalTorus.gauge t.diag ^ p.nat = Gaug
 
 /-- Cigar dual kernel vanishing. -/
 theorem capKer_packEquation (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
-    (y : ((P).push fullSymbol.τ).SobolevSections (gaugeOrder+1))
+    (y : ((P).push fullSymbol.τ).SobolevSections (gaugeOrder + 1))
     (hy :
       let θ := (DiskBundle.equation p).solderForm
       fullSymbol.oppositeSobolev gaugeOrder θ P (joinedConnection P θ

@@ -28,7 +28,7 @@ variable {G : Type} [Group G] [TopologicalSpace G] [Space G]
 
 private theorem rep_of_clm {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (A : G → E →L[ℝ] E)
-    (hA : Smooth ⊤ A) (h1 : ∀ x, A 1 x = x) (hm : ∀ g h x, A (g*h) x = A g (A h x)) :
+    (hA : Smooth ⊤ A) (h1 : ∀ x, A 1 x = x) (hm : ∀ g h x, A (g * h) x = A g (A h x)) :
     ∃ ρ : SmoothRepresentation G E, ∀ g x, ρ.lin g x = A g x := by
   let e (g : G) : E ≃L[ℝ] E := {
     toLinearMap := (A g).toLinearMap
@@ -47,7 +47,7 @@ private theorem rep_of_clm {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [LieGroup G]
 
 theorem lift_rep (R : G → Tor3 → TangentialFiber → TangentialFiber)
-    (h1 : ∀ y v, R 1 y v = v) (hm : ∀ g h y v, R (g*h) y v = R g y (R h y v))
+    (h1 : ∀ y v, R 1 y v = v) (hm : ∀ g h y v, R (g * h) y v = R g y (R h y v))
     (T : G → GaugeOrderTrace (TangentialFiber →L[ℝ] TangentialFiber)) (hT : Smooth ⊤ T)
     (he : ∀ g y v, (T g).eval y v = R g y v) :
     ∃ ρ : SmoothRepresentation G TangentialTrace, ρ.CompactDerivative ∧ ∀ g u y, ρ.lin g u y

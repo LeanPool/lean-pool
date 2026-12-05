@@ -48,6 +48,7 @@ lemma log_def (R : SO4) :
 /-- Positive component of an infinitesimal rotation. -/
 def posProj : Lie SO4 →L[ℝ] ImaginaryQuaternion := .fst ℝ _ _
 
+/-- Neg proj defined by `.snd ℝ _ _`. -/
 def negProj : Lie SO4 →L[ℝ] ImaginaryQuaternion := .snd ℝ _ _
 
 @[simp] lemma posProj_apply (x : Lie SO4) : posProj x = x.1 := rfl

@@ -57,7 +57,7 @@ lemma schedule {X M : Type*} [TopologicalSpace X] [Nonempty M]
     (hnn : ∀ m p, 0 ≤ step m p)
     (hm : ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ s, ∃ m, 0 < step m p) :
     ∃ sched : ℕ → M, ∀ x ∈ s, ∀ a : ℕ → ℝ, a 0 = 0 →
-      (∀ n, a (n+1) = a n + step (sched n) (a n, x)) →
+      (∀ n, a (n + 1) = a n + step (sched n) (a n, x)) →
       ∃ n, 1 < a n := by
   obtain ⟨f, hf⟩ := (lindelof_prod isCompact_Icc hs).indexed_countable_subcover
     (fun m => {p | 0 < step m p}) (fun m => isOpen_lt continuous_const (hc m))
@@ -77,9 +77,9 @@ lemma schedule {X M : Type*} [TopologicalSpace X] [Nonempty M]
   have alimk : Tendsto (Nat.pair k) atTop atTop :=
     tendsto_atTop_mono (Nat.right_le_pair k) tendsto_id
   have ap : Tendsto (fun n => a (Nat.pair k n)) atTop (𝓝 r) := alim.comp alimk
-  have ap' : Tendsto (fun n => a (Nat.pair k n+1)) atTop (𝓝 r) :=
+  have ap' : Tendsto (fun n => a (Nat.pair k n + 1)) atTop (𝓝 r) :=
     alim.comp ((tendsto_add_atTop_nat 1).comp alimk)
-  have ap'' : Tendsto (fun n => a (Nat.pair k n+1)) atTop
+  have ap'' : Tendsto (fun n => a (Nat.pair k n + 1)) atTop
       (𝓝 (r + step (f k) (r, x))) := by
     refine (ap.add (((hc (f k)).tendsto (r, x)).comp
       (ap.prodMk_nhds tendsto_const_nhds))).congr ?_

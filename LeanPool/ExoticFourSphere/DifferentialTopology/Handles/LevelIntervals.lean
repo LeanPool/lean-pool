@@ -32,13 +32,16 @@ omit [TopologicalSpace X] [SmoothRetract X] in
 lemma ascent (f : X → ℝ) (r : a ≤ b) : levelSet f b ⊆ levelBand f a b :=
   fun _ h => mem_ofPred.mpr ⟨r.trans (mem_ofPred.mp h).ge, (mem_ofPred.mp h).le⟩
 
+/-- Abbreviation for `inclusion (descent f r)`. -/
 abbrev lowerInclusion (f : X → ℝ) (r : a ≤ b) := inclusion (descent f r)
+/-- Abbreviation for `inclusion (ascent f r)`. -/
 abbrev upperInclusion (f : X → ℝ) (r : a ≤ b) := inclusion (ascent f r)
 
 omit [SmoothRetract X] in
 lemma ContinuousInjection.sub {K L : Set X} (s : K ⊆ L) : ContinuousInjection (inclusion s) :=
    (ContinuousInjection.subtype _).codRestrict _
 
+/-- The level trace used in `Handles`, with type `Trace (levelSet f a) (levelSet f b)`. -/
 def levelTrace (f : X → ℝ) [MorseData f] (r : a ≤ b) : Trace (levelSet f a) (levelSet f b) :=
   (ContinuousInjection.sub (descent f r)).trace (ContinuousInjection.sub (ascent f r))
 
@@ -84,7 +87,7 @@ lemma sorted_of_local_presentations
     (v : ∀ s ∈ Icc a b, Nonempty (levelSet f s))
     (near : ∀ e ∈ Icc a b, RegularValue f e →
          ∀ᶠ z in 𝓝 (e,e), SortedLevelTrace f z.1 z.2)
-    (about : ∀ e ∈ Icc a b, ∀ᶠ t in 𝓝 (0:ℝ), SortedLevelTrace f (e-t) (e+t)) :
+    (about : ∀ e ∈ Icc a b, ∀ᶠ t in 𝓝 (0:ℝ), SortedLevelTrace f (e - t) (e + t)) :
  SortedTrace (levelTrace f l.le) := by
  have : Nonempty (levelSet f a) := v a (left_mem_Icc.mpr l.le)
  let S := {s ∈ Icc a b | ∃ _ : RegularLevel f s, a = s ∨ ∃ r : a ≤ s, SortedTrace (levelTrace f r)}
@@ -131,13 +134,13 @@ lemma sorted_of_local_presentations
       ((tendsto_const_nhds.prodMk_nhds tendsto_id).eventually
        (near e ie g.2.choose.regular)))).exists
    exact void r (advance _ g t (k r).1 (k r).2 a r.le)
- have t : Tendsto (fun s => e-s) (𝓝 e) (𝓝 0) := sub_self e ▸ tendsto_const_nhds.sub tendsto_id
+ have t : Tendsto (fun s => e - s) (𝓝 e) (𝓝 0) := sub_self e ▸ tendsto_const_nhds.sub tendsto_id
  obtain ⟨s, m, j, k⟩ := (thick.and_eventually ((t.eventually (about e ie)).and
      (((show
        Tendsto (fun s => e + (e - s)) (𝓝 e) (𝓝 e) by simpa using t.const_add e)).eventually
          i))).exists
  have q : s < e := lt_of_le_of_ne (le_csSup w m) fun p => g (p ▸ m)
- have r : e < e + (e-s) := by linarith
+ have r : e < e + (e - s) := by linarith
  simp only [sub_sub_cancel] at j
  exact void r (advance _ m _ (k r).1 (k r).2 j (by linarith))
 

@@ -29,9 +29,11 @@ variable {P Q : Type}
  [NormedAddCommGroup P] [InnerProductSpace ℝ P] [FiniteDimensional ℝ P]
  [NormedAddCommGroup Q] [InnerProductSpace ℝ Q] [FiniteDimensional ℝ Q]
 
+/-- The upper thickening is `(((w z.1).1, z.2), (w z.1).2)`. -/
 def upperThickening (w : unitDisk P → diskCylinder P) (z : handleBlock P Q) : thickenedBlock P Q :=
   (((w z.1).1, z.2), (w z.1).2)
 
+/-- The lower thickening is `((z.1, (w z.2).1), (w z.2).2)`. -/
 def lowerThickening (w : unitDisk Q → diskCylinder Q) (z : handleBlock P Q) : thickenedBlock P Q :=
   ((z.1, (w z.2).1), (w z.2).2)
 
@@ -134,6 +136,9 @@ variable {P Q : Type}
  [NormedAddCommGroup P] [InnerProductSpace ℝ P] [FiniteDimensional ℝ P]
  [NormedAddCommGroup Q] [InnerProductSpace ℝ Q] [FiniteDimensional ℝ Q]
 
+/--
+The lower cover with `continuousInjection`, `lowerCover`, `upperCover`, `lower_eq`, `upper_eq`.
+-/
 structure LowerCover (x : X → A) (y : M → A) (p : I × thickenedBlock P Q → A) : Prop where
   continuousInjection : ContinuousInjection x
   lowerCover : JointlySurjective x p
@@ -141,6 +146,9 @@ structure LowerCover (x : X → A) (y : M → A) (p : I × thickenedBlock P Q �
   lower_eq : ∀ i z, p (i, z) ∈ range x ↔ z.1.1 ∈ range sphereToDisk
   upper_eq : ∀ i z, p (i, z) ∈ range y ↔ z.1.2 ∈ range sphereToDisk ∨ isEndpoint z.2
 
+/--
+The upper cover with `continuousInjection`, `lowerCover`, `upperCover`, `lower_eq`, `upper_eq`.
+-/
 structure UpperCover (x : Y → B) (y : M → B) (p : I × thickenedBlock P Q → B) : Prop where
   continuousInjection : ContinuousInjection x
   lowerCover : JointlySurjective x p

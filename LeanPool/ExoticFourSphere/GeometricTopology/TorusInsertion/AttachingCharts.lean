@@ -24,8 +24,11 @@ open TorusEmbedding (circleEquiv)
 open SquareCircle
 open ModelTori
 
+/-- Abbreviation for `twoTorus×SquareBoundary`. -/
 abbrev modelSpace := twoTorus×SquareBoundary
+/-- Abbreviation for `Option TorusFactor`. -/
 abbrev attachmentIndex := Option TorusFactor
+/-- Angle coordinates defined by `(circleParam (1/2+z.1/8), circleParam (1/2+z.2/8))`. -/
 def angleCoordinates (z : Plane) : twoTorus := (circleParam (1/2+z.1/8), circleParam (1/2+z.2/8))
 def offset : TorusFactor → ℝ
  | .first => 1/4
@@ -33,23 +36,25 @@ def offset : TorusFactor → ℝ
 def attachingChart : attachmentIndex → OpenSolidTorus → modelSpace
  | .none, x => (angleCoordinates x.1, x.2)
  | .some r, x => (r.permute (circleEquiv x.2, circleParam (-x.1.2/8)),
-   boundaryEquivCircle.symm (circleParam (offset r+x.1.1/8)))
+   boundaryEquivCircle.symm (circleParam (offset r + x.1.1/8)))
 
+/-- Angle change defined by `circleEquiv.trans boundaryEquivCircle.symm`. -/
 def angleChange : CircleHomeomorphism := circleEquiv.trans boundaryEquivCircle.symm
 def squarePoint (x : DifferentialTopology.unitCircle) : Plane :=
     circlePoint (boundaryEquivCircle.symm x)
+/-- The to cube coordinates is `((squarePoint x.1.1, squarePoint x.1.2), circlePoint x.2)`. -/
 def toCubeCoordinates (x : modelSpace) : planeTriple :=
     ((squarePoint x.1.1, squarePoint x.1.2), circlePoint x.2)
 lemma parametrize_boundary {x : Plane} {s : SquareBoundary} (e : circlePoint s = x)
     (v : DifferentialTopology.unitCircle) (f : boundaryEquivCircle s = v) : squarePoint v = x :=
   by rw [←f, squarePoint, boundaryEquivCircle.symm_apply_apply, e]
-lemma parametrize_bottom {x : ℝ} (e : x ∈ Icc (-1) 1) : squarePoint (circleParam (1/4+x/8)) =
+lemma parametrize_bottom {x : ℝ} (e : x ∈ Icc (-1) 1) : squarePoint (circleParam (1/4 + x/8)) =
     (x,-1) := parametrize_boundary (squarePath_bottom e).2 _ (boundaryEquivCircle_bottom e
       (squarePath_bottom e).2)
-lemma parametrize_right {x : ℝ} (e : x ∈ Icc (-1) 1) : squarePoint (circleParam (1/2+x/8)) =
+lemma parametrize_right {x : ℝ} (e : x ∈ Icc (-1) 1) : squarePoint (circleParam (1/2 + x/8)) =
     (1, x) := parametrize_boundary (squarePath_right e).2 _ (boundaryEquivCircle_right e
       (squarePath_right e).2)
-lemma parametrize_top {x : ℝ} (e : x ∈ Icc (-1) 1) : squarePoint (circleParam (3/4-x/8)) =
+lemma parametrize_top {x : ℝ} (e : x ∈ Icc (-1) 1) : squarePoint (circleParam (3/4 - x/8)) =
     (x, 1) := parametrize_boundary (squarePath_top e).2 _ (boundaryEquivCircle_top e
       (squarePath_top e).2)
 lemma parametrize_left {x : ℝ} (e : x ∈ Icc (-1) 1) : squarePoint (circleParam (-x/8)) =
@@ -76,7 +81,7 @@ lemma chart_r {z : Plane} (x : SquareBoundary) (r : TorusFactor) (h :‖z‖ ≤
    TorusFactor.permute_b, id_eq]
  · rw [parametrize_left u.2, show circlePoint (boundaryEquivCircle.symm _)
    = _ from parametrize_bottom u.1]; rfl
- erw [parametrize_left u.2, show 3/4+z.1/8 = 3/4- -z.1/8 by ring,
+ erw [parametrize_left u.2, show 3/4 + z.1/8 = 3/4- -z.1/8 by ring,
     show circlePoint (boundaryEquivCircle.symm _) = _ from parametrize_top (x :=
       -z.1) (by rcases u.1; constructor<;>linarith)]
  rfl
@@ -99,15 +104,20 @@ lemma toCubeCoordinates_onto : toCubeCoordinates '' univ = tripleTorus.s := by
   := by unfold toCubeCoordinates squarePoint; fun_prop
 
 -- physical
+/-- Chart radius defined by `3/2`. -/
 def chartRadius : ℝ := 3/2
+/-- Closed cylinder defined by `closedBall 0 r ×ˢ univ`. -/
 def closedCylinder (r : ℝ) : Set OpenSolidTorus := closedBall 0 r ×ˢ univ
+/-- Open cylinder defined by `ball 0 r ×ˢ univ`. -/
 def openCylinder (r : ℝ) : Set OpenSolidTorus := ball 0 r ×ˢ univ
 lemma isCompact_closedSlot (r : ℝ) : IsCompact (closedCylinder r) :=
     (isCompact_closedBall ..).prod isCompact_univ
 @[simp] lemma mem_closedSlot (r x) : x ∈ closedCylinder r ↔ ‖x.1‖ ≤ r := by simp [closedCylinder]
 @[simp] lemma mem_openSlot (r x) : x ∈ openCylinder r ↔ ‖x.1‖<r := by simp[openCylinder]
 
+/-- Abbreviation for `closedCylinder chartRadius`. -/
 abbrev chartClosure := closedCylinder chartRadius
+/-- Abbreviation for `openCylinder chartRadius`. -/
 abbrev chartInterior := openCylinder chartRadius
 lemma into_wide : closedCylinder 1 ⊆ chartClosure :=
     prod_mono_left (closedBall_subset_closedBall (by norm_num [chartRadius]))
@@ -146,11 +156,11 @@ lemma apart_none (r) : Disjoint (attachingChart none '' chartClosure)
  obtain ⟨-, ⟨z0, z1⟩⟩ := coordinate_bounds k
  cases r
  · have e1 := congr_arg (fun g => g.1.2) e
-   have := (circleParam_eq_of_close (show |-z/8-(1/2+y/8)|<1 from abs_lt.mpr (by
+   have := (circleParam_eq_of_close (show |-z/8-(1/2 + y/8)|<1 from abs_lt.mpr (by
      constructor<;>linarith))).mp e1
    linarith
  have e1 := congr_arg (fun g => g.1.1) e
- have := (circleParam_eq_of_close (show |-z/8-(1/2+x/8)|<1 from abs_lt.mpr (by
+ have := (circleParam_eq_of_close (show |-z/8-(1/2 + x/8)|<1 from abs_lt.mpr (by
    constructor<;>linarith))).mp e1
  linarith
 
@@ -158,7 +168,7 @@ lemma apart_arms : Disjoint (attachingChart (some .first) '' chartClosure)
     (attachingChart (some .second) '' chartClosure) := by
  rw[disjoint_left]
  rintro _ ⟨⟨⟨x, y⟩, u⟩, h, rfl⟩ ⟨⟨⟨a, b⟩, v⟩, k, e⟩
- have e1 : circleParam (3/4+a/8) = circleParam (1/4+x/8) := boundaryEquivCircle.symm.injective
+ have e1 : circleParam (3/4 + a/8) = circleParam (1/4 + x/8) := boundaryEquivCircle.symm.injective
    (congrArg Prod.snd e)
  obtain ⟨x0, x1⟩ := (coordinate_bounds h).1
  obtain ⟨a0, a1⟩ := (coordinate_bounds k).1

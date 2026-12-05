@@ -25,9 +25,11 @@ noncomputable section
 local instance : Fact (Module.finrank ℝ Ambient = 4 + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 
+/-- The from coordinates is `(chartAt Coord4 p).symm ((2 : ℝ) • x)`. -/
 def fromCoordinates (p : Sphere4) (x : Coord4) : Sphere4 :=
   (chartAt Coord4 p).symm ((2 : ℝ) • x)
 
+/-- The coordinates is `((2 : ℝ)⁻¹) • chartAt Coord4 p x`. -/
 def coordinates (p x : Sphere4) : Coord4 :=
   ((2 : ℝ)⁻¹) • chartAt Coord4 p x
 

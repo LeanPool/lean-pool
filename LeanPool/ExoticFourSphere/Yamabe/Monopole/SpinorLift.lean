@@ -41,8 +41,9 @@ private theorem smooth_embed : Smooth ⊤ embed := by
 
 /-- The lifted gauge action. -/
 def gaugeLift : CoveringGaugeGroup →G (Spinor ≃L[ℝ] Spinor) :=
-  ⟨gaugeLift0, smooth_of (by simp_rw [← ambient_embed]; exact (Smooth.of_contDiff
-    smooth_ambient).comp smooth_embed)⟩
+  ⟨gaugeLift0, smooth_of (by
+    simp_rw [← ambient_embed]
+    exact (Smooth.of_contDiff smooth_ambient).comp smooth_embed)⟩
 
 theorem gaugeLift_eq (g : CoveringGaugeGroup) : gaugeLift g = gaugeLift0 g := by rfl
 

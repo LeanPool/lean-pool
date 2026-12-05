@@ -41,7 +41,7 @@ theorem step
   let B : Set X := f '' closedBall 0 r
   have hB : IsCompact B := (isCompact_closedBall ..).image hf.continuous
   obtain ⟨c, hc, c_range⟩ := trunc hf (zero_lt_one.trans_le (by linarith : 1 ≤ r + 1))
-  obtain ⟨g, hg, hgK⟩ := h (K ∪ f '' closedBall 0 (r+1))
+  obtain ⟨g, hg, hgK⟩ := h (K ∪ f '' closedBall 0 (r + 1))
     (hK.union ((isCompact_closedBall ..).image hf.continuous))
   obtain ⟨F, Fcomp, FF,-⟩ := engulf hc hg (by rw [c_range]; exact
         (image_mono ball_subset_closedBall).trans (subset_union_right.trans hgK)) hB
@@ -51,7 +51,7 @@ theorem step
   have hf' : IsOpenEmbedding f' := F.symm.isOpenEmbedding.comp hf
   have sub : K ⊆ range f' := by
     intro x hx
-    obtain ⟨y,-, hy⟩ := (c_range ▸ Fcomp hx : F x ∈ f '' ball 0 (r+1))
+    obtain ⟨y,-, hy⟩ := (c_range ▸ Fcomp hx : F x ∈ f '' ball 0 (r + 1))
     exact ⟨y, F.symm_apply_eq.mpr hy⟩
   obtain ⟨R, hR⟩ := (Metric.isBounded_iff_subset_closedBall (0 : E)).1 <|
     (hf'.toIsEmbedding.isCompact_iff.mpr (by rwa [image_preimage_eq_of_subset sub])).isBounded
@@ -71,9 +71,9 @@ theorem homeomorphic_of_compact_engulfing [SigmaCompactSpace X]
   obtain ⟨f, hf, _⟩ := h ∅ isCompact_empty
   -- cover n enters at stage n+1
   let S := {p : (E → X) × ℝ // IsOpenEmbedding p.1 ∧ 0 < p.2}
-  have rel (n : ℕ) (p : S) : ∃ q : S, p.val.2 < q.val.2 ∧ (n+1 : ℕ) < q.val.2 ∧
+  have rel (n : ℕ) (p : S) : ∃ q : S, p.val.2 < q.val.2 ∧ (n + 1 : ℕ) < q.val.2 ∧
       EqOn p.val.1 q.val.1 (ball 0 p.val.2) ∧ compactCovering X n ⊆ q.val.1 '' ball 0 q.val.2 := by
-    obtain ⟨g, r, hg, hr, hnr, hstable, hcover⟩ := step h p.2.1 p.2.2 ((n+1 : ℕ) : ℝ)
+    obtain ⟨g, r, hg, hr, hnr, hstable, hcover⟩ := step h p.2.1 p.2.2 ((n + 1 : ℕ) : ℝ)
       (isCompact_compactCovering X n)
     exact ⟨⟨(g, r), hg, p.2.2.trans hr⟩, hr, hnr, hstable.mono ball_subset_closedBall, hcover⟩
   choose Q Qlt Qbound Qstable Qcover using rel
@@ -89,7 +89,7 @@ theorem homeomorphic_of_compact_engulfing [SigmaCompactSpace X]
     intro x
     obtain ⟨n, hn⟩ := mem_iUnion.mp (show x ∈ ⋃ n, compactCovering X n from
       (iUnion_compactCovering X).symm ▸ mem_univ _)
-    exact ⟨n+1, Qcover n (U n) hn⟩
+    exact ⟨n + 1, Qcover n (U n) hn⟩
 
 end AlgebraicTopology.OpenCell
 

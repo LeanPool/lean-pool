@@ -260,6 +260,7 @@ open Manifolds Monopole
 open scoped Yamabe.NormedInstances
 open Uhlenbeck
 
+/-- Abbreviation for `SmoothGroupHom.trivialGL _ _`. -/
 abbrev trivialRepresentation : SpinGaugeGroup →G (ℝ ≃L[ℝ] ℝ) := SmoothGroupHom.trivialGL _ _
 
 variable {L : ℝ} {q : Equation E4} {z : Configuration E4}

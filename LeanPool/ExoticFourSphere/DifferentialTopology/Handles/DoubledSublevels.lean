@@ -28,6 +28,7 @@ open GeometricTopology.Schoenflies
 variable {c : euclidean 4 → X} {f : X → ℝ} {a b : ℝ}
    (h : PuncturedSublevel f a b c)
 
+/-- Puncture defined by `⟨c, h.upperCap.openEmbedding⟩`. -/
 def PuncturedSublevel.puncture : EuclideanChart X := ⟨c, h.upperCap.openEmbedding⟩
 
 lemma PuncturedSublevel.exterior_eq : h.puncture.exterior = Handles.sublevelSet f b := by

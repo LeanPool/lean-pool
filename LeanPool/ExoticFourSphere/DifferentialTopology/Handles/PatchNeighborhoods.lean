@@ -61,7 +61,7 @@ lemma IsProductPatch.infinite_diff (n : IsProductPatch U W) (a : W.Nonempty) :
 variable {z : coordinatePlane}
 
 lemma patchData_of_chart (a : LocalDiffeoAt f (z, 0))
-    (e:∀ᶠq in 𝓝 (z,0),f q∉U ↔ q.2=0)
+    (e:∀ᶠq in 𝓝 (z,0),f q∉U ↔ q.2 = 0)
     (v : V ∈ 𝓝 (f (z, 0))) :
     ∃ A B, A ∈ 𝓝 z ∧ ProductPatch f U A B ∧ patchImage f A B ⊆ V := by
   obtain ⟨P, r, j⟩ := a.toImmersionAt.inj

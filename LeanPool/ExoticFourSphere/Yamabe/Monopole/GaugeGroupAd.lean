@@ -22,6 +22,7 @@ open scoped InnerProductSpace
 
 namespace GaugeGroup
 
+/-- Abbreviation for `Lie.Ad GaugeGroup`. -/
 abbrev ad : GaugeGroup →G (GaugeAlgebra ≃L[ℝ] GaugeAlgebra) := Lie.Ad GaugeGroup
 
 @[simp] theorem ad_proj (x : CoveringGaugeGroup) : ad (proj x) = CoveringGaugeGroup.ad x := by
@@ -72,6 +73,7 @@ end GaugeGroup
 
 namespace AdjointGaugeGroup
 
+/-- Abbreviation for `Lie.Ad AdjointGaugeGroup`. -/
 abbrev ad : AdjointGaugeGroup →G (GaugeAlgebra ≃L[ℝ] GaugeAlgebra) := Lie.Ad AdjointGaugeGroup
 
 @[simp] theorem ad_proj (x : GaugeGroup) : ad (proj x) = GaugeGroup.ad x := by

@@ -572,7 +572,7 @@ theorem hasDerivAt_row (hm : 2 ≤ m) (u : Bulk m E) (k : Fin 3 → ℤ)
   JetVanishing.hasDerivAt_row hm u k hs t
 
 theorem traceCoefficient_der_normal (hi : i + 1 < m) (u : Bulk m E) {s : ℝ} (hs : s + 1 ≤ m) :
-    traceCoefficient (Modes.derivative hs 0 u).coef i = traceCoefficient u.coef (i+1) :=
+    traceCoefficient (Modes.derivative hs 0 u).coef i = traceCoefficient u.coef (i + 1) :=
   JetVanishing.traceCoefficient_der_normal hi u hs
 
 theorem traceCoefficient_der_tangent (hi : i + 1 < m) (u : Bulk m E)

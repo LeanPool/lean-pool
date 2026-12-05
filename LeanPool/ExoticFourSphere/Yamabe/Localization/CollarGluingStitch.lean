@@ -83,7 +83,7 @@ public theorem extendGauge [HasSmoothBumps ⊤ X] [LindelofSpace X]
       rw [← e]
       have hw : SmoothAt 1 w x := (haInFrame (hf' hv)).mp (hu x hv)
       exact hw.continuousAt
-    show ∀ᶠ y in 𝓝 x, y ∈ s
+    change ∀ᶠ y in 𝓝 x, y ∈ s
     filter_upwards [hV.mem_nhds hv,
       ht.eventually (Lie.smoothAt_log G).eventually,
       ht.eventually (Lie.exp_log_ee G), ht.eventually ρ.map_log_ee]

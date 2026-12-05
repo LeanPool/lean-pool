@@ -29,6 +29,7 @@ def pullW (f : X → Y) (q : Equation Y) (s : Set X) : Equation X where
   rotationConnection := Connection.pullWithin f s q.rotationConnection
   prescription := q.prescription ∘ f
 
+/-- Abbreviation for `pullW f q Set.univ`. -/
 abbrev pull (f : X → Y) (q : Equation Y) : Equation X := pullW f q Set.univ
 
 /-- Transport an equation along an isomorphism of rotation bundles P→Q. -/

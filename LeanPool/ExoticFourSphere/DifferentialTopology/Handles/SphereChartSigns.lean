@@ -25,7 +25,9 @@ def planeEquiv : coordinatePlane ≃L[ℝ] euclidean 2 :=
  Classical.choice <| FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq (by simp
    [coordinatePlane])
 
+/-- Sphere param defined by `(splitLastAxis 2).stereographic ∘ planeEquiv`. -/
 def sphereParam := (splitLastAxis 2).stereographic ∘ planeEquiv
+/-- Stereographic coords defined by `planeEquiv.symm ∘ (splitLastAxis 2).projection`. -/
 def stereographicCoords := planeEquiv.symm ∘ (splitLastAxis 2).projection
 
 lemma sphereParam_ne_south (y : coordinatePlane) : sphereParam y ≠ south :=

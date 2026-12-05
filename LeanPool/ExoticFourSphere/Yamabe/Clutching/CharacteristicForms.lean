@@ -102,26 +102,26 @@ theorem chernSimonsWithin_triv_eval (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
 
 omit [FiniteDimensional ℝ E] in
 theorem vw_chernWeilWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
-    {n : ℕ∞} (hA : B.SmoothConnectionWithin (n+1) A s x) (i) :
+    {n : ℕ∞} (hA : B.SmoothConnectionWithin (n + 1) A s x) (i) :
     ((1 : VectorBundle X ℝ).forms 4).SmoothSectionWithin n (chernWeilWithin B A s i) s x :=
   (nodePair i).vw_four ⟨hx, hs, hB⟩ hA
 
 omit [FiniteDimensional ℝ E] in
 theorem smoothSection_chernWeil (hB : B.Regular ⊤) {n : ℕ∞}
-    (hA : B.SmoothConnection (n+1) A) (i) :
+    (hA : B.SmoothConnection (n + 1) A) (i) :
     ((1 : VectorBundle X ℝ).forms 4).SmoothSection n (chernWeil B A i) :=
   fun x => vw_chernWeilWithin (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (hA x) i
 
 omit [FiniteDimensional ℝ E] in
 theorem vw_chernSimonsWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hB : B.RegularWithin ⊤ s x)
-    {n : ℕ∞} (h0 : B.SmoothConnectionWithin (n+1) A₀ s x) (h1 : B.SmoothConnectionWithin (n+1)
+    {n : ℕ∞} (h0 : B.SmoothConnectionWithin (n + 1) A₀ s x) (h1 : B.SmoothConnectionWithin (n + 1)
       A₁ s x) (i) :
     ((1 : VectorBundle X ℝ).forms 3).SmoothSectionWithin n (chernSimonsWithin B A₀ A₁ s i) s x :=
   (nodePair i).vw_edge ⟨hx, hs, hB⟩ h0 h1
 
 omit [FiniteDimensional ℝ E] in
 theorem smoothSection_chernSimons (hB : B.Regular ⊤) {n : ℕ∞}
-    (h0 : B.SmoothConnection (n+1) A₀) (h1 : B.SmoothConnection (n+1) A₁) (i) :
+    (h0 : B.SmoothConnection (n + 1) A₀) (h1 : B.SmoothConnection (n + 1) A₁) (i) :
     ((1 : VectorBundle X ℝ).forms 3).SmoothSection n (chernSimons B A₀ A₁ i) :=
   fun x => vw_chernSimonsWithin (mem_univ x) uniqueDiffOnLeaves_univ (hB x) (h0 x) (h1 x) i
 

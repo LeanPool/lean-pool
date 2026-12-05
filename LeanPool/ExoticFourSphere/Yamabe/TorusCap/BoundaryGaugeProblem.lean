@@ -26,13 +26,13 @@ variable [CompactSpace X]
 
 abbrev collarProblem (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup)
     [Fact (B.bundle.Regular ⊤)] (q : Equation X) : InteriorProblem traceAction where
-  GaugeGroup := SobolevGaugeGroup B.bundle (gaugeOrder+2)
-  Configurations := ConfigurationSpace B.bundle (gaugeOrder+1)
+  GaugeGroup := SobolevGaugeGroup B.bundle (gaugeOrder + 2)
+  Configurations := ConfigurationSpace B.bundle (gaugeOrder + 1)
   EquationSpace := OutputSpace B.bundle gaugeOrder
-  action := configurationAction B.bundle (gaugeOrder+1)
+  action := configurationAction B.bundle (gaugeOrder + 1)
   representation := outputRepresentation B.bundle gaugeOrder
-  gaugeTrace := gaugeTrace t B (gaugeOrder+2)
-  traceMap := fun x => TangentialTrace.coeTrace.symm (configurationTrace t B (gaugeOrder+1) x)
+  gaugeTrace := gaugeTrace t B (gaugeOrder + 2)
+  traceMap := fun x => TangentialTrace.coeTrace.symm (configurationTrace t B (gaugeOrder + 1) x)
   equation := monopoleMap B.bundle q gaugeOrder
 
 end Yamabe.TorusCap

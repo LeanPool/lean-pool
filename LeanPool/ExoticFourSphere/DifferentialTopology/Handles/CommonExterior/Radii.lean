@@ -27,15 +27,16 @@ open TowerModel
 variable {r d : ℝ}
 
 structure RadialChange (r d : ℝ) where
+ /-- Homeomorph of `RadialChange`, of type `ℝ≃ₜℝ`. -/
  homeomorph:ℝ≃ₜℝ
  increasingAt :∀ p, DifferentialTopology.IncreasingAt homeomorph p
  linearNearZero:⇑homeomorph =ᶠ[𝓝 0] (fun s=> r⁻¹*s)
  agreesNearRadius: ⇑homeomorph =ᶠ[𝓝 r] (fun s=> r⁻¹*s)
- pos : 0<r
+ pos : 0 < r
  at_one : homeomorph 1 = 2
- at_endpoint : homeomorph (1+d) = 4
+ at_endpoint : homeomorph (1 + d) = 4
 
-lemma exists_rescaling (p : 0<r) (q : r<1) (u : 0<d) :
+lemma exists_rescaling (p : 0 < r) (q : r < 1) (u : 0 < d) :
     Nonempty (RadialChange r d) := by
 
  obtain ⟨a, b, e⟩ := isAmbientIsotopyEnd_point isPreconnected_Ioi
@@ -44,7 +45,7 @@ lemma exists_rescaling (p : 0<r) (q : r<1) (u : 0<d) :
    (mem_Ioi.mpr (show (1 : ℝ)<2 by norm_num))
  obtain ⟨c, m, h⟩ := isAmbientIsotopyEnd_point isPreconnected_Ioi
    ((isOpen_Ioi (a := (2 : ℝ))).mem_nhdsSet.mpr Subset.rfl)
-   (show a (r⁻¹*(1+d)) ∈ Ioi (2 : ℝ) from mem_Ioi.mpr (by
+   (show a (r⁻¹*(1 + d)) ∈ Ioi (2 : ℝ) from mem_Ioi.mpr (by
       rw[←e]; apply b.increasing; nlinarith[inv_pos.mpr p]))
    (mem_Ioi.mpr (show (2 : ℝ)<4 by norm_num))
  let g := a.trans c
@@ -52,7 +53,7 @@ lemma exists_rescaling (p : 0<r) (q : r<1) (u : 0<d) :
 
  let k:ℝ≃ₜℝ:=(ContinuousLinearEquiv.smulLeft (R₁:=ℝ)
     (Units.mk0 r⁻¹ (inv_ne_zero p.ne'))).toHomeomorph
- have j(x)(v:k x≤1):⇑(k.trans g)=ᶠ[𝓝 x] k:=
+ have j(x)(v:k x ≤ 1):⇑(k.trans g)=ᶠ[𝓝 x] k:=
     (l.germ.filter_mono <| nhds_le_nhdsSet (show k x ∈ (Ioi (1 : ℝ))ᶜ from not_lt.mpr
       v)).comp_tendsto
         (k.continuous.tendsto x)
@@ -69,9 +70,10 @@ lemma exists_rescaling (p : 0<r) (q : r<1) (u : 0<d) :
       rw[mul_one, e, m.fixed_outside _ (by simp)]
     at_endpoint := h}⟩
 
+/-- Inverse scale defined by `3*d⁻¹`. -/
 def inverseScale (d : ℝ) := 3*d⁻¹
 
-lemma verticalScale_pos (u : 0<d) : 0 < inverseScale d := by unfold inverseScale; positivity
+lemma verticalScale_pos (u : 0 < d) : 0 < inverseScale d := by unfold inverseScale; positivity
 
 namespace RadialChange
 variable (f : RadialChange r d)
@@ -85,8 +87,8 @@ lemma strictMono : StrictMono f.homeomorph :=
     DifferentialTopology.IncreasingAt.increasing f.increasingAt
 lemma nonneg {z} (a : 0 ≤ z) : 0 ≤ f.homeomorph z := f.map_zero.ge.trans (f.strictMono.monotone a)
 include f in
-lemma width_pos : 0<d := sub_pos.mp (show 0<d-0 from by
-  have := f.strictMono.lt_iff_lt.mp (show f.homeomorph 1<f.homeomorph (1+d) by
+lemma width_pos : 0 < d := sub_pos.mp (show 0 < d - 0 from by
+  have := f.strictMono.lt_iff_lt.mp (show f.homeomorph 1 < f.homeomorph (1 + d) by
     norm_num[f.at_one, f.at_endpoint]); linarith)
 
 lemma smooth : IsDiffeomorphism
@@ -102,6 +104,7 @@ lemma smooth : IsDiffeomorphism
       (ContinuousLinearEquiv.smulLeft (R₁ := ℝ) (M₁ := ℂ)
          (Units.mk0 _ (verticalScale_pos f.width_pos).ne')).bijective⟩)
 
+/-- Radial homeomorph defined by `f.smooth.toHomeomorph`. -/
 def radialHomeomorph := f.smooth.toHomeomorph
 lemma ambientEquiv : IsDiffeomorphism f.radialHomeomorph := f.smooth
 
@@ -119,7 +122,7 @@ lemma vertical_bound_iff : ‖(f.radialHomeomorph z).2‖ ≤ 3 ↔ ‖z.2‖ �
 lemma radial_bound_iff : ‖(f.radialHomeomorph z).1‖<2 ↔‖z.1‖<1 := by rw[norm_fst,←f.at_one,
   f.strictMono.lt_iff_lt]
 
-lemma mem_region_iff : f.radialHomeomorph z ∈ outerRegion ↔ z ∈ closedAnnularBlock r (1+d) d := by
+lemma mem_region_iff : f.radialHomeomorph z ∈ outerRegion ↔ z ∈ closedAnnularBlock r (1 + d) d := by
  rw[closedAnnularBlock_iff, closedAnnularBlock_iff, norm_fst, vertical_bound_iff]
  constructor
  · rintro ⟨u, w, e⟩; rw [←f.map_radius] at u; rw[←f.at_endpoint] at w
@@ -129,14 +132,14 @@ lemma mem_region_iff : f.radialHomeomorph z ∈ outerRegion ↔ z ∈ closedAnnu
        (f.strictMono.monotone w).trans f.at_endpoint.le, e⟩
 
 lemma agreesOnCollar : AgreesOnCollar identityChart (f.radialHomeomorph ∘ radialScaling r) := by
- have h:∀ᶠx in 𝓝 r,f.homeomorph x=r⁻¹*x:=f.agreesNearRadius
+ have h:∀ᶠx in 𝓝 r,f.homeomorph x = r⁻¹*x:=f.agreesNearRadius
  refine ⟨(inverseScale d)⁻¹, inv_pos.mpr (verticalScale_pos f.width_pos),
      eventually_nhdsSet_iff_forall.mpr fun a v =>?_⟩
  have e :‖(radialScaling r a).1‖= r := by
      rw[radialScaling_eq, norm_smul_of_nonneg f.pos.le, (attachingCircle_iff.mp v).1, mul_one]
  filter_upwards [(continuous_norm.comp
      (continuous_fst.comp (radialScaling r).continuous)).tendsto a
-       (show ∀ᶠx in 𝓝 ‖(radialScaling r a).1‖,f.homeomorph x=r⁻¹*x from by rwa[e])] with z w
+       (show ∀ᶠx in 𝓝 ‖(radialScaling r a).1‖,f.homeomorph x = r⁻¹*x from by rwa[e])] with z w
  rw[comp_apply, comp_apply]
  change z = (DifferentialTopology.radialMap _ (r • z.1), inverseScale d • (inverseScale d)⁻¹ • z.2)
  exact Prod.ext

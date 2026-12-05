@@ -64,8 +64,8 @@ theorem IsGramFrame.alt_ext (hb : IsGramFrame g b) (hn : finrank ℝ E = n)
   apply Alternating.ext_basis (hb.basis (by simpa))
   simpa
 
-private theorem contract_remove (α : Alternating E V (n+1)) (b : Fin (n+1) → E)
-    (i : Fin (n+1)) (x : E) :
+private theorem contract_remove (α : Alternating E V (n + 1)) (b : Fin (n + 1) → E)
+    (i : Fin (n + 1)) (x : E) :
     (-1 : ℝ)^i.val • (Alternating.contract x α) (i.removeNth b) = α (Function.update b i x) := by
   have h := α.toAlternatingMap.map_insertNth i x (i.removeNth b)
   rw [Fin.insertNth_removeNth, ← Int.cast_smul_eq_zsmul ℝ] at h
@@ -73,12 +73,12 @@ private theorem contract_remove (α : Alternating E V (n+1)) (b : Fin (n+1) → 
   exact h.symm
 
 theorem Alternating.alternatingUncurry_contract_top [FiniteDimensional ℝ E] (hn : finrank ℝ E = n+1)
-    (α : Alternating E V (n+1)) (A : E →L[ℝ] E)
+    (α : Alternating E V (n + 1)) (A : E →L[ℝ] E)
     {f : E →L[ℝ] Alternating E V n} (hf : ∀ v, f v = contract (A v) α) :
     ContinuousAlternatingMap.alternatizeUncurryFin f =
       LinearMap.trace ℝ E A.toLinearMap • α := by
   obtain ⟨g, hg⟩ := exists_isGram E
-  obtain ⟨b, hb⟩ : ∃ b : Fin (n+1) → E, IsGramFrame g b := hn ▸ hg.exists_frame
+  obtain ⟨b, hb⟩ : ∃ b : Fin (n + 1) → E, IsGramFrame g b := hn ▸ hg.exists_frame
   apply hb.alt_ext hn
   rw [alternatingUncurry_apply, ContinuousAlternatingMap.smul_apply, ← hg.trace_comp, hb.trace,
     Finset.sum_smul]
@@ -151,11 +151,11 @@ theorem covariantDerivative_volForm
   covariantDerivativeWithin_volForm uniqueDiffOnLeaves_univ (mem_univ _) hn hg ho
 
 theorem exteriorDerivativeWithin_contract_volForm
-    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hn : finrank ℝ E = n+1)
+    (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) (hn : finrank ℝ E = n + 1)
     (hg : g.SmoothMetricWithin 1 s x) (ho : o.RegularWithin s x)
     {Y : X → E} (hY : (tangentBundle X).SmoothSectionWithin 1 Y s x) :
-    exteriorDerivativeWithin (fun x => Alternating.contract (Y x) (g.volumeForm o (n+1) x)) s x =
-      divergenceWithin g Y s x • g.volumeForm o (n+1) x := by
+    exteriorDerivativeWithin (fun x => Alternating.contract (Y x) (g.volumeForm o (n + 1) x)) s x =
+      divergenceWithin g Y s x • g.volumeForm o (n + 1) x := by
   rw [← Bundle.covariantExteriorWithin_trivial_zero,
     Bundle.covariantExteriorWithin_eq_alternatize _ (g.leviCivitaWithin s) _ _ _ _
     (hg.leviCivitaWithin_symm hx hs)]
@@ -167,11 +167,11 @@ theorem exteriorDerivativeWithin_contract_volForm
   simp
 
 theorem exteriorDerivative_contract_volForm
-    (hn : finrank ℝ E = n+1)
+    (hn : finrank ℝ E = n + 1)
     (hg : g.SmoothMetricAt 1 x) (ho : o.RegularWithin univ x)
     {Y : X → E} (hY : (tangentBundle X).SmoothSectionAt 1 Y x) :
-    exteriorDerivative (fun x => Alternating.contract (Y x) (g.volumeForm o (n+1) x)) x =
-      divergence g Y x • g.volumeForm o (n+1) x :=
+    exteriorDerivative (fun x => Alternating.contract (Y x) (g.volumeForm o (n + 1) x)) x =
+      divergence g Y x • g.volumeForm o (n + 1) x :=
   exteriorDerivativeWithin_contract_volForm uniqueDiffOnLeaves_univ (mem_univ _) hn hg ho hY
 
 end Yamabe.Manifolds

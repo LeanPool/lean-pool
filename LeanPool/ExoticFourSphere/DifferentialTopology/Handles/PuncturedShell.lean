@@ -22,22 +22,27 @@ namespace DifferentialTopology.Handles
 variable {X : Type}
  [TopologicalSpace X]
 
+/-- Abbreviation for `euclidean 3`. -/
 abbrev euclideanThree := euclidean 3
+/-- The subset of `z : euclideanThree` satisfying `a ≤ ‖z‖ ∧ ‖z‖ ≤ b`. -/
 def sphericalShell (a b : ℝ) := {z : euclideanThree | a ≤ ‖z‖ ∧ ‖z‖ ≤ b}
+/-- Sphere of radius defined by `r • x.val`. -/
 def sphereOfRadius (r : ℝ) (x : twoSphere) := r • x.val
 
 variable {p : euclideanThree} {a b s r : ℝ}
 
+/-- The interior puncture with `innerPositive`, `inner_lt_norm`, `norm_lt_outer`. -/
 structure InteriorPuncture (a b : ℝ) (p : euclideanThree) : Prop where
  innerPositive : 0 < a
  inner_lt_norm : a < ‖p‖
  norm_lt_outer : ‖p‖ < b
 
+/-- Punctured set defined by `K \ {p}`. -/
 def puncturedSet (K : Set euclideanThree) (p : euclideanThree) := K \ {p}
 
 lemma puncturedSet_cover (K : Set euclideanThree) (p : euclideanThree)
    (x : reducedH₂ (puncturedSet K p)) {i : puncturedSet K p → K} (e : ∀ z, (i z).val = z.val)
-   (u : inducedMapH₂ i x = 0) (w : 0<r) :
+   (u : inducedMapH₂ i x = 0) (w : 0 < r) :
    ∃ y : reducedH₂ ↥((Subtype.val : puncturedSet K p → euclideanThree) ⁻¹' ball p r),
          inducedMapH₂ Subtype.val y = x := by
  have v := IsEmbedding.subtypeVal (p := fun z => z ∈ K)
@@ -61,22 +66,23 @@ lemma puncturedSet_cover (K : Set euclideanThree) (p : euclideanThree)
  exact q
 
 local instance : Nonempty twoSphere := unitEuclideanSphere_ne (by decide)
-def radialFrom (p : euclideanThree) (z : euclideanThree) := radialDirection (z-p)
+/-- Radial from defined by `radialDirection (z - p)`. -/
+def radialFrom (p : euclideanThree) (z : euclideanThree) := radialDirection (z - p)
 
 lemma radialFrom_smoothAt {p z} (n : z ≠ p) : SmoothAt (radialFrom p) z := by
  unfold radialFrom; fun_prop (disch := exact sub_ne_zero.mpr n)
 
 variable {K : Set euclideanThree} {i : puncturedSet K p → K}
 
-def meridianSphere {K : Set euclideanThree} {r : ℝ} (w : 0<r) (k : closedBall p r ⊆ K)
+def meridianSphere {K : Set euclideanThree} {r : ℝ} (w : 0 < r) (k : closedBall p r ⊆ K)
    (z : twoSphere) : puncturedSet K p :=
-   ⟨p+sphereOfRadius r z,
+   ⟨p + sphereOfRadius r z,
      k (mem_closedBall.mpr (by simp [dist_eq_norm, sphereOfRadius, norm_smul, z.unit,
            abs_of_pos w])),
      show p + sphereOfRadius r z ≠ p from by
         rw [Ne, add_eq_left]; exact smul_ne_zero w.ne' (unitSphere.ne _)⟩
 
-@[fun_prop] lemma continuous_meridian (w : 0<r) (k : closedBall p r ⊆ K) :
+@[fun_prop] lemma continuous_meridian (w : 0 < r) (k : closedBall p r ⊆ K) :
  Continuous (meridianSphere w k) := by
    unfold meridianSphere sphereOfRadius; fun_prop
 
@@ -88,19 +94,19 @@ def meridianSphere {K : Set euclideanThree} {r : ℝ} (w : 0<r) (k : closedBall 
 
 lemma puncturedSet_kernel
    (x : reducedH₂ (puncturedSet K p)) (e : ∀ z, (i z).val = z.val)
-   (u : inducedMapH₂ i x = 0) (w : 0<r)
+   (u : inducedMapH₂ i x = 0) (w : 0 < r)
    (k : closedBall p r ⊆ K) :
    inducedMapH₂ (meridianSphere w k) (inducedMapH₂ (radialFrom p ∘ Subtype.val) x) = x := by
  let B : Set (puncturedSet K p) := Subtype.val ⁻¹' ball p r
 
  let q : B → euclideanThree := Subtype.val ∘ Subtype.val
- have d (x : B) : ‖q x-p‖ ∈ Ioc (0 : ℝ) r :=
+ have d (x : B) : ‖q x - p‖ ∈ Ioc (0 : ℝ) r :=
     ⟨norm_pos_iff.mpr (sub_ne_zero.mpr x.val.prop.2),
      (by rw [←dist_eq_norm]; exact (show dist (q x) p < r from x.prop).le)⟩
- let v (z : timeParameter × B) := (1-z.1.val)*r+z.1.val*‖q z.2-p‖
+ let v (z : timeParameter × B) := (1 - z.1.val)*r + z.1.val*‖q z.2 - p‖
  have a (z : timeParameter × B) : v z ∈ Ioc (0 : ℝ) r :=
      convex_Ioc _ _ (right_mem_Ioc.mpr w) (d _)
-       (a := 1-z.1.val) (b := z.1.val)
+       (a := 1 - z.1.val) (b := z.1.val)
        (sub_nonneg.mpr z.1.prop.2) z.1.prop.1 (by ring)
  let hom (z : timeParameter × B) : puncturedSet K p :=
    meridianSphere (a z).1 ((closedBall_subset_closedBall (a z).2).trans k) (radialFrom p (q z.2))
@@ -124,7 +130,7 @@ lemma puncturedSet_kernel
 
 lemma outer_projection_homotopic_id (e : ‖p‖ < r) :
    HomotopicOn (radialFrom p ∘ sphereOfRadius r) id univ univ := by
- let f (z : timeParameter × twoSphere) := sphereOfRadius r z.2 - (1-z.1.val) • p
+ let f (z : timeParameter × twoSphere) := sphereOfRadius r z.2 - (1 - z.1.val) • p
  have w (z) : f z ≠ 0 := by
    intro s
    have i := congr_arg norm (sub_eq_zero.mp s)
@@ -141,7 +147,7 @@ lemma outer_projection_homotopic_id (e : ‖p‖ < r) :
 
 lemma inner_projection_nullHomotopic (e : r < ‖p‖) (l : 0 < r) :
    ∃ x, HomotopicOn (radialFrom p ∘ sphereOfRadius r) (fun _ => x) univ univ := by
- let f (z : timeParameter × twoSphere) := (1-z.1.val) • sphereOfRadius r z.2 - p
+ let f (z : timeParameter × twoSphere) := (1 - z.1.val) • sphereOfRadius r z.2 - p
  have w (z) : f z ≠ 0 := by
    intro s
    have i := congr_arg norm (sub_eq_zero.mp s)
@@ -164,7 +170,7 @@ lemma InteriorPuncture.sphereClass_sub_eq_meridian (h : InteriorPuncture a b p) 
     (k : closedBall p r ⊆ sphericalShell a b)
     {f : euclideanThree → X} (c : ContinuousOn f (puncturedSet (sphericalShell a b) p)) :
     sphereClass (f ∘ sphereOfRadius b) - sphereClass (f ∘ sphereOfRadius a) =
-      sphereClass (fun x => f (p+sphereOfRadius r x)) := by
+      sphereClass (fun x => f (p + sphereOfRadius r x)) := by
  let T := sphericalShell a b
  let S := puncturedSet T p
  let O (x : twoSphere) : S := ⟨sphereOfRadius b x,
@@ -184,11 +190,11 @@ lemma InteriorPuncture.sphereClass_sub_eq_meridian (h : InteriorPuncture a b p) 
  have m : Continuous I := (continuous_sphereOfRadius a).subtype_mk _
  have n : Continuous O := (continuous_sphereOfRadius b).subtype_mk _
  have t : HomotopicOn (i ∘ I) (i ∘ O) univ univ := by
-    let l (u : timeParameter) := (1-u.val)*a+u.val*b
+    let l (u : timeParameter) := (1 - u.val)*a + u.val*b
     have l' (u : timeParameter) : l u ∈ Icc a b := convex_Icc _ _
        (left_mem_Icc.mpr (h.inner_lt_norm.trans h.norm_lt_outer).le)
        (right_mem_Icc.mpr (h.inner_lt_norm.trans h.norm_lt_outer).le)
-       (a := 1-u.val) (b := u.val)
+       (a := 1 - u.val) (b := u.val)
        (sub_nonneg.mpr u.prop.2) u.prop.1 (by ring)
     apply homotopicOn_of_unitInterval (a := fun z =>
       ⟨sphereOfRadius (l z.1) z.2,

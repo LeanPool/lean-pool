@@ -35,7 +35,7 @@ variable {g : Gram S} {h : Gram T}
 
 lemma Clifford.polarize (hc : Clifford σ ς) (e f : E) (u : S) :
     ς e (σ f u) + ς f (σ e u) = -((2 * ⟪e, f⟫) • u) := by
-  have z := hc (e+f) u
+  have z := hc (e + f) u
   rw [norm_add_sq_real] at z
   simp only [map_add, add_apply, hc _ u] at z
   linear_combination (norm := module) z
@@ -71,7 +71,7 @@ variable [LieGroup K] [CompleteSpace S]
 lemma operatorWithin_add_conn (σ : E →L[ℝ] S →L[ℝ] T) (θ : Solder X E)
     (ρ : K →G (S ≃L[ℝ] S)) (P : Bundle X K) (A a : Connection X K) (v : X → S)
     (s : Set X) (x : X) :
-    operatorWithin σ θ ρ P (A+a) v s x = operatorWithin σ θ ρ P A v s x +
+    operatorWithin σ θ ρ P (A + a) v s x = operatorWithin σ θ ρ P A v s x +
       contract σ (θ x) (ρ.dLie.flip (v x) ∘L a x) := by
   unfold operatorWithin
   rw [← map_add]

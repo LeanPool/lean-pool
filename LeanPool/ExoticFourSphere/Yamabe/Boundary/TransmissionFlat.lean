@@ -47,10 +47,10 @@ local notation "T" => UnitAddTorus (Fin 3)
 structure Flat (σ : Fin 4 → E →L[ℝ] F)
     (t : Tube X T) (V : FramedVectorBundle X T E) (W : FramedVectorBundle X T F) {m : ℕ}
     (D : V.bundle.SobolevSections (m + 1) →L[ℝ] W.bundle.SobolevSections m) : Prop where
-  isLocal (u : V.bundle.SobolevSections (m+1)) (x : X) :
+  isLocal (u : V.bundle.SobolevSections (m + 1)) (x : X) :
     (u : X → E) =ᶠ[𝓝 x] 0 → D u x = 0
   formula : ∃ δ : ℝ, 0 < δ ∧
-    ∀ (u : V.bundle.SobolevSections (m+1)) (z : TorusCylinder), z ∈ t.domain → |z.1| < δ →
+    ∀ (u : V.bundle.SobolevSections (m + 1)) (z : TorusCylinder), z ∈ t.domain → |z.1| < δ →
       W.inTubeFrame t (D u) z = flatD σ t.side (V.inTubeFrame t u) z
 
 end Yamabe.Boundary.Transmission

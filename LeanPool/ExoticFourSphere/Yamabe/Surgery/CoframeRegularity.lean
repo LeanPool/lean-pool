@@ -179,7 +179,7 @@ lemma weightedTorsion_pair
     (hf : ((1 : VectorBundle X ℂ).forms 1).SmoothSectionAt 1 f x)
     (a b : Form X ℝ 1) (l k : Alternating E ℝ 1) :
     fuse (e x) (f x) (weightedTorsion e a l x) (weightedTorsion f b k x) =
-      SignedCalibration.weightedTorsion e f (fun y => a y + b y) (l+k) x := by
+      SignedCalibration.weightedTorsion e f (fun y => a y + b y) (l + k) x := by
   simp only [fuse,weightedTorsion,SignedCalibration.weightedTorsion]
   rw [exteriorDerivative_complexWedge he hf]
   blade

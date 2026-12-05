@@ -28,18 +28,27 @@ open Topology TopologicalSpace Cohomology.AlexanderSpanier Fredholm
 /-- `k` bigger means deeper; `gr k` virtual dimension including path time,
 before adding `n` parameters. -/
 structure StratifiedSpace (gr : ℕ → ℤ) where
+  /-- X of `StratifiedSpace`, of type `Type`. -/
   X : Type
   [topX : TopologicalSpace X]
   [met : MetrizableSpace X]
   [lc : LocallyCompactSpace X]
+  /-- N of `StratifiedSpace`, of type `ℤ`. -/
   n : ℤ
+  /-- Stratum index of `StratifiedSpace`, of type `X → ℕ`. -/
   stratumIndex : X → ℕ
   upper : ∀ k, IsOpen {x | stratumIndex x ≤ k}
+  /-- Regular of `StratifiedSpace`, of type `X → Prop`. -/
   regular : X → Prop
   regular_open : ∀ k, IsOpen {x : {x // stratumIndex x = k} | regular x.val}
+  /-- Dim of `StratifiedSpace`, of type `ℕ → ℤ`. -/
   dim : ℕ → ℤ
   dim_eq : ∀ k, dim k = gr k + n
   local_dimension : ∀ k, LocalDimension (dim k) {x : X // stratumIndex x = k ∧ regular x}
+  /--
+  Atlas in the form
+  `∀ k, 0 ≤ gr k → TraceAtlas (dim k) {x : X // stratumIndex x = k ∧ regular x}`.
+  -/
   atlas : ∀ k, 0 ≤ gr k → TraceAtlas (dim k) {x : X // stratumIndex x = k ∧ regular x}
 
 attribute [instance] StratifiedSpace.topX StratifiedSpace.met StratifiedSpace.lc
@@ -53,15 +62,19 @@ abbrev StratifiedSpace.regularStratum (s : StratifiedSpace gr) (k : ℕ) : Type 
 Trace compatibility is local orientation as tangent then normal.
 -/
 structure Stabilization (s t : StratifiedSpace gr) where
+  /-- I of `Stabilization`, of type `s.X → t.X`. -/
   i : s.X → t.X
   embedding : IsEmbedding i
   preserves_index : ∀ x, t.stratumIndex (i x) = s.stratumIndex x
   reg : ∀ x, s.regular x → t.regular (i x)
+  /-- E of `Stabilization`, of type `Type`. -/
   E : Type
   [add : NormedAddCommGroup E]
   [mod : NormedSpace ℝ E]
   [fd : FiniteDimensional ℝ E]
+  /-- O of `Stabilization`, of type `LinearOrientation E`. -/
   o : LinearOrientation E
+  /-- F of `Stabilization`, of type `t.X → E`. -/
   f : t.X → E
   continuous : Continuous f
   image : Set.range i = {x | f x = 0}
@@ -73,6 +86,9 @@ structure Stabilization (s t : StratifiedSpace gr) where
 
 attribute [instance] Stabilization.add Stabilization.mod Stabilization.fd
 
+/--
+Inc defined by `⟨m.i x.val, (m.preserves_index _).trans x.property.1, m.reg _ x.property.2⟩`.
+-/
 def Stabilization.inc {s t : StratifiedSpace gr} (m : Stabilization s t) (k : ℕ)
     (x : s.regularStratum k) : t.regularStratum k :=
   ⟨m.i x.val, (m.preserves_index _).trans x.property.1, m.reg _ x.property.2⟩
@@ -83,8 +99,10 @@ open Topology TopologicalSpace Cohomology.AlexanderSpanier
 
 /-- A system of states `ok`, closed under the two required moves. -/
 structure InductionData where
+  /-- Grading of `InductionData`, of type `ℕ → ℤ`. -/
   grading : ℕ → ℤ
   top : grading 0 = 1
+  /-- Admissible of `InductionData`, of type `StratifiedSpace grading → Prop`. -/
   admissible : StratifiedSpace grading → Prop
   stabilize (s : StratifiedSpace grading) (hs : admissible s) (k : ℕ)
       (K : Set s.X) (hk : ∀ x ∈ K, s.stratumIndex x = k) (hc : IsCompact K) :

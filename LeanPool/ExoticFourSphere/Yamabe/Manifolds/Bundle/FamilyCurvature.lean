@@ -38,7 +38,7 @@ variable [RegularModel X ⊤] {P Q : Bundle X G}
 
 variable {A : T → Connection X G} {u : T → X → G}
 
-private theorem one_le_succ : 1 ≤ n+1 := by simp
+private theorem one_le_succ : 1 ≤ n + 1 := by simp
 
 omit [LieGroup G] in
 private theorem goodProd (h : P.RegularWithin n s x) :
@@ -48,7 +48,7 @@ private theorem goodProd (h : P.RegularWithin n s x) :
 private theorem eventually_sliceGauge
     (hP : P.RegularWithin n s x) (hQ : Q.RegularWithin n s x)
     (hu : (P.pull Prod.snd).SmoothBundleMapWithin (Q.pull Prod.snd) n
-      (fun z => u z.1 z.2) (Prod.snd ⁻¹' s) (p,x)) :
+      (fun z => u z.1 z.2) (Prod.snd ⁻¹' s) (p, x)) :
     ∀ᶠ z in 𝓝[Prod.snd ⁻¹' s] (p,x), P.SmoothBundleMapWithin Q n (u z.1) s z.2 := by
   filter_upwards [hu.eventually (goodProd hP) (goodProd hQ)] with z hz
   exact hz.pull (a := Prod.mk z.1) (y := z.2) (smoothWithin_const.prodMk smoothWithin_id) (fun _
@@ -58,11 +58,11 @@ private theorem eventually_sliceGauge
 theorem ConnectionFamilyWithin.gaugeWithin (h : P.ConnectionFamilyWithin n A s p x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) (hQ
       : Q.RegularWithin ⊤ s x)
-    (hu : (P.pull Prod.snd).SmoothBundleMapWithin (Q.pull Prod.snd) (n+1)
-      (fun z => u z.1 z.2) (Prod.snd ⁻¹' s) (p,x)) :
+    (hu : (P.pull Prod.snd).SmoothBundleMapWithin (Q.pull Prod.snd) (n + 1)
+      (fun z => u z.1 z.2) (Prod.snd ⁻¹' s) (p, x)) :
     Q.ConnectionFamilyWithin n (fun t => P.gaugeWithin Q (u t) (A t) s) s p x := by
   let g := fun t => (Q.frame x)⁻¹ * u t * P.frame x
-  have hg : SmoothWithin (n+1) (fun z => g z.1 z.2) (Prod.snd ⁻¹' s) (p,x) := hu
+  have hg : SmoothWithin (n + 1) (fun z => g z.1 z.2) (Prod.snd ⁻¹' s) (p,x) := hu
   have hAd : SmoothWithin n (fun z => (Lie.Ad G (g z.1 z.2)).toContinuousLinearMap)
       (Prod.snd ⁻¹' s) (p,x) :=
     (((Lie.Ad G).smooth.of_le le_top).comp_smoothWithin (hg.of_le (by simp))).cle_coe
@@ -87,8 +87,8 @@ theorem ConnectionFamilyWithin.gaugeWithin (h : P.ConnectionFamilyWithin n A s p
 theorem connectionFamilyWithin_gaugeWithin_iff
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) (hQ
       : Q.RegularWithin ⊤ s x)
-    (hu : (P.pull Prod.snd).SmoothBundleMapWithin (Q.pull Prod.snd) (n+1)
-      (fun z => u z.1 z.2) (Prod.snd ⁻¹' s) (p,x)) :
+    (hu : (P.pull Prod.snd).SmoothBundleMapWithin (Q.pull Prod.snd) (n + 1)
+      (fun z => u z.1 z.2) (Prod.snd ⁻¹' s) (p, x)) :
     Q.ConnectionFamilyWithin n (fun t => P.gaugeWithin Q (u t) (A t) s) s p x ↔
       P.ConnectionFamilyWithin n A s p x := by
   refine ⟨fun h => ?_, fun h => h.gaugeWithin hx hs hP hQ hu⟩
@@ -106,7 +106,7 @@ theorem connectionFamilyWithin_gaugeWithin_iff
 /-- Testing in a single regular potential. -/
 theorem connectionFamilyWithin_iff_smoothSectionWithin_potentialWithin
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x)
-    {g : X → G} (hg : P.SmoothFrameWithin (n+1) g s x) :
+    {g : X → G} (hg : P.SmoothFrameWithin (n + 1) g s x) :
     P.ConnectionFamilyWithin n A s p x ↔
       (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionWithin n
         (fun z => P.potentialWithin g (A z.1) s z.2) (Prod.snd ⁻¹' s) (p,x) := by
@@ -117,7 +117,7 @@ theorem connectionFamilyWithin_iff_smoothSectionWithin_potentialWithin
 
 theorem ConnectionFamilyWithin.potentialWithin (h : P.ConnectionFamilyWithin n A s p x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x)
-    {g : X → G} (hg : P.SmoothFrameWithin (n+1) g s x) :
+    {g : X → G} (hg : P.SmoothFrameWithin (n + 1) g s x) :
     (((tangentBundle X).hom 1).pull Prod.snd).SmoothSectionWithin n
       (fun z => P.potentialWithin g (A z.1) s z.2) (Prod.snd ⁻¹' s) (p,x) :=
   (connectionFamilyWithin_iff_smoothSectionWithin_potentialWithin hx hs hP hg).mp h
@@ -143,7 +143,7 @@ theorem ConnectionFamilyWithin.eventually (h : P.ConnectionFamilyWithin n A s p 
 
 theorem connectionFamilyWithin_of_eventually_forall_nat
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x)
-    (h : ∀ᶠ z in 𝓝[Prod.snd ⁻¹' s] (p,x), ∀ k : ℕ, ↑k ≤ n → P.ConnectionFamilyWithin k A s z.1
+    (h : ∀ᶠ z in 𝓝[Prod.snd ⁻¹' s] (p, x), ∀ k : ℕ, ↑k ≤ n → P.ConnectionFamilyWithin k A s z.1
       z.2) :
     P.ConnectionFamilyWithin n A s p x := by
   unfold ConnectionFamilyWithin
@@ -208,7 +208,7 @@ theorem connectionCoefficient_pullWithin
 
 theorem ConnectionFamilyWithin.pullWithin' (h : P.ConnectionFamilyWithin n A s p (f y))
     (hy : y ∈ t) (ht : UniqueDiffOnLeaves t) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin (n+1) f t y) (hm : ∀ᶠ z in 𝓝[t] y, f z ∈ s)
+    (hf : SmoothWithin (n + 1) f t y) (hm : ∀ᶠ z in 𝓝[t] y, f z ∈ s)
     (hP : P.RegularWithin 1 s (f y)) :
     (P.pull f).ConnectionFamilyWithin n (fun q => Connection.pullWithin f t (A q)) t p y := by
   have hc : SmoothWithin n (fun z => P.connectionCoefficient (f y) (A z.1) s (f z.2)) (Prod.snd
@@ -227,7 +227,7 @@ theorem ConnectionFamilyWithin.pullWithin' (h : P.ConnectionFamilyWithin n A s p
 
 theorem ConnectionFamilyWithin.pullWithin (h : P.ConnectionFamilyWithin n A s p (f y))
     (hy : y ∈ t) (ht : UniqueDiffOnLeaves t) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin (n+1) f t y) (hm : MapsTo f t s)
+    (hf : SmoothWithin (n + 1) f t y) (hm : MapsTo f t s)
     (hP : P.RegularWithin 1 s (f y)) :
     (P.pull f).ConnectionFamilyWithin n (fun q => Connection.pullWithin f t (A q)) t p y :=
   h.pullWithin' hy ht hs hf (eventually_nhdsWithin_of_forall hm) hP
@@ -284,12 +284,12 @@ theorem curvatureWithin_connectionCoefficient {y : X} (hy : y ∈ s) (hs : Uniqu
 
 /-- Curvature is smooth in families. -/
 theorem ConnectionFamilyWithin.curvatureWithin (n : ℕ∞) {A : T → Connection X G}
-    (h : P.ConnectionFamilyWithin (n+1) A s p x)
+    (h : P.ConnectionFamilyWithin (n + 1) A s p x)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin ⊤ s x) :
     ((P.ad.forms 2).pull Prod.snd).SmoothSectionWithin n
       (fun z => P.curvatureWithin (A z.1) s z.2) (Prod.snd ⁻¹' s) (p,x) := by
   let α := fun t y => Alternating.of1 (P.connectionCoefficient x (A t) s y)
-  have hα : SmoothWithin (n+1) (fun z => α z.1 z.2) (Prod.snd ⁻¹' s) (p,x) :=
+  have hα : SmoothWithin (n + 1) (fun z => α z.1 z.2) (Prod.snd ⁻¹' s) (p,x) :=
     h.coeff.clm Alternating.equiv1.toLinearIsometry.toContinuousLinearMap
   have hd := (smoothWithin_diffWithin_right_famW hα hx hs).clm
     (alternatizeUncurryFinCLM ℝ E (Lie G))
@@ -303,7 +303,7 @@ theorem ConnectionFamilyWithin.curvatureWithin (n : ℕ∞) {A : T → Connectio
       ht.eventually hP.eventually, ht.eventually hP.eventually_frame,
       h.eventually hs hP, hα.eventually]
     with z hz hc hP hf h hα
-  have h1 : 1 ≤ n+1 := by simp
+  have h1 : 1 ≤ n + 1 := by simp
   exact curvatureWithin_connectionCoefficient (show z.2 ∈ s from hz) hs hc (hP.of_le le_top)
     (hf.of_le le_top)
     (h.of_le h1).smoothConnectionWithin

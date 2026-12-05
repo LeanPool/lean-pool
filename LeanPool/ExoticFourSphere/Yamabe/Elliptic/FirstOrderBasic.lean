@@ -186,7 +186,7 @@ theorem FirstOrder.snd {D σ} (h : FirstOrder P (Q.sum Q') D σ) :
 
 /-- Restrict a parameter-dependent section to a slice. -/
 theorem va_slice {n} {u : T → X → V} {t}
-    (hu : (P.pull Prod.snd).SmoothSectionWithin n (Function.uncurry u) (s ×ˢ univ) (t,x))
+    (hu : (P.pull Prod.snd).SmoothSectionWithin n (Function.uncurry u) (s ×ˢ univ) (t, x))
     (ht : t ∈ s) : P.SmoothSectionAt n (u t) x :=
   hu.pull (smoothWithin_const.prodMk smoothWithin_id) fun _ _ => ⟨ht, mem_univ _⟩
 
@@ -297,7 +297,7 @@ theorem compose {T' : Type*} [TopologicalSpace T'] [Space T'] {s' : Set T'} {f :
   op ht := h.op (hfs ht)
   smooth {t} ht {x u} hu := by
     have hh : SmoothWithin ⊤ (fun z => (f z.1, z.2)) (s' ×ˢ univ) (t,x) :=
-      ((hf _ ht).comp smoothWithin_fst fun _ hz => hz.1).prodMk smoothWithin_snd
+      ((hf _ ht).comp smoothWithin_fst mapsTo_fst_prod).prodMk smoothWithin_snd
     exact (h.smooth (hfs ht) hu).pull (p := fun z => (f z.1, z.2)) (y := (t,x))
       hh fun _ hz => ⟨hfs hz.1, hz.2⟩
 

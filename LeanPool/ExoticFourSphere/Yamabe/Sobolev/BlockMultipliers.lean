@@ -112,6 +112,7 @@ variable (σ : (ι → ℤ) → CoefficientPair E →L[ℝ] CoefficientPair F)
   (∀ n v, σ (-n) (CoefficientPair.swap v) = CoefficientPair.swap (σ n v)) ∧
   ∃ C : ℝ, ∀ n, ‖σ n‖ ≤ C * frequencyWeight d n
 
+/-- The mult obtained by composing `map (WithLp.fstL 2 ℝ F F) ∘L diag σ h.2 ∘L pack`. -/
 def mult (h : symbolOK σ (s - t)) : Modes ι E s →L[ℝ] Modes ι F t :=
   map (WithLp.fstL 2 ℝ F F) ∘L diag σ h.2 ∘L pack
 

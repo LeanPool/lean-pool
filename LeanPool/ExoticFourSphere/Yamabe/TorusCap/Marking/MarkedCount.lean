@@ -63,9 +63,9 @@ open scoped Yamabe.NormedInstances
 -- Shortcut to keep instance search small.
 local instance : Sobolev.Domain DiskBundle := .intro (ℂ × ℝ × ℝ)
 
-abbrev dX := ConfigurationSpace (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder+1)
-abbrev dG := SobolevGaugeGroup (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder+2)
-abbrev dAct := configurationAction (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder+1)
+abbrev dX := ConfigurationSpace (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder + 1)
+abbrev dG := SobolevGaugeGroup (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder + 2)
+abbrev dAct := configurationAction (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder + 1)
 
 /-! ## Radius choice
 
@@ -112,10 +112,10 @@ theorem component_dG (g : dG) :
     (SobolevGaugeGroup.continuous_eval_one _)
     (fun _ => rfl) (fun u => u.rot) ?_ ?_ g
   · simpa only [Bundle.smoothBundleMap_one_left, Bundle.smoothFrame_one] using
-      SobolevGaugeGroup.dense_smooth (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder+2)
+      SobolevGaugeGroup.dense_smooth (1 : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder + 2)
   · intro F hF hrot
     obtain ⟨w, hw, sm⟩ := SobolevGaugeGroup.exists_smooth_family (1
-      : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder+2)
+      : Bundle DiskBundle SpinGaugeGroup) (gaugeOrder + 2)
       (u := fun t x => F (t,x)) (fun t x => hrot (t,x))
       (Bundle.smoothBundleMap_one_left.mpr (Bundle.smoothFrame_one.mpr hF))
     exact ⟨w, sm.continuous, hw⟩
@@ -125,7 +125,7 @@ theorem trace_dG {p : Slope} {t : TorusAngles}
     (ht : (DiskBundle.tube p).Regular) (hb : (DiskBundle.framedSpinBundle p t).Compatible
       (DiskBundle.tube p))
     (g : dG) :
-    gaugeTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (gaugeOrder+2) g ∈
+    gaugeTrace (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (gaugeOrder + 2) g ∈
       connectedComponent 1 ↔
       HomotopicToOne g.val := by
   rw [GaugeTrace.mem_component_iff, ← cNull_mid_iff p g.val (continuous_dG g)]
@@ -232,7 +232,7 @@ abbrev pb : BundleGluing d.s.exterior DiskBundle (d.s.filling d.p) Tor3 SpinGaug
 abbrev S := gaugeSubgroup d.gl.right d.v
 abbrev W := marked d.p d.t d.gl.right d.B d.v (fun _ => True)
 abbrev whole := collarProblem d.gl.tube d.pb.whole d.q
-abbrev sub : OpenSubgroup (SobolevGaugeGroup d.B (gaugeOrder+2)) := cutSubgroup d.B d.S
+abbrev sub : OpenSubgroup (SobolevGaugeGroup d.B (gaugeOrder + 2)) := cutSubgroup d.B d.S
 
 abbrev closed := d.whole.cut d.sub.inclG
 abbrev U : Set d.closed.Configurations := sobolevLocus d.q d.B d.S d.W
@@ -245,9 +245,9 @@ abbrev V : Set (d.outer.Configurations × d.cap.Configurations) :=
 
 -- Split fields and gauges
 abbrev spl (x : d.closed.Configurations) : d.outer.Configurations × d.cap.Configurations :=
-  Collar.configurationSplitting d.gl d.pb (gaugeOrder+1) x
+  Collar.configurationSplitting d.gl d.pb (gaugeOrder + 1) x
 abbrev gauge (g : d.closed.GaugeGroup) : d.outer.GaugeGroup × d.cap.GaugeGroup :=
-  Collar.gaugeSplitting d.gl d.pb (gaugeOrder+2) g.val
+  Collar.gaugeSplitting d.gl d.pb (gaugeOrder + 2) g.val
 
 theorem gluing_compatible : Collar.GluingCompatible d.gl d.pb d.q :=
   CountTransfer.Matching.glueReady d.fit d.see.compatible
@@ -278,7 +278,7 @@ theorem r_ok : d.r.Regular := Collar.ok_rightRestriction d.gluing_compatible.glu
 
 abbrev rightGauge : SobolevGaugeGroup d.B (gaugeOrder+2) →G dG := d.r.pullbackGauge (gaugeOrder+2)
 
-theorem mem_sub (g : SobolevGaugeGroup d.B (gaugeOrder+2)) :
+theorem mem_sub (g : SobolevGaugeGroup d.B (gaugeOrder + 2)) :
     g ∈ d.sub ↔ HomotopicToOne (d.rightGauge g).val := by
   have hev : (d.rightGauge g).val = Clutching.MarkedFillings.capGauge d.gl.right d.v d.v g.val :=
     d.r_ok.pullbackGauge_val _ g
@@ -296,14 +296,14 @@ theorem compress (g : d.closed.GaugeGroup) :
   have hc := (d.mem_sub g.val).mp g.property
   -- Keep the derivative statement syntactically aligned with Collar
   -- (expensive defeq otherwise).
-  have h := lift_component ((Collar.rightRestriction d.gl d.pb).pullbackGauge (gaugeOrder+2))
-    (Collar.dLie_surjective_right (m := gaugeOrder+2) d.gluing_compatible.glue
+  have h := lift_component ((Collar.rightRestriction d.gl d.pb).pullbackGauge (gaugeOrder + 2))
+    (Collar.dLie_surjective_right (m := gaugeOrder + 2) d.gluing_compatible.glue
       d.gluing_compatible.bundle)
     d.sub g ((component_dG _).mpr hc)
   exact h
 
 /-- Trace on the whole detects the cut (since it detects nullity on the cap). -/
-theorem trace_sub (g : SobolevGaugeGroup d.B (gaugeOrder+2)) :
+theorem trace_sub (g : SobolevGaugeGroup d.B (gaugeOrder + 2)) :
     d.whole.gaugeTrace g ∈ connectedComponent 1 ↔ g ∈ d.sub := by
   rw [d.mem_sub]
   have h := Cutting.gaugeTrace_pullGG_right d.gluing_compatible.glue d.gluing_compatible.bundle g
@@ -311,7 +311,7 @@ theorem trace_sub (g : SobolevGaugeGroup d.B (gaugeOrder+2)) :
   have hb := d.gluing_compatible.right.bundle
   have hr : d.gl.rightTube = DiskBundle.tube d.p := d.see.right_collar d.p
   rw [hr] at h ht hb
-  change gaugeTrace (DiskBundle.tube d.p) (DiskBundle.framedSpinBundle d.p d.t) (gaugeOrder+2)
+  change gaugeTrace (DiskBundle.tube d.p) (DiskBundle.framedSpinBundle d.p d.t) (gaugeOrder + 2)
     (d.rightGauge g) =
     d.whole.gaugeTrace g at h
   rw [← h]
@@ -342,7 +342,7 @@ theorem into (x : d.closed.Configurations) (hx : x ∈ d.U) :
       - referenceTrace d.t) = 0 ∧
       d.spl (d.closed.action.act g x) ∈ d.V := by
   obtain ⟨z, hz, hw, g, hx⟩ := hx
-  let y := toConfigurationSpace d.B (gaugeOrder+1) z
+  let y := toConfigurationSpace d.B (gaugeOrder + 1) z
   change x = d.closed.action.act g y at hx
   have he : configuration y = z := config_toConfigurationSpace (sobolevConfig_of_xSm hz.1)
   have hsy : SolutionSet d.q d.B (configuration y) := he.symm ▸ hz
@@ -380,7 +380,7 @@ theorem pass_iff (x : d.closed.Configurations) : d.pass x ↔ d.W (configuration
 theorem pass_act (g : d.closed.GaugeGroup) (x : d.closed.Configurations) :
     d.pass (d.closed.action.act g x) ↔ d.pass x := by
   have he : (d.spl (d.closed.action.act g x)).2 = dAct.act (d.rightGauge g.val) (d.spl x).2 :=
-    d.r_ok.pullbackConfig_act (gaugeOrder+1) g.val x
+    d.r_ok.pullbackConfig_act (gaugeOrder + 1) g.val x
   unfold pass
   rw [he]
   exact mark_act _ _ _ ((d.mem_sub _).mp g.property) _
@@ -392,7 +392,7 @@ theorem mem_of_pass (x : d.closed.Configurations) (hx : d.closed.equation x = 0)
     exact hx
   obtain ⟨z, hz, -, g, he⟩ := hw
   refine ⟨z, hz, ?_, g, he⟩
-  change x = d.closed.action.act g (toConfigurationSpace d.B (gaugeOrder+1) z) at he
+  change x = d.closed.action.act g (toConfigurationSpace d.B (gaugeOrder + 1) z) at he
   rw [he, d.pass_act, d.pass_iff, config_toConfigurationSpace (sobolevConfig_of_xSm hz.1)] at hp
   exact hp
 

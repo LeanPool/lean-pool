@@ -47,6 +47,10 @@ def core (S : TorusSurgery X Z) : Set X := S.tube '' S.axis
 variable [TopologicalSpace X] [Space X] [TopologicalSpace Z] [Space Z]
   [TopologicalSpace Y] [Space Y]
 
+/--
+The surgery conditions with `zone_open`, `axis_compact`, `axis_sub`, `tube_injective`,
+`tube_localDiffeomorphismAt`.
+-/
 structure SurgeryConditions (S : TorusSurgery X Z) : Prop where
   zone_open : IsOpen S.zone
   axis_compact : IsCompact S.axis

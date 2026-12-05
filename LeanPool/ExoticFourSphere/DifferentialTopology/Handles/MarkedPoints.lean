@@ -23,6 +23,7 @@ namespace HandleSites
 variable (C : HandleSites) {p q : ScaledDisk} {x : ℂ}
 open scoped Classical
 
+/-- Site centers defined by `ScaledDisk.center '' C.sites`. -/
 def siteCenters := ScaledDisk.center '' C.sites
 lemma finite_siteCenters : C.siteCenters.Finite := C.finite.image _
 lemma puncturedPlane_avoids_centers (d : x ∈ C.puncturedPlane) : x ∉ C.siteCenters := by
@@ -95,19 +96,19 @@ lemma thin_difference_compl_finite (A : Set ℂ) (F : A.Finite) : ThinDifference
  refine ⟨F.isClosed.isOpen_compl, isOpen_univ, subset_univ _, fun x e _ =>?_, 0,
    by simp [CountablyParametrized.empty], by simp⟩
  let L := Complex.equivRealProdCLM
- let a : ℂ → ℂ := fun y => y-x
+ let a : ℂ → ℂ := fun y => y - x
  let b : LocalDiffeoAt a x := by
    have h : InverseGerms a (·+x) x :=
      ⟨⟨by unfold a; fun_prop, by fun_prop, Eventually.of_forall fun _ => sub_add_cancel ..⟩,
        Eventually.of_forall fun _ => add_sub_cancel_right ..⟩
    exact h.localDiffeoAt
  let t := b.join (LocalDiffeoAt.lin L _)
- refine ⟨_, t.smoothAt, t.surjectiveDifferential, by rw[comp_apply]; show L (x-x)
+ refine ⟨_, t.smoothAt, t.surjectiveDifferential, by rw[comp_apply]; show L (x - x)
    = 0; rw[sub_self, map_zero], ?_⟩
  filter_upwards[(show (A \ {x}).Finite from F.sdiff).isClosed.isOpen_compl.mem_nhds (x :=
    x) (by simp)] with y i
  rw[notMem_compl_iff, comp_apply, map_eq_zero_iff _ L.injective,
-    show a y = y-x from rfl, sub_eq_zero]
+    show a y = y - x from rfl, sub_eq_zero]
  exact ⟨fun h => Classical.byContradiction fun n => i ⟨h, n⟩, by rintro rfl; exact
    notMem_compl_iff.mp e.2⟩
 
@@ -166,6 +167,7 @@ lemma cycle_trivialTransport (h : IsPathTransport C.surface H) (a : C.CommutingG
        (congr_arg C.planeInclusion (p.parametrize_op ..))
  exact (congr_arg H u).symm.trans t
 
+/-- Boundary circle defined by `restrictedFamily C.planeInclusion`. -/
 def boundaryCircle : unitCircle → C.ambientSurface := restrictedFamily C.planeInclusion
 
 lemma boundaryCircle_mem_surface (u : unitCircle) : C.boundaryCircle u ∈ C.surface :=

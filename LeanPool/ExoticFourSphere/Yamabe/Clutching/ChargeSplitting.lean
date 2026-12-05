@@ -99,7 +99,7 @@ private theorem smoothWithin_total_norm {v : X → DualityComponents GaugeAlgebr
 
 theorem smoothWithin_norm_node_sd_curvW_sq (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (_hP : P.RegularWithin ⊤ s x) (hθ : P.SmoothSolderWithin n θ s x)
-    (hB : B.RegularWithin ⊤ s x) (hA : B.SmoothConnectionWithin (n+1) A s x) (i) :
+    (hB : B.RegularWithin ⊤ s x) (hA : B.SmoothConnectionWithin (n + 1) A s x) (i) :
     SmoothWithin n (fun y => ‖DualityComponents.node i (θ.sd (B.curvatureWithin A s) y)‖ ^ 2) s
       x := by
   have hv := (DualityComponents.vw_plusVia (P := P) (Q := B.ad) hθ.1 hθ.isInvertible).clm_apply
@@ -110,14 +110,14 @@ theorem smoothWithin_norm_node_sd_curvW_sq (hx : x ∈ s) (hs : UniqueDiffOnLeav
 
 theorem smooth_norm_node_sd_curv_sq
     (hP : P.Regular ⊤) (hθ : P.SmoothSolder n θ)
-    (hB : B.Regular ⊤) (hA : B.SmoothConnection (n+1) A) (i) :
+    (hB : B.Regular ⊤) (hA : B.SmoothConnection (n + 1) A) (i) :
     Smooth n (fun x => ‖DualityComponents.node i (θ.sd (B.curvature A) x)‖ ^ 2) :=
   fun x => smoothWithin_norm_node_sd_curvW_sq (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hθ x)
     (hB x) (hA x) i
 
 theorem smoothWithin_norm_node_asd_curvW_sq (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (_hP : P.RegularWithin ⊤ s x) (hθ : P.SmoothSolderWithin n θ s x)
-    (hB : B.RegularWithin ⊤ s x) (hA : B.SmoothConnectionWithin (n+1) A s x) (i) :
+    (hB : B.RegularWithin ⊤ s x) (hA : B.SmoothConnectionWithin (n + 1) A s x) (i) :
     SmoothWithin n (fun y => ‖DualityComponents.node i (θ.asd (B.curvatureWithin A s) y)‖ ^ 2) s
       x := by
   have hv := (DualityComponents.vw_minusVia (P := P) (Q := B.ad) hθ.1 hθ.isInvertible).clm_apply
@@ -128,33 +128,33 @@ theorem smoothWithin_norm_node_asd_curvW_sq (hx : x ∈ s) (hs : UniqueDiffOnLea
 
 theorem smooth_norm_node_asd_curv_sq
     (hP : P.Regular ⊤) (hθ : P.SmoothSolder n θ)
-    (hB : B.Regular ⊤) (hA : B.SmoothConnection (n+1) A) (i) :
+    (hB : B.Regular ⊤) (hA : B.SmoothConnection (n + 1) A) (i) :
     Smooth n (fun x => ‖DualityComponents.node i (θ.asd (B.curvature A) x)‖ ^ 2) :=
   fun x => smoothWithin_norm_node_asd_curvW_sq (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hθ
     x) (hB x) (hA x) i
 
 theorem smoothWithin_norm_sd_curvW_sq (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.RegularWithin ⊤ s x) (hθ : P.SmoothSolderWithin n θ s x)
-    (hB : B.RegularWithin ⊤ s x) (hA : B.SmoothConnectionWithin (n+1) A s x) :
+    (hB : B.RegularWithin ⊤ s x) (hA : B.SmoothConnectionWithin (n + 1) A s x) :
     SmoothWithin n (fun y => ‖θ.sd (B.curvatureWithin A s) y‖ ^ 2) s x :=
   smoothWithin_total_norm (smoothWithin_norm_node_sd_curvW_sq hx hs hP hθ hB hA)
 
 theorem smooth_norm_sd_curv_sq
     (hP : P.Regular ⊤) (hθ : P.SmoothSolder n θ)
-    (hB : B.Regular ⊤) (hA : B.SmoothConnection (n+1) A) :
+    (hB : B.Regular ⊤) (hA : B.SmoothConnection (n + 1) A) :
     Smooth n (fun x => ‖θ.sd (B.curvature A) x‖ ^ 2) :=
   fun x => smoothWithin_norm_sd_curvW_sq (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hθ x) (hB
     x) (hA x)
 
 theorem smoothWithin_norm_asd_curvW_sq (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
     (hP : P.RegularWithin ⊤ s x) (hθ : P.SmoothSolderWithin n θ s x)
-    (hB : B.RegularWithin ⊤ s x) (hA : B.SmoothConnectionWithin (n+1) A s x) :
+    (hB : B.RegularWithin ⊤ s x) (hA : B.SmoothConnectionWithin (n + 1) A s x) :
     SmoothWithin n (fun y => ‖θ.asd (B.curvatureWithin A s) y‖ ^ 2) s x :=
   smoothWithin_total_norm (smoothWithin_norm_node_asd_curvW_sq hx hs hP hθ hB hA)
 
 theorem smooth_norm_asd_curv_sq
     (hP : P.Regular ⊤) (hθ : P.SmoothSolder n θ)
-    (hB : B.Regular ⊤) (hA : B.SmoothConnection (n+1) A) :
+    (hB : B.Regular ⊤) (hA : B.SmoothConnection (n + 1) A) :
     Smooth n (fun x => ‖θ.asd (B.curvature A) x‖ ^ 2) :=
   fun x => smoothWithin_norm_asd_curvW_sq (mem_univ x) uniqueDiffOnLeaves_univ (hP x) (hθ x) (hB
     x) (hA x)

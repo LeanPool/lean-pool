@@ -57,7 +57,7 @@ public theorem log_tendsto : Tendsto log (𝓝 (1 : A)) (𝓝 0) := by
   simpa only [log_one] using (log_cda (A := A)).continuousAt.tendsto
 
 public theorem exp_scale (s t : ℝ) (x : A) :
-    exp ((s+t) • x) = exp (s • x) * exp (t • x) := by
+    exp ((s + t) • x) = exp (s • x) * exp (t • x) := by
   let : NormedAlgebra ℚ A := NormedAlgebra.restrictScalars ℚ ℝ A
   rw [add_smul, exp_add_of_commute]
   exact ((Commute.refl x).smul_left s).smul_right t

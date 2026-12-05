@@ -30,6 +30,7 @@ open Manifolds Monopole TorusCap TorusCap.Boundary.Collar Set Filter Topology
 open Manifolds.Bundle
 open scoped Yamabe.NormedInstances
 
+/-- Abbreviation for `1`. -/
 abbrev capB : Bundle DiskBundle SpinGaugeGroup := 1
 
 /-- Cuff and cap of a closed tiny-energy solution. -/
@@ -46,6 +47,7 @@ theorem open_collar : IsOpen cuffCore := isOpen_Ioo.prod isOpen_univ
 theorem zero_collar (y : Tor3) : (0,y) ∈ cuffCore :=
   ⟨show (0 : ℝ) ∈ Ioo (-(1/5)) (1/5) from ⟨by norm_num, by norm_num⟩, trivial⟩
 
+/-- The matching collars with `collar`, `spin`, `flat`, `gauges`, `conv`. -/
 structure MatchingCollars (p : Slope) (t : TorusAngles) (l : Ultrafilter ℕ)
     (w : ℕ → Configuration Cyl) (y : ℕ → Configuration DiskBundle)
     (a : ℕ → Cyl → SpinGaugeGroup) (u : ℕ → DiskBundle → SpinGaugeGroup)

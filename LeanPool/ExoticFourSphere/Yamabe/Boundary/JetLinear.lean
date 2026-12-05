@@ -34,7 +34,7 @@ theorem coeff_eq_trace {a : Modes (Fin 4) E m}
   (coeff_congr ha i).trans (coeff_eval s a hi)
 
 theorem SobolevGerm.coeff_mem (hf : SobolevGerm m s f) (hi : i < m) :
-    WeightedSquareSummable (((m-i : ℕ) : ℝ) - 1/2) (coeff s f i) := by
+    WeightedSquareSummable (((m - i : ℕ) : ℝ) - 1/2) (coeff s f i) := by
   obtain ⟨a, ha⟩ := hf
   rw [coeff_eq_trace ha hi]
   exact (TorusJet.traceL m i a).mem
@@ -57,7 +57,7 @@ theorem MatchingJets.seam (h : MatchingJets m k s f t g) (hk : 0 < k)
 
 omit [FiniteDimensional ℝ E] in
 theorem match_one (hf : SobolevGerm m s f) (hg : SobolevGerm m t g)
-    (h : ∀ y, f (0,y) = g (0,y)) : MatchingJets m 1 s f t g := by
+    (h : ∀ y, f (0, y) = g (0, y)) : MatchingJets m 1 s f t g := by
   refine ⟨hf, hg, by have := high_order m; omega, ?_⟩
   intro i hi
   have : i = 0 := by omega
@@ -168,7 +168,7 @@ theorem sobolevGerm_sum {ι : Type*} {u : Finset ι} {f : ι → TorusCylinder �
   (match_sum (u := u) (f := f) (g := f) le_rfl
     (fun i hi => (h i hi).match_self le_rfl)).left
 
-theorem MatchingJets.dn (h : MatchingJets (m+1) (k+1) s f t g) :
+theorem MatchingJets.dn (h : MatchingJets (m + 1) (k + 1) s f t g) :
     MatchingJets m k s (dn s f) t (dn t g) := by
   have hk := Nat.le_of_succ_le_succ h.le
   refine ⟨h.left.dn, h.right.dn, hk, fun i hi => ?_⟩
@@ -176,15 +176,15 @@ theorem MatchingJets.dn (h : MatchingJets (m+1) (k+1) s f t g) :
   rw [h.left.coeff_dn him, h.right.coeff_dn him]
   exact h.agrees _ (Nat.succ_lt_succ hi)
 
-theorem MatchingJets.dt (h : MatchingJets (m+1) k s f t g) (hk : k ≤ m) (v : Fin 3 → ℝ) :
+theorem MatchingJets.dt (h : MatchingJets (m + 1) k s f t g) (hk : k ≤ m) (v : Fin 3 → ℝ) :
     MatchingJets m k s (dt s f v) t (dt t g v) := by
   refine ⟨h.left.dt v, h.right.dt v, hk, fun i hi => ?_⟩
   have him := hi.trans_le hk
   rw [h.left.coeff_dt v him, h.right.coeff_dt v him, h.agrees i hi]
 
-theorem match_of_dn (hf : SobolevGerm (m+1) s f) (hg : SobolevGerm (m+1) t g)
-    (he : ∀ y, f (0,y) = g (0,y)) (h : MatchingJets m k s (dn s f) t (dn t g)) :
-    MatchingJets (m+1) (k+1) s f t g := by
+theorem match_of_dn (hf : SobolevGerm (m + 1) s f) (hg : SobolevGerm (m + 1) t g)
+    (he : ∀ y, f (0, y) = g (0, y)) (h : MatchingJets m k s (dn s f) t (dn t g)) :
+    MatchingJets (m + 1) (k + 1) s f t g := by
   refine ⟨hf, hg, Nat.succ_le_succ h.le, ?_⟩
   rintro (_|i) hi
   · rw [coeff_zero_order, coeff_zero_order, funext he]

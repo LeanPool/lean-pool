@@ -34,8 +34,9 @@ omit [FiniteDimensional ℝ E] in
 lemma count_dist (x y : Ball E) (t : I) : dist (movePoint x t)
     (movePoint y t) = t.val * dist x y := by
   rw [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm]
-  change ‖_ • x.val-t.val • y.val‖ = _; rw [← smul_sub, norm_smul_of_nonneg t.prop.1]
+  change ‖_ • x.val - t.val • y.val‖ = _; rw [← smul_sub, norm_smul_of_nonneg t.prop.1]
 
+/-- The radially closed with `compact`, `zero`. -/
 structure RadiallyClosed (A : Set (Ball E)) : Prop where
   compact : IsCompact A
   zero : center ∈ A
@@ -56,6 +57,7 @@ theorem infDist_nonincreasing (x y : Ball E) (t : I) (c : t.val • x.val = y.va
     ≤ dist x z from dist_nonneg)
 
 structure RadialFactor where
+  /-- Factor of `RadialFactor`, of type `Ball E → ℝ`. -/
   factor : Ball E → ℝ
   bound (x) : factor x ∈ Icc 0 1
   cont : Continuous factor
@@ -64,6 +66,7 @@ structure RadialFactor where
 
 namespace RadialFactor
 variable (p : RadialFactor (E := E)) {x y : Ball E}
+/-- Move defined by `movePoint x ⟨p.factor x, p.bound x⟩`. -/
 def move (x : Ball E) := movePoint x ⟨p.factor x, p.bound x⟩
 omit [FiniteDimensional ℝ E] in
 theorem move_val : (p.move x).val = p.factor x • x.val := rfl

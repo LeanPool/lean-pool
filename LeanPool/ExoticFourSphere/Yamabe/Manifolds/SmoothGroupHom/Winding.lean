@@ -71,13 +71,13 @@ lemma SmoothGroupHom.IsCover.wind_loop {g : G} (e : p g = 1) :
   have sf : Smooth ⊤ f := by
     intro x
     by_cases hx : ‖x - c‖ < 1/2
-    · have sa : SmoothAt ⊤ (fun y => circleLog (y-c)) x := by
+    · have sa : SmoothAt ⊤ (fun y => circleLog (y - c)) x := by
         simpa only [← coord_circle] using (show SmoothAt ⊤ (coord c) x from
           smoothWithin_coord_circle hx)
       exact p.smooth.comp_smoothAt (sk.comp_smoothAt sa)
     · have ha : ContinuousAt (fun y => ‖y - c‖) x := by fun_prop
       refine (show SmoothAt ⊤ (fun _ => (1:H)) x from smoothAt_const).congr_of_eventuallyEq ?_
-      filter_upwards [ha.eventually (le_mem_nhds (show 1/4 < ‖x-c‖ by linarith))]
+      filter_upwards [ha.eventually (le_mem_nhds (show 1/4 < ‖x - c‖ by linarith))]
         with y hy using vanish hy
   let v (t : I) := k ((t : ℝ) - 1/2)
   have cv : Continuous v := sk.continuous.comp (continuous_subtype_val.sub continuous_const)

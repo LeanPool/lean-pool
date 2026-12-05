@@ -84,8 +84,8 @@ def Carrier (z : P × T → Set X) (p : P) (s : Set T) (k : T → Set X)
     ∀ᶠ q in 𝓝 (p,t), c q ⊆ z q ∧ UpperCompact c q
 
 theorem exists_carrier (hs : IsCompact s) {t : T} {x : X}
-    (ht : Tight z (p,t) x)
-    (h : Capture (fun u => z (p,u)) k t x) :
+    (ht : Tight z (p, t) x)
+    (h : Capture (fun u => z (p, u)) k t x) :
     ∃ c, Carrier z p s k c ∧ Capture z c (p,t) x := by
   obtain ⟨U,hU,V,hV,hUV⟩ := mem_nhds_prod_iff.mp h
   obtain ⟨c,hc,hcap,hprop⟩ := ht (interior V) (interior_mem_nhds.mpr hV)
@@ -120,8 +120,8 @@ theorem exists_carrier (hs : IsCompact s) {t : T} {x : X}
   · filter_upwards [continuousAt_snd.eventually htC] with q hq using fun _ hm => ⟨hm,hq⟩
 
 theorem carrier_all (hs : IsCompact s)
-    (hk : ∀ t ∈ s, Cluster (fun u => z (p,u)) k t)
-    (ht : ∀ t ∈ s, ∀ x ∈ k t, Tight z (p,t) x) :
+    (hk : ∀ t ∈ s, Cluster (fun u => z (p, u)) k t)
+    (ht : ∀ t ∈ s, ∀ x ∈ k t, Tight z (p, t) x) :
     ∃ c, Carrier z p s k c ∧ ∀ t ∈ s, ∀ x ∈ k t, Capture z c (p,t) x := by
   have hc := UpperCompact.compact_graph hs fun t htu => (hk t htu).2.1
   let I := {c // Carrier z p s k c}
@@ -153,8 +153,8 @@ theorem carrier_all (hs : IsCompact s)
 
 /-- Persistence of compact isolated clusters for small changes in parameter. -/
 theorem extend (hs : IsCompact s)
-    (hk : ∀ t ∈ s, ∀ᶠ u in 𝓝 t, Cluster (fun v => z (p,v)) k u)
-    (ht : ∀ t ∈ s, ∀ x ∈ k t, Tight z (p,t) x) :
+    (hk : ∀ t ∈ s, ∀ᶠ u in 𝓝 t, Cluster (fun v => z (p, v)) k u)
+    (ht : ∀ t ∈ s, ∀ x ∈ k t, Tight z (p, t) x) :
     ∃ c, (∀ t, c (p,t) = k t) ∧ ∀ t ∈ s, ∀ᶠ q in 𝓝 (p,t), Cluster z c q := by
   classical
   obtain ⟨d,hd,hcap⟩ := carrier_all hs (fun t hts => (hk t hts).self_of_nhds) ht
@@ -199,9 +199,9 @@ theorem tight_graph
     (hf : SmoothFamilyNear f p x)
     {a : X → X} {g : P × X → X}
     (ha : ContinuousAt a x) (ha0 : a x = 0) (haK : ∃ K, IsCompact K ∧ a ⁻¹' K ∈ 𝓝 x)
-    (hg : ∀ᶠ w in 𝓝 (p,(0 : X)), ContinuousAt g w)
-    (hg0 : g (p,0) = x)
-    (he : ∀ᶠ w in 𝓝 (p,x), f w.1 w.2 = 0 → g (w.1,a w.2) = w.2) :
+    (hg : ∀ᶠ w in 𝓝 (p, (0 : X)), ContinuousAt g w)
+    (hg0 : g (p, 0) = x)
+    (he : ∀ᶠ w in 𝓝 (p, x), f w.1 w.2 = 0 → g (w.1, a w.2) = w.2) :
     Tight (fun q => {y | f q y = 0}) p x := by
   intro s hs
   have ht : Tendsto (fun w => (w.1, g w)) (𝓝 (p,(0:X))) (𝓝 (p,x)) := by
@@ -240,7 +240,7 @@ theorem tight_equation [CompleteSpace X]
     (hc : IsCompactOperator ((c.comp (fderiv ℝ (f p) x) - .id ℝ X : X →L[ℝ] X) : X → X)) :
     Tight (fun q => {y | f q y = 0}) p x := by
   let L : X →L[ℝ] X := c.comp (fderiv ℝ (f p) x) - .id ℝ X
-  let a (y : X) := - L (y-x)
+  let a (y : X) := - L (y - x)
   let F (w : P × X) := c (f w.1 w.2) + a w.2
   let D (w : P × X) := c.comp (fderiv ℝ (f w.1) w.2) + -L
   have ha : Continuous a :=
@@ -264,7 +264,7 @@ theorem tight_equation [CompleteSpace X]
   · filter_upwards [hg'] with w hw hf0
     simpa [F,hf0] using hw
   · obtain ⟨K,hK,hLK⟩ := hc.neg
-    have ht : Tendsto (fun y => y-x) (𝓝 x) (𝓝 0) := by
+    have ht : Tendsto (fun y => y - x) (𝓝 x) (𝓝 0) := by
       rw [← sub_self x]; exact continuousAt_id.sub continuousAt_const
     exact ⟨K,hK,ht hLK⟩
 
@@ -311,7 +311,7 @@ theorem tight_zeroQ {x : X}
     (hg : (linearization a (f p) x).IsFredholm) :
     Tight (fun q => zeroQ a (f q)) p (a.orbitProjection x) := by
   obtain ⟨B,⟨sl⟩⟩ := ha.has_slice hfree
-  let F (q : P) (y : X) := (f q y, B (y-x))
+  let F (q : P) (y : X) := (f q y, B (y - x))
   have hF : SmoothFamilyNear F p x :=
     hf.prodMk (.const_param p (Eventually.of_forall fun _ =>
       (B.contDiff.comp (contDiff_id.sub contDiff_const)).contDiffAt))
@@ -326,7 +326,6 @@ theorem tight_zeroQ {x : X}
     exact congrArg (fun T : Lie G →L[ℝ] Lie G => T u) sl.left
   obtain ⟨c,_,hc⟩ := hfr.compact_parametrix
   have ht := tight_equation hF (by simp [F,hfx]) c hc
-
   intro s hs
   obtain ⟨k,hk,hcap,hu⟩ := ht _ (a.continuous_q.continuousAt.preimage_mem_nhds hs)
   refine ⟨fun q => a.orbitProjection '' k q, image_subset_iff.mpr hk, ?_, ?_⟩
@@ -404,10 +403,10 @@ theorem isolatedFamily_prod [T2Space T]
     {k : T → Set X}
     (hs : IsCompact s)
     (ha : ∀ _t ∈ s, a.Regular)
-    (h : ∀ t ∈ s, ∀ᶠ u in 𝓝 t, IsolatedFamilyAt a (fun v => f (p,v)) k u)
-    (hg : ∀ t ∈ s, ∀ x ∈ k t, (linearization a (f (p,t)) x).IsFredholm)
-    (he : ∀ t ∈ s, ∀ᶠ q in 𝓝 (p,t), Equivariant a b (f q))
-    (hc : ∀ t ∈ s, ∀ x ∈ k t, SmoothFamilyNear f (p,t) x) :
+    (h : ∀ t ∈ s, ∀ᶠ u in 𝓝 t, IsolatedFamilyAt a (fun v => f (p, v)) k u)
+    (hg : ∀ t ∈ s, ∀ x ∈ k t, (linearization a (f (p, t)) x).IsFredholm)
+    (he : ∀ t ∈ s, ∀ᶠ q in 𝓝 (p, t), Equivariant a b (f q))
+    (hc : ∀ t ∈ s, ∀ x ∈ k t, SmoothFamilyNear f (p, t) x) :
     ∃ K : P × T → Set X, (∀ t, K (p,t) = k t) ∧ ∀ t ∈ s, ∀ᶠ q in 𝓝 (p,t),
       IsolatedFamilyAt a f K q := by
   classical
@@ -425,7 +424,6 @@ theorem isolatedFamily_prod [T2Space T]
     exact tight_zeroQ (ha t hts) (he t hts) (hc t hts x hx) (h₀.zero x hx)
       (h₀.free x hx) (hg t hts x hx)
   obtain ⟨c,hc0,hc'⟩ := extend hs hk ht
-
   let K (q : P × T) := if q.1 = p then k q.2 else a.orbitProjection ⁻¹' c q
   have hK0 (t) : K (p,t) = k t := ite_eq_left rfl
   refine ⟨K,hK0,?_⟩
@@ -456,7 +454,7 @@ public theorem IsolatedLocus.deform_of_persistence {f : P → X → Y} {p : P} {
     (hk : IsolatedLocus a (f p) k) (ha : a.Regular)
     (hg : ∀ x ∈ k, (linearization a (f p) x).IsFredholm)
     (he : ∀ᶠ q in 𝓝 p, Equivariant a b (f q))
-    (hc : ∀ x ∈ k, ∀ᶠ w in 𝓝 (p,x), SmoothFamilyAt f w.1 w.2) :
+    (hc : ∀ x ∈ k, ∀ᶠ w in 𝓝 (p, x), SmoothFamilyAt f w.1 w.2) :
     ∃ K : P → Set X, K p = k ∧ ∀ᶠ q in 𝓝 p, IsolatedFamilyAt a f K q := by
   let s : Set Unit := {()}
   let f' (z : P × Unit) := f z.1
@@ -579,8 +577,8 @@ theorem SoundGerm.sound_act (h : SoundGerm a b f o p x)
   have i := e.iso g x
   have hc := (family_act he (h.mono fun _ h => h.familyC) g).point
   refine ⟨hc, i.fredholm s.fredholm, (i.index_eq s.fredholm).symm.trans s.index, ?_, ?_⟩
-  · exact fun r => ((e.invariantOrientation_mul s.fredholm (o p) r g).mp (s.respects _)).mp
-    (s.respects g)
+  · intro r
+    exact ((e.invariantOrientation_mul s.fredholm (o p) r g).mp (s.respects _)).mp (s.respects g)
   · have hm := inv_shift a p x g
     have hi : ∀ᶠ w in 𝓝 (p,a.act g x),
         (linearization a (f w.1) (a.act g⁻¹ w.2)).Iso (linearization a (f w.1) w.2)
@@ -636,7 +634,7 @@ public theorem OrientedFamilyAt.reorientAt_of_persistence
     (hp : f p = g p) (hs : l p ⊆ k p)
     (hf : ∀ᶠ q in 𝓝 p, Equivariant a b (f q))
     (hg : ∀ᶠ q in 𝓝 p, Equivariant a b (g q))
-    (hc : ∀ x ∈ l p, ∀ᶠ w in 𝓝 (p,x), SmoothFamilyAt g w.1 w.2) :
+    (hc : ∀ x ∈ l p, ∀ᶠ w in 𝓝 (p, x), SmoothFamilyAt g w.1 w.2) :
     OrientedFamilyAt a b g l (fun r => reorient (o r) (g r)) p := by
   refine ⟨hl,h.aGood,h.bGood,hg.self_of_nhds,?_⟩
   intro x hx
@@ -667,7 +665,7 @@ public theorem OrientedFamilyAt.reorientAt_of_persistence
   · unfold InvariantOrientation reorient
     rw [(hef.iso r _).isoTransport_segmentTransport (heg.iso r _) hseg.self_of_nhds, hu.respects r]
   · exact PairOrientationLimit.segmentTransport hu.plim (tendsto_linearization a hc)
-    hseg.self_of_nhds hseg
+      hseg.self_of_nhds hseg
 
 /-! The deformation theorem -/
 
@@ -675,7 +673,7 @@ public theorem OrientedEquation.deform_of_persistence {f : P → X → Y} {p : P
     {o : OrientationField a (f p)}
     (h : OrientedEquation a b (f p) k o)
     (he : ∀ᶠ q in 𝓝 p, Equivariant a b (f q))
-    (hc : ∀ x ∈ k, ∀ᶠ w in 𝓝 (p,x), SmoothFamilyAt f w.1 w.2) :
+    (hc : ∀ x ∈ k, ∀ᶠ w in 𝓝 (p, x), SmoothFamilyAt f w.1 w.2) :
     ∃ K : P → Set X, K p = k ∧ ∀ᶠ q in 𝓝 p,
       OrientedFamilyAt a b f K (fun r => reorient o (f r)) q := by
   obtain ⟨K,hK,hK'⟩ := h.toIsolatedLocus.deform_of_persistence h.aGood
@@ -686,11 +684,11 @@ public theorem OrientedEquation.deform_of_persistence {f : P → X → Y} {p : P
 
 public theorem exists_deform_prod_of_persistence [T2Space T]
     {f : P × T → X → Y} {p : P} {s : Set T}
-    {k : T → Set X} {o : ∀ t, OrientationField a (f (p,t))}
+    {k : T → Set X} {o : ∀ t, OrientationField a (f (p, t))}
     (hs : IsCompact s)
-    (h : ∀ t ∈ s, ∀ᶠ u in 𝓝 t, OrientedFamilyAt a b (fun v => f (p,v)) k o u)
-    (he : ∀ t ∈ s, ∀ᶠ q in 𝓝 (p,t), Equivariant a b (f q))
-    (hc : ∀ t ∈ s, ∀ x ∈ k t, ∀ᶠ w in 𝓝 ((p,t),x), SmoothFamilyAt f w.1 w.2) :
+    (h : ∀ t ∈ s, ∀ᶠ u in 𝓝 t, OrientedFamilyAt a b (fun v => f (p, v)) k o u)
+    (he : ∀ t ∈ s, ∀ᶠ q in 𝓝 (p, t), Equivariant a b (f q))
+    (hc : ∀ t ∈ s, ∀ x ∈ k t, ∀ᶠ w in 𝓝 ((p, t), x), SmoothFamilyAt f w.1 w.2) :
     ∃ K : P × T → Set X, (∀ t, K (p,t) = k t) ∧ ∀ t ∈ s, ∀ᶠ q in 𝓝 (p,t),
       OrientedFamilyAt a b f K (fun r => reorient (o r.2) (f r)) q := by
   obtain ⟨K,hK,hK'⟩ := isolatedFamily_prod hs

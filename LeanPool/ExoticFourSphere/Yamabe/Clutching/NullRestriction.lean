@@ -70,7 +70,6 @@ private theorem null_raw {s : Set X} [ContractibleSpace s]
       group
     rw [E]
     exact ((hf x hx).inv.mul ((hu x).mono (subset_univ _))).mul (hf x hx)
-
   have hn : TorusCap.HomotopicToOne (fun d => (f (j d))⁻¹ * u (j d) * f (j d)) :=
     (null_contractible hc.domRestrict).comp (hj.subtype_mk hjs)
   -- Change from that frame to the cap coordinates is continuous on D.

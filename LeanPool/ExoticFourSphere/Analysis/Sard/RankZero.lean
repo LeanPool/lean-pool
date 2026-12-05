@@ -21,6 +21,7 @@ universe u v
 variable {E : Type u} {F : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 variable (μ : Measure F) [IsAddHaarMeasure μ]
+/-- Abbreviation for `U ∩ {x| ¬Surjective (fderiv ℝ f x)}`. -/
 abbrev criticalPoints (f : E → F) (U : Set E) := U ∩ {x| ¬Surjective (fderiv ℝ f x)}
 def SardProperty (E : Type u) (F : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -46,15 +47,15 @@ lemma measure_image_eq_zero_of_local {A : Type*} [TopologicalSpace A]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] in
 lemma exists_regular_component (f : E → F) {m x}
-    (c : ∀ᶠ y in 𝓝 x,ContDiffAt ℝ ∞ f y) (p : iteratedFDeriv ℝ (m+1) f x ≠ 0) :
-    ∃ φ : E→ℝ, (∀ᶠ y in 𝓝 x,ContDiffAt ℝ ∞ φ y) ∧ fderiv ℝ φ x≠0 ∧ ∀ s, iteratedFDeriv ℝ m f s=0
-      → φ s=0 := by
+    (c : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ f y) (p : iteratedFDeriv ℝ (m + 1) f x ≠ 0) :
+    ∃ φ : E→ℝ, (∀ᶠ y in 𝓝 x,ContDiffAt ℝ ∞ φ y) ∧ fderiv ℝ φ x≠0 ∧ ∀ s, iteratedFDeriv ℝ m f s = 0
+      → φ s = 0 := by
  have d := fderiv_iteratedFDeriv (n := m) (f := f) (𝕜 := ℝ)
  let g := iteratedFDeriv ℝ m f
  have u : fderiv ℝ g x ≠ 0 := by
    unfold g
    rw [d, Function.comp_apply]
-   intro k; exact p ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (m+1) =>
+   intro k; exact p ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (m + 1) =>
      E) F).map_eq_zero_iff.mp k)
  obtain ⟨q, v⟩ : ∃ v, fderiv ℝ g x v ≠ 0 := by
    by_contra! m; exact u (DFunLike.ext _ _ m)
@@ -76,12 +77,12 @@ lemma measure_image_flat_stratum [Nontrivial F] {U : Set E} (o : IsOpen U) (f : 
     (c : ∀ x ∈ U, ContDiffAt ℝ ∞ f x)
     (H : ∀ (G : Type u) [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G],
       finrank ℝ G < finrank ℝ E → SardProperty G F) (n : ℕ) : μ (f '' (U ∩ (flatPoints f n \
-      flatPoints f (n+1)))) = 0 := by
+      flatPoints f (n + 1)))) = 0 := by
  classical
  apply measure_image_eq_zero_of_local
  rintro x ⟨p, h, nv⟩
  dsimp [flatPoints] at h nv
- have N : iteratedFDeriv ℝ (n+1+1) f x ≠ 0 := by
+ have N : iteratedFDeriv ℝ (n + 1 + 1) f x ≠ 0 := by
    intro v; apply nv; intro i w; rcases w.eq_or_lt with rfl | l
    exact v
    exact h _ (by omega)
@@ -130,14 +131,14 @@ lemma measure_image_rank_zero [Nontrivial F] {f : E → F} {U : Set E} (o : IsOp
     (s : ∀ x ∈ U, ContDiffAt ℝ ∞ f x)
     (H : ∀ (G : Type u) [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G],
       finrank ℝ G < finrank ℝ E → SardProperty G F) : μ (f '' (U ∩ {x|fderiv ℝ f x = 0})) = 0 := by
- suffices V : ∀ n ≤ finrank ℝ E+1, μ (f '' (U ∩ flatPoints f n)) = 0 by
+ suffices V : ∀ n ≤ finrank ℝ E + 1, μ (f '' (U ∩ flatPoints f n)) = 0 by
     apply measure_mono_null _ (V 0 (Nat.zero_le _)); apply image_mono
     rintro x ⟨i, p⟩
     refine ⟨i, fun j k => ?_⟩
     rcases Nat.eq_zero_of_le_zero k with rfl
     apply norm_eq_zero.mp
     exact (norm_iteratedFDeriv_one _).trans (norm_eq_zero.mpr p)
- suffices M : ∀ n, μ (f '' (U ∩ flatPoints f (n+1))) = 0 → μ (f '' (U ∩ flatPoints f n)) = 0 by
+ suffices M : ∀ n, μ (f '' (U ∩ flatPoints f (n + 1))) = 0 → μ (f '' (U ∩ flatPoints f n)) = 0 by
    intro k h
    refine Nat.decreasingInduction' (P := fun i => μ (f '' (U ∩ flatPoints f i)) = 0) ?_ h ?_
    · intros; apply M; assumption
@@ -145,7 +146,7 @@ lemma measure_image_rank_zero [Nontrivial F] {f : E → F} {U : Set E} (o : IsOp
  intro n m
  apply measure_mono_null _ (measure_union_null (measure_image_flat_stratum μ o f s H n) m)
  rintro _ ⟨x, ⟨u, c⟩, rfl⟩
- by_cases y : x ∈ flatPoints f (n+1)
+ by_cases y : x ∈ flatPoints f (n + 1)
  exact Or.inr ⟨x, ⟨u, y⟩, rfl⟩
  exact Or.inl ⟨x, ⟨u, c, y⟩, rfl⟩
 end Analysis.Sard

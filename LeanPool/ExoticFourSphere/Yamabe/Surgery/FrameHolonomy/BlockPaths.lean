@@ -145,7 +145,7 @@ private theorem radial_hex (b : Bool) (d e : Set Pants) (v : ℝ × ℝ)
     (hd : d ⊆ core ∩ side b)
     (hv : v ∈ hex) (hv' : ∀ i, q i v < 1)
     (ha : ∀ x ∈ d, ∀ t ∈ Ioc (0:ℝ) 1, ∀ y ∈ interior core ∩ side b,
-      (∀ i, q i y.coordinate = (1-t)*q i x.coordinate + t*q i v) → y ∈ e) :
+      (∀ i, q i y.coordinate = (1 - t)*q i x.coordinate + t*q i v) → y ∈ e) :
     Radial d e := by
   let f (z : I × Pants) := (1 - (z.1 : ℝ)) • z.2.coordinate + (z.1 : ℝ) • v
   have hc : Continuous f := by
@@ -165,7 +165,7 @@ private theorem radial_hex (b : Bool) (d e : Set Pants) (v : ℝ × ℝ)
   have tp : 0 < (t : ℝ) := lt_of_le_of_ne t.2.1 (unitInterval.coe_ne_zero.mpr ht).symm
   have hh := hf (t, x) hx
   have hq (i : Fin 3) :
-      q i (panel b (f (t, x))).coordinate = (1-t)*q i x.coordinate + (t:ℝ)*q i v := by
+      q i (panel b (f (t, x))).coordinate = (1 - t)*q i x.coordinate + (t:ℝ)*q i v := by
     rw [pt_panel _ hh]
     dsimp [f]
     rw [q_add, q_smul, q_smul]
@@ -277,7 +277,7 @@ private theorem cell_mono : Monotone cell := by
 
 theorem eventually_page_band (t : ℝ) :
     ∀ᶠ u in 𝓝 t, t ∈ band (cell u) (page u) := by
-  have he : ∀ᶠ u in 𝓝 t, ∀ n ∈ Icc (cell (t-1)) (cell (t+1)), ∀ b,
+  have he : ∀ᶠ u in 𝓝 t, ∀ n ∈ Icc (cell (t - 1)) (cell (t + 1)), ∀ b,
       u ∈ band n b → t ∈ band n b := by
     refine (finite_Icc ..).eventually_all.mpr fun n _ => eventually_all.mpr fun b => ?_
     by_cases ht : t ∈ band n b
@@ -285,7 +285,7 @@ theorem eventually_page_band (t : ℝ) :
     · have hc : IsClosed (band n b) := by unfold band; split <;> exact isClosed_Icc
       have hu : ∀ᶠ u in 𝓝 t, u ∉ band n b := hc.isOpen_compl.mem_nhds ht
       exact hu.mono fun _ hn hy => False.elim (hn hy)
-  have near : ∀ᶠ u in 𝓝 t, u ∈ Ioo (t-1) (t+1) := Ioo_mem_nhds (by linarith) (by linarith)
+  have near : ∀ᶠ u in 𝓝 t, u ∈ Ioo (t - 1) (t + 1) := Ioo_mem_nhds (by linarith) (by linarith)
   filter_upwards [he, near] with u h hu
   exact h _ ⟨cell_mono hu.1.le, cell_mono hu.2.le⟩ _ (page_band u)
 
@@ -293,7 +293,7 @@ variable {G : Type} [Group G]
 
 /-- Period weight for cuff `i`. -/
 def period (r : Fin 3 → G) (i : Fin 3) : G :=
-  r (i+1) * (r (i-1))⁻¹
+  r (i + 1) * (r (i - 1))⁻¹
 
 theorem period_mul (r : Fin 3 → G) :
     period r 0 * period r 1 * period r 2 = 1 := by
@@ -313,7 +313,7 @@ theorem period_trivial {r : Fin 3 → G} (h : ∀ i, period r i = 1) (h2 : r 2 =
 variable (r : Fin 3 → G) (i : Fin 3)
 
 def factor (n : ℤ) (b : Bool) : G :=
-  period r i ^ n * (if b then r (i+1) else 1)
+  period r i ^ n * (if b then r (i + 1) else 1)
 
 def hat (t : ℝ) (h : Bool → G) : G :=
   factor r i (cell t) (page t) * h (page t)
@@ -338,8 +338,8 @@ theorem hat_front_zero (t : ℝ) (h : Bool → G) (ht : |t| ≤ 1/4) :
 jumps at the two possible overlap endpoints are correct. -/
 theorem hat_band (n : ℤ) (b : Bool) (t : ℝ) (h : Bool → G)
     (ht : t ∈ band n b)
-    (hp : t = n + 1/4 → h false = r (i+1) * h true)
-    (hm : t = n + 3/4 → h false = r (i-1) * h true) :
+    (hp : t = n + 1/4 → h false = r (i + 1) * h true)
+    (hm : t = n + 3/4 → h false = r (i - 1) * h true) :
     hat r i t h = factor r i n b * h b := by
   cases b
   · rw [hat_front r i _ _ _ ht]
@@ -352,8 +352,8 @@ theorem hat_band (n : ℤ) (b : Bool) (t : ℝ) (h : Bool → G)
     rw [hat_front r i _ _ _ hf, hp hlo.symm]
     simp [factor, mul_assoc]
   rcases ht.2.eq_or_lt with hhi | hhi
-  · have hf : t ∈ band (n+1) false := by
-      change ((n+1 : ℤ) : ℝ) - 1/4 ≤ t ∧ t ≤ ((n+1 : ℤ) : ℝ) + 1/4
+  · have hf : t ∈ band (n + 1) false := by
+      change ((n + 1 : ℤ) : ℝ) - 1/4 ≤ t ∧ t ≤ ((n + 1 : ℤ) : ℝ) + 1/4
       push_cast
       constructor <;> linarith
     rw [hat_front r i _ _ _ hf, hm hhi, zpow_add, zpow_one]
@@ -363,7 +363,7 @@ theorem hat_band (n : ℤ) (b : Bool) (t : ℝ) (h : Bool → G)
   rw [hat, hc, hb]
 
 theorem hat_pos_half (h : Bool → G) :
-    hat r i (1/2) h = r (i+1) * h true := by
+    hat r i (1/2) h = r (i + 1) * h true := by
   rw [hat_band r i 0 true]
   · simp [factor]
   · norm_num [band]
@@ -371,7 +371,7 @@ theorem hat_pos_half (h : Bool → G) :
   · norm_num
 
 theorem hat_neg_half (h : Bool → G) :
-    hat r i (-(1/2)) h = r (i-1) * h true := by
+    hat r i (-(1/2)) h = r (i - 1) * h true := by
   rw [hat_band r i (-1) true]
   · simp [factor, period]
   · norm_num [band]
@@ -433,6 +433,7 @@ theorem continuousOn_ribbon (i : Fin 3) : ContinuousOn (cuffL i) ribbon := by
   intro x hx
   exact (continuousAt_cuffL i (ribbon_width hx)).continuousWithinAt
 
+/-- Raw defined by `x.2 + mark i`. -/
 def raw (i : Fin 3) (x : ℝ × ℝ) : ℝ := x.2 + mark i
 
 private theorem mod_eq {x y : ℝ} (n : ℤ) (h : x = y + n) :
@@ -463,6 +464,7 @@ theorem side_front (i : Fin 3) {x : ℝ × ℝ} (hx : x ∈ ribbon)
 
 variable {G : Type} [Group G]
 
+/-- The compatible on edges condition `∀ j, p ∈ edge j → h false = r j * h true`. -/
 def CompatibleOnEdges (r : Fin 3 → G) (p : Pants) (h : Bool → G) : Prop :=
   ∀ j, p ∈ edge j → h false = r j * h true
 
@@ -480,7 +482,7 @@ theorem CompatibleOnEdges.hat_eq {r : Fin 3 → G} {i : Fin 3} {x : ℝ × ℝ} 
   · intro he
     apply hr
     rw [cuffL, cuff_edge i _ (ribbon_width hx)]
-    refine Or.inr ⟨rfl, mod_eq (n+1) ?_⟩
+    refine Or.inr ⟨rfl, mod_eq (n + 1) ?_⟩
     push_cast
     unfold raw at he
     linarith
@@ -536,11 +538,13 @@ include or exclude points of its boundary. -/
 def BetweenCoreProducts (B : Set (Pair)) : Prop :=
   (interior core ×ˢ interior core ⊆ B) ∧ (B ⊆ core ×ˢ core)
 
+/-- Anchor defined by `(dotSeamChart 2, dotSeamChart 2)`. -/
 def anchor : Pair := (dotSeamChart 2, dotSeamChart 2)
 
 /-- Four normalized frames for the given transport. -/
 structure HorizontalSection (B : Set (Pair)) (A : (Pair) → (Pair) → G) where
   sandwich : BetweenCoreProducts B
+  /-- Section map of `HorizontalSection`, of type `Bool → Bool → (Pair) → G`. -/
   sectionMap : Bool → Bool → (Pair) → G
   horizontal (a b) : Horizontal A (B ∩ side a ×ˢ side b) (sectionMap a b)
   norm (a b) : sectionMap a b anchor = sectionMap false false anchor
@@ -716,15 +720,15 @@ theorem horizontal_cornerSection (i j : Fin 3) (x y : X → ℝ × ℝ)
       fun _ hz => ⟨hz.2, (hm _ hz.1).2.1, (hm _ hz.1).2.2⟩
 
 private theorem cuffL_add (i : Fin 3) (p a : ℝ) (m : ℤ) :
-    cuffL i (p, a+m) = cuffL i (p, a) := by
+    cuffL i (p, a + m) = cuffL i (p, a) := by
   simp [cuffL]
 
 private theorem raw_add (i : Fin 3) (p a : ℝ) (m : ℤ) :
-    raw i (p, a+m) = raw i (p, a) + m :=
+    raw i (p, a + m) = raw i (p, a) + m :=
   add_right_comm _ _ _
 
 theorem cornerSection_period (i j : Fin 3) (p a q b : ℝ) (m n : ℤ) :
-    C.cornerSection i j (p, a+m) (q, b+n) =
+    C.cornerSection i j (p, a + m) (q, b + n) =
       period C.r i ^ m * period C.s j ^ n * C.cornerSection i j (p, a) (q, b) := by
   rw [cornerSection, cuffL_add, raw_add, hat_add, ← cornerSection, mul_assoc]
   rw [C.cornerSection_alt, cuffL_add, raw_add, hat_add, ← C.cornerSection_alt]
@@ -775,6 +779,7 @@ namespace HorizontalSection
 
 variable (C : HorizontalSection B A)
 
+/-- The has trivial holonomies is `(∀ i, C.r i = 1) ∧ (∀ j, C.s j = 1)`. -/
 def HasTrivialHolonomies : Prop :=
   (∀ i, C.r i = 1) ∧ (∀ j, C.s j = 1)
 

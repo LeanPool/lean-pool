@@ -64,6 +64,7 @@ variable [CompactSpace X] [Boundaryless X]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {B : Bundle X SpinGaugeGroup} {θ : Solder X E4}
 
+/-- Abbreviation for `asdSymbol.prod trilinearSymbol`. -/
 noncomputable abbrev fixedSymbol := asdSymbol.prod trilinearSymbol
 
 section Canonical

@@ -46,7 +46,7 @@ variable [TopologicalSpace Y] [Space Y] [Model Y F]
 /-- Unbundled differential form. -/
 abbrev Form (X : Type*) [TopologicalSpace X] [Space X] [Model X E]
     (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] (p : ℕ) :=
-  X → Alternating E V p
+  X → Alternating (TangentFiber X) V p
 
 /-- Bundle of differential forms valued in `Q`. -/
 abbrev Bundle.forms (Q : VectorBundle X V) (p : ℕ) : VectorBundle X (Alternating E V p) :=

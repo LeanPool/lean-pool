@@ -25,9 +25,11 @@ variable {M : Type}
  [TopologicalSpace M] [SmoothRetract M]
 
 variable {I : Type}
+/-- Abbreviation for `UniformAttachingMaps I 3 2 M`. -/
 abbrev FramedTwoSpheres (I M : Type) := UniformAttachingMaps I 3 2 M
 variable {l : FramedTwoSpheres I M} {i j : I} {d : M → twoSphere}
 
+/-- The normal collapse with `continuous`, `polePreimage`, `normalForm`. -/
 structure NormalCollapse (l : FramedTwoSpheres I M) (i : I) (d : M → twoSphere) : Prop where
  continuous : Continuous d
  polePreimage : ∀ z, d z = north ↔ z ∈ range (coreSphere l i)

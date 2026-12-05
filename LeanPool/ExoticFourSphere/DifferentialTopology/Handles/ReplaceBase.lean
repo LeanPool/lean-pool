@@ -32,6 +32,7 @@ end FramedSurface
 namespace TowerStage
 variable {m : StageType} (r : TowerStage m) {k : FramedSurface} {φ : ScaledDisk → ScaledDisk}
 
+/-- Replace surface defined by `K ∪ r.capInteriors`. -/
 def replaceSurface (K : Set complexTwoSpace) := K ∪ r.capInteriors
 
 def reparametrize (j : r.surface.Reparametrization k φ)
@@ -84,6 +85,7 @@ variable {m : StageType} (r : TowerStage m)
    (h : r.Outlet → Tower)
    {k : FramedSurface} {φ : ScaledDisk → ScaledDisk}
 
+/-- Replace base defined by `r.replaceSurface A ∪ ⋃i, (h i).interiorSupport`. -/
 def replaceBase (A : Set complexTwoSpace)
      := r.replaceSurface A ∪ ⋃i, (h i).interiorSupport
 

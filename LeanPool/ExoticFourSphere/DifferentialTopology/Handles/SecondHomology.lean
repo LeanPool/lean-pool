@@ -26,6 +26,7 @@ variable {X Y Z : Type}
  [TopologicalSpace Y]
  [TopologicalSpace Z]
 
+/-- Abbreviation for `(chain ℤ X).H 3`. -/
 abbrev reducedH₂ (X : Type) [TopologicalSpace X] := (chain ℤ X).H 3
 
 open Classical in
@@ -77,8 +78,13 @@ lemma inducedMapH₂_const (y : Y) :
       (continuous_const (y := y)) x).symm.trans (by rw [LinearMap.zero_apply,
         Subsingleton.elim (inducedMapH₂ (fun _ => ()) x) 0, map_zero])
 
+/-- Abbreviation for `unitEuclideanSphere 3`. -/
 abbrev twoSphere := unitEuclideanSphere 3
 
+/--
+The punctured space equiv constructed in `Handles` with result type
+`ContinuousMap.HomotopyEquiv (Punct (0 : euclidean 3)) twoSphere`.
+-/
 def puncturedSpaceEquiv : ContinuousMap.HomotopyEquiv (Punct (0 : euclidean 3)) twoSphere := by
  letI := unitEuclideanSphere_ne (n := 3) (by decide)
  let T := Punct (0 : euclidean 3)
@@ -86,7 +92,7 @@ def puncturedSpaceEquiv : ContinuousMap.HomotopyEquiv (Punct (0 : euclidean 3)) 
    continuous_iff_continuousAt.mpr fun x =>
     (SmoothAt.radialDirection_smoothAt (x.prop : x.val ≠ 0)).continuousAt.comp
       continuous_subtype_val.continuousAt
- let r (z : timeParameter × T) := (1-z.1.val) + z.1.val * ‖z.2.val‖
+ let r (z : timeParameter × T) := (1 - z.1.val) + z.1.val * ‖z.2.val‖
  let g (z : timeParameter × T) : T :=
    ⟨r z • (radialDirection z.2.val).val,
      smul_ne_zero (show r z > 0 from by
@@ -115,6 +121,7 @@ def sphereHomologyEquiv : reducedH₂ twoSphere ≃ₗ[ℤ] ℤ := by
  exact Classical.choice ((rankOneAt_iff_of_homotopyEquiv (q.toHomotopyEquiv.trans
    puncturedSpaceEquiv)).mp Suspension.concentrated_at_origin).rank_one
 
+/-- Sphere generator defined by `sphereHomologyEquiv.symm 1`. -/
 def sphereGenerator : reducedH₂ twoSphere := sphereHomologyEquiv.symm 1
 @[simp] lemma sphereHomologyEquiv_one : sphereHomologyEquiv sphereGenerator = 1 :=
   sphereHomologyEquiv.apply_symm_apply 1
@@ -123,7 +130,9 @@ lemma sphereHomologyEquiv_all (x : reducedH₂ twoSphere) :
     sphereHomologyEquiv x • sphereGenerator = x :=
  sphereHomologyEquiv.injective <| by simp
 
+/-- Sphere class defined by `inducedMapH₂ f sphereGenerator`. -/
 def sphereClass (f : twoSphere → X) : reducedH₂ X := inducedMapH₂ f sphereGenerator
+/-- Degree defined by `sphereHomologyEquiv (sphereClass f)`. -/
 def degree (f : twoSphere → twoSphere) : ℤ := sphereHomologyEquiv (sphereClass f)
 
 lemma sphereClass_all (f : twoSphere → X) (x : reducedH₂ twoSphere) :

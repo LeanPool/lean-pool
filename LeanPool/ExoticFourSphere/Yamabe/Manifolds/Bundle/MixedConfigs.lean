@@ -32,6 +32,7 @@ def MixedConfigWithin (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (m : ℕ)
   B.adjointGaugeBundle.MixedConnectionWithin n m (fun w => (c w).A) s z x ∧
   B.positiveSpinors.MixedSectionWithin n m (fun w => (c w).v) s z x
 
+/-- Abbreviation for `B.MixedConfigWithin n m c Set.univ z x`. -/
 abbrev MixedConfig (B : Bundle X SpinGaugeGroup) (n : ℕ∞) (m : ℕ)
     (c : Z → Configuration X) (z : Z) (x : X) : Prop :=
   B.MixedConfigWithin n m c Set.univ z x

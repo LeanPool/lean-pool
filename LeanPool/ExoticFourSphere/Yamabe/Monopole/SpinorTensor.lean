@@ -28,7 +28,7 @@ open scoped Matrix Quaternion ComplexConjugate
   let a := A 0 0; let b := A 0 1; let c := A 1 0; let d := A 1 1
   let r := (Real.sqrt 2 : ℂ)
   !![a*a, r*(a*b), b*b;
-     r*(a*c), a*d+b*c, r*(b*d);
+     r*(a*c), a*d + b*c, r*(b*d);
      c*c, r*(c*d), d*d]
 
 /-- Pure square. -/
@@ -87,6 +87,7 @@ private theorem mat_flip (g : Sp1) : FlipReal ![1,-1] (Sp1.mat g) := by
   intro i k
   fin_cases i <;> fin_cases k <;> simp
 
+/-- Diag entry defined by `![z, conj (z : ℂ)]`. -/
 @[expose] def diagEntry (z : Circle) : Fin 2 → ℂ := ![z, conj (z : ℂ)]
 
 theorem mat_diag (z : Circle) : Sp1.mat (Sp1.diag z) = Matrix.diagonal (diagEntry z) := by
@@ -288,8 +289,10 @@ theorem gaugeLift0_inr (g : CoveringGaugeGroup) (v : Spinor) (a b d) :
 
 open scoped ContDiff
 
+/-- Abbreviation for `ℍ × ℍ × ℍ × ℍ`. -/
 abbrev QuaternionTuple := ℍ × ℍ × ℍ × ℍ
 
+/-- The embed is `(pr 0 g, pr 1 g, pr 2 g, Sp1.diag (last g))`. -/
 @[expose] def embed (g : CoveringGaugeGroup) : QuaternionTuple :=
   (pr 0 g, pr 1 g, pr 2 g, Sp1.diag (last g))
 
@@ -306,6 +309,7 @@ private def ambMat (x : QuaternionTuple) : Mat :=
   tensor (Sp1.qmat x.1) (Sp1.qmat x.2.1) (Sp1.qmat x.2.2.1)
     (square (Sp1.qmat x.2.1)) (Sp1.qmat x.2.2.2)
 
+/-- Ambient defined by `operator (ambMat x)`. -/
 def ambient (x : QuaternionTuple) : Spinor →L[ℝ] Spinor := operator (ambMat x)
 
 theorem ambient_embed (g : CoveringGaugeGroup) :
@@ -322,10 +326,12 @@ theorem entry_eq (i k : Fin 2) (x : ℍ) : entry i k x = Sp1.qmat x i k := by rf
 
 private theorem smooth_square (i k : Fin 3) :
     ContDiff ℝ ∞ (fun x => square (Sp1.qmat x) i k) := by
+  have third {α : Type} (x : α) (u : Fin 2 → α) :
+      Matrix.vecCons x u (2 : Fin 3) = u (1 : Fin 2) := rfl
   fin_cases i <;> fin_cases k <;>
     simp only [square, ← entry_eq, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_fin_one] <;> fun_prop
+      Matrix.cons_val_fin_one, third] <;> fun_prop
 
 theorem smooth_ambient : ContDiff ℝ ∞ ambient := by
   change ContDiff ℝ ∞ (opL ∘ fun x i k => ambMat x i k)

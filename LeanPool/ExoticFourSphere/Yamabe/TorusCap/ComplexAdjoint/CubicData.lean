@@ -61,7 +61,7 @@ private def realAct : GaugeAlgebra →L[ℝ] Spinor →L[ℂ] Spinor :=
     { toFun := realActOne
       map_add' x y := by
         apply ContinuousLinearMap.ext; intro v
-        change Spinor.act (x+y) v = Spinor.act x v + Spinor.act y v
+        change Spinor.act (x + y) v = Spinor.act x v + Spinor.act y v
         rw [map_add, add_apply]
       map_smul' r x := by
         apply ContinuousLinearMap.ext; intro v

@@ -23,9 +23,13 @@ noncomputable section
 
 namespace Rect
 
+/-- Abbreviation for `closedBall (0 : Plane) s ×ˢ closedBall (0 : Plane) t`. -/
 abbrev closedBox (s t : ℝ) := closedBall (0 : Plane) s ×ˢ closedBall (0 : Plane) t
+/-- Abbreviation for `point '' closedBox s t`. -/
 abbrev closed (s t : ℝ) : Set CompactifiedSpace := point '' closedBox s t
+/-- Abbreviation for `ball (0 : Plane) s ×ˢ ball (0 : Plane) t`. -/
 abbrev radii (s t : ℝ) := ball (0 : Plane) s ×ˢ ball (0 : Plane) t
+/-- Abbreviation for `point '' radii s t`. -/
 abbrev openBoxes (s t : ℝ) : Set CompactifiedSpace := point '' radii s t
 
 @[simp] lemma mem_closed {x : PlaneProduct} {s t} : point x ∈ closed s t ↔ ‖x.1‖ ≤ s ∧ ‖x.2‖ ≤ t
@@ -40,9 +44,12 @@ lemma compact (s t : ℝ) : IsCompact (closed s t) :=
 lemma isOpen_box (s t : ℝ) : IsOpen (openBoxes s t) :=
     OnePoint.isOpenEmbedding_coe.isOpenMap _ (isOpen_ball.prod isOpen_ball)
 
-variable {s t : ℝ} (p : 0<s) (q : 0<t)
+variable {s t : ℝ} (p : 0 < s) (q : 0 < t)
 
 -- elementary radial squeeze machinery applies to full standard ends
+/--
+The scale is `(Homeomorph.smulOfNeZero s p.ne').prodCongr (Homeomorph.smulOfNeZero t q.ne')`.
+-/
 def scale : PlaneProduct ≃ₜ PlaneProduct :=
     (Homeomorph.smulOfNeZero s p.ne').prodCongr (Homeomorph.smulOfNeZero t q.ne')
 

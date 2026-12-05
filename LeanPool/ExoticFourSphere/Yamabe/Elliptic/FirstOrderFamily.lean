@@ -98,8 +98,8 @@ theorem symbolBilinear_smooth (hP : P.Regular ⊤) :
 theorem sym_regular (hP : P.Regular ⊤)
     {n : ℕ∞} {t} (ht : t ∈ s)
     {ξ : T × X → E →L[ℝ] ℝ} {u : T × X → V}
-    (hξ : ((tangentBundle X).pull Prod.snd).dual.SmoothSectionWithin n ξ (s ×ˢ univ) (t,x))
-    (hu : (P.pull Prod.snd).SmoothSectionWithin n u (s ×ˢ univ) (t,x)) :
+    (hξ : ((tangentBundle X).pull Prod.snd).dual.SmoothSectionWithin n ξ (s ×ˢ univ) (t, x))
+    (hu : (P.pull Prod.snd).SmoothSectionWithin n u (s ×ˢ univ) (t, x)) :
     (Q.pull Prod.snd).SmoothSectionWithin n (fun z => σ z.1 z.2 (ξ z) (u z)) (s ×ˢ univ) (t,x) := by
   have hL := (h.symbolBilinear_smooth hP (t,x) ⟨ht, mem_univ _⟩).of_le (le_top (a := n))
   refine ((hL.clm_apply hξ).clm_apply hu).congr_of_eventuallyEq_of_mem
@@ -121,7 +121,7 @@ include h
 theorem regular (hP : P.Regular ⊤)
     {n : ℕ∞} {t} (ht : t ∈ s)
     {u : T → X → V}
-    (hu : (P.pull Prod.snd).SmoothSectionWithin (n+1) (Function.uncurry u) (s ×ˢ univ) (t,x)) :
+    (hu : (P.pull Prod.snd).SmoothSectionWithin (n + 1) (Function.uncurry u) (s ×ˢ univ) (t, x)) :
     (Q.pull Prod.snd).SmoothSectionWithin n
       (fun z => D z.1 (u z.1) z.2) (s ×ˢ univ) (t,x) := by
   let a := s ×ˢ (univ : Set X)
@@ -130,7 +130,7 @@ theorem regular (hP : P.Regular ⊤)
   let w (z : T × X) := (P.frame x z.2).symm (u z.1 z.2)
   have he : ((1 : VectorBundle X V).hom P).SmoothSectionAt ⊤ e x :=
     Bundle.smoothFrameAt_frame.smoothBundleMapAt.smoothSectionAt
-  have hw : SmoothWithin (n+1) w a (t,x) := hu.smoothWithin
+  have hw : SmoothWithin (n + 1) w a (t,x) := hu.smoothWithin
   have hdw : (((tangentBundle X).pull Prod.snd).hom (1 : VectorBundle (T × X)
     V)).SmoothSectionWithin n
       (fun z => diff (fun y => w (z.1,y)) z.2) a (t,x) := by
@@ -205,7 +205,7 @@ theorem sym_regular (hP : P.Regular ⊤) {n : ℕ∞}
 
 /-- An operator takes C^(n+1) germs to C^n germs. -/
 theorem regular (hP : P.Regular ⊤)
-    {n : ℕ∞} {u : X → V} (hu : P.SmoothSectionAt (n+1) u x) :
+    {n : ℕ∞} {u : X → V} (hu : P.SmoothSectionAt (n + 1) u x) :
     Q.SmoothSectionAt n (D u) x := by
   apply va_slice (u := fun _ => D u) _ (mem_univ (0:ℝ))
   exact h.family.regular hP (mem_univ _) (u := fun _ => u) (hu.pull_smoothWithin smoothWithin_snd)

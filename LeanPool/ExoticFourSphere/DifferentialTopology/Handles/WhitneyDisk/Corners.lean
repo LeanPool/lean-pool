@@ -19,8 +19,12 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
+/--
+The corner coordinates is
+`(toComplex (x.1.im - x.1.re^2) x.2.re, toComplex (1 - x.1.im) x.2.im)`.
+-/
 def cornerCoordinates (x : complexTwoSpace) : complexTwoSpace :=
-  (toComplex (x.1.im-x.1.re^2) x.2.re, toComplex (1-x.1.im) x.2.im)
+  (toComplex (x.1.im - x.1.re^2) x.2.re, toComplex (1 - x.1.im) x.2.im)
 
 variable {x : complexTwoSpace}
 lemma upperSheet_iff_snd_zero : OnUpperSheet x ↔ (cornerCoordinates x).2 = 0 := by
@@ -31,7 +35,7 @@ lemma lowerSheet_iff_fst_zero : OnLowerSheet x ↔ (cornerCoordinates x).1 = 0 :
 
 @[simp] lemma cornerCoordinates_cornerPoint (s) : cornerCoordinates (cornerPoint s) = 0 := by
   ext <;> simp[cornerCoordinates, cornerPoint]
-lemma radialDirection_far {z : ℂ} (p : 0<‖z‖) : radialDirection z = 1 ↔ 0<z.re ∧ z.im = 0 := by
+lemma radialDirection_far {z : ℂ} (p : 0<‖z‖) : radialDirection z = 1 ↔ 0 < z.re ∧ z.im = 0 := by
   constructor
   · intro e
     nth_rw 1 2 [←scale_radialDirection z]
@@ -47,17 +51,17 @@ lemma rays_iff_mem_openBigon {r : ℝ} (h : cornerCoordinates x ∈ puncturedBid
  simp [mem_inFirstPlane, openBigon, Complex.ext_iff, cornerCoordinates, sub_pos]; tauto
 
 def cornerChart (s : Bool) (z : complexTwoSpace) : complexTwoSpace :=
-    (toComplex (endpointSign s * Real.sqrt (1-z.1.re-z.2.re)) (1-z.2.re),
+    (toComplex (endpointSign s * Real.sqrt (1 - z.1.re - z.2.re)) (1 - z.2.re),
       toComplex z.1.im z.2.im)
 
 @[simp] lemma cornerChart_zero (s) : cornerChart s 0 = cornerPoint s := by simp [cornerChart,
   cornerPoint]
 lemma inverse_chart_at_corner (s) : LeftInverseGerm (cornerChart s) cornerCoordinates 0 := by
    refine ⟨?_, by unfold cornerCoordinates; fun_prop,?_⟩
-   · have : 0<1-(0 : complexTwoSpace).1.re-(0 : complexTwoSpace).2.re := by norm_num
+   · have : 0 < 1-(0 : complexTwoSpace).1.re-(0 : complexTwoSpace).2.re := by norm_num
      unfold cornerChart; fun_prop (disch := first|assumption|positivity)
    filter_upwards [(by fun_prop : ContinuousAt (fun z : complexTwoSpace =>
-     1-z.1.re-z.2.re) 0).eventually
+     1 - z.1.re - z.2.re) 0).eventually
       (eventually_ge_nhds (b := (0 : ℝ)) (by norm_num))] with z h
    ext<;>simp[cornerChart, cornerCoordinates, mul_pow, Real.sq_sqrt h]
 
@@ -81,7 +85,7 @@ lemma eventually_on_bidisk{P:complexTwoSpace→Prop}(h:∀ᶠx:complexTwoSpace i
      ∀ᶠr in 𝓝[>] 0,∀x∈puncturedBidisk r, P x:= (eventually_bidisk_subset h).mono fun _ e _ h=>e h
 
 /-- The interior of the bigon occupies a quadrant near the corner. -/
-lemma cornerChart_avoids_sheets (s) {r} (p : 0<r) :
+lemma cornerChart_avoids_sheets (s) {r} (p : 0 < r) :
    ∀ᶠd in 𝓝[>] 0,∀z∈puncturedBidisk d,
     ¬OnUpperSheet (cornerChart s z) ∧ ¬OnLowerSheet (cornerChart s z) ∧
     (cornerChart s z ∈ openCollar r ↔ PositiveRays z) ∧

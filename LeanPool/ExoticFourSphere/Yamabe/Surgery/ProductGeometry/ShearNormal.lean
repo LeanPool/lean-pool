@@ -112,7 +112,7 @@ variable [RegularModel X ⊤]
 variable {α β : Form X V 1} {x : X} {a b : Alternating E V 2}
 
 private lemma add (ha : HasD α x a) (hb : HasD β x b) :
-    HasD (fun y => α y + β y) x (a+b) :=
+    HasD (fun y => α y + β y) x (a + b) :=
   ⟨ha.1.add hb.1, by rw [exteriorDerivative_add (ha.1.of_le le_top) (hb.1.of_le le_top), ha.2,
     hb.2]⟩
 

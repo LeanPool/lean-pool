@@ -89,6 +89,7 @@ end EquationLayer.RegularEquation
 
 namespace LayerFamily
 
+/-- Grade defined by `(S.layer k).index`. -/
 @[expose] public def grade (S : LayerFamily I) (k : ℕ) : ℤ := (S.layer k).index
 
 namespace Comparison

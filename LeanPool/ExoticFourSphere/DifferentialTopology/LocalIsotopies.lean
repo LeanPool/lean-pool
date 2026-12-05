@@ -22,6 +22,7 @@ namespace DifferentialTopology
 variable {S X : Type}
  [TopologicalSpace S] [SmoothRetract S] [TopologicalSpace X] [SmoothRetract X]
 
+/-- The compact deformation with `smoothAt`, `initial`, `identityOutside`, `compact`. -/
 structure CompactDeformation (p : S×X → X) (s : S) (K : Set X) : Prop where
  smoothAt :∀ x, SmoothAt p (s, x)
  initial :∀ x, p (s, x) = x
@@ -88,7 +89,7 @@ lemma exists_time_cutoff :∃ b : ℝ → ℝ, SmoothCutoff b ∧ b 0 = 0 ∧ b 
    w.self_of_nhdsSet _ rfl⟩
 
 lemma CompactDeformation.ambientIsotopy {U : Set X} (a : CompactDeformation p s K) (u : K ⊆ U) :
-   ∀ᶠt in 𝓝 s,∃e:X≃ₜX,IsAmbientIsotopyEnd e U∧∀x,e x=p (t,x):=by
+   ∀ᶠt in 𝓝 s,∃e:X≃ₜX,IsAmbientIsotopyEnd e U∧∀x,e x = p (t,x):=by
  obtain ⟨V, v, g⟩ := eventually_iff_exists_mem.mp a.diffeo
  have h := isCompact_Icc.eventually_uniform_on_compact
    (K := Icc (0 : ℝ) 1) (y := s) (q := fun t r => SmoothAt interpolateTriple ((r, s), t) ∧
@@ -139,7 +140,7 @@ variable {K U P : Set X} {s : S} {g : S×X → X}
 structure LocalDeformation (g : S×X → X) (s : S) (K P : Set X) : Prop where
  smoothAt :∀ x ∈ K, SmoothAt g (s, x)
  initial:(fun x=>g (s,x))=ᶠ[𝓝ˢ K] id
- fixesNear:∀x∈K,∀ᶠz in 𝓝 (s,x),z.2∈P→g z=z.2
+ fixesNear:∀x∈K,∀ᶠz in 𝓝 (s,x),z.2∈P→g z = z.2
 
 /-- Uniform convergence of the deformation on K. -/
 lemma LocalDeformation.exists_compact_deformation (a : LocalDeformation g s K P)
@@ -147,7 +148,7 @@ lemma LocalDeformation.exists_compact_deformation (a : LocalDeformation g s K P)
     ∃ p : S×X → X, ∃ B ⊆ U, CompactDeformation p s B ∧
         (∀ᶠx in 𝓝ˢ K,∀t:S, p (t,x)=g (t,x)) ∧
         ∀ᶠt in 𝓝 s,EqOn (fun x=>p (t,x)) id P:=by
- let q(x):=x∈U ∧ g (s,x)=x ∧ SmoothAt g (s,x) ∧ ∀ᶠz in 𝓝 (s,x),z.2∈P→g z=z.2
+ let q(x):=x∈U ∧ g (s,x)=x ∧ SmoothAt g (s,x) ∧ ∀ᶠz in 𝓝 (s,x),z.2∈P→g z = z.2
  have b:∀x∈K,∀ᶠy in 𝓝 x,q y:=by
     intro x m
     have h : ContinuousAt (fun x => (s, x)) x := by fun_prop

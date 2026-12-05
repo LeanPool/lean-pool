@@ -53,6 +53,7 @@ structure FermiChart (f : ℝ × ℝ → Pants) (x : ℝ × ℝ) : Prop where
 
 local notation "A" => AddCircle (1 : ℝ)
 
+/-- The geometry with `panelMetric`, `panelArea`, `metric_good`, `area_smooth`. -/
 class Geometry : Prop where
   panelMetric : PanelMetric metric
   panelArea : PanelArea area

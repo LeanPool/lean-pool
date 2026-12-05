@@ -151,9 +151,8 @@ theorem one_curvatureWithin_gaugeWithin (hx : x ∈ s) (hs : UniqueDiffOnLeaves 
       show Lie.logDerivativeWithin u⁻¹ s x v = _ from Lie.logDerivativeWithin_inv_apply hx hs hu₁ v]
     unfold F
     rw [Lie.logDerivativeWithin_hom_apply (Lie.Ad G) hx hs hu₁]
-    simp [Lie.dLie_Ad_eq_ad]
+    simp only [Lie.dLie_Ad_eq_ad, ContinuousLinearMap.comp_apply, neg_apply, map_neg, neg_neg]
     exact Lie.Ad_ad G ..
-
   refine extTwo fun v w => ?_
   rw [one_curvatureWithin_apply, Alternating.map_apply, one_curvatureWithin_apply]
   simp only [one_gaugeWithin]
@@ -320,8 +319,9 @@ theorem curvatureWithin_congr_set {r : Set X} (h : s =ᶠ[𝓝 x] r) :
   simp only [curvatureWithin, potentialWithin_congr_set h]
   rw [exteriorDerivativeWithin_congr_set h]
   congr 1
-  refine exteriorDerivativeWithin_congr_insert ((h.eventuallyEq_nhds.filter_mono
-    nhdsWithin_le_nhds).mono ?_)
+  have he : ∀ᶠ y in 𝓝 x, s =ᶠ[𝓝 y] r :=
+    (eventually_eventually_nhds (p := fun z => z ∈ s ↔ z ∈ r)).mpr h
+  refine exteriorDerivativeWithin_congr_insert ((he.filter_mono nhdsWithin_le_nhds).mono ?_)
   intro y hy
   exact congrArg Alternating.of1 (potentialWithin_congr_set hy)
 

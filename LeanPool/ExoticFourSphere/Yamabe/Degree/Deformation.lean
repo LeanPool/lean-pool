@@ -54,7 +54,7 @@ theorem reorient_self {f : X → Y} (o : OrientationField a f) : reorient o f = 
 theorem OrientedEquation.deform {f : P → X → Y} {p : P} {k : Set X} {o : OrientationField a (f p)}
     (h : OrientedEquation a b (f p) k o)
     (he : ∀ᶠ q in 𝓝 p, Equivariant a b (f q))
-    (hc : ∀ x ∈ k, ∀ᶠ w in 𝓝 (p,x), SmoothFamilyAt f w.1 w.2) :
+    (hc : ∀ x ∈ k, ∀ᶠ w in 𝓝 (p, x), SmoothFamilyAt f w.1 w.2) :
     ∃ K : P → Set X, K p = k ∧ ∀ᶠ q in 𝓝 p,
       OrientedFamilyAt a b f K (fun r => reorient o (f r)) q :=
   OrientedEquation.deform_of_persistence h he hc
@@ -62,11 +62,11 @@ theorem OrientedEquation.deform {f : P → X → Y} {p : P} {k : Set X} {o : Ori
 /-- Persistence in families, e.g. along a path. -/
 theorem exists_deform_prod [T2Space T]
     {f : P × T → X → Y} {p : P} {s : Set T}
-    {k : T → Set X} {o : ∀ t, OrientationField a (f (p,t))}
+    {k : T → Set X} {o : ∀ t, OrientationField a (f (p, t))}
     (hs : IsCompact s)
-    (h : ∀ t ∈ s, ∀ᶠ u in 𝓝 t, OrientedFamilyAt a b (fun v => f (p,v)) k o u)
-    (he : ∀ t ∈ s, ∀ᶠ q in 𝓝 (p,t), Equivariant a b (f q))
-    (hc : ∀ t ∈ s, ∀ x ∈ k t, ∀ᶠ w in 𝓝 ((p,t),x), SmoothFamilyAt f w.1 w.2) :
+    (h : ∀ t ∈ s, ∀ᶠ u in 𝓝 t, OrientedFamilyAt a b (fun v => f (p, v)) k o u)
+    (he : ∀ t ∈ s, ∀ᶠ q in 𝓝 (p, t), Equivariant a b (f q))
+    (hc : ∀ t ∈ s, ∀ x ∈ k t, ∀ᶠ w in 𝓝 ((p, t), x), SmoothFamilyAt f w.1 w.2) :
     ∃ K : P × T → Set X, (∀ t, K (p,t) = k t) ∧ ∀ t ∈ s, ∀ᶠ q in 𝓝 (p,t),
       OrientedFamilyAt a b f K (fun r => reorient (o r.2) (f r)) q :=
   exists_deform_prod_of_persistence hs h he hc
@@ -76,7 +76,7 @@ theorem IsolatedLocus.deform {f : P → X → Y} {p : P} {k : Set X}
     (hk : IsolatedLocus a (f p) k) (ha : a.Regular)
     (hg : ∀ x ∈ k, (linearization a (f p) x).IsFredholm)
     (he : ∀ᶠ q in 𝓝 p, Equivariant a b (f q))
-    (hc : ∀ x ∈ k, ∀ᶠ w in 𝓝 (p,x), SmoothFamilyAt f w.1 w.2) :
+    (hc : ∀ x ∈ k, ∀ᶠ w in 𝓝 (p, x), SmoothFamilyAt f w.1 w.2) :
     ∃ K : P → Set X, K p = k ∧ ∀ᶠ q in 𝓝 p, IsolatedFamilyAt a f K q :=
   IsolatedLocus.deform_of_persistence hk ha hg he hc
 
@@ -98,7 +98,7 @@ theorem OrientedFamilyAt.reorientAt
     (hp : f p = g p) (hs : l p ⊆ k p)
     (hf : ∀ᶠ q in 𝓝 p, Equivariant a b (f q))
     (hg : ∀ᶠ q in 𝓝 p, Equivariant a b (g q))
-    (hc : ∀ x ∈ l p, ∀ᶠ w in 𝓝 (p,x), SmoothFamilyAt g w.1 w.2) :
+    (hc : ∀ x ∈ l p, ∀ᶠ w in 𝓝 (p, x), SmoothFamilyAt g w.1 w.2) :
     OrientedFamilyAt a b g l (fun r => reorient (o r) (g r)) p :=
   OrientedFamilyAt.reorientAt_of_persistence h hl hp hs hf hg hc
 

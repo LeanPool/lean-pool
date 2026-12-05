@@ -46,12 +46,17 @@ def sum (P : VectorBundle X E) (Q : VectorBundle X F) : VectorBundle X (E × F) 
 
 variable [TopologicalSpace X] [Space X]
 
+/--
+The smooth section within condition `SmoothWithin n (fun y => (P.frame x y).symm (f y)) s x`.
+-/
 def SmoothSectionWithin (P : VectorBundle X E) (n : ℕ∞) (f : X → E) (s : Set X) (x : X) : Prop :=
   SmoothWithin n (fun y => (P.frame x y).symm (f y)) s x
 
+/-- The smooth section at condition `P.SmoothSectionWithin n f univ x`. -/
 def SmoothSectionAt (P : VectorBundle X E) (n : ℕ∞) (f : X → E) (x : X) : Prop :=
     P.SmoothSectionWithin n f univ x
 
+/-- The smooth section on condition `∀ x ∈ s, P.SmoothSectionWithin n f s x`. -/
 def SmoothSectionOn (P : VectorBundle X E) (n : ℕ∞) (f : X → E) (s : Set X) : Prop :=
     ∀ x ∈ s, P.SmoothSectionWithin n f s x
 

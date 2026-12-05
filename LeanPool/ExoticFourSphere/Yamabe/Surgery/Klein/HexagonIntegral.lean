@@ -115,7 +115,7 @@ private theorem inner_deriv {x y : ℝ} (h : (x, y) ∈ hex) :
   ring
 
 private theorem outer_deriv {x : ℝ} (hx : x ∈ Icc 0 1) :
-    HasDerivAt (fun x ↦ 2 * Real.arctan ((x-1) / √(Q x))) (outer x) x := by
+    HasDerivAt (fun x ↦ 2 * Real.arctan ((x - 1) / √(Q x))) (outer x) x := by
   have hq := Q_pos hx
   have hb := B_pos (by rw [abs_of_nonneg hx.1]; exact hx.2)
   have d : HasDerivAt Q (2 - 4*x) x := by
@@ -179,7 +179,7 @@ private theorem outer_integral :
   rw [← intervalIntegral.integral_add_adjacent_intervals hl hr]
   have hpos : ∫ x in (0 : ℝ)..1, outer |x| = Real.pi / 2 := by
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
-        (f := fun x ↦ 2 * Real.arctan ((x-1) / √(Q x)))]
+        (f := fun x ↦ 2 * Real.arctan ((x - 1) / √(Q x)))]
     · norm_num [Q, B, Real.arctan_neg, Real.arctan_one]
       ring
     · rw [uIcc_of_le (by norm_num)]
@@ -223,7 +223,7 @@ public theorem null (i : Fin 3) {c : ℝ} (hc : c ≠ 0) : volume {w | q i w = c
   let L : AffineSubspace ℝ (ℝ × ℝ) :=
     ⟨{w | q i w = c}, by
       intro r x y z hx hy hz
-      change q i (r • (x-y) + z) = c
+      change q i (r • (x - y) + z) = c
       calc
         _ = r * (q i x - q i y) + q i z := by
           unfold q

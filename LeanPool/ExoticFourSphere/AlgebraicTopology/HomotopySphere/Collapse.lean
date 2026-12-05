@@ -29,10 +29,15 @@ open LocalHomology SingularChains SingularChains.Chains RelativeChains SimplexHo
 namespace BallChart
 variable (s : BallChart X)
 
+/-- Abbreviation for `ball 0 1`. -/
 abbrev openUnitBall : Set fourSpace := ball 0 1
+/-- Abbreviation for `closedBall 0 1`. -/
 abbrev closedUnitBall : Set fourSpace := closedBall 0 1
+/-- Abbreviation for `s.f '' closedUnitBall`. -/
 abbrev closedBallImage := s.f '' closedUnitBall
+/-- Abbreviation for `s.f '' openUnitBall`. -/
 abbrev interiorImage := s.f '' openUnitBall
+/-- Abbreviation for `(s.interiorImage)ᶜ`. -/
 abbrev exterior := (s.interiorImage)ᶜ
 abbrev closedBallHomeomorph : closedUnitBall≃ₜ (↥s.closedBallImage) :=
     s.openEmbedding.isEmbedding.homeomorphImage closedUnitBall
@@ -101,6 +106,7 @@ lemma exists_retraction : ∃ f : C(s.puncture, s.exterior), ∀ x :
 namespace Round
 local notation "S" => (SingularChains.Chains.incl closedUnitBall) ⁻¹' sphere 0 1
 lemma mem_sphere_iff (x : ↥closedUnitBall) : x ∈ S ↔ ‖x.val‖= 1 := mem_sphere_zero_iff_norm
+/-- Radius defined by `⟨fun x => ‖x.val‖, by fun_prop⟩`. -/
 def radius : C(closedUnitBall, ℝ) := ⟨fun x => ‖x.val‖, by fun_prop⟩
 def sphereExpansion : RadialExpansion S := by
  have h (x : expansionDomain radius) :‖x.val.2 • x.val.1.val‖= x.val.2*radius x.val.1
@@ -132,7 +138,7 @@ lemma homotopy_extension (T : C(X, Z)) (F : C(I×s.exterior, Z))
  -- `unfold` needed
  let U : Set (I × X) := Prod.snd ⁻¹' s.closedBallImage; let V:Set (I ×X):=
    Prod.snd ⁻¹' s.exterior; let a (x:U) := g (x.val.1,⟨x.val.2,x.prop⟩); let u (x:V) :=
-   F (x.val.1,⟨x.val.2,x.prop⟩); have j : U∪V=Set.univ:= by rw [← preimage_union]; simp
+   F (x.val.1,⟨x.val.2,x.prop⟩); have j : U∪V = Set.univ:= by rw [← preimage_union]; simp
    [s.closedBall_union_exterior]
  obtain ⟨H, c, v⟩ := paste_closed (s.isClosed_image.preimage continuous_snd)
    (s.isClosed_exterior.preimage continuous_snd) j ⟨a, by unfold a; fun_prop⟩ ⟨u,
@@ -141,10 +147,10 @@ lemma homotopy_extension (T : C(X, Z)) (F : C(I×s.exterior, Z))
    s.exterior from s.closedBall_union_exterior ▸ mem_univ _) with l|l; exact (c (⟨(0, x), l⟩
    : U)).trans (b _); exact (v (⟨(0, x), l⟩ : V)).trans (p _)
 -- actual contraction exterior; sufficient for factoring close.SmoothSectionAt.
-variable (h : LocalHomology.HasEuclideanAtlas X (3+1))
+variable (h : LocalHomology.HasEuclideanAtlas X (3 + 1))
 variable [CompactSpace X] [SecondCountableTopology X] [SimplyConnectedSpace X]
   [LocallyPathConnectedSpace X]
-variable (t : ∀ i, i+1 ≠ 4 → Subsingleton (Homology ℤ X (i+1)))
+variable (t : ∀ i, i + 1 ≠ 4 → Subsingleton (Homology ℤ X (i + 1)))
 include h t
 theorem exterior_contracts (p : s.exterior) : Nonempty (Chains.ContractionTo p) := by
  have : CompactSpace (↥s.exterior) := isCompact_iff_compactSpace.mp

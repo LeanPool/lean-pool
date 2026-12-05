@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.Bundle.RadialGauge
+import Mathlib.Analysis.Calculus.Deriv.AffineMap
 
 /-! Center of radial frame. -/
 
@@ -25,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- In the radial frame the entire potential vanishes at the center. -/
 theorem SmoothConnectionOn.potentialWithin_radial_center (hA : P.SmoothConnectionOn n A s)
-    (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n+1) s) (hc : StarConvex ℝ c s)
+    (hs : UniqueDiffOnLeaves s) (hP : P.RegularOn (n + 1) s) (hc : StarConvex ℝ c s)
     (hn : 1 ≤ n) (hcs : c ∈ s) :
     P.potentialWithin (P.radial A c) A s c = 0 := by
   let L := P.potentialWithin (P.radial A c) A s c

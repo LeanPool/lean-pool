@@ -67,17 +67,17 @@ theorem id (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
 theorem comp (hM : HasIndex M j) (hL : HasIndex L i) : HasIndex (M ∘L L) (j + i) :=
   ⟨hM.1.comp hL.1, by rw [hM.1.index_comp hL.1, hM.2, hL.2]⟩
 
-theorem prodMap (hL : HasIndex L i) (hR : HasIndex R j) : HasIndex (L.prodMap R) (i+j) :=
+theorem prodMap (hL : HasIndex L i) (hR : HasIndex R j) : HasIndex (L.prodMap R) (i + j) :=
   ⟨hL.1.prodMap hR.1, by rw [hL.1.index_prodMap hR.1, hL.2, hR.2]⟩
 
 theorem comp_right_iff (hL : HasIndex L i) :
-    HasIndex (M ∘L L) (j+i) ↔ HasIndex M j := by
+    HasIndex (M ∘L L) (j + i) ↔ HasIndex M j := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.comp hL⟩
   have hM := hL.1.of_comp_right h.1
   exact ⟨hM, add_left_inj (G := ℤ) i |>.mp (by rw [← h.2, hM.index_comp hL.1, hL.2])⟩
 
 theorem prodMap_right_iff (hR : HasIndex R j) :
-    HasIndex (L.prodMap R) (i+j) ↔ HasIndex L i := by
+    HasIndex (L.prodMap R) (i + j) ↔ HasIndex L i := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.prodMap hR⟩
   have hL := (isFredholm_prodMap_iff.mp h.1).1
   exact ⟨hL, (add_left_inj j).mp (by rw [← h.2, hL.index_prodMap hR.1, hR.2])⟩
@@ -112,7 +112,7 @@ private theorem tri_apply (B : E →L[ℝ] F') (p : E × E') :
     tri L B R p = (L p.1, B p.1 + R p.2) := rfl
 
 private theorem tri_iff (hR : HasIndex R j) (B : E →L[ℝ] F') :
-    HasIndex (tri L B R) (i+j) ↔ HasIndex L i := by
+    HasIndex (tri L B R) (i + j) ↔ HasIndex L i := by
   have ht : tri L B R =
       L.prodMap (.id ℝ F') ∘L
         (shear B ∘L (ContinuousLinearMap.id ℝ E).prodMap R) :=
@@ -177,7 +177,7 @@ theorem relative [CompleteSpace X] [CompleteSpace I]
     (hDJ : HasIndex (D.prod J) k)
     (hDP : IsCompactOperator (D ∘L P))
     (hJP : HasIndex (J ∘L P) j) (hCP : HasIndex (C ∘L P) b) :
-    HasIndex (D.prod C) (k+b-j) := by
+    HasIndex (D.prod C) (k + b - j) := by
   apply (tri_iff hJP J).mp
   rw [sub_add_cancel]
   have h := reshuffle_at.comp (((tri_iff hCP C).mpr hDJ).comp (invol_at P))
@@ -219,7 +219,7 @@ structure Cut (m : ℕ) (E X X' : Type*)
   /-- Res of `Cut`, of type `X →L[ℝ] X'`. -/
   res : X →L[ℝ] X'
   /-- Jump of `Cut`, of type `(i : ℕ) → X' →L[ℝ] Trace (m-i) E`. -/
-  jump : (i : ℕ) → X' →L[ℝ] Trace (m-i) E
+  jump : (i : ℕ) → X' →L[ℝ] Trace (m - i) E
 
 variable {E F G X X' Y Y' Z Z' T : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -237,6 +237,7 @@ variable {E F G X X' Y Y' Z Z' T : Type*}
 
 namespace Cut
 
+/-- The vanishing jumps below condition `∀ i < k, A.jump i x = 0`. -/
 @[expose] def VanishingJumpsBelow (A : Cut m E X X') (k : ℕ) (x : X') : Prop :=
   ∀ i < k, A.jump i x = 0
 
@@ -244,10 +245,11 @@ theorem VanishingJumpsBelow.mono {k k' : ℕ} (h : k ≤ k') {x : X'} (hx
   : A.VanishingJumpsBelow k' x) :
     A.VanishingJumpsBelow k x := fun _ hi => hx _ (hi.trans_le h)
 
+/-- The exact with `inj`. -/
 structure Exact (A : Cut m E X X') : Prop where
   inj : Injective A.res
   image (x : X') : (∃ x₀, A.res x₀ = x) ↔ A.VanishingJumpsBelow m x
-  lift {i : ℕ} (hi : i < m) (z : Trace (m-i) E) :
+  lift {i : ℕ} (hi : i < m) (z : Trace (m - i) E) :
     ∃ x, A.VanishingJumpsBelow i x ∧ A.jump i x = z
 
 /-- The package of the first r jumps in some boundary data space. -/
@@ -265,9 +267,9 @@ theorem Exact.low_two (hA : A.Exact) (hm : 1 < m) :
     rintro ⟨z,w⟩
     obtain ⟨x, _, hx⟩ := hA.lift (show 0 < m by omega) z
     obtain ⟨y, hy, hy'⟩ := hA.lift hm (w - A.jump 1 x)
-    exact ⟨y+x, Prod.ext
-      (show A.jump 0 (y+x) = z by rw [map_add, hy 0 Nat.zero_lt_one, zero_add, hx])
-      (show A.jump 1 (y+x) = w by rw [map_add, hy', sub_add_cancel])⟩
+    exact ⟨y + x, Prod.ext
+      (show A.jump 0 (y + x) = z by rw [map_add, hy 0 Nat.zero_lt_one, zero_add, hx])
+      (show A.jump 1 (y + x) = w by rw [map_add, hy', sub_add_cancel])⟩
   vanishes x := by
     rw [ContinuousLinearMap.prod_apply, Prod.mk_eq_zero]
     constructor
@@ -285,8 +287,8 @@ structure TriangularJumps (A : Cut m E X X') (B : Cut n F Y Y')
     (D : X →L[ℝ] Y) (D' : X' →L[ℝ] Y') : Prop where
   order : m = n + r
   comm (x : X) : D' (A.res x) = B.res (D x)
-  top {i : ℕ} (hi : i < n) {x : X'} (hx : A.VanishingJumpsBelow (i+r) x) (k) :
-    (B.jump i (D' x)).coef k = a ((A.jump (i+r) x).coef k)
+  top {i : ℕ} (hi : i < n) {x : X'} (hx : A.VanishingJumpsBelow (i + r) x) (k) :
+    (B.jump i (D' x)).coef k = a ((A.jump (i + r) x).coef k)
 
 namespace TriangularJumps
 
@@ -301,17 +303,17 @@ theorem below {i : ℕ} (hi : i ≤ n) {x : X'} (hx : A.VanishingJumpsBelow (i +
   apply Modes.ext
   funext k
   rw [h.top (hj.trans_le hi) (hx.mono (Nat.add_le_add_right hj.le _)),
-    hx (j+r) (Nat.add_lt_add_right hj r), Modes.coef_zero, Modes.coef_zero,
+    hx (j + r) (Nat.add_lt_add_right hj r), Modes.coef_zero, Modes.coef_zero,
     Pi.zero_apply, Pi.zero_apply, map_zero]
 
 theorem comp {b : F →L[ℝ] G} {M : Y →L[ℝ] Z} {M' : Y' →L[ℝ] Z'}
     (hM : TriangularJumps B C s b M M') :
-    TriangularJumps A C (s+r) (b ∘L a) (M ∘L D) (M' ∘L D') where
+    TriangularJumps A C (s + r) (b ∘L a) (M ∘L D) (M' ∘L D') where
   order := by have := h.order; have := hM.order; omega
   comm x := by
     rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, h.comm, hM.comm]
   top {i} hi {x} hx k := by
-    have hn : i+s < n := by have := hM.order; omega
+    have hn : i + s < n := by have := hM.order; omega
     rw [← Nat.add_assoc] at hx
     rw [← Nat.add_assoc, ContinuousLinearMap.comp_apply,
       hM.top hi (h.below hn.le hx), h.top hn hx]
@@ -322,13 +324,13 @@ then field has no jumps. -/
 private theorem recover (ha : Injective a)
     {x : X'} (hx : A.VanishingJumpsBelow r x) (hy : B.VanishingJumpsBelow n (D' x))
       : A.VanishingJumpsBelow m x := by
-  have step (i : ℕ) (hi : i ≤ n) : A.VanishingJumpsBelow (i+r) x := by
+  have step (i : ℕ) (hi : i ≤ n) : A.VanishingJumpsBelow (i + r) x := by
     induction i with
     | zero => simpa only [zero_add] using hx
     | succ i ih =>
       have hb := ih (Nat.le_of_succ_le hi)
       intro j hj
-      rcases (show j < i+r ∨ j = i+r by omega) with hj'|rfl
+      rcases (show j < i + r ∨ j = i + r by omega) with hj'|rfl
       · exact hb j hj'
       apply Modes.ext
       funext k
@@ -340,16 +342,16 @@ private theorem recover (ha : Injective a)
 
 private theorem lift (hA : A.Exact) (b : F →L[ℝ] E) (hb : RightInverse b a)
     {i : ℕ} (hi : i < n) (z : Trace (n - i) F) :
-    ∃ x, A.VanishingJumpsBelow (i+r) x ∧ B.jump i (D' x) = z := by
-  have pull (d : ℕ) (hd : d = n-i) :
+    ∃ x, A.VanishingJumpsBelow (i + r) x ∧ B.jump i (D' x) = z := by
+  have pull (d : ℕ) (hd : d = n - i) :
       ∃ w : Trace d E, (∀ k, a (w.coef k) = z.coef k) := by
     subst d
     refine ⟨Modes.map b z, fun k => ?_⟩
     rw [Modes.coef_map]
     exact hb _
   have := h.order
-  obtain ⟨w,hw⟩ := pull (m-(i+r)) (by omega)
-  obtain ⟨x,hx,he⟩ := hA.lift (show i+r < m by omega) w
+  obtain ⟨w,hw⟩ := pull (m-(i + r)) (by omega)
+  obtain ⟨x,hx,he⟩ := hA.lift (show i + r < m by omega) w
   refine ⟨x,hx,Modes.ext ?_⟩
   funext k
   rw [h.top hi hx, he, hw]
@@ -369,7 +371,7 @@ private theorem correct (hA : A.Exact) (hJ : A.DetectsLowerJumps r J)
     obtain ⟨x,hx,he⟩ := ih (Nat.le_of_succ_le hi)
     obtain ⟨v,hv,hve⟩ := h.lift hA b hb (show i < n from hi) (B.jump i (y - D' x))
     have h0 := (hJ.vanishes v).mpr (hv.mono (by omega))
-    refine ⟨x+v, by rw [map_add, hx, h0, add_zero], ?_⟩
+    refine ⟨x + v, by rw [map_add, hx, h0, add_zero], ?_⟩
     intro j hj
     rw [map_add, ← sub_sub, map_sub]
     rcases (Nat.le_of_lt_succ hj).eq_or_lt with rfl | hj'
@@ -443,7 +445,7 @@ theorem compact_bdry
     IsCompactOperator
       ((d.prodMap d').prod C - (f.prodMap f').prod C : E × E' →L[ℝ] (F × F') × Z) := by
   have e : (d.prodMap d').prod C - (f.prodMap f').prod C =
-      (((d-f) ∘L fst ..).prod ((d'-f') ∘L snd ..)).prod 0 :=
+      (((d - f) ∘L fst ..).prod ((d'-f') ∘L snd ..)).prod 0 :=
     ContinuousLinearMap.ext fun x => Prod.ext rfl (sub_self (C x))
   rw [e]
   apply compact_prod
@@ -458,6 +460,7 @@ theorem compact_comp_sub
   rw [← sub_add_sub_cancel (d' ∘L d) (d' ∘L f) (f' ∘L f), ← comp_sub, ← sub_comp]
   exact (h.clm_comp d').add (h'.comp_clm f)
 
+/-- The jump is `(t ∘L fst ..) - (t' ∘L snd ..)`. -/
 @[expose] def jump (t : E →L[ℝ] G) (t' : E' →L[ℝ] G) :=
   (t ∘L fst ..) - (t' ∘L snd ..)
 
@@ -471,18 +474,18 @@ private theorem wave {L : G ≃L[ℝ] Z} {M : G × G → G × Z}
     rw [h,h,← map_add,← map_add,Prod.mk.injEq,L.injective.eq_iff] at he
     have hx : x = x' := by
       have ht : (2:ℝ) • x = (2:ℝ) • x' := calc
-        _ = (x-y) + (x+y) := by rw [two_smul ℝ]; abel
+        _ = (x - y) + (x + y) := by rw [two_smul ℝ]; abel
         _ = _ := by rw [he.1, he.2, two_smul ℝ]; abel
       exact smul_right_injective _ (by norm_num : (2:ℝ) ≠ 0) ht
     subst x'
     exact Prod.ext rfl (add_left_cancel he.2)
   · rintro ⟨d,z⟩
     obtain ⟨s,rfl⟩ := L.surjective z
-    let x := (2:ℝ)⁻¹ • (d+s)
-    have hx : x + x = d+s := by
+    let x := (2:ℝ)⁻¹ • (d + s)
+    have hx : x + x = d + s := by
       rw [← two_smul ℝ]
       exact smul_inv_smul₀ (by norm_num : (2:ℝ) ≠ 0) _
-    refine ⟨(x,x-d), ?_⟩
+    refine ⟨(x,x - d), ?_⟩
     rw [h, sub_sub_cancel, ← map_add, ← add_sub_assoc, hx, add_sub_cancel_left]
 
 variable [CompleteSpace E] [CompleteSpace E'] [CompleteSpace F] [CompleteSpace F']
@@ -498,7 +501,7 @@ theorem HasIndex.transmission
     (hd : IsCompactOperator (d ∘L p)) (hd' : IsCompactOperator (d' ∘L p'))
     (ht : ∀ i, t (p i) = a i) (ht' : ∀ i, t' (p' i) = a' i)
     {j b : ℤ} (hj : HasIndex (a - a') j) (hb : HasIndex (B ∘L a.prod a') b) :
-    HasIndex ((d.prodMap d').prod (B ∘L t.prodMap t')) (k+b-j) := by
+    HasIndex ((d.prodMap d').prod (B ∘L t.prodMap t')) (k + b - j) := by
   apply h.relative (compact_pair hd hd')
   · have e : jump t t' ∘L p.prod p' = a - a' :=
       ContinuousLinearMap.ext fun i => congrArg₂ (· - ·) (ht i) (ht' i)
@@ -515,7 +518,7 @@ theorem HasIndex.dirichlet
     (ht : ∀ x, t (p x) = x) (ht' : ∀ x, t' (p' x) = x)
     (hn : ∀ x, n (p x) = L x) (hn' : ∀ x, n' (p' x) = -L x) :
     HasIndex ((d.prodMap d').prod (t.prodMap t')) k := by
-  rw [show k = k+0-0 by simp]
+  rw [show k = k + 0 - 0 by simp]
   apply h.relative (P := p.prodMap p')
   · exact compact_pair (d := d) (d' := d')
       (p := p ∘L fst ℝ G G) (p' := p' ∘L snd ℝ G G)

@@ -76,18 +76,18 @@ lemma integral_partial_zero
     (h : ∀ x, HasDerivAt (fun r : ℝ => f (x + torusQuotient (Pi.single i r))) (g x) 0) :
     (∫ x, g x) = 0 := by
   let a (r : ℝ) := torusQuotient (Pi.single i r)
-  have shift (x : UnitAddTorus ι) (r t : ℝ) : x + a r + a (t-r) = x + a t := by
+  have shift (x : UnitAddTorus ι) (r t : ℝ) : x + a r + a (t - r) = x + a t := by
     rw [add_assoc]
     simp [a, ← torusQuotient_add, ← Pi.single_add]
   let F r x := f (x + a r)
   let G r x := g (x + a r)
   have hd (x : UnitAddTorus ι) (r : ℝ) :
       HasDerivAt (fun t => F t x) (G r x) r := by
-    have hr : HasDerivAt (fun t => f (x + a r + a t)) (G r x) (r-r) := by
+    have hr : HasDerivAt (fun t => f (x + a r + a t)) (G r x) (r - r) := by
       simp only [sub_self]
       exact h (x + a r)
     simpa [Function.comp_def, shift, F] using
-      hr.scomp (h := fun t => t-r) r ((hasDerivAt_id' r).sub_const r)
+      hr.scomp (h := fun t => t - r) r ((hasDerivAt_id' r).sub_const r)
   obtain ⟨C,b⟩ := isCompact_univ.exists_bound_of_continuousOn hg.continuousOn
   have hF r : Integrable (F r) volume :=
     (hf.comp (continuous_id.add continuous_const)).integrable_of_hasCompactSupport

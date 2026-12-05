@@ -25,6 +25,7 @@ variable {X Y W U V I : Type}
  [TopologicalSpace V] [CompactSpace V] [T2Space V]
  [TopologicalSpace I] [CompactSpace I] [T2Space I]
 
+/-- The variable cylinder with `continuousInjection`, `range_iff`, `bottom`, `top`. -/
 structure VariableCylinder (x y : X → W) (f : W → X × ℝ) (h : X → ℝ) : Prop where
   continuousInjection : ContinuousInjection f
   range_iff : ∀ z t, (z, t) ∈ range f ↔ t ∈ Icc 0 (h z)
@@ -34,7 +35,7 @@ structure VariableCylinder (x y : X → W) (f : W → X × ℝ) (h : X → ℝ) 
 variable {x y : X → W} {f : W → X × ℝ} {h : X → ℝ}
 namespace VariableCylinder
 /-- Sends `z : X × timeParameter` to `(z.1, z.2.val-1)`. -/
-abbrev shiftToLowerEnd (X : Type) := fun z : X × timeParameter => (z.1, z.2.val-1)
+abbrev shiftToLowerEnd (X : Type) := fun z : X × timeParameter => (z.1, z.2.val - 1)
 
 omit [T2Space X] [T2Space W] [CompactSpace V] in
 lemma extend_by_unit_cylinder {u : X × timeParameter → V} {v : W → V}
@@ -73,7 +74,7 @@ lemma extend_by_unit_cylinder {u : X × timeParameter → V} {v : W → V}
       exact ⟨by linarith, ht'⟩
   intro m
   rcases le_total t 0 with k|k
-  · exact ⟨u (z, ⟨t+1, by constructor <;> linarith [m.1]⟩), by simp [i, shiftToLowerEnd]⟩
+  · exact ⟨u (z, ⟨t + 1, by constructor <;> linarith [m.1]⟩), by simp [i, shiftToLowerEnd]⟩
   obtain ⟨d, e⟩ := (a.range_iff z t).mpr ⟨k, m.2⟩
   exact ⟨v d, (j d).trans e⟩
 
@@ -84,7 +85,7 @@ lemma trace (a : VariableCylinder x y f h) (p : ContinuousInjection x) (q : Cont
     simpa [Function.comp_def, a.top] using (a.continuousInjection.continuous.comp q.continuous).snd
   obtain ⟨V, u, v, w⟩ := exists_compactPushout (cylinderSlice_continuousInjection X 1) p
   obtain ⟨b, n, i, j, k⟩ := a.extend_by_unit_cylinder w
-  let g (z : X × timeParameter) := (z.1,-1+z.2.val*(1+h z.1))
+  let g (z : X × timeParameter) := (z.1,-1 + z.2.val*(1 + h z.1))
   have r (z : X × timeParameter) : g z ∈ range b := by
     rcases z with ⟨z, t⟩
     exact (k _ _).mpr (by constructor <;> nlinarith [pos z, t.prop.1, t.prop.2])
@@ -107,13 +108,13 @@ lemma trace (a : VariableCylinder x y f h) (p : ContinuousInjection x) (q : Cont
     rcases st with ⟨x, t⟩
     obtain ⟨l, r⟩ := (k _ _).mp ⟨_, w0⟩
     have i := pos x
-    have t0 : (t+1)/(1+h x) ∈ unitInterval := by
+    have t0 : (t + 1)/(1 + h x) ∈ unitInterval := by
       exact ⟨by apply div_nonneg <;> linarith,
         by rw [div_le_iff₀ (by positivity)]; linarith⟩
     refine ⟨(x, ⟨_, t0⟩), n.injective ?_⟩
     rw [e0, w0]; unfold g
     dsimp
-    rw [div_mul_cancel₀ _ (by linarith), show -1+(t+1) = t by ring])
+    rw [div_mul_cancel₀ _ (by linarith), show -1+(t + 1) = t by ring])
   rw [Trace.withCylinder, cylinderTrace, compose_via_pushout w]
   refine trace_iff.mpr ⟨e.symm, fun z => e.symm_apply_eq.mpr (n.injective ?_),
     fun z => e.symm_apply_eq.mpr (n.injective ?_)⟩

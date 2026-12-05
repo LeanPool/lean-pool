@@ -111,6 +111,7 @@ lemma mem_openExterior_iff {D : Type} [Finite D] {k' h' : D → ℕ} {m : Attach
   intro r
   rw [← v,← u, e.injective.eq_iff]
 
+/-- The map attaching family given by `fun r => e ∘ f r`. -/
 def mapAttachingFamily (e : X → Z) (f : AttachingMaps k h X) : AttachingMaps k h Z :=
   fun r => e ∘ f r
 

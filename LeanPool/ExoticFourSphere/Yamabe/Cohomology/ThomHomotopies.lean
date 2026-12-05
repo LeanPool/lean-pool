@@ -98,7 +98,7 @@ public lemma expanding_homotopy {U : Set E} (ho : IsOpen U)
   have qc : Continuous q := by unfold q; fun_prop
   have qp (t) : 0 < q t := by
     unfold q
-    have : (1-r)*(t:ℝ) ≤ (1-r)*1 :=
+    have : (1 - r)*(t:ℝ) ≤ (1 - r)*1 :=
       mul_le_mul_of_nonneg_left t.2.2 (sub_nonneg.mpr r1)
     linarith only [this,rpos]
   have q1 (t) : q t ≤ 1 :=
@@ -120,7 +120,7 @@ public lemma expanding_homotopy {U : Set E} (ho : IsOpen U)
     refine ⟨f '' (Icc 0 1 ×ˢ M), (isCompact_Icc.prod hM).image fc,
       ?_, fun t y hy ↦ ⟨(q t, h (t,y)), ⟨⟨(qp t).le, q1 t⟩,hy⟩, inv t y⟩⟩
     rintro _ ⟨⟨s,z⟩, ⟨hs,hz⟩, rfl⟩
-    have e : f (s,z) = s • z + (1-s) • x := by
+    have e : f (s,z) = s • z + (1 - s) • x := by
       change s • (z - x) + x = _
       rw [smul_sub, sub_smul, one_smul]
       abel

@@ -181,7 +181,7 @@ lemma interior_halfSpace {L : E →L[ℝ] ℝ} (h : L ≠ 0) (a : ℝ) :
 
 private lemma interior_nonempty_halfSpace {L : E →L[ℝ] ℝ} (h : L ≠ 0) (a : ℝ) :
     (interior {z | a ≤ L z}).Nonempty := by
-  obtain ⟨x,hx⟩ := functional_surj h (a+1)
+  obtain ⟨x,hx⟩ := functional_surj h (a + 1)
   rw [interior_halfSpace h]
   exact ⟨x, show a < L x by simp [hx]⟩
 
@@ -250,11 +250,11 @@ lemma exists_cle_functional {K L : E →L[ℝ] ℝ} (hK : K ≠ 0) (hL : L ≠ 0
     obtain ⟨y,hy⟩ := functional_surj hL 1
     by_cases h : L x = 0
     · by_cases g : K y = 0
-      · exact ⟨x+y, by simp [hx,g], by simp [hy,h]⟩
+      · exact ⟨x + y, by simp [hx,g], by simp [hy,h]⟩
       · exact ⟨y,g,by simp [hy]⟩
     · exact ⟨x,by simp [hx],h⟩
   let f (K L : E →L[ℝ] ℝ) : E →L[ℝ] E :=
-    ContinuousLinearMap.id ℝ E + ((L v)⁻¹ • (K-L)).smulRight v
+    ContinuousLinearMap.id ℝ E + ((L v)⁻¹ • (K - L)).smulRight v
   have he (K L : E →L[ℝ] ℝ) (x : E) :
       f K L x = x + ((L v)⁻¹ * (K x - L x)) • v := rfl
   have hf {K L : E →L[ℝ] ℝ} (hL : L v ≠ 0) (x : E) : L (f K L x) = K x := by

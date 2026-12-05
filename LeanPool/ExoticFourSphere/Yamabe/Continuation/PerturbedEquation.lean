@@ -52,13 +52,13 @@ variable {L : Type} [Fintype L]
 
 /-- Sobolev residual after forcing. -/
 def forced (g : L → Source P) (q : Equation X) (w : L → ℝ)
-    (x : ConfigurationSpace B (m+1)) : OutputSpace B m :=
+    (x : ConfigurationSpace B (m + 1)) : OutputSpace B m :=
   monopoleMap B q m x + ∑ i, w i • (g i).configurationOperator q B m x
 
 /-- Solution modulo gauge. -/
 def SolvesPerturbedEquation (g : L → Source P) (q : Equation X) (w : L → ℝ)
-    (z : (configurationAction B (m+1)).OrbitSpace) : Prop :=
-  ∃ x, (configurationAction B (m+1)).orbitProjection x = z ∧ forced g q w x = 0
+    (z : (configurationAction B (m + 1)).OrbitSpace) : Prop :=
+  ∃ x, (configurationAction B (m + 1)).orbitProjection x = z ∧ forced g q w x = 0
 
 end
 
@@ -66,10 +66,11 @@ local notation "K" => Fin 3 → ℤ
 
 /-- Configuration quotient on a canonical bundle. -/
 abbrev Orbit (r : RoundGeometry P) (m : ℕ) [HighOrder m] (k : K) : Type :=
-  (configurationAction (r.canonical k) (m+1)).OrbitSpace
+  (configurationAction (r.canonical k) (m + 1)).OrbitSpace
 
 /-- Weak observations with separation and compactness properties. -/
 structure Compactification (r : RoundGeometry P) (q : ℝ → Equation X) (m : ℕ) [HighOrder m] where
+  /-- The obs of `Compactification`, with type `Orbit r m k → ℕ → ℝ`. -/
   obs (k : K) : Orbit r m k → ℕ → ℝ
   continuous_obs (k : K) : Continuous (obs k)
   eq_charge {L : Type} [Fintype L] {g : L → Source P} {t : ℝ} {w : L → ℝ}
@@ -104,8 +105,8 @@ structure Compactification (r : RoundGeometry P) (q : ℝ → Equation X) (m : �
       SolvesPerturbedEquation g (q t₀) w₀ z₀ ∧ Tendsto (obs k ∘ z) l (𝓝 (obs k₀ z₀)))
 
   mem_trilinearLocus {L : Type} [Fintype L] {g : L → Source P} {t : ℝ} {w : L → ℝ}
-      {k : K} {x : ConfigurationSpace (r.canonical k) (m+1)} :
-    k ≤ targetCharges → forced g (q t) w x = 0 → x ∈ trilinearLocus (r.canonical k) (m+1)
+      {k : K} {x : ConfigurationSpace (r.canonical k) (m + 1)} :
+    k ≤ targetCharges → forced g (q t) w x = 0 → x ∈ trilinearLocus (r.canonical k) (m + 1)
 
 end Yamabe.Continuation.PerturbedEquations
 

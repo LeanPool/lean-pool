@@ -55,7 +55,7 @@ theorem quat_smooth : SmoothOn ⊤ r.eqQuat (r.positiveChart.region ∩ r.negati
   exact (radialChart r).direction_smoothOn
 
 theorem pos_spin {x : X} (hx : x ∈ r.positiveChart.region ∩ r.negativeChart.region) :
-    r.frame_pos x = r.frame_neg x * (r.eqQuat x, (r.eqQuat x)⁻¹) := by
+    r.positiveFrame x = r.negativeFrame x * (r.eqQuat x, (r.eqQuat x)⁻¹) := by
   rw [← radialChart_ball, ← radialChart_out] at hx
   obtain ⟨y, hy⟩ := hx.1
   have hn : y ≠ 0 := by

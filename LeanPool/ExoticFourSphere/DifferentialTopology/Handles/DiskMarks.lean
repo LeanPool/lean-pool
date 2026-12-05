@@ -22,6 +22,7 @@ namespace DifferentialTopology.Handles
 namespace ScaledDisk
 variable (p : ScaledDisk) {z x o : ℂ}
 
+/-- Attaching edge defined by `p.parametrize '' unitCircleSet`. -/
 def attachingEdge := p.parametrize '' unitCircleSet
 lemma isCompact_attachingEdge : IsCompact p.attachingEdge :=
     isCompact_unitCircleSet.image p.continuous_parametrize
@@ -69,10 +70,13 @@ lemma projectOut_mem {D : Set ℂ} (a : p.attachingEdge ⊆ D) (w : x ∈ D) (n 
  fun_prop (disch := assumption)
 end ScaledDisk
 
+/-- Half interval defined by `⟨-(1/2), 1/2, by norm_num⟩`. -/
 def halfInterval : Interval := ⟨-(1/2), 1/2, by norm_num⟩
+/-- The from centered coords given by `fun s => squareCenter + Complex.equivRealProdCLM.symm s`. -/
 def fromCenteredCoords : coordinatePlane → ℂ := fun s =>
-  squareCenter+Complex.equivRealProdCLM.symm s
-def centeredCoords : ℂ → coordinatePlane := fun x => Complex.equivRealProdCLM (x-squareCenter)
+  squareCenter + Complex.equivRealProdCLM.symm s
+/-- Sends `x` to `Complex.equivRealProdCLM (x - squareCenter)`. -/
+def centeredCoords : ℂ → coordinatePlane := fun x => Complex.equivRealProdCLM (x - squareCenter)
 
 @[fun_prop] lemma continuous_fromCenteredCoords : Continuous fromCenteredCoords
   := by unfold fromCenteredCoords; fun_prop
@@ -84,9 +88,9 @@ def centeredCoords : ℂ → coordinatePlane := fun x => Complex.equivRealProdCL
   := by simp[centeredCoords, fromCenteredCoords]
 @[simp] lemma centeredCoords_zero {x} : centeredCoords x = 0 ↔ x = squareCenter
   := by rw[centeredCoords, map_eq_zero_iff _ Complex.equivRealProdCLM.injective, sub_eq_zero]
-@[simp] lemma fromCenteredCoords_re (s) : (fromCenteredCoords s).re = 1/2+s.1 := by
+@[simp] lemma fromCenteredCoords_re (s) : (fromCenteredCoords s).re = 1/2 + s.1 := by
  rw[fromCenteredCoords, Complex.add_re, squareCenter_re]; rfl
-@[simp] lemma fromCenteredCoords_im (s) : (fromCenteredCoords s).im = 1/2+s.2 := by
+@[simp] lemma fromCenteredCoords_im (s) : (fromCenteredCoords s).im = 1/2 + s.2 := by
  rw[fromCenteredCoords, Complex.add_im, squareCenter_im]; rfl
 
 lemma mem_square_iff_norm_le {s} : fromCenteredCoords s ∈ square ↔ ‖s‖ ≤ 1/2 := by
@@ -102,21 +106,23 @@ lemma mem_openSquare_iff_norm_lt {s} : fromCenteredCoords s ∈ openUnitSquare �
    by linarith⟩
 
 variable {E : Type}[NormedAddCommGroup E][NormedSpace ℝ E]
+/-- Clamp radius defined by `(r/max r ‖x‖) • x`. -/
 def clampRadius (r : ℝ) (x : E) : E := (r/max r ‖x‖) • x
 variable {r : ℝ} {x : E}
-@[fun_prop] lemma continuous_clampRadius (d : 0<r) : Continuous (clampRadius (E := E) r) := by
+@[fun_prop] lemma continuous_clampRadius (d : 0 < r) : Continuous (clampRadius (E := E) r) := by
   have : ∀ x : E, max r ‖x‖ ≠ 0 := fun _ => ne_of_gt (d.trans_le <| le_max_left ..)
   unfold clampRadius; fun_prop (disch := apply this)
-lemma clampRadius_of_norm_le (d : 0<r) (i :‖x‖ ≤ r) : clampRadius r x = x := by
+lemma clampRadius_of_norm_le (d : 0 < r) (i :‖x‖ ≤ r) : clampRadius r x = x := by
  rw[clampRadius, max_eq_left i, div_self d.ne', one_smul]
-lemma norm_clampRadius_of_ge (d : 0<r) (i : r ≤‖x‖) :‖clampRadius r x‖= r := by
+lemma norm_clampRadius_of_ge (d : 0 < r) (i : r ≤‖x‖) :‖clampRadius r x‖= r := by
  rw[clampRadius, max_eq_right i, norm_smul, Real.norm_of_nonneg (by positivity),
      div_mul_cancel₀ _ (ne_of_gt (d.trans_le i))]
-lemma clampRadius_bound (d : 0<r) (x : E) :‖clampRadius r x‖ ≤ r := by
+lemma clampRadius_bound (d : 0 < r) (x : E) :‖clampRadius r x‖ ≤ r := by
  rcases le_total ‖x‖ r with i|i
  · rwa[clampRadius_of_norm_le d i]
  exact (norm_clampRadius_of_ge d i).le
 
+/-- Punctured square defined by `square \ punctureDisk.openDisk`. -/
 def puncturedSquare : Set ℂ := square \ punctureDisk.openDisk
 def retractToPuncturedSquare : coordinatePlane → ℂ :=
     punctureDisk.projectOut ∘ fromCenteredCoords ∘ clampRadius (1/2)
@@ -180,9 +186,9 @@ lemma halfInterval_comm (h : Commute (H (circlePath (f ∘ TorusFactor.first.coo
  boundaryTransport (fun p => H ((f ∘ torusParam ∘ retractToPuncturedSquare) ∘ p)) halfInterval
    halfInterval = 1 := by
  let b := admissibleBoundary_rectangleBoundary halfInterval halfInterval
- have e :∀ t : timeParameter, 1/2+halfInterval.parametrize t = t.val := fun _ =>
+ have e :∀ t : timeParameter, 1/2 + halfInterval.parametrize t = t.val := fun _ =>
    by unfold halfInterval Interval.parametrize; ring
- have d : 1/2+halfInterval.lowerEndpoint = 0 ∧ 1/2+halfInterval.upperEndpoint = 1
+ have d : 1/2 + halfInterval.lowerEndpoint = 0 ∧ 1/2 + halfInterval.upperEndpoint = 1
    := by norm_num [halfInterval]
 
  have h := h.eq
@@ -210,7 +216,7 @@ lemma trivialHolonomy_puncturedSquare {H : (timeParameter → twoTorus) → G}
     (Eventually.frequently <| by
     filter_upwards [self_mem_nhdsWithin, (eventually_le_nhds (half_pos (one_pos : (0 : ℝ)
       < 1))).filter_mono nhdsWithin_le_nhds]
-       with r (r': 0<r) b
+       with r (r': 0 < r) b
     obtain ⟨_, _, d⟩ := contour_transportValue j w r r' <| by
       intro z i; apply closedBall_subset_closedBall b at i
       rw[mem_closedBall_zero_iff, Prod.norm_def, max_le_iff, Real.norm_eq_abs, abs_le,

@@ -208,9 +208,9 @@ lemma RegularAt.reparam {r : Q → P} {q : Q} (h : RegularAt w (r q) x) (hr : Sm
 variable [Manifolds.RegularModel X ⊤]
 
 lemma LocalFrame.congr (h : LocalFrame w e a p x)
-    (hw : ∀ᶠ z in 𝓝 (p,x), w' z.1 z.2 = w z.1 z.2)
-    (he : ∀ᶠ z in 𝓝 (p,x), e' z.1 z.2 = e z.1 z.2)
-    (ha : ∀ᶠ z in 𝓝 (p,x), a' z.1 z.2 = a z.1 z.2) :
+    (hw : ∀ᶠ z in 𝓝 (p, x), w' z.1 z.2 = w z.1 z.2)
+    (he : ∀ᶠ z in 𝓝 (p, x), e' z.1 z.2 = e z.1 z.2)
+    (ha : ∀ᶠ z in 𝓝 (p, x), a' z.1 z.2 = a z.1 z.2) :
     LocalFrame w' e' a' p x := by
   refine ⟨h.smoothWeight.congr_of_eventuallyEq (hw.mono fun _ h => congrArg _ h),
     h.smoothFirst.congr he,
@@ -222,12 +222,12 @@ lemma LocalFrame.congr (h : LocalFrame w e a p x)
   exact hl.congr (hg.eventually hw) (hg.eventually he) (hg.eventually ha)
 
 lemma LocalFrame.congr_w (h : LocalFrame w e a p x)
-    (hw : ∀ᶠ z in 𝓝 (p,x), w' z.1 z.2 = w z.1 z.2) :
+    (hw : ∀ᶠ z in 𝓝 (p, x), w' z.1 z.2 = w z.1 z.2) :
     LocalFrame w' e a p x := by
   exact h.congr hw (.of_forall fun _ => rfl) (.of_forall fun _ => rfl)
 
 lemma RegularAt.congr (h : RegularAt w p x)
-    (hw : ∀ᶠ z in 𝓝 (p,x), w' z.1 z.2 = w z.1 z.2) : RegularAt w' p x := by
+    (hw : ∀ᶠ z in 𝓝 (p, x), w' z.1 z.2 = w z.1 z.2) : RegularAt w' p x := by
   obtain ⟨_, _, h⟩ := h
   exact (h.congr_w hw).regular
 

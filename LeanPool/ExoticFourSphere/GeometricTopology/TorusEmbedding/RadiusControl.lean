@@ -40,9 +40,13 @@ theorem aim_at (h : p.AdmissibleRegion U) (v : 0 ≤ l) (a : x ∈ Ioo l 1) (b :
    intro z d; filter_upwards [isOpen_Ioo.mem_nhds (show z ∈ Ioo l 1 from d.1),
      (change_nearby h v d.1.1 d.1.2)] with y c g
    exact ⟨c, fun p => d.2 (show z ∈ P from ⟨d.1, CanChangeRadius.trans p.2 g.sym⟩)⟩)
- obtain ⟨k,-, u, v⟩ := isPreconnected_Ioo (a := l) (b := 1) P Q C W (fun z d => by
-   by_cases w : z ∈ P; exact Or.inl w; exact Or.inr ⟨d, w⟩) ⟨x, a, a, CanChangeRadius.refl⟩ ⟨y,
-     b, b, fun x => not x.2⟩
+ have cover : Ioo l 1 ⊆ P ∪ Q := by
+   intro z d
+   by_cases w : z ∈ P
+   · exact Or.inl w
+   · exact Or.inr ⟨d, w⟩
+ obtain ⟨k, -, u, v⟩ := isPreconnected_Ioo (a := l) (b := 1) P Q C W cover
+   ⟨x, a, a, CanChangeRadius.refl⟩ ⟨y, b, b, fun x => not x.2⟩
  exact v.2 u
 
 variable (h : p.AdmissibleRegion U)
@@ -52,7 +56,8 @@ lemma preserves_openInterval (a : RadiusChange p U) (x : ℝ) : a.θ x ∈ Ioo 0
  ⟨a.fixes_zero ▸ a.θ.strictMono v.1, a.fixes_one ▸ a.θ.strictMono v.2⟩⟩
 
 include h
-theorem exists_two_radii (x y v z : ℝ) (l : 0<x) (m : x<y) (u : y<1) (r : 0<v) (s : v<z) (w : z<1) :
+theorem exists_two_radii (x y v z : ℝ) (l : 0 < x) (m : x < y) (u : y < 1)
+    (r : 0 < v) (s : v < z) (w : z < 1) :
     ∃ a : RadiusChange p U, a.θ x = v ∧ a.θ y = z := by
  obtain ⟨g, b,-⟩ := aim_at h (le_refl 0) (show x ∈ Ioo 0 1 from ⟨l,
    lt_trans m u⟩) (show v ∈ Ioo 0 1 from ⟨r, s.trans w⟩)
@@ -61,8 +66,9 @@ theorem exists_two_radii (x y v z : ℝ) (l : 0<x) (m : x<y) (u : y<1) (r : 0<v)
     (show z ∈ Ioo v 1 from ⟨s, w⟩)
  exact ⟨g.compose e, b.symm ▸ a (g.θ x) (b.symm ▸ right_mem_Icc.mpr r.le), i⟩
 
-theorem exists_four_radii {x y z l m n a b : ℝ} (i : 0<x) (j : x<y) (k : y<z) (e : z<l) (f : l<1)
-   (u : 0<m) (v : m<n) (w : n<a) (p' : a<b) (q : b<1) : ∃ g : RadiusChange p U,
+theorem exists_four_radii {x y z l m n a b : ℝ} (i : 0 < x) (j : x < y) (k : y < z)
+   (e : z < l) (f : l < 1) (u : 0 < m) (v : m < n) (w : n < a) (p' : a < b)
+   (q : b < 1) : ∃ g : RadiusChange p U,
      g.θ x = m ∧ g.θ y = n ∧ g.θ z = a ∧ g.θ l = b := by
  obtain ⟨g, B, C⟩ := exists_two_radii h x y m n i j (k.trans (e.trans f)) u v (w.trans (p'.trans q))
  obtain ⟨r, c, H⟩ := aim_at h (u.le.trans v.le) (show g.θ z ∈ Ioo n 1 from

@@ -29,7 +29,9 @@ variable {k : Type u} [CommRing k]
 variable {X : Type v} {Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
 variable {K L M : Set X} {a : X} {n m : ℕ} {x : ChainGroup k X n}
 
+/-- Abbreviation for `supportedComplex k Kᶜ`. -/
 abbrev awayFrom (k : Type u) [CommRing k] (K : Set X) := supportedComplex k Kᶜ
+/-- Abbreviation for `(awayFrom k K).quotientComplex`. -/
 abbrev relativeComplex (k : Type u) [CommRing k] (K : Set X) := (awayFrom k K).quotientComplex
 abbrev complement_inclusion (h : K ⊆ L) : ContainedIn (awayFrom k L) (awayFrom k K) :=
     contained (compl_subset_compl.mpr h)
@@ -47,8 +49,9 @@ lemma restriction_comp (p : K ⊆ L) (q : L ⊆ M) (x : (relativeComplex k M).H 
     DFunLike.congr_fun ((Hom.homologyMap_comp (restrictionMap q) (restrictionMap p)).symm.trans
       (congrArg (fun s => AugmentedComplex.Hom.homologyMap s n) (restrictionMap_congr p q))) x
 
+/-- The orientation patch with `local_rank_one`, `stalk_iso`. -/
 structure OrientationPatch (k : Type u) [CommRing k] (m : ℕ) (K : Set X) : Prop where
-  local_rank_one : RankOneAt (relativeComplex k K) (m+1)
+  local_rank_one : RankOneAt (relativeComplex k K) (m + 1)
   stalk_iso : ∀ x : X, ∀ h : x ∈ K, (restrictionMap (k := k) (singleton_subset_iff.mpr h)).QuasiIso
 
 -- number of parameters `m`. proof via punct **ambient** model since all of the
@@ -70,6 +73,7 @@ lemma orientationPatch_convex (K : Set (EuclideanSpaceModel m)) (H : Convex ℝ 
 
 variable {f : C(Y, X)} (h : IsOpenEmbedding f)
 -- old notation relativeComplex quotient includes preimage.H
+/-- Abbreviation for `relativePushforward f Kᶜ`. -/
 abbrev relativeMap (f : C(Y, X)) (K : Set X) : Hom (relativeComplex k (f ⁻¹' K))
     (relativeComplex k K) := relativePushforward f Kᶜ
 

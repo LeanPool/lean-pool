@@ -6,6 +6,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.VanKampen.TransportGrid
+import LeanPool.ExoticFourSphere.AlgebraicTopology.VanKampen.Functoriality
 
 /-!
 # Fundamental group of a star
@@ -29,11 +30,17 @@ open scoped unitInterval Function
 variable {X ι κ G : Type*} [TopologicalSpace X] [Group G]
 
 structure StarCover (ι κ X : Type*) [TopologicalSpace X] where
+  /-- U of `StarCover`, of type `Set X`. -/
   U : Set X
+  /-- V of `StarCover`, of type `ι → Set X`. -/
   V : ι → Set X
+  /-- E of `StarCover`, of type `ι → κ → Set X`. -/
   E : ι → κ → Set X
+  /-- Center of `StarCover`, of type `U`. -/
   center : U
+  /-- Side basepoint in the form `∀ i, V i`. -/
   sideBasepoint : ∀ i, V i
+  /-- Overlap basepoint in the form `∀ i j, E i j`. -/
   overlapBasepoint : ∀ i j, E i j
   overlap_subset_left : ∀ i j, E i j ⊆ U
   overlap_subset_right : ∀ i j, E i j ⊆ V i
@@ -47,7 +54,12 @@ structure StarCover (ι κ X : Type*) [TopologicalSpace X] where
   connU : PathConnectedSpace U
   connV : ∀ i, PathConnectedSpace (V i)
   connE : ∀ i j, PathConnectedSpace (E i j)
+  /-- Preferred of `StarCover`, of type `κ`. -/
   preferred : κ
+  /--
+  Left path in the form
+  `∀ i j, Arrow center (Set.inclusion (overlap_subset_left i j) (overlapBasepoint i j))`.
+  -/
   leftPath : ∀ i j, Arrow center (Set.inclusion (overlap_subset_left i j) (overlapBasepoint i j))
   rightPath : ∀ i j, Arrow (sideBasepoint i) (Set.inclusion (overlap_subset_right i j)
     (overlapBasepoint i j))
@@ -57,12 +69,20 @@ attribute [instance] connU connV connE
 
 variable (P : StarCover ι κ X)
 
+/-- Abbreviation for `ContinuousMap.inclusion (P.overlap_subset_left i j)`. -/
 abbrev leftInclusion (i j) := ContinuousMap.inclusion (P.overlap_subset_left i j)
+/-- Abbreviation for `ContinuousMap.inclusion (P.overlap_subset_right i j)`. -/
 abbrev rightInclusion (i j) := ContinuousMap.inclusion (P.overlap_subset_right i j)
 
+/-- Abbreviation for `P.center.val`. -/
 abbrev basepoint := P.center.val
+/-- Abbreviation for `(P.sideBasepoint i).val`. -/
 abbrev sidePoint (i) := (P.sideBasepoint i).val
 
+/--
+The connecting path is
+`(P.leftPath i j).map (into P.U) ▷ ((P.rightPath i j).map (into (P.V i))).symm`.
+-/
 def connectingPath (i : ι) (j : κ) : Arrow P.basepoint (P.sidePoint i) :=
   (P.leftPath i j).map (into P.U) ▷ ((P.rightPath i j).map (into (P.V i))).symm
 
@@ -77,8 +97,11 @@ lemma connected : PathConnectedSpace X := by
     exact ⟨(_root_.Quotient.out vv)⟩
   exact ⟨⟨P.basepoint⟩, fun x y => (join x).symm.trans (join y)⟩
 
+/-- Abbreviation for `Loops P.U P.center`. -/
 abbrev CenterGroup := Loops P.U P.center
+/-- Abbreviation for `Loops (P.V i) (P.sideBasepoint i)`. -/
 abbrev SideGroup (i) := Loops (P.V i) (P.sideBasepoint i)
+/-- Abbreviation for `Loops (P.E i j) (P.overlapBasepoint i j)`. -/
 abbrev OverlapGroup (i j) := Loops (P.E i j) (P.overlapBasepoint i j)
 
 def left (i j) : P.OverlapGroup i j →* P.CenterGroup :=
@@ -86,6 +109,7 @@ def left (i j) : P.OverlapGroup i j →* P.CenterGroup :=
 def right (i j) : P.OverlapGroup i j →* P.SideGroup i :=
     mapBasedLoops (P.rightInclusion i j) (P.rightPath i j)
 
+/-- From u defined by `mapBasedLoops (into P.U) (.refl P.basepoint)`. -/
 def fromU : P.CenterGroup →* Loops X P.basepoint := mapBasedLoops (into P.U) (.refl P.basepoint)
 def fromV (i) : P.SideGroup i →* Loops X P.basepoint :=
     mapBasedLoops (into (P.V i)) (P.connectingPath i P.preferred)
@@ -104,16 +128,37 @@ def stableLetter (i : ι) (j : κ) : Loops X P.basepoint :=
 
 lemma fromV_connectingPath (i j p) : conj (P.stableLetter i j) (P.fromV i p) = mapBasedLoops
     (into (P.V i)) (P.connectingPath i j) p := by
-  apply toPathClass_injective
+  apply toPathClass_injective P.basepoint
+  let a := P.connectingPath i j
+  let b := P.connectingPath i P.preferred
+  let q : Arrow (P.sidePoint i) (P.sidePoint i) := (toPathClass p).map (into (P.V i))
   simp only [MulAut.conj_apply, toPathClass_mul, toPathClass_inv, toPathClass_toLoop,
     stableLetter, fromV]
-  simp
+  change ((a ▷ b.symm) ▷ (b ▷ q ▷ b.symm)) ▷ (a ▷ b.symm).symm = a ▷ q ▷ a.symm
+  simp only [rev_trans, rev_rev,
+    Path.Homotopic.Quotient.trans_assoc, left_cancelled]
 
 lemma compat (i j p) : P.fromU (P.left i j p) = conj (P.stableLetter i j)
     (P.fromV i (P.right i j p)) := by
   rw [P.fromV_connectingPath]
-  apply toPathClass_injective
-  simp [fromU, left, right, connectingPath, bridge_map]
+  change ((mapBasedLoops (into P.U) (.refl P.basepoint)).comp (P.left i j)) p =
+    ((mapBasedLoops (into (P.V i)) (P.connectingPath i j)).comp (P.right i j)) p
+  let f := (into P.U).comp (P.leftInclusion i j)
+  let a : Arrow P.basepoint (f (P.overlapBasepoint i j)) := (P.leftPath i j).map (into P.U)
+  let b : Arrow (P.sidePoint i) (f (P.overlapBasepoint i j)) :=
+    (P.rightPath i j).map (into (P.V i))
+  have lhs : (mapBasedLoops (into P.U) (.refl P.basepoint)).comp (P.left i j) =
+      mapBasedLoops f a :=
+    (mapBasedLoops_comp (P.leftInclusion i j) (into P.U) (P.leftPath i j) (.refl P.basepoint)).trans
+      (congrArg (mapBasedLoops f) (Path.Homotopic.Quotient.refl_trans a))
+  have join : (a ▷ b.symm) ▷ b = a := by
+    rw [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+      Path.Homotopic.Quotient.trans_refl]
+  have rhs : (mapBasedLoops (into (P.V i)) (P.connectingPath i j)).comp (P.right i j) =
+      mapBasedLoops f a :=
+    (mapBasedLoops_comp (P.rightInclusion i j) (into (P.V i)) (P.rightPath i j)
+      (P.connectingPath i j)).trans (congrArg (mapBasedLoops f) join)
+  rw [lhs, rhs]
 
 /-! Agreement of transports on overlaps. -/
 

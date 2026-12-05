@@ -107,7 +107,7 @@ lemma wedge_two_two (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U 2) (b :
       B (a ![v 1, v 3]) (b ![v 0, v 2]) +
       B (a ![v 2, v 3]) (b ![v 0, v 1]) := by
   rw [eval4, contract_wedge, castDegree_rfl, ContinuousAlternatingMap.add_apply,
-    (show (-1:ℝ)^(1+1) = 1 from even_two.neg_one_pow), one_smul, wedge_one_two, wedge_two_one]
+    (show (-1:ℝ)^(1 + 1) = 1 from even_two.neg_one_pow), one_smul, wedge_one_two, wedge_two_one]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, to1_contract]
   abel
 

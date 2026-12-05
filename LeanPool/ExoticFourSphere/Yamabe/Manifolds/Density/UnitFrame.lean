@@ -27,12 +27,13 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n m : ℕ}
   [MeasurableSpace E] [MeasurableSpace F]
 
+/-- The unit frame with `bijective`, `measurePreserving`. -/
 structure UnitFrame (μ : Measure E) (e : (Fin n → ℝ) →L[ℝ] E) : Prop where
   bijective : Bijective e
   measurePreserving : MeasurePreserving e volume μ
 
 lemma splitAppend_preserving (n m : ℕ) : MeasurePreserving (splitAppend n m) := by
-  have h : MeasurePreserving (fun x : Fin (n+m) → ℝ =>
+  have h : MeasurePreserving (fun x : Fin (n + m) → ℝ =>
       (x ∘ finSumFinEquiv : Fin n ⊕ Fin m → ℝ)) :=
     measurePreserving_arrowCongr' _ _ finSumFinEquiv.symm (.refl ℝ)
       (fun _ => MeasurePreserving.id _)

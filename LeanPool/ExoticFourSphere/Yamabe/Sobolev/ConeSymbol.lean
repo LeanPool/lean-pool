@@ -31,6 +31,7 @@ namespace Yamabe.Sobolev.Cone
 
 variable {ι : Type*} [Fintype ι]
 
+/-- The phase is `(2 * π) • ∑ i, (n i : ℝ) • ContinuousLinearMap.proj i`. -/
 @[expose] public def phase (n : ι → ℤ) : (ι → ℝ) →L[ℝ] ℝ :=
   (2 * π) • ∑ i, (n i : ℝ) • ContinuousLinearMap.proj i
 
@@ -117,17 +118,17 @@ private lemma integrate_decay {R C : ℝ} (hR : 0 ≤ R) (g : ℝ → F)
   have hn t (ht : t ∈ uIcc (0 : ℝ) 1) : 0 < 1 + t*R := by
     rw [uIcc_of_le zero_le_one] at ht
     exact add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg ht.1 hR)
-  have hi : IntervalIntegrable (fun t => C / (1+t*R)^2) volume 0 1 :=
+  have hi : IntervalIntegrable (fun t => C / (1 + t*R)^2) volume 0 1 :=
     ContinuousOn.intervalIntegrable (continuousOn_const.div (by fun_prop)
       (fun t ht => pow_ne_zero _ (hn t ht).ne'))
   have hd t (ht : t ∈ uIcc (0 : ℝ) 1) :
-      HasDerivAt (fun t => C*t / (1+t*R)) (C / (1+t*R)^2) t := by
+      HasDerivAt (fun t => C*t / (1 + t*R)) (C / (1 + t*R)^2) t := by
     convert! ((hasDerivAt_id' t).const_mul C).div
       (((hasDerivAt_id' t).mul_const R).const_add 1) (hn t ht).ne' using 1
     ring
   rw [← le_div_iff₀' (by positivity)]
   calc
-    _ ≤ ∫ t in Ioc (0 : ℝ) 1, C / (1+t*R)^2 := norm_integral_le_of_norm_le hi.1 (by
+    _ ≤ ∫ t in Ioc (0 : ℝ) 1, C / (1 + t*R)^2 := norm_integral_le_of_norm_le hi.1 (by
       filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
       have : 0 < t := ht.1
       exact (le_div_iff₀' (by positivity)).mpr (hg t ht))
@@ -136,6 +137,7 @@ private lemma integrate_decay {R C : ℝ} (hR : 0 ≤ R) (g : ℝ → F)
         intervalIntegral.integral_eq_sub_of_hasDerivAt hd hi]
       simp
 
+/-- The measure is `(volume.restrict (Ioc 0 1)).prod volume`. -/
 @[expose] public def measure (ι : Type*) [Fintype ι] : Measure (ℝ × (ι → ℝ)) :=
   (volume.restrict (Ioc 0 1)).prod volume
 
@@ -148,6 +150,7 @@ private lemma integrate_decay {R C : ℝ} (hR : 0 ≤ R) (g : ℝ → F)
 @[expose] public def symbol (f : (ι → ℝ) → F) (w : ℝ → ℝ) (n : ι → ℤ) (a : ℝ) : F :=
   ∫ z, wave n a z • carrier f w z ∂measure ι
 
+/-- The kernel conditions with `smooth`, `compact`, `weight`, `bounded`. -/
 public structure KernelConditions (f : (ι → ℝ) → F) (w : ℝ → ℝ) : Prop where
   smooth : ContDiff ℝ ∞ f
   compact : HasCompactSupport f
@@ -263,6 +266,7 @@ private lemma KernelConditions.integrable_apply (h : KernelConditions k w) (x : 
     (ae_of_all _ fun z => ((carrier k w z).le_opNorm _).trans ?_)
   exact mul_le_mul_of_nonneg_left (hC _ trivial) (norm_nonneg _)
 
+/-- The bump with `smooth`, `compact`, `integral`. -/
 public structure Bump (η : (ι → ℝ) → ℝ) : Prop where
   smooth : ContDiff ℝ ∞ η
   compact : HasCompactSupport η
@@ -271,6 +275,7 @@ public structure Bump (η : (ι → ℝ) → ℝ) : Prop where
 variable {η : (ι → ℝ) → ℝ}
 
 variable (E) in
+/-- The val amp used in `Cone`, with type `E →L[ℝ] E`. -/
 @[expose] public def valAmp (η : (ι → ℝ) → ℝ) (v : ι → ℝ) : E →L[ℝ] E :=
   η v • ContinuousLinearMap.id ℝ E
 
@@ -296,9 +301,9 @@ public lemma Bump.grad (h : Bump η) (L : (ι → ℝ) →L[ℝ] D →L[ℝ] E) 
 
 private lemma ray [CompleteSpace E] {U d : ℝ → E} (hU : Continuous U) (hD : Continuous d)
     (hd : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt U (d t) t) :
-    (∫ t in Ioc (0 : ℝ) 1, (t-1) • d t + U t) = U 0 := by
+    (∫ t in Ioc (0 : ℝ) 1, (t - 1) • d t + U t) = U 0 := by
   rw [← intervalIntegral.integral_of_le zero_le_one,
-    intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t => (t-1) • U t)]
+    intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t => (t - 1) • U t)]
   · simp
   · rw [uIcc_of_le zero_le_one]
     intro t ht
@@ -311,7 +316,7 @@ public lemma Bump.recover [CompleteSpace E] (h : Bump η)
     (hu : Continuous u) (hg : Continuous g)
     (hd : ∀ v, η v ≠ 0 → ∀ t ∈ Icc (0 : ℝ) 1,
       HasDerivAt (fun s => u (shift x (s, v))) (L v (g (shift x (t, v)))) t) :
-    (∫ z, carrier (gradAmp L η) (fun t => t-1) z (g (shift x z)) ∂measure ι) +
+    (∫ z, carrier (gradAmp L η) (fun t => t - 1) z (g (shift x z)) ∂measure ι) +
     (∫ z, carrier (valAmp E η) (fun _ => 1) z (u (shift x z)) ∂measure ι)
     = u x := by
   have hi := (h.grad L).integrable_apply x hg
@@ -322,7 +327,7 @@ public lemma Bump.recover [CompleteSpace E] (h : Bump η)
   refine Eq.trans ?_ hi'
   refine integral_congr_ae (ae_of_all _ fun v => ?_)
   simp only [carrier, gradAmp, valAmp, smul_apply, ContinuousLinearMap.id_apply, one_smul]
-  simp_rw [show ∀ (t : ℝ) (b : E), (t-1) • η v • b = η v • (t-1) • b from
+  simp_rw [show ∀ (t : ℝ) (b : E), (t - 1) • η v • b = η v • (t - 1) • b from
     fun _ _ => smul_comm .., ← smul_add]
   rw [integral_smul]
   by_cases hv : η v = 0

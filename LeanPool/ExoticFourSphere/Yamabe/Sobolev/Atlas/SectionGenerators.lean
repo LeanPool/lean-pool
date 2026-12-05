@@ -43,9 +43,13 @@ open Manifolds Sobolev Filter Set
 open scoped Topology
 
 structure CoordinateCover (X E ι κ : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- Chart of `CoordinateCover`, of type `κ → X → UnitAddTorus ι`. -/
   chart : κ → X → UnitAddTorus ι
+  /-- Frame of `CoordinateCover`, of type `κ → X → (E ≃L[ℝ] E)`. -/
   frame : κ → X → (E ≃L[ℝ] E)
+  /-- Cutoff of `CoordinateCover`, of type `κ → X → ℝ`. -/
   cutoff : κ → X → ℝ
+  /-- Support bound of `CoordinateCover`, of type `κ → Set X`. -/
   supportBound : κ → Set X
 
 sobModels X D
@@ -56,6 +60,7 @@ variable {E ι κ : Type}
 
 namespace CoordinateCover
 
+/-- The compatible partition with `dim`, `closed`, `coord`, `inj`, `frame`. -/
 structure CompatiblePartition (A : CoordinateCover X E ι κ) (V : VectorBundle X E) : Prop where
   dim : Fintype.card ι ≤ 4
   closed : ∀ i, IsClosed (A.supportBound i)
@@ -67,8 +72,9 @@ structure CompatiblePartition (A : CoordinateCover X E ι κ) (V : VectorBundle 
   vanish : ∀ i x, x ∉ A.supportBound i → A.cutoff i x = 0
   one : ∀ x, ∑ i, A.cutoff i x = 1
 
+/-- Section generator defined by `∑ i, A.cutoff i x • A.frame i x ((u i).eval (A.chart i x))`. -/
 @[expose] def sectionGenerator (A : CoordinateCover X E ι κ) (m : ℕ)
-    (u : κ → Modes ι E (m:ℝ)) (x : X) : E :=
+    (u : κ → Modes ι E (m : ℝ)) (x : X) : E :=
   ∑ i, A.cutoff i x • A.frame i x ((u i).eval (A.chart i x))
 
 @[expose] def pull (A : CoordinateCover X E ι κ) {Y : Type} (f : Y → X) :
@@ -176,11 +182,11 @@ lemma CompatiblePartition.frame_iff (ha : A.CompatiblePartition V) (i x)
 
 omit [CompactSpace X] in
 lemma CompatiblePartition.mixedRegularity_sectionGenerator (ha : A.CompatiblePartition V)
-    {g : P → κ → Modes ι E (m:ℝ)}
+    {g : P → κ → Modes ι E (m : ℝ)}
     (hg : SmoothWithin n g s p) (x : X) :
     V.MixedSectionWithin n m (fun q => A.sectionGenerator m (g q)) s p x := by
   unfold sectionGenerator
-  apply sum_mixedRegularity (D:=D) x (f := fun i q y => _)
+  apply sum_mixedRegularity (D := D) x (f := fun i q y => _)
   intro i
   by_cases h : x ∈ A.supportBound i
   · obtain ⟨hc, hd⟩ := ha.coord i x h

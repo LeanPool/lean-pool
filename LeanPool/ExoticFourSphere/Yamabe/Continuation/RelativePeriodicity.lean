@@ -43,30 +43,30 @@ def VanishesAbove (X : Type) [TopologicalSpace X] (d : ℤ) : Prop :=
 def PolynomialGenerator (X : Type) [TopologicalSpace X] : Prop :=
   ∃ u : H X, (cochainComplex X).ClassHasDegree 2 u ∧ ∀ k : ℤ,
     (∀ y, (cochainComplex X).ClassHasDegree k y → u*y = 0 → y = 0) ∧
-    (1 ≤ k + 2 → ∀ z, (cochainComplex X).ClassHasDegree (k+2) z → ∃ y,
+    (1 ≤ k + 2 → ∀ z, (cochainComplex X).ClassHasDegree (k + 2) z → ∃ y,
       (cochainComplex X).ClassHasDegree k y ∧ u*y = z)
 
 variable {X E : Type} [TopologicalSpace X] [TopologicalSpace E]
 
-theorem pull_injective (p : C(E,X)) (s : C(X,E))
+theorem pull_injective (p : C(E, X)) (s : C(X, E))
     (h : (p.comp s).Homotopic (.id X)) : Injective (H.pull p) :=
   fun {a b} e => by
     rw [← H.pull_id a,← H.pull_id b,← H.pull_homotopic h,← H.pull_homotopic h,
       H.pull_comp,H.pull_comp,e]
 
-theorem pull_bijective (p : C(E,X)) (s : C(X,E))
+theorem pull_bijective (p : C(E, X)) (s : C(X, E))
     (h : (p.comp s).Homotopic (.id X))
     (h' : (s.comp p).Homotopic (.id E)) : Bijective (H.pull p) :=
   ⟨pull_injective p s h,fun b => ⟨H.pull s b,by rw [← H.pull_comp,H.pull_homotopic h',H.pull_id]⟩⟩
 
 theorem pull_homeo (e : E ≃ₜ X) : Bijective (H.pull (e : C(E,X))) := by
-  apply pull_bijective _ (e.symm : C(X,E))
+  apply pull_bijective _ (e.symm : C(X, E))
   · rw [show ContinuousMap.comp (e : C(E,X)) e.symm = .id X from
       ContinuousMap.ext fun _ => e.apply_symm_apply _]
   · rw [show ContinuousMap.comp (e.symm : C(X,E)) e = .id E from
       ContinuousMap.ext fun _ => e.symm_apply_apply _]
 
-theorem VanishesAbove.pull {d} (h : VanishesAbove X d) (p : C(E,X)) (hp : Surjective (H.pull p)) :
+theorem VanishesAbove.pull {d} (h : VanishesAbove X d) (p : C(E, X)) (hp : Surjective (H.pull p)) :
     VanishesAbove E d := by
   intro n hn b hb
   obtain ⟨a,rfl⟩ := hp b
@@ -100,13 +100,13 @@ theorem z_contractible [ContractibleSpace X] (n : ℤ) (hn : n ≠ 0) :
     exact H.on_one.smul _
   simpa only [h0.eq,ha.eq,ite_eq_right hn] using (cochainComplex X).ππ n 0 a
 
-theorem pull_surjective (p : C(E,X)) [ContractibleSpace E] : Surjective (H.pull p) := by
+theorem pull_surjective (p : C(E, X)) [ContractibleSpace E] : Surjective (H.pull p) := by
   intro a
   refine ⟨H.point a (Classical.arbitrary E) • 1, ?_⟩
   rw [map_smul,map_one]
   exact (H.eq_smul_point_of_contractible ..).symm
 
-theorem pull_injective_low (p : C(E,X)) (hp : Surjective p) (n : ℤ) (hn : n ≤ 0) :
+theorem pull_injective_low (p : C(E, X)) (hp : Surjective p) (n : ℤ) (hn : n ≤ 0) :
     (cochainComplex.pullbackHom p).InjectiveAt n := by
   intro a ha h
   obtain hn | rfl := hn.lt_or_eq
@@ -120,11 +120,11 @@ theorem pull_injective_low (p : C(E,X)) (hp : Surjective p) (n : ℤ) (hn : n �
     rfl
   rw [← ha.eq,H.π_zero,hz,map_zero,map_zero]
 
-theorem pull_surj' (p : C(E,X)) [ContractibleSpace E] (n : ℤ) :
+theorem pull_surj' (p : C(E, X)) [ContractibleSpace E] (n : ℤ) :
     (cochainComplex.pullbackHom p).SurjectiveAt n :=
   RationalComplex.Hom.surjective_of_exists (fun b _ => pull_surjective p b)
 
-theorem pull_iso (p : C(E,X)) (hp : Surjective p) [ContractibleSpace E] (hx : VanishesAbove X 0) :
+theorem pull_iso (p : C(E, X)) (hp : Surjective p) [ContractibleSpace E] (hx : VanishesAbove X 0) :
     (cochainComplex.pullbackHom p).QuasiIso := by
   intro n
   refine ⟨?_,pull_surj' p n⟩
@@ -134,7 +134,8 @@ theorem pull_iso (p : C(E,X)) (hp : Surjective p) [ContractibleSpace E] (hx : Va
 
 section Period
 
-variable (p : C(E,X))
+variable (p : C(E, X))
+/-- Abbreviation for `(cochainComplex.pullbackHom p).cone`. -/
 abbrev relativeComplex := (cochainComplex.pullbackHom p).cone
 
 /-- Left multiplication by a relative cocycle of degree two. -/
@@ -147,7 +148,7 @@ def period (z : relativeComplex p) (hz : (relativeComplex p).HasDegree 2 z)
       map_add' := by
         intro a b
         exact Prod.ext (mul_add ..) (by
-          change z.2 * cochainComplex.pull p (a+b) = _ + _
+          change z.2 * cochainComplex.pull p (a + b) = _ + _
           rw [map_add,mul_add])
       map_smul' := by
         intro c a
@@ -175,12 +176,12 @@ def period (z : relativeComplex p) (hz : (relativeComplex p).HasDegree 2 z)
     change (cochainComplex E).HasDegree 1 z.2 at h₁
     apply Prod.ext
     · change (cochainComplex X).p n (z.1 * (show (cochainComplex X).carrier from a)) = z.1
-      * (cochainComplex X).p (n-2) a
-      simpa only [h₂.eq,show 2+(n-2)=n by omega] using cochainComplex.p_p_mul 2 (n-2) z.1 a
-    · change (cochainComplex E).p (n-1) (z.2 * cochainComplex.pull p a) = z.2
-      * cochainComplex.pull p ((cochainComplex X).p (n-2) a)
-      simpa only [h₁.eq,cochainComplex.p_pull,show 1+(n-2)=n-1 by omega] using
-        cochainComplex.p_p_mul 1 (n-2) z.2 (cochainComplex.pull p a)
+      * (cochainComplex X).p (n - 2) a
+      simpa only [h₂.eq,show 2+(n - 2)=n by omega] using cochainComplex.p_p_mul 2 (n - 2) z.1 a
+    · change (cochainComplex E).p (n - 1) (z.2 * cochainComplex.pull p a) = z.2
+      * cochainComplex.pull p ((cochainComplex X).p (n - 2) a)
+      simpa only [h₁.eq,cochainComplex.p_pull,show 1+(n - 2)=n - 1 by omega] using
+        cochainComplex.p_p_mul 1 (n - 2) z.2 (cochainComplex.pull p a)
 
 theorem period_apply (z hz dz a) :
     period p z hz dz a = (z.1 * (show (cochainComplex X).carrier from a),z.2
@@ -207,14 +208,14 @@ theorem period_exists [ContractibleSpace E] (hp : Surjective p) (hx : Polynomial
   · intro a ha h0
     apply ((cochainComplex X).unshift 2).injective
     rw [map_zero]
-    apply (up (n-2)).1 _ (((cochainComplex X).shift_classHasDegree ..).mp ha)
+    apply (up (n - 2)).1 _ (((cochainComplex X).shift_classHasDegree ..).mp ha)
     rw [← period_h p z hz dz,h0,map_zero]
   · intro c hc
     rcases le_or_gt n 0 with hn | hn
     · have cz := ((cochainComplex.pullbackHom p).cone_vanishes_iff.mpr
         ⟨pull_injective_low p hp n hn,pull_surj' p _⟩) c hc
       exact ⟨0,RationalComplex.classHasDegree_zero ..,(map_zero _).trans cz.symm⟩
-    · have s := (up (n-2)).2 (by omega)
+    · have s := (up (n - 2)).2 (by omega)
       rw [sub_add_cancel] at s
       obtain ⟨a,ha,eq⟩ := s _ ((cochainComplex.pullbackHom p).fst.maps_classHasDegree hc)
       obtain ⟨b,rfl⟩ := ((cochainComplex X).unshift 2).surjective a
@@ -227,6 +228,7 @@ end Period
 
 /-- Discrete copy. -/
 structure DiscreteCopy (X : Type) where
+  /-- Val of `DiscreteCopy`, of type `X`. -/
   val : X
 
 instance (Z : Type) : TopologicalSpace (DiscreteCopy Z) := ⊥
@@ -235,9 +237,11 @@ instance (Z : Type) : DiscreteTopology (DiscreteCopy Z) := ⟨rfl⟩
 def coarse (X : Type) [TopologicalSpace X] : C(DiscreteCopy X,X) :=
   ⟨DiscreteCopy.val,continuous_of_discreteTopology⟩
 
-variable (p : C(E,X)) {U V : Opens (DiscreteCopy X)}
+variable (p : C(E, X)) {U V : Opens (DiscreteCopy X)}
 
+/-- The subset of `x` satisfying `DiscreteCopy.mk (p x) ∈ U`. -/
 def piece (U : Opens (DiscreteCopy X)) : Set E := {x | DiscreteCopy.mk (p x) ∈ U}
+/-- Abbreviation for `piece (.id X) U`. -/
 abbrev baseSet (U : Opens (DiscreteCopy X)) : Set X := piece (.id X) U
 
 def incl (e : V ≤ U) : C(piece p V,piece p U) :=
@@ -272,6 +276,7 @@ theorem blocks_flabb [MetrizableSpace E] :
 theorem blocks_safe : ((blocks p).push (coarse X)).BoundedBelow :=
   (cochainComplex.presheaf_safe E).push p
 
+/-- Abbreviation for `blocks (.id X)`. -/
 abbrev base (X : Type) [TopologicalSpace X] := blocks (.id X)
 
 theorem natural (e : V ≤ U) (a) :
@@ -284,6 +289,7 @@ theorem natural (e : V ≤ U) (a) :
   onSections U := cochainComplex.pullbackHom (restrict p U)
   comm := natural p
 
+/-- Abbreviation for `(restriction p).cone`. -/
 abbrev relBlocks := (restriction p).cone
 
 theorem rel_res (e : V ≤ U) (z) :
@@ -324,7 +330,7 @@ theorem periodic_exists [ContractibleSpace E] (hp : Surjective p) (hx : Polynomi
     (hx.homeo (topHomeo (.id X)))
   exact ⟨periodic p z hz dz,by rw [periodic_top]; exact hi⟩
 
-theorem pull_from_small (r : C(E,X)) [ContractibleSpace X] [Nonempty E] (n) :
+theorem pull_from_small (r : C(E, X)) [ContractibleSpace X] [Nonempty E] (n) :
     (cochainComplex.pullbackHom r).InjectiveAt n := by
   intro a _ h
   let y := Classical.arbitrary E
@@ -396,11 +402,11 @@ theorem poly_window (hx : PolynomialGenerator X) (W : B.Index) : VanishesAbove (
   intro n hn b hb
   let g := restriction p W.val
   -- The relative cohomology vanishes in degree n+1 by periodicity.
-  have hz : g.cone.Vanishes (n+1) := by
+  have hz : g.cone.Vanishes (n + 1) := by
     intro c hc
-    obtain ⟨a,ha,eq⟩ := hw.surj (n+1) c hc
-    have z := z_contractible (X := baseSet W.val) (n+1-2) (by omega)
-    have az : a = 0 := ((cochainComplex _).shift_vanishes 2 (n+1)).mpr z a ha
+    obtain ⟨a,ha,eq⟩ := hw.surj (n + 1) c hc
+    have z := z_contractible (X := baseSet W.val) (n + 1 - 2) (by omega)
+    have az : a = 0 := ((cochainComplex _).shift_vanishes 2 (n + 1)).mpr z a ha
     exact eq.symm.trans (by rw [az]; exact map_zero _)
   obtain ⟨a,ha,eq⟩ := (g.atY_classHasDegree hb).mp (hz _ (g.classHasDegree_send hb))
   have az : a = 0 := z_contractible (X := baseSet W.val) n (by omega) a ha

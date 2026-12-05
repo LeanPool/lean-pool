@@ -47,7 +47,7 @@ theorem swap_of (a b : TupleCochain X) :
     swap (of a) (of b) = of (TupleCochain.cupOne a b) :=
   of_eq.mpr fun x => swap_germ (of_eq.mp (of_rep _) x) (of_eq.mp (of_rep _) x)
 
-theorem pull_swap (f : C(X,Y)) (a b : cochainComplex Y) :
+theorem pull_swap (f : C(X, Y)) (a b : cochainComplex Y) :
     pull f (swap a b) = swap (pull f a) (pull f b) := by
   induction a using cochainComplex.induction with | of a =>
   induction b using cochainComplex.induction with | of b =>
@@ -119,10 +119,12 @@ theorem super_comm (a b : H X) :
     a*b - b*a + (1/2:ℚ) • ((b - σ b)*(a - σ a)) = 0 := by
   obtain ⟨a,ha,rfl⟩ := (cochainComplex X).cl_surjective a
   obtain ⟨b,hb,rfl⟩ := (cochainComplex X).cl_surjective b
-  have ka : (cochainComplex X).d (a - cochainComplex.σ a) = 0 := by rw [map_sub,
-    cochainComplex.d_σ, ha]; simp
-  have kb : (cochainComplex X).d (b - cochainComplex.σ b) = 0 := by rw [map_sub,
-    cochainComplex.d_σ, hb]; simp
+  have ka : (cochainComplex X).d (a - cochainComplex.σ a) = 0 := by
+    rw [map_sub, cochainComplex.d_σ, ha]
+    simp
+  have kb : (cochainComplex X).d (b - cochainComplex.σ b) = 0 := by
+    rw [map_sub, cochainComplex.d_σ, hb]
+    simp
   rw [σ_cl ha, σ_cl hb, ← map_sub, ← map_sub, ← cochainComplex.cl_mul ha hb,
     ← cochainComplex.cl_mul hb ha,
     ← cochainComplex.cl_mul kb ka, ← map_sub, ← map_smul, ← map_add, ← cochainComplex.d_swap,

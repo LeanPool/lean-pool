@@ -20,9 +20,11 @@ open Set Function
 noncomputable section
 variable {R : Type*} [CommRing R] {C D : ChainComplex R}
 variable (C) in
+/-- The subcomplex with `domain`. -/
 @[ext] structure Subcomplex where
+ /-- The scope of `Subcomplex`, with type `Submodule R (C.M n)`. -/
  scope (n : ℕ) : Submodule R (C.M n)
- domain : ∀ ⦃n x⦄, x ∈ scope (n+1) → C.d n x ∈ scope n
+ domain : ∀ ⦃n x⦄, x ∈ scope (n + 1) → C.d n x ∈ scope n
 
 namespace Subcomplex
 instance : PartialOrder (Subcomplex C) := PartialOrder.lift scope (fun _ _ t => Subcomplex.ext t)
@@ -51,14 +53,16 @@ def complex : ChainComplex R where
  M n := A.scope n
  d _ := (C.d _).restrict (fun _ x => A.domain x)
  sq n x := Subtype.ext (C.sq n x.val)
+/-- Inclusion defined by `⟨fun _ => (A.scope _).subtype, fun _ _ => rfl⟩`. -/
 def inclusion : ChainMap A.complex C := ⟨fun _ => (A.scope _).subtype, fun _ _ => rfl⟩
 /-- relative chains. -/
 def quotientComplex : ChainComplex R where
  M n := C.M n ⧸ A.scope n
- d n := (A.scope (n+1)).mapQ (A.scope n) (C.d n) (fun _ h => A.domain h)
+ d n := (A.scope (n + 1)).mapQ (A.scope n) (C.d n) (fun _ h => A.domain h)
  sq n x := by
    obtain ⟨z, rfl⟩ := Submodule.mkQ_surjective (A.scope _) x; change (A.scope n).mkQ (C.d n (C.d
-     (n+1) z)) = 0; rw [C.sq, map_zero]
+     (n + 1) z)) = 0; rw [C.sq, map_zero]
+/-- Quotient map defined by `⟨fun _ => (A.scope _).mkQ, fun _ _ => rfl⟩`. -/
 def quotientMap : ChainMap C A.quotientComplex := ⟨fun _ => (A.scope _).mkQ, fun _ _ => rfl⟩
 theorem shortExact : ShortExact A.inclusion A.quotientMap :=
     ⟨fun _ => Subtype.val_injective, fun n => (A.scope n).mkQ_surjective, fun _ =>
@@ -67,17 +71,20 @@ theorem shortExact : ShortExact A.inclusion A.quotientMap :=
 lemma quotient_eq_zero_iff {n x} : A.quotientMap.f n x = 0 ↔ x ∈ A.scope n :=
     Submodule.Quotient.mk_eq_zero _
 lemma quotientMap_eq_iff {n x y} :
-    A.quotientMap.f n x = A.quotientMap.f n y ↔ x-y ∈ A.scope n := Submodule.Quotient.eq _
+    A.quotientMap.f n x = A.quotientMap.f n y ↔ x - y ∈ A.scope n := Submodule.Quotient.eq _
 
-lemma relative_cycle_iff {n x} : A.quotientMap.f (n+1) x ∈ A.quotientComplex.Z
-    (n+1) ↔ C.d n x ∈ A.scope n := by rw [ChainComplex.cycle_succ_iff, ← A.quotientMap.comm,
+lemma relative_cycle_iff {n x} : A.quotientMap.f (n + 1) x ∈ A.quotientComplex.Z
+    (n + 1) ↔ C.d n x ∈ A.scope n := by rw [ChainComplex.cycle_succ_iff, ← A.quotientMap.comm,
       A.quotient_eq_zero_iff]
 lemma relative_boundary_iff {n x} :
-    A.quotientMap.f n x ∈ A.quotientComplex.boundarySubmodule n ↔ ∃ y, x-C.d n y ∈ A.scope n := by
- constructor; rintro ⟨t, b⟩
- · obtain ⟨y, rfl⟩ := A.shortExact.sur _ t; rw [← A.quotientMap.comm] at b; exact ⟨_,
-   A.quotientMap_eq_iff.mp b.symm⟩
- rintro ⟨y, h⟩; exact ⟨_, (A.quotientMap.comm n y).symm.trans (A.quotientMap_eq_iff.mpr h).symm⟩
+    A.quotientMap.f n x ∈ A.quotientComplex.boundarySubmodule n ↔ ∃ y, x - C.d n y ∈ A.scope n := by
+  constructor
+  · rintro ⟨t, b⟩
+    obtain ⟨y, rfl⟩ := A.shortExact.sur _ t
+    rw [← A.quotientMap.comm] at b
+    exact ⟨_, A.quotientMap_eq_iff.mp b.symm⟩
+  · rintro ⟨y, h⟩
+    exact ⟨_, (A.quotientMap.comm n y).symm.trans (A.quotientMap_eq_iff.mpr h).symm⟩
 
 variable {A B}
 def inclusionOfLE (h : A ≤ B) : ChainMap A.complex B.complex :=

@@ -25,12 +25,12 @@ open scoped Topology ContDiff
 namespace FullTrace
 
 lemma isCompact_bhat_plus (t : TorusAngles) :
-    IsCompactOperator ((1 - bhat BoundaryFiber.sym (gaugeOrder+1)
+    IsCompactOperator ((1 - bhat BoundaryFiber.sym (gaugeOrder + 1)
       : FullTrace →L[ℝ] FullTrace) ∘L plus t) :=
   (SpectralAnalysis.isCompact_bhat_plus t)
 
 lemma isCompact_bhat_minus (t : TorusAngles) :
-    IsCompactOperator ((1 + bhat BoundaryFiber.sym (gaugeOrder+1)
+    IsCompactOperator ((1 + bhat BoundaryFiber.sym (gaugeOrder + 1)
       : FullTrace →L[ℝ] FullTrace) ∘L minus t) :=
   (SpectralAnalysis.isCompact_bhat_minus t)
 

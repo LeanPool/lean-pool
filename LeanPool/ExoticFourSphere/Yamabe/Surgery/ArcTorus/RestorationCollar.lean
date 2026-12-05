@@ -53,18 +53,21 @@ The charts are disjoint, and glue via a simple reflection at the seam.
 
 open BlockPoint
 
+/-- Abbreviation for `{ j : Fin 3 // j ≠ 0 }`. -/
 abbrev JoinId := { j : Fin 3 // j ≠ 0 }
 
 def joinSector : Bool → JoinId → Sector
   | false, j => ⟨⟨false, j.1⟩, 0⟩
   | true,  j => ⟨⟨true, 0⟩, j.1⟩
 
+/-- Join seam defined by `(joinSector false j).edge`. -/
 def joinSeam (j : JoinId) : Seam := (joinSector false j).edge
 
 def reorder : Bool → CornerCoord → CornerCoord
   | false => Prod.swap
   | true => id
 
+/-- The refl join is `(z.1, (-z.2.1, -z.2.2))`. -/
 def reflJoin (z : CornerCoord) : CornerCoord :=
   (z.1, (-z.2.1, -z.2.2))
 
@@ -111,6 +114,7 @@ theorem reflJoin_reflJoin (z) : reflJoin (reflJoin z) = z := by
 theorem continuous_reflJoin : Continuous reflJoin := by
   unfold reflJoin; fun_prop
 
+/-- Abbreviation for `CornerCoord.box Klein.width`. -/
 abbrev joinBox : Set CornerCoord := CornerCoord.box Klein.width
 
 theorem reorder_box (b) {z} (hz : z ∈ joinBox) : reorder b z ∈ joinBox := by
@@ -168,6 +172,7 @@ private theorem continuousAt_joinMap (b j) (hz : z ∈ joinBox) :
 end
 /-! ### Scale assumptions -/
 
+/-- The scale bounds with `pos`, `large`, `tiny`. -/
 structure ScaleBounds (S R : ℝ) : Prop where
   pos : 0 < S
   large : logCutoff + 1 ≤ R

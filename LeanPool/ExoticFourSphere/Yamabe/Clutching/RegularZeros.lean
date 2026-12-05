@@ -20,6 +20,10 @@ namespace Yamabe.Clutching.Hopf
 open Quaternion Filter ContinuousMap
 open scoped Topology Quaternion unitInterval
 
+/--
+The regular condition
+`∀ x, f x = 0 → ∃ A : ℍ →L[ℝ] ℍ, Function.Injective A ∧ HasFDerivAt f A x`.
+-/
 @[expose] public def Regular (f : ℍ → ℍ) : Prop :=
   ∀ x, f x = 0 → ∃ A : ℍ →L[ℝ] ℍ, Function.Injective A ∧ HasFDerivAt f A x
 

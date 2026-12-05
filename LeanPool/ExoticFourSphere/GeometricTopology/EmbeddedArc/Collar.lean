@@ -161,7 +161,7 @@ theorem standard_collar :
   exact ⟨v.1, rfl⟩
 
 /-- End-and-wall generalizes to any cell, with any interval object. -/
-theorem attach_collar [T2Space X] (h : BallPair n U A) {a b : Y} (p : EmbeddedArc V a b) :
+theorem attach_collar (h : BallPair n U A) {a b : Y} (p : EmbeddedArc V a b) :
     BallPair n ((U ×ˢ {a}) ∪ (A ×ˢ V)) (A ×ˢ {b}) := by
   let q : CompactGraph (closedUnitBall (CoordinateSpace n)) U := h.2.choose
   let v := q.prod p.graph

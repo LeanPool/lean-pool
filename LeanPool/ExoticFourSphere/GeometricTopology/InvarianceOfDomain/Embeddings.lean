@@ -22,7 +22,7 @@ open Set
 
 /-- A continuous injection on an open set has open image in a space of the same dimension. -/
 theorem open_eqdim {X J : Type*} [NormedAddCommGroup X] [NormedAddCommGroup J]
-    [NormedSpace ℝ X] [NormedSpace ℝ J] [FiniteDimensional ℝ X] [FiniteDimensional ℝ J]
+    [NormedSpace ℝ X] [NormedSpace ℝ J] [FiniteDimensional ℝ J]
     (d : Module.finrank ℝ X = Module.finrank ℝ J) {W : Set X} {f : X → J}
     (h : ContinuousOn f W) (i : InjOn f W) (o : IsOpen W) : IsOpen (f '' W) :=
   IsOpen.image_of_continuousOn_of_injOn (E := X) (F := J) o h i d

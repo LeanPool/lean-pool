@@ -50,6 +50,7 @@ def SmoothFiberMapOn (P : VectorBundle X E) (Q : VectorBundle X F) (n : ℕ∞) 
     (s : Set X) : Prop :=
   ∀ x ∈ s, P.SmoothFiberMapWithin Q n f s x
 
+/-- The smooth fiber map condition `∀ x, P.SmoothFiberMapAt Q n f x`. -/
 def SmoothFiberMap (P : VectorBundle X E) (Q : VectorBundle X F) (n : ℕ∞) (f : X → E → F) : Prop :=
   ∀ x, P.SmoothFiberMapAt Q n f x
 

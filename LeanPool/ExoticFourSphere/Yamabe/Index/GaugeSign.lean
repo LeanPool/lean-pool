@@ -275,9 +275,9 @@ variable [CompactSpace X]
 /-- Commutation modulo compacts. -/
 private theorem Realizes.modK {P : VectorBundle X V} {Q : VectorBundle X W} {m : ℕ} [HighOrder m]
     {f : X → V →L[ℝ] V} {g : X → W →L[ℝ] W}
-    {a : P.SobolevSections (m+1) ≃L[ℝ] P.SobolevSections (m+1)} {b
+    {a : P.SobolevSections (m + 1) ≃L[ℝ] P.SobolevSections (m + 1)} {b
       : Q.SobolevSections m ≃L[ℝ] Q.SobolevSections m}
-    (ha : Realizes P (m+1) f a)
+    (ha : Realizes P (m + 1) f a)
     (hb : Realizes Q m g b)
     {D : (X → V) → X → W} {σ : X → (E →L[ℝ] ℝ) → V → W}
     (hd : FirstOrder P Q D σ)
@@ -350,9 +350,9 @@ private theorem preserves_principalPair (hB : B.Regular ⊤)
     {A : Connection X AdjointGaugeGroup} (hA : B.adjointGaugeBundle.SmoothConnection ⊤ A)
     {m : ℕ} [HighOrder m] {p : X → SymbolAction} (hp : IsSymbolSymmetry B p)
     {x y g}
-    (hx : Realizes B.configDifferences (m+1) (configurationAction p) x)
+    (hx : Realizes B.configDifferences (m + 1) (configurationAction p) x)
     (hy : Realizes B.equationTarget m (outputAction p) y)
-    (hg : Realizes B.gaugeAlgebraBundle (m+2) (fun z => (p z).1) g) :
+    (hg : Realizes B.gaugeAlgebraBundle (m + 2) (fun z => (p z).1) g) :
     Preserves (principalPair B θ A m) x y g :=
   ⟨hg.modK hx (isOp_orbitDerivative hB hA) (orb_comm p),
    hx.modK hy (isOp_principal hB hθ hA) (principal_comm θ hp)⟩
@@ -361,13 +361,13 @@ private theorem preserves_principalPair (hB : B.Regular ⊤)
 
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] in
 private theorem realizes_action [Fact (B.Regular ⊤)] {m : ℕ} [HighOrder m]
-    (g : SobolevGaugeGroup B (m+2)) (hg : B.Gauge B ⊤ g.val)
+    (g : SobolevGaugeGroup B (m + 2)) (hg : B.Gauge B ⊤ g.val)
     {x y z}
-    (hx : Realizes B.configDifferences (m+1) (configurationAction (sectionAction g.val)) x)
+    (hx : Realizes B.configDifferences (m + 1) (configurationAction (sectionAction g.val)) x)
     (hy : Realizes B.equationTarget m (outputAction (sectionAction g.val)) y)
-    (hz : Realizes B.gaugeAlgebraBundle (m+2) (fun t => (sectionAction g.val t).1) z) :
-    x = (configurationAction B (m+1)).lin g ∧ y = (outputRepresentation B m).lin g ∧
-      z = Lie.Ad (SobolevGaugeGroup B (m+2)) g := by
+    (hz : Realizes B.gaugeAlgebraBundle (m + 2) (fun t => (sectionAction g.val t).1) z) :
+    x = (configurationAction B (m + 1)).lin g ∧ y = (outputRepresentation B m).lin g ∧
+      z = Lie.Ad (SobolevGaugeGroup B (m + 2)) g := by
   refine ⟨hx.eq_cle ?_, hy.eq_cle ?_, hz.eq_cle ?_⟩
   · intro u t
     exact congrFun (configurationAction_lin g u) t
@@ -398,13 +398,13 @@ public theorem preservesOrientation_of_sectionAction_char (hB : B.Regular ⊤)
   have hc : B.configDifferences.Regular ⊤ := ((regular_tangentBundle X).hom
     hB.gaugeAlgebraBundle).sum hB.positiveSpinors
   obtain ⟨x, hx⟩ := exists_rep hc (fun p : SymbolAutomorphisms B => configurationAction p.val.val)
-    rfl (fun _ _ => rfl) (fun p => (symbolAutomorphism_ok p).config_smooth) (gaugeOrder+1)
+    rfl (fun _ _ => rfl) (fun p => (symbolAutomorphism_ok p).config_smooth) (gaugeOrder + 1)
   obtain ⟨y, hy⟩ := exists_rep hB.equationTarget (fun p : SymbolAutomorphisms B =>
     outputAction p.val.val)
     rfl (fun _ _ => rfl) (fun p => (symbolAutomorphism_ok p).out_smooth) gaugeOrder
   obtain ⟨z, hz⟩ := exists_rep hB.gaugeAlgebraBundle (fun (p : SymbolAutomorphisms B) t =>
     (p.val.val t).1)
-    rfl (fun _ _ => rfl) (fun p => (symbolAutomorphism_ok p).ga) (gaugeOrder+2)
+    rfl (fun _ _ => rfl) (fun p => (symbolAutomorphism_ok p).ga) (gaugeOrder + 2)
 
   -- Apply the abstract criterion, taking the principal pair as base.
   obtain ⟨A, hA⟩ := hB.adjointGaugeBundle.exists_conn

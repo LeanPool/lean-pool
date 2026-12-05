@@ -147,7 +147,7 @@ variable {Y : Type*} [TopologicalSpace Y] [Space Y]
 
 lemma RegularFamilyWithin.pullWithin {θ : T → Solder Y V} (h : RegularFamilyWithin Q n θ t p (f x))
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin (n +1) f s x) (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t)
+    (hf : SmoothWithin (n + 1) f s x) (hm : ∀ᶠ y in 𝓝[s] x, f y ∈ t)
     (hi : (diffWithin f s x).IsInvertible) :
     RegularFamilyWithin (Q.pull f) n (fun q => (θ q).pullWithin f s) s p x := by
   refine regularFamilyWithin_of_invertible ?_ (h.regularWithin.isInvertible.comp hi)
@@ -167,7 +167,7 @@ lemma RegularFamilyWithin.pullWithin {θ : T → Solder Y V} (h : RegularFamilyW
   exact hh
 
 lemma RegularFamilyAt.pull {θ : T → Solder Y V} (h : RegularFamilyAt Q n θ p (f x))
-    (hf : SmoothAt (n +1) f x) (hi : (diff f x).IsInvertible) :
+    (hf : SmoothAt (n + 1) f x) (hi : (diff f x).IsInvertible) :
     RegularFamilyAt (Q.pull f) n (fun q => (θ q).pull f) p x :=
   RegularFamilyWithin.pullWithin h (mem_univ _) uniqueDiffOnLeaves_univ hf (.of_forall fun _ =>
     mem_univ _) hi

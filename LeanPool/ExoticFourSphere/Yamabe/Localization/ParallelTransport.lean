@@ -45,7 +45,7 @@ of the connection to tangent directions along the path. No regularity needed. -/
 theorem pt_congr
     {A : Connection X G} {A' : Connection Y G}
     {γ : ℝ → X} {γ' : ℝ → Y}
-    (he : ∀ t ∈ Icc (0:ℝ) 1,
+    (he : ∀ t ∈ Icc (0 : ℝ) 1,
       A (γ t) (diffWithin γ (Icc 0 1) t 1) =
       A' (γ' t) (diffWithin γ' (Icc 0 1) t 1)) :
     (1 : Bundle X G).parallelTransport A γ = (1 : Bundle Y G).parallelTransport A' γ' := by
@@ -81,7 +81,7 @@ variable {A : Connection X G} {γ : ℝ → X}
 
 open scoped LieCharts in
 theorem pt_exp (ξ : Lie G)
-    (hv : ∀ t ∈ Icc (0:ℝ) 1, A (γ t) (diffWithin γ (Icc 0 1) t 1) = ξ) :
+    (hv : ∀ t ∈ Icc (0 : ℝ) 1, A (γ t) (diffWithin γ (Icc 0 1) t 1) = ξ) :
     (1 : Bundle X G).parallelTransport A γ = Lie.exp G (-ξ) := by
   let j : ℝ → G := fun t => Lie.exp G (t • ξ)
   have hj : Smooth 1 j := ((Lie.smooth_exp G).of_le le_top).comp (smooth_id.smul_const ξ)

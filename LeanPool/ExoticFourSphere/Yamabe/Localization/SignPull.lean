@@ -278,7 +278,7 @@ lemma integral_push
       setIntegral_eq_integral_of_forall_compl_eq_zero
         (fun _ hx => of_not_not (fun hn => hx (hs (subset_tsupport _ hn))))
 
-public theorem pull [CompactSpace X] [CompactSpace Y]
+public theorem pull [CompactSpace X]
     {C δ : ℝ} (H : SignInequality h V k C δ)
     (_hg : Riemannian.SmoothMetric ⊤ g) (_hh : Riemannian.SmoothMetric ⊤ h)
     (hU : IsOpen U) (hLA : ∀ x ∈ U, LocalDiffeomorphismAt ⊤ q x)

@@ -126,8 +126,8 @@ private theorem fits_prodMap {U V : Type*} [TopologicalSpace U] [Space U] [Topol
     [Space V] {q : Q} {t : Set Q} {f : P → U} {g : Q → V} {n : ℕ∞}
     (hf : Fits n f s p) (hg : Fits n g t q) (h : (p, q) ∈ s ×ˢ t) :
     Fits n (Prod.map f g) (s ×ˢ t) (p, q) :=
-  (hf.comp fits_fst (eventually_nhdsWithin_of_forall fun _ hz => hz.1) h).prodMk
-    (hg.comp fits_snd (eventually_nhdsWithin_of_forall fun _ hz => hz.2) h)
+  (hf.comp fits_fst (eventually_nhdsWithin_of_forall mapsTo_fst_prod) h).prodMk
+    (hg.comp fits_snd (eventually_nhdsWithin_of_forall mapsTo_snd_prod) h)
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
@@ -292,7 +292,7 @@ public theorem good_coord (e : D ≃L[ℝ] (Fin d → ℝ)) (x : X) :
     mem_image_of_mem _ hx, ?_, ?_, ?_, ?_⟩
   · exact e.uniqueDiffOn_image (uniqueDiffOn_leafTarget x) _ (mem_image_of_mem _ hx)
   · refine (smoothWithin_inverseCoord x).comp_of_eq (SmoothWithin.of_contDiff e.symm.contDiff)
-    ?_ (e.symm_apply_apply _)
+      ?_ (e.symm_apply_apply _)
     rintro _ ⟨z, hz, rfl⟩
     rwa [e.symm_apply_apply]
   · filter_upwards [chartSource_mem x] with y hy

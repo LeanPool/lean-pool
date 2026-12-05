@@ -138,9 +138,13 @@ of interest, while the solution itself may need regularization across them.
 /-- Raw data for an augmented equation and solution. -/
 public structure EquationSolution (X : Type) [TopologicalSpace X] [Space X] {E : Type} [Model X E]
     [NormedAddCommGroup E] [NormedSpace ℝ E] (W : Type) where
+  /-- Q of `EquationSolution`, of type `AugmentedEquation X W`. -/
   q : AugmentedEquation X W
+  /-- B of `EquationSolution`, of type `Bundle X SpinGaugeGroup`. -/
   B : Bundle X SpinGaugeGroup
+  /-- Z of `EquationSolution`, of type `Configuration X`. -/
   z : Configuration X
+  /-- Y of `EquationSolution`, of type `X → W`. -/
   y : X → W
 
 namespace EquationSolution
@@ -160,6 +164,7 @@ public structure BoundedSolutionOn (d : EquationSolution X W)
   zv : ∀ x ∈ u, ‖d.z.v x‖ ≤ C
   yv : ∀ x ∈ u, ‖d.y x‖ ≤ C
 
+/-- Abbreviation for `AugmentedLimitFrame d.B ρ d.z d.y u x`. -/
 public abbrev lim (d : EquationSolution X W) (ρ : SpinGaugeGroup →G (W ≃L[ℝ] W)) (u : Set X)
     (x : X) : Prop :=
   AugmentedLimitFrame d.B ρ d.z d.y u x

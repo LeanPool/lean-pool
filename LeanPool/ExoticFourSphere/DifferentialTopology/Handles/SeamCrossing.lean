@@ -23,6 +23,7 @@ def crossingParam (r η : ℝ) (z : unitCircle×ℝ) : twoTorus × ℂ := ((1, z
 def crossingCoordinatesLift (r η : ℝ) (z : coordinatePlane) : twoTorus × ℂ :=
     crossingParam r η (circleParam z.1, z.2)
 
+/-- Local coordinates defined by `(argumentLift (-(1/2)) p.1.2, p.2.im)`. -/
 def localCoordinates (p : twoTorus × ℂ) : coordinatePlane := (argumentLift (-(1/2)) p.1.2, p.2.im)
 
 variable {r η u : ℝ} {p : twoTorus × ℂ}
@@ -75,7 +76,7 @@ lemma TransverseSquare.transverseSquare_at_offset
  (S : LocalDiffeoAt χ (crossingCoordinatesLift r η 0))
  (c : ContinuousOn (χ ∘ crossingCoordinatesLift r η) centeredSquare)
  (e : MapsTo (χ ∘ crossingCoordinatesLift r η) (punctureOrigin centeredSquare) Wᶜ)
- (v:∀ᶠy in 𝓝 (crossingCoordinatesLift r η 0), χ y∈W↔ y.1.2=1∧y.2.im=0):
+ (v:∀ᶠy in 𝓝 (crossingCoordinatesLift r η 0), χ y∈W↔ y.1.2 = 1∧y.2.im = 0):
  TransverseSquare W (χ (crossingCoordinatesLift r η 0)) (χ ∘ crossingCoordinatesLift r η) :=
    ⟨c, rfl, e, (smoothAt_crossingCoordinatesLift ..).thenComp S.smoothAt,
     TransverseSquare.exists_composition_chart S (by simp_rw [localCoordinates_iff]; exact v)
@@ -94,7 +95,7 @@ lemma parameter_eq_zero {z : coordinatePlane} (m : z ∈ centeredSquare)
     (w : circleParam z.1 = 1) : z.1 = 0 := by
   have a : z.1 ∈ Icc halfInterval.lowerEndpoint halfInterval.upperEndpoint := m.1
   simp only[halfInterval, mem_Icc] at a
-  exact (circleParam_eq_of_close (show |z.1-0|<1 by rw[abs_lt]; constructor <;>linarith)).mp
+  exact (circleParam_eq_of_close (show |z.1 - 0|<1 by rw[abs_lt]; constructor <;>linarith)).mp
     (w.trans circleParam_zero.symm)
 
 end DifferentialTopology.Handles

@@ -62,7 +62,7 @@ theorem absDegree?_eq {K K' : Set X}
     (sat : ∀ x ∈ K, ∃ g, a.act g x ∈ K')
     (gen : ∀ g, ∃ h, η h ∈ connectedComponent g)
     (seg : ∀ x ∈ K', ∀ t ∈ Set.Icc (0 : ℝ) 1,
-      SplitQuot η.dLie ((1-t) • p + t • (fderiv ℝ r x ∘L a.velocity x))) :
+      SplitQuot η.dLie ((1 - t) • p + t • (fderiv ℝ r x ∘L a.velocity x))) :
     absDegree? (a.pull η) ((b.pull η).prod σ) (fun x => (f x, r x)) K' =
     absDegree? a b f K :=
   EulerComparison.absDegree?_eq d hf down up sub uniq sat gen seg

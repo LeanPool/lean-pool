@@ -47,6 +47,7 @@ variable {G E : Type*} [Group G] [TopologicalSpace G] [Space G]
 def SmoothRepresentation.d [LieGroup G] (ρ : SmoothRepresentation G E) (x : E) : Lie G →L[ℝ] E :=
   fderiv ℝ (fun ξ => ρ.lin (Lie.exp G ξ) x) 0
 
+/-- The compact derivative condition `∀ x, IsCompactOperator (ρ.d x)`. -/
 def SmoothRepresentation.CompactDerivative [LieGroup G] (ρ : SmoothRepresentation G E) : Prop :=
     ∀ x, IsCompactOperator (ρ.d x)
 
@@ -158,7 +159,7 @@ structure Slice (x : E) (B : E →L[ℝ] Lie G) where
   mem : x ∈ U
   smooth : SmoothOn ⊤ gauge U
   gauge_act (g : G) {y : E} (hy : y ∈ U) : gauge (a.act g y) = g * gauge y
-  local_iff : ∀ᶠ y in 𝓝 x, gauge y = 1 ↔ B (y-x) = 0
+  local_iff : ∀ᶠ y in 𝓝 x, gauge y = 1 ↔ B (y - x) = 0
   aligned {y : E} (hy : y ∈ U) : B (a.act (gauge y)⁻¹ y - x) = 0
   left : B ∘L a.velocity x = .id ℝ _
 

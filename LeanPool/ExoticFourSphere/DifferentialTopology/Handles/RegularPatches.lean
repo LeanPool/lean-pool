@@ -42,7 +42,7 @@ lemma RegularSheetPoint.exhibit
  have r : LocalDiffeoAt j (y, 0) := (localDiffeoAt_realProdToComplex _).prodMap
    (localDiffeoAt_realProdToComplex _)
  have v := r.join (w.symm ▸ t)
- have m:∀ᶠq in 𝓝 (y,0), (f∘j) q ∉A\W ↔ q.2=0:=by
+ have m:∀ᶠq in 𝓝 (y,0), (f∘j) q ∉A\W ↔ q.2 = 0:=by
     filter_upwards[r.smoothAt.continuousAt.eventually (w.symm ▸ e),
        v.smoothAt.continuousAt.eventually (show ∀ᶠp in 𝓝 (f (j (y,0))),p∈A from congrArg f w ▸
          a)] with q t h

@@ -183,7 +183,7 @@ private theorem cf_diff_aux (hf : ContDiff ℝ 1 (f ∘ torusQuotient)) (v : Fin
   let L : (Fin 3 → ℝ) →ₗ[ℝ] E := {
     toFun v := hartleyCoefficient (D v) n
     map_add' v w := by
-      rw [show D (v+w) = D v + D w by ext; simp [D], hartleyCoefficient_add (hc v) (hc w)]
+      rw [show D (v + w) = D v + D w by ext; simp [D], hartleyCoefficient_add (hc v) (hc w)]
       rfl
     map_smul' c v := by
       rw [show D (c • v) = c • D v by ext; simp [D], hartleyCoefficient_smul]

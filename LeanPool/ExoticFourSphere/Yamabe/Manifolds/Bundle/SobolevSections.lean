@@ -23,6 +23,7 @@ variable [CompactSpace X] {E F : Type}
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {V : VectorBundle X E} {W : VectorBundle X F}
 
+/-- Abbreviation for `sobolevSumEquivOf (fun _ => sob_sum_iff hV hW)`. -/
 abbrev sobolevSumEquiv (hV : V.Regular ⊤) (hW : W.Regular ⊤) (m : ℕ) [HighOrder m] :
     (V.SobolevSections m × W.SobolevSections m) ≃L[ℝ] (V.sum W).SobolevSections m :=
   sobolevSumEquivOf (fun _ => sob_sum_iff hV hW)

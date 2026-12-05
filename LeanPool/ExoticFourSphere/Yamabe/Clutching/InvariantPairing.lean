@@ -42,7 +42,7 @@ theorem trans_simpson (pair : V →L[ℝ] V →L[ℝ] W)
     (hs : ∀ x y, pair x y = pair y x)
     {F G c M : V}
     (hM : M = (2⁻¹ : ℝ) • (F + G) - (4⁻¹ : ℝ) • c) :
-    (2/3 : ℝ) • (pair (G-F-c) F + (4 : ℝ) • pair (G-F) M + pair (G-F+c) G) =
+    (2/3 : ℝ) • (pair (G - F - c) F + (4 : ℝ) • pair (G - F) M + pair (G - F + c) G) =
       (2 : ℝ) • pair G G - (2 : ℝ) • pair F F := by
   simp only [hM, map_sub, map_add, map_smul, sub_apply, add_apply]
   rw [hs c F, hs c G, hs G F]
@@ -57,9 +57,9 @@ theorem triangle_derivative (pair : U →L[ℝ] V →L[ℝ] W)
     (hH : D = (2 : ℝ) • (pair c (H - G + qb) - pair b (F - H - qc)))
     (hF : D = (2 : ℝ) • (pair a (F - H + qc) - pair c (G - F - qa))) :
     D =
-      (2 : ℝ) • pair a (F+G-(3⁻¹ : ℝ) • qa) +
-      (2 : ℝ) • pair b (G+H-(3⁻¹ : ℝ) • qb) +
-      (2 : ℝ) • pair c (H+F-(3⁻¹ : ℝ) • qc) := by
+      (2 : ℝ) • pair a (F + G-(3⁻¹ : ℝ) • qa) +
+      (2 : ℝ) • pair b (G + H-(3⁻¹ : ℝ) • qb) +
+      (2 : ℝ) • pair c (H + F-(3⁻¹ : ℝ) • qc) := by
   calc
     D = (3⁻¹ : ℝ) • (D + D + D) := by module
     _ = _ := by
@@ -82,7 +82,7 @@ both midpoint curvature and covariant derivative there. -/
 theorem solve_mid {F G c M D : V}
     (hF : F = M + (-(2⁻¹) : ℝ) • D + ((-(2⁻¹)) ^ 2 : ℝ) • c)
     (hG : G = M + (2⁻¹ : ℝ) • D + ((2⁻¹) ^ 2 : ℝ) • c) :
-    M = (2⁻¹ : ℝ) • (F + G) - (4⁻¹ : ℝ) • c ∧ D = G-F := by
+    M = (2⁻¹ : ℝ) • (F + G) - (4⁻¹ : ℝ) • c ∧ D = G - F := by
   rw [hF, hG]
   constructor <;> module
 

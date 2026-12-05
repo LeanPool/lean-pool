@@ -110,7 +110,7 @@ theorem cont0 {m : ℕ} [HighOrder m] (u : P.SobolevSections m) : P.SmoothSectio
   (cont2 hP u).of_le bot_le
 
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] in
-theorem smooth_of_all {u : X → V} (hu : ∀ (m : ℕ) [HighOrder m], P.SobolevSection (m+2) u) :
+theorem smooth_of_all {u : X → V} (hu : ∀ (m : ℕ) [HighOrder m], P.SobolevSection (m + 2) u) :
     P.SmoothSection ⊤ u := by
   apply Bundle.smoothSection_of_sob hP 16
   intro m hm
@@ -134,7 +134,7 @@ theorem continuous_section_apply {u : X → V} (hu : P.SmoothSection 1 u) : Q.Sm
   fun x => hD.regular hP (hu x)
 
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] in
-theorem sobolevOperator_val {m : ℕ} [HighOrder m] (u : P.SobolevSections (m+1)) :
+theorem sobolevOperator_val {m : ℕ} [HighOrder m] (u : P.SobolevSections (m + 1)) :
     (sobolevOperator m P Q D u).val = D u := by
   funext x
   exact hD.sobolevOperator_apply hP hQ u x
@@ -188,8 +188,8 @@ theorem functional_injective {m : ℕ} [HighOrder m] {u v : X → V} (hu : P.Smo
   rw [← sub_eq_zero]
   apply eq_zero_of_l2Pairing_eq_zero hg hP hh (hu.sub hv)
   intro w hw
-  have hs : P.SmoothSection 0 (u-v) := hu.sub hv
-  change l2Pairing g h (u-v) w = 0
+  have hs : P.SmoothSection 0 (u - v) := hu.sub hv
+  change l2Pairing g h (u - v) w = 0
   apply add_right_cancel (b := l2Pairing g h v w)
   rw [zero_add, ← l2Pairing_add_left hg hP hh hs hv (hw.of_le le_top), sub_add_cancel]
   exact DFunLike.congr_fun eq ⟨w, hw.sob hP⟩
@@ -201,7 +201,7 @@ end
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] in
 public theorem sobolevLaplacian_val_gen (hD : FirstOrder P Q D σ) (hD' : FirstOrder Q P D' σ')
     (hP : P.Regular ⊤) (hQ : Q.Regular ⊤)
-    {m : ℕ} [HighOrder m] (t : ℝ) (u : P.SobolevSections (m+2)) :
+    {m : ℕ} [HighOrder m] (t : ℝ) (u : P.SobolevSections (m + 2)) :
     (sobolevLaplacian m P Q D D' t u).val = D' (D u) + t • u.val := by
   change (sobolevOperator m Q P D' (sobolevOperator _ P Q D u)).val + t • (P.lower _ m u).val = _
   rw [sobolevOperator_val hD' hQ hP, sobolevOperator_val hD hP hQ,
@@ -237,7 +237,7 @@ theorem mass_surj (hD : FirstOrder P Q D σ) (hD' : FirstOrder Q P D' σ')
   refine (mass_surjective m hD hD' hP hQ hs).mono ?_
   intro t ht
   have he : sobolevLaplacian m P Q D D' t =
-      t • P.lower (m+2) m + (sobolevOperator m Q P D').comp (sobolevOperator (m+1) P Q D) :=
+      t • P.lower (m + 2) m + (sobolevOperator m Q P D').comp (sobolevOperator (m + 1) P Q D) :=
     add_comm ..
   rw [he]
   exact ht
@@ -313,10 +313,10 @@ public theorem lap_fredholm (hD : FirstOrder P Q D σ) (hD' : FirstOrder Q P D' 
   have hb : Bijective (sobolevLaplacian m P Q D D' s) := ⟨transpose_injective a b m s hs', hs⟩
   -- Now our Laplacian is a compact perturbation of an isomorphism.
   have hc : IsCompactOperator (sobolevLaplacian m P Q D D' t - sobolevLaplacian m P Q D D' s :
-      P.SobolevSections (m+2) →L[ℝ] P.SobolevSections m) := by
+      P.SobolevSections (m + 2) →L[ℝ] P.SobolevSections m) := by
     unfold sobolevLaplacian
     rw [add_sub_add_left_eq_sub, ← sub_smul]
-    exact (Bundle.compact_lower hP (by omega : m < m+2)).smul (t-s)
+    exact (Bundle.compact_lower hP (by omega : m < m + 2)).smul (t - s)
   have hf := ContinuousLinearMap.isFredholm_of_bijective hb
   exact ⟨hf.of_compact_sub hc, (hf.index_eq_of_compact_sub hc).trans
     (ContinuousLinearMap.index_of_bijective hb)⟩
@@ -329,7 +329,7 @@ section
 include hA
 
 omit [MeasurableSpace X] [BorelSpace X] [Boundaryless X] in
-public theorem sobolevLaplacian_val {m : ℕ} [HighOrder m] (t : ℝ) (u : P.SobolevSections (m+2)) :
+public theorem sobolevLaplacian_val {m : ℕ} [HighOrder m] (t : ℝ) (u : P.SobolevSections (m + 2)) :
     (sobolevLaplacian m P Q D D' t u).val = D' (D u) + t • u.val :=
   sobolevLaplacian_val_gen hA.op hA.op' hA.hP hA.hQ t u
 
@@ -431,7 +431,7 @@ theorem alternative (m : ℕ) [HighOrder m] (t : ℝ) :
 
 theorem lap_regularity_aux {m : ℕ} [HighOrder m] {t : ℝ} {u : X → V}
     (hu : P.SmoothSection 1 u) (hdu : Q.SmoothSection 1 (D u))
-    (hf : P.SobolevSection m (D' (D u) + t • u)) : P.SobolevSection (m+2) u := by
+    (hf : P.SobolevSection m (D' (D u) + t • u)) : P.SobolevSection (m + 2) u := by
   let f : P.SobolevSections m := ⟨_, hf⟩
   let w := functional hA.hP hA.hg hA.hh m (hu.of_le bot_le)
   obtain ⟨v, _, hv⟩ := (alternative hA hinj m t).represent (u := w) (f := f) (by
@@ -444,14 +444,14 @@ theorem lap_regularity_aux {m : ℕ} [HighOrder m] {t : ℝ} {u : X → V}
   exact he ▸ v.property
 
 public theorem lap_regularity {m : ℕ} [HighOrder m] {t : ℝ} {u : X → V} (hu : P.SmoothSection 2 u) :
-    P.SobolevSection m (D' (D u) + t • u) → P.SobolevSection (m+2) u :=
+    P.SobolevSection m (D' (D u) + t • u) → P.SobolevSection (m + 2) u :=
   lap_regularity_aux hA hinj (hu.of_le (by decide)) (c1_section_apply hA.op hA.hP hu)
 
 public theorem lap_smooth {t : ℝ} {u : X → V} (hu : P.SmoothSection 2 u)
     (hf : P.SmoothSection ⊤ (D' (D u) + t • u)) : P.SmoothSection ⊤ u :=
   smooth_of_all hA.hP fun _ _ => lap_regularity hA hinj hu (hf.sob hA.hP)
 
-theorem lap_ker {m : ℕ} [HighOrder m] {t : ℝ} {v : P.SobolevSections (m+2)} :
+theorem lap_ker {m : ℕ} [HighOrder m] {t : ℝ} {v : P.SobolevSections (m + 2)} :
     v ∈ (sobolevLaplacian m P Q D D' t).ker ↔ P.SmoothSection ⊤ v ∧ D' (D v) + t • v.val = 0 := by
   constructor
   · intro hv
@@ -473,7 +473,7 @@ public theorem lap_mem_range {m : ℕ} [HighOrder m] {t : ℝ} {f : P.SobolevSec
   constructor
   · intro h v hv hz
     rw [l2Pairing_comm g hA.hh]
-    let u : P.SobolevSections (m+2) := ⟨v, hv.sob hA.hP⟩
+    let u : P.SobolevSections (m + 2) := ⟨v, hv.sob hA.hP⟩
     exact h u ((lap_ker hA hinj).2 ⟨hv, hz⟩)
   · intro hf v hv
     obtain ⟨hs, hz⟩ := (lap_ker hA hinj).1 hv
@@ -494,7 +494,7 @@ theorem lap_zero_raw {v : X → V} :
     funext x
     exact hA.op'.zero x
 
-public theorem lap_mem_ker_zero {m : ℕ} [HighOrder m] {u : P.SobolevSections (m+2)} :
+public theorem lap_mem_ker_zero {m : ℕ} [HighOrder m] {u : P.SobolevSections (m + 2)} :
     u ∈ (sobolevLaplacian m P Q D D' 0).ker ↔ u.val ∈ smoothKernel P D :=
   (lap_ker hA hinj).trans (lap_zero_raw hA)
 
@@ -537,9 +537,9 @@ public theorem smoothKernel_finiteDimensional : FiniteDimensional ℝ (smoothKer
   exact Module.Finite.equiv e
 
 public theorem regularity {m : ℕ} [HighOrder m] {u : X → V} (hu : P.SmoothSection 1 u)
-    (hf : Q.SobolevSection (m+1) (D u)) : P.SobolevSection (m+2) u := by
+    (hf : Q.SobolevSection (m + 1) (D u)) : P.SobolevSection (m + 2) u := by
   obtain ⟨g, h, k, D', σ', hA⟩ := hD.exists_adjoint hP hQ
-  let f : Q.SobolevSections (m+1) := ⟨_, hf⟩
+  let f : Q.SobolevSections (m + 1) := ⟨_, hf⟩
   refine lap_regularity_aux hA hinj (t := 0) hu (cont1 hQ f) ?_
   rw [zero_smul, add_zero]
   change P.SobolevSection m (D' f)
@@ -550,7 +550,7 @@ public theorem smooth_of {u : X → V} (hu : P.SmoothSection 1 u)
     (hf : Q.SmoothSection ⊤ (D u)) : P.SmoothSection ⊤ u :=
   smooth_of_all hP fun _ _ => regularity hD hP hQ hinj hu (hf.sob hQ)
 
-public theorem mem_ker {m : ℕ} [HighOrder m] {u : P.SobolevSections (m+1)} :
+public theorem mem_ker {m : ℕ} [HighOrder m] {u : P.SobolevSections (m + 1)} :
     u ∈ (sobolevOperator m P Q D).ker ↔ u.val ∈ smoothKernel P D := by
   rw [mem_smoothKernel hD]
   change sobolevOperator m P Q D u = 0 ↔ _
@@ -651,7 +651,7 @@ public theorem isFredholm (m : ℕ) [HighOrder m] : (sobolevOperator m P Q D).Is
     exact (lap_isFredholm hA.symm (dual_injective hA hbij) m 0).cok_finiteDimensional
 
 public theorem regularity_bijective {m : ℕ} [HighOrder m] {u : X → V} (hu : P.SmoothSection 1 u)
-    (hf : Q.SobolevSection m (D u)) : P.SobolevSection (m+1) u := by
+    (hf : Q.SobolevSection m (D u)) : P.SobolevSection (m + 1) u := by
   obtain ⟨g, h, k, D', σ', hA⟩ := hD.exists_adjoint hP hQ
   let f : Q.SobolevSections m := ⟨D u, hf⟩
   obtain ⟨v, he⟩ := (mem_range hA hbij (f := f)).mpr (orth hA hu)
@@ -666,7 +666,7 @@ public theorem regularity_bijective {m : ℕ} [HighOrder m] {u : X → V} (hu : 
   have hs : P.SmoothSection ⊤ (u - v.val) := smooth_of hD hP hQ
     (fun x ξ hξ => (hbij x ξ hξ).injective) (hu.sub hv) (by rw [hz]; exact
       Bundle.smoothSection_zero)
-  let w : P.SobolevSections (m+1) := ⟨u - v.val, hs.sob hP⟩
+  let w : P.SobolevSections (m + 1) := ⟨u - v.val, hs.sob hP⟩
   have he'' : (w + v).val = u := sub_add_cancel ..
   rw [← he'']
   exact HilbertSections.property _

@@ -54,7 +54,7 @@ theorem StandardCoframe.pos (h : StandardCoframe t S θ) (ht : t.Regular) :
       (θ (t.embedding z) ∘L diffWithin t.embedding t.domain z) := by
     rw [h z hz]
     exact (LinearOrientation.pos_iff_det_pos.mpr (SO4.det_pos _)).comp
-      (Hexagonal.geometry.frame_pos z)
+      (Hexagonal.geometry.positiveFrame z)
   apply hall.of_comp_left
   apply LinearOrientation.pos_cmap_symm
   exact (((ht.diffEquiv hz).bijective).of_comp_iff _).mp hall.bijective

@@ -28,6 +28,10 @@ def extend (x : Tower) : (x.Terminal → Tower) → Tower :=
 def CompatibleTerminals (x : Tower) (a : x.Terminal → Tower) : Prop :=
    ∀ i, SameBoundaryGerm (a i).attachingBoundary.chart (x.terminalBoundary i).chart
 
+/--
+The disjoint extensions with `rootAdmissible`, `admissible`, `compatible`, `avoidsRoot`,
+`disjoint`.
+-/
 structure DisjointExtensions (x : Tower) (a : x.Terminal → Tower) : Prop where
   rootAdmissible : x.Admissible
   admissible :∀ i, (a i).Admissible
@@ -42,6 +46,7 @@ variable {m : StageType} {r : TowerStage m} {h : r.Outlet → Tower}
 /-- Restriction of the data to one child. -/
 abbrev extensionAt (e : (attach r h).Terminal → Tower) (i : r.Outlet) : (h i).Terminal → Tower :=
   fun j => e ⟨i, j⟩
+/-- The extended child is `(h i).extend (extensionAt e i)`. -/
 abbrev extendedChild (e : (attach r h).Terminal → Tower) (i : r.Outlet) : Tower :=
     (h i).extend (extensionAt e i)
 
@@ -213,6 +218,7 @@ lemma outlet_exists (x : Tower) (a : x.Terminal → Tower)
     obtain ⟨i, t, w⟩ := k j.1 (extensionAt a j.1) j.2
     exact ⟨⟨j.1, i⟩, t, w⟩
 
+/-- Single stage defined by `attach r fun i => terminal (r.outletCircle i)`. -/
 def singleStage (r : TowerStage m) : Tower := attach r fun i => terminal (r.outletCircle i)
 
 lemma singleStage_ok (r : TowerStage m) : (singleStage r).Admissible :=

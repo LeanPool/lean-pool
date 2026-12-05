@@ -22,6 +22,7 @@ namespace GeometricTopology.ModelTori
 open CubicalShelling
 
 -- convention: source always P or a subset; target plain ideal clocks
+/-- Open square set defined by `square.s \ squareBoundary.s`. -/
 def openSquareSet : Set Plane := square.s \ squareBoundary.s
 
 @[simp] lemma Pq_ball : square.s = closedUnitBall Plane := by
@@ -53,19 +54,30 @@ end Tiny
  rw [Pq_ball, Sq_sphere]
  ext; simp [closedUnitBall, unitSphereSet]
 
+/-- Solid torus defined by `square ×ⁿ squareBoundary`. -/
 def solidTorus : EncodedSet planePair := square ×ⁿ squareBoundary
+/-- Torus boundary defined by `squareBoundary ×ⁿ squareBoundary`. -/
 def torusBoundary : EncodedSet planePair := squareBoundary ×ⁿ squareBoundary
+/-- Open square defined by `square\squareBoundary`. -/
 def openSquare := square\squareBoundary
+/-- Triple torus defined by `squareBoundary ×ⁿ squareBoundary ×ⁿ squareBoundary`. -/
 def tripleTorus : EncodedSet planeTriple := squareBoundary ×ⁿ squareBoundary ×ⁿ squareBoundary
 
 -- fixed coordinating edges total functions
+/-- Left param defined by `(-1, s)`. -/
 @[simp] def leftParam (s : ℝ) : Plane := (-1, s)
+/-- Right param defined by `(1, s)`. -/
 @[simp] def rightParam (s : ℝ) : Plane := (1, s)
+/-- Bottom param defined by `(s,-1)`. -/
 @[simp] def bottomParam (s : ℝ) : Plane := (s,-1)
+/-- Top param defined by `(s, 1)`. -/
 @[simp] def topParam (s : ℝ) : Plane := (s, 1)
 
+/-- Outer face map defined by `(rightParam x.1, rightParam x.2)`. -/
 @[simp] def outerFaceMap (x : Plane) : planePair := (rightParam x.1, rightParam x.2)
+/-- First face map defined by `(leftParam y.2, bottomParam y.1)`. -/
 @[simp] def firstFaceMap (y : Plane) : planePair := (leftParam y.2, bottomParam y.1)
+/-- Second face map defined by `(leftParam y.2, topParam (-y.1))`. -/
 @[simp] def secondFaceMap (y : Plane) : planePair := (leftParam y.2, topParam (-y.1))
 
 lemma wb_eq : negativeEnd.s = {-1} := rfl
@@ -118,9 +130,12 @@ lemma outer_face_image : outerFaceMap '' square.s = (rightEdge ×ⁿ rightEdge).
  simp [mem_image, square, rightEdge, wt_eq, wall_eq]
  grind
 
+/-- Outer embedding defined by `(outerFaceMap z.1, z.2)`. -/
 def outerEmbedding (z : planePair) : planeTriple := (outerFaceMap z.1, z.2)
+/-- The first embedding is `((z.1, (firstFaceMap z.2).1), (firstFaceMap z.2).2)`. -/
 def firstEmbedding (z : planePair) : planeTriple :=
     ((z.1, (firstFaceMap z.2).1), (firstFaceMap z.2).2)
+/-- The second embedding is `(((secondFaceMap z.2).1, z.1), (secondFaceMap z.2).2)`. -/
 def secondEmbedding (z : planePair) : planeTriple :=
     (((secondFaceMap z.2).1, z.1), (secondFaceMap z.2).2)
 lemma injective_firstEmbedding :
@@ -139,13 +154,21 @@ lemma injective_outerEmbedding :
 @[fun_prop] lemma continuous_outerEmbedding : Continuous outerEmbedding
   := by unfold outerEmbedding outerFaceMap rightParam; fun_prop
 
+/-- First tube defined by `U ×ⁿ leftEdge ×ⁿ bottomEdge`. -/
 def firstTube (U : EncodedSet Plane) := U ×ⁿ leftEdge ×ⁿ bottomEdge
+/-- Second tube defined by `leftEdge ×ⁿ U ×ⁿ topEdge`. -/
 def secondTube (U : EncodedSet Plane) := leftEdge ×ⁿ U ×ⁿ topEdge
+/-- Outer tube defined by `rightEdge ×ⁿ rightEdge ×ⁿ squareBoundary`. -/
 def outerTube := rightEdge ×ⁿ rightEdge ×ⁿ squareBoundary
+/-- Outer tube boundary defined by `seam ×ⁿ squareBoundary`. -/
 def outerTubeBoundary := seam ×ⁿ squareBoundary
 
 def firstTubeBoundary (U) :=
     firstTube U \ (U ×ⁿ (leftEdge\leftVertices) ×ⁿ (bottomEdge\bottomVertices))
+/--
+Second tube boundary defined by
+`secondTube U \ ((leftEdge\leftVertices) ×ⁿ U ×ⁿ (topEdge\topVertices))`.
+-/
 def secondTubeBoundary (U) := secondTube U \ ((leftEdge\leftVertices) ×ⁿ U ×ⁿ (topEdge\topVertices))
 
 def firstFilling :=
@@ -216,6 +239,7 @@ lemma mem_secondFilling (u v t : Plane) :
 def Holes : EncodedSet planeTriple :=
     outerTube \ outerTubeBoundary ∪ (firstTube squareBoundary \ firstTubeBoundary
       squareBoundary) ∪ (secondTube squareBoundary \ secondTubeBoundary squareBoundary)
+/-- Outside defined by `tripleTorus \ Holes`. -/
 def Outside : EncodedSet planeTriple := tripleTorus \ Holes
 def filledComplement : EncodedSet planeTriple :=
     Outside ∪ firstTubeBoundary square ∪ secondTubeBoundary square
@@ -276,6 +300,7 @@ lemma outside_eq :
 def squareCylinder : EncodedSet ProductThreeSpace := square ×ⁿ unitSegment
 
 structure MeridianEmbedding (z : planePair → planeTriple) where
+  /-- Map of `MeridianEmbedding`, of type `ProductThreeSpace → planeTriple`. -/
   map : ProductThreeSpace → planeTriple
   covers : MapsTo map squareCylinder.s filledComplement.s
   cont : ContinuousOn map squareCylinder.s

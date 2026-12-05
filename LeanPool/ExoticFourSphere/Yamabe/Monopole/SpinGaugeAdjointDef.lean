@@ -20,6 +20,7 @@ namespace Yamabe.Monopole.SpinGaugeGroup
 open Yamabe.Manifolds
 open scoped InnerProductSpace
 
+/-- The ad gauge is `(Lie.Ad AdjointGaugeGroup).comp adj`. -/
 abbrev adGauge : SpinGaugeGroup →G (GaugeAlgebra ≃L[ℝ] GaugeAlgebra) :=
     (Lie.Ad AdjointGaugeGroup).comp adj
 

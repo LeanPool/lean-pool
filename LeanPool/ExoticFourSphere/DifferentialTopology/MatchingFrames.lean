@@ -40,7 +40,7 @@ lemma HomotopicOn.exists_smooth_homotopy (q : HomotopicOn f g K U) (o : IsOpen U
 
  obtain ⟨c, t⟩ := q
  let L := ({0} ×ˢ K ∪ {(1 : ℝ)} ×ˢ K)
- have E : ∀x∈L, SmoothAt p x ∧ p x=c x:=by
+ have E : ∀x∈L, SmoothAt p x ∧ p x = c x:=by
     rintro ⟨_, y⟩ (⟨rfl, m⟩ | ⟨rfl, m⟩)
     · exact ⟨((SmoothAt.snd _).thenComp (a _ m)).congrOfEqOnNhd (R _ m),
           (R _ m).eq_of_nhds.trans (t.initial m).symm⟩
@@ -75,9 +75,9 @@ lemma EmbeddingOn.relativeChartCondition_image (a : EmbeddingOn f K) (k : IsComp
 variable {j h : X×E → Y}
 
 lemma ThickeningAt.relative_germ (a : ThickeningAt j f x) (p : RelativeChartCondition f x P) :
-    ∀ᶠv in 𝓝 (x,(0:E)), j v∈P → v.2=0:=by
+    ∀ᶠv in 𝓝 (x,(0:E)), j v∈P → v.2 = 0:=by
  obtain ⟨g, d⟩ := a.localDiffeoAt.inverseGerms
- have e : ∀ᶠy in 𝓝 (j (x,0)), y∈P→(g y).2=0:=by
+ have e : ∀ᶠy in 𝓝 (j (x,0)), y∈P→(g y).2 = 0:=by
     rw[a.apply_zero]
     filter_upwards[p _ (a.agreesOnZero.and
         ((continuousAt_id.prodMk continuousAt_const).eventually d.leftInverseNear))] with _ u i
@@ -98,7 +98,7 @@ structure ThickeningFamily (J : ℝ×(X×E) → Y) (f : X → Y) (t : ℝ) (x : 
 
 lemma ThickeningFamily.relative_germ {t : ℝ} (a : ThickeningFamily J f t x)
     (p : RelativeChartCondition f x P) :
-    ∀ᶠv in 𝓝 (t,x,(0:E)), J (t,v.2)∈P→J v=J (t,v.2):=by
+    ∀ᶠv in 𝓝 (t,x,(0:E)), J (t,v.2)∈P→J v = J (t,v.2):=by
  have c : ContinuousAt (fun v : ℝ×(X×E) => (v.1, v.2.1)) (t, x, 0) := by fun_prop
  filter_upwards[c.eventually a.restrictsOnZero, (continuousAt_snd.fst).eventually
    a.thickening.agreesOnZero

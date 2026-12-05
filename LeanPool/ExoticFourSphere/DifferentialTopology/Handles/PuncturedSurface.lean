@@ -20,7 +20,9 @@ namespace DifferentialTopology.Handles
 
 /-- The model two-sphere with stereographic coordinates from the orthogonal splitting. -/
 abbrev modelSphere := unitSphere (euclidean 3)
+/-- Split sphere defined by `splitOfDim (by simp[euclidean])`. -/
 def splitSphere : OrthogonalSplit (euclidean 3) ℂ ℝ := splitOfDim (by simp[euclidean])
+/-- Model orientation defined by `outward splitSphere.equiv`. -/
 def modelOrientation : Orientation modelSphere ℂ := outward splitSphere.equiv
 
 @[fun_prop] lemma continuous_stereographic : Continuous splitSphere.stereographic :=
@@ -30,6 +32,7 @@ def modelOrientation : Orientation modelSphere ℂ := outward splitSphere.equiv
 Finite set of round disks with disjoint doubled disks, marking the locations of the handles.
 -/
 @[ext] structure HandleSites where
+  /-- Sites of `HandleSites`, of type `Set ScaledDisk`. -/
   sites : Set ScaledDisk
   finite : sites.Finite
   disjoint : sites.PairwiseDisjoint ScaledDisk.doubleDisk
@@ -40,6 +43,7 @@ variable (C : HandleSites) {p q : ScaledDisk} {x y : ℂ}
 
 instance : Finite C.sites := C.finite
 
+/-- Empty defined by `⟨∅, finite_empty, by simp, by simp⟩`. -/
 def empty : HandleSites := ⟨∅, finite_empty, by simp, by simp⟩
 @[simp] lemma sites_empty : empty.sites =∅ := rfl
 
@@ -65,6 +69,7 @@ lemma local_remainingPlane {D} (h : D ⊆ closedDisk 2)
  cases C.doubleDisk_eq i j (p.parametrize_mem_doubleDisk u) (ScaledDisk.mem_image_iff.mpr (h a))
  rw [ScaledDisk.op_parametrize] at a; exact n a
 
+/-- The remaining sphere is `(splitSphere.stereographic '' (C.remainingPlane D)ᶜ)ᶜ`. -/
 def remainingSphere (D : Set ℂ) : Set modelSphere :=
     (splitSphere.stereographic '' (C.remainingPlane D)ᶜ)ᶜ
 lemma remainingSphere_stereographic {D} :
@@ -76,6 +81,7 @@ lemma remainingSphere_pole (D) : splitSphere.reflect.pole ∈ C.remainingSphere 
 
 /-- Open part of the base. -/
 def planeChartSource := C.remainingPlane (closedDisk (1/2))
+/-- Sphere chart source defined by `C.remainingSphere (closedDisk (1/2))`. -/
 def sphereChartSource := C.remainingSphere (closedDisk (1/2))
 
 lemma isCompact_compl_planeChartSource : IsCompact C.planeChartSourceᶜ := by
@@ -96,6 +102,7 @@ lemma mem_planeChartSource_iff (i : p ∈ C.sites) (u :‖x‖ ≤ 2) :
 
 /-- Core within the base. -/
 def puncturedPlane := C.remainingPlane (ball 0 1)
+/-- Punctured sphere defined by `C.remainingSphere (ball 0 1)`. -/
 def puncturedSphere := C.remainingSphere (ball 0 1)
 
 lemma mem_puncturedPlane_iff_of_disk (i : p ∈ C.sites) (u :‖x‖ ≤ 2) :
@@ -141,6 +148,7 @@ lemma mem_puncturedSphere_or_seam (v : modelSphere) (d : v ∈ C.sphereChartSour
  exact ⟨_, i, _, (C.mem_planeChartSource_iff i (m.le.trans one_le_two)).mp
    (C.sphereChartSource_stereographic.mp d), m, rfl⟩
 
+/-- Punctured disk defined by `closedUnitDisk ∩ C.puncturedPlane`. -/
 def puncturedDisk : Set ℂ := closedUnitDisk ∩ C.puncturedPlane
 lemma isCompact_puncturedDisk : IsCompact C.puncturedDisk :=
     isCompact_closedUnitDisk.inter_right C.puncturedPlane_closed

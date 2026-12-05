@@ -23,6 +23,7 @@ variable {X : Type} [TopologicalSpace X] {E F : Type} [NormedAddCommGroup E] [No
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 -- standard directions with compact angular factor
+/-- Abbreviation for `sphere (0 : E) 1`. -/
 abbrev Directions (E : Type)[NormedAddCommGroup E] := sphere (0 : E) 1
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 lemma norm_direction (s : Directions E) : ‖s.val‖= 1 := mem_sphere_zero_iff_norm.mp s.prop
@@ -46,6 +47,7 @@ theorem direction_smul {x : E} (h : x ≠ 0) (u : Directions E) (r : ℝ) (a : 0
 
 open scoped Classical
 
+/-- The radial extension given by `if h : x = 0 then 0 else f (direction h) ‖x‖`. -/
 def radialExtension (f : Directions E → ℝ → F) (x : E) : F :=
     if h : x = 0 then 0 else f (direction h) ‖x‖
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
@@ -100,7 +102,7 @@ theorem continuous_radialExtension {f : Directions E → ℝ → F} (c : Continu
 def mapDirections (g: Directions E ≃ₜ Directions F): Directions E→ ℝ→ F:= fun s r=> r• (g s).val
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-lemma mapDirections_smul (g:Directions E ≃ₜ Directions F)(s:Directions E)(r:ℝ)(h:0≤r):
+lemma mapDirections_smul (g:Directions E ≃ₜ Directions F)(s:Directions E)(r:ℝ)(h:0 ≤ r):
    radialExtension (mapDirections g) (r • s.val) = r • (g s).val :=
      radialExtension_smul s (zero_smul ..) r h
 
@@ -122,10 +124,10 @@ def radialHomeomorph (g:Directions E≃ₜ Directions F): E≃ₜF:=
    continuous_mapDirections _, continuous_mapDirections _⟩
 
 @[simp] lemma symm_cone(g:Directions E≃ₜ Directions F):(radialHomeomorph
-  g).symm=radialHomeomorph g.symm:=rfl
+  g).symm = radialHomeomorph g.symm:=rfl
 
-@[simp] lemma cone_zero(g:Directions E≃ₜ Directions F):(radialHomeomorph g) 0=0:=zero _
-lemma cone_s(g:Directions E≃ₜ Directions F)(s:Directions E)(r:ℝ)(h:0≤r):(radialHomeomorph g)
+@[simp] lemma cone_zero(g:Directions E≃ₜ Directions F):(radialHomeomorph g) 0 = 0:=zero _
+lemma cone_s(g:Directions E≃ₜ Directions F)(s:Directions E)(r:ℝ)(h:0 ≤ r):(radialHomeomorph g)
     (r•s.val)=r•(g s).val:=
  mapDirections_smul _ _ _ h
 @[simp] lemma cone_dir(g:Directions E≃ₜ Directions F)(s:Directions E):radialHomeomorph g
@@ -147,7 +149,7 @@ theorem continuous_radialHomeomorph {g:X→Directions E≃ₜ Directions F}
   (fun _ _ => zero_smul ..)
 
 /-- Change radial distances, matching a prescribed height, identity at large distances. -/
-def radiusAdjustment (a b m r : ℝ) := r+(b-a) * min (r/a) (max 0 ((m-r)/(m-a)))
+def radiusAdjustment (a b m r : ℝ) := r+(b - a) * min (r/a) (max 0 ((m - r)/(m - a)))
 
 section
 variable {a b m r : ℝ}
@@ -155,33 +157,33 @@ variable {a b m r : ℝ}
 @[simp] theorem adjust_zero (a b m) : radiusAdjustment a b m 0 = 0 := by
  rw[radiusAdjustment, zero_div, min_eq_left (le_max_left ..)]; ring
 
-lemma adjust_lo (p : 0<a) (q : a<m) (l : r ≤ a) :
+lemma adjust_lo (p : 0 < a) (q : a < m) (l : r ≤ a) :
     radiusAdjustment a b m r = b*(r/a) := by
  rw[radiusAdjustment, min_eq_left (le_trans (div_le_one p|>.mpr l) (le_max_of_le_right
-        ((one_le_div (show 0<m-a by linarith)).mpr (by linarith))))]
+        ((one_le_div (show 0 < m - a by linarith)).mpr (by linarith))))]
  rw [sub_mul,←mul_div_assoc a, mul_div_cancel_left₀ _ p.ne']; ring
 
-lemma adjust_mid (p : 0<a) (q : a<m) (l : a ≤ r) (u : r ≤ m) :
-  radiusAdjustment a b m r = b+ (m-b)*((r-a)/(m-a)) := by
+lemma adjust_mid (p : 0 < a) (q : a < m) (l : a ≤ r) (u : r ≤ m) :
+  radiusAdjustment a b m r = b+ (m - b)*((r - a)/(m - a)) := by
  rw [radiusAdjustment, max_eq_right (div_nonneg (sub_nonneg.mpr u) (by linarith)),
-     min_eq_right (le_trans ((div_le_one (show 0<m-a by linarith)).mpr (by linarith))
+     min_eq_right (le_trans ((div_le_one (show 0 < m - a by linarith)).mpr (by linarith))
               ((one_le_div p).mpr l))]
- have : m-a ≠ 0 := sub_ne_zero.mpr q.ne'
+ have : m - a ≠ 0 := sub_ne_zero.mpr q.ne'
  field_simp; ring
 
-lemma adjust_hi (p : 0<a) (q : a<m) (l : m ≤ r) :
+lemma adjust_hi (p : 0 < a) (q : a < m) (l : m ≤ r) :
  radiusAdjustment a b m r = r := by
  rw[radiusAdjustment, max_eq_left (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr l) (by linarith)),
   min_eq_right (show 0 ≤ r/a from div_nonneg (by linarith) p.le)]; ring
 
-lemma radiusAdjustment_apply (b) (p : 0<a) (q : a<m) : radiusAdjustment a b m a = b := by
+lemma radiusAdjustment_apply (b) (p : 0 < a) (q : a < m) : radiusAdjustment a b m a = b := by
  rw [adjust_lo p q le_rfl, div_self p.ne', mul_one]
 
-lemma strictMono_adjustment (p : 0<a) (q : a<m) (k : 0<b) (i : b<m) : StrictMono
+lemma strictMono_adjustment (p : 0 < a) (q : a < m) (k : 0 < b) (i : b < m) : StrictMono
     (radiusAdjustment a b m) := by
  intro x y h
- have r0 : 0< m-a := by linarith
- have r1 : 0<m-b := by linarith
+ have r0 : 0< m - a := by linarith
+ have r1 : 0 < m - b := by linarith
  rcases le_or_gt x a with u|u
  · rw [adjust_lo p q u]
    rcases le_or_gt y a with t|t
@@ -189,23 +191,23 @@ lemma strictMono_adjustment (p : 0<a) (q : a<m) (k : 0<b) (i : b<m) : StrictMono
    apply lt_of_le_of_lt (mul_le_of_le_one_right k.le ((div_le_one p).mpr u))
    rcases le_or_gt y m with v|v
    · rw [adjust_mid p q t.le v]
-     exact lt_add_of_pos_right _ (by have : 0<y-a := sub_pos.mpr t; positivity)
+     exact lt_add_of_pos_right _ (by have : 0 < y - a := sub_pos.mpr t; positivity)
    rw [adjust_hi p q v.le]; linarith
  rcases le_or_gt x m with v|v
  · rw [adjust_mid p q u.le v]
    rcases le_or_gt y m with t|t
    · rw [adjust_mid p q (u.trans h).le t]; gcongr
    rw[adjust_hi p q t.le]
-   have := mul_le_of_le_one_right r1.le (show (x-a)/(m-a) ≤ 1 from (div_le_one r0).mpr (by
+   have := mul_le_of_le_one_right r1.le (show (x - a)/(m - a) ≤ 1 from (div_le_one r0).mpr (by
      linarith))
    linarith
  rw [adjust_hi p q v.le, adjust_hi p q (v.trans h).le]; exact h
 
-lemma adjust_back (p : 0<a) (q : a<m) (k : 0<b) (i : b<m) :
+lemma adjust_back (p : 0 < a) (q : a < m) (k : 0 < b) (i : b < m) :
   LeftInverse (radiusAdjustment b a m) (radiusAdjustment a b m) := by
  intro x
- have d : 0<m-a := sub_pos.mpr q
- have j : 0<m-b := sub_pos.mpr i
+ have d : 0 < m - a := sub_pos.mpr q
+ have j : 0 < m - b := sub_pos.mpr i
  rcases le_or_gt x a with u|u
  · rw [adjust_lo k i ((strictMono_adjustment p q k i).monotone u |>.trans_eq
    (radiusAdjustment_apply b p q)), adjust_lo p q u]
@@ -218,7 +220,7 @@ lemma adjust_back (p : 0<a) (q : a<m) (k : 0<b) (i : b<m) :
    field_simp; ring
  rw [adjust_hi p q v.le, adjust_hi k i v.le]
 
-lemma adjust_nonneg (p : 0<a) (q : a<m) (k : 0<b) (i : b<m) (h : 0 ≤ r) :
+lemma adjust_nonneg (p : 0 < a) (q : a < m) (k : 0 < b) (i : b < m) (h : 0 ≤ r) :
     0 ≤ radiusAdjustment a b m r :=
   (adjust_zero ..) ▸ (strictMono_adjustment p q k i).monotone h
 
@@ -227,8 +229,8 @@ end
 /-- Legal heights. -/
 structure PositiveRadii (k m : Directions E → ℝ) : Prop where
   cont : Continuous k
-  pos (s) : 0<k s
-  lt (s) : k s<m s
+  pos (s) : 0 < k s
+  lt (s) : k s < m s
   outer : Continuous m
 
 variable {k l m : Directions E → ℝ}
@@ -244,7 +246,7 @@ lemma cont_brush (p : PositiveRadii k m) (l : Directions E → ℝ) (b : Continu
  refine continuous_radialExtension ?_ (brush_zero _ _ _)
  have hp := p.cont; have ho := p.outer
  have n (s) : k s ≠ 0 := (p.pos s).ne'
- have j (s) : m s-k s ≠ 0 := sub_ne_zero.mpr (p.lt s).ne'
+ have j (s) : m s - k s ≠ 0 := sub_ne_zero.mpr (p.lt s).ne'
  unfold uncurry radialMap radiusAdjustment; fun_prop (disch := intros; first|apply n|apply j)
 
 omit [FiniteDimensional ℝ E] in
@@ -258,6 +260,7 @@ lemma leftInverse_rescaling (p : PositiveRadii k m) (q : PositiveRadii l m) :
        (adjust_nonneg (p.pos _) (p.lt _) (q.pos _) (q.lt _) (norm_nonneg _))]
  rw [radialMap,adjust_back (p.pos _) (p.lt _) (q.pos _) (q.lt _)] -- rewrites?
 
+/-- The shift used in `RadialCoordinates`, with type `E ≃ₜ E`. -/
 def shift (p:PositiveRadii k m)(q:PositiveRadii l m):E ≃ₜ E:=
    ⟨⟨_, _, leftInverse_rescaling p q, leftInverse_rescaling q p⟩, cont_brush p l q.cont,
      cont_brush q k p.cont⟩

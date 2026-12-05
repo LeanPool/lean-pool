@@ -33,7 +33,7 @@ open Index
 lemma block_up {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (m) (x : Trace m E) (k) :
     Modes.block k ((muDrop m).symm x) = (mu k)⁻¹ • Modes.block k x := by
-  have e (y : Trace (m+1) E) : Modes.block k (muDrop m y) = mu k • Modes.block k y := by
+  have e (y : Trace (m + 1) E) : Modes.block k (muDrop m y) = mu k • Modes.block k y := by
     apply CoefficientPair.ext <;> simp [coef_muDrop]
   specialize e ((muDrop m).symm x)
   rw [ContinuousLinearEquiv.apply_symm_apply] at e
@@ -42,11 +42,11 @@ lemma block_up {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation:max "EndF" => FullTrace →L[ℝ] FullTrace
 
 private lemma drop_lt :
-    ((gaugeOrder+1 : ℕ) : ℝ) - 1/2 < ((gaugeOrder+1+1 : ℕ) : ℝ) - 1/2 := by
+    ((gaugeOrder + 1 : ℕ) : ℝ) - 1/2 < ((gaugeOrder + 1 + 1 : ℕ) : ℝ) - 1/2 := by
   push_cast; linarith
 
 private def boost : EndF :=
-  Modes.lower drop_lt.le ∘L (muDrop (gaugeOrder+1)).symm.toContinuousLinearMap
+  Modes.lower drop_lt.le ∘L (muDrop (gaugeOrder + 1)).symm.toContinuousLinearMap
 
 private lemma block_boost (k x) :
     Modes.block k (boost x) = (mu k)⁻¹ • Modes.block k x := by
@@ -56,7 +56,7 @@ private lemma block_boost (k x) :
 private lemma mod_boost : boost ≈ₖ 0 :=
   CompactDifference.zero_iff.mpr ((Modes.isCompactOperator_lower drop_lt).comp_clm _)
 
-local notation:max "b₀" => (bhat BoundaryFiber.sym (gaugeOrder+1) : EndF)
+local notation:max "b₀" => (bhat BoundaryFiber.sym (gaugeOrder + 1) : EndF)
 
 private lemma block_principal (k x) :
     Modes.block k (b₀ x) =
@@ -124,7 +124,7 @@ lemma sign_mod (t) : plus t - minus t ≈ₖ b₀ :=
   (polar.mod_a t).trans (mod_Q t)
 
 lemma isCompact_bhat_plus (t : TorusAngles) :
-    IsCompactOperator ((1 - bhat BoundaryFiber.sym (gaugeOrder+1)
+    IsCompactOperator ((1 - bhat BoundaryFiber.sym (gaugeOrder + 1)
       : FullTrace →L[ℝ] FullTrace) ∘L plus t) := by
   apply CompactDifference.zero_iff.mp
   calc
@@ -133,7 +133,7 @@ lemma isCompact_bhat_plus (t : TorusAngles) :
     _ = 0 := ContinuousLinearMap.ext fun x => by simp [plus_plus, minus_plus]
 
 lemma isCompact_bhat_minus (t : TorusAngles) :
-    IsCompactOperator ((1 + bhat BoundaryFiber.sym (gaugeOrder+1)
+    IsCompactOperator ((1 + bhat BoundaryFiber.sym (gaugeOrder + 1)
       : FullTrace →L[ℝ] FullTrace) ∘L minus t) := by
   apply CompactDifference.zero_iff.mp
   calc

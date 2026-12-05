@@ -96,7 +96,7 @@ lemma testBound_pair' (ha : a.Representable) (hb : b.Representable)
 lemma testBound_l_pair (ha : a.Representable) (hb : b.Representable)
     (h₁ : UnitBallBound a.metric A a.logDerivative) (h₂ : UnitBallBound b.metric B
       b.logDerivative) :
-    UnitBallBound (a.pair b).metric (A+B) (a.pair b).logDerivative :=
+    UnitBallBound (a.pair b).metric (A + B) (a.pair b).logDerivative :=
   (h₁.mono_gram (g_le_pair_left hb a)).add (h₂.mono_gram (g_le_pair_right ha b))
 
 end
@@ -114,7 +114,7 @@ lemma testBound_prod (ha : a.Representable) (hb : b.Representable)
 lemma testBound_l_prod (ha : a.Representable) (hb : b.Representable)
     (h₁ : UnitBallBound a.metric A a.logDerivative) (h₂ : UnitBallBound b.metric B
       b.logDerivative) :
-    UnitBallBound (a.prod b).metric (A+B) (a.prod b).logDerivative :=
+    UnitBallBound (a.prod b).metric (A + B) (a.prod b).logDerivative :=
   testBound_l_pair (ha.pull (fst ℝ E F)) (hb.pull (snd ℝ E F))
     (h₁.pull _) (h₂.pull _)
 

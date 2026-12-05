@@ -84,7 +84,7 @@ lemma Agrees.pull (h : Agrees s a b) {f : Y → X} {v : Set Y} (hf : MapsTo f v 
   exact hf (hl z hz)
 
 lemma Agrees.add (h : Agrees s a a') (k : Agrees s b b') :
-    Agrees s (a+b) (a'+b') := by
+    Agrees s (a + b) (a'+b') := by
   rw [Agrees, map_add, map_add, h, k]
 
 lemma Agrees.mul (h : Agrees s a a') (k : Agrees s b b') :
@@ -92,7 +92,7 @@ lemma Agrees.mul (h : Agrees s a a') (k : Agrees s b b') :
   rw [Agrees, map_mul, map_mul, h, k]
 
 lemma Agrees.sub (h : Agrees s a a') (k : Agrees s b b') :
-    Agrees s (a-b) (a'-b') := by
+    Agrees s (a - b) (a'-b') := by
   rw [Agrees, map_sub, map_sub, h, k]
 
 lemma Agrees.neg (h : Agrees s a a') :
@@ -117,11 +117,12 @@ lemma Agrees.p (h : Agrees s a a') (n : ℤ) :
 
 variable [TopologicalSpace X] {x : X}
 
+/-- The germ eq condition `∃ s ∈ 𝓝 x, Agrees s a b`. -/
 @[expose] def GermEq (x : X) (a b : TupleCochain X) : Prop :=
   ∃ s ∈ 𝓝 x, Agrees s a b
 
 lemma GermEq.add (h : GermEq x a a') (k : GermEq x b b') :
-    GermEq x (a+b) (a'+b') := by
+    GermEq x (a + b) (a'+b') := by
   obtain ⟨u,hu,h⟩ := h
   obtain ⟨v,hv,k⟩ := k
   exact ⟨_, inter_mem hu hv, (h.mono inter_subset_left).add (k.mono inter_subset_right)⟩
@@ -133,7 +134,7 @@ lemma GermEq.mul (h : GermEq x a a') (k : GermEq x b b') :
   exact ⟨_, inter_mem hu hv, (h.mono inter_subset_left).mul (k.mono inter_subset_right)⟩
 
 lemma GermEq.sub (h : GermEq x a a') (k : GermEq x b b') :
-    GermEq x (a-b) (a'-b') := by
+    GermEq x (a - b) (a'-b') := by
   obtain ⟨u,hu,h⟩ := h
   obtain ⟨v,hv,k⟩ := k
   exact ⟨_, inter_mem hu hv, (h.mono inter_subset_left).sub (k.mono inter_subset_right)⟩
@@ -206,8 +207,8 @@ private lemma mk_surj : Function.Surjective (mk (X := X)) := Ideal.Quotient.mk_s
 
 private lemma mk_eq {a b : TupleCochain X} :
     mk a = mk b ↔ ∀ x, GermEq x a b := by
-  rw [show mk a = mk b ↔ a-b ∈ rel X from Ideal.Quotient.eq]
-  change (∀ x, GermEq x (a-b) 0) ↔ _
+  rw [show mk a = mk b ↔ a - b ∈ rel X from Ideal.Quotient.eq]
+  change (∀ x, GermEq x (a - b) 0) ↔ _
   constructor
   · intro h x
     simpa using (h x).add (GermEq.rfl (a := b))

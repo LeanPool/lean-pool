@@ -19,7 +19,9 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- The subset of `x` satisfying `1/2 ≤‖x‖ ∧ ‖x‖ ≤ 2`. -/
 def closedSeamAnnulus : Set ℂ := {x|1/2 ≤‖x‖ ∧ ‖x‖ ≤ 2}
+/-- The subset of `x` satisfying `1/2<‖x‖ ∧ ‖x‖<2`. -/
 def openSeamAnnulus : Set ℂ := {x|1/2<‖x‖ ∧ ‖x‖<2}
 
 lemma isCompact_closedSeamAnnulus : IsCompact closedSeamAnnulus :=

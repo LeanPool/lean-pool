@@ -51,7 +51,7 @@ lemma AdmissibleAttachingMaps.transverse_core_spheres (a : AdmissibleAttachingMa
 
 lemma AdmissibleAttachingMaps.move_to_disjoint_cores (a : AdmissibleAttachingMaps f)
     (b : AdmissibleAttachingMaps z) {n}
-    (u : HasDimension X n) (p : ∀ i j, k i + s j ≤ n+1) :
+    (u : HasDimension X n) (p : ∀ i j, k i + s j ≤ n + 1) :
     ∃ᶠ g in compactOpenNhds (univ : Set X) id,
       ∃ e : X ≃ₜ X, ⇑e = g ∧ IsAmbientIsotopyEnd e univ ∧ Disjoint (coreImages
         (mapAttachingFamily e f)) (coreImages z) := by

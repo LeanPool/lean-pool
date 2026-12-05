@@ -150,7 +150,7 @@ variable (hs : DiffeomorphicSphere X)
 include hs hr hq hn
 
 theorem free_span :
-    HasScalarSpan (freeLocus B (m+1))
+    HasScalarSpan (freeLocus B (m + 1))
       (fun (σ : Source P) t x => σ.configurationOperator (q t) B m x) := by
   have hB : B.Regular ⊤ := Fact.out
   refine Frame.sobolev_span hB.equationTarget Bundle.smoothSection_clm_id (fun _ _ => rfl)
@@ -161,7 +161,7 @@ theorem free_span :
     exact Source.pointwise_span hs hB hr (hq t) (hn t) hz.1 x v (fun h => (h hz).elim)
 
 theorem fixed_span_of_probes {Z : Type} {U : Set Z}
-    (c : Z → ConfigurationSpace B (m+1)) (hc : ∀ z ∈ U, c z ∈ trilinearLocus B (m+1))
+    (c : Z → ConfigurationSpace B (m + 1)) (hc : ∀ z ∈ U, c z ∈ trilinearLocus B (m + 1))
     {p : Source P → ℝ → Z → Fixed (eqSign B m)}
     (hp : ∀ (σ : Source P) t, ∀ z ∈ U, (p σ t z).val = σ.configurationOperator (q t) B m (c z)) :
     HasScalarSpan U p := by
@@ -217,7 +217,7 @@ include hs hr hq hn
 /-- Scalar span for a probe family obtained by restricting sources, with
 the target restricted to the fixed subspace. -/
 theorem fixed_span {Z : Type} {U : Set Z}
-    (c : Z → ConfigurationSpace B (m+1)) (hc : ∀ z ∈ U, c z ∈ trilinearLocus B (m+1))
+    (c : Z → ConfigurationSpace B (m + 1)) (hc : ∀ z ∈ U, c z ∈ trilinearLocus B (m + 1))
     {p : Source P → ℝ → Z → Fixed (eqSign B m)}
     (hp : ∀ (σ : Source P) t, ∀ z ∈ U, (p σ t z).val = σ.configurationOperator (q t) B m (c z)) :
     HasScalarSpan U p :=

@@ -45,6 +45,9 @@ def PositiveOn (ρ : Density X n ℝ) (s : Set X) : Prop :=
 
 variable [NormedAddCommGroup V] [NormedSpace ℝ V]
 
+/--
+The equivariant at condition `∀ (e : (Fin n → ℝ) →L[ℝ] E) A, ρ x (e.comp A) = |A.det| • ρ x e`.
+-/
 def EquivariantAt (ρ : Density X n V) (x : X) : Prop :=
   ∀ (e : (Fin n → ℝ) →L[ℝ] E) A, ρ x (e.comp A) = |A.det| • ρ x e
 
@@ -91,6 +94,7 @@ def IsReferenceMeasure (d : Density X n ℝ) (μ : Measure X) : Prop :=
 section
 variable (X)
 
+/-- The reference measure is `(selectVolume (referenceDensity X n)).val`. -/
 def referenceMeasure (n : ℕ) : Measure X :=
   (selectVolume (referenceDensity X n)).val
 end

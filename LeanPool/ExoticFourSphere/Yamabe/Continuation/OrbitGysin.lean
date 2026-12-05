@@ -69,7 +69,7 @@ def Vanishes (n : ℤ) : Prop :=
 
 lemma homogeneous_correction {x : X} {n : ℤ} {a b : M}
     (ha : M.HasDegree n a) (e : g.Eq x (M.d b) a) :
-    g.Eq x (M.d (M.p (n-1) b)) a := by
+    g.Eq x (M.d (M.p (n - 1) b)) a := by
   rw [← M.pd]
   exact ha.eq ▸ g.p n e
 
@@ -111,19 +111,19 @@ lemma paste_mod_exact {n : ℤ} (cg : g.CanGlue n)
   obtain ⟨c, dc⟩ := cg (V ∩ W) (ov.inter ow) (b - a) (bb.sub aa) (by
     intro y h
     exact (modulo y (vs h.1).1 b a bb aa (vs h.1).2).mp (aW y h.2))
-  let d := M.d (M.p (n-1) c)
-  have bd : M.HasDegree n (b - d) := bb.sub (by simpa using (M.hasDegree_p (n-1) c).d)
-  let j : I := ⟨(V, b-d), ov, fun _ h => (vs h).1, bd, by
+  let d := M.d (M.p (n - 1) c)
+  have bd : M.HasDegree n (b - d) := bb.sub (by simpa using (M.hasDegree_p (n - 1) c).d)
+  let j : I := ⟨(V, b - d), ov, fun _ h => (vs h).1, bd, by
     intro y hy
     apply (modulo y (vs hy).1 b (b - d) bb bd (vs hy).2).mpr
-    refine ⟨M.p (n-1) c, ?_⟩
+    refine ⟨M.p (n - 1) c, ?_⟩
     rw [sub_sub_cancel]
     exact g.refl⟩
   have hj : j ∈ C := by
     have t : IsChain r (insert j C) := m.1.insert fun i hi _ => Or.inl (by
       intro y yv yi
       have yw : y ∈ W := mem_iUnion.mpr ⟨⟨i,hi⟩, yi⟩
-      have e : g.Eq y (b-d) a := by
+      have e : g.Eq y (b - d) a := by
         have h := g.homogeneous_correction (bb.sub aa) (dc y ⟨yv, yw⟩)
         simpa using g.sub (g.refl (a := b)) h
       exact g.trans e (ha ⟨i,hi⟩ y yi))
@@ -131,10 +131,10 @@ lemma paste_mod_exact {n : ℤ} (cg : g.CanGlue n)
     exact mem_insert ..
   exact mem_iUnion.mpr ⟨⟨j,hj⟩, xv⟩
 
-lemma step {n : ℤ} (cg : g.CanGlue (n-1)) (van : g.Vanishes (n-1)) : g.CanGlue n := by
+lemma step {n : ℤ} (cg : g.CanGlue (n - 1)) (van : g.Vanishes (n - 1)) : g.CanGlue n := by
   intro U ou c hc loc
   let P x a := g.Eq x (M.d a) c
-  have loc' : ∀ x ∈ U, ∃ a, M.HasDegree (n-1) a ∧ ∀ᶠ y in 𝓝 x, P y a := by
+  have loc' : ∀ x ∈ U, ∃ a, M.HasDegree (n - 1) a ∧ ∀ᶠ y in 𝓝 x, P y a := by
     intro x hx
     obtain ⟨a, ha⟩ := loc x hx
     exact ⟨M.p _ a, M.hasDegree_p .., g.nhd (g.homogeneous_correction hc ha)⟩
@@ -142,7 +142,7 @@ lemma step {n : ℤ} (cg : g.CanGlue (n-1)) (van : g.Vanishes (n-1)) : g.CanGlue
     intro x _ a b ha hb ea
     constructor
     · intro eb
-      exact van x (a-b) (ha.sub hb) (by
+      exact van x (a - b) (ha.sub hb) (by
         rw [map_sub]
         simpa using g.sub ea eb)
     · rintro ⟨d,e⟩
@@ -158,17 +158,17 @@ def Bounded (M : RationalComplex.{0}) : Prop := ∃ k : ℤ, ∀ i ≤ k, ∀ a,
 lemma canGlue_of_van_below (bd : Bounded M) (n : ℤ) (van : ∀ i < n, g.Vanishes i) :
     g.CanGlue n := by
   obtain ⟨k, b⟩ := bd
-  generalize h : (n-k).toNat = z
+  generalize h : (n - k).toNat = z
   induction z generalizing n with
   | zero =>
     intro _ _ c hc _
     exact ⟨0, fun _ _ => by rw [b n (by omega) c hc, map_zero]; exact g.refl⟩
   | succ z ih =>
-    exact g.step (ih (n-1) (fun i hi => van i (by omega)) (by omega)) (van _ (by omega))
+    exact g.step (ih (n - 1) (fun i hi => van i (by omega)) (by omega)) (van _ (by omega))
 
 theorem local_global (bd : Bounded M) (n : ℤ) (van : ∀ i ≤ n, g.Vanishes i)
     (a : M) (ha : M.HasDegree n a) (da : M.d a = 0) :
-    ∃ b, M.HasDegree (n-1) b ∧ M.d b = a := by
+    ∃ b, M.HasDegree (n - 1) b ∧ M.d b = a := by
   obtain ⟨b,hb⟩ := g.canGlue_of_van_below bd n (fun i hi => van i hi.le)
       univ isOpen_univ a ha (fun x _ => van n le_rfl x a ha (da ▸ g.refl))
   exact ⟨M.p _ b, M.hasDegree_p .., g.ext (fun x => g.homogeneous_correction ha (hb x (mem_univ
@@ -276,13 +276,13 @@ variable {X : Type} [TopologicalSpace X] {A B : Resolution X}
       trans := A.g.trans
       sub := A.g.sub
       d := A.g.d
-      p n := A.g.p (n-k)
+      p n := A.g.p (n - k)
       nhd := A.g.nhd
       glue := A.g.glue
       ext := A.g.ext }
   bounded := by
     obtain ⟨m,h⟩ := A.bounded
-    exact ⟨m+k, fun i hi => h (i-k) (by omega)⟩
+    exact ⟨m + k, fun i hi => h (i - k) (by omega)⟩
   ρ x := (A.ρ x).shift k
   eq_res := A.eq_res
   lift := A.lift
@@ -315,7 +315,7 @@ variable (f : A.Hom B)
     obtain ⟨n,k⟩ := B.bounded
     refine ⟨min m n, fun i hi z hz => ?_⟩
     obtain ⟨h₁,h₂⟩ := (f.f.cone_hasDegree i z).mp hz
-    exact Prod.ext (h i (by omega) _ h₁) (k (i-1) (by omega) _ h₂)
+    exact Prod.ext (h i (by omega) _ h₁) (k (i - 1) (by omega) _ h₂)
   ρ x := f.f.coneMap _ _ _ (f.comm x)
   eq_res e := Prod.ext (A.eq_res e.1) (B.eq_res e.2)
   lift x z y dz dy := by
@@ -701,7 +701,7 @@ theorem SphereClass.lift {u : H X} (l : SphereClass d u)
     exact hp.inj n a ha (l.z nd nz _ (f.maps_classHasDegree ha))
 
 theorem SphereClass.line [Nonempty X] {u : H X} (l : SphereClass d u) (hd : d ≠ 0) :
-    CyclicGenerator (ptPull X).cone (d+1) ((ptPull X).send u) := by
+    CyclicGenerator (ptPull X).cone (d + 1) ((ptPull X).send u) := by
   let f := ptPull X
   have inj : Function.Injective f.onCohomology := by
     let i := ContinuousMap.const Unit (Classical.arbitrary X)
@@ -715,11 +715,11 @@ theorem SphereClass.line [Nonempty X] {u : H X} (l : SphereClass d u) (hd : d �
     exact l.ne h.symm
   · intro n c hc
     obtain ⟨b,hb,rfl⟩ := (f.atCone_classHasDegree hc).mp (inj (by rw [map_zero, f.h_fst]))
-    by_cases e : n-1 = d
+    by_cases e : n - 1 = d
     · obtain ⟨r,rfl⟩ := l.top (e ▸ hb)
       exact ⟨r,(map_smul _ _ _).symm⟩
     refine ⟨0, (zero_smul _ _).trans (Eq.symm ?_)⟩
-    by_cases z : n-1 = 0
+    by_cases z : n - 1 = 0
     · obtain ⟨r,rfl⟩ := l.zero (z ▸ hb)
       have one : f.onCohomology 1 = 1 := map_one (H.pull _)
       exact (f.atY _).mpr ⟨r • 1, by rw [map_smul, one]⟩
@@ -737,8 +737,8 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] {k : ℤ}
 
 lemma pmul {a : cochainComplex X} (ha : (cochainComplex X).HasDegree k a) (b : cochainComplex X)
     (n : ℤ) :
-    (cochainComplex X).p n (a * b) = a * (cochainComplex X).p (n-k) b := by
-  simpa [ha.eq] using cochainComplex.p_p_mul k (n-k) a b
+    (cochainComplex X).p n (a * b) = a * (cochainComplex X).p (n - k) b := by
+  simpa [ha.eq] using cochainComplex.p_p_mul k (n - k) a b
 
 def cupHom (f : C(X,Y)) (hk : Even k)
     (z : (cochainComplex.pullbackHom f).cone) (hz : (cochainComplex.pullbackHom
@@ -765,8 +765,8 @@ def cupHom (f : C(X,Y)) (hk : Even k)
     obtain ⟨h₁,h₂⟩ := ((cochainComplex.pullbackHom f).cone_hasDegree k z).mp hz
     apply Prod.ext
     · exact pmul h₁ a n
-    · change (cochainComplex X).p (n-1) (z.2 * cochainComplex.pull f a) = z.2
-      * cochainComplex.pull f ((cochainComplex Y).p (n-k) a)
+    · change (cochainComplex X).p (n - 1) (z.2 * cochainComplex.pull f a) = z.2
+      * cochainComplex.pull f ((cochainComplex Y).p (n - k) a)
       rw [pmul h₂, cochainComplex.p_pull, sub_sub_sub_cancel_right]
   d a := by
     obtain ⟨h₁,h₂⟩ := ((cochainComplex.pullbackHom f).cone_hasDegree k z).mp hz
@@ -832,13 +832,13 @@ theorem even_of_thom (p : C(X,Y)) (h : IsClosedMap p)
       rfl
     exact ((f.s y).h_cl cochainComplex.d_one).trans (congrArg (C.S y).cl e))
   intro n hn
-  generalize hd : (n+1).toNat = m
+  generalize hd : (n + 1).toNat = m
   induction m using Nat.strong_induction_on generalizing n with
   | h m ih =>
     by_cases neg : n < 0
     · exact H.Z_negative n neg
     have van : ((cochainComplex Y).shift k).Vanishes n :=
-      ((cochainComplex Y).shift_vanishes k n).mpr (ih _ (by omega) (n-k) (hn.sub_even hk) rfl)
+      ((cochainComplex Y).shift_vanishes k n).mpr (ih _ (by omega) (n - k) (hn.sub_even hk) rfl)
     have vz : C.M.Vanishes n := by
       intro b hb
       obtain ⟨a,ha,rfl⟩ := iso.surj n _ hb
@@ -874,7 +874,7 @@ lemma extend {p : C(E,B)} (h : IsClosedMap p)
   refine ⟨R.M.p d c, R.M.hasDegree_p .., ?_, ?_⟩
   · change R.g.Eq b (R.M.d (R.M.p d c)) 0
     rw [R.M.d_project]
-    simpa using R.g.p (d+1) dc
+    simpa using R.g.p (d + 1) dc
   · have : R.ρ b (R.M.p d c) = a :=
       ((R.ρ b).p ..).symm.trans ((congrArg _ e).trans ha.eq)
     exact congrArg _ this
@@ -938,14 +938,14 @@ lemma realizable {d : ℤ} {w : H G} {u : (b : B) → H (p ⁻¹' {b})}
     (eu : ∀ b x hx, (cochainComplex.pullbackHom (hp.orbitMap b x hx)).onCohomology (u b) = w) (b
       : B) :
     let C := cone p hp.isClosedMap
-    ∃ z, C.M.HasDegree (d+1) z ∧ C.g.Eq b (C.M.d z) 0 ∧
+    ∃ z, C.M.HasDegree (d + 1) z ∧ C.g.Eq b (C.M.d z) 0 ∧
       ∀ᶠ y in 𝓝 b, (C.S y).cl (C.ρ y z) = (ptPull (p ⁻¹' {y})).send (u y) := by
   intro C
   let R := over p hp.isClosedMap
   let f := cochainComplex.pullbackHom p
   obtain ⟨c,hc,dc,vc⟩ := hp.nearby hu eu b
   refine ⟨f.inr c, ?_, ?_, ?_⟩
-  · change f.cone.HasDegree (d+1) (f.inr c)
+  · change f.cone.HasDegree (d + 1) (f.inr c)
     rw [RationalComplex.HasDegree, f.p_inr, add_sub_cancel_right, hc.eq]
   · change C.g.Eq b (f.cone.d (f.inr c)) 0
     rw [f.d_inr]
@@ -973,11 +973,11 @@ theorem even_sphere {d : ℤ} (hd : 0 < d) (odd : Odd d)
     exact ⟨v,h,fun y hy => (hp.orbit_eq b y x hy hx v).trans e⟩
   choose u hu eu using gen
   let τ (b : B) : (C.S b).H := (ptPull (p ⁻¹' {b})).send (u b)
-  have l (b) : CyclicGenerator (C.S b) (d+1) (τ b) := by
+  have l (b) : CyclicGenerator (C.S b) (d + 1) (τ b) := by
     obtain ⟨x,hx⟩ := hp.quotient.surjective b
     have : Nonempty (p ⁻¹' {b}) := ⟨⟨x,hx⟩⟩
     exact (hu b).line hd.ne'
-  obtain ⟨z,hz,dz,vz⟩ := C.exists_rep (d+1) τ
+  obtain ⟨z,hz,dz,vz⟩ := C.exists_rep (d + 1) τ
     (fun _ hi b => (l b).z hi.ne)
     (hp.realizable (fun b => (hu b).homogeneous) eu)
   exact even_of_thom p hp.isClosedMap odd.add_one (by omega) z hz dz

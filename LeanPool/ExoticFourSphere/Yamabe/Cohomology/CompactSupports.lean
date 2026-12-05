@@ -50,7 +50,7 @@ theorem cochainComplex.mul_congr_left {a a' b : cochainComplex X} (h : ∀ x ∈
   rw [← sub_eq_zero, ← sub_mul, ← supp_eq_empty]
   apply eq_empty_of_forall_notMem
   intro x hx
-  obtain ⟨hn,hb⟩ := supp_mul (a-a') b hx
+  obtain ⟨hn,hb⟩ := supp_mul (a - a') b hx
   exact notMem_supp.mpr (GermEq.sub_zero.mpr (h x hb)) hn
 
 /-- If the second factor coincides near the support of the first,
@@ -61,7 +61,7 @@ theorem cochainComplex.mul_congr_right {a b b' : cochainComplex X} (h : ∀ x �
   rw [← sub_eq_zero, ← mul_sub, ← supp_eq_empty]
   apply eq_empty_of_forall_notMem
   intro x hx
-  obtain ⟨ha,hn⟩ := supp_mul a (b-b') hx
+  obtain ⟨ha,hn⟩ := supp_mul a (b - b') hx
   exact notMem_supp.mpr (GermEq.sub_zero.mpr (h x ha)) hn
 
 /-- Having compact support. -/
@@ -82,10 +82,10 @@ theorem of_compactSpace [CompactSpace X] (a : cochainComplex X) : compactSupport
 
 @[simp] theorem zero : compactSupport (0 : cochainComplex X) := by simp [compactSupport]
 
-theorem add (ha : compactSupport a) (hb : compactSupport b) : compactSupport (a+b) :=
+theorem add (ha : compactSupport a) (hb : compactSupport b) : compactSupport (a + b) :=
   of_subset (ha.isCompact.union hb) (supp_add ..)
 
-theorem sub (ha : compactSupport a) (hb : compactSupport b) : compactSupport (a-b) :=
+theorem sub (ha : compactSupport a) (hb : compactSupport b) : compactSupport (a - b) :=
   of_subset (ha.isCompact.union hb) (supp_sub ..)
 
 theorem neg (ha : compactSupport a) : compactSupport (-a) :=

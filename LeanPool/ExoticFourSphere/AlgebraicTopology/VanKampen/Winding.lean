@@ -31,7 +31,9 @@ open Multiplicative (ofAdd)
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
+/-- Abbreviation for `Multiplicative ℤ`. -/
 abbrev MultiplicativeInt := Multiplicative ℤ
+/-- Abbreviation for `ofAdd 1`. -/
 abbrev intGenerator : MultiplicativeInt := ofAdd 1
 
 lemma anyPower (q : MultiplicativeInt) : q = intGenerator ^ q.toAdd := by
@@ -64,6 +66,7 @@ def winding {x : X} (e : p ⁻¹' {x}) : Loops X x ≃* MultiplicativeInt :=
 variable {ha hp}
 variable (e : p a = p 0) {x : X} (q0 : p 0 = x)
 
+/-- The once path is `((Path.segment (0 : E) a).map hf).cast q0.symm (e.trans q0).symm`. -/
 def oncePath (hf : Continuous p) : Path x x :=
   ((Path.segment (0 : E) a).map hf).cast q0.symm (e.trans q0).symm
 
@@ -78,7 +81,7 @@ theorem winding_once : winding ha hp (⟨0, q0⟩ : p ⁻¹' {x})
     hp.isCoveringMap.monodromy_eq_of_map_eq (Path.Homotopic.Quotient.mk (Path.segment (0
       : E) a)) rfl
   have wind : hp.fundamentalGroupEquiv beginP (unop (toLoop gamma)) = op (ofAdd step) := by
-    apply hp.fundamentalGroupToMulOpposite_apply_eq_Iff.mpr
+    apply hp.fundamentalGroupToMulOpposite_apply_eq_iff.mpr
     change a + 0 = (hp.isCoveringMap.monodromy gamma beginP).val
     rw [hmono, add_zero]
   apply (multipleIso ha).injective
@@ -92,13 +95,18 @@ theorem winding_once : winding ha hp (⟨0, q0⟩ : p ⁻¹' {x})
   exact (one_zsmul a).symm
 end
 
+/-- Abbreviation for `2 * Real.pi`. -/
 abbrev period := 2 * Real.pi
+/-- Abbreviation for `2 * (Real.pi : ℂ) * Complex.I`. -/
 abbrev periodC : ℂ := 2 * (Real.pi : ℂ) * Complex.I
 lemma positivePeriod : 0 < period := mul_pos zero_lt_two Real.pi_pos
 lemma nonzeroPeriodC : periodC ≠ 0 := by unfold periodC; simp [Real.pi_ne_zero]
 
+/-- Abbreviation for `{z : ℂ // z ≠ 0}`. -/
 abbrev PuncturedPlane := {z : ℂ // z ≠ 0}
+/-- Abbreviation for `⟨1, one_ne_zero⟩`. -/
 abbrev unitPoint : PuncturedPlane := ⟨1, one_ne_zero⟩
+/-- Sends `z` to `⟨Complex.exp z, z.exp_ne_zero⟩`. -/
 def expPunctured : ℂ → PuncturedPlane := fun z => ⟨Complex.exp z, z.exp_ne_zero⟩
 
 lemma punctCover : IsAddQuotientCoveringMap expPunctured (AddSubgroup.zmultiples periodC) :=
@@ -107,10 +115,13 @@ lemma punctStart : expPunctured 0 = unitPoint := Subtype.ext Complex.exp_zero
 lemma punctEnd : expPunctured periodC = expPunctured 0 := by
   apply Subtype.ext; change Complex.exp _ = Complex.exp _; simp [periodC]
 
+/-- Circle gen defined by `oncePath (Circle.exp_two_pi.trans Circle.exp_zero.symm)`. -/
 def circleGen : Path (1 : Circle) 1 := oncePath (Circle.exp_two_pi.trans Circle.exp_zero.symm)
   Circle.exp_zero Circle.isCoveringMap_exp.continuous
+/-- Punct gen defined by `oncePath punctEnd punctStart punctCover.continuous`. -/
 def punctGen : Path unitPoint unitPoint := oncePath punctEnd punctStart punctCover.continuous
 
+/-- Circle iso defined by `winding positivePeriod.ne'`. -/
 def circleIso : Loops Circle 1 ≃* MultiplicativeInt := winding positivePeriod.ne'
   Circle.isAddQuotientCoveringMap_exp ⟨0, Circle.exp_zero⟩
 def punctIso : Loops PuncturedPlane unitPoint ≃* MultiplicativeInt :=
@@ -130,10 +141,10 @@ def pairMap : Loops (X × Y) (x, y) →* (Loops X x × Loops Y y) :=
 
 @[simp] lemma toPathClass_mapLoops {x} (f : C(X, Y)) (p) : toPathClass (mapLoops f x p)
   = (toPathClass p).map f := by simp [mapLoops]
-lemma toPathClass_fst (p : Loops (X×Y) (x, y)) : toPathClass
+lemma toPathClass_fst (p : Loops (X × Y) (x, y)) : toPathClass
     (pairMap x y p).1 = Path.Homotopic.projLeft (toPathClass p) :=
   toPathClass_mapLoops ..
-lemma toPathClass_snd (p : Loops (X×Y) (x, y)) : toPathClass
+lemma toPathClass_snd (p : Loops (X × Y) (x, y)) : toPathClass
     (pairMap x y p).2 = Path.Homotopic.projRight (toPathClass p) :=
   toPathClass_mapLoops ..
 
@@ -141,11 +152,12 @@ def prodLoop (p : Loops X x) (q : Loops Y y) : Loops (X×Y) (x, y) :=
   toLoop (Path.Homotopic.prod (toPathClass p) (toPathClass q))
 
 @[simp] lemma pair_prodLoop (p q) : pairMap x y (prodLoop x y p q) = (p, q) :=
-  Prod.ext (toPathClass_injective x (by rw [toPathClass_fst]; exact Path.Homotopic.projLeft_prod
-    ..))
+  Prod.ext (toPathClass_injective x (by
+      rw [toPathClass_fst]
+      exact Path.Homotopic.projLeft_prod ..))
     (toPathClass_injective y (by rw [toPathClass_snd]; exact Path.Homotopic.projRight_prod ..))
 
-@[simp] lemma prodLoop_pair (p : Loops (X×Y) (x, y)) : prodLoop x y (pairMap x y p).1 (pairMap x
+@[simp] lemma prodLoop_pair (p : Loops (X × Y) (x, y)) : prodLoop x y (pairMap x y p).1 (pairMap x
   y p).2 = p := by
   apply toPathClass_injective
   rw [prodLoop, toPathClass_toLoop, toPathClass_fst, toPathClass_snd]; exact

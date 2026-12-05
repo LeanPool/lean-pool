@@ -29,13 +29,15 @@ variable {E F I : Type*}
   (σ : Fin 4 → E →L[ℝ] F)
   (r : ℝ)
 
-def sym (m : ℕ) : Edge (m+1) E →L[ℝ] Edge m F :=
+def sym (m : ℕ) : Edge (m + 1) E →L[ℝ] Edge m F :=
   (muDrop m).toContinuousLinearMap.comp
-    (r • Modes.map (σ 0) + bhat (fun j => σ j.succ) (m+1))
+    (r • Modes.map (σ 0) + bhat (fun j => σ j.succ) (m + 1))
 
-def rem (m : ℕ) : Edge (m+1) E →L[ℝ] Edge m F :=
+/-- The rem is `(Modes.map (σ 0)).comp (Modes.lower (by push_cast; linarith))`. -/
+def rem (m : ℕ) : Edge (m + 1) E →L[ℝ] Edge m F :=
   (Modes.map (σ 0)).comp (Modes.lower (by push_cast; linarith))
 
+/-- The tangential used in `Poisson`, with type `E →L[ℝ] F`. -/
 def tangential (k : Fin 3 → ℤ) : E →L[ℝ] F :=
   ∑ j : Fin 3, freq k (Hexagonal.e j) • σ j.succ
 
@@ -46,11 +48,11 @@ lemma tangential_apply (k) (v) : tangential σ k v =
 private lemma tangential_neg (k) (v) : tangential σ (-k) v = -(tangential σ k v) := by
   simp [tangential_apply, Finset.sum_neg_distrib]
 
-private lemma coef_sym (m) (y : Edge (m+1) E) (k) :
+private lemma coef_sym (m) (y : Edge (m + 1) E) (k) :
     (sym σ r m y).coef k =
       (r * mu k) • σ 0 (y.coef k) - tangential σ k (y.coef (-k)) := by
   change (muDrop m
-    (r • Modes.map (σ 0) y + bhat (fun j => σ j.succ) (m+1) y)).coef k = _
+    (r • Modes.map (σ 0) y + bhat (fun j => σ j.succ) (m + 1) y)).coef k = _
   rw [coef_muDrop]
   simp only [Modes.coef_add, Modes.coef_smul, Modes.coef_map, Pi.add_apply,
     Pi.smul_apply, coef_bhat]
@@ -95,13 +97,13 @@ lemma ext_single {m} {S T : Edge m E →L[ℝ] I}
 
 lemma compact_sym (m) (b : Fin 3 → E →L[ℝ] E)
     (hb : ∀ i v, σ 0 (b i v) = σ i.succ v)
-    (a : I →L[ℝ] Edge (m+1) E)
+    (a : I →L[ℝ] Edge (m + 1) E)
     (ha : IsCompactOperator
-      ((r • ContinuousLinearMap.id ℝ _ + bhat b (m+1)).comp a)) :
+      ((r • ContinuousLinearMap.id ℝ _ + bhat b (m + 1)).comp a)) :
     IsCompactOperator ((sym σ r m).comp a) := by
   have e : sym σ r m =
       ((muDrop m).toContinuousLinearMap.comp (Modes.map (σ 0))).comp
-        (r • ContinuousLinearMap.id ℝ _ + bhat b (m+1)) := by
+        (r • ContinuousLinearMap.id ℝ _ + bhat b (m + 1)) := by
     refine ContinuousLinearMap.ext (fun y => ?_)
     simp only [sym, ContinuousLinearMap.comp_apply]
     refine congrArg _ (Modes.ext (funext fun k => ?_))
@@ -113,7 +115,7 @@ lemma compact_sym (m) (b : Fin 3 → E →L[ℝ] E)
 
 variable (τ : Fin 4 → F →L[ℝ] E)
   (h : ∀ i j v, τ i (σ j v) + τ j (σ i v) =
-    if i = j then -(2:ℝ) • v else 0)
+    if i = j then -(2 : ℝ) • v else 0)
 include h
 
 private lemma normal_sq (v) : τ 0 (σ 0 v) = -v := by
@@ -153,18 +155,18 @@ private lemma tangential_sq (k v) :
       rw [mu_sq]
       module
 
-private lemma coef_sym_sq (hr : r^2 = 1) (m) (y : Edge (m+2) E) (k) :
-    (sym τ r m (sym σ r (m+1) y)).coef k = -y.coef k := by
+private lemma coef_sym_sq (hr : r ^ 2 = 1) (m) (y : Edge (m + 2) E) (k) :
+    (sym τ r m (sym σ r (m + 1) y)).coef k = -y.coef k := by
   simp only [coef_sym, mu_neg, tangential_neg, neg_neg, map_sub, map_smul, map_neg]
   rw [normal_sq σ τ h, tangential_sq σ τ h,
       eq_neg_of_add_eq_zero_left (tangential_cross σ τ h k _)]
   rw [smul_sub, smul_smul, ← sq, mul_pow, hr]
   module
 
-lemma compact_sym_sq [FiniteDimensional ℝ E] (hr : r^2 = 1) (m) :
-    IsCompactOperator ((sym τ r m).comp (sym σ r (m+1))) := by
-  have lt : (m : ℝ) - 1/2 < ((m+2 : ℕ) : ℝ) - 1/2 := by push_cast; linarith
-  have e : (sym τ r m).comp (sym σ r (m+1)) = -Modes.lower lt.le := by
+lemma compact_sym_sq [FiniteDimensional ℝ E] (hr : r ^ 2 = 1) (m) :
+    IsCompactOperator ((sym τ r m).comp (sym σ r (m + 1))) := by
+  have lt : (m : ℝ) - 1/2 < ((m + 2 : ℕ) : ℝ) - 1/2 := by push_cast; linarith
+  have e : (sym τ r m).comp (sym σ r (m + 1)) = -Modes.lower lt.le := by
     refine ContinuousLinearMap.ext (fun y => Modes.ext (funext fun k => ?_))
     simpa using coef_sym_sq σ r τ h hr m y k
   rw [e]
@@ -176,7 +178,7 @@ lemma compact_pre_mod {A B : E →L[ℝ] F}
     (hAB : IsCompactOperator (A - B : E →L[ℝ] F))
     (f : I →L[ℝ] E) (hB : IsCompactOperator (B.comp f)) :
     IsCompactOperator (A.comp f) := by
-  have e : A.comp f = (A-B).comp f + B.comp f := by
+  have e : A.comp f = (A - B).comp f + B.comp f := by
     ext
     simp
   rw [e]
@@ -186,7 +188,7 @@ lemma compact_post_mod {A B : E →L[ℝ] F}
     (hAB : IsCompactOperator (A - B : E →L[ℝ] F))
     (g : F →L[ℝ] I) (hB : IsCompactOperator (g.comp B)) :
     IsCompactOperator (g.comp A) := by
-  have e : g.comp A = g.comp (A-B) + g.comp B := by
+  have e : g.comp A = g.comp (A - B) + g.comp B := by
     ext
     simp
   rw [e]

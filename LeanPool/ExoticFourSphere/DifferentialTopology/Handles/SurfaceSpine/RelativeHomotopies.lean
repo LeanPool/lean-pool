@@ -22,6 +22,7 @@ open scoped ContDiff unitInterval
 
 variable {X : Type} [TopologicalSpace X]
 variable {U V S N : Set X}
+/-- Abbreviation for `projIcc (0 : ℝ) 1 zero_le_one r`. -/
 abbrev clampToInterval (r : ℝ) : timeParameter := projIcc (0 : ℝ) 1 zero_le_one r
 @[simp] lemma clamp_coe (x : timeParameter) : clampToInterval x.val = x := projIcc_of_mem _ x.prop
 @[simp] lemma clamp_zero : clampToInterval 0 = 0 := clamp_coe 0
@@ -34,7 +35,7 @@ lemma exists_boundaryFraming {f g : timeParameter → X} (a : InessentialIn U N)
      (h.restrict s) (a _ h) u v e w) (u.mono s) (v.mono s) e w
 
 variable {a b : ℝ} {f : ℝ → X}
-lemma exists_relative_segment_homotopy (h : a<b)
+lemma exists_relative_segment_homotopy (h : a < b)
     (q : InessentialIn U N) (s : N ⊆ U)
     (c : ContinuousOn f (Icc a b)) (m : MapsTo f (Icc a b) N)
     (p : JoinedIn V (f a) (f b))
@@ -43,9 +44,9 @@ lemma exists_relative_segment_homotopy (h : a<b)
     ContinuousOn g (parameterInterval ×ˢ Icc a b) ∧ MapsTo g (parameterInterval ×ˢ Icc a b) U ∧
     (∀ t ∈ Icc a b, g (0, t) = f t ∧ g (1, t) ∈ V) ∧
     (∀ x ∈ parameterInterval, g (x, a) = f a ∧ g (x, b) = f b) := by
- let j : timeParameter → ℝ := fun x => a+x.val*(b-a)
+ let j : timeParameter → ℝ := fun x => a + x.val*(b - a)
 
- have d : 0<b-a := sub_pos.mpr h
+ have d : 0 < b - a := sub_pos.mpr h
  have u : ContinuousInto (f ∘ j) N := by
    have r (x : timeParameter) : j x ∈ Icc a b := by dsimp[j]; constructor<;>nlinarith[x.prop.1,
      x.prop.2]
@@ -54,12 +55,12 @@ lemma exists_relative_segment_homotopy (h : a<b)
  obtain ⟨G, g⟩ := exists_boundaryFraming q s u
     (ContinuousInto.mk k.continuous (fun x => l (e x))) (by simp[j]) (by simp[j])
 
- let w r := clampToInterval ((r-a)/(b-a))
+ let w r := clampToInterval ((r - a)/(b - a))
  have v {r} (m : r ∈ Icc a b) : j (w r) = r := by
-   have z : (r-a)/(b-a) ∈ parameterInterval := ⟨div_nonneg (sub_nonneg.mpr m.1) d.le,
+   have z : (r - a)/(b - a) ∈ parameterInterval := ⟨div_nonneg (sub_nonneg.mpr m.1) d.le,
       (div_le_one d).mpr (sub_le_sub_right m.2 _)⟩
    dsimp only[j, w, clampToInterval]; rw [projIcc_of_mem _ z]
-   show a+(r-a)/(b-a)*(b-a) = r
+   show a+(r - a)/(b - a)*(b - a) = r
    rw [div_mul_cancel₀ _ d.ne']; abel
  have t : Continuous w := by dsimp[w, clampToInterval]; exact continuous_projIcc.comp (by fun_prop)
 
@@ -71,6 +72,7 @@ lemma exists_relative_segment_homotopy (h : a<b)
  simp[w, div_self d.ne', g.startFixed, g.endFixed, j]
 
 variable {r : ℝ} {P T : Set ℝ}
+/-- Abbreviation for `Icc (0 : ℝ) r`. -/
 abbrev initialInterval (r : ℝ) := Icc (0 : ℝ) r
 def RelativePathHomotopy (U V : Set X) (f : ℝ → X) (r : ℝ) (P T : Set ℝ) : Prop :=
    ∃ g : ℝ×ℝ → X, ContinuousOn g (parameterInterval ×ˢ initialInterval r) ∧
@@ -78,7 +80,7 @@ def RelativePathHomotopy (U V : Set X) (f : ℝ → X) (r : ℝ) (P T : Set ℝ)
     (∀ t ∈ initialInterval r, g (0, t) = f t) ∧ (∀ x ∈ parameterInterval,∀ t ∈ P, g (x, t) = f t) ∧
     ∀ t ∈ initialInterval r, g (1, t) ∈ V ∨ (t ∉ T ∧ f t ∉ V)
 
-lemma extend_homotopy_across_gap (h : a<b)
+lemma extend_homotopy_across_gap (h : a < b)
    (c : ContinuousOn f (Icc a b)) (m : MapsTo f (Icc a b) N)
    (p : JoinedIn V (f a) (f b))
    (l : V ⊆ N) (q : InessentialIn U N) (s : N ⊆ U)
@@ -121,7 +123,8 @@ lemma extend_homotopy_across_gap (h : a<b)
  rw[piecewise_eq_of_notMem _ _ _ a]
  exact (x₂ _ s).imp id fun m => ⟨fun r => m.1 (r.resolve_left a), m.2⟩
 
-def gaps (P : Set ℝ) : Set (ℝ×ℝ) := {z|z.1<z.2 ∧ z.1 ∈ P ∧ z.2 ∈ P ∧ Disjoint P (Ioo z.1 z.2)}
+/-- The subset of `z` satisfying `z.1 < z.2 ∧ z.1 ∈ P ∧ z.2 ∈ P ∧ Disjoint P (Ioo z.1 z.2)`. -/
+def gaps (P : Set ℝ) : Set (ℝ×ℝ) := {z|z.1 < z.2 ∧ z.1 ∈ P ∧ z.2 ∈ P ∧ Disjoint P (Ioo z.1 z.2)}
 
 lemma gaps_cover_complement (p : IsCompact P) (d : 0 ∈ P) (h : r ∈ P) :
    initialInterval r\P ⊆⋃z ∈ gaps P, Ioo z.1 z.2 := by
@@ -131,8 +134,8 @@ lemma gaps_cover_complement (p : IsCompact P) (d : 0 ∈ P) (h : r ∈ P) :
  obtain ⟨b, f, w⟩ := (p.inter_right (isClosed_Ici (a := x))).exists_isMinOn ⟨r, h, u⟩
      (continuous_id (X := ℝ)).continuousOn
 
- have s : a<x := lt_of_le_of_ne e.2 fun m => n (m ▸ e.1)
- have t : x<b := lt_of_le_of_ne f.2 fun m => n (m.symm ▸ f.1)
+ have s : a < x := lt_of_le_of_ne e.2 fun m => n (m ▸ e.1)
+ have t : x < b := lt_of_le_of_ne f.2 fun m => n (m.symm ▸ f.1)
  refine mem_iUnion₂.mpr ⟨(a, b), ⟨s.trans t, e.1, f.1, disjoint_left.mpr ?_⟩, s, t⟩
  intro y y' z
  rcases le_total y x with q|q
@@ -174,7 +177,8 @@ lemma exists_relative_homotopy_into (p : IsCompact P) (d : 0 ∈ P) (h : r ∈ P
  refine ⟨_, c, m, fun x p => ⟨l _ p,?_⟩, r'⟩
  exact (z _ p).resolve_right fun u => u.1 (e ⟨p, u.2⟩)
 
-def foldTime (x : ℝ) : ℝ := min x (2-x)
+/-- Fold time defined by `min x (2 - x)`. -/
+def foldTime (x : ℝ) : ℝ := min x (2 - x)
 lemma foldTime_eq_self {x : ℝ} (u : x ∈ parameterInterval) : foldTime x = x :=
     min_eq_left (by linarith[u.2])
 lemma foldTime_mem {x : ℝ} (u : x ∈ initialInterval 2) : foldTime x ∈ parameterInterval := by

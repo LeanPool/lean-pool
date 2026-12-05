@@ -26,9 +26,11 @@ variable {X Y Z S : Type}
  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
 variable (f:X→Y)(n:X→S→L[ℝ] Ambient Y)(b:X→ℝ)
+/-- Ambient perturbation defined by `embed (f w.2) + (b w.2*b w.2) • n w.2 w.1`. -/
 def ambientPerturbation (w : S×X) := embed (f w.2) + (b w.2*b w.2) • n w.2 w.1
 
 def perturbation (w : S×X) : Y := retract (h := ⟨f w.2⟩) (ambientPerturbation f n b w)
+/-- Perturbed map defined by `perturbation f n b (s, x)`. -/
 def perturbedMap (s : S) (x : X) : Y := perturbation f n b (s, x)
 
 section
@@ -40,6 +42,10 @@ omit [TopologicalSpace X] [SmoothRetract X] [FiniteDimensional ℝ S]
 lemma perturbation_apply (s : S) (x : X) : perturbation f n b (s, x) = perturbedMap f n b s x := rfl
 
 end
+/--
+The regular perturbation with `smoothMap`, `smoothPerturbation`, `smoothCutoff`,
+`smoothRetraction`, `spansTangent`.
+-/
 structure RegularPerturbation (s : S) (x : X) : Prop where
  smoothMap : SmoothAt f x
  smoothPerturbation : SmoothAt n x
@@ -52,9 +58,9 @@ variable {f n b} {s : S} {x : X} {K : Set X}
 
 section
 omit [TopologicalSpace X] [SmoothRetract X] [FiniteDimensional ℝ S]
-@[simp] lemma ambientPerturbation_of_cutoff_zero (f:X→Y)(n:X→S→L[ℝ] Ambient Y)(s:S)(h:b x=0):
+@[simp] lemma ambientPerturbation_of_cutoff_zero (f:X→Y)(n:X→S→L[ℝ] Ambient Y)(s:S)(h:b x = 0):
     ambientPerturbation f n b (s, x) = embed (f x) := by simp [ambientPerturbation, h]
-lemma perturbedMap_of_cutoff_zero (f:X→Y)(n:X→S→L[ℝ] Ambient Y)(s:S)(h:b x=0):
+lemma perturbedMap_of_cutoff_zero (f:X→Y)(n:X→S→L[ℝ] Ambient Y)(s:S)(h:b x = 0):
     perturbedMap f n b s x = f x := by simp [perturbedMap, perturbation, h]
 
 end
@@ -158,7 +164,7 @@ lemma RegularPerturbation.turn (p : RegularPerturbation f n b s x)
  have u := p.smoothPerturbation
  have a : SmoothAt B x := c.mul c
  let H := differential (retract (X := Y)) (ambientPerturbation f n b (s, x))
- let l : ℝ → S := fun r => s+r • d
+ let l : ℝ → S := fun r => s + r • d
  have e : l 0 = s := by simp [l]
  have m :∀ r, ambientPerturbation f n b (l r, x) = ambientPerturbation f n b (s, x)
    := by intro; simp[ambientPerturbation, l, h]

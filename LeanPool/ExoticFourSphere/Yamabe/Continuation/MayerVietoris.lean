@@ -29,11 +29,13 @@ variable {X : Type} [TopologicalSpace X]
 
 @[expose] public section
 
+/-- The cover with `left`, `right`, `union`. -/
 structure Cover (u v : Set X) : Prop where
   left : IsOpen u
   right : IsOpen v
   union : u ∪ v = univ
 
+/-- Incl defined by `⟨_, continuous_subtype_val⟩`. -/
 def incl (u : Set X) : C(u, X) := ⟨_, continuous_subtype_val⟩
 
 variable (u v : Set X)
@@ -192,11 +194,12 @@ private theorem short (c : Cover u v) : RationalComplex.ShortExact (f u v) (g u 
     · rintro ⟨a, rfl⟩
       exact (pull_L' ..).trans (pull_R' ..).symm
 
+/-- The `δ` construction is `(short c).δ`. -/
 public def δ (c : Cover u v) : H ↥(u ∩ v) →ₗ[ℚ] H X :=
   (short c).δ
 
 public theorem on_δ (c : Cover u v) {k : ℤ} {x : H ↥(u ∩ v)}
-    (hx : (cochainComplex _).ClassHasDegree k x) : (cochainComplex X).ClassHasDegree (k+1) (c.δ
+    (hx : (cochainComplex _).ClassHasDegree k x) : (cochainComplex X).ClassHasDegree (k + 1) (c.δ
       x) :=
   (short c).maps_classHasDegree hx
 

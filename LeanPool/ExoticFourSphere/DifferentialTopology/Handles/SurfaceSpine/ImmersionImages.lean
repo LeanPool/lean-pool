@@ -46,8 +46,8 @@ lemma ExtendsArcs.immersionAt
     ∃ V ∈ 𝓝 t, ExtendsArcs U N (f '' V) := by
  obtain ⟨δ, d, e⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (o.mem_nhds v)
  let a := t-δ; let b := t+δ
- have l : a<t := sub_lt_self _ d
- have r : t<b := lt_add_of_pos_right _ d
+ have l : a < t := sub_lt_self _ d
+ have r : t < b := lt_add_of_pos_right _ d
  let h := (AffineMap.lineMap (k := ℝ) a b)
  have ha := l.trans r
  have k : h '' parameterInterval = closedBall t δ := by

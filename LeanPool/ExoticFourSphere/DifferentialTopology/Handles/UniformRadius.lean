@@ -24,7 +24,9 @@ variable {V Y : Set complexTwoSpace} {I : Type} {G : TowerFamily I V} {d : G.Ter
   ambientSelfMap} {l : StageType}
 variable (g : CrossingResolution G d Y)
 
+/-- The subset of `b` satisfying `(g.charts b).firstParam.1 = j`. -/
 def incidentCrossings (j : G.Terminal) : Set (G.Crossing d) := {b|(g.charts b).firstParam.1 = j}
+/-- Center defined by `(g.charts b).firstParam.2`. -/
 def center (b : G.Crossing d) : ℂ := (g.charts b).firstParam.2
 
 lemma inj (j : G.Terminal) : InjOn g.center (g.incidentCrossings j) := by
@@ -35,11 +37,12 @@ lemma inj (j : G.Terminal) : InjOn g.center (g.incidentCrossings j) := by
    exact Subtype.ext ((g.charts b).surjectiveDifferential.symm.trans (t.symm ▸ (g.charts
      a).surjectiveDifferential))
 
-def aperture {r : ℝ} (y : 0<r) (b : G.Crossing d) : ScaledDisk := ⟨g.center b, r, y⟩
+/-- Aperture defined by `⟨g.center b, r, y⟩`. -/
+def aperture {r : ℝ} (y : 0 < r) (b : G.Crossing d) : ScaledDisk := ⟨g.center b, r, y⟩
 
 /-- A common radius for compatible handle sites around the prescribed punctures. -/
 structure CompatibleSurfaces (l : StageType) (r : ℝ) (T : G.Terminal → HandleSites) : Prop where
-    pos : 0<r
+    pos : 0 < r
     sites :∀ j, (T j).sites = g.aperture pos '' g.incidentCrossings j
     chartRadius :∀ b, ∀ z : ℂ, ‖z‖<r → (z, 0) ∈ (g.charts b).domain
     transferSupport :∀ b, ∀ M ⊆ G.cappedSupport d, IsOpen (g.regions b\M) →
@@ -48,7 +51,7 @@ structure CompatibleSurfaces (l : StageType) (r : ℝ) (T : G.Terminal → Handl
         b).firstDiskMap ∘ radialScaling r) ∧ h.interiorSupport ⊆ g.regions b\M
 
 lemma exists_sites [Finite I] (m : G.TerminalDisks d) (j : G.Terminal) :
-   ∀ᶠr in 𝓝[>] (0:ℝ),∀e:0<r,∃T:HandleSites,T.sites=g.aperture e '' g.incidentCrossings j:=by
+   ∀ᶠr in 𝓝[>] (0:ℝ),∀e:0 < r,∃T:HandleSites,T.sites = g.aperture e '' g.incidentCrossings j:=by
  have w : MapsTo g.center (g.incidentCrossings j) (ball 0 1) := by
     intro b h
     exact mem_ball_zero_iff.mpr (m.edges _ (g.charts b).first_mem (by

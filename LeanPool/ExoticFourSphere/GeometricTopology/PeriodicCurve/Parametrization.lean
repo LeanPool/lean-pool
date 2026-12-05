@@ -23,9 +23,11 @@ noncomputable section
 namespace GeometricTopology
 
 local notation "J" => Icc (0:ℝ) 1
+/-- The same angle condition `s = t ∨ s = 0 ∧ t = 1 ∨ s = 1 ∧ t = 0`. -/
 def SameAngle (s t : ℝ) : Prop :=
   s = t ∨ s = 0 ∧ t = 1 ∨ s = 1 ∧ t = 0
 
+/-- The periodic curve with `cont`. -/
 structure PeriodicCurve {X : Type}[TopologicalSpace X] (f : ℝ → X) : Prop where
  cont : ContinuousOn f J
  eq_iff {s t} : s ∈ J → t ∈ J → (f s = f t ↔ SameAngle s t)
@@ -50,7 +52,9 @@ theorem continuous_of_comp {j : X → Y} (p : ContinuousOn (fun t => j (f t)) J)
       (continuousOn_iff_continuous_domRestrict.mp p)
 
 -- Retracing f with new tied markings; need not injective.
+/-- Parameter defined by `(a.surj x).choose`. -/
 def parameter (x : X) : ℝ := (a.surj x).choose
+/-- Pushforward defined by `m (a.parameter x)`. -/
 def push (m : ℝ → Y) (x : X) : Y := m (a.parameter x)
 omit [TopologicalSpace Y] [T2Space X] [T2Space Y] in
 lemma push_apply (m : ℝ → Y) (e : m 0 = m 1) {t} (i : t ∈ J) : a.push m (f t) = m t := by
@@ -107,10 +111,11 @@ lemma circleAt_eq_fourierCharacter (t : ℝ) : TorusCompression.circleAt t = cir
 @[fun_prop] theorem continuous_fourierCharacter : Continuous circleParam :=
   continuous_iff_continuousAt.mpr fun x => (smoothAt_circleParam x).continuousAt
 
+/-- The increasing lift with `cont`, `mono`, `add_one`. -/
 structure IncreasingLift (h : ℝ → ℝ) : Prop where
   cont : ContinuousOn h J
   mono : StrictMonoOn h J
-  add_one : h 1 = h 0+1
+  add_one : h 1 = h 0 + 1
 
 namespace IncreasingLift
 variable {m : ℝ → ℝ} (a : IncreasingLift m)
@@ -129,11 +134,11 @@ theorem periodicCurve_complexCircle : PeriodicCurve (fun r => circleParam (m r))
    have v := i.monotoneOn lo k k.1; have w := i.monotoneOn k hi k.2
    have p := a.add_one
    constructor
-   · rcases lt_trichotomy |m s-m t| 1 with h|h|h
+   · rcases lt_trichotomy |m s - m t| 1 with h|h|h
      · exact fun p => Or.inl (i.injOn l k ((circleParam_eq_of_close h).mp p))
      · intro _
        refine Or.inr ?_
-       by_cases e : 0 ≤ m s-m t
+       by_cases e : 0 ≤ m s - m t
        · rw [abs_of_nonneg e] at h
          exact Or.inr ⟨i.injOn l hi (by linarith), i.injOn k lo (by linarith)⟩
        rw [abs_of_nonpos (le_of_not_ge e)] at h
@@ -162,7 +167,7 @@ theorem periodicCurve_squareBoundary : PeriodicCurve (fun r => TorusCompression.
 
 end IncreasingLift
 
-lemma increasingLift_add (k : ℝ) : IncreasingLift (fun t => k+t) :=
+lemma increasingLift_add (k : ℝ) : IncreasingLift (fun t => k + t) :=
     ⟨by fun_prop, (strictMono_id.const_add k).strictMonoOn _, by ring⟩
 
 end GeometricTopology

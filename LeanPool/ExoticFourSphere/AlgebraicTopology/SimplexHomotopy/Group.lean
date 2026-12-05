@@ -38,8 +38,8 @@ lemma missing_unique {f g} {i} (l : i < k) (e : p.R f) (u : p.R g)
     · rw [Function.update_of_ne (Ne.symm v)]
       exact (b j t v).symm
 lemma insertBlock_congr (x y : ℕ → Y) {o n} (f g : ℕ → Y)
-    (F : ∀ i <k,¬ InBlock o n i → x i = y i) (G : ∀ i <n, f i = g i) : p.R (insertBlock x o n f) ↔ p.R
-    (insertBlock y o n g) := by
+    (F : ∀ i < k, ¬ InBlock o n i → x i = y i) (G : ∀ i < n, f i = g i) :
+    p.R (insertBlock x o n f) ↔ p.R (insertBlock y o n g) := by
   apply p.congr
   intro i t
   by_cases l : InBlock o n i
@@ -49,17 +49,20 @@ lemma into_o {o m} (v f g : ℕ → Y) (l : ∀ i < m, f i = g i) : p.R (insertB
     (insertBlock v o m g) := insertBlock_congr p v v f g (fun _ _ _ => rfl) l
 -- three-block operation at every legal offset. no assumption other beyond k.
 variable (o : ℕ) (h : o + 3 ≤ k)
+/-- Triple values defined by `if i = 0 then x else if i = 1 then y else z`. -/
 def tripleValues (x y z : Y) (i : ℕ) : Y := if i = 0 then x else if i = 1 then y else z
 lemma trio_pick (x y z : Y) (v : ℕ → Y) : insertBlock v o 3
     (tripleValues x y z) o = x ∧ insertBlock v o 3 (tripleValues x y z)
-    (o+1) = y ∧ insertBlock v o 3 (tripleValues x y z) (o+2) = z := by
+    (o + 1) = y ∧ insertBlock v o 3 (tripleValues x y z) (o + 2) = z := by
  -- type equality rfl issue
  refine ⟨into_d v _ (o:=o) (i:=0) (by decide),?_,?_⟩ <;> erw [into_d] <;> (first | rfl | decide)
+/-- Abbreviation for `insertBlock p.zero o 3 (tripleValues x y z)`. -/
 abbrev tripleBlock (x y z : Y) := insertBlock p.zero o 3 (tripleValues x y z)
+/-- Triple relation defined by `p.R (p.tripleBlock o x y z)`. -/
 def TripleRelation (x y z) := p.R (p.tripleBlock o x y z)
 -- rewrite
 lemma update_middle {x y z : Y} (y' : Y) : Function.update (p.tripleBlock o x y z)
-    (o+1) y'= p.tripleBlock o x y' z := by
+    (o + 1) y'= p.tripleBlock o x y' z := by
   funext i
   by_cases w : i = o + 1
   · subst i
@@ -93,9 +96,10 @@ lemma update_first {x y z : Y} (x' : Y) : Function.update
 include h
 lemma exists_unique_middle (x z : Y) : ∃! y, TripleRelation p o x y z := by
  -- binder inside ExistsUnique, simp
- have l:= p.fill (p.tripleBlock o x p.z z) (o+1) (by omega); simpa only [update_middle p
+ have l:= p.fill (p.tripleBlock o x p.z z) (o + 1) (by omega); simpa only [update_middle p
    o,TripleRelation] using l
 
+/-- Sum defined by `(exists_unique_middle p o h x z).exists.choose`. -/
 def sum (x z : Y) : Y := (exists_unique_middle p o h x z).exists.choose
 lemma sum_s (x z : Y) : TripleRelation p o x (p.sum o h x z) z :=
     (exists_unique_middle p o h x z).exists.choose_spec
@@ -105,7 +109,7 @@ lemma neg_exists (x : Y) : ∃ y, sum p o h y x = p.z := by
  obtain ⟨y, l⟩ := (p.fill (p.tripleBlock o p.z p.z x) o (by omega)).exists; rw [update_first p
    o] at l; exact ⟨y, (triple_iff_sum_eq p o h _ _ _).1 l⟩
 lemma u_left (x : Y) : sum p o h p.z x = x := by
- apply (triple_iff_sum_eq p o h p.z x x).mp; apply (p.congr _).1 (p.adjacent_equal (o+1) (by
+ apply (triple_iff_sum_eq p o h p.z x x).mp; apply (p.congr _).1 (p.adjacent_equal (o + 1) (by
    omega) x); intro i t; unfold tripleBlock insertBlock tripleValues zero; split_ifs <;> (try
    rfl) <;> unfold InBlock at * <;> omega
 lemma u_right (x : Y) : sum p o h x p.z = x := by
@@ -134,7 +138,7 @@ lemma fourFace_missing (v : ℕ → Y) (q : ℕ) (t : q < 3) (a b c d e f : Y) (
  let b' := fourFaceArray p a b c d e f; have sym' {i j} (p : i ≤ 3) (q : j ≤ 3) : b' i j
    = b' j i := by interval_cases i <;> interval_cases j <;> rfl
  -- rfl
- have eqv (i) (t : i≤3): p.R (insertedRow p b' v 3 q o i)↔ FourFaceRelation p o v q a b c d e f
+ have eqv (i) (t : i ≤ 3): p.R (insertedRow p b' v 3 q o i)↔ FourFaceRelation p o v q a b c d e f
    i:= p.into_o _ _ _ (fun j h=> by interval_cases i <;> interval_cases j <;> rfl
  )
  exact (eqv i l).1 (p.relation_insert_adjacent b' v 3 q o (fun i a j b =>

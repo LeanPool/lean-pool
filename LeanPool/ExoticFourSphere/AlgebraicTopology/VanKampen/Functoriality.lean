@@ -35,12 +35,17 @@ lemma cast_based {x y w : X} (l : Arrow x y) (p : Arrow y y) (h : w = y) :
 
 lemma mapBasedLoops_comp (f : C(X, Y)) (g : C(Y, U)) (l : Arrow y (f x)) (k : Arrow u (g y)) :
     (mapBasedLoops g k).comp (mapBasedLoops f l) = mapBasedLoops (g.comp f) (k ▷ l.map g) := by
-  ext x; apply toPathClass_injective u; simp [Path.Homotopic.Quotient.map_comp]
+  ext x
+  apply toPathClass_injective u
+  simp [Path.Homotopic.Quotient.map_comp, map_trans, map_rev, rev_trans]
 
 lemma mapBasedLoops_congr (f g : C(X, Y)) (h : f = g) (l : Arrow y (f x)) (k : Arrow y (g x))
     (a : k = l.cast rfl (h ▸ rfl)) : mapBasedLoops f l = mapBasedLoops g k := by
-  subst h; simp at a; rw [a]
+  subst h
+  have hk : k = l := by simpa using a
+  rw [hk]
 
+/-- Map loops defined by `mapBasedLoops f (Path.Homotopic.Quotient.refl (f x))`. -/
 def mapLoops (f : C(X, Y)) (x : X) := mapBasedLoops f (Path.Homotopic.Quotient.refl (f x))
 
 lemma mapLoops_comp_based (f : C(X, Y)) (g : C(Y, U)) (l : Arrow y (f x)) :
@@ -60,6 +65,7 @@ lemma map_comp_eq_id (f : C(X, Y)) (g : C(Y, X)) (h : ∀ x, g (f x) = x) (p : A
     ext t
     exact (h (P t)).symm
 
+/-- Abbreviation for `⟨f, f.continuous⟩`. -/
 abbrev continuousMapOfHomeomorph {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : X ≃ₜ Y) : C(X,Y) :=
   ⟨f, f.continuous⟩

@@ -18,7 +18,7 @@ noncomputable section
 namespace Analysis.Sard
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-lemma exists_smooth_inverse_chart {g : E→F} {x} (c : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ g y)
+lemma exists_smooth_inverse_chart {g : E → F} {x} (c : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ g y)
     (J : Bijective (fderiv ℝ g x)) : ∃ f : OpenPartialHomeomorph E F, (f:E→F)=g ∧ x∈ f.source ∧
     ∀ᶠ y in 𝓝 (g x), ContDiffAt ℝ ∞ (f.symm) y := by
   let := FiniteDimensional.completeSpace ℝ E
@@ -42,6 +42,7 @@ lemma exists_smooth_inverse_chart {g : E→F} {x} (c : ∀ᶠ y in 𝓝 x, ContD
   · rw[w]; exact m.symm ▸ (h.differentiableAt (by simp)).hasFDerivAt
   exact h
 
+/-- Abbreviation for `↥(LinearMap.ker A.toLinearMap)`. -/
 abbrev Kernel (A : E →L[ℝ] ℝ) := ↥(LinearMap.ker A.toLinearMap)
 omit [FiniteDimensional ℝ E] in
 lemma surjective_of_ne_zero {A : E →L[ℝ] ℝ} (p : A ≠ 0) : Surjective A := by
@@ -55,34 +56,35 @@ lemma finrank_kernel_add_one {A : E →L[ℝ] ℝ} (p : A ≠ 0) : finrank ℝ
  simpa [add_comm, Kernel] using T
 lemma finrank_kernel_lt {A : E →L[ℝ] ℝ} (p : A ≠ 0) : finrank ℝ (Kernel A) < finrank ℝ E := by
  have T := finrank_kernel_add_one p; omega
-lemma exists_equiv_prod_kernel (A : E →L[ℝ] ℝ) (p : A≠0) : ∃ f : E ≃L[ℝ] ℝ × Kernel A, ∀ x,
-    (f x).1=A x := by
+lemma exists_equiv_prod_kernel (A : E →L[ℝ] ℝ) (p : A ≠ 0) : ∃ f : E ≃L[ℝ] ℝ × Kernel A, ∀ x,
+    (f x).1 = A x := by
  let K := Kernel A
  obtain ⟨p0,j⟩ := LinearMap.exists_extend (LinearMap.id : K →ₗ[ℝ] K)
  let Q := A.toLinearMap.prod p0
  have a := finrank_kernel_add_one p
  have r : Bijective Q := by
    suffices J : Injective Q from ⟨J, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-     (by rw[finrank_prod (M := ℝ)]; simp; change finrank ℝ E = _
+     (by rw[finrank_prod (M := ℝ)]; simp only [finrank_self]; change finrank ℝ E = _
      + finrank ℝ (Kernel A); omega)).mp J⟩
    intro x y h
-   let m : K := ⟨x-y, by rw [LinearMap.mem_ker, map_sub, show A.toLinearMap x
+   let m : K := ⟨x - y, by rw [LinearMap.mem_ker, map_sub, show A.toLinearMap x
      = A.toLinearMap y from congrArg Prod.fst h, sub_self]⟩
    have w : m = 0 := by
      rw[← LinearMap.id_apply (R := ℝ) m, ← j]
-     change p0 (x-y) = _
+     change p0 (x - y) = _
      rw[map_sub, show p0 x = p0 y from congrArg Prod.snd h, sub_self]
    exact sub_eq_zero.mp (congrArg Subtype.val w)
  exact ⟨(LinearEquiv.ofBijective Q r).toContinuousLinearEquiv, fun _ => rfl⟩
 structure SubmersionChart (f : E → ℝ) (x : E) where
+ /-- Chart of `SubmersionChart`, of type `OpenPartialHomeomorph E (ℝ× Kernel (fderiv ℝ f x))`. -/
  chart : OpenPartialHomeomorph E (ℝ× Kernel (fderiv ℝ f x))
  mem_source : x ∈ chart.source
  smooth_near : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ (chart:E→ℝ× Kernel _) y
  smooth_inverse_near : ∀ᶠ y in 𝓝 (chart x), ContDiffAt ℝ ∞ (chart.symm:_→_) y
  fst_eq : ∀ y, (chart y).1 = f y
 
-lemma exists_submersionChart {f : E →ℝ} {x} (j : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ f y)
-    (p : fderiv ℝ f x ≠0) : Nonempty (SubmersionChart f x) := by
+lemma exists_submersionChart {f : E → ℝ} {x} (j : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ f y)
+    (p : fderiv ℝ f x ≠ 0) : Nonempty (SubmersionChart f x) := by
  obtain ⟨A, W⟩ := exists_equiv_prod_kernel (fderiv ℝ f x) p
  let r : E → ℝ× Kernel (fderiv ℝ f x) := fun y => (f y, (A y).2)
  have R : ∀ᶠ y in 𝓝 x, ContDiffAt ℝ ∞ r y := j.mono fun y k=> k.prodMk (A.contDiff.contDiffAt.snd)

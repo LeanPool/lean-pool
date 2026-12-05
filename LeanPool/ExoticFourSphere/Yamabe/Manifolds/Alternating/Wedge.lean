@@ -184,7 +184,7 @@ namespace Alternating
 lemma toGraded_wedge (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n) :
     toGraded (wedge B a b) = GradedForm.wedge B (toGraded a) (toGraded b) := by
   funext k
-  by_cases h : k = m+n
+  by_cases h : k = m + n
   · subst h; rw [toGraded_same]; rfl
   · rw [toGraded_ne _ h, GradedForm.wedge_ne _ _ _ h]
 
@@ -356,7 +356,7 @@ lemma contract_wedge (x : E) (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E 
     (b : Alternating E V (n + 1)) :
     contract x (wedge B a b :) =
       castDegree (Nat.succ_add m n).symm (wedge B (contract x a) b) +
-      (-1:ℝ)^(m+1) • wedge B a (contract x b) := by
+      (-1:ℝ)^(m + 1) • wedge B a (contract x b) := by
   apply ext_toGraded
   simp only [toGraded_contract, toGraded_wedge, toGraded_add, toGraded_castDegree,
     toGraded_smul, GradedForm.contract_wedge,
@@ -382,7 +382,7 @@ lemma norm_toGraded_le (a : Alternating E V n) (k : ℕ) : ‖toGraded a k‖ �
     exact norm_nonneg _
 
 lemma norm_wedge_le (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b : Alternating E V n) :
-    ‖wedge B a b‖ ≤ 2^(m+n) * ‖B‖ * ‖a‖ * ‖b‖ :=
+    ‖wedge B a b‖ ≤ 2^(m + n) * ‖B‖ * ‖a‖ * ‖b‖ :=
   GradedForm.norm_wedge_le B (toGraded a) (toGraded b)
     (fun i _ => norm_toGraded_le a i) (fun i _ => norm_toGraded_le b i)
 
@@ -390,7 +390,7 @@ lemma norm_wedge_le (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b :
 
 /-- Wedge onto a fixed first factor. -/
 @[expose] def wedgeInRight (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) :
-    Alternating E V n →L[ℝ] Alternating E W (m+n) :=
+    Alternating E V n →L[ℝ] Alternating E W (m + n) :=
   LinearMap.mkContinuous
     { toFun := wedge B a
       map_add' := wedge_add_right B a
@@ -399,16 +399,16 @@ lemma norm_wedge_le (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b :
 
 /-- Wedge both factors. -/
 @[expose] def wedgeL (B : U →L[ℝ] V →L[ℝ] W) :
-    Alternating E U m →L[ℝ] Alternating E V n →L[ℝ] Alternating E W (m+n) :=
+    Alternating E U m →L[ℝ] Alternating E V n →L[ℝ] Alternating E W (m + n) :=
   LinearMap.mkContinuous
     { toFun := wedgeInRight B
       map_add' := fun a a' => ContinuousLinearMap.ext (wedge_add_left B a a')
       map_smul' := fun c a => ContinuousLinearMap.ext (wedge_smul_left B c a) }
-    (2^(m+n) * ‖B‖) (fun a =>
+    (2^(m + n) * ‖B‖) (fun a =>
       (wedgeInRight B a).opNorm_le_bound (by positivity) (norm_wedge_le B a))
 
 lemma norm_wedgeL_le (B : U →L[ℝ] V →L[ℝ] W) :
-    ‖wedgeL (E := E) (m := m) (n := n) B‖ ≤ 2^(m+n) * ‖B‖ := by
+    ‖wedgeL (E := E) (m := m) (n := n) B‖ ≤ 2^(m + n) * ‖B‖ := by
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
   intro a
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
@@ -417,7 +417,7 @@ lemma norm_wedgeL_le (B : U →L[ℝ] V →L[ℝ] W) :
 /-- The wedge pairing also varies linearly and continuously with the coefficient pairing. -/
 @[expose] def wedgeLL :
     (U →L[ℝ] V →L[ℝ] W) →L[ℝ] Alternating E U m →L[ℝ] Alternating E V n →L[ℝ] Alternating E W
-      (m+n) :=
+      (m + n) :=
   LinearMap.mkContinuous
     { toFun := wedgeL
       map_add' := by
@@ -430,7 +430,7 @@ lemma norm_wedgeL_le (B : U →L[ℝ] V →L[ℝ] W) :
 
 /-- Wedge onto a fixed second factor. -/
 @[expose] def wedgeInLeft (B : U →L[ℝ] V →L[ℝ] W) (b : Alternating E V n) :
-    Alternating E U m →L[ℝ] Alternating E W (m+n) :=
+    Alternating E U m →L[ℝ] Alternating E W (m + n) :=
   (wedgeL (E := E) (m := m) (n := n) B).flip b
 
 variable (B : U →L[ℝ] V →L[ℝ] W)

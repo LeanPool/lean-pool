@@ -23,6 +23,7 @@ namespace Yamabe.TorusCap
 open Manifolds Set DiskBundle
 open scoped Real
 
+/-- The tube identities with `continuous_rd`. -/
 structure TubeIdentities : Prop where
   la_val {n} {w} (hw : Inside w) : LocalDiffeomorphismAt n val w
   diff_loopA (t v) : diff CoreTorus.loopA t v = (v,0)

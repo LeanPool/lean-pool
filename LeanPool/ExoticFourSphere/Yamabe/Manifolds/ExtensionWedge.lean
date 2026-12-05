@@ -49,7 +49,7 @@ lemma cone_unique (hv : ∀ i ∈ I, 0 < i v) : UniqueDiffOn ℝ (cone I x) := b
   apply uniqueDiffOn_convex cone_convex
   refine ⟨x + v, mem_interior_iff_mem_nhds.mpr ?_⟩
   exact I.eventually_all.mpr fun i hi =>
-    i.continuous.continuousAt (Ici_mem_nhds (show i x < i (x+v) by simpa using hv i hi))
+    i.continuous.continuousAt (Ici_mem_nhds (show i x < i (x + v) by simpa using hv i hi))
 
 lemma cut_wedge (hs : IsWedgeAt s x) :
     ∃ I : Finset (E →L[ℝ] ℝ), ∃ v : E, (∀ i ∈ I, 0 < i v) ∧ ∃ r : ℝ, 0 < r ∧
@@ -141,7 +141,7 @@ theorem halfspace (L : E →L[ℝ] ℝ) {a : ℝ} (hx : a ≤ L x) :
       (by simp) (fun _ _ _ => hv)
   · apply of_mem
     exact Filter.Eventually.of_forall fun y =>
-      hx.trans (le_of_not_gt fun hy => h ⟨x-y, by simpa using hy⟩)
+      hx.trans (le_of_not_gt fun hy => h ⟨x - y, by simpa using hy⟩)
 
 theorem prod {s' : Set F} {x' : F} (hs : IsWedgeAt s x) (hs' : IsWedgeAt s' x') :
     IsWedgeAt (s ×ˢ s') (x,x') := by

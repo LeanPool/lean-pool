@@ -267,6 +267,7 @@ Now the augmented operators are literally isomorphic via `exchange`.
 In particular Q is good and has the same index.
 -/
 
+/-- The extra used in `EulerDegree`, with type `X →L[ℝ] V`. -/
 def extra (Q : OperatorPair H X (Y × V)) : X →L[ℝ] V :=
   .comp (.snd ..) Q.D
 

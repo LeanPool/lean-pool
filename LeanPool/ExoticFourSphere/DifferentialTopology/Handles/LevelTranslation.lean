@@ -127,6 +127,7 @@ lemma exists_relative_shift (s : ∀ x, SmoothAt f x) (k : IsCompact K)
  · exact (continuousAt_snd.eventually (d.filter_mono (nhds_le_nhdsSet t))).mono
       fun z y => by simp [u, y]
 
+/-- The level change is `(f (u z) - f z.2, z.2)`. -/
 def levelChange (f : X → ℝ) (u : ℝ × X → X) (z : ℝ × X) :=
    (f (u z) - f z.2, z.2)
 lemma LocalLevelShift.initial_levelChange (a : LocalLevelShift f u x) :

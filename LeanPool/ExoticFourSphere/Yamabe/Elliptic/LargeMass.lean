@@ -101,12 +101,12 @@ private theorem diff_mode (n : ι → ℤ) (v : V) (z : T) :
 private theorem sobolev_mode (m : ℕ) [HighOrder m] (h : FirstOrder P₀ Q₀ D σ)
     (A : (F →L[ℝ] V) →L[ℝ] W) (he : ∀ u z, D u z = A (diff u z))
     (n : ι → ℤ) (v : V) :
-    sobolevOperator m P₀ Q₀ D (synH (m+1) (Modes.single n v)) =
+    sobolevOperator m P₀ Q₀ D (synH (m + 1) (Modes.single n v)) =
       synH m (Modes.single (-n) (principal A (casFreq n) v)) := by
   apply HilbertSections.ext
   intro z
   rw [h.sobolevOperator_apply Bundle.regular_one Bundle.regular_one, synH_single, he,
-    funext (synH_single (m+1) n v), diff_mode, map_smul, principal_apply]
+    funext (synH_single (m + 1) n v), diff_mode, map_smul, principal_apply]
 
 /-- The second-order composition acts diagonally; use the symbol bound. -/
 private theorem frozen (m : ℕ) [HighOrder m] (h : FirstOrder P₀ Q₀ D σ) (h'
@@ -116,14 +116,14 @@ private theorem frozen (m : ℕ) [HighOrder m] (h : FirstOrder P₀ Q₀ D σ) (
     (hs : ∀ (t : ℝ) η, 0 ≤ t → (0 < t ∨ η ≠ 0) →
       ∀ v, t • v = principal A' η (principal A η v) → v = 0) :
     Uniform ((P₀).lower _ _) (second m P₀ Q₀ D D') := by
-  refine fourier_uniform (synH (ι := ι) (V := V) (m+2)) (synH m) (by push_cast; rfl)
+  refine fourier_uniform (synH (ι := ι) (V := V) (m + 2)) (synH m) (by push_cast; rfl)
     (principal A) (principal A') hs casFreq norm_casFreq _ _ ?_
   intro t n v
   rw [add_apply, smul_apply,
       second, ContinuousLinearMap.comp_apply,
-      sobolev_mode (m+1) h A he, sobolev_mode m h' A' he', neg_neg, casFreq_neg, map_neg,
+      sobolev_mode (m + 1) h A he, sobolev_mode m h' A' he', neg_neg, casFreq_neg, map_neg,
       neg_apply, sub_eq_add_neg, map_add, map_add, map_smul, map_smul]
-  suffices (P₀).lower (m+2) m (synH (m+2) (Modes.single n v)) =
+  suffices (P₀).lower (m + 2) m (synH (m + 2) (Modes.single n v)) =
       synH m (Modes.single n v) by rw [this]
   exact HilbertSections.ext fun z => by rw [(P₀).lower_apply Bundle.regular_one (by omega),
     synH_single, synH_single]
@@ -155,7 +155,7 @@ private theorem local_solve (m : ℕ) [HighOrder m]
     continuousOn_univ.mp <|
       (hd'.sobolevOperator_smooth (m := m) Bundle.regular_one
         Bundle.regular_one).continuousOn.clm_comp
-        (hd.sobolevOperator_smooth (m := m+1) Bundle.regular_one Bundle.regular_one).continuousOn
+        (hd.sobolevOperator_smooth (m := m + 1) Bundle.regular_one Bundle.regular_one).continuousOn
   have hf : Uniform (p.lower _ _) (L 0) := by
     refine frozen m (hd.op trivial) (hd'.op trivial) A A' hd0 hd0' ?_
     intro t η ht hn v hv
@@ -186,8 +186,8 @@ omit [Boundaryless X] in
 through `lower`. -/
 private theorem comm (m : ℕ) [HighOrder m] (h : FirstOrder P Q D σ)
     (hP : P.Regular ⊤) (hQ : Q.Regular ⊤) (hf : Smooth ⊤ f) :
-    ∃ B : P.SobolevSections m →L[ℝ] Q.SobolevSections m, ∀ u : P.SobolevSections (m+1),
-      sobolevOperator m P Q D (cut (m+1) P f u) =
+    ∃ B : P.SobolevSections m →L[ℝ] Q.SobolevSections m, ∀ u : P.SobolevSections (m + 1),
+      sobolevOperator m P Q D (cut (m + 1) P f u) =
         cut m Q f (sobolevOperator m P Q D u) + B (P.lower _ _ u) := by
   let g := fun x => symbolBilinear (σ x) (diff f x)
   have hg : (P.hom Q).SmoothSection ⊤ g := by
@@ -200,7 +200,7 @@ private theorem comm (m : ℕ) [HighOrder m] (h : FirstOrder P Q D σ)
   rw [HilbertSections.val_add, Pi.add_apply, cut_apply m hQ hf,
       P.mapSobolev_apply hP hQ (hg.sob (hP.hom hQ)), P.lower_apply hP (by omega),
       h.sobolevOperator_apply hP hQ, h.sobolevOperator_apply hP hQ]
-  have he : (cut (m+1) P f u).val = f • u.val := funext (cut_apply (m+1) hP hf u)
+  have he : (cut (m + 1) P f u).val = f • u.val := funext (cut_apply (m + 1) hP hf u)
   rw [he, h.leibniz ((hf x).of_le le_top) (u.property.smoothSection hP (high_one _) x)]
   rw [show g x (u x) = _ from h.symbolBilinear_apply x (diff f x) (u x)]
 
@@ -209,13 +209,13 @@ omit [Boundaryless X] in
 private theorem comm_second (m : ℕ) [HighOrder m]
     (h : FirstOrder P Q D σ) (h' : FirstOrder Q P D' σ') (hP : P.Regular ⊤) (hQ : Q.Regular ⊤)
     (hf : Smooth ⊤ f) :
-    ∃ C : P.SobolevSections (m+1) →L[ℝ] P.SobolevSections m, ∀ u : P.SobolevSections (m+2),
-      second m P Q D D' (cut (m+2) P f u) =
+    ∃ C : P.SobolevSections (m + 1) →L[ℝ] P.SobolevSections m, ∀ u : P.SobolevSections (m + 2),
+      second m P Q D D' (cut (m + 2) P f u) =
         cut m P f (second m P Q D D' u) + C (P.lower _ _ u) := by
-  obtain ⟨B, hB⟩ := comm (m+1) h hP hQ hf
+  obtain ⟨B, hB⟩ := comm (m + 1) h hP hQ hf
   obtain ⟨B', hB'⟩ := comm m h' hQ hP hf
   refine ⟨B'.comp (sobolevOperator m P Q D) + (sobolevOperator m Q P D').comp B, fun u => ?_⟩
-  have he : Q.lower (m+1) m (sobolevOperator (m+1) P Q D u) =
+  have he : Q.lower (m + 1) m (sobolevOperator (m + 1) P Q D u) =
       sobolevOperator m P Q D (P.lower _ _ u) := by
     apply HilbertSections.ext
     intro x
@@ -230,7 +230,7 @@ theorem patch (m : ℕ) [HighOrder m]
     (hs : ∀ x ξ v (t : ℝ), 0 ≤ t → (0 < t ∨ ξ ≠ 0) →
       t • v = σ' x ξ (σ x ξ v) → v = 0) :
     ∀ᶠ t : ℝ in atTop, Function.Surjective
-      ⇑(t • P.lower (m+2) m + second m P Q D D') := by
+      ⇑(t • P.lower (m + 2) m + second m P Q D D') := by
   choose U hU hsolve using local_solve m h h' hP hQ hs
   obtain ⟨ρ, hρ, hsub⟩ := partitionOfUnity ⊤ U (fun x => ⟨x, hU x⟩)
   have fin := ρ.locallyFinite.finite_nonempty_of_compact
@@ -251,7 +251,7 @@ theorem patch (m : ℕ) [HighOrder m]
   rw [← sum_one]
   refine Approx.sum _ _ fun x => ?_
   obtain ⟨C, hC⟩ := comm_second m h h' hP hQ (hρ x)
-  refine (hsolve x).cutoff _ (cut (m+2) P (ρ x)) ?_ ?_ C hC
+  refine (hsolve x).cutoff _ (cut (m + 2) P (ρ x)) ?_ ?_ C hC
   · intro a b hab
     apply HilbertSections.ext
     intro y
@@ -262,7 +262,7 @@ theorem patch (m : ℕ) [HighOrder m]
   · intro u
     apply HilbertSections.ext
     intro y
-    rw [P.lower_apply hP (by omega), cut_apply (m+2) hP (hρ x),
+    rw [P.lower_apply hP (by omega), cut_apply (m + 2) hP (hρ x),
         cut_apply m hP (hρ x), P.lower_apply hP (by omega)]
 
 end
@@ -300,7 +300,7 @@ theorem main (m : ℕ) [HighOrder m]
     (hs : ∀ x ξ v (t : ℝ), 0 ≤ t → (0 < t ∨ ξ ≠ 0) →
       t • v = σ' x ξ (σ x ξ v) → v = 0) :
     ∀ᶠ t : ℝ in atTop, Function.Surjective
-      ⇑(t • P.lower (m+2) m + (sobolevOperator m Q P D').comp (sobolevOperator (m+1) P Q D)) :=
+      ⇑(t • P.lower (m + 2) m + (sobolevOperator m Q P D').comp (sobolevOperator (m + 1) P Q D)) :=
   patch m h h' hP hQ hs
 
 end
@@ -419,7 +419,7 @@ public theorem mass_surjective (m : ℕ) [HighOrder m]
     (hs : ∀ x ξ v (t : ℝ), 0 ≤ t → (0 < t ∨ ξ ≠ 0) →
       t • v = σ' x ξ (σ x ξ v) → v = 0) :
     ∀ᶠ t : ℝ in atTop, Function.Surjective
-      ⇑(t • P.lower (m+2) m + (sobolevOperator m Q P D').comp (sobolevOperator (m+1) P Q D)) :=
+      ⇑(t • P.lower (m + 2) m + (sobolevOperator m Q P D').comp (sobolevOperator (m + 1) P Q D)) :=
   LargeMass.main m h h' hP hQ hs
 
 end

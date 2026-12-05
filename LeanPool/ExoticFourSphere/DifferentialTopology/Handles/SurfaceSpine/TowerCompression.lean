@@ -61,7 +61,7 @@ lemma preconnected_support (u : x.Admissible) : IsPreconnected x.support := by
 variable {p : TorusParametrization}
 
 lemma preconnected_collarFootprint : IsPreconnected TowerModel.collarFootprint := by
- have h : 1<Module.rank ℝ ℂ := by simp
+ have h : 1 < Module.rank ℝ ℂ := by simp
  exact (isPreconnected_sphere h 0 1).prod isPreconnected_closedBall
 
 lemma boundary_subset_roots (m : AgreesOnCollar p x.attachingBoundary.chart) :
@@ -88,12 +88,12 @@ lemma inessentialNeighborhood_ball (m : AgreesOnCollar p x.attachingBoundary.cha
       inter_eq_self_of_subset_right (boundary_subset_roots m)]
    exact x.attachingBoundary.isPreconnected_image
 
- let g : ℝ×complexTwoSpace → complexTwoSpace := fun z => scaleNormal (1-z.1) z.2
+ let g : ℝ×complexTwoSpace → complexTwoSpace := fun z => scaleNormal (1 - z.1) z.2
  have u : MapsTo g (timeInterval ×ˢ TowerModel.collarFootprint) TowerModel.collarFootprint := by
     rintro ⟨t, y⟩ ⟨h, d, e⟩
     refine ⟨d, mem_closedBall_zero_iff.mpr ?_⟩
-    change ‖(1-t) • y.2‖ ≤ _
-    rw[norm_smul_of_nonneg (by linarith[h.2] : 0 ≤ 1-t)]
+    change ‖(1 - t) • y.2‖ ≤ _
+    rw[norm_smul_of_nonneg (by linarith[h.2] : 0 ≤ 1 - t)]
     exact (mul_le_of_le_one_left (norm_nonneg _) (by linarith[h.1])).trans
       (mem_closedBall_zero_iff.mp e)
  refine HasInessentialNeighborhood.of_homotopic_image (s := p ∘ scaleNormal 0)
@@ -109,6 +109,7 @@ lemma inessentialNeighborhood_ball (m : AgreesOnCollar p x.attachingBoundary.cha
 def CompressibleRelativeTo (Z A : Set complexTwoSpace) : Prop :=
    ∀ M ⊆ Z, M.Finite → ∃ S, Compression A S ∧ HasGraphNeighborhood S ∧ M ⊆ S
 
+/-- Abbreviation for `(t.outgoingBoundary i).support`. -/
 abbrev outgoingCircle (t : FramedSurface) (i : t.Outlet) := (t.outgoingBoundary i).support
 
 def SurfaceCompression : Prop :=

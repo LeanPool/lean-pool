@@ -45,9 +45,11 @@ variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {j : ℕ}
 
-private lemma continuous_of_wrap {X : Type*} [TopologicalSpace X]
+omit [Fintype ι] in
+private lemma continuous_of_wrap [Finite ι] {X : Type*} [TopologicalSpace X]
     {f : T ι → X} (hc : Continuous (f ∘ torusQuotient)) :
     Continuous f := by
+  let := Fintype.ofFinite ι
   refine continuous_iff_continuousAt.mpr fun x => ?_
   have c : ContinuousAt (fun y => torusLog x + torusLog (y - x)) x :=
     continuousAt_const.add
@@ -59,8 +61,10 @@ private lemma continuous_of_wrap {X : Type*} [TopologicalSpace X]
 private def jac (f : T ι → E) (x : T ι) :=
   fderiv ℝ (fun z => f (x + torusQuotient z)) 0
 
-private lemma jac_wrap (f : T ι → E) (y : ι → ℝ) :
+omit [Fintype ι] in
+private lemma jac_wrap [Finite ι] (f : T ι → E) (y : ι → ℝ) :
     jac f (torusQuotient y) = fderiv ℝ (f ∘ torusQuotient) y := by
+  let := Fintype.ofFinite ι
   simpa [jac, ← torusQuotient_add, Function.comp_def] using
     (fderiv_comp_add_left (𝕜 := ℝ) (x := 0) (f := f ∘ torusQuotient) y)
 
@@ -70,14 +74,17 @@ private lemma smooth_jac {f : T ι → E}
   rw [show jac f ∘ torusQuotient = _ from funext (jac_wrap f)]
   exact h.fderiv_right le_rfl
 
-private lemma hasJac_wrap {f : T ι → E}
+omit [Fintype ι] in
+private lemma hasJac_wrap [Finite ι] {f : T ι → E}
     (h : Differentiable ℝ (f ∘ torusQuotient)) (y) :
     HasFDerivAt (f ∘ torusQuotient) (jac f (torusQuotient y)) y :=
   jac_wrap f y ▸ (h y).hasFDerivAt
 
-private lemma hasJac {f : T ι → E}
+omit [Fintype ι] in
+private lemma hasJac [Finite ι] {f : T ι → E}
     (h : Differentiable ℝ (f ∘ torusQuotient)) (x) :
     HasFDerivAt (fun z => f (x + torusQuotient z)) (jac f x) 0 := by
+  let := Fintype.ofFinite ι
   suffices DifferentiableAt ℝ (fun z => f (x + torusQuotient z)) 0 from this.hasFDerivAt
   obtain ⟨y, rfl⟩ := torusQuotient_surjective x
   simp_rw [← torusQuotient_add]
@@ -144,7 +151,7 @@ private lemma smooth_weight
     (hF : ContDiff ℝ (j + 1) (F ∘ torusQuotient)) (hχ : ContDiff ℝ (j + 1) (χ ∘ torusQuotient))
     (i : ι) (k : κ) :
     ContDiff ℝ j (weight F χ i k ∘ torusQuotient) := by
-  have hpd := (contDiff_apply ℝ ℝ k).comp (smooth_pd hF i)
+  have hpd := (contDiff_apply ℝ (fun _ : κ => ℝ) k).comp (smooth_pd hF i)
   exact (hχ.of_le (by simp)).mul hpd
 
 omit [DecidableEq κ] [Fintype ι] in

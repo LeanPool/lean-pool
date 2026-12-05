@@ -33,6 +33,7 @@ venues.{u, v} Y F
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {n : ℕ}
 
+/-- The contract given by `fun z => Alternating.contract (1, 0) (ω z)`. -/
 abbrev contract (ω : Form (ℝ × Y) V (n + 1)) : Form (ℝ × Y) V n :=
   fun z => Alternating.contract (1, 0) (ω z)
 
@@ -103,6 +104,7 @@ lemma rate_reg {ω : Form (ℝ × Y) V n}
   | succ n =>
     exact (h₁.add (exteriorDerivative_reg (contract_reg h) hs)).congr fun z hz => cartan h hs hz
 
+/-- Abbreviation for `s ×ˢ univ`. -/
 abbrev slab (s : Set ℝ) : Set (ℝ × Y) := s ×ˢ univ
 
 variable {r : Set ℝ} {ω : Form (ℝ × Y) V n} {t : ℝ}
@@ -131,6 +133,7 @@ lemma rate_deriv (h : (forms 1 n).SmoothSectionOn 1 ω (slab r)) (hr : UniqueDif
   rw [leafTargetOn_selfModel, diffWithin_left ht hr (mem_univ y) hcc] at hd
   exact hd.hasDerivWithinAt
 
+/-- Abbreviation for `pullForm (Prod.mk t) ω`. -/
 abbrev part (ω : Form (ℝ × Y) V n) (t : ℝ) : Form Y V n := pullForm (Prod.mk t) ω
 
 omit [FiniteDimensional ℝ F] [MeasurableSpace Y] [T2Space Y] [SecondCountableTopology Y]

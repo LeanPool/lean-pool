@@ -42,8 +42,10 @@ variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
 /-- Metric detections of size. `ε` will always be positive. -/
 def largeFibers (f : X → Z) (ε : ℝ) := {z | ∃ x y, f x = z ∧ f y = z ∧ ε ≤ dist x y}
 
+/-- The subset of `z` satisfying `∃ x y, f x = z ∧ f y = z ∧ x ≠ y`. -/
 def nonsingletonFibers (f : X → Z) := {z | ∃ x y, f x = z ∧ f y = z ∧ x ≠ y}
 
+/-- The condition `∀ ε > 0, (largeFibers f ε).Finite`. -/
 def HasNullFibers (f : X → Z) := ∀ ε > 0, (largeFibers f ε).Finite
 
 omit [MetricSpace Z] in
@@ -53,7 +55,7 @@ lemma big_sub {ε : ℝ} (h : 0 < ε) : largeFibers f ε ⊆ nonsingletonFibers 
 
 omit [MetricSpace Z] in
 theorem HasNullFibers.countable (p : HasNullFibers f) : (nonsingletonFibers f).Countable := by
-  refine Set.Countable.mono ?_ (countable_iUnion (fun n : ℕ => (p (1 / (n+1)) (by
+  refine Set.Countable.mono ?_ (countable_iUnion (fun n : ℕ => (p (1 / (n + 1)) (by
     positivity)).countable))
   rintro z ⟨x, y, a, b, e⟩
   obtain ⟨n, h⟩ := exists_nat_one_div_lt (dist_pos.mpr e)
@@ -61,6 +63,7 @@ theorem HasNullFibers.countable (p : HasNullFibers f) : (nonsingletonFibers f).C
 
 /-- One of the two functions from the balls to the coordinator ball. -/
 structure QuotientWithNullFibers (bX : Set X) (bZ : Set Z) where
+  /-- Q of `QuotientWithNullFibers`, of type `X → Z`. -/
   q : X → Z
   surj : Surjective q
   cont : Continuous q
@@ -70,8 +73,11 @@ structure QuotientWithNullFibers (bX : Set X) (bZ : Set Z) where
   nowhereDense : IsNowhereDense (nonsingletonFibers q)
 
 structure QuotientComparison (bX : Set X) (bY : Set Y) (bZ : Set Z) where
+  /-- Left of `QuotientComparison`, of type `QuotientWithNullFibers bX bZ`. -/
   left : QuotientWithNullFibers bX bZ
+  /-- Right of `QuotientComparison`, of type `QuotientWithNullFibers bY bZ`. -/
   right : QuotientWithNullFibers bY bZ
+  /-- Fixed set of `QuotientComparison`, of type `Set Z`. -/
   fixedSet : Set Z
   inside : bZ ⊆ fixedSet
   fixed_closed : IsClosed fixedSet
@@ -81,6 +87,10 @@ structure QuotientComparison (bX : Set X) (bY : Set Y) (bZ : Set Z) where
     z ∉ closure (nonsingletonFibers right.q)
   separateRight (z : Z) : z ∉ fixedSet → z ∈ nonsingletonFibers right.q →
     z ∉ closure (nonsingletonFibers left.q)
+  /--
+  Fixed graph of `QuotientComparison`, of type
+  `CompactGraph (left.q ⁻¹' fixedSet) (right.q ⁻¹' fixedSet)`.
+  -/
   fixedGraph : CompactGraph (left.q ⁻¹' fixedSet) (right.q ⁻¹' fixedSet)
   commutes (x : X) (y : Y) : fixedGraph.rel x y → left.q x = right.q y
 
@@ -91,6 +101,7 @@ namespace QuotientComparison
 def corresponds (x : X) (y : Y) :=
     p.fixedGraph.rel x y ∨ (p.left.q x ∉ p.fixedSet ∧ p.left.q x = p.right.q y)
 
+/-- The subset of `z : X × Y` satisfying `p.corresponds z.1 z.2`. -/
 abbrev graph := {z : X × Y | p.corresponds z.1 z.2}
 
 def reverse : QuotientComparison bY bX bZ where
@@ -127,15 +138,19 @@ theorem graph_closed : IsClosed p.graph := by
       (isOpen_interior.isClosed_compl.preimage (p.left.cont.comp continuous_fst)))
   ext ⟨x, y⟩
   constructor
-  · rintro (a|⟨b, e⟩); exact Or.inl a; exact Or.inr ⟨e, fun h => b (interior_subset h)⟩
-  rintro (f|⟨d, k⟩); exact Or.inl f
-  by_cases h : p.left.q x ∈ p.fixedSet
-  · obtain ⟨w, a⟩ := p.fixedGraph.source_iff.mpr h
-    rcases eq_or_ne y w with rfl|e; exact Or.inl a
-    exact False.elim (disjoint_left.mp p.regular_frontier_right (show p.left.q x ∈ frontier
-      p.fixedSet from ⟨subset_closure h, k⟩)
-      ⟨y, w, Eq.symm (show p.left.q x = _ from d), (p.commutes x w a).symm, e⟩)
-  exact Or.inr ⟨h, d⟩
+  · rintro (a | ⟨b, e⟩)
+    · exact Or.inl a
+    · exact Or.inr ⟨e, fun h => b (interior_subset h)⟩
+  rintro (f | ⟨d, k⟩)
+  · exact Or.inl f
+  · by_cases h : p.left.q x ∈ p.fixedSet
+    · obtain ⟨w, a⟩ := p.fixedGraph.source_iff.mpr h
+      rcases eq_or_ne y w with rfl | e
+      · exact Or.inl a
+      · exact False.elim (disjoint_left.mp p.regular_frontier_right
+          (show p.left.q x ∈ frontier p.fixedSet from ⟨subset_closure h, k⟩)
+          ⟨y, w, Eq.symm (show p.left.q x = _ from d), (p.commutes x w a).symm, e⟩)
+    · exact Or.inr ⟨h, d⟩
 
 lemma surjective_left (x : X) : ∃ y, p.corresponds x y := by
   by_cases h : p.left.q x ∈ p.fixedSet

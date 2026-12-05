@@ -133,6 +133,10 @@ lemma PairwiseDisjoint.propagationCover (a : G.PairwiseDisjoint) :
 
 variable {d : G.Terminal → ambientSelfMap}
 
+/--
+The capped member is
+`(G i).tower.extendedSupport (fun j => d ⟨i, j⟩ '' zeroSlice closedUnitDisk)`.
+-/
 def cappedMember (d : G.Terminal → ambientSelfMap) (i : I) : Set complexTwoSpace :=
     (G i).tower.extendedSupport (fun j => d ⟨i, j⟩ '' zeroSlice closedUnitDisk)
 

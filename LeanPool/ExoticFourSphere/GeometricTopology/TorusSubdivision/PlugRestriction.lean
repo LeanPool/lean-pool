@@ -26,8 +26,17 @@ noncomputable section
 structure PluggedBand (f : AttachingRegion → Prop) (g : SubdivisionCell)
     (F : Set CompactifiedSpace) (p : HeightInterval)
     (i : p.closedInterval ⊆ g.subdivision.heightUnion) where
+  /--
+  Perforated band of `PluggedBand`, of type
+  `PerforatedBand g.region g.profile f p (i.trans g.subdivision.intervals_subset)`.
+  -/
   perforatedBand : PerforatedBand g.region g.profile f p (i.trans g.subdivision.intervals_subset)
+  /-- The template of `PluggedBand`, with type `PlugTemplate perforatedBand.tori i`. -/
   template (i : perforatedBand.Index) : PlugTemplate perforatedBand.tori i
+  /--
+  Placements of `PluggedBand`, of type
+  `PlugTemplate.DisjointPlacements template p (g.previousHeights F)`.
+  -/
   placements : PlugTemplate.DisjointPlacements template p (g.previousHeights F)
 
 namespace PluggedBand
@@ -36,7 +45,12 @@ variable {f : AttachingRegion → Prop} {g : SubdivisionCell} {F S V : Set Compa
     {I : HeightInterval} {i : I.closedInterval ⊆ g.subdivision.heightUnion} (h
       : PluggedBand f g F I i)
 
+/-- Abbreviation for `g.chart.map '' (h.perforatedBand.tori.drilledTorus ×ˢ I.closedInterval)`. -/
 abbrev boundaryPiece := g.chart.map '' (h.perforatedBand.tori.drilledTorus ×ˢ I.closedInterval)
+/--
+Lifted placement defined by
+`CompactGraph.ofInjection h.perforatedBand.identification.dom_compact`.
+-/
 def liftedPlacement := CompactGraph.ofInjection h.perforatedBand.identification.dom_compact
   g.chart.map g.chart.isOpenEmbedding_map.continuous.continuousOn (show g.chart.map '' _
   = h.boundaryPiece from rfl) g.chart.isOpenEmbedding_map.injective.injOn
@@ -88,6 +102,7 @@ lemma connected_patch : IsConnected h.perforatedBand.patch ∧
       h.boundaryGraph.mem_target (h.identifies_parent_boundary a a _ I.low)⟩⟩
 omit r
 
+/-- Abbreviation for `h.placements.placement j`. -/
 abbrev placement (j : h.perforatedBand.Index) := h.placements.placement j
 
 def child (j : h.perforatedBand.Index) : SubdivisionCell := {
@@ -100,6 +115,7 @@ def child (j : h.perforatedBand.Index) : SubdivisionCell := {
   coordinateBall := (h.perforatedBand.childBall j).coordinateBall
   region_subset := h.perforatedBand.child_subset j }
 
+/-- Abbreviation for `g.chart.map '' (h.placement j).plugImage`. -/
 abbrev plugImage (j : h.perforatedBand.Index) := g.chart.map '' (h.placement j).plugImage
 
 theorem child_refinable (j : h.perforatedBand.Index) : f (h.child j).region :=

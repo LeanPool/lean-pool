@@ -25,6 +25,7 @@ variable {E F : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- The radial body with `continuousInjection`, `mem_iff`, `boundary_iff`, `closed`, `positive`. -/
 structure RadialBody (K : Set X) (i : X → E) (r : E → ℝ) : Prop where
   continuousInjection : ContinuousInjection i
   mem_iff : ∀ v, v ∈ range i ↔ r v ≤ 1
@@ -131,7 +132,7 @@ lemma transport_radialBody (a : ContinuousInjection j) (k : IsClosed L)
   (show RadialBody L j s from ⟨a, mem, rim, k, pos, rad⟩).compactRadialBody
 
 lemma radialBody_interval :
-    RadialBody {t : timeParameter | t = 0 ∨ t = 1} (fun t => 2*t.val-1) abs := by
+    RadialBody {t : timeParameter | t = 0 ∨ t = 1} (fun t => 2*t.val - 1) abs := by
   refine ⟨⟨by fun_prop, fun x y h => Subtype.ext ?_⟩,?_,?_,?_,?_,?_⟩
   · linarith
   · intro v
@@ -140,7 +141,7 @@ lemma radialBody_interval :
     · rintro ⟨t, rfl⟩; exact
         ⟨by have := t.prop.1; linarith, by have := t.prop.2; linarith⟩
     · rintro ⟨u, t⟩
-      exact ⟨⟨(v+1)/2, by constructor <;> linarith⟩, by dsimp; ring⟩
+      exact ⟨⟨(v + 1)/2, by constructor <;> linarith⟩, by dsimp; ring⟩
   · intro x
     simp only [mem_ofPred_eq,← Set.Icc.coe_eq_zero,← Set.Icc.coe_eq_one]
     grind

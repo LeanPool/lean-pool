@@ -23,11 +23,12 @@ variable {X Y : Type}
 
 namespace HeightTranslation
 
-def translateHeight (t : ℝ) (z : X× ℂ) : X× ℂ := (z.1, z.2+Complex.I*t)
+/-- Translate height defined by `(z.1, z.2 + Complex.I*t)`. -/
+def translateHeight (t : ℝ) (z : X× ℂ) : X× ℂ := (z.1, z.2 + Complex.I*t)
 omit [TopologicalSpace X] [SmoothRetract X] in
 @[simp] lemma translateHeight_zero (z : X× ℂ) : translateHeight 0 z = z := by simp[translateHeight]
 omit [SmoothRetract X] [TopologicalSpace X] in
-@[simp] lemma translateHeight_im (t : ℝ) (z : X× ℂ) : (translateHeight t z).2.im = z.2.im+t
+@[simp] lemma translateHeight_im (t : ℝ) (z : X× ℂ) : (translateHeight t z).2.im = z.2.im + t
   := by simp[translateHeight]
 omit [SmoothRetract X] in
 lemma translateHeight_near (z : X× ℂ) :
@@ -36,6 +37,7 @@ lemma translateHeight_near (z : X× ℂ) :
  exact (show Continuous (fun p : ℝ×(X× ℂ) => translateHeight p.1 p.2) by unfold translateHeight;
    fun_prop).continuousAt
 
+/-- The height chart with `localDiffeoAt`, `height_eq`, `intertwinesTranslations`. -/
 structure HeightChart (q : HeightTranslation) (f : X× ℂ → complexTwoSpace) (z : X× ℂ) : Prop where
    localDiffeoAt : LocalDiffeoAt f z
    height_eq:∀ᶠw in 𝓝 z,q.height (f w)=w.2.im
@@ -67,6 +69,10 @@ lemma HeightChart.congrNear (a:HeightChart q f z)(e:g=ᶠ[𝓝 z] f):HeightChart
  rw[t, u, h]
 
 variable {k : complexTwoSpace → X× ℂ}
+/--
+Conjugate translation defined by
+`⟨fun y => (k y).2.im, fun z => f (translateHeight z.1 (k z.2))⟩`.
+-/
 def conjugateTranslation (f : X× ℂ → complexTwoSpace) (k : complexTwoSpace → X× ℂ) :
     HeightTranslation :=
  ⟨fun y => (k y).2.im, fun z => f (translateHeight z.1 (k z.2))⟩
@@ -101,7 +107,7 @@ lemma conjugateTranslation_localTranslation (a : InverseGerms f k z) : LocalTran
    nth_rewrite 2 [←g]; exact b.continuousAt.tendsto
  filter_upwards[t.eventually a.leftInverseNear] with p h
  change k (f (translateHeight p.1 (k p.2))) = translateHeight _ _ at h
- change (k (f _)).2.im = (k p.2).2.im+p.1
+ change (k (f _)).2.im = (k p.2).2.im + p.1
  rw[h, translateHeight_im]
 
 lemma HeightChart.base (a : q.HeightChart f z) : LocalTranslation q (f z) := by
@@ -118,6 +124,7 @@ lemma exists_adapted_translation [Nonempty X] {K : Set (X× ℂ)}
  exact ⟨_, a, fun _ ⟨x, m, e⟩ => e▸(a x m).base, fun _ _ => Eventually.of_forall fun _ ⟨x, m, e⟩ =>
    e▸((a x m).height_eq.self_of_nhds.trans (u _ m))⟩
 
+/-- The preserves height with `height_eq`, `commutes`. -/
 structure PreservesHeight (g : X× ℂ → Y× ℂ) : Prop where
  height_eq :∀ z, (g z).2.im = z.2.im
  commutes :∀ t z, g (translateHeight t z) = translateHeight t (g z)

@@ -31,6 +31,7 @@ lemma relative_outlet_framing (i : C.Outlet) {a : unitCircle → unitCircle}
  exact EventuallyEq.comp_tendsto ((C.outletChart_on_circle i.2 i.1 a x).symm ▸ e x)
     (m.localDiffeoAt _ (circleInPlane_attachingCircle x)).smoothAt.continuousAt
 
+/-- The framed parametrization with `chart`, `agreesOn`, `twists`, `boundary`, `fixedElsewhere`. -/
 structure FramedParametrization
    (j t : C.ambientSurface × ℂ → complexTwoSpace)
    (A : Set C.Outlet) : Prop where

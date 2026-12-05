@@ -53,7 +53,7 @@ private theorem upgrade {x : X}
     (hg : P.SmoothBundleMapAt P 1 g x) (he : P.gauge P g A =ᶠ[𝓝 x] D) :
     P.SmoothBundleMapAt P n g x := by
   have hP1 : P.Regular 1 := hP.of_le le_top
-  have hPn : P.Regular (n+1) := hP.of_le le_top
+  have hPn : P.Regular (n + 1) := hP.of_le le_top
   have hs : {y | P.SmoothConnectionAt n A y ∧ P.SmoothConnectionAt n D y ∧
     P.SmoothBundleMapAt P 1 g y ∧ P.gauge P g A y = D y} ∈ 𝓝 x :=
     (hA.eventually (hPn x)).and ((hD.eventually (hPn x)).and
@@ -69,7 +69,6 @@ private theorem upgrade {x : X}
   have he' : EqOn D (P.gaugeWithin P g A s) s := by
     intro y hy
     rw [Bundle.gaugeWithin_of_mem_nhds (ho.mem_nhds hy), (hsub hy).2.2.2]
-
   let pt (C : Connection X G) (y : X) := P.parallelTransport C (fun t => γ (y,t))
   have hpt {C} (h : P.SmoothConnectionOn n C s) :
       SmoothWithin n (fun y => (P.frame x y)⁻¹ * pt C y) s x := by
@@ -80,7 +79,6 @@ private theorem upgrade {x : X}
     intro y hy
     dsimp only [pt]
     rw [Bundle.frame_pull, Bundle.frame_pull, h1 _ hx, h1 _ hy, h0 _ hx, h0 _ hy, hP.self, mul_one]
-
   refine Bundle.SmoothBundleMapWithin.smoothBundleMapAt ?_ (ho.mem_nhds hx)
   change SmoothWithin n (fun y => (P.frame x y)⁻¹ * g y * P.frame x y) s x
   have hc : SmoothWithin n (fun _ => g x) s x := smoothWithin_const

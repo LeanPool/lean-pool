@@ -21,34 +21,63 @@ namespace GeometricTopology.ModelTori
 
 open CubicalShelling
 
+/-- Abbreviation for `Plane×Plane`. -/
 abbrev planePair := Plane×Plane
+/-- Abbreviation for `planePair×Plane`. -/
 abbrev planeTriple := planePair×Plane
 
+/-- Segment ends defined by `negativeEnd ∪ positiveEnd`. -/
 def segmentEnds := negativeEnd ∪ positiveEnd
+/-- Open segment defined by `unitSegment \ segmentEnds`. -/
 def openSegment := unitSegment \ segmentEnds
+/-- Square defined by `unitSegment ×ⁿ unitSegment`. -/
 def square := unitSegment ×ⁿ unitSegment
+/-- Left edge defined by `negativeEnd ×ⁿ unitSegment`. -/
 def leftEdge := negativeEnd ×ⁿ unitSegment
+/-- Right edge defined by `positiveEnd ×ⁿ unitSegment`. -/
 def rightEdge := positiveEnd ×ⁿ unitSegment
+/-- Bottom edge defined by `unitSegment ×ⁿ negativeEnd`. -/
 def bottomEdge := unitSegment ×ⁿ negativeEnd
+/-- Top edge defined by `unitSegment ×ⁿ positiveEnd`. -/
 def topEdge := unitSegment ×ⁿ positiveEnd
+/-- Left vertices defined by `negativeEnd ×ⁿ segmentEnds`. -/
 def leftVertices := negativeEnd ×ⁿ segmentEnds
+/-- Right vertices defined by `positiveEnd ×ⁿ segmentEnds`. -/
 def rightVertices := positiveEnd ×ⁿ segmentEnds
+/-- Bottom vertices defined by `segmentEnds ×ⁿ negativeEnd`. -/
 def bottomVertices := segmentEnds ×ⁿ negativeEnd
+/-- Top vertices defined by `segmentEnds ×ⁿ positiveEnd`. -/
 def topVertices := segmentEnds ×ⁿ positiveEnd
+/-- Square boundary defined by `leftEdge ∪ rightEdge ∪ bottomEdge ∪ topEdge`. -/
 def squareBoundary := leftEdge ∪ rightEdge ∪ bottomEdge ∪ topEdge
 
+/--
+Seam defined by
+`rightEdge ×ⁿ rightEdge \ ((rightEdge\rightVertices) ×ⁿ (rightEdge\rightVertices))`.
+-/
 def seam := rightEdge ×ⁿ rightEdge \ ((rightEdge\rightVertices) ×ⁿ (rightEdge\rightVertices))
 
 def puncturedTorus := squareBoundary ×ⁿ squareBoundary \ ((rightEdge\rightVertices) ×ⁿ
   (rightEdge\rightVertices))
 
+/--
+First end face defined by
+`puncturedTorus \ (squareBoundary ×ⁿ (leftEdge\leftVertices)) ∪ square ×ⁿ`.
+-/
 def firstEndFace := puncturedTorus \ (squareBoundary ×ⁿ (leftEdge\leftVertices)) ∪ square ×ⁿ
   leftVertices
+/--
+Second end face defined by
+`puncturedTorus \ ((leftEdge\leftVertices) ×ⁿ squareBoundary) ∪ leftVertices`.
+-/
 def secondEndFace := puncturedTorus \ ((leftEdge\leftVertices) ×ⁿ squareBoundary) ∪ leftVertices
   ×ⁿ square
 
+/-- Vertical edge defined by `if east then rightEdge else leftEdge`. -/
 def verticalEdge (east : Bool) := if east then rightEdge else leftEdge
+/-- Lower vertex defined by `(if east then positiveEnd else negativeEnd) ×ⁿ negativeEnd`. -/
 def lowerVertex (east : Bool) := (if east then positiveEnd else negativeEnd) ×ⁿ negativeEnd
+/-- Upper vertex defined by `(if east then positiveEnd else negativeEnd) ×ⁿ positiveEnd`. -/
 def upperVertex (east : Bool) := (if east then positiveEnd else negativeEnd) ×ⁿ positiveEnd
 def edgeSlab (east : Bool) :=
     puncturedTorus ×ⁿ verticalEdge east ∪ square ×ⁿ leftEdge ×ⁿ lowerVertex east ∪ leftEdge ×ⁿ
@@ -201,7 +230,15 @@ theorem secondEndPair : BallPair 2 secondEndFace.s seam.s := by
  exact a.ballPair_of_eq secondEndFace seam (by decide +kernel) (by decide +kernel)
 
 -- meridian fillings; in (v,t), resp. (u,t)
+/--
+First seam defined by
+`leftEdge ×ⁿ bottomEdge \ ((leftEdge\leftVertices) ×ⁿ (bottomEdge\bottomVertices))`.
+-/
 def firstSeam := leftEdge ×ⁿ bottomEdge \ ((leftEdge\leftVertices) ×ⁿ (bottomEdge\bottomVertices))
+/--
+Second seam defined by
+`leftEdge ×ⁿ topEdge \ ((leftEdge\leftVertices) ×ⁿ (topEdge\topVertices))`.
+-/
 def secondSeam := leftEdge ×ⁿ topEdge \ ((leftEdge\leftVertices) ×ⁿ (topEdge\topVertices))
 def firstCutSurface := (squareBoundary ×ⁿ squareBoundary \ (squareBoundary ×ⁿ
   (topEdge\topVertices))) \ ((leftEdge\leftVertices) ×ⁿ (bottomEdge\bottomVertices)) ∪ square ×ⁿ

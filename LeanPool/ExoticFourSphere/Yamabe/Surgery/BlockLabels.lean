@@ -88,6 +88,7 @@ end Sector
 
 namespace Seam
 
+/-- The triple given by `match i.val with | 0 => x | 1 => y | _ => z`. -/
 def triple {α : Sort*} (x y z : α) (i : Fin 3) : α :=
   match i.val with
   | 0 => x
@@ -114,9 +115,11 @@ def twist : Seam → Fin 3 → ℤ :=
   six (triple 0 0 0) (triple 0 (-1) 1) (triple 0 0 0)
       (triple 1 0 (-1)) (triple 0 1 (-1)) (triple 1 (-1) 0)
 
+/-- The shifted given by `fun e j => e.block && decide (e.cuff = 2) && decide (j = 2)`. -/
 def shifted : Seam → Fin 3 → Bool :=
   fun e j => e.block && decide (e.cuff = 2) && decide (j = 2)
 
+/-- The shift given by `if shifted e j then 1/2 else 0`. -/
 noncomputable def shift (e : Seam) (j : Fin 3) : ℝ :=
   if shifted e j then 1/2 else 0
 
@@ -144,6 +147,7 @@ def second (s : Sector) : Seam := ⟨s.edge.block,s.cuff⟩
 def next (s : Sector) : Sector :=
   ⟨⟨s.edge.dst.block, s.edge.perm s.cuff⟩, s.edge.dst.cuff⟩
 
+/-- The prev given by `let e := Seam.source ⟨s.edge.block,s.cuff⟩ ⟨e,e.perm.symm s.edge.cuff⟩`. -/
 def prev (s : Sector) : Sector :=
   let e := Seam.source ⟨s.edge.block,s.cuff⟩
   ⟨e,e.perm.symm s.edge.cuff⟩

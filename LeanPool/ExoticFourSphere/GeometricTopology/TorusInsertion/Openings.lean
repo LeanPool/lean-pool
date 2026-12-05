@@ -25,6 +25,7 @@ open DifferentialTopology.Handles (HandleSites ScaledDisk TorusFactor puncturedT
 open scoped CircleHomeomorphism
 
 variable (C : HandleSites)
+/-- Abbreviation for `C.ambientSurface × SquareBoundary`. -/
 abbrev boundaryProduct := C.ambientSurface × SquareBoundary
 abbrev angleMaps := ↥C.sites → TorusFactor → DifferentialTopology.unitCircle →
   DifferentialTopology.unitCircle
@@ -33,11 +34,13 @@ variable {C} {δ ρ : ℝ}
 
 def baseChart (C : HandleSites) : ℂ × SquareBoundary → boundaryProduct C :=
     Prod.map C.planeInclusion id
+/-- The outer boundary is `(C.planeInclusion '' C.puncturedDisk) ×ˢ univ`. -/
 def outerBoundary (C : HandleSites) : Set (boundaryProduct C) :=
     (C.planeInclusion '' C.puncturedDisk) ×ˢ univ
 def insertionChart (p : C.sites) : modelSpace → boundaryProduct C :=
     Prod.map (C.torusInclusion p.val) id
 
+/-- Abbreviation for `puncturedTorus ×ˢ univ`. -/
 abbrev commonRegion : Set modelSpace := puncturedTorus ×ˢ univ
 
 lemma hike_thin {p t : C.sites} {x y : modelSpace} (u : x ∈ commonRegion) (v : y ∈ commonRegion)
@@ -97,6 +100,7 @@ lemma base_lip (R) : outerBoundary C ⊆ (attachingMaps s f R).boundarySet := by
  obtain ⟨i, g, z, h, rfl⟩ := mem_iUnion.mp u
  exact child_notMem_boundary s f h.le d
 
+/-- Local boundary defined by `(twistedAttachments s (f p)).boundarySet`. -/
 def localBoundary (p : C.sites) := (twistedAttachments s (f p)).boundarySet
 lemma boundary_subset (p) : localBoundary s f p ⊆ commonRegion := by
  rw[localBoundary, lip_ink]; exact sdiff_subset

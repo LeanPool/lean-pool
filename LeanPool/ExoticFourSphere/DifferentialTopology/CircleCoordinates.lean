@@ -22,6 +22,7 @@ open GeometricTopology.SmoothEmbedding
 noncomputable section
 namespace DifferentialTopology
 
+/-- Abbreviation for `unitSphere ℂ`. -/
 abbrev unitCircle := unitSphere ℂ
 
 open scoped Real
@@ -32,20 +33,20 @@ def circleParam (t : ℝ) : unitCircle := Real.fourierChar t
 variable {x y : ℝ}
 
 @[simp] lemma circleParam_zero : circleParam 0 = 1 := Real.fourierChar.map_zero_eq_one
-@[simp] lemma circleParam_add (x y : ℝ) : circleParam (x+y) = circleParam x * circleParam y :=
+@[simp] lemma circleParam_add (x y : ℝ) : circleParam (x + y) = circleParam x * circleParam y :=
   Real.fourierChar.map_add_eq_mul ..
 @[simp] lemma circleParam_neg (x : ℝ) : circleParam (-x) = (circleParam x)⁻¹ :=
   Real.fourierChar.map_neg_eq_inv x
 
-lemma circleParam_eq : circleParam x = circleParam y ↔ ∃ m : ℤ, x = y+m :=
+lemma circleParam_eq : circleParam x = circleParam y ↔ ∃ m : ℤ, x = y + m :=
  Circle.exp_eq_exp.trans <| by
    refine exists_congr (fun m : ℤ =>?_)
    rw [mul_comm (m : ℝ), ←mul_add, mul_right_inj' (show 2*π ≠ 0 from by positivity)]
 
 lemma circleParam_iff : circleParam x = circleParam y ↔ ∃ m :
-    ℤ, x-y = m := by simp_rw[circleParam_eq, sub_eq_iff_eq_add']
+    ℤ, x - y = m := by simp_rw[circleParam_eq, sub_eq_iff_eq_add']
 
-lemma circleParam_eq_of_close (h :|x-y|<1) : circleParam x = circleParam y ↔ x = y := by
+lemma circleParam_eq_of_close (h :|x - y|<1) : circleParam x = circleParam y ↔ x = y := by
  refine ⟨fun a =>?_, by rintro rfl; rfl⟩
  obtain ⟨m, e⟩ := circleParam_iff.mp a
  rw[e] at h
@@ -58,7 +59,7 @@ lemma circleParam_eq_of_close (h :|x-y|<1) : circleParam x = circleParam y ↔ x
 @[simp] lemma circleParam_one : circleParam 1 = 1 := by simpa only [Int.cast_one] using
   circleParam_int 1
 
-lemma circleParam_inj_Icc (p : y<x+1) : InjOn circleParam (Icc x y) := by
+lemma circleParam_inj_Icc (p : y < x + 1) : InjOn circleParam (Icc x y) := by
  intro _ a _ b; exact (circleParam_eq_of_close (abs_lt.mpr (by constructor<;>linarith [a.1, a.2,
    b.1, b.2]))).mp
 lemma circleParam_surj : Surjective circleParam := by
@@ -99,11 +100,11 @@ lemma localDiffeoAt_circleParam (t : ℝ) : LocalDiffeoAt circleParam t := by
  exact h.resolve_right (mul_ne_zero (unitSphere.ne _) (mul_ne_zero (Complex.ofReal_ne_zero.mpr
    (by positivity)) Complex.I_ne_zero))
 
-lemma circleParam_inj_Ico (x : ℝ) : InjOn circleParam (Ico x (x+1)) := by
+lemma circleParam_inj_Ico (x : ℝ) : InjOn circleParam (Ico x (x + 1)) := by
  intro _ a _ b; exact (circleParam_eq_of_close (abs_lt.mpr (by constructor<;>linarith [a.1, a.2,
    b.1, b.2]))).mp
 
-lemma circleParam_Ico (x : ℝ) (q : unitCircle) : ∃ t, t ∈ Ico x (x+1) ∧ circleParam t = q := by
+lemma circleParam_Ico (x : ℝ) (q : unitCircle) : ∃ t, t ∈ Ico x (x + 1) ∧ circleParam t = q := by
  obtain ⟨y, rfl⟩ := circleParam_surj q
  obtain ⟨m, w, _⟩ := existsUnique_sub_zsmul_mem_Ico zero_lt_one y x
  refine ⟨_, w, circleParam_iff.mpr ⟨-m,?_⟩⟩
@@ -112,7 +113,7 @@ lemma circleParam_Ico (x : ℝ) (q : unitCircle) : ∃ t, t ∈ Ico x (x+1) ∧ 
 
 /-- Angle in [a,a+1). -/
 def argumentLift (a : ℝ) (z : unitCircle) : ℝ := (circleParam_Ico a z).choose
-lemma argumentLift_mem (a : ℝ) (z : unitCircle) : argumentLift a z ∈ Ico a (a+1) :=
+lemma argumentLift_mem (a : ℝ) (z : unitCircle) : argumentLift a z ∈ Ico a (a + 1) :=
     (circleParam_Ico a z).choose_spec.1
 @[simp] lemma circleParam_argumentLift (a : ℝ) (z : unitCircle) : circleParam (argumentLift a z)
   = z := (circleParam_Ico a z).choose_spec.2
@@ -120,18 +121,18 @@ lemma argumentLift_mem (a : ℝ) (z : unitCircle) : argumentLift a z ∈ Ico a (
 lemma argumentLift_circleParam {a : ℝ} (w : x ∈ Ico a (a+1)) : argumentLift a (circleParam x) = x :=
  circleParam_inj_Ico a (argumentLift_mem ..) w (circleParam_argumentLift ..)
 
-lemma inverseGerms_circleParam {a : ℝ} (w : x ∈ Ioo a (a+1)) : InverseGerms circleParam
+lemma inverseGerms_circleParam {a : ℝ} (w : x ∈ Ioo a (a + 1)) : InverseGerms circleParam
     (argumentLift a) x := by
  obtain ⟨q, h⟩ := (localDiffeoAt_circleParam x).inverseGerms
  have e: argumentLift a =ᶠ[𝓝 (circleParam x)] q:=by
-    have d : q (circleParam x) ∈ Ioo a (a+1) := by rw[h.leftInverse_apply]; exact w
+    have d : q (circleParam x) ∈ Ioo a (a + 1) := by rw[h.leftInverse_apply]; exact w
     filter_upwards [h.rightInverseNear, h.inverseSmoothAt.continuousAt.eventually
       (isOpen_Ioo.mem_nhds d)] with v u p
     exact (congrArg (argumentLift a) u).symm.trans (argumentLift_circleParam ⟨p.1.le, p.2⟩)
  exact h.congrNear .rfl e
 
 lemma argumentLift_gt {a : ℝ} {z : unitCircle} (e : z ≠ circleParam a) :
-    argumentLift a z ∈ Ioo a (a+1) :=
+    argumentLift a z ∈ Ioo a (a + 1) :=
  ⟨(argumentLift_mem ..).1.lt_of_ne fun h => e (by rw[h, circleParam_argumentLift]),
    (argumentLift_mem ..).2⟩
 

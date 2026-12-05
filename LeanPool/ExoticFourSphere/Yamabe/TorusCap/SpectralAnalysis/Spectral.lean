@@ -32,7 +32,7 @@ section
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-lemma trace_smooth (u : Trace (gaugeOrder+1) E) : Smooth 1 u.eval := by
+lemma trace_smooth (u : Trace (gaugeOrder + 1) E) : Smooth 1 u.eval := by
   have hp : Smooth 1 (fun y : Tor3 => (u, y)) := smooth_const.prodMk smooth_id
   have h : 1 + 2 < gaugeOrder + 1 := by simp [gaugeOrder, Gauge.baseOrder_eq]
   exact (Trace.smooth_eval_joint (E := E) h).comp (f := fun y => (u, y)) hp

@@ -29,10 +29,10 @@ namespace Yamabe.Manifolds
 
 instance : Space UnitAddCircle where
   ambient := ℝ
-  embedding x y := circleLog (y-x)
+  embedding x y := circleLog (y - x)
   continuousAt_embedding x := by
-    exact (continuousAt_circleLog (x := x-x) (by simp)).comp
-      (f := fun y => y-x) (continuousAt_id.sub continuousAt_const)
+    exact (continuousAt_circleLog (x := x - x) (by simp)).comp
+      (f := fun y => y - x) (continuousAt_id.sub continuousAt_const)
   parameters := Unit
   parameter _ := ()
   continuous_parameter := continuous_const
@@ -41,21 +41,21 @@ instance : Unparameterized UnitAddCircle where
   leaf _ _ := rfl
 
 instance : Model UnitAddCircle ℝ where
-  coord x y := circleLog (y-x)
-  fromCoords x _ t := t+x
-  mark x y := if ‖y-x‖ < 1/2 then y else x
+  coord x y := circleLog (y - x)
+  fromCoords x _ t := t + x
+  mark x y := if ‖y - x‖ < 1/2 then y else x
 
 lemma coord_circle (x y : UnitAddCircle) :
-    coord x y = circleLog (y-x) := rfl
+    coord x y = circleLog (y - x) := rfl
 
 lemma inverseCoord_circle (x : UnitAddCircle) (t : ℝ) :
-    inverseCoord x t = t+x := rfl
+    inverseCoord x t = t + x := rfl
 
 lemma chartSource_circle (x : UnitAddCircle) :
     chartSource x = Metric.ball x (1/2) := by
   ext y
   rw [Metric.mem_ball, dist_eq_norm]
-  change ((if ‖y-x‖ < 1/2 then y else x) = y ↔ _)
+  change ((if ‖y - x‖ < 1/2 then y else x) = y ↔ _)
   split_ifs with h
   · exact iff_of_true rfl h
   · exact iff_of_false (by rintro rfl; simp at h) h
@@ -68,7 +68,7 @@ private lemma leafTarget_circle_aux (x y : UnitAddCircle) :
     simpa [coord_circle, Metric.mem_ball, dist_eq_norm] using ht
   · intro t ht
     have hs : |t| < 1/2 := by simpa [Metric.mem_ball] using ht
-    refine ⟨t+x, ⟨?_, rfl⟩, ?_⟩
+    refine ⟨t + x, ⟨?_, rfl⟩, ?_⟩
     · rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_right, ← abs_circleLog, circleLog_coe hs]
       exact hs
     · rw [coord_circle, add_sub_cancel_right, circleLog_coe hs]
@@ -106,14 +106,14 @@ lemma smoothWithin_coord_circle {x y : UnitAddCircle} {s} (h : ‖y - x‖ < 1 /
   apply smoothWithin_ctor
   filter_upwards [((continuous_id.sub continuous_const).norm.continuousAt (x := y)).eventually
     (gt_mem_nhds h)] with z hz
-  change ‖z-x‖ < 1/2 at hz
-  refine ⟨(continuousAt_circleLog hz).comp (f := fun t => t-x)
-    (continuousAt_id.sub continuousAt_const), fun t : ℝ => t + circleLog (z-x), ?_, ?_⟩
+  change ‖z - x‖ < 1/2 at hz
+  refine ⟨(continuousAt_circleLog hz).comp (f := fun t => t - x)
+    (continuousAt_id.sub continuousAt_const), fun t : ℝ => t + circleLog (z - x), ?_, ?_⟩
   · exact fun _ => contDiff_id.add contDiff_const
-  · have hw : ContinuousAt (fun w => ‖w-z‖ + ‖z-x‖) z :=
+  · have hw : ContinuousAt (fun w => ‖w - z‖ + ‖z - x‖) z :=
       ((continuous_id.sub continuous_const).norm.add continuous_const).continuousAt
     filter_upwards [hw.eventually (gt_mem_nhds (a := 1/2) (by simpa using hz))] with w h
-    change circleLog (w-z) + circleLog (z-x) = circleLog (w-x)
+    change circleLog (w - z) + circleLog (z - x) = circleLog (w - x)
     rw [← circleLog_add h, sub_add_sub_cancel]
 
 private lemma smoothWithin_chartInverse_circle (x : UnitAddCircle) (s y) :
@@ -125,7 +125,7 @@ private lemma smoothWithin_chartInverse_circle (x : UnitAddCircle) (s y) :
   · exact fun _ => contDiff_snd.sub contDiff_const
   · filter_upwards [continuousAt_snd.eventually (Metric.ball_mem_nhds _ (show 0 < (1
     : ℝ)/2 by norm_num))] with w hw
-    change w.2 - z.2 = circleLog (w.2+x-(z.2+x))
+    change w.2 - z.2 = circleLog (w.2 + x-(z.2 + x))
     rw [add_sub_add_right_eq_sub, ← AddCircle.coe_sub, circleLog_coe (by simpa [Metric.mem_ball,
       Real.dist_eq] using hw)]
 
@@ -144,7 +144,7 @@ instance : RegularModel UnitAddCircle n where
   isOpen x := by rw [chartSource_circle]; exact Metric.isOpen_ball
   leftInv x := by
     intro y _
-    change (circleLog (y-x) : UnitAddCircle) + x = y
+    change (circleLog (y - x) : UnitAddCircle) + x = y
     simp
   smoothOn_coord x y hy := smoothWithin_coord_circle (by simpa [chartSource_circle,
     Metric.mem_ball, dist_eq_norm] using hy)
@@ -157,7 +157,7 @@ instance : RegularModel UnitAddCircle n where
 variable {ι : Type*} [Fintype ι]
 
 lemma coord_torus (x y : UnitAddTorus ι) :
-    coord x y = torusLog (y-x) := rfl
+    coord x y = torusLog (y - x) := rfl
 
 lemma inverseCoord_torus (x : UnitAddTorus ι) (t : ι → ℝ) :
     inverseCoord x t = torusQuotient t + x := rfl

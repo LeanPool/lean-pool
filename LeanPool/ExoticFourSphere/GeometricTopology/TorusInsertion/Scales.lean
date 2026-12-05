@@ -28,6 +28,7 @@ open DifferentialTopology
 open DifferentialTopology.Handles (TorusFactor toComplex twoTorus diskInTorus puncturedTorus)
 open scoped CircleHomeomorphism
 
+/-- Valid scales defined by `0<δ ∧ 0<ρ ∧ ρ<δ ∧ 8*ρ<1`. -/
 def ValidScales (δ ρ : ℝ) := 0<δ ∧ 0<ρ ∧ ρ<δ ∧ 8*ρ<1
 lemma eventually_admissible {δ}(t:0<δ):∀ᶠρ in 𝓝[>] 0, ValidScales δ ρ:=by
  filter_upwards [self_mem_nhdsWithin, (nhdsWithin_le_nhds (s := Ioi 0)
@@ -35,6 +36,7 @@ lemma eventually_admissible {δ}(t:0<δ):∀ᶠρ in 𝓝[>] 0, ValidScales δ �
     (gt_mem_nhds (by norm_num : (0 : ℝ)<1/8)))] with ρ (b : 0<ρ) (c : ρ<δ) (d : ρ<1/8)
  exact ⟨t, b, c, by linarith⟩
 
+/-- Scale equiv defined by `.smulLeft (Units.mk0 v n)`. -/
 def scaleEquiv (v:ℝ)(n:v≠0):ℝ≃L[ℝ]ℝ:=.smulLeft (Units.mk0 v n)
 
 def parentScale : LinearContraction where
@@ -104,6 +106,7 @@ lemma slot_est {s : ValidScales δ ρ} {r : TorusFactor} {x z} (t :‖z‖ ≤ 1
      g.2) from Prod.ext e rfl).trans u.symm)).1
  exact ⟨fun w => by obtain ⟨z, j, m⟩ := w; exact c z (mem_ball_zero_iff.mp j).le m.symm, c⟩
 
+/-- Rotated coordinate defined by `toComplex (-(circlePoint y).2) (circlePoint y).1`. -/
 def rotatedCoordinate (y : SquareBoundary) : ℂ := toComplex (-(circlePoint y).2) (circlePoint y).1
 
 lemma leaves_out (s : ValidScales δ ρ) (r : TorusFactor) (x : SquareBoundary) {z : ℂ} (k :‖z‖ ≤ 1) :
@@ -132,6 +135,10 @@ lemma leaves_out (s : ValidScales δ ρ) (r : TorusFactor) (x : SquareBoundary) 
  field_simp
 
 variable (s : ValidScales δ ρ)
+/--
+Twisted child chart defined by
+`(scales s).localParametrization (some r) (planeRotation (q r (circleEquiv x)) z) x`.
+-/
 def twistedChildChart (q : TorusFactor → DifferentialTopology.unitCircle →
   DifferentialTopology.unitCircle) (r : TorusFactor) (x : SquareBoundary) (z : ℂ) : modelSpace :=
    (scales s).localParametrization (some r) (planeRotation (q r (circleEquiv x)) z) x
@@ -156,6 +163,10 @@ lemma twistedChart_unique {q r x z r' y w} (u :‖z‖ ≤ 1) (v :‖w‖ ≤ 1)
  obtain rfl := Option.some.inj e
  exact ⟨rfl, rfl, mul_left_cancel₀ (unitSphere.ne _) t⟩
 
+/--
+The subset of `g` satisfying
+`∃ x : SquareBoundary,∃ z : ℂ,‖z‖<1 ∧ twistedChildChart s q r x z = g`.
+-/
 def twistedInterior (q : TorusFactor → DifferentialTopology.unitCircle →
   DifferentialTopology.unitCircle) (r : TorusFactor) : Set modelSpace := {g|∃ x
   : SquareBoundary,∃ z : ℂ,‖z‖<1 ∧ twistedChildChart s q r x z = g}
@@ -179,7 +190,9 @@ lemma lip_ink (q) :
  rw [t, compl_union, compl_compl]
  exact (sdiff_eq _ _).symm
 
+/-- Abbreviation for `circleEquiv`. -/
 abbrev angleEquiv : SquareBoundary ≃ₜ DifferentialTopology.unitCircle:=circleEquiv
+/-- The angular rotation is `(angleEquiv.trans (Homeomorph.mulLeft w)).trans angleEquiv.symm`. -/
 def angularRotation (w : DifferentialTopology.unitCircle) : CircleHomeomorphism :=
     (angleEquiv.trans (Homeomorph.mulLeft w)).trans angleEquiv.symm
 @[fun_prop] lemma continuous_rotation : Continuous angularRotation :=

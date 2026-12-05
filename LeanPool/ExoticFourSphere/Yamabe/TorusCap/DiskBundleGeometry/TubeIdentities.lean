@@ -30,8 +30,9 @@ private lemma localDiffeomorphismAt_val {w : DiskBundle} (hw : Inside w) :
     LocalDiffeomorphismAt n val w := by
   have hn : {z : ℂ | ‖z‖ ≤ 1} ∈ 𝓝 w.1.1 :=
     continuous_norm.continuousAt (Iic_mem_nhds ((inside_iff _).mp hw))
-  exact (LocalDiffeomorphismAt.subtype_val (z := w.1) hn).prodMap (LocalDiffeomorphismAt.id (x
-    := w.2))
+  have diskEmbedding : LocalDiffeomorphismAt n ((↑) : {z : ℂ | ‖z‖ ≤ 1} → ℂ) w.1 :=
+    LocalDiffeomorphismAt.subtype_val hn
+  exact diskEmbedding.prodMap (LocalDiffeomorphismAt.id (x := w.2))
 
 private lemma continuous_rd : Continuous radius := continuous_fst.norm
 
@@ -137,7 +138,6 @@ private lemma diff_mark (p z v) :
     rfl
   rw [show diff (mark p) (q x) v = diff (mark p ∘ q) x v by
     rw [diff_comp (smooth_mark p).smoothAt hq.smoothAt, ContinuousLinearMap.comp_apply, dq]]
-
   let c (t : ℝ) := (t : UnitAddCircle)
   let L (i : Fin 3) : ℝ × (Fin 3 → ℝ) →L[ℝ] ℝ :=
     ContinuousLinearMap.proj i ∘L .snd ..
@@ -196,7 +196,7 @@ private lemma invLocalDiffeomorphismAt_revR (z) : LocalInverseAt n reverseRadius
     .of_forall reverseRadius_reverseRadius⟩
 
 private lemma diff_revR (z v) : diff reverseRadius z v = (-v.1,v.2) := by
-  let f := fun r : ℝ => 1-r
+  let f := fun r : ℝ => 1 - r
   have hf : Smooth 1 f := smooth_const.sub smooth_id
   change diff (fun t : ℝ × Tor3 => ((f ∘ Prod.fst) t, t.2)) z v = _
   rw [diff_prodMk (hf.comp smooth_fst).smoothAt smoothAt_snd, diff_comp hf.smoothAt smoothAt_fst,

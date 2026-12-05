@@ -19,11 +19,11 @@ namespace Descent
 variable {c : ProperQuotient X Y S}
 
 theorem descend_homeomorph (H : X ≃ₜ X) (p : ∀ x, c.f x ∈ S → H x = x) :
- ∃ J : Y≃ₜY, J ∘ c.f=c.f ∘ H := by
+ ∃ J : Y≃ₜY, J ∘ c.f = c.f ∘ H := by
  let F : C(X, Y) := ⟨_, c.proper.continuous⟩
  have a : IsQuotientMap (F : X → Y) := c.proper.isClosedMap.isQuotientMap c.proper.continuous
    c.surjective
- have v (D : X≃ₜX) (p : ∀ x, c.f x∈S→ D x=x) :
+ have v (D : X≃ₜX) (p : ∀ x, c.f x∈S→ D x = x) :
      ∃ L : C(Y, Y), (L : Y → Y) ∘ c.f = c.f ∘ D := by
    let G : C(X, Y) := ⟨c.f ∘ D, F.continuous.comp D.continuous⟩
    have m : FactorsThrough (G : X → Y) F := by
@@ -49,6 +49,10 @@ end Descent
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable (d : X ≃ₜ E) {l : Y → E} (land : IsOpenEmbedding l)
 
+/--
+The has cell neighborhood condition
+`∃ e : E → X, IsOpenEmbedding e ∧ K ⊆ range e ∧ range e ⊆ N`.
+-/
 def HasCellNeighborhood (_d : X ≃ₜ E) (K : Set X) (N : Set X) : Prop :=
  ∃ e : E → X, IsOpenEmbedding e ∧ K ⊆ range e ∧ range e ⊆ N
 variable (a : Y) (c : ProperQuotient X Y S) [T2Space Y]

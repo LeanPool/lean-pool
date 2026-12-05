@@ -32,18 +32,19 @@ variable {K}
 variable (f : k →+* K)
 def lin : k →ₛₗ[f] K := { f with map_smul' := fun x y => map_mul f x y }
 
+/-- Change coefficients defined by `mapRange.linearMap (lin f)`. -/
 def changeCoefficients (n) : (A.chain k).M n →ₛₗ[f] (A.chain K).M n := mapRange.linearMap (lin f)
 
 lemma changeCoefficients_basis (a : A.C n) : changeCoefficients A f n
     (basisVector a) = basisVector a := by
  change mapRange (lin f) ((lin f).map_zero) (single a 1) = single a _
  rw [mapRange_single]; exact congrArg _ f.map_one
-lemma changeCoefficients_comm (x : (A.chain k).M (n+1)) : (A.chain K).d
+lemma changeCoefficients_comm (x : (A.chain k).M (n + 1)) : (A.chain K).d
     (changeCoefficients A f _ x) = changeCoefficients A f _ ((A.chain k).d x) := by
- let p := (A.chain K).d.comp (changeCoefficients A f (n+1)); let q :=
+ let p := (A.chain K).d.comp (changeCoefficients A f (n + 1)); let q :=
    (changeCoefficients A f n).comp (A.chain k).d
  refine DFunLike.congr_fun (show p = q from ?_) x
- have J (a : A.C (n+1)) : p (basisVector a) = q (basisVector a) := by
+ have J (a : A.C (n + 1)) : p (basisVector a) = q (basisVector a) := by
    dsimp only [p, q]; rw [LinearMap.comp_apply, LinearMap.comp_apply, changeCoefficients_basis,
      d_basis, d_basis, map_sum]; simp [map_smulₛₗ, changeCoefficients_basis]
  apply lhom_ext; intro a r
@@ -73,11 +74,11 @@ lemma divisible_of_mod_zero (r : ℕ) {x : (A.chain ℤ).M n}
      x) i : ℤ) : ZMod r) = 0 from J i); exact ⟨z, p.symm⟩
  obtain ⟨z, rfl⟩ := L; exact ⟨z, rfl⟩
 
-lemma cancel (r : ℕ) (hr : 0<r) {x y : (A.chain ℤ).M n} (h : (r : ℤ) • x = (r : ℤ) • y) :
+lemma cancel (r : ℕ) (hr : 0 < r) {x y : (A.chain ℤ).M n} (h : (r : ℤ) • x = (r : ℤ) • y) :
     x = y := Finsupp.ext (fun i => smul_right_injective _ (show (r
       : ℤ) ≠ 0 by exact_mod_cast Nat.ne_of_gt hr) (show (r : ℤ) • (show A.Chains ℤ n from x) i
       = (r : ℤ) • (show A.Chains ℤ n from y) i from DFunLike.congr_fun (F := A.Chains ℤ n) h i))
-lemma boundary_of_multiple (r) (hr : 0<r) (h : (A.chain (ZMod r)).Vanishes (n+1))
+lemma boundary_of_multiple (r) (hr : 0 < r) (h : (A.chain (ZMod r)).Vanishes (n + 1))
     {x : (A.chain ℤ).M n} (w : (A.chain ℤ).IsBoundary ((r : ℤ) • x)) : (A.chain ℤ).IsBoundary x
       := by
  obtain ⟨y, hy⟩ := w; let l := changeCoefficients A (Int.castRingHom (ZMod r)); obtain ⟨U, V⟩ :=
@@ -94,7 +95,7 @@ lemma rationalize_single {α : Type*} (a : α) (z : ℤ) : rationalize α (singl
     (z : ℚ) := mapRange_single (hf := (lin (Int.castRingHom ℚ)).map_zero)
 
 -- clear denominators by product, induct
-lemma clear_denominators {α : Type*} (x : α →₀ℚ) : ∃ r : ℕ, 0<r ∧ ∃ z,
+lemma clear_denominators {α : Type*} (x : α →₀ ℚ) : ∃ r : ℕ, 0 < r ∧ ∃ z,
     (r : ℚ) • x = rationalize α z := by
  classical
  induction x using Finsupp.induction with
@@ -112,13 +113,13 @@ lemma rationalize_injective : Injective (rationalize (A.C n)) :=
     mapRange_injective _ ((lin (Int.castRingHom ℚ)).map_zero) (Int.cast_injective (α := ℚ))
 
 lemma integral_vanishing (h : (A.chain ℚ).Vanishes n)
-    (p : ∀ r, 0<r → (A.chain (ZMod r)).Vanishes (n+1)) : (A.chain ℤ).Vanishes n := by
+    (p : ∀ r, 0 < r → (A.chain (ZMod r)).Vanishes (n + 1)) : (A.chain ℤ).Vanishes n := by
  intro x e; obtain ⟨y, hy⟩ := h _ (cycle_changeCoefficients A (Int.castRingHom ℚ) e); obtain ⟨r,
    hr, z, Z⟩ := clear_denominators y
  refine boundary_of_multiple A r hr (p _ hr) ⟨z,?_⟩; apply rationalize_injective A (n :=
    n); change changeCoefficients A (Int.castRingHom ℚ) n _ = changeCoefficients A _ _ _; rw
    [map_smulₛₗ,←changeCoefficients_comm,←hy]; rw [show changeCoefficients A (Int.castRingHom ℚ)
-   (n+1) z = (r : ℚ) • y from Z.symm]; simp
+   (n + 1) z = (r : ℚ) • y from Z.symm]; simp
 end AlgebraicTopology.FaceSystem
 
 end

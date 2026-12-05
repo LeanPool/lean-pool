@@ -77,10 +77,12 @@ def cornerTransgression (A₀ A₁ A₂ : Connection X AdjointGaugeGroup) (i : N
     (2 : ℝ) • Alternating.wedge (chargePairing i) (connectionDifference A₀ A₁ x)
       (connectionDifference A₁ A₂ x)
 
+/-- Abbreviation for `chernWeilWithin B A Set.univ`. -/
 abbrev chernWeil (B : Bundle X AdjointGaugeGroup) (A : Connection X AdjointGaugeGroup) :
     Node → Form X ℝ 4 :=
   chernWeilWithin B A Set.univ
 
+/-- Abbreviation for `chernSimonsWithin B A₀ A₁ Set.univ`. -/
 abbrev chernSimons (B : Bundle X AdjointGaugeGroup) (A₀ A₁ : Connection X AdjointGaugeGroup) :
     Node → Form X ℝ 3 :=
   chernSimonsWithin B A₀ A₁ Set.univ

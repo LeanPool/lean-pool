@@ -229,6 +229,7 @@ end
 
 /-! ### Comparing two rows by a shear -/
 
+/-- The shear used in `OperatorPair`, with type `X →L[ℝ] X`. -/
 @[expose] def shear (P : OperatorPair G X Y) (B C : X →L[ℝ] G) : X →L[ℝ] X :=
   Id + P.L.comp (B - C)
 

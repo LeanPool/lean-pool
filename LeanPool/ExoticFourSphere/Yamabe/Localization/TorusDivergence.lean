@@ -51,15 +51,15 @@ open Fredholm
 -- If A is a Euclidean-space top form normalized on the standard
 -- basis, insert v and evaluate on the remaining coordinate vectors
 -- to read off the normal component.
-private theorem rn_insert {n : ℕ} (A : Alternating (Rn (n+1)) ℝ (n+1))
-    (ha : A (Rn.basis (n+1)) = 1) (v : Rn (n+1)) :
-    Alternating.contract v A (fun i => Rn.basis (n+1) i.succ) = v 0 := by
+private theorem rn_insert {n : ℕ} (A : Alternating (Rn (n + 1)) ℝ (n + 1))
+    (ha : A (Rn.basis (n + 1)) = 1) (v : Rn (n + 1)) :
+    Alternating.contract v A (fun i => Rn.basis (n + 1) i.succ) = v 0 := by
   conv_lhs => rw [← Rn.sum_smul_basis v]
   rw [Alternating.contract_sum_left, ContinuousAlternatingMap.sum_apply, Fin.sum_univ_succ]
   simp only [Alternating.contract_smul_left, ContinuousAlternatingMap.smul_apply,
     Alternating.contract_apply]
   rw [Finset.sum_eq_zero, add_zero]
-  · change _ • A (Fin.cons _ (Fin.tail (Rn.basis (n+1)))) = _
+  · change _ • A (Fin.cons _ (Fin.tail (Rn.basis (n + 1)))) = _
     rw [Fin.cons_self_tail, ha, smul_eq_mul, mul_one]
   · intro i _
     rw [A.map_eq_zero_of_eq _ (i := i.succ) (j := 0), smul_zero]
@@ -145,7 +145,7 @@ public theorem integral_divg {V : X → E} (hv : (tangentBundle X).SmoothSection
   change α (t.centralSlice y) (fun i => diff t.centralSlice y (Hexagonal.e i)) = _
   rw [hmid]
   exact insert_at_hex (hp _ (t.centralSlice_domain y))
-    (Hexagonal.geometry.frame_pos (0,y)) (hh (t.centralSlice_domain y)) (Gram.volForm_rn_basis
+    (Hexagonal.geometry.positiveFrame (0,y)) (hh (t.centralSlice_domain y)) (Gram.volForm_rn_basis
       4) (V (t.centralSlice y))
 
 public theorem integral_codiv {α : X → E →L[ℝ] ℝ}

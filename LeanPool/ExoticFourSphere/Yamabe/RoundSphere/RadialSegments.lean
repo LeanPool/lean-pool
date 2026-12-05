@@ -61,13 +61,13 @@ public theorem spokes {ι : Type*} (u : ι → Set X) (h : ∀ i, IsOpen (u i))
       | zero => rw [h0, p.subpath_self]; simp [Short]
       | succ k ih =>
         obtain ⟨i, hi⟩ := ht k
-        have hp : range (p.subpath (t k) (t (k+1))) ⊆ u i := by
+        have hp : range (p.subpath (t k) (t (k + 1))) ⊆ u i := by
           rw [Path.range_subpath_of_le _ _ _ (hm k.le_succ)]
           exact image_subset_iff.mpr hi
         have hl := hp ⟨_, Path.source _⟩
         have hr := hp ⟨_, Path.target _⟩
         have glue := Path.Homotopic.Quotient.eq.mpr
-          ⟨Path.Homotopy.subpathTransSubpath p 0 (t k) (t (k+1))⟩
+          ⟨Path.Homotopy.subpathTransSubpath p 0 (t k) (t (k + 1))⟩
         unfold Short at ih ⊢
         rw [← glue, mk_trans, ← trans_assoc, ih, ← mk_trans]
         apply edge (hu i) _ _ ?_ (hs _ i hr)
@@ -136,7 +136,7 @@ public theorem sphere_simplyConnected (hd : 3 ≤ Module.finrank ℝ E) :
     SimplyConnectedSpace S := by
   let n := Module.finrank ℝ E - 1
   have hn : 1 < n := by dsimp [n]; omega
-  have : Fact (Module.finrank ℝ E = n+1) := ⟨by dsimp [n]; omega⟩
+  have : Fact (Module.finrank ℝ E = n + 1) := ⟨by dsimp [n]; omega⟩
   have : Nontrivial E := Module.nontrivial_of_finrank_pos (by linarith)
   have := sphere_nontrivial (E := E)
   obtain ⟨p,q,hpq⟩ := exists_pair_ne S
@@ -161,7 +161,7 @@ public theorem sphere_simplyConnected (hd : 3 ≤ Module.finrank ℝ E) :
         exact ⟨⟨x,m⟩,fun k ↦ t (congrArg Subtype.val k),rfl⟩
     rw [← eq]
     exact pc.image continuous_subtype_val
-  · exact eq_univ_of_forall fun x ↦ (em (x=p)).elim
+  · exact eq_univ_of_forall fun x ↦ (em (x = p)).elim
       (fun hx ↦ Or.inr (hx.symm ▸ hpq)) Or.inl
 
 end Yamabe.RoundSphere

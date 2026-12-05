@@ -138,11 +138,11 @@ theorem d_slant (a : TupleCochain (I × X)) :
   exact integral_exists.choose_spec.2 fun s => (pull (Prod.mk s) a).run x l
 
 theorem slant_p (i : ℤ) (a : TupleCochain (I × X)) :
-    slant (p i a) = p (i-1) (slant a) := by simp [slant_eq, prism_p, L_p]
+    slant (p i a) = p (i - 1) (slant a) := by simp [slant_eq, prism_p, L_p]
 
 theorem pull_slant (f : X → Y) (a : TupleCochain (I × Y)) :
     pull f (slant a) = slant (pull (Prod.map id f) a) := by
-  simp [slant_eq, prism_pull]
+  simp only [slant_eq, prism_pull]
   change liftIntegral (fun q => pull f (prism (Prod.mk q.1) (Prod.mk q.2) a)) = _
   simp_rw [pull_prism]
   rfl

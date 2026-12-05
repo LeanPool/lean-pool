@@ -38,6 +38,7 @@ def dPlusW (B : Bundle X SpinGaugeGroup) (θ : Solder X E4) (A : Connection X Ad
   θ.sd (B.gaugeAlgebraBundle.covariantExteriorWithin (Connection.ad AdjointGaugeGroup A) (fun x
     => Alternating.of1 (a x)) s)
 
+/-- Abbreviation for `dPlusW B θ A a univ`. -/
 abbrev dPlus (B : Bundle X SpinGaugeGroup) (θ : Solder X E4) (A : Connection X AdjointGaugeGroup)
     (a : X → TangentFiber X →L[ℝ] GaugeAlgebra) := dPlusW B θ A a univ
 
@@ -71,6 +72,7 @@ def principalWithin (B : Bundle X SpinGaugeGroup) (θ : Solder X E4)
       Dirac.operatorWithin Spinor.cliff θ SpinGaugeGroup.pos B (joinConn (θ.leviCivitaWithin
         B.rotationBundle s) A) z.v s x)
 
+/-- Abbreviation for `principalWithin B θ A z univ`. -/
 abbrev principalOp (B : Bundle X SpinGaugeGroup) (θ : Solder X E4)
     (A : Connection X AdjointGaugeGroup) (z : Configuration X) :=
   principalWithin B θ A z univ
@@ -90,6 +92,7 @@ def zeroW (q : Equation X) (B : Bundle X SpinGaugeGroup) (A : Connection X Adjoi
     Spinor.diracTerm (q.solderForm x) ((q.rotationConnection x - q.solderForm.leviCivitaWithin
       B.rotationBundle s x).prod z.1) z.2)
 
+/-- Abbreviation for `q.zeroW B A univ`. -/
 abbrev zero (q : Equation X) (B : Bundle X SpinGaugeGroup)
     (A : Connection X AdjointGaugeGroup) := q.zeroW B A univ
 

@@ -111,12 +111,12 @@ public theorem pair_stats :
         SmallDefects (pairPinchedCollar s) p 0 := by
   obtain ⟨W,hW,hWb⟩ := weight_bounds
   obtain ⟨D,hD⟩ := Pair.cost_bound
-  let C := max 1600 (max (W*W) (D+D))
+  let C := max 1600 (max (W*W) (D + D))
   have hpin : 1600 ≤ C := le_max_left ..
   have hc : 1 ≤ C := (by norm_num : (1:ℝ) ≤ 1600).trans hpin
   have h2 : 2 ≤ C := (by norm_num : (2:ℝ) ≤ 1600).trans hpin
   have hW2 : W*W ≤ C := (le_max_left ..).trans (le_max_right ..)
-  have hD2 : D+D ≤ C := (le_max_right ..).trans (le_max_right ..)
+  have hD2 : D + D ≤ C := (le_max_right ..).trans (le_max_right ..)
   have hW0 := zero_lt_one.trans_le hW
   have hC0 := zero_le_one.trans hc
   refine ⟨C,hc,?_⟩
@@ -161,7 +161,7 @@ private theorem pull (s a b c d : ℝ) (p : Vec) :
       let x := a * p 0 + b * p 1
       let y := c * p 0 + d * p 1
       MetricCoefficients.pack (!![a,c;b,d] * !![U s x,0;0,U s y] * !![a,b;c,d])
-        (V s x + V s y - Real.log (a*d-b*c)) := by
+        (V s x + V s y - Real.log (a*d - b*c)) := by
   rw [pullCoord, MetricCoefficients.pull, tr, Matrix.det_fin_two]
   have hx : (!![a,b;c,d] *ᵥ p) 0 = a * p 0 + b * p 1 := by
     simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]

@@ -45,6 +45,7 @@ open Filter Set Topology
 open Manifolds Monopole
 open scoped Yamabe.NormedInstances
 
+/-- Sends `_` to `.id ℝ E4`. -/
 def coreFrame : Solder E4 E4 := fun _ => .id ℝ E4
 
 theorem coreModel_metric {coreModel : CoreModel} (h : coreModel.Regular) (i : ℝ) :
@@ -155,7 +156,9 @@ structure CoreEmbedding (coreModel : CoreModel) (R : ℝ) (hot : Prop) (o : Orie
     (b : HybridGeometry X)
     (j : DiskBundle → X) (h : ℝ) where
   good : coreModel.Regular
+  /-- I of `CoreEmbedding`, of type `ℝ`. -/
   i : ℝ
+  /-- M of `CoreEmbedding`, of type `TangentialFrame`. -/
   M : TangentialFrame
   range : i ∈ Icc 0 1
   active : i ≠ 0 → hot ∧ h ≤ Real.exp (-R / 2)
@@ -181,6 +184,7 @@ namespace CoreEmbedding
 
 variable (s : CoreEmbedding coreModel R hot o b j h)
 
+/-- Abbreviation for `j ∘ coreMap s.M`. -/
 abbrev f := j ∘ coreMap s.M
 
 theorem isometry {g : Riemannian X} (hg : g = b.g) {w} (hw : w ∈ tube coreModel.radiusFactor) :
@@ -319,6 +323,7 @@ open Manifolds Monopole
 open scoped Yamabe.NormedInstances
 open TorusCap
 
+/-- The micro is `(coreModel.model i).equation 1 coreFrame A T`. -/
 def micro (coreModel : CoreModel) (A T : ℝ) (i : ℝ) :=
   (coreModel.model i).equation 1 coreFrame A T
 

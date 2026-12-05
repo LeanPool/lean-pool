@@ -51,22 +51,28 @@ namespace JetTraces
 variable {i i' : InteriorProblem p}
 variable (a : JetTraces i) (b : JetTraces i') (f : Frame p)
 
+/--
+The field match condition `∀ k < M + 1, a.configurationJets k x.1 = b.configurationJets k x.2`.
+-/
 def fieldMatch (x : (i.prod i').Configurations) : Prop :=
-  ∀ k < M+1, a.configurationJets k x.1 = b.configurationJets k x.2
+  ∀ k < M + 1, a.configurationJets k x.1 = b.configurationJets k x.2
 
+/-- The equation match condition `∀ k < M, a.outputJets k y.1 = b.outputJets k y.2`. -/
 def equationMatch (y : (i.prod i').EquationSpace) : Prop :=
   ∀ k < M, a.outputJets k y.1 = b.outputJets k y.2
 
+/-- The gauge match condition `∀ k < M + 2, a.gaugeJets k g.1 = b.gaugeJets k g.2`. -/
 def gaugeMatch (g : (i.prod i').GaugeGroup) : Prop :=
-  ∀ k < M+2, a.gaugeJets k g.1 = b.gaugeJets k g.2
+  ∀ k < M + 2, a.gaugeJets k g.1 = b.gaugeJets k g.2
 
+/-- The lie match condition `∀ k < M + 2, a.lieJets k ξ.1 = b.lieJets k ξ.2`. -/
 def lieMatch (ξ : Lie (i.prod i').GaugeGroup) : Prop :=
-  ∀ k < M+2, a.lieJets k ξ.1 = b.lieJets k ξ.2
+  ∀ k < M + 2, a.lieJets k ξ.1 = b.lieJets k ξ.2
 
 def r : (i.prod i').Configurations →ᴬ[ℝ] ∀ k, NormalTrace k :=
   piAff fun k => diffAff (a.normalJet k.val) (b.normalJet k.val)
 
-def τ (k : Fin (M+1)) : (i.prod i').Configurations →ᴬ[ℝ] TangentialTraceSpace k :=
+def τ (k : Fin (M + 1)) : (i.prod i').Configurations →ᴬ[ℝ] TangentialTraceSpace k :=
   diffAff (a.tangentialJet k.val) (b.tangentialJet k.val)
 
 def q : (i.prod i').Configurations →ᴬ[ℝ] p.TraceSpace :=
@@ -80,10 +86,10 @@ def d (k : Fin M) : (i.prod i').EquationSpace →L[ℝ] TangentialTraceSpace k.s
     ((a.outputJets k).comp (ContinuousLinearMap.fst ℝ _ _) -
      (b.outputJets k).comp (ContinuousLinearMap.snd ℝ _ _))
 
-theorem r_apply (x : (i.prod i').Configurations) (k : Fin (M+1)) :
+theorem r_apply (x : (i.prod i').Configurations) (k : Fin (M + 1)) :
     a.r b x k = a.normalJet k x.1 - b.normalJet k x.2 := rfl
 
-theorem τ_apply (x : (i.prod i').Configurations) (k : Fin (M+1)) :
+theorem τ_apply (x : (i.prod i').Configurations) (k : Fin (M + 1)) :
     a.τ b k x = a.tangentialJet k x.1 - b.tangentialJet k x.2 := rfl
 
 theorem d_coef (y : (i.prod i').EquationSpace) (k : Fin M) :
@@ -93,7 +99,7 @@ theorem d_coef (y : (i.prod i').EquationSpace) (k : Fin M) :
 theorem τ_zero (x : (i.prod i').Configurations) : a.τ b 0 x = f.tr (a.q b f x) :=
   (f.tr.apply_symm_apply _).symm
 
-theorem xj_eq (x : (i.prod i').Configurations) (k : Fin (M+1)) :
+theorem xj_eq (x : (i.prod i').Configurations) (k : Fin (M + 1)) :
     a.configurationJets k x.1 = b.configurationJets k x.2 ↔ a.r b x k = 0 ∧ a.τ b k x = 0 := by
   rw [r_apply, τ_apply, sub_eq_zero, sub_eq_zero]
   constructor
@@ -113,7 +119,7 @@ theorem fields (x : (i.prod i').Configurations) :
   rw [Prod.mk.injEq]
   constructor
   · intro h
-    have eq := fun k : Fin (M+1) => (a.xj_eq b x k).1 (h k k.isLt)
+    have eq := fun k : Fin (M + 1) => (a.xj_eq b x k).1 (h k k.isLt)
     refine ⟨⟨funext fun k => (eq k).1, f.tr.injective ?_⟩, fun k => (eq k.succ).2⟩
     rw [← τ_zero, (eq 0).2, map_zero]; rfl
   · rintro ⟨⟨hr, hq⟩, ht⟩
@@ -137,7 +143,7 @@ theorem residuals (y : (i.prod i').EquationSpace) :
     exact eq
 
 theorem r_velocity (x : (i.prod i').Configurations) (ξ : Lie (i.prod i').GaugeGroup) (k
-  : Fin (M+1)) :
+  : Fin (M + 1)) :
     (a.r b).contLinear ((i.prod i').action.velocity x ξ) k =
       (a.normalJet k).contLinear (i.action.velocity x.1 ξ.1) - (b.normalJet k).contLinear
         (i'.action.velocity x.2 ξ.2) := by
@@ -185,14 +191,14 @@ theorem advance (x : (i.prod i').Configurations) (k : Fin M)
     a.d b k ((i.prod i').equation x) = a.t b k x := by
   have hr : a.r b x = 0 := congrArg Prod.fst hx
   have hq : a.q b f x = 0 := congrArg Prod.snd hx
-  have van (l : Fin (M+1)) (hl : l.val ≤ k.val) : a.τ b l x = 0 := by
+  have van (l : Fin (M + 1)) (hl : l.val ≤ k.val) : a.τ b l x = 0 := by
     cases l using Fin.cases with
     | zero => rw [a.τ_zero b f, hq, map_zero]; rfl
     | succ j => exact ht j hl
-  have hm : Jet.MatchingJets (M+1) (k.val+1) a.side (a.fieldsOnCollar x.1) b.side
+  have hm : Jet.MatchingJets (M + 1) (k.val + 1) a.side (a.fieldsOnCollar x.1) b.side
     (b.fieldsOnCollar x.2) := by
     refine ⟨ha.field_regular _, hb.field_regular _, by omega, fun l hl => ?_⟩
-    have hlm : l < M+1 := by omega
+    have hlm : l < M + 1 := by omega
     rw [← ha.field_jet_coeff _ _ hlm, ← hb.field_jet_coeff _ _ hlm]
     exact congrArg Modes.coef ((a.xj_eq b x ⟨l, hlm⟩).2
       ⟨congrFun hr _, van _ (Nat.le_of_lt_succ hl)⟩)
@@ -203,7 +209,7 @@ theorem advance (x : (i.prod i').Configurations) (k : Fin M)
   exact funext fun u => (ha.evolution _).jump (hb.evolution _) k.isLt hm u
 
 theorem normal (x : (i.prod i').Configurations) :
-    a.r b x = 0 ↔ Jet.MatchingJets (M+1) (M+1) a.side (a.normalField x.1) b.side (b.normalField
+    a.r b x = 0 ↔ Jet.MatchingJets (M + 1) (M + 1) a.side (a.normalField x.1) b.side (b.normalField
       x.2) := by
   constructor
   · intro h
@@ -219,7 +225,7 @@ theorem normal (x : (i.prod i').Configurations) :
     exact h.agrees k k.isLt
 
 theorem matrix (g : (i.prod i').GaugeGroup) :
-    a.gaugeMatch b g ↔ Jet.MatchingJets (M+2) (M+2) a.side (a.gaugesOnCollar g.1) b.side
+    a.gaugeMatch b g ↔ Jet.MatchingJets (M + 2) (M + 2) a.side (a.gaugesOnCollar g.1) b.side
       (b.gaugesOnCollar g.2) := by
   constructor
   · intro h
@@ -256,7 +262,7 @@ theorem liftL (x : (i.prod i').Configurations) (ξ : Lie (i.prod i').GaugeGroup)
     := by
     rw [← ha.lie_jet_coeff _ _ (Nat.succ_pos _), ← hb.lie_jet_coeff _ _ (Nat.succ_pos _),
       ha.lie_trace, hb.lie_trace, diag]
-  have hw : Jet.MatchingJets (M+1) (M+1) a.side (a.normalVariation x.1 ξ.1) b.side
+  have hw : Jet.MatchingJets (M + 1) (M + 1) a.side (a.normalVariation x.1 ξ.1) b.side
     (b.normalVariation x.2 ξ.2) := by
     refine ⟨ha.regV .., hb.regV .., le_rfl, fun k hk => ?_⟩
     rw [← ha.coefV _ _ _ hk, ← hb.coefV _ _ _ hk]
@@ -271,7 +277,7 @@ theorem liftL (x : (i.prod i').Configurations) (ξ : Lie (i.prod i').GaugeGroup)
   exact hm.agrees k hk
 
 omit hb in
-theorem adjustPair (b : JetTraces i') (k : Fin (M+1)) (e : NormalTrace k) :
+theorem adjustPair (b : JetTraces i') (k : Fin (M + 1)) (e : NormalTrace k) :
     ∃ ξ : Lie (i.prod i').GaugeGroup, (i.prod i').gaugeTrace.dLie ξ = 0 ∧ ∀ x,
       (a.r b).contLinear ((i.prod i').action.velocity x ξ) k = e ∧
       ∀ l < k, (a.r b).contLinear ((i.prod i').action.velocity x ξ) l = 0 := by
@@ -279,7 +285,7 @@ theorem adjustPair (b : JetTraces i') (k : Fin (M+1)) (e : NormalTrace k) :
   refine ⟨(ξ, 0), ?_, fun x => ?_⟩
   · rw [traceGauge_dLie]
     exact Prod.ext t (map_zero _)
-  have eq (l : Fin (M+1)) : (a.r b).contLinear ((i.prod i').action.velocity x (ξ, 0)) l =
+  have eq (l : Fin (M + 1)) : (a.r b).contLinear ((i.prod i').action.velocity x (ξ, 0)) l =
       (a.normalJet l).contLinear (i.action.velocity x.1 ξ) := by
     rw [r_velocity]
     simp only [map_zero, sub_zero]

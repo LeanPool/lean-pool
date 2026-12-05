@@ -21,45 +21,57 @@ open Function Set Metric Filter Topology TopologicalSpace SmoothEmbedding
 
 noncomputable section
 
+/-- Abbreviation for `ℂ × ℂ`. -/
 abbrev ComplexPlanePair := ℂ × ℂ
+/-- Abbreviation for `closedBall (0 : ℂ) r`. -/
 abbrev closedDisk (r : ℝ) := closedBall (0 : ℂ) r
+/-- Abbreviation for `sphere (0 : ℂ) r`. -/
 abbrev radiusCircle (r : ℝ) := sphere (0 : ℂ) r
+/-- Abbreviation for `ball (0 : ℂ) r`. -/
 abbrev openDisk (r : ℝ) := ball (0 : ℂ) r
+/-- Unit circle defined by `radiusCircle 1`. -/
 def unitCircle := radiusCircle 1
 
 /-- Clock hands in a compact intrinsic circle. -/
 abbrev UnitCircle := ↥unitCircle
+/-- Abbreviation for `θ.val`. -/
 abbrev circleCoord (θ : UnitCircle) := θ.val
 @[simp] theorem circleCoord_norm (θ : UnitCircle) : ‖circleCoord θ‖= 1 :=
   mem_sphere_zero_iff_norm.mp θ.prop
 instance : CompactSpace UnitCircle := isCompact_iff_compactSpace.mp (isCompact_sphere ..)
 
 abbrev solidTorus (r : ℝ := 1) : Set ComplexPlanePair := unitCircle ×ˢ closedDisk r
+/-- Abbreviation for `unitCircle ×ˢ openDisk 1`. -/
 abbrev openFiberTorus : Set ComplexPlanePair := unitCircle ×ˢ openDisk 1
+/-- Abbreviation for `openDisk 1 ×ˢ univ`. -/
 abbrev openDiskCylinder : Set ComplexPlanePair := openDisk 1 ×ˢ univ
+/-- Abbreviation for `(circleCoord x, v)`. -/
 abbrev torusPoint (x : UnitCircle) (v : ℂ) : ComplexPlanePair := (circleCoord x, v)
+/-- Abbreviation for `torusPoint x (r • circleCoord y)`. -/
 abbrev polarPoint (x y : UnitCircle) (r : ℝ) := torusPoint x (r • circleCoord y)
 
 lemma solidTorus_closed (r : ℝ) : IsCompact (solidTorus r) :=
     (isCompact_sphere ..).prod (isCompact_closedBall ..)
-@[simp] theorem mem_openDiskCylinder (x : ComplexPlanePair) : x ∈ openDiskCylinder ↔ ‖x.1‖<1 :=
+theorem mem_openDiskCylinder (x : ComplexPlanePair) : x ∈ openDiskCylinder ↔ ‖x.1‖<1 :=
   (and_iff_left (mem_univ x.2)).trans mem_ball_zero_iff
 lemma cap_in : openFiberTorus ⊆ solidTorus 1 := prod_mono Subset.rfl ball_subset_closedBall
 lemma strap_mono {a b : ℝ} (h : a ≤ b) : solidTorus a ⊆ solidTorus b :=
     prod_mono Subset.rfl (closedBall_subset_closedBall h)
-@[simp] lemma cap_test (x : UnitCircle) (v : ℂ) : torusPoint x v ∈ openFiberTorus ↔ ‖v‖<1 :=
+lemma cap_test (x : UnitCircle) (v : ℂ) : torusPoint x v ∈ openFiberTorus ↔ ‖v‖<1 :=
   (and_iff_right x.prop).trans mem_ball_zero_iff
-@[simp] lemma solidTorus_test (x : UnitCircle) (v : ℂ) (r : ℝ) : torusPoint x v ∈ solidTorus r ↔
+lemma solidTorus_test (x : UnitCircle) (v : ℂ) (r : ℝ) : torusPoint x v ∈ solidTorus r ↔
   ‖v‖ ≤ r := (and_iff_right x.prop).trans mem_closedBall_zero_iff
-@[simp] lemma hand_angle (r : ℝ) (x : UnitCircle) : ‖r • circleCoord x‖ = |r|
+lemma hand_angle (r : ℝ) (x : UnitCircle) : ‖r • circleCoord x‖ = |r|
   := by rw [norm_smul, Real.norm_eq_abs, circleCoord_norm, mul_one]
 
 @[ext] structure TorusParametrization where
+ /-- F of `TorusParametrization`, of type `ComplexPlanePair → ComplexPlanePair`. -/
  f : ComplexPlanePair → ComplexPlanePair
  smooth_embedding : RegularEmbedding f (solidTorus 1)
 
 namespace TorusParametrization
 instance : CoeFun TorusParametrization (fun _ => ComplexPlanePair → ComplexPlanePair) := ⟨f⟩
+/-- Identity defined by `⟨id, RegularEmbedding.id⟩`. -/
 def identity : TorusParametrization := ⟨id, RegularEmbedding.id⟩
 variable {p q : TorusParametrization} {U : Set ComplexPlanePair} (P
   : SmoothHomeomorph ComplexPlanePair)

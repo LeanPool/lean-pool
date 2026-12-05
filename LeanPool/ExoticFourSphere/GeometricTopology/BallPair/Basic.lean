@@ -112,7 +112,7 @@ theorem prod (h : BallPair n U A) (k : BallPair n' V B) :
     closedUnitBall (CoordinateSpace n')
   let p := h.2.choose
   let q := k.2.choose
-  have a : BallPair (n+n') C (unitSphereSet _) := by
+  have a : BallPair (n + n') C (unitSphereSet _) := by
     unfold C; unfold closedUnitBall; rw [closedBall_prod_same]; apply cube (E :=
       CoordinateSpace n × CoordinateSpace n')
     simp [CoordinateSpace]

@@ -135,12 +135,12 @@ lemma rectangle (F : C(I × I, X)) :
   -- telescope horizontally along each strip
   let x (r c d : I) := w.increment (horizontal F r) c d
   let u (s a b : I) := w.increment (vertical F s) a b
-  have stripN (r s : ℕ) : x (t r) 0 (t s) * u (t s) (t r) (t (r+1)) =
-      u 0 (t r) (t (r+1)) * x (t (r+1)) 0 (t s) := by
+  have stripN (r s : ℕ) : x (t r) 0 (t s) * u (t s) (t r) (t (r + 1)) =
+      u 0 (t r) (t (r + 1)) * x (t (r + 1)) 0 (t s) := by
     induction s with
     | zero => simp [e, x]
     | succ s hs =>
-      let r₀ := t r; let r₁ := t (r+1); let s₀ := t s; let s₁ := t (s+1)
+      let r₀ := t r; let r₁ := t (r + 1); let s₀ := t s; let s₁ := t (s + 1)
       obtain ⟨i, hi⟩ := q r s
       change x r₀ 0 s₀ * u s₀ r₀ r₁ = u 0 r₀ r₁ * x r₁ 0 s₀ at hs
       have hsq : x r₀ s₀ s₁ * u s₁ r₀ r₁ = u s₀ r₀ r₁ * x r₁ s₀ s₁ :=
@@ -153,7 +153,7 @@ lemma rectangle (F : C(I × I, X)) :
     induction r with
     | zero => simp [e, u]
     | succ r h =>
-      have hv (s : I) : u s 0 (t (r+1)) = u s 0 (t r) * u s (t r) (t (r+1)) :=
+      have hv (s : I) : u s 0 (t (r + 1)) = u s 0 (t r) * u s (t r) (t (r + 1)) :=
         (w.split_increment _ _ _ _).symm
       have hs := stripN r n
       rw [en] at hs

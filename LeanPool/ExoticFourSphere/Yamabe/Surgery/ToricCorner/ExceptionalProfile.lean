@@ -77,7 +77,7 @@ theorem j_contDiff : ContDiff ℝ ∞ j := by
 theorem j_neg (z : ℝ) : j (-z) = j z := by simp [j, d]
 
 theorem j_flat {z : ℝ} (hz : |z| ≤ 0.4) : j z = 1600 := by
-  have h : 2*z^2-1 ≤ 0 := by nlinarith [sq_abs z, abs_nonneg z]
+  have h : 2*z^2 - 1 ≤ 0 := by nlinarith [sq_abs z, abs_nonneg z]
   rw [j, d, Real.smoothTransition.zero_of_nonpos h]
   norm_num
 
@@ -95,7 +95,7 @@ theorem sq_mul_j_le (z : ℝ) : z^2 * j z ≤ 1600 := by
   · rw [j_tail h, mul_inv_cancel₀ (pow_ne_zero _ (abs_pos.mp (zero_lt_one.trans_le h)))]
     norm_num
 
-theorem j_lower (z : ℝ) : (z^2+1)⁻¹ ≤ j z := by
+theorem j_lower (z : ℝ) : (z^2 + 1)⁻¹ ≤ j z := by
   apply inv_anti₀ (j_denom z)
   have h : Real.smoothTransition (2*z^2 - 1) * (z^2 - 1/1600) ≤ 1 * z^2 :=
     mul_le_mul_of_nonneg_left (by linarith : z^2 - (1:ℝ)/1600 ≤ z^2)
@@ -137,7 +137,7 @@ theorem v_neg (z : ℝ) : v (-z) = v z := by
   simpa [j_neg] using! (v_hasDerivAt (-t)).comp t (hasDerivAt_id' t).neg
 
 theorem v_flat {z : ℝ} (hz : |z| ≤ 0.4) : v z = 800 * z^2 + v 0 := by
-  refine primitive_unique (h := fun t => 800*t^2+v 0) (a := 0) (by simp) ?_
+  refine primitive_unique (h := fun t => 800*t^2 + v 0) (a := 0) (by simp) ?_
   intro t ht
   have ht' : |t| ≤ 0.4 := by
     rw [abs_le] at *
@@ -173,7 +173,7 @@ theorem f'_neg (z : ℝ) : f' (-z) = -f' z := by
   simpa [j_neg] using! (f'_hasDerivAt (-t)).comp t (hasDerivAt_id' t).neg
 
 theorem f'_tail {z : ℝ} (hz : 1 ≤ z) : f' z = a - z⁻¹ := by
-  refine primitive_unique (h := fun t => a-t⁻¹) (a := 1) (by simp [a]) ?_
+  refine primitive_unique (h := fun t => a - t⁻¹) (a := 1) (by simp [a]) ?_
   rw [Set.uIcc_of_le hz]
   intro t ht
   have h₁ : 1 ≤ t := ht.1
@@ -253,7 +253,7 @@ theorem U_max (hs : 0 < s) (x : ℝ) :
   · rw [h, div_mul_cancel₀ _ (pow_ne_zero _ hs.ne')]
     exact j_le _
 
-theorem U_lower (hs : 0 < s) (x : ℝ) : (x^2+s^2)⁻¹ ≤ U s x := by
+theorem U_lower (hs : 0 < s) (x : ℝ) : (x^2 + s^2)⁻¹ ≤ U s x := by
   rw [U, le_div_iff₀ (pow_pos hs _)]
   refine le_trans (le_of_eq ?_) (j_lower (x/s))
   field_simp

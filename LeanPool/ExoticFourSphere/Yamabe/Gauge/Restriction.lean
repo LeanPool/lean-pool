@@ -33,11 +33,14 @@ open scoped Yamabe.NormedInstances
 /-- Restriction data between combined bundles. -/
 @[ext] structure Restriction {X₁ X₂ : Type} (B₁ : Bundle X₁ SpinGaugeGroup) (B₂
   : Bundle X₂ SpinGaugeGroup) where
+  /-- F of `Restriction`, of type `X₁ → X₂`. -/
   f : X₁ → X₂
+  /-- U of `Restriction`, of type `X₁ → SpinGaugeGroup`. -/
   u : X₁ → SpinGaugeGroup
 
 namespace Restriction
 
+/-- Vertical defined by `⟨id, u⟩`. -/
 def vertical {X : Type} (B₁ B₂ : Bundle X SpinGaugeGroup) (u : X → SpinGaugeGroup) :
     Restriction B₁ B₂ :=
   ⟨id, u⟩
@@ -45,6 +48,7 @@ def vertical {X : Type} (B₁ B₂ : Bundle X SpinGaugeGroup) (u : X → SpinGau
 def id {X : Type} (B : Bundle X SpinGaugeGroup) : Restriction B B :=
   vertical B B 1
 
+/-- Composition defined by `⟨s.f ∘ r.f, r.u * (s.u ∘ r.f)⟩`. -/
 def comp {X₁ X₂ X₃ : Type}
     {B₁ : Bundle X₁ SpinGaugeGroup} {B₂ : Bundle X₂ SpinGaugeGroup} {B₃ : Bundle X₃ SpinGaugeGroup}
     (s : Restriction B₂ B₃) (r : Restriction B₁ B₂) : Restriction B₁ B₃ :=

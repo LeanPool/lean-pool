@@ -57,6 +57,7 @@ lemma FingerDomain.exists_pairwise_disjoint_arcs (m : FingerDomain U V R B P T)
 
 variable {I : Type}
 
+/-- The disjoint finger charts with `admissible`, `disjoint`. -/
 structure DisjointFingerCharts (U V R B P : Set X) (z : I → FingerChart X) : Prop where
  admissible :∀ i, (z i).Admissible U V R B P
  disjoint : Pairwise fun i j => Disjoint (z i).image (z j).image

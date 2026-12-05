@@ -53,7 +53,7 @@ private lemma cons_pos :
     rw [hi]
     cases j using Fin.cases <;> simp [Pi.single_apply, Ne.symm (Fin.succ_ne_zero _)]
 
-private lemma frame_pos (z : X) :
+private lemma positiveFrame (z : X) :
     ((Orientation.prod Orientation.real threeTorusOrientation) z).Pos
       (LinearOrientation.coordinateOrientation 4) (frame z) := by
   have hh : LinearOrientation.Pos (LinearOrientation.standard 3) (LinearOrientation.standard 3)
@@ -64,7 +64,7 @@ private lemma frame_pos (z : X) :
     LinearOrientation.real).prodMap hh))
 
 private lemma cert : FlatFrame (Orientation.prod Orientation.real threeTorusOrientation) frame :=
-  .of_pos (tangentBundle_flat X) smooth_const frame_pos
+  .of_pos (tangentBundle_flat X) smooth_const positiveFrame
 
 private lemma cov_const {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (v : V) (x : X) :
@@ -110,7 +110,7 @@ private lemma scalar (x) : g.scalar x = 0 := by
   simp [Riemannian.scalar, Riemannian.scalarWithin, Riemannian.ricciWithin, curvature]
 
 public theorem geometry : GeometryIdentities where
-  frame_pos := frame_pos
+  positiveFrame := positiveFrame
   orient := cert.orient
   goodVB := cert.goodVB
   good := cert.good

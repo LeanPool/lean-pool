@@ -22,6 +22,7 @@ variable {X : Type}
  [TopologicalSpace X]
 variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
+/-- The transport extension domain with `subset`, `endpointPaths`, `pathReplacement`. -/
 structure TransportExtensionDomain (U V : Set X) : Prop where
  subset : U ⊆ V
  endpointPaths : ∀ x ∈ V, ∃ p : timeParameter → X, ContinuousInto p V ∧ p 0 = x ∧ p 1 ∈ U
@@ -33,6 +34,7 @@ variable {V : Set X} {p : timeParameter → X}
 def EndpointPaths (U V : Set X) (d : X → timeParameter → X) : Prop :=
    ∀ x ∈ V, ContinuousInto (d x) V ∧ d x 0 = x ∧ d x 1 ∈ U ∧ (x ∈ U → d x = fun _ => x)
 
+/-- The replacement path with `liesIn`, `start`, `finish`, `transport_eq`. -/
 structure ReplacementPath (U V : Set X) (d : X → timeParameter → X)
       (p q : timeParameter → X) : Prop where
   liesIn : ContinuousInto q U
@@ -73,6 +75,7 @@ lemma TransportExtensionDomain.exists_replacementPath (t : TransportExtensionDom
  intro G _ H h
  rw [f H h, h.map_concat w v y, h.map_concat i r s.symm, h.map_reverse l, mul_assoc]
 
+/-- The kills ambient trivial loops with `vanishes`. -/
 structure KillsAmbientTrivialLoops (U V : Set X) (H : (timeParameter → X) → G) : Prop where
  vanishes :∀ {p}, ContinuousInto p U → p 0 = p 1 → TrivialForAllTransports V p → H p = 1
 
@@ -141,6 +144,7 @@ lemma square_relation
    rw[mul_inv_cancel_left, mul_inv_cancel_left]
    exact congrArg ((J (d (s (0, 0))))⁻¹ * ·) (by rw [←mul_assoc, w.squareLaw i, mul_assoc])
 
+/-- The extends transport with `agreesOnPaths`. -/
 structure ExtendsTransport (U : Set X) (H J : (timeParameter → X) → G) : Prop where
  agreesOnPaths :∀ {p}, ContinuousInto p U → J p = H p
 
@@ -160,10 +164,10 @@ lemma TransportExtensionDomain.extend
       a i)⟩⟩
  intro s i
  refine square_relation l h t.subset i (y _ ?_) (y _ ?_) (y _ ?_) (y _ ?_)
- exact i.precomp (show Continuous (fun r => (r, 0)) by fun_prop)
- exact i.precomp (show Continuous (fun r => (1, r)) by fun_prop)
- exact i.precomp (show Continuous (fun r => (0, r)) by fun_prop)
- exact i.precomp (show Continuous (fun r => (r, 1)) by fun_prop)
+ · exact i.precomp (show Continuous (fun r => (r, 0)) by fun_prop)
+ · exact i.precomp (show Continuous (fun r => (1, r)) by fun_prop)
+ · exact i.precomp (show Continuous (fun r => (0, r)) by fun_prop)
+ · exact i.precomp (show Continuous (fun r => (r, 1)) by fun_prop)
 
 end DifferentialTopology.Handles
 
