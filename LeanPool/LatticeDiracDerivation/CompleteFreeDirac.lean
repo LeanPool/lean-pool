@@ -39,7 +39,7 @@ claim that a particular nonlinear localized packet is an electron.
 namespace LeanDirac
 
 variable {Site : Type} {Edge : Type*}
-variable {Mode : Type}
+variable {Mode : Type*}
 
 open Complex Filter Topology
 noncomputable section

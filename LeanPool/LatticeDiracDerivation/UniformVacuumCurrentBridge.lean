@@ -96,6 +96,29 @@ theorem cubical_velocity_is_hamiltonian_momentum_response
 def cubicalDiracCurrent (axis : Fin 3) (z : CubicalCell4) : ℝ :=
   cubicalCell4RealPair z (cubicalVelocityOperator axis z)
 
+/-- Every real-energy eigenspinor obeys the current and density relation. -/
+theorem cubical_current_of_real_eigenstate (mass energy px py pz : ℝ)
+    (axis : Fin 3) (z : CubicalCell4)
+    (heigen : cubicalStandardHamiltonian mass px py pz z =
+      fun component => (energy : ℂ) * z component) :
+    energy * cubicalDiracCurrent axis z =
+      c19ContinuumSpeed * (if axis = 0 then px else if axis = 1 then py else pz) *
+        cubicalCell4Density z := by
+  calc
+    energy * cubicalDiracCurrent axis z =
+        cubicalCell4RealPair (cubicalStandardHamiltonian mass px py pz z)
+          (cubicalVelocityOperator axis z) := by
+      rw [heigen]
+      simp [cubicalDiracCurrent, cubicalCell4RealPair, Complex.mul_re, Complex.mul_im,
+        Fin.sum_univ_succ]
+      ring
+    _ = _ := by
+      fin_cases axis <;>
+        simp [cubicalCell4RealPair, cubicalCell4Density, cubicalStandardHamiltonian,
+          cubicalStandardSpatial, cubicalStandardBeta, cubicalVelocityOperator,
+          cubicalStandardAlphaX, cubicalStandardAlphaY, cubicalStandardAlphaZ,
+          Complex.normSq, Complex.mul_re, Complex.mul_im, Fin.sum_univ_succ] <;> ring
+
 /-- The differential of the spinor density in a given time direction. -/
 def cubicalCell4DensityDerivative
     (z zdot : CubicalCell4) : ℝ :=

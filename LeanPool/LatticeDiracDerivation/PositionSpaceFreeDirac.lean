@@ -29,7 +29,7 @@ Dirac equation, not merely its dispersion relation.
 namespace LeanDirac
 
 variable {Site : Type} {Edge : Type*}
-variable {Mode : Type}
+variable {Mode : Type*}
 
 open Complex BigOperators
 noncomputable section

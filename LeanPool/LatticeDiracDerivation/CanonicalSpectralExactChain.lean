@@ -31,7 +31,7 @@ Fourier fields.  No new native operator is introduced.
 namespace LeanDirac
 
 variable {Site : Type} {Edge : Type*}
-variable {Mode : Type}
+variable {Mode : Type*}
 
 open Complex BigOperators Filter Topology
 noncomputable section

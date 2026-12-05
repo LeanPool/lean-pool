@@ -35,6 +35,7 @@ public import LeanPool.LatticeDiracDerivation.CubicalVectorBivectorIsometry
 public import LeanPool.LatticeDiracDerivation.DiscreteSymmetries
 public import LeanPool.LatticeDiracDerivation.EqualMetricReferenceDirac
 public import LeanPool.LatticeDiracDerivation.ExteriorArea
+public import LeanPool.LatticeDiracDerivation.FiniteFramePairing
 public import LeanPool.LatticeDiracDerivation.FiniteLorentz
 public import LeanPool.LatticeDiracDerivation.FinitePeriodicFourierBasis
 public import LeanPool.LatticeDiracDerivation.FinitePeriodicSector
