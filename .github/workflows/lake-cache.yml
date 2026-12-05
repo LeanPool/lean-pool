@@ -1,0 +1,280 @@
+name: Lake cache
+
+# Publishes the pool's Linux x86_64 build outputs to the public Lake cache that
+# `scripts/lake-cache-get.sh` downloads from.
+#
+# Only commits of `main` are published, each from a fresh build that reuses
+# nothing another workflow produced: no Actions cache and no CI artifact,
+# because Lean Action CI carries outputs over from pull-request runs. Mathlib
+# comes from Mathlib's cache, Tau Ceti from Tau Ceti's, and unchanged pool
+# modules from this cache itself, which nothing else writes. Each run builds
+# the whole pool, so it publishes complete maps; a `clean` run reuses nothing
+# from this cache either.
+#
+# The cache is an Azure Blob Storage container that allows anonymous reads.
+# The build jobs hold no credentials. The publish job runs no pool code and
+# checks the staged files before it signs in: GitHub vouches for the job to
+# Microsoft Entra ID, which issues a short-lived token for the managed identity
+# allowed to write the container, so no secret is stored anywhere.
+#
+# The workflow does nothing until the repository variable LAKE_CACHE_URL (the
+# container's URL; objects live under `artifacts/` and `revisions/`) is set.
+# LAKE_CACHE_AZURE_CLIENT_ID and LAKE_CACHE_AZURE_TENANT_ID name the managed
+# identity, which trusts tokens for this repository's `lake-cache` environment.
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+    inputs:
+      clean:
+        description: Rebuild everything instead of reusing the last publication
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lake-cache
+  cancel-in-progress: false
+
+env:
+  REPOSITORY_SCOPE: LeanPool/lean-pool
+  # Lake files the root package's outputs under the platform it builds on.
+  PLATFORM: x86_64-unknown-linux-gnu
+
+jobs:
+  plan:
+    if: >-
+      github.repository == 'LeanPool/lean-pool' && github.ref == 'refs/heads/main'
+      && vars.LAKE_CACHE_URL != ''
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.plan.outputs.publish }}
+      revision: ${{ steps.plan.outputs.revision }}
+      toolchain: ${{ steps.plan.outputs.toolchain }}
+      map_url: ${{ steps.plan.outputs.map_url }}
+      modules: ${{ steps.plan.outputs.modules }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+
+      - name: Plan the build
+        id: plan
+        env:
+          PUBLIC_URL: ${{ vars.LAKE_CACHE_URL }}
+          CLEAN: ${{ inputs.clean }}
+        run: |
+          set -euo pipefail
+          revision=$(git rev-parse HEAD)
+          toolchain=$(cat lean-toolchain)
+          case "$toolchain" in
+            leanprover/lean4:[A-Za-z0-9]*) ;;
+            *) echo "::error::lean-toolchain names '$toolchain', not a Lean release"; exit 1 ;;
+          esac
+          # Lake's spelling of a toolchain in cache paths, as in elan's directories.
+          toolchain_dir=$(printf '%s' "$toolchain" | sed -e 's#:#---#g' -e 's#/#--#g')
+          map_url="${PUBLIC_URL%/}/revisions/$REPOSITORY_SCOPE/pt/$PLATFORM/tc/$toolchain_dir/$revision.jsonl"
+          publish=true
+          if [ "$CLEAN" != true ] && curl -fsS -o /dev/null --retry 3 "$map_url"; then
+            echo "::notice::$revision is already published."
+            publish=false
+          fi
+          plan=$(FORCE_FULL=true DIFF_AVAILABLE=false python3 scripts/ci/plan-build-shards.py)
+          echo "Plan: $plan"
+          {
+            echo "publish=$publish"
+            echo "revision=$revision"
+            echo "toolchain=$toolchain"
+            echo "map_url=$map_url"
+            echo "modules=$(git ls-files -- 'LeanPool/*.lean' | wc -l)"
+            echo "matrix=$(echo "$plan" | python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin)["matrix"]))')"
+          } >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    name: Build shard ${{ matrix.shard }}
+    timeout-minutes: 345
+    strategy:
+      # Nothing is published unless every shard succeeds.
+      fail-fast: true
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      # The workflow's own commit, which is the planned revision: the plan job
+      # read it from the same default checkout.
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          # `lake cache get` walks back through history to the last publication.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Free runner disk space
+        uses: ./.github/actions/free-disk-space
+
+      - name: Install Lean
+        uses: ./.github/actions/install-lean
+
+      - name: Configure the cache services
+        env:
+          PUBLIC_URL: ${{ vars.LAKE_CACHE_URL }}
+        run: |
+          set -euo pipefail
+          configuration="$RUNNER_TEMP/lake-configuration.toml"
+          {
+            printf '[[cache.service]]\nname = "lean-pool"\nkind = "s3"\n'
+            printf 'artifactEndpoint = "%s/artifacts"\n' "${PUBLIC_URL%/}"
+            printf 'revisionEndpoint = "%s/revisions"\n\n' "${PUBLIC_URL%/}"
+            printf '[[cache.service]]\nname = "tauceti"\nkind = "s3"\n'
+            printf 'artifactEndpoint = "https://cache.taucetiproject.org/artifacts"\n'
+            printf 'revisionEndpoint = "https://cache.taucetiproject.org/revisions"\n'
+          } > "$configuration"
+          {
+            echo "LAKE_CONFIG=$configuration"
+            echo "LAKE_CACHE_DIR=$RUNNER_TEMP/lake-cache"
+          } >> "$GITHUB_ENV"
+
+      # Mappings only: the build downloads just the artifacts its shard needs.
+      - name: Download dependency and earlier pool mappings
+        env:
+          CLEAN: ${{ inputs.clean }}
+        run: |
+          set -euo pipefail
+          ~/.elan/bin/lake exe cache get
+          if ! ~/.elan/bin/lake cache get --package TauCeti --service tauceti \
+              --repo TauCetiProject/TauCeti --mappings-only; then
+            echo "::notice::No Tau Ceti outputs found; its modules are compiled."
+          fi
+          if [ "$CLEAN" != true ] && ! ~/.elan/bin/lake cache get --service lean-pool \
+              --repo "$REPOSITORY_SCOPE" --mappings-only --max-revs=500; then
+            echo "::notice::No earlier publication found; the shard is built from scratch."
+          fi
+
+      - name: Build this shard's projects
+        env:
+          PROJECTS: ${{ matrix.projects }}
+          LAKE_ARTIFACT_CACHE: 'true'
+        run: |
+          set -euo pipefail
+          modules=""
+          # shellcheck disable=SC2086 # word-split the project list on purpose
+          for project in $PROJECTS; do
+            project_modules=$(git ls-files -- "LeanPool/$project.lean" "LeanPool/$project/" \
+              | grep '\.lean$' \
+              | sed -e 's/\.lean$//' -e 's#/#.#g' \
+              | tr '\n' ' ')
+            modules="$modules $project_modules"
+          done
+          # Built alone first, as in Lean Action CI: thousands of module targets
+          # would otherwise race to link the linter plugin they all load.
+          ~/.elan/bin/lake build LeanPoolLinters:shared
+          # Naming the plugin again puts it in this shard's output map.
+          # shellcheck disable=SC2086 # modules is a space-separated list on purpose
+          ~/.elan/bin/lake build LeanPoolLinters:shared $modules -o "$RUNNER_TEMP/outputs.jsonl"
+
+      - name: Stage the shard's outputs
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          ~/.elan/bin/lake cache stage "$RUNNER_TEMP/outputs.jsonl" "$RUNNER_TEMP/stage/$SHARD"
+          du -sh "$RUNNER_TEMP/stage/$SHARD"
+
+      - name: Upload the staged outputs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lake-cache-stage-${{ matrix.shard }}
+          path: ${{ runner.temp }}/stage
+          if-no-files-found: error
+          retention-days: 1
+          # Module archives are already compressed.
+          compression-level: 0
+
+  publish:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: lake-cache
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout the publishing scripts
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ needs.plan.outputs.revision }}
+          sparse-checkout: |
+            scripts/ci/merge-lake-cache-stages.py
+            scripts/ci/publish-lake-cache.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Download the staged outputs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: lake-cache-stage-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/stages
+
+      - name: Check and merge the shards' outputs
+        env:
+          MODULES: ${{ needs.plan.outputs.modules }}
+        run: >-
+          python3 scripts/ci/merge-lake-cache-stages.py
+          "$RUNNER_TEMP/stages" "$RUNNER_TEMP/publication" --expect-modules "$MODULES"
+
+      - name: Upload to the cache
+        env:
+          CONTAINER_URL: ${{ vars.LAKE_CACHE_URL }}
+          AZURE_CLIENT_ID: ${{ vars.LAKE_CACHE_AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ vars.LAKE_CACHE_AZURE_TENANT_ID }}
+          REVISION: ${{ needs.plan.outputs.revision }}
+          TOOLCHAIN: ${{ needs.plan.outputs.toolchain }}
+        run: |
+          set -euo pipefail
+          if [ -z "$AZURE_CLIENT_ID" ] || [ -z "$AZURE_TENANT_ID" ]; then
+            echo "::error::Set the LAKE_CACHE_AZURE_CLIENT_ID and LAKE_CACHE_AZURE_TENANT_ID variables."
+            exit 1
+          fi
+          id_token=$(curl -fsS --retry 3 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange" | jq -r .value)
+          echo "::add-mask::$id_token"
+          response=$(curl -sS --retry 3 \
+            "https://login.microsoftonline.com/$AZURE_TENANT_ID/oauth2/v2.0/token" \
+            --data-urlencode "client_id=$AZURE_CLIENT_ID" \
+            --data-urlencode grant_type=client_credentials \
+            --data-urlencode scope=https://storage.azure.com/.default \
+            --data-urlencode client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer \
+            --data-urlencode "client_assertion=$id_token")
+          AZURE_STORAGE_TOKEN=$(jq -r '.access_token // empty' <<< "$response")
+          if [ -z "$AZURE_STORAGE_TOKEN" ]; then
+            echo "::error::Entra ID issued no token: $(jq -r '.error_description // .error' <<< "$response")"
+            exit 1
+          fi
+          echo "::add-mask::$AZURE_STORAGE_TOKEN"
+          export AZURE_STORAGE_TOKEN
+          python3 scripts/ci/publish-lake-cache.py "$RUNNER_TEMP/publication" \
+            --container "$CONTAINER_URL" --scope "$REPOSITORY_SCOPE" --platform "$PLATFORM" \
+            --toolchain "$TOOLCHAIN" --revision "$REVISION"
+
+      - name: Confirm the map is public
+        env:
+          MAP_URL: ${{ needs.plan.outputs.map_url }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            if curl -fsS -o "$RUNNER_TEMP/public.jsonl" "$MAP_URL" \
+                && cmp -s "$RUNNER_TEMP/public.jsonl" "$RUNNER_TEMP/publication/outputs.jsonl"; then
+              echo "::notice::Published $MAP_URL"
+              exit 0
+            fi
+            sleep $((attempt * 10))
+          done
+          echo "::error::$MAP_URL does not serve the uploaded map."
+          exit 1
