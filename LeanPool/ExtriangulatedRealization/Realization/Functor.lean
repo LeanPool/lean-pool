@@ -108,21 +108,10 @@ noncomputable def ιX : ∀ a : IntervalJ (k := k) J, (psiJ J D).obj a →ₗ[k]
   | ⟨A i, hi⟩ => R.xLin hR i hi
   | ⟨P _, _⟩ => 0
 
-lemma ιX_nat {a b : IntervalJ (k := k) J} (g : a ⟶ b) (x : (psiJ J D).obj a) :
-    R.ιX hR b (((psiJ J D).map g).hom x) = R.ιX hR a x ≫ (R.FB).map g := by
-  rcases a with ⟨_ | j | j, ha⟩
-  · have : Subsingleton ((psiJ J D).obj ⟨Y, ha⟩) := inferInstanceAs (Subsingleton PUnit)
-    obtain rfl : x = 0 := Subsingleton.elim _ _
-    rw [map_zero, map_zero, map_zero, zero_comp]
-  rotate_left
-  · have : Subsingleton ((psiJ J D).obj ⟨P j, ha⟩) := inferInstanceAs (Subsingleton PUnit)
-    obtain rfl : x = 0 := Subsingleton.elim _ _
-    rw [map_zero, map_zero, map_zero, zero_comp]
-  rcases b with ⟨_ | i | i, hb⟩
-  · exact (R.hom_Xc_eq_zero (l := Y) trivial _).symm
-  rotate_left
-  · exact (R.hom_Xc_eq_zero (l := P i) trivial _).symm
-  change R.xLin hR i hb ((psiMap D g.hom).hom x) = R.xLin hR j ha x ≫ (R.FB).map g
+private lemma ιX_nat_on_intervals {i j : I} {hi : LabelInJ (k := k) J (A i)}
+    {hj : LabelInJ (k := k) J (A j)}
+    (g : (⟨A j, hj⟩ : IntervalJ (k := k) J) ⟶ ⟨A i, hi⟩) (x : D.obj (op j)) :
+    R.xLin hR i hi ((psiMap D g.hom).hom x) = R.xLin hR j hj x ≫ (R.FB).map g := by
   by_cases hij : i ≤ j
   · have hg : g.hom = coeffRep g.hom.hom • aHom hij :=
       InducedCategory.hom_ext (eq_coeffRep_smul_aMap hij g.hom.hom)
@@ -136,7 +125,7 @@ lemma ιX_nat {a b : IntervalJ (k := k) J} (g : a ⟶ b) (x : (psiJ J D).obj a) 
       change ((if h : i ≤ j then coeffRep g.hom.hom • D.map (homOfLE h).op else 0).hom x) = _
       rw [dite_eq_left hij]
       rfl
-    rw [hψ, (R.xLin hR i hb).map_smul, ← R.xLin_comp_aMap hR hb ha hij x, hFg]
+    rw [hψ, (R.xLin hR i hi).map_smul, ← R.xLin_comp_aMap hR hi hj hij x, hFg]
     exact (Linear.comp_smul _ _ _ _ _ _).symm
   · have hg : g.hom.hom = 0 := eq_zero_of_not_le hij g.hom.hom
     have hFg : (R.FB).map g = 0 := by
@@ -147,7 +136,26 @@ lemma ιX_nat {a b : IntervalJ (k := k) J} (g : a ⟶ b) (x : (psiJ J D).obj a) 
       rw [dite_eq_right hij]
       rfl
     rw [hψ, hFg]
-    exact ((R.xLin hR i hb).map_zero).trans comp_zero.symm
+    exact ((R.xLin hR i hi).map_zero).trans comp_zero.symm
+
+lemma ιX_nat {a b : IntervalJ (k := k) J} (g : a ⟶ b) (x : (psiJ J D).obj a) :
+    R.ιX hR b (((psiJ J D).map g).hom x) = R.ιX hR a x ≫ (R.FB).map g := by
+  have zero_input :
+      R.ιX hR b (((psiJ J D).map g).hom 0) = R.ιX hR a 0 ≫ (R.FB).map g := by
+    rw [map_zero, map_zero, map_zero, zero_comp]
+  rcases a with ⟨_ | j | j, ha⟩
+  · have : Subsingleton ((psiJ J D).obj ⟨Y, ha⟩) := inferInstanceAs (Subsingleton PUnit)
+    obtain rfl : x = 0 := Subsingleton.elim _ _
+    exact zero_input
+  rotate_left
+  · have : Subsingleton ((psiJ J D).obj ⟨P j, ha⟩) := inferInstanceAs (Subsingleton PUnit)
+    obtain rfl : x = 0 := Subsingleton.elim _ _
+    exact zero_input
+  rcases b with ⟨_ | i | i, hb⟩
+  · exact (R.hom_Xc_eq_zero (l := Y) trivial _).symm
+  rotate_left
+  · exact (R.hom_Xc_eq_zero (l := P i) trivial _).symm
+  exact R.ιX_nat_on_intervals hR g x
 
 /-- The lift data of the realization functor on `IndJ`. -/
 noncomputable def liftData : OnePointExtension.LiftData (psiJ J D)

@@ -190,11 +190,17 @@ lemma Gfun_map_quotient_of_comm {l l' : IntervalCat k I} (f : resC l ⟶ resC l'
   rw [IsIso.eq_inv_comp, ← Functor.map_comp, h, Functor.map_comp]
   rfl
 
+private lemma resFunctor_map_eq_of_comm {l l' : IntervalCat k I} (φ : l ⟶ l')
+    (f : resC l ⟶ resC l')
+    (h : qmap l ≫ (ι₀.mapHomologicalComplex _).map f =
+      (HomologicalComplex.single (Rep k I) (ComplexShape.up ℤ) 0).map φ.hom ≫ qmap l') :
+    resFunctor.map φ = (HomotopyCategory.quotient _ _).map f :=
+  (Gfun_map_bijective (resK l) l').1
+    ((Gfun_map_resFunctor φ).trans (Gfun_map_quotient_of_comm f φ.hom h).symm)
+
 /-- `a_{ji}` goes to the class of `(p_{ji}, 1_Y)`. -/
 lemma resFunctor_map_aMap {i j : I} (h : i ≤ j) :
     resFunctor.map (aHom (k := k) h) = (HomotopyCategory.quotient _ _).map (aChain h) := by
-  apply (Gfun_map_bijective (resK (A j)) (A i)).1
-  refine (Gfun_map_resFunctor _).trans ?_
-  exact (Gfun_map_quotient_of_comm (aChain h) (aMap h) (qmap_comp_aChain h)).symm
+  exact resFunctor_map_eq_of_comm (aHom h) (aChain h) (qmap_comp_aChain h)
 
 end ExtriangulatedRealization

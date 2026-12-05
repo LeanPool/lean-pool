@@ -84,6 +84,22 @@ lemma biprod_map_hom {X Y X' Y' : P.FullSubcategory} (f : X ⟶ Y) (g : X' ⟶ Y
     inl_biprodObjIso_inv, inr_biprodObjIso_inv]
   rfl
 
+private lemma restrict_sum_eq_transport {k : Type*} [CommRing k] {𝒞 : Type*}
+    [Category 𝒞] [Preadditive 𝒞] [HasBinaryBiproducts 𝒞]
+    (data : ExtriangulatedData k 𝒞) (P : ObjectProperty 𝒞)
+    [HasBinaryBiproducts P.FullSubcategory] {A C A' C' : P.FullSubcategory}
+    (δ : data.Ext C.obj A.obj) (δ' : data.Ext C'.obj A'.obj) :
+    (data.restrict P).sum (C₁ := C) (A₁ := A) (C₂ := C') (A₂ := A') δ δ' =
+      data.pull (biprodObjIso C C').hom (data.push (biprodObjIso A A').inv (data.sum δ δ')) := by
+  change data.pull (biprod.fst : C ⊞ C' ⟶ C).hom
+      (data.push (biprod.inl : A ⟶ A ⊞ A').hom δ) +
+    data.pull (biprod.snd : C ⊞ C' ⟶ C').hom
+      (data.push (biprod.inr : A' ⟶ A ⊞ A').hom δ') = _
+  rw [ExtriangulatedData.sum, map_add, map_add, ← ExtriangulatedData.pull_push,
+    ← ExtriangulatedData.pull_push, ExtriangulatedData.push_comp, ExtriangulatedData.push_comp,
+    ExtriangulatedData.pull_comp, ExtriangulatedData.pull_comp,
+    inl_biprodObjIso_inv, inr_biprodObjIso_inv, biprodObjIso_hom_fst, biprodObjIso_hom_snd]
+
 end Biproducts
 
 /-! ### The axioms on `C_J` -/
@@ -101,14 +117,67 @@ private lemma restrict_sum (J : Set I)
     ((cdData D).restrict (subcatJ D J)).sum (C₁ := C) (A₁ := A) (C₂ := C') (A₂ := A') δ δ' =
       (cdData D).pull (biprodObjIso C C').hom
         ((cdData D).push (biprodObjIso A A').inv ((cdData D).sum δ δ')) := by
-  change (cdData D).pull (biprod.fst : C ⊞ C' ⟶ C).hom
-      ((cdData D).push (biprod.inl : A ⟶ A ⊞ A').hom δ) +
-    (cdData D).pull (biprod.snd : C ⊞ C' ⟶ C').hom
-      ((cdData D).push (biprod.inr : A' ⟶ A ⊞ A').hom δ') = _
-  rw [ExtriangulatedData.sum, map_add, map_add, ← ExtriangulatedData.pull_push,
-    ← ExtriangulatedData.pull_push, ExtriangulatedData.push_comp, ExtriangulatedData.push_comp,
-    ExtriangulatedData.pull_comp, ExtriangulatedData.pull_comp,
-    inl_biprodObjIso_inv, inr_biprodObjIso_inv, biprodObjIso_hom_fst, biprodObjIso_hom_snd]
+  exact restrict_sum_eq_transport (cdData D) (subcatJ D J) δ δ'
+
+private lemma restrict_isExtriangulated {k : Type*} [CommRing k] {𝒞 : Type*}
+    [Category 𝒞] [Preadditive 𝒞] [Linear k 𝒞] [HasBinaryBiproducts 𝒞]
+    (data : ExtriangulatedData k 𝒞) (P : ObjectProperty 𝒞)
+    [HasBinaryBiproducts P.FullSubcategory]
+    (axioms : data.IsExtriangulated) (closed : data.IsExtensionClosed P)
+    (transport : ∀ {A' A B C C' : 𝒞} {δ : data.Ext C A} {x : A ⟶ B} {y : B ⟶ C},
+      data.Realizes δ x y → ∀ (a : A' ≅ A) (c : C' ≅ C),
+        data.Realizes (data.pull c.hom (data.push a.inv δ)) (a.hom ≫ x) (y ≫ c.inv))
+    (compareSum : ∀ {A C A' C' : P.FullSubcategory}
+      (δ : data.Ext C.obj A.obj) (δ' : data.Ext C'.obj A'.obj),
+      (data.restrict P).sum (C₁ := C) (A₁ := A) (C₂ := C') (A₂ := A') δ δ' =
+        data.pull (biprodObjIso C C').hom (data.push (biprodObjIso A A').inv (data.sum δ δ'))) :
+    (data.restrict P).IsExtriangulated := by
+  exact
+  { push_add := fun a a' δ => axioms.push_add a.hom a'.hom δ
+    push_smul := fun r a δ => axioms.push_smul r a.hom δ
+    pull_add := fun c c' δ => axioms.pull_add c.hom c'.hom δ
+    pull_smul := fun r c δ => axioms.pull_smul r c.hom δ
+    exists_realizes := fun {C' A} δ => by
+      obtain ⟨B, x, y, h⟩ := axioms.exists_realizes (C' := C'.obj) (A := A.obj) δ
+      exact ⟨⟨B, closed h A.property C'.property⟩, ObjectProperty.homMk x,
+        ObjectProperty.homMk y, h⟩
+    realizes_unique := fun h h' => by
+      obtain ⟨b, h₁, h₂⟩ := axioms.realizes_unique h h'
+      exact ⟨ObjectProperty.isoMk _ b, ObjectProperty.hom_ext _ h₁, ObjectProperty.hom_ext _ h₂⟩
+    realizes_iso := fun b h => axioms.realizes_iso (P.ι.mapIso b) h
+    realizes_morphism := fun h h' a c hac => by
+      obtain ⟨b, h₁, h₂⟩ := axioms.realizes_morphism h h' a.hom c.hom hac
+      exact ⟨ObjectProperty.homMk b, ObjectProperty.hom_ext _ h₁, ObjectProperty.hom_ext _ h₂⟩
+    realizes_zero := fun A C' => by
+      have h := axioms.realizes_iso (biprodObjIso A C').symm (axioms.realizes_zero A.obj C'.obj)
+      rw [Iso.symm_hom, Iso.symm_inv, inl_biprodObjIso_inv, biprodObjIso_hom_snd] at h
+      exact h
+    realizes_sum := fun {A B C A' B' C' δ δ' x y x' y'} h h' => by
+      have h₀ := axioms.realizes_iso (biprodObjIso B B').symm
+        (transport (axioms.realizes_sum h h') (biprodObjIso A A')
+          (biprodObjIso C C'))
+      change data.Realizes _ (biprod.map x x').hom (biprod.map y y').hom
+      rw [biprod_map_hom, biprod_map_hom]
+      simp only [Iso.symm_hom, Iso.symm_inv, Category.assoc] at h₀
+      convert h₀ using 2
+      rw [compareSum δ δ']
+      rfl
+    et3 := fun h h' a b hab => by
+      obtain ⟨c, h₁, h₂⟩ := axioms.et3 h h' a.hom b.hom (congrArg InducedCategory.Hom.hom hab)
+      exact ⟨ObjectProperty.homMk c, ObjectProperty.hom_ext _ h₁, h₂⟩
+    et3_op := fun h h' b c hbc => by
+      obtain ⟨a, h₁, h₂⟩ := axioms.et3_op h h' b.hom c.hom (congrArg InducedCategory.Hom.hom hbc)
+      exact ⟨ObjectProperty.homMk a, ObjectProperty.hom_ext _ h₁, h₂⟩
+    et4 := fun {A B C' D' F f f' g g' δ δ'} h h' => by
+      obtain ⟨E, h'', d, e, δ'', h₁, h₂, h₃, h₄, h₅, h₆⟩ := axioms.et4 h h'
+      exact ⟨⟨E, closed h₄ D'.property F.property⟩, ObjectProperty.homMk h'',
+        ObjectProperty.homMk d, ObjectProperty.homMk e, δ'', h₁, ObjectProperty.hom_ext _ h₂,
+        ObjectProperty.hom_ext _ h₃, h₄, h₅, h₆⟩
+    et4_op := fun {D' A B F C' f' f g' g δ δ'} h h' => by
+      obtain ⟨E, h'', d, e, δ'', h₁, h₂, h₃, h₄, h₅, h₆⟩ := axioms.et4_op h h'
+      exact ⟨⟨E, closed h₄ D'.property F.property⟩, ObjectProperty.homMk h'',
+        ObjectProperty.homMk d, ObjectProperty.homMk e, δ'', h₁, ObjectProperty.hom_ext _ h₂,
+        ObjectProperty.hom_ext _ h₃, h₄, h₅, h₆⟩ }
 
 /-- **Proposition 2.3, Corollary 2.4**: each `C_J`, with the induced structure, is
 extriangulated. -/
@@ -117,54 +186,9 @@ theorem subcatJ_isExtriangulatedSubcategory (hD : HasSurjectiveTransitions D) (J
   refine ⟨fun A B hA hB => subcatJ_biprod D hA hB, ?_⟩
   let := ExtriangulatedData.hasBinaryBiproductsOfClosed (subcatJ D J)
     (fun A B hA hB => subcatJ_biprod D hA hB)
-  have h𝔼 := cdData_isExtriangulated D hD
-  have hext : (cdData D).IsExtensionClosed (subcatJ D J) := subcatJ_isExtensionClosed D J
-  exact
-  { push_add := fun a a' δ => h𝔼.push_add a.hom a'.hom δ
-    push_smul := fun r a δ => h𝔼.push_smul r a.hom δ
-    pull_add := fun c c' δ => h𝔼.pull_add c.hom c'.hom δ
-    pull_smul := fun r c δ => h𝔼.pull_smul r c.hom δ
-    exists_realizes := fun {C' A} δ => by
-      obtain ⟨B, x, y, h⟩ := h𝔼.exists_realizes (C' := C'.obj) (A := A.obj) δ
-      exact ⟨⟨B, hext h A.property C'.property⟩, ObjectProperty.homMk x,
-        ObjectProperty.homMk y, h⟩
-    realizes_unique := fun h h' => by
-      obtain ⟨b, h₁, h₂⟩ := h𝔼.realizes_unique h h'
-      exact ⟨ObjectProperty.isoMk _ b, ObjectProperty.hom_ext _ h₁, ObjectProperty.hom_ext _ h₂⟩
-    realizes_iso := fun b h => h𝔼.realizes_iso ((subcatJ D J).ι.mapIso b) h
-    realizes_morphism := fun h h' a c hac => by
-      obtain ⟨b, h₁, h₂⟩ := h𝔼.realizes_morphism h h' a.hom c.hom hac
-      exact ⟨ObjectProperty.homMk b, ObjectProperty.hom_ext _ h₁, ObjectProperty.hom_ext _ h₂⟩
-    realizes_zero := fun A C' => by
-      have h := h𝔼.realizes_iso (biprodObjIso A C').symm (h𝔼.realizes_zero A.obj C'.obj)
-      rw [Iso.symm_hom, Iso.symm_inv, inl_biprodObjIso_inv, biprodObjIso_hom_snd] at h
-      exact h
-    realizes_sum := fun {A B C A' B' C' δ δ' x y x' y'} h h' => by
-      have h₀ := h𝔼.realizes_iso (biprodObjIso B B').symm
-        (cd_realizes_transport D hD (h𝔼.realizes_sum h h') (biprodObjIso A A')
-          (biprodObjIso C C'))
-      change (cdData D).Realizes _ (biprod.map x x').hom (biprod.map y y').hom
-      rw [biprod_map_hom, biprod_map_hom]
-      simp only [Iso.symm_hom, Iso.symm_inv, Category.assoc] at h₀
-      convert h₀ using 2
-      rw [restrict_sum D J δ δ']
-      rfl
-    et3 := fun h h' a b hab => by
-      obtain ⟨c, h₁, h₂⟩ := h𝔼.et3 h h' a.hom b.hom (congrArg InducedCategory.Hom.hom hab)
-      exact ⟨ObjectProperty.homMk c, ObjectProperty.hom_ext _ h₁, h₂⟩
-    et3_op := fun h h' b c hbc => by
-      obtain ⟨a, h₁, h₂⟩ := h𝔼.et3_op h h' b.hom c.hom (congrArg InducedCategory.Hom.hom hbc)
-      exact ⟨ObjectProperty.homMk a, ObjectProperty.hom_ext _ h₁, h₂⟩
-    et4 := fun {A B C' D' F f f' g g' δ δ'} h h' => by
-      obtain ⟨E, h'', d, e, δ'', h₁, h₂, h₃, h₄, h₅, h₆⟩ := h𝔼.et4 h h'
-      exact ⟨⟨E, hext h₄ D'.property F.property⟩, ObjectProperty.homMk h'',
-        ObjectProperty.homMk d, ObjectProperty.homMk e, δ'', h₁, ObjectProperty.hom_ext _ h₂,
-        ObjectProperty.hom_ext _ h₃, h₄, h₅, h₆⟩
-    et4_op := fun {D' A B F C' f' f g' g δ δ'} h h' => by
-      obtain ⟨E, h'', d, e, δ'', h₁, h₂, h₃, h₄, h₅, h₆⟩ := h𝔼.et4_op h h'
-      exact ⟨⟨E, hext h₄ D'.property F.property⟩, ObjectProperty.homMk h'',
-        ObjectProperty.homMk d, ObjectProperty.homMk e, δ'', h₁, ObjectProperty.hom_ext _ h₂,
-        ObjectProperty.hom_ext _ h₃, h₄, h₅, h₆⟩ }
+  exact restrict_isExtriangulated (cdData D) (subcatJ D J) (cdData_isExtriangulated D hD)
+    (subcatJ_isExtensionClosed D J) (fun h a c => cd_realizes_transport D hD h a c)
+    (fun δ δ' => restrict_sum D J δ δ')
 
 /-- The extriangulatedness and algebraic-realization consequences of Proposition 2.3.
 The realization here takes values in the homotopy category of all cochain complexes,

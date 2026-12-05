@@ -60,6 +60,13 @@ lemma goodObj_shift {T : HomotopyCategory R.Q (ComplexShape.up ℤ)} (hT : R.goo
     (((ι₀.mapHomotopyCategory (ComplexShape.up ℤ)).commShiftIso (1 : ℤ)).app X).symm
     (kInj.le_shift (1 : ℤ) _ hX)
 
+private lemma bijective_of_factor {X Y Z : Type*} (f : X → Y) (g : Y → Z) (h : X → Z)
+    (hf : Function.Bijective f) (compare : ∀ x, g (f x) = h x)
+    (hh : Function.Bijective h) : Function.Bijective g := by
+  have agreement : g ∘ f = h := funext compare
+  apply (Function.Bijective.of_comp_iff g hf).mp
+  rwa [agreement]
+
 lemma shadow_map_bijective_of_goodObj {T₁ T₂ : HomotopyCategory R.Q (ComplexShape.up ℤ)}
     (h₁ : R.goodObj T₁) (h₂ : R.goodObj T₂) :
     Function.Bijective (R.shadow.map : (T₁ ⟶ T₂) → _) := by
@@ -67,12 +74,9 @@ lemma shadow_map_bijective_of_goodObj {T₁ T₂ : HomotopyCategory R.Q (Complex
   obtain ⟨X₂, hX₂, ⟨e₂⟩⟩ := h₂
   refine map_bijective_of_iso R.shadow e₁ e₂ ?_
   let e₀K := R.e₀.mapHomotopyCategory (ComplexShape.up ℤ)
-  have he : Function.Bijective (e₀K.map : (X₁ ⟶ X₂) → _) :=
+  refine bijective_of_factor (e₀K.map : (X₁ ⟶ X₂) → _) R.shadow.map (Gfun k I).map
     ⟨e₀K.map_injective, e₀K.map_surjective⟩
-  refine (Function.Bijective.of_comp_iff _ he).mp ?_
-  have hcomp : R.shadow.map ∘ (e₀K.map : (X₁ ⟶ X₂) → _) = (Gfun k I).map :=
-    funext fun φ => R.e₀_comp_shadow_map (X := X₁.as) (Y := X₂.as) φ
-  rw [hcomp]
+    (fun φ => R.e₀_comp_shadow_map (X := X₁.as) (Y := X₂.as) φ) ?_
   have hι : Function.Bijective ((ι₀.mapHomotopyCategory (ComplexShape.up ℤ)).map :
       (X₁ ⟶ X₂) → _) :=
     ⟨(ι₀.mapHomotopyCategory _).map_injective, (ι₀.mapHomotopyCategory _).map_surjective⟩
@@ -180,6 +184,20 @@ private lemma cancel_mapped_iso {𝒞 𝒟 : Type*} [Category 𝒞] [Category �
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
   rw [← F.map_comp, e.inv_hom_id, F.map_id, Category.comp_id]
 
+private lemma mapped_triangle_distinguished_of_comparison {𝒜 ℬ 𝒞 : Type*}
+    [Category 𝒜] [Category ℬ] [Category 𝒞] [HasShift ℬ ℤ] [HasShift 𝒞 ℤ]
+    [HasZeroObject 𝒞] [Preadditive 𝒞] [∀ n : ℤ, (shiftFunctor 𝒞 n).Additive]
+    [Pretriangulated 𝒞] (L : 𝒜 ⥤ ℬ) (F : ℬ ⥤ 𝒞) [F.CommShift ℤ] {G : 𝒜 ⥤ 𝒞}
+    (comparison : L ⋙ F ≅ G) {A B C : 𝒜} {f : A ⟶ B} {g : B ⟶ C}
+    {h : L.obj C ⟶ (L.obj A)⟦(1 : ℤ)⟧} {q : G.obj C ⟶ (G.obj A)⟦(1 : ℤ)⟧}
+    (distinguished : Triangle.mk (G.map f) (G.map g) q ∈ distTriang 𝒞)
+    (connecting : (F.map h ≫ (F.commShiftIso (1 : ℤ)).hom.app (L.obj A)) ≫
+        ((comparison.app A).hom)⟦(1 : ℤ)⟧' = (comparison.app C).hom ≫ q) :
+    F.mapTriangle.obj (Triangle.mk (L.map f) (L.map g) h) ∈ distTriang 𝒞 :=
+  isomorphic_distinguished _ distinguished _
+    (Triangle.isoMk _ _ (comparison.app A) (comparison.app B) (comparison.app C)
+      (comparison.hom.naturality f) (comparison.hom.naturality g) connecting)
+
 /-- `Γ` sends the triangle of a realization to the triangle of the short exact sequence
 `ρA → ρB → ρC` in the derived category, which is distinguished. -/
 lemma shadow_realTriangle_distinguished {A B C : (labelsIn D J).FullSubcategory} {x : A ⟶ B}
@@ -187,10 +205,8 @@ lemma shadow_realTriangle_distinguished {A B C : (labelsIn D J).FullSubcategory}
     (hS : (ShortComplex.mk ((rho D).map x.hom) ((rho D).map y.hom)
       (by rw [← Functor.map_comp, w, Functor.map_zero])).ShortExact) (hcls : hS.extClass = δ) :
     R.shadow.mapTriangle.obj (R.realTriangle hR x y δ) ∈ distTriang _ := by
-  refine isomorphic_distinguished _ hS.singleTriangle_distinguished _
-    (Triangle.isoMk _ _ ((R.shadowRealPIso hR).app A) ((R.shadowRealPIso hR).app B)
-      ((R.shadowRealPIso hR).app C) ((R.shadowRealPIso hR).hom.naturality x)
-      ((R.shadowRealPIso hR).hom.naturality y) ?_)
+  refine mapped_triangle_distinguished_of_comparison (R.realP hR) R.shadow
+    (R.shadowRealPIso hR) (f := x) (g := y) hS.singleTriangle_distinguished ?_
   change (R.shadow.map (R.eta hR C A δ) ≫ (R.shadow.commShiftIso (1 : ℤ)).hom.app _) ≫
       (((R.shadowRealPIso hR).app A).hom)⟦(1 : ℤ)⟧' =
     ((R.shadowRealPIso hR).app C).hom ≫ hS.singleδ
