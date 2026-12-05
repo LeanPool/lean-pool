@@ -20,6 +20,7 @@ summary: >-
   times the side quantum. Under unconditioned disorder, the strict log odds
   have a Gaussian limit at the varying-bias critical scale, and the log odds
   divided by the domino coefficient have a Skellam limit in the rare-mark regime.
+  The results assume a positive field strength below the exchange coupling.
 branch: Mathematical physics
 main_declarations:
 - C183OddsResidualReview.actual_conditioned_strict_odds_gaussian
@@ -30,19 +31,27 @@ main_results:
   informal: >-
     Conditioned on all field magnitudes, the centered strict log-odds residual
     has a Gaussian limit, tested against each fixed bounded continuous function
-    in mean over disorder.
+    in mean over disorder. As the side L grows, inverse temperature β tends
+    to infinity, with log L eventually bounded by a fixed multiple of β and
+    L greater than four times the ceiling of β squared. The bias is eventually
+    strictly between zero and one. The mean sign times the square root of L
+    and the side quantum times L both converge to finite limits.
   source_ref: C183 Pass B2, Theorem 1, Eq. (14).
 - declaration: C183BiasTriangularReview.native_varying_bias_strict_gibbs_gaussian
   informal: >-
     With varying disorder bias and the native critical scaling, the
-    unconditioned strict log odds converge to a centered Gaussian. The
-    eventual volume conditions include a torus side greater than twice
-    the ceiling of beta squared.
+    unconditioned strict log odds converge to a centered Gaussian. As inverse
+    temperature β tends to infinity, the torus side L tends to infinity,
+    eventually exceeds twice the ceiling of β squared, and has log L bounded
+    by a fixed multiple of β. The native current scale has a positive finite
+    limit.
   source_ref: C183 Pass B2, Theorem 2, Eqs. (27)–(28).
 - declaration: C183RareStrictReview.native_strict_rare_gibbs_skellam
   informal: >-
     In the rare-mark regime, the unconditioned strict log odds divided by the
-    native domino coefficient converge to a symmetric Skellam law. The
-    eventual volume conditions include a torus side greater than twice
-    the ceiling of beta squared.
+    native domino coefficient converge to a symmetric Skellam law. As inverse
+    temperature β tends to infinity, the torus side L tends to infinity,
+    eventually exceeds twice the ceiling of β squared, and has log L bounded
+    by a fixed multiple of β. The positive-mark probability p tends to zero
+    with L²p³ tending to a positive finite limit.
   source_ref: C183 Pass B2, Theorem 2, Eqs. (29)–(30).

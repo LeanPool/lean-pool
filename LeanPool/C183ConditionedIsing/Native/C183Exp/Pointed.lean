@@ -21,12 +21,12 @@ universe u
 variable {V : Type u} [Fintype V]
 
 open Classical Finset C183Coeff in
-instance quotientPartitionFintype (P : Setoid V) : Fintype (Quotient P) :=
+@[instance_reducible] def quotientPartitionFintype (P : Setoid V) : Fintype (Quotient P) :=
   Fintype.ofFinite _
 
 open Classical Finset C183Coeff in
 omit [Fintype V] in
-instance finiteSetoidOfFiniteVertices [Finite V] : Finite (Setoid V) :=
+theorem finiteSetoidOfFiniteVertices [Finite V] : Finite (Setoid V) :=
   Finite.of_injective (fun P : Setoid V=>fun i j : V=>if P.r i j then true else false) (by
     intro P Q e
     ext i j
@@ -39,8 +39,10 @@ instance finiteSetoidOfFiniteVertices [Finite V] : Finite (Setoid V) :=
       by_contra h
       simp [p,h] at q)
 
+attribute [local instance] quotientPartitionFintype finiteSetoidOfFiniteVertices
+
 open Classical Finset C183Coeff in
-instance setoidFintypeOfFiniteVertices : Fintype (Setoid V) := Fintype.ofFinite _
+@[instance_reducible] def setoidFintypeOfFiniteVertices : Fintype (Setoid V) := Fintype.ofFinite _
 
 open Classical Finset C183Coeff in
 /-- The finite set of vertices in the equivalence class `c` of the partition `P`. -/
@@ -57,7 +59,7 @@ open Classical Finset C183Coeff in
 abbrev Outside (S : Finset V) := {v : V // v∉S}
 
 open Classical Finset C183Coeff in
-instance (priority := 1100) outsideFintype (S : Finset V) : Fintype (Outside S) :=
+@[instance_reducible] def outsideFintype (S : Finset V) : Fintype (Outside S) :=
   Fintype.ofFinite _
 
 open Classical Finset C183Coeff in
@@ -65,8 +67,11 @@ open Classical Finset C183Coeff in
 abbrev RootBlocks (root : V) := {S : Finset V // root∈S}
 
 open Classical Finset C183Coeff in
-instance (priority := 1100) rootBlockFintype (root : V) : Fintype (RootBlocks root) :=
+@[instance_reducible] def rootBlockFintype (root : V) : Fintype (RootBlocks root) :=
   Fintype.ofFinite _
+
+attribute [local instance] setoidFintypeOfFiniteVertices
+attribute [local instance 1100] outsideFintype rootBlockFintype
 
 open Classical Finset C183Coeff in
 /-- Tag every vertex in `S` by `none` and each other vertex by its class in `Q`. -/

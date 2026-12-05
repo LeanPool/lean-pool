@@ -15,6 +15,10 @@ exponential identity is used in this file. -/
 @[expose] public section
 
 namespace C183Exp
+
+attribute [local instance] quotientPartitionFintype finiteSetoidOfFiniteVertices
+  setoidFintypeOfFiniteVertices
+attribute [local instance 1100] outsideFintype rootBlockFintype
 noncomputable section
 universe u v
 
