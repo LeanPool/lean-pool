@@ -10,7 +10,13 @@ import pytest
 from click.testing import CliRunner
 
 from lean_pool.exposition.__main__ import cli
-from lean_pool.exposition.generate import SiteSummary, generate_site
+from lean_pool.exposition.generate import (
+    CommandTables,
+    SiteSummary,
+    generate_site,
+    index_dump,
+    read_records,
+)
 
 ALPHA_ONE = """lemma a1 : True := trivial
 
@@ -492,3 +498,40 @@ def test_command_line_reports_totals_and_peak_memory(tmp_path: Path) -> None:
     totals, peak = result.output.splitlines()[-2:]
     assert totals.startswith("Wrote 2 projects (")
     assert re.fullmatch(r"Peak memory: \d+\.\d GiB", peak)
+
+
+def test_dump_is_indexed_by_project_without_keeping_records(tmp_path: Path) -> None:
+    """Offsets are bytes, the first record of an id wins, blank lines are skipped."""
+    records = [
+        {"id": "Alpha.é", "m": "LeanPool.Alpha.One"},
+        {"id": "Beta.b", "m": "LeanPool.Beta"},
+        {"id": "Alpha.é", "m": "LeanPool.Alpha.Two"},
+        {"id": "Alpha.z", "m": "LeanPool.Alpha.Two"},
+    ]
+    lines = [json.dumps(record, ensure_ascii=False) for record in records]
+    dump = tmp_path / "dump.jsonl"
+    dump.write_text("\n\n".join(lines) + "\n", encoding="utf-8")
+    offsets = index_dump(dump)
+    assert list(offsets) == ["Alpha", "Beta"]
+    assert all(isinstance(offset, int) for offset in offsets["Alpha"])
+    assert read_records(dump, offsets["Alpha"]) == [records[0], records[3]]
+    assert read_records(dump, offsets["Beta"]) == [records[1]]
+
+
+def test_command_tables_are_parsed_on_demand(tmp_path: Path) -> None:
+    """The last table of a module wins, as when all were loaded at once."""
+    commands = tmp_path / "commands.jsonl"
+    tables = [
+        {"m": "LeanPool.Alpha", "c": [{"t": "o"}]},
+        {"m": "LeanPool.Beta", "c": [{"t": "é"}]},
+        {"m": "LeanPool.Alpha", "c": [{"t": "n"}]},
+    ]
+    commands.write_text(
+        "".join(json.dumps(table, ensure_ascii=False) + "\n" for table in tables),
+        encoding="utf-8",
+    )
+    loaded = CommandTables(commands)
+    assert loaded.get("LeanPool.Alpha", []) == [{"t": "n"}]
+    assert loaded.get("LeanPool.Beta", []) == [{"t": "é"}]
+    assert loaded.get("LeanPool.Gamma", []) == []
+    assert CommandTables(None).get("LeanPool.Alpha", []) == []
