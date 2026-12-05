@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
+from click.testing import CliRunner
 
+from lean_pool.exposition.__main__ import cli
 from lean_pool.exposition.generate import SiteSummary, generate_site
 
 ALPHA_ONE = """lemma a1 : True := trivial
@@ -477,3 +480,15 @@ def test_module_order_follows_imports_not_alphabet(tmp_path: Path) -> None:
     )
     modules, _ = _closed_module_list("Zeta", ["LeanPool.Zeta.Apex"], SourceCache(repo))
     assert modules == ["LeanPool.Zeta.Zulu", "LeanPool.Zeta.Apex"]
+
+
+def test_command_line_reports_totals_and_peak_memory(tmp_path: Path) -> None:
+    """A runner out of memory dies silently, so each run prints how much it used."""
+    repo, _, _, dump, commands = _write_inputs(tmp_path)
+    arguments = ["--dump", dump, "--commands", commands, "--repo-root", repo]
+    arguments += ["--out", tmp_path / "out", "--commit", "deadbeef"]
+    result = CliRunner().invoke(cli, [str(argument) for argument in arguments])
+    assert result.exit_code == 0, result.output
+    totals, peak = result.output.splitlines()[-2:]
+    assert totals.startswith("Wrote 2 projects (")
+    assert re.fullmatch(r"Peak memory: \d+\.\d GiB", peak)

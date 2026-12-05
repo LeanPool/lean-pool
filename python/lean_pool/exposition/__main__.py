@@ -5,6 +5,7 @@ Run with ``uv run python -m lean_pool.exposition --dump <jsonl>
 """
 
 import logging
+import resource
 from pathlib import Path
 
 import click
@@ -67,6 +68,10 @@ def cli(
         f"Wrote {summary.projects} projects ({summary.decls} declarations, "
         f"{summary.edges} edges) to {out_dir}"
     )
+    # The generator holds the whole pool, and a runner that runs out of memory
+    # dies without a message: the trend has to be readable before that.
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024**2
+    click.echo(f"Peak memory: {peak:.1f} GiB")
 
 
 if __name__ == "__main__":

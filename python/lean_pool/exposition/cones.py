@@ -10,6 +10,12 @@ components come out of Tarjan dependencies-first, so one forward pass unions
 each component's members with the cones of the components it depends on,
 and one backward pass does the same for dependents. Cycles (mutual
 recursion) therefore count every other member of the cycle in both cones.
+
+Only the sizes are kept. A whole cone per component takes a number of bits
+quadratic in the project's declarations (7.4 GiB measured for the 190,220 of
+``Freely290``, which a 16 GB runner did not survive), so the node ids are
+covered one window at a time: a pass keeps the window's bits of every cone,
+adds their count, and the next pass replaces them.
 """
 
 from __future__ import annotations
@@ -17,6 +23,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from lean_pool.exposition.layout import strongly_connected_components
+
+# Bits all the cones of one pass may hold together (512 MiB).
+PASS_BITS = 1 << 32
 
 
 @dataclass
@@ -28,36 +37,62 @@ class ConeMetrics:
     dependent_cone_sizes: list[int]
 
 
-def _component_cones(
+def _neighbor_components(
+    components: list[list[int]],
+    component_of: list[int],
+    neighbors: list[list[int]],
+) -> list[list[int]]:
+    """List, for every component, the other components its members touch."""
+    touched: list[list[int]] = []
+    for component_index, members in enumerate(components):
+        others = {
+            component_of[neighbor] for node in members for neighbor in neighbors[node]
+        }
+        others.discard(component_index)
+        touched.append(list(others))
+    return touched
+
+
+def _component_cone_sizes(
     components: list[list[int]],
     component_of: list[int],
     neighbors: list[list[int]],
     order: range,
+    pass_bits: int,
 ) -> list[int]:
-    """Union member bits with neighbor-component cones, visiting ``order``.
+    """Count each component's members and all they reach through ``neighbors``.
 
     ``order`` must list every component after all components reachable from
     it through ``neighbors``.
     """
-    cones = [0] * len(components)
-    for component_index in order:
-        bits = 0
-        for node in components[component_index]:
-            bits |= 1 << node
-        for node in components[component_index]:
-            for neighbor in neighbors[node]:
-                neighbor_component = component_of[neighbor]
-                if neighbor_component != component_index:
-                    bits |= cones[neighbor_component]
-        cones[component_index] = bits
-    return cones
+    sizes = [0] * len(components)
+    if not components:
+        return sizes
+    touched = _neighbor_components(components, component_of, neighbors)
+    window = max(1, pass_bits // len(components))
+    for start in range(0, len(component_of), window):
+        stop = start + window
+        cones = [0] * len(components)
+        for component_index in order:
+            bits = 0
+            for node in components[component_index]:
+                if start <= node < stop:
+                    bits |= 1 << (node - start)
+            for neighbor_component in touched[component_index]:
+                bits |= cones[neighbor_component]
+            cones[component_index] = bits
+            sizes[component_index] += bits.bit_count()
+    return sizes
 
 
-def compute_cone_metrics(dependencies: list[list[int]]) -> ConeMetrics:
+def compute_cone_metrics(
+    dependencies: list[list[int]], pass_bits: int = PASS_BITS
+) -> ConeMetrics:
     """Return dependent counts and transitive cone sizes for every node.
 
     ``dependencies[n]`` lists the node ids that node ``n`` depends on
-    (self references already removed).
+    (self references already removed). ``pass_bits`` bounds the memory of
+    the cone bitsets and does not change the result.
     """
     node_count = len(dependencies)
     dependents: list[list[int]] = [[] for _ in range(node_count)]
@@ -71,16 +106,20 @@ def compute_cone_metrics(dependencies: list[list[int]]) -> ConeMetrics:
             component_of[node] = component_index
     forward = range(len(components))
     backward = range(len(components) - 1, -1, -1)
-    dependency_cones = _component_cones(components, component_of, dependencies, forward)
-    dependent_cones = _component_cones(components, component_of, dependents, backward)
+    # A component's count includes its own members, hence the node itself.
+    dependency_sizes = _component_cone_sizes(
+        components, component_of, dependencies, forward, pass_bits
+    )
+    dependency_cone_sizes = [
+        dependency_sizes[component_of[node]] - 1 for node in range(node_count)
+    ]
+    dependent_sizes = _component_cone_sizes(
+        components, component_of, dependents, backward, pass_bits
+    )
     return ConeMetrics(
         dependent_counts=[len(nodes) for nodes in dependents],
-        dependency_cone_sizes=[
-            (dependency_cones[component_of[node]] & ~(1 << node)).bit_count()
-            for node in range(node_count)
-        ],
+        dependency_cone_sizes=dependency_cone_sizes,
         dependent_cone_sizes=[
-            (dependent_cones[component_of[node]] & ~(1 << node)).bit_count()
-            for node in range(node_count)
+            dependent_sizes[component_of[node]] - 1 for node in range(node_count)
         ],
     )
