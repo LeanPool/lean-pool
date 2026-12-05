@@ -1,0 +1,67 @@
+slug: huisken-monotonicity
+title: Heat kernel and local immersion calculus for Huisken's monotonicity formula
+entry_module: LeanPool.HuiskenMonotonicity
+authors:
+  - Kashif Rasul
+source:
+  title: Asymptotic behavior for singularities of the mean curvature flow
+  doi: 10.4310/jdg/1214444099
+  github_repo: kashif/huisken-monotonicity
+  url: https://github.com/kashif/huisken-monotonicity/tree/3d4cea4e3c1d665e0d39683325bdcf3d434a734c
+  commit: 3d4cea4e3c1d665e0d39683325bdcf3d434a734c
+  announcement_date: '2026-11-15T08:46:12Z'
+  announcement_url: https://leanprover.zulipchat.com/#narrow/channel/583339-AI-authored-projects/topic/Formalization.20of.20Huisken.27s.20monotonicity.20formula/near/640438209
+  notes: >-
+    This import covers the Mathlib-only heat kernel and local immersion calculus
+    used in the proof of Theorem 3.1. The full upstream proof was completed at
+    revision 47c28affbeaebb8af7650dc5267d397f20354b66 on October 8, 2026.
+license: Apache-2.0
+provenance: mix
+provenance_evidence: >-
+  Kashif Rasul reports following Huisken's proof and using AI to fill in proof
+  gaps in Lean Zulip message 641165935. Upstream proof commits also credit Claude.
+status: verified
+branch: Differential geometry
+summary: >-
+  Develops the backward Gaussian heat kernel used in Huisken's proof, including
+  its joint smoothness before the terminal time, backward heat equation when the
+  exponent uses the ambient dimension, and unit mass on that Euclidean space.
+  Develops smooth families of immersions, the orientation-free Weingarten identity,
+  tangential and normal projections in a frame, and the local induced metric
+  trace identity for arbitrary velocity.
+main_declarations:
+  - HuiskenMonotonicity.backwardHeatEquation_laplacian
+  - HuiskenMonotonicity.integral_backwardHeatKernel
+  - HuiskenMonotonicity.tangentialDivergence_of_isNormalAlong
+  - HuiskenMonotonicity.trace_frameGram_deriv_eq_two_mul_tangentialDivergence
+main_results:
+  - declaration: HuiskenMonotonicity.backwardHeatEquation_laplacian
+    informal: >-
+      With dimension equal to the dimension of the ambient inner product space,
+      the time derivative of the backward Gaussian is the negative Laplacian
+      before the terminal time.
+    source_ref: HuiskenMonotonicity/HeatKernel.lean in the pinned upstream revision.
+  - declaration: HuiskenMonotonicity.integral_backwardHeatKernel
+    informal: >-
+      In an n-dimensional Euclidean space the backward Gaussian with exponent
+      minus n over two has unit integral before the terminal time.
+    source_ref: HuiskenMonotonicity/HeatKernel.lean in the pinned upstream revision.
+  - declaration: HuiskenMonotonicity.tangentialDivergence_of_isNormalAlong
+    informal: >-
+      The tangential divergence of a differentiable field normal along a local
+      parametrization is minus its inner product with the inverse-metric trace
+      of the second derivative.
+    source_ref: HuiskenMonotonicity/TangentialCalculus.lean in the pinned upstream revision.
+  - declaration: HuiskenMonotonicity.trace_frameGram_deriv_eq_two_mul_tangentialDivergence
+    informal: >-
+      Contraction of the differentiated Gram matrix with symmetric inverse metric
+      components equals twice the tangential divergence of the velocity.
+    source_ref: HuiskenMonotonicity/MetricEvolution.lean in the pinned upstream revision.
+tags:
+  - mean-curvature-flow
+  - gaussian-heat-kernel
+  - immersion
+msc:
+  - 53E10
+  - 53A07
+  - 35K08
