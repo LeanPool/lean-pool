@@ -1,0 +1,54 @@
+slug: refactorable-pairs
+title: Infinitely many consecutive refactorable numbers
+summary: For every bound there are consecutive positive integers above it
+  whose divisor counts divide the respective integers. The proof combines
+  a Chinese remainder construction, a squarefree sieve for three linear forms,
+  and bounds on the number of distinct prime factors.
+branch: number theory
+entry_module: LeanPool.RefactorablePairs
+authors:
+- Nakamoto Umaru
+source:
+  title: An Elementary Proof of Colton's Conjecture 2
+  url: https://github.com/hhmm-umr/consecutive-refactorable-numbers/tree/7ac11bf9156f2e0a49d935a27113a74bd483872a
+  github_repo: hhmm-umr/consecutive-refactorable-numbers
+  commit: 7ac11bf9156f2e0a49d935a27113a74bd483872a
+  doi: 10.5281/zenodo.24852842
+  announcement_url: https://github.com/hhmm-umr/consecutive-refactorable-numbers/commit/5f290f321e31153ee17e4c425120d82f51898727
+  announcement_date: "2026-12-04"
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The Palomar submission's formalization.yaml credits a Gemini
+  4 Neon agent workflow across the sieve, prime-factor bound and complete Lean
+  development. The submission credits hhmm-umr as author and maintainer and does
+  not quantify the division of proof-writing work.
+main_declarations:
+- RefactorableNumber.infinitely_many_consecutive_refactorable_pairs
+- RefactorableNumber.exists_consecutive_refactorable_gt
+- RefactorablePairs.exists_simultaneous_squarefree
+main_results:
+- declaration: RefactorableNumber.infinitely_many_consecutive_refactorable_pairs
+  informal: Infinitely many positive integers n satisfy that the divisor counts
+    of n and n + 1 divide n and n + 1, respectively.
+  source_ref: Colton, Refactorable Numbers (1999), Conjecture 2 (statement),
+    and upstream release v1.0.0, README headline theorems (proof).
+- declaration: RefactorableNumber.exists_consecutive_refactorable_gt
+  informal: For every natural-number bound r there is a consecutive refactorable
+    pair whose smaller member exceeds r.
+  source_ref: Upstream release v1.0.0, README headline theorems.
+- declaration: RefactorablePairs.exists_simultaneous_squarefree
+  informal: Three natural affine forms attain squarefree values at the same
+    parameter in [1,T] if all their values there are below Q² and avoid the
+    primes 2 and 3, all three slopes are coprime to primes at least 5, and
+    T ≥ max(1, 24 Q).
+  source_ref: Upstream release v1.0.0, README section on the squarefree sieve
+    and the matching theorem in RefactorablePairs/SquarefreeSieve.lean.
+tags:
+- arithmetic-functions
+- divisibility
+- sieve-methods
+msc:
+- 11A25
+- 11N36
+- 11B83
