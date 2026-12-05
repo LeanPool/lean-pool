@@ -557,6 +557,13 @@ theorem wK_mono4 {N N' : Nat} (h : N' ≤ 4 * N) : wK (proofParams N') ≤ wK (p
   change 64 * pL N' ≤ 64 * pL N + 128
   unfold pL
   omega
+
+private theorem nextCapacity_eval {s : State} {na : Nat} (h : s.loc "na" = na) :
+    nNE.eval s = some (4 * (na + (16 - na))) := by
+  have hsub : (tsubE (.lit 16) (.var "na")).eval s = some (16 - na) :=
+    tsubE_eval rfl (congrArg some h)
+  simp only [nNE, Expr.eval, hsub, Option.bind_some, BinOp.eval, h]
+
 /-- **A rebuild start**: the trigger, the new capacity, the new core (`newCore_pk`), the new handle
 map. The new core's word size is at most `K` (`hRK`, about the result of Level F's step). -/
 theorem startC_pk {om : OrderMaintenance} {m : State} {p : Nat} (h : WEnc om m p) (hW : WK K KH
@@ -616,7 +623,7 @@ theorem startC_pk {om : OrderMaintenance} {m : State} {p : Nat} (h : WEnc om m p
         om.nextCapacity) false)) := by
         unfold OrderMaintenance.rebuildStep; rw [hn]
         simp only [hc, ite_true, newCore_true, bind, Except.bind, pure, Except.pure]; rfl
-      rw [e] at hr; injection hr with hr; exact hr.symm
+      exact Except.ok.inj (hr.symm.trans e)
     subst hR
     have hNc : wK (proofParams om.nextCapacity) ≤ K := by
       have h4 : om.nextCapacity ≤ 4 * om.cur.P.N := hR4 _ rfl
@@ -674,16 +681,10 @@ theorem startC_pk {om : OrderMaintenance} {m : State} {p : Nat} (h : WEnc om m p
     refine wpB_seq_ofQ (Qc := fun s8 _ => s8.loc = State.upd s7.loc "nN" om.nextCapacity ∧
       s8.mem = s7.mem ∧
         s8.cap = s7.cap)
-      (wp_assign_g om.nextCapacity (by
-        have : (tsubE (.lit 16) (.var "na")).eval s7 = some (16 - na) := tsubE_eval rfl (by
-          simp [Expr.eval, hna7])
-        simp only [nNE, Expr.eval, this, Option.bind_some, BinOp.eval, hna7]
-        rw [hcapv]) (fun s8 a b c => ⟨a, b, c⟩))
-      (wpB_T (Machine.wpB_assign_g (Q := TT) om.nextCapacity (by
-        have : (tsubE (.lit 16) (.var "na")).eval s7 = some (16 - na) := tsubE_eval rfl (by
-          simp [Expr.eval, hna7])
-        simp only [nNE, Expr.eval, this, Option.bind_some, BinOp.eval, hna7]
-        rw [hcapv]) (by
+      (wp_assign_g om.nextCapacity ((nextCapacity_eval hna7).trans (congrArg some hcapv))
+        (fun s8 a b c => ⟨a, b, c⟩))
+      (wpB_T (Machine.wpB_assign_g (Q := TT) om.nextCapacity
+        ((nextCapacity_eval hna7).trans (congrArg some hcapv)) (by
         simp only [nNE, tsubE, Expr.maxv, Expr.eval, hna7, Option.bind_some, BinOp.eval,
           Option.getD_some]
         split_ifs <;> (try simp only [Option.getD_some, Option.bind_some]) <;> proveBudget K KH)
