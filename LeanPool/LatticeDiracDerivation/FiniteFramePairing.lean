@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
--- Upstream source is used under the MIT option in G. D. Partin’s dual license.
+-- Upstream source is used under the MIT option in G. D. Partin's dual license.
 
 module
 
@@ -14,7 +14,7 @@ public import Mathlib.Analysis.RCLike.Inner
 
 @[expose] public section
 
-namespace LeanDirac.V2
+namespace LeanDirac
 
 open BigOperators
 open scoped InnerProductSpace
@@ -114,4 +114,4 @@ theorem finite_frame_component_synthesis_map {Component Target : Type*} [Fintype
   simp only [finite_frame_component_synthesis_eq_sum, map_sum, map_smul]
 
 end
-end LeanDirac.V2
+end LeanDirac

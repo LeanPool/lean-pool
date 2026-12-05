@@ -57,7 +57,7 @@ theorem periodic_quantized_scaled_character_orthogonal
     ⟪(fun site => periodicQuantizedAddChar L first site * a),
       (fun site => periodicQuantizedAddChar L second site * b)⟫ₙ_[ℂ] =
         if first = second then star a * b else 0 :=
-  V2.finite_frame_scaled_pairing (fun mode site => periodicQuantizedAddChar L mode site)
+  finite_frame_scaled_pairing (fun mode site => periodicQuantizedAddChar L mode site)
     (periodic_quantized_character_pairing L) first second a b
 
 theorem periodic_scalar_synthesis_parseval
@@ -66,7 +66,7 @@ theorem periodic_scalar_synthesis_parseval
     ⟪periodicScalarSynthesis L first,
       periodicScalarSynthesis L second⟫ₙ_[ℂ] =
       ∑ mode, star (first mode) * second mode :=
-  V2.finite_frame_synthesis_pairing (fun mode site => periodicQuantizedAddChar L mode site)
+  finite_frame_synthesis_pairing (fun mode site => periodicQuantizedAddChar L mode site)
     (periodic_quantized_character_pairing L) first second
 
 /-- The native position obtained by synthesizing the positive-frequency amplitudes. -/
