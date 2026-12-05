@@ -21,6 +21,7 @@ universe u
 variable {V : Type u} [Fintype V]
 
 open Classical Finset C183Coeff in
+/-- Enumerate the equivalence classes of a partition of the finite vertex set. -/
 @[instance_reducible] def quotientPartitionFintype (P : Setoid V) : Fintype (Quotient P) :=
   Fintype.ofFinite _
 
@@ -42,6 +43,7 @@ theorem finiteSetoidOfFiniteVertices [Finite V] : Finite (Setoid V) :=
 attribute [local instance] quotientPartitionFintype finiteSetoidOfFiniteVertices
 
 open Classical Finset C183Coeff in
+/-- Enumerate the setoids on a finite vertex set. -/
 @[instance_reducible] def setoidFintypeOfFiniteVertices : Fintype (Setoid V) := Fintype.ofFinite _
 
 open Classical Finset C183Coeff in
@@ -59,6 +61,7 @@ open Classical Finset C183Coeff in
 abbrev Outside (S : Finset V) := {v : V // v∉S}
 
 open Classical Finset C183Coeff in
+/-- Enumerate the vertices outside the finite set `S`. -/
 @[instance_reducible] def outsideFintype (S : Finset V) : Fintype (Outside S) :=
   Fintype.ofFinite _
 
@@ -67,6 +70,7 @@ open Classical Finset C183Coeff in
 abbrev RootBlocks (root : V) := {S : Finset V // root∈S}
 
 open Classical Finset C183Coeff in
+/-- Enumerate the finite subsets that contain the distinguished vertex `root`. -/
 @[instance_reducible] def rootBlockFintype (root : V) : Fintype (RootBlocks root) :=
   Fintype.ofFinite _
 
