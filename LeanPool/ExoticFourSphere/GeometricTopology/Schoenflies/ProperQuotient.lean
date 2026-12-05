@@ -5,6 +5,7 @@ Authors: OpenAI
 -/
 module
 
+public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.OpenCell.Recognition
 
