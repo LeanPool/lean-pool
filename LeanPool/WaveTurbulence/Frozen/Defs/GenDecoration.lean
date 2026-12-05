@@ -19,7 +19,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.IsDecoration
 # GenDecoration
 
 Wave B tier B1 (WaveB1-Core.lean), source: T Def `defflower`. Frozen by ruling D7
-(`docs/DECISIONS.md#D7`); do not edit.
+(`docs/DECISIONS.md#D7`).
 -/
 
 @[expose] public section

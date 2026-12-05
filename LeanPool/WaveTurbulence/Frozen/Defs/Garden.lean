@@ -19,7 +19,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTreePath
 
 Wave B tier B1 (WaveB1-Core.lean), source: T Def `defgarden`, L632–L638; DH21-2 Def 4.1;
 L2259–L2263; WAVE-B v2 §2.2.2. Frozen by ruling D7
-(`docs/DECISIONS.md#D7`); do not edit.
+(`docs/DECISIONS.md#D7`).
 -/
 
 @[expose] public section

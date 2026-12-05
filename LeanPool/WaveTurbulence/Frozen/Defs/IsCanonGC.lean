@@ -17,7 +17,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.LayeredGardenCanonCriterion
 # IsCanonGC
 
 Wave B tier B1 (WaveB1-System.lean), source: (section) WAVE-B v2 §2.4.3. Frozen by ruling D7
-(`docs/DECISIONS.md#D7`); do not edit.
+(`docs/DECISIONS.md#D7`).
 -/
 
 @[expose] public section

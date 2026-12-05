@@ -22,7 +22,7 @@ split it; each declaration keeps its own manifest entry. Sources:
 - `RegCpl.wf`: T Prop `propstructure`
 - `RegChain.wf`: (file) WAVE-B v2 §2.7; L826–L829; L848–L850
 
-Frozen by ruling D8 (`docs/DECISIONS.md#D8`); do not edit.
+Frozen by ruling D8 (`docs/DECISIONS.md#D8`).
 -/
 
 @[expose] public section

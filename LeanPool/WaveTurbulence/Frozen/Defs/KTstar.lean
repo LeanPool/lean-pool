@@ -17,7 +17,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.Mom
 # KTstar
 
 Wave B tier B1 (WaveB1-System.lean), source: T (timepairtree), L681–L684. Frozen by ruling D7
-(`docs/DECISIONS.md#D7`); do not edit.
+(`docs/DECISIONS.md#D7`).
 -/
 
 @[expose] public section

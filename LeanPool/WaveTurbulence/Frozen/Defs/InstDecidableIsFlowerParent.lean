@@ -22,7 +22,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.InstFintypeGLeaf
 
 Wave B tier B1 (WaveB1-System.lean), source: — (Decidable instance for `IsFlowerParent`; no source
 object). Frozen by ruling D7
-(`docs/DECISIONS.md#D7`); do not edit.
+(`docs/DECISIONS.md#D7`).
 -/
 
 @[expose] public section

@@ -13,7 +13,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 /-!
 # TorusFourierCoeff
 
-Deng–Hani, L286-L288 (fourier). Frozen by ruling D6 (`docs/DECISIONS.md#D6`); do not edit.
+Deng–Hani, L286-L288 (fourier). Frozen by ruling D6 (`docs/DECISIONS.md#D6`).
 -/
 
 @[expose] public section

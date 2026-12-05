@@ -19,7 +19,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.InstFintypeGBranch
 
 Wave B tier B1 (WaveB1-System.lean), source: — (Fintype instance for `FreeBranch`; no source
 object). Frozen by ruling D7
-(`docs/DECISIONS.md#D7`); do not edit.
+(`docs/DECISIONS.md#D7`).
 -/
 
 @[expose] public section

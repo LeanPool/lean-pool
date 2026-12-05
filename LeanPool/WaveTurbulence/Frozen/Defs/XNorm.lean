@@ -19,7 +19,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TimeFT
 # XNorm
 
 Wave B tier B1 (WaveB1-System.lean), source: T (normX), L581. Frozen by ruling D7
-(`docs/DECISIONS.md#D7`); do not edit.
+(`docs/DECISIONS.md#D7`).
 -/
 
 @[expose] public section
@@ -45,11 +45,10 @@ possibly non-measurable integrand: the norm could be smaller than TARGET's and w
 triangle inequality.
 With the a.e. guard the integrand is a.e. equal to a Borel function, so `∫⁻` is a genuine
 integral. For `Λ₁ = 0`
-no momentum regularity is imposed (the source's `L^∞_k` needs none, and `k` often ranges over a
-lattice:
-orchestrator ruling, fix list 3 item 2). Reading (stage-2 O1): the integrability
-guard makes the unrestricted norm `⊤` for some functions with finite source norm (e.g. `sinc`);
-the restricted norms over bounded `ℬ`, the only use, agree with TARGET's up to an absolute factor
+no momentum regularity is required. The supremum over momentum can be taken over a lattice.
+The integrability guard makes the unrestricted norm `⊤` for some functions with finite
+source norm, such as `sinc`.
+The restricted norms over bounded `ℬ`, the only use, agree with TARGET's up to an absolute factor
 (multiply by a cutoff equal to `1` on `ℬ`; Peetre). -/
 noncomputable def XNorm {r : ℕ} (θ : ℝ) (Λ₁ Λ₂ : ℕ) (F : (Fin r → ℝ) → Mom d → ℂ) : ℝ≥0∞ :=
   if (∀ k, Integrable fun t => F t k) ∧ (Λ₁ = 0 ∨ ∀ᵐ lam, ContDiff ℝ Λ₁ (timeFT F lam)) then

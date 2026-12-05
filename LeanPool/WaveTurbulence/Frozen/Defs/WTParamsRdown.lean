@@ -13,7 +13,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.WTParams
 # WTParams.Rdown
 
 Wave B tier B1 (WaveB1-Core.lean), source: T (parameters2), L612. Frozen by ruling D7
-(`docs/DECISIONS.md#D7`); do not edit.
+(`docs/DECISIONS.md#D7`).
 -/
 
 @[expose] public section

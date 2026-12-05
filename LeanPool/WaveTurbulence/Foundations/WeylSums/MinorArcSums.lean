@@ -20,9 +20,8 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.LatticePoint
 /-!
 # The finite quadratic lattice sums in TARGET Lemmas 5.3 and lemcubic
 
-These definitions reproduce the tier-B1 draft sums using the frozen momentum
-and lattice carriers and the landed fixed cutoff. Only Foundations names are
-introduced; the orchestrator owns the bridges to the frozen anchors.
+These definitions give the quadratic sums using the project's standard momentum
+and lattice carriers and its fixed cutoff.
 -/
 
 public section

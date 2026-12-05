@@ -13,9 +13,10 @@ import Mathlib.Tactic
 /-!
 # Quantitative Gevrey-2 bounds
 
-TARGET L623, with the owner-approved correction F41: derivative bounds have
-absolute prefactors and exponential constants. This module records the
-normalization `C * A^m * (2*m)!` and its elementary closure properties.
+The derivative of order `m` is bounded in absolute value by
+`C * A^m * (2*m)!`, uniformly in its argument. The prefactor `C` and
+exponential constant `A` are independent of the derivative order. The
+module proves elementary closure properties of this bound.
 -/
 
 public section

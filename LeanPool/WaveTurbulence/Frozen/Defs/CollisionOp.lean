@@ -15,7 +15,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.Mom
 /-!
 # CollisionOp
 
-Deng–Hani, L299-L307 (COL), L2503 (C.5). Frozen by ruling D6 (`docs/DECISIONS.md#D6`); do not edit.
+Deng–Hani, L299-L307 (COL), L2503 (C.5). Frozen by ruling D6 (`docs/DECISIONS.md#D6`).
 -/
 
 @[expose] public section

@@ -13,7 +13,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.PartialDeriv
 /-!
 # NormLaplacian
 
-Deng–Hani, L285. Frozen by ruling D6 (`docs/DECISIONS.md#D6`); do not edit.
+Deng–Hani, L285. Frozen by ruling D6 (`docs/DECISIONS.md#D6`).
 -/
 
 @[expose] public section

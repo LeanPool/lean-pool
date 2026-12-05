@@ -18,7 +18,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTreePath
 # IsRegularCouple
 
 Wave B tier B2 (WaveB2-Regular.lean), source: T Def `defreg`. Frozen by ruling D8
-(`docs/DECISIONS.md#D8`); do not edit.
+(`docs/DECISIONS.md#D8`).
 -/
 
 @[expose] public section

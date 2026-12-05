@@ -20,7 +20,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTreeSetAt
 # RawCpl.opA
 
 Wave B tier B2 (WaveB2-Regular.lean), source: T Def `defreg`; WAVE-B §3.3. Frozen by ruling D8
-(`docs/DECISIONS.md#D8`); do not edit.
+(`docs/DECISIONS.md#D8`).
 -/
 
 @[expose] public section

@@ -18,7 +18,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.InstFintypeGBranch
 # epsDec
 
 Wave B tier B1 (WaveB1-Core.lean), source: T (defepscoef); T (defcoef0). Frozen by ruling D7
-(`docs/DECISIONS.md#D7`); do not edit.
+(`docs/DECISIONS.md#D7`).
 -/
 
 @[expose] public section

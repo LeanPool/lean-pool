@@ -7,7 +7,7 @@ Authors: Scott Armstrong
 
 module
 
-public import LeanPool.WaveTurbulence.Foundations.Incoh.SourceAbsoluteConvergence
+public import LeanPool.WaveTurbulence.Foundations.RegAsymp.SourceLatticeLocalization
 public import LeanPool.WaveTurbulence.Foundations.Incoh.LinkArraySummation
 
 /-! # Global original lattice/cell rearrangement for bounded source time coefficients -/
@@ -34,25 +34,7 @@ theorem tree_lattice_eq_tsum_cells {d n m w K M : ℕ}
       H p * P.sourceLeafWeight f k (fun i j => latticePoint L (p (i,j)))) =
       ∑' u : SourceCellIndex S, ∑' p : (Fin n × Fin 2) → Fin d → ℤ,
         H p * P.sourceCellWeight f S k (fun i j => latticePoint L (p (i,j))) u := by
-  have hn : Summable (fun q : SourceCellIndex S × ((Fin n × Fin 2) → Fin d → ℤ) =>
-      ‖P.sourceCellWeight f S k (fun i j => latticePoint L (q.2 (i,j))) q.1‖) := by
-    apply tsum_eNorm_ne_top_iff_summable_norm.mp
-    rw [tsum_prod']
-    exact (P.tsum_enorm_sourceCellWeight_lattice_lt_top f S hS hL hK hM hB hf k).ne
-  have hs : Summable (fun q : SourceCellIndex S × ((Fin n × Fin 2) → Fin d → ℤ) =>
-      H q.2 * P.sourceCellWeight f S k (fun i j => latticePoint L (q.2 (i,j))) q.1) := by
-    apply Summable.of_norm_bounded (hn.mul_left D)
-    intro q
-    rw [norm_mul]
-    exact mul_le_mul_of_nonneg_right (hbH q.2) (norm_nonneg _)
-  calc
-    _ = ∑' p : (Fin n × Fin 2) → Fin d → ℤ, ∑' u : SourceCellIndex S,
-        H p * P.sourceCellWeight f S k (fun i j => latticePoint L (p (i,j))) u := by
-      apply tsum_congr
-      intro p
-      rw [tsum_mul_left, (P.hasSum_sourceCellWeight_of_cover_at f S k
-        (fun i j => latticePoint L (p (i,j))) (fun c => hcover c _)).tsum_eq]
-    _ = _ := hs.tsum_comm
+  exact source_lattice_eq_tsum_cells P f S k hcover hS hL hK hM hB hf H hbH
 
 /-- The same absolute source rearrangement in the actual separate x/y lattice arrays. -/
 theorem tree_lattice_pair_eq_tsum_cells {d n m w K M : ℕ}

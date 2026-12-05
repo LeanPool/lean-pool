@@ -15,8 +15,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TorusFourierCoeff
 /-!
 # IsSmoothNLSSolution
 
-Deng–Hani, L278-L283 (NLS), L292 (DAT), L314-L316. Frozen by ruling D6 (`docs/DECISIONS.md#D6`);
-do not edit.
+Deng–Hani, L278-L283 (NLS), L292 (DAT), L314-L316. Frozen by ruling D6 (`docs/DECISIONS.md#D6`).
 -/
 
 @[expose] public section

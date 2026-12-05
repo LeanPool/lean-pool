@@ -17,7 +17,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.LayeredGardenParentLayer
 # LayeredGarden.attachNodes
 
 Wave B tier B1 (WaveB1-Core.lean), source: T Prop `canonequiv`. Frozen by ruling D7
-(`docs/DECISIONS.md#D7`); do not edit.
+(`docs/DECISIONS.md#D7`).
 -/
 
 @[expose] public section

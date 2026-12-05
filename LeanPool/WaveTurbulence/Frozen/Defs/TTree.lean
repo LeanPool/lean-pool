@@ -11,7 +11,7 @@ module
 # TTree
 
 Wave B tier B1 (WaveB1-Core.lean), source: T Def `deftree`; DH21 Def 2.1. Frozen by ruling D7
-(`docs/DECISIONS.md#D7`); do not edit.
+(`docs/DECISIONS.md#D7`).
 -/
 
 @[expose] public section
