@@ -66,20 +66,11 @@ lemma exists_crt_c0 (e A : ℕ) :
       simp [u, ZMod.coe_unitOfCoprime]
     rw [hu_cast, ← mul_assoc, Units.mul_inv, one_mul]
   let crt := Nat.chineseRemainder hcop3M 1 u₀
-  let c₀ : ℕ := crt.val % (3 * M)
-  have h3M_pos : 0 < 3 * M := Nat.mul_pos (by decide) hM_pos
-  have hc₀_lt : c₀ < 3 * M := Nat.mod_lt crt.val h3M_pos
-  have hc₀_mod_3M : c₀ ≡ crt.val [MOD 3 * M] := Nat.mod_modEq crt.val (3 * M)
-  have hc₀_mod_3 : c₀ ≡ 1 [MOD 3] :=
-    (Nat.ModEq.of_mul_right M hc₀_mod_3M).trans crt.property.1
-  have hc₀_mod_M : c₀ ≡ u₀ [MOD M] :=
-    (Nat.ModEq.of_mul_left 3 hc₀_mod_3M).trans crt.property.2
-  have hc₀_rem3 : c₀ % 3 = 1 := by
-    simpa [Nat.ModEq] using hc₀_mod_3
-  have hc₀_ge1 : 1 ≤ c₀ := by omega
-  have h3ec₀ : 3 ^ e * c₀ ≡ 1 + 2 ^ A [MOD M] :=
-    (hc₀_mod_M.mul_left (3 ^ e)).trans hu₀_mod
-  exact ⟨c₀, hc₀_ge1, hc₀_lt, hc₀_rem3, h3ec₀⟩
+  have hlt := Nat.chineseRemainder_lt_mul hcop3M 1 u₀ (by decide) (Nat.ne_of_gt hM_pos)
+  have hrem : crt.val % 3 = 1 := by
+    simpa [Nat.ModEq] using crt.property.1
+  have hpos : 1 ≤ crt.val := by omega
+  exact ⟨crt.val, hpos, hlt, hrem, (crt.property.2.mul_left (3 ^ e)).trans hu₀_mod⟩
 
 /-- Positive odd coefficients obtained from the CRT residue for the three linear forms. -/
 private theorem exists_crt_coefficients (e A : ℕ) (he_ge1 : 1 ≤ e) (hA_ge6 : 6 ≤ A) :
@@ -224,32 +215,28 @@ private theorem exists_squarefree_factors (B e : ℕ) (hB40 : 40 ≤ B) (he_ge1 
       rw [mul_pow, ← pow_mul, mul_comm e 2]
     rw [← hsq, h1, h2, ← hA_add_1, h2Ap1_eq, h2A_eq]
     ring
+  have not_dvd_affine {p a b : ℕ} (ha : ¬ p ∣ a) (hb : p ∣ b) (t : ℕ) :
+      ¬ p ∣ a + b * t :=
+    fun h => ha ((Nat.dvd_add_left (dvd_mul_of_dvd_left hb t)).mp h)
   have h2_not_L₀ : ∀ t ∈ Finset.Icc 1 T, ¬ 2 ∣ L₀ t := by
-    intro t _ hdvd
-    have hterm : 2 ∣ b₀ * t :=
-      dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (dvd_pow_self 2 (by omega)) 3) t
-    have h2c : 2 ∣ c₀ := (Nat.dvd_add_left hterm).mp hdvd
-    omega
+    intro t _
+    exact not_dvd_affine (by omega : ¬ 2 ∣ c₀)
+      (dvd_mul_of_dvd_right (dvd_pow_self 2 (by omega)) 3) t
   have h2_not_L₁ : ∀ t ∈ Finset.Icc 1 T, ¬ 2 ∣ L₁ t := by
-    intro t _ hdvd
-    have hterm : 2 ∣ b₁ * t := dvd_mul_of_dvd_left (dvd_mul_right 2 (3 ^ (e + 1))) t
-    have h2k : 2 ∣ k₁ := (Nat.dvd_add_left hterm).mp hdvd
-    omega
+    intro t _
+    exact not_dvd_affine (by omega : ¬ 2 ∣ k₁) (dvd_mul_right 2 (3 ^ (e + 1))) t
   have h2_not_L₂ : ∀ t ∈ Finset.Icc 1 T, ¬ 2 ∣ L₂ t := by
-    intro t _ hdvd
-    have hterm : 2 ∣ b₂ * t :=
-      dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_pow_self 2 (by omega)) _) t
-    have h2k : 2 ∣ k₂ := (Nat.dvd_add_left hterm).mp hdvd
-    omega
+    intro t _
+    exact not_dvd_affine (by omega : ¬ 2 ∣ k₂)
+      (dvd_mul_of_dvd_left (dvd_pow_self 2 (by omega)) _) t
   have h3_not_L₀ : ∀ t ∈ Finset.Icc 1 T, ¬ 3 ∣ L₀ t := by
-    intro t _ hdvd
-    have hterm : 3 ∣ b₀ * t := dvd_mul_of_dvd_left (dvd_mul_right 3 (2 ^ (A + 1))) t
-    have h3c : 3 ∣ c₀ := (Nat.dvd_add_left hterm).mp hdvd
-    omega
+    intro t _
+    exact not_dvd_affine (by omega : ¬ 3 ∣ c₀) (dvd_mul_right 3 (2 ^ (A + 1))) t
+  have h3_dvd_m (t : ℕ) : 3 ∣ m t :=
+    dvd_mul_of_dvd_left (dvd_pow_self 3 (by omega)) (L₀ t)
   have h3_not_L₁ : ∀ t ∈ Finset.Icc 1 T, ¬ 3 ∣ L₁ t := by
     intro t _ h3dvd
-    have h3e : 3 ∣ 3 ^ e := dvd_pow_self 3 (by omega)
-    have h3m : 3 ∣ m t := dvd_mul_of_dvd_left h3e (L₀ t)
+    have h3m := h3_dvd_m t
     have h3term : 3 ∣ 2 ^ A * L₁ t := dvd_mul_of_dvd_right h3dvd (2 ^ A)
     have h1 := hm_sub t
     rw [h1] at h3m
@@ -257,8 +244,7 @@ private theorem exists_squarefree_factors (B e : ℕ) (hB40 : 40 ≤ B) (he_ge1 
     omega
   have h3_not_L₂ : ∀ t ∈ Finset.Icc 1 T, ¬ 3 ∣ L₂ t := by
     intro t _ h3dvd
-    have h3e : 3 ∣ 3 ^ e := dvd_pow_self 3 (by omega)
-    have h3m : 3 ∣ m t := dvd_mul_of_dvd_left h3e (L₀ t)
+    have h3m := h3_dvd_m t
     have h3term : 3 ∣ 2 * L₂ t := dvd_mul_of_dvd_right h3dvd 2
     have h2 := hm_add t
     rw [← h2] at h3term

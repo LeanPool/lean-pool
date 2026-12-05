@@ -16,6 +16,8 @@ public import Mathlib.Order.Interval.Finset.Nat
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Nat.Cast.Order.Field
+import Mathlib.Data.Nat.ModEq
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -130,23 +132,11 @@ theorem card_filter_dvd_linear_le (a b m T : ℕ) (hb : b.Coprime m) :
     ((Finset.Icc 1 T).filter (fun t => m ∣ a + b * t)).card ≤ T / m + 1 := by
   let S : Finset ℕ := (Finset.Icc 1 T).filter (fun t => m ∣ a + b * t)
   have hmod_eq : ∀ t₁ ∈ S, ∀ t₂ ∈ S, t₁ % m = t₂ % m := by
-    have hle_case : ∀ x y : ℕ, x ≤ y → m ∣ a + b * x → m ∣ a + b * y → x % m = y % m := by
-      intro x y hxy hx hy
-      have hsub : m ∣ (a + b * y) - (a + b * x) := Nat.dvd_sub hy hx
-      have heq : (a + b * y) - (a + b * x) = b * (y - x) := by
-        have hle : a + b * x ≤ a + b * y := Nat.add_le_add_left (Nat.mul_le_mul_left b hxy) a
-        rw [Nat.mul_sub]
-        omega
-      rw [heq] at hsub
-      have hdvd : m ∣ y - x := hb.symm.dvd_of_dvd_mul_left hsub
-      rcases hdvd with ⟨k, hk⟩
-      have hy_eq : y = x + m * k := by omega
-      rw [hy_eq, Nat.add_mul_mod_self_left]
     intro t₁ ht₁ t₂ ht₂
     simp only [S, Finset.mem_filter] at ht₁ ht₂
-    rcases le_total t₁ t₂ with h | h
-    · exact hle_case t₁ t₂ h ht₁.2 ht₂.2
-    · exact (hle_case t₂ t₁ h ht₂.2 ht₁.2).symm
+    have h : a + b * t₁ ≡ a + b * t₂ [MOD m] :=
+      (Nat.modEq_zero_iff_dvd.mpr ht₁.2).trans (Nat.modEq_zero_iff_dvd.mpr ht₂.2).symm
+    exact Nat.ModEq.cancel_left_of_coprime hb.symm (h.add_left_cancel' a)
   have hcard : S.card ≤ (Finset.range (T / m + 1)).card := by
     refine Finset.card_le_card_of_injOn (fun t => t / m) ?_ ?_
     · intro t ht
@@ -224,13 +214,10 @@ lemma card_not_squarefree_linear_le (a b T Q : ℕ)
       _ ≤ ∑ q ∈ P, ((T : ℚ) / (q : ℚ) ^ 2 + 1) := by
         refine Finset.sum_le_sum fun q hq => ?_
         simp only [P, Finset.mem_filter, Finset.mem_Ico] at hq
-        have hqpos : (0 : ℚ) < (q : ℚ) ^ 2 := by
-          have : (0 : ℚ) < (q : ℚ) := by exact_mod_cast (by omega : 0 < q)
-          positivity
         have hdiv : ((T / q ^ 2 : ℕ) : ℚ) ≤ (T : ℚ) / (q : ℚ) ^ 2 := by
-          rw [le_div_iff₀ hqpos]
-          have hmul : (T / q ^ 2) * q ^ 2 ≤ T := Nat.div_mul_le_self T (q ^ 2)
-          exact_mod_cast hmul
+          calc
+            _ ≤ (T : ℚ) / (↑(q ^ 2) : ℚ) := Nat.cast_div_le
+            _ = _ := by rw [Nat.cast_pow]
         linarith
   have hsum_split :
       ∑ q ∈ P, ((T : ℚ) / (q : ℚ) ^ 2 + 1) =

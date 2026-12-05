@@ -76,19 +76,9 @@ theorem omega_bound {N B : ℕ} (hN1 : 1 ≤ N) (hN2 : N < 2 ^ (6 * 2 ^ B)) :
 
 /-- Every prime factor of a squarefree natural number has multiplicity $1$. -/
 lemma factorization_eq_one_of_squarefree {m p : ℕ} (hm : Squarefree m)
-    (hp : p ∈ m.primeFactors) : m.factorization p = 1 := by
-  have hprime : p.Prime := Nat.prime_of_mem_primeFactors hp
-  have hdvd : p ∣ m := Nat.dvd_of_mem_primeFactors hp
-  have hm0 : m ≠ 0 := hm.ne_zero
-  have hge1 : 1 ≤ m.factorization p := Nat.Prime.factorization_pos_of_dvd hprime hm0 hdvd
-  have hle1 : m.factorization p ≤ 1 := by
-    by_contra hgt
-    have h2le : 2 ≤ m.factorization p := by omega
-    have hpow : p ^ 2 ∣ m :=
-      dvd_trans (Nat.pow_dvd_pow p h2le) (Nat.ordProj_dvd m p)
-    have hmul : p * p ∣ m := by simpa [sq] using hpow
-    exact Nat.squarefree_iff_prime_squarefree.mp hm p hprime hmul
-  omega
+    (hp : p ∈ m.primeFactors) : m.factorization p = 1 :=
+  Nat.factorization_eq_one_of_squarefree hm (Nat.prime_of_mem_primeFactors hp)
+    (Nat.dvd_of_mem_primeFactors hp)
 
 /-- A squarefree natural number $m$ has exactly $2^{\omega(m)}$ divisors. -/
 theorem card_divisors_of_squarefree {m : ℕ} (hm : Squarefree m) :
