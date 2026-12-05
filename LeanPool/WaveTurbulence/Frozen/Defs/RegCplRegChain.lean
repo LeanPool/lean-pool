@@ -19,7 +19,7 @@ split it; each declaration keeps its own manifest entry. Sources:
 - `RegCpl`: T Prop `propstructure`; WAVE-B §2.7
 - `RegChain`: T Def `defregchain`; T L855
 
-Frozen by ruling D8 (`docs/DECISIONS.md#D8`).
+Upstream record D8 (`docs/DECISIONS.md#D8`).
 -/
 
 @[expose] public section

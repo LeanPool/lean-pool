@@ -11,7 +11,7 @@ module
 # MarkTag
 
 Wave B tier B1 (WaveB1-Core.lean), source: WAVE-B v2 §2.2.2; T (timepairtree); T (kqflower).
-Frozen by ruling D7
+Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

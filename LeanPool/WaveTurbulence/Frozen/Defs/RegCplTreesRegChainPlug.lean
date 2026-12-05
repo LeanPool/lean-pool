@@ -25,7 +25,7 @@ split it; each declaration keeps its own manifest entry. Sources:
 - `RegCpl.trees`: (file) WAVE-B v2 §2.7; L826–L829; L848–L850
 - `RegChain.plug`: (file) WAVE-B v2 §2.7; L826–L829; L848–L850
 
-Frozen by ruling D8 (`docs/DECISIONS.md#D8`).
+Upstream record D8 (`docs/DECISIONS.md#D8`).
 -/
 
 @[expose] public section

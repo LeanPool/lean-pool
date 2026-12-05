@@ -15,7 +15,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTreePath
 /-!
 # GNode.IsDesc
 
-Wave B tier B1 (WaveB1-Core.lean), source: T L627. Frozen by ruling D7
+Wave B tier B1 (WaveB1-Core.lean), source: T L627. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

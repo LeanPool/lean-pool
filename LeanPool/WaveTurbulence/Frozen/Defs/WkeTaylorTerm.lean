@@ -14,7 +14,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.Mom
 /-!
 # wkeTaylorTerm
 
-Wave B tier B1 (WaveB1-System.lean), source: T (wketaylor2), L753–L755. Frozen by ruling D7
+Wave B tier B1 (WaveB1-System.lean), source: T (wketaylor2), L753–L755. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

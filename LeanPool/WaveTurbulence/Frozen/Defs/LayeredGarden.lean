@@ -14,7 +14,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.IsLayering
 /-!
 # LayeredGarden
 
-Wave B tier B1 (WaveB1-Core.lean), source: (section) T Def `deflayer`, L649–L656. Frozen by ruling
+Wave B tier B1 (WaveB1-Core.lean), source: (section) T Def `deflayer`, L649–L656. Source record
 D7
 (`docs/DECISIONS.md#D7`).
 -/

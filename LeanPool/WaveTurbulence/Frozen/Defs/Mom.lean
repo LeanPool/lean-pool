@@ -12,7 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 /-!
 # Mom
 
-Deng–Hani, L308-L310 (inner product), L299-L307 (k in R^d). Frozen by ruling D6
+Deng–Hani, L308-L310 (inner product), L299-L307 (k in R^d). Upstream record D6
 (`docs/DECISIONS.md#D6`).
 -/
 

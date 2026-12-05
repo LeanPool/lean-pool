@@ -14,7 +14,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 /-!
 # PartialDeriv
 
-Deng–Hani, L285. Frozen by ruling D6 (`docs/DECISIONS.md#D6`).
+Deng–Hani, L285. Upstream record D6 (`docs/DECISIONS.md#D6`).
 -/
 
 @[expose] public section

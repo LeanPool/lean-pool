@@ -14,7 +14,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.WTParams
 /-!
 # WTPrefix
 
-Wave B tier B1 (WaveB1-Core.lean), source: WAVE-B §1.2; T L605–L615. Frozen by ruling D7
+Wave B tier B1 (WaveB1-Core.lean), source: WAVE-B §1.2; T L605–L615. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

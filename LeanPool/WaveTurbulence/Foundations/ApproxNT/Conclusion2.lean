@@ -242,7 +242,7 @@ private theorem norm_integral_mul_le_weighted {α : Type*} [MeasurableSpace α] 
 box sizes `λ_j ≥ 1` (FINDINGS F33, `GAP.largeOrder.nt`).
 
 `I_app` is `approxApp L δ γ J Ψ₁ W` (DH23 (intappr): `p.v.` as the limit of the `χ_∞(ν⟨x,y⟩)`
-truncations, `δ(⟨x,y⟩)` in the hyperplane reading of ruling D6, integrated one pair `(x_j, y_j)`
+truncations, `δ(⟨x,y⟩)` given by `NTSP.deltaInner`, integrated one pair `(x_j, y_j)`
 at a time, backwards from `j = n-1` as in DH21 L1636). Hypotheses as in `approxnt_conclusion1`,
 plus the second half of (propertypsi2), `‖max_{j∈J^c} ⟨Ω_j⟩^{1-η/2} Ψ₁‖_{L¹} ≤ C₀^n`; the source's
 `δ` is a fixed constant and `L` is large depending on `δ` (DH23 L438), made quantitative here by

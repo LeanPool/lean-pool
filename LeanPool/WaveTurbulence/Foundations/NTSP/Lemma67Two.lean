@@ -13,7 +13,7 @@ public import LeanPool.WaveTurbulence.Foundations.WKE.DeltaReading
 /-!
 # DH23 Lemma 6.7 (2): per-slice analysis
 
-`δ(⟨x,y⟩)` is read on hyperplanes as in ruling D6 (the reading of the frozen `collisionOp`):
+The resonance distribution `δ(⟨x,y⟩)` is given by a hyperplane integral:
 `∫∫ δ(⟨x,y⟩) F(x,y) dx dy = ∫ |x|^{-1} ∫_{x^⊥} F(x, w) dw dx` (`deltaInner`; for real `F` it is
 `2 · WKE.deltaInt F`, `deltaInner_ofReal`, since `deltaInt` reads `δ(2⟨·,·⟩)`).
 
@@ -35,7 +35,7 @@ namespace WaveTurbulence.NTSP
 
 variable {d : ℕ}
 
-/-- `∫∫ δ(⟨x,y⟩) F(x,y) dx dy`, read as `∫ |x|^{-1} ∫_{x^⊥} F(x, w) dw dx` (ruling D6). -/
+/-- `∫∫ δ(⟨x,y⟩) F(x,y) dx dy`, read as `∫ |x|^{-1} ∫_{x^⊥} F(x, w) dw dx`. -/
 @[expose] def deltaInner (F : Mom d → Mom d → ℂ) : ℂ :=
   ∫ x, ((‖x‖⁻¹ : ℝ) : ℂ) * ∫ w : ↥(ℝ ∙ x)ᗮ, F x w
 

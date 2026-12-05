@@ -12,7 +12,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.Mom
 /-!
 # LatticePoint
 
-Deng–Hani, L286. Frozen by ruling D6 (`docs/DECISIONS.md#D6`).
+Deng–Hani, L286. Upstream record D6 (`docs/DECISIONS.md#D6`).
 -/
 
 @[expose] public section

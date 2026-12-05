@@ -18,7 +18,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTreePath
 /-!
 # KQstar
 
-Wave B tier B1 (WaveB1-System.lean), source: T (timecouple), L678–L680. Frozen by ruling D7
+Wave B tier B1 (WaveB1-System.lean), source: T (timecouple), L678–L680. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

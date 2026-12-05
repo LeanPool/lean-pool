@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.Pi
 TARGET (1.2) (`fourier`, L286) fixes the space Fourier transform
 `û(k) = L^{-d/2} ∫_{𝕋_L^d} u(x) e^{-2πi k·x} dx` for `k ∈ ℤ_L^d = (L⁻¹ℤ)^d`. Lattice points are
 `n : Fin d → ℤ` with `k = n / L`; the coefficient is the frozen `torusFourierCoeff L f n`
-(`WaveTurbulence.Frozen.Defs.TorusFourierCoeff`, ruling D6).
+(`WaveTurbulence.Frozen.Defs.TorusFourierCoeff`).
 
 This file bridges `torusFourierCoeff` to Mathlib's Fourier theory on `UnitAddTorus (Fin d)` by the
 rescaling `x ↦ x / L`. The function `torusLift L f` on the unit torus is `y ↦ f (L • yTilde)`, where

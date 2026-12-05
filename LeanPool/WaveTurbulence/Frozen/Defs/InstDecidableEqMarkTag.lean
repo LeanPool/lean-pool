@@ -13,7 +13,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.MarkTag
 # instDecidableEqMarkTag
 
 Wave B tier B1 (WaveB1-Core.lean), source: — (DecidableEq instance for `MarkTag`; no source
-object). Frozen by ruling D7
+object). Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

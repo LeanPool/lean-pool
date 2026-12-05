@@ -24,7 +24,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.ZetaOfTrees
 /-!
 # RegCpl.app
 
-Wave B tier B2 (WaveB2-Regular.lean), source: T (regref1-3); WAVE-B §2.7. Frozen by ruling D8
+Wave B tier B2 (WaveB2-Regular.lean), source: T (regref1-3); WAVE-B §2.7. Upstream record D8
 (`docs/DECISIONS.md#D8`).
 -/
 

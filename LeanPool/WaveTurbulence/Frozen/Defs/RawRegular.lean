@@ -20,7 +20,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTreePath
 /-!
 # RawRegular
 
-Wave B tier B2 (WaveB2-Regular.lean), source: T Def `defreg`. Frozen by ruling D8
+Wave B tier B2 (WaveB2-Regular.lean), source: T Def `defreg`. Upstream record D8
 (`docs/DECISIONS.md#D8`).
 -/
 

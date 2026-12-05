@@ -18,7 +18,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.LayeredGarden
 /-!
 # kDomain
 
-Wave B tier B1 (WaveB1-System.lean), source: T L674. Frozen by ruling D7
+Wave B tier B1 (WaveB1-System.lean), source: T L674. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

@@ -15,7 +15,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TimeFT
 /-!
 # XNorm00
 
-Wave B tier B1 (WaveB1-System.lean), source: T L589. Frozen by ruling D7
+Wave B tier B1 (WaveB1-System.lean), source: T L589. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

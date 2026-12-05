@@ -31,7 +31,7 @@ split it; each declaration keeps its own manifest entry. Sources:
 - `RegCpl.Mstar`: T Prop `regref3`
 - `RegChain.Nstar`: T (regref3-2); T (regref3-4)
 
-Frozen by ruling D8 (`docs/DECISIONS.md#D8`).
+Upstream record D8 (`docs/DECISIONS.md#D8`).
 -/
 
 @[expose] public section

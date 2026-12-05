@@ -13,7 +13,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.Mom
 /-!
 # resFactor
 
-Wave B tier B1 (WaveB1-Core.lean), source: T (res). Frozen by ruling D7
+Wave B tier B1 (WaveB1-Core.lean), source: T (res). Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

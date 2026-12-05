@@ -16,7 +16,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTreePath
 # specialWeight
 
 Wave B tier B2 (WaveB2-Regular.lean), source: T (regref1-3); DH21 Lemma 7.3; DH21 Lemma 5.8.
-Frozen by ruling D8
+Upstream record D8
 (`docs/DECISIONS.md#D8`).
 -/
 

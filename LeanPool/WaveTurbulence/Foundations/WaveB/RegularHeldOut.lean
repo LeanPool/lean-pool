@@ -16,11 +16,9 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.RegCplDecodes
 /-!
 # The held-out declarations of the Wave B tier-B2 Regular draft
 
-Non-frozen. `waveb2-snap-final/WaveB2-Regular.lean` without its module doc, without its frozen
-declarations (they come from the freeze, ruling D8, through `FrozenB2`) and without its `sorry`'d
-section-4 theorems (the five frozen anchors O1–O5 and `regular_count_le`). Everything else is the
-draft text, in order: `MiniTreeCode.equiv` and the seven instances the freeze holds out, which the
-ported REG-STRUCT and INCOH-INST proofs were written against.
+This module defines the equivalence between mini-tree codes and finite
+slot data, and proves instances on the regular code types used in the
+structure and incoherent-kernel arguments.
 -/
 
 @[expose] public section

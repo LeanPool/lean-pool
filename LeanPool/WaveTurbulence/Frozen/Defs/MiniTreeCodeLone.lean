@@ -14,7 +14,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTree
 /-!
 # MiniTreeCode.lone
 
-Wave B tier B2 (WaveB2-Regular.lean), source: WAVE-B §3.2. Frozen by ruling D8
+Wave B tier B2 (WaveB2-Regular.lean), source: WAVE-B §3.2. Upstream record D8
 (`docs/DECISIONS.md#D8`).
 -/
 

@@ -20,8 +20,8 @@ import Mathlib.Tactic.FinCases
 /-!
 # GBranch.child
 
-Wave B tier B1 (WaveB1-Core.lean), source: (section) T Def `defgarden`, L632–L638. Frozen by
-ruling D7
+Wave B tier B1 (WaveB1-Core.lean), source: (section) T Def `defgarden`, L632–L638. Upstream
+record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

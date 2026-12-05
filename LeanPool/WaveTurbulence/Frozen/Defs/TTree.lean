@@ -10,7 +10,7 @@ module
 /-!
 # TTree
 
-Wave B tier B1 (WaveB1-Core.lean), source: T Def `deftree`; DH21 Def 2.1. Frozen by ruling D7
+Wave B tier B1 (WaveB1-Core.lean), source: T Def `deftree`; DH21 Def 2.1. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

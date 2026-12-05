@@ -9,7 +9,12 @@ module
 public import LeanPool.WaveTurbulence.Frozen.Defs.SNormR
 public import LeanPool.WaveTurbulence.Foundations.Sumint.MultiIndices
 public import LeanPool.WaveTurbulence.Foundations.Sumint.TimeBridge
-/-! Universal spatial norm bridges after the authorized order-zero guard correction. -/
+/-!
+# Equality of the spatial norms
+
+`SNorm_eq_spatialNorm` identifies the coordinate-multiindex and derivative-word
+versions of the weighted spatial norm at every order, including order zero.
+-/
 public section
 namespace WaveTurbulence.NormBridgeScratch
 open Finset

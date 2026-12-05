@@ -14,7 +14,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTreePath
 /-!
 # chosenSet
 
-Wave B tier B2 (WaveB2-Regular.lean), source: T Prop `deflink`; DH21 Def 4.11. Frozen by ruling D8
+Wave B tier B2 (WaveB2-Regular.lean), source: T Prop `deflink`; DH21 Def 4.11. Upstream record D8
 (`docs/DECISIONS.md#D8`).
 -/
 

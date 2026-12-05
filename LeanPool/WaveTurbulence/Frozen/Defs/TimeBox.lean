@@ -14,7 +14,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTree
 # timeBox
 
 Wave B tier B2 (WaveB2-Statements.lean), source: (file) WAVE-B v2 §4.11; T Prop `regref1`;
-L1145–L1232. Frozen by ruling D8
+L1145–L1232. Upstream record D8
 (`docs/DECISIONS.md#D8`).
 -/
 

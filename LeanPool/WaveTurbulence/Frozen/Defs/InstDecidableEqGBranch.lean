@@ -16,7 +16,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTreePath
 # instDecidableEqGBranch
 
 Wave B tier B1 (WaveB1-Core.lean), source: — (DecidableEq instance for `GBranch`; no source
-object). Frozen by ruling D7
+object). Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

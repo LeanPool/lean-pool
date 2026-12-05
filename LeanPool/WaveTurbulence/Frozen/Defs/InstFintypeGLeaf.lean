@@ -17,7 +17,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTreePath
 # instFintypeGLeaf
 
 Wave B tier B1 (WaveB1-Core.lean), source: — (Fintype instance for `GLeaf`; no source object).
-Frozen by ruling D7
+Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

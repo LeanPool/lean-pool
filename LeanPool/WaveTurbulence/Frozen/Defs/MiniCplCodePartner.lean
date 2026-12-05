@@ -13,8 +13,8 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTree
 /-!
 # MiniCplCode.partner
 
-Wave B tier B2 (WaveB2-Regular.lean), source: (file) WAVE-B v2 §2.7; L826–L829; L848–L850. Frozen
-by ruling D8
+Wave B tier B2 (WaveB2-Regular.lean), source: (file) WAVE-B v2 §2.7; L826–L829; L848–L850. Source
+record D8
 (`docs/DECISIONS.md#D8`).
 -/
 

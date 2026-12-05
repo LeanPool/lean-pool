@@ -15,7 +15,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.CollisionOp
 /-!
 # IsWKESolution
 
-Deng–Hani, L299-L301 (WKE), L598-L601. Frozen by ruling D6 (`docs/DECISIONS.md#D6`).
+Deng–Hani, L299-L301 (WKE), L598-L601. Upstream record D6 (`docs/DECISIONS.md#D6`).
 -/
 
 @[expose] public section

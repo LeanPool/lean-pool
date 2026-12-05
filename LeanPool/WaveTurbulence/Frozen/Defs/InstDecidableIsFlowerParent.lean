@@ -21,7 +21,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.InstFintypeGLeaf
 # instDecidableIsFlowerParent
 
 Wave B tier B1 (WaveB1-System.lean), source: — (Decidable instance for `IsFlowerParent`; no source
-object). Frozen by ruling D7
+object). Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

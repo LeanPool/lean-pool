@@ -12,7 +12,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.WTParams
 /-!
 # WTParams.gamma1
 
-Wave B tier B1 (WaveB1-Core.lean), source: T (defgamma1), L613. Frozen by ruling D7
+Wave B tier B1 (WaveB1-Core.lean), source: T (defgamma1), L613. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

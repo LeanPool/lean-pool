@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # maxBracketPow
 
-Wave B tier B1 (WaveB1-System.lean), source: T (normX). Frozen by ruling D7
+Wave B tier B1 (WaveB1-System.lean), source: T (normX). Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

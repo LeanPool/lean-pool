@@ -16,7 +16,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.GardenIsFlower
 /-!
 # Garden.IsFlowerParent
 
-Wave B tier B1 (WaveB1-System.lean), source: T (kqflower). Frozen by ruling D7
+Wave B tier B1 (WaveB1-System.lean), source: T (kqflower). Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

@@ -20,7 +20,7 @@ We prove the estimate under weaker amplitude regularity than DH21
 (NTphibounds): joint continuity, a supremum bound, and a Lipschitz bound in
 the second momentum. The source's bounded first derivatives imply this
 Lipschitz premise by the mean value theorem; no oscillatory-integral estimate
-is assumed. The anisotropic `β` case is outside campaign ruling D2.
+is assumed. The parameter `β` is scalar throughout.
 -/
 
 public section

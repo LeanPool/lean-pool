@@ -18,7 +18,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.Garden
 /-!
 # IsDecoration
 
-Wave B tier B1 (WaveB1-Core.lean), source: T Def `defdec`. Frozen by ruling D7
+Wave B tier B1 (WaveB1-Core.lean), source: T Def `defdec`. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

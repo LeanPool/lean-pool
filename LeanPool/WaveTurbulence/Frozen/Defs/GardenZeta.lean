@@ -17,7 +17,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.InstFintypeGBranch
 /-!
 # Garden.zeta
 
-Wave B tier B1 (WaveB1-Core.lean), source: T Def `defgarden`. Frozen by ruling D7
+Wave B tier B1 (WaveB1-Core.lean), source: T Def `defgarden`. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

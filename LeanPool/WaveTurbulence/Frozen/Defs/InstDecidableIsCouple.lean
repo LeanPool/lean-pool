@@ -16,7 +16,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.IsCouple
 # instDecidableIsCouple
 
 Wave B tier B1 (WaveB1-Core.lean), source: — (Decidable instance for `IsCouple`; no source
-object). Frozen by ruling D7
+object). Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

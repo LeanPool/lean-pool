@@ -19,7 +19,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTreePath
 /-!
 # LayeredGarden.incoherency
 
-Wave B tier B2 (WaveB2-Regular.lean), source: T Def `defcoh`, L885–L887. Frozen by ruling D8
+Wave B tier B2 (WaveB2-Regular.lean), source: T Def `defcoh`, L885–L887. Upstream record D8
 (`docs/DECISIONS.md#D8`).
 -/
 

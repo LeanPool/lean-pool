@@ -17,7 +17,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.LayeredGardenTopOrder
 /-!
 # LayeredGarden.IsTrunc
 
-Wave B tier B1 (WaveB1-Core.lean), source: T Def `defgtr`, L731–L732; T L2288. Frozen by ruling D7
+Wave B tier B1 (WaveB1-Core.lean), source: T Def `defgtr`, L731–L732; T L2288. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

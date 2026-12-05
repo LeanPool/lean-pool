@@ -15,7 +15,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTree
 /-!
 # pvResonantIntegral
 
-Wave B tier B2 (WaveB2-Regular.lean), source: T (regref3-3); WAVE-B §2.8. Frozen by ruling D8
+Wave B tier B2 (WaveB2-Regular.lean), source: T (regref3-3); WAVE-B §2.8. Upstream record D8
 (`docs/DECISIONS.md#D8`).
 -/
 

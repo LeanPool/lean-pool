@@ -20,11 +20,13 @@ TARGET L617–L623. The scalar cutoff is the product of two affine copies of
 Mathlib's explicit `expNegInvGlue` transition. It is even, smooth, valued in
 `[0,1]`, one on `[-1/2,1/2]`, and zero outside `(-1,1)`.
 
-Erratum F41 (owner ruling): the literal derivative bound `(2m)!` in L623 is
-impossible for this plateau and support. The intended quantitative bound is
-`C * A^m * (2*m)!`. The explicit absolute constants are `C = exp 4` and
-`A = 16 + 16 * exp 2`; their proof is in `Chi0Gevrey.lean`. The results
-below establish the geometric and smoothness properties.
+The scalar cutoff satisfies the derivative bound `C * A^m * (2*m)!`
+with `C = exp 4` and `A = 16 + 16 * exp 2`, as proved by `chi0_gevreyTwoBound`.
+Item m4 of the [upstream errata][cutoff-errata] explains why the bound has
+a prefactor and an exponential factor.
+
+[cutoff-errata]:
+  https://github.com/scottnarmstrong/WaveTurbulence-dev/blob/139ea3aa8612a59f3c271c78966aeea237bdc06b/docs/ERRATA-AND-DEVIATIONS.md
 -/
 
 public section
@@ -34,8 +36,8 @@ open Set
 namespace WaveTurbulence.Fourier
 
 /-- TARGET L617–L623: a concrete cutoff, expressed using the standard
-`exp(-1/x)` smooth transition. Erratum F41 uses the absolute Gevrey
-constants `C = exp 4`, `A = 16 + 16 * exp 2`; see `chi0_gevreyTwoBound`. -/
+`exp(-1/x)` smooth transition. The Gevrey constants are `C = exp 4` and
+`A = 16 + 16 * exp 2`, as proved by `chi0_gevreyTwoBound`. -/
 @[expose] noncomputable def chi0 (x : ℝ) : ℝ :=
   Real.smoothTransition (2 - 2 * x) * Real.smoothTransition (2 + 2 * x)
 

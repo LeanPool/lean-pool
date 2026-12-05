@@ -16,11 +16,12 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.Mom
 /-!
 # Weighted Fourier norms with momentum derivatives
 
-TARGET `(normX)` and `(normX2)`, L581–L585, and `(locnorm)`, L589.
+These norms formalize Deng and Hani's equations (3.11), (3.13), and (3.14)
+in [§3.3.1](https://arxiv.org/html/2311.10082v2#S3.SS3.SSS1).
 The supremum over derivative words of length at most `Λ₁` implements the
 maximum over coordinate multiindices. On `C^{Λ₁}` inputs the order of
-coordinate differentiation does not matter. Momentum suprema are pointwise,
-as specified in WAVE-B §2.6. All norms are extended nonnegative reals.
+coordinate differentiation does not matter. Momentum suprema are pointwise.
+All norms are extended nonnegative reals.
 -/
 
 public section
@@ -50,9 +51,9 @@ namespace WaveTurbulence.Fourier
     (f : Mom d → ℂ) : ℝ≥0∞ :=
   ⨆ k, ENNReal.ofReal (momentumBracket k ^ Λ) * ‖f k‖ₑ
 
-/-- TARGET `(normX2)`. Positive derivative orders require the stated smoothness.
-Owner ruling (2026-11-03, AN-PHASE-HY): order zero is the literal weighted
-supremum and imposes no momentum continuity requirement. -/
+/-- The weighted spatial norm of equation (3.13). At order zero it is a
+pointwise weighted supremum. At positive order `Λ₁`, the norm is infinite
+unless the input is of class `C^{Λ₁}`. -/
 @[expose] noncomputable def spatialNorm {d : ℕ} (Λ₁ Λ₂ : ℕ)
     (f : Mom d → ℂ) : ℝ≥0∞ := by
   classical
@@ -66,12 +67,10 @@ supremum and imposes no momentum continuity requirement. -/
     (F : (Fin r → ℝ) → Mom d → ℂ) (ξ : Fin r → ℝ) (k : Mom d) : ℂ :=
   timeFourier (fun t => F t k) ξ
 
-/-- The defining admissibility condition for TARGET `(normX)`, as ruled in
-WAVE-B §2.6: integrable time slices and almost-everywhere smooth transformed
-momentum slices at positive derivative order. Owner ruling (2026-11-03,
-AN-PHASE-HY): order zero retains time integrability but imposes no momentum
-regularity, as required for arbitrary momentum phases in TARGET Lemma A.3.
-Failure gives infinity rather than a junk integral. -/
+/-- The admissibility conditions for the mixed norm in equation (3.11).
+Time slices are integrable at every momentum. At positive order `Λ₁`, the
+time Fourier transform must be of class `C^{Λ₁}` in momentum at almost every
+frequency. At order zero, time-slice integrability is the only condition. -/
 @[expose] def MixedFourierAdmissible {r d : ℕ} (Λ₁ : ℕ)
     (F : (Fin r → ℝ) → Mom d → ℂ) : Prop :=
   (∀ k, Integrable (fun t => F t k)) ∧

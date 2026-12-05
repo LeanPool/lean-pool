@@ -15,9 +15,12 @@ import Mathlib.Tactic
 /-!
 # Explicit Gevrey constants for the fixed cutoff
 
-TARGET L623, corrected by owner ruling F41. The constants for the scalar
-cutoff are `C = exp 4` and `A = 16 + 16 * exp 2`. They are absolute and
-uniform in derivative order and position.
+For the scalar cutoff, `chi0_gevreyTwoBound` proves the bound
+`C * A^m * (2*m)!` with `C = exp 4` and `A = 16 + 16 * exp 2`, uniformly
+in derivative order and position. See item m4 of the [upstream errata][cutoff-errata].
+
+[cutoff-errata]:
+  https://github.com/scottnarmstrong/WaveTurbulence-dev/blob/139ea3aa8612a59f3c271c78966aeea237bdc06b/docs/ERRATA-AND-DEVIATIONS.md
 -/
 
 public section

@@ -19,7 +19,7 @@ The singular integral is read as iterated integration in the pairs `(x_j, y_j)` 
 from `appStep`, innermost `j = n-1`, as in DH21 L1636 "backwards in `n` starting with the
 `dx_n dy_n` integral"): the principal value is `pvOp`, the limit of the
 `χ_∞(ν⟨x,y⟩)/⟨x,y⟩` truncations (DH21 Lemma 6.3's `μ`-regularization), and `δ(⟨x,y⟩)` is the
-hyperplane reading `NTSP.deltaInner` of ruling D6.
+hyperplane integral `NTSP.deltaInner`.
 
 Representation (`appIter_eq`): with the cell partition and Fourier inversion of `W`, after the
 pairs `j ≥ n - k` have been integrated,

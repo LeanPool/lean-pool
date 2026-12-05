@@ -16,7 +16,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.WTParamsTheta
 /-!
 # InputRemainder
 
-Wave B tier B2 (WaveB2-Statements.lean), source: T L1033. Frozen by ruling D8
+Wave B tier B2 (WaveB2-Statements.lean), source: T L1033. Upstream record D8
 (`docs/DECISIONS.md#D8`).
 -/
 

@@ -17,7 +17,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.MarkTag
 /-!
 # inputLeaves
 
-Wave B tier B1 (WaveB1-System.lean), source: T (defkg0). Frozen by ruling D7
+Wave B tier B1 (WaveB1-System.lean), source: T (defkg0). Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

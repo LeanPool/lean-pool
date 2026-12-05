@@ -18,7 +18,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.ResFactor
 /-!
 # omegaNode
 
-Wave B tier B1 (WaveB1-Core.lean), source: T (defomega). Frozen by ruling D7
+Wave B tier B1 (WaveB1-Core.lean), source: T (defomega). Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

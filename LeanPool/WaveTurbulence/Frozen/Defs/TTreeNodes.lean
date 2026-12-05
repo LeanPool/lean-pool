@@ -14,7 +14,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.TTreePre
 /-!
 # TTree.nodes
 
-Wave B tier B1 (WaveB1-Core.lean), source: (section) T Def `deftree`, L625–L631. Frozen by ruling D7
+Wave B tier B1 (WaveB1-Core.lean), source: (section) T Def `deftree`, L625–L631. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 

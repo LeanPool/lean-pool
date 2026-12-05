@@ -14,7 +14,7 @@ public import LeanPool.WaveTurbulence.Frozen.Defs.GardenLeavesOf
 /-!
 # Garden.Irreducible
 
-Wave B tier B1 (WaveB1-Core.lean), source: T L636. Frozen by ruling D7
+Wave B tier B1 (WaveB1-Core.lean), source: T L636. Upstream record D7
 (`docs/DECISIONS.md#D7`).
 -/
 
