@@ -72,7 +72,7 @@ lemma centered_chart (x : X) (e : localDim x = finrank ℝ E) :
  simp [h.leftInverse_apply]
 
 lemma IsAmbientIsotopyEnd.orientationSign_eq_one (b : Orientation Y E)
-    {e : Y ≃ₜ Y} (a : IsAmbientIsotopyEnd e U)(x:Y):
+    {e : Y ≃ₜ Y} (a : IsAmbientIsotopyEnd e U) (x : Y) :
     orientationSign b b (⇑e) x = 1 := by
  obtain ⟨p, m, u, r, _⟩ := a
  let t (s : ℝ) := orientationSign b b (fun y => p (s, y)) x

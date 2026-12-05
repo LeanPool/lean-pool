@@ -57,6 +57,7 @@ Seam defined by
 -/
 def seam := rightEdge ×ⁿ rightEdge \ ((rightEdge\rightVertices) ×ⁿ (rightEdge\rightVertices))
 
+/-- The product of two square boundaries with one open square removed. -/
 def puncturedTorus := squareBoundary ×ⁿ squareBoundary \ ((rightEdge\rightVertices) ×ⁿ
   (rightEdge\rightVertices))
 
@@ -79,10 +80,12 @@ def verticalEdge (east : Bool) := if east then rightEdge else leftEdge
 def lowerVertex (east : Bool) := (if east then positiveEnd else negativeEnd) ×ⁿ negativeEnd
 /-- Upper vertex defined by `(if east then positiveEnd else negativeEnd) ×ⁿ positiveEnd`. -/
 def upperVertex (east : Bool) := (if east then positiveEnd else negativeEnd) ×ⁿ positiveEnd
+/-- The slab around a vertical edge with the two adjacent square caps. -/
 def edgeSlab (east : Bool) :=
     puncturedTorus ×ⁿ verticalEdge east ∪ square ×ⁿ leftEdge ×ⁿ lowerVertex east ∪ leftEdge ×ⁿ
       square ×ⁿ upperVertex east
 
+/-- The two ends of an edge slab together with the vertical seam joining them. -/
 def slabEnds (east : Bool) :=
     firstEndFace ×ⁿ lowerVertex east ∪ secondEndFace ×ⁿ upperVertex east ∪ seam ×ⁿ verticalEdge east
 
@@ -243,9 +246,11 @@ Second seam defined by
 `leftEdge ×ⁿ topEdge \ ((leftEdge\leftVertices) ×ⁿ (topEdge\topVertices))`.
 -/
 def secondSeam := leftEdge ×ⁿ topEdge \ ((leftEdge\leftVertices) ×ⁿ (topEdge\topVertices))
+/-- The first torus cut surface, with the top edge capped by a square. -/
 def firstCutSurface := (squareBoundary ×ⁿ squareBoundary \ (squareBoundary ×ⁿ
   (topEdge\topVertices))) \ ((leftEdge\leftVertices) ×ⁿ (bottomEdge\bottomVertices)) ∪ square ×ⁿ
   topVertices
+/-- The second torus cut surface, with the bottom edge capped by a square. -/
 def secondCutSurface := (squareBoundary ×ⁿ squareBoundary \ (squareBoundary ×ⁿ
   (bottomEdge\bottomVertices))) \ ((leftEdge\leftVertices) ×ⁿ (topEdge\topVertices)) ∪ square ×ⁿ
   bottomVertices

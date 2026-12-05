@@ -68,8 +68,7 @@ namespace Yamabe.Manifolds
 
 /-- A field of orientations. -/
 abbrev Orientation (X : Type*) {E : Type*}
-    [TopologicalSpace X] [Space X] [Model X E]
-    [NormedAddCommGroup E] := X → LinearOrientation (TangentFiber X)
+    [TopologicalSpace X] [Space X] [Model X E] := X → LinearOrientation (TangentFiber X)
 
 namespace Orientation
 

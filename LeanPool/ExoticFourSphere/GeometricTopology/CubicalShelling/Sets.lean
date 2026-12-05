@@ -57,6 +57,7 @@ structure EncodedSet (X : Type) [CubicalPartition X] where
   bits : ℕ
   mem_iff : ∀ x, x ∈ s ↔ x ∈ carrier ∧ bits.testBit (pos x)
 
+/-- Compute the bit encoding of a product from the occupied factor cells. -/
 def productBits (r u a : ℕ) : ℕ → ℕ → ℕ
 | 0, _ => 0
 | n + 1, b => ((if b.testBit 0 then a%u else 0) ||| (productBits r u a n (b >>> 1)) <<< r)
@@ -81,6 +82,7 @@ lemma testBit_productBits {i j r n a b : ℕ} (m : i < r) (h : j < n) :
 
 namespace EncodedSet
 
+/-- Form the product of encoded sets and use the product encoding for its cells. -/
 def prod (p : EncodedSet X) (q : EncodedSet Y) : EncodedSet (X×Y) where
  s := p.s ×ˢ q.s
  bits := productBits (size X) (2^size X) p.bits (size Y) q.bits
@@ -90,15 +92,18 @@ def prod (p : EncodedSet X) (q : EncodedSet Y) : EncodedSet (X×Y) where
       Bool.and_eq_true]
     tauto
 
+/-- Form the union and combine the two cell masks by bitwise union. -/
 def union (p q : EncodedSet X) : EncodedSet X where
  s := p.s ∪ q.s
  bits := p.bits|||q.bits
  mem_iff x := by rw [mem_union, p.mem_iff, q.mem_iff, Nat.testBit_or, Bool.or_eq_true, and_or_left]
+/-- Form the intersection and keep the cells present in both masks. -/
 def inter (p q : EncodedSet X) : EncodedSet X where
  s := p.s ∩ q.s
  bits := p.bits&&&q.bits
  mem_iff x := by rw [mem_inter_iff, p.mem_iff, q.mem_iff, Nat.testBit_and, Bool.and_eq_true]; tauto
 
+/-- Form the difference and remove the second set’s cells from the first mask. -/
 def diff (p q : EncodedSet X) : EncodedSet X where
  s := p.s\q.s
  bits := p.bits ^^^ (p.bits&&&q.bits)
@@ -131,6 +136,7 @@ def negativeEnd : EncodedSet ℝ := ⟨{-1}, 1, by
  · rename_i h; rw[h]; norm_num
  · exact iff_of_false (by assumption) (fun h => absurd h.2 (by decide))
  · exact iff_of_false (by assumption) (fun h => absurd h.2 (by decide))⟩
+/-- The positive endpoint as an encoded set in the unit interval. -/
 def positiveEnd : EncodedSet ℝ := ⟨{1}, 4, by
  intro x
  change x = 1 ↔ x ∈ Icc (-1) 1 ∧ Nat.testBit 4 (if x = -1 then 0 else if x = 1 then 2 else 1) = true
@@ -139,6 +145,7 @@ def positiveEnd : EncodedSet ℝ := ⟨{1}, 4, by
  · rename_i h; rw[h]; norm_num; rfl
  · exact iff_of_false (by assumption) (fun h => absurd h.2 (by decide))⟩
 
+/-- The entire unit interval with all three cells present in its encoding. -/
 def unitSegment : EncodedSet ℝ := ⟨Icc (-1) 1, 7, by
  intro x
  change x ∈ Icc (-1) 1 ↔ x ∈ Icc (-1) 1 ∧ Nat.testBit 7 (if x = -1 then 0 else if x

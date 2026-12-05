@@ -42,6 +42,7 @@ theorem MapsInto.comp {f : A.Hom B} {g : B.Hom C} {T U V} (p : MapsInto T U f)
     (q : MapsInto U V g) : MapsInto T V (f.compose g) :=
   fun n x hx => q _ (show f.f x ∈ U.S from p n hx)
 
+/-- The augmented complex obtained by restricting the differential to the subcomplex. -/
 def complex : AugmentedComplex.{u, v} k where
   M n := @T.S n
   d := (A.d ∘ₗ T.S.subtype).codRestrict _ fun x => T.d_mem x.2
@@ -56,6 +57,7 @@ theorem cycle (h : x ∈ T.S) : T.complex.Cycle (T.term x h) ↔ A.Cycle x :=
     | zero => exact Cycle.degree_zero _
     | succ n => exact (Cycle.iff_d_eq_zero _).mpr (Subtype.ext ((Cycle.iff_d_eq_zero _).mp e))⟩
 
+/-- The augmented quotient complex with differential induced by the ambient one. -/
 def quotientComplex : AugmentedComplex.{u, v} k where
   M n := A.M n ⧸ T.S
   d := T.S.mapQ T.S A.d fun _ hx => T.d_mem hx
@@ -76,10 +78,12 @@ theorem exists_lift (x : T.quotientComplex.M n) : ∃ w, T.quotientMap.f w = x :
 
 variable {T U V L} {f : A.Hom B} {g : B.Hom C}
 variable (h : MapsInto T U f)
+/-- Restrict a morphism to subcomplexes when it carries the source into the target. -/
 def subcomplexMap : Hom T.complex U.complex :=
   ⟨(f.f ∘ₗ T.S.subtype).codRestrict _ fun x => h _ x.2,fun x => Subtype.ext (f.comm x.val)⟩
 lemma subcomplexMap_inc : (subcomplexMap h).compose U.inclusion = T.inclusion.compose f :=
     Hom.ext _ _ fun _ _ => rfl
+/-- The induced map between quotient complexes of a morphism respecting subcomplexes. -/
 def relativeMap : Hom T.quotientComplex U.quotientComplex where
   f := T.S.mapQ U.S f.f (h _)
   comm {n} x := by
@@ -190,6 +194,7 @@ lemma relativeClass_vanishes : T.quotientComplex.Vanishes n ↔ ∀ x :
   obtain ⟨z, rfl⟩ := T.exists_lift x; exact h z e
 
 variable (T L)
+/-- The sum of subcomplexes, with the differential inherited from the ambient complex. -/
 def plus : Subcomplex A :=
   ⟨T.S⊔L.S, fun h => by
     obtain ⟨x, hx, y, hy, rfl⟩ := Submodule.mem_sup.mp h; rw [map_add]; exact

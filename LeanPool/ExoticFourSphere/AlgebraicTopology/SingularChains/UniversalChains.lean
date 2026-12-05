@@ -85,9 +85,11 @@ namespace ContractionData
 variable (H : A.ContractionData)
 -- acyclic filling recursion
 variable (x : A.modelChains R 0 0)
+/-- Extend a degree-zero model chain recursively by coning its alternating face chain. -/
 def extendedChains : ∀ n, A.modelChains R n n
 | 0 => x
 | i + 1 => cone R (H.h (i + 1)) i (A.alternatingPushforward R i i (extendedChains i))
+/-- Package the recursively extended model chains with their boundary identities. -/
 def extension : A.Chain R where
  x := H.extendedChains x
  boundary_eq_alternatingPushforward i := by
@@ -98,6 +100,7 @@ def extension : A.Chain R where
      alternatingPushforward_sq, map_zero, sub_zero]
 
 variable (p q : A.Chain R)
+/-- Build homotopy chains by coning the difference left after the preceding homotopy. -/
 def homotopyChains : ∀ n, A.modelChains R n (n + 1)
 | 0 => cone R (H.h 0) 0 (p.x 0 - q.x 0)
 | i+1 => cone R (H.h (i+1)) (i+1) (p.x (i+1)-q.x (i+1)- A.alternatingPushforward R i (i+1)
@@ -140,12 +143,14 @@ lemma boundary_formula (t : SingularSimplex X (n + 1)) (c : A.modelChains R n m)
     (boundary R n (generator t)) := by simp [boundary_generator, alternatingPushforward_apply,
       map_sum, pushforward_comp, U.step]
 variable (p q : A.Chain R)
+/-- Evaluate a compatible model chain on each singular simplex to obtain a chain map. -/
 def chainMap : ChainMap (singularComplex R X) (singularComplex R Y) :=
    ⟨fun n => U.evaluateChains (p.x n), fun n x => DFunLike.congr_fun (show (U.evaluateChains
      (p.x n)).comp (boundary R n) = (boundary R n).comp (U.evaluateChains (p.x (n + 1))) from ext
      fun t => by rw [LinearMap.comp_apply, LinearMap.comp_apply,
      evaluate_generator,← commutes_boundary, p.boundary_eq_alternatingPushforward,
      U.boundary_formula]) x⟩
+/-- Evaluate the model homotopy chains to give a singular chain homotopy. -/
 def chainHomotopy (H : A.ContractionData)
     (e : Chains.augmentation R (p.x 0) = Chains.augmentation R (q.x 0)) : ChainMap.Homotopy
     (U.chainMap p) (U.chainMap q) where

@@ -69,6 +69,7 @@ def Pattern.fn (p : Pattern) : Expr := p.args[p.spec.fnIdx]!
 /-- Pred defined by `p.head.constName!`. -/
 def Pattern.pred (p : Pattern) : Name := p.head.constName!
 
+/-- Extract a jet goal pattern when the expression has a registered predicate. -/
 def mkPattern? (d : Data) (e : Expr) : Option Pattern := do
   let (_, spec, fn) ← goal? d e
   return ⟨e.getAppFn, e.getAppArgs, spec, etaBody fn spec.arity⟩
@@ -403,6 +404,7 @@ def localKey (p : Pattern) : LocalKey :=
 /-- Abbreviation for `Std.HashMap LocalKey (List Candidate)`. -/
 abbrev Index := Std.HashMap LocalKey (List Candidate)
 
+/-- Collect local hypotheses usable as rewrite rules for jet goals. -/
 def localRules (d : Data) : MetaM Index := do
   let mut index : Index := {}
   for decl in ← getLCtx do
@@ -425,6 +427,7 @@ def candidates (d : Data) (index : Index) (t : Pattern) : List Candidate :=
 /-- Application strategies; each alternative is tried separately, allowing
 backtracking if e.g. a strategy leaves metavariables unsolved. -/
 structure Config where
+  /-- The ordered search strategies for reducing a jet goal. -/
   strategies : Pattern → OpenRule → List (MetaM Expr) :=
     fun t r ↦ [do matchGeneric r.pat t; r.finish]
   /-- Special cases tried before rule retrieval. -/
@@ -436,6 +439,7 @@ structure Config where
   /-- The fuel of `Config`, with type `Nat := 64`. -/
   fuel : Nat := 64
 
+/-- Try to expose a goal pattern by unfolding its head before rule search. -/
 def unfoldEarly (n : Name) : Bool :=
   n == ``Function.comp || n == ``id || n == ``Function.const || n == ``Function.uncurry ||
   n == ``Function.curry || n == ``Prod.map || n == ``Prod.swap

@@ -253,7 +253,6 @@ public theorem solution_compact {l : Ultrafilter I}
     .of_forall fun i => profile_good h (hq' _) (hor _) (hrot i) (hs i)
   have hv := FilterLimit.continuous_iff.mp (continuous_volume hq)
   obtain ⟨M, hM⟩ := plus_bound hq hs hb o
-
   -- Uniform energy bound and Uhlenbeck compactness
   obtain ⟨L, hL⟩ := EnergyProfile.energy_bdd hA hp hM
     (.of_forall fun i n => (hk i n).trans (nonpos n)) hv
@@ -266,13 +265,11 @@ public theorem solution_compact {l : Ultrafilter I}
       (fun i x _ => (hb i x).1) (fun i x _ => (hb i x).2)
       (fun K _ _ => hL' K)
   clear hs hb hrot hL hL'
-
   let B₀ := B'.pull (Prod.mk .limitPoint)
   have hrot₀ : B₀.rotationBundle = P :=
     congrArg (fun R => Bundle.pull R (Prod.mk (FilterLimit.limitPoint : FilterLimit (l
       : Filter I)))) hr'
   have hB₀ : B₀.Regular ⊤ := fun x => hs₀.b x trivial
-
   -- Pass the mass accounting to the limit
   let family p := profile o (q.slice p) (B'.pull (Prod.mk p)) (z' ∘ Prod.mk p)
   have he (i) : family (FilterLimit.at i) = ps i := by
@@ -300,7 +297,6 @@ public theorem solution_compact {l : Ultrafilter I}
   have hk₀ : charge o B₀.adjointGaugeBundle ≤ target := by
     obtain ⟨i, hi⟩ := hle.exists
     exact hi.trans (hk i)
-
   -- Canonicalize
   obtain ⟨B₁, u, hcanon, hB₁, hr₁, hu⟩ := h.rep B₀ hB₀ hrot₀ hk₀
   have hk₁ := charge_iso h.orient hB₀ hB₁ hu

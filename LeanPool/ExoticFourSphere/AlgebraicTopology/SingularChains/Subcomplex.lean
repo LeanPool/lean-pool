@@ -49,6 +49,7 @@ variable (A B : Subcomplex C)
 lemma sup_degree (n) : (A⊔B).scope n = A.scope n ⊔ B.scope n := rfl
 lemma inter_degree (n) : (A⊓B).scope n = A.scope n ⊓ B.scope n := rfl
 
+/-- The chain complex obtained by restricting each differential to the subcomplex. -/
 def complex : ChainComplex R where
  M n := A.scope n
  d _ := (C.d _).restrict (fun _ x => A.domain x)
@@ -87,14 +88,17 @@ lemma relative_boundary_iff {n x} :
     exact ⟨_, (A.quotientMap.comm n y).symm.trans (A.quotientMap_eq_iff.mpr h).symm⟩
 
 variable {A B}
+/-- The chain map induced by inclusion of one subcomplex in another. -/
 def inclusionOfLE (h : A ≤ B) : ChainMap A.complex B.complex :=
     ⟨fun n => Submodule.inclusion (h n), fun _ _ => rfl⟩
 variable {F : Subcomplex D} {f : ChainMap C D}
 section
 /- degreewise maps of pairs -/
 variable (w : ∀ n, A.scope n ≤ (F.scope n).comap (f.f n))
+/-- Restrict a chain map to subcomplexes it respects. -/
 def mapSubcomplex : ChainMap A.complex F.complex :=
     ⟨fun n => (f.f n).restrict (w n), fun n x => Subtype.ext (f.comm n x.val)⟩
+/-- Descend a chain map respecting two subcomplexes to their quotient complexes. -/
 def quotientChainMap : ChainMap A.quotientComplex F.quotientComplex :=
  ⟨fun n => (A.scope n).mapQ (F.scope n) (f.f n) (w n), fun n x => by
    obtain ⟨u, rfl⟩ := A.shortExact.sur _ x; exact congrArg (F.scope n).mkQ (f.comm n u)⟩

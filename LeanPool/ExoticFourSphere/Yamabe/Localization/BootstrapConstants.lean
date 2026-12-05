@@ -37,6 +37,7 @@ structure Bounded (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Configurat
 
 end
 
+/-- A uniform bound on configurations satisfying the estimate hypotheses. -/
 def APriori (A C L : ℝ) : Prop :=
   ∀ {X E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace X] [Space X] [Model X E] [MeasurableSpace X]
@@ -47,6 +48,7 @@ def APriori (A C L : ℝ) : Prop :=
     {t : ℝ},
     EstimateHypotheses b o q B z A C t → Bounded q B z L
 
+/-- A bound on the regular-orbit integral under the configuration and cutoff-mass bounds. -/
 def ClampBound (L H : ℝ) : Prop :=
   ∀ {X E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace X] [Space X] [Model X E] [MeasurableSpace X]
@@ -59,6 +61,7 @@ def ClampBound (L H : ℝ) : Prop :=
     EstimateHypotheses b o q B z A C t → Bounded q B z L →
     (∫ x, b.energyCutoff x ∂b.g.volumeMeasure) ≤ volumeTarget + 1 → regularOrbitIntegral b q z ≤ H
 
+/-- A small regular-orbit integral and a cutoff-mass lower bound imply freeness. -/
 def Detect (η : ℝ) : Prop :=
   ∀ {X E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace X] [Space X] [Model X E] [MeasurableSpace X]
@@ -72,9 +75,11 @@ def Detect (η : ℝ) : Prop :=
     volumeTarget / 2 ≤ (∫ x, b.energyCutoff x ∂b.g.volumeMeasure) →
     regularOrbitIntegral b q z ≤ η → FreePoint z
 
+/-- Constants and estimates for the bootstrap from local bounds to freeness. -/
 structure BootstrapConstants (A C : ℝ) where
   /-- L of `BootstrapConstants`, of type `ℝ`. -/
   L : ℝ
+  /-- The radius parameter in the splice and regular-orbit bounds. -/
   ρ : ℝ
   /-- P of `BootstrapConstants`, of type `ℝ`. -/
   P : ℝ
@@ -82,6 +87,7 @@ structure BootstrapConstants (A C : ℝ) where
   Q : ℝ
   /-- H of `BootstrapConstants`, of type `ℝ`. -/
   H : ℝ
+  /-- The smallness threshold in the freeness criterion. -/
   η : ℝ
   hA : 1 ≤ A
   hC : A ≤ C
@@ -140,6 +146,7 @@ end ChargeTerms
 
 venues X E
 
+/-- Collect the curvature, charge, cutoff, and error integrals for one configuration. -/
 def entry (b : HybridGeometry X) (o : Orientation X) (q : Equation X)
     (B : Bundle X SpinGaugeGroup) (z : Configuration X)
     (d r : X → ℝ) (ρ : ℝ) : ChargeTerms where

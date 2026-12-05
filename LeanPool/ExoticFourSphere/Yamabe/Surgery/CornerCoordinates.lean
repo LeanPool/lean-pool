@@ -49,6 +49,7 @@ structure SectorFrame where
   frame : Frame
 
 open Seam in
+/-- The coordinate frame determined by the cuff and sector indices. -/
 def sectorFrame (s : Sector) : SectorFrame :=
   six
     (triple ⟨0, ⟨1,0,0,1,1⟩⟩ ⟨0, ⟨0,-1,1,0,-1⟩⟩ ⟨1, ⟨1,0,0,1,1⟩⟩)
@@ -64,6 +65,7 @@ def fan (s : Sector) : Fin 5 := s.sectorFrame.fan
 /-- Frame defined by `s.sectorFrame.frame`. -/
 def frame (s : Sector) : Frame := s.sectorFrame.frame
 
+/-- The first sector of each of the five cuff groups. -/
 def first (k : Fin 5) : Sector :=
   match k.val with
   | 0 => ⟨⟨false,0⟩,0⟩
@@ -108,6 +110,7 @@ instance (P : DevelopedSector → Prop) [DecidablePred P] : Decidable (∀ x, P 
       · exact h.2.2,
       fun h => ⟨fun _ => h _, h _, h _⟩⟩
 
+/-- Forget which copy of a sector is used in the developed corner. -/
 def sector : DevelopedSector → Sector
   | base s => s
   | extra0 => Sector.first 4
@@ -119,12 +122,14 @@ def fan (p : DevelopedSector) : Fin 5 := p.sector.fan
 /-- First defined by `base (Sector.first k)`. -/
 def first (k : Fin 5) : DevelopedSector := base (Sector.first k)
 
+/-- Move to the next sector, including the two extra sectors at the seam. -/
 def next : DevelopedSector → DevelopedSector
   | base s =>
     if s = (Sector.first 4).next then extra0 else base s.next
   | extra0 => extra1
   | extra1 => first 4
 
+/-- Move to the previous sector, including the two extra sectors at the seam. -/
 def prev : DevelopedSector → DevelopedSector
   | base s => if s = Sector.first 4 then extra1 else base s.prev
   | extra0 => base (Sector.first 4).next
@@ -207,6 +212,7 @@ end CornerCoord
 
 namespace Sector
 
+/-- Transfer corner coordinates through the sector edge with its twist, sign, and shift. -/
 def turn (s : Sector) (x : CornerCoord) : CornerCoord :=
   ((x.2.1 - s.edge.twist s.cuff * x.1.1, s.edge.sign • x.2.2),
    (-x.1.1, (-s.edge.sign) • (x.1.2 + s.edge.twist s.cuff • x.2.2)
@@ -215,6 +221,7 @@ def turn (s : Sector) (x : CornerCoord) : CornerCoord :=
 /-- Adj defined by `⟨f.d,-f.b,-f.c,f.a,f.sign⟩`. -/
 def Frame.adj (f : Frame) : Frame := ⟨f.d,-f.b,-f.c,f.a,f.sign⟩
 
+/-- Apply a frame matrix to the radial coordinates and its signed inverse to the angles. -/
 def Frame.act (f : Frame) (x : CornerCoord) : CornerCoord :=
   ((f.a*x.1.1 + f.b*x.2.1, f.sign • (f.d • x.1.2 - f.c • x.2.2)),
    (f.c*x.1.1 + f.d*x.2.1, f.sign • (f.a • x.2.2 - f.b • x.1.2)))
@@ -223,11 +230,13 @@ end Sector
 
 namespace DevelopedSector
 
+/-- Send a sector coordinate to the developed corner, using a deck map on extra sectors. -/
 def develop (p : DevelopedSector) (x : CornerCoord) : CornerCoord :=
   p.sector.frame.act <| match p with
     | .base _ => x
     | _ => CornerCoord.deck x
 
+/-- Recover the sector coordinate by undoing the frame and the extra-sector deck map. -/
 def undevelop (p : DevelopedSector) (x : CornerCoord) : CornerCoord :=
   let y := p.sector.frame.adj.act x
   match p with

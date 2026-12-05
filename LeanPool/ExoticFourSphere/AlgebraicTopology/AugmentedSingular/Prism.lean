@@ -52,6 +52,7 @@ lemma pushforward_timeSlice (f : C(X, Y)) (t : I) (x : ChainGroup k X n) :
 variable (k X)
 /-- Abbreviation for `push (timeSlice t (X := X))`. -/
 abbrev tupleInclusion (t : I) : (complex k X).Hom (complex k (I × X)) := push (timeSlice t (X := X))
+/-- The tuple-chain homotopy between the two end inclusions of the cylinder. -/
 def tupleHomotopy : ChainHomotopy (tupleInclusion k X 1) (tupleInclusion k X 0) :=
  Fill.chainHomotopy _ _ (fun _ x => (0, x 0)) (by
    apply Tuple.ext_tupleMap; intro x; dsimp only [tupleInclusion]; rw [push_axis,
@@ -118,6 +119,7 @@ lemma universal (x : Simplex X n) : basis x = (mapChains x).f
     ((standard n).realize.f (Tuple.generator vertex) : ChainGroup k _ _)
       := by rw [realize_vertices, map_basis, ContinuousMap.comp_id]
 
+/-- The augmented singular chain homotopy between the two cylinder slices. -/
 def cylinderHomotopy : ChainHomotopy (mapChains (timeSlice 1 (X := X)) (k := k))
     (mapChains (timeSlice 0)) := by
   refine ⟨prism _, fun x => ?_, fun {n} x => ?_⟩

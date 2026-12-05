@@ -74,6 +74,7 @@ instance [Unparameterized G] [Unparameterized K] : Unparameterized (LiePullback 
 theorem isEmbedding_pair : IsEmbedding (pair (f := f) (g := g)) :=
   ⟨⟨rfl⟩, Subtype.val_injective⟩
 
+/-- The subgroup of pairs whose images in the common target agree. -/
 def subgroup : Subgroup (G × K) :=
   (f.toMonoidHom.comp (MonoidHom.fst G K)).eqLocus
     (g.toMonoidHom.comp (MonoidHom.snd G K))
@@ -133,12 +134,14 @@ theorem smooth_fst {n} : Smooth n (fst : LiePullback f g → G) := by
 theorem smooth_snd {n} : Smooth n (snd : LiePullback f g → K) := by
   exact (smooth_iff.mp (smooth_id (X := LiePullback f g))).2
 
+/-- The smooth homomorphism projecting the Lie-group pullback onto the first factor. -/
 def fstG : LiePullback f g →G G where
   toFun := fst
   map_one' := rfl
   map_mul' _ _ := rfl
   smooth' := smooth_fst f g
 
+/-- The smooth homomorphism projecting the Lie-group pullback onto the second factor. -/
 def sndG : LiePullback f g →G K where
   toFun := snd
   map_one' := rfl
@@ -159,6 +162,7 @@ variable {f g}
 
 variable {L : Type*} [Group L] [TopologicalSpace L] [Space L]
 
+/-- Lift two compatible smooth homomorphisms into the Lie-group pullback. -/
 def lift (u : L →G G) (v : L →G K) (h : ∀ l, f (u l) = g (v l)) : L →G LiePullback f g where
   toFun l := mk (u l) (v l) (h l)
   map_one' := ext (map_one u) (map_one v)
@@ -193,6 +197,7 @@ instance : CompleteSpace (lieSub f g) :=
 
 variable [Hilbertizable (Lie G)] [Hilbertizable (Lie K)]
 
+/-- Exponentiate both coordinates of a vector in the pullback Lie algebra. -/
 def expAux (x : lieSub f g) : LiePullback f g :=
   mk (Lie.exp G x.1.1) (Lie.exp K x.1.2) (by
     rw [f.map_exp, g.map_exp]

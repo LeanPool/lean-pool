@@ -710,7 +710,7 @@ omit [MeasurableSpace Y] [SecondCountableTopology Y] [LocallyCompactSpace Y] [Bo
   [Unparameterized
     Y] [MeasurableSpace X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X]
     [Unparameterized X] in
-public theorem exists_transfer [Boundaryless X] [Boundaryless Y]
+public theorem exists_transfer
     {w S L : ℝ} {e : Coord → X} {j : X ≃ Y}
     (hw : 0 < w) (hS : 0 < S) (hL : 0 < L)
     (good : (replacement w e).SurgeryConditions)

@@ -53,9 +53,9 @@ lemma HasMorseChart.of_nondegenerate_at_zero {r : E → ℝ} (s : SmoothAt r 0)
  have e : (w ∘ u) 0 = 0 := by simp [j]
  refine ⟨_, _, v, e ▸ h.flip.localDiffeoAt, (congrArg v e.symm).trans h.leftInverse_apply,?_⟩
  rw [←e]
- filter_upwards [h.rightInverseNear, (k.comp_tendsto (by have t :=
-   h.inverseSmoothAt.continuousAt.tendsto; rw [h.leftInverse_apply] at t; exact t
-   : Tendsto v _ _))] with y t n
+ have hv := h.inverseSmoothAt.continuousAt.tendsto
+ rw [h.leftInverse_apply] at hv
+ filter_upwards [h.rightInverseNear, k.comp_tendsto hv] with y t n
  simpa [b, show w (u (v y)) = y from t] using n
 
 lemma HasMorseChart.in_chart {u : E → X} {z : E} (b : LocalDiffeoAt u z) (a : SmoothAt f (u z))
@@ -65,7 +65,6 @@ lemma HasMorseChart.in_chart {u : E → X} {z : E} (b : LocalDiffeoAt u z) (a : 
  have i : v 0 = z := zero_add _
  have h : LocalDiffeoAt v 0 := (InverseGerms.translate _ _).localDiffeoAt
  have s : SmoothAt (f ∘ u) (v 0) := i.symm ▸ b.smoothAt.thenComp a
-
  have m : differential (f ∘ u ∘ v) =ᶠ[𝓝 0] differential (f ∘ u) ∘ v := by
     filter_upwards [h.smoothAt.continuousAt.eventually s.eventually] with x y
     ext w
@@ -193,7 +192,8 @@ lemma heightDifferential_surjectiveDifferential {u : E → X} {x} (a : LocalDiff
      a.smoothAt.project_differential]
  change differential (fun j => heightDifferential u (j, x)) s p = w
  simp_rw [h]
- simp [differentialProc, tangentProjection_eq_id]
+ suffices hp : p ∘L differential u x = w by
+   simpa [differentialProc, tangentProjection_eq_id] using hp
  exact DFunLike.ext _ _ (fun v => congrArg w (k v))
 
 lemma localDiffeoAt_gradient (u : E → X) :
@@ -269,7 +269,6 @@ lemma surjective_pairedDifferentials {x y} (a : LocalDiffeoAt u x) (b : LocalDif
  simp only [differentialProc, tangentProjection_eq_id]
  change D (r • p, 0) + (differential (differential U) x i, differential (differential V) y j,
    differential U x i - differential V y j) = _
-
  rw [show differential (differential U) x i = _ from hi, show differential (differential V) y j
    = _ from hj, cz, dz]
  exact Prod.ext (by simp) (Prod.ext (by simp) (by simpa))
@@ -296,8 +295,9 @@ lemma generic_distinct_critical_values :
 lemma exists_chart_cover {X : Type} [TopologicalSpace X] [SmoothRetract X] (x : X) :
  ∃ U ∈ 𝓝 x, ∃ p : euclidean (localDim x) → X, ∀ y ∈ U, ∃ z, p z = y ∧ LocalDiffeoAt p z := by
  obtain ⟨p, _, a, e⟩ := centered_chart (E := euclidean (localDim x)) x (euclidean_rank _).symm
- exact ⟨_, e ▸ a.localDiffeoAt.image_mem_nhds a.localDiffeoAt.near, p, by rintro _ ⟨z, d,
-   rfl⟩; exact ⟨z, rfl, d⟩⟩
+ refine ⟨_, e ▸ a.localDiffeoAt.image_mem_nhds a.localDiffeoAt.near, p, ?_⟩
+ rintro _ ⟨z, d, rfl⟩
+ exact ⟨z, rfl, d⟩
 
 theorem generic_heightFunction_morse [CompactSpace X] : ∀ᶠ s :
     ambientCovectors X in genericParameters _, MorsePresentation (heightFunction s) := by

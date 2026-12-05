@@ -124,7 +124,7 @@ theorem comp {g : β → γ} (hg : Carries g ν ρ) (hf : Carries f μ ν) :
   rw [← hm.map_map_of_aemeasurable hf.1]
   exact (map_mono_of_aemeasurable hf.2 hg.1).trans hg.2
 
-theorem prod {g : γ → δ} [SFinite μ] [SFinite ρ] [SFinite σ]
+theorem prod {g : γ → δ} [SFinite ρ] [SFinite σ]
     (hf : Carries f μ ν) (hg : Carries g ρ σ) :
     Carries (Prod.map f g) (μ.prod ρ) (ν.prod σ) := by
   constructor

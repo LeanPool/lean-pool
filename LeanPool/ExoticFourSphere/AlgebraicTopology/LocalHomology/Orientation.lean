@@ -32,8 +32,13 @@ lemma complementChains_univ (n : ℕ) : complementChains R (univ : Set X) n =⊥
 omit [T2Space X] [CompactSpace X] [SimplyConnectedSpace X] [LocallyPathConnectedSpace X] in
 lemma boundaries_univ (x : Chains R X n) : x ∈ boundaries R Set.univ n ↔ x ∈ LinearMap.range
     (boundary R n) := by
- rw [mem_boundaries_iff]; constructor; rintro ⟨y, v⟩; rw [complementChains_univ,
-   Submodule.mem_bot, sub_eq_zero] at v; exact ⟨y, v.symm⟩; rintro ⟨y, rfl⟩; exact ⟨y, by simp⟩
+ rw [mem_boundaries_iff]
+ constructor
+ · rintro ⟨y, v⟩
+   rw [complementChains_univ, Submodule.mem_bot, sub_eq_zero] at v
+   exact ⟨y, v.symm⟩
+ · rintro ⟨y, rfl⟩
+   exact ⟨y, by simp⟩
 include H in
 omit [SimplyConnectedSpace X] [LocallyPathConnectedSpace X] in
 theorem vanishes_above_dimension (j : ℕ) (h : n + 1 < j) : Subsingleton (Homology R X j) := by
@@ -42,8 +47,9 @@ theorem vanishes_above_dimension (j : ℕ) (h : n + 1 < j) : Subsingleton (Homol
    (complementComplex R univ).quotientMap.cycles v
 omit [T2Space X] [CompactSpace X] [SimplyConnectedSpace X] [LocallyPathConnectedSpace X] in
 lemma zero_primitive_iff {x : Chains R X (n + 1)} : IsPrimitive univ 0 x ↔ x ∈
-    (singularComplex R X).Z (n + 1) := by rw [IsPrimitive, complementChains_univ,
-      Submodule.mem_bot, sub_zero]; exact ((singularComplex R X).cycle_succ_iff ..).symm
+    (singularComplex R X).Z (n + 1) := by
+  rw [IsPrimitive, complementChains_univ, Submodule.mem_bot, sub_zero]
+  exact ((singularComplex R X).cycle_succ_iff ..).symm
 /-- The to local homology is `(complementComplex R {x}).quotientMap.homologyMap _ include H in`. -/
 abbrev toLocalHomology (x : X) : Homology R X (n + 1) →ₗ[R] HomologyAt R X {x} (n + 1) :=
     (complementComplex R {x}).quotientMap.homologyMap _
@@ -65,8 +71,11 @@ lemma bijective_toStalk (x : X) : Bijective (toLocalHomology R (n := n) x) := by
    ((cycle_iff_relative_boundary_zero _ _).1 h)); obtain ⟨t, a, rfl⟩ :=
    PrimitiveClass.exists_representative z c; have d := (PrimitiveClass.equal_iff z t y
    (RelativeChains.restrict_primitive (subset_univ _) a) ((cycle_iff_relative_boundary_zero _
-   _).1 h)).1 e; refine ⟨t, (zero_primitive_iff R).1 a,?_⟩; change quotientMap R {x} (n + 1)
-   t - quotientMap R {x} _ y ∈ _; erw [← map_sub]; exact d
+   _).1 h)).1 e
+   refine ⟨t, (zero_primitive_iff R).1 a, ?_⟩
+   change quotientMap R {x} (n + 1) t - quotientMap R {x} _ y ∈ _
+   erw [← map_sub]
+   exact d
 /-- The orientation linear equivalence `Homology R X (n + 1) ≃ₗ[R] R`. -/
 def orientation (x : X) : Homology R X (n + 1) ≃ₗ[R] R :=
     (LinearEquiv.ofBijective (toLocalHomology R x) (bijective_toStalk R H x)).trans

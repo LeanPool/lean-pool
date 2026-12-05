@@ -215,10 +215,7 @@ private theorem plane_action (κ : ℝ) (z : E4) (i j : Fin 4) :
     (-κ * area01 (e i) (e j)) • firstPlaneGenerator z =
       cigarK κ i j • (z j • e i - z i • e j) := by
   rw [J_eq]
-  fin_cases i <;> fin_cases j <;>
-    simp only [area01, cigarK, E4.basis, Fin.zero_eta, Fin.isValue, Fin.mk_one, neg_mul,
-      neg_sub, neg_smul] <;>
-    try rw [← smul_neg, neg_sub]
+  fin_cases i <;> fin_cases j <;> simp [area01, cigarK, ← smul_neg, neg_sub]
 
 variable (p : Slope) (A : Connection DiskBundle AdjointGaugeGroup)
 

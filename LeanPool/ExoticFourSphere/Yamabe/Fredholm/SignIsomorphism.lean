@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.Ring.Int.Units
 public import Mathlib.Algebra.Torsor.Defs
-public import Mathlib.Data.FunLike.Equiv
+public import Mathlib.Basic.FunLike.Equiv
 
 /-!
 # Isomorphisms and tensor products of sign torsors
@@ -103,12 +103,14 @@ protected def refl : A →ₛ A := ⟨id, fun _ _ => rfl⟩
 
 @[simp] theorem refl_apply (a : A) : SignEquiv.refl A a = a := rfl
 
+/-- Compose two maps that commute with the sign action. -/
 protected def trans (f : A →ₛ B) (g : B →ₛ C) : A →ₛ C :=
   ⟨fun a => g (f a), fun s a => by rw [map_smul, map_smul]⟩
 
 @[simp] theorem trans_apply (f : A →ₛ B) (g : B →ₛ C) (a : A) :
     f.trans g a = g (f a) := rfl
 
+/-- Invert an equivariant bijection between sets with a sign action. -/
 protected def symm (f : A →ₛ B) : B →ₛ A :=
   ⟨fun b => (f.surjective b).choose, fun s b => by
     apply f.injective
@@ -134,6 +136,7 @@ theorem symm_apply_eq (f : A →ₛ B) {a : A} {b : B} :
 theorem eq_symm_apply (f : A →ₛ B) {a : A} {b : B} :
     a = f.symm b ↔ f a = b := by rw [← apply_injective f, apply_symm_apply]
 
+/-- Forget the sign action of an equivariant bijection. -/
 def toEquiv (f : A →ₛ B) : A ≃ B :=
   ⟨f, f.symm, f.symm_apply_apply, f.apply_symm_apply⟩
 
@@ -141,6 +144,7 @@ def toEquiv (f : A →ₛ B) : A ≃ B :=
 def single (a : A) (b : B) : A →ₛ B :=
   ⟨fun x => (x /ₛ a) • b, fun s x => by rw [smul_sdiv_assoc, mul_smul]⟩
 
+/-- Multiply the output of an equivariant map by a fixed sign. -/
 protected def actMap (s : ℤˣ) (f : A →ₛ B) : A →ₛ B :=
   ⟨fun a => s • f a, fun t a => by rw [map_smul, ← mul_smul, mul_comm, mul_smul]⟩
 
@@ -201,6 +205,7 @@ theorem pair_self (a : A) (b : B) : pair a b a = b := by
 theorem pair_map (f : A →ₛ B) (a : A) : pair a (f a) = f :=
   ext_at a (pair_self a (f a))
 
+/-- Exchange the two arguments of a separately sign-equivariant map. -/
 def flip (f : A →ₛ B →ₛ C) : B →ₛ A →ₛ C :=
   mk₂ (fun b a => f a b) (fun s b a => (f a).map_smul s b)
     (fun s b a => by rw [map_smul, smul_apply])

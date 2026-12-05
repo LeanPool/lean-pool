@@ -29,11 +29,16 @@ def directSum : AugmentedComplex.{u, max v w} k where
   d := LinearMap.prodMap A.d B.d
   sq x := Prod.ext (A.sq x.1) (B.sq x.2)
 namespace directSum
+/-- Include the first summand in the direct sum of augmented complexes. -/
 def i₁ : A.Hom (A.directSum B) := ⟨inl k _ _, fun _ => Prod.ext rfl (map_zero B.d)⟩
+/-- Include the second summand in the direct sum of augmented complexes. -/
 def i₂ : B.Hom (A.directSum B) := ⟨inr k _ _, fun _ => Prod.ext (map_zero A.d) rfl⟩
+/-- Project the direct sum of augmented complexes onto its first summand. -/
 def π₁ : (A.directSum B).Hom A := ⟨fst k _ _, fun _ => rfl⟩
+/-- Project the direct sum of augmented complexes onto its second summand. -/
 def π₂ : (A.directSum B).Hom B := ⟨snd k _ _, fun _ => rfl⟩
 variable {A B}
+/-- Pair two morphisms with the same source as a morphism into the direct sum. -/
 def mk (f : Hom C A) (g : Hom C B) : Hom C (A.directSum B) :=
   ⟨f.f.prod g.f, fun x => Prod.ext (f.comm x) (g.comm x)⟩
 /-- The elim is `((π₁ _ _).compose f).add ((π₂ _ _).compose g)`. -/
@@ -70,8 +75,10 @@ end directSum
 namespace Subcomplex
 variable {A B} (T L : Subcomplex A)
 -- `T ⊓ L → T⊕L → T+L`
+/-- Include the intersection into each summand of the direct sum of two subcomplexes. -/
 def diagonal : Hom (T.inter L).complex (T.complex.directSum L.complex) :=
     directSum.mk (inclusionMap (T.inter_le_left L)) (inclusionMap (T.inter_le_right L))
+/-- Map the direct sum to the sum subcomplex by subtracting the right inclusion. -/
 def fromUnion : Hom (T.complex.directSum L.complex) (T.plus L).complex :=
     directSum.elim (inclusionMap (T.left_le_sum L)) (Hom.zero.sub (inclusionMap (T.right_le_sum L)))
 lemma fromUnionVal (x : (T.complex.directSum L.complex).M n) : (T.plus L).inclusion.f

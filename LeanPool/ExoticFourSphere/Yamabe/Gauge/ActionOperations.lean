@@ -28,12 +28,15 @@ variable (ρ : SmoothRepresentation G E) (σ : SmoothRepresentation G F) (φ : H
 namespace SmoothRepresentation
 
 variable (G E) in
+/-- The smooth representation in which every group element acts by the identity. -/
 def triv : SmoothRepresentation G E where
   lin := ⟨1, smooth_const⟩
 
+/-- Precompose a group action with a smooth homomorphism. -/
 def pull : SmoothRepresentation H E where
   lin := ⟨ρ.lin.toMonoidHom.comp φ.toMonoidHom, ρ.lin.smooth.comp φ.smooth⟩
 
+/-- Regard a linear representation as an affine action with zero translation. -/
 def toAffineAction : AffineAction G E where
   toSmoothRepresentation := ρ
   shift _ := 0
@@ -48,6 +51,7 @@ private theorem smooth_prodMap :
   exact ContDiff.comp (ContinuousLinearEquiv.contDiff _)
     ((contDiff_fst.clm_comp contDiff_const).prodMk (contDiff_snd.clm_comp contDiff_const))
 
+/-- The product action with the given group acting on each factor. -/
 def prod : SmoothRepresentation G (E × F) where
   lin := {
     toFun g := (ρ.lin g).prodCongr (σ.lin g)
@@ -104,18 +108,21 @@ variable (G E) in
 /-- Triv defined by `(SmoothRepresentation.triv G E).toAffineAction`. -/
 def triv : AffineAction G E := (SmoothRepresentation.triv G E).toAffineAction
 
+/-- Precompose a group action with a smooth homomorphism. -/
 def pull (φ : H →G G) : AffineAction H E where
   toSmoothRepresentation := a.toSmoothRepresentation.pull φ
   shift h := a.shift (φ h)
   smooth_shift := a.smooth_shift.comp φ.smooth
   shift_mul g h := by rw [map_mul]; exact a.shift_mul ..
 
+/-- The product action with the given group acting on each factor. -/
 def prod : AffineAction G (E × F) where
   toSmoothRepresentation := a.toSmoothRepresentation.prod b.toSmoothRepresentation
   shift g := (a.shift g, b.shift g)
   smooth_shift := a.smooth_shift.prodMk b.smooth_shift
   shift_mul g h := by rw [a.shift_mul, b.shift_mul]; rfl
 
+/-- Let each factor of the product group act on the corresponding factor of the product space. -/
 def external (b : AffineAction H F) : AffineAction (G × H) (E × F) :=
   (a.pull ⟨MonoidHom.fst G H, smooth_fst⟩).prod (b.pull ⟨MonoidHom.snd G H, smooth_snd⟩)
 

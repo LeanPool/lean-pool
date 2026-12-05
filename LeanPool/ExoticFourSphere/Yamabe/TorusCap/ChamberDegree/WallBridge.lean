@@ -170,7 +170,9 @@ private lemma guard_eq_admitted (t : TorusAngles) (ht : t ∈ alcove) :
     e.U t ∩ {x | weakF e t x = 0 ∧ 0 ≤ lowModeCubic (z e t x) (w e t x)} =
       {x | e.Admitted t x} := by
   ext x
-  rw [Set.mem_inter_iff, Set.mem_ofPred, Set.mem_ofPred, ExteriorData.Admitted, supported_iff]
+  change (x ∈ e.U t ∧ weakF e t x = 0 ∧ 0 ≤ lowModeCubic (z e t x) (w e t x)) ↔
+    t ∈ alcove ∧ x ∈ e.U t ∧ e.i.equation x = 0 ∧ Supported t (e.i.traceMap x)
+  rw [supported_iff]
   constructor
   · rintro ⟨hx, hf, hc⟩
     exact ⟨ht, hx, congrArg Prod.fst hf, congrArg Prod.snd hf, hc⟩

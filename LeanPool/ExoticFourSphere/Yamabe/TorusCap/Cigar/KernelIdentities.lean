@@ -461,7 +461,7 @@ public theorem sector_bvp
     have incoming := incoming_test τ r hr
     exact left.fredholm right (primal τ _ incoming).1
   · have hU := Bundle.compact_lower (hL.bundle.regular_bundle.push fullSymbol.ρ)
-    (Nat.lt_succ_self gaugeOrder)
+      (Nat.lt_succ_self gaugeOrder)
     have hV := Bundle.compact_lower (hL.bundle.regular_bundle.push fullSymbol.τ)
       (Nat.lt_succ_self gaugeOrder)
     apply right.bijective

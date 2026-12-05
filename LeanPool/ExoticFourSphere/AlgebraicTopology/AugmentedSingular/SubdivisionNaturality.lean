@@ -48,8 +48,10 @@ lemma applyUniversalChain_supported (S : Set X) : (supportedComplex k S).S (n :=
  rintro _ ⟨x, rfl⟩; exact hx _
 end
 variable (k)
+/-- The subdivided universal simplex in its own augmented singular chain complex. -/
 def universalSubdivision (n) : ChainGroup k (Δ n) n :=
     (standard n).realize.f ((tupleSubdivision (standard n)).f (Tuple.generator vertex))
+/-- The universal chain realizing the subdivision homotopy on the standard simplex. -/
 def universalHomotopy (n) : ChainGroup k (Δ n) (n + 1) :=
     (standard n).realize.f ((tupleHomotopy (standard n)).l (Tuple.generator vertex))
 variable {k}
@@ -88,6 +90,7 @@ lemma basis_eq_pushforward (x : Simplex X n) : basis x = (mapChains x).f
     ((standard n).realize.f (Tuple.generator vertex) : ChainGroup k _ _)
       := by rw [realize_vertices, map_basis, ContinuousMap.comp_id]
 
+/-- The natural augmented singular chain map given by subdivision. -/
 def subdivisionMap : Hom (chain k X) (chain k X) := by
  refine ⟨subdivide _,fun {n} x => DFunLike.congr_fun (show (chain k X).d ∘ₗ subdivide
    (n + 1)=subdivide n ∘ₗ (chain k X).d from ?_) x⟩
@@ -110,6 +113,7 @@ lemma homotopy_relation_succ (x : (complex k X).M (n + 1)) : A.realize.f x - sub
    A.realize.f z) ((tupleHomotopy A).homotopy_succ x)
 omit s
 
+/-- The augmented singular chain homotopy from the identity to subdivision. -/
 def subdivisionHomotopy : ChainHomotopy (Hom.id (chain k X)) subdivisionMap := by
  refine ⟨homotopyMap _,fun x => DFunLike.congr_fun (show LinearMap.id - subdivide 0=(chain k X).d
    ∘ₗ homotopyMap 0 from ?_) x,
@@ -140,6 +144,7 @@ lemma homotopy_preserves_sum {A B : Subcomplex (chain k X)}
  rintro n x h; obtain ⟨x, hx, y, hy, rfl⟩ := (A.mem_plus B).mp h
  rw [Submodule.mem_comap, map_add]; exact (A.mem_plus B).mpr ⟨_, a n hx, _, b n hy, rfl⟩
 
+/-- The chain map for a prescribed number of subdivisions. -/
 def iterateSubdivision : ℕ → Hom (chain k X) (chain k X)
   | 0 => Hom.id _
   | t + 1 => (iterateSubdivision t).compose subdivisionMap
@@ -150,6 +155,7 @@ lemma iterateSubdivision_mapsInto {A : Subcomplex (chain k X)} (a : A.MapsInto A
     (t) : MapsInto A A (iterateSubdivision t) := by
  induction t with | zero => rw [iterateSubdivision]; exact fun n _ hx => hx | succ t ih =>
    rw [iterateSubdivision]; exact MapsInto.comp ih a
+/-- The homotopy from the identity to an iterated subdivision map. -/
 def iteratedHomotopy : ∀ t, ChainHomotopy (Hom.id _) (iterateSubdivision (k := k) (X := X) t)
  | 0 => by rw [iterateSubdivision]; exact ⟨0, fun x => by rw [LinearMap.zero_apply, map_zero,
    sub_self], fun x => by rw [LinearMap.zero_apply, LinearMap.zero_apply, map_zero, add_zero,

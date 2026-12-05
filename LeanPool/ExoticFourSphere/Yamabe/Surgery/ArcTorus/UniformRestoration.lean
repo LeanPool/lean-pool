@@ -397,8 +397,10 @@ theorem MotionBound.hardy_zone (pace : MotionBound K η S R) (w : BlockFamily) (
   have h := pace.overlay_zone w b j D hz
   have h1 := pace.axis_fst hz
   have h2 := pace.axis_snd hz
-  refine HardyPoint.mono ?_ (show 1000 * (2*K) ≤ restorationBound K by unfold restorationBound;
-    linarith only [hk])
+  have hbound : 1000 * (2 * K) ≤ restorationBound K := by
+    unfold restorationBound
+    linarith only [hk]
+  refine HardyPoint.mono ?_ hbound
   cases b
   case true =>
     rw [← h] at h1 h2

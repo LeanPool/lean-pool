@@ -161,7 +161,6 @@ private theorem BoundedSolutionOn.remove
     have := hd.nhdsWithin_neBot hx (hf x hx)
     exact mem_closure_of_tendsto (show Tendsto id (𝓝[≠] x) _ from nhdsWithin_le_nhds)
       (punct x hx)
-
   refine extend_punct hd.so hS hdense hd.rot hd.coeff rfl hd.sol ?_
   intro x hx
   have hnot : x ∉ s \ S := fun h => h.2 hx.2
@@ -233,15 +232,12 @@ private theorem BoundedSolutionOn.finish
         = (Prod.mk FilterLimit.limitPoint ⁻¹' s) \ S := by
     ext; simp
   rw [hdom] at hlim
-
   have henergy : ∀ K, IsCompact K → K ⊆ (Prod.mk FilterLimit.limitPoint ⁻¹' s) \ S →
       (d.slice FilterLimit.limitPoint).en K ≤ M := by
     intro K hK hKu
     have hi := hd.en_tendsto hK (hdom.symm ▸ hKu)
     exact le_of_tendsto hi (he K hK (hKu.trans sdiff_subset))
-
   obtain ⟨B₀, z₀, y₀, hr₀, hs₀, ha⟩ := hlim.remove orth hf hS henergy
-
   obtain ⟨B, z, y, hr, hs, hb, hz, hy, hp⟩ :=
     repack hd.uo (hd.rot.mono hd.sub) (hd.coeff.mono hd.uo hd.sub) rfl hd.sol
       (B₀ := B₀) (z₀ := z₀) (y₀ := y₀) hr₀
@@ -295,7 +291,6 @@ private theorem BoundedSolutionOn.extract
   have hmiss : IsClosed ({FilterLimit.limitPoint} : Set (FilterLimit U.toFilter)) :=
     ⟨FilterLimit.isOpen_iff.mpr fun h => (h rfl).elim⟩
   have hu : IsOpen u := hd.so.sdiff (hmiss.prod hS.isClosed)
-
   have hf' : ∀ x, (FilterLimit.limitPoint, x) ∈ u → BoundaryChartAt ⊤ x := fun x hx =>
     (hf x hx.1).halfAt
   obtain ⟨B, z, y, hr, hsol, hp⟩ :=
@@ -310,7 +305,6 @@ private theorem BoundedSolutionOn.extract
     change ‖(z p).2‖ ≤ _ ∧ ‖y p‖ ≤ _
     rw [hz, hy]
     exact ⟨hd.zv _ h, hd.yv _ h⟩
-
   have he' : ∀ K, IsCompact K → K ⊆ Prod.mk FilterLimit.limitPoint ⁻¹' s →
       ∀ᶠ i in (U : Filter I), ((d.reset B z y).slice (FilterLimit.at i)).en K ≤ M := by
     simp_rw [reset_slice_eq hp]
@@ -337,7 +331,6 @@ private theorem BoundedSolutionOn.locate
   let S := {x ∈ Ω | ∀ K, IsCompact K → K ⊆ Ω → K ∈ 𝓝 x →
     ∀ᶠ i in (U : Filter I), ε ρ ≤ (d.slice (FilterLimit.at i)).en K}
   have hsub : S ⊆ Ω := fun _ h => h.1
-
   refine ⟨S, finite_concentration hΩ (ε_pos ρ) he ?_ hsub (fun _ hx => hx.2),
     hsub, fun _ hx => hx.2, ?_⟩
   · intro K L hK hL hKs hLs hdj
@@ -399,7 +392,6 @@ public theorem compact_aug
     obtain ⟨hb, hz, hy⟩ := hpack i
     dsimp only [d]
     rw [hb, hz, hy]
-
   have hd : d.BoundedSolutionOn ρ C s (regularSlices s) := by
     refine ⟨hs, regularSlices_open hs, regularSlices_subset, hr₁ ▸ hP, hr₁ ▸ hq, hsol, ?_, ?_⟩
     · rintro ⟨_ | i, x⟩ hx
@@ -416,10 +408,8 @@ public theorem compact_aug
       ∀ᶠ i in (U : Filter I), (d.slice (FilterLimit.at i)).en K ≤ M := by
     simp_rw [hsl]
     exact he
-
   obtain ⟨S, hS, hSsub, hmass, hframe⟩ := hd.locate orth hf he'
   obtain ⟨B', z', y', hr', hsl', hsol', hlim⟩ := hd.extract orth hf he' hS hframe
-
   refine ⟨S, B', z', y', hS, hSsub, hr'.trans hr₁, fun i => ?_, hsol', hlim, ?_⟩
   · have hsli := (hsl' i).trans (hsl i)
     exact ⟨congrArg EquationSolution.B hsli, congrArg EquationSolution.z hsli,
@@ -514,7 +504,6 @@ public theorem compact
     compact_aug (C := max C 0) (M := M) (z := z) (y := fun _ => 0)
       τ_orth hs hf hP hq' hr hi (fun i x hx => (hv i x hx).trans (le_max_left _ _))
       (by simp) he
-
   have hS : S = ∅ := by
     apply eq_empty_of_forall_notMem
     intro x hxS
@@ -559,7 +548,6 @@ private theorem fixed_gauges [CompactSpace X] {B : Bundle X SpinGaugeGroup}
     (hB' x hx).pull (smoothAt_const.prodMk smoothAt_id)
   have hr₀ : B₀.rotationBundle = B.rotationBundle :=
     congrArg (·.pull (Prod.mk FilterLimit.limitPoint)) hr
-
   -- There is a gauge from B₀ to B: realize it through one finite layer.
   obtain ⟨u, hu, hur⟩ : ∃ u, B₀.SmoothBundleMap B ⊤ u ∧ ∀ x, SpinGaugeGroup.rot (u x) = 1 := by
     obtain ⟨V, K, hV, haV, -, hK, v, -, hvr, hv, -⟩ :=
@@ -572,7 +560,6 @@ private theorem fixed_gauges [CompactSpace X] {B : Bundle X SpinGaugeGroup}
     rw [(hp i).1] at hi'
     refine ⟨_, Bundle.smoothBundleMapOn_univ.mp hi', fun x => ?_⟩
     rw [map_inv, hvr, inv_one]
-
   -- Stabilize about that gauge.
   obtain ⟨V, K, hV, haV, -, hK, v, -, hvr, hv, hw⟩ :=
     stable_configuration isCompact_univ hB' hr hz'
@@ -581,7 +568,6 @@ private theorem fixed_gauges [CompactSpace X] {B : Bundle X SpinGaugeGroup}
   let w (p : FilterLimit U.toFilter) : Configuration X :=
     (B'.pull (Prod.mk p)).act B (v p) (z₁ ∘ Prod.mk p)
   change (B.pull Prod.snd).SmoothConfigOn ⊤ (fun p => w p.1 p.2) (V ×ˢ univ) at hw
-
   -- At the missing parameter the equation holds.
   have hsolve : ∃ y, (AugmentedEquation.plain (q.slice FilterLimit.limitPoint)).Solves
       B τ (w FilterLimit.limitPoint) y univ := by
@@ -598,13 +584,11 @@ private theorem fixed_gauges [CompactSpace X] {B : Bundle X SpinGaugeGroup}
     rw [ha'] at hz₂ hq₂
     exact ⟨_, hz₂.act isOpen_univ hq₂ hB.regularOn hr₀.symm (hv _ haV) (hvr _)⟩
   obtain ⟨y, hsolve⟩ := hsolve
-
   -- Off V we need smoothness only: use the limit configuration there too.
   let z' : Configuration (FilterLimit U.toFilter × X) :=
     fun p => if p.1 ∈ V then w p.1 p.2 else w FilterLimit.limitPoint p.2
   have he (p : FilterLimit U.toFilter) (hp : p ∈ V) : z' ∘ Prod.mk p = w p :=
     funext fun _ => ite_eq_left hp
-
   refine ⟨z', ?_, ?_, ?_⟩
   · rintro ⟨p,x⟩
     by_cases hp' : p ∈ V
@@ -657,7 +641,6 @@ public theorem compact_fixed [CompactSpace X] [Boundaryless X]
     h.mono fun _ hi => ⟨hi.1, hi.2.1, hi.2.2.1⟩)
   have ha : FilterLimit.limitPoint ∈ T := trivial
   have hs := hT.prod (isOpen_univ (X := X))
-
   have hP : (B.rotationBundle.pull (Prod.snd : FilterLimit U.toFilter × X → X)).Regular ⊤ :=
     (hB.push SpinGaugeGroup.rot).pull smooth_snd
   have hq' := AugmentedEquation.goodOn_plain isOpen_univ hP.regularOn hq
@@ -669,7 +652,6 @@ public theorem compact_fixed [CompactSpace X] [Boundaryless X]
         (Bundle.smoothConfigOn_univ.mpr hi.1)
       isCompact_univ (Subset.refl _) (subset_univ _))
       hi.2.2.2
-
   obtain ⟨B', z₁, hr, hp, hb, hz, hop⟩ :=
     compact (C := C) (B := fun _ => B) (z := z)
       hs (fun x _ => Boundaryless.inside x) hP.regularOn (hq'.mono hs (subset_univ _)).equation

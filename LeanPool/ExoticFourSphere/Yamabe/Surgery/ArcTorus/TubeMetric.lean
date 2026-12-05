@@ -108,7 +108,7 @@ private lemma commutePoint (b : Bool) {z : ChartDomain}
   cases b <;> rfl
 
 private lemma pullBridge (b : Bool) {z : ChartDomain}
-    (hz : toTubeCoordinates b z ∈ zone) (hs : |z.1.2| ≤ 1/4)
+    (hz : toTubeCoordinates b z ∈ zone) (hs : |z.1.2| ≤ 1 / 4)
     (hd : z.1 ∈ Pants.seamDomain) (hc : xMap b (collarAndSeam z) ∈ core)
     (u : blockManifold → CalibrationClass (TangentFiber blockManifold)) :
     CalibrationClass.pull (diff (toTubeCoordinates b) z) (CalibrationClass.pullField tube u

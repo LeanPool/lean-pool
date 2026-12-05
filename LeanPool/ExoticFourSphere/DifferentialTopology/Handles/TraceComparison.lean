@@ -99,8 +99,16 @@ lemma MatchesModel.trace (h : MatchesModel f g u v)
   have e : GluedEmbeddings f₁ f₂ (s ∘ t ∘ lowerCollarMap ev) (r ∘ w ∘ upperCollarMap eu) := by
     have z := ax.toGluedEmbeddings.panel ay.toGluedEmbeddings k h.overlap_condition
       (k := p₁ ∘ f₁) (e := p₂ ∘ f₂)
-      (by simp [f₁, prodMapRight, e₁, lowerCollarMap, feet.face]; intros; rfl)
-      (by simp [f₂, prodMapRight, e₂, upperCollarMap, fit.face]; intros; rfl)
+      (by
+        simp only [f₁, prodMapRight, e₁, lowerCollarMap, feet.face, comp_apply, Prod.forall,
+          Subtype.forall, Metric.mem_closedBall, dist_zero_right]
+        intros
+        rfl)
+      (by
+        simp only [f₂, prodMapRight, e₂, upperCollarMap, fit.face, comp_apply, Prod.forall,
+          Subtype.forall, Metric.mem_closedBall, dist_zero_right]
+        intros
+        rfl)
     rw [← e₁,← e₂]
     exact z.iso p₁ p₂ (Equiv.refl _) (a' := f₁) (b' := f₂)
       (fun _ => rfl) (fun _ => rfl)

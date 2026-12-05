@@ -97,9 +97,9 @@ private theorem slice_eq (f : Boundary.Collar.Cyl → S)
 private theorem tan_eq (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
     (ρ : SpinGaugeGroup →G (S ≃L[ℝ] S))
     (e : S ≃L[ℝ] BoundaryFiber)
-    (hg : ∀ a x, e (ρ.dLie (0,a) x) = BoundaryFiber.ad a (e x))
+    (hg : ∀ a x, e (ρ.dLie (0, a) x) = BoundaryFiber.ad a (e x))
     {u : DiskBundle → S} (hu : ((F).bundle.push ρ).SmoothSection 1 u)
-    {v : Tor3 → BoundaryFiber} (hv : ∀ y, v y = e (((F).push ρ).inTubeFrame I u (0,y)))
+    {v : Tor3 → BoundaryFiber} (hv : ∀ y, v y = e (((F).push ρ).inTubeFrame I u (0, y)))
     (y : Tor3) (i : Fin 3) :
     e (colD I F ρ K u (0,y) i.succ) = BoundaryFiber.nabla t i v y := by
   have h := DiskBundle.collar_compatible ht
@@ -119,10 +119,10 @@ private theorem flux (ht : DiagonalTorus.gauge t.diag ^ p.nat = GaugeGroup.z)
     (h0 : ∀ x, s • f (r.σ (E4.basis 0) x) = e x)
     (hi : ∀ (i : Fin 3) x, f (r.σ (E4.basis i.succ) x) = BoundaryFiber.sym i (e x))
     (he : ∀ x y, ⟪e x, e y⟫ = r.g x y)
-    (hg : ∀ a x, e (r.ρ.dLie (0,a) x) = BoundaryFiber.ad a (e x))
+    (hg : ∀ a x, e (r.ρ.dLie (0, a) x) = BoundaryFiber.ad a (e x))
     {u : DiskBundle → S} (hu : ((F).bundle.push r.ρ).SmoothSection 2 u)
     (hop : r.operator θ (F).bundle K u = 0)
-    {v : Tor3 → BoundaryFiber} (hv : ∀ y, v y = e (((F).push r.ρ).inTubeFrame I u (0,y)))
+    {v : Tor3 → BoundaryFiber} (hv : ∀ y, v y = e (((F).push r.ρ).inTubeFrame I u (0, y)))
     (hB : s * (∫ y, ⟪v y, bt v y⟫) ≤ 0) :
     let du := ((F).bundle.push r.ρ).covariantDerivative (Connection.push r.ρ K) u
     (0 ≤ ∫ y, r.g (u ((I).centralSlice y))
@@ -206,8 +206,9 @@ public theorem capKer_packConfiguration (ht : DiagonalTorus.gauge t.diag ^ p.nat
   obtain ⟨hflux, hz⟩ := flux ht fullSymbol.toCliffordAction packConfiguration packEquation 1
     one_ne_zero
     (fun u => (one_smul ℝ _).trans (packEquation_sigma_zero u)) packEquation_sigma_succ
-    inner_packConfiguration packConfiguration_dLie hr2 hop hv (by rw [one_mul]; exact
-      FullTrace.primal_flux hb.1 hb.2.1)
+    inner_packConfiguration packConfiguration_dLie hr2 hop hv (by
+      rw [one_mul]
+      exact FullTrace.primal_flux hb.1 hb.2.1)
   obtain ⟨hd, hc, he⟩ := area_cc p ha (DiskBundle.curvature_referenceConfiguration t) hr2 hop hflux
   obtain ⟨h0, h1⟩ := tilt_DiskBundle p t
   exact HilbertSections.val_injective (he ((I).centralSlice 0) (tilt_packConfiguration _ h0 h1 _

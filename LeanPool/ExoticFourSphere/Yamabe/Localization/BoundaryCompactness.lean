@@ -126,7 +126,7 @@ private theorem frameInside
     refine Eventually.of_forall fun i => ?_
     exact ((hz i).small K hK).trans (half_lt_self threshold_pos).le
 
-omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] in
+omit [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 private theorem extendWithFrames
     (hB : B.Regular ⊤) (hq : q.RegularBackground B.rotationBundle)
     (hz : ∀ i, CurvatureControlled q B (z i) L)
@@ -221,7 +221,7 @@ private theorem frameCollar
   exact active hl hV (fun _ => rfl) (fun _ => rfl) ⟨hp, hp'.2⟩
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
-    [LocallyCompactSpace X] [BorelSpace X] in
+    [LocallyCompactSpace X] [BorelSpace X] [Unparameterized X] in
 private theorem collarInExtension
     (hB : B.Regular ⊤) (hq : q.RegularBackground B.rotationBundle)
     (hl : CollarLimit U B z v V d) (hV : IsOpen V)

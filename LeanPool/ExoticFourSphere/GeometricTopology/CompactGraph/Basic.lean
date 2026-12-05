@@ -166,6 +166,7 @@ theorem enlarges_restrict (h : U' ⊆ U) (k : V' ⊆ V) (u : p.Matches U' V') (c
 /-- Pasting via compatibility of ALL shared points, in both directions. -/
 def Agrees (q : CompactGraph U' V') := ∀ ⦃x y x' y'⦄, p.rel x y → q.rel x' y' → (x = x' ↔ y = y')
 
+/-- Glue two agreeing compact graphs along the union of their domains and ranges. -/
 def glueUnion (q : CompactGraph U' V') (e : p.Agrees q) : CompactGraph (U ∪ U') (V ∪ V') where
   rel x y := p.rel x y ∨ q.rel x y
   compact := p.compact.union q.compact

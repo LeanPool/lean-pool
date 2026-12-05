@@ -135,13 +135,11 @@ private theorem ind_eq_value
     _ = r.index B sp.solderForm := ?_
     _ = value sp r k := r.index_eq_of_iso hB (sp.canonical_good k) sp.smoothSolder
         (by rw [sp.canonical_rot]; exact sp.smoothSolder) hg.1 hg.2
-
   -- Interpolate symbols: solder covector conversions related positively,
   -- hence their linear interpolation is fiberwise invertible.
   have he := r.ellSym hB hθ
   apply he.symbolIndex_line (r.ellSym hB sp.smoothSolder)
   intro t ht x ξ hξ
-
   -- Blend the coframes' inverse maps. Pulling ξ across the blend is
   -- pulling some nonzero η across the initial one.
   let a := (1 - t) • (θ x).inverse + t • (sp.solderForm x).inverse
@@ -154,13 +152,12 @@ private theorem ind_eq_value
     refine ContinuousLinearMap.ext fun v => ?_
     obtain ⟨w, rfl⟩ := ha.surjective v
     obtain ⟨u, rfl⟩ := (hinv hθ x).surjective w
-    show η u = 0
+    change η u = 0
     rw [z]
     rfl
   have e : η ∘L (θ x).inverse = ξ ∘L a := by
     refine ContinuousLinearMap.ext fun v => ?_
     exact congrArg (ξ ∘L a) ((hinv hθ x).self_apply_inverse v)
-
   suffices (fun v => (1 - t) • r.principalSymbol θ x ξ v + t • r.principalSymbol sp.solderForm x
     ξ v) = r.principalSymbol θ x η from
     this.symm ▸ he.bij x η hn
@@ -186,12 +183,10 @@ theorem formula (hs : DiffeomorphicSphere X)
     rw [← hv]
     funext x
     exact θ.orient_vary (hinv hθ x) (hgram sp x)
-
   obtain ⟨n, hn⟩ := chargeLattice_iff.mp (hs.charge_grid hP hθ rfl hB rfl)
   obtain ⟨g, hg⟩ := sp.gauge_canonical ho hB rfl hn
   have ch (i : Fin 3) : charge θ.orient B.adjointGaugeBundle (some i) = n i :=
     congrFun hn (some i)
-
   have asd : asdSymbol.index B θ = -value sp asdSymbol.flip n := by
     rw [← ind_eq_value hB hθ sp hv hg asdSymbol.flip, asdSymbol.symbolIndex_flip hB hθ, neg_neg]
   dsimp only

@@ -99,7 +99,7 @@ lemma HasSurgeryPresentation.cut (a : HasSurgeryPresentation (k ⊕ᵢ k') (h �
 omit [Nonempty X] [Finite I] [Finite J] [TopologicalSpace X] [SmoothRetract X]
      [CompactSpace X] [TopologicalSpace Y] [SmoothRetract Y] [CompactSpace Y]
      [TopologicalSpace Z] [SmoothRetract Z] [CompactSpace Z] in
-lemma exists_scale {p : ℝ → Prop} (a : ∀ᶠ t in 𝓝 (0:ℝ), p t) : ∃ t ∈ Ioc (0:ℝ) 1, p t :=
+lemma exists_scale {p : ℝ → Prop} (a : ∀ᶠ t in 𝓝 (0 : ℝ), p t) : ∃ t ∈ Ioc (0:ℝ) 1, p t :=
   Filter.Eventually.exists (inter_mem (Ioc_mem_nhdsGT zero_lt_one)
     (a.filter_mono nhdsWithin_le_nhds))
 

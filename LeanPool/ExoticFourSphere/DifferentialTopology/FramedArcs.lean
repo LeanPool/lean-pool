@@ -44,7 +44,7 @@ omit [SmoothRetract Y] in lemma glue_over_intervals {a b c d : ℝ}
     o, fun x i => (n ⟨ab.trans i.1, i.2⟩).trans (t i)⟩
 
 variable {f g : ℝ → Y}
-lemma interval_nhds {x:ℝ} {p:ℝ→Prop}(a:∀ᶠy in 𝓝 x, p y):
+lemma interval_nhds {x : ℝ} {p : ℝ→Prop} (a : ∀ᶠy in 𝓝 x, p y):
     ∃ u v : ℝ, u < x ∧ x < v ∧ ∀ y ∈ Icc u v, p y := by
   obtain ⟨r, b, h⟩ := Metric.mem_nhds_iff.1 a
   refine ⟨x - r/2, x + r/2, by linarith, by linarith, fun y k => h ?_⟩
@@ -52,7 +52,7 @@ lemma interval_nhds {x:ℝ} {p:ℝ→Prop}(a:∀ᶠy in 𝓝 x, p y):
   exact abs_lt.mpr ⟨by linarith [k.1], by linarith [k.2]⟩
 
 lemma smoothAt_bridge (a : SmoothAt f 0) (b : SmoothAt g 1)
-    (c :∀ x y : Y, Joined x y) :
+    (c : ∀ x y : Y, Joined x y) :
     ∃ h:ℝ→Y,ContinuousOn h timeInterval ∧ h=ᶠ[𝓝 0]f ∧ h=ᶠ[𝓝 1]g:=by
  obtain ⟨l, m, t, u, p⟩ := interval_nhds (a.eventually.and (Iio_mem_nhds (show (0
    : ℝ)<1/2 by norm_num)))
@@ -87,13 +87,19 @@ lemma arc_position (c : ContinuousOn f timeInterval)
  let k : IsCompact K := isCompact_singleton.insert _
  let u : 0 ∈ K :=.inl rfl
  let v : 1 ∈ K :=.inr rfl
- have t : EmbeddingOn f K := ⟨fun x i => by rcases i with rfl|rfl; exact a; exact b,
+ have t : EmbeddingOn f K := ⟨fun x i => by
+      rcases i with rfl | rfl
+      · exact a
+      · exact b,
     by rintro _ (rfl|rfl) _ (rfl|rfl) <;>simp[e, e.symm]⟩
  obtain ⟨U, o, kU, T⟩ := t.extends_to_open k
  obtain ⟨L, h, hk, jl⟩ := k.exists_compact_nhdsSet_forall (p := fun x => x ∈ U ∧
    MeetsOnlyAtEnds f R x)
    (fun x hx => Eventually.and (o.eventually_mem (kU hx))
-                         (by rcases hx with rfl|rfl; exact l; exact r))
+                         (by
+       rcases hx with rfl | rfl
+       · exact l
+       · exact r))
  have y := embeddingOn_position (k := isCompact_Icc) h c (T.mono (fun _ i => (jl _ i).1))
     (fun _ _ => rfl) j
     (show HasDimension ℝ 1 by intro; simp[localDim_eq_finrank]) d (by omega) (by omega)
@@ -106,7 +112,7 @@ lemma arc_position (c : ContinuousOn f timeInterval)
  · exact (jl _ i).2 (by rwa[←q.eqOn i])
  exact (j _ m i z).elim
 
-variable {j h:ℝ×E→Y}{M:E→L[ℝ] E}
+variable {j h : ℝ×E→Y} {M : E→L[ℝ] E}
 
 lemma EmbeddingOn.exists_framed_arc (p : EmbeddingOn f timeInterval)
     (d : HasDimension Y (1 + finrank ℝ E))
@@ -125,7 +131,7 @@ lemma EmbeddingOn.exists_framed_arc (p : EmbeddingOn f timeInterval)
       (by rintro _ rfl; exact a) (by rintro _ rfl; exact b) c
  exact ⟨N, tc, q, n, U _ rfl, V _ rfl⟩
 
-lemma exists_arc_neighborhood (t : DiffeoOn h (timeInterval ×ˢ {0})) {D : Set (ℝ×E)}
+lemma exists_arc_neighborhood (t : DiffeoOn h (timeInterval ×ˢ {0})) {D : Set (ℝ × E)}
     (a : D ∈ 𝓝ˢ (timeInterval ×ˢ {0})) :
      ∃ A W, IsOpen A ∧ IsPreconnected A ∧ IsOpen W ∧ timeInterval ⊆ A ∧ (0 : E) ∈ W ∧
           DiffeoOn h (A ×ˢ W) ∧ A ×ˢ W ⊆ D := by

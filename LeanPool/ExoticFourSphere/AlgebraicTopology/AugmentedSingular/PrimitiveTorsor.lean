@@ -57,6 +57,7 @@ lemma IsPrimitive.forward (ha : IsPrimitive K z a) (p : (awayFrom k K).RelativeC
  rw [IsPrimitive, map_add, add_sub_assoc]; exact SupportedIn.add (((awayFrom k
    K).relativeCycle_iff _).mp p) ha
 
+/-- Equate primitives whose images agree modulo boundaries and the allowed support. -/
 def primitiveSetoid (K : Set X) (z : ChainGroup k X n) : Setoid {a // IsPrimitive K z a} :=
  Setoid.ker (fun (y : {a // IsPrimitive K z a}) => (LinearMap.range (relativeComplex k K).d).mkQ
    ((awayFrom k K).quotientMap.f y.1))
@@ -79,6 +80,7 @@ lemma primitiveClass_eq_iff (h : IsPrimitive K z a) (p : IsPrimitive K z b) :
 lemma exists_primitiveClass (x : PrimitiveTorsor K z) : ∃ (a : _)
     (h : IsPrimitive K z a), primitiveClass h = x := Quotient.inductionOn x fun y => ⟨y.val,
       y.2, rfl⟩
+/-- Restrict a primitive class along inclusion of supporting closed sets. -/
 def restrictClass (p : K ⊆ L) (z : ChainGroup k X n) : PrimitiveTorsor L z → PrimitiveTorsor K z :=
  Quotient.lift (fun x : {a // IsPrimitive L z a} => primitiveClass (IsPrimitive.trim x.2 p)) fun
    x y h =>
@@ -91,6 +93,7 @@ lemma restrictClass_comp (p : K ⊆ L) (q : L ⊆ M) (w : PrimitiveTorsor M z) :
     (restrictClass q z w) = restrictClass
     (p.trans q) z w := by obtain ⟨a, h, rfl⟩ := exists_primitiveClass w; rfl
 -- action relative to anchor a
+/-- Subtract the chosen primitive to obtain a relative homology class. -/
 def differenceClass (h : IsPrimitive K z a) : PrimitiveTorsor K z → (relativeComplex k K).H (n+1) :=
  Quotient.lift (fun x : {b // IsPrimitive K z b} => relativeClass (x.val - a) (IsPrimitive.diff
    x.2 h)) fun x y p => by
@@ -100,6 +103,7 @@ def differenceClass (h : IsPrimitive K z a) : PrimitiveTorsor K z → (relativeC
      z) (a := y.val) y.2 from Quotient.sound p)
    exact (show x.val - a-(y.val - a) = x.val - y.val by abel).symm ▸ w
 
+/-- Identify the primitive torsor with relative homology using a chosen origin. -/
 noncomputable def primitiveEquivHomology (h : IsPrimitive K z a) : PrimitiveTorsor K z ≃
     (relativeComplex k K).H (n + 1) := Equiv.ofBijective (differenceClass h) (by
  constructor

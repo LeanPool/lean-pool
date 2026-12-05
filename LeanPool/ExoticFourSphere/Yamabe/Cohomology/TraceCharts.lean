@@ -9,7 +9,10 @@ public import LeanPool.ExoticFourSphere.Yamabe.Fredholm.Orientation
 public import Mathlib.Topology.IsLocalHomeomorph
 public import Mathlib.Analysis.Asymptotics.Defs
 public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Topology.Algebra.Module.Equiv
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import Mathlib.Topology.Algebra.Module.Equiv.Pi
+import Mathlib.Topology.Algebra.Module.Equiv.Prod
+import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 
 /-!
 # Oriented local models for trace
@@ -42,6 +45,7 @@ def LocalDimension (d : ℤ) (X : Type*) [TopologicalSpace X] :=
 with `positive o f x`, where `o` is a choice of orientation on the
 model space `E`. We do not require a maximal atlas. -/
 structure TraceAtlas (d : ℤ) (X : Type*) [TopologicalSpace X] where
+  /-- A positive derivative order for the chart smoothness condition. -/
   positive : ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E],
     LinearOrientation E → (X → E) → X → Prop
   chart : ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

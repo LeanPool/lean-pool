@@ -139,12 +139,19 @@ private lemma chart_calc (h : AlmostKahlerEndpoint P q a)
       exact TwistedAlmostKahler.conn_rotate _ Bundle.regularAt_one se hb ht
     intro v
     unfold Bundle.gauge
-    rw [Bundle.gaugeWithin_congr_right (E := E4) hc,
-      Bundle.gaugeWithin_gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ Bundle.regularAt_one
-        (hb.of_le le_top) Bundle.regularAt_one (ht.of_le le_top) (hk.of_le le_top), hkt]
+    have houter := Bundle.gaugeWithin_congr_right (E := E4) (P := P.pull f)
+      (Q := 1) (u := k) (s := univ) (x := w)
+      (A := Connection.pull f q.rotationConnection)
+      (B := Bundle.gaugeWithin 1 (P.pull f) t c univ) hc
+    have hcomp := Bundle.gaugeWithin_gaugeWithin (E := E4) (P := 1) (Q := P.pull f)
+      (R := 1) (u := t) (v := k) (mem_univ w) uniqueDiffOnLeaves_univ Bundle.regularAt_one
+      (hb.of_le le_top) Bundle.regularAt_one (ht.of_le le_top) (hk.of_le le_top) c
+    have hR := congrArg (fun u : E4 → SO4 => Bundle.gaugeWithin (E := E4) 1 1 u c univ w) hkt
+    refine (congrArg (fun A : E4 →L[ℝ] Lie SO4 => diagonal.dLie (A v))
+      (houter.trans (hcomp.trans hR))).trans ?_
     refine gauge_R M w v c ?_
-    unfold c
-    rw [hp.conn_one, hz]
+    refine (hp.conn_one (show E4 from v)).trans ?_
+    rw [hz]
     change (- (0 : ℝ) / 2) • ImaginaryQuaternion.Z = 0
     simp
   · -- Gauge symmetry

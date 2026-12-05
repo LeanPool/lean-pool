@@ -160,7 +160,7 @@ include hD hP hQ
 
 include F in
 omit hQ in
-lemma via_triv [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace Y]
+lemma via_triv [MeasurableSpace Y] [BorelSpace Y]
     [CompactSpace Y] [Boundaryless Y]
     {x : X} {φ : X → Y} {ψ : Y → X} {c : ℝ}
     {D' : (Y → V) → Y → W} {σ' : Y → (F →L[ℝ] ℝ) → V → W}
@@ -199,7 +199,7 @@ lemma via_triv [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace Y]
     rw [hz, hφψ, inv_smul_smul₀ hc.ne']
   exact ((regularity_triv hD' hi hv hd).pull hinv).congr hev
 
-public theorem regularity_local [MeasurableSpace X] [BorelSpace X] {x : X} (hx : Inside x)
+public theorem regularity_local [MeasurableSpace X] {x : X} (hx : Inside x)
     (hinj : ∀ ξ, ξ ≠ 0 → Injective (σ x ξ))
     {m : ℕ} [HighOrder m] {u : X → V} :
     P.MixedSection ⊤ (m + 1) (fun (_ : ℝ) => u) 0 x →

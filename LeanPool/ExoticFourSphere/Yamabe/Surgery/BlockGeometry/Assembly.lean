@@ -83,7 +83,7 @@ private theorem diff_crossed (s : Sector) (z : CornerCoord) (v : TangentFiber Co
   unfold crossed Sector.turn; dsimp [Prod.swap]
   dy
   simp
-  all_goals ring
+  ring
 
 private theorem affine_crossed (s : Sector) :
     Affine s.ray.seam.bend.cross s.edge.sign (crossed s) where
@@ -92,15 +92,15 @@ private theorem affine_crossed (s : Sector) :
   smooth := smooth_crossed s
   pos z := by
     ext i; fin_cases i <;> simp [crossed, Sector.turn, momentum]
-    all_goals ring
+    ring
   radial z v := by
     ext i; fin_cases i <;> simp [diff_crossed, momentumComponent]
-    all_goals ring
+    ring
   angle z v := by
     ext i; fin_cases i <;>
       simp [diff_crossed, angularComponent, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
         ToricCorner.Bend.cross]
-    all_goals ring
+    ring
 
 end
 

@@ -78,6 +78,7 @@ structure View where
   /-- X of `View`, of type `Expr`. -/
   x : Expr
 
+/-- Recognize the jet pattern for smoothness within a set. -/
 def view? (p : Pattern) : Option View := do
   guard (p.pred == ``SmoothWithin && p.spec.fnIdx == 7 && p.spec.arity == 1)
   let [u,v] := p.head.constLevels! | none
@@ -90,10 +91,12 @@ def both (X Y : Spc) := #[X.type, Y.type, X.top, Y.top, X.spc, Y.spc]
 /-- Args defined by `#[X.type, X.top, X.spc]`. -/
 def Spc.args (X : Spc) := #[X.type, X.top, X.spc]
 
+/-- Unify the underlying types and universe levels of two space descriptions. -/
 def unifyType (X Y : Spc) : MetaM Unit := do
   unify X.type Y.type
   unless X.u == Y.u || (← isLevelDefEq X.u Y.u) do throwError "universe mismatch"
 
+/-- Unify the topology, space, and model components of two space descriptions. -/
 def unifySpaces (X Y : Spc) : MetaM Unit := do
   for (a,b) in [(X.top,Y.top), (X.spc,Y.spc)] do
     if a.hasExprMVar && !a.isMVar then
@@ -101,6 +104,7 @@ def unifySpaces (X Y : Spc) : MetaM Unit := do
         discard <| Meta.synthPending m
     unify a b
 
+/-- Produce a direct proof for simple smoothness goals recognized by the tactic. -/
 def fast (p : Pattern) : Option (MetaM Expr) := do
   let t ← view? p
   if !t.body.hasLooseBVars then
@@ -114,6 +118,7 @@ def fast (p : Pattern) : Option (MetaM Expr) := do
         (t.X.args ++ #[t.n,t.s,t.x])
   none
 
+/-- Apply a function to a fresh metavariable of its first argument’s type. -/
 def fillOne (e : Expr) : MetaM Expr := do
   let .forallE _ t _ _ ← inferType e | throwError "expected function"
   return mkApp e (← mkFreshExprMVar t)
@@ -130,6 +135,7 @@ def weaken (p : View) (n proof : Expr) : MetaM Expr := do
   if ← isDefEq p.n top then return mkApp app h
   fillOne app
 
+/-- Build the expression for the universal set of the given space. -/
 def univ (X : Spc) := mkApp (mkConst ``Set.univ [X.u]) X.type
 
 /-- Finish inference and obtain proof (possibly weakened).
@@ -149,6 +155,7 @@ def finish (t p : View) (r : OpenRule) (inputs : Bool) : MetaM Expr := do
   if same then return proof
   weaken p t.n proof
 
+/-- Match a smoothness rule directly against the target expression. -/
 def direct (t p : View) (r : OpenRule) : MetaM Expr := do
   unifyType p.X t.X
   withLocalDeclD `z t.X.type fun z => matchFocus p.body t.body #[z]
@@ -162,6 +169,7 @@ def direct (t p : View) (r : OpenRule) : MetaM Expr := do
   fillOne <| mkAppN (mkConst ``SmoothWithin.mono_of_mem_nhdsWithin ls)
     (args ++ #[p.s,t.s,p.x, ← finish t p r true])
 
+/-- Match a smoothness rule against the outer function of a composition. -/
 def compose (t p : View) (r : OpenRule) : MetaM Expr := do
   let g ← matchComp p.body t.body t.X.type p.X.type
   unifyType p.Y t.Y
@@ -176,6 +184,7 @@ def compose (t p : View) (r : OpenRule) : MetaM Expr := do
   else
     fillOne (← fillOne <| mkAppN (mkConst ``SmoothWithin.comp' ls) (args ++ #[p.s] ++ tail))
 
+/-- Choose the applicable matching strategies for a goal and candidate rule. -/
 def strategies (t : Pattern) (r : OpenRule) : List (MetaM Expr) :=
   match view? t, view? r.pat with
   | some t, some p =>

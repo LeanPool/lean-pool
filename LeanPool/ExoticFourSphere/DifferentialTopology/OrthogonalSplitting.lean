@@ -45,6 +45,7 @@ The linear isometry of dim is
 def linearIsometryOfDim (d : finrank ℝ E = finrank ℝ F) : E ≃ₗᵢ[ℝ] F :=
  (stdOrthonormalBasis ℝ E).equiv (stdOrthonormalBasis ℝ F) (finCongr d)
 
+/-- Build an orthogonal splitting from the sum of the two target dimensions. -/
 def splitOfDim (d : finrank ℝ E = finrank ℝ F + finrank ℝ G) : OrthogonalSplit E F G :=
  let L := WithLp.prodContinuousLinearEquiv 2 ℝ F G
  let I := linearIsometryOfDim (d.trans (L.toLinearEquiv.finrank_eq.trans finrank_prod).symm)
@@ -76,9 +77,11 @@ lemma mem_unitSphere {u : F × G} (h : ‖u.1‖ ^ 2 + ‖u.2‖ ^ 2 = 1) :
 lemma eq_of_split_eq (x y : unitSphere E) (e : p.equiv x.val = p.equiv y.val) :
     x = y := Subtype.ext (p.equiv.injective e)
 
+/-- Exchange the two factors of an orthogonal splitting. -/
 def swap : OrthogonalSplit E G F :=
  ⟨p.equiv.trans (.prodComm ℝ F G), fun x => add_comm ..|>.trans (p.normSq x)⟩
 
+/-- Negate the second factor of the orthogonal splitting. -/
 def reflect : OrthogonalSplit E F G :=
  ⟨p.equiv.trans ((ContinuousLinearEquiv.refl ℝ F).prodCongr (ContinuousLinearEquiv.neg ℝ)), by
    intro x
@@ -99,6 +102,7 @@ def reflect : OrthogonalSplit E F G :=
 
 variable {D : Type} [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
 
+/-- Precompose an orthogonal splitting with a linear isometry. -/
 def pullback (t : D ≃ₗᵢ[ℝ] E) : OrthogonalSplit D F G :=
  ⟨t.toContinuousLinearEquiv.trans p.equiv,
   fun x => (p.normSq _).trans (congrArg (·^2) (t.norm_map x))⟩
@@ -121,6 +125,7 @@ end OrthogonalSplit
 @[tangent_differential] lemma SmoothAt.orth.differentialRule (t : E ≃ₗᵢ[ℝ] F) (x u : E) :
     differential t x u = t u := differential_apply_iso (t.toContinuousLinearEquiv) x u
 
+/-- Restrict a linear isometry to the unit spheres. -/
 def sphereIsometry (t : E ≃ₗᵢ[ℝ] F) (x : unitSphere E) : unitSphere F :=
  ⟨t x, mem_sphere_zero_iff_norm.mpr ((t.norm_map _).trans x.unit)⟩
 

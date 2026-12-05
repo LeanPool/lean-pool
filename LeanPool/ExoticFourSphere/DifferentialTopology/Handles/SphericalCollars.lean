@@ -29,7 +29,8 @@ abbrev unitEuclideanDisk (n : ℕ) := unitDisk (euclidean n)
 abbrev euclideanThickenedBlock (p q : ℕ) := thickenedBlock (euclidean p) (euclidean q)
 
 /-- The compatible collar with `face`, `side`. -/
-structure CompatibleCollar (t : timeParameter) (c : unitEuclideanDisk p → unitEuclideanSphere (p+1))
+structure CompatibleCollar (t : timeParameter)
+    (c : unitEuclideanDisk p → unitEuclideanSphere (p + 1))
     (e : diskCylinder (euclidean p) ≃ₜ unitEuclideanDisk (p + 1)) : Prop where
   face : ∀ z, e (z, t) = sphereToDisk (c z)
   side : ∀ z, e z ∈ range sphereToDisk ↔ z.1 ∈ range sphereToDisk ∨ isEndpoint z.2

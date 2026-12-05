@@ -155,6 +155,7 @@ lemma orientation {S : Type*} {m : Filter S}
  rw[b.change_frame w.1 g, w.2, b.change_frame z o, q]
 end Orientation
 
+/-- The orientation on a normed vector space determined by its identity frame. -/
 def Orientation.std (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] : Orientation E E where
  frameSign _ A := detSign A
@@ -164,12 +165,14 @@ def Orientation.std (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
  localFrame x := ⟨fun _ => 1, fun _ => 1, continuousAt_const, continuousAt_const,
            Filter.Eventually.of_forall (fun _ => ⟨tangentFrame_id _, rfl⟩)⟩
 
+/-- Multiply the signs of an orientation by a fixed unit in the integers. -/
 def Orientation.sign (b : Orientation X E) (r : ℤˣ) : Orientation X E where
  frameSign x A := r*b.frameSign x A
  transformationRule := fun a _ u => by rw[b.transformationRule a u, mul_assoc]
  localFrame x := let ⟨_, _, t, u, w⟩ := b.localFrame x
          ⟨_, _, t, u, w.mono fun _ v => ⟨v.1, congrArg (fun z => r*z) v.2⟩⟩
 
+/-- Express the orientation using an invertible change of model frame. -/
 def Orientation.rebase (b : Orientation X E) {D : F →L[ℝ] E} (d : D.IsInvertible) :
     Orientation X F where
  frameSign x A:= b.frameSign x (A ∘L D.inverse)
@@ -191,6 +194,7 @@ def Orientation.rebase (b : Orientation X E) {D : F →L[ℝ] E} (d : D.IsInvert
 
 section
 variable {x : X} {f : X → Y} {g : Y → Z}
+/-- Compare the chosen source frame with its image in the target orientation. -/
 def orientationSign (b : Orientation X E) (c : Orientation Y E) (f : X → Y) (x : X) : ℤˣ :=
  let A := (b.exists_frame x).choose
  b.frameSign x A * c.frameSign (f x) (differential f x ∘L A)

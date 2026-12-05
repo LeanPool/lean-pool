@@ -29,9 +29,10 @@ private lemma grade_norm (i : Node) :
     ‖DualityComponents.node i (DualityComponents.single 0 (-regularOrbit.grade))‖ ^ 2
       = -target i := by
   rw [DualityComponents.norm_sq_eq_sum, Fin.sum_univ_three]
-  simp +decide only [Fin.isValue, map_neg, DualityComponents.neg_apply, DualityComponents.node_apply,
-    DualityComponents.single_apply, ↓reduceIte, norm_neg, one_ne_zero, map_zero, neg_zero,
-    norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero, Fin.reduceEq]
+  simp +decide only [Fin.isValue, map_neg, DualityComponents.neg_apply,
+    DualityComponents.node_apply, DualityComponents.single_apply, ↓reduceIte, norm_neg,
+    map_zero, neg_zero, norm_zero,
+    ne_eq, zero_pow, add_zero]
   cases i with
   | none => rw [← GaugeAlgebra.circle_last, last_grade]; simp
   | some i =>

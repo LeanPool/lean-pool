@@ -268,7 +268,7 @@ theorem exists_smooth_surgery : ∃ _ : TopologicalSpace Y, ∃ _ :
 
 end SurgeryBijection
 
-theorem AdmissibleAttachingMaps.framedSurgery [CompactSpace X] [Nonempty X]
+theorem AdmissibleAttachingMaps.framedSurgery [CompactSpace X]
     (a : AdmissibleAttachingMaps f) (p : (openExterior f).Nonempty) :
     ∃ Y : Type, ∃ _ : TopologicalSpace Y, ∃ _ : SmoothRetract Y,
       CompactSpace Y ∧ Nonempty Y ∧ ∃ g c, FramedSurgery f (Y := Y) g c := by

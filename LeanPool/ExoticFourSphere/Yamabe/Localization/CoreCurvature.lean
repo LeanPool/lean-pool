@@ -97,7 +97,6 @@ theorem ScaleInvariantEstimate.budget {q : ℝ → CurvatureProfiles} (h : Scale
     (isCompact_closedBall 0 (10*C))
     (by positivity : 0 < η / (4*C / step c C)^2)
   filter_upwards [(leakage_limit L).eventually (Iic_mem_nhds hε)] with R hR
-
   intro h M s i hi w hw d hd hl
   have est := he i hi w (by simpa using hw.1)
     _ ⟨s.radius_pos, s.radius_le.trans (by linarith [s.cLt])⟩ d hd (hl.weaken hR)
@@ -125,7 +124,6 @@ theorem SweepBounds.cost {q : ℝ → CurvatureProfiles} {c C L η R : ℝ}
   have sub := s.ball_tube hw
   have inj : InjOn f (ball w (step c C * h)) := by
     rw [hf]; exact hinc.injOn.comp (s.ball_inj hw) (mapsTo_univ _ _)
-
   have step_le : step c C ≤ 1 :=
     (div_le_one (mul_pos (by norm_num) s.CPos)).mpr (by linarith [s.constant_ge_one, s.cLt])
   exact hb s i hi w hw _ (hq _ isOpen_ball sub)
@@ -409,9 +407,11 @@ private theorem image_run {g : Riemannian X} (hg : g = b.g) (U) (hU : IsOpen U)
     (hs : U ⊆ tube coreModel.radiusFactor) (hi : InjOn s.f U)
     (K) (hK : IsCompact K) (hu : K ⊆ U) (D : X → ℝ) :
     ∫ x in s.f '' K, D x ∂g.volumeMeasure = ∫ y in K, D (s.f y) := by
-  have hmetric : EqOn (fun _ => Gram.std E4) (g.pullWithin s.f U) U := by
+  have hmetric : EqOn (fun _ => Gram.std E4)
+      (Riemannian.pullWithin (E := E4) (F := E4) s.f U g) U := by
     intro w hw
-    rw [Riemannian.pullWithin, diffWithin_of_mem s.f (hU.mem_nhds hw)]
+    change Gram.std E4 = (g (s.f w)).pull (diffWithin s.f U w)
+    rw [diffWithin_of_mem s.f (hU.mem_nhds hw)]
     exact (s.isometry hg (hs hw)).symm
   have cv := Riemannian.cov_isometry rfl (uniqueDiffOnLeaves_of_isOpen hU) hU.measurableSet
     (fun w hw => ((s.sa w (hs hw)).of_le le_top).smoothWithin) hi hmetric

@@ -198,7 +198,7 @@ theorem extend_punct [T1Space X] {s D : Set X} (hs : IsOpen s)
 /-! ## Non-augmented systems and relative gauges -/
 
 /-- Extend across the limit leaf, non-augmented version. -/
-theorem extend_cloud [Unparameterized X] {s : Set F} (hs : IsOpen s)
+theorem extend_cloud {s : Set F} (hs : IsOpen s)
     (hf : ∀ x, (.limitPoint, x) ∈ s → BoundaryChartAt ⊤ x)
     {P : Bundle F SO4} (hP : P.RegularOn ⊤ s)
     {q : Equation F} (hq : q.RegularBackgroundOn P s)

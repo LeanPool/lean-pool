@@ -334,7 +334,7 @@ abbrev Rho (G T : Type) [Group G] [TopologicalSpace G] [Space G]
   G →G (T ≃L[ℝ] T)
 
 /-- The condition `∀ g u, ‖τ g u‖ = ‖u‖`. -/
-def IsOrthogonal {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T]
+def IsOrthogonal {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T]
     (τ : Rho G T) : Prop :=
   ∀ g u, ‖τ g u‖ = ‖u‖
 
@@ -384,7 +384,7 @@ theorem inr_inter : Intertwines σ (rep τ σ) (inr E F) := by
 
 variable {τ σ}
 
-omit [LieGroup G] [FiniteDimensional ℝ (Lie G)] in
+omit [LieGroup G] [FiniteDimensional ℝ (Lie G)] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem orth (h : IsOrthogonal τ) (h' : IsOrthogonal σ) : IsOrthogonal (rep τ σ) := by
   intro g x
   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
@@ -434,7 +434,7 @@ theorem single_inter (j : Fin 4) :
 
 variable {τ}
 
-omit [LieGroup G] [FiniteDimensional ℝ (Lie G)] in
+omit [LieGroup G] [FiniteDimensional ℝ (Lie G)] [FiniteDimensional ℝ E] in
 theorem orth (h : IsOrthogonal τ) : IsOrthogonal (rep τ) := by
   intro g u
   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp

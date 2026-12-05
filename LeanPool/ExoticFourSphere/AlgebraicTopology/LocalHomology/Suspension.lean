@@ -48,8 +48,10 @@ lemma segment_mem (h : u ≠ 0) (a : I) (p : ↥(slitComplement V u)) :
    : ℝ)]; exact add_pos_of_pos_of_nonneg (mul_pos l w) (mul_nonneg a.prop.1 s.le)
  exact Or.inr (smul_ne_zero l.ne' w)
 variable (V)
+/-- Choose the nonzero point on the axis as a basepoint of the slit complement. -/
 def axisPoint (h : u ≠ 0) : (slitComplement V u) :=
     ⟨⟨(u, 0), mem_puncture_of_sign u (Or.inl (mul_self_pos.mpr h))⟩, Or.inl (mul_self_pos.mpr h)⟩
+/-- Contract the slit complement to its chosen axis point. -/
 def contraction (h : u ≠ 0) : ContractionTo (axisPoint V h) where
  toFun p := ⟨⟨_, mem_puncture_of_sign u (segment_mem h p.1 p.2)⟩, segment_mem h p.1 p.2⟩
  continuous_toFun := by fun_prop
@@ -77,6 +79,7 @@ lemma cover : range (incl (upperSet V)) ∪ lowerSet V = univ := by
 /-- Overlap defined by `incl (upperSet V) ⁻¹' lowerSet V`. -/
 def overlap := incl (upperSet V) ⁻¹' lowerSet V
 -- inc second types W
+/-- Project the upper open set of the decomposition onto the second coordinate. -/
 def secondProjection : C(↥(upperSet V),V) := .comp ContinuousMap.snd ((incl (puncturedSet (0:ℝ×
   V))).comp (incl (upperSet V)))
 omit [NormedSpace ℝ V] in
@@ -129,6 +132,7 @@ omit [NormedSpace ℝ V] in
 lemma exc_h : (excisionMap R V).IsQuasiIso :=
     Rel.excision R _ (isOpen_slitComplement ..) ((isOpen_slitComplement V
       1).isOpenEmbedding_subtypeVal) (cover V)
+/-- Shift the local homology of the suspension down one degree. -/
 def suspensionEquiv (n) : relativeHomology R (puncturedSet (0:ℝ× V))
     (n + 2)≃ₗ[R] relativeHomology R (puncturedSet (0:V)) (n + 1) :=
     ((connectingEquiv R _ n).trans (LinearEquiv.ofBijective _ (bijective_proj_positive_degree R
@@ -164,6 +168,7 @@ instance pathConnected_puncturedSpace (n : ℕ) : PathConnectedSpace
  apply isPathConnected_iff_pathConnectedSpace.mp; refine
    isPathConnected_compl_singleton_of_one_lt_rank (Module.one_lt_rank_of_one_lt_finrank ?_) _; simp
 -- lemmas for induction (positive dimensions)
+/-- Identify top local homology of Euclidean space at the origin with the coefficient ring. -/
 def relativeTop : ∀ n : ℕ,
     relativeHomology R (puncturedSet (0 : coordinateSpace (n + 1))) (n + 1) ≃ₗ[R] R
  | 0 => (punctureEquiv R lineHomeomorph 0 0 rfl _).trans (LineOne.localHomologyOneEquiv R)

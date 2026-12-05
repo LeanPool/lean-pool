@@ -41,20 +41,28 @@ theorem isPathConnected_left [PreconnectedSpace X] [LocallyPathConnectedSpace X]
    obtain ⟨x, z'⟩ := h.nonempty; exact (k (d z') (l (mem_univ x))).elim
  rcases isPreconnected_iff_subset_of_disjoint.mp h.isConnected.isPreconnected x y hx hy
    (inter_subset_left.trans u) (eq_empty_iff_forall_notMem.mpr fun a b =>
-   (show a ∈ (∅: Set X) from r ▸ ⟨b.1.1, b.2⟩)) with k|k; exact Or.inl (a hx hy u r k); exact
-   Or.inr (a hy hx (union_comm x y ▸ u) (by rw [inter_comm y x, r]) k)
+     (show a ∈ (∅ : Set X) from r ▸ ⟨b.1.1, b.2⟩)) with k | k
+ · exact Or.inl (a hx hy u r k)
+ · exact Or.inr (a hy hx (union_comm x y ▸ u) (by rw [inter_comm y x, r]) k)
 
 section
 -- binary cover lemma use VanKampen.StarCover. A point x one of many. Distinct directions.
 lemma simplyConnected_of_trivial_loops (x : X) [PathConnectedSpace X]
     (s : Subsingleton (Loops X x)) : SimplyConnectedSpace X := by
- rw [simply_connected_iff_paths_homotopic]; refine ⟨inferInstance, fun a b =>
-   ⟨fun p q =>?_⟩⟩; let u := Transport.normalizedPathClass x a; let v :=
-   Transport.normalizedPathClass b x; have e : u ▷ p ▷ v = u ▷ q ▷ v :=
-   congrArg toPathClass (show toLoop (u ▷ p ▷ v) = toLoop (u ▷ q ▷ v) from Subsingleton.elim
-   ..); calc
-     _ = u.symm ▷ (u ▷ p ▷ v) ▷ v.symm := by simp
-     _ = _ := by rw [e]; simp
+  rw [simply_connected_iff_paths_homotopic]
+  refine ⟨inferInstance, fun a b => ⟨fun p q => ?_⟩⟩
+  let u := Transport.normalizedPathClass x a
+  let v := Transport.normalizedPathClass b x
+  have e : u ▷ p ▷ v = u ▷ q ▷ v := congrArg toPathClass
+    (show toLoop (u ▷ p ▷ v) = toLoop (u ▷ q ▷ v) from Subsingleton.elim _ _)
+  have cancel (r : Arrow a b) : u.symm ▷ (u ▷ r ▷ v) ▷ v.symm = r := by
+    rw [Path.Homotopic.Quotient.trans_assoc u (r ▷ v) v.symm,
+      Path.Homotopic.Quotient.trans_assoc r v v.symm, Path.Homotopic.Quotient.trans_symm,
+      Path.Homotopic.Quotient.trans_refl, ← Path.Homotopic.Quotient.trans_assoc u.symm u r,
+      Path.Homotopic.Quotient.symm_trans, Path.Homotopic.Quotient.refl_trans]
+  exact (cancel p).symm.trans ((congrArg (fun r => u.symm ▷ r ▷ v.symm) e).trans (cancel q))
+
+/-- The two-set van Kampen cover with one common basepoint in the overlap. -/
 def coverData [PathConnectedSpace (↥U)] [PathConnectedSpace (↥V)]
     [PathConnectedSpace (↥(U ∩ V))] (p : IsOpen U) (q : IsOpen V) (e : U ∪ V = univ) :
     VanKampen.StarCover Unit Unit X := by
@@ -86,28 +94,44 @@ private lemma subsingleton_loops (Y : Type*) [TopologicalSpace Y] [SimplyConnect
 lemma simplyConnected_union [SimplyConnectedSpace (↥U)] [SimplyConnectedSpace (↥V)]
     (p : IsOpen U) (q : IsOpen V) (e : U ∪ V = univ) [PathConnectedSpace (↥(U ∩ V))] :
     SimplyConnectedSpace X := by
- let b := coverData p q e; have h : MonoidHom.id (Loops X b.basepoint) = (1
-   : Loops X b.basepoint →* Loops X b.basepoint) := by
-   apply VanKampen.StarCover.unique_lift (P := b); have : Subsingleton b.CenterGroup :=
-     subsingleton_loops (↥U) _; ext z; rw [Subsingleton.elim z 1, map_one,
-     map_one]; intro i; have : Subsingleton (b.SideGroup i) := subsingleton_loops (↥V) _; ext z;
-     rw [Subsingleton.elim z 1, map_one, map_one]; intro i j; rw [Subsingleton.elim j
-     b.preferred, b.stableLetter_preferred, map_one, map_one]
- let := b.connected; exact simplyConnected_of_trivial_loops _ ⟨fun x y => (show x
-   = 1 from DFunLike.congr_fun h x).trans (show y = 1 from DFunLike.congr_fun h y).symm⟩
+  let b := coverData p q e
+  have h : MonoidHom.id (Loops X b.basepoint) =
+      (1 : Loops X b.basepoint →* Loops X b.basepoint) := by
+    apply VanKampen.StarCover.unique_lift (P := b)
+    · let : Subsingleton b.CenterGroup := subsingleton_loops (↥U) _
+      ext z
+      rw [Subsingleton.elim z 1, map_one, map_one]
+    · intro i
+      let : Subsingleton (b.SideGroup i) := subsingleton_loops (↥V) _
+      ext z
+      rw [Subsingleton.elim z 1, map_one, map_one]
+    · intro i j
+      rw [Subsingleton.elim j b.preferred, b.stableLetter_preferred, map_one, map_one]
+  let := b.connected
+  exact simplyConnected_of_trivial_loops _ ⟨fun x y =>
+    (show x = 1 from DFunLike.congr_fun h x).trans (show y = 1 from DFunLike.congr_fun h y).symm⟩
+
 lemma simplyConnected_of_union [SimplyConnectedSpace X] [PathConnectedSpace (↥V)]
     [LocallyPathConnectedSpace X] (p : IsOpen U) (q : IsOpen V) (e : U ∪ V = univ)
     [SimplyConnectedSpace (↥(U ∩ V))] : SimplyConnectedSpace (↥U) := by
- let k : PathConnectedSpace (↥U) := isPathConnected_iff_pathConnectedSpace.mp
-   (isPathConnected_left p q e (isPathConnected_iff_pathConnectedSpace.mpr inferInstance)); let
-   b := coverData p q e; suffices e : Subsingleton b.CenterGroup from
-   simplyConnected_of_trivial_loops (X :=↥U) (show ↥U from b.center) e
- let l := MonoidHom.id b.CenterGroup; obtain ⟨F, v, t⟩ := VanKampen.StarCover.exists_lift (P :=
-   b) (f := l) (g := fun _ => 1) (l := fun _ _ => 1) (by refine ⟨fun _ =>
-   rfl,?_⟩; intro i j h; have : Subsingleton (Loops (b.E i j) (b.overlapBasepoint i j)) :=
-   subsingleton_loops (↥(U ∩ V)) _; rw [Subsingleton.elim h 1, map_one, map_one, map_one,
-   map_one, map_one]; rfl); have u (x : b.CenterGroup) := DFunLike.congr_fun v x; exact ⟨fun x y
-   => (u x).symm.trans ((congrArg F (Subsingleton.elim (b.fromU x) (b.fromU y))).trans (u y))⟩
+  let : PathConnectedSpace (↥U) := isPathConnected_iff_pathConnectedSpace.mp
+    (isPathConnected_left p q e (isPathConnected_iff_pathConnectedSpace.mpr inferInstance))
+  let b := coverData p q e
+  suffices h : Subsingleton b.CenterGroup from
+    simplyConnected_of_trivial_loops (X := ↥U) (show ↥U from b.center) h
+  let l := MonoidHom.id b.CenterGroup
+  obtain ⟨F, hv, _⟩ := VanKampen.StarCover.exists_lift (P := b) (f := l)
+    (g := fun _ => 1) (l := fun _ _ => 1) (by
+      refine ⟨fun _ => rfl, ?_⟩
+      intro i j h
+      let : Subsingleton (Loops (b.E i j) (b.overlapBasepoint i j)) :=
+        subsingleton_loops (↥(U ∩ V)) _
+      rw [Subsingleton.elim h 1, map_one, map_one, map_one, map_one, map_one]
+      rfl)
+  have u (x : b.CenterGroup) := DFunLike.congr_fun hv x
+  exact ⟨fun x y =>
+    (u x).symm.trans ((congrArg F (Subsingleton.elim (b.fromU x) (b.fromU y))).trans (u y))⟩
+
 end
 
 -- puncture Eu^4 (here split). remove nonnegative or nonpositive half-line. Each remaining
@@ -116,7 +140,8 @@ end
 abbrev fourSpace := ℝ × (Fin 3 → ℝ)
 /-- Abbreviation for `{p}ᶜ`. -/
 abbrev puncturedSet (p : X) : Set X := {p}ᶜ
-def puncturedSpace := puncturedSet (0:fourSpace) -- type? infer: Set E
+/-- Four-dimensional Euclidean space with its origin removed. -/
+def puncturedSpace := puncturedSet (0 : fourSpace)
 namespace puncturedSpace
 local notation "G" => (Fin 3→ℝ)
 local notation "O" => isOpen_compl_singleton
@@ -128,56 +153,88 @@ lemma open_right : IsOpen right :=
 /-- Basepoint defined by `(1, 0)`. -/
 def basepoint : fourSpace := (1, 0)
 lemma basepoint_mem : basepoint ∈ right := Or.inl zero_lt_one
-lemma right_subset : right ⊆ puncturedSpace := by rintro ⟨x, y⟩ h (v : (x, y) = (0
-  : fourSpace)); obtain rfl : x = 0 := congrArg Prod.fst v; obtain rfl : y = 0 :=
-  congrArg Prod.snd v; exact h.elim (fun p => lt_irrefl (0 : ℝ) p) (fun p => p rfl)
+lemma right_subset : right ⊆ puncturedSpace := by
+  rintro ⟨x, y⟩ h (v : (x, y) = (0 : fourSpace))
+  obtain rfl : x = 0 := congrArg Prod.fst v
+  obtain rfl : y = 0 := congrArg Prod.snd v
+  exact h.elim (fun p => lt_irrefl (0 : ℝ) p) (fun p => p rfl)
+
 lemma contractible_right : ContractibleSpace (↥right) := by
- apply StarConvex.contractibleSpace (x := basepoint) _ ⟨basepoint, basepoint_mem⟩; rintro ⟨s,
-   v⟩ p a b k e r; by_cases w : b = 0; rw [w, show a = 1 from (add_zero a) ▸ (show a + 0
-   = 1 from w ▸ r), zero_smul, one_smul, add_zero]; exact basepoint_mem; rcases p with h|h;
-   left; change 0 < a*1 + b*s; have g : 0 < b := lt_of_le_of_ne e (Ne.symm w); have h' : 0 < s :=
-   h; nlinarith
- right; change a • (0 : G)+ b • v ≠ 0; rw [smul_zero, zero_add]; exact smul_ne_zero w h
+  apply StarConvex.contractibleSpace (x := basepoint) _ ⟨basepoint, basepoint_mem⟩
+  rintro ⟨s, v⟩ p a b k e r
+  by_cases w : b = 0
+  · have ha : a = 1 := by simpa only [w, add_zero] using r
+    rw [w, ha, zero_smul, one_smul, add_zero]
+    exact basepoint_mem
+  · rcases p with h | h
+    · left
+      change 0 < a * 1 + b * s
+      have g : 0 < b := lt_of_le_of_ne e (Ne.symm w)
+      have hs : 0 < s := h
+      nlinarith
+    · right
+      change a • (0 : G) + b • v ≠ 0
+      rw [smul_zero, zero_add]
+      exact smul_ne_zero w h
+
 /-- Reflection defined by `Homeomorph.neg fourSpace`. -/
 def reflection : fourSpace ≃ₜ fourSpace := Homeomorph.neg fourSpace
 /-- Left defined by `reflection ⁻¹' right`. -/
 def left : Set fourSpace := reflection ⁻¹' right
 /-- Reflection equiv defined by `reflection.subtype (fun _=> Iff.rfl)`. -/
 def reflectionEquiv : (↥left)≃ₜ(↥right):= reflection.subtype (fun _=> Iff.rfl)
-lemma left_subset : left ⊆ puncturedSpace := by intro x p a; obtain rfl : x = (0 : fourSpace) :=
-  a; exact right_subset p (show reflection 0 = (0 : fourSpace) from neg_zero)
+lemma left_subset : left ⊆ puncturedSpace := by
+  intro x p a
+  obtain rfl : x = (0 : fourSpace) := a
+  exact right_subset p (show reflection 0 = (0 : fourSpace) from neg_zero)
+
 instance pathConnected_puncture : PathConnectedSpace (puncturedSet (0 : G)) :=
-    isPathConnected_iff_pathConnectedSpace.1 (isPathConnected_compl_singleton_of_one_lt_rank (E
-      := G) (by rw [← Module.finrank_eq_rank]; norm_num) _)
--- wrong cannot resolve.left if s>0 and y≠0; by contradiction separately
-lemma intersection_eq : right∩ left={x:fourSpace|x.2≠0}:= by ext x; change (_∨ _)∧ (0< -x.1 ∨
-  -x.2≠0) ↔ x.2≠ 0; rw [neg_ne_zero]; exact ⟨fun ⟨v,q⟩=> v.elim (fun h=> q.resolve_left (fun q=>
-  by linarith)) id, fun d=>⟨.inr d,.inr d⟩⟩
-lemma pathConnected_overlap : IsPathConnected
-    (right ∩ left) := by rw [intersection_eq, show {x : fourSpace|x.2 ≠ 0}
-      = univ ×ˢ puncturedSet (0 : G) from Set.ext fun x => (and_iff_right (mem_univ (x
-      : fourSpace).1)).symm]; exact (show IsPathConnected (univ : Set ℝ) from
-      isPathConnected_univ).prod ( (isPathConnected_iff_pathConnectedSpace (F := puncturedSet (0
-      : G))).mpr inferInstance)
+  isPathConnected_iff_pathConnectedSpace.1 (isPathConnected_compl_singleton_of_one_lt_rank
+    (E := G) (by rw [← Module.finrank_eq_rank]; norm_num) _)
+
+lemma intersection_eq : right ∩ left = {x : fourSpace | x.2 ≠ 0} := by
+  ext x
+  change (_ ∨ _) ∧ (0 < -x.1 ∨ -x.2 ≠ 0) ↔ x.2 ≠ 0
+  rw [neg_ne_zero]
+  exact ⟨fun ⟨v, q⟩ => v.elim (fun h => q.resolve_left (fun h' => by linarith)) id,
+    fun d => ⟨.inr d, .inr d⟩⟩
+
+lemma pathConnected_overlap : IsPathConnected (right ∩ left) := by
+  rw [intersection_eq]
+  have hset : {x : fourSpace | x.2 ≠ 0} = univ ×ˢ puncturedSet (0 : G) :=
+    Set.ext fun x => (and_iff_right (mem_univ (x : fourSpace).1)).symm
+  rw [hset]
+  exact (show IsPathConnected (univ : Set ℝ) from isPathConnected_univ).prod
+    ((isPathConnected_iff_pathConnectedSpace (F := puncturedSet (0 : G))).mpr inferInstance)
+
 -- pull up into Y
 lemma simplyConnected : SimplyConnectedSpace (↥puncturedSpace) := by
- let U := (fun x : puncturedSpace => x.val) ⁻¹' right; let V := (fun x : puncturedSpace =>
-   x.val) ⁻¹' left
- have : ContractibleSpace (↥U) := (nestedSubtypeHomeomorph
-   right_subset).contractibleSpace_iff.mpr contractible_right; have : ContractibleSpace (↥V) :=
-   ((nestedSubtypeHomeomorph left_subset).trans reflectionEquiv).contractibleSpace_iff.mpr
-   contractible_right; have oV : IsOpen left := open_right.preimage reflection.continuous
- have : PathConnectedSpace (↥(U ∩ V)) := by
-   have w : U ∩ V = subtypePreimage (right ∩ left) puncturedSpace := rfl; rw [w]; have
-     : PathConnectedSpace (↥(right ∩ left)) := isPathConnected_iff_pathConnectedSpace.mp
-     pathConnected_overlap; let v := nestedSubtypeHomeomorph (s := right ∩ left) (t :=
-     puncturedSpace) (inter_subset_left.trans right_subset); exact
-     v.symm.surjective.pathConnectedSpace v.symm.continuous
- refine simplyConnected_union (U := U) (V := V) (open_right.preimage continuous_subtype_val)
-   (oV.preimage continuous_subtype_val) (eq_univ_of_forall ?_); rintro ⟨⟨x, y⟩, l⟩; by_cases a
-   : y = 0; swap; exact Or.inl (.inr a); subst y; have t : x ≠ 0 := fun v =>
-   l (Prod.ext v rfl); rcases lt_or_gt_of_ne t with v|v; exact Or.inr (.inl (neg_pos.mpr v));
-   exact Or.inl (.inl v)
+  let U := (fun x : puncturedSpace => x.val) ⁻¹' right
+  let V := (fun x : puncturedSpace => x.val) ⁻¹' left
+  let : ContractibleSpace (↥U) :=
+    (nestedSubtypeHomeomorph right_subset).contractibleSpace_iff.mpr contractible_right
+  let : ContractibleSpace (↥V) :=
+    ((nestedSubtypeHomeomorph left_subset).trans reflectionEquiv).contractibleSpace_iff.mpr
+      contractible_right
+  have oV : IsOpen left := open_right.preimage reflection.continuous
+  let : PathConnectedSpace (↥(U ∩ V)) := by
+    have w : U ∩ V = subtypePreimage (right ∩ left) puncturedSpace := rfl
+    rw [w]
+    let : PathConnectedSpace (↥(right ∩ left)) :=
+      isPathConnected_iff_pathConnectedSpace.mp pathConnected_overlap
+    let v := nestedSubtypeHomeomorph (s := right ∩ left) (t := puncturedSpace)
+      (inter_subset_left.trans right_subset)
+    exact v.symm.surjective.pathConnectedSpace v.symm.continuous
+  refine simplyConnected_union (U := U) (V := V) (open_right.preimage continuous_subtype_val)
+    (oV.preimage continuous_subtype_val) (eq_univ_of_forall ?_)
+  rintro ⟨⟨x, y⟩, l⟩
+  by_cases hy : y = 0
+  · subst y
+    have t : x ≠ 0 := fun v => l (Prod.ext v rfl)
+    rcases lt_or_gt_of_ne t with v | v
+    · exact Or.inr (.inl (neg_pos.mpr v))
+    · exact Or.inl (.inl v)
+  · exact Or.inl (.inr hy)
 
 end puncturedSpace
 end

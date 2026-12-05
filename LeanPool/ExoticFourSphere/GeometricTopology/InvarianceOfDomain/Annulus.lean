@@ -7,6 +7,7 @@ module
 
 public import LeanPool.ExoticFourSphere.GeometricTopology.InvarianceOfDomain.PolarCoordinates
 public import LeanPool.ExoticFourSphere.AlgebraicTopology.HomotopySphere.PuncturedManifold
+public import LeanPool.ExoticFourSphere.AlgebraicTopology.AugmentedSingular.PuncturedEuclidean
 public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 
 /-!
@@ -79,11 +80,14 @@ theorem simple_annulus (d : Module.finrank ℝ E = 4) {a b : ℝ} (h : 0 ≤ a) 
       dsimp [f, polarHomeomorph]; rw [norm_smul_of_nonneg (le_of_lt (show 0 < v.val from h'
         v.prop)), mem_sphere_zero_iff_norm.mp u.prop, mul_one]; exact ⟨v.prop.2,
         not_le.mpr v.prop.1⟩
-    rintro ⟨v, t⟩; have w : a<‖x‖ := lt_of_not_ge (mt mem_closedBall_zero_iff.mpr t)
-    have h0 := lt_of_le_of_lt h w
-    exact ⟨(⟨‖x‖⁻¹ • x, mem_sphere_zero_iff_norm.mpr (by rw [norm_smul_of_nonneg (by
-      positivity)]; exact inv_mul_cancel₀ h0.ne')⟩, ⟨‖x‖, w, mem_ball_zero_iff.mp v⟩),
-      smul_inv_smul₀ h0.ne' x⟩
+    · rintro ⟨v, t⟩
+      have w : a < ‖x‖ := lt_of_not_ge (mt mem_closedBall_zero_iff.mpr t)
+      have h0 := lt_of_le_of_lt h w
+      have hdir : ‖‖x‖⁻¹ • x‖ = 1 := by
+        rw [norm_smul_of_nonneg (by positivity)]
+        exact inv_mul_cancel₀ h0.ne'
+      exact ⟨(⟨‖x‖⁻¹ • x, mem_sphere_zero_iff_norm.mpr hdir⟩,
+        ⟨‖x‖, w, mem_ball_zero_iff.mp v⟩), smul_inv_smul₀ h0.ne' x⟩
   rw [← rr]; exact ((spin_open (E := E)).toIsEmbedding.comp ((IsEmbedding.id.prodMap
     (IsEmbedding.inclusion h')))).toHomeomorph.toHomotopyEquiv.simplyConnectedSpace_iff.mp
     (simplyConnected_prod_interval d k)
@@ -117,8 +121,9 @@ theorem simple_sphere (d : Module.finrank ℝ E = 4) : SimplyConnectedSpace (One
   exact AlgebraicTopology.HomotopySphere.simplyConnected_union isOpen_compl_singleton
     isOpen_compl_singleton
     (eq_univ_of_forall (fun x : OnePoint E => show x ∈ U ∪ V from by
-      by_cases e : x =∞; exact Or.inr (e.symm ▸ (show ∞ ∈ V from OnePoint.infty_ne_coe _));
-        exact Or.inl e))
+      by_cases e : x = ∞
+      · exact Or.inr (e.symm ▸ (show ∞ ∈ V from OnePoint.infty_ne_coe _))
+      · exact Or.inl e))
 
 end
 end GeometricTopology.InvarianceOfDomain

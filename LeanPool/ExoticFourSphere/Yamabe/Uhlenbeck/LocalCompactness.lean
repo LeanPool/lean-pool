@@ -262,7 +262,7 @@ lemma eventually_frameBounds
 
 lemma cov_rel {s : Set E4} {g : Riemannian E4} (hs : IsOpen s) (hg : g.SmoothMetricOn ⊤ s) :
     ChangeOfVariables volume g.volumeMeasure id s (g.relativeDensity fun _ ↦ Gram.std E4) := by
-  have hstd : Riemannian.volumeMeasure (X := E4) (fun _ => Gram.std E4) = volume :=
+  have hstd : Riemannian.volumeMeasure (X := E4) (E := E4) (fun _ => Gram.std E4) = volume :=
     Riemannian.volumeMeasure_std E4
   rw [← hstd]
   exact Riemannian.cov_relativeDensity hs.measurableSet

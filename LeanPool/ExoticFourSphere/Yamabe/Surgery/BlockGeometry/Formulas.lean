@@ -52,7 +52,7 @@ section
 /-- A path of recipes as D varies. -/
 abbrev CalibrationField (X : Type) {E : Type} [TopologicalSpace X] [Space X]
     [Model X E] [NormedAddCommGroup E] [NormedSpace ℝ E] :=
-  ℝ → X → SignedCalibration E
+  ℝ → X → SignedCalibration (TangentFiber X)
 
 /-- A sheet for each depth parameter R. -/
 abbrev CalibrationFamily (X : Type) {E : Type} [TopologicalSpace X] [Space X]
@@ -400,10 +400,12 @@ def half : Set CollarProduct := {x | 0 ≤ x.1.1 ∧ x.2 ∈ Pants.core}
 
 namespace Edge
 
+/-- Map collar product coordinates into the block through the selected edge. -/
 def map : Edge → CollarProduct → BlockPoint
   | .first e => firstMap e
   | .second e => secondMap e
 
+/-- Read the collar product coordinates for the selected edge of the block. -/
 def get : Edge → BlockPoint → CollarProduct
   | .first e => firstGet e
   | .second e => secondGet e
@@ -465,6 +467,7 @@ inductive Stratum
 | tip (s : Sector)
 
 open Classical in
+/-- Determine the bulk, edge, or tip stratum from membership in the two face families. -/
 def part (z : BlockPoint) : Stratum :=
   if h : ∃ e, z ∈ firstFace e then
     if k : ∃ e, z ∈ secondFace e then .tip ⟨h.choose, k.choose.cuff⟩
@@ -541,6 +544,7 @@ structure Parameters where
   /-- S of `Parameters`, of type `ℝ`. -/
   S : ℝ
   hS : 100 ≤ S
+  /-- The error parameter for the block geometry. -/
   ε : ℝ
   /-- The `δ` component of `Parameters`, with type `ℝ → ℝ`. -/
   δ : ℝ → ℝ
@@ -557,6 +561,7 @@ variable (p : Parameters)
 def pitch (e : Seam) (R : ℝ) : ℝ :=
   if e.deep then 3 * thin R p.S else thin R 1
 
+/-- Choose the matched collar panels for the given edge. -/
 def panels : Edge → CollarSystem.Panels
   | .first e => p.collars.source e
   | .second e => p.collars.target e.source

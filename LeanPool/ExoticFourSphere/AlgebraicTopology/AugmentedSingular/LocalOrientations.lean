@@ -31,6 +31,7 @@ variable {k : Type u} [CommRing k] {X : Type v} [TopologicalSpace X] [T2Space X]
  {K L M Ω U' : Set X} {n m : ℕ} {z : ChainGroup k X n}
  {x : X} {P : EuclideanAtlas X m}
 
+/-- Restrict a primitive class on the patch to the local torsor at a point. -/
 abbrev toLocalHomology (hx : x ∈ K) : PrimitiveTorsor K z → PrimitiveTorsor {x} z :=
     restrictClass (singleton_subset_iff.mpr hx) _
 omit [T2Space X] in
@@ -44,6 +45,7 @@ namespace OrientationPatch
 variable (s : OrientationPatch k n K) (p : (chain k X).Cycle z)
 include s p
 
+/-- Identify the primitive torsor on the patch with the coefficient ring. -/
 def primitiveEquiv : k ≃ PrimitiveTorsor K z := by
  have Q : ∃ x, IsPrimitive K z x := relativeBoundary_iff_exists_primitive.mp
    (s.local_rank_one.vanishes_elsewhere n (by omega) ( (awayFrom k K).quotientMap.f z)
@@ -96,6 +98,7 @@ omit [T2Space X] in
 lemma isOpen_patch (x) : IsOpen (openPatch p x) := (isOpenEmbedding_chart p x).isOpenMap _
   isOpen_ball
 variable (z' : ChainGroup k X m) (h : (chain k X).Cycle z')
+/-- Use the patch primitives to trivialize the family of pointwise primitive torsors. -/
 def sectionGerms : LocalTrivializations (fun x => PrimitiveTorsor {x} z') k (openPatch p) where
  isOpen := isOpen_patch p
  isPathConnected x := (isPathConnected_ball (x := center p x) (by norm_num : (0
@@ -114,6 +117,7 @@ end EuclideanAtlas
 namespace Section
 -- section patch from compact union
 variable (u : ∀ x : X, PrimitiveTorsor {x} z)
+/-- The given pointwise classes are restrictions of one primitive on the set. -/
 abbrev RepresentableOn (L : Set X) :=
     ∃ a : PrimitiveTorsor L z, ∀ x (h : x ∈ L), u x = toLocalHomology h a
 omit [T2Space X] in

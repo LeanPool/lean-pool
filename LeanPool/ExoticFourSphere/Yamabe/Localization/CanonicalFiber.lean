@@ -309,7 +309,7 @@ private lemma sd_omega (F : Alternating E GaugeAlgebra 2) {e : E →L[ℝ] E4}
 
 /-- Curvature on canonical solution: in an adapted frame, where positive-spin
 curvature is known. -/
-lemma sd_curvature [FiniteDimensional ℝ E]
+lemma sd_curvature
     {θ : E →L[ℝ] E4} (hi : θ.IsInvertible)
     (r : SO4) (Ω : Alternating E (Manifolds.Lie SO4) 2) (F : Alternating E GaugeAlgebra 2)
     (hΩ : ∀ v,

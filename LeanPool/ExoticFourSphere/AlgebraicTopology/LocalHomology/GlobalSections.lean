@@ -29,8 +29,10 @@ def RepresentsSection (F : C(X, PrimitiveGerms z)) {K} (a : PrimitiveClass z K) 
 variable (F : C(X, PrimitiveGerms z))
 omit [T2Space X] in
 lemma represents_restriction {a : PrimitiveClass z K} (e : L ⊆ K) (h : RepresentsSection F a)
-  : RepresentsSection F (restrictClass z e a) := fun x k => by rw [← h x (e k)]; apply
-  (PrimitiveGerms.mk_eq_iff z).2; exact restriction_comp z _ e _
+  : RepresentsSection F (restrictClass z e a) := by
+  intro x k
+  rw [← h x (e k)]
+  exact (PrimitiveGerms.mk_eq_iff z).2 (restriction_comp z _ e _)
 /-- The condition `∃ a : PrimitiveClass z K, RepresentsSection F a`. -/
 def HasRepresentative (K) := ∃ a : PrimitiveClass z K, RepresentsSection F a
 include H in
@@ -52,10 +54,14 @@ lemma represented_finite_union {ι : Type*} (S : ι → Set X) (k : Finset ι)
     (⋃ i ∈ k, S i) := by
  classical
  induction k using Finset.induction with
- | empty => simp; exact ⟨ofPrimitive z ∅ 0 (by rw [IsPrimitive, complementChains,
-   compl_empty]; exact mem_supportedIn_univ _), fun _ h => False.elim h⟩
- | insert i r h ih => rw [Finset.set_biUnion_insert]; exact represented_union H _ (a i)
-   (r.isCompact_biUnion fun j _ => a j) (b i) ih
+ | empty =>
+   simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty]
+   refine ⟨ofPrimitive z ∅ 0 ?_, fun _ h => False.elim h⟩
+   rw [IsPrimitive, complementChains, compl_empty]
+   exact mem_supportedIn_univ _
+ | insert i r h ih =>
+   rw [Finset.set_biUnion_insert]
+   exact represented_union H _ (a i) (r.isCompact_biUnion fun j _ => a j) (b i) ih
 omit [T2Space X] in
 lemma exists_stalk_value (e : ∀ x, (F x).basepoint = x) (x) : ∃ y : PrimitiveClass z
     {x}, ⟨x, y⟩ = F x := by

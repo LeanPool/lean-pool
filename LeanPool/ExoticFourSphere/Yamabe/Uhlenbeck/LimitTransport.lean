@@ -470,7 +470,6 @@ private theorem lim_of_pull {a : X} (hf : LocalDiffeomorphismAt ⊤ f a) (hs : s
   filter_upwards [ht.eventually hl, he] with b hb h
   obtain ⟨hk, hr, hz', hy'⟩ := hb
   change (e.B.pull f).SmoothBundleMapAt 1 ⊤ k (g b) at hk
-
   -- Bundle isomorphism obtained by transporting k back by g.
   have hk' : e.B.SmoothBundleMapAt 1 ⊤ (k ∘ g) b := by
     have H : SmoothAt ⊤ (fun q => 1⁻¹ * k (g q) * e.B.frame (f (g b)) (f (g q))) b :=
@@ -479,7 +478,6 @@ private theorem lim_of_pull {a : X} (hf : LocalDiffeomorphismAt ⊤ f a) (hs : s
     apply H.congr_of_eventuallyEq
     filter_upwards [h.left] with q hq
     rw [h.eq, hq]
-
   refine ⟨hk', ?_, ?_, ?_⟩
   · change SpinGaugeGroup.rot (k (g b)) = (e.B.rotationBundle.frame (f a) (f (g b)))⁻¹ at hr
     rwa [h.eq] at hr
@@ -600,8 +598,8 @@ private theorem trivialize (he : e.BoundedSolutionOn ρ C s u)
       hD (by rwa [hd]) hk
   refine ⟨_, hg, hd, ?_, ?_, density_changeFrame he hD hk,
     lim_of_changeFrame he hD hk hd hr⟩
-  · change (OrthogonalAction.rot SO4 E4 ((SpinGaugeGroup.rot ∘ k) a)).toContinuousLinearMap.comp
-    _ = _
+  · change (OrthogonalAction.rot SO4 E4
+      ((SpinGaugeGroup.rot ∘ k) a)).toContinuousLinearMap.comp _ = _
     rw [hr, Pi.inv_apply, he.rot.self ha, inv_one, map_one]
     rfl
   · exact Equation.metric_frameW (q := e.q.toEquation) (P := e.B.rotationBundle) (Q :=
@@ -643,7 +641,6 @@ private theorem BoundedSolutionOn.normalize
   have hu : IsOpen u :=
     hsm.continuousOn.isOpen_inter_preimage hso he.uo
   have hn' : MapsTo f u v := fun _ hx => hx.2
-
   -- Pull then change frame.
   have hp := good_pull he hso hu inter_subset_left hsm hm hn' hd
   have hc := compare_pull he hu (hsm.mono inter_subset_left) hn'
@@ -752,7 +749,6 @@ public theorem BoundedSolutionOn.lim_puncture
   obtain ⟨d, s, ha, hinj, -, hd, hrot, hθ, hcmp, back⟩ :=
     he.normalize orth hx hla hn
   have hs := hd.so.mem_nhds ha
-
   -- Find a punctured ball on which to apply the estimates.
   have hnv : insert (f 0) v ∈ 𝓝 (f 0) :=
     insert_mem_nhds_iff.mpr hv
@@ -767,10 +763,8 @@ public theorem BoundedSolutionOn.lim_puncture
     · exact hyv
   have hcell := cell hd hrot hcmp hbu (isOpen_ball.sdiff isClosed_singleton)
     (fun _ hy => (hball hy.1).2.1) henergy
-
   obtain ⟨r', z, y, k, hr', -, hz, hy, hg⟩ :=
     (LocalCompactness.estimates ρ).puncture orth hs (hrot ▸ hd.coeff) hθ hr hcell
-
   apply back
   refine ⟨k, z, y, hz, hy, ?_⟩
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (ball_mem_nhds _ hr')]
@@ -852,12 +846,10 @@ public theorem BoundedSolutionOn.lim_cloud
     ext p
     exact ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, hmaps h.1, h.2⟩⟩
   rw [heq] at hd hcmp back
-
   -- Find a fixed ball lying in the domain eventually and mapped into N.
   obtain ⟨l, hl, b, hb, hlb⟩ := mem_nhds_prod_iff.mp (hd.so.mem_nhds ha)
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp
     (inter_mem hb (hla.continuousAt hN))
-
   apply back
   apply lim_normal hd orth ha hrot hθ hr
   filter_upwards [FilterLimit.tendsto_at.eventually hl, eventually_slice_subset he.so hNc hNt,

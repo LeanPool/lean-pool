@@ -30,15 +30,20 @@ open scoped unitInterval
 noncomputable section
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
+/-- Every point has a Euclidean chart, whose dimension may depend on the point. -/
 def LocallyEuclidean (X : Type) [TopologicalSpace X] :=
     ∀ x : X, ∃ d : ℕ, ∃ e : OpenPartialHomeomorph X (Fin d → ℝ), x ∈ e.source
 variable {K U V : Set Y}
 namespace LocallyEuclidean
 -- t = already paid closed chunks of K; extend to all within any normal open
+/--
+The map on the prescribed subset extends continuously to an open neighborhood of the target
+set.
+-/
 def ExtendsNear (f : Y → X) (T U : Set Y) : Prop :=
     ∃ V : Set Y, U ⊆ V ∧ IsOpen V ∧ ∃ g : Y → X, ContinuousOn g V ∧ EqOn f g (V ∩ T)
 omit [TopologicalSpace Y] in
-lemma exists_common_extension {Z} [TopologicalSpace Z] (f g : Y → Z) (h : EqOn f g (U ∩ V)) :
+lemma exists_common_extension {Z : Type} (f g : Y → Z) (h : EqOn f g (U ∩ V)) :
     ∃ F : Y → Z, EqOn f F U ∧ EqOn g F V := by
  classical
  refine ⟨fun y => if y ∈ U then f y else g y, fun y h => ?_, fun y v => ?_⟩
@@ -126,6 +131,7 @@ theorem exists_extension [NormalSpace Y] [T2Space Y] (t : LocallyEuclidean X) (k
 
 -- bundled version
 variable {A : Set Y} (q : C(A, X))
+/-- Extend a map to the entire source by assigning an arbitrary value outside its domain. -/
 def totalize [Nonempty X] (y : Y) :
     X := by classical exact if p : y ∈ A then q ⟨y, p⟩ else Classical.arbitrary X
 lemma totalize_apply [Nonempty X] (x : A) : totalize q x.val = q x := dite_eq_left _
@@ -245,10 +251,12 @@ lemma dimension_eq_of_range_eq (f : VertexEmbedding k n) (g : VertexEmbedding m 
 lemma eq_of_range_eq (f g : VertexEmbedding k n) (p : range f = range g) : f = g :=
   DFunLike.coe_injective ((f.strictMono.range_inj_of_wellFoundedLT g.strictMono).mp p)
 -- def not lemma
+/-- Restrict the simplex face map to a face contained in the prescribed subset. -/
 def restrictFace (f : VertexEmbedding k n) (s : MapsInto (B := B) f) : C(DomainSimplex k,B):=
   ⟨fun x=>⟨faceMap f x,s (mem_range_self x)⟩, Continuous.subtype_mk (map_continuous _) _⟩
 -- coherent.L.When intersection may zero-only?
 variable {x : X} {p : ℕ → Prop} (H : ContractionSystem x p n) (v : C(B, X)) (t : I)
+/-- Evaluate the given homotopy on the restriction to one face. -/
 def faceHomotopy (f : VertexEmbedding k n) (s : MapsInto (B := B) f) (x : DomainSimplex k) :=
     H.homotopy k (v.comp (restrictFace f s)) (t, x)
 lemma restrict_facet {f : VertexEmbedding (k + 1) n} (s : MapsInto (B := B) f) (i) (x) :
@@ -286,18 +294,21 @@ lemma faceHomotopies_agree {j : ℕ} (x : DomainSimplex k) (f : VertexEmbedding 
  obtain ⟨l, V, d, z, a, k⟩ := exists_minimal_face g r y; exact (agree_at_common_point H v t x f
    s V d z (h.trans a) k).trans (agree_at_common_point H v t y g r V d z a k).symm
 -- pack maps from compact disjoint union
+/-- The type indexing the simplex faces contained in the prescribed subset. -/
 abbrev FaceIndex := Σ i : Fin (n + 1), { f : VertexEmbedding i n// MapsInto (B := B) f }
 instance finite_faceIndex : Finite
     (FaceIndex (B := B)) := by
   have (i : Fin (n + 1)) : Finite (VertexEmbedding i n) :=
     Finite.of_injective (fun x : VertexEmbedding i n => ⇑x) DFunLike.coe_injective
   infer_instance
+/-- The disjoint union of time cylinders over the indexed faces. -/
 abbrev FaceCylinders (B : Set (DomainSimplex n)) :=
     Σ i : FaceIndex (B := B), (I × DomainSimplex i.1.val)
 /-- The cover map continuous map of type `C(FaceCylinders B, I × B)`. -/
 def coverMap : C(FaceCylinders B, I × B) := by
  exact ⟨fun x => (x.2.1, restrictFace x.1.2.val x.1.2.prop x.2.2), continuous_sigma (fun x =>
    continuous_fst.prodMk ((restrictFace x.2.val x.2.prop).continuous.comp continuous_snd))⟩
+/-- Every point belongs to a simplex face lying entirely in the subset. -/
 def CoveredByFaces (B : Set (DomainSimplex n)) : Prop :=
     ∀ x ∈ B,∃ k,∃ f : VertexEmbedding k n, x ∈ range (faceMap f) ∧ MapsInto (B := B) f
 lemma isQuotientMap_cover (t : CoveredByFaces B) : IsQuotientMap (coverMap (B := B)) := by

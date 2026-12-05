@@ -25,6 +25,7 @@ variable (R : Type*) [CommRing R] {X Y Z : Type*} [TopologicalSpace X] [Topologi
   [TopologicalSpace Z]
   {f g : C(X, Y)}
 namespace Prism
+/-- The model prism over each simplex, with face maps acting on the simplex coordinate. -/
 def prism : UniversalFaces.{0} :=
  { X := fun n => I × DomainSimplex n
    j := fun i => ContinuousMap.prodMk .fst ((facet i).comp .snd)
@@ -36,6 +37,7 @@ instance contractible_interval : ContractibleSpace I :=
     (convex_Icc (𝕜 := ℝ) 0 (1 : ℝ)).contractibleSpace (nonempty_Icc.mpr zero_le_one)
 lemma nullHomotopic_prism (n) : (ContinuousMap.id (prism.X n)).Nullhomotopic :=
     id_nullhomotopic (I× DomainSimplex n)
+/-- Contraction data for filling chains in each model prism. -/
 def prismExtension : prism.ContractionData :=
     ⟨fun n => (nullHomotopic_prism n).choose, fun n => (nullHomotopic_prism n).choose_spec.some⟩
 /-- Time slice defined by `ContinuousMap.prodMk (.const _ t) (.id _)`. -/
@@ -55,6 +57,7 @@ def sliceChain (t : I) : prism.Chain R where
 lemma augmentation_face (t : I) : Chains.augmentation R ((sliceChain R t).x 0) = 1 :=
     augmentation_generator R (timeSlice t 0)
 variable (T : ContinuousMap.Homotopy f g)
+/-- Evaluate a model prism by applying the homotopy to a singular simplex. -/
 def prismEvaluation : prism.Evaluation X Y where
  act t := T.toContinuousMap.comp (ContinuousMap.prodMk ContinuousMap.fst (t.comp .snd))
  step _ _ := rfl
@@ -69,6 +72,7 @@ lemma map_zero : (prismEvaluation T).chainMap (sliceChain R 0) = inducedMap R f 
     via_eq R T _ f (by simp)
 lemma map_one : (prismEvaluation T).chainMap (sliceChain R 1) = inducedMap R g :=
     via_eq R T _ g (by simp)
+/-- The prism chain homotopy between the induced chain maps of the two time slices. -/
 def prismHomotopy : ChainMap.Homotopy ((prismEvaluation T).chainMap (sliceChain R 0))
     ((prismEvaluation T).chainMap (sliceChain R 1)) :=
     (prismEvaluation T).chainHomotopy (sliceChain R 0) (sliceChain R 1) prismExtension (by rw
@@ -104,6 +108,7 @@ lemma preserves_support (n) : supportedIn R U n ≤ (supportedIn R V (n + 1)).co
    pushforward_support R ((prismEvaluation T).act u) (fun t _ =>
    k t.1 (u t.2) (w _)) _ (mem_supportedIn_univ _)
 variable (p : MapsTo f U V) (q : MapsTo g U V) (n : ℕ)
+/-- The induced prism chain homotopy on relative chains. -/
 def relativeHomotopy : ChainMap.Homotopy (Rel.inducedRelativeMap R U V f p)
     (Rel.inducedRelativeMap R U V g q) where
  h n := (supportedIn R U n).mapQ (supportedIn R V (n + 1)) (prismOperator R T n)

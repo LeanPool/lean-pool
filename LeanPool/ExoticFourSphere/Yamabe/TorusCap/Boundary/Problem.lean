@@ -97,7 +97,7 @@ private lemma acyclic
     (hs : (model (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p)
       (DiskBundle.referenceConnection t)).ModelsLinearization)
     (ha : let m := model (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t)
-      (DiskBundle.equation p) (DiskBundle.referenceConnection t)
+            (DiskBundle.equation p) (DiskBundle.referenceConnection t)
           Function.Bijective (m.aug.prod (Cigar.proj t ∘L m.t))) :
     Cigar.AcyclicAtReference t (Cigar.capInteriorProblem p t) (Cigar.capField t) := by
   let m := model (DiskBundle.tube p) (DiskBundle.framedSpinBundle p t) (DiskBundle.equation p)
@@ -154,7 +154,6 @@ public theorem boundary_validity
     (xSm_referenceConfig b.left.bundle).A
   have har : (DiskBundle.framedSpinBundle p t).bundle.adjointGaugeBundle.SmoothConnection ⊤
     (DiskBundle.referenceConnection t) := (DiskBundle.xSm_referenceConfiguration t).A
-
   -- Dirichlet isomorphisms apply on both sides of the cut.
   have rl := hg.left
   have rr := hg.right
@@ -166,7 +165,6 @@ public theorem boundary_validity
   have sr := model_sound rr har (by
     rw [← htube, ← hb, ← hr]
     exact Boundary.Dirichlet.row_orb_bijective_right gaugeOrder hg (by rw [hb]; exact har))
-
   have both := Cigar.Kernel.sector_bvp (L := L) (X := X) hg hl hr htube hb ht hal
   have ell (τ : TorusAngles) :=
     LinearizedModel.joint_elliptic (u := ChamberDegree.incoming τ) (u' := Cigar.incoming τ)

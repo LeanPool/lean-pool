@@ -22,6 +22,7 @@ noncomputable section
 variable {R : Type*} [CommRing R]
 namespace DirectSum
 variable (A B : ChainComplex R)
+/-- Take the degreewise product of chain complexes with componentwise differentials. -/
 def prodComplex : ChainComplex R where
  M n := A.M n × B.M n
  d n := (A.d n).prodMap (B.d n)
@@ -33,6 +34,7 @@ lemma mem_cycles_iff (n) (x : (prodComplex A B).M n) : x ∈
   ChainComplex.cycle_succ_iff]; exact Prod.mk_inj
 /-- Low defined by `⟨fun n => LinearMap.fst R (A.M n) (B.M n), fun _ _ => rfl⟩`. -/
 def low : ChainMap (prodComplex A B) A := ⟨fun n => LinearMap.fst R (A.M n) (B.M n), fun _ _ => rfl⟩
+/-- Project the product chain complex onto the second factor. -/
 def high : ChainMap (prodComplex A B) B := ⟨fun n => LinearMap.snd R (A.M n) (B.M n), fun _ _ =>
   rfl⟩
 /-- The homology prod linear equivalence `(prodComplex A B).H n ≃ₗ[R] A.H n × B.H n`. -/
@@ -63,11 +65,13 @@ abbrev interRight : ChainMap (A⊓B).complex B.complex := inclusionOfLE inf_le_r
 abbrev unionLeft : ChainMap A.complex (A⊔B).complex := inclusionOfLE le_sup_left
 /-- Abbreviation for `inclusionOfLE le_sup_right`. -/
 abbrev unionRight : ChainMap B.complex (A⊔B).complex := inclusionOfLE le_sup_right
+/-- Map intersection chains to the product by inclusion and negative inclusion. -/
 def diagonalChainMap : ChainMap (A⊓B).complex (DirectSum.prodComplex A.complex B.complex) :=
     ⟨fun n => ((interLeft A B).f n).prod (- (interRight A B).f n), fun n x =>
       Prod.ext ((interLeft A B).comm n x) (by
    change -((interRight A B).f n _) = B.complex.d n (-((interRight A B).f (n + 1) x)); rw
      [(interRight A B).comm, map_neg])⟩
+/-- Add the two inclusions into the union subcomplex. -/
 def addMap : ChainMap (DirectSum.prodComplex A.complex B.complex) (A⊔B).complex :=
     ⟨fun n => ((unionLeft A B).f n).coprod ((unionRight A B).f n), fun n x => by
  change ((unionLeft A B).f n (A.complex.d n x.1))+((unionRight A B).f n (B.complex.d n x.2))

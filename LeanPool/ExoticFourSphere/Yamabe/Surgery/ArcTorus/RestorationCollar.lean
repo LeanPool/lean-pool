@@ -56,6 +56,7 @@ open BlockPoint
 /-- Abbreviation for `{ j : Fin 3 // j ≠ 0 }`. -/
 abbrev JoinId := { j : Fin 3 // j ≠ 0 }
 
+/-- Select the sector at the join on the chosen side. -/
 def joinSector : Bool → JoinId → Sector
   | false, j => ⟨⟨false, j.1⟩, 0⟩
   | true,  j => ⟨⟨true, 0⟩, j.1⟩
@@ -63,6 +64,7 @@ def joinSector : Bool → JoinId → Sector
 /-- Join seam defined by `(joinSector false j).edge`. -/
 def joinSeam (j : JoinId) : Seam := (joinSector false j).edge
 
+/-- Swap corner coordinates on the first side and preserve them on the second. -/
 def reorder : Bool → CornerCoord → CornerCoord
   | false => Prod.swap
   | true => id
@@ -71,6 +73,7 @@ def reorder : Bool → CornerCoord → CornerCoord
 def reflJoin (z : CornerCoord) : CornerCoord :=
   (z.1, (-z.2.1, -z.2.2))
 
+/-- Map reordered corner coordinates into the selected join sector. -/
 def joinMap (b : Bool) (j : JoinId) : CornerCoord → BlockPoint :=
   sectorMap (joinSector b j) ∘ reorder b
 
@@ -314,9 +317,11 @@ the regularity and symmetry across the join.
 
 section
 
+/-- The blended first coefficient profile in the reparameterized collar. -/
 def crossU (S R : ℝ) : Profile₂ :=
   Blend.mix (hyperU Klein.C) Converted.U ∘ shape S R
 
+/-- The blended second coefficient profile in the reparameterized collar. -/
 def crossV (S R : ℝ) : Profile₂ :=
   Blend.mix (hyperV Klein.C) Converted.V ∘ shape S R
 
@@ -501,6 +506,7 @@ of actual germs of the profiles, not just pointwise values.
 
 section
 
+/-- The product calibration of the cusp and converted thin collar profiles. -/
 @[expose] def baseline (R : ℝ) (z : CornerCoord) : SignedCalibration CornerTangent :=
   SurfaceCalibration.prod (cusp z.1.1) (converted (thin R 1) z.2.1)
 

@@ -25,7 +25,7 @@ variable {X Y E : Type}
 
 /-- Abbreviation for `X → (E→L[ℝ] Ambient X) → ℤˣ`. -/
 abbrev FrameSign (X E : Type) [TopologicalSpace X] [SmoothRetract X] [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E]:= X → (E→L[ℝ] Ambient X) → ℤˣ
+    [NormedSpace ℝ E] := X → (E →L[ℝ] Ambient X) → ℤˣ
 
 def LocallyStable (P : FrameSign X E) (x : X) : Prop :=
  (∀(A:E→L[ℝ] Ambient X) (L:Ambient X→L[ℝ] E), TangentFrame x A L→∀p:E→L[ℝ] E, p.IsInvertible→

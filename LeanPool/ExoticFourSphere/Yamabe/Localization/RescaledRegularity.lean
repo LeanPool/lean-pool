@@ -331,7 +331,6 @@ private theorem cloud (U : Ultrafilter ℕ) (q : FilterLimit U.toFilter → Equa
   have hz : ∀ᶠ i in (U : Filter ℕ),
       ∀ x ∈ unit, CurvatureRealization L (q (.at i)) 1 (z i) x (d i x) :=
     hd.mono fun _ h => Classical.epsilon_spec h.1
-
   have pack : (Equation.pack q).RegularBackground 1 := (Equation.regularBackground_pack_iff
     Bundle.regular_one).mpr hq
   have aug := AugmentedEquation.goodOn_plain isOpen_univ (Bundle.regular_one.regularOn) pack

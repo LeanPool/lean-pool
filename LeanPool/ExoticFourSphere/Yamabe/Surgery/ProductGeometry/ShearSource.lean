@@ -214,7 +214,6 @@ public lemma panel_ok : ∃ B : ℝ, 1 ≤ B ∧ ∀ e, CollarConditions (panel 
   obtain ⟨C,_,warp⟩ := rescale_warp ToricCorner.wave_contDiff ToricCorner.wave_hasCompactSupport
   refine ⟨P*Q, one_le_mul_of_one_le_of_one_le hP hQ,
     fun e => ⟨?_, fun {z} _ => band e z⟩⟩
-
   intro y hy hx η hη
   have hb := (Pants.interior_boundary _).mp hx
   obtain ⟨K,hK,moving⟩ := moving_local darboux e.smooth_alpha
@@ -224,7 +223,6 @@ public lemma panel_ok : ∃ B : ℝ, 1 ≤ B ∧ ∀ e, CollarConditions (panel 
       P + K * C^2 ≤ D ∧ 2 * C^2 * L * K + K ≤ D := by
     simp only [← max_le_iff]; exact ⟨_, le_rfl⟩
   refine ⟨D, hD, ?_⟩
-
   have hz : Tendsto Prod.snd (regime y) (𝓝 y) := tendsto_snd
   have hz' : Tendsto (fun p => p.2.2) (regime y) (𝓝 y.2) :=
     continuousAt_snd.tendsto.comp hz
@@ -237,13 +235,11 @@ public lemma panel_ok : ∃ B : ℝ, 1 ≤ B ∧ ∀ e, CollarConditions (panel 
   have eta : Tendsto (fun p => 3 * (p.1 * C * (4*L))) (regime y) (𝓝 0) := by
     simpa only [zero_mul, mul_zero] using
       (((scale_limit (z := y)).mul_const C).mul_const (4*L)).const_mul (3:ℝ)
-
   filter_upwards [scale_pos, scale_limit.eventually (ge_mem_nhds zero_lt_one),
     mom.eventually (ge_mem_nhds zero_lt_one),
     (Pants.continuous_boundary.continuousAt.tendsto.comp ht).eventually (lt_mem_nhds hb),
     driftGood, ht'.eventually moving, ht.eventually slow,
     eta.eventually (ge_mem_nhds hη)] with ⟨s,z⟩ hs hs1 hp hx hd hm ha hη'
-
   have hf : Warp s C (scaledShear s) := warp s hs
   obtain ⟨pn,px,pl,pHardy⟩ := pinBound s hs z.1.1
   obtain ⟨qn,qx,ql,-⟩ := dataBound (traj e s z) hx
@@ -251,7 +247,6 @@ public lemma panel_ok : ∃ B : ℝ, 1 ≤ B ∧ ∀ e, CollarConditions (panel 
     (inv_nonneg.mpr (zero_le_one.trans hP)).trans pn
   have hq : (panel e s z).weight =
       (pinchedCollar s z.1.1).weight * (pantsStatic (traj e s z)).weight := q_patch ..
-
   constructor
   · exact panel_regular hs hd.sa hx
   · exact area_patch hd (pinchedCollar_area hs) Cyl.area_apply (pantsStatic_area hx)

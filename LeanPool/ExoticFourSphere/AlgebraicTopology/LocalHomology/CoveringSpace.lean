@@ -93,11 +93,17 @@ lemma isOpenEmbedding_localTrivialization : IsOpenEmbedding (localTrivialization
    p); rw [a]
 lemma range_localTrivialization : range
     (localTrivialization z (K := K)) = basepoint ⁻¹' interior K := by
- ext x; constructor; rintro ⟨⟨x, a⟩, rfl⟩; exact x.prop
- cases x with
- | mk x u => intro p; change x ∈ interior K at p; obtain ⟨c, e⟩ :=
-   (PrimitiveClass.bijective_toStalk z ((complementComplex R K).quotientMap.cycles h) t
-   (interior_subset p)).2 u; exact ⟨(⟨x, p⟩, c), (mk_eq_iff z).2 e⟩
+  ext x
+  constructor
+  · rintro ⟨⟨x, a⟩, rfl⟩
+    exact x.prop
+  · cases x with
+    | mk x u =>
+      intro p
+      change x ∈ interior K at p
+      obtain ⟨c, e⟩ := (PrimitiveClass.bijective_toStalk z
+        ((complementComplex R K).quotientMap.cycles h) t (interior_subset p)).2 u
+      exact ⟨(⟨x, p⟩, c), (mk_eq_iff z).2 e⟩
 lemma isEvenlyCovered_projection {y} (w : y ∈ interior K) : IsEvenlyCovered
     (basepoint (z := z)) y (PrimitiveClass z K) := by
  let H := ((isOpenEmbedding_localTrivialization z h f t).isEmbedding.toHomeomorph).trans

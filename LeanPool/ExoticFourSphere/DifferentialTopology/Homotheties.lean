@@ -58,8 +58,8 @@ lemma diffeo_homothety (x : E) (d : t ≠ 0) : IsDiffeomorphism (homothety x t) 
    homothety x t = id by rw[homothety_trans, inv_mul_cancel₀ d, homothety_one])
  have j : LeftInverse (homothety x t) (homothety x t⁻¹) := congr_fun (show homothety x t ∘
    homothety x t⁻¹ = id by rw[homothety_trans, mul_inv_cancel₀ d, homothety_one])
- refine {localDiffeoAt := fun y => (?_ : InverseGerms _ (homothety x t⁻¹) _).localDiffeoAt,
-   bijective := ⟨i.injective, j.surjective⟩}
+ refine { localDiffeoAt := fun y => (?_ : InverseGerms _ (homothety x t⁻¹) y).localDiffeoAt
+          bijective := ⟨i.injective, j.surjective⟩ }
  exact ⟨⟨(smoothAt_homothety ..).right, (smoothAt_homothety ..).right,
    Filter.Eventually.of_forall i⟩,
           Filter.Eventually.of_forall j⟩
@@ -81,8 +81,8 @@ lemma EmbeddingOn.isotopic_to_shrink (a : EmbeddingOn f K) (k : IsCompact K) (q 
  exact y
 
 omit [FiniteDimensional ℝ E] in
-lemma homothety_small (k:IsCompact K) {p:E→Prop} (m:∀ᶠy in 𝓝 x,p y):
-    ∀ᶠt in 𝓝 (0:ℝ),∀ᶠy in 𝓝ˢ K,p (homothety x t y):=
+lemma homothety_small (k : IsCompact K) {p : E → Prop} (m : ∀ᶠ y in 𝓝 x, p y) :
+    ∀ᶠ t in 𝓝 (0 : ℝ), ∀ᶠ y in 𝓝ˢ K, p (homothety x t y) :=
  k.eventually_uniform_on_nhdsSet fun y _ => (continuous_homothety x).continuousAt.eventually <|
     show ∀ᶠz in 𝓝 (homothety x 0 y),p z from by simpa [homothety_zero] using m
 

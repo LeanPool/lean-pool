@@ -41,10 +41,12 @@ structure MarkedChord (X : Type) where
  targetRegion : Set X
 
 variable {G : Type} [Group G] {H : (timeParameter → X) → G}
+/-- The commutation test for transports at the chord endpoints. -/
 def MarkedChord.tests (f : MarkedChord X) (H : (timeParameter → X) → G) :=
  CommutesAfterTransport f.sourceRegion f.targetRegion H (f.path 0) (f.path 1) (H f.path)
 
 variable {I : Type}
+/-- The germ of a family of elements of the product group along the given filter. -/
 def productGerm (m : Filter I) {G : I → Type} [∀ i, Group (G i)] (p : (i : I) → G i) :
       Germ m ((i : I) → G i) := by
    classical
@@ -130,9 +132,11 @@ theorem finite_chords_suffice {i : I → MarkedChord X} {T : Set (timeParameter 
   obtain ⟨d, z⟩ := q.exists
   exact n d z
 
+/-- Every path transport on the region is trivial on the given paths. -/
 def AllTransportsTrivialOn (W : Set X) (T : Set (timeParameter → X)) : Prop :=
    ∀ {G : Type}[Group G] (H : (timeParameter → X) → G), IsPathTransport W H →∀ p ∈ T, H p = 1
 
+/-- Every path transport on the region satisfies the chord commutation test. -/
 def AllTransportsCommute (W : Set X) (A : MarkedChord X) : Prop :=
    ∀ {G : Type}[Group G] (H : (timeParameter → X) → G), IsPathTransport W H → A.tests H
 

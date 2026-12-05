@@ -33,12 +33,15 @@ structure DyadicInterval where
 /-- Denominator defined by `1099511627776`. -/
 def denominator : Nat := 1099511627776
 
+/-- Negate a dyadic interval by swapping the positive and negative parts of its center. -/
 def DyadicInterval.neg (a : DyadicInterval) : DyadicInterval :=
     ⟨a.negativePart, a.positivePart, a.radius⟩
+/-- Add dyadic intervals by adding the two center parts and their radii. -/
 def DyadicInterval.add (a b : DyadicInterval) : DyadicInterval :=
     ⟨Nat.add a.positivePart b.positivePart, Nat.add a.negativePart b.negativePart,
       Nat.add a.radius b.radius⟩
 
+/-- Multiply dyadic intervals before returning to the base denominator. -/
 def DyadicInterval.mulRaw (a b : DyadicInterval) : DyadicInterval :=
   let p := Nat.add (Nat.mul a.positivePart b.positivePart) (Nat.mul a.negativePart b.negativePart)
   let n := Nat.add (Nat.mul a.positivePart b.negativePart) (Nat.mul a.negativePart b.positivePart)
@@ -58,6 +61,7 @@ def cneg (a : RealCoefficient) : RealCoefficient :=
   | none => none
   | some a => some a.neg
 
+/-- Add optional dyadic coefficients, with none representing zero. -/
 def cadd (a b : RealCoefficient) : RealCoefficient :=
   match a with
   | none => b
@@ -66,6 +70,7 @@ def cadd (a b : RealCoefficient) : RealCoefficient :=
     | none => a
     | some b' => some (a'.add b')
 
+/-- Multiply optional dyadic coefficients, with none representing zero. -/
 def cmul (a b : RealCoefficient) : RealCoefficient :=
   match a with
   | none => none
@@ -74,6 +79,7 @@ def cmul (a b : RealCoefficient) : RealCoefficient :=
     | none => none
     | some b => some (a.mulRaw b)
 
+/-- The numerator of the absolute bound given by the center magnitude plus the radius. -/
 def DyadicInterval.bound (a : DyadicInterval) : Nat :=
   Nat.add (Nat.add (Nat.sub a.positivePart a.negativePart) (Nat.sub a.negativePart
     a.positivePart)) a.radius
@@ -89,6 +95,7 @@ namespace Form
 /-- Key defined by `Nat.add (Nat.mul i 64) j`. -/
 def key (i j : Nat) : Nat := Nat.add (Nat.mul i 64) j
 
+/-- Merge a leading quadratic monomial into the ordered list of monomials. -/
 noncomputable def addHead (i j : Nat) (c : DyadicInterval) (t : Form) (step : Form → Form) :
     Form → Form :=
   Form.rec (motive := fun _ => Form) (.cons i j c t) fun k l d s rest =>
@@ -122,6 +129,7 @@ noncomputable def neg : Form → Form :=
 noncomputable def consSym (i j : Nat) : DyadicInterval → Form → Form :=
   Bool.rec (.cons j i) (.cons i j) (Nat.ble i j)
 
+/-- Multiply a linear monomial by a list of linear terms to form quadratic terms. -/
 noncomputable def prodHead (i : Nat) (c : DyadicInterval) : Form → Form :=
   Form.rec (motive := fun _ => Form) nil (fun k _ d _ => consSym i k (c.mulRaw d))
 
@@ -160,6 +168,7 @@ abbrev W := (Fin 2 × Fin 2 × Fin 2) ⊕ (Fin 2 × Fin 3 × Fin 2)
 /-- Abbreviation for `(Fin 3 × Fin 3) ⊕ Unit`. -/
 abbrev A := (Fin 3 × Fin 3) ⊕ Unit
 
+/-- The regular, positive singular, and negative singular spinor centers. -/
 inductive Center where | reg | plus | minus
 
 /-- Cen defined by `some ⟨k, 0, 1⟩`. -/
@@ -183,15 +192,19 @@ structure ComplexInterval where
   /-- I of `ComplexInterval`, of type `RealCoefficient`. -/
   i : RealCoefficient
 
+/-- Place a real coefficient in the real part of a complex interval. -/
 def rz (a : RealCoefficient) : ComplexInterval := ⟨a, none⟩
+/-- The complex interval concentrated at the imaginary unit. -/
 def iz : ComplexInterval := ⟨none, cnat 1⟩
 /-- Negation defined by `⟨cneg a.r, cneg a.i⟩`. -/
 def ComplexInterval.neg (a : ComplexInterval) : ComplexInterval := ⟨cneg a.r, cneg a.i⟩
 /-- Addition defined by `⟨cadd a.r b.r, cadd a.i b.i⟩`. -/
 def ComplexInterval.add (a b : ComplexInterval) : ComplexInterval := ⟨cadd a.r b.r, cadd a.i b.i⟩
+/-- Multiply both components of a complex interval by a real interval. -/
 def ComplexInterval.scale (a : ComplexInterval) (b : RealCoefficient) : ComplexInterval :=
     ⟨cmul b a.r, cmul b a.i⟩
 
+/-- The dyadic coordinates of the regular reference spinor. -/
 def reg : W → RealCoefficient
   | .inl (a, b, c) =>
       if a = 0 ∧ b = 1 ∧ c = 0 then kap else if a = 0 ∧ b = 0 ∧ c = 1 then kap else none
@@ -199,6 +212,7 @@ def reg : W → RealCoefficient
       if a = 0 ∧ s = 1 then (if d = 0 then kap else cneg kap)
       else if a = 1 ∧ s = 0 then half else none
 
+/-- The dyadic coordinates of a singular reference spinor with the selected sign. -/
 def sing (c : Fin 2) : W → RealCoefficient
   | .inl (a, b, e) =>
       if a = 0 ∧ b = 0 ∧ e = 1 then f else if a = 1 ∧ b = 0 ∧ e = 0 then f else none
@@ -206,11 +220,13 @@ def sing (c : Fin 2) : W → RealCoefficient
       if d = c then (if a = 0 ∧ s = 0 then a0 else none)
       else (if a = 1 ∧ s = 1 then a0 else none)
 
+/-- The reference spinor coordinates for the chosen center. -/
 def center : Center → W → RealCoefficient
   | .reg => reg
   | .plus => sing 0
   | .minus => sing 1
 
+/-- The dyadic coefficients for an infinitesimal symmetry generator. -/
 def gen : A → A → ComplexInterval
   | .inl (k, h), .inl (l, j) =>
     if k = l then
@@ -222,12 +238,14 @@ def gen : A → A → ComplexInterval
   | .inr _, .inr _ => rz (cnat 1)
   | _, _ => rz none
 
+/-- One coordinate of a generator acting on a two-component factor. -/
 def dbl (T : A → ComplexInterval) (k : Fin 3) (u : Fin 2 → RealCoefficient) (a : Fin 2) :
     ComplexInterval :=
   let h := T (.inl (k, 0)); let e := T (.inl (k, 1)); let f' := T (.inl (k, 2))
   if a = 0 then (h.scale (u 0)).add (e.scale (u 1))
   else (f'.scale (u 0)).add (h.scale (u 1)).neg
 
+/-- One coordinate of a generator acting on the three-component factor. -/
 def tri (T : A → ComplexInterval) (u : Fin 3 → RealCoefficient) (b : Fin 3) : ComplexInterval :=
   let h := (T (.inl (1, 0))).scale (cnat 2)
   let e := T (.inl (1, 1)); let f' := T (.inl (1, 2))
@@ -238,6 +256,7 @@ def tri (T : A → ComplexInterval) (u : Fin 3 → RealCoefficient) (b : Fin 3) 
 /-- Sgn defined by `if i = 0 then cnat 1 else cneg (cnat 1)`. -/
 def sgn (i : Fin 2) : RealCoefficient := if i = 0 then cnat 1 else cneg (cnat 1)
 
+/-- Apply the infinitesimal generator coefficients to all spinor coordinates. -/
 def acted (T : A → ComplexInterval) (v : W → RealCoefficient) : W → ComplexInterval
   | .inl (a, b, c) =>
       ((dbl T 0 (fun i => v (.inl (i, b, c))) a).add
@@ -248,6 +267,7 @@ def acted (T : A → ComplexInterval) (v : W → RealCoefficient) : W → Comple
        (tri T (fun i => v (.inr (a, i, d))) s)).add
        (((T (.inr ())).scale (sgn d)).scale (v (.inr (a, s, d))))
 
+/-- Enumerate the spinor coordinates, with the eight left coordinates first. -/
 def idx : W → Nat
   | .inl (a, b, c) => 4*a.val + 2*b.val + c.val
   | .inr (a, s, d) => 8 + 6*a.val + 2*s.val + d.val
@@ -257,28 +277,34 @@ def xr (w : W) : Form := .linear (idx w)
 /-- The value of `.linear (20 + idx w)`. -/
 def xi (w : W) : Form := .linear (20 + idx w)
 
+/-- Reverse each component index within the corresponding spinor summand. -/
 def opp : W → W
   | .inl (a, b, c) => .inl (1 - a, 1 - b, 1 - c)
   | .inr (a, s, d) => .inr (1 - a, 2 - s, 1 - d)
+/-- The sign of the conjugation map on a spinor coordinate. -/
 def js : W → RealCoefficient
   | .inl (a, b, c) => cmul (cmul (cneg (sgn a)) (sgn b)) (sgn c)
   | .inr (a, s, _) => cmul (cneg (sgn a)) (if s = 1 then cneg (cnat 1) else cnat 1)
 
+/-- Test whether a generator index belongs to the middle left factor. -/
 def isB : A → Bool
   | .inl (k, _) => k == 1
   | .inr _ => false
 
+/-- Evaluate the integral weight specified by four coefficients at a spinor coordinate. -/
 def ev (a b c d : Int) : W → Int
   | .inl (i, j, k) =>
       (if i = 0 then a else -a) + (if j = 0 then b else -b) + (if k = 0 then c else -c)
   | .inr (i, s, h) =>
       (if i = 0 then a else -a) + (if s = 0 then 2*b else if s = 1 then 0 else -(2*b)) +
       (if h = 0 then d else -d)
+/-- The grading weight of a spinor coordinate at the chosen center. -/
 def grade : Center → W → Int
   | .reg => ev 1 1 1 0
   | .plus => ev 0 1 0 (-1)
   | .minus => ev 0 1 0 1
 
+/-- The stabilizer weight of a spinor coordinate at the chosen center. -/
 def stab : Center → W → Int
   | .reg => ev 0 0 0 0
   | .plus => ev 1 0 1 (-1)
@@ -291,6 +317,7 @@ def tilt (s : Center) (w : W) : Int :=
   let n := (stab s w).natAbs
   if (grade s w).natAbs = 3 then n else -(n : Int)
 
+/-- Embed an integer as an optional dyadic coefficient. -/
 def cint : Int → RealCoefficient
   | .ofNat k => cnat k
   | .negSucc k => cneg (cnat (k + 1))
@@ -301,6 +328,7 @@ noncomputable section
 def sum₂ (u : Fin 2 → Form) : Form := (u 0).add (u 1)
 /-- Sum defined by `(u 0).add ((u 1).add (u 2))`. -/
 def sum₃ (u : Fin 3 → Form) : Form := (u 0).add ((u 1).add (u 2))
+/-- Sum quadratic forms over both summands of the spinor coordinate type. -/
 def sumW (u : W → Form) : Form :=
   (sum₂ fun i => sum₂ fun j => sum₂ fun k => u (.inl (i, j, k))).add
   (sum₂ fun i => sum₃ fun s => sum₂ fun h => u (.inr (i, s, h)))
@@ -330,12 +358,14 @@ def dnHalfSq (v : W → ComplexInterval) : Form :=
 
 /-- X sq defined by `(xr w).sq.add (xi w).sq`. -/
 def xSq (w : W) : Form := (xr w).sq.add (xi w).sq
+/-- The dyadic coefficient representing the reserve value fifteen quarters. -/
 def reserve : RealCoefficient := some ⟨4123168604160, 0, 0⟩ -- 15/4
 
 /-- Diagonal defined by `cadd (cint (2*(grade s w - 1) + 8*tilt s w)) (cneg reserve)`. -/
 def diagonal (s : Center) (w : W) : RealCoefficient :=
   cadd (cint (2*(grade s w - 1) + 8*tilt s w)) (cneg reserve)
 
+/-- The baseline quadratic certificate, including the infinitesimal-orbit penalties. -/
 def base (s : Center) : Form :=
   let dg := sumW fun w => (xSq w).smul (diagonal s w)
   let penalties := sumA fun j =>
@@ -344,6 +374,7 @@ def base (s : Center) : Form :=
       (((tangentSq v).smul (cnat 256)).add ((dnHalfSq v).smul (cnat 1024)))
   dg.add penalties
 
+/-- The quadratic certificate for the sharper estimate at the regular center. -/
 def sharp : Form :=
   let penalties := sumA fun j =>
     let v := acted (gen j) reg

@@ -80,7 +80,7 @@ open scoped LieCharts in
 /-- Filling respects and reflects equivalence. -/
 theorem GluingData.same_iff (h : GluingData g Q cap)
     {XD : Type} [Model X XD] [NormedAddCommGroup XD] [NormedSpace ℝ XD]
-    [RegularModel X ⊤] [Unparameterized X] [T2Space X] [LocallyCompactSpace X]
+    [RegularModel X ⊤] [Unparameterized X] [LocallyCompactSpace X]
     {EquationFiber : Type} [Model D EquationFiber] [NormedAddCommGroup EquationFiber]
       [NormedSpace ℝ EquationFiber]
     [RegularModel D ⊤] [Unparameterized D] [T2Space D] [LocallyCompactSpace D]

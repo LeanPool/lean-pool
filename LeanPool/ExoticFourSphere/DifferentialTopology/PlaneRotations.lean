@@ -63,7 +63,7 @@ lemma localize_circleMap {p : unitCircle → unitCircle} (c : Continuous p) {U :
    (fun _ w => w.2.elim))⟩
 
 /-- The determinant in one dimension is the image of the unit vector. -/
-lemma det_line {A:ℝ→L[ℝ] ℝ}:A.det = A 1:=by
+lemma det_line {A : ℝ→L[ℝ] ℝ}:A.det = A 1:=by
  have h:A.toLinearMap = A 1 • LinearMap.id:=LinearMap.ext fun v=>by
    nth_rw 1 [show v = v • (1 : ℝ) by simp]
    rw[map_smul]
@@ -71,8 +71,8 @@ lemma det_line {A:ℝ→L[ℝ] ℝ}:A.det = A 1:=by
  change LinearMap.det _ = _
  rw[h, LinearMap.det_smul]; simp
 
-lemma homotopic_identity_of_pos {B:X→(ℝ→L[ℝ] ℝ)}
-   (c : Continuous B) (i :∀ x, 0 < B x 1) : HomotopicOn B (fun _ => 1) univ (isomorphismLocus _ _)
+lemma homotopic_identity_of_pos {B : X→(ℝ →L[ℝ] ℝ)}
+   (c : Continuous B) (i : ∀ x, 0 < B x 1) : HomotopicOn B (fun _ => 1) univ (isomorphismLocus _ _)
      := by
  apply HomotopicOn.linspace c.continuousOn continuousOn_const; intro x _ t u
  apply iso_det.mpr
@@ -106,10 +106,10 @@ variable {E F : Type}
 The conjugate operator obtained by composing
 `M.toContinuousLinearMap ∘L (A ∘L M.symm.toContinuousLinearMap)`.
 -/
-def conjugateOperator (M:E≃L[ℝ] F)(A:E→L[ℝ] E) : F→L[ℝ] F:=
+def conjugateOperator (M : E≃L[ℝ] F) (A : E→L[ℝ] E) : F→L[ℝ] F:=
  M.toContinuousLinearMap ∘L (A ∘L M.symm.toContinuousLinearMap)
-variable {M:E≃L[ℝ] F}{A:E→L[ℝ] E}
-omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F]
+variable {M : E≃L[ℝ] F} {A : E→L[ℝ] E}
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
 lemma conjugateOperator_apply (u : F) : conjugateOperator M A u = M (A (M.symm u)) := rfl
 @[fun_prop] lemma cont_conjugateOperator : Continuous (conjugateOperator M)
@@ -124,8 +124,8 @@ lemma detSign_conjugateOperator : detSign (conjugateOperator M A) = detSign A :=
  rw[conjugateOperator, detSign_comm ContinuousLinearMap.isInvertible_equiv]
  congr 1; exact ContinuousLinearMap.ext fun _ => by simp
 
-lemma HomotopicOn.mirror {p q:X→E→L[ℝ] E}{K:Set X}
-    (h:HomotopicOn p q K (isomorphismLocus E E))(m:E≃L[ℝ] F):
+lemma HomotopicOn.mirror {p q : X→E→L[ℝ] E} {K : Set X}
+    (h : HomotopicOn p q K (isomorphismLocus E E))(m : E≃L[ℝ] F) :
    HomotopicOn (DifferentialTopology.conjugateOperator m ∘ p)
      (DifferentialTopology.conjugateOperator m ∘ q) K (isomorphismLocus F F) :=
  h.join cont_conjugateOperator.continuousOn fun _ w => conjugateOperator_invertible w
@@ -142,8 +142,9 @@ lemma primary_planeRotation {A:X→ℂ→L[ℝ] ℂ} {r:X→ℝ}
  have bi x : (B x).IsInvertible := iso_det.mpr (det_line.trans rfl ▸ ne_of_gt (b x))
  have h (x : X) (s : ℝ) : G x (s, 0) = (B x s, 0) := by
    have v : M 1 = (1, 0) := rfl
-   have h : M.symm (s, 0) = s • 1 := M.injective (by rw[M.apply_symm_apply, map_smul,
-     v]; ext <;>simp)
+   have h : M.symm (s, 0) = s • 1 := M.injective (by
+     rw [M.apply_symm_apply, map_smul, v]
+     ext <;> simp)
    unfold G
    rw[conjugateOperator_apply, h, map_smul, j, map_smul, map_smul, v]
    ext <;>simp[B, mul_comm]
@@ -164,7 +165,7 @@ lemma primary_planeRotation {A:X→ℂ→L[ℝ] ℂ} {r:X→ℝ}
  exact (f.mirror M.symm).congrNear
     (fun _ _ => conjugateOperator_symm.symm) (fun _ _ => conjugateOperator_one.symm)
 
-variable {A:X→ ℂ→L[ℝ] ℂ}
+variable {A : X→ ℂ →L[ℝ] ℂ}
 lemma homotopic_rotation_family (c : Continuous A) (a :∀ x, (A x).IsInvertible)
     (u :∀ x, detSign (A x) = 1) :
    ∃ p : X → unitCircle, Continuous p ∧ HomotopicOn A (planeRotation ∘ p) univ (isomorphismLocus
@@ -187,12 +188,12 @@ lemma homotopic_rotation_family (c : Continuous A) (a :∀ x, (A x).IsInvertible
     (fun _ _ => show planeRotation _ ∈ isomorphismLocus _ _ from planeRotation_invertible
       _)).composeLinearMap j).congrNear
        (fun x _ => ContinuousLinearMap.ext fun v => by
-         show A x v = (p x).val * ((p x).val⁻¹ * _)
+         change A x v = (p x).val * ((p x).val⁻¹ * _)
          rw [mul_inv_cancel_left₀ (unitSphere.ne _)]; rfl)
        (fun _ _ => rfl)⟩
 
-lemma planeRotation_loop {A:unitCircle→ ℂ→L[ℝ] ℂ}
-   (c : Continuous A) (a :∀ x, (A x).IsInvertible) (u : detSign (A 1) = 1)
+lemma planeRotation_loop {A : unitCircle → ℂ →L[ℝ] ℂ}
+   (c : Continuous A) (a : ∀ x, (A x).IsInvertible) (u : detSign (A 1) = 1)
    {U : Set unitCircle} (o : IsOpen U) (w : U.Nonempty) :
    ∃f:unitCircle→unitCircle, (∀x,SmoothAt f x) ∧ f =ᶠ[𝓝ˢ Uᶜ] (fun _=>1) ∧
      HomotopicOn A (planeRotation ∘ f) univ (isomorphismLocus _ _):=by

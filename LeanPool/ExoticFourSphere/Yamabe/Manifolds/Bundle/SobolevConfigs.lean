@@ -62,7 +62,7 @@ theorem MixedConfig.configFamilyAt (h : B.MixedConfig n m c z x)
 
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [HighOrder m] in
-theorem MixedConfigWithin.of_le {n' : ℕ∞} {m' : ℕ} [HighOrder m']
+theorem MixedConfigWithin.of_le {n' : ℕ∞} {m' : ℕ}
     (h : B.MixedConfigWithin n m c s z x) (hn : n' ≤ n) (hm : m' ≤ m) :
     B.MixedConfigWithin n' m' c s z x :=
   ⟨h.1.of_le hn hm, (h.2.of_le hn).lower hm⟩
