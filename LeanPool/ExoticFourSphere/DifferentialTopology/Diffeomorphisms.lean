@@ -32,13 +32,14 @@ variable {g : X → Y} {f : Z → X}
 lemma IsDiffeomorphism.diffeoOn (a : IsDiffeomorphism g) (K : Set X) : DiffeoOn g K :=
   ⟨fun _ _ => a.localDiffeoAt _, a.bijective.1.injOn⟩
 
-lemma IsDiffeomorphism.identity (X : Type)[TopologicalSpace X][SmoothRetract X] :
+lemma IsDiffeomorphism.identity (X : Type) [TopologicalSpace X] [SmoothRetract X] :
     IsDiffeomorphism (id : X → X) :=
  ⟨fun x => (InverseGerms.identity x).localDiffeoAt, bijective_id⟩
 
 lemma IsDiffeomorphism.isOpen (a : IsDiffeomorphism g) : IsOpenMap g :=
  isOpenMap_iff_nhds_le.2 (fun _ => le_map_iff.2 (fun _ => (a.localDiffeoAt _).image_mem_nhds))
-def IsDiffeomorphism.toHomeomorph (a:IsDiffeomorphism g) : X≃ₜY:=
+/-- A diffeomorphism as a homeomorphism between its domain and codomain. -/
+def IsDiffeomorphism.toHomeomorph (a : IsDiffeomorphism g) : X ≃ₜ Y :=
      Equiv.toHomeomorphOfContinuousOpen (Equiv.ofBijective g a.bijective)
        (continuous_iff_continuousAt.2 fun x => (a.localDiffeoAt x).smoothAt.continuousAt) a.isOpen
 
@@ -58,21 +59,22 @@ lemma IsDiffeomorphism.smoothAt (a : IsDiffeomorphism g) (x : X) : SmoothAt g x 
     (a.localDiffeoAt x).smoothAt
 lemma IsDiffeomorphism.cont (a : IsDiffeomorphism g) : Continuous g := a.toHomeomorph.continuous
 
-lemma IsDiffeomorphism.symm {g:X≃ₜY}(a:IsDiffeomorphism ⇑g):
-    IsDiffeomorphism ⇑g.symm:=a.flip g.left_inv
+lemma IsDiffeomorphism.symm {g : X ≃ₜ Y} (a : IsDiffeomorphism ⇑g) :
+    IsDiffeomorphism ⇑g.symm := a.flip g.left_inv
 
 lemma IsDiffeomorphism.join (a : IsDiffeomorphism f) (b : IsDiffeomorphism g) : IsDiffeomorphism
     (g ∘ f) :=
  ⟨fun _ => (a.localDiffeoAt _).join (b.localDiffeoAt _), b.bijective.comp a.bijective⟩
 
-lemma IsDiffeomorphism.trans {e:X≃ₜY}{d:Y≃ₜZ}(a:IsDiffeomorphism ⇑e)(b:IsDiffeomorphism ⇑d):
-    IsDiffeomorphism ⇑(e.trans d):=a.join b
+lemma IsDiffeomorphism.trans {e : X ≃ₜ Y} {d : Y ≃ₜ Z} (a : IsDiffeomorphism ⇑e)
+    (b : IsDiffeomorphism ⇑d) : IsDiffeomorphism ⇑(e.trans d) :=
+  a.join b
 
 lemma IsDiffeomorphism.prodMap (a : IsDiffeomorphism f) (b : IsDiffeomorphism g) :
     IsDiffeomorphism (Prod.map f g) :=
  ⟨fun _ => (a.localDiffeoAt _).prodMap (b.localDiffeoAt _), a.bijective.prodMap b.bijective⟩
 
-lemma IsDiffeomorphism.of_track {h : Z×X → Y} (a : IsDiffeomorphism (track h)) (z : Z) :
+lemma IsDiffeomorphism.of_track {h : Z × X → Y} (a : IsDiffeomorphism (track h)) (z : Z) :
     IsDiffeomorphism (fun x => h (z, x)) where
  localDiffeoAt x := (a.localDiffeoAt _).of_track
  bijective := by
@@ -82,10 +84,10 @@ lemma IsDiffeomorphism.of_track {h : Z×X → Y} (a : IsDiffeomorphism (track h)
    intro y; obtain ⟨⟨w, x⟩, e⟩ := a.bijective.2 (z, y)
    obtain ⟨rfl, q⟩ := Prod.mk.inj e; exact ⟨_, q⟩
 
-lemma IsDiffeomorphism.track {h : Z×X → Y} (b :∀ z, IsDiffeomorphism (fun x => h (z, x)))
-    (a :∀ x, SmoothAt h x) :
+lemma IsDiffeomorphism.track {h : Z × X → Y} (b : ∀ z, IsDiffeomorphism (fun x => h (z, x)))
+    (a : ∀ x, SmoothAt h x) :
     IsDiffeomorphism (track h) where
- localDiffeoAt _:=LocalDiffeoAt.track ((b _).localDiffeoAt _) (a _)
+ localDiffeoAt _ := LocalDiffeoAt.track ((b _).localDiffeoAt _) (a _)
  bijective := by
    constructor
    · rintro ⟨z, x⟩ ⟨w, y⟩ e; obtain ⟨rfl, q⟩ := Prod.mk.inj e; exact Prod.ext rfl ((b

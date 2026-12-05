@@ -264,6 +264,7 @@ def sourcePoint (x : p.graph) : U := ⟨x.val.1, p.mem_source x.prop⟩
 /-- Target point defined by `⟨x.val.2, p.mem_target x.prop⟩`. -/
 def targetPoint (x : p.graph) : V := ⟨x.val.2, p.mem_target x.prop⟩
 
+/-- The source equiv homeomorphism between the spaces in `p.graph ≃ₜ U`. -/
 def sourceEquiv [T2Space X] : p.graph ≃ₜ U := by
   letI := isCompact_iff_compactSpace.mp p.compact
   have f : IsEmbedding p.sourcePoint := ((continuous_fst.comp continuous_subtype_val).subtype_mk
@@ -274,6 +275,7 @@ def sourceEquiv [T2Space X] : p.graph ≃ₜ U := by
   exact f.toHomeomorphOfSurjective (by
     intro x; obtain ⟨y, b⟩ := p.source_iff.mpr x.prop; exact ⟨⟨(x.val, y), b⟩, rfl⟩)
 
+/-- The target equiv homeomorphism between the spaces in `p.graph ≃ₜ V`. -/
 def targetEquiv [T2Space Y] : p.graph ≃ₜ V := by
   letI := isCompact_iff_compactSpace.mp p.compact
   have f : IsEmbedding p.targetPoint := ((continuous_snd.comp continuous_subtype_val).subtype_mk

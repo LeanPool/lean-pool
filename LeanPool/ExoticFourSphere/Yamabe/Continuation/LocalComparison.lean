@@ -42,7 +42,7 @@ public theorem cohomologyEquiv_in_box {q : Y → B} {U : Set B} {d : D → X} {r
 end
 
 section descent
-variable (f : C(X,Y)) (q : C(Y,B))
+variable (f : C(X, Y)) (q : C(Y, B))
 
 private def part (U : Set B) :
     C(↥(q.comp f ⁻¹' U), ↥(q ⁻¹' U)) :=
@@ -152,7 +152,6 @@ public theorem acyclic_prod (X Y : Type) [TopologicalSpace X] [TopologicalSpace 
   intro x U ho h
   obtain ⟨V,⟨hv,hc⟩,hs⟩ := (contractible_basis x).mem_iff.mp (ho.mem_nhds h)
   refine ⟨V,hv,hs,?_⟩
-
   have dd : BundleChart (D := V × Y) (Prod.fst : X × Y → X) V (Prod.map Subtype.val id) :=
     ⟨IsEmbedding.subtypeVal.prodMap .id, by
       apply Subset.antisymm

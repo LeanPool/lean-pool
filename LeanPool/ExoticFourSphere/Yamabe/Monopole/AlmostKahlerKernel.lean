@@ -37,6 +37,7 @@ def proj : ℍ →ₗ[ℝ] ℝ × ℂ where
 theorem proj_def (q : ℍ) :
     proj q = (q.imI, q.imJ - I * q.imK) := rfl
 
+/-- The response linear map of type `ImaginaryQuaternion →ₗ[ℝ] ℝ × ℂ`. -/
 def response (x y : E4) : ImaginaryQuaternion →ₗ[ℝ] ℝ × ℂ where
   toFun t := proj (star (quat x) * quat y * ImaginaryQuaternion.quat t -
     ImaginaryQuaternion.quat t * (star (quat x) * quat y))
@@ -47,6 +48,7 @@ theorem response_def (x y : E4) (t : ImaginaryQuaternion) :
     response x y t = proj (star (quat x) * quat y * ImaginaryQuaternion.quat t -
       ImaginaryQuaternion.quat t * (star (quat x) * quat y)) := rfl
 
+/-- The triangle continuous linear map of type `(E4 →L[ℝ] ImaginaryQuaternion) →ₗ[ℝ] ℝ × ℂ`. -/
 def triangle (x y z : E4) : (E4 →L[ℝ] ImaginaryQuaternion) →ₗ[ℝ] ℝ × ℂ where
   toFun T := response y z (T x) + response z x (T y) + response x y (T z)
   map_add' := by intros; simp only [add_apply, map_add]; abel

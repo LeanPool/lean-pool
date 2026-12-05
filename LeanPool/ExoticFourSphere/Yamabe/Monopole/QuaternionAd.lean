@@ -33,6 +33,7 @@ theorem re_mul_comm (q r : ℍ) : (q*r).re = (r*q).re := by simp [mul_comm]
 theorem re_conjugate : ((g : ℍ) * q * star (g : ℍ)).re = q.re := by
   rw [re_mul_comm, ← mul_assoc, star_mul_self, one_mul]
 
+/-- The ad l linear map of type `ImaginaryQuaternion →ₗ[ℝ] ImaginaryQuaternion`. -/
 def adL (g : Sp1) : ImaginaryQuaternion →ₗ[ℝ] ImaginaryQuaternion where
   toFun v := ImaginaryQuaternion.im ((g : ℍ) * ImaginaryQuaternion.quat v * star (g : ℍ))
   map_add' := by intros; simp [mul_add, add_mul]

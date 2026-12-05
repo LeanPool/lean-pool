@@ -26,6 +26,7 @@ namespace Yamabe.Manifolds.Velocity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- The stretch continuous map of type `C(I, E)`. -/
 @[expose] def stretch (v : ℝ → E) (a b : ℝ) : C(I, E) :=
   toContinuousMap fun t => (b - a) • v (AffineMap.lineMap a b (t : ℝ))
 

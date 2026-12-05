@@ -63,6 +63,7 @@ namespace BlockPoint
 instance : TopologicalSpace BlockPoint :=
   TopologicalSpace.induced tagged inferInstance
 
+/-- The homeomorphism between the spaces in `BlockPoint ≃ₜ Bool × Pants × Pants`. -/
 @[expose] def homeomorph : BlockPoint ≃ₜ Bool × Pants × Pants :=
   tagged.toHomeomorphOfIsInducing ⟨rfl⟩
 
@@ -132,15 +133,19 @@ def sectorGet (s : Sector) (z : BlockPoint) : CornerCoord :=
 
 /-! ### Faces -/
 
+/-- The first face subset of `BlockPoint`. -/
 def firstFace (e : Seam) : Set BlockPoint :=
   firstMap e '' {x | x.1.1 = 0 ∧ x.2 ∈ Pants.core}
 
+/-- The second face subset of `BlockPoint`. -/
 def secondFace (e : Seam) : Set BlockPoint :=
   secondMap e '' {x | x.1.1 = 0 ∧ x.2 ∈ Pants.core}
 
+/-- The first single subset of `BlockPoint`. -/
 def firstSingle (e : Seam) : Set BlockPoint :=
   firstMap e '' {x | x.1.1 = 0 ∧ x.2 ∈ interior Pants.core}
 
+/-- The second single subset of `BlockPoint`. -/
 def secondSingle (e : Seam) : Set BlockPoint :=
   secondMap e '' {x | x.1.1 = 0 ∧ x.2 ∈ interior Pants.core}
 

@@ -70,6 +70,7 @@ variable (k)
 def universalPrism (n) := (SimplexInterpolation.prod cylinder (standard n)).realize.f
   ((tupleHomotopy k (Δ n)).l (Tuple.generator vertex))
 variable {k}
+/-- The prism linear map of type `ChainGroup k X n →ₗ[k] ChainGroup k (I × X) (n + 1)`. -/
 def prism (n : ℕ) : ChainGroup k X n →ₗ[k] ChainGroup k (I × X) (n + 1) :=
     linearExtension (fun x => (mapChains (cylinderMap x)).f (universalPrism k n))
 lemma prism_basis (x : Simplex X n) : prism n (basis x) = (mapChains (cylinderMap x)).f

@@ -160,6 +160,7 @@ def half (v : Cyl → AmbientCapPoint) (z : Cyl) : UnitAddCircle :=
 def outerRot (v : Cyl → AmbientCapPoint) : Cyl → SO4 :=
   swivel ∘ half v
 
+/-- The outer mat continuous linear map of type `Cyl → E4 →L[ℝ] E4`. -/
 def outerMat (v : Cyl → AmbientCapPoint) : Cyl → E4 →L[ℝ] E4 :=
   SO4.mat ∘ outerRot v
 

@@ -100,6 +100,7 @@ theorem NearbySliceHolonomy.of_periodic
     rw [hk, Pi.single_eq_of_ne (by decide), zpow_zero, one_mul] at h₂
     rwa [← dist_mul_left k, ← dist_mul_right _ _ k⁻¹, mul_one, mul_inv_cancel]
 
+/-- Data for holonomy bounds consisting of `repeatA`, `strip`. -/
 structure HolonomyBounds (K : ℝ) (θ : Solder DiskBundle E4) (d : DiskBundle → ℝ)
     (H : CapHolonomy) : Prop where
   repeatA (n : ℤ) :

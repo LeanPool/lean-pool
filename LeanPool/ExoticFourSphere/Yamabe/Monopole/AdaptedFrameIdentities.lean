@@ -58,6 +58,7 @@ structure Certificate (k : Calibration.Coefficients) (t H : ℝ) (a : X → Twis
 
 /-! ## Scalar estimate -/
 
+/-- Data for scalar consisting of `secondary`. -/
 structure Scalar (k : Calibration.Coefficients) (t K C h : ℝ) (b : Calibration.WedgeCoefficients)
     (v : Spinor) (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra) : Prop where
   primary (err : ℝ) (he : Error C K t ‖b‖ (Spinor.distRegularOrbit v) err) :

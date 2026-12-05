@@ -35,6 +35,7 @@ lemma mem_cycles_iff (n) (x : (prodComplex A B).M n) : x ∈
 def low : ChainMap (prodComplex A B) A := ⟨fun n => LinearMap.fst R (A.M n) (B.M n), fun _ _ => rfl⟩
 def high : ChainMap (prodComplex A B) B := ⟨fun n => LinearMap.snd R (A.M n) (B.M n), fun _ _ =>
   rfl⟩
+/-- The homology prod linear equivalence `(prodComplex A B).H n ≃ₗ[R] A.H n × B.H n`. -/
 def homologyProdEquiv (n) : (prodComplex A B).H n ≃ₗ[R] A.H n × B.H n :=
     LinearEquiv.ofBijective (((low A B).homologyMap n).prod ((high A B).homologyMap n)) (by
  constructor
@@ -145,6 +146,10 @@ The small chain equiv is `(coverComplex R U V).inclusion.homologyEquiv (quasi_un
 -/
 def smallChainEquiv (n) : (coverComplex R U V).complex.H n ≃ₗ[R] Homology R X n :=
     (coverComplex R U V).inclusion.homologyEquiv (quasi_un R p q c) n
+/--
+The disjoint union linear equivalence
+`(Homology R (↥U) n × Homology R (↥V) n) ≃ₗ[R] Homology R X n`.
+-/
 def disjointUnionEquiv (n) : (Homology R (↥U) n × Homology R (↥V) n) ≃ₗ[R] Homology R X n :=
    ((LinearEquiv.prodCongr (homologyEquiv_subspace R (U := U) n) (homologyEquiv_subspace R (U :=
      V) n)).trans ((homologyProdEquiv (subcomplexOf R U).complex (subcomplexOf R V).complex

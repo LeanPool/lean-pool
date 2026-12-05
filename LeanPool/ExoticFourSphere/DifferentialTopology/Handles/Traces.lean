@@ -18,6 +18,10 @@ open Set Function Filter Topology TopologicalSpace
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/--
+Data for compact cospan consisting of `carrier`, `left`, `right`, `leftInjection`,
+`rightInjection`.
+-/
 structure CompactCospan (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] where
   /-- Carrier of `CompactCospan`, of type `CompactHausdorff`. -/
   carrier : CompactHausdorff

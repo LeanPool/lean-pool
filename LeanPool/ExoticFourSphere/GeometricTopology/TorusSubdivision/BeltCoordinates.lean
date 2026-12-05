@@ -40,6 +40,10 @@ abbrev CompactifiedSpace := OnePoint PlaneProduct
 abbrev circlePoint (x : SquareBoundary) := x.val.val
 @[simp] theorem norm_ring (x : SquareBoundary) : ‖circlePoint x‖= 1 := x.prop
 
+/--
+The boundary equiv sphere homeomorphism between the spaces in
+`SquareBoundary ≃ₜ Metric.sphere (0:Plane) 1`.
+-/
 def boundaryEquivSphere : SquareBoundary ≃ₜ Metric.sphere (0:Plane) 1 where
   toFun x := ⟨circlePoint x, mem_sphere_zero_iff_norm.mpr x.prop⟩
   invFun x := ⟨⟨x.val, sphere_subset_closedBall x.prop⟩, mem_sphere_zero_iff_norm.mp x.prop⟩
@@ -144,6 +148,7 @@ theorem minus_open {X : Type*} [TopologicalSpace X] {A B : Set X} (h : IsPreconn
   exact Or.inr (i y x (union_comm u w ▸ a) (by rw [inter_comm w u]; exact d) k)
 
 -- thickenings of knot regions for one band.
+/-- Data for torus chart consisting of `e`, `embeds`. -/
 structure TorusChart where
   /-- E of `TorusChart`, of type `OpenSolidTorus → OpenSolidTorus`. -/
   e : OpenSolidTorus → OpenSolidTorus

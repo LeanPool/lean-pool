@@ -82,6 +82,7 @@ section
 -- face extension along p. If demand target fixed, require solved NullHomotopicRelBoundary and
 -- *all face-ends x*.
 variable (r : BasedSimplex x n)
+/-- The terminal slice continuous map of type `C(DomainSimplex n, X)`. -/
 def terminalSlice (F : C(I× DomainSimplex n, X)) : C(DomainSimplex n, X) :=
     F.comp (ContinuousMap.prodMk (.const _ 1) (.id _))
 theorem extend_boundary_homotopy (d : SingularSimplex X n) (L : C(I×(boundary n), X))

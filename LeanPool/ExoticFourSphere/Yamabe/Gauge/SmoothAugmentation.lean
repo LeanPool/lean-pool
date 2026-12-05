@@ -169,7 +169,7 @@ theorem full_augmentedOperator {u : Configuration X} {x : X}
     rw [push_ga_joinedConnection (θ := θ)] at h
     exact h
   · exact AntiSelfDual.operatorWithin_snd θ SpinGaugeGroup.rot SpinGaugeGroup.adGauge B
-    (joinedConnection B θ A)
+      (joinedConnection B θ A)
       (fun y => (domainIdentification θ y (u y)).1) Set.univ x
 
 end
@@ -285,9 +285,9 @@ theorem isOp_orbitDerivative :
         Bundle.SmoothConnectionWithin.covariantDerivativeWithin (n :=
           ⊤) (h x) (Set.mem_univ x) uniqueDiffOnLeaves_univ (hB.gaugeAlgebraBundle x) hv
     · exact fun hv hw => Bundle.covariantDerivativeWithin_add (Set.mem_univ _)
-      uniqueDiffOnLeaves_univ hv hw
+        uniqueDiffOnLeaves_univ hv hw
     · exact fun hf hv => Bundle.covariantDerivativeWithin_smul (Set.mem_univ _)
-      uniqueDiffOnLeaves_univ (hB.gaugeAlgebraBundle _).1 hf hv
+        uniqueDiffOnLeaves_univ (hB.gaugeAlgebraBundle _).1 hf hv
   exact hd.negative.pair (firstOrder_zero (Q := B.positiveSpinors))
 
 end

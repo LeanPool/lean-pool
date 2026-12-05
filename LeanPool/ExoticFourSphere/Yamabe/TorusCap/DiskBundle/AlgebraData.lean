@@ -20,6 +20,7 @@ namespace Yamabe.TorusCap
 open Monopole Manifolds
 open scoped Real ComplexConjugate
 
+/-- The first plane generator continuous linear map of type `E4 →L[ℝ] E4`. -/
 def firstPlaneGenerator : E4 →L[ℝ] E4 :=
   LinearMap.toContinuousLinearMap {
     toFun v := E4.mk (-v 1) (v 0) 0 0
@@ -100,6 +101,10 @@ structure DiskBundle.ProfileBounds : Prop where
   continuous_gauss (p) : Continuous (gauss p)
   deriv2_profile (p r) : deriv (deriv (profile p)) r = -gauss p r * profile p r
 
+/--
+Data for determinant identities consisting of `det_coframeMap`, `det_coreFrame`,
+`det_coreFrame_pos`.
+-/
 structure DiskBundle.DeterminantIdentities : Prop where
   det_coframeMap (d : Radial) (w) : ((d.coframeMap w) ∘L std.symm).det = d.det (radius w)
   invertible_coframeMap (d : Radial) (w) (h : d.det (radius w) ≠ 0) :
@@ -110,6 +115,7 @@ structure DiskBundle.DeterminantIdentities : Prop where
   det_coreFrame_pos (p) : 0 < (coreFrame p).det
   det_cigar (p) {r} (hr : 0 ≤ r) : 0 < (cigar p r).det r
 
+/-- Data for coordinate identities consisting of `rd_polar`, `arg_polar`, `solder_flat`. -/
 structure CoordinateIdentities :
     Prop extends DiskBundle.RotationIdentities, DiskBundle.ProfileBounds,
       DiskBundle.DeterminantIdentities where

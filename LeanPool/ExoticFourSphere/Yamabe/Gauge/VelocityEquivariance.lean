@@ -33,6 +33,7 @@ namespace SmoothRepresentation
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (σ : SmoothRepresentation G F)
 
+/-- The operator continuous linear map of type `SmoothRepresentation G (E →L[ℝ] F)`. -/
 def operator : SmoothRepresentation G (E →L[ℝ] F) where
   lin := ρ.lin.arrowGL σ.lin
 

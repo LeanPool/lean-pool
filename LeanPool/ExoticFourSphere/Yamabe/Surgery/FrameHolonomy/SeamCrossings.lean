@@ -229,6 +229,10 @@ def drift (e : Seam) (j : Fin 3) (q : ℝ) : ℝ :=
 def destBase (e : Seam) (j : Fin 3) (q b : ℝ) : ℝ :=
   e.sign * b + drift e j q
 
+/--
+Data for signs consisting of `alpha_continuous`, `drift_continuous`, `drift_zero`,
+`fiber_launch`, `base_launch`, `iso_launch`.
+-/
 structure Signs : Prop where
   alpha_continuous (e : Seam) : ContinuousOn e.alphaLift (thick rotHi)
   drift_continuous (e j) : Continuous (drift e j)
@@ -271,6 +275,7 @@ namespace QuotientMaps
 
 variable (R : QuotientMaps X)
 
+/-- The zone subset of `(Pair)`. -/
 def zone (b : Bool) : Set (Pair) :=
   core ×ˢ core ∩ R.proj b ⁻¹' R.S
 
@@ -284,6 +289,7 @@ theorem flat (hA : Flat A R.S) (b : Bool) :
 
 end QuotientMaps
 
+/-- Data for block sections consisting of `sections`. -/
 structure BlockSections (R : QuotientMaps X) (A : X → X → G) where
   /--
   The sections of `BlockSections`, with type
@@ -507,6 +513,7 @@ namespace QuotientMaps
 
 variable (R : QuotientMaps X)
 
+/-- The corridor subset of `(ℝ × ℝ)`. -/
 def corridor (e : Seam) (j : Fin 3) (a : ℝ) : Set (ℝ × ℝ) :=
   {x | x ∈ ribbon ∧ Allowed e j x.1 x.2 ∧
     R.proj e.block (source e a (cuffL j x)) ∈ R.S}

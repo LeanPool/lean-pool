@@ -31,7 +31,7 @@ structure Displaceable (U K : Set E) : Prop where
     ∀ W : Set E, IsOpen W → t ⊆ W → ∃ q : SmoothHomeomorph E, q.SupportedIn V ∧ MapsTo q K W
 
 omit [Nontrivial E] in
-lemma supported_conjugate (q m : SmoothHomeomorph E) (d : m.SupportedIn ((q : E → E)⁻¹' V)) :
+lemma supported_conjugate (q m : SmoothHomeomorph E) (d : m.SupportedIn ((q : E → E) ⁻¹' V)) :
     ((q.inverse.compose m).compose q).SupportedIn V := by
  obtain ⟨k, s, c, D⟩ := d
  refine ⟨_, image_subset_iff.mpr s, c.image q.homeomorph.continuous, fun x v =>?_⟩

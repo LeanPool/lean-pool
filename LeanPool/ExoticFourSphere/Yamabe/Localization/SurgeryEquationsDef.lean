@@ -24,6 +24,10 @@ open Manifolds Monopole
 open scoped Yamabe.NormedInstances
 open TorusCap
 
+/--
+Data for surgery family consisting of `q₂`, `fam`, `associatedEquation`, `surgery`, `cap`,
+`synth₂`.
+-/
 structure SurgeryFamily (s : CountTransfer) (g : InitialCapMatching s.toPairedFillings)
     (bE : HybridGeometry s.exterior) (b₃ : HybridGeometry (s.filling .new)) (B : ℝ) (t : ℝ →
       ℝ) where

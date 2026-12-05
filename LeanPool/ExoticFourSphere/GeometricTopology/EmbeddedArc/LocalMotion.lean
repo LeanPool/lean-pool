@@ -24,6 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [Nontrivial E] {f : ℝ → E} {U L Z : Set E} {P : Set ℝ}
 
 -- Fixed positions
+/-- The fixed locus subset of `parameterPlane`. -/
 abbrev fixedLocus (P : Set ℝ) : Set parameterPlane :=
     {0} ×ˢ parameterInterval ∪ parameterInterval ×ˢ P
 omit [Nontrivial E] [FiniteDimensional ℝ E] in
@@ -95,7 +96,8 @@ theorem smooth_run (p : SmoothArc f) {F : parameterPlane → E} (n : 3 < finrank
     (fun _ _ => SmoothNear.of (show ContDiff ℝ ∞ _ from (ArcPerturbation.smooth_perturb h W r
       : ContDiff ℝ ∞ (uncurry g)))) (isCompact_Icc.inter_right O.isClosed_compl) inter_subset_left d
     (fun x a y e => ⟨h'.1 (show (x, y) ∈ parameterSquare from ⟨a, e.1⟩), by
-      by_cases t : (x, y) ∈ support z; exact (m' _ t).1
+      by_cases t : (x, y) ∈ support z
+      · exact (m' _ t).1
       rw [(agree x y t).1]; exact fL (show y ∈ parameterInterval \ P from ⟨e.1, fun p =>
         e.2 (D p)⟩)⟩)
     (fun x d t e => (agree _ _ ((z0 _).2 (subset_closure (Z' (show (x, t) ∈ _ from ⟨A d,

@@ -54,9 +54,11 @@ def mk' {e : ℝ} (a : ℝ) (y : V) (p : e*a>0 ∨ y ≠ x) : Side x e :=
    replace h : (a, y) = (0, x) := h
    rw [Prod.mk.injEq] at h; rcases p with u|u; simp [h.1] at u; exact u h.2⟩, p⟩
 variable (x)
+/-- The projection continuous map of type `C(Side x e, V)`. -/
 def projection (e : ℝ) : C(Side x e, V) :=
     ⟨fun z => z.val.val.2, (continuous_subtype_val.comp continuous_subtype_val).snd⟩
 variable {e : ℝ} (h : 0 < e*e)
+/-- The constant section continuous map of type `C(V, Side x e)`. -/
 def constantSection : C(V, Side x e) where
  toFun y := mk' e y (Or.inl h)
  continuous_toFun := by
@@ -98,6 +100,9 @@ omit [TopologicalSpace V] in
 lemma mem_overlap {y : PuncturedProduct x} : y ∈ Side x 1 ∩ Side x (-1) ↔ y.val.2 ≠ x := by
  change ( _ ∨ y.val.2 ≠ x) ∧ (_ ∨ y.val.2 ≠ x) ↔ _; rw [← and_or_right]; simp; grind
 
+/--
+The overlap homeomorphism between the spaces in `(↥(Side x 1 ∩ Side x (-1))) ≃ₜ ℝ × Punct x`.
+-/
 def overlapHomeomorph : (↥(Side x 1 ∩ Side x (-1))) ≃ₜ ℝ × Punct x where
  toFun w := (w.val.val.1, ⟨w.val.val.2, (mem_overlap x).mp w.2⟩)
  invFun w := by
@@ -119,6 +124,10 @@ namespace Suspension
 /-- Abbreviation for `Fin n → ℝ`. -/
 abbrev EuclideanSpaceModel (n : ℕ) := Fin n → ℝ
 
+/--
+The split coordinates homeomorphism between the spaces in
+`EuclideanSpaceModel (n + 1) ≃ₜ ℝ × EuclideanSpaceModel n`.
+-/
 def splitCoordinates : EuclideanSpaceModel (n + 1) ≃ₜ ℝ × EuclideanSpaceModel n where
  toFun z := (z 0, z ∘ Fin.succ)
  invFun z := Fin.cons z.1 z.2
@@ -130,6 +139,7 @@ def splitCoordinates : EuclideanSpaceModel (n + 1) ≃ₜ ℝ × EuclideanSpaceM
    simpa [Function.comp_def] using (continuous_apply i).comp (continuous_snd (X := ℝ) (Y :=
      EuclideanSpaceModel n))) i)
 
+/-- The punctured homeomorphism between the spaces in `Punct x≃ₜ Punct y`. -/
 def puncturedHomeomorph {W : Type*} [TopologicalSpace W] (h : V ≃ₜ W) {x : V} {y : W}
     (w : h x = y) : Punct x≃ₜ Punct y :=
  Homeomorph.subtype h (fun i => by subst y; exact (not_congr h.injective.eq_iff).symm)

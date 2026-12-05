@@ -48,8 +48,8 @@ variable {X E : Type}
 include ht in
 omit [Domain X] [CompactSpace X] in
 private lemma usable_coord {D : Type} [Model X D]
-    [NormedAddCommGroup D] [NormedSpace ℝ D] [FiniteDimensional ℝ D]
-    [Unparameterized X] [RegularModel X ⊤] {x : X} (hx : x ∈ t.range) :
+    [NormedAddCommGroup D] [NormedSpace ℝ D]
+ [RegularModel X ⊤] {x : X} (hx : x ∈ t.range) :
     SmoothAt ⊤ (periodize ∘ t.inv) x ∧ Function.Bijective (diff (periodize ∘ t.inv) x) := by
   have hi : Function.Bijective (diff t.inv x) := (ht.invertible_inv hx).bijective
   have hs := ht.smoothAt_inv hx

@@ -50,7 +50,7 @@ lemma shift : SmoothArc (g ∘ f) where
     (EmbeddingLike.map_ne_zero_iff (f := A)).mpr (p.deriv_ne_zero x k)
  injective := g.homeomorph.injective.comp_injOn p.injective
 
-theorem local_leftInverse [FiniteDimensional ℝ E] {x : ℝ} (u : x ∈ parameterInterval) :
+theorem local_leftInverse {x : ℝ} (u : x ∈ parameterInterval) :
     ∃ q : E→ℝ, SmoothNear q (f x) ∧ q =ᶠ[𝓝[arcImage f] (f x)] invFunOn f parameterInterval := by
  have z := p.smoothNear x u; let v := deriv f x
  obtain ⟨L,-, i⟩ := exists_dual_vector ℝ v (norm_ne_zero_iff.mpr (p.deriv_ne_zero x u));

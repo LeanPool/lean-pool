@@ -41,12 +41,14 @@ instance : FiniteDimensional ℝ AuxiliaryFiber :=
 
 instance : CompleteSpace AuxiliaryFiber := by infer_instance
 
+/-- The linear equivalence `AuxiliaryFiber ≃L[ℝ] (GaugeAlgebra × Spinor)`. -/
 def equiv : AuxiliaryFiber ≃L[ℝ] (GaugeAlgebra × Spinor) :=
   WithLp.prodContinuousLinearEquiv 2 ℝ GaugeAlgebra Spinor
 
 def ad : AuxiliaryFiber →L[ℝ] GaugeAlgebra :=
   ContinuousLinearMap.fst .. |>.comp equiv.toContinuousLinearMap
 
+/-- The pos continuous linear map of type `AuxiliaryFiber →L[ℝ] Spinor`. -/
 def pos : AuxiliaryFiber →L[ℝ] Spinor :=
   ContinuousLinearMap.snd .. |>.comp equiv.toContinuousLinearMap
 
@@ -121,6 +123,7 @@ instance : CompleteSpace (ProbeTuple ι) := by infer_instance
 
 @[simp] theorem smul_apply (r : ℝ) (v : ProbeTuple ι) (i : ι) : (r • v) i = r • v i := by rfl
 
+/-- The linear equivalence `ProbeTuple ι ≃L[ℝ] (ι → AuxiliaryFiber)`. -/
 def equiv : ProbeTuple ι ≃L[ℝ] (ι → AuxiliaryFiber) :=
   PiLp.continuousLinearEquiv 2 ℝ _
 
@@ -128,6 +131,7 @@ def equiv : ProbeTuple ι ≃L[ℝ] (ι → AuxiliaryFiber) :=
 
 @[simp] theorem equiv_symm_apply (u : ι → AuxiliaryFiber) : equiv.symm u = mk u := by rfl
 
+/-- The proj continuous linear map of type `ProbeTuple ι →L[ℝ] AuxiliaryFiber`. -/
 def proj (i : ι) : ProbeTuple ι →L[ℝ] AuxiliaryFiber :=
   PiLp.proj 2 _ i
 
@@ -167,6 +171,7 @@ def manyRep (ι : Type) [Fintype ι] : SpinGaugeGroup →G (ProbeTuple ι ≃L[�
 (Same type as output fields but different representation.) -/
 abbrev InputFiber := DualityComponents GaugeAlgebra × Spinor
 
+/-- The in rep linear equivalence `SpinGaugeGroup →G (InputFiber ≃L[ℝ] InputFiber)`. -/
 abbrev inRep : SpinGaugeGroup →G (InputFiber ≃L[ℝ] InputFiber) :=
     SpinGaugeGroup.selfDual.prodGL SpinGaugeGroup.pos
 

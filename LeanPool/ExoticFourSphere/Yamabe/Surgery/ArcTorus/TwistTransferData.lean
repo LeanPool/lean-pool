@@ -40,12 +40,14 @@ def zone (w S R : ℝ) : Set Coord :=
 def base (L : ℝ) (z : Coord) : CalibrationClass (TangentFiber Coord) :=
   ((ProductGeometry.hyper L z.1.1).prod (ProductGeometry.cusp z.2.1)).forgetSign
 
+/-- Data for band consisting of `reg`, `vol`, `model`. -/
 structure Band (w S R L : ℝ) (e : Coord → X) (A : ℝ → X → CalibrationClass (TangentFiber X)) :
     Prop where
   reg (D : ℝ) (x : X) : CalibrationClass.RegularAt A D x
   vol (D : ℝ) (x : X) : (A D x).volume ≠ 0
   model (D : ℝ) : EqOn (CalibrationClass.pullField e (A D)) (base L) (zone w S R)
 
+/-- Data for transfer consisting of `reg`, `vol`. -/
 structure Transfer (w S R C η : ℝ) (e : Coord → X) (j : X ≃ Y)
     (A : ℝ → X → CalibrationClass (TangentFiber X)) (B : ℝ → Y → CalibrationClass (TangentFiber Y))
     (i : X ≃ Y) (W : Set X) : Prop where

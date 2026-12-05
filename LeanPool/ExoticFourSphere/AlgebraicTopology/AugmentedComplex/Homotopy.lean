@@ -25,6 +25,7 @@ variable {A : AugmentedComplex.{u, v} k} {B : AugmentedComplex.{u, w} k} {C
   : AugmentedComplex.{u, w'} k}
 variable {n : ℕ} {f g h : Hom A B}
 
+/-- Data for chain homotopy consisting of `l`, `homotopy_zero`, `homotopy_succ`. -/
 structure ChainHomotopy (f g : Hom A B) where
   /-- L in the form `∀ {n}, A.M n →ₗ[k] B.M (n + 1)`. -/
   l : ∀ {n}, A.M n →ₗ[k] B.M (n + 1)

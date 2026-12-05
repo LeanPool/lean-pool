@@ -27,6 +27,7 @@ open scoped ComplexConjugate
 
 variable {κ : ℂ}
 
+/-- The anti linear equivalence `ℂ ≃L[ℝ] ℂ`. -/
 def anti (hκ : κ ≠ 0) : ℂ ≃L[ℝ] ℂ :=
   ((ContinuousLinearEquiv.unitsEquivAut ℂ (Units.mk0 κ hκ)).restrictScalars ℝ).trans
     (Complex.conjCLE.trans (ContinuousLinearEquiv.neg ℝ))
@@ -103,6 +104,7 @@ theorem smoothWithinAt_continuous : Continuous (smoothWithinAt (Y := Y) j) := by
   · exact continuous_snd
   · exact (continuous_apply i).comp continuous_fst.snd
 
+/-- The swap linear equivalence `Target Y n ≃L[ℝ] Target Y n`. -/
 def swap : Target Y n ≃L[ℝ] Target Y n where
   toFun := smoothWithinAt j
   invFun := smoothWithinAt j

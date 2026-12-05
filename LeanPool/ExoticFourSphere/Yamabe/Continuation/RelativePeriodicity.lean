@@ -234,6 +234,7 @@ structure DiscreteCopy (X : Type) where
 instance (Z : Type) : TopologicalSpace (DiscreteCopy Z) := ⊥
 instance (Z : Type) : DiscreteTopology (DiscreteCopy Z) := ⟨rfl⟩
 
+/-- The coarse continuous map of type `C(DiscreteCopy X,X)`. -/
 def coarse (X : Type) [TopologicalSpace X] : C(DiscreteCopy X,X) :=
   ⟨DiscreteCopy.val,continuous_of_discreteTopology⟩
 
@@ -244,9 +245,11 @@ def piece (U : Opens (DiscreteCopy X)) : Set E := {x | DiscreteCopy.mk (p x) ∈
 /-- Abbreviation for `piece (.id X) U`. -/
 abbrev baseSet (U : Opens (DiscreteCopy X)) : Set X := piece (.id X) U
 
+/-- The incl continuous map of type `C(piece p V,piece p U)`. -/
 def incl (e : V ≤ U) : C(piece p V,piece p U) :=
   ⟨fun x => ⟨x,e x.property⟩,continuous_subtype_val.subtype_mk _⟩
 
+/-- The restrict continuous map of type `C(piece p U,baseSet U)`. -/
 def restrict (U : Opens (DiscreteCopy X)) : C(piece p U,baseSet U) :=
   ⟨fun x => ⟨p x,x.property⟩,(p.continuous.comp continuous_subtype_val).subtype_mk _⟩
 
@@ -255,6 +258,7 @@ theorem restrict_surjective (hp : Surjective p) (U) : Surjective (restrict p U) 
   obtain ⟨y,rfl⟩ := hp x
   exact ⟨⟨y,hx⟩,rfl⟩
 
+/-- The top homeo homeomorphism between the spaces in `(piece p ⊤) ≃ₜ E`. -/
 def topHomeo : (piece p ⊤) ≃ₜ E where
   toFun := Subtype.val
   invFun y := ⟨y,trivial⟩

@@ -50,6 +50,7 @@ theorem invert' : normPreservingMap f.symm (normPreservingMap f x) = x := by
  rw [normPreservingMap, norm_cast', b, norm_smul_of_nonneg (by positivity : 0 ≤ ‖x‖/‖f x‖),
    smul_smul]
  field_simp; simp
+/-- The radial homeomorphism between the spaces in `E≃ₜ F`. -/
 def radialHomeomorph : E≃ₜ F :=
     ⟨⟨normPreservingMap f,normPreservingMap f.symm,invert' f,invert' f.symm⟩,continuous_cast
       f,continuous_cast _⟩
@@ -82,6 +83,7 @@ lemma isOpenEmbedding_compactify : IsOpenEmbedding compactify :=
 
 abbrev unitDirection (x : SquareBoundary) : UnitCircle :=
     ⟨squareHomeomorph.symm (circlePoint x), mem_sphere_zero_iff_norm.mpr (by simp)⟩
+/-- The circle equiv homeomorphism between the spaces in `SquareBoundary≃ₜ UnitCircle`. -/
 def circleEquiv : SquareBoundary≃ₜ UnitCircle where
  toFun := unitDirection
  invFun x := boundaryEquivSphere.symm ⟨squareHomeomorph (circleCoord x),

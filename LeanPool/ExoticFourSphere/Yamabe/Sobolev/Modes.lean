@@ -44,6 +44,7 @@ private lemma lower_norm_le (h : t ≤ s) (a : Modes ι E s) (b : Modes ι E t)
     rw [one_mul, he]
     exact mul_le_mul_of_nonneg_right (frequencyWeight_mono h n) (norm_nonneg _)
 
+/-- The lower continuous linear map of type `Modes ι E s →L[ℝ] Modes ι E t`. -/
 def lower (h : t ≤ s) : Modes ι E s →L[ℝ] Modes ι E t :=
   LinearMap.mkContinuous ⟨⟨fun a => ⟨a.coef, a.mem.mono h⟩, fun _ _ => rfl⟩, fun _ _ => rfl⟩
     1 (fun a => lower_norm_le h a _ rfl)
@@ -68,6 +69,7 @@ def map (f : E →L[ℝ] F) : Modes ι E s →L[ℝ] Modes ι F s :=
 lemma norm_map_le (f : E →L[ℝ] F) (a : Modes ι E s) : ‖map f a‖ ≤ ‖f‖ * ‖a‖ :=
   norm_le_of_coef_le a _ (norm_nonneg _) (fun _ => f.le_opNorm _)
 
+/-- The map l continuous linear map of type `(E →L[ℝ] F) →L[ℝ] (Modes ι E s →L[ℝ] Modes ι F s)`. -/
 def mapL : (E →L[ℝ] F) →L[ℝ] (Modes ι E s →L[ℝ] Modes ι F s) :=
   LinearMap.mkContinuous
     ⟨⟨map, fun _ _ => ContinuousLinearMap.ext (fun _ => Modes.ext rfl)⟩,
@@ -76,6 +78,7 @@ def mapL : (E →L[ℝ] F) →L[ℝ] (Modes ι E s →L[ℝ] Modes ι F s) :=
 
 @[simp] lemma mapL_apply (f : E →L[ℝ] F) : mapL (ι:=ι) (s:=s) f = map f := by rfl
 
+/-- The map linear equivalence `Modes ι E s ≃L[ℝ] Modes ι F s`. -/
 def mapEquiv (e : E ≃L[ℝ] F) : Modes ι E s ≃L[ℝ] Modes ι F s where
   __ := (map e.toContinuousLinearMap).toLinearMap
   invFun := map e.symm.toContinuousLinearMap

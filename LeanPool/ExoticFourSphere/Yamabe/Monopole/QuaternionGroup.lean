@@ -155,6 +155,7 @@ namespace Sp1
 instance : Space Sp1 := Space.induced coe continuous_coe
 instance : Unparameterized Sp1 := ⟨fun _ _ => rfl⟩
 
+/-- The qstar continuous linear map of type `ℍ →L[ℝ] ℍ`. -/
 def qstar : ℍ →L[ℝ] ℍ :=
   LinearMap.toContinuousLinearMap {
     toFun := star

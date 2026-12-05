@@ -65,6 +65,7 @@ theorem so_inv : SmoothOn ⊤ s.inv s.region :=
 theorem continuous_inv : ContinuousOn s.inv s.region :=
   fun _ hx ↦ (s.smooth_inv hx).continuousAt.continuousWithinAt
 
+/-- The homeo homeomorphism between the spaces in `E4 ≃ₜ s.region`. -/
 @[expose] def homeo : E4 ≃ₜ s.region where
   toFun x := ⟨s.f x,s.mem _⟩
   invFun x := s.inv x

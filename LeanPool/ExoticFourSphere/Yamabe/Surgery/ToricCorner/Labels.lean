@@ -56,6 +56,7 @@ def Seam.rev (s : Seam) : Seam := ⟨s.bend, !s.source⟩
 /-- Amt defined by `if s.source then s.bend.d else 0`. -/
 def Seam.amt (s : Seam) : ℝ := if s.source then s.bend.d else 0
 
+/-- Data for ray consisting of `seam`, `pace`. -/
 structure Ray where
   /-- Seam of `Ray`, of type `Seam`. -/
   seam : Seam

@@ -31,6 +31,7 @@ def HasSmallImage (δ : ℝ) (f : X → Y) (A : Set X) := ∀ x ∈ A, ∀ y ∈
 /-- Small or fixed defined by `HasSmallImage δ f A ∨ EqOn f id A`. -/
 def SmallOrFixed (δ : ℝ) (f : X → X) (A : Set X) := HasSmallImage δ f A ∨ EqOn f id A
 
+/-- Data for disjoint null family consisting of `compact_sets`, `disjoint_target`, `null`. -/
 structure DisjointNullFamily (A : Set X) (S : Set (Set X)) : Prop where
   compact_sets (u) : u ∈ S → IsCompact u
   disjoint_target (u) : u ∈ S → Disjoint u A
@@ -87,7 +88,8 @@ lemma Collapsible.shrinkable (p : Collapsible A) : Shrinkable A := by
     have a := r x; have b := r y; have c := d x h y k; dsimp only [t] at *; linarith
   refine ⟨g, b.mono (compl_subset_compl.mpr c), H _ (fun x h y k' => ?_), fun x q => ?_⟩
   · rw [(k.fiber_eq_iff x y).mpr (Or.inr ⟨h, k'⟩), dist_self]; exact s
-  by_cases w : Disjoint V x; exact Or.inr (b.mono fun y v => (disjoint_right.mp w v))
+  by_cases w : Disjoint V x
+  · exact Or.inr (b.mono fun y v => disjoint_right.mp w v)
   refine Or.inl (H _ ((m _ q).elim id (fun e => fun y v z u => ?_)))
   rw [e v, e u]; exact d _ q w y v z u
 
@@ -132,7 +134,9 @@ lemma otherFibers (c : HasNullFibers f) (v : Continuous f) (y : Y) :
   refine Finite.subset ((c δ h).image b) ?_
   rintro a ⟨⟨z, i, rfl⟩, n⟩
   refine ⟨z,?_, rfl⟩
-  by_contra! m; apply n; exact fun x a y b => lt_of_not_ge (fun h => m ⟨x, y, a, b, h⟩)
+  by_contra m
+  apply n
+  exact fun x a y b => lt_of_not_ge (fun h => m ⟨x, y, a, b, h⟩)
 
 theorem squeezes_shrink (c : HasNullFibers f) (v : Continuous f) (s : Surjective f)
     (p : ∀ y ∈ nonsingletonFibers f, Shrinkable (f ⁻¹' {y}))

@@ -107,6 +107,7 @@ def timeChange (x : I×X) : I := by
  have k := one_le_factor p x; have i : 1 ≤ (2 : ℝ)-x.1 := by linarith [x.1.prop.2]
  nlinarith
 
+/-- The retraction continuous map of type `C(I × X, relativeCylinder U)`. -/
 def retraction : C(I × X, relativeCylinder U) := by
  let g (x : I× X) := (timeChange p x, p.expand (scaledPoint p x)); have G (x : I× X)
    : g x ∈ relativeCylinder U := by

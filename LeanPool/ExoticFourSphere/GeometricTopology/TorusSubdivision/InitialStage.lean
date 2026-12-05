@@ -24,6 +24,7 @@ noncomputable section
 abbrev IsMarker (S Flat Except : Set CompactifiedSpace) (x : CompactifiedSpace) :=
     x ∈ frontier S ∧ x ∈ Flat ∧ x ∉ Except
 
+/-- Data for subdivision cell consisting of `chart`, `I`, `subdivision`, `region`, `profile`. -/
 structure SubdivisionCell where
   /-- Chart of `SubdivisionCell`, of type `TorusChart`. -/
   chart : TorusChart
@@ -95,6 +96,10 @@ lemma Compatible.intersects_both : (S ∩ g.wholeBand).Nonempty ∧ (V ∩ g.reg
   exact ⟨⟨_, b.mem_source c, TorusChart.lip_sub _ v⟩, ⟨y, b.mem_target c, p.mem_region v c⟩⟩
 end SubdivisionCell
 
+/--
+Data for subdivision stage consisting of `modelSet`, `ambientSet`, `identification`,
+`connected`, `Index`.
+-/
 structure SubdivisionStage (f : AttachingRegion → Prop) where
   /-- Model set of `SubdivisionStage`, of type `Set CompactifiedSpace`. -/
   modelSet : Set CompactifiedSpace

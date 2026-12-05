@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-- On a chart whose image is convex, every compactly supported cocycle
 represents a unique multiple of the Thom class of a point. -/
-theorem thom_unique_pull (o : LinearOrientation E) (i : C(X,E)) (hi : IsOpenEmbedding i)
+theorem thom_unique_pull (o : LinearOrientation E) (i : C(X, E)) (hi : IsOpenEmbedding i)
     (hc : Convex ℝ (range i)) (x : X)
     (a : cochainComplex X) (hk : IsCompact (supp a)) (hd : (cochainComplex X).d a = 0) :
     ∃! q : ℚ, ∃ b : cochainComplex X, IsCompact (supp b) ∧
@@ -46,7 +46,7 @@ theorem thom_unique_pull (o : LinearOrientation E) (i : C(X,E)) (hi : IsOpenEmbe
       cochainComplex.push_pull hi]
     exact (supp_thom ..).trans (singleton_subset_iff.mpr (mem_range_self _))
 
-theorem thom_move_pull (o : LinearOrientation E) (i : C(X,E)) (hi : IsOpenEmbedding i)
+theorem thom_move_pull (o : LinearOrientation E) (i : C(X, E)) (hi : IsOpenEmbedding i)
     (hc : Convex ℝ (range i)) (x y : X) :
     ∃ b : cochainComplex X, IsCompact (supp b) ∧
       (cochainComplex X).d b = cochainComplex.pull i (thom o (i x)) - cochainComplex.pull i

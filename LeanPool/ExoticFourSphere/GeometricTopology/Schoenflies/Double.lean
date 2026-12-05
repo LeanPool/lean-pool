@@ -17,6 +17,7 @@ open Topology Filter Set Function Metric TopologicalSpace
 variable (V E : Type*) [TopologicalSpace V] [NormedAddCommGroup E]
 /-- Zero section defined by `(x, ⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩)`. -/
 def zeroSection (x : UnitSphere E) : UnitSphere E × Ray := (x, ⟨0, (show (0 : ℝ) ≤ 0 from le_rfl)⟩)
+/-- Data for collar consisting of `ray`, `openEmbedding`. -/
 structure Collar where
  /-- Ray of `Collar`, of type `UnitSphere E × Ray → V`. -/
  ray : UnitSphere E × Ray → V
@@ -97,6 +98,10 @@ end
 end Collar
 
 variable {Q : Type*} [TopologicalSpace Q]
+/--
+Data for double consisting of `l`, `r`, `closedEmbedding_left`, `closedEmbedding_right`,
+`overlap_iff`, `cover`.
+-/
 structure Double (e : Collar V E) (Q : Type*) [TopologicalSpace Q] where
  /-- L of `Double`, of type `V → Q`. -/
  l : V → Q
@@ -117,6 +122,7 @@ theorem surjective_foldMap : Surjective j.foldMap := by
  intro q; rcases j.mem_left_or_right q with ⟨x, rfl⟩|⟨x, rfl⟩; exact ⟨.inl _,
    rfl⟩; exact ⟨.inr _, rfl⟩
 variable [T2Space Q] [CompactSpace V]
+/-- The continuous fold continuous map of type `C(Sum V V, Q)`. -/
 def continuousFold : C(Sum V V, Q) :=
     ⟨j.foldMap, j.closedEmbedding_left.continuous.sumElim j.closedEmbedding_right.continuous⟩
 theorem isQuotientMap_fold : IsQuotientMap (j.continuousFold : Sum V V → Q) :=

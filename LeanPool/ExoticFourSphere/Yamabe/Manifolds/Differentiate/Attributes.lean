@@ -54,6 +54,7 @@ inductive Spec where
   | wrapper
   deriving Inhabited
 
+/-- Data for entry consisting of `name`, `spec`. -/
 structure Entry where
   /-- Name of `Entry`, of type `Name`. -/
   name : Name

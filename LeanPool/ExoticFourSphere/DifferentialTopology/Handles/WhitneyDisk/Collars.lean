@@ -18,6 +18,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles.WhitneyDisk
 
+/-- The truncated bigon subset of `complexTwoSpace`. -/
 def truncatedBigon (r : ℝ) : Set complexTwoSpace :=
     inFirstPlane (closedBigon \ {x|x ∈ openBigon ∧ ‖bigonToPlane x‖<r})
 variable {r : ℝ}

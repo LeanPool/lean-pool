@@ -34,6 +34,10 @@ structure AttachingMaps (ι X : Type) where
    /-- Inner maps of `AttachingMaps`, of type `ι → SquareBoundary → SquareBoundary → X`. -/
    innerMaps : ι → SquareBoundary → SquareBoundary → X
 
+/--
+Data for boundary markings consisting of `outerMeridian`, `outerLongitude`, `innerMeridian`,
+`innerLongitude`.
+-/
 structure BoundaryMarkings (ι : Type) where
    /-- Outer meridian of `BoundaryMarkings`, of type `CircleHomeomorphism`. -/
    outerMeridian : CircleHomeomorphism
@@ -79,6 +83,10 @@ def HasEdgeAngles (C : TorusReplacement ι) : Prop := ∀ i,
      (∀ x ∈ solid, UpperEdgeAngle x.2 (C.e i x).2)
 
 -- ambient and individual coordinate changes
+/--
+Data for coordinate changes consisting of `outer`, `innerChange`, `outer_image_solid`,
+`innerChange_image_solid`, `innerChange_image_inner`.
+-/
 structure CoordinateChanges (ι : Type) where
   /-- Outer of `CoordinateChanges`, of type `OpenSolidTorus ≃ₜ OpenSolidTorus`. -/
   outer : OpenSolidTorus ≃ₜ OpenSolidTorus
@@ -175,6 +183,7 @@ structure FiberedHomeomorphism where
    cont : Continuous fiber
 
 namespace FiberedHomeomorphism
+/-- The total homeomorphism between the spaces in `OpenSolidTorus≃ₜ OpenSolidTorus`. -/
 def totalHomeomorph (r:FiberedHomeomorphism):OpenSolidTorus≃ₜ OpenSolidTorus where
   toFun x := (r.base x.1, r.fiber x.1 x.2)
   invFun x := (r.base.symm x.1, (r.fiber (r.base.symm x.1)).symm x.2)

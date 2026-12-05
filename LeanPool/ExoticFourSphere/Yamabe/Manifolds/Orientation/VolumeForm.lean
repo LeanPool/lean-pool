@@ -59,6 +59,7 @@ private theorem compose {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     SmoothAt.of_contDiffAt (hgy.of_le (WithTop.coe_le_coe.mpr hm)) (by simp)
   exact h.fits.comp (hy.of_le hm) (Eventually.of_forall fun _ => trivial) hys
 
+omit [FiniteDimensional ℝ E] in
 private theorem positiveFrame [RegularModel X 1] (ho : o.RegularWithin s x) :
     ∀ᶠ y in 𝓝[insert x s] x,
       LinearOrientation.Pos (o x) (o y) ((tangentBundle X).frame x y).toContinuousLinearMap := by
@@ -169,6 +170,7 @@ theorem exists_regularOn_of_ne_zero (hx : Module.finrank ℝ E = n)
     fun x hxs => Classical.epsilon_spec (LinearOrientation.exists_positiveForm hx (hn x hxs))
   exact ⟨o, regularOn_of_posAlt hx hν h, h⟩
 
+omit [FiniteDimensional ℝ E] in
 theorem RegularWithin.eventually_posAlt (ho : o.RegularWithin s x) (_hx : Module.finrank ℝ E = n)
     (hν : ((1 : VectorBundle X ℝ).forms n).SmoothSectionWithin 0 ν s x) (hp
       : (o x).PositiveForm (ν x)) :

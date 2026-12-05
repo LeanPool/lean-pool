@@ -42,6 +42,7 @@ namespace Yamabe.Sobolev.Atlas
 open Manifolds Sobolev Filter Set
 open scoped Topology
 
+/-- Data for coordinate cover consisting of `chart`, `frame`, `cutoff`, `supportBound`. -/
 structure CoordinateCover (X E ι κ : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] where
   /-- Chart of `CoordinateCover`, of type `κ → X → UnitAddTorus ι`. -/
   chart : κ → X → UnitAddTorus ι

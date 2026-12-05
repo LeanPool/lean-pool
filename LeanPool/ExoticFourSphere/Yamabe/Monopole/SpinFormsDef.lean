@@ -27,9 +27,11 @@ section Components
 variable [NormedSpace ℝ E]
 variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- The coeff two continuous linear map of type `Alternating E4 E 2 →L[ℝ] E`. -/
 def coeffTwo (a b : Fin 4) : Alternating E4 E 2 →L[ℝ] E :=
   ContinuousAlternatingMap.apply ℝ _ _ ![e a, e b]
 
+/-- The electric continuous linear map of type `Alternating E4 E 2 →L[ℝ] DualityComponents E`. -/
 def electric : Alternating E4 E 2 →L[ℝ] DualityComponents E :=
   piL ![coeffTwo 0 1, coeffTwo 0 2, coeffTwo 0 3]
 
@@ -37,6 +39,7 @@ lemma electric_apply (ω : Alternating E4 E 2) :
     electric ω = mk (ω ![e 0, e 1]) (ω ![e 0, e 2]) (ω ![e 0, e 3]) := by
   ext i; fin_cases i <;> rfl
 
+/-- The magnetic continuous linear map of type `Alternating E4 E 2 →L[ℝ] DualityComponents E`. -/
 def magnetic : Alternating E4 E 2 →L[ℝ] DualityComponents E :=
   piL ![coeffTwo 2 3, -coeffTwo 1 3, coeffTwo 1 2]
 

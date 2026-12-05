@@ -85,6 +85,9 @@ lemma finite_discrete [Fintype X] [DiscreteTopology X] : EulerFactor k X (Fintyp
     discrete_equiv (Fintype.equivFin X).symm (fin _)
 
 variable (T : Type) [TopologicalSpace T]
+/--
+The subtype prod homeomorphism between the spaces in `(↥(A ×ˢ (Set.univ : Set T))) ≃ₜ A × T`.
+-/
 def subtypeProdHomeomorph (A : Set X) : (↥(A ×ˢ (Set.univ : Set T))) ≃ₜ A × T :=
  (Homeomorph.Set.prod ..).trans ((Homeomorph.refl _).prodCongr (Homeomorph.Set.univ _))
 lemma open_cover (p : Set.univ ⊆ interior A ∪ interior B) (x : EulerFactor k A a)

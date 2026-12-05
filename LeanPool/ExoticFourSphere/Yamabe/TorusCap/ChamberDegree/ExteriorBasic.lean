@@ -63,6 +63,7 @@ structure DegreeHypotheses : Prop where
     ∃ g : ℕ → e.i.Group torusSubgroup,
       Tendsto (fun n => (e.i.constrainedAction torusSubgroup).act (g n) (x (s n))) atTop (𝓝 x')
 
+/-- The weak sol subset of `e.i.Configurations`. -/
 def weakSol (t : TorusAngles) : Set e.i.Configurations :=
   {x | x ∈ e.U t ∧ e.i.equationWithTrace (weakRow t) x = 0}
 

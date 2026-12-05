@@ -284,7 +284,6 @@ namespace Yamabe.MomentMap.Stabilizer
 open Complex Finset
 open scoped ComplexConjugate
 noncomputable section
-open Classical
 
 theorem finrank_complex_family (α : Type*) [Fintype α] :
     Module.finrank ℝ (α → ℂ) = 2 * Fintype.card α := by
@@ -350,6 +349,7 @@ theorem supported_J {t : DiagonalSpace} {v : CoefficientSpace} (h : supported t 
   rcases i with ⟨a, b, c⟩ | ⟨a, b, d⟩ <;> simp only [opposite] at hz <;>
     simp only [J, hz, map_zero, mul_zero]
 
+/-- The restrict fixed linear map of type `CoefficientSpace →ₗ[ℝ] (↥(fixedWeights t) → ℂ)`. -/
 def restrictFixed (t : DiagonalSpace) : CoefficientSpace →ₗ[ℝ] (↥(fixedWeights t) → ℂ) where
   toFun v i := v i
   map_add' _ _ := rfl

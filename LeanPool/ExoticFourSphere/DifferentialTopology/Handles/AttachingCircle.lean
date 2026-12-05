@@ -19,6 +19,7 @@ open scoped ContDiff
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Data for framed circle consisting of `chart`, `diffeoOn`, `nullFrameLoop`. -/
 structure FramedCircle where
   /-- Chart of `FramedCircle`, of type `ambientSelfMap`. -/
   chart : ambientSelfMap

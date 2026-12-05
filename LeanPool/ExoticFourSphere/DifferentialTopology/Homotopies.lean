@@ -25,10 +25,10 @@ lemma zero_mem_timeInterval : (0 : ℝ) ∈ timeInterval := left_mem_Icc.2 zero_
 lemma one_mem_timeInterval : (1 : ℝ) ∈ timeInterval := right_mem_Icc.2 zero_le_one
 
 variable {W X Y Z : Type*}
-   [TopologicalSpace W][TopologicalSpace X][TopologicalSpace Y][TopologicalSpace Z]
+   [TopologicalSpace W] [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
 /-- The relative homotopy with `continuousOn`, `mapsTo`, `initial`, `final`, `fixedOn`. -/
-structure RelativeHomotopy (a : ℝ×X → Y) (f g : X → Y) (K : Set X) (U : Set Y) (P : Set X) :
+structure RelativeHomotopy (a : ℝ × X → Y) (f g : X → Y) (K : Set X) (U : Set Y) (P : Set X) :
     Prop where
  continuousOn : ContinuousOn a (timeInterval ×ˢ K)
  mapsTo : MapsTo a (timeInterval ×ˢ K) U
@@ -36,10 +36,10 @@ structure RelativeHomotopy (a : ℝ×X → Y) (f g : X → Y) (K : Set X) (U : S
  final : EqOn (fun x => a (1, x)) g K
  fixedOn :∀ t ∈ timeInterval,∀ x ∈ K, x ∈ P → a (t, x) = f x
 
-def HomotopicOn (f g : X → Y) (K : Set X) (U : Set Y) (P : Set X :=∅) : Prop :=
- ∃ a : ℝ×X → Y, RelativeHomotopy a f g K U P
+def HomotopicOn (f g : X → Y) (K : Set X) (U : Set Y) (P : Set X := ∅) : Prop :=
+ ∃ a : ℝ ×  X → Y, RelativeHomotopy a f g K U P
 
-variable {a b : ℝ×X → Y} {f g h : X → Y} {K L : Set X} {U V : Set Y} {P Q : Set X} {t : ℝ}
+variable {a b : ℝ × X → Y} {f g h : X → Y} {K L : Set X} {U V : Set Y} {P Q : Set X} {t : ℝ}
 
 lemma RelativeHomotopy.eqOn_fixed (v : RelativeHomotopy a f g K U P) : EqOn f g (K ∩ P) :=
  fun _ m => (v.fixedOn _ one_mem_timeInterval _ m.1 m.2).symm.trans (v.final m.1)
@@ -61,16 +61,16 @@ lemma HomotopicOn.refl (a : ContinuousOn f K) (b : MapsTo f K U) : HomotopicOn f
 lemma HomotopicOn.swap (v : HomotopicOn f g K U P) : HomotopicOn g f K U P :=
  ⟨_, v.choose_spec.swap⟩
 
-lemma _root_.ExoticFourSphere.DifferentialTopology.union_prod {I J : Set Z} {f : Z×X → Y}
+lemma _root_.ExoticFourSphere.DifferentialTopology.union_prod {I J : Set Z} {f : Z × X → Y}
     (a : ContinuousOn f (I ×ˢ K)) (b : ContinuousOn f (J ×ˢ K))
     (c : IsClosed I) (d : IsClosed J) : ContinuousOn f ((I ∪ J) ×ˢ K) := by
- have e {L : Set Z} (a : ContinuousOn f (L ×ˢ K)) (c : IsClosed L) (p : Z×X) (m : p.2 ∈ K) :
+ have e {L : Set Z} (a : ContinuousOn f (L ×ˢ K)) (c : IsClosed L) (p : Z× X) (m : p.2 ∈ K) :
        ContinuousWithinAt f (L ×ˢ K) p := by
     by_cases u:p.1∈L
     · exact a p ⟨u, m⟩
     apply continuousWithinAt_of_notMem_closure; rw [closure_prod_eq, c.closure_eq]
     exact fun v => u v.1
- rintro p ⟨_, m⟩; rw[Set.union_prod]
+ rintro p ⟨_, m⟩; rw [Set.union_prod]
  exact (e a c p m).union (e b d p m)
 
 lemma HomotopicOn.trans (v : HomotopicOn f g K U P) (w : HomotopicOn g h K U P) :
@@ -79,10 +79,10 @@ lemma HomotopicOn.trans (v : HomotopicOn f g K U P) (w : HomotopicOn g h K U P) 
  let D := Icc (0 : ℝ) (1/2)
  let J := Icc (1/2 : ℝ) 1
  have e : timeInterval = D ∪ J := by exact (Icc_union_Icc_eq_Icc (by norm_num) (by norm_num)).symm
- let q (p : ℝ×X) := if p.1 ≤ 1/2 then a (p.1*2, p.2) else b (p.1*2 - 1, p.2)
- have i : MapsTo (fun p : ℝ×X => (p.1*2, p.2)) (D ×ˢ K) (timeInterval ×ˢ K) :=
+ let q (p : ℝ ×  X) := if p.1 ≤ 1/2 then a (p.1*2, p.2) else b (p.1*2 - 1, p.2)
+ have i : MapsTo (fun p : ℝ ×  X => (p.1*2, p.2)) (D ×ˢ K) (timeInterval ×ˢ K) :=
    fun _ m => ⟨⟨by linarith[m.1.1], by linarith[m.1.2]⟩, m.2⟩
- have j : MapsTo (fun p : ℝ×X => (p.1*2 - 1, p.2)) (J ×ˢ K) (timeInterval ×ˢ K) :=
+ have j : MapsTo (fun p : ℝ ×  X => (p.1*2 - 1, p.2)) (J ×ˢ K) (timeInterval ×ˢ K) :=
    fun _ m => ⟨⟨by linarith[m.1.1], by linarith[m.1.2]⟩, m.2⟩
  have c : EqOn q (fun p => a (p.1*2, p.2)) (D ×ˢ K) := fun p m => ite_eq_left m.1.2
  have d : EqOn q (fun p => b (p.1*2 - 1, p.2)) (J ×ˢ K) := by
@@ -105,9 +105,9 @@ lemma HomotopicOn.trans (v : HomotopicOn f g K U P) (w : HomotopicOn g h K U P) 
  intro l m x n y
  rw [e] at m
  rcases m with m|m
- · rw[c (show (l, x) ∈ _ from ⟨m, n⟩)]
+ · rw [c (show (l, x) ∈ _ from ⟨m, n⟩)]
    exact A.fixedOn _ (i (x := (l, x)) ⟨m, n⟩).1 _ n y
- rw[d (show (l, x) ∈ _ from ⟨m, n⟩)]
+ rw [d (show (l, x) ∈ _ from ⟨m, n⟩)]
  exact (B.fixedOn _ (j (x := (l, x)) ⟨m, n⟩).1 _ n y).trans (A.eqOn_fixed ⟨n, y⟩).symm
 
 lemma HomotopicOn.weaken (v : HomotopicOn f g K U P) (a : L ⊆ K) (b : U ⊆ V) (c : Q ⊆ P) :
@@ -154,7 +154,7 @@ lemma HomotopicOn.comp (v : HomotopicOn f g K U P) {h : Z → X} {S R : Set Z}
     (c : ContinuousOn h S) (m : MapsTo h S K) (p : MapsTo h R P) :
     HomotopicOn (f ∘ h) (g ∘ h) S U R := by
  obtain ⟨_, a⟩ := v
- let h': ℝ×Z → ℝ×X := fun d => (d.1, h d.2)
+ let h': ℝ ×  Z → ℝ ×  X := fun d => (d.1, h d.2)
  have j : MapsTo h' (timeInterval ×ˢ S) (timeInterval ×ˢ K) := fun _ n => ⟨n.1, m n.2⟩
  exact ⟨_, a.continuousOn.comp (continuousOn_fst.prodMk (c.comp continuousOn_snd (fun _ n =>
    n.2))) j,
@@ -167,23 +167,25 @@ lemma HomotopicOn.front {h : Z → X} {S : Set Z}
 
 lemma compactOpenNhds_mono (i : L ⊆ K) (e : EqOn f g L) :
     compactOpenNhds K f ≤ compactOpenNhds L g := by
- conv => rhs; unfold compactOpenNhds; rw[nhds_generateFrom]
+ conv => rhs; unfold compactOpenNhds; rw [nhds_generateFrom]
  refine le_iInf₂ fun t m =>?_
  obtain ⟨d, C, c, V, w, o, rfl⟩ := m
  exact le_principal_iff.2 (compactOpenNhds_open w (c.trans i) o (fun _ n => e (c n) ▸ d n))
 
 lemma compactOpenNhds_pull {L : Set Z} (v : Z → X) (c : ContinuousOn v L) (i : MapsTo v L K) :
    Tendsto (fun g => g ∘ v) (compactOpenNhds K f) (compactOpenNhds L (f ∘ v)) := by
- conv => rhs; unfold compactOpenNhds; rw[nhds_generateFrom]
- simp_rw[tendsto_iInf]
+ conv => rhs; unfold compactOpenNhds; rw [nhds_generateFrom]
+ simp_rw [tendsto_iInf]
  rintro _ ⟨d, C, t, V, w, o, rfl⟩
  exact tendsto_principal.2 <| show ∀ᶠg in compactOpenNhds K f,MapsTo (g∘v) C V from
     (compactOpenNhds_open (f := f) (w.image_of_continuousOn (c.mono t)) (image_subset_iff.mpr
       (i.mono_left t)) o
-      (image_subset_iff.mpr d)).mono fun _ y _ z => y (mem_image_of_mem _ z)
+      (by
+        rintro y ⟨z, hz, rfl⟩
+        exact d hz)).mono fun _ y _ z => y (mem_image_of_mem _ z)
 
 lemma compactOpenNhds_rel {X Y : Type} [TopologicalSpace X] [SmoothRetract X]
-    [TopologicalSpace Y][SmoothRetract Y]
+    [TopologicalSpace Y] [SmoothRetract Y]
     {K : Set X} {U : Set Y} {f : X → Y}
     (k : IsCompact K) (c : ContinuousOn f K) (o : IsOpen U) (m : MapsTo f K U) :
     ∀ᶠg in compactOpenNhds K f,ContinuousOn g K→∀P,EqOn f g (K∩P)→HomotopicOn f g K U P:=by

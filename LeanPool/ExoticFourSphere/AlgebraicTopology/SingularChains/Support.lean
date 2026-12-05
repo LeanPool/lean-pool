@@ -22,6 +22,7 @@ open Set Function Topology Chains
 noncomputable section
 variable (R : Type*) [CommRing R] {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {n : ℕ}
 namespace Chains
+/-- The carrier construction in `Chains`, valued in `Submodule R (Chains R X n)`. -/
 abbrev carrier {n} (S : Set (SingularSimplex X n)) : Submodule R (Chains R X n) :=
     Finsupp.supported R R S
 variable {R} {S T : Set (SingularSimplex X n)}

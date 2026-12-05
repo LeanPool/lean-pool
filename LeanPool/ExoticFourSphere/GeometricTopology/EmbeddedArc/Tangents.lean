@@ -97,7 +97,8 @@ theorem thin_double_points : HasLowerHausdorffDimension
  refine HasLowerHausdorffDimension.mono (exceptionalPairs (U := W) (fun x _ =>
    (Δ f h x).neg) (fun x _ => ΔR a u x) (fun x _ => ΔR (weightedParameter a) (u.mul
    contDiff_snd) x) (fun x v => ?_) ?_) (fun r w =>?_)
- · rcases ne_or_eq (a x.1) (a (exceptionalParameters x)) with i|i; exact Or.inl (sub_ne_zero.mpr i)
+ · rcases ne_or_eq (a x.1) (a (exceptionalParameters x)) with i | i
+   · exact Or.inl (sub_ne_zero.mpr i)
    apply Or.inr; refine sub_ne_zero.mpr ?_; unfold weightedParameter; rw [← i]; exact fun h =>
      v.2 (mul_left_cancel₀ (show a x.1 ≠ 0 from v.1) h.symm)
  · simpa [parameterPlane, show 1 + 1 + 1 = 3 from rfl] using n
@@ -125,8 +126,9 @@ theorem thin_intersections (K : Set E) (k : CurveUnion E K) : HasLowerHausdorffD
        = 3 from rfl] using n)) (fun r w =>?_)
    obtain ⟨x, v, i, k, e⟩ := w; refine ⟨(x, i), ⟨v, k⟩, sub_eq_iff_eq_add.mpr ?_⟩; rw [e,
      perturb, add_comm]
- | join p q H W => exact (H.union W).mono fun r ⟨x, p, q⟩ => q.elim (fun a => Or.inl ⟨x, p,
-   a⟩) (fun a => Or.inr ⟨x, p, a⟩)
+ | join p q H W =>
+   exact (H.union W).mono fun r ⟨x, p, q⟩ =>
+     q.elim (fun a => Or.inl ⟨x, p, a⟩) (fun a => Or.inr ⟨x, p, a⟩)
 
 theorem exists_regular_injective_perturbation (K : Set E) (k : CurveUnion E K) {N : Set (E × E)}
     (d : N ∈ 𝓝 0) :

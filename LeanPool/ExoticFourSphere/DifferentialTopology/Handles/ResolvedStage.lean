@@ -44,8 +44,10 @@ structure TowerStage (m : StageType) where
 
 namespace TowerStage
 variable {m : StageType}
+/-- The cap interiors subset of `complexTwoSpace`. -/
 def capInteriors (b : TowerStage m) : Set complexTwoSpace :=
  {x|m =.partiallyCapped ∧ ∃ p ∈ b.surface.sites.sites, x ∈ (b.cap p).interiorImage}
+/-- The interior support subset of `complexTwoSpace`. -/
 def interiorSupport (b : TowerStage m) : Set complexTwoSpace :=
     b.surface.interiorImage ∪ b.capInteriors
 

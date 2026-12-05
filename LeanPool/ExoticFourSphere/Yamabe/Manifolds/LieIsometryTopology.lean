@@ -80,6 +80,7 @@ end Isom
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
+/-- The skew continuous linear map of type `Submodule ℝ (E →L[ℝ] E)`. -/
 def skew : Submodule ℝ (E →L[ℝ] E) :=
   skewAdjoint.submodule ℝ (E →L[ℝ] E)
 
@@ -106,6 +107,7 @@ theorem mem_skew_iff_inner {x : E →L[ℝ] E} :
 
 variable (E)
 
+/-- The skew proj continuous linear map of type `(E →L[ℝ] E) →L[ℝ] skew E`. -/
 def skewProj : (E →L[ℝ] E) →L[ℝ] skew E :=
   skewAdjointPartL ℝ (E →L[ℝ] E)
 

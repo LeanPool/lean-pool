@@ -53,6 +53,7 @@ def mk (u : Fin 3 → ImaginaryQuaternion) (r : ℝ) : GaugeAlgebra :=
 @[simp] theorem mk_pr_last (x : GaugeAlgebra) :
     mk (fun i => pr i x) (last x) = x := ext_pr (fun _ => rfl) rfl
 
+/-- The linear equivalence `GaugeAlgebra ≃L[ℝ] (Fin 3 → ImaginaryQuaternion) × ℝ`. -/
 def equiv : GaugeAlgebra ≃L[ℝ] (Fin 3 → ImaginaryQuaternion) × ℝ :=
   LinearEquiv.toContinuousLinearEquiv {
     toFun := fun x => ((fun i => pr i x), last x)
@@ -67,6 +68,7 @@ theorem equiv_apply (x : GaugeAlgebra) : equiv x = ((fun i => pr i x), last x) :
 theorem equiv_symm_apply (p : (Fin 3 → ImaginaryQuaternion) × ℝ) :
     equiv.symm p = mk p.1 p.2 := rfl
 
+/-- The incl continuous linear map of type `ImaginaryQuaternion →L[ℝ] GaugeAlgebra`. -/
 def incl (i : Fin 3) : ImaginaryQuaternion →L[ℝ] GaugeAlgebra :=
   LinearMap.toContinuousLinearMap {
     toFun := fun u => mk (fun j => if j = i then u else 0) 0

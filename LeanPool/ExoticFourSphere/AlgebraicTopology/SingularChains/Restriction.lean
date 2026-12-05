@@ -109,8 +109,11 @@ theorem excision (p : IsOpen V) (i : IsOpenEmbedding f) (k : range f ∪ V = Set
  have a : A.quotientMap.f n z ∈ A.quotientComplex.Z n := by
    cases n with
    | zero => simp
-   | succ n => erw [Subcomplex.relative_cycle_iff] at w ⊢; exact mem_preimage_support R f
-     i.isEmbedding (boundary R n z) (by erw [commutes_boundary]; exact w)
+   | succ n =>
+     erw [Subcomplex.relative_cycle_iff] at w ⊢
+     apply mem_preimage_support R f i.isEmbedding (boundary R n z)
+     erw [commutes_boundary]
+     exact w
  refine ⟨_, a, -(B.quotientMap.f _ u),?_⟩; change B.quotientComplex.d n (-(B.quotientMap.f _ u))
    = B.quotientMap.f n (pushforward R f n z)-B.quotientMap.f n x; erw [h,
    map_neg,← B.quotientMap.comm]; abel

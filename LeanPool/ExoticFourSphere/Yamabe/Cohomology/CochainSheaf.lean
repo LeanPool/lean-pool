@@ -99,6 +99,7 @@ theorem patch_is [MetrizableSpace X] {ι : Type*} (U : ι → Set X) (ho : ∀ i
 /-- Inc defined by `⟨_,continuous_subtype_val⟩`. -/
 @[expose] def inc (U : Opens X) : C(U,X) := ⟨_,continuous_subtype_val⟩
 
+/-- The incl continuous map of type `C(V,U)`. -/
 @[expose] def incl {U V : Opens X} (e : V ≤ U) : C(V,U) :=
   ⟨_,continuous_inclusion e⟩
 

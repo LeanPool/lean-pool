@@ -20,6 +20,7 @@ namespace DifferentialTopology.Handles
 
 variable {A W V : Set complexTwoSpace}
 
+/-- The meridian trivial locus subset of `complexTwoSpace`. -/
 def meridianTrivialLocus (A W : Set complexTwoSpace) : Set complexTwoSpace :=
     {x|HasTrivialMeridian A W x}
 lemma hasTrivialMeridian_up (o : IsOpen A) (u : IsOpen (A\W)) (l : W ⊆ A) :

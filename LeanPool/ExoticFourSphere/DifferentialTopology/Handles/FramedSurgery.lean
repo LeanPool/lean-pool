@@ -99,8 +99,10 @@ lemma mem_closedExterior_iff {x : X} (w : x ∈ openExterior f) :
   have s := And.intro (norm_pos_iff.mpr v) r.le
   rw [e, ← a.switchesRadialCoordinates _ y _ s] at q
   have k := a.diffeoOn.injOn (a.sourceAdmissible.mem_openExterior_of_radius_pos _ _ _ s) w q
-  exact d (mem_iUnion.mpr ⟨i, radialCoordinates y z.1 ‖z.2‖, by rw [mem_ofPred,
-    norm_snd_radialCoordinates _ _ (norm_nonneg _)]; exact r, k⟩)
+  apply d
+  refine mem_iUnion.mpr ⟨i, radialCoordinates y z.1 ‖z.2‖, ?_, k⟩
+  rw [mem_ofPred, norm_snd_radialCoordinates _ _ (norm_nonneg _)]
+  exact r
 
 lemma bij_closedExterior : BijOn c (closedExterior f) (closedExterior g) := by
   refine ⟨fun _ w => (a.mem_closedExterior_iff (closedExterior_subset_openExterior f w)).mpr w,

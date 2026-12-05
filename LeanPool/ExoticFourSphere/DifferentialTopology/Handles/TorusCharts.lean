@@ -31,9 +31,11 @@ lemma localDiffeoAt_torusParam (z : ℂ) : LocalDiffeoAt torusParam z :=
   (LocalDiffeoAt.lin Complex.equivRealProdCLM _).join (LocalDiffeoAt.prodMap
     (localDiffeoAt_circleParam _) (localDiffeoAt_circleParam _))
 
+/-- The square subset of `ℂ`. -/
 def square : Set ℂ :=
  {z|z.re ∈ timeInterval ∧ z.im ∈ timeInterval}
 
+/-- The open unit square subset of `ℂ`. -/
 def openUnitSquare : Set ℂ :=
  {z|z.re ∈ Ioo (0 : ℝ) 1 ∧ z.im ∈ Ioo (0 : ℝ) 1}
 

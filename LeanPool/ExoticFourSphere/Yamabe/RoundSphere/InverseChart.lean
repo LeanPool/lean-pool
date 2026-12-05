@@ -89,7 +89,9 @@ theorem fromCoordinates_inv (p : Sphere4) {x : Coord4} (hx : x ≠ 0) :
   apply Subtype.ext
   change invChart p ((2 : ℝ) • _) = -invChart p ((2 : ℝ) • _)
   rw [invChart_eq p]
-  simp [radial, norm_smul]
+  simp only [
+    radial, neg_smul, smul_neg, norm_neg, norm_smul, Real.norm_ofNat, norm_inv, norm_pow,
+    norm_norm, Nat.reduceAdd, map_neg, map_smul, coe_neg_sphere, smul_add, neg_add_rev, neg_neg]
   match_scalars <;> field_simp <;> ring
 
 open Filter Topology

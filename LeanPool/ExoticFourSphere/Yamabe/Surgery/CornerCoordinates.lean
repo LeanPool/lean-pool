@@ -41,6 +41,7 @@ structure Frame where
   sign : ℤ
 deriving DecidableEq
 
+/-- Data for sector frame consisting of `fan`, `frame`. -/
 structure SectorFrame where
   /-- Fan of `SectorFrame`, of type `Fin 5`. -/
   fan : Fin 5

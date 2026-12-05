@@ -44,8 +44,8 @@ private lemma int_slice (hy : Module.finrank ℝ F = n) {s : Set ℝ}
       p.density (part (contract η) t) = fun y e => d (t, y) (Density.cons e) := by
     funext y e
     simp only [d, Orientation.density, Orientation.prod, Orientation.real, Orientation.const,
-      Fredholm.LinearOrientation.sgn_cons,
-      Density.col_cons, part_eq]
+      part_eq]
+    rw [Fredholm.LinearOrientation.sgn_cons, Density.col_cons]
     rfl
   simp only [Orientation.integralForm, he]
   exact Density.integral_slice hy hm MeasurableSet.univ (Orientation.equivOn_density _ _ _) hi

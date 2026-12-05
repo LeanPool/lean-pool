@@ -26,7 +26,6 @@ namespace Yamabe.MomentMap.Stabilizer
 open Complex Finset
 open scoped ComplexConjugate
 noncomputable section
-open Classical
 
 /-- Abbreviation for `Fin 3 → ℂ`. -/
 abbrev OffDiagonal := Fin 3 → ℂ
@@ -46,6 +45,7 @@ theorem adj_hermitian (z : Diagonal) (u : OffDiagonal) : adj (hermitian z u) = h
   · fin_cases h <;> simp [adj, diagonalCoefficient, raise, lower, hermitian]
   · simp [adj, circle, hermitian]
 
+/-- The hermitian map linear map of type `Diagonal × OffDiagonal →ₗ[ℝ] LieCoordinates`. -/
 def hermitianMap : Diagonal × OffDiagonal →ₗ[ℝ] LieCoordinates where
   toFun p := hermitian p.1 p.2
   map_add' p q := by
@@ -59,6 +59,7 @@ def hermitianMap : Diagonal × OffDiagonal →ₗ[ℝ] LieCoordinates where
     · fin_cases h <;> simp [hermitian, Complex.real_smul]
     · simp [hermitian, Complex.real_smul]
 
+/-- The diagonal map linear map of type `Diagonal →ₗ[ℝ] CoefficientSpace`. -/
 def diagonalMap (v : CoefficientSpace) : Diagonal →ₗ[ℝ] CoefficientSpace :=
   ((infinitesimal v).restrictScalars ℝ).comp (hermitianMap.comp (LinearMap.inl ℝ Diagonal
     OffDiagonal))
@@ -73,6 +74,7 @@ theorem mem_stabilizer (v : CoefficientSpace) (z : Diagonal) :
 
 theorem supported_iff (t : DiagonalSpace) (v : CoefficientSpace) :
     supported t v ↔ t ≤ stabilizer v := by
+  classical
   constructor
   · intro h z hz
     rw [mem_stabilizer]
@@ -96,6 +98,7 @@ def central (t : DiagonalSpace) (u : OffDiagonal) : Prop :=
 theorem bracket_central {t : DiagonalSpace} (x : Diagonal) (hx : x ∈ t)
     (z : Diagonal) (u : OffDiagonal) (hu : central t u) :
     bracket (diagonalLieCoordinates x) (hermitian z u) = 0 := by
+  classical
   funext i
   rcases i with ⟨k,h⟩ | ⟨⟩
   · by_cases hk : k ∈ freeFactors t
@@ -117,6 +120,7 @@ theorem supported_central {v : CoefficientSpace} {t : DiagonalSpace} (hs : suppo
 /-- Abbreviation for `↥(freeFactors t) → ℂ`. -/
 abbrev CentralOffDiagonal (t : DiagonalSpace) := ↥(freeFactors t) → ℂ
 
+/-- The off map linear map of type `CentralOffDiagonal t →ₗ[ℝ] OffDiagonal`. -/
 def offMap (t : DiagonalSpace) : CentralOffDiagonal t →ₗ[ℝ] OffDiagonal where
   toFun u k := if hk : k ∈ freeFactors t then u ⟨k, hk⟩ else 0
   map_add' _ _ := by funext k; simp only [Pi.add_apply]; split_ifs <;> simp
@@ -134,6 +138,7 @@ theorem offMap_injective (t : DiagonalSpace) : Function.Injective (offMap t) := 
 /-- Abbreviation for `ℝ × (Diagonal × CentralOffDiagonal t)`. -/
 abbrev RadialExtension (t : DiagonalSpace) := ℝ × (Diagonal × CentralOffDiagonal t)
 
+/-- The central map linear map of type `RadialExtension t →ₗ[ℝ] LieCoordinates`. -/
 def centralMap (t : DiagonalSpace) : RadialExtension t →ₗ[ℝ] LieCoordinates :=
   hermitianMap.comp (((LinearMap.id : Diagonal →ₗ[ℝ] Diagonal).prodMap (offMap t)).comp
     (LinearMap.snd ℝ ℝ (Diagonal × CentralOffDiagonal t)))

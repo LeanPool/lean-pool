@@ -111,6 +111,7 @@ variable (b : X)
 variable [PathConnectedSpace X]
 /-- Chosen path defined by `PathConnectedSpace.somePath b x`. -/
 def chosenPath (x : X) := PathConnectedSpace.somePath b x
+/-- The path contraction linear map of type `ChainGroup k X 1 →ₗ[k] ChainGroup k X 2`. -/
 def pathContraction : ChainGroup k X 1 →ₗ[k] ChainGroup k X 2 :=
     linearExtension fun x => basedPathChain (chosenPath b (x (vertex 0)))
 lemma pathContraction_point (x : X) : pathContraction b (pointChain x) = basedPathChain

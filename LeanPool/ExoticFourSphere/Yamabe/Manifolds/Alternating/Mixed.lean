@@ -222,6 +222,7 @@ lemma toGraded_castDegree (h : m = n) (a : Alternating E V m) : toGraded
     (castDegree h a) = toGraded a := by
   subst h; rfl
 
+/-- The to graded l continuous linear map of type `Alternating E V n →L[ℝ] GradedForm E V`. -/
 @[expose] def toGradedL : Alternating E V n →L[ℝ] GradedForm E V :=
   ContinuousLinearMap.single ℝ (Alternating E V) n
 

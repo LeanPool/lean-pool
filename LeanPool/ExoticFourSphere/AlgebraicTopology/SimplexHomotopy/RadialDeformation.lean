@@ -37,6 +37,7 @@ lemma minCoordinate_nonneg (x : DomainSimplex n) : 0 ≤ minCoordinate x :=
     Finset.le_inf' _ _ (fun i _ => simplexSet.zero_le x i)
 lemma continuous_minCoordinate (_x : DomainSimplex n) : Continuous (minCoordinate (n := n)) :=
     Continuous.finset_inf'_apply _ (fun i _ => (continuous_apply i).comp continuous_subtype_val)
+/-- The scaled radius continuous map of type `C(DomainSimplex n, ℝ)`. -/
 def scaledRadius (n) : C(DomainSimplex n, ℝ) where
  toFun x := 1-(n + 1 : ℝ)*minCoordinate x
  continuous_toFun := continuous_const.sub (Continuous.mul continuous_const
@@ -63,6 +64,9 @@ lemma expandedCoord_nonneg (x : expansionDomain (scaledRadius n)) (i) :
  set L := (x.val.1 i); have h : x.val.2* (F*minCoordinate x.val.1 - 1) ≤ x.val.2*(F*L - 1) :=
    mul_le_mul_of_nonneg_left (by gcongr; exact minCoordinate_le ..) (zero_le_one.trans a)
  linarith
+/--
+The radial map continuous map of type `C(expansionDomain (scaledRadius n), DomainSimplex n)`.
+-/
 def radialMap (n) : C(expansionDomain (scaledRadius n), DomainSimplex n) := by
  refine ⟨fun x => ⟨expandedCoordinate x, expandedCoord_nonneg x,?_⟩,
    Continuous.subtype_mk ?_ _⟩; unfold expandedCoordinate; simp_rw [Finset.sum_add_distrib,

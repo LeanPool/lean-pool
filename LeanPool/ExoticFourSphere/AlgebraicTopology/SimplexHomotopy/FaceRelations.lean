@@ -56,6 +56,7 @@ lemma insertBlock_of_notMem {v : ℕ → Y} {o m : ℕ} {x : ℕ → Y} {i} (w :
     insertBlock v o m x i = v i := by rw [insertBlock, ite_eq_right w]
 lemma into_e {v : ℕ → Y} {o m : ℕ} {x : ℕ → Y} {i} (w : InBlock o m i) :
     insertBlock v o m x i = x (i - o) := ite_eq_left w
+/-- Data for shell relation consisting of `z`, `R`, `fill`, `zero_relation`, `adjacent_equal`. -/
 structure ShellRelation (Y : Type) (k : ℕ) where
  /-- Z of `ShellRelation`, of type `Y`. -/
  z : Y

@@ -29,13 +29,13 @@ public theorem TraceTest.lim {I : Type*} {L : Filter I} [L.NeBot]
     TraceTest tx φ θ₀ h₀ u₀ v₀ := by
   cases tx
   · change ∀ᶠ i in L, Supported (θ i) (u i) ∧ v i = referenceTrace φ at ev
-    show Supported θ₀ u₀ ∧ v₀ = referenceTrace φ
+    change Supported θ₀ u₀ ∧ v₀ = referenceTrace φ
     exact ⟨isClosed_supported.mem_of_tendsto (hθ.prodMk_nhds hu)
       (ev.mono fun _ hi => hi.1),
       (isClosed_singleton (X := TangentialTrace) (x := referenceTrace φ)).mem_of_tendsto hv
         (ev.mono fun _ hi => hi.2)⟩
   · change ∀ᶠ i in L, θ i = φ ∧ Transmission φ (h i) (u i) (v i) at ev
-    show θ₀ = φ ∧ Transmission φ h₀ u₀ v₀
+    change θ₀ = φ ∧ Transmission φ h₀ u₀ v₀
     exact ⟨(isClosed_singleton (X := TorusAngles) (x := φ)).mem_of_tendsto hθ
       (ev.mono fun _ hi => hi.1),
       (isClosed_transmission φ).mem_of_tendsto (hh.prodMk_nhds (hu.prodMk_nhds hv))

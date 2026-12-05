@@ -22,6 +22,10 @@ open scoped Topology
 
 namespace Yamabe.Surgery.TorusSurgery.Gluing
 
+/--
+Data for two chart atlas consisting of `domain`, `chartEquiv`, `isOpen_domain`, `cover`,
+`compat`.
+-/
 structure TwoChartAtlas (X Y : Type) [TopologicalSpace X] [Space X] where
   /-- Domain of `TwoChartAtlas`, of type `Bool → Set X`. -/
   domain : Bool → Set X

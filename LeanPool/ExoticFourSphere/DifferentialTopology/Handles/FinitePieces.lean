@@ -80,6 +80,7 @@ variable {J : Type} {D : J → Type}
 
 variable [∀ i, CompactSpace (A i)] [Finite I] [∀ j, T2Space (D j)]
 
+/-- The glued homeomorphism between the spaces in `Sigma A ≃ₜ Sigma D`. -/
 def gluedHomeomorph (e : I ≃ J) (f : ∀ i, A i ≃ₜ D (e i)) : Sigma A ≃ₜ Sigma D :=
   Continuous.homeoOfEquivCompactToT2
     (f := Equiv.sigmaCongr e (fun i => (f i).toEquiv))

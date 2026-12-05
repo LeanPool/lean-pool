@@ -23,6 +23,7 @@ open Yamabe.MomentMap (CoefficientSpace pairing normSq J generator direction dia
   doublet triplet)
 open scoped ComplexConjugate
 
+/-- The to moment coordinates linear equivalence `Spinor ≃L[ℂ] CoefficientSpace`. -/
 def toMomentCoordinates : Spinor ≃L[ℂ] CoefficientSpace := by
   exact LinearEquiv.toContinuousLinearEquiv {
     toFun := fun v => v

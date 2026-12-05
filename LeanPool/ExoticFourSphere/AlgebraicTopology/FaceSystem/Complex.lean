@@ -24,6 +24,7 @@ namespace ExoticFourSphere
 noncomputable section
 namespace AlgebraicTopology
 universe u v w w'
+/-- Data for face system consisting of `C`, `face`, `face_comm`. -/
 structure FaceSystem where
   /-- C of `FaceSystem`, of type `ℕ → Type u`. -/
   C : ℕ → Type u

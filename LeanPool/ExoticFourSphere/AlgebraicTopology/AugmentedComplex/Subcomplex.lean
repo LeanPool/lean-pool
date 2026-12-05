@@ -24,6 +24,7 @@ variable {A : AugmentedComplex.{u, v} k} {B : AugmentedComplex.{u, w} k} {C
   : AugmentedComplex.{u, w'} k}
 variable {n : ℕ}
 
+/-- Data for subcomplex consisting of `S`, `d_mem`. -/
 structure Subcomplex (A : AugmentedComplex.{u, v} k) where
   /-- S in the form `∀ {n}, Submodule k (A.M n)`. -/
   S : ∀ {n}, Submodule k (A.M n)

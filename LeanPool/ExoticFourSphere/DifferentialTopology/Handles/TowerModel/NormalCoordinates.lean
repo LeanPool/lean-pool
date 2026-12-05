@@ -25,6 +25,7 @@ open GeometricTopology.TorusCompression (AdmitsAngularControl HasPlugs Cut attac
 open GeometricTopology.TorusInsertion
 open scoped ContDiff
 
+/-- The quarter turn homeomorphism between the spaces in `Plane≃ₜPlane`. -/
 def quarterTurn:Plane≃ₜPlane where
  toFun z := (-z.2, z.1)
  invFun z := (z.2,-z.1)

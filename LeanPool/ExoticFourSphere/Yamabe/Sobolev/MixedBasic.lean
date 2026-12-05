@@ -245,7 +245,7 @@ theorem of_le (hf : MixedRegularityWithin n m f s p x) (hn : n' ≤ n) :
   ⟨hf.test.mono fun _ h k hk => h k (hk.trans hn)⟩
 
 omit [Domain X] [HighOrder m] in
-theorem lower (hf : MixedRegularityWithin n m f s p x) {m' : ℕ} [HighOrder m'] (hm : m' ≤ m) :
+theorem lower (hf : MixedRegularityWithin n m f s p x) {m' : ℕ} (hm : m' ≤ m) :
     MixedRegularityWithin n m' f s p x := by
   constructor
   filter_upwards [hf.test, eventually_mem_nhdsWithin] with z hz hz' k hk

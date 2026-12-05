@@ -51,6 +51,7 @@ structure HasPanelIncidence (U V R B P : Set X) (g : fingerCoordinates → X)
  fixedSheet : p ∈ fixedPanel → g p ∈ R
  movingSheet : p ∈ movingPanel → g p ∈ B
 
+/-- Data for finger chart consisting of `chart`, `interval`, `radius`. -/
 structure FingerChart (X : Type) where
  /-- Chart of `FingerChart`, of type `fingerCoordinates → X`. -/
  chart : fingerCoordinates → X

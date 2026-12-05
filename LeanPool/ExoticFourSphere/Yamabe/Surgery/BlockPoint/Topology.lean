@@ -122,7 +122,7 @@ theorem mem_firstFace {z : BlockPoint} :
     exact ⟨rfl, (Pants.depth_cuff e.cuff (width_of_zero hx)).trans hx⟩
   · rintro ⟨hc, he, h0⟩
     have hb : z.coordinates.1 ∈ Pants.band e.cuff := by
-      show Pants.depth e.cuff z.coordinates.1 < width
+      change Pants.depth e.cuff z.coordinates.1 < width
       rw [h0]; norm_num [width]
     refine ⟨(Pants.inverseCollar e.cuff z.coordinates.1, z.coordinates.2), ⟨?_,
       (mem_core.mp hc).2⟩, ?_⟩
@@ -216,7 +216,7 @@ theorem mem_secondFace {z : BlockPoint} :
     exact ⟨rfl, (Pants.depth_cuff e.cuff (width_of_zero hx)).trans hx⟩
   · rintro ⟨hc, he, h0⟩
     have hb : z.coordinates.2 ∈ Pants.band e.cuff := by
-      show Pants.depth e.cuff z.coordinates.2 < width
+      change Pants.depth e.cuff z.coordinates.2 < width
       rw [h0]; norm_num [width]
     refine ⟨(Pants.inverseCollar e.cuff z.coordinates.2, z.coordinates.1), ⟨?_,
       (mem_core.mp hc).1⟩, ?_⟩
@@ -315,7 +315,6 @@ theorem core_cases {z : BlockPoint} (hz : z ∈ core) :
   obtain ⟨hy, hw⟩ := mem_core.mp hz
   change y ∈ _ at hy
   change w ∈ _ at hw
-
   rcases cases_pants hy with h | ⟨i, a, rfl⟩
   · rcases cases_pants hw with g | ⟨j, b, rfl⟩
     · left; exact mem_interior.mpr ⟨h, g⟩

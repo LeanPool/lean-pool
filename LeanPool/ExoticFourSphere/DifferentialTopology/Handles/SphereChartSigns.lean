@@ -21,6 +21,7 @@ open GeometricTopology.SmoothEmbedding
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- The plane linear equivalence `coordinatePlane ≃L[ℝ] euclidean 2`. -/
 def planeEquiv : coordinatePlane ≃L[ℝ] euclidean 2 :=
  Classical.choice <| FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq (by simp
    [coordinatePlane])

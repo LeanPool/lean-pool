@@ -63,8 +63,8 @@ def prod : SimplexInterpolation (X × Y) where
   map_face a i := by ext t : 1; apply Prod.ext; exacts [DFunLike.congr_fun (A.map_face _ i) t,
     DFunLike.congr_fun (B.map_face _ i) t]
   const x w := Prod.ext (A.const _ _) (B.const _ _)
-lemma prod_l (a : Fin n → X ×Y) (w) : ((A.prod B).κ a w).1 = A.κ (Prod.fst ∘ a) w := rfl
-lemma prod_r (a : Fin n → X ×Y) (w) : ((A.prod B).κ a w).2 = B.κ (Prod.snd ∘ a) w := rfl
+lemma prod_l (a : Fin n → X × Y) (w) : ((A.prod B).κ a w).1 = A.κ (Prod.fst ∘ a) w := rfl
+lemma prod_r (a : Fin n → X × Y) (w) : ((A.prod B).κ a w).2 = B.κ (Prod.snd ∘ a) w := rfl
 lemma Respect.prod {μ : SimplexInterpolation Z} {f : X → Y} (p : Respect A B f) : Respect
     (μ.prod A) (μ.prod B) (Prod.map _root_.id f) :=
   fun n a w => Prod.ext rfl (p n (Prod.snd ∘ a) w)
@@ -84,8 +84,11 @@ lemma linearCombination_vertex (a : Fin n → U) (i) : linearCombination a (vert
 lemma ext_vertices {f g : (Fin n → ℝ) →ₗ[ℝ] E}
     (w : ∀ i : Fin n, f (vertex i).val = g (vertex i).val) : f = g := by
  apply LinearMap.pi_ext; intro i r
- rw [show Pi.single i r = r • (vertex i).val by change Pi.single i r = r • Pi.single i (1
-   : ℝ); ext j; by_cases h : i = j <;> simp_all, map_smul, map_smul, w]
+ have single : Pi.single i r = r • (vertex i).val := by
+   change Pi.single i r = r • Pi.single i (1 : ℝ)
+   ext j
+   by_cases h : i = j <;> simp_all
+ rw [single, map_smul, map_smul, w]
 
 lemma linearCombination_precomp (a : Fin n → U) (f : Fin m → Fin n) : linearCombination
     (a ∘ f)=linearCombination a ∘ₗ FunOnFinite.linearMap ℝ ℝ f := by

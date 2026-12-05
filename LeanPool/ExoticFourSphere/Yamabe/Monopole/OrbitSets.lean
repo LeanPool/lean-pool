@@ -16,6 +16,7 @@ namespace ExoticFourSphere
 @[expose] public noncomputable section
 namespace Yamabe.Monopole
 
+/-- The orbit subset of `Spinor`. -/
 def CalibratedOrbit.orbit (i : CalibratedOrbit) : Set Spinor :=
   Set.range fun g : CoveringGaugeGroup => Spinor.gaugeLift0 g i.v
 

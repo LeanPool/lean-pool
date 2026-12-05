@@ -53,6 +53,10 @@ abbrev PairOrientationLimit {T : Type*} (l : Filter T) (Ps : T → OperatorPair 
 
 namespace OperatorPair
 
+/--
+The equiv prod continuous linear map of type
+`OperatorPair G X Y ≃ ((G →L[ℝ] X) × (X →L[ℝ] Y))`.
+-/
 def equivProd : OperatorPair G X Y ≃ ((G →L[ℝ] X) × (X →L[ℝ] Y)) :=
   ⟨fun P => (P.L, P.D), fun p => ⟨p.1,p.2⟩, fun _ => rfl, fun _ => rfl⟩
 

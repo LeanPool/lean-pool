@@ -90,6 +90,10 @@ theorem pullSobolev_spec {f : Y → X}
 
 variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/--
+The sobolev sum equiv of linear equivalence
+`(V.SobolevSections m × W.SobolevSections m) ≃L[ℝ] (V.sum W).SobolevSections m`.
+-/
 @[expose] def sobolevSumEquivOf {W : VectorBundle X F}
     (h : ∀ f, (V.sum W).SobolevSection m f ↔ V.SobolevSection m (fun x => (f x).1) ∧
       W.SobolevSection m (fun x => (f x).2)) :

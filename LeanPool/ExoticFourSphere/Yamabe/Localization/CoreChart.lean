@@ -36,6 +36,7 @@ def wrap (v : DiskBundle.Vec) : ℂ × CoreTorus := (v.1, v.2.1, v.2.2)
 /-- Normal defined by `ContinuousLinearMap.fst .. ∘L channels.toContinuousLinearMap`. -/
 def normal : E4 →L[ℝ] ℂ := ContinuousLinearMap.fst .. ∘L channels.toContinuousLinearMap
 
+/-- The turns continuous linear map of type `E4 →L[ℝ] (ℝ × ℝ)`. -/
 def turns (M : TangentialFrame) : E4 →L[ℝ] (ℝ × ℝ) :=
   M.symm.toContinuousLinearMap ∘L ContinuousLinearMap.snd .. ∘L channels.toContinuousLinearMap
 

@@ -62,12 +62,14 @@ def ofFun (f : Axis → ℝ) : GaugeAlgebra := WithLp.toLp 2 f
 @[simp] theorem vec_symm_apply (x : EuclideanSpace ℝ Axis) (a : Axis) :
     vec.symm x a = x a := rfl
 
+/-- The equiv pi linear equivalence `GaugeAlgebra ≃L[ℝ] (Axis → ℝ)`. -/
 def equivPi : GaugeAlgebra ≃L[ℝ] (Axis → ℝ) :=
   WithLp.linearEquiv 2 ℝ (Axis → ℝ) |>.toContinuousLinearEquiv
 
 @[simp] theorem equivPi_apply (x : GaugeAlgebra) : equivPi x = (x : Axis → ℝ) := rfl
 @[simp] theorem equivPi_symm_apply (x : Axis → ℝ) : equivPi.symm x = ofFun x := rfl
 
+/-- The coord continuous linear map of type `GaugeAlgebra →L[ℝ] ℝ`. -/
 def coord (a : Axis) : GaugeAlgebra →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Axis => ℝ) a
 

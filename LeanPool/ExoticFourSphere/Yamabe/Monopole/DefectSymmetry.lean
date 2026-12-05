@@ -59,6 +59,7 @@ lemma both_two (T : GaugeAlgebra) (v : Spinor) :
     both T 2 v = act T v - I • v := by
   rw [both, div_self two_ne_zero, neg_one_smul, sub_eq_add_neg]
 
+/-- The eta continuous linear map of type `Spinor →L[ℝ] Spinor →L[ℝ] ℝ`. -/
 def eta : Spinor →L[ℝ] Spinor →L[ℝ] ℝ :=
   (show Spinor →L[ℝ] Spinor →L[ℝ] ℝ from innerSL ℝ).comp
     (I • ContinuousLinearMap.id ℝ Spinor)
@@ -267,6 +268,7 @@ lemma eta_natural : NaturalReal eta where
 def om : Spinor →L[ℝ] Spinor →L[ℝ] ℂ :=
   (ContinuousLinearMap.restrictScalarsL ℂ Spinor ℂ ℝ ℝ).comp (omega.restrictScalars ℝ)
 
+/-- The tau continuous linear map of type `Spinor →L[ℝ] ℂ`. -/
 def tau (φ : Spinor → ℂ) (v : Spinor) : Spinor →L[ℝ] ℂ :=
   om v - fderiv ℝ φ v
 

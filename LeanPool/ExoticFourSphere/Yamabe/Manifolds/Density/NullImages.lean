@@ -45,7 +45,9 @@ private lemma null_euclidean (hle : n ≤ m)
   let t := e ⁻¹' (s ×ˢ ({0} : Set (D k)))
   let p := Prod.fst ∘ e
   have him : p '' t = s := by
-    apply Subset.antisymm (image_subset_iff.mpr fun _ hx => hx.1)
+    apply Subset.antisymm
+    · rintro _ ⟨x, hx, rfl⟩
+      exact hx.1
     intro x hx
     refine ⟨e.symm (x,0), ?_, ?_⟩
     · rw [show t = _ ⁻¹' _ from rfl, mem_preimage, e.apply_symm_apply]

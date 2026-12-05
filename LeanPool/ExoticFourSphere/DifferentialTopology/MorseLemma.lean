@@ -54,7 +54,6 @@ theorem contDiff_intervalIntegral {F : Type} [NormedAddCommGroup F] [NormedSpace
  refine ⟨g, b, fun x => ?_⟩
  obtain ⟨B, e⟩ := ((show IsCompact [[(0 : ℝ), 1]] from isCompact_uIcc).prod
    (isCompact_closedBall x 1)).exists_bound_of_continuousOn C.continuousOn
-
  have D (x : E) : Continuous (fun t => f (t, x)) :=
    continuous_iff_continuousAt.mpr fun t => (h (t, x)).left.continuousAt
  refine intervalIntegral.hasFDerivAt_integral_of_dominated_of_fderiv_le
@@ -131,15 +130,15 @@ namespace DifferentialTopology
 variable {E : Type}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-@[reducible] def operatorTopology (G : Type)[NormedAddCommGroup G] : TopologicalSpace G :=
+@[reducible] def operatorTopology (G : Type) [NormedAddCommGroup G] : TopologicalSpace G :=
   inferInstance
 attribute [local instance high] operatorTopology
 
-@[reducible] def operatorAddCommGroup (G : Type)[NormedAddCommGroup G] : AddCommMonoid G :=
+@[reducible] def operatorAddCommGroup (G : Type) [NormedAddCommGroup G] : AddCommMonoid G :=
   inferInstance
 attribute [local instance high] operatorAddCommGroup
 /-- Operator module defined by `inferInstance attribute [local instance high] operatorModule`. -/
-@[reducible] def operatorModule (G : Type)[NormedAddCommGroup G][NormedSpace ℝ G] : Module ℝ G
+@[reducible] def operatorModule (G : Type) [NormedAddCommGroup G] [NormedSpace ℝ G] : Module ℝ G
   := inferInstance
 attribute [local instance high] operatorModule
 
@@ -192,7 +191,7 @@ lemma inducedBilinearForm_zero : inducedBilinearForm H 0 = H := by simp [induced
 omit [FiniteDimensional ℝ E] in
 lemma inducedBilinearForm_diag (s : ∀ u v, H u v = H v u) (T : E →L[ℝ] E) (x : E) :
     inducedBilinearForm H T x x = H (x + (2 : ℝ)⁻¹ • T x) (x + (2 : ℝ)⁻¹ • T x) := by
- simp [inducedBilinearForm]
+ simp only [inducedBilinearForm, map_add, map_smul, add_apply, smul_eq_mul, smul_apply]
  rw [s x (T x)]
  ring
 
@@ -224,7 +223,6 @@ lemma exists_form_normalization {B : E → BilinearForm E} (a : SmoothAt B 0) (j
  let t := u ∘ B
  have b : SmoothAt t 0 := a.thenComp (e.symm ▸ m.inverseSmoothAt)
  have n : t 0 = 0 := (congrArg u e).trans m.leftInverse_apply
-
  let p : E → E := fun x => x + (2 : ℝ)⁻¹ • t x x
  refine ⟨p,.of_iso (by unfold p; fun_prop) ?_, by simp [p],?_⟩
  · have d : differential p 0 = (1:E →L[ℝ] E) := by

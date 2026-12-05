@@ -31,6 +31,7 @@ The weighted square summable condition `Summable (fun n => (frequencyWeight s n 
 @[expose] def WeightedSquareSummable (s : ℝ) (f : (ι → ℤ) → E) : Prop :=
   Summable (fun n => (frequencyWeight s n * ‖f n‖) ^ 2)
 
+/-- Data for modes consisting of `coef`, `mem`. -/
 @[ext] structure Modes (ι E : Type*) [Fintype ι] [NormedAddCommGroup E] (s : ℝ) where
   /-- Coef of `Modes`, of type `(ι → ℤ) → E`. -/
   coef : (ι → ℤ) → E

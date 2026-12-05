@@ -26,6 +26,7 @@ variable {I : Type} {V Y : Set complexTwoSpace} {G : TowerFamily I V} {d : G.Ter
 
 namespace CrossingResolution
 
+/-- The available region subset of `complexTwoSpace`. -/
 def availableRegion (g : CrossingResolution G d Y) (T : G.Terminal → HandleSites)
     (j : G.Terminal) : Set complexTwoSpace :=
   baseInteriors d T j ∪ (⋃b ∈ g.incidentCrossings j, g.regions b \ resolvedSupport d T)

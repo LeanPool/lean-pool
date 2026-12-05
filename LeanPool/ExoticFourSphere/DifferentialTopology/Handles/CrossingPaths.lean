@@ -23,6 +23,7 @@ namespace CollarPair
 /-- Crossing annulus defined by `χ ∘ crossingParam r η`. -/
 def crossingAnnulus (χ : thickenedTorus → complexTwoSpace) (r η : ℝ) :
     unitCircle×ℝ → complexTwoSpace := χ ∘ crossingParam r η
+/-- The crossing band subset of `complexTwoSpace`. -/
 def crossingBand (χ : thickenedTorus → complexTwoSpace) (r η : ℝ) : Set complexTwoSpace :=
     crossingAnnulus χ r η '' cylinderOver (Icc halfInterval.lowerEndpoint
       halfInterval.upperEndpoint)

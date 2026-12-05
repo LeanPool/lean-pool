@@ -141,8 +141,7 @@ Abbreviation for
 `Yamabe.Degree.IsolatedLocus (i.constrainedAction w) (i.equationWithTrace row) (i.sol row U)`.
 -/
 abbrev IsIsolatedSolutionLocus (w : BoundarySubgroup p) {D : Type} [NormedAddCommGroup D]
-  [NormedSpace ℝ D]
-    [CompleteSpace D] (row : p.TraceSpace → D) (U : Set i.Configurations) :=
+ (row : p.TraceSpace → D) (U : Set i.Configurations) :=
   Yamabe.Degree.IsolatedLocus (i.constrainedAction w) (i.equationWithTrace row) (i.sol row U)
 
 end InteriorProblem

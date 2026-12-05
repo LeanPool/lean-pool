@@ -68,6 +68,7 @@ lemma hasDerivAt_primitive (P : Curve E) (x : ℝ) : HasDerivAt (primitive P) (e
 lemma continuous_primitive (P : Curve E) : Continuous (primitive P) :=
   continuous_iff_continuousAt.mpr fun x => (hasDerivAt_primitive P x).continuousAt
 
+/-- The integration continuous linear map of type `Curve E →L[ℝ] Curve E`. -/
 def integration : Curve E →L[ℝ] Curve E :=
   let v : Curve E →ₗ[ℝ] Curve E := {
     toFun P := ⟨fun x => primitive P x, continuous_primitive P |>.comp continuous_subtype_val⟩
@@ -100,6 +101,10 @@ lemma constCurve_apply (e : E) (t) : constCurve e t = e := rfl
 lemma norm_constCurve_le (e : E) : ‖constCurve e‖ ≤ ‖e‖ :=
   ((constCurve e : Curve E).norm_le (norm_nonneg _)).mpr fun _ => le_refl _
 
+/--
+The continuous linear map pairing two curves pointwise of type
+`Curve E × Curve F →L[ℝ] Curve (E × F)`.
+-/
 def pairCurves : Curve E × Curve F →L[ℝ] Curve (E × F) :=
   let L : Curve E × Curve F →ₗ[ℝ] Curve (E × F) := {
     toFun p := p.1.prodMk p.2

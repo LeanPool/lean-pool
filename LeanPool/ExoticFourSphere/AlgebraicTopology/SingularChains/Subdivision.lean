@@ -104,6 +104,10 @@ lemma subdivide_pushforward (f : C(X, Y)) (x : Chains R X n) : subdivide R n
       = (pushforward R f n).comp (subdivide R n) from ext fun t => by simp [subdivide_generator,
       pushforward_comp]) x
 
+/--
+The small simplices construction in `Subdivision`, valued in
+`Submodule R (Chains R (DomainSimplex n) k)`.
+-/
 def smallSimplices (f : SingularSimplex (DomainSimplex m) n) (k : ℕ) (a : ℝ) : Submodule R
     (Chains R (DomainSimplex n) k) := carrier R { t | IsAffine t ∧
       DiameterLE (f.comp t) (meshRatio k*a) }

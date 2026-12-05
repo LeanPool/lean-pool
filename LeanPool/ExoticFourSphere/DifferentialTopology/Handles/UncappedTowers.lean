@@ -22,8 +22,10 @@ namespace CollaredTower
 
 variable {V : Set complexTwoSpace} {t : CollaredTower V} {d : t.TerminalFamily}
 
+/-- The capped support subset of `complexTwoSpace`. -/
 def cappedSupport (t : CollaredTower V) (d : t.TerminalFamily) : Set complexTwoSpace :=
     t.tower.support ∪ diskImages d univ
+/-- The capped circles subset of `complexTwoSpace`. -/
 def cappedCircles (t : CollaredTower V) (d : t.TerminalFamily) : Set complexTwoSpace :=
     t.tower.attachingCircles ∪ diskImages d univ
 

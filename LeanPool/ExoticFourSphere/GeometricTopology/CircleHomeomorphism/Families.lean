@@ -28,6 +28,7 @@ open TorusSubdivision
 abbrev CircleHomeomorphism:=SquareBoundary ≃ₜ SquareBoundary
 namespace CircleHomeomorphism
 
+/-- The to continuous map continuous map of type `C(SquareBoundary, SquareBoundary)`. -/
 def toContinuousMap (f : CircleHomeomorphism) : C(SquareBoundary, SquareBoundary) :=
     ⟨f, f.continuous⟩
 /-- The `TopologicalSpace CircleHomeomorphism` instance used in this construction. -/

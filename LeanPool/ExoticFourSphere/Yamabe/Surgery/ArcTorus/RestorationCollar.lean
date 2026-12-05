@@ -245,9 +245,11 @@ Work with a closed zone in the `joinBox`, so off-support there is
 no change as a germ. It extends across the boundary face.
 -/
 
+/-- The zone subset of `CornerCoord`. -/
 def zone (S R : ℝ) : Set CornerCoord :=
   {z | z.1.1 ∈ activeInterval S R ∧ |z.2.1| ≤ 1 / 32}
 
+/-- The touched subset of `BlockPoint`. -/
 def touched (S R : ℝ) : Set BlockPoint :=
   {y | ∃ b j z, z ∈ zone S R ∧ joinMap b j z = y}
 

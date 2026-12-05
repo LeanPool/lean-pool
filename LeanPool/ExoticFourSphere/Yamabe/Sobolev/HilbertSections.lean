@@ -61,6 +61,7 @@ class Linear (p : (X → E) → Prop) : Prop where
   add : ∀ {f g}, p f → p g → p (f + g)
   smul : ∀ {f} (r : ℝ), p f → p (r • f)
 
+/-- The submodule construction in `HilbertSections`, valued in `Submodule ℝ (X → E)`. -/
 @[expose] def submodule (p : (X → E) → Prop) [Linear p] : Submodule ℝ (X → E) where
   carrier := {f | p f}
   zero_mem' := Linear.zero (p := p)

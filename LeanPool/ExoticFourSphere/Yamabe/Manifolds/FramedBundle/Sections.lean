@@ -53,6 +53,7 @@ namespace BundleGluing
 def leftSection (P : VectorBundleGluing A B X Y E) (g : Glue A B X Y) (s : X → E) : A → E :=
   fun x => P.identifyLeft x (s (g.left x))
 
+/-- The left section l linear map of type `(X → E) →ₗ[ℝ] (A → E)`. -/
 def leftSectionL (P : VectorBundleGluing A B X Y E) (g : Glue A B X Y) :
     (X → E) →ₗ[ℝ] (A → E) where
   toFun := P.leftSection g
@@ -67,6 +68,7 @@ def leftSectionL (P : VectorBundleGluing A B X Y E) (g : Glue A B X Y) :
 def rightSection (P : VectorBundleGluing A B X Y E) (g : Glue A B X Y) (s : X → E) : B → E :=
   fun x => P.identifyRight x (s (g.right x))
 
+/-- The right section l linear map of type `(X → E) →ₗ[ℝ] (B → E)`. -/
 def rightSectionL (P : VectorBundleGluing A B X Y E) (g : Glue A B X Y) :
     (X → E) →ₗ[ℝ] (B → E) where
   toFun := P.rightSection g

@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 lemma exists_small_motion {t : ℝ} {V : ℝ → E → E} (h : ContDiff ℝ ∞ (uncurry V))
     (k : IsCompact K) (u : ∀ x, support (V x) ⊆ K)
-    (g : V t = fun _=> 0) : ∀ᶠ t' in 𝓝 t, ∃ b : SmoothHomeomorph E, b.SupportedIn K ∧
+    (g : V t = fun _ => 0) : ∀ᶠ t' in 𝓝 t, ∃ b : SmoothHomeomorph E, b.SupportedIn K ∧
       ∀y,b y = y + V t' y := by
  let X : ℝ≥0 := 1/2
  have i : 0 < X := by unfold X; norm_num
@@ -48,11 +48,12 @@ lemma exists_small_motion {t : ℝ} {V : ℝ → E → E} (h : ContDiff ℝ ∞ 
  obtain ⟨b, t⟩ := SmoothHomeomorph.from_lip (V' z) (K := X) (lipschitzWith_of_nnNorm_fderiv_le
    ((V' z).differentiable (by simp))
     (fun y => by
-      by_cases h : y ∈ K; exact w _ h
+      by_cases h : y ∈ K
+      · exact w _ h
       rw [image_eq_zero_of_notMem_tsupport (notMem_subset (Subset.trans (tsupport_fderiv_subset ℝ)
           (closure_minimal (u z) k.isClosed)) h)]; simp ) ) (by unfold X; norm_num)
- exact ⟨b, ⟨K, Subset.rfl, k, fun x d => by rw [t _, notMem_support.mp (notMem_subset (u z) d)];
-   simp⟩, t⟩
+ refine ⟨b, ⟨K, Subset.rfl, k, fun x d => ?_⟩, t⟩
+ rw [t x, notMem_support.mp (notMem_subset (u z) d), add_zero]
 
 /-- The clamped deformation. `P` a parameter window outside the fixed-point sets. -/
 def CanSlide (U : Set E) (f : ℝ → ℝ → E) (x y : ℝ) :=

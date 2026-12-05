@@ -225,6 +225,7 @@ variable {K G : Type}
   [Group K] [TopologicalSpace K] [Space K] [LieGroup K]
   [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 
+/-- Data for circle quotient consisting of `H`, `q`, `openMap`, `ker`, `lift`. -/
 public structure CircleQuotient (c : K →G G) where
   /-- H of `CircleQuotient`, of type `Type`. -/
   H : Type

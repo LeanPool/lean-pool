@@ -338,6 +338,7 @@ theorem RegularOn.preservesOrientationOn_of_isPreconnected (ho : o.RegularOn s)
   rw [he' hy]
   exact preservesOrientationOn_pullWithin p hb y hy
 
+omit [FiniteDimensional ℝ F] in
 theorem Regular.pos_of_preconnected [PreconnectedSpace X] (ho : o.Regular) (hp : p.Regular)
     (hf : Smooth 1 f) (hb : ∀ x, Bijective (diff f x))
     (h : LinearOrientation.Pos (o x) (p (f x)) (diff f x)) : o.PreservesOrientation p f :=

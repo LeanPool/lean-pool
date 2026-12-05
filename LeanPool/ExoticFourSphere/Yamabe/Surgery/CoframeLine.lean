@@ -23,6 +23,7 @@ namespace Yamabe.Surgery
 
 open Manifolds
 
+/-- Data for surface calibration consisting of `metric`, `weight`, `logDerivative`, `area`. -/
 @[ext] structure SurfaceCalibration (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] where
   /-- Metric of `SurfaceCalibration`, of type `Gram E`. -/
   metric : Gram E

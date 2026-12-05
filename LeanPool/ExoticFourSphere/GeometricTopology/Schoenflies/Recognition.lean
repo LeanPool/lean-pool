@@ -49,6 +49,7 @@ lemma second_mem_puncture : a ∈ puncture t := fun k => n ((show a
 
 def puncturedMap : (puncture e) → (puncture t) := fun x => ⟨c.f x.val,
   mem_preimage.mp ((c.preimage_puncture n e v).symm ▸ x.prop)⟩
+/-- The puncture homeomorphism between the spaces in `(puncture e) ≃ₜ (c.f ⁻¹' puncture t)`. -/
 def punctureHomeomorph : (puncture e) ≃ₜ (c.f ⁻¹' puncture t) :=
     Homeomorph.setCongr (c.preimage_puncture n e v).symm
 -- puncture a nonsingular value in proper quotient to get cell

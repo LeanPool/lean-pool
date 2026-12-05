@@ -28,9 +28,18 @@ private theorem angle_localDiffeomorphismAt (i : Fin 3) (b : Bool) (t : ℝ) :
     LocalDiffeomorphismAt ⊤ (cAngle b i) t := by
   let l : ℝ → ℝ := fun y => if b then 1/2 - (y + mark i) else y + mark i
   have h₁ : ContDiff ℝ ∞ (cAngle b i) := by
-    unfold cAngle; cases b <;> simp <;> fun_prop
+    unfold cAngle
+    cases b
+    · simp only [Bool.false_eq_true, ↓reduceIte]
+      fun_prop
+    · simp only [↓reduceIte, one_div]
+      fun_prop
   have h₂ : ContDiff ℝ ∞ l := by
-    cases b <;> simp [l] <;> fun_prop
+    cases b
+    · change ContDiff ℝ ∞ (fun y : ℝ => y + mark i)
+      fun_prop
+    · change ContDiff ℝ ∞ (fun y : ℝ => 1 / 2 - (y + mark i))
+      fun_prop
   refine ⟨l, smooth_iff.mpr h₁ t, smooth_iff.mpr h₂ _, ?_, ?_⟩ <;>
     filter_upwards with s <;> cases b <;> simp [l, cAngle]
 
@@ -55,11 +64,9 @@ private theorem cuff_localDiffeomorphismAt (p : ℝ) (a : A) (hp : |p| < width) 
   have hf : LocalDiffeomorphismAt ⊤ f t := LocalDiffeomorphismAt.comp
     (localDiffeomorphismAt_coe_circle _) (angle_localDiffeomorphismAt i b t)
   have hF : LocalDiffeomorphismAt ⊤ (Prod.map id f) (p,t) := LocalDiffeomorphismAt.id.prodMap hf
-
   have hpanel := localDiffeomorphismAt_panel b (half_subset_W (Pants.fromCuff_half i p t hp ht))
   have hfc := fermi_localDiffeomorphismAt (contDiff_fromCuff i) (contDiffAt_toCuff i)
     (fromCuff_mem_D i) (toCuff_fromCuff i) (fromCuff_toCuff i) (p,t)
-
   change LocalDiffeomorphismAt ⊤ (cuff i) (Prod.map id f (p,t))
   refine LocalDiffeomorphismAt.of_comp_right ?_ hF
   exact (hpanel.comp hfc).congr (Pants.cuff_panel_local i b (p,t) hp ht)

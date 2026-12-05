@@ -100,7 +100,7 @@ theorem split_exact [CompleteSpace A] [CompleteSpace B]
     (hi : Injective i) (hex : ∀ b, b ∈ Set.range i ↔ p b = 0)
     (hp : Surjective p) :
     ∃ r : B →L[ℝ] A, LeftInverse r i := by
-  have : CompleteSpace V := FiniteDimensional.complete ℝ V
+  have : CompleteSpace V := FiniteDimensional.completeSpace ℝ V
   obtain ⟨j, hj⟩ := right_inv p hp
   let m := i.coprod j
   have hp' (z) : p (m z) = z.2 := by

@@ -243,7 +243,9 @@ lemma LocalFrame.fst (hw : LocalFrame w e a p x.1) :
   change LocalFrame _
     (fun p x => Alternating.pull (diff Prod.fst x) (e p x.1))
     (fun p x => Alternating.pull (diff Prod.fst x) (a p x.1)) p x at h
-  simpa only [diff_prod1] using h
+  have hd (z : X × Y) : diff (Prod.fst : X × Y → X) z = ContinuousLinearMap.fst ℝ E F :=
+    diff_prod1 z
+  simpa only [hd] using h
 
 lemma RegularAt.fst (hw : RegularAt w p x.1) :
     RegularAt (fun p x => SurfaceCalibration.pull (.fst ℝ E F) (w p x.1)) p x := by
@@ -258,7 +260,9 @@ lemma LocalFrame.snd (hw : LocalFrame v f b p x.2) :
   change LocalFrame _
     (fun p x => Alternating.pull (diff Prod.snd x) (f p x.2))
     (fun p x => Alternating.pull (diff Prod.snd x) (b p x.2)) p x at h
-  simpa only [diff_prod2] using h
+  have hd (z : X × Y) : diff (Prod.snd : X × Y → Y) z = ContinuousLinearMap.snd ℝ E F :=
+    diff_prod2 z
+  simpa only [hd] using h
 
 lemma RegularAt.snd (hw : RegularAt v p x.2) :
     RegularAt (fun p x => SurfaceCalibration.pull (.snd ℝ E F) (v p x.2)) p x := by

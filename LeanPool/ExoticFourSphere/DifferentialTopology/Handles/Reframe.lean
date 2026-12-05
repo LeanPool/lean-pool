@@ -32,12 +32,14 @@ omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 @[fun_prop] lemma continuous_diskRotation (a : E ≃ₗᵢ[ℝ] F) : Continuous (diskRotation a) := by
   unfold diskRotation; fun_prop
 
+/-- The disk isometry homeomorphism between the spaces in `unitDisk E ≃ₜ unitDisk F`. -/
 def diskIsometry (a : E ≃ₗᵢ[ℝ] F) : unitDisk E ≃ₜ unitDisk F where
   toFun := diskRotation a
   invFun := diskRotation a.symm
   left_inv x := Subtype.ext (a.symm_apply_apply x.val)
   right_inv x := Subtype.ext (a.apply_symm_apply x.val)
 
+/-- The sphere homeomorphism between the spaces in `unitSphere E ≃ₜ unitSphere F`. -/
 def sphereHomeomorph (a : E ≃ₗᵢ[ℝ] F) : unitSphere E ≃ₜ unitSphere F where
   toFun := sphereIsometry a
   invFun := sphereIsometry a.symm
@@ -66,9 +68,17 @@ def reframe (e : D ≃ I) (a : ∀ i, euclidean (k' i) ≃ₗᵢ[ℝ] euclidean 
 variable (a : ∀ i, euclidean (k' i) ≃ₗᵢ[ℝ] euclidean (k (e i)))
          (b : ∀ i, euclidean (h' i) ≃ₗᵢ[ℝ] euclidean (h (e i)))
 
+/--
+The reframe attachments homeomorphism between the spaces in
+`attachingRegions k' h' ≃ₜ attachingRegions k h`.
+-/
 def reframeAttachments : attachingRegions k' h' ≃ₜ attachingRegions k h :=
   gluedHomeomorph e fun i => (sphereHomeomorph (a i)).prodCongr (diskIsometry (b i))
 
+/--
+The reframe blocks homeomorphism between the spaces in
+`handleBlocks k' h' ≃ₜ handleBlocks k h`.
+-/
 def reframeBlocks : handleBlocks k' h' ≃ₜ handleBlocks k h :=
   gluedHomeomorph e fun i => (diskIsometry (a i)).prodCongr (diskIsometry (b i))
 

@@ -93,9 +93,11 @@ def d0 (r : ℝ) : ℝ := if r = 0 then 1 else d.vol
 /-- D 1 defined by `if r = 0 then 1 else d.mer / (2 * π * r)`. -/
 def d1 (r : ℝ) : ℝ := if r = 0 then 1 else d.mer / (2 * π * r)
 
+/-- The d 2 continuous linear map of type `(ℝ × ℝ) →L[ℝ] (ℝ × ℝ)`. -/
 def d2 : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) :=
   d.frame ∘L ((2 : ℝ)⁻¹ • ContinuousLinearMap.fst ℝ ℝ ℝ).prod (ContinuousLinearMap.snd ..)
 
+/-- The block continuous linear map of type `E4 →L[ℝ] E4`. -/
 @[no_expose] def block (r : ℝ) : E4 →L[ℝ] E4 :=
   LinearMap.toContinuousLinearMap {
     toFun v :=
@@ -156,6 +158,7 @@ def profile : ℝ → ℝ := Classical.epsilon (Profile p)
 /-- Gauss curvature (division gives zero at r=0). -/
 def gauss (r : ℝ) : ℝ := -deriv (deriv (profile p)) r / profile p r
 
+/-- The core frame continuous linear map of type `(ℝ × ℝ) →L[ℝ] (ℝ × ℝ)`. -/
 def coreFrame : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) :=
   (firstLongitudeLength p • ContinuousLinearMap.fst ℝ ℝ ℝ).prod
     (secondLongitudeLength • ContinuousLinearMap.snd ℝ ℝ ℝ)

@@ -33,6 +33,7 @@ private def mulVec (A : Mat) : Spinor →L[ℝ] Spinor := by
 private theorem mv (A : Mat) (v : Spinor) (i : Weight) :
     mulVec A v i = ∑ k, A i k * v k := mk_apply ..
 
+/-- The operator continuous linear map of type `Mat →ₗ[ℝ] Spinor →L[ℝ] Spinor`. -/
 def operator : Mat →ₗ[ℝ] Spinor →L[ℝ] Spinor where
   toFun := mulVec
   map_add' A B := by ext v i : 2; simp [mv, add_mul, Finset.sum_add_distrib]

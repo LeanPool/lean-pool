@@ -32,7 +32,7 @@ include a
 lemma cont : ContinuousAt f x :=
  let ⟨e, s, t⟩ := a
  (e.continuousAt s).congr t.symm
-lemma congrNear (t:u=ᶠ[𝓝 x]f):LocalHomeoAt u x:=
+lemma congrNear (t : u =ᶠ[𝓝 x] f):LocalHomeoAt u x:=
  let ⟨e, s, v⟩ := a; ⟨e, s, t.trans v⟩
 lemma near:∀ᶠz in 𝓝 x,LocalHomeoAt f z:=by
  obtain ⟨e, s, t⟩ := a
@@ -59,12 +59,12 @@ lemma join (b : LocalHomeoAt g (f x)) : LocalHomeoAt (g ∘ f) x := by
       (fun _ q => Eq.trans q.1 (congr_arg l q.2))⟩
 end LocalHomeoAt
 
-lemma LocalDiffeoAt.localHomeoAt [SmoothRetract X][SmoothRetract Y] (a : LocalDiffeoAt f x) :
+lemma LocalDiffeoAt.localHomeoAt [SmoothRetract X] [SmoothRetract Y] (a : LocalDiffeoAt f x) :
     LocalHomeoAt f x := by
  have : Nonempty X := ⟨x⟩
  obtain ⟨_, s, _, rfl⟩ := a.diffeoOn_singleton.extends_to_partialHomeomorph isCompact_singleton
  exact ⟨_, s rfl,.rfl⟩
-lemma localHomeoAt_home (e:X≃ₜY)(x):LocalHomeoAt e x:=⟨e.toOpenPartialHomeomorph,trivial,.rfl⟩
+lemma localHomeoAt_home (e : X ≃ₜ Y) (x):LocalHomeoAt e x:=⟨e.toOpenPartialHomeomorph,trivial,.rfl⟩
 
 variable {K U : Set X}
 
@@ -73,7 +73,7 @@ structure HomeoOn (f : X → Y) (K : Set X) : Prop where
  localHomeoAt :∀ x ∈ K, LocalHomeoAt f x
  injOn : InjOn f K
 
-lemma DiffeoOn.homeoOn [SmoothRetract X][SmoothRetract Y] (a : DiffeoOn f K) : HomeoOn f K :=
+lemma DiffeoOn.homeoOn [SmoothRetract X] [SmoothRetract Y] (a : DiffeoOn f K) : HomeoOn f K :=
   ⟨fun _ h => (a.localDiffeoAt _ h).localHomeoAt, a.injOn⟩
 
 namespace HomeoOn
@@ -106,17 +106,17 @@ lemma exists_partialHomeomorph [Nonempty X] (k : IsOpen K) :
 
 end HomeoOn
 
-variable {ι : Type}[Finite ι][T2Space Y][CompactSpace Y][Nonempty X]
+variable {ι : Type} [Finite ι] [T2Space Y] [CompactSpace Y] [Nonempty X]
 lemma homeoOn_push
   {K U : ι → Set X} {h : ι → X → X} {b : ι → X → Y}
-  (v :∀ i, IsOpen (U i))
-  (g :∀ i, HomeoOn (b i) (U i))
+  (v : ∀ i, IsOpen (U i))
+  (g : ∀ i, HomeoOn (b i) (U i))
   (a : Pairwise (Disjoint on fun i => b i '' U i))
-  (k :∀ i, IsCompact (K i))
-  (l :∀ i, K i ⊆ U i)
-  (c :∀ i, Continuous (h i))
-  (d :∀ i, Bijective (h i))
-  (n :∀ i x, x ∉ K i → h i x = x) :
+  (k : ∀ i, IsCompact (K i))
+  (l : ∀ i, K i ⊆ U i)
+  (c : ∀ i, Continuous (h i))
+  (d : ∀ i, Bijective (h i))
+  (n : ∀ i x, x ∉ K i → h i x = x) :
   ∃ f:Y≃ₜY,
     (∀ y, y ∉⋃i, b i '' K i → f y = y) ∧
     ∀ i x, x ∈ U i → f (b i x) = b i (h i x) := by
@@ -125,13 +125,11 @@ lemma homeoOn_push
  have t (i) : MapsTo (h i) (U i) (U i) := fun x y => by
     by_contra w
     exact w (((d i).1 (r i _ w)).symm ▸ y)
-
  let W :=⋃i, b i '' U i
  have F (y : Y) :∃ z, (y ∉ W → z = y) ∧∀ i x, x ∈ U i → b i x = y → z = b i (h i x) := by
    by_cases m : y ∈ W
    · obtain ⟨i, x, p, e⟩ := mem_iUnion.mp m
      refine ⟨b i (h i x), fun j => (j m).elim, fun j z u m' =>?_⟩
-
      have : i = j := by_contra fun r => disjoint_left.mp (a r) ⟨_, p, e⟩ ⟨_, u, m'⟩
      subst j
      rw [(g i).injOn p u (e.trans m'.symm)]
@@ -149,12 +147,10 @@ lemma homeoOn_push
    rw[L i x m]; exact mem_iUnion.mpr ⟨i, _, t _ m, rfl⟩
  have ij : Injective f := by
    intro x y m
-
    by_cases u : x ∈ W <;> by_cases w : y ∈ W
    · obtain ⟨i, x, p, rfl⟩ := mem_iUnion.mp u
      obtain ⟨j, y, s, rfl⟩ := mem_iUnion.mp w
      rw[L _ _ p, L _ _ s] at m
-
      have : i = j := by_contra fun r => disjoint_left.mp (a r) ⟨_, t i p, m⟩ ⟨_, t j s, rfl⟩
      subst j
      rw[(d i).1 ((g i).injOn (t i p) (t i s) m)]
@@ -179,7 +175,6 @@ lemma homeoOn_push
          := h i ∘ ⇑e.symm)
        ((c i).continuousAt.comp (e.continuousAt_symm (e.map_source j)))
      rw [←P]
-
      apply w.congr
      filter_upwards[e.open_target.mem_nhds (e.map_source j)] with y a
      exact (by

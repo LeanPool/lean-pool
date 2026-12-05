@@ -106,6 +106,7 @@ def baseImage : Set (T.assemble a).ambientSurface := (T.assemble a).planeInclusi
 /-- The insert surface is `(a p).inclusion (T.assemble a) p`. -/
 def insertSurface (p : ScaledDisk) : (a p).ambientSurface → (T.assemble a).ambientSurface :=
     (a p).inclusion (T.assemble a) p
+/-- The inserted image subset of `(T.assemble a).ambientSurface`. -/
 def insertedImage (p : ScaledDisk) : Set (T.assemble a).ambientSurface :=
     T.insertSurface a p '' (a p).surface
 

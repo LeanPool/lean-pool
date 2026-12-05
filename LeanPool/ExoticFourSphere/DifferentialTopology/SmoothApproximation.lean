@@ -30,7 +30,7 @@ variable {S : Type*}
 omit [SmoothRetract X] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 lemma compactOpenNhds_tight {f : X → E}
     {g : S → X → E} {m : Filter S} (c : ContinuousOn f K)
-    (e:∀ε>0,∀ᶠz in m,∀x∈K, dist (g z x) (f x)<ε):
+    (e : ∀ ε > 0, ∀ᶠ z in m, ∀ x ∈ K, dist (g z x) (f x) < ε) :
     Tendsto g m (compactOpenNhds K f) := by
  apply reach_compactOpenNhds
  intro x i
@@ -45,9 +45,9 @@ lemma compactOpenNhds_tight {f : X → E}
     ((add_lt_add (b y d.2) (d.1)).trans_le (le_of_eq (add_halves ε)))
 
 lemma frequently_smooth_vectorMaps (k : IsCompact K) (l : IsCompact L)
-    {f h:X→E}(c:ContinuousOn f K)(d:∀x∈L,SmoothAt h x)(t:EqOn h f (L∩K)):
-    ∃ᶠg in compactOpenNhds K f, (∀x,SmoothAt g x) ∧ g=ᶠ[𝓝ˢ L] h:=by
- have w (ε : ℝ) (p : 0<ε) := exists_relative_smooth_selection (g := h) k (P := fun x =>
+    {f h : X → E} (c : ContinuousOn f K) (d : ∀ x ∈ L, SmoothAt h x) (t : EqOn h f (L ∩ K)) :
+    ∃ᶠ g in compactOpenNhds K f, (∀ x, SmoothAt g x) ∧ g =ᶠ[𝓝ˢ L] h := by
+ have w (ε : ℝ) (p : 0< ε) := exists_relative_smooth_selection (g := h) k (P := fun x =>
    ball (f x) ε)
     (fun _ _ => convex_ball _ _)
     (fun x i => ⟨fun _ => f x,.const _ _, (c x i).eventually
@@ -61,11 +61,11 @@ lemma frequently_smooth_vectorMaps (k : IsCompact K) (l : IsCompact L)
                      (by simpa only [t ⟨j, i⟩, dist_self] using p)
          exact e
        apply eventually_nhdsWithin_iff.mpr
-       filter_upwards[k.isClosed.compl_mem_nhds i] with _ v r using (v r).elim)
+       filter_upwards [k.isClosed.compl_mem_nhds i] with _ v r using (v r).elim)
  choose! g a b u using w
  have h : Tendsto g (𝓝[>] 0) (compactOpenNhds K f) := compactOpenNhds_tight c (by
     intro ε p
-    filter_upwards[self_mem_nhdsWithin, nhdsWithin_le_nhds (Iio_mem_nhds p)] with δ y d
+    filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (Iio_mem_nhds p)] with δ y d
     exact fun x i => lt_trans (mem_ball.mp (b δ y x i)) d)
  apply h.frequently
  exact ((show ∀ᶠδ:ℝ in 𝓝[>] 0,0<δ from self_mem_nhdsWithin).mono fun δ y=>⟨a δ y,u δ y⟩).frequently
@@ -74,7 +74,7 @@ omit [SmoothRetract Y] [SmoothRetract Z] in
 lemma compactOpenNhds_comp
     (k : IsCompact K)
     (c : ContinuousOn f K)
-    {p : Y → Z} (d :∀ x ∈ K, ContinuousAt p (f x)) :
+    {p : Y → Z} (d : ∀ x ∈ K, ContinuousAt p (f x)) :
     Tendsto (fun f => p ∘ f) (compactOpenNhds K f) (compactOpenNhds K (p ∘ f)) :=
  reach_compactOpenNhds (fun x i => (d x i).tendsto.comp (tendsto_evaluation k (c x i)))
 
@@ -88,8 +88,8 @@ lemma compactOpenNhds_down [Nonempty Y]
 
 /-- Approximate relative to a closed prescription with given germs. -/
 lemma frequently_smooth_with_prescribed_germ (k : IsCompact K) (l : IsCompact L)
-    (c:ContinuousOn f K)(d:∀x∈L,SmoothAt h x)(t:EqOn h f (L∩K)):
-    ∃ᶠg in compactOpenNhds K f, (∀x∈K,SmoothAt g x) ∧ g=ᶠ[𝓝ˢ L] h:=by
+    (c : ContinuousOn f K) (d : ∀ x ∈ L, SmoothAt h x) (t : EqOn h f (L ∩ K)) :
+    ∃ᶠ g in compactOpenNhds K f, (∀ x ∈ K, SmoothAt g x) ∧ g =ᶠ[𝓝ˢ L] h := by
  classical
  cases isEmpty_or_nonempty X
  · exact .of_forall (fun _ => ⟨fun x => isEmptyElim x, Eventually.of_forall fun x => isEmptyElim x⟩)
@@ -98,7 +98,7 @@ lemma frequently_smooth_with_prescribed_germ (k : IsCompact K) (l : IsCompact L)
  have n := frequently_smooth_vectorMaps k l ((continuous_embed Y).comp_continuousOn c)
     (h := embed ∘ h) (fun x m => (SmoothAt.smooth_embed _).comp (d x m)) (fun _ m =>
       congrArg embed (t m))
- have e:∀ᶠg in compactOpenNhds K (embed ∘ f),∀x∈K,SmoothAt (retract (X:=Y)) (g x) := by
+ have e:∀ᶠg in compactOpenNhds K (embed ∘ f),∀ x ∈ K, SmoothAt (retract (X:=Y)) (g x) := by
    refine k.eventually_forall_of_prod_nhdsWithin fun x p =>?_
    exact (tendsto_evaluation k (((continuous_embed Y).continuousAt).comp_continuousWithinAt (c x
      p))).eventually
@@ -109,7 +109,7 @@ lemma frequently_smooth_with_prescribed_germ (k : IsCompact K) (l : IsCompact L)
    (SmoothRetract.retract_embed _)⟩
 
 lemma frequently_smooth (k : IsCompact K) (a : ContinuousOn f K) :
-    ∃ᶠg in compactOpenNhds K f, ∀x∈K,SmoothAt g x:=
+    ∃ᶠ g in compactOpenNhds K f, ∀ x ∈ K, SmoothAt g x:=
  (frequently_smooth_with_prescribed_germ k isCompact_empty a (h :=
    f) (by simp) (by simp [EqOn])).mono fun _ p => p.1
 
@@ -123,37 +123,39 @@ def interpolatePoints (e : ℝ) (u v : Y) : Y := retract (h := ⟨u⟩) (embed u
   := by simp[interpolatePoints]
 
 /-- Interpolate triple defined by `interpolatePoints z.1.1 z.1.2 z.2`. -/
-def interpolateTriple (z : (ℝ×Y)×Y) := interpolatePoints z.1.1 z.1.2 z.2
+def interpolateTriple (z : (ℝ × Y) × Y) := interpolatePoints z.1.1 z.1.2 z.2
 lemma mix_smoothAt (y : Y) (t : ℝ) : SmoothAt interpolateTriple ((t, y), y) := by
  have : Nonempty Y := ⟨y⟩
- show SmoothAt ((retract (X := Y)) ∘ fun z : (ℝ×Y)×Y => embed z.1.2
+ change SmoothAt ((retract (X := Y)) ∘ fun z : (ℝ ×  Y)× Y => embed z.1.2
    + z.1.1 • (embed z.2 - embed z.1.2)) _
  refine SmoothAt.thenComp (by fun_prop) ?_
  simpa using SmoothAt.smooth_retract y
 
 /-- Interpolate maps defined by `interpolatePoints z.1 (f z.2) (g z.2)`. -/
-def interpolateMaps (f g : X → Y) (z : ℝ×X) := interpolatePoints z.1 (f z.2) (g z.2)
+def interpolateMaps (f g : X → Y) (z : ℝ × X) := interpolatePoints z.1 (f z.2) (g z.2)
 
 /-- Homotopy of nearby maps. In a neighborhood it even comes from a single smooth formula. -/
 lemma compactOpenNhds_image {I : Set ℝ} {U : Set Y}
     (i : IsCompact I) (k : IsCompact K)
     (c : ContinuousOn f K) (o : IsOpen U) (d : MapsTo f K U) :
-    ∀ᶠg in compactOpenNhds K f, ∀t∈I,∀x∈K,
+    ∀ᶠg in compactOpenNhds K f, ∀t∈I,∀ x ∈ K,
         SmoothAt interpolateTriple ((t, f x), g x) ∧ interpolatePoints t (f x) (g x) ∈ U := by
  have r := (i.prod k).eventually_forall_of_prod_nhdsWithin (m := compactOpenNhds K f)
     (p := fun g z => SmoothAt interpolateTriple ((z.1, f z.2), g z.2) ∧
       interpolatePoints z.1 (f z.2) (g z.2) ∈ U)
  refine (r ?_).mono fun g h t e x j => h (t, x) ⟨e, j⟩
  rintro ⟨t, x⟩ p
- rw[nhdsWithin_prod_eq]
- have T : Tendsto (fun z : (X → Y) × (ℝ×X) => ((z.2.1, f z.2.2), z.1 z.2.2))
+ rw [nhdsWithin_prod_eq]
+ have T : Tendsto (fun z : (X → Y) × (ℝ ×  X) => ((z.2.1, f z.2.2), z.1 z.2.2))
     (compactOpenNhds K f ×ˢ 𝓝[I] t ×ˢ 𝓝[K] x) (𝓝 ((t, f x), f x)) :=
    ((tendsto_fst.comp tendsto_snd |>.mono_right nhdsWithin_le_nhds).prodMk_nhds
      ((c x p.2).tendsto.comp (tendsto_snd.comp tendsto_snd))).prodMk_nhds
       ((tendsto_evaluation k (c x p.2)).comp (tendsto_fst.prodMk (tendsto_snd.comp tendsto_snd)))
+ have inside : interpolateTriple ((t, f x), f x) ∈ U := by
+   rw [interpolateTriple, interpolatePoints_same]
+   exact d p.2
  exact T.eventually ((mix_smoothAt _ _).eventually.and
-    ((mix_smoothAt _ _).continuousAt.eventually (o.eventually_mem (by rw[interpolateTriple,
-      interpolatePoints_same]; exact d p.2))))
+    ((mix_smoothAt _ _).continuousAt.eventually (o.eventually_mem inside)))
 
 /-- The corresponding continuous homotopy statement. -/
 lemma eventually_interpolateMaps {I : Set ℝ} {U : Set Y}
@@ -161,12 +163,12 @@ lemma eventually_interpolateMaps {I : Set ℝ} {U : Set Y}
     (c : ContinuousOn f K) (o : IsOpen U) (d : MapsTo f K U) :
     ∀ᶠg in compactOpenNhds K f, ContinuousOn g K→
         ContinuousOn (interpolateMaps f g) (I ×ˢ K) ∧ MapsTo (interpolateMaps f g) (I ×ˢ K) U := by
- filter_upwards[compactOpenNhds_image i k c o d] with g a b
+ filter_upwards [compactOpenNhds_image i k c o d] with g a b
  refine ⟨?_, fun _ m => (a _ m.1 _ m.2).2⟩
- have h : ContinuousOn (fun z : ℝ×X => ((z.1, f z.2), g z.2)) (I ×ˢ K) := by
+ have h : ContinuousOn (fun z : ℝ ×  X => ((z.1, f z.2), g z.2)) (I ×ˢ K) := by
     fun_prop (disch := intro x p; exact p.2)
  exact fun x m =>
-    ((a _ m.1 _ m.2).1.continuousAt.comp_continuousWithinAt (f := fun z : ℝ×X => ((z.1, f z.2),
+    ((a _ m.1 _ m.2).1.continuousAt.comp_continuousWithinAt (f := fun z : ℝ ×  X => ((z.1, f z.2),
       g z.2)) (h x m))
 
 omit [TopologicalSpace X] [SmoothRetract X]

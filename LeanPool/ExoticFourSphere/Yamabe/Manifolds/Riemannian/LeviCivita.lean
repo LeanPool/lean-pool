@@ -238,9 +238,10 @@ lemma Bundle.covariantDerivativeWithin_diffWithin_asymm (A : VectorConnection X 
         (((tangentBundle X).hom ((tangentBundle Y).pull f)).frame x y).symm (diffWithin f s y))
           s x v u :=
     hf.isSymmDiffWithin hx hs u v
-  simp only [covariantDerivativeWithin, add_apply, ContinuousLinearMap.flip_apply,
-    VectorConnection.hom_apply,
-    sub_apply, Connection.pullWithin, ContinuousLinearMap.comp_apply]
+  simp only [covariantDerivativeWithin, add_apply, ContinuousLinearMap.flip_apply]
+  rw [VectorConnection.hom_apply A _ x u (diffWithin f s x),
+    VectorConnection.hom_apply A _ x v (diffWithin f s x)]
+  simp only [sub_apply, Connection.pullWithin, ContinuousLinearMap.comp_apply]
   rw [h, hB, map_sub]
   abel
 

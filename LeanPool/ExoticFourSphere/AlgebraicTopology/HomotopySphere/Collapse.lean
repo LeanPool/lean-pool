@@ -39,6 +39,7 @@ abbrev closedBallImage := s.f '' closedUnitBall
 abbrev interiorImage := s.f '' openUnitBall
 /-- Abbreviation for `(s.interiorImage)ᶜ`. -/
 abbrev exterior := (s.interiorImage)ᶜ
+/-- The closed ball homeomorphism between the spaces in `closedUnitBall≃ₜ (↥s.closedBallImage)`. -/
 abbrev closedBallHomeomorph : closedUnitBall≃ₜ (↥s.closedBallImage) :=
     s.openEmbedding.isEmbedding.homeomorphImage closedUnitBall
 omit [T2Space X] in

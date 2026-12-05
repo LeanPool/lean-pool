@@ -56,6 +56,7 @@ lemma projectOutside_mem (q : K ⊆ ball x r) (y : Punctured x) : extendRadius x
    div_mul_cancel₀ _ (dist_ne_zero.mpr y.prop), one_mul] at h; exact (not_lt_of_ge (by linarith
    [dist_nonneg (x := y.val) (y := x)])) h
 
+/-- The project outside continuous map of type `C(Punctured x, ↥(Kᶜ : Set V))`. -/
 def projectOutside (q : K ⊆ ball x r) : C(Punctured x, ↥(Kᶜ : Set V)) where
  toFun y := ⟨_, projectOutside_mem w q y⟩
  continuous_toFun := by dsimp [extendRadius, add_comm x]; fun_prop

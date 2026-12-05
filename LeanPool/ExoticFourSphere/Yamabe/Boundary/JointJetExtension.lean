@@ -206,6 +206,7 @@ private def extLin (hc : Cut χ) (hp : Profile φ) (m : ℕ) :
 
 variable [CompleteSpace E]
 
+/-- The extend continuous linear map of type `Edge m E →L[ℝ] Bulk m E`. -/
 def extend (hc : Cut χ) (hp : Profile φ) (m : ℕ) :
     Edge m E →L[ℝ] Bulk m E where
   __ := extLin hc hp m

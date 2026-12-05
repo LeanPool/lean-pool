@@ -202,6 +202,7 @@ def keep : Fin 4 → Prop :=
 /-- Classical decidability for the reconstructed-coordinate predicate. -/
 local instance decideKeep (k : Fin 4) : Decidable (keep t k) := Classical.propDecidable _
 
+/-- The restrict diag linear map of type `t →ₗ[ℝ] ({k // keep t k} → ℝ)`. -/
 def restrictDiag : t →ₗ[ℝ] ({k // keep t k} → ℝ) where
   toFun z k := z.val k.val
   map_add' _ _ := rfl

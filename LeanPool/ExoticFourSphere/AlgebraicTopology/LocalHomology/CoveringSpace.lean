@@ -25,6 +25,7 @@ noncomputable section
 variable {R X : Type*} [CommRing R] [TopologicalSpace X] {n : ℕ}
 variable (z : Chains R X n)
 -- not sigma topology!
+/-- Data for primitive germs consisting of `basepoint`, `value`. -/
 structure PrimitiveGerms where
   /-- Basepoint of `PrimitiveGerms`, of type `X`. -/
   basepoint : X

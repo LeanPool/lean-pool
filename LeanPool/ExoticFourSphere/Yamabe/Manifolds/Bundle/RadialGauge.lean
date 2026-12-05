@@ -52,7 +52,7 @@ theorem radial_smooth (c : E) :
 /-- If the start is fixed, regularity of transport is also expressed
 as regularity of a frame on the endpoint pullback. -/
 theorem SmoothBundleMapOn.smoothFrameOn_fixed
-    {X T : Type*} [TopologicalSpace X] [Space X] [TopologicalSpace T] [Space T]
+    {X T : Type*} [TopologicalSpace X] [TopologicalSpace T] [Space T]
     {P : Bundle X G} {Q : Bundle T G} {start : T → X} {c : X} {f : T → G} {S : Set T}
     (hf : (P.pull start).SmoothBundleMapOn Q n f S) (he : ∀ t ∈ S, start t = c) :
     Q.SmoothFrameOn n f S := by

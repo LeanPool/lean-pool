@@ -62,12 +62,14 @@ private theorem orien_seam [RegularModel Y 1] [FiniteDimensional ℝ F]
 variable [RegularModel X ⊤] [RegularModel Y ⊤] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   {s : Set X}
 
+omit [FiniteDimensional ℝ E] in
 theorem Oriented.regular (hp : t.Oriented o p) (ht : t.RegularOn s) (ho : o.RegularOn s) :
     p.Regular := by
   rw [← hp.orien_eq]
   exact orien_seam (ho.pullWithin (ht.smoothOn.of_le le_top)
     (fun _ hz => ht.sub (t.mapsTo hz)) t.uniqueDiffOnLeaves_domain (fun z hz => (hp z hz).1))
 
+omit [FiniteDimensional ℝ E] in
 /-- The induced orientation is automatically positive, because positivity can be
 checked at the center (time continuity). -/
 theorem RegularOn.pos_orien (ht : t.RegularOn s) (hs : UniqueDiffOnLeaves s)
@@ -96,10 +98,12 @@ theorem RegularOn.pos_orien (ht : t.RegularOn s) (hs : UniqueDiffOnLeaves s)
   rw [he (x := (r, y)) ⟨hz.1, rfl⟩]
   exact Orientation.preservesOrientationOn_pullWithin o hb _ hz
 
+omit [FiniteDimensional ℝ E] in
 theorem Regular.pos_orien (ht : t.Regular) (ho : o.Regular) :
     t.Oriented o (t.orien o) :=
   RegularOn.pos_orien ht uniqueDiffOnLeaves_univ ho
 
+omit [FiniteDimensional ℝ E] in
 theorem Regular.orien_regular (ht : t.Regular) (ho : o.Regular) : (t.orien o).Regular :=
   (ht.pos_orien ho).regular ht ho
 
@@ -115,6 +119,7 @@ variable {A B G H : Type*}
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   {g : Glue A B X Y} {oa : Orientation A} {ob : Orientation B}
 
+omit [FiniteDimensional ℝ E] in
 /-- Recover orientations of pieces. -/
 theorem Regular.orien_cut (hg : g.Regular) (ho : o.Regular) :
     (o.pull g.left).Regular ∧ (o.pull g.right).Regular ∧
@@ -140,6 +145,7 @@ theorem Regular.orien_cut (hg : g.Regular) (ho : o.Regular) :
       g.tube.uniqueDiffOnLeaves_domain g.rightTube.uniqueDiffOnLeaves_domain
       (fun _ hz => (g.rightTube_dom.mp hz).1)).congr_f g.right_eq
 
+omit [FiniteDimensional ℝ E] in
 theorem Regular.orien_cut_left (hg : g.Regular) (ho : o.Regular)
     (hr : ob.PreservesOrientation o g.right) (hp : g.rightTube.Oriented ob p) :
     (o.pull g.left).Regular ∧ g.Oriented (o.pull g.left) ob o p := by

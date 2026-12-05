@@ -43,6 +43,7 @@ abbrev SingularSimplex n := C(DomainSimplex n, X)
 abbrev Chains (n) := (SingularSimplex X n) →₀ R
 
 variable {m n : ℕ}
+/-- The facet continuous map of type `C(DomainSimplex n, DomainSimplex (n + 1))`. -/
 def facet (i : Fin (n + 2)) : C(DomainSimplex n, DomainSimplex (n + 1)) :=
     ⟨_, simplexSet.continuous_map i.succAbove⟩
 /-- Abbreviation for `simplexSet.vertex i`. -/
@@ -96,6 +97,7 @@ namespace Chains
 variable {X Y R Z}
 /-- Generator defined by `Finsupp.single f 1`. -/
 def generator (f : SingularSimplex X n) : Chains R X n := Finsupp.single f 1
+/-- The linear extend linear map of type `Chains R X n →ₗ[R] M`. -/
 def linearExtend {M : Type*} [AddCommGroup M] [Module R M] (f : SingularSimplex X n → M) :
     Chains R X n →ₗ[R] M := Finsupp.linearCombination R f
 @[simp] lemma linearExtend_generator {M : Type*} [AddCommGroup M] [Module R M] (g

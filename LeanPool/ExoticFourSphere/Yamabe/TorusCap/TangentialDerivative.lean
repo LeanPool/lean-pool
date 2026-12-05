@@ -34,6 +34,10 @@ theorem exists_of_smooth {f : Tor3 → TangentialFiber} (hf : Smooth ⊤ f) : �
   rw [← eval_coeTrace, coeTrace.apply_symm_apply]
   exact eval_modeOf_of_smooth ord hf
 
+/--
+The slice derivative l continuous linear map of type
+`TangentialTrace →L[ℝ] C(Tor3, TangentialFiber)`.
+-/
 def sliceDerivativeL (i : Fin 3) : TangentialTrace →L[ℝ] C(Tor3, TangentialFiber) :=
   (ContinuousLinearMap.apply ℝ TangentialFiber (Hexagonal.e i)).compLeftContinuous ℝ Tor3 ∘L
     Modes.toContinuous ord' ∘L Modes.spatial (sub_add_cancel _ _).le ∘L
@@ -45,6 +49,7 @@ def sliceDerivativeL (i : Fin 3) : TangentialTrace →L[ℝ] C(Tor3, TangentialF
   rw [← eval_coeTrace, Modes.diff_eval _ (sub_add_cancel _ _).le ord']
   simp [AddMonoidHom.compLeftContinuous, sliceDerivativeL]
 
+/-- The nabla l continuous linear map of type `TangentialTrace →L[ℝ] C(Tor3, TangentialFiber)`. -/
 def nablaL (t : TorusAngles) (i : Fin 3) : TangentialTrace →L[ℝ] C(Tor3, TangentialFiber) :=
   sliceDerivativeL i +
     (TangentialFiber.adjoint ((flatReference t).connection i)).compLeftContinuous ℝ Tor3 ∘L
@@ -57,6 +62,7 @@ The b l obtained by composing
 def bL (t : TorusAngles) : TangentialTrace →L[ℝ] C(Tor3, TangentialFiber) :=
   ∑ i, (TangentialFiber.sym i).compLeftContinuous ℝ Tor3 ∘L nablaL t i
 
+/-- The div l continuous linear map of type `TangentialTrace →L[ℝ] C(Tor3, GaugeAlgebra)`. -/
 def divL (t : TorusAngles) : TangentialTrace →L[ℝ] C(Tor3, GaugeAlgebra) :=
   ∑ i, (TangentialFiber.connectionComponent i).compLeftContinuous ℝ Tor3 ∘L nablaL t i
 

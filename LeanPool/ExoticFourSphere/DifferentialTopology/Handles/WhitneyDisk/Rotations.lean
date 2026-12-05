@@ -66,6 +66,7 @@ lemma onLowerSheet_iff {x} : OnLowerSheet x ↔
 
 lemma bigonBoundary_0 : (0 : complexTwoSpace) ∈ inFirstPlane bigonBoundary
   := by simp [mem_inFirstPlane, bigonBoundary, openBigon, closedBigon]
+/-- The rotation chart domain subset of `complexTwoSpace`. -/
 def rotationChartDomain (δ : ℝ) : Set complexTwoSpace :=
     ball 0 δ ∪ (closedBall (0 : complexTwoSpace) δ)ᶜ ∪ {z|δ/2 < |z.1.re|}
 lemma isOpen_rotationChartDomain (δ) : IsOpen (rotationChartDomain δ) := by

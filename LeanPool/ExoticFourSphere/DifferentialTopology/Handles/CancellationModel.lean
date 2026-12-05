@@ -88,7 +88,7 @@ lemma lowerThickening_test (w : CoversBoundary 1 g) (z : thickenedBlock P Q) :
 lemma exists_compatible_boundary_homeomorph (w : CoversBoundary 0 f) (v : CoversBoundary 1 g) :
     HasCompatibleHomeomorphism (upperThickening f) (lowerThickening g) := by
   have e := (RadialBody.disk P).prod (RadialBody.disk Q)
-  apply radialBody_ambientMap e (by simp [comp_def, Prod.map]; fun_prop)
+  apply radialBody_ambientMap e (by simp only [comp_def, Prod.map]; fun_prop)
     (continuousInjection_upperThickening w.continuousInjection)
     (continuousInjection_lowerThickening v.continuousInjection)
   · convert (e.prod RadialBody.radialBody_interval).compactRadialBody using 1
@@ -204,7 +204,7 @@ lemma exists_common_surgery_site
       rw [range_prodMapRight, upperThickening_test k, d.upper_eq]
       simp [prodMapRight, Prod.map, isEndpoint, w]
   · apply SurgerySite.transfer_site g.swap d.continuousInjection d.lowerCover c.upperCover p
-    h.cover.swap j i
+      h.cover.swap j i
       (continuousInjection_prodMapRight _ (continuousInjection_lowerThickening
         m.continuousInjection))
     · rintro ⟨i, z⟩

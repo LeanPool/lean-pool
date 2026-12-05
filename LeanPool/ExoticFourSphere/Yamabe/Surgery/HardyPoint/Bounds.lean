@@ -127,7 +127,7 @@ private theorem depth_bound {C : ℝ} (hC : 0 ≤ C)
   exact (mul_le_mul_of_nonneg_left ha (sq_nonneg _)).trans
     (mul_le_mul_of_nonneg_right (depth_sq hx) (mul_nonneg hC hm))
 
-private theorem pull_val (g : G) (L) (x y : (ℝ×ℝ) × (ℝ×ℝ)) :
+private theorem pull_val (g : G) (L) (x y : (ℝ × ℝ) × (ℝ × ℝ)) :
     g.pull L x y = g (L x) (L y) := rfl
 
 /-- The cuff metric is bounded below by 1/1000 times the coordinate norm square.
@@ -135,7 +135,7 @@ Transfer a normal-direction estimate to all vectors on the cuff side. -/
 private theorem cuff_bound {C : ℝ} (hC : 0 ≤ C)
     (i : Fin 3) {x : ℝ × UnitAddCircle} (hx : |x.1| < width)
     (cost : (ℝ × ℝ) → ℝ)
-    (hn : ∀ w, x.1^2 * cost (diff (Pants.cuff i) x w) ≤ C * ‖w‖^2)
+    (hn : ∀ w, x.1 ^ 2 * cost (diff (Pants.cuff i) x w) ≤ C * ‖w‖ ^ 2)
     (v : V) :
     (Pants.cuff i x).boundary ^ 2 * cost v ≤
       (1000 * C) * Pants.metric (Pants.cuff i x) v v := by

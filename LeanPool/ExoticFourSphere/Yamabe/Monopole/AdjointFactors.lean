@@ -46,6 +46,9 @@ private theorem rep_one (x : CoveringGaugeGroup) (hx : ad (proj x) = 1) : rep i 
       change GaugeAlgebra.pr i (GaugeAlgebra.incl i v) = v
       rw [GaugeAlgebra.pr_incl, ite_eq_left rfl]
 
+/--
+The ad node linear equivalence `GaugeGroup →G (ImaginaryQuaternion ≃L[ℝ] ImaginaryQuaternion)`.
+-/
 def adNode : GaugeGroup →G (ImaginaryQuaternion ≃L[ℝ] ImaginaryQuaternion) :=
   lift (rep i) (rep_one _ _ (by rw [proj_k1, map_one]))
     (rep_one _ _ (by rw [proj_k2, map_one]))
@@ -82,6 +85,10 @@ namespace AdjointGaugeGroup
 
 variable (i : Fin 3)
 
+/--
+The ad node linear equivalence
+`AdjointGaugeGroup →G (ImaginaryQuaternion ≃L[ℝ] ImaginaryQuaternion)`.
+-/
 def adNode : AdjointGaugeGroup →G (ImaginaryQuaternion ≃L[ℝ] ImaginaryQuaternion) :=
   lift (GaugeGroup.adNode i) (GaugeGroup.adNode_z i)
 

@@ -40,6 +40,7 @@ structure LiftedRepresentation (d : CircleQuotient c) (ρ : SmoothRepresentation
   invol : Function.Involutive u
   lin (g : G) (x : Fixed u) : (ρ'.lin (d.q g) x : E) = ρ.lin g x
 
+/-- Data for lifted action consisting of `act`. -/
 structure LiftedAction (d : CircleQuotient c) (a : AffineAction G E)
     (a' : AffineAction d.H (Fixed u)) : Prop
     extends LiftedRepresentation d a.toSmoothRepresentation a'.toSmoothRepresentation where

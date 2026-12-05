@@ -39,9 +39,17 @@ def configurationJets : ConfigurationSpace B.bundle m →ᴬ[ℝ] Trace (m - i) 
 def variationJets : ConfigurationSpace B.bundle m →L[ℝ] Trace (m - i) BoundaryFiber :=
   (configurationJets t B m i).contLinear
 
+/--
+The output jets continuous linear map of type
+`OutputSpace B.bundle m →L[ℝ] Trace (m - i) TangentialFiber`.
+-/
 def outputJets : OutputSpace B.bundle m →L[ℝ] Trace (m - i) TangentialFiber :=
   Classical.epsilon fun f => ∀ y, (f y).coef = Jet.coeff t.side (outputLocal t B y) i
 
+/--
+The lie jets continuous linear map of type
+`B.bundle.gaugeAlgebraBundle.SobolevSections m →L[ℝ] Trace (m - i) GaugeAlgebra`.
+-/
 def lieJets : B.bundle.gaugeAlgebraBundle.SobolevSections m →L[ℝ] Trace (m - i) GaugeAlgebra :=
     B.gaugeAlgebraBundle.normalJet t m i
 

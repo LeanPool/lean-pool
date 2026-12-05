@@ -86,6 +86,7 @@ private lemma inv {s : Set E} (hs : s ⊆ ball 0 1)
   InjOn.leftInvOn_invFunOn (fun _ hx _ hy => cf.fiber (hs hx) (ball_subset_closedBall (hs hy)))
 
 include hf in
+/-- The homeo homeomorphism between the spaces in `s ≃ₜ (f '' s)`. -/
 def homeo [T2Space X] [FiniteDimensional ℝ E]
     {s : Set E} (hs : s ⊆ ball 0 1) : s ≃ₜ (f '' s) where
   toFun x := ⟨f x.1, mem_image_of_mem _ x.2⟩
@@ -235,6 +236,7 @@ end
 
 open AlgebraicTopology.AugmentedSingular AlgebraicTopology.AugmentedSingular.Suspension
 
+/-- The nest homeomorphism between the spaces in `b ≃ₜ a`. -/
 def nest {a : Set s} {b : Set X} (hb : b ⊆ s)
     (h : ∀ x : s, x ∈ a ↔ x.val ∈ b) : b ≃ₜ a where
   toFun x := ⟨⟨x.1, hb x.2⟩, (h _).mpr x.2⟩

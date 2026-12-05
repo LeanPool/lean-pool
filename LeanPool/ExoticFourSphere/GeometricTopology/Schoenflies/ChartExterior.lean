@@ -16,6 +16,7 @@ namespace ExoticFourSphere
 namespace GeometricTopology.Schoenflies
 open Topology Filter Set Function Metric TopologicalSpace
 open scoped ContDiff Manifold
+/-- Data for euclidean chart consisting of `f`, `openEmbedding`. -/
 structure EuclideanChart (X : Type*) [TopologicalSpace X] where
  /-- F of `EuclideanChart`, of type `E4 → X`. -/
  f : E4 → X
@@ -45,6 +46,7 @@ def toPuncture : a.exterior → a.punctured := fun x => ⟨x.val, fun h => x.pro
   mem_ball_self zero_lt_one, (show x.val = a.f 0 from h).symm⟩⟩
 /-- The subset of `v` satisfying `1 ≤‖v‖`. -/
 abbrev modelExterior : Set E4 := {v|1 ≤‖v‖}
+/-- The radial homeomorphism between the spaces in `(UnitSphere E4 × Ray)≃ₜ modelExterior`. -/
 def radialHomeomorph : (UnitSphere E4 × Ray)≃ₜ modelExterior where
  toFun x := ⟨ (1 + x.2.val) • x.1.val, show 1 ≤ ‖(1 + x.2.val) • x.1.val‖ by
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (add_nonneg zero_le_one x.2.prop),

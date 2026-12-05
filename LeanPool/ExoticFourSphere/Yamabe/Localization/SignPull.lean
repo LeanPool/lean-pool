@@ -322,7 +322,7 @@ open scoped Topology Yamabe.NormedInstances
 venues X E
 venues Y F
 
-public theorem SignInequality.pull [CompactSpace X] [CompactSpace Y]
+public theorem SignInequality.pull [CompactSpace X]
     {g : Riemannian X} {h : Riemannian Y} {U : Set X} {V : Set Y}
     {l : X → Set (Alternating E ℝ 2)} {k : Y → Set (Alternating F ℝ 2)}
     {f : X → Y} {C δ : ℝ} (H : SignInequality h V k C δ)

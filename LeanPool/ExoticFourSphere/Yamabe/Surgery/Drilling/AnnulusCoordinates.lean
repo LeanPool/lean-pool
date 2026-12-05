@@ -305,7 +305,6 @@ lemma Lift.flat {w : AmbientCapPoint} {v : AmbientCapPoint → AmbientCapPoint} 
   let A := (v w).2.1
   let dp := (k R : ℂ) * wave A *
     (u.1 + ((2 * π : ℝ) : ℂ) * Complex.I * w.1 * ((u.2.1/2 : ℝ) : ℂ))
-
   refine congrArg (concat · _) ?_
   change _ = wave A * Complex.mk (-(dp.re / k R)) (dp.im / k R)
   have eq := flat_normal R (wave A) w.1 u.1 dp (u.2.1/2) (norm_wave A) rfl

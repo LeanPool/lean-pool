@@ -70,7 +70,6 @@ private theorem graph_count [MetrizableSpace B]
     convert hk _ hK using 1
     ext z
     simp [p]
-
   have count (t : ℝ) (ht : t = 0 ∨ t = 1) :
       (k t).Finite ∧
       T.trace (cochainComplex.pull p (thom o t)) = (((∑ᶠ x ∈ k t, (s t x : ℤ)) : ℤ) : ℚ) := by
@@ -78,7 +77,6 @@ private theorem graph_count [MetrizableSpace B]
         T.positive (s t (q z) • o) p z := by
       subst t
       exact hp z ht
-
     -- Signed trace formula needs finiteness; this follows from local charts and compactness.
     have hf : (p ⁻¹' {t}).Finite := by
       apply (prop {t} isCompact_singleton).finite
@@ -89,7 +87,6 @@ private theorem graph_count [MetrizableSpace B]
       rintro w ⟨wu, hw⟩
       exact congrArg Subtype.val (emb.injective (a₁ := ⟨w, wu⟩) (a₂ := ⟨z, zu⟩)
         ((show p w = t from hw).trans (show p z = t from hz).symm))
-
     have range : q '' (p ⁻¹' {t}) = k t := by
       ext
       simp [p, q]
@@ -107,7 +104,6 @@ private theorem graph_count [MetrizableSpace B]
       exact Subtype.ext (Prod.ext (hz.trans hw.symm) eq)
     · intro x hx
       exact ⟨⟨(t, x), ft.mem_toFinset.mp hx⟩, hf.mem_toFinset.mpr rfl, rfl⟩
-
   -- The two Thom representatives differ by a coboundary supported over [0,1].
   obtain ⟨b, hb, db⟩ := (thom_move o 0 1).pull p
   have c : IsCompact (segment ℝ (0 : ℝ) 1) := by
@@ -178,7 +174,6 @@ lemma foldTime_surjective (f : ℝ → X → Y) (t : ℝ) (x : X)
     convert! p.div (p.add (((hasDerivAt_id' t).const_sub 1).pow 2)) (den t).ne' using 1
     simp [c]
     ring
-
   have hmap := hc.hasFDerivAt.prodMap (t, x) (hasFDerivAt_id x)
   change Surjective (fderiv ℝ (uncurry f ∘ Prod.map foldTime id) _)
   rw [((sm.differentiableAt (by simp)).hasFDerivAt.comp (t, x) hmap).fderiv]
@@ -220,7 +215,6 @@ private theorem result
       rwa [hm] at this
     rw [← (h t).stable.preimage_image]
     exact this
-
   -- The zero-set graph inherits an oriented atlas. Orientation-continuity and
   -- index are carried by h.sound; total regularity comes from ht.
   have ho : OrientedFamily a b f 0 i o := by

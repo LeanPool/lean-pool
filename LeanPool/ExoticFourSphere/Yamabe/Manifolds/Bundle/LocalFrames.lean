@@ -28,6 +28,7 @@ open Filter Topology Set
 
 namespace Yamabe.Manifolds
 
+/-- Data for bundle consisting of `frame`. -/
 @[ext] structure Bundle (X G : Type*) where
   /-- Frame of `Bundle`, of type `X → X → G`. -/
   frame : X → X → G

@@ -80,6 +80,7 @@ lemma exists_homeomorph [CompactSpace X] [T2Space Y] (p : ContinuousInjection f)
 
 end ContinuousInjection
 
+/-- Data for compact hausdorff consisting of `space`, `topology`, `compact`, `hausdorff`. -/
 structure CompactHausdorff where
   /-- Space of `CompactHausdorff`, of type `Type`. -/
   space : Type

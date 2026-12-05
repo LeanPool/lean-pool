@@ -59,7 +59,7 @@ lemma coversBoundary_top : ∃ k, CoversBoundary (E := E) 0 k := by
   · intro h
     rcases (radialCollar_compactPushout E).cover x with ⟨⟨w, t⟩, rfl⟩|⟨w, rfl⟩
     · rw [m] at h
-      simp at h
+      change t = 0 at h
       exact ⟨w, by rw [h, radialCollar_top]⟩
     · rw [n] at h
       exact False.elim (one_ne_zero h)

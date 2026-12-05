@@ -29,6 +29,7 @@ namespace Bundle
 
 variable {X : Type*}
 
+/-- The hom continuous linear map of type `VectorBundle X (E →L[ℝ] F)`. -/
 def hom (P : VectorBundle X E) (Q : VectorBundle X F) : VectorBundle X (E →L[ℝ] F) :=
   ⟨fun x y => (P.frame x y).arrowCongr (Q.frame x y)⟩
 

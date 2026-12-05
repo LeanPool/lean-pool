@@ -150,7 +150,7 @@ theorem supp_edge : supp edge ⊆ {0} := by
       (supp_d _).trans supp_one_sub_step
   exact fun _ ht => le_antisymm (h ht) (supp_step (supp_d _ ht))
 
-theorem scale_edge (f g : C(X,ℝ)) {c : ℝ} (hc : c ≠ 0) (h : ∀ x, g x = c * f x) :
+theorem scale_edge (f g : C(X, ℝ)) {c : ℝ} (hc : c ≠ 0) (h : ∀ x, g x = c * f x) :
     cochainComplex.pull g edge = LinearOrientation.sign c • cochainComplex.pull f edge := by
   rw [edge, ← cochainComplex.d_pull, ← cochainComplex.d_pull, step, cochainComplex.pull_embed,
     cochainComplex.pull_embed, LinearOrientation.sign]
@@ -164,7 +164,8 @@ theorem scale_edge (f g : C(X,ℝ)) {c : ℝ} (hc : c ≠ 0) (h : ∀ x, g x = c
     have hc : c < 0 := lt_of_le_of_ne (not_lt.mp hc') hc
     have hh : half ∘ g = 1 - half ∘ f := by
       funext x
-      simp [h,half,mul_neg_iff,mul_pos_iff,hc,hc.not_gt]
+      simp only [Function.comp_apply, half, h, mul_neg_iff, hc.not_gt, false_and, hc,
+        true_and, false_or, mul_pos_iff, one_div, Pi.sub_apply, Pi.one_apply]
       rcases lt_trichotomy (f x) 0 with hx|hx|hx
       · simp [hx,hx.not_gt]
       · norm_num [hx]
@@ -192,6 +193,7 @@ theorem coord_zero (f : C(X, Fin 0 → ℝ)) : coord f = 1 := by simp [coord]
 @[expose] def head (f : C(X, Fin (n + 1) → ℝ)) : C(X,ℝ) :=
   (ContinuousMap.eval 0).comp f
 
+/-- The tail continuous map of type `C(X, Fin n → ℝ)`. -/
 @[expose] def tail (f : C(X, Fin (n + 1) → ℝ)) : C(X, Fin n → ℝ) :=
   ContinuousMap.pi fun i => (ContinuousMap.eval i.succ).comp f
 
@@ -277,6 +279,7 @@ theorem signedCoord_pull (o : LinearOrientation E) (b : Basis (Fin n) ℝ E)
   rfl
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ E] in
+/-- The center continuous map of type `C(X,E)`. -/
 @[expose] def center (f : C(X, E)) (x : E) : C(X,E) :=
   ⟨fun z => f z - x, f.continuous.sub continuous_const⟩
 

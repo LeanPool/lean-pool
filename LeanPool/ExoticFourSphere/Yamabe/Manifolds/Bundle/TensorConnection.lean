@@ -176,6 +176,7 @@ theorem covariantDerivativeWithin_apply (hx : x ∈ s) (hs : UniqueDiffOnLeaves 
       (fun y => (((P.hom Q).frame x y).symm (a y)) ((P.frame x y).symm (v y))) by
         funext y; simp,
     add_apply, diffWithin_clm_apply_apply hx hs ha hv]
+  simp only [add_apply, ContinuousLinearMap.flip_apply]
   rw [VectorConnection.hom_apply A B x z (a x)]
   simp [hP, hQ]
   abel
@@ -208,6 +209,7 @@ theorem covariantDerivativeWithin_id :
     ext; simp
   rw [covariantDerivativeWithin, this, diffWithin_const]
   ext z w
+  simp only [add_apply, ContinuousLinearMap.flip_apply]
   rw [VectorConnection.hom_apply A A x z (ContinuousLinearMap.id ℝ V)]
   simp
 

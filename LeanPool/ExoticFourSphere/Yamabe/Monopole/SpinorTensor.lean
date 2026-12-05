@@ -296,6 +296,10 @@ abbrev QuaternionTuple := ℍ × ℍ × ℍ × ℍ
 @[expose] def embed (g : CoveringGaugeGroup) : QuaternionTuple :=
   (pr 0 g, pr 1 g, pr 2 g, Sp1.diag (last g))
 
+/--
+The operator on spinors induced by the coefficient matrix of type
+`(Weight → Weight → ℂ) →L[ℝ] Spinor →L[ℝ] Spinor`.
+-/
 def opL : (Weight → Weight → ℂ) →L[ℝ] Spinor →L[ℝ] Spinor :=
   LinearMap.toContinuousLinearMap {
     toFun A := operator (Matrix.of A)
@@ -315,6 +319,7 @@ def ambient (x : QuaternionTuple) : Spinor →L[ℝ] Spinor := operator (ambMat 
 theorem ambient_embed (g : CoveringGaugeGroup) :
     ambient (embed g) = (gaugeLift0 g).toContinuousLinearMap := by rfl
 
+/-- The entry continuous linear map of type `ℍ →L[ℝ] ℂ`. -/
 def entry (i k : Fin 2) : ℍ →L[ℝ] ℂ :=
   LinearMap.toContinuousLinearMap {
     toFun x := Sp1.qmat x i k

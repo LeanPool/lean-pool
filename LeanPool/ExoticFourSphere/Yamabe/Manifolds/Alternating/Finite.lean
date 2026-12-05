@@ -54,6 +54,7 @@ lemma expand_alt {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ E)
 
 variable [FiniteDimensional ℝ E]
 
+/-- The equiv alg linear equivalence `Alternating E V n ≃ₗ[ℝ] (E [⋀^Fin n]→ₗ[ℝ] V)`. -/
 @[expose] def equivAlg : Alternating E V n ≃ₗ[ℝ] (E [⋀^Fin n]→ₗ[ℝ] V) where
   toFun a := a.toAlternatingMap
   invFun f := { f with cont := continuous_multilinear f.toMultilinearMap }

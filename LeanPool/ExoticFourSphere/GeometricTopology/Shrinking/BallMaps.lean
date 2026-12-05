@@ -71,12 +71,18 @@ theorem ball_to_ball (v : BallPair n univ bX) (w : BallPair n univ bY)
     inside := subset_union_left
     fixed_closed := d
     regular_frontier_left := h.mono_left d.frontier_subset
-    regular_frontier_right := by change Disjoint _ (nonsingletonFibers id); rw
-      [singularFibers_id]; simp
-    separateLeft := fun x _ _ => by change x ∉ closure (nonsingletonFibers id); rw
-      [singularFibers_id]; simp
-    separateRight := fun x _ h => by change x ∈ nonsingletonFibers id at h; rw
-      [singularFibers_id] at h; exact (notMem_empty x h).elim
+    regular_frontier_right := by
+      change Disjoint _ (nonsingletonFibers id)
+      rw [singularFibers_id]
+      simp
+    separateLeft := fun x _ _ => by
+      change x ∉ closure (nonsingletonFibers id)
+      rw [singularFibers_id]
+      simp
+    separateRight := fun x _ h => by
+      change x ∈ nonsingletonFibers id at h
+      rw [singularFibers_id] at h
+      exact (notMem_empty x h).elim
     fixedGraph := q
     commutes := fun x y v => (CompactGraph.ofInjection_iff.mp (show q.rel x y from v)).2 }
   intro ε b

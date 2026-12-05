@@ -154,6 +154,7 @@ variable {X : Type} [TopologicalSpace X] {n m l k : ℕ}
 /-- Abbreviation for `Fin (k + 1) ↪o Fin (m + 1)`. -/
 abbrev VertexEmbedding (k m : ℕ) := Fin (k + 1) ↪o Fin (m + 1)
 -- tags can range over bounded.
+/-- The face map continuous map of type `C(DomainSimplex k, DomainSimplex n)`. -/
 def faceMap (f : VertexEmbedding k n) : C(DomainSimplex k, DomainSimplex n) :=
     ⟨_, simplexSet.continuous_map (⇑f)⟩
 lemma dimension_le (f : VertexEmbedding k n) :
@@ -258,6 +259,7 @@ instance finite_faceIndex : Finite
       Finite.of_injective (fun x : VertexEmbedding i n => ⇑x) DFunLike.coe_injective; infer_instance
 abbrev FaceCylinders (B : Set (DomainSimplex n)) :=
     Σ i : FaceIndex (B := B), (I × DomainSimplex i.1.val)
+/-- The cover map continuous map of type `C(FaceCylinders B, I × B)`. -/
 def coverMap : C(FaceCylinders B, I × B) := by
  exact ⟨fun x => (x.2.1, restrictFace x.1.2.val x.1.2.prop x.2.2), continuous_sigma (fun x =>
    continuous_fst.prodMk ((restrictFace x.2.val x.2.prop).continuous.comp continuous_snd))⟩
@@ -266,6 +268,7 @@ def CoveredByFaces (B : Set (DomainSimplex n)) : Prop :=
 lemma isQuotientMap_cover (t : CoveredByFaces B) : IsQuotientMap (coverMap (B := B)) := by
  apply IsQuotientMap.of_surjective_continuous _ (map_continuous _); rintro ⟨i, x, h⟩; obtain ⟨k,
    f, ⟨y, rfl⟩, p⟩ := t x h; exact ⟨⟨⟨⟨k, Nat.lt_succ_of_le (dimension_le f)⟩, f, p⟩, i, y⟩, rfl⟩
+/-- The assembled homotopy continuous map of type `C(FaceCylinders B, X)`. -/
 def assembledHomotopy : C(FaceCylinders B, X) :=
     ⟨fun x => faceHomotopy H v x.2.1 x.1.2.val x.1.2.prop x.2.2, continuous_sigma (fun x =>
       (H.homotopy x.1.val (v.comp (restrictFace x.2.val x.2.prop))).continuous)⟩

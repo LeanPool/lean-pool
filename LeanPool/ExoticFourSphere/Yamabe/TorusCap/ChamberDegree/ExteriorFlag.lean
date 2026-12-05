@@ -25,6 +25,7 @@ namespace Yamabe.TorusCap.ChamberDegree.ExteriorData
 
 variable (e : ExteriorData)
 
+/-- The flag sol subset of `e.i.Configurations`. -/
 def flagSol (c : Chamber) (t : TorusAngles) : Set e.i.Configurations :=
   {x | x ∈ e.U t ∧ e.i.equationWithTrace (flagRow c t) x = 0}
 

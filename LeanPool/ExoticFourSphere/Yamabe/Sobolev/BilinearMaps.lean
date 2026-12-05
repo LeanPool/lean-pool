@@ -52,6 +52,7 @@ private theorem continuous_of_eval₂ (f : A →ₗ[ℝ] B →L[ℝ] HilbertSect
     isClosed_eq ((h b x).comp continuous_fst) ?_
   exact (eval x).continuous.comp ((ContinuousLinearMap.apply ℝ _ b).continuous.comp continuous_snd)
 
+/-- The lift continuous linear map of type `A →L[ℝ] B →L[ℝ] HilbertSections r`. -/
 @[expose]
 def lift₂ (ev : X → A →L[ℝ] B →L[ℝ] G) (h : ∀ a b, r (fun x => ev x a b)) :
     A →L[ℝ] B →L[ℝ] HilbertSections r :=

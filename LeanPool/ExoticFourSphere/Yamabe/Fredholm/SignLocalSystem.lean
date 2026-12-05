@@ -36,6 +36,7 @@ namespace SignBundle
 
 variable {B : Type*} {P : B → Type*} [TopologicalSpace B] (D : SignBundle P)
 
+/-- Data for coherent consisting of `identify_smul`. -/
 structure Coherent [∀ b, Torsor ℤˣ (P b)] : Prop where
   identify_smul (x y : B) (s : ℤˣ) (o : P y) : D.identify x y (s • o) = s • D.identify x y o
   refl {x : B} (h : D.admissible x) (o : P x) : D.identify x x o = o

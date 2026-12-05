@@ -37,11 +37,11 @@ namespace Yamabe.Surgery.SectorEstimates
 
 private lemma line_core
     {v v' m : ℝ → ℝ}
-    (hderiv : ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt v (v' t) t)
-    (hd : ContinuousOn v' (Icc (0:ℝ) 1))
-    (hm : ContinuousOn m (Icc (0:ℝ) 1))
-    (hb : ∀ t ∈ Icc (0:ℝ) 1, |v t| + |v' t| ≤ m t)
-    {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
+    (hderiv : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt v (v' t) t)
+    (hd : ContinuousOn v' (Icc (0 : ℝ) 1))
+    (hm : ContinuousOn m (Icc (0 : ℝ) 1))
+    (hb : ∀ t ∈ Icc (0 : ℝ) 1, |v t| + |v' t| ≤ m t)
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     |v t| ≤ ∫ s in Icc (0:ℝ) 1, m s := by
   have hv : ContinuousOn v (Icc (0:ℝ) 1) :=
     fun s hs ↦ (hderiv s hs).continuousAt.continuousWithinAt
@@ -69,11 +69,11 @@ private lemma line_core
 
 private lemma line
     {u u' e : ℝ → ℝ}
-    (hderiv : ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt u (u' t) t)
-    (hd : ContinuousOn u' (Icc (0:ℝ) 1))
-    (he : ContinuousOn e (Icc (0:ℝ) 1))
-    (hb : ∀ t ∈ Icc (0:ℝ) 1, u t ^ 2 ≤ e t ∧ u' t ^ 2 ≤ e t)
-    {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
+    (hderiv : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt u (u' t) t)
+    (hd : ContinuousOn u' (Icc (0 : ℝ) 1))
+    (he : ContinuousOn e (Icc (0 : ℝ) 1))
+    (hb : ∀ t ∈ Icc (0 : ℝ) 1, u t ^ 2 ≤ e t ∧ u' t ^ 2 ≤ e t)
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     |u t| ^ 3 ≤ ∫ s in Icc (0:ℝ) 1, 4 * (u s ^ 2 * √(e s)) := by
   have hu : ContinuousOn u (Icc (0:ℝ) 1) :=
     fun s hs ↦ (hderiv s hs).continuousAt.continuousWithinAt
@@ -215,7 +215,7 @@ private lemma grid
 
 private lemma cauchy {A B C : (Fin 4 → ℝ) → ℝ}
     (ha : ContinuousOn A Q) (hb : ContinuousOn B Q) (hc : ContinuousOn C Q)
-    (h : ∀ x ∈ Q, ∀ t, 0 ≤ A x * (t*t) + B x * t + C x) :
+    (h : ∀ x ∈ Q, ∀ t, 0 ≤ A x * (t * t) + B x * t + C x) :
     (∫ x in Q, B x)^2 ≤ 4 * (∫ x in Q, A x) * (∫ x in Q, C x) := by
   have h' : discrim (∫ x in Q, A x) (∫ x in Q, B x) (∫ x in Q, C x) ≤ 0 := by
     apply discrim_le_zero
@@ -232,7 +232,7 @@ public theorem cube_sobolev
     (hu : ∀ x ∈ Q, ContDiffAt ℝ 1 u x)
     (he : ContinuousOn e Q)
     (hb : ∀ x ∈ Q, u x ^ 2 ≤ e x ∧
-      ∀ i, (fderiv ℝ u x (Pi.single i 1))^2 ≤ e x) :
+      ∀ i, (fderiv ℝ u x (Pi.single i 1)) ^ 2 ≤ e x) :
     (∫ x in Q, u x ^ 4) ≤ 256 * (∫ x in Q, e x)^2 := by
   have hu' : ContinuousOn u Q := fun x hx ↦ (hu x hx).continuousAt.continuousWithinAt
   let m := fun x ↦ 4 * (u x ^ 2 * √(e x))

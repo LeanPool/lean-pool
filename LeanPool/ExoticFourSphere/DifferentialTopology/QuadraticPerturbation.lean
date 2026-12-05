@@ -31,30 +31,31 @@ lemma dual_pick {v : E} (e : v ≠ 0) :
       (smul_eq_zero.1 i).resolve_right e)))
  exact ⟨l, (congrArg l (one_smul ℝ v).symm).trans (h 1)⟩
 
-structure PerturbationFamily (n:X→S→L[ℝ] E):Prop where
+/-- Data for perturbation family consisting of `smoothAt`, `prescribesValues`. -/
+structure PerturbationFamily (n : X→S→L[ℝ] E):Prop where
  smoothAt (x : X) : SmoothAt n x
  prescribesValues (x y z : X) (w : E) :
     ∃ r : S, n x r = w ∧ (x ≠ y → n y r = 0) ∧ (x ≠ z → n z r = 0)
  prescribesDerivative (x : X) {v : Ambient X} (h : v ∈ tangentSpace x) (i : v ≠ 0) (w : E) :
     ∃ r : S, n x r = 0 ∧ differential n x v r = w
 
-@[reducible] def instanceTopology (G : Type)[NormedAddCommGroup G] : TopologicalSpace G :=
+@[reducible] def instanceTopology (G : Type) [NormedAddCommGroup G] : TopologicalSpace G :=
   inferInstance
 attribute [local instance high] instanceTopology
 
-@[reducible] def instanceAddCommGroup (G : Type)[NormedAddCommGroup G] : AddCommMonoid G :=
+@[reducible] def instanceAddCommGroup (G : Type) [NormedAddCommGroup G] : AddCommMonoid G :=
   inferInstance
 attribute [local instance high] instanceAddCommGroup
 /-- Instance module defined by `inferInstance attribute [local instance high] instanceModule`. -/
-@[reducible] def instanceModule (G : Type)[NormedAddCommGroup G][NormedSpace ℝ G] : Module ℝ G
+@[reducible] def instanceModule (G : Type) [NormedAddCommGroup G] [NormedSpace ℝ G] : Module ℝ G
   := inferInstance
 attribute [local instance high] instanceModule
 
 /-- Abbreviation for `ℝ×Ambient X`. -/
-abbrev augmentedAmbient (X : Type)[TopologicalSpace X][SmoothRetract X] := ℝ×Ambient X
+abbrev augmentedAmbient (X : Type) [TopologicalSpace X] [SmoothRetract X] := ℝ×Ambient X
 /-- Abbreviation for `augmentedAmbient X→L[ℝ]augmentedAmbient X→L[ℝ]E`. -/
-abbrev QuadraticCoefficients (X E : Type)[TopologicalSpace X][SmoothRetract X]
- [NormedAddCommGroup E][NormedSpace ℝ E] :=
+abbrev QuadraticCoefficients (X E : Type) [TopologicalSpace X] [SmoothRetract X]
+ [NormedAddCommGroup E] [NormedSpace ℝ E] :=
  augmentedAmbient X→L[ℝ]augmentedAmbient X→L[ℝ]E
 
 /--
@@ -62,7 +63,7 @@ Quadratic family defined by
 `(ContinuousLinearMap.apply ℝ E (1, embed x)).comp (ContinuousLinearMap.apply ℝ _ (1, embed x))`.
 -/
 def quadraticFamily (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (x:X): QuadraticCoefficients X E →L[ℝ] E:=
+    (x : X) : QuadraticCoefficients X E →L[ℝ] E:=
  (ContinuousLinearMap.apply ℝ E (1, embed x)).comp (ContinuousLinearMap.apply ℝ _ (1, embed x))
 
 lemma exists_affine_separator (x y : X) :
@@ -72,9 +73,9 @@ lemma exists_affine_separator (x y : X) :
  obtain ⟨j, k⟩ := dual_pick (sub_ne_zero.mpr (SmoothRetract.isEmbedding.injective.ne e))
  let L := j.comp (ContinuousLinearMap.snd ℝ ℝ (Ambient X) -
                    (ContinuousLinearMap.fst ℝ _ _).smulRight (embed y))
- refine ⟨L,?_, fun _ =>?_⟩
- all_goals simp [L,←map_sub]
- exact k
+ refine ⟨L, ?_, fun _ => ?_⟩
+ · simpa [L, ← map_sub] using k
+ · simp [L, ← map_sub]
 lemma smoothAt_quadraticFamily
     (x : X) : SmoothAt (quadraticFamily E) x := by
  unfold quadraticFamily; fun_prop
@@ -113,10 +114,10 @@ lemma quadraticFamily_perturbationFamily : PerturbationFamily (quadraticFamily E
  exact e.symm
 
 /-- Existence of a perturbation family with a finite-dimensional parameter space. -/
-lemma exists_perturbationFamily (X : Type)[TopologicalSpace X][SmoothRetract X]
+lemma exists_perturbationFamily (X : Type) [TopologicalSpace X] [SmoothRetract X]
  (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
     ∃ (S : Type) (_n : NormedAddCommGroup S) (_r : NormedSpace ℝ S) (_h : FiniteDimensional ℝ S),
-      ∃n:X→S→L[ℝ] E,PerturbationFamily n:=⟨QuadraticCoefficients X
+      ∃n : X → S →L[ℝ] E,PerturbationFamily n:=⟨QuadraticCoefficients X
         E,inferInstance,inferInstance,inferInstance,_,quadraticFamily_perturbationFamily⟩
 end DifferentialTopology
 

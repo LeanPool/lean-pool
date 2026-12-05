@@ -87,6 +87,7 @@ lemma mapsTo_puncture : MapsTo (secondProjection V) (overlap V) (puncturedSet 0)
   (mem_overlap V p).1 h
 /-- Abbreviation for `restrictMap (overlap V) _ (secondProjection V) (mapsTo_puncture V)`. -/
 abbrev proj := restrictMap (overlap V) _ (secondProjection V) (mapsTo_puncture V)
+/-- The overlap coordinates continuous map of type `C(ℝ× (Punctured (0 : V)), ↥(overlap V))`. -/
 def overlapCoordinates : C(ℝ× (Punctured (0 : V)), ↥(overlap V)) where
  toFun p := ⟨⟨⟨(p.1, p.2.val), mem_puncture_of_sign 1 (Or.inr p.2.prop)⟩, Or.inr p.2.prop⟩,
    Or.inr p.2.prop⟩
@@ -124,6 +125,7 @@ def suspensionEquiv (n) : relativeHomology R (puncturedSet (0:ℝ× V))
       (ChainMap.homologyEquiv _ (relative_quasiIso_projection R V) (n + 1)))
 
 -- standard Fin coordinates (sup norm)
+/-- The line homeomorphism between the spaces in `coordinateSpace 1≃ₜ ℝ`. -/
 def lineHomeomorph : coordinateSpace 1≃ₜ ℝ where
  toFun x := x 0
  invFun x _ := x
@@ -131,6 +133,10 @@ def lineHomeomorph : coordinateSpace 1≃ₜ ℝ where
  continuous_toFun := by fun_prop
  continuous_invFun := by fun_prop
 
+/--
+The split coordinates homeomorphism between the spaces in
+`coordinateSpace (n + 1)≃ₜ (ℝ × coordinateSpace n)`.
+-/
 def splitCoordinates (n:ℕ) : coordinateSpace (n + 1)≃ₜ (ℝ × coordinateSpace n) where
  toFun v := (v 0, fun i => v i.succ)
  invFun p := Fin.cons p.1 p.2

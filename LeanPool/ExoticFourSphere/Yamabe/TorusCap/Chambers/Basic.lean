@@ -28,23 +28,28 @@ noncomputable section
 namespace Yamabe.TorusCap.Chambers
 open Yamabe.Monopole
 
+/-- The alcove subset of `TorusAngles`. -/
 def alcove : Set TorusAngles :=
   {t | (∀ i : Fin 3, t i.castSucc ∈ Set.Icc 0 (1/2)) ∧ t 3 ∈ Set.Icc (-1) 1}
 
+/-- The strict alcove subset of `TorusAngles`. -/
 def strictAlcove : Set TorusAngles :=
   {t | (∀ i : Fin 3, t i.castSucc ∈ Set.Ioo 0 (1/2)) ∧ t 3 ∈ Set.Ioo (-1) 1}
 
 /-- Abbreviation for `Weight → ℤ`. -/
 abbrev Floors := Weight → ℤ
 
+/-- The open cell subset of `TorusAngles`. -/
 def openCell (f : Floors) : Set TorusAngles :=
   {t | t ∈ strictAlcove ∧ ∀ w : Weight, w.eval t ∈ Set.Ioo (f w : ℝ) ((f w : ℝ) + 1)}
 
+/-- Data for chamber consisting of `floor`, `inhabited_cell`. -/
 structure Chamber where
   /-- Floor of `Chamber`, of type `Floors`. -/
   floor : Floors
   inhabited_cell : (openCell floor).Nonempty
 
+/-- The cell subset of `TorusAngles`. -/
 def Chamber.cell (c : Chamber) : Set TorusAngles :=
   {t | t ∈ alcove ∧ ∀ w : Weight, w.eval t ∈ Set.Icc (c.floor w : ℝ) ((c.floor w : ℝ) + 1)}
 

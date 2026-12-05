@@ -380,7 +380,6 @@ theorem fromPair (hs : DiffeomorphicSphere X) {P : Bundle X SO4} {θ : Solder X 
   obtain ⟨p, q, h, hp, hq⟩ := h.positive hn
   obtain ⟨a, ha, ea⟩ := h.pos.frame hp hn
   obtain ⟨b, hb, eb⟩ := h.neg.frame hq hn
-
   let u := spinTransition ∘ p.inv
   have hov (z : X) (hz : z ∈ p.region ∩ q.region) : p.inv z ≠ 0 := by
     intro he
@@ -389,7 +388,6 @@ theorem fromPair (hs : DiffeomorphicSphere X) {P : Bundle X SO4} {θ : Solder X 
     rw [← p.right hz.1, he, h.pos_zero]
   have hu : SmoothOn ⊤ u (p.region ∩ q.region) := fun z hz =>
     ((sa_spinTransition (hov z hz)).comp (p.smooth_inv hz.1)).smoothWithin
-
   have hu' (z : X) (hz : z ∈ p.region ∩ q.region) : b z * Spin4.rot (u z) = a z := by
     apply SO4.mat_injective
     have he := h.clutchN (hov z hz)

@@ -29,6 +29,7 @@ section
 
 venues X E
 
+/-- Data for bounded consisting of `spin`, `sd`. -/
 structure Bounded (q : Equation X) (B : Bundle X SpinGaugeGroup) (z : Configuration X) (L : ℝ) :
     Prop where
   spin (x) : ‖z.v x‖ ≤ L

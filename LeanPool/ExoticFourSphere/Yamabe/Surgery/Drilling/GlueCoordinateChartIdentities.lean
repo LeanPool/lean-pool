@@ -43,7 +43,7 @@ private theorem exp_halfTurn : (AddCircle.toCircle halfTurn : ℂ) = -1 := by
   simp [Circle.coe_exp]
 
 private theorem eq_or_halfTurn {a b : UnitAddCircle}
-    (h : (2:ℕ) • a = (2:ℕ) • b) : a = b ∨ a = b + halfTurn := by
+    (h : (2 : ℕ) • a = (2 : ℕ) • b) : a = b ∨ a = b + halfTurn := by
   have hs : (AddCircle.toCircle a : ℂ) ^ 2 = (AddCircle.toCircle b : ℂ) ^ 2 := by
     rw [← Circle.coe_pow, ← Circle.coe_pow, ← AddCircle.toCircle_nsmul,
       ← AddCircle.toCircle_nsmul, h]

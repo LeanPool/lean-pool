@@ -49,6 +49,7 @@ theorem apart_anchor (i j : q.ChildIndex) (h : i ≠ j) : Disjoint (q.childCore 
  exact (q.disjoint l).mono ((subset_iUnion (q.replacement i).supports x).trans subset_union_right)
    ((subset_iUnion (q.replacement j).supports y).trans subset_union_right)
 
+/-- Data for disjoint ball supports consisting of `regions`, `center`, `radius`. -/
 structure SupportedMotions.DisjointBallSupports (d : SupportedMotions q) where
  /-- The regions of `DisjointBallSupports`, with type `Set ComplexPlanePair`. -/
  regions (i : q.ChildIndex) : Set ComplexPlanePair

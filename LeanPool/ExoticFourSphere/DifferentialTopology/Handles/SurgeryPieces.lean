@@ -48,8 +48,13 @@ abbrev attachingEdges (k m : I → ℕ) : commonBoundaries k m → attachingRegi
 abbrev beltEdges (k m : I → ℕ) : commonBoundaries k m → attachingRegions m k :=
   sigmaMap (fun _ => beltEdge)
 
+/--
+The swap boundaries homeomorphism between the spaces in
+`commonBoundaries k m ≃ₜ commonBoundaries m k`.
+-/
 abbrev swapBoundaries (k m : I → ℕ) : commonBoundaries k m ≃ₜ commonBoundaries m k :=
   sigmaHomeomorph fun _ => Homeomorph.prodComm _ _
+/-- The swap blocks homeomorphism between the spaces in `handleBlocks k m ≃ₜ handleBlocks m k`. -/
 abbrev swapBlocks (k m : I → ℕ) : handleBlocks k m ≃ₜ handleBlocks m k :=
   sigmaHomeomorph fun _ => Homeomorph.prodComm _ _
 

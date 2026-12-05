@@ -90,9 +90,9 @@ private theorem radial_eq (hT : T.Smooth) (P : Bundle X G) (A : Connection X G)
 
 private theorem radial_zero (hT : T.Smooth) (hP : P.Regular ⊤) (hA : P.SmoothConnection ⊤ A)
     {z} (hz : z ∈ T.target) :
-    let Q := P.pull T.back
-    let a := Connection.pullWithin T.back T.target A
-    Q.potentialWithin (Q.radial a z) a T.target z = 0 := by
+    let Q : Bundle E G := P.pull T.back
+    let a : Connection E G := Connection.pullWithin T.back T.target A
+    Q.potentialWithin («E» := E) (Q.radial a z) a T.target z = 0 := by
   intro Q a
   have hs := uniqueDiffOnLeaves_of_isOpen T.open_target
   have hQ : Q.RegularOn ⊤ T.target := hP.pull_smoothOn hT.back
@@ -118,9 +118,9 @@ theorem eq_of_parallelTransport (hT : T.Smooth) (hP : P.Regular ⊤) (hA : P.Smo
   have hx' := T.openBallImage_image hx
   apply conn_eq_of_pull hT hx'
   let z := T.coord x
-  let Q := P.pull T.back
-  let a := Connection.pullWithin T.back T.target A
-  let b := Connection.pullWithin T.back T.target B
+  let Q : Bundle E G := P.pull T.back
+  let a : Connection E G := Connection.pullWithin T.back T.target A
+  let b : Connection E G := Connection.pullWithin T.back T.target B
   have hz : z ∈ T.target := T.map_coord hx'
   have hr : Q.radial a z =ᶠ[𝓝[T.target] z] Q.radial b z := by
     filter_upwards [mem_nhdsWithin_of_mem_nhds (Metric.isOpen_ball.mem_nhds
@@ -128,11 +128,11 @@ theorem eq_of_parallelTransport (hT : T.Smooth) (hP : P.Regular ⊤) (hA : P.Smo
       with w hw
     exact (radial_eq hT P A hx' (T.ball_target hw)).trans
       ((he _ ⟨w, hw, rfl⟩).trans (radial_eq hT P B hx' (T.ball_target hw)).symm)
-  have hp : Q.potentialWithin (Q.radial a z) a T.target z = Q.potentialWithin (Q.radial a z) b
-    T.target z :=
+  have hp : Q.potentialWithin («E» := E) (Q.radial a z) a T.target z =
+      Q.potentialWithin («E» := E) (Q.radial a z) b T.target z :=
     (radial_zero hT hP hA hz).trans
-      ((Bundle.potentialWithin_congr hz hr rfl).trans (radial_zero hT hP hB hz)).symm
-  exact Bundle.potentialWithin_inj.mp hp
+      ((Bundle.potentialWithin_congr («E» := E) hz hr rfl).trans (radial_zero hT hP hB hz)).symm
+  exact (Bundle.potentialWithin_inj («E» := E)).mp hp
 
 end ConvexChart
 

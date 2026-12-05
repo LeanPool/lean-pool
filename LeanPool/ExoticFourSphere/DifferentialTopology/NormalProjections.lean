@@ -89,6 +89,7 @@ lemma injectiveProjection (E : Type) [NormedAddCommGroup E][NormedSpace ℝ E][F
 end NormalProjection
 
 section
+/-- The left inverses subset of `(Ambient Y→L[ℝ] Ambient X)`. -/
 abbrev leftInverses (f:X→Y)(x:X):Set (Ambient Y→L[ℝ] Ambient X):=
  {M | ∀ v, M (differential f x v) = tangentProjection x v}
 

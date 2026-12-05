@@ -47,8 +47,9 @@ public theorem nablaTangentialFiber_onGauge {u : Tor3 → GaugeGroup} {θ φ : T
     (ContinuousLinearMap.proj i).comp Hexagonal.hex.toContinuousLinearMap
   let A : Connection Tor3 GaugeGroup := fun _ => coordinate.smulRight ((flatReference
     θ).connection i)
-  have h : A y (Hexagonal.e i) = (flatReference θ).connection i := by simp [A, coordinate,
-    Hexagonal.hex_e]
+  have h : A y (Hexagonal.e i) = (flatReference θ).connection i := by
+    change Hexagonal.hex (Hexagonal.e i) i • (flatReference θ).connection i = _
+    rw [Hexagonal.hex_e, Pi.single_eq_same, one_smul]
   let A' := (1 : Bundle Tor3 GaugeGroup).gaugeWithin 1 u A univ
   have h' : A' y (Hexagonal.e i) = (flatReference φ).connection i := by
     have he := onGauge_a u (fun _ => flatReference θ) y i
@@ -56,7 +57,6 @@ public theorem nablaTangentialFiber_onGauge {u : Tor3 → GaugeGroup} {θ φ : T
     unfold A'
     rw [one_gaugeWithin, add_apply, ContinuousLinearMap.comp_apply, h]
     exact he.symm
-
   have hk (z) : (1 : Bundle Tor3 GaugeGroup).SmoothBundleMapWithin 1 1 u univ z :=
     smoothBundleMapWithin_one_left.mpr (smoothFrameWithin_one.mpr (hu z))
   have hku := (hk y).push TangentialFiber.uniformAct
@@ -69,7 +69,6 @@ public theorem nablaTangentialFiber_onGauge {u : Tor3 → GaugeGroup} {θ φ : T
       (hk z) A
     rw [push_one] at h0
     exact h0
-
   rw [via_connection h', via_connection h, ← heq]
   exact DFunLike.congr_fun
     (covariantDerivativeWithin_gaugeWithin (A := Connection.push TangentialFiber.uniformAct A)

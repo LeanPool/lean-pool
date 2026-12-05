@@ -38,6 +38,7 @@ private lemma est_nonneg {C : ℝ} (h : ∀ n, ‖σ n‖ ≤ C * frequencyWeigh
     0 ≤ C := by
   simpa using (norm_nonneg _).trans (h 0)
 
+/-- The diag continuous linear map of type `Modes ι E s →L[ℝ] Modes ι F t`. -/
 def diag (h : ∃ C : ℝ, ∀ n, ‖σ n‖ ≤ C * frequencyWeight (s - t) n) :
     Modes ι E s →L[ℝ] Modes ι F t :=
   LinearMap.mkContinuous

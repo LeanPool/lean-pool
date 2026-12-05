@@ -68,6 +68,9 @@ def unitInterpolation : SimplexInterpolation Unit where
   const _ _ := Subsingleton.elim ..
   map_face _ _ := Subsingleton.elim ..
 -- all tuple and singular cells are constant. show bijective inverse operator via unique maps.
+/--
+The unit to tuple chains linear map of type `ChainGroup k Unit n →ₗ[k] (complex k Unit).M n`.
+-/
 def unitToTupleChains (n) : ChainGroup k Unit n →ₗ[k] (complex k Unit).M n :=
     linearExtension (fun _ => FaceSystem.Tuple.generator (fun _ => ()))
 lemma quasiIso_realize_unit : (unitInterpolation.realize (k := k)).QuasiIso :=

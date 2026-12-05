@@ -56,6 +56,7 @@ The closed surface portion has |x.2|≤1/4. -/
 def seamChart (i : Fin 3) (x : ℝ × ℝ) : Pants :=
   panel false (fromSeam i (-x))
 
+/-- The seam domain subset of `(ℝ × ℝ)`. -/
 def seamDomain : Set (ℝ × ℝ) :=
   {x | |x.1| < width ∧ -width < bd x.1 (-x.2) ∧ -width < bd x.1 x.2}
 

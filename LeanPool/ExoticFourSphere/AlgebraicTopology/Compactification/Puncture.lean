@@ -53,6 +53,7 @@ end Compactify
 abbrev S4 := sphere (0 : EuclideanSpace ℝ (Fin 5)) 1
 local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 5)) = 4 + 1) := ⟨by simp⟩
 
+/-- The open sphere homeomorphism between the spaces in `(away y) ≃ₜ EuclideanSpace ℝ (Fin 4)`. -/
 def openSphere (y : S4) : (away y) ≃ₜ EuclideanSpace ℝ (Fin 4) :=
  let f := stereographic' 4 y
  ((Homeomorph.setCongr (show away y = f.source by rw [show f.source

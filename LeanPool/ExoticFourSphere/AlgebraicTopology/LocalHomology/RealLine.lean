@@ -32,6 +32,10 @@ lemma home_eq {W V : Type*} [TopologicalSpace W] [TopologicalSpace V] (e : V ≃
     puncturedSet v = e ⁻¹' puncturedSet (e v) := by ext; simp [puncturedSet]
 -- transfer home of pointed space at kernel level
 open Rel
+/--
+The puncture linear equivalence
+`relativeHomology R (puncturedSet v) j≃ₗ[R] relativeHomology R (puncturedSet w) j`.
+-/
 def punctureEquiv {W V : Type*} [TopologicalSpace W] [TopologicalSpace V] [T1Space W]
     (e : V ≃ₜ W) (v w) (eq : e v = w) (j) : relativeHomology R
     (puncturedSet v) j≃ₗ[R] relativeHomology R (puncturedSet w) j := by
@@ -50,11 +54,13 @@ lemma disjoint_halfLines : Disjoint negativeRay positiveRay :=
     Set.disjoint_left.mpr fun x h e => lt_asymm (show x.val < 0 from h) e
 lemma rays_cover : negativeRay ∪ positiveRay = Set.univ :=
     eq_univ_of_forall (fun x => lt_or_gt_of_ne (show x.val ≠ 0 from x.prop))
+/-- The negative homeomorphism between the spaces in `↥negativeRay ≃ₜ (Iio (0:ℝ))`. -/
 def negativeHomeomorph : ↥negativeRay ≃ₜ (Iio (0:ℝ)) where
  toFun x := ⟨x.val.val, x.prop⟩
  invFun x := ⟨⟨x.val, ne_of_lt x.prop⟩, x.prop⟩
  continuous_toFun := by fun_prop
  continuous_invFun := by fun_prop
+/-- The positive homeomorphism between the spaces in `↥positiveRay ≃ₜ (Ioi (0:ℝ))`. -/
 def positiveHomeomorph : ↥positiveRay ≃ₜ (Ioi (0:ℝ)) where
  toFun x := ⟨x.val.val, x.prop⟩
  invFun x := ⟨⟨x.val, ne_of_gt x.prop⟩, x.prop⟩
@@ -69,6 +75,7 @@ instance : ContractibleSpace (↥positiveRay) :=
 instance : Nonempty PuncturedLine := ⟨⟨1, one_ne_zero⟩⟩
 /-- Abbreviation for `subcomplexOf R (puncturedSet (0 : ℝ))`. -/
 abbrev puncturedSubcomplex := subcomplexOf R (puncturedSet (0 : ℝ))
+/-- The half line linear equivalence `(R× R) ≃ₗ[R] (puncturedSubcomplex R).complex.H 0`. -/
 def halfLineEquiv : (R× R) ≃ₗ[R] (puncturedSubcomplex R).complex.H 0 :=
     ((LinearEquiv.prodCongr (Homology.degreeZeroEquiv R (↥negativeRay)).symm
       (Homology.degreeZeroEquiv R (↥positiveRay)).symm).trans (Excision.disjointUnionEquiv R
@@ -89,6 +96,10 @@ lemma inclusion_eq_zero (a b : R) : (puncturedSubcomplex R).inclusion.homologyMa
     (halfLineEquiv R (a, b)) = 0 ↔ b = -a := by
  rw [← (Homology.degreeZeroEquiv R ℝ).injective.eq_iff, inclusion_sum,
    _root_.map_zero]; rw [add_comm,← eq_neg_iff_add_eq_zero]
+/--
+The equiv kernel degree zero linear equivalence
+`R≃ₗ[R] LinearMap.ker ((puncturedSubcomplex R).inclusion.homologyMap 0)`.
+-/
 def equivKernel_degreeZero : R≃ₗ[R] LinearMap.ker ((puncturedSubcomplex R).inclusion.homologyMap
   0) :=
  let g := (halfLineEquiv R).toLinearMap.comp ((LinearMap.id : R →ₗ[R] R).prod (-LinearMap.id))
@@ -100,6 +111,9 @@ def equivKernel_degreeZero : R≃ₗ[R] LinearMap.ker ((puncturedSubcomplex R).i
    rintro ⟨c, h⟩; obtain ⟨⟨a, b⟩, rfl⟩ := (halfLineEquiv R).surjective c; obtain rfl :=
      (inclusion_eq_zero R a b).1 h; exact ⟨a, rfl⟩)
 
+/--
+The local homology one linear equivalence `relativeHomology R (puncturedSet (0:ℝ)) 1≃ₗ[R] R`.
+-/
 def localHomology_one_equiv : relativeHomology R (puncturedSet (0:ℝ)) 1≃ₗ[R] R :=
     (Rank.equivKernel ((puncturedSubcomplex R).shortExact.exact_left 0) (by have
       : Subsingleton ((singularComplex R ℝ).H 1):= vanishes_of_contractible ..; exact

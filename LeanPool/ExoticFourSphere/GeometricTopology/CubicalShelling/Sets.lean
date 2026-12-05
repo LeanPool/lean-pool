@@ -49,6 +49,7 @@ instance : CubicalPartition (X×Y) where
    rw [Nat.mul_succ]
    linarith [CubicalPartition.legal x.1]
 
+/-- Data for encoded set consisting of `s`, `bits`, `mem_iff`. -/
 structure EncodedSet (X : Type) [CubicalPartition X] where
   /-- S of `EncodedSet`, of type `Set X`. -/
   s : Set X

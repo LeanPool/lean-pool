@@ -22,6 +22,7 @@ namespace DifferentialTopology.Handles
 /-- Abbreviation for `ℝ × ℝ`. -/
 abbrev coordinatePlane := ℝ × ℝ
 
+/-- Data for interval consisting of `lowerEndpoint`, `upperEndpoint`, `lt`. -/
 structure Interval where
  /-- Lower endpoint of `Interval`, of type `ℝ`. -/
  lowerEndpoint : ℝ

@@ -56,6 +56,7 @@ def tan (x : BoundaryFiber) : TangentialFiber := (WithLp.ofLp x).2
 lemma ext {x y : BoundaryFiber} (hn : x.normal = y.normal) (ht : x.tan = y.tan) : x = y :=
   congrArg₂ mk hn ht
 
+/-- The mk CLM linear equivalence `(GaugeAlgebra × TangentialFiber) ≃L[ℝ] BoundaryFiber`. -/
 def mkCLM : (GaugeAlgebra × TangentialFiber) ≃L[ℝ] BoundaryFiber :=
   LinearEquiv.toContinuousLinearEquiv {
     toFun := fun p => mk p.1 p.2

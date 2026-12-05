@@ -28,6 +28,7 @@ variable {ι E F : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedAddCommGrou
 section
 variable [NormedSpace ℝ E] [NormedSpace ℝ F]
 
+/-- The block continuous linear map of type `Modes ι E s →L[ℝ] CoefficientPair E`. -/
 def block (n : ι → ℤ) : Modes ι E s →L[ℝ] CoefficientPair E :=
   CoefficientPair.lift (coefL n) (coefL (-n))
 

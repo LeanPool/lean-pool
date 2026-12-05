@@ -97,6 +97,7 @@ lemma exists_good : ∃ κ : ℝ → ℝ, a.SupportedCutoff κ ∧ ∀ᶠ s in �
   rw [b.tsupport_eq]
   simp [b]
 
+/-- The ext l continuous linear map of type `Edge m E →L[ℝ] Bulk m E`. -/
 def extL (m : ℕ) : Edge m E →L[ℝ] Bulk m E :=
   extend a.hc a.hp m
 
@@ -249,7 +250,12 @@ lemma wave_chart (r : ℝ) {κ : ℝ → ℝ} (hk : Differentiable ℝ κ)
     congr 1
     ring
   · intro w
-    simp [wave, x]
+    simp only [
+      Function.comp_apply, Pi.mul_apply, ContinuousLinearMap.smul_comp, torusQuotient_zero,
+      zero_add, mul_one, ContinuousLinearMap.smulRight_apply, add_apply, smul_apply,
+      ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_snd', smul_eq_mul,
+      ContinuousLinearMap.coe_fst', ContinuousLinearMap.toSpanSingleton_apply, zero_mul,
+      mul_zero, add_zero, wave, mu_neg, x]
     rw [smul_smul, ← mul_assoc _ (cas _ _)]
     rfl
 

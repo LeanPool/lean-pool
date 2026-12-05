@@ -242,6 +242,7 @@ theorem logWeightGradientNorm_congr (h : f =ᶠ[𝓝 x] g) :
   rw [logWeightGradientNorm, h.eq_of_nhds, grad2_congr hk]
   rfl
 
+/-- The mul v continuous linear map of type `Vec →L[ℝ] Vec`. -/
 def mulV (A : Mat) : Vec →L[ℝ] Vec :=
   ⟨A.mulVecLin, by
     change Continuous (fun x i => (A *ᵥ x) i)

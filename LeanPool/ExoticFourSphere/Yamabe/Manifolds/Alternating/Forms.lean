@@ -64,6 +64,7 @@ def of0 (v : V) : Alternating E V 0 := equiv0 v
 /-- To 0 defined by `equiv0.symm a`. -/
 def to0 (a : Alternating E V 0) : V := equiv0.symm a
 
+/-- The equiv 1 continuous linear map of type `(E →L[ℝ] V) ≃ₗᵢ[ℝ] Alternating E V 1`. -/
 def equiv1 : (E →L[ℝ] V) ≃ₗᵢ[ℝ] Alternating E V 1 :=
   ContinuousAlternatingMap.ofSubsingletonLIE 0
 
@@ -73,12 +74,17 @@ def of1 (f : E →L[ℝ] V) : Alternating E V 1 := equiv1 f
 /-- To 1 defined by `equiv1.symm a`. -/
 def to1 (a : Alternating E V 1) : E →L[ℝ] V := equiv1.symm a
 
+/-- The pull l continuous linear map of type `Alternating F V n →L[ℝ] Alternating E V n`. -/
 def pullL (f : E →L[ℝ] F) : Alternating F V n →L[ℝ] Alternating E V n :=
   ContinuousAlternatingMap.compContinuousLinearMapCLM f
 
 def pull (f : E →L[ℝ] F) (a : Alternating F V n) : Alternating E V n :=
   a.compContinuousLinearMap f
 
+/--
+The map l continuous linear map of type
+`(U →L[ℝ] V) →L[ℝ] Alternating E U n →L[ℝ] Alternating E V n`.
+-/
 def mapL : (U →L[ℝ] V) →L[ℝ] Alternating E U n →L[ℝ] Alternating E V n :=
   ContinuousLinearMap.compContinuousAlternatingMapCLM ℝ E U V (Fin n)
 

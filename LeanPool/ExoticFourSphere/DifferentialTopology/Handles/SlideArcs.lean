@@ -29,6 +29,7 @@ abbrev normalSlideSpace := euclidean 2 × euclidean 1
 /-- Abbreviation for `ℝ × normalSlideSpace`. -/
 abbrev slideSpace := ℝ × normalSlideSpace
 
+/-- The transverse linear equivalence `(ℝ × euclidean 1) ≃L[ℝ] euclidean 2`. -/
 def transverseEquiv : (ℝ × euclidean 1) ≃L[ℝ] euclidean 2 :=
     ContinuousLinearEquiv.ofFinrankEq (by simp)
 

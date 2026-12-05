@@ -52,12 +52,15 @@ def firstCollarMap (e : Seam) (x : (ℝ × ℝ) × Pants) : blockManifold :=
 def secondCollarMap (e : Seam) (x : Pants × (ℝ × ℝ)) : blockManifold :=
   blockMap (BlockPoint.secondMap e ((x.2.1, x.2.2), x.1))
 
+/-- The corner domain subset of `((ℝ × ℝ) × ℝ × ℝ)`. -/
 def cornerDomain (S : Set blockManifold) (s : Sector) : Set ((ℝ × ℝ) × ℝ × ℝ) :=
   strip ×ˢ strip ∩ cornerMap s ⁻¹' S
 
+/-- The first collar domain subset of `((ℝ × ℝ) × Pants)`. -/
 def firstCollarDomain (S : Set blockManifold) (e : Seam) : Set ((ℝ × ℝ) × Pants) :=
   strip ×ˢ front ∩ firstCollarMap e ⁻¹' S
 
+/-- The second collar domain subset of `(Pants × (ℝ × ℝ))`. -/
 def secondCollarDomain (S : Set blockManifold) (e : Seam) : Set (Pants × (ℝ × ℝ)) :=
   front ×ˢ strip ∩ secondCollarMap e ⁻¹' S
 
@@ -69,6 +72,10 @@ def arrival (s : Sector) (a q b : ℝ) : (ℝ × ℝ) × ℝ × ℝ :=
 
 /-! ## PathRelations -/
 
+/--
+Data for path relations consisting of `cornerSection`, `firstSection`, `secondSection`,
+`cornerSection_hor`, `firstSection_hor`.
+-/
 structure PathRelations {G : Type} [Group G] (A : blockManifold → blockManifold → G)
     (S : Set blockManifold)
     extends Weights G where

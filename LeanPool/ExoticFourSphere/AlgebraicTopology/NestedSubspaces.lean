@@ -25,6 +25,7 @@ noncomputable section
 
 /-- The subset of `t` whose underlying points belong to `s`. -/
 abbrev subtypePreimage {X : Type*} (s t : Set X) : Set t := (Subtype.val : t → X) ⁻¹' s
+/-- The nested subtype homeomorphism between the spaces in `subtypePreimage s t ≃ₜ s`. -/
 def nestedSubtypeHomeomorph {X : Type*} [TopologicalSpace X] {s t : Set X} (h : s ⊆ t) :
     subtypePreimage s t ≃ₜ s where
   toFun x := ⟨x.val.val, x.property⟩

@@ -147,9 +147,12 @@ private lemma warp_inv (hg : ContDiff ℝ ∞ g) {x : P}
     apply (injective_iff_map_eq_zero _).mpr
     intro v hv
     rw [warp_diff hg, angular_apply, Prod.ext_iff, Prod.ext_iff, Prod.ext_iff] at hv
-    simp [hder,hz,hd] at hv
+    simp only [
+      Prod.fst_zero, mul_eq_zero, hder, false_or, Prod.snd_zero, div_eq_zero_iff, hd, hz,
+      or_self] at hv
     obtain ⟨he,hf,ha,hb⟩ := hv
-    simp [ha,hz] at hf
+    simp only [
+      ha, zero_div, add_zero, mul_zero, sub_zero, mul_eq_zero, inv_eq_zero, hz, false_or] at hf
     exact Prod.ext he (Prod.ext hf (Prod.ext ha hb))
   exact ⟨(LinearEquiv.ofInjectiveEndo (diff (warp g z d) x).toLinearMap
     hi).toContinuousLinearEquiv, rfl⟩

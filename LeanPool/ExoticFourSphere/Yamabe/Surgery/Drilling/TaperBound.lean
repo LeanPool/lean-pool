@@ -33,6 +33,7 @@ public theorem compact_radius (r : ℝ) :
   rw [he]
   exact (isCompact_closedBall ..).prod isCompact_univ
 
+/-- Data for scalars consisting of `cigar`. -/
 public structure Scalars (S : ℝ → ℝ → (Ambient) → ℝ) : Prop where
   continuous {R} (hR : 1 ≤ R) : Continuous (Function.uncurry (S R))
   congr {t t'} (h : solder 1 t = solder 1 t') : S 1 t = S 1 t'

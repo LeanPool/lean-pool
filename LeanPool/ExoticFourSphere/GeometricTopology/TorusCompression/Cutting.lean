@@ -90,6 +90,7 @@ abbrev boundaryParametrization (q : TorusParametrization) {T : HeightInterval}
     (d : RadiusProfile T) (x : ComplexPlanePair) :=
     ∃ (θ ψ : SquareBoundary) (t : ℝ), t ∈ T.closedInterval ∧ x = radialPoint q θ ψ (d.r t)
 
+/-- Data for realization consisting of `patch`, `patch_subset`, `identification`. -/
 structure Realization (C : DisjointTori ι) {T} (d : RadiusProfile T) (a : Cut q ι) where
  /-- Patch of `Realization`, of type `Set ComplexPlanePair`. -/
  patch : Set ComplexPlanePair

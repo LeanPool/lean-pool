@@ -58,8 +58,10 @@ private theorem decodeA_encodeA (A : TangentFiber Cyl →L[ℝ] GaugeAlgebra) :
     ((x.1, x.2) : ℝ × (Fin 3 → ℝ))
   apply Prod.ext
   · rw [Prod.fst_add, Prod.fst_sum]
+    change x.1 * 1 + ∑ i, Hexagonal.hex x.2 i * 0 = x.1
     simp
   · rw [Prod.snd_add, Prod.snd_sum]
+    change x.1 • (0 : Fin 3 → ℝ) + ∑ i, Hexagonal.hex x.2 i • Hexagonal.e i = x.2
     simp [sum_e]
 
 /-- Read components in physical frame: normal, then tangential gauge plus matter. -/

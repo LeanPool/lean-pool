@@ -43,6 +43,7 @@ lemma AlgebraicallyDual.dualExteriors_of_algebraicallyDual [DecidableEq I]
  obtain ⟨N, _, _, _, _, _, t⟩ := a.exists_intersectionPairing
  exact ⟨a.dimension, a.leftAdmissible, a.rightAdmissible, (finite_range _).subset t.exhaustive⟩
 
+/-- The punctured core subset of `M`. -/
 def puncturedCore (l p : FramedTwoSpheres I M) (i : I) : Set M :=
     range (coreSphere l i) ∩ openExterior p
 

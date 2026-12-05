@@ -115,8 +115,9 @@ theorem exists_modified_map {i : X → Y} (v : IsEmbedding i) (h : range i = r.q
   apply continuousOn_univ.mp
   rw [show (univ : Set Y) = range i ∪ r.q ⁻¹' p.outerOpenᶜ from eq_comm.mp
     (eq_univ_of_forall (fun x => by
-      by_cases c : r.q x ∈ p.outerOpen; exact Or.inl (subset_of_eq h.symm (p.outerOpen_subset
-        c)); exact Or.inr c))]
+      by_cases c : r.q x ∈ p.outerOpen
+      · exact Or.inl (subset_of_eq h.symm (p.outerOpen_subset c))
+      · exact Or.inr c))]
   refine ContinuousOn.union_of_isClosed ?_ (r.cont.continuousOn.congr (fun x b => s x b))
     ?_ (p.isOpen_outer.isClosed_compl.preimage r.cont)
   · apply continuousOn_iff_continuous_domRestrict.mpr

@@ -34,6 +34,7 @@ abbrev FormAt {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   ((1 : VectorBundle X V).forms n).SmoothSectionAt ⊤ σ x
 
 variable (X) in
+/-- Data for frame consisting of `e`, `α`, `h`, `N`, `A`. -/
 structure Frame where
   /-- E of `Frame`, of type `Solder X E4`. -/
   e : Solder X E4

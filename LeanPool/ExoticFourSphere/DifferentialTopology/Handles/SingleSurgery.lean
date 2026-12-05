@@ -32,6 +32,7 @@ abbrev singletonAttachment {p q} (f : SingleAttachingMap p q X) : AttachingMaps
 
 variable {p q : ℕ} {f : SingleAttachingMap p q X} {g : SingleAttachingMap q p Y} {c : X → Y}
 
+/-- The singleton family equiv homeomorphism between the spaces in `A ≃ₜ (Σ _ : Unit, A)`. -/
 def singletonFamilyEquiv (A : Type) [TopologicalSpace A] : A ≃ₜ (Σ _ : Unit, A) where
  toFun a := ⟨(), a⟩
  invFun z := z.2

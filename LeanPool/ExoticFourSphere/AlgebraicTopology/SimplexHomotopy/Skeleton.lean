@@ -67,6 +67,7 @@ lemma faceHomotopies_agree (f : SingularSimplex X (n + 1)) {i j : Fin (n + 2)}
      = g.homotopy (n + 1) (f.comp (facet j.succ)) (y, facet i z); rw [g.face_compat n le_rfl,
      g.face_compat n le_rfl, ContinuousMap.comp_assoc, ContinuousMap.comp_assoc, facet_facet l]
 -- `.. v y`
+/-- The boundary homotopy continuous map of type `C(I × boundary (n + 1), X)`. -/
 def boundaryHomotopy (f : SingularSimplex X (n + 1)) : C(I × boundary (n + 1), X):=
   (BoundaryGluing.extend_family univ (faceHomotopy g f) (fun _ _ _ _ y _ _ v=>
   faceHomotopies_agree g f v y)).choose.comp (ContinuousMap.prodMk (.fst) ⟨fun

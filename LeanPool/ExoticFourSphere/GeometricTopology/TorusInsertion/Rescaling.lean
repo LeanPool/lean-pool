@@ -194,6 +194,7 @@ lemma graph_on_port (i : attachmentIndex) (x : ℂ) (y : SquareBoundary) (d :‖
      i).rescaledMap x, y)) :=
    Or.inl ⟨i, trivial, _, p.image_mem_neighborhood i y d, rfl, rfl⟩
 
+/-- The hole subset of `modelSpace`. -/
 def Hole (i : attachmentIndex) : Set modelSpace :=
     {g|∃ z : ℂ,‖z‖<1 ∧∃ x, p.localParametrization i z x = g}
 

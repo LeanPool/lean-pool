@@ -24,6 +24,7 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 @[expose] public section
 
+/-- Data for profiles consisting of `label`, `orbitCutoff`. -/
 structure Profiles (V : Type) where
   /-- Label of `Profiles`, of type `V → ℝ`. -/
   label : V → ℝ

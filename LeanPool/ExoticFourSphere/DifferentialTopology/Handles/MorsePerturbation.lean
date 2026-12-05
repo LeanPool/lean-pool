@@ -211,6 +211,10 @@ lemma localDiffeoAt_gradient (u : E → X) :
 
 variable (u : E → X) (v : F → X)
 
+/--
+The paired differentials continuous linear map of type
+`ambientCovectors X × (E × F) → (E →L[ℝ] ℝ) × (F →L[ℝ] ℝ) × ℝ`.
+-/
 def pairedDifferentials : ambientCovectors X × (E × F) → (E →L[ℝ] ℝ) × (F →L[ℝ] ℝ) × ℝ :=
  fun t => (heightDifferential u (t.1, t.2.1), heightDifferential v (t.1, t.2.2),
    t.1 (embed (u t.2.1) - embed (v t.2.2)))

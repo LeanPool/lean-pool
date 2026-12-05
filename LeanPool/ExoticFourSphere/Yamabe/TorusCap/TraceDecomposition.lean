@@ -34,6 +34,7 @@ theorem isClosed_part : IsClosed (part t s : Set TangentialTrace) :=
 
 instance : CompleteSpace (part t s) := (isClosed_part t s).completeSpace_coe
 
+/-- The component continuous linear map of type `TangentialTrace →L[ℝ] part t s`. -/
 def component : TangentialTrace →L[ℝ] part t s :=
   (projection t s).codRestrict _ fun u =>
     (mem_part ..).2 (by rw [projection_projection, ite_eq_left rfl])
@@ -98,6 +99,10 @@ theorem ofN_n (u : TangentialTrace) : ofN t
 
 /-- Abbreviation for `↥(part t .longitudinal)`. -/
 abbrev longitudinal := ↥(part t .longitudinal)
+/--
+The longitudinal projection continuous linear map of type
+`TangentialTrace →L[ℝ] longitudinal t`.
+-/
 @[expose] def longitudinalProjection : TangentialTrace →L[ℝ] longitudinal t :=
   component t .longitudinal
 /-- Of l defined by `(part t .longitudinal).subtypeL`. -/
@@ -468,6 +473,7 @@ section
 variable (rz : LowModes.transverseSpace t →L[ℝ] LowModes.transverseSpace t) (rw
   : LowModes.spinorSpace t →L[ℝ] LowModes.spinorSpace t)
 
+/-- The reject continuous linear map of type `TangentialTrace →L[ℝ] TangentialTrace`. -/
 def reject : TangentialTrace →L[ℝ] TangentialTrace :=
   mkL t 0 (negativeProjection t) (longitudinalProjection t) (axialProjection t) (rz ∘L
     transverseProjection t) (rw ∘L spinorProjection t)
@@ -515,6 +521,7 @@ Also target of weak test row. -/
 abbrev WeakBoundaryTarget :=
     TangentialTrace.neg t × TangentialTrace.longitudinal t × LowModes.axialSpace t
 
+/-- The weak lin continuous linear map of type `TangentialTrace →L[ℝ] WeakBoundaryTarget t`. -/
 def weakLin : TangentialTrace →L[ℝ] WeakBoundaryTarget t :=
   (TangentialTrace.negativeProjection t).prod ((TangentialTrace.longitudinalProjection t).prod
     (TangentialTrace.axialProjection t))
@@ -549,10 +556,12 @@ variable (t : TorusAngles)
 abbrev IncomingTrace := TangentialTrace.pos t × TangentialTrace.longitudinal t ×
   LowModes.transverseSpace t
 
+/-- The proj continuous linear map of type `TangentialTrace →L[ℝ] IncomingTrace t`. -/
 def proj : TangentialTrace →L[ℝ] IncomingTrace t :=
   (TangentialTrace.positiveProjection t).prod ((TangentialTrace.longitudinalProjection t).prod
     (TangentialTrace.transverseProjection t))
 
+/-- The incl continuous linear map of type `IncomingTrace t →L[ℝ] TangentialTrace`. -/
 def incl : IncomingTrace t →L[ℝ] TangentialTrace :=
   TangentialTrace.mkL t (fst ℝ _ _) 0 (fst ℝ _ _ ∘L snd ℝ _ _) 0 (snd ℝ _ _ ∘L snd ℝ _ _) 0
 

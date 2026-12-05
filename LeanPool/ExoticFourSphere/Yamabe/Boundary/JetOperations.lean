@@ -45,7 +45,7 @@ public theorem coeff_eval (s : Side) (a : Modes (Fin 4) E m) (hi : i < m) :
   coeff_eq (EventuallyEq.refl _ _) hi
 
 omit [FiniteDimensional ℝ E] [HighOrder m] in
-public theorem SobolevGerm.lower (hf : SobolevGerm m s f) {m' : ℕ} [HighOrder m'] (h : m' ≤ m) :
+public theorem SobolevGerm.lower (hf : SobolevGerm m s f) {m' : ℕ} (h : m' ≤ m) :
     SobolevGerm m' s f := by
   obtain ⟨a, ha⟩ := hf
   refine ⟨Modes.lower (Nat.cast_le.mpr h) a, ?_⟩
@@ -75,7 +75,7 @@ public theorem MatchingJets.glue_aux (h : MatchingJets m m .neg f .pos g) :
   · exact eventually_nb.mpr hw₂
 
 omit [FiniteDimensional ℝ E] in
-public theorem sobolevGerm_zero (m : ℕ) [HighOrder m] (s : Side) : SobolevGerm m s
+public theorem sobolevGerm_zero (m : ℕ) (s : Side) : SobolevGerm m s
     (0 : TorusCylinder → E) := by
   refine ⟨0, Eventually.of_forall fun z => ?_⟩
   simp [Modes.eval, synthesize]

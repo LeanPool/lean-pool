@@ -49,6 +49,7 @@ private lemma byScalar_point (f : (ι → ℤ) → ℝ) {C : ℝ}
   rw [norm_smul, Real.norm_eq_abs, ← mul_assoc, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (h n) (norm_nonneg _)
 
+/-- The by scalar continuous linear map of type `Modes ι E s →L[ℝ] Modes ι E t`. -/
 def byScalar (f : (ι → ℤ) → ℝ)
     (h : ∃ C : ℝ, ∀ n, frequencyWeight t n * |f n| ≤ C * frequencyWeight s n) :
     Modes ι E s →L[ℝ] Modes ι E t :=
@@ -87,6 +88,7 @@ private lemma derivative_bound (h : t + 1 ≤ s) (n : ι → ℤ) (i : ι) :
   exact mul_le_mul_of_nonneg_left ((norm_le_pi_norm n i).trans (le_add_of_nonneg_left zero_le_one))
     (frequencyWeight_pos _ _).le
 
+/-- The derivative continuous linear map of type `Modes ι E s →L[ℝ] Modes ι E t`. -/
 def derivative (h : t + 1 ≤ s) (i : ι) : Modes ι E s →L[ℝ] Modes ι E t :=
   (byScalar _ ⟨2 * π, fun n => derivative_bound h n i⟩).comp
     reflFreq.toContinuousLinearEquiv.toContinuousLinearMap
@@ -131,6 +133,9 @@ private def sign (i : ι) : Modes ι E t →L[ℝ] Modes ι E t :=
 private def flip (i : ι) : Modes ι E t →L[ℝ] Modes ι E t :=
   (sign i).comp reflFreq.toContinuousLinearEquiv.toContinuousLinearMap
 
+/--
+The ungraph continuous linear map of type `Modes ι E t × (ι → Modes ι E t) →L[ℝ] Modes ι E s`.
+-/
 def ungraph (h : s ≤ t + 1) : Modes ι E t × (ι → Modes ι E t) →L[ℝ] Modes ι E s :=
   (divide h).comp
     (ContinuousLinearMap.fst ℝ _ _ +
@@ -154,6 +159,7 @@ lemma coef_ungraph (h : s ≤ t + 1) (a : Modes ι E t) (b : ι → Modes ι E t
     hd, coef_add, coef_sum, Pi.add_apply, Finset.sum_apply, hf, ← Finset.sum_smul]
   simpa only [denom, add_smul, one_smul] using inv_smul_smul₀ (denom_pos n).ne' (a.coef n)
 
+/-- The graph continuous linear map of type `Modes ι E s →L[ℝ] Modes ι E t × (ι → Modes ι E t)`. -/
 def graph (h : t + 1 ≤ s) : Modes ι E s →L[ℝ] Modes ι E t × (ι → Modes ι E t) :=
   (lower ((le_add_of_nonneg_right zero_le_one).trans h)).prod
     (ContinuousLinearMap.pi (fun i => derivative h i))

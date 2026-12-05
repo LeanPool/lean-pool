@@ -42,6 +42,7 @@ def frameOrientation (L : E →L[ℝ] F) (c : V →L[ℝ] F) (r : (E × V) →L[
   ((augment L c).flip ov).trans <| (kernelOrientation _).trans <|
     LinearOrientation.fmap (r.comp (L.coprod c).ker.subtypeL).toLinearMap
 
+/-- The default column continuous linear map of type `Σ n : ℕ, (Fin n → ℝ) →L[ℝ] F`. -/
 def defaultColumn (L : E →L[ℝ] F) : Σ n : ℕ, (Fin n → ℝ) →L[ℝ] F :=
   Classical.epsilon fun c => Surjective (L.coprod c.2)
 

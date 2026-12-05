@@ -125,6 +125,7 @@ structure BoundaryTarget (w : BoundarySubgroup p) where
 attribute [instance] BoundaryTarget.DNormedAddCommGroup BoundaryTarget.DNormedSpace
   BoundaryTarget.DCompleteSpace BoundaryTarget.DHilbertizable
 
+/-- Data for incoming space consisting of `Space`, `traceMap`. -/
 structure IncomingSpace (p : BoundaryAction) where
   /-- Space of `IncomingSpace`, of type `Type`. -/
   Space : Type

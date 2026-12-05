@@ -91,6 +91,7 @@ lemma push_inv (x : X) : b.push f (a.push g x) = x := by
  obtain ⟨t, i, rfl⟩ := a.surj x
  rw [a.push_apply _ b.endpoints_eq i, b.push_apply _ a.endpoints_eq i]
 
+/-- The homeomorph of parametrizations homeomorphism between the spaces in `X≃ₜ Y`. -/
 def homeomorphOfParametrizations : X≃ₜ Y:=⟨⟨a.push g,b.push f,a.push_inv b,b.push_inv a⟩,
     a.push_cont _ b.endpoints_eq b.cont, b.push_cont _ a.endpoints_eq a.cont⟩
 lemma homeomorph_apply {t} (i : t ∈ J) : a.homeomorphOfParametrizations b (f t) = g t :=

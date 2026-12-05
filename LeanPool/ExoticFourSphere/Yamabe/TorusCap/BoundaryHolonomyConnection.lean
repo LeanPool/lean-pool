@@ -78,6 +78,10 @@ namespace Yamabe.TorusCap
 open Manifolds Monopole
 open scoped Yamabe.NormedInstances
 
+/--
+The slice connection linear continuous linear map of type
+`TangentialFiber →L[ℝ] (Fin 3 → ℝ) →L[ℝ] GaugeAlgebra`.
+-/
 def sliceConnectionLinear : TangentialFiber →L[ℝ] (Fin 3 → ℝ) →L[ℝ] GaugeAlgebra :=
   Hexagonal.formComp TangentialFiber.connectionComponent
 

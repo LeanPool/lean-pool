@@ -198,8 +198,6 @@ lemma insertLater (i j k : ℕ) (a : A i) (b : A j) (p : A k) (r : A (j + k))
 
 lemma prune (i j : ℕ) (a : A i) (r : A (i + j)) : hor i j a (z j) r = r := by simp [hor,z]
 
-lemma same (i : ℕ) (a : A i) : a = a := rfl
-
 /-! ## Closing -/
 
 lemma closeHor (i j : ℕ) (a : A i) (p : A j) (r : A (i + j)) (hp : p = 0) (hr : r = 0) :
@@ -226,6 +224,7 @@ public meta section
 namespace Yamabe.Surgery.WedgeIdentities.Tactic
 open Lean Meta Elab Tactic Manifolds
 
+/-- Data for context consisting of `level`, `args`, `zero`, `one`, `negOne`. -/
 structure Context where
   /-- Level of `Context`, of type `Level`. -/
   level : Level
@@ -245,6 +244,7 @@ structure Context where
 def Context.app (c : Context) (n : Name) (xs : Array Expr) : Expr :=
   mkAppN (mkAppN (mkConst n [c.level]) c.args) xs
 
+/-- Data for atom consisting of `id`, `e`, `d`. -/
 structure Atom where
   /-- Identity map of `Atom`, of type `Nat`. -/
   id : Nat
@@ -321,12 +321,12 @@ def scale (c : Context) (fuel : Nat) (x : Expr) (q : NormalForm) : MetaM Res := 
 termination_by structural fuel
 
 /-- Make a Horner node, pruning if necessary. -/
-def smart (c : Context) (a : Atom) (p r : NormalForm) : Res :=
+def smart (c : Context) (a : Atom) (p r : NormalForm) : MetaM Res :=
   if let .zero .. := p then
-    (r, c.app ``prune #[a.i,p.i,a.e,r.e])
-  else
+    pure (r, c.app ``prune #[a.i,p.i,a.e,r.e])
+  else do
     let u := c.h a p r
-    (u, c.app ``same #[u.i,u.e])
+    return (u, ← mkEqRefl u.e)
 
 def insAtom (c : Context) (fuel : Nat) (a : Atom) (q : NormalForm) : MetaM Res := do
   let fuel + 1 := fuel | throwError "blade: expression too deep"
@@ -342,7 +342,7 @@ def insAtom (c : Context) (fuel : Nat) (a : Atom) (q : NormalForm) : MetaM Res :
       let (u,hu) ← insAtom c fuel a p
       let (v,hv) ← insAtom c fuel a r
       let (w,hw) ← scale c fuel (mkApp2 (mkConst ``sgn) a.i b.i) u
-      let (t,ht) := smart c b w v
+      let (t,ht) ← smart c b w v
       return (t, c.app ``insertLater
         #[a.i,b.i,p.i,a.e,b.e,p.e,r.e,u.e,v.e,w.e,t.e,hu,hv,hw,ht])
   -- a becomes the root
@@ -481,7 +481,8 @@ def run (goal : MVarId) : MetaM (List MVarId) := goal.withContext do
   goal.assign proof
   return goals.toList
 
-elab &"blade_horner" : tactic => liftMetaTactic run
+/-- Normalize an alternating-form expression into its wedge Horner form and close zero terms. -/
+elab (name := tacticBladeHorner) &"blade_horner" : tactic => liftMetaTactic run
 
 end Yamabe.Surgery.WedgeIdentities.Tactic
 end
@@ -492,7 +493,7 @@ namespace Yamabe.Surgery
 open Manifolds
 
 /-- Reduce a real/complex form equality to real scalar goals. -/
-macro &"blade_coeffs" : tactic =>
+macro (name := tacticBladeCoeffs) &"blade_coeffs" : tactic =>
   `(tactic| (
     (first | apply complex_ext | skip) <;>
       apply sub_eq_zero.mp <;>

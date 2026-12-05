@@ -38,6 +38,7 @@ variable {K : Type*} [TopologicalSpace K] [CompactSpace K]
   {E F : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- The apply CLM continuous linear map of type `C(K, E →L[ℝ] F) →L[ℝ] C(K, E) →L[ℝ] C(K, F)`. -/
 def applyCLM : C(K, E →L[ℝ] F) →L[ℝ] C(K, E) →L[ℝ] C(K, F) :=
   LinearMap.mkContinuous₂ (𝕜 := ℝ) (𝕜₂ := ℝ) (𝕜₃ := ℝ)
     (E := C(K, E →L[ℝ] F)) (F := C(K, E)) (G := C(K, F))

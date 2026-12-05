@@ -39,8 +39,8 @@ lemma InverseGerms.unique (a : InverseGerms f g x) (b : LeftInverseGerm f h x) :
 
 open Classical in
 /-- Differential of the local inverse. -/
-def inverseDifferential (f : X→Y) (x : X) : Ambient Y→L[ℝ]Ambient X:=
- if h :∃ g, InverseGerms f g x then differential h.choose (f x) else 0
+def inverseDifferential (f : X → Y) (x : X) : Ambient Y →L[ℝ] Ambient X :=
+ if h : ∃ g, InverseGerms f g x then differential h.choose (f x) else 0
 
 lemma InverseGerms.inverseDifferential_eq (a : InverseGerms f g x) :
     inverseDifferential f x = differential g (f x) := by
@@ -99,10 +99,10 @@ lemma near : ∀ᶠu in 𝓝 x, ThickeningAt j f u:= by
    a.localDiffeoAt.near,
      eventually_eventually_nhds.2 a.agreesOnZero] with _ b c using ThickeningAt.mk b c
 
-lemma congrNear {k : X×E→Y} (e : k =ᶠ[𝓝 (x, 0)] j) : ThickeningAt k f x:=
+lemma congrNear {k : X × E → Y} (e : k =ᶠ[𝓝 (x, 0)] j) : ThickeningAt k f x :=
  ⟨a.localDiffeoAt.congrNear e, (e.comp_tendsto (continuousAt_id.prodMk
    continuousAt_const)).trans a.agreesOnZero⟩
-lemma first {g : X→Y} (e : f =ᶠ[𝓝 x] g) : ThickeningAt j g x:=
+lemma first {g : X → Y} (e : f =ᶠ[𝓝 x] g) : ThickeningAt j g x :=
  ⟨a.localDiffeoAt, a.agreesOnZero.trans e⟩
 
 lemma immersionAt : ImmersionAt f x :=
@@ -129,7 +129,8 @@ def normalCoordinate (j : X × E → Y) (x : X) : Ambient Y →L[ℝ] E :=
 lemma normalCoordinate_eq (j : X × E → Y) (x : X) (v : Ambient Y) : normalCoordinate j x v =
     (inverseDifferential j (x, 0) v).2 := rfl
 /-- Vertical differential defined by `differential (fun u=> j (x,u)) 0`. -/
-def verticalDifferential (j : X×E→Y) (x : X) : E→L[ℝ] Ambient Y:=differential (fun u=> j (x,u)) 0
+def verticalDifferential (j : X × E → Y) (x : X) : E →L[ℝ] Ambient Y :=
+  differential (fun u => j (x, u)) 0
 lemma verticalDifferential_eq (s : SmoothAt j (x, 0)) (v : E) :
     verticalDifferential j x v = differential j (x, 0) (0, v) := differential_apply_right s v
 
@@ -168,8 +169,8 @@ lemma SmoothAt.verticalDifferential_smoothAt (s : SmoothAt j (x, 0)) : SmoothAt
 variable {k : X × F → Y}
 
 /-- Normal coordinates in k of the vertical vectors of j. -/
-def frameTransition (j : X×E→Y) (k : X×F→Y) (x : X) :
-    E→L[ℝ] F:=normalCoordinate k x ∘L verticalDifferential j x
+def frameTransition (j : X × E → Y) (k : X × F → Y) (x : X) :
+    E →L[ℝ] F := normalCoordinate k x ∘L verticalDifferential j x
 lemma frameTransition_eq (j : X × E → Y) (k : X × F → Y) (x : X) (v : E) :
     frameTransition j k x v = normalCoordinate k x (verticalDifferential j x v) := rfl
 
@@ -198,7 +199,7 @@ lemma frameTransition_vert {l : X × H → Y} (v : H) :
 
 lemma frameTransition_comp (l : X × H → Y) :
     frameTransition j k x ∘L frameTransition l j x = frameTransition l k
-      x:=ContinuousLinearMap.ext (a.frameTransition_vert b)
+      x :=ContinuousLinearMap.ext (a.frameTransition_vert b)
 
 lemma frameTransition_dual (v : F) : frameTransition j k x (frameTransition k j x v) = v :=
     (a.frameTransition_vert (l := k) b v).trans (b.normalCoordinate_verticalDifferential _)

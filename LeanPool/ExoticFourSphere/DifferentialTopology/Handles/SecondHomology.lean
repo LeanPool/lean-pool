@@ -30,6 +30,7 @@ variable {X Y Z : Type}
 abbrev reducedH₂ (X : Type) [TopologicalSpace X] := (chain ℤ X).H 3
 
 open Classical in
+/-- The induced map linear map of type `reducedH₂ X →ₗ[ℤ] reducedH₂ Y`. -/
 def inducedMapH₂ (f : X → Y) : reducedH₂ X →ₗ[ℤ] reducedH₂ Y :=
  if v : Continuous f then
    (mapChains (k := ℤ) (⟨f, v⟩ : C(X, Y))).homologyMap 3
@@ -114,6 +115,7 @@ def puncturedSpaceEquiv : ContinuousMap.HomotopyEquiv (Punct (0 : euclidean 3)) 
    congr
    exact (ContinuousMap.ext (fun x => (radialDirection_at x))).symm
 
+/-- The sphere homology linear equivalence `reducedH₂ twoSphere ≃ₗ[ℤ] ℤ`. -/
 def sphereHomologyEquiv : reducedH₂ twoSphere ≃ₗ[ℤ] ℤ := by
  let q := Suspension.puncturedHomeomorph
    (EuclideanSpace.equiv (Fin 3) ℝ).symm.toHomeomorph

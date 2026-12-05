@@ -23,6 +23,7 @@ open Topology Filter
 
 namespace Yamabe.Continuation.DegreeComparison
 
+/-- Data for compact family consisting of `X`, `observation`, `accepts`. -/
 structure CompactFamily (I P W : Type) where
   /-- X of `CompactFamily`, of type `I → Type`. -/
   X : I → Type

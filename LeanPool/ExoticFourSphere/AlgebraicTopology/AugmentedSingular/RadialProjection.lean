@@ -24,6 +24,7 @@ open scoped unitInterval
 universe u v
 variable {k : Type u} [CommRing k]
 
+/-- The inclusion of subset continuous map of type `C(A, B)`. -/
 def inclusionOfSubset {V : Type v} [TopologicalSpace V] {A B : Set V} (h : A ⊆ B) : C(A, B) :=
     ⟨Set.inclusion h, continuous_inclusion ..⟩
 lemma comp_inclusionOfSubset {V : Type v} [TopologicalSpace V] {A B : Set V} (h : A ⊆ B) :
@@ -73,6 +74,7 @@ lemma radialPush_one_mem_compl (x : Punct p) : radialPush r 1 x ∈ Sᶜ := fun 
   have u : dist (radialPush r (1 : I) x) p ≤ r := v s
   rw [dist_radialPush r G] at u; simp at u; exact (norm_pos_iff.mp (norm_displacement_pos x)) u
 
+/-- The retreat continuous map of type `C(Punct p,↥(Sᶜ))`. -/
 def retreat : C(Punct p,↥(Sᶜ)) := ⟨fun x => ⟨radialPush r 1 x, radialPush_one_mem_compl G v x⟩,
  by apply Continuous.subtype_mk; exact (continuous_radialPush (p := p) r).comp (f := fun x =>
    (1, x)) (by fun_prop)⟩

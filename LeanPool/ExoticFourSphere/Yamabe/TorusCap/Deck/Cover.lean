@@ -108,7 +108,12 @@ private theorem rootA_inl (v : GaugeAlgebra) (n a : Fin 3) :
     rootOp jA hA v (.inl (n, a)) =
       if n = 0 ∨ a = 0 then v (.inl (n, a))
       else if n = 1 then -v (.inl (2, a)) else v (.inl (1, a)) := by
-  simp [rootOp, minusA_inl, hA_inl, jA]
+  simp only [
+    rootOp, smul_add, jA, Fin.isValue, add_apply, smul_apply, one_apply_eq_self,
+    mul_apply_eq_comp, sub_apply, ContinuousLinearMap.comp_apply, map_sub,
+    GaugeAlgebra.add_apply, GaugeAlgebra.smul_apply, hA_inl, mul_ite, mul_neg,
+    GaugeAlgebra.sub_apply, minusA_inl, GaugeAlgebra.incl_inl, GaugeAlgebra.pr_apply,
+    one_ne_zero, false_or, Fin.reduceEq]
   fin_cases n <;> by_cases ha : a = 0 <;> simp [ha] <;> ring
 
 private theorem rootA_inr (v : GaugeAlgebra) :
@@ -248,7 +253,10 @@ private theorem rootM_inl (v : Spinor) (a b c : Fin 2) :
     rootOp jM hM v (.inl (a, b, c)) =
       if b = c then v (.inl (a, b, c))
       else if a = b then v (.inl (a, c, b)) else -v (.inl (a, c, b)) := by
-  simp [rootOp, minusM_inl, hM_inl, jM_coeff, jCoeff]
+  simp only [
+    rootOp, smul_add, add_apply, smul_apply, one_apply_eq_self, mul_apply_eq_comp,
+    Spinor.add_apply, Spinor.smul_real_apply, Complex.ofReal_inv, Complex.ofReal_ofNat, hM_inl,
+    mul_ite, mul_neg, minusM_inl, jM_coeff, jCoeff]
   fin_cases a <;> fin_cases b <;> fin_cases c <;> simp <;> ring
 
 private theorem rootM_inr (v : Spinor) (a : Fin 2) (b : Fin 3) (d : Fin 2) :

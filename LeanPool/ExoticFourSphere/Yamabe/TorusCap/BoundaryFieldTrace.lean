@@ -34,6 +34,10 @@ instance : InnerProductSpace ℝ TangentialTrace :=
 instance : CompleteSpace TangentialTrace :=
   show CompleteSpace (Trace (gaugeOrder + 1) TangentialFiber) from inferInstance
 
+/--
+The coe trace linear equivalence
+`TangentialTrace ≃L[ℝ] Trace (gaugeOrder + 1) TangentialFiber`.
+-/
 def coeTrace : TangentialTrace ≃L[ℝ] Trace (gaugeOrder + 1) TangentialFiber :=
   ContinuousLinearEquiv.refl ℝ _
 

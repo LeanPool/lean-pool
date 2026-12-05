@@ -28,6 +28,7 @@ variable {E F G U V W : Type*}
   [NormedAddCommGroup W] [NormedSpace ℝ W]
   {m n : ℕ}
 
+/-- The frame linear equivalence `Alternating E U n ≃L[ℝ] Alternating F V n`. -/
 @[expose] def frame (g : E ≃L[ℝ] F) (h : U ≃L[ℝ] V) :
     Alternating E U n ≃L[ℝ] Alternating F V n :=
   ContinuousLinearEquiv.equivOfInverse

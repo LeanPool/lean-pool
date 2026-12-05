@@ -47,6 +47,7 @@ structure OutputFunction (P : Bundle X SO4) (ι : Type) [Fintype ι] where
   vanish : ∀ x (y : Spinor × ProbeTuple ι), (∀ i, AuxiliaryFiber.tri (y.2 i) = 0) → f x y = 0
   large : ∃ M : ℝ, ∀ x (y : Spinor × ProbeTuple ι), M < ‖y.1‖ → f x y = 0
 
+/-- Data for source consisting of `seeds`, `finish`. -/
 structure Source (P : Bundle X SO4) where
   /-- Seeds of `Source`, of type `Finset (IteratedProbe P)`. -/
   seeds : Finset (IteratedProbe P)

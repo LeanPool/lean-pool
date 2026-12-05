@@ -151,7 +151,7 @@ private theorem window_one {p : ℝ} (hp : p < width) : windowFn p = 1 := by
   unfold width at hp
   exact Real.smoothTransition.one_of_one_le (by linarith)
 
-private theorem window_zero {p : ℝ} (hp : 1/4 < p) : windowFn p = 0 :=
+private theorem window_zero {p : ℝ} (hp : 1 / 4 < p) : windowFn p = 0 :=
   Real.smoothTransition.zero_of_nonpos (by linarith)
 
 private theorem lt_quarter {p : ℝ} (hp : p < width) : p < 1/4 :=
@@ -271,7 +271,7 @@ theorem alpha_cuff (i : Fin 3) {x : ℝ × A} (hx : |x.1| < width) :
   rw [cuff_panel i b p t hx hf, alpha_panel e b hf, liftPanel_fc e _ _ hx, affineCuff_mod]
 
 theorem alphaLift_cuff (i : Fin 3) {p θ : ℝ} (hp : |p| < width)
-    (hθ : |θ + mark i| ≤ 1/4) :
+    (hθ : |θ + mark i| ≤ 1 / 4) :
     e.alphaLift (Pants.cuff i (p,θ)) = e.twist i * θ + e.shift i := by
   let t := θ + mark i
   have hf := fromCuff_half i p t hp hθ

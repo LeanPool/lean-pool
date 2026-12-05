@@ -134,7 +134,7 @@ instance : ContinuousSMul T (P.AssociatedBundle i) := by
 /-- The associated bundle is locally a product, by applying the
 principal frame and absorbing the group coordinate. -/
 theorem associatedBundle_frame {U : Set B} (ho : IsOpen U)
-    (s : C(U,X)) (hs : ∀ u, P.p (s u) = u.val) :
+    (s : C(U, X)) (hs : ∀ u, P.p (s u) = u.val) :
     BundleChart (P.project i) U (fun z : U × T => P.associatedClass i (s z.1,z.2)) := by
   let f (z : U × T) := P.associatedClass i (s z.1,z.2)
   have hf (z) : P.project i (f z) = z.1.val := hs z.1
@@ -154,7 +154,6 @@ theorem associatedBundle_frame {U : Set B} (ho : IsOpen U)
       ((congrArg (P.project i) e).trans (hf _)))
     subst v
     exact Prod.ext rfl (P.mk_fixed i (s u) e)
-
   have cont : Continuous f :=
     (P.mk_quot i).continuous.comp ((s.continuous.comp continuous_fst).prodMk continuous_snd)
   refine ⟨(IsOpenEmbedding.of_continuous_injective_isOpenMap cont inj of').isEmbedding,
@@ -222,7 +221,7 @@ theorem second_cont : Continuous (P.second i q h) :=
 
 /-- Trivialization of a continuous homomorphism by a local section. -/
 theorem hom_box [IsTopologicalGroup T] {V : Set Y}
-    (s : C(V,T)) (hs : ∀ v, q (s v) = v.val) :
+    (s : C(V, T)) (hs : ∀ v, q (s v) = v.val) :
     BundleChart q V (fun z : V × q.ker => s z.1 * z.2.val) := by
   let f (z : V × q.ker) := s z.1 * z.2.val
   have hf (z) : q (f z) = z.1.val := by
@@ -234,7 +233,6 @@ theorem hom_box [IsTopologicalGroup T] {V : Set Y}
     change q _ = 1
     rw [map_mul, map_inv, hs]
     exact inv_mul_cancel _⟩
-
   have cg : Continuous g :=
     ((s.continuous.comp cp).inv.mul continuous_subtype_val).subtype_mk _
   have hm (z) : q (f z) ∈ V := by rw [hf]; exact z.1.property
@@ -286,7 +284,7 @@ variable {G X B T Y : Type} [TopologicalSpace G] [Group G] [TopologicalSpace X]
   (P : Principal G X B) (i : G →ₜ* T) (q : T →ₜ* Y) (h : ∀ g, q (i g) = 1)
 
 private theorem left_chart {V : Type} [TopologicalSpace V]
-    {U : Set B} (s : C(U,X)) (hs : ∀ u, P.p (s u) = u.val) :
+    {U : Set B} (s : C(U, X)) (hs : ∀ u, P.p (s u) = u.val) :
     BundleChart (P.p ∘ Prod.fst) U
       (fun z : U × V × G => (P.act z.2.2 (s z.1), z.2.1)) := by
   have box := P.frame s hs
@@ -300,12 +298,11 @@ private theorem left_chart {V : Type} [TopologicalSpace V]
       obtain ⟨⟨u,g⟩,e⟩ := box.exists_eq (show P.p x ∈ U from hx)
       exact ⟨(u,v,g),Prod.ext e rfl⟩
 
-private theorem right_chart {V : Set Y} (t : C(V,T)) (ht : ∀ v, q (t v) = v.val)
-    {U : Set B} (ho : IsOpen U) (s : C(U,X)) (hs : ∀ u, P.p (s u) = u.val) :
+private theorem right_chart {V : Set Y} (t : C(V, T)) (ht : ∀ v, q (t v) = v.val)
+    {U : Set B} (ho : IsOpen U) (s : C(U, X)) (hs : ∀ u, P.p (s u) = u.val) :
     ∃ r : U × V × q.ker → ↥(P.second i q h ⁻¹' V),
       BundleChart (P.project i ∘ Subtype.val) U r ∧
       ∀ z, (r z).val = P.associatedClass i (s z.1, t z.2.1 * z.2.2.val) := by
-
   let k (z : V × q.ker) := t z.1 * z.2.val
   let w (z : U × T) := P.associatedClass i (s z.1,z.2)
   have bk : BundleChart q V k := hom_box q t ht
@@ -325,7 +322,7 @@ variable [MetrizableSpace X] [MetrizableSpace B] [MetrizableSpace T] [Metrizable
   [ContractibleSpace X]
 
 private theorem over_section (e : G ≃ₕ q.ker) (he : ∀ g, (e g).val = i g)
-    {V : Set Y} (t : C(V,T)) (ht : ∀ v, q (t v) = v.val) :
+    {V : Set Y} (t : C(V, T)) (ht : ∀ v, q (t v) = v.val) :
     CohomologyEquiv (V.restrictPreimage (P.second i q h)) := by
   let f (z : X × V) : ↥(P.second i q h ⁻¹' V) :=
     ⟨P.associatedClass i (z.1,t z.2), show q (t z.2) ∈ V by rw [ht]; exact z.2.property⟩
@@ -342,7 +339,6 @@ private theorem over_section (e : G ≃ₕ q.ker) (he : ∀ g, (e g).val = i g)
   obtain ⟨U,ou,bu,sub,s,hs⟩ := Sections.small P.split ho hb
   refine ⟨U,ou.mem_nhds bu,sub,?_⟩
   obtain ⟨r,rr,hr⟩ := P.right_chart i q h t ht ou s hs
-
   have hg : CohomologyEquiv (fun z : U × V × G => (z.1,z.2.1,e z.2.2)) :=
     cohomologyEquiv_homotopyEquiv ((ContinuousMap.HomotopyEquiv.refl U).prodCongr
       ((ContinuousMap.HomotopyEquiv.refl V).prodCongr e))

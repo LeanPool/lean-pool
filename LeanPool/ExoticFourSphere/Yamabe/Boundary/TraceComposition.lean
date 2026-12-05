@@ -42,9 +42,9 @@ private lemma smooth_tail {n : ℕ∞} : Smooth n tail := smooth_pi.mpr fun _ =>
 private lemma compact_seam : IsCompact (range (prependNormal 0 : T → D)) := by
   apply isCompact_range
   refine continuous_pi fun i => ?_
-  induction i using Fin.cases <;> simp [prependNormal]
-  · exact continuous_const
-  · exact continuous_apply _
+  induction i using Fin.cases with
+  | zero => exact continuous_const
+  | succ i => exact continuous_apply i
 
 variable {P E F : Type} [TopologicalSpace P] [Space P]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

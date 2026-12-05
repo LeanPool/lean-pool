@@ -79,6 +79,7 @@ def Pattern.withBinders (p : Pattern) (k : Array Expr → MetaM α) : MetaM α :
         throwError "invalid [jet_goal] arity for {p.pred}"
       withConfig (fun _ => cfg) (k xs)
 
+/-- Data for open rule consisting of `fn`, `xs`, `insts`, `pat`. -/
 structure OpenRule where
   /-- Fn of `OpenRule`, of type `Expr`. -/
   fn : Expr
@@ -369,6 +370,7 @@ where
 
 /-! ### Candidates -/
 
+/-- Data for candidate consisting of `proof`, `priority`. -/
 structure Candidate where
   /-- Proof of `Candidate`, of type `Sum FVarId Name`. -/
   proof : Sum FVarId Name

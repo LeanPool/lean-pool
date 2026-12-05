@@ -37,11 +37,13 @@ lemma tendsto_retract (h : RetractionGerm p r x) (d : IsEmbedding p) : Tendsto r
   := by
  have c := d.tendsto_nhds_iff.mpr h.smoothProjection.continuousAt.tendsto
  rwa[h.retractsAt] at c
-lemma near (h:RetractionGerm p r x)(c:Continuous p):∀ᶠz in 𝓝 x, RetractionGerm p r z:=by
+lemma near (h : RetractionGerm p r x) (c : Continuous p) :
+    ∀ᶠ z in 𝓝 x, RetractionGerm p r z := by
  filter_upwards[eventually_eventually_nhds.mpr h.retractsNear, c.continuousAt.eventually
    h.smoothProjection.eventually]
  using fun _ a b => ⟨a, b⟩
-lemma congrNear (h:RetractionGerm p r x)(c:Continuous p)(e:s=ᶠ[𝓝 (p x)]r):RetractionGerm p s x:=by
+lemma congrNear (h : RetractionGerm p r x) (c : Continuous p) (e : s =ᶠ[𝓝 (p x)] r) :
+    RetractionGerm p s x := by
  use (e.comp_tendsto c.continuousAt.tendsto).trans h.retractsNear
  exact h.smoothProjection.congrOfEqOnNhd (e.fun_comp _)
 
@@ -74,7 +76,7 @@ lemma adjust {b : E → ℝ}
    (image_eq_zero_of_notMem_tsupport t)
 
 lemma exists_retraction [CompactSpace X] [Nonempty X] (d : IsEmbedding p)
-    (a :∀ x,∃ s, RetractionGerm p s x) : ∃ s,∀ x, RetractionGerm p s x := by
+    (a : ∀ x, ∃ s, RetractionGerm p s x) : ∃ s,∀ x, RetractionGerm p s x := by
  choose s c using a
  have t:∀x:X, ∃b:E→ℝ,SmoothCutoff b ∧ (∀ᶠz in 𝓝 (p x), b z = 1) ∧
        ∀ y, p y ∈ tsupport b → RetractionGerm p (s x) y := by
@@ -117,6 +119,7 @@ lemma exists_retraction [CompactSpace X] [Nonempty X] (d : IsEmbedding p)
     exact adjust d (h z m y i) (B x) (j x _)
 end RetractionGerm
 
+/-- Data for smooth chart consisting of `targetSpace`, `chart`. -/
 structure SmoothChart (X : Type) [TopologicalSpace X] where
  /-- Target space of `SmoothChart`, of type `Type`. -/
  targetSpace : Type
@@ -156,7 +159,6 @@ lemma Compatible.inverseGerms {a b : SmoothChart X}
     {x : X} (m : x ∈ a.domain ∩ b.domain) :
     InverseGerms (b.chartMap ∘ a.inverseChart) (a.chartMap ∘ b.inverseChart) (a.chartMap x) := by
  let d := a.chart.symm.trans b.chart
-
  have e : a.inverseChart (a.chartMap x) = x := a.chart.left_inv m.1
  have u : a.chartMap x ∈ d.source := ⟨a.chart.map_source m.1, show a.inverseChart (a.chartMap x)
    ∈ b.domain by rw[e]; exact m.2⟩
@@ -179,7 +181,7 @@ lemma ImmersionChart.exists_retractionGerm {a : SmoothChart X} {p : X → E} {x 
 
 /-- Realize given embedding. -/
 theorem exists_retract_of_compatible_embedding [CompactSpace X] (A : Set (SmoothChart X))
-    (h :∀ x : X,∃ a ∈ A, x ∈ a.domain)
+    (h : ∀ x : X,∃ a ∈ A, x ∈ a.domain)
     {p : X → E}
     (d : IsEmbedding p)
     (u :∀ a ∈ A,∀ x ∈ a.domain, ImmersionChart p a x) :

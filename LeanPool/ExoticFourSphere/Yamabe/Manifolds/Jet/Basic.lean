@@ -50,6 +50,7 @@ open Lean Meta Engine
 
 namespace SmoothWithinRules
 
+/-- Data for spc consisting of `u`, `type`, `top`, `spc`. -/
 structure Spc where
   /-- U of `Spc`, of type `Level`. -/
   u : Level
@@ -60,6 +61,7 @@ structure Spc where
   /-- Spc of `Spc`, of type `Expr`. -/
   spc : Expr
 
+/-- Data for view consisting of `X`, `Y`, `n`, `f`, `body`. -/
 structure View where
   /-- X of `View`, of type `Spc`. -/
   X : Spc

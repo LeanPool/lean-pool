@@ -88,7 +88,8 @@ theorem norm_radialCompression {z : E} : ‖radialCompression a b z‖ = radiusM
   rw [radialCompression, norm_smul_of_nonneg (div_nonneg H.le g.le), div_mul_cancel₀ _ g.ne']
 omit [FiniteDimensional ℝ E] in
 theorem pin_lo {z : E} (c : ‖z‖ ≤ a) : radialCompression a b z = z := by
-  rcases eq_or_ne z 0 with rfl|e; simp [radialCompression]
+  rcases eq_or_ne z 0 with rfl | e
+  · simp [radialCompression]
   simp [radialCompression, low d v h c, norm_ne_zero_iff.mpr e]
 omit [FiniteDimensional ℝ E] in
 theorem continuous_pin : Continuous (radialCompression a b : E → E) := by
@@ -104,10 +105,14 @@ theorem image_pin (x : E) (c : ‖x‖ ≤ 1) : ‖radialCompression a b x‖ �
   exact ((strictMono_radiusMap v h).monotone c).trans (le_of_eq (high v h))
 omit [FiniteDimensional ℝ E] in
 theorem onto {x : E} (c : ‖x‖ ≤ b) : ∃ y : E, ‖y‖ ≤ 1 ∧ radialCompression a b y = x := by
-  by_cases m : x = 0; subst x; exact ⟨0, by simp, by simp [radialCompression]⟩
+  by_cases m : x = 0
+  · subst x
+    exact ⟨0, by simp, by simp [radialCompression]⟩
+  have continuousRadius : Continuous (radiusMap a b) := by
+    unfold radiusMap
+    fun_prop
   obtain ⟨t, u, k⟩ := intermediate_value_Icc (show (0 : ℝ) ≤ 1 from zero_le_one)
-    (show ContinuousOn (radiusMap a b) _ from (show Continuous (radiusMap a b) from by unfold
-      radiusMap; fun_prop).continuousOn)
+    continuousRadius.continuousOn
     (show ‖x‖ ∈ _ from by rw [high v h, low d v h d.le]; exact ⟨norm_nonneg _, c⟩)
   have f := norm_pos_iff.mpr m
   have g : 0 < t := by

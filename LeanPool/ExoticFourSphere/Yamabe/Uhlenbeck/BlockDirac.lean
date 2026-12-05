@@ -226,6 +226,7 @@ abbrev mk {E : Type} (u : Fin 4 → E) : FourComponents E := WithLp.toLp 2 u
 
 variable (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- The cle linear equivalence `FourComponents E ≃L[ℝ] (Fin 4 → E)`. -/
 @[expose] def cle : FourComponents E ≃L[ℝ] (Fin 4 → E) :=
   PiLp.continuousLinearEquiv ..
 
@@ -464,6 +465,7 @@ abbrev lieIPS (G : Type) [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 
 /-! ## Data for reduction -/
 
+/-- Data for dirac family consisting of `l`, `punctured`, `r`, `e`, `co`. -/
 structure DiracFamily (ι G Q : Type) [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
     [NormedAddCommGroup Q] [InnerProductSpace ℝ Q] [FiniteDimensional ℝ Q] where
   /-- L of `DiracFamily`, of type `Filter ι`. -/

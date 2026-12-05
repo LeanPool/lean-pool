@@ -26,6 +26,7 @@ open scoped Yamabe.NormedInstances
 namespace Yamabe.Uhlenbeck
 open Monopole Manifolds Set
 
+/-- Data for augmented equation consisting of `add`. -/
 structure AugmentedEquation (X : Type) [TopologicalSpace X] [Space X] {E : Type} [Model X E]
     [NormedAddCommGroup E] [NormedSpace ℝ E] (W : Type) extends Equation X where
   /-- Addition of `AugmentedEquation`, of type `X → Spinor × W → EquationFiber × W`. -/

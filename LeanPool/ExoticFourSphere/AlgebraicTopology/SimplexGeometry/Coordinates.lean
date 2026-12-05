@@ -20,6 +20,7 @@ We use this realization to estimate the diameters of singular simplices under su
 @[expose] public noncomputable section
 namespace ExoticFourSphere.AlgebraicTopology.SimplexGeometry
 
+/-- The simplex set subset of `(I → ℝ)`. -/
 def simplexSet (I : Type*) [Fintype I] : Set (I → ℝ) :=
   {x | (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1}
 
@@ -119,6 +120,10 @@ lemma continuous_map (f : I → J) : Continuous (map f) :=
 
 end simplexSet
 
+/--
+The simplex set homeomorph unit interval homeomorphism between the spaces in
+`simplexSet (Fin 2) ≃ₜ unitInterval`.
+-/
 def simplexSetHomeomorphUnitInterval : simplexSet (Fin 2) ≃ₜ unitInterval where
   toFun x := ⟨x 1, simplexSet.zero_le x 1, simplexSet.le_one x 1⟩
   invFun x := ⟨![1 - x, x], Fin.forall_fin_two.2 ⟨sub_nonneg.2 x.prop.2, x.prop.1⟩, by simp⟩

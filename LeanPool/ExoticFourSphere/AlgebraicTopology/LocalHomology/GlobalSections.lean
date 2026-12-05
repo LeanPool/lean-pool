@@ -85,6 +85,7 @@ theorem represented_compact (u : z ∈ (singularComplex R X).Z n) (e : ∀ x, (F
    mem_iUnion.mpr ⟨x, mem_interior_iff_mem_nhds.mpr (a x)⟩); have p : K ⊆ ⋃ i ∈ s, B i :=
    h.trans (iUnion₂_mono fun i _ => interior_subset); obtain ⟨t, v⟩ :=
    represented_finite_union H F B s b c; exact ⟨_, represents_restriction F p v⟩
+/-- The global section continuous map of type `C(X, PrimitiveGerms z)`. -/
 def globalSection (z : Chains R X n) (e : PrimitiveClass z univ) : C(X, PrimitiveGerms z) :=
     ContinuousMap.comp ⟨localSection z e, continuous_section z e⟩ ⟨fun x => ⟨x, by simp⟩,
       by fun_prop⟩

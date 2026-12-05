@@ -90,6 +90,7 @@ structure AdmissibleHeight (o : FingerChart X) (c : normalThreeSpace → ℝ) : 
  memInterval :∀ w, c w ∈ o.interval
  le_one :∀ w, c w ≤ 1
 
+/-- Data for finger move consisting of `height`. -/
 structure FingerMove (X : Type)[TopologicalSpace X] where
  /-- Height of `FingerMove`, of type `normalThreeSpace → ℝ`. -/
  height : normalThreeSpace → ℝ

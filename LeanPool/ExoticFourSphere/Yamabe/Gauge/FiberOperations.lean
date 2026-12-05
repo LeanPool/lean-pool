@@ -35,6 +35,7 @@ abbrev MatrixSpace := Spinor →L[ℝ] Spinor
 /-- Abbreviation for `SpinGaugeGroup.pos g`. -/
 abbrev matrix (g : SpinGaugeGroup) : MatrixSpace := SpinGaugeGroup.pos g
 
+/-- The matrix action linear equivalence `SpinGaugeGroup →G (MatrixSpace ≃L[ℝ] MatrixSpace)`. -/
 abbrev matrixAction : SpinGaugeGroup →G (MatrixSpace ≃L[ℝ] MatrixSpace) :=
   SpinGaugeGroup.pos.arrowGL SpinGaugeGroup.pos
 

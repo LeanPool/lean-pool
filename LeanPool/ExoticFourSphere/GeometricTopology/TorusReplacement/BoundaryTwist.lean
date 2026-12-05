@@ -145,6 +145,9 @@ def SupportedOnLeftEdge (ξ : SquareBoundary → CircleHomeomorphism) : Prop :=
 def leftEdgeFamily (ξ : SquareBoundary → CircleHomeomorphism) (s : ℝ) : CircleHomeomorphism :=
     ξ (squarePath (leftParameter s))
 variable (ξ : SquareBoundary → CircleHomeomorphism)
+/--
+The fiber rotation homeomorphism between the spaces in `ProductThreeSpace≃ₜ ProductThreeSpace`.
+-/
 def fiberRotation (c:Continuous ξ):ProductThreeSpace≃ₜ ProductThreeSpace where
     toFun t := (radialExtension (leftEdgeFamily ξ t.2) t.1, t.2)
     invFun t := ((radialExtension (leftEdgeFamily ξ t.2)).symm t.1, t.2)

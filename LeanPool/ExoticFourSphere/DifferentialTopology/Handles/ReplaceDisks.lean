@@ -23,6 +23,7 @@ variable {C : HandleSites} {f : C.ambientSurface → complexTwoSpace} {χ : Scal
   ambientSelfMap} {U : Set complexTwoSpace} {p q : ScaledDisk} {r t : ℝ}
 variable (a : LocalResolution f χ U r t)
 
+/-- The resolved region subset of `C.ambientSurface`. -/
 def resolvedRegion (C : HandleSites) (t : ℝ) : Set C.ambientSurface :=
     ⋃p ∈ C.sites, C.cylinderMap p '' closedStrip t
 open Classical in

@@ -35,6 +35,7 @@ lemma mem_simplexSet (t : I) (x : DomainSimplex n) :
      simp only [Fin.cons_succ]
      exact mul_nonneg (unitInterval.one_sub_nonneg t) (simplexSet.zero_le x _)
  rw [Fin.sum_univ_succ]; simp [← Finset.mul_sum]
+/-- The cone map continuous map of type `C(I× DomainSimplex n, DomainSimplex (n + 1))`. -/
 def coneMap (n) : C(I× DomainSimplex n, DomainSimplex (n + 1)) where
  toFun p := ⟨_, mem_simplexSet p.1 p.2⟩
  continuous_toFun := by
@@ -103,6 +104,9 @@ def augmentation : Chains R X 0 →ₗ[R] R := linearExtend (fun _=> (1:R))
 abbrev ContractionTo (x : X) := ContinuousMap.Homotopy (ContinuousMap.id X) (ContinuousMap.const
   X x)
 variable {w : X} (H : ContractionTo w) (t : SingularSimplex X n)
+/--
+The continuous map contracting the cylinder over the simplex of type `C(I×DomainSimplex n, X)`.
+-/
 def coneOnCylinder : C(I×DomainSimplex n, X) :=
     H.toContinuousMap.comp (ContinuousMap.prodMk ContinuousMap.fst (t.comp .snd))
 lemma factorsThrough_cone : FactorsThrough (coneOnCylinder H t) (coneMap n) := by
@@ -139,6 +143,7 @@ lemma coneSimplex_face_one (c : SingularSimplex X 0) : (coneSimplex H c).comp
    = vertex 0 from Subsingleton.elim .., ContinuousMap.comp_apply,
    face_vertex]; exact coneSimplex_apex H c
 
+/-- The cone linear map of type `Chains R X n →ₗ[R] Chains R X (n + 1)`. -/
 def cone (n) : Chains R X n →ₗ[R] Chains R X (n + 1) := linearExtend fun c=>
   generator (coneSimplex H c)
 @[simp] lemma cone_generator : cone R H n (generator t) = generator (coneSimplex H t)

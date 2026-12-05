@@ -66,7 +66,7 @@ private theorem coord_linear
 /-- Signed coordinates of a pullback are independent of ordered basis up to
 a coboundary supported in the zero set. -/
 public theorem signedCoord_change (o : LinearOrientation E) (b : Basis (Fin n) ℝ E)
-    (c : Basis (Fin m) ℝ E) (f : C(X,E)) :
+    (c : Basis (Fin m) ℝ E) (f : C(X, E)) :
     CohomologousOn (f ⁻¹' {0}) (signedCoord o b f) (signedCoord o c f) := by
   have h : n = m := by
     simpa using (finrank_eq_card_basis b).symm.trans (finrank_eq_card_basis c)
@@ -90,7 +90,7 @@ public theorem signedCoord_change (o : LinearOrientation E) (b : Basis (Fin n) �
   exact (map_eq_zero_iff _ b.equivFun.injective).mp hx
 
 /-- Thom representative can be computed after pullback with any ordered basis. -/
-public theorem pull_thom_basis (o : LinearOrientation E) (x : E) (f : C(X,E))
+public theorem pull_thom_basis (o : LinearOrientation E) (x : E) (f : C(X, E))
     (b : Basis (Fin n) ℝ E) :
     CohomologousOn (f ⁻¹' {x})
       (cochainComplex.pull f (thom o x)) (signedCoord o b (center f x)) := by
@@ -102,7 +102,7 @@ end ThomCocycle
 open ThomCocycle
 
 public theorem thom_linear (o : LinearOrientation E) (x : E) (y : F)
-    (f : C(X,E)) (g : C(X,F)) (L : E ≃ₗ[ℝ] F)
+    (f : C(X, E)) (g : C(X, F)) (L : E ≃ₗ[ℝ] F)
     (h : ∀ z, g z - y = L (f z - x)) :
     CohomologousOn (f ⁻¹' {x})
       (cochainComplex.pull f (thom o x)) (cochainComplex.pull g (thom (LinearOrientation.map L
@@ -126,7 +126,7 @@ public theorem thom_linear (o : LinearOrientation E) (x : E) (y : F)
 
 /-- Local naturality under first-order changes of coordinates. -/
 public theorem thom_change (o : LinearOrientation E) (x : E) (y : F)
-    (f : C(X,E)) (g : C(X,F)) (L : E ≃L[ℝ] F)
+    (f : C(X, E)) (g : C(X, F)) (L : E ≃L[ℝ] F)
     (hfg : ∀ z, f z = x ↔ g z = y)
     (h : ∀ z, f z = x →
       (fun u => g u - y - L (f u - x)) =o[𝓝 z] (fun u => f u - x)) :
@@ -153,7 +153,7 @@ public theorem thom_change (o : LinearOrientation E) (x : E) (y : F)
 namespace ThomCocycle
 
 private theorem signedCoord_prod (o : LinearOrientation E) (p : LinearOrientation F)
-    (b : Basis (Fin n) ℝ E) (c : Basis (Fin m) ℝ F) (f : C(X,E)) (g : C(X,F)) :
+    (b : Basis (Fin n) ℝ E) (c : Basis (Fin m) ℝ F) (f : C(X, E)) (g : C(X, F)) :
     signedCoord (LinearOrientation.prod o p) (LinearOrientation.basisProd b c) (f.prodMk g) =
       signedCoord o b f * signedCoord p c g := by
   rw [signedCoord, signedCoord, signedCoord, smul_mul_smul_comm, ← LinearOrientation.prod_basis,

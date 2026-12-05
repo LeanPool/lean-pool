@@ -24,6 +24,7 @@ namespace Yamabe.Manifolds.Differentiate
 
 open Lean Meta Elab Tactic
 
+/-- Data for config consisting of `chain`, `eval`, `inside`, `under`, `single`. -/
 structure Config where
   /-- Use fallback chain rules. -/
   chain : Bool := true
@@ -62,6 +63,7 @@ Rules share an index bucket if their left sides have the same shape:
 No delta reduction to compute that body.
 -/
 
+/-- Data for op consisting of `fnIdx`, `arity`. -/
 structure Op where
   /-- Fn idx of `Op`, of type `Nat`. -/
   fnIdx : Nat
@@ -69,6 +71,7 @@ structure Op where
   arity : Nat
   deriving Inhabited
 
+/-- Data for ops consisting of `ops`, `wrappers`. -/
 structure Ops where
   /-- The ops of `Ops`, with type `NameMap Op := {}`. -/
   ops : NameMap Op := {}
@@ -76,6 +79,7 @@ structure Ops where
   wrappers : NameMap DefinitionVal := {}
   deriving Inhabited
 
+/-- Data for shape consisting of `op`, `nargs`, `coes`. -/
 structure Shape where
   /-- Op of `Shape`, of type `Name`. -/
   op : Name
@@ -128,6 +132,7 @@ where
     if body.looseBVarRange <= arity then !body.hasLooseBVars
     else !(List.range arity).any body.hasLooseBVar
 
+/-- Data for focus consisting of `shape`, `op`, `fn`, `norm`, `root`. -/
 structure Focus where
   /-- Shape of `Focus`, of type `Shape`. -/
   shape : Shape
@@ -175,6 +180,7 @@ instance : ToMessageData Source where
     | .decl n => m!"{n}"
     | .hyp i => m!"{mkFVar i}"
 
+/-- Data for rule consisting of `source`, `priority`. -/
 structure Rule where
   /-- Source of `Rule`, of type `Source`. -/
   source : Source
@@ -290,6 +296,7 @@ inductive Arg where
   | side (type : Expr)
   deriving Inhabited
 
+/-- Data for step consisting of `source`, `proof`, `args`, `rhs`. -/
 structure Step where
   /-- Source of `Step`, of type `Source`. -/
   source : Source

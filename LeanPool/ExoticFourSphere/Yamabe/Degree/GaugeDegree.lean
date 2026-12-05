@@ -133,6 +133,7 @@ def weight (a : AffineAction G X) (f : X → Y) (o : OrientationField a f) (x : 
 def signedCount (a : AffineAction G X) (f : X → Y) (K : Set X) (o : OrientationField a f) : ℤ :=
   ∑ᶠ z ∈ a.orbitProjection '' K, weight a f o (Quotient.out z)
 
+/-- Data for degree data consisting of `f`, `isolatedSet`, `orientation`. -/
 structure DegreeData (a : AffineAction G X) (Y : Type) [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [CompleteSpace Y] where
   /-- F of `DegreeData`, of type `X → Y`. -/

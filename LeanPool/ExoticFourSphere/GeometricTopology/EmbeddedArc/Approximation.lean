@@ -61,8 +61,10 @@ lemma exists_smooth_approximation (ε : ℝ) (h : 0 < ε) {S : Set parameterPlan
  obtain ⟨g, G, w,-⟩ := B.exists_contDiff_approx ⊤ continuous_const (fun _ => h)
  obtain ⟨b, b', i,-, e, u⟩ := exists_smooth_cutoff p (isOpen_lt (z'.continuous.dist B) (f :=
    fun y => dist (z y) (F y)) continuous_const)
-   (fun x d => by change dist (z x) (F x)<ε; rw [H x (v d), j.self_of_nhdsSet d, m d,
-     dist_self]; exact h )
+   (fun x d => by
+     change dist (z x) (F x) < ε
+     rw [H x (v d), j.self_of_nhdsSet d, m d, dist_self]
+     exact h)
  refine ⟨fun x => b x • z x+(1-b x) • g x, (b'.smul z').add ((contDiff_const.sub b').smul G),?_,?_⟩
  · filter_upwards [e, j] with x v w; simp [v, w]
  intro x d; rw [← H x d]; by_cases v : x ∈ tsupport b

@@ -48,6 +48,7 @@ def spin (L : ℝ) (g G b : ℝ → ℝ) (z : Cyl × Cyl) : SurfaceCalibration V
   SurfaceCalibration.ofFrame e 1 0 (Complex.I • (db b u ⋏ᵣ ((H * deriv g p) • complexPair dp 0
     + G p • e)))
 
+/-- Data for spin bound consisting of `metric`. -/
 structure SpinBound (C L : ℝ) (g G b : ℝ → ℝ) (z : Cyl × Cyl) : Prop where
   metric (v : V) :
     (spin L g G b z).metric v v ≤ C * (hyper L z.1.1).metric v.1 v.1

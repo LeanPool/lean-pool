@@ -42,6 +42,7 @@ namespace ColumnSplitting
 /-- Abbreviation for `L.range.mkQ.comp C.toLinearMap`. -/
 abbrev δ : V →ₗ[ℝ] F ⧸ L.range := L.range.mkQ.comp C.toLinearMap
 
+/-- The kernel inclusion linear map of type `L.ker →ₗ[ℝ] (L.coprod C).ker`. -/
 @[expose] def kernelInclusion : L.ker →ₗ[ℝ] (L.coprod C).ker where
   toFun x := ⟨(x, 0), show L x + C 0 = 0 by rw [map_zero, add_zero]; exact x.property⟩
   map_add' _ _ := Subtype.ext (Prod.ext rfl (add_zero _).symm)
@@ -50,6 +51,7 @@ abbrev δ : V →ₗ[ℝ] F ⧸ L.range := L.range.mkQ.comp C.toLinearMap
 theorem kIn_injective : Injective (kernelInclusion L C) :=
   fun _ _ h => Subtype.ext (congrArg (fun p => p.val.1) h)
 
+/-- The kernel quotient linear map of type `(L.coprod C).ker →ₗ[ℝ] (δ L C).ker`. -/
 @[expose] def kernelQuotient : (L.coprod C).ker →ₗ[ℝ] (δ L C).ker where
   toFun x := ⟨x.val.2, by
     refine (Submodule.Quotient.mk_eq_zero L.range).mpr ⟨-x.val.1, ?_⟩

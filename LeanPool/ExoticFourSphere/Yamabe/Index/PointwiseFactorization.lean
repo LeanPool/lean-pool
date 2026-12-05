@@ -63,6 +63,7 @@ lemma commute_reflection {g : CoveringGaugeGroup} {a : A} (h : IsAdjointAction g
   · simp [pr_reflection, h.pr]
   · simp [last_reflection, h.last]
 
+/-- The embed continuous linear map of type `ℍ →L[ℝ] GaugeAlgebra`. -/
 def embed (i : Fin 3) : ℍ →L[ℝ] GaugeAlgebra :=
   LinearMap.toContinuousLinearMap
     { toFun := fun q => GaugeAlgebra.circle q.re + GaugeAlgebra.incl i (ImaginaryQuaternion.im q)
@@ -72,6 +73,7 @@ def embed (i : Fin 3) : ℍ →L[ℝ] GaugeAlgebra :=
 private lemma embed_def (i : Fin 3) (q) :
     embed i q = GaugeAlgebra.circle q.re + GaugeAlgebra.incl i (ImaginaryQuaternion.im q) := rfl
 
+/-- The proj continuous linear map of type `GaugeAlgebra →L[ℝ] ℍ`. -/
 def proj (i : Fin 3) : GaugeAlgebra →L[ℝ] ℍ :=
   LinearMap.toContinuousLinearMap
     { toFun := fun v => (GaugeAlgebra.last v : ℍ) + ImaginaryQuaternion.quat (GaugeAlgebra.pr i v)

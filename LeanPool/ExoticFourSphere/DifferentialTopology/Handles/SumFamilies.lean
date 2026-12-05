@@ -26,6 +26,10 @@ variable {I J X : Type} {k h : I → ℕ} {s t : J → ℕ}
 abbrev sumIndex (k : I → ℕ) (s : J → ℕ) := Sum.elim k s
 infixr:64 " ⊕ᵢ " => sumIndex
 
+/--
+The split sigma homeomorphism between the spaces in
+`(Σ i, P i) ≃ₜ (Σ i, P (.inl i)) ⊕ (Σ j, P (.inr j))`.
+-/
 def splitSigma {I J : Type} (P : I ⊕ J → Type) [∀ i, TopologicalSpace (P i)] :
     (Σ i, P i) ≃ₜ
      (Σ i, P (.inl i)) ⊕ (Σ j, P (.inr j)) where

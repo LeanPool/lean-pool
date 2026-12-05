@@ -20,6 +20,7 @@ open Filter Set Topology
 open Monopole
 open scoped Yamabe.NormedInstances
 
+/-- The core flip continuous linear map of type `E4 →L[ℝ] E4`. -/
 def coreFlip : E4 →L[ℝ] E4 :=
   LinearMap.toContinuousLinearMap
     { toFun := fun x => E4.mk (-x 0) (x 2) (x 1) (x 3)

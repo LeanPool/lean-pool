@@ -29,6 +29,7 @@ variable {E F I : Type*}
   (σ : Fin 4 → E →L[ℝ] F)
   (r : ℝ)
 
+/-- The sym continuous linear map of type `Edge (m + 1) E →L[ℝ] Edge m F`. -/
 def sym (m : ℕ) : Edge (m + 1) E →L[ℝ] Edge m F :=
   (muDrop m).toContinuousLinearMap.comp
     (r • Modes.map (σ 0) + bhat (fun j => σ j.succ) (m + 1))

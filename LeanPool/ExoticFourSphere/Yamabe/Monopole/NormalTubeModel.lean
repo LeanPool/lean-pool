@@ -44,6 +44,7 @@ theorem act_mem_union (i : ι) (g : G) : R.act g (x i) ∈ R.union x :=
 theorem self_mem_union (i : ι) : x i ∈ R.union x :=
   mem_iUnion.mpr ⟨i, R.mem_orbit_self _⟩
 
+/-- Data for equivariant germs consisting of `congr`, `smooth`. -/
 structure EquivariantGerms : Prop where
   congr (i : ι) (g h : G) (y : E) :
     R.act g (x i) = R.act h (x i) → f i g y = f i h y
@@ -568,6 +569,7 @@ theorem extend (f : ι → G → E → F) (w : D.Symmetry → F →L[ℝ] F)
   obtain ⟨j, h, hh⟩ := S.carry i g
   exact ⟨j, h, hh.point, eqn S i g j h hh⟩
 
+/-- Data for invariant cutoff consisting of `equation`, `range`, `near`. -/
 structure InvariantCutoff (u : E → ℝ) : Prop extends Regular u where
   equation (S : D.Symmetry) (y : E) : u (S.u y) = u y
   range (y : E) : u y ∈ Icc (0 : ℝ) 1
@@ -593,6 +595,7 @@ theorem exists_invariantCutoff : ∃ u, D.InvariantCutoff u := by
     obtain ⟨g, hg⟩ := hy
     exact hg
 
+/-- Data for equivariant grading consisting of `equation`, `normal`. -/
 structure EquivariantGrading (u : E → L) : Prop extends Regular u where
   equation (S : D.Symmetry) (y : E) : u (S.u y) = S.s • S.v (u y)
   normal (i : ι) : D.OnNormal i (fun y => u y = D.grade i)
@@ -624,6 +627,7 @@ variable {G L E ι : Type*} [Group G] [TopologicalSpace G]
     [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable (D : Model G L E ι)
 
+/-- Data for prescribed symplectic jet consisting of `equation`, `first`, `second`. -/
 public structure PrescribedSymplecticJet (u : E → ℂ) : Prop extends Regular u where
   equation (S : D.Symmetry) (y : E) : u (S.u y) = S.z (u y)
   first (i : ι) (m : E) : fderiv ℝ u (D.basepoint i) m = D.symplecticForm (D.basepoint i) m
@@ -755,6 +759,7 @@ variable (D : Model G L E ι)
   ∃ S : ℝ → D.Symmetry, (∀ y, (S 0).u y = y) ∧
     ∀ y, HasDerivAt (fun t => (S t).u y) (I y) 0
 
+/-- Data for gauge one form consisting of `equation`. -/
 public structure GaugeOneForm (θ : E → E →L[ℝ] ℝ) : Prop extends Regular θ where
   equation (S : D.Symmetry) (y n : E) : θ (S.u y) (S.u n) = S.s * θ y n
   normal (I : E → E) (hI : D.Generator I)

@@ -29,6 +29,10 @@ namespace Yamabe.Localization.Holonomy
 open Yamabe.Manifolds Yamabe.TorusCap
 open scoped Yamabe.NormedInstances
 
+/--
+Data for torus annulus consisting of `innerRadius`, `outerRadius`, `parametrization`,
+`coframe`.
+-/
 structure TorusAnnulus (X : Type) where
   /-- Terminal radius. -/
   innerRadius : ℝ

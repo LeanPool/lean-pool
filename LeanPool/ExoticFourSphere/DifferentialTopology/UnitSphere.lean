@@ -141,10 +141,11 @@ end Rad
 @[fun_prop] lemma SmoothAt.fromPolar_smoothAt (q : unitSphere E × ℝ) : SmoothAt fromPolar q
   := by unfold fromPolar; fun_prop
 @[tangent_differential] lemma SmoothAt.fromPolar_smoothAt.differentialRule (q
-  : unitSphere E×ℝ) (v : E × ℝ) :
+  : unitSphere E × ℝ) (v : E × ℝ) :
     differential fromPolar q v = q.2 • tangentProjection q.1 v.1 + v.2 • q.1.val := by
- unfold fromPolar; simp [differentialProc, tangentProjection_eq_id]; rw
-   [tangentProjection_tangentProjection]
+ unfold fromPolar
+ simp only [differentialProc, tangentProjection_eq_id, ContinuousLinearMap.id_apply, add_left_inj]
+ rw [tangentProjection_tangentProjection]
 @[fun_prop] lemma SmoothAt.toPolar_smoothAt [Nonempty (unitSphere E)] (p : z ≠ 0) :
     SmoothAt toPolar z := .mk (.radialDirection_smoothAt p) (.norm' p)
 

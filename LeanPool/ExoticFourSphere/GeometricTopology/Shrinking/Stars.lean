@@ -56,6 +56,7 @@ theorem infDist_nonincreasing (x y : Ball E) (t : I) (c : t.val • x.val = y.va
   rw [count_dist]; simpa using mul_le_mul_of_nonneg_right t.prop.2 (show 0
     ≤ dist x z from dist_nonneg)
 
+/-- Data for radial factor consisting of `factor`, `bound`, `cont`, `monotone_on_rays`. -/
 structure RadialFactor where
   /-- Factor of `RadialFactor`, of type `Ball E → ℝ`. -/
   factor : Ball E → ℝ

@@ -156,6 +156,7 @@ lemma highReg {m : ℕ} [HighOrder m] (h : Fintype.card ι ≤ 4) :
   have h₂ : (Fintype.card ι:ℝ) ≤ 4 := by exact_mod_cast h
   linarith
 
+/-- The mev continuous linear map of type `Modes ι E s →L[ℝ] E`. -/
 @[expose] noncomputable def mev {s : ℝ}
     (hs : (Fintype.card ι : ℝ) / 2 < s) (x : UnitAddTorus ι) :
     Modes ι E s →L[ℝ] E where

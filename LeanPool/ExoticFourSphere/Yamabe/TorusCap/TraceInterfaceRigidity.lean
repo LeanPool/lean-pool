@@ -120,7 +120,6 @@ private theorem velocity_crit (v) :
   let b := velocity v (flatReference t)
   have br : velocity v (flatReference r) = b := by
     rcases hrt with h|h <;> simp [b, velocity_center, h]
-
   have htw : sliceHolonomy u v o = Lie.exp GaugeGroup (-b) * Lie.exp GaugeGroup (-a) := by
     apply holonomy_twist (smooth_yLoop _ _)
     intro s
@@ -225,7 +224,7 @@ private theorem x_crit {p : ℤ} (hp : p ≠ 0) {t} {d : TangentialTrace}
   simpa [velocity, Fin.sum_univ_succ, Hexagonal.hex_apply, h₁, h₂, hp] using hv
 
 theorem transmission_rigid (t : TorusAngles) (p : ℤ) (hp : p ≠ 0)
-    (ht : (DiagonalTorus.gauge t.diag)^p = GaugeGroup.z) :
+    (ht : (DiagonalTorus.gauge t.diag) ^ p = GaugeGroup.z) :
     ∃ δ > (0 : ℝ), ∀ h : ℝ, ∀ u v : TangentialTrace,
       Transmission t h u v → Flat u → Flat v →
       (∀ y, ‖u y - referenceTrace t y‖ ≤ δ) →

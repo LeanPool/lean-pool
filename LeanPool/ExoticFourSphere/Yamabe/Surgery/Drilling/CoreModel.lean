@@ -36,6 +36,7 @@ noncomputable section
 /-- Sends `_` to `ContinuousLinearMap.id ℝ E4`. -/
 def e : Solder E4 E4 := fun _ => ContinuousLinearMap.id ℝ E4
 
+/-- The potential l continuous linear map of type `E4 →L[ℝ] Alternating E4 ℝ 1`. -/
 def potentialL : E4 →L[ℝ] Alternating E4 ℝ 1 :=
   (Rn.proj 0).smulRight (Alternating.of1 (Rn.proj 1)) +
   (Rn.proj 2).smulRight (Alternating.of1 (Rn.proj 3))

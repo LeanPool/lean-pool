@@ -34,6 +34,7 @@ structure ImmersionWithDoublePoints (f : modelSphere → complexTwoSpace) : Prop
  transversePairs : ∀ x y, x ≠ y → f x = f y → x ∈ openHemisphere ∧ TransverseAt f f x y ∧
           ∀ z, f z = f x → z = x ∨ z = y
 
+/-- The double points subset of `complexTwoSpace`. -/
 def doublePoints (f : modelSphere → complexTwoSpace) : Set complexTwoSpace :=
  {w|∃ x y, x ≠ y ∧ f x = w ∧ f y = w}
 

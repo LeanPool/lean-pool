@@ -22,6 +22,7 @@ noncomputable section
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
  [NormedAddCommGroup F] [NormedSpace ℝ F] {U V : Set E}
 
+/-- Data for smooth homeomorph consisting of `homeomorph`, `regularAt`. -/
 structure SmoothHomeomorph (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
   /-- Homeomorph of `SmoothHomeomorph`, of type `E ≃ₜ E`. -/
   homeomorph : E ≃ₜ E

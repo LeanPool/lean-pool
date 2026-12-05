@@ -89,6 +89,7 @@ end CompactOperator
 
 variable {T : Type*} {l : Filter T}
 
+/-- The retract continuous linear map of type `B →L[ℝ] A`. -/
 def retract (i : A →L[ℝ] B) : B →L[ℝ] A :=
   Classical.epsilon fun s => LeftInverse s i
 

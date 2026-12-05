@@ -23,6 +23,7 @@ open scoped unitInterval
 noncomputable section
 variable {X : Type} [TopologicalSpace X]
 variable (x : X) {n : ℕ}
+/-- Data for based simplex consisting of `act`, `front`. -/
 @[ext] structure BasedSimplex (n : ℕ) where
  /-- Act of `BasedSimplex`, of type `SingularSimplex X n`. -/
  act : SingularSimplex X n
@@ -107,6 +108,7 @@ lemma exists_unique_filler (x : X) (k : N → HomotopyClass x n) (i : N) : ∃! 
 -- degenerate prescription at any two adjacent vertices actual. use predAbove
 namespace Degeneracy
 variable (i : Fin (n + 1))
+/-- The degeneracy map continuous map of type `C(DomainSimplex (n + 1), DomainSimplex n)`. -/
 def degeneracyMap : C(DomainSimplex (n + 1), DomainSimplex n) :=
     ⟨_, simplexSet.continuous_map i.predAbove⟩
 lemma rev (j : Fin (n + 1)) : i.predAbove (i.succ.succAbove j) = j := by

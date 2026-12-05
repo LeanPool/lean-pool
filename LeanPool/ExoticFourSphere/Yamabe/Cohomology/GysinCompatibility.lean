@@ -181,7 +181,7 @@ open Yamabe.Fredholm Filter Topology TopologicalSpace Set
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   {D D' : ℤ} {t : TraceAtlas D X} {u : TraceAtlas D' Y}
   {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {i : C(X,Y)} {g : C(Y,E)} {o : LinearOrientation E}
+  {i : C(X, Y)} {g : C(Y, E)} {o : LinearOrientation E}
   (h : t.ProductCharts u i g o)
 
 include h
@@ -195,6 +195,7 @@ lemma zero (x : X) : g (i x) = 0 := by
   obtain ⟨F, gF, mF, hF, p, a, b, ha, hb, h1, h2⟩ := h x
   rw [← h2.self_of_nhds, h1.self_of_nhds]
 
+/-- The lift continuous map of type `C(X, ↥(g ⁻¹' ({0} : Set E)))`. -/
 @[expose] def lift : C(X, ↥(g ⁻¹' ({0} : Set E))) where
   toFun x := ⟨i x, h.zero x⟩
   continuous_toFun := i.continuous.subtype_mk _
@@ -238,7 +239,7 @@ variable {X : Type*} [TopologicalSpace X] [MetrizableSpace X]
   {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Y : Type*} [TopologicalSpace Y] [MetrizableSpace Y]
   {D' : ℤ} {u : TraceAtlas D' Y}
-  (i : C(X,Y)) (g : C(Y,E))
+  (i : C(X, Y)) (g : C(Y, E))
 
 /-- The good lift with `disjoint`, `compact`, `range`. -/
 structure GoodLift (b : cochainComplex Y) : Prop where
@@ -361,7 +362,7 @@ variable {X : Type*} [TopologicalSpace X] [MetrizableSpace X]
   {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Y : Type*} [TopologicalSpace Y] [MetrizableSpace Y]
   {D' : ℤ} {u : TraceAtlas D' Y}
-  {i : C(X,Y)} {g : C(Y,E)} {o : LinearOrientation E}
+  {i : C(X, Y)} {g : C(Y, E)} {o : LinearOrientation E}
 
 open Filter
 
@@ -370,9 +371,9 @@ variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensiona
 
 /-- Data resulting from cutting off the pullback of the tangential Thom
 cocycle, on an ambient chart neighborhood. -/
-structure LocalLift (i : C(X,Y)) (g : C(Y,E)) (x : X)
+structure LocalLift (i : C(X, Y)) (g : C(Y, E)) (x : X)
     (p : LinearOrientation F) (a : X → F) (b : Y → F × E) (B : cochainComplex Y)
-    (V : Opens Y) (c : C(V,F × E)) : Prop where
+    (V : Opens Y) (c : C(V, F × E)) : Prop where
   mem : i x ∈ V
   embed : IsOpenEmbedding c
   chart : ∀ y, c y = b y.val
@@ -405,7 +406,7 @@ lemma exists_localLift (p : LinearOrientation F)
 
 namespace LocalLift
 
-variable {B : cochainComplex Y} {c : C(V,F × E)} (L : LocalLift i g x p a b B V c)
+variable {B : cochainComplex Y} {c : C(V, F × E)} (L : LocalLift i g x p a b B V c)
 include L
 
 omit [MetrizableSpace X] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetrizableSpace Y] in
@@ -493,7 +494,7 @@ variable {X : Type*} [TopologicalSpace X] [MetrizableSpace X]
   {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Y : Type*} [TopologicalSpace Y] [MetrizableSpace Y]
   {D' : ℤ} {u : TraceAtlas D' Y}
-  {i : C(X,Y)} {g : C(Y,E)} {o : LinearOrientation E}
+  {i : C(X, Y)} {g : C(Y, E)} {o : LinearOrientation E}
 
 variable (hX : t.Oriented) (hY : u.Oriented)
   (h : t.ProductCharts u i g o) (hi : Function.Injective i)
@@ -531,7 +532,7 @@ private theorem gysin_exact {b : cochainComplex Y} (hb : GoodLift i g b)
 /-- A subspace: restrictions, modulo compact coboundaries, of good
 lifts for which the desired Gysin equality holds. -/
 private def transported (t : TraceAtlas D X) (u : TraceAtlas D' Y)
-    (i : C(X,Y)) (g : C(Y,E)) (o : LinearOrientation E) : Submodule ℚ (cochainComplex X) where
+    (i : C(X, Y)) (g : C(Y, E)) (o : LinearOrientation E) : Submodule ℚ (cochainComplex X) where
   carrier := {a | ∃ b : cochainComplex Y, GoodLift i g b ∧
     u.trace (b * cochainComplex.pull g (thom o 0)) = t.trace a ∧
     ∃ p : cochainComplex X, compactSupport p ∧ (cochainComplex X).d p = a - cochainComplex.pull i b}

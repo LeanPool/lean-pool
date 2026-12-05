@@ -29,10 +29,11 @@ theorem exists_uniform_tube {f : X → Y} (v : Continuous f) {N : Set (X × Y)} 
   let g (y : X × Y) := dist (f y.1) y.2
   have H : 0 ∉ g '' Nᶜ := by
     rintro ⟨⟨x, y⟩, t, r⟩; exact t (dist_eq_zero.mp (show dist (f x) y = 0 from r) ▸ h x)
+  have continuousDist : Continuous g := by
+    unfold g
+    fun_prop
   obtain ⟨ε, b, t⟩ := Metric.mem_nhds_iff.mp
-    ((o.isClosed_compl.isCompact.image (show Continuous g from by unfold g;
-      fun_prop)).isClosed.isOpen_compl.mem_nhds
-    (x := 0) H)
+    ((o.isClosed_compl.isCompact.image continuousDist).isClosed.isOpen_compl.mem_nhds (x := 0) H)
   refine ⟨ε, b, fun x y u => ?_⟩
   by_contra d
   apply t (a := g (x, y)) _ ⟨(x, y), d, rfl⟩

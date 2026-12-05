@@ -28,6 +28,7 @@ variable {X X' Y Y' : Type*}
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   [NormedAddCommGroup Y'] [NormedSpace ℝ Y']
 
+/-- The linear part linear equivalence `X ≃L[ℝ] Y`. -/
 def linearPart (e : X ≃ᴬ[ℝ] Y) : X ≃L[ℝ] Y where
   __ := e.linear
   continuous_toFun := e.toContinuousAffineMap.contLinear.continuous

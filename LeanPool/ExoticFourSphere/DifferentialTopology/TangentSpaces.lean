@@ -54,6 +54,10 @@ def localDim (x : X) : ℕ := finrank ℝ (tangentSpace x)
 def HasDimension (X : Type) [TopologicalSpace X] [SmoothRetract X] (n : ℕ) : Prop :=∀ x :
     X, localDim x = n
 
+/--
+The tangent pair linear equivalence
+`tangentSpace (x, y) ≃ₗ[ℝ] tangentSpace x × tangentSpace y`.
+-/
 def tangentPair (x : X) (y : Y) : tangentSpace (x, y) ≃ₗ[ℝ] tangentSpace x × tangentSpace y where
  toFun p := (⟨p.val.1, (tangentSpace_split.mp p.property).1⟩, ⟨p.val.2,
    (tangentSpace_split.mp p.property).2⟩)
@@ -74,10 +78,12 @@ lemma HasDimension.prod {n m : ℕ} (a : HasDimension X n) (b : HasDimension Y m
 
 lemma HasDimension.flat : HasDimension E (finrank ℝ E) := localDim_eq_finrank
 
+/-- The project tangent continuous linear map of type `Ambient X →L[ℝ] tangentSpace x`. -/
 def projectTangent (x : X) : Ambient X →L[ℝ] tangentSpace x :=
  (tangentProjection x).codRestrict (tangentSpace x) (fun _ => tangentSpace_eq.2
    (tangentProjection_tangentProjection _ _))
 
+/-- The tangent map linear map of type `tangentSpace x →ₗ[ℝ] tangentSpace (f x)`. -/
 def SmoothAt.tangentMap (a : SmoothAt f x) : tangentSpace x →ₗ[ℝ] tangentSpace (f x) :=
  ((differential f x).toLinearMap.codRestrict _ a.differential_mem_tangentSpace).comp
    (tangentSpace x).subtype

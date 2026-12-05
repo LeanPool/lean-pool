@@ -21,6 +21,10 @@ namespace GeometricTopology
 
 open TorusSubdivision InvarianceOfDomain
 
+/--
+Data for torus replacement consisting of `e`, `mapsTo_interior`, `inj`, `cont`,
+`disjoint_images`.
+-/
 structure TorusReplacement (ι : Type) where
   /-- E of `TorusReplacement`, of type `ι → OpenSolidTorus → OpenSolidTorus`. -/
   e : ι → OpenSolidTorus → OpenSolidTorus

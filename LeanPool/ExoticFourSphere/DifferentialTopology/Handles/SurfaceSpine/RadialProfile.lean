@@ -56,6 +56,10 @@ lemma increasingAt_lowerTail {x : ℝ} (n : x ≠ 0) :
     DifferentialTopology.IncreasingAt lowerTail x := by change DifferentialTopology.IncreasingAt
       (fun t => -t⁻¹) _; simpa using increasingAt_sub_inv 0 n
 
+/--
+Data for increasing profile consisting of `profile`, `increasingAt`, `upperTail`, `central`,
+`lowerTail`.
+-/
 structure IncreasingProfile where
  /-- Profile of `IncreasingProfile`, of type `ℝ → ℝ`. -/
  profile : ℝ → ℝ

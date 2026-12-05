@@ -153,6 +153,10 @@ lemma spinMat_apply (g : Sp1) (t : DualityComponents ℝ) :
 
 variable [NormedSpace ℝ E]
 
+/--
+The spin l continuous linear map of type
+`Sp1 →* (DualityComponents E →L[ℝ] DualityComponents E)`.
+-/
 def spinL : Sp1 →* (DualityComponents E →L[ℝ] DualityComponents E) where
   toFun g := mix (spinMat g)
   map_one' := by rw [map_one]; ext x : 1; exact mix_one x

@@ -101,7 +101,8 @@ theorem approximable_rel_of_decomposition (f : X → Y) (d : Surjective f) (c : 
   have i (x : X) (y : Y) (w : e.rel x y) : f x ∈ R ∨ y ∈ R → f x = y := by
     rintro z; obtain ⟨u, t, rfl, rfl⟩ := w
     change f (↑u) = (h u).val
-    rcases z with z|z; exact (congrArg Subtype.val (v u z)).symm
+    rcases z with z | z
+    · exact (congrArg Subtype.val (v u z)).symm
     obtain ⟨x, r⟩ := T'.surj (h u)
     obtain rfl : x = u := h.injective ((v _ (r.symm ▸ (show h u ∈ R' from z))).trans r)
     exact congrArg Subtype.val r

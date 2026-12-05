@@ -33,8 +33,8 @@ structure SmoothCutoff (b : X → ℝ) : Prop where
  values : ∀ x, b x ∈ Icc 0 1
  compactSupport : HasCompactSupport b
 
-lemma exists_smooth_cutoff (k:IsCompact K){p:X→Prop}(e:∀x∈K,∀ᶠ y in 𝓝 x,p y) :
-    ∃b:X→ℝ, SmoothCutoff b ∧ (∀ᶠx in 𝓝ˢ K,b x = 1) ∧ ∀x∈tsupport b,p x:=by
+lemma exists_smooth_cutoff (k : IsCompact K) {p : X → Prop} (e : ∀ x ∈ K, ∀ᶠ y in 𝓝 x, p y) :
+    ∃ b : X → ℝ, SmoothCutoff b ∧ (∀ᶠ x in 𝓝ˢ K, b x = 1) ∧ ∀ x ∈ tsupport b, p x := by
  obtain ⟨V, m, o, d⟩ := mem_nhdsSet.mp (eventually_nhdsSet_iff_forall.mpr e)
  obtain ⟨W, w, q, c, l⟩ := exists_open_between_and_isCompact_closure k o d
  obtain ⟨U, u, a⟩ := (SmoothRetract.isEmbedding (X := X)).isInducing.isOpen_iff.mp w
@@ -54,7 +54,7 @@ lemma trivialMeridian (o : IsOpen U) :
  obtain ⟨V, v, rfl⟩ := (SmoothRetract.isEmbedding (X := X)).isInducing.isOpen_iff.mp o
  obtain ⟨g, k, h, w⟩ := v.exists_contDiff_support_eq (n :=⊤)
  exact ⟨g ∘ embed, fun x => (SmoothAt.smooth_embed x).thenComp (SmoothAt.of_contDiff h),
-   fun _ => w (mem_range_self _), by rw[←k]; rfl⟩
+   fun _ => w (mem_range_self _), by rw [←k]; rfl⟩
 
 /-- Interpolate with defined by `f x + b x • (g x - f x)`. -/
 def interpolateWith (b : X → ℝ) (f g : X → E) (x : X) := f x + b x • (g x - f x)
@@ -85,18 +85,18 @@ lemma interpolateWith_mem (h : SmoothCutoff b) {P : Set E} (v : Convex ℝ P)
 /-- Smooth selection from a family of convex sets over a compact domain. -/
 lemma exists_smooth_selection (k : IsCompact K)
     {P : X → Set E}
-    (c :∀ x ∈ K, Convex ℝ (P x))
-    (a:∀x∈K,∃f,SmoothAt f x ∧ ∀ᶠy in 𝓝[K] x, f y∈P y):
+    (c : ∀ x ∈ K, Convex ℝ (P x))
+    (a : ∀ x ∈ K, ∃ f, SmoothAt f x ∧ ∀ᶠ y in 𝓝[K] x, f y ∈ P y) :
     ∃ f, (∀ x, SmoothAt f x) ∧ ∀ x ∈ K, f x ∈ P x := by
  -- Choose local sections and smooth cutoff functions.
- choose g b d i j using show ∀ x : K,∃ g : X → E,∃ b : X → ℝ,
+ choose g b d i j using show ∀ x : K, ∃ g : X → E, ∃ b : X → ℝ,
     SmoothCutoff b ∧ {y|b y = 1} ∈ 𝓝 x.val ∧ ∀ y ∈ tsupport b, SmoothAt g y ∧ (y ∈ K →
       g y ∈ P y) from fun ⟨x, n⟩ => by
       obtain ⟨g, q, t⟩ := a x n
       obtain ⟨b, s, r, h⟩ := exists_smooth_cutoff (isCompact_singleton (x := x)) (by
           rintro _ rfl; exact q.eventually.and (eventually_nhdsWithin_iff.mp t))
-      rw[nhdsSet_singleton] at r; exact ⟨g, b, s, r, h⟩
- suffices q : ∀ A : Finset K,∃ f, (∀ x, SmoothAt f x) ∧ ∀ x ∈ K, ∀ z ∈ A, b z x = 1 → f x ∈ P x by
+      rw [nhdsSet_singleton] at r; exact ⟨g, b, s, r, h⟩
+ suffices q : ∀ A : Finset K, ∃ f, (∀ x, SmoothAt f x) ∧ ∀ x ∈ K, ∀ z ∈ A, b z x = 1 → f x ∈ P x by
     obtain ⟨A, h⟩ := k.elim_nhds_subcover' (fun x n => {y|b ⟨x, n⟩ y = 1}) (fun x n => i ⟨x, n⟩)
     obtain ⟨f, s, t⟩ := q A
     exact ⟨f, s, fun x n => by obtain ⟨z, e, r⟩ := mem_iUnion₂.mp (h n); exact t x n z e r⟩
@@ -116,11 +116,11 @@ lemma exists_smooth_selection (k : IsCompact K)
 /-- Extend smoothly with the germ on the closed set preserved. -/
 lemma exists_relative_smooth_selection (k : IsCompact K)
     {P : X → Set E}
-    (c :∀ x ∈ K, Convex ℝ (P x))
-    (a:∀x∈K,∃f,SmoothAt f x ∧ ∀ᶠy in 𝓝[K] x, f y∈P y)
+    (c : ∀ x ∈ K, Convex ℝ (P x))
+    (a : ∀ x ∈ K, ∃ f, SmoothAt f x ∧ ∀ᶠ y in 𝓝[K] x, f y ∈ P y)
     (l : IsCompact L)
-    (u:∀x∈L,SmoothAt g x ∧ ∀ᶠy in 𝓝[K] x, g y∈P y):
-    ∃f, (∀x,SmoothAt f x) ∧ (∀x∈K,f x∈P x) ∧ f=ᶠ[𝓝ˢ L] g:=by
+    (u : ∀ x ∈ L, SmoothAt g x ∧ ∀ᶠ y in 𝓝[K] x, g y ∈ P y) :
+    ∃ f, (∀ x, SmoothAt f x) ∧ (∀ x ∈ K, f x ∈ P x) ∧ f =ᶠ[𝓝ˢ L] g := by
  obtain ⟨f, s, j⟩ := exists_smooth_selection k c a
  obtain ⟨b, p, q, r⟩ := exists_smooth_cutoff l fun x n =>
     ((u x n).1.eventually.and (eventually_nhdsWithin_iff.mp (u x n).2))
@@ -131,7 +131,7 @@ lemma exists_relative_smooth_selection (k : IsCompact K)
 variable {f g : X → Y}
 
 lemma extend_relative_smooth_germ (k : IsCompact K)
-    (a:∀x∈K,∃g,SmoothAt g x ∧ g =ᶠ[𝓝[K] x] f):
+    (a : ∀ x ∈ K, ∃ g, SmoothAt g x ∧ g =ᶠ[𝓝[K] x] f) :
     ∃ g, (∀ x ∈ K, SmoothAt g x) ∧ EqOn g f K := by
  rcases K.eq_empty_or_nonempty with rfl|⟨x, _⟩
  · exact ⟨f, by simp, fun _ _ => rfl⟩
@@ -143,9 +143,8 @@ lemma extend_relative_smooth_germ (k : IsCompact K)
     exact ⟨embed ∘ g, r.thenComp (.smooth_embed _), d.mono fun _ e => congrArg embed e⟩)
  refine ⟨retract ∘ u, fun x m => (q x).thenComp ((show u x = embed (f x) from h x m).symm ▸
    SmoothAt.smooth_retract (f x)),?_⟩
-
  intro x m
- rw[comp_apply, show u x = embed (f x) from h x m, SmoothRetract.retract_embed]
+ rw [comp_apply, show u x = embed (f x) from h x m, SmoothRetract.retract_embed]
 
 omit [SmoothRetract X] [SmoothRetract Y] in
 /-- On a compact source, if a property holds near a fiber then it holds
@@ -154,8 +153,8 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.eventually_forall_fiber [T2Sp
     {y : Y} {p : X → Prop}
     (k : IsCompact K)
     (c : ContinuousOn f K)
-    (e:∀ x∈K,f x = y → ∀ᶠ w in 𝓝[K] x, p w) :
-    ∀ᶠ z in 𝓝 y,∀x∈K, f x = z→p x:=by
+    (e : ∀ x ∈ K, f x = y → ∀ᶠ w in 𝓝[K] x, p w) :
+    ∀ᶠ z in 𝓝 y,∀ x ∈ K, f x = z→p x := by
  let H := {x|x ∈ K → p x}
  have n : y ∉ f '' (K \ interior H) := by
    rintro ⟨x, h, d⟩; exact h.2 (mem_interior_iff_mem_nhds.2

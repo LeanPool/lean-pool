@@ -23,6 +23,7 @@ public noncomputable section
 
 namespace Yamabe.Cohomology.AlexanderSpanier
 
+/-- Data for tuple cochain consisting of `run`. -/
 @[ext]
 structure TupleCochain (X : Type*) where
   /-- Run of `TupleCochain`, of type `X → List X → ℚ`. -/
@@ -59,6 +60,7 @@ instance : Module ℚ (TupleCochain X) := fast_instance%
 @[simp] lemma sub_run (a b : TupleCochain X) (x l) : (a - b).run x l = a.run x l - b.run x l := rfl
 @[simp] lemma smul_run (r : ℚ) (a : TupleCochain X) (x l) : (r • a).run x l = r * a.run x l := rfl
 
+/-- The prepend linear map of type `TupleCochain X →ₗ[ℚ] TupleCochain X`. -/
 @[expose] def prepend (x : X) : TupleCochain X →ₗ[ℚ] TupleCochain X where
   toFun a := ⟨fun y l => a.run x (y :: l)⟩
   map_add' _ _ := rfl
@@ -163,6 +165,7 @@ instance : Algebra ℚ (TupleCochain X) :=
 
 @[simp] lemma eval_eq (x : X) (a : TupleCochain X) : eval x a = a.run x [] := rfl
 
+/-- The discrete linear map of type `(X → ℚ) →ₗ[ℚ] TupleCochain X`. -/
 @[expose] def discreteₗ : (X → ℚ) →ₗ[ℚ] TupleCochain X where
   toFun f := ⟨fun x l => if l.isEmpty then f x else 0⟩
   map_add' _ _ := by
@@ -193,6 +196,7 @@ lemma discrete_run (f : X → ℚ) (x l) :
 lemma discrete_mul_run (f : X → ℚ) (a : TupleCochain X) (x l) :
     (discrete f * a).run x l = f x * a.run x l := by cases l <;> simp [run_cons]
 
+/-- The pull linear map of type `TupleCochain Y →ₗ[ℚ] TupleCochain X`. -/
 @[expose] def pullₗ (f : X → Y) : TupleCochain Y →ₗ[ℚ] TupleCochain X where
   toFun a := ⟨fun x l => a.run (f x) (l.map f)⟩
   map_add' _ _ := rfl

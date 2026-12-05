@@ -120,6 +120,7 @@ private lemma L_p (a : I × I → TupleCochain X) (i : ℤ) :
 
 public section
 
+/-- The slant linear map of type `TupleCochain (I × X) →ₗ[ℚ] TupleCochain X`. -/
 def slant : TupleCochain (I × X) →ₗ[ℚ] TupleCochain X :=
   liftIntegral.comp (LinearMap.pi fun q : I × I => prism (Prod.mk q.1) (Prod.mk q.2))
 

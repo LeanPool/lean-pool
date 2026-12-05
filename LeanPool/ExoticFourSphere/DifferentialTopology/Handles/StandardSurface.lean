@@ -20,6 +20,10 @@ namespace DifferentialTopology.Handles
 
 namespace HandleSites
 
+/--
+Data for glued surface consisting of `carrier`, `orientation`, `sphereInclusion`,
+`torusInclusion`.
+-/
 structure GluedSurface (C : HandleSites) where
  /-- Carrier of `GluedSurface`, of type `Type`. -/
  carrier : Type

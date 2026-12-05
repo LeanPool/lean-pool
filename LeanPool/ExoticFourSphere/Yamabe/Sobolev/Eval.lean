@@ -52,6 +52,7 @@ private def modeOf₀ : C(UnitAddTorus ι,E) →ₗ[ℝ] Modes ι E 0 where
   map_add' a b := Modes.coef_injective (hartleyCoefficient_add a.continuous b.continuous)
   map_smul' r f := Modes.coef_injective (hartleyCoefficient_smul r f)
 
+/-- The mode of l continuous linear map of type `C(UnitAddTorus ι,E) →L[ℝ] Modes ι E 0`. -/
 def modeOfL : C(UnitAddTorus ι,E) →L[ℝ] Modes ι E 0 :=
   modeOf₀.mkContinuousOfExistsBound (by
     obtain ⟨C,hC,h⟩ := parseval_comparison_modes ι E
@@ -105,6 +106,7 @@ private def eval₀ : Modes ι E s →ₗ[ℝ] C(UnitAddTorus ι,E) where
   map_add' a b := ContinuousMap.ext (congrFun (eval_add hs a b))
   map_smul' r a := ContinuousMap.ext (congrFun (eval_smul hs r a))
 
+/-- The to continuous continuous linear map of type `Modes ι E s →L[ℝ] C(UnitAddTorus ι,E)`. -/
 def toContinuous : Modes ι E s →L[ℝ] C(UnitAddTorus ι,E) :=
   (eval₀ hs).mkContinuous (2 * Real.sqrt (∑' n : ι → ℤ, (frequencyWeight (-s) n)^2)) (by
     intro a

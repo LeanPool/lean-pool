@@ -21,6 +21,7 @@ namespace DifferentialTopology.Handles
 variable {X : Type}
  [TopologicalSpace X]
 
+/-- Data for transport family member consisting of `valueGroup`, `transport`. -/
 structure TransportFamilyMember (X : Type) where
  /-- Value group of `TransportFamilyMember`, of type `Type`. -/
  valueGroup : Type

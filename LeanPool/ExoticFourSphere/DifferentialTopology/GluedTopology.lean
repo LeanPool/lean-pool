@@ -19,6 +19,7 @@ open GeometricTopology.SmoothEmbedding
 noncomputable section
 namespace DifferentialTopology
 
+/-- Data for chart domain consisting of `sourceSpace`, `parametrize`, `domain`, `core`. -/
 structure ChartDomain (Y : Type) where
   /-- Source space of `ChartDomain`, of type `Type`. -/
   sourceSpace : Type

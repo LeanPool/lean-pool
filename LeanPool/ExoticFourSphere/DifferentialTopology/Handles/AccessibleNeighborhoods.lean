@@ -22,6 +22,7 @@ namespace DifferentialTopology.Handles
 
 variable {I : Type} {A : Set I} {d : I → ambientSelfMap} {U V : Set complexTwoSpace}
 
+/-- The double point locus subset of `complexTwoSpace`. -/
 def doublePointLocus (d : I → ambientSelfMap) (A : Set I) : Set complexTwoSpace :=
  {x|∃ p ∈ diskParameters A,∃ q ∈ diskParameters A, p ≠ q ∧ evaluateDiskFamily d p = x ∧
    evaluateDiskFamily d q = x}
@@ -123,6 +124,7 @@ lemma GenericDiskFamily.locally_represented_by_sheet {p : I× ℂ} (b : GenericD
  · subst k; exact ⟨_, v r, rfl⟩
  exact r.elim
 
+/-- The normal plane linear equivalence `ℂ ≃L[ℝ] coordinatePlane`. -/
 def normalPlaneEquiv : ℂ ≃L[ℝ] coordinatePlane :=
  Classical.choice (FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq (by
    simp[coordinatePlane]))

@@ -39,7 +39,6 @@ theorem eventually_rigid (K : Set TorusAngles) (hK : IsCompact K)
     intro θ hθ s _ u v test fu _ su _ sampled _
     have pair : Supported θ u ∧ v = referenceTrace φ := test
     exact ⟨h θ hθ u pair.1 fu (fun y => (su y).trans hρ.le) sampled, pair.2⟩
-
   · have pne : (p.nat : ℤ) ≠ 0 := by cases p <;> decide
     obtain ⟨δ,hδ,h⟩ := transmission_rigid φ p.nat pne
       (by simpa using Slope.root_labels label)

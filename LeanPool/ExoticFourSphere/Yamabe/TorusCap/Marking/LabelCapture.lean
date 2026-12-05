@@ -123,13 +123,11 @@ theorem capture {p : Slope} {t : TorusAngles} (ht : DiagonalTorus.gauge t.diag ^
   have hw : holonomyPair d ∈ window p := by
     rw [← coverProjection_liftedHolonomy hd0]
     exact mem_window_of_core core
-
   obtain ⟨v, hv, hn, ev⟩ := mark_limit ht U h hd hconv hw
   have hcj : IsConj (liftedHolonomy d) (v * base t) := by
     refine near_unique core ?_ (Near.of_conj (.refl _) (separationRadius_pos p)) hn
     rw [map_mul, hv, one_mul]
     exact base_core ht
-
   obtain ⟨k, hk, ek, he⟩ := gauge_reference hd hflat hspin hv hcj
   refine ⟨k, hk, ek, ?_⟩
   filter_upwards [h, ev] with i ⟨_, _, hg⟩ e

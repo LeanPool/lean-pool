@@ -67,7 +67,6 @@ public theorem norm_sq_proj_lowMode_le (t : TorusAngles) (u : TangentialTrace) (
   have i₁ := (it (u.continuous.inner p.continuous)).const_mul 2
   have i₂ := it (p.continuous.inner p.continuous)
   have i₃ := it (u.continuous.norm.pow 2)
-
   calc
     ‖p y‖ ^ 2 = ∫ z, 2 * ⟪u z, p z⟫_ℝ - ⟪p z, p z⟫_ℝ := by
       rw [integral_sub i₁ i₂, integral_const_mul, ip, iup]

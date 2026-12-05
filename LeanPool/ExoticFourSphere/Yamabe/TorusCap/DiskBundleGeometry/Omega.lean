@@ -32,7 +32,9 @@ lemma omega01_radial (p w) (t : ℝ) : omega01 p w (t • w.1,0) = 0 := by
 
 lemma dense_pos : Dense {w | 0 < radius w} := by
   have h : Dense ({0}ᶜ : Set ℂ) := dense_compl_singleton _
-  exact (h.prod (dense_univ (X := CoreTorus))).mono (fun w hw => norm_pos_iff.mpr hw.1)
+  apply (h.prod (dense_univ (X := CoreTorus))).mono
+  intro w hw
+  exact norm_pos_iff.mpr hw.1
 
 variable {n : ℕ∞}
 

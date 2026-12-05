@@ -33,6 +33,7 @@ lemma augmentation_step (f : C(X, Y)) (x) : Chains.augmentation R
     (pushforward R f 0 x) = Chains.augmentation R x :=
     DFunLike.congr_fun (show (Chains.augmentation R).comp (pushforward R f 0)
       = Chains.augmentation R from ext (fun f => by simp)) x
+/-- Data for universal faces consisting of `X`. -/
 structure UniversalFaces where
   /-- X of `UniversalFaces`, of type `ℕ → Type u`. -/
   X : ℕ → Type u
@@ -46,6 +47,10 @@ namespace UniversalFaces
 variable (A : UniversalFaces) {m n : ℕ}
 /-- Abbreviation for `Chains R (A.X n) m`. -/
 abbrev modelChains (n m) := Chains R (A.X n) m
+/--
+The alternating pushforward linear map of type
+`A.modelChains R n m →ₗ[R] A.modelChains R (n + 1) m`.
+-/
 def alternatingPushforward (n m : ℕ) : A.modelChains R n m →ₗ[R] A.modelChains R (n + 1) m :=
     ∑ i, (-1:R)^i.val • pushforward R (A.j i) m
 lemma alternatingPushforward_apply (x : A.modelChains R n m) :
@@ -63,11 +68,13 @@ lemma boundary_commutes (x : A.modelChains R n (m + 1)) : boundary R m
     (A.alternatingPushforward R n (m + 1) x) = A.alternatingPushforward R n m
     (boundary R m x) := by simp [alternatingPushforward_apply, map_sum, commutes_boundary]
 
+/-- Data for contraction data consisting of `c`, `h`. -/
 structure ContractionData where
   /-- The `c` component of `ContractionData`, with type `A.X n`. -/
   c (n : ℕ) : A.X n
   /-- The `h` component of `ContractionData`, with type `ContractionTo (c n)`. -/
   h (n : ℕ) : ContractionTo (c n)
+/-- Data for chain consisting of `x`, `boundary_eq_alternatingPushforward`. -/
 structure Chain where
   /-- The `x` component of `Chain`, with type `A.modelChains R n n`. -/
   x (n : ℕ) : A.modelChains R n n
@@ -123,6 +130,7 @@ structure Evaluation (A : UniversalFaces) (X Y : Type*) [TopologicalSpace X]
     = act (x.comp (facet i))
 namespace Evaluation
 variable (U : Evaluation A X Y)
+/-- The evaluate chains linear map of type `Chains R X n →ₗ[R] Chains R Y m`. -/
 def evaluateChains (c : A.modelChains R n m) : Chains R X n →ₗ[R] Chains R Y m :=
     linearExtend fun t=> pushforward R (U.act t) m c
 @[simp] lemma evaluate_generator (c : A.modelChains R n m) (t) : U.evaluateChains c (generator

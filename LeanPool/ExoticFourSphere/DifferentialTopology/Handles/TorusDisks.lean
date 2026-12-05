@@ -23,6 +23,7 @@ def centeredTorusChart (c : twoTorus → complexTwoSpace) (z : coordinatePlane) 
     complexTwoSpace := c (shiftedCircleParam z.1, shiftedCircleParam z.2)
 /-- Torus center defined by `centeredTorusChart c 0`. -/
 def torusCenter (c : twoTorus → complexTwoSpace) : complexTwoSpace := centeredTorusChart c 0
+/-- The torus image subset of `complexTwoSpace`. -/
 def torusImage (c : twoTorus → complexTwoSpace) : Set complexTwoSpace :=
     centeredTorusChart c '' centeredSquare
 def torusLoops (c : twoTorus → complexTwoSpace) : Finset circleMap := by

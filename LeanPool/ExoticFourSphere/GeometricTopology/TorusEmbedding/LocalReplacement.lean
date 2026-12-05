@@ -22,6 +22,7 @@ open Set Function Metric Filter Topology TopologicalSpace SmoothEmbedding Embedd
 open scoped TorusSubdivision InvarianceOfDomain.Point
 noncomputable section
 
+/-- Data for invariant condition consisting of `condition`. -/
 structure InvariantCondition where
  /--
  Condition of `InvariantCondition`, of type
@@ -69,6 +70,7 @@ abbrev radialPoint (p : TorusParametrization) (x y : SquareBoundary) (r : ℝ) :
 lemma solidTorus_needle {x y : SquareBoundary} {t : ℝ} (h : t ∈ Ioo 0 1) : polarPoint
     (circleEquiv x) (circleEquiv y) t ∈ openFiberTorus := by simp [polarPoint, abs_of_pos h.1, h.2]
 
+/-- Data for boundary identification consisting of `identification`. -/
 structure BoundaryIdentification (p : TorusParametrization) {ι : Type} [Finite ι]
     (C : DisjointTori ι) (a : RadiusProfile bars) (K U : Set ComplexPlanePair)
     (w : ι → TorusParametrization)
@@ -92,6 +94,7 @@ structure ReplacementSupport (K U : Set ComplexPlanePair) (H : InvariantConditio
  exists_embedding (S : Set ComplexPlanePair) (o : IsOpen S) (t : Displaceable ⊆ S) : ∃ A, A ⊆ S
    ∧ SupportedEmbedding H w A ∧ Disjoint (interior A) K
 
+/-- Data for band replacement consisting of `Index`, `tori`, `K`, `child`. -/
 structure BandReplacement (p : TorusParametrization) (U : Set ComplexPlanePair)
     (H : InvariantCondition) {s : HeightInterval} (a : RadiusProfile s) (δ : ℝ) where
  /-- Index of `BandReplacement`, of type `Type`. -/

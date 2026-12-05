@@ -369,6 +369,7 @@ theorem χ_cd : ContDiff ℝ n χ :=
   Real.smoothTransition.contDiff.comp
     (contDiff_const.mul (contDiff_const.sub (contDiff_id.pow 2)))
 
+/-- The domain subset of `(E × ℝ)`. -/
 def domain (s : Set E) : Set (E × ℝ) :=
   {z | |z.2| ≤ 2 → z.1 ∈ s}
 

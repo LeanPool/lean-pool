@@ -26,8 +26,8 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 /-- Uniform validity on a compact set for parameters in an arbitrary filter. -/
 lemma _root_.ExoticFourSphere.DifferentialTopology.eventually_forall_of_prod_nhdsWithin
     (k : IsCompact K)
-    (a : ∀x∈K, ∀ᶠ z in m ×ˢ (𝓝[K] x), p z.1 z.2) :
-    ∀ᶠ t in m, ∀x∈K, p t x:=by
+    (a : ∀ x ∈ K, ∀ᶠ z in m ×ˢ (𝓝[K] x), p z.1 z.2) :
+    ∀ᶠ t in m, ∀ x ∈ K, p t x:=by
  choose P i Q h v using fun x u => eventually_prod_iff.mp (a x u)
  obtain ⟨A, d⟩ := k.elim_nhdsWithin_subcover' (fun x u => {y|Q x u y}) h
  filter_upwards[(eventually_all_finset A (p := fun b => P b.val b.prop)).2 (fun b _ =>
@@ -53,14 +53,14 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.eventually_uniform_on_nhdsSet
 
 lemma _root_.ExoticFourSphere.DifferentialTopology.eventually_uniform_on_compact
     (k : IsCompact K) (a : ∀ x ∈ K, ∀ᶠ z in 𝓝 (y, x), q z.1 z.2) :
-    ∀ᶠ v in 𝓝 y, ∀x∈K, q v x:=
+    ∀ᶠ v in 𝓝 y, ∀ x ∈ K, q v x:=
  (eventually_uniform_on_nhdsSet k a).mono fun _ h => h.self_of_nhdsSet
 
 lemma _root_.ExoticFourSphere.DifferentialTopology.exists_compact_nhdsSet_forall
   [LocallyCompactSpace X]
   [RegularSpace X]
-    {p : X→ Prop} (k : IsCompact K) (a : ∀x∈K, ∀ᶠ y in 𝓝 x, p y) :
-    ∃L, IsCompact L ∧ L∈𝓝ˢ K ∧ ∀x∈L, p x:=by
+    {p : X → Prop} (k : IsCompact K) (a : ∀ x ∈ K, ∀ᶠ y in 𝓝 x, p y) :
+    ∃ L, IsCompact L ∧ L ∈ 𝓝ˢ K ∧ ∀x ∈ L, p x := by
  obtain ⟨L, ⟨h, w, _⟩, u⟩ := k.nhdsSet_basis_isCompact_isClosed.mem_iff.mp
    (eventually_nhdsSet_iff_forall.mpr a)
  exact ⟨L, w, h, u⟩
@@ -68,8 +68,8 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.exists_compact_nhdsSet_forall
 omit [TopologicalSpace Y] in
 /-- Compatibility of two continuous maps near a common compact subset. -/
 lemma glue_germs [T2Space X] {f g : X → Y} (k : IsCompact K) (l : IsCompact L)
-    (e : ∀x∈K∩L, f =ᶠ[𝓝 x] g) :
-    ∃h:X→Y,h=ᶠ[𝓝ˢ K]f ∧ h=ᶠ[𝓝ˢ L]g:=by
+    (e : ∀ x ∈ K ∩ L, f =ᶠ[𝓝 x] g) :
+    ∃ h : X → Y, h =ᶠ[𝓝ˢ K] f ∧ h =ᶠ[𝓝ˢ L] g := by
  classical
  have d:f =ᶠ[𝓝ˢ K ⊓ 𝓝ˢ L] g := k.nhdsSet_inter_eq l ▸ eventually_nhdsSet_iff_forall.mpr e
  obtain ⟨A, u, B, v, r⟩ := mem_inf_iff.mp d
@@ -80,6 +80,7 @@ lemma glue_germs [T2Space X] {f g : X → Y} (k : IsCompact K) (l : IsCompact L)
  · exact (ite_eq_left c).trans (show x ∈ {x|f x = g x} from r.symm ▸ show x ∈ A ∩ B from ⟨c, h⟩)
  exact ite_eq_right c
 
+/-- The compact open subbasis subset of `(Set (X → Y))`. -/
 def compactOpenSubbasis (K : Set X) (Y : Type*) [TopologicalSpace Y] : Set (Set (X → Y)) :=
  {A| ∃ C ⊆ K, ∃ V, IsCompact C ∧ IsOpen V ∧ A = {f : X → Y|MapsTo f C V}}
 
@@ -91,12 +92,14 @@ variable {f : X → Y}
 instance compactOpenNhds_neBot (K : Set X) (f : X → Y) : NeBot (compactOpenNhds K f) :=
  @nhds_neBot _ (generateFrom (compactOpenSubbasis K Y)) f
 
-lemma eventually_eventually_compactOpen {P : (X → Y) → Prop} (a : ∀ᶠ h in compactOpenNhds K f, P h) :
-    ∀ᶠ g in compactOpenNhds K f, ∀ᶠ h in compactOpenNhds K g, P h:= by
+lemma eventually_eventually_compactOpen {P : (X → Y) → Prop}
+    (a : ∀ᶠ h in compactOpenNhds K f, P h) :
+    ∀ᶠ g in compactOpenNhds K f, ∀ᶠ h in compactOpenNhds K g, P h := by
  let _ := generateFrom (compactOpenSubbasis K Y)
  unfold compactOpenNhds at *; exact eventually_eventually_nhds.mpr a
 
-lemma of_eventually_compactOpen {P : (X → Y) → Prop} (a : ∀ᶠ h in compactOpenNhds K f, P h) : P f:= by
+lemma of_eventually_compactOpen {P : (X → Y) → Prop} (a : ∀ᶠ h in compactOpenNhds K f, P h) :
+    P f := by
  let _ := generateFrom (compactOpenSubbasis K Y)
  unfold compactOpenNhds at *; exact a.self_of_nhds
 
@@ -134,8 +137,8 @@ lemma tendsto_evaluation [RegularSpace X]
 
 lemma compactOpenNhds_frequent {A B : (X → Y) → Prop}
     (a : ∃ᶠ g in compactOpenNhds K f, A g)
-    (b : ∀g, A g → ∃ᶠ h in compactOpenNhds K g, B h) :
-    ∃ᶠh in compactOpenNhds K f,B h:=by
+    (b : ∀ g, A g → ∃ᶠ h in compactOpenNhds K g, B h) :
+    ∃ᶠ h in compactOpenNhds K f, B h := by
  intro e
  obtain ⟨g, t, y⟩ := (a.and_eventually (eventually_eventually_compactOpen e)).exists
  exact b g t y
@@ -151,8 +154,8 @@ lemma compactOpenNhds_pair [RegularSpace X] {x : X}
 
 lemma compactOpenNhds_uniform [RegularSpace X]
     (k : IsCompact K) (a : ContinuousOn f K) {u : X × Y → Prop}
-    (e : ∀x∈K, ∀ᶠ z in 𝓝 (x, f x), u z) :
-    ∀ᶠg in compactOpenNhds K f,∀x∈K,u (x,g x):=
+    (e : ∀ x ∈ K, ∀ᶠ z in 𝓝 (x, f x), u z) :
+    ∀ᶠ g in compactOpenNhds K f, ∀ x ∈ K, u (x, g x) :=
  eventually_forall_of_prod_nhdsWithin k (fun x t => compactOpenNhds_pair k (a x t) (e x t))
 
 end DifferentialTopology

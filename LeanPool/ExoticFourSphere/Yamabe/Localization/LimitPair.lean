@@ -231,6 +231,7 @@ local notation "CField" => ConfigurationSpace overlap (gaugeOrder + 1)
 venues X E
 
 variable (X) in
+/-- Data for seam data consisting of `angles`, `h`, `u`, `v`, `x`. -/
 structure SeamData where
   /-- Angles of `SeamData`, of type `TorusAngles`. -/
   angles : TorusAngles

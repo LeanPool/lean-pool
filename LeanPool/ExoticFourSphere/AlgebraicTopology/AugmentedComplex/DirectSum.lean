@@ -49,6 +49,7 @@ lemma snd_inr : (i₂ A B).compose (π₂ A B) =.id B := Hom.ext _ _ fun _ _ => 
 lemma snd_inl : (i₁ A B).compose (π₂ A B) = .zero := Hom.ext _ _ fun _ _ => rfl
 lemma fst_inr : (i₂ A B).compose (π₁ A B) = .zero := Hom.ext _ _ fun _ _ => rfl
 
+/-- The homology linear equivalence `(A.directSum B).H n ≃ₗ[k] A.H n × B.H n`. -/
 def homologyEquiv (n) : (A.directSum B).H n ≃ₗ[k] A.H n × B.H n :=
  LinearEquiv.ofLinearMap (((π₁ A B).homologyMap n).prod ((π₂ A B).homologyMap n)) (((i₁ A
    B).homologyMap n).coprod ((i₂ A B).homologyMap n)) (by

@@ -27,6 +27,7 @@ variable {I J : Type} [Finite I] [Finite J]
     {k h : I → ℕ} {k' h' : J → ℕ}
     {u : Trace X Y} {v : Trace Y Z} {w : Trace X Z}
 
+/-- Data for compact level consisting of `space`. -/
 structure CompactLevel where
   /-- Space of `CompactLevel`, of type `Type`. -/
   space : Type

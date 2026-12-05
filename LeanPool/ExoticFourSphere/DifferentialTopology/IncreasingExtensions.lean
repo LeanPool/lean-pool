@@ -31,6 +31,7 @@ lemma det_real (p:ℝ→L[ℝ]ℝ):p.det = p 1:=by
  conv => lhs; rw [←this]
  simp [ContinuousLinearMap.det]
 
+/-- Data for increasing at consisting of `smoothAt`, `positiveDerivative`. -/
 structure IncreasingAt (f : ℝ → ℝ) (x : ℝ) : Prop where
  smoothAt : SmoothAt f x
  positiveDerivative : 0 < differential f x 1

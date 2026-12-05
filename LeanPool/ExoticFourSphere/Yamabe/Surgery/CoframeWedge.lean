@@ -50,6 +50,7 @@ def complexGram (e : Alternating E ℂ 1) : Gram E :=
 /-- Complex area defined by `rePart e ⋏ᵣ imPart e`. -/
 def complexArea (e : Alternating E ℂ 1) : Alternating E ℝ 2 := rePart e ⋏ᵣ imPart e
 
+/-- The phase orbit subset of `(A × B)`. -/
 def phaseOrbit {A B : Type*} [SMul ℂ A] [SMul ℂ B] (a : A) (b : B) : Set (A × B) :=
   {p | ∃ c : ℂ, ‖c‖=1 ∧ p=(c • a,c • b)}
 

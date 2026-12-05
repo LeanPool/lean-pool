@@ -38,6 +38,7 @@ theorem mem (h : BundleChart p U f) (d : D) : p (f d) ∈ U :=
 theorem exists_eq (h : BundleChart p U f) {x : X} (hx : p x ∈ U) : ∃ d, f d = x :=
   show x ∈ range f from h.covers.symm ▸ (show x ∈ p ⁻¹' U from hx)
 
+/-- The equiv homeomorphism between the spaces in `D ≃ₜ ↥(p ⁻¹' U)`. -/
 @[expose] noncomputable def equiv (h : BundleChart p U f) : D ≃ₜ ↥(p ⁻¹' U) :=
   h.emb.toHomeomorph.trans (Homeomorph.setCongr h.covers)
 

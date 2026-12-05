@@ -75,6 +75,10 @@ lemma exists_equiv_prod_kernel (A : E →L[ℝ] ℝ) (p : A ≠ 0) : ∃ f : E �
      rw[map_sub, show p0 x = p0 y from congrArg Prod.snd h, sub_self]
    exact sub_eq_zero.mp (congrArg Subtype.val w)
  exact ⟨(LinearEquiv.ofBijective Q r).toContinuousLinearEquiv, fun _ => rfl⟩
+/--
+Data for submersion chart consisting of `chart`, `mem_source`, `smooth_near`,
+`smooth_inverse_near`, `fst_eq`.
+-/
 structure SubmersionChart (f : E → ℝ) (x : E) where
  /-- Chart of `SubmersionChart`, of type `OpenPartialHomeomorph E (ℝ× Kernel (fderiv ℝ f x))`. -/
  chart : OpenPartialHomeomorph E (ℝ× Kernel (fderiv ℝ f x))

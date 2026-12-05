@@ -33,12 +33,14 @@ abbrev LowTransverse (t : TorusAngles) := ↥t.roots → ℂ
 /-- Abbreviation for `↥(t.res \ c.plus t) → ℂ`. -/
 abbrev LowSpinor (c : Chamber) (t : TorusAngles) := ↥(t.res \ c.plus t) → ℂ
 
+/-- The z low continuous linear map of type `ComplexAdjoint →L[ℝ] LowTransverse t`. -/
 def zLow (t : TorusAngles) : ComplexAdjoint →L[ℝ] LowTransverse t :=
   ContinuousLinearMap.pi fun i => (ComplexAdjoint.root (lowerAxis t i)).restrictScalars ℝ
 
 theorem zLow_apply (t : TorusAngles) (z : ComplexAdjoint) (i : ↥t.roots) :
     zLow t z i = ComplexAdjoint.root (lowerAxis t i) z := by rfl
 
+/-- The w low continuous linear map of type `Spinor →L[ℝ] LowSpinor c t`. -/
 def wLow (c : Chamber) (t : TorusAngles) : Spinor →L[ℝ] LowSpinor c t :=
   ContinuousLinearMap.pi fun i => (Spinor.proj i).restrictScalars ℝ
 
@@ -64,6 +66,7 @@ private def transverseLiftFull (t : TorusAngles) : LowTransverse t →ₗ[ℝ] C
     apply ComplexAdjoint.ext; intro a
     simp only [ComplexAdjoint.root_real_smul, ComplexAdjoint.root_ofFun, map_smul, RingHom.id_apply]
 
+/-- The transverse lift continuous linear map of type `LowTransverse t →L[ℝ] transverseSpace t`. -/
 def transverseLift (t : TorusAngles) : LowTransverse t →L[ℝ] transverseSpace t :=
   (transverseLiftFull t).toContinuousLinearMap.codRestrict _ fun v =>
     mem_transverseSpace.mpr fun a ha => by
@@ -119,6 +122,7 @@ private def spinorLiftFull (c : Chamber) (t : TorusAngles) : LowSpinor c t →�
     · simp [Complex.real_smul]
     · rw [mul_zero]
 
+/-- The spinor lift continuous linear map of type `LowSpinor c t →L[ℝ] spinorSpace t`. -/
 def spinorLift (c : Chamber) (t : TorusAngles) : LowSpinor c t →L[ℝ] spinorSpace t :=
   (spinorLiftFull c t).toContinuousLinearMap.codRestrict _ fun v =>
     mem_spinorSpace.mpr fun j hj => by

@@ -67,6 +67,7 @@ lemma connectingClass_eq (a : g.f y = z) (b : B.d y = f.f x) (e : C.Cycle z) (E 
   obtain ⟨l, hl, W⟩ := (S.lift_isCycle e).choose_spec.choose_spec
   exact (class_eq ..).mpr (S.lifts_differ_by_boundary hl a W b (by rw [sub_self]; exact
     IsBoundary.zero))
+/-- The connecting on cycles linear map of type `C.Z (n + 1) →ₗ[k] A.H n`. -/
 def connectingOnCycles : C.Z (n + 1) →ₗ[k] A.H n where
   toFun z := S.connectingClass z z.2
   map_add' := by

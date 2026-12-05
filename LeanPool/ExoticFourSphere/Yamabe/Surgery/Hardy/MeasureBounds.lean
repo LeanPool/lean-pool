@@ -86,11 +86,10 @@ end SumPush
 
 /-! ## Carrying with mass bounds -/
 
-omit [MeasureTheory.SFinite μ] in
 theorem map_prod_map₀
     {α β γ δ : Type*} [MeasurableSpace α] [MeasurableSpace β]
     [MeasurableSpace γ] [MeasurableSpace δ]
-    {μ : Measure α} {ν : Measure β} [SFinite μ] [SFinite ν] {f : α → γ} {g : β → δ}
+    {μ : Measure α} {ν : Measure β} [SFinite ν] {f : α → γ} {g : β → δ}
     (hf : AEMeasurable f μ) (hg : AEMeasurable g ν) :
     (μ.map f).prod (ν.map g) = (μ.prod ν).map (Prod.map f g) := by
   rw [Measure.map_congr hf.ae_eq_mk, Measure.map_congr hg.ae_eq_mk, map_prod_map _ _

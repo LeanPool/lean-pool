@@ -32,11 +32,13 @@ instance : Subsingleton (DomainSimplex 0) := inferInstanceAs (Subsingleton ↥(s
 lemma zeroSimplex_constant (t : SingularSimplex X 0) : t = ContinuousMap.const _
     (t (vertex 0)) := ContinuousMap.ext fun x => by rw [Subsingleton.elim x (vertex 0)]; rfl
 lemma terminal_face (p : SingularSimplex X 1) : p.comp (facet 0) = ContinuousMap.const _
-    (p (vertex 1)) := (zeroSimplex_constant _).trans (by rw [ContinuousMap.comp_apply,
-      face_vertex]; rfl)
+    (p (vertex 1)) := (zeroSimplex_constant _).trans (by
+      rw [ContinuousMap.comp_apply, face_vertex]
+      rfl)
 lemma initial_face (p : SingularSimplex X 1) : p.comp (facet 1) = ContinuousMap.const _
-    (p (vertex 0)) := (zeroSimplex_constant _).trans (by rw [ContinuousMap.comp_apply,
-      face_vertex]; rfl)
+    (p (vertex 0)) := (zeroSimplex_constant _).trans (by
+      rw [ContinuousMap.comp_apply, face_vertex]
+      rfl)
 /-- Abbreviation for `generator (ContinuousMap.const _ x)`. -/
 abbrev pointChain (x : X) : Chains R X 0 := generator (ContinuousMap.const _ x)
 lemma boundary_intervalSimplex (p : C(↥I, X)) : boundary R 0
@@ -59,6 +61,7 @@ lemma exists_pathChain (t : SingularSimplex X 1) : ∃ x y, ∃
 variable [PathConnectedSpace X]
 /-- Chosen path defined by `(PathConnectedSpace.joined x y).some`. -/
 def chosenPath (x y : X) : Path x y := (PathConnectedSpace.joined x y).some
+/-- The path contraction linear map of type `Chains R X 0 →ₗ[R] Chains R X 1`. -/
 def pathContraction (x : X) : Chains R X 0 →ₗ[R] Chains R X 1 :=
     linearExtend fun f => pathChain R (chosenPath x (f (vertex 0)))
 lemma pathContraction_point (x y : X) : pathContraction R x (pointChain R y) = pathChain R
@@ -86,20 +89,25 @@ def augmentation : Homology R X 0 →ₗ[R] R := ((singularComplex R X).boundari
 lemma augmentation_class (x h) : augmentation R
     ((singularComplex R X).cl x h) = Chains.augmentation R x := rfl
 @[simp] lemma aug_move (f : C(X, X)) (x) : augmentation R (inducedLinearMap R f 0 x)
-  = augmentation R x := by obtain ⟨x, h, rfl⟩ := (singularComplex R X).exists_representative _
-  x; exact augmentation_step ..
+  = augmentation R x := by
+  obtain ⟨x, h, rfl⟩ := (singularComplex R X).exists_representative _ x
+  exact augmentation_step ..
 variable (X)
+/-- The degree zero linear equivalence `Homology R X 0 ≃ₗ[R] R`. -/
 def degreeZeroEquiv [PathConnectedSpace X] : Homology R X 0 ≃ₗ[R] R :=
     LinearEquiv.ofBijective (augmentation R) (by
  let x : X := Classical.arbitrary X; constructor
  · apply LinearMap.ker_eq_bot.mp; apply eq_bot_iff.mpr; intro c t; obtain ⟨c, h, rfl⟩ :=
    (singularComplex R X).exists_representative _ c; erw [Submodule.mem_bot,
    ChainComplex.class_eq_zero_iff]; change Chains.augmentation R c
-   = 0 at t; exact ⟨Paths.pathContraction R x c, by change boundary R 0 _
-   = c; erw [Paths.boundary_pathContraction, t, zero_smul, sub_zero]⟩
- intro r; refine ⟨r • ((singularComplex R X).cl (pointChain R x) ((singularComplex R
-   X).cycle_zero _)),?_⟩; erw [map_smul, augmentation_class, augmentation_generator]; exact
-   mul_one _)
+   = 0 at t
+   refine ⟨Paths.pathContraction R x c, ?_⟩
+   change boundary R 0 _ = c
+   erw [Paths.boundary_pathContraction, t, zero_smul, sub_zero]
+ intro r
+ refine ⟨r • (singularComplex R X).cl (pointChain R x) ((singularComplex R X).cycle_zero _), ?_⟩
+ erw [map_smul, augmentation_class, augmentation_generator]
+ exact mul_one _)
 end Homology
 namespace Paths
 variable (R : Type*) [CommRing R] {X : Type*} [TopologicalSpace X] {x y z : X}
@@ -121,8 +129,10 @@ lemma boundary_path_difference {p q : Path x y} (T : p.Homotopy q) :
    {1}) (by rintro t _ (h : _ = 1); subst_vars; exact T.target t) _ (of_generator (fun _ => rfl)))
  exact boundary_of_supported_point R x (Prism.preserves_support R T.toHomotopy (U :=
    {0}) (by rintro t _ (h : _ = 0); subst_vars; exact T.source t) _ (of_generator (fun _ => rfl)))
+/-- The start continuous map of type `C(↥I,↥I)`. -/
 def start : C(↥I,↥I) := ⟨fun t => ⟨(t : ℝ)/2, div_nonneg t.prop.1 (by norm_num),
   by linarith [t.prop.2]⟩, by fun_prop⟩
+/-- The stop continuous map of type `C(↥I,↥I)`. -/
 def stop : C(↥I,↥I) := ⟨fun t => ⟨((t : ℝ)+1)/2, by constructor <;> linarith [t.prop.1,
   t.prop.2]⟩, by fun_prop⟩
 variable (p : Path x y) (q : Path y z)
@@ -139,17 +149,27 @@ lemma boundary_interval_subdivision : generator intervalSimplex - generator
    = stop 0 from Subtype.ext (by simp [start, stop]), show stop 1
    = 1 from Subtype.ext (by norm_num [stop])]; abel
 lemma boundary_of_concatenation : pathChain R
-    (p.trans q)-pathChain R p - pathChain R q ∈ LinearMap.range (boundary R 1) := by
+    (p.trans q) - pathChain R p - pathChain R q ∈ LinearMap.range (boundary R 1) := by
  have s : (p.trans q).toContinuousMap.comp start = p.toContinuousMap := by
-   apply ContinuousMap.ext; intro t; change p.trans q (start t) = p t; rw [←
-     Path.extend_extends', Path.extend_trans_of_le_half p q (by change (t : ℝ)/2
-     ≤ 1/2; linarith [t.prop.2])]; convert p.extend_extends' t using 2; change 2*((t : ℝ)/2)
-     = _; ring
+   apply ContinuousMap.ext
+   intro t
+   change p.trans q (start t) = p t
+   have bound : (t : ℝ) / 2 ≤ 1 / 2 := by linarith [t.prop.2]
+   rw [← Path.extend_extends']
+   change (p.trans q).extend ((t : ℝ) / 2) = p t
+   rw [Path.extend_trans_of_le_half p q bound]
+   convert p.extend_extends' t using 2
+   ring
  have t : (p.trans q).toContinuousMap.comp stop = q.toContinuousMap := by
-   apply ContinuousMap.ext; intro t; change p.trans q (stop t) = q t; rw [←
-     Path.extend_extends', Path.extend_trans_of_half_le p q (by change 1/2 ≤ ((t
-     : ℝ)+1)/2; linarith [t.prop.1])]; convert q.extend_extends' t using 2; change 2*(((t
-     : ℝ)+1)/2)-1 = _; ring
+   apply ContinuousMap.ext
+   intro t
+   change p.trans q (stop t) = q t
+   have bound : 1 / 2 ≤ ((t : ℝ) + 1) / 2 := by linarith [t.prop.1]
+   rw [← Path.extend_extends']
+   change (p.trans q).extend (((t : ℝ) + 1) / 2) = q t
+   rw [Path.extend_trans_of_half_le p q bound]
+   convert q.extend_extends' t using 2
+   ring
  have h : pushforward R (p.trans q).toContinuousMap 1 (generator intervalSimplex - generator
    (start.comp intervalSimplex) - generator (stop.comp intervalSimplex)) ∈ LinearMap.range
    (boundary R 1) := (inducedMap R _).boundaries (show _ from boundary_interval_subdivision R);
@@ -161,10 +181,10 @@ lemma boundary_after_contraction_path : pathChain R p - pathContraction R z
     (boundary R 0 (pathChain R p))∈LinearMap.range (boundary R 1) := by
  let u := chosenPath z x; let v := chosenPath z y; have a := boundary_of_concatenation R u p;
    have H : (u.trans p).Homotopic v := Path.Homotopic.Quotient.eq.mp (Subsingleton.elim ..);
-   have h := boundary_path_difference R H.some; rw [boundary_pathChain, map_sub,
-   pathContraction_point, pathContraction_point]; exact Eq.mp (by congr 1; change pathChain R
-   _ - _ - (pathChain R _ - _ - _) = pathChain R _-(pathChain R v - pathChain R u); abel)
-   (Submodule.sub_mem _ h a)
+ have h := boundary_path_difference R H.some
+ rw [boundary_pathChain, map_sub, pathContraction_point, pathContraction_point]
+ convert Submodule.sub_mem _ h a using 1
+ abel
 -- binder z maybe implicit ok?
 lemma boundary_after_contraction (z : X) (x : Chains R X 1) : x - pathContraction R z
     (boundary R 0 x) ∈ LinearMap.range (boundary R 1) := by
@@ -172,9 +192,13 @@ lemma boundary_after_contraction (z : X) (x : Chains R X 1) : x - pathContractio
    X) R 1)).comap (LinearMap.id-(pathContraction R z).comp (boundary R 0))) ?_ x; intro f;
    obtain ⟨x, y, p, r⟩ := exists_pathChain R f; rw [r]; exact boundary_after_contraction_path _ _
 theorem vanishes_first : Subsingleton (Homology R X 1) := by
- erw [Homology, (singularComplex R X).void_iff]; intro c h; erw [ChainComplex.cycle_succ_iff] at
-   h; change boundary R 0 c = 0 at h; have a := boundary_after_contraction R
-   (Classical.arbitrary X) c; erw [h, map_zero, sub_zero] at a; exact a
+ erw [Homology, (singularComplex R X).void_iff]
+ intro c h
+ erw [ChainComplex.cycle_succ_iff] at h
+ change boundary R 0 c = 0 at h
+ have a := boundary_after_contraction R (Classical.arbitrary X) c
+ erw [h, map_zero, sub_zero] at a
+ exact a
 end Paths
 end
 end AlgebraicTopology.SingularChains

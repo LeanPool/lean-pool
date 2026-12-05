@@ -18,6 +18,7 @@ open Manifolds Filter Topology Set
 
 variable {I X : Type} {l : Filter I}
 
+/-- The regular slices subset of `(FilterLimit l × X)`. -/
 def regularSlices (s : Set (FilterLimit l × X)) : Set (FilterLimit l × X) :=
   s ∩ {p : FilterLimit l × X | p.1 ≠ .limitPoint}
 

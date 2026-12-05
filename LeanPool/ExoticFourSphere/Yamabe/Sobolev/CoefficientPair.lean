@@ -45,6 +45,7 @@ def lift (A B : E →L[ℝ] F) : E →L[ℝ] CoefficientPair F :=
 @[simp] theorem lift_apply (A B : E →L[ℝ] F) (x : E) :
     lift A B x = mk (A x) (B x) := by rfl
 
+/-- The swap continuous linear map of type `CoefficientPair E →L[ℝ] CoefficientPair E`. -/
 def swap : CoefficientPair E →L[ℝ] CoefficientPair E :=
   lift (WithLp.sndL 2 ℝ E E) (WithLp.fstL 2 ℝ E E)
 

@@ -22,6 +22,7 @@ open Function Set Topology TopologicalSpace Metric Filter
 open scoped TorusSubdivision InvarianceOfDomain.Point OnePoint
 noncomputable section
 
+/-- Data for height interval consisting of `a`, `z`, `lt_end`. -/
 @[ext] structure HeightInterval where
   /-- A of `HeightInterval`, of type `ℝ`. -/
   a : ℝ
@@ -171,6 +172,7 @@ end TorusChart
 
 variable {ι : Type} [Finite ι]
 
+/-- Data for disjoint tori consisting of `charts`, `inside`, `disjoint`. -/
 structure DisjointTori (ι : Type) where
   /-- Charts of `DisjointTori`, of type `ι → TorusChart`. -/
   charts : ι → TorusChart

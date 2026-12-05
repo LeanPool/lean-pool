@@ -38,6 +38,7 @@ variable {P H L : Type*}
   [NormedAddCommGroup H] [NormedSpace ℝ H]
   [NormedAddCommGroup L] [NormedSpace ℝ L]
 
+/-- The cone subset of `(ℝ × P × L)`. -/
 @[expose]
 public def cone (sol : P → H → Prop) (i : H →L[ℝ] L) : Set (ℝ × P × L) :=
   {z | ∃ (p : P) (u : H) (r a : ℝ), sol p u ∧ z = (r, r • p, a • i u)}

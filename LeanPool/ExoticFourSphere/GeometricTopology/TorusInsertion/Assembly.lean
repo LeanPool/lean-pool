@@ -25,6 +25,7 @@ open scoped CircleHomeomorphism
 
 variable {C : HandleSites} {δ ρ : ℝ} {s : ValidScales δ ρ} {f : angleMaps C}
 
+/-- Data for local replacements consisting of `localReplacements`, `markings`, `mark_eq_id`. -/
 structure LocalReplacements (s : ValidScales δ ρ) (f : angleMaps C) where
    /--
    Local replacements of `LocalReplacements`, of type `C.sites → TorusReplacement TorusFactor`.

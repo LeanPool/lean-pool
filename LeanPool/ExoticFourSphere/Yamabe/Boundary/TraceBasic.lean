@@ -195,6 +195,7 @@ lemma Trace.eval_map_hi (L : E →L[ℝ] F) (a : Trace m E) (x : T) :
     (Modes.map L a).eval x = L (a.eval x) :=
   congrFun (Modes.eval_map (Trace.bound m) L a) x
 
+/-- The prod l continuous linear map of type `(Trace m E × Trace m F) →L[ℝ] Trace m (E × F)`. -/
 def Trace.prodL : (Trace m E × Trace m F) →L[ℝ] Trace m (E × F) :=
   (Modes.map (ContinuousLinearMap.inl ℝ E F)).coprod
     (Modes.map (ContinuousLinearMap.inr ℝ E F))

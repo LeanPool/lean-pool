@@ -71,7 +71,7 @@ theorem fence {a b : ℝ} (hab : a ≤ b) {f w : ℝ → ℝ}
 Lie coordinates. The metric here need not be geodesic. -/
 theorem dist_le_int [IsIsometricSMul G G]
     {C : ℝ} (hC : 0 ≤ C)
-    (hlog : ∀ᶠ y in 𝓝 (1:G), dist y 1 ≤ C * ‖Lie.log G y‖)
+    (hlog : ∀ᶠ y in 𝓝 (1 : G), dist y 1 ≤ C * ‖Lie.log G y‖)
     {a b : ℝ} (hab : a ≤ b)
     {g : ℝ → G} (hg : SmoothOn 1 g (Icc a b))
     {w : ℝ → ℝ} (hw : ContinuousOn w (Icc a b))
@@ -89,7 +89,6 @@ theorem dist_le_int [IsIsometricSMul G G]
   have hder : HasDerivWithinAt L (Lie.logDerivativeWithin g (Icc a b) x 1) (Ioi x) x :=
     (deriv_log (hg x hxi)).mono_of_mem_nhdsWithin hm
   have h₁ := ((hasDerivWithinAt_iff_tendsto_slope' self_notMem_Ioi).mp hder).norm.const_mul C
-
   have h₂ : Tendsto (fun t => (g x)⁻¹ * g t) (𝓝[>] x) (𝓝 1) := by
     simpa only [inv_mul_cancel] using
       ((hg.continuousOn x hxi).mono_of_mem_nhdsWithin hm).tendsto.const_mul ((g x)⁻¹)
@@ -178,7 +177,7 @@ theorem leftDW_conj
 
 theorem dist_center_estimate
     {C : ℝ} (hC : 0 ≤ C)
-    (hlog : ∀ᶠ y in 𝓝 (1:GaugeGroup), dist y 1 ≤ C * ‖Lie.log GaugeGroup y‖)
+    (hlog : ∀ᶠ y in 𝓝 (1 : GaugeGroup), dist y 1 ≤ C * ‖Lie.log GaugeGroup y‖)
     (hAd : ∀ (g : GaugeGroup) ξ, ‖Lie.Ad GaugeGroup g ξ‖ = ‖ξ‖)
     {a b : ℝ} (hab : a < b)
     {A : Connection ℝ GaugeGroup} {u : ℝ → GaugeGroup} (hu : (1 : Bundle ℝ GaugeGroup).Parallel
@@ -308,7 +307,6 @@ theorem strip :
     have ht : (1 : Bundle ℝ GaugeGroup).SmoothBundleMapOn 1 ⊤ (fun r => holonomy A (g r)) S :=
       ha.smoothBundleMapOn_parallelTransport (γ := g) hs regularOn_one (hγ.of_le le_top) hm
     exact (smoothFrameOn_one.mp (smoothBundleMapOn_one_left.mp ht)).of_le le_top
-
   -- Use the parallel frame on the radial segment.
   have hm0 : MapsTo (fun r => (r,(0:ℝ))) S (S ×ˢ I) :=
     fun _ h => ⟨h,left_mem_Icc.mpr zero_le_one⟩

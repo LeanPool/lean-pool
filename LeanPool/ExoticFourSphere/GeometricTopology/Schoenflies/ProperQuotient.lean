@@ -24,6 +24,7 @@ quotient. Does NOT show Bing shrink criterion; use a full shrink proof for CH.
 namespace GeometricTopology.Schoenflies
 open Topology Filter Set Function TopologicalSpace Metric
 noncomputable section
+/-- Data for proper quotient consisting of `f`, `surjective`, `proper`, `injective_off`. -/
 structure ProperQuotient (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] (S : Set Y) where
  /-- F of `ProperQuotient`, of type `X → Y`. -/
  f : X → Y
@@ -62,6 +63,7 @@ theorem bijective_regularMap : Bijective c.regularMap := by
  intro y
  obtain ⟨x, e⟩ := c.surjective y.val
  exact ⟨⟨x, mem_preimage.mpr (e ▸ y.prop)⟩, Subtype.ext e⟩
+/-- The regular homeomorphism between the spaces in `c.regularSource ≃ₜ (Sᶜ:Set Y)`. -/
 def regularHomeomorph : c.regularSource ≃ₜ (Sᶜ:Set Y) :=
  (Equiv.ofBijective _ c.bijective_regularMap).toHomeomorphOfContinuousClosed
    c.proper_regularMap.continuous
@@ -72,6 +74,10 @@ lemma map_regularHomeomorph_symm (y : (Sᶜ : Set Y)) : c.f (c.regularHomeomorph
 end ProperQuotient
 
 -- plunging between chutes.
+/--
+Data for neighborhood embedding consisting of `h`, `openEmbedding`, `locally_id`,
+`avoids_other_fibers`.
+-/
 structure NeighborhoodEmbedding {Y : Type*} [TopologicalSpace Y] (S : Set Y) (a : Y) where
  /-- H of `NeighborhoodEmbedding`, of type `Y → Y`. -/
  h : Y → Y

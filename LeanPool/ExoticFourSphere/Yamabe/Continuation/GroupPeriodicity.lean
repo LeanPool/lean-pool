@@ -63,7 +63,7 @@ namespace LocalSection
 variable [IsTopologicalGroup E] {p} {U V : Opens (DiscreteCopy G)}
 
 def delta (L : LocalSection p U) {Y : Type} [TopologicalSpace Y]
-    (f : C(Y,baseSet U)) (g : C(Y,E)) (h : ∀ y, p (g y) = (f y).val) :
+    (f : C(Y, baseSet U)) (g : C(Y, E)) (h : ∀ y, p (g y) = (f y).val) :
     C(Y,p.ker) where
   toFun y := ⟨(L.s (f y))⁻¹ * g y, by
     change p _ = 1

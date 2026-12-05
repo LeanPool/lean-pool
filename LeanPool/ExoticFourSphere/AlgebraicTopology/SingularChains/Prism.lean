@@ -43,10 +43,13 @@ def timeSlice (t : I) (n) : SingularSimplex (I× DomainSimplex n) n :=
 def sliceChain (t : I) : prism.Chain R where
  x n := generator (timeSlice t n)
  -- type
- boundary_eq_alternatingPushforward n := by erw
-   [boundary_generator,prism.alternatingPushforward_apply R]; apply Finset.sum_congr rfl; intro
-   i w; exact DFunLike.congr_arg (LinearMap.lsmul R (Chains R (prism.X (n + 1)) n) ((-1:R)^i.val))
-   (pushforward_generator R (prism.j i) (timeSlice t n)).symm
+ boundary_eq_alternatingPushforward n := by
+   erw [boundary_generator, prism.alternatingPushforward_apply R]
+   apply Finset.sum_congr rfl
+   intro i w
+   exact DFunLike.congr_arg
+     (LinearMap.lsmul R (Chains R (prism.X (n + 1)) n) ((-1 : R) ^ i.val))
+     (pushforward_generator R (prism.j i) (timeSlice t n)).symm
 lemma augmentation_face (t : I) : Chains.augmentation R ((sliceChain R t).x 0) = 1 :=
     augmentation_generator R (timeSlice t 0)
 variable (T : ContinuousMap.Homotopy f g)
@@ -70,8 +73,9 @@ def prismHomotopy : ChainMap.Homotopy ((prismEvaluation T).chainMap (sliceChain 
       [augmentation_face, augmentation_face])
 include T in
 lemma homologyMap_eq (n) : (inducedMap R f).homologyMap n =
-    (inducedMap R g).homologyMap n := by rw [← map_zero R T,← map_one R T]; exact
-      ChainMap.homologous _ _ (prismHomotopy R T) n
+    (inducedMap R g).homologyMap n := by
+  rw [← map_zero R T, ← map_one R T]
+  exact ChainMap.homologous _ _ (prismHomotopy R T) n
 
 -- movement in pairs
 variable {U : Set X} {V : Set Y} (k : ∀ t : I, ∀ x ∈ U, T (t, x) ∈ V)
@@ -102,10 +106,12 @@ def relativeHomotopy : ChainMap.Homotopy (Rel.inducedRelativeMap R U V f p)
     (Rel.inducedRelativeMap R U V g q) where
  h n := (supportedIn R U n).mapQ (supportedIn R V (n + 1)) (prismOperator R T n)
    (preserves_support R T k n)
- zero x := by obtain ⟨x, rfl⟩ := (subcomplexOf R U).shortExact.sur _ x; change (supportedIn R V
-   0).mkQ (pushforward R f 0 x)-(supportedIn R V 0).mkQ (pushforward R g 0 x)
-   = (supportedIn R V 0).mkQ (boundary R 0 (prismOperator R T 0 x)); erw [← map_sub,
-   homotopy_eq_zero_degree R T]
+ zero x := by
+   obtain ⟨x, rfl⟩ := (subcomplexOf R U).shortExact.sur _ x
+   change (supportedIn R V 0).mkQ (pushforward R f 0 x) -
+     (supportedIn R V 0).mkQ (pushforward R g 0 x) =
+       (supportedIn R V 0).mkQ (boundary R 0 (prismOperator R T 0 x))
+   erw [← map_sub, homotopy_eq_zero_degree R T]
  suc n x := by
    obtain ⟨x, rfl⟩ := (subcomplexOf R U).shortExact.sur _ x; change (supportedIn R V (n + 1)).mkQ
      (pushforward R f (n + 1) x)-(supportedIn R V (n + 1)).mkQ (pushforward R g (n + 1) x)
@@ -120,7 +126,7 @@ theorem relativeHomologyMap_eq : (Rel.inducedRelativeMap R U V f p).homologyMap 
 end Prism
 namespace Homology
 /-- The induced linear map is `(inducedMap R f).homologyMap n`. -/
-abbrev inducedLinearMap (f : C(X,Y)) (n) : Homology R X n→ₗ[R] Homology R Y n :=
+abbrev inducedLinearMap (f : C(X, Y)) (n) : Homology R X n→ₗ[R] Homology R Y n :=
     (inducedMap R f).homologyMap n
 lemma m_comp (f : C(X, Y)) (g : C(Y, Z)) (n) : inducedLinearMap R (g.comp f) n =
     (inducedLinearMap R g n).comp
@@ -142,6 +148,7 @@ theorem via_inv (f : C(X, Y)) (g : C(Y, X)) (u : (g.comp f).Homotopic (.id X))
 lemma via_he (e : ContinuousMap.HomotopyEquiv X Y) : (inducedMap R e.toFun).IsQuasiIso :=
     via_inv R _ e.invFun e.left_inv e.right_inv
 -- name
+/-- The homeomorph linear equivalence `Homology R X n ≃ₗ[R] Homology R Y n`. -/
 def homeomorphEquiv (e : X ≃ₜ Y) (n) : Homology R X n ≃ₗ[R] Homology R Y n :=
   (inducedMap R e.toHomotopyEquiv.toFun).homologyEquiv (via_he R e.toHomotopyEquiv) n
 end Homology

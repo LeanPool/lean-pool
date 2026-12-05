@@ -35,12 +35,13 @@ lemma le_deck : coverComplex R U V ≤ subcomplexOf R (U ∪ V) :=
 lemma smallChains_eq_sup (n) : smallChains R U V n = supportedIn R U n⊔supportedIn R V n := rfl
 lemma smallChains_eq_carrier (n) : smallChains R U V n = carrier R
     (simplicesIn U n ∪ simplicesIn V n) := carrier_union.symm
-lemma preserves_subordinateChains (x : Chains R X n) (h : x ∈smallChains R U V n)
+lemma preserves_subordinateChains (x : Chains R X n) (h : x ∈ smallChains R U V n)
     (f : Chains R X n →ₗ[R] Chains R X m)
      (l : supportedIn R U n ≤ (supportedIn R U m).comap f) (r : supportedIn R V n
        ≤ (supportedIn R V m).comap f) : f x ∈ smallChains R U V m := by
  rw [smallChains_eq_sup] at h ⊢; obtain ⟨y, a, z, b, rfl⟩ := Submodule.mem_sup.mp h; exact
    Submodule.mem_sup.mpr ⟨f y, l a, f z, r b, (map_add ..).symm⟩
+/-- The eventually small construction in `Excision`, valued in `Submodule R (Chains R X n)`. -/
 def eventuallySmall (n) : Submodule R (Chains R X n) where
  carrier := {x| ∀ᶠ k in atTop, iterate R k n x ∈ smallChains R U V n}
  zero_mem' := by simp
@@ -50,13 +51,20 @@ def eventuallySmall (n) : Submodule R (Chains R X n) where
    exact Submodule.add_mem _ u v
  smul_mem' c _ a := by filter_upwards [a] with k u; rw [map_smul]; exact Submodule.smul_mem _ _ u
 variable {U V}
-lemma eventually_small (p : IsOpen U) (q : IsOpen V) (x) (h : x∈ chainsInUnion R U V n) :
-    ∀ᶠ k in atTop, iterate R k n x∈ smallChains R U V n := by
+lemma eventually_small (p : IsOpen U) (q : IsOpen V) (x) (h : x ∈ chainsInUnion R U V n) :
+    ∀ᶠ k in atTop, iterate R k n x ∈ smallChains R U V n := by
  refine carrier_le (M := eventuallySmall R U V n) ?_ h; intro t w
  let u (i : Bool) := t ⁻¹' cond i U V
- obtain ⟨δ, d, a⟩ := lebesgue_number_lemma_of_metric (c := u) isCompact_univ (fun i =>
-   by cases i; exact q.preimage t.continuous; exact p.preimage t.continuous) (fun z _ => by
-    rcases w z with h|h; exact mem_iUnion.mpr ⟨true, h⟩; exact mem_iUnion.mpr ⟨false, h⟩)
+ have openCover (i) : IsOpen (u i) := by
+   cases i
+   · exact q.preimage t.continuous
+   · exact p.preimage t.continuous
+ have covered : (univ : Set (DomainSimplex n)) ⊆ ⋃ i, u i := by
+   intro z hz
+   rcases w z with h | h
+   · exact mem_iUnion.mpr ⟨true, h⟩
+   · exact mem_iUnion.mpr ⟨false, h⟩
+ obtain ⟨δ, d, a⟩ := lebesgue_number_lemma_of_metric (c := u) isCompact_univ openCover covered
  change ∀ᶠ k in atTop, _∈_  -- change problem
  filter_upwards [((tendsto_pow_atTop_nhds_zero_of_lt_one (meshRatio_bounds n).1
    (meshRatio_bounds n).2).eventually (gt_mem_nhds d))] with k (h : meshRatio n ^ k < δ)
@@ -65,9 +73,12 @@ lemma eventually_small (p : IsOpen U) (q : IsOpen V) (x) (h : x∈ chainsInUnion
    pushforward_generator, ContinuousMap.comp_id]]
  refine carrier_le (M := (carrier R _).comap (pushforward R t n)) ?_ (iterate_diameter_bound R
    k); rintro f ⟨_, v⟩; obtain ⟨i, b⟩ := a (f (vertex 0)) (mem_univ _); change pushforward R t n
-   (generator f) ∈ carrier R _; rw [pushforward_generator]; apply of_generator; cases i; exact
-   Or.inr (fun s => b ((v s (vertex 0)).trans_lt h)); exact Or.inl (fun s =>
-   b ((v s (vertex 0)).trans_lt h))
+   (generator f) ∈ carrier R _
+ rw [pushforward_generator]
+ apply of_generator
+ cases i
+ · exact Or.inr (fun s => b ((v s (vertex 0)).trans_lt h))
+ · exact Or.inl (fun s => b ((v s (vertex 0)).trans_lt h))
 
 -- x modulo the overlap is represented by each subdivision. Keep corrections in U∪V.
 variable {R}

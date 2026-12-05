@@ -121,6 +121,7 @@ abbrev allDiskIndices (I : Type) (a : J → Finset circleMap) : Type := I ⊕ au
 
 variable {I : Type}
 
+/-- The active indices subset of `(allDiskIndices I a)`. -/
 def activeIndices (I : Type) (a : J → Finset circleMap) (L : Set J) : Set (allDiskIndices I a) :=
     {i|Sum.rec (motive:=fun _=>Prop) (fun _=>True) (fun u=>u.1∈L) i}
 

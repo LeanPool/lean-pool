@@ -77,6 +77,7 @@ lemma planeChartSource_bij {T : HandleSites} (b : z.compose '' T.sites = C.sites
   simp_rw[h]
 
 variable (C)
+/-- The surface over subset of `C.ambientSurface`. -/
 def surfaceOver (K : Set ℂ) : Set C.ambientSurface :=
     C.planeInclusion '' (K ∩ C.puncturedPlane) ∪ C.handles
 

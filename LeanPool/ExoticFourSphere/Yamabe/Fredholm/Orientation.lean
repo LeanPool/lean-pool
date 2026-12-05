@@ -39,24 +39,32 @@ namespace Yamabe.Fredholm
 
 open Module
 
-@[irreducible] private noncomputable def orient (V : Type*) [AddCommGroup V] :
-    Σ T : Type, Torsor ℤˣ T := ⟨ℤˣ, inferInstance⟩
+private structure OrientationSign (_ : Type*) where
+  sign : ℤˣ
 
 public section
 
 /-- Orientation sign torsor of a real vector space (intended for
 finite-dimensional spaces). -/
-def LinearOrientation (V : Type*) [AddCommGroup V] [Module ℝ V] : Type := (orient V).1
+def LinearOrientation (V : Type*) : Type := OrientationSign V
 
 @[no_expose]
-instance (V : Type*) [AddCommGroup V] [Module ℝ V] : Torsor ℤˣ (LinearOrientation V) :=
-  (orient V).2
+instance (V : Type*) : Torsor ℤˣ (LinearOrientation V) where
+  nonempty := ⟨(⟨1⟩ : OrientationSign V)⟩
+  smul g o := (⟨g * (o : OrientationSign V).sign⟩ : OrientationSign V)
+  one_smul o := congrArg OrientationSign.mk (one_mul (o : OrientationSign V).sign)
+  mul_smul g h o := congrArg OrientationSign.mk (mul_assoc g h (o : OrientationSign V).sign)
+  sdiv o p := (o : OrientationSign V).sign / (p : OrientationSign V).sign
+  sdiv_smul' o p :=
+    congrArg OrientationSign.mk
+      (div_mul_cancel (o : OrientationSign V).sign (p : OrientationSign V).sign)
+  smul_sdiv' g o := mul_div_cancel_right g (o : OrientationSign V).sign
 
 namespace LinearOrientation
 
 /-- A choice of orientation. For a zero-dimensional space, the
 orientation of the empty basis; otherwise not canonical. -/
-def pos (V : Type*) [AddCommGroup V] [Module ℝ V] : LinearOrientation V := Classical.arbitrary _
+def pos (V : Type*) : LinearOrientation V := Classical.arbitrary _
 
 end LinearOrientation
 end

@@ -66,11 +66,11 @@ lemma image (q : SmoothHomeomorph E) (u : MapsTo q U V) : MovableSet V (q o) (q 
  | peg w => rw [image_singleton]; exact peg (u w)
  | @tip A f P p t d c l T a =>
    rw [image_union, arcImage,←image_comp]; exact tip P p t a (c.shift q)
-     (fun _ d v => l d (q.homeomorph.injective.mem_set_image.mp v)) (fun D o j =>
-      by obtain ⟨F, r, s, k, b⟩ := T (q ⁻¹' D) (o.preimage q.homeomorph.continuous)
-        (image_subset_iff.mp j)
-         exact ⟨q ∘ F, q.homeomorph.continuous.comp_continuousOn r, u.comp s, fun _ h =>
-           congrArg q (k h), b⟩)
+     (fun _ d v => l d (q.homeomorph.injective.mem_set_image.mp v)) (fun D o j => by
+       obtain ⟨F, r, s, k, b⟩ :=
+         T (q ⁻¹' D) (o.preimage q.homeomorph.continuous) (image_subset_iff.mp j)
+       exact ⟨q ∘ F, q.homeomorph.continuous.comp_continuousOn r, u.comp s,
+         fun _ h => congrArg q (k h), b⟩)
 omit [FiniteDimensional ℝ E] [Nontrivial E] in
 lemma mono (u : U ⊆ V) : MovableSet V o A := by
  simpa [SmoothHomeomorph.identity] using (h.image (V := V) SmoothHomeomorph.identity (fun _ y =>

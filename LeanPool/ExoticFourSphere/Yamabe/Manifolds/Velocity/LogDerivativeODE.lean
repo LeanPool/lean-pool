@@ -34,6 +34,7 @@ open Lie
 
 variable (G : Type*) [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 
+/-- Data for solver consisting of `velocities`, `mem_nhds_zero`, `endpoint`, `smoothAt`. -/
 structure Solver where
   /-- Velocities of `Solver`, of type `Set C(I, Lie G)`. -/
   velocities : Set C(I, Lie G)

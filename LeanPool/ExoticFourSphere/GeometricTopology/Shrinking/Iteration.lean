@@ -38,6 +38,10 @@ lemma uniform_distance_bound (a : IsCompact A) (b : A.Nonempty) (v : DisjointNul
   have q := t.trans_le (min_le_left ..)
   exact infDist_le_infDist_add_dist.trans_lt (by linarith)
 
+/--
+Data for radial profile consisting of `profile`, `cont`, `mono`, `zero`, `eventually_constant`,
+`oscillation_bound`.
+-/
 structure RadialProfile (A : Set X) (C : Set (Set X)) (d r s : ℝ) where
   /-- Profile of `RadialProfile`, of type `ℝ → ℝ`. -/
   profile : ℝ → ℝ

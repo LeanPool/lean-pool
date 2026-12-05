@@ -136,6 +136,8 @@ lemma vectorLeviCivitaWithin_eq_iff {P : VectorBundle X V} (hi : (θ x).IsInvert
     simp only [Bundle.covariantDerivativeWithin, neg_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.flip_apply, ContinuousLinearMap.compL_apply, hi.inverse_apply_self,
       add_apply, VectorConnection.hom_apply, sub_apply, Pi.zero_apply, zero_apply]
+    rw [VectorConnection.hom_apply (θ.metric.leviCivitaWithin s) B x z (θ x)]
+    simp only [sub_apply, ContinuousLinearMap.comp_apply]
     abel
   constructor
   · intro e
@@ -348,9 +350,9 @@ lemma RegularWithin.leviCivitaWithin_eq_normed {x : E} {s : Set E} {θ : Solder 
   intro u v
   rw [tangentBundle_self, Bundle.push_one, Bundle.hom_one_one,
     Bundle.one_covariantDerivativeWithin, diffWithin_selfModel]
-  simp only [add_apply, ContinuousLinearMap.flip_apply, VectorConnection.hom_apply,
-    Connection.push, sub_apply,
-    ContinuousLinearMap.comp_apply]
+  simp only [add_apply, ContinuousLinearMap.flip_apply]
+  rw [VectorConnection.hom_apply _ _ x u (θ x), VectorConnection.hom_apply _ _ x v (θ x)]
+  simp only [Connection.push, sub_apply, ContinuousLinearMap.comp_apply]
   rw [← add_sub_assoc, ← add_sub_assoc, h u v, hθ.metric.leviCivitaWithin_symm hx hs]
 
 lemma RegularAt.leviCivita_parallel (hθ : P.SmoothSolderAt 1 θ x)

@@ -84,6 +84,7 @@ structure Scale (c C h : ℝ) (M : TangentialFrame) : Prop where
 /-- Step defined by `c / (8 * C)`. -/
 def step (c C : ℝ) : ℝ := c / (8 * C)
 
+/-- The box subset of `E4`. -/
 def box (c C h : ℝ) : Set E4 :=
   {w | ‖w‖ ≤ 10 * C ∧ ‖(channels w).1‖ ≤ c * h / 2}
 
@@ -149,7 +150,7 @@ private lemma period_eq {a b : ℝ} (he : (a : UnitAddCircle) = b)
     (hd : |a - b| < 1) : a = b := by
   rw [← sub_eq_zero, ← AddCircle.coe_sub, AddCircle.coe_eq_zero_iff] at he
   obtain ⟨n, h⟩ := he
-  simp at h
+  simp only [zsmul_eq_mul, mul_one] at h
   rw [← h] at hd
   have : |n| < 1 := by exact_mod_cast hd
   have : n = 0 := by rw [abs_lt] at this; omega
@@ -230,7 +231,11 @@ private lemma core_start (M : TangentialFrame) {r : ℝ} (hr : r ∈ Ico (0 : �
     rw [mem_ofPred, start_normal, abs_of_nonneg hr.1]
     exact hr.2
   rw [coreMap_val M htube, DiskBundle.val_ann _ _ ⟨hr.1, hr.2.le⟩]
-  simp [start, DiskBundle.markedPolar, DiskBundle.polar, Slope.nat]
+  simp only [
+    start, ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.symm_apply_apply,
+    QuotientAddGroup.mk_add, neg_add_rev, DiskBundle.markedPolar, DiskBundle.polar, Fin.isValue,
+    Matrix.cons_val_one, Matrix.cons_val_zero, Slope.nat, Matrix.cons_val, Prod.mk.injEq,
+    and_true]
   constructor
   · rw [mul_left_comm, ← Circle.coe_mul, ← AddCircle.toCircle_add,
       add_assoc, neg_add_cancel, add_zero]
@@ -393,7 +398,11 @@ theorem end_sweeps (p : Slope) :
     simp [endCover, endPre, straight, u, v, ex, ey, ez, short]
   · intro t
     apply val_inj
-    simp [endCover, endPre, straight, v]
+    simp only [
+      endCover, straight, sub_self, zero_smul, zero_add, Function.comp_apply, endPre,
+      Fin.isValue, Rn.smul_apply, E4.mk_apply, Nat.succ_eq_add_one, Nat.reduceAdd,
+      Matrix.cons_val_zero, mul_zero, Matrix.cons_val_one, QuotientAddGroup.mk_zero,
+      Matrix.cons_val, v]
     rw [DiskBundle.val_ann _ _ (by simp)]
     simp [DiskBundle.markedPolar, DiskBundle.polar, target, DiskBundle.val,
       DiskBundle.diskCoordinate, DiskBundle.core]

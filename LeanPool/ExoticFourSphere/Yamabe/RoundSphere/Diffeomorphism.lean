@@ -47,7 +47,7 @@ theorem diffeomorphicSphere_of_diffeomorphism [ChartedSpace Coord4 X] [Compatibl
 theorem exotic_of_not_spherical [Model X (Rn 4)] [Unparameterized X] [RegularModel X ⊤]
     [Boundaryless X] :
     Nonempty (X ≃ₜ Sphere4) → ¬DiffeomorphicSphere X →
-    ∃ _ : ChartedSpace Coord4 X, ExoticFourSphere X := by
+    ∃ _ : ChartedSpace Coord4 X, IsExoticSphere X := by
   intro h hs
   let c := (Rn.vec 4).toContinuousLinearEquiv
   let : ChartedSpace Coord4 X := charted X c

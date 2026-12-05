@@ -35,6 +35,7 @@ open Set Filter Topology TopologicalSpace Yamabe.Manifolds
 
 namespace Yamabe.Surgery
 
+/-- Data for star glue consisting of `K`, `closedK`, `Label`, `d`, `sub`, `closed`. -/
 structure StarGlue (Z : Type) [TopologicalSpace Z] where
   /-- K of `StarGlue`, of type `Set Z`. -/
   K : Set Z

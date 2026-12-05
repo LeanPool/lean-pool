@@ -82,6 +82,7 @@ lemma boundary_basis (x : Simplex X (n + 1)) : (chain k X).d (basis x) = ∑ i :
     (-1 : k) ^ (i : ℕ) • basis (x.comp (faceInclusion i)) := d_basis _
 
 variable {R : Type w} [AddCommGroup R] [Module k R]
+/-- The linear extension linear map of type `ChainGroup k X n →ₗ[k] R`. -/
 abbrev linearExtension (f : Simplex X n → R) : ChainGroup k X n →ₗ[k] R :=
     FaceSystem.linearExtension f
 lemma linearExtension_basis (f : Simplex X n → R) (x : Simplex X n) :

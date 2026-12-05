@@ -20,6 +20,7 @@ namespace ExoticFourSphere
 namespace Yamabe.TorusCap.Hexagonal
 open Manifolds
 
+/-- The frame l linear equivalence `(ℝ × (Fin 3 → ℝ)) ≃L[ℝ] E4`. -/
 def frameL : (ℝ × (Fin 3 → ℝ)) ≃L[ℝ] E4 :=
   let pairs := ContinuousLinearEquiv.prodCongr (ContinuousLinearEquiv.refl ℝ ℝ) hex
   let join : (ℝ × (Fin 3 → ℝ)) ≃L[ℝ] (Fin 4 → ℝ) :=

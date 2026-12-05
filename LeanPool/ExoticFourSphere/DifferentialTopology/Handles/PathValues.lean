@@ -22,6 +22,7 @@ variable {X Y : Type}
  [TopologicalSpace Y]
 variable {U : Set X} {G : Type} [Group G] {H : (timeParameter → X) → G}
 
+/-- The possible values of transport along paths to the specified endpoint. -/
 def transportValues (U : Set X) (H : (timeParameter → X) → G) (x y : X) : Set G :=
    {a| ∃ p : timeParameter → X, ContinuousInto p U ∧ p 0 = x ∧ p 1 = y ∧ H p = a}
 

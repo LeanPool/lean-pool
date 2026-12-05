@@ -144,8 +144,10 @@ lemma finite_right (p : FiniteHomology A) (q : FiniteHomology B) : FiniteHomolog
      exact Module.Finite.of_surjective _ s.surjective_degree_zero
    | succ n => exact finiteDimensional_of_exact s.exact_right (q.finite (n + 1)) (p.finite n)
  obtain ⟨a, H⟩ := eventually_atTop.mp p.eventually_vanishes
- filter_upwards [eventually_ge_atTop (a + 1), q.eventually_vanishes] with n e u; cases n with |
-   zero => omega | succ n => exact vanishes_middle s.exact_right u (H n (by omega))
+ filter_upwards [eventually_ge_atTop (a + 1), q.eventually_vanishes] with n e u
+ cases n with
+ | zero => omega
+ | succ n => exact vanishes_middle s.exact_right u (H n (by omega))
 
 lemma partialSum_shortExact (A' : FiniteHomology A) (B' : FiniteHomology B)
     (C' : FiniteHomology C) (n : ℕ) :

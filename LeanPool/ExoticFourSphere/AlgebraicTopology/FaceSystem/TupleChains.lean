@@ -36,6 +36,7 @@ namespace Tuple
 abbrev complex (k : Type u) [CommRing k] (X : Type v) := (Tuple X).chain k
 /-- Abbreviation for `basisVector x`. -/
 abbrev generator (x : Fin n → X) : (complex k X).M n := basisVector x
+/-- The linear extend linear map of type `(complex k X).M n →ₗ[k] W`. -/
 abbrev linearExtend (f : (Fin n → X) → W) : (complex k X).M n →ₗ[k] W :=
   FaceSystem.linearExtension f
 @[simp] lemma linearExtend_apply (f : (Fin n → X) → W) (x) : linearExtend (k :=
@@ -57,6 +58,7 @@ lemma push_comp (f : X → Y) (g : Y → Z) (x : (complex k X).M n) : (push g).f
 lemma push_id : push (k := k) (_root_.id (α := X)) = Hom.id _ := by
   apply Hom.ext; intro n; apply LinearMap.congr_fun (ext_tupleMap ?_); intro x; rw [push_axis]; rfl
 
+/-- The cone linear map of type `(complex k X).M n →ₗ[k] (complex k X).M (n + 1)`. -/
 def cone (p : X) : (complex k X).M n →ₗ[k] (complex k X).M (n + 1) :=
     linearExtend (fun a => generator (Fin.cons p a))
 lemma cone_on (p : X) (a : Fin n → X) : cone p (generator a) =

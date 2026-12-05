@@ -25,6 +25,7 @@ noncomputable section
 universe u
 variable (R : Type*) [CommRing R]
 
+/-- Data for chain complex consisting of `M`, `d`, `sq`. -/
 structure ChainComplex where
  /-- M of `ChainComplex`, of type `ℕ → Type u`. -/
  M : ℕ → Type u
@@ -88,6 +89,7 @@ end ChainComplex
 open ChainComplex
 variable {A B C : ChainComplex R}
 
+/-- Data for chain map consisting of `f`. -/
 @[ext] structure ChainMap (A B : ChainComplex R) where
  /-- F in the form `∀ n, A.M n →ₗ[R] B.M n`. -/
  f : ∀ n, A.M n →ₗ[R] B.M n
@@ -101,6 +103,7 @@ lemma cycles {n x} (h : x ∈ A.Z n) : f.f n x ∈ B.Z n := by
  | succ n => rw [B.cycle_succ_iff,← f.comm, (A.cycle_succ_iff ..).1 h, map_zero]
 lemma boundaries {n x} (h : x ∈ A.boundarySubmodule n) : f.f n x ∈ B.boundarySubmodule n := by
  obtain ⟨y, rfl⟩ := h; exact ⟨_, (f.comm ..).symm⟩
+/-- The homology map linear map of type `A.H n →ₗ[R] B.H n`. -/
 def homologyMap (n) : A.H n →ₗ[R] B.H n :=
    (A.boundariesInCycles n).mapQ (B.boundariesInCycles n) ((f.f n).restrict (p := A.Z n) (q :=
      B.Z n) (fun _ => f.cycles)) (fun _ => f.boundaries)
@@ -154,6 +157,7 @@ theorem quasi_of_bij (e : ∀ n, Bijective (f.f n)) : f.IsQuasiIso := by
  | zero => simp
  | succ n => rw [B.cycle_succ_iff, ← f.comm] at h; exact (e _).1 (h.trans (map_zero _).symm)
 
+/-- Data for homotopy consisting of `h`, `zero`, `suc`. -/
 structure Homotopy where
  /-- H in the form `∀ n, A.M n →ₗ[R] B.M (n+1)`. -/
  h : ∀ n, A.M n →ₗ[R] B.M (n + 1)

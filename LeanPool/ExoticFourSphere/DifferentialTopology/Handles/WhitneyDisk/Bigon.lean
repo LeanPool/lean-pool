@@ -54,6 +54,7 @@ lemma corner_mem_both_sheets (s) : cornerPoint s ∈ inFirstPlane bigonBoundary 
  simp [mem_inFirstPlane, cornerPoint, closedBigon, openBigon, bigonBoundary, OnUpperSheet,
    OnLowerSheet]
 
+/-- The push region subset of `complexTwoSpace`. -/
 def pushRegion (ε : ℝ) : Set complexTwoSpace :=
     {z| z.1.re^2 ≤ 1+ε ∧ z.1.im ∈ Icc (z.1.re^2-ε) (1 + 2*ε) ∧ ‖z.2‖ ≤ ε}
 

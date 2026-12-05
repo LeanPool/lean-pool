@@ -62,6 +62,7 @@ def constValue (f : M ≃ₜ M) : AmbientIsotopy M where
   continuous_forward := f.continuous.comp continuous_fst
   continuous_inverse := f.symm.continuous.comp continuous_fst
 
+/-- The cylinder homeomorphism between the spaces in `(M × I) ≃ₜ (M × I)`. -/
 def cylinderHomeomorph : (M × I) ≃ₜ (M × I) where
   toFun z := (p.move z.2 z.1, z.2)
   invFun z := ((p.move z.2).symm z.1, z.2)

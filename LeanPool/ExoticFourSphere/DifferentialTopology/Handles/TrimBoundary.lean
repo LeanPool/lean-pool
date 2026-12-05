@@ -19,6 +19,7 @@ noncomputable section
 namespace DifferentialTopology.Handles
 
 namespace HandleSites
+/-- The zero section over subset of `(C.ambientSurface × ℂ)`. -/
 def zeroSectionOver (C : HandleSites) (A : Set ℂ) : Set (C.ambientSurface × ℂ) :=
     C.surfaceOver A ×ˢ {0}
 end HandleSites

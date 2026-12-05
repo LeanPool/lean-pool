@@ -31,6 +31,7 @@ syntax (name := _root_.jet) &"jet" (ppSpace prio)? : attr
 /-- A rule to split at a function composition. -/
 syntax (name := _root_.jetSplit) &"jet_split" ppSpace ident ppSpace ident (ppSpace num)? : attr
 
+/-- Data for goal spec consisting of `fnIdx`, `arity`. -/
 structure GoalSpec where
   /-- Fn idx of `GoalSpec`, of type `Nat`. -/
   fnIdx : Nat
@@ -49,6 +50,7 @@ structure Key where
   arity : Nat := 0
   deriving Inhabited, BEq, Hashable
 
+/-- Data for rule consisting of `name`, `key`, `priority`. -/
 structure Rule where
   /-- Name of `Rule`, of type `Name`. -/
   name : Name
@@ -58,6 +60,7 @@ structure Rule where
   priority : Nat
   deriving Inhabited
 
+/-- Data for split rule consisting of `name`, `pred`, `innerIdx`, `outerIdx`, `outerPrefix`. -/
 structure SplitRule where
   /-- Name of `SplitRule`, of type `Name`. -/
   name : Name

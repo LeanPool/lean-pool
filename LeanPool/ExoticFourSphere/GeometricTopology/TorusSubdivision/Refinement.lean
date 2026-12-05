@@ -81,6 +81,7 @@ structure PlugTemplate (p : DisjointTori ι) (i : ι) where
   height_control (j : ι) : (Prod.snd '' (((p.charts j).solidImage ×ˢ (univ : Set ℝ)) ∩
     ((chart '' shape) \ ((p.charts i).solidImage ×ˢ interval.closedInterval)))).Finite
 
+/-- Data for interior ball consisting of `carrier`, `coordinateBall`, `subset_interior`. -/
 structure InteriorBall (p : AttachingRegion) where
   /-- Carrier of `InteriorBall`, of type `Set CompactifiedSpace`. -/
   carrier : Set CompactifiedSpace

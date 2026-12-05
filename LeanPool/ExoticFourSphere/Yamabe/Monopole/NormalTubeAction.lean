@@ -22,6 +22,7 @@ namespace Yamabe.Monopole.NormalTube.OrbitModel
 open Manifolds
 open scoped ContDiff
 
+/-- The action continuous linear map of type `CoveringGaugeGroup →* (Spinor →L[ℝ] Spinor)`. -/
 @[expose] def action : CoveringGaugeGroup →* (Spinor →L[ℝ] Spinor) where
   toFun g := (Spinor.gaugeLift0 g).toContinuousLinearMap
   map_one' := by rw [map_one]; rfl

@@ -88,6 +88,7 @@ lemma exists_disjoint_cuts [Finite I] (m : G.TerminalDisks d) (l : StageType) :
  exact ⟨_, _, y, e, x, u⟩
 
 variable (d)
+/-- The resolved support subset of `complexTwoSpace`. -/
 def resolvedSupport (T : G.Terminal → HandleSites) : Set complexTwoSpace :=
     G.support ∪⋃j, d j '' zeroSlice (T j).puncturedDisk
 variable {d} {r : ℝ} {g} {T : G.Terminal → HandleSites}
@@ -182,6 +183,7 @@ lemma embedded_puncturedDisk (m : G.TerminalDisks d) (j : G.Terminal) : DiffeoOn
  exact Prod.ext (Prod.mk.inj (s.surjectiveDifferential m (p := (j, x)) (q := (j, y)) a b w n)).2 rfl
 end CompatibleSurfaces
 
+/-- The base interiors subset of `complexTwoSpace`. -/
 def baseInteriors (d : G.Terminal → ambientSelfMap) (T : G.Terminal → HandleSites)
     (j : G.Terminal) : Set complexTwoSpace := d j '' zeroSlice ((T j).puncturedDisk\unitCircleSet)
 lemma norm_lt_one {z : ℂ} {j : G.Terminal} (w : z ∈ (T j).puncturedDisk\unitCircleSet) :‖z‖<1 :=

@@ -26,6 +26,7 @@ open TowerModel
 
 variable {r d : ℝ}
 
+/-- Data for radial change consisting of `increasingAt`, `pos`, `at_one`, `at_endpoint`. -/
 structure RadialChange (r d : ℝ) where
  /-- Homeomorph of `RadialChange`, of type `ℝ≃ₜℝ`. -/
  homeomorph:ℝ≃ₜℝ

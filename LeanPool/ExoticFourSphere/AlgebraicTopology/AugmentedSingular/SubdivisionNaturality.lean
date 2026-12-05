@@ -30,6 +30,7 @@ variable {n m : ℕ}
 
 section
 variable (y : ChainGroup k (Δ n) m)
+/-- The apply universal chain linear map of type `ChainGroup k X n →ₗ[k] ChainGroup k X m`. -/
 def applyUniversalChain : ChainGroup k X n →ₗ[k] ChainGroup k X m :=
     linearExtension (fun x => (mapChains x).f y)
 lemma universalChain_basis (x : Simplex X n) : applyUniversalChain y (basis x) =
@@ -52,8 +53,10 @@ def universalSubdivision (n) : ChainGroup k (Δ n) n :=
 def universalHomotopy (n) : ChainGroup k (Δ n) (n + 1) :=
     (standard n).realize.f ((tupleHomotopy (standard n)).l (Tuple.generator vertex))
 variable {k}
+/-- The subdivide linear map of type `ChainGroup k X n →ₗ[k] ChainGroup k X n`. -/
 def subdivide (n) : ChainGroup k X n →ₗ[k] ChainGroup k X n :=
     applyUniversalChain (universalSubdivision k n)
+/-- The homotopy map linear map of type `ChainGroup k X n →ₗ[k] ChainGroup k X (n + 1)`. -/
 def homotopyMap (n) : ChainGroup k X n →ₗ[k] ChainGroup k X (n + 1) :=
     applyUniversalChain (universalHomotopy k n)
 lemma subdivide_move (f : C(X, Y)) (x : ChainGroup k X n) : (mapChains f).f
@@ -151,8 +154,9 @@ def iteratedHomotopy : ∀ t, ChainHomotopy (Hom.id _) (iterateSubdivision (k :=
  | 0 => by rw [iterateSubdivision]; exact ⟨0, fun x => by rw [LinearMap.zero_apply, map_zero,
    sub_self], fun x => by rw [LinearMap.zero_apply, LinearMap.zero_apply, map_zero, add_zero,
    sub_self]⟩
- | t + 1 => (iteratedHomotopy t).trans (by rw [iterateSubdivision]; exact ChainHomotopy.pre (g :=
-   subdivisionMap) subdivisionHomotopy (iterateSubdivision t))
+ | t + 1 => (iteratedHomotopy t).trans (by
+     rw [iterateSubdivision]
+     exact ChainHomotopy.pre (g := subdivisionMap) subdivisionHomotopy (iterateSubdivision t))
 -- actually avoid use PreservesSubcomplex rewind via iterate ChainHomotopy in sub/rel algebra on
 -- homologyMap
 lemma identity_preserves (A : Subcomplex (chain k X)) : MapsInto A A (.id _) := fun _ => le_rfl

@@ -103,6 +103,10 @@ lemma ft_eigen (t) (u : FullTrace) (μ : ℝ) :
 def tr_modes : ModeDescription TangentialTrace.block :=
   ⟨_, TangentialTrace.coeTrace, TangentialTrace.inner_coeTrace, fun _ _ => rfl⟩
 
+/--
+The ft modes continuous linear map of type
+`ModeDescription (Modes.block : _ → FullTrace →L[ℝ] CoefficientPair BoundaryFiber)`.
+-/
 def ft_modes : ModeDescription (Modes.block : _ → FullTrace →L[ℝ] CoefficientPair BoundaryFiber) :=
   ⟨_, .refl .., fun _ _ => rfl, fun _ _ => rfl⟩
 

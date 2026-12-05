@@ -75,6 +75,7 @@ lemma AdmissibleAttachingMaps.exists_normalCollapse
  exact ((m.filter_mono (nhds_le_nhdsSet ⟨x, rfl⟩)).comp_tendsto (b x).smoothAt.continuousAt).trans
     ((b x).leftInverseNear.fun_comp (p.stereographic ∘ Prod.snd))
 
+/-- The degree hom linear map of type `reducedH₂ M →ₗ[ℤ] ℤ`. -/
 def degreeHom (d : M → twoSphere) : reducedH₂ M →ₗ[ℤ] ℤ :=
     sphereHomologyEquiv.toLinearMap.comp (inducedMapH₂ d)
 

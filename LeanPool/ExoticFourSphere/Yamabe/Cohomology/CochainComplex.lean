@@ -29,6 +29,10 @@ namespace Yamabe.Cohomology.AlexanderSpanier
 
 universe u v w
 
+/--
+Data for rational complex consisting of `carrier`, `p`, `d`, `project_comp`, `d_comp_d`,
+`d_project`.
+-/
 public structure RationalComplex where
   /-- Carrier of `RationalComplex`, of type `Type u`. -/
   carrier : Type u
@@ -58,6 +62,10 @@ attribute [simp] RationalComplex.d_comp_d
 
 end
 
+/--
+Data for cohomology model consisting of `T`, `cl`, `representative`, `closed_rep`, `class_rep`,
+`ker`.
+-/
 public structure CohomologyModel (X : RationalComplex.{u}) where
   /-- T of `CohomologyModel`, of type `Type u`. -/
   T : Type u

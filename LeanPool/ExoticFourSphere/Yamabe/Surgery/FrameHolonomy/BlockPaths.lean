@@ -144,8 +144,8 @@ constraint for points in the side with the right Klein coordinates. -/
 private theorem radial_hex (b : Bool) (d e : Set Pants) (v : ℝ × ℝ)
     (hd : d ⊆ core ∩ side b)
     (hv : v ∈ hex) (hv' : ∀ i, q i v < 1)
-    (ha : ∀ x ∈ d, ∀ t ∈ Ioc (0:ℝ) 1, ∀ y ∈ interior core ∩ side b,
-      (∀ i, q i y.coordinate = (1 - t)*q i x.coordinate + t*q i v) → y ∈ e) :
+    (ha : ∀ x ∈ d, ∀ t ∈ Ioc (0 : ℝ) 1, ∀ y ∈ interior core ∩ side b,
+      (∀ i, q i y.coordinate = (1 - t) * q i x.coordinate + t * q i v) → y ∈ e) :
     Radial d e := by
   let f (z : I × Pants) := (1 - (z.1 : ℝ)) • z.2.coordinate + (z.1 : ℝ) • v
   have hc : Continuous f := by
@@ -329,7 +329,7 @@ theorem hat_front (n : ℤ) (t : ℝ) (h : Bool → G) (ht : t ∈ band n false)
   have hp : page t = false := by simpa [page, hc] using ht.2
   simp [hat, hc, hp, factor]
 
-theorem hat_front_zero (t : ℝ) (h : Bool → G) (ht : |t| ≤ 1/4) :
+theorem hat_front_zero (t : ℝ) (h : Bool → G) (ht : |t| ≤ 1 / 4) :
     hat r i t h = h false := by
   have ht' : t ∈ band 0 false := by simpa [band] using abs_le.mp ht
   simpa using hat_front r i 0 t h ht'
@@ -338,8 +338,8 @@ theorem hat_front_zero (t : ℝ) (h : Bool → G) (ht : |t| ≤ 1/4) :
 jumps at the two possible overlap endpoints are correct. -/
 theorem hat_band (n : ℤ) (b : Bool) (t : ℝ) (h : Bool → G)
     (ht : t ∈ band n b)
-    (hp : t = n + 1/4 → h false = r (i + 1) * h true)
-    (hm : t = n + 3/4 → h false = r (i - 1) * h true) :
+    (hp : t = n + 1 / 4 → h false = r (i + 1) * h true)
+    (hm : t = n + 3 / 4 → h false = r (i - 1) * h true) :
     hat r i t h = factor r i n b * h b := by
   cases b
   · rw [hat_front r i _ _ _ ht]
@@ -458,7 +458,7 @@ theorem page_side (i : Fin 3) {x : ℝ × ℝ} (hx : x ∈ ribbon) :
   band_side i hx (page_band _)
 
 theorem side_front (i : Fin 3) {x : ℝ × ℝ} (hx : x ∈ ribbon)
-    (ha : |raw i x| ≤ 1/4) : cuffL i x ∈ side false := by
+    (ha : |raw i x| ≤ 1 / 4) : cuffL i x ∈ side false := by
   apply band_side i hx (n := 0)
   simpa [band] using abs_le.mp ha
 
@@ -733,16 +733,16 @@ theorem cornerSection_period (i j : Fin 3) (p a q b : ℝ) (m n : ℤ) :
   rw [cornerSection, cuffL_add, raw_add, hat_add, ← cornerSection, mul_assoc]
   rw [C.cornerSection_alt, cuffL_add, raw_add, hat_add, ← C.cornerSection_alt]
 
-theorem cornerSection_firstSection (i j : Fin 3) (x y : ℝ × ℝ) (h : |raw j y| ≤ 1/4) :
+theorem cornerSection_firstSection (i j : Fin 3) (x y : ℝ × ℝ) (h : |raw j y| ≤ 1 / 4) :
     C.cornerSection i j x y = C.firstSection i false x (cuffL j y) := by
   rw [C.cornerSection_alt, hat_front_zero _ _ _ _ h]
 
-theorem cornerSection_secondSection (i j : Fin 3) (x y : ℝ × ℝ) (h : |raw i x| ≤ 1/4) :
+theorem cornerSection_secondSection (i j : Fin 3) (x y : ℝ × ℝ) (h : |raw i x| ≤ 1 / 4) :
     C.cornerSection i j x y = C.secondSection j false (cuffL i x) y :=
   hat_front_zero _ _ _ _ h
 
 theorem prescribe_secondSection (hB : BetweenCoreProducts B) (hA : Flat A B)
-    (j : Fin 3) (a : Bool) (x : Pants) (y : ℝ × ℝ) (hy : |raw j y| ≤ 1/4) (g : G) :
+    (j : Fin 3) (a : Bool) (x : Pants) (y : ℝ × ℝ) (hy : |raw j y| ≤ 1 / 4) (g : G) :
     ∃ C : HorizontalSection B A, C.secondSection j a x y = g := by
   obtain ⟨C, hC⟩ := prescribe hB hA a false (x, cuffL j y) g
   refine ⟨C, ?_⟩

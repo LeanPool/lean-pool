@@ -31,6 +31,7 @@ private def actE (g : GaugeGroup) : TangentialFiber ≃L[ℝ] TangentialFiber :=
     (by intro w; rw [← actL_mul]; simp [actL_one])
     (by intro w; rw [← actL_mul]; simp [actL_one])
 
+/-- The uniform act linear equivalence `GaugeGroup →G (TangentialFiber ≃L[ℝ] TangentialFiber)`. -/
 def uniformAct : GaugeGroup →G (TangentialFiber ≃L[ℝ] TangentialFiber) where
   toFun := actE
   map_one' := ContinuousLinearEquiv.ext (funext actL_one)

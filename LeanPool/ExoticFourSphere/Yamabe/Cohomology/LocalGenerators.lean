@@ -222,7 +222,7 @@ lemma LocalGenerator.closed (ha : t.LocalGenerator x a) : (cochainComplex X).d a
 
 /-- Every positive chart gives a local generator. -/
 lemma exists_localGenerator_chart {o : LinearOrientation E} {f : X → E} (hp : t.positive o f x)
-    (hx : x ∈ U) {c : C(U,E)} (hc : ∀ z, c z = f z.val) (ec : IsOpenEmbedding c) :
+    (hx : x ∈ U) {c : C(U, E)} (hc : ∀ z, c z = f z.val) (ec : IsOpenEmbedding c) :
     ∃ a, t.LocalGenerator x a ∧ cochainComplex.pull (incl U) a = cochainComplex.pull c (thom o
       (f x)) := by
   let b := cochainComplex.pull c (thom o (f x))
@@ -276,7 +276,7 @@ private lemma finite_add (τ : cochainComplex X →ₗ[ℚ] ℚ) (s : Finset X) 
       have hn : GermEq y b 0 := notMem_supp.mp fun hyb => hyx (hb hyb)
       simpa only [sub_zero] using hec.sub hn
 
-lemma IsTrace.signed (ht : t.IsTrace τ) (f : C(X,E)) (o : LinearOrientation E) (y : E) (sgn : X
+lemma IsTrace.signed (ht : t.IsTrace τ) (f : C(X, E)) (o : LinearOrientation E) (y : E) (sgn : X
   → ℤˣ)
     (hf : (f ⁻¹' {y}).Finite)
     (hsign : ∀ x, f x = y → t.positive (sgn x • o) f x) :
@@ -302,6 +302,7 @@ section Restrict
 
 variable {V : Opens X}
 
+/-- The incl to continuous map of type `C(V,U)`. -/
 @[expose] def inclTo (h : V ≤ U) : C(V,U) :=
   ⟨_, (Opens.isOpenEmbedding_of_le h).continuous⟩
 
@@ -477,7 +478,7 @@ private lemma transfer {a : cochainComplex X} (ha : a ∈ (Ac.spread X).subspace
   rw [cochainComplex.d_push (incl_open _) (hp.closed _), e, push_pull ha.2]
 
 lemma fundamental_of_chart {f : X → E} {o : LinearOrientation E}
-    {c : C(U,E)} (hc : ∀ z, c z = f z.val) (ec : IsOpenEmbedding c)
+    {c : C(U, E)} (hc : ∀ z, c z = f z.val) (ec : IsOpenEmbedding c)
     (hp : ∀ x ∈ U, t.positive o f x)
     (gen : ∀ (x : U) (a : cochainComplex U), IsCompact (supp a) → (cochainComplex U).d a = 0 →
       ∃! q : ℚ, ∃ b : cochainComplex U, IsCompact (supp b) ∧

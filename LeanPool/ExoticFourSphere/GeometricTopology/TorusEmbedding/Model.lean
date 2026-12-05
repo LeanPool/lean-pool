@@ -64,6 +64,7 @@ lemma solidTorus_test (x : UnitCircle) (v : ℂ) (r : ℝ) : torusPoint x v ∈ 
 lemma hand_angle (r : ℝ) (x : UnitCircle) : ‖r • circleCoord x‖ = |r|
   := by rw [norm_smul, Real.norm_eq_abs, circleCoord_norm, mul_one]
 
+/-- Data for torus parametrization consisting of `f`, `smooth_embedding`. -/
 @[ext] structure TorusParametrization where
  /-- F of `TorusParametrization`, of type `ComplexPlanePair → ComplexPlanePair`. -/
  f : ComplexPlanePair → ComplexPlanePair

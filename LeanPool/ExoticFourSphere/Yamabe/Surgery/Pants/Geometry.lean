@@ -41,11 +41,20 @@ public def frame : (Fin 2 → ℝ) →L[ℝ] B := Density.append Density.realFra
 public theorem frame_unit : Density.UnitFrame volume frame :=
   Density.UnitFrame.real.append Density.UnitFrame.real
 
-public class VolumeFormula : Prop where
-  cov (f : B → Pants) (s : Set B) (hs : IsOpen s)
-      (hf : ∀ x ∈ s, SmoothAt ⊤ f x) (hi : InjOn f s) :
-    ChangeOfVariables volume metric.volumeMeasure f s (fun x => metric.density 2 (f x) (diff f x
-      ∘L frame))
+/-- Riemannian change of variables for an injective smooth chart in the pair of pants. -/
+public theorem volumeFormula (f : B → Pants) (s : Set B) (hs : IsOpen s)
+    (hf : ∀ x ∈ s, SmoothAt ⊤ f x) (hi : InjOn f s) :
+    ChangeOfVariables volume metric.volumeMeasure f s
+      (fun x => metric.density 2 (f x) (diff f x ∘L frame)) := by
+  have ud := uniqueDiffOnLeaves_of_isOpen hs
+  have hm : metric.SmoothMetricOn ⊤ (f '' s) := metric_good.smoothFiberMetricOn
+  refine (Riemannian.cov_unitFrame frame_unit.finrank ud hs.measurableSet
+    (fun x hx => ((hf x hx).of_le le_top).smoothWithin) hi frame_unit hm).congr_weight ?_
+  intro x hx
+  dsimp only
+  rw [diffWithin_of_mem _ (hs.mem_nhds hx)]
+  rfl
+
 
 private theorem den_frame (y : Pants) (L : B →L[ℝ] B) :
     metric.density 2 y (L ∘L frame) = |area y ![L (1,0), L (0,1)]| := by
@@ -54,11 +63,9 @@ private theorem den_frame (y : Pants) (L : B →L[ℝ] B) :
     fin_cases i <;> rfl
   rw [den_area, h]
 
-variable [VolumeFormula]
-
 private theorem cov_panel (b) :
     ChangeOfVariables volume metric.volumeMeasure (panel b) W (fun x => T x ^ 3 / √3) := by
-  refine (VolumeFormula.cov _ _ isOpen_W (fun x => smoothAt_panel b) (injOn_panel
+  refine (volumeFormula _ _ isOpen_W (fun x => smoothAt_panel b) (injOn_panel
     b)).congr_weight ?_
   intro x hx
   have := T_pos (W_subset_D hx)
@@ -123,7 +130,7 @@ private theorem cov_cuffL (i) {s : Set B} (hs : MeasurableSet s)
   obtain ⟨t,ht,ho,hxt⟩ := mem_nhds_iff.mp h
   have hleft : LeftInvOn k (cuffL i) t := fun _ hy => (ht hy).1
   have hf : ∀ y ∈ t, FermiChart (cuffL i) y := fun y hy => cuffL_fermiChart i (ht hy).2
-  have hc' := VolumeFormula.cov _ _ ho (fun y hy => (hf y hy).la.smoothAt) hleft.injOn
+  have hc' := volumeFormula _ _ ho (fun y hy => (hf y hy).la.smoothAt) hleft.injOn
   refine ⟨s ∩ t, inter_subset_left,
     inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds (ho.mem_nhds hxt)),
     ChangeOfVariables.mono (hc'.congr_weight ?_) inter_subset_right (hs.inter ho.measurableSet)⟩
@@ -180,17 +187,6 @@ general Riemannian volume integration theorem with a product unit frame.
 
 namespace Yamabe.Surgery.Pants.MetricGeometry
 open Manifolds
-
-local instance : VolumeFormula where
-  cov f s hs hf hi := by
-    have ud := uniqueDiffOnLeaves_of_isOpen hs
-    have hm : metric.SmoothMetricOn ⊤ (f '' s) := metric_good.smoothFiberMetricOn
-    refine (Riemannian.cov_unitFrame frame_unit.finrank ud hs.measurableSet
-      (fun x hx => ((hf x hx).of_le le_top).smoothWithin) hi frame_unit hm).congr_weight ?_
-    intro x hx
-    dsimp only
-    rw [diffWithin_of_mem _ (hs.mem_nhds hx)]
-    rfl
 
 public instance geometry : Geometry where
   panelMetric := panelMetric

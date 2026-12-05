@@ -67,6 +67,7 @@ lemma bijective_toStalk (x : X) : Bijective (toLocalHomology R (n := n) x) := by
    (RelativeChains.restrict_primitive (subset_univ _) a) ((cycle_iff_relative_boundary_zero _
    _).1 h)).1 e; refine ⟨t, (zero_primitive_iff R).1 a,?_⟩; change quotientMap R {x} (n + 1)
    t - quotientMap R {x} _ y ∈ _; erw [← map_sub]; exact d
+/-- The orientation linear equivalence `Homology R X (n + 1) ≃ₗ[R] R`. -/
 def orientation (x : X) : Homology R X (n + 1) ≃ₗ[R] R :=
     (LinearEquiv.ofBijective (toLocalHomology R x) (bijective_toStalk R H x)).trans
       (HomologyAt.rank_one_top R H x).some

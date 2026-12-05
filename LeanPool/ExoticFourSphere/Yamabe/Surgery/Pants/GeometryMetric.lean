@@ -199,8 +199,14 @@ private def reang (b : Bool) (t : ℝ) (x : B) : B :=
 
 private theorem localDiffeomorphismAt_reang (b t) (x : B) : LocalDiffeomorphismAt ⊤
     (reang b t) x := by
-  have hs (s) (y : B) : SmoothAt ⊤ (reang b s) y :=
-    SmoothAt.of_contDiff (by unfold reang; cases b <;> simp <;> fun_prop)
+  have hs (s) (y : B) : SmoothAt ⊤ (reang b s) y := by
+    apply SmoothAt.of_contDiff
+    unfold reang
+    cases b
+    · simp only [Bool.false_eq_true, ↓reduceIte]
+      fun_prop
+    · simp only [↓reduceIte]
+      fun_prop
   refine ⟨reang b (if b then t else -t), hs t x, hs _ _, Eventually.of_forall fun y => ?_,
     Eventually.of_forall fun y => ?_⟩ <;> cases b <;> simp [reang]
 

@@ -125,6 +125,7 @@ theorem bijective_dLie_diag : Function.Bijective (diag ∅).dLie := by
     rcases hx with ⟨t,ht⟩
     exact ⟨t,Subtype.ext ((coe_dLie_diag _ t).trans ht)⟩
 
+/-- The diag lie linear equivalence `TorusAngles ≃L[ℝ] CentralizerAlgebra ∅`. -/
 @[no_expose] def diagLieEquiv : TorusAngles ≃L[ℝ] CentralizerAlgebra ∅ :=
   (LinearEquiv.ofBijective (diag ∅).dLie.toLinearMap bijective_dLie_diag).toContinuousLinearEquiv
 

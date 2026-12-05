@@ -59,6 +59,7 @@ lemma det_pos (R : SO4) : 0 < (val R).toLinearMap.det := by rw [det]; exact one_
 
 @[ext] lemma ext {R S : SO4} (h : val R = val S) : R = S := val_injective h
 
+/-- The mat continuous linear map of type `SO4 →* (E4 →L[ℝ] E4)`. -/
 def mat : SO4 →* (E4 →L[ℝ] E4) where
   toFun R := (val R).toContinuousLinearEquiv.toContinuousLinearMap
   map_one' := rfl

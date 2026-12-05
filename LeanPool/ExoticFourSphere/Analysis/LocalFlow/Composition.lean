@@ -23,6 +23,7 @@ variable {X E F : Type*} [TopologicalSpace X] [CompactSpace X]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- The pointwise apply continuous linear map of type `C(X, E) →L[ℝ] C(X, F)`. -/
 def pointwiseApply (L : C(X, E →L[ℝ] F)) : C(X, E) →L[ℝ] C(X, F) :=
   let A : C(X, E) →ₗ[ℝ] C(X, F) := {
     toFun p := ⟨fun x => L x (p x), by fun_prop⟩
@@ -33,6 +34,10 @@ def pointwiseApply (L : C(X, E →L[ℝ] F)) : C(X, E) →L[ℝ] C(X, F) :=
       _ ≤ ‖L x‖ * ‖p x‖ := ContinuousLinearMap.le_opNorm ..
       _ ≤ _ := by gcongr; exacts [L.norm_coe_le_norm x, p.norm_coe_le_norm x]))
 
+/--
+The pointwise apply l continuous linear map of type
+`C(X, E →L[ℝ] F) →L[ℝ] (C(X, E) →L[ℝ] C(X, F))`.
+-/
 def pointwiseApplyL : C(X, E →L[ℝ] F) →L[ℝ] (C(X, E) →L[ℝ] C(X, F)) :=
   let f : C(X, E →L[ℝ] F) →ₗ[ℝ] (C(X, E) →L[ℝ] C(X, F)) := {
     toFun := pointwiseApply

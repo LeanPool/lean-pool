@@ -265,7 +265,7 @@ omit [FiniteDimensional ℝ S] [FiniteDimensional ℝ T] in
 /-- Lichnerowicz contraction for spin curvature. Applies also in a larger
 structure group: take just the spin part of its Lie action as w.
 No equivariance hypothesis on w is needed here. -/
-theorem lichnerowicz (ho : ∀ k e f, ⟪rot k e, rot k f⟫ = ⟪e,f⟫)
+theorem lichnerowicz (ho : ∀ k e f, ⟪rot k e, rot k f⟫ = ⟪e, f⟫)
     (hc : Clifford σ ς) (hc' : Clifford ς σ)
     (hx : x ∈ s) (hs : UniqueDiffOnLeaves s) (hP : P.RegularWithin 2 s x)
     (hθ : Solder.RegularWithin (P.push rot) 2 θ s x)

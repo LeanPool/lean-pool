@@ -327,7 +327,7 @@ public theorem augmented (t : ℝ) :
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
-public theorem early {t : ℝ} (ht : t ≤ 1 /4) :
+public theorem early {t : ℝ} (ht : t ≤ 1 / 4) :
     k.out t = k.geometry t := by
   have hy : yaw t ≤ 0 := yaw_nonpos (ht.trans (by norm_num))
   apply base_ext

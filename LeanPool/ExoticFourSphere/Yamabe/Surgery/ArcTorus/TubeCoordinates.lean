@@ -102,13 +102,13 @@ private theorem toTubeCoordinates_turn (b : Bool) {x y : ChartDomain}
     · exact h2
     · simpa only [toTubeCoordinates, AddCircle.coe_sub, sub_right_inj] using h2
 
-private theorem mem_turn {r x : ℝ} (hr : r < 1/4) (hx : |x| ≤ 1/4 + r) :
+private theorem mem_turn {r x : ℝ} (hr : r < 1 / 4) (hx : |x| ≤ 1 / 4 + r) :
     x ∈ fundamentalInterval := by
   rw [abs_le] at hx
   constructor <;> linarith
 
-theorem toTubeCoordinates_same {r : ℝ} (hr : r < 1/4) (b : Bool) {x y : ChartDomain}
-    (hx : |x.1.2| ≤ 1/4 + r) (hy : |y.1.2| ≤ 1/4 + r)
+theorem toTubeCoordinates_same {r : ℝ} (hr : r < 1 / 4) (b : Bool) {x y : ChartDomain}
+    (hx : |x.1.2| ≤ 1 / 4 + r) (hy : |y.1.2| ≤ 1 / 4 + r)
     (he : toTubeCoordinates b x = toTubeCoordinates b y) : x = y :=
   toTubeCoordinates_turn b (mem_turn hr hx) (mem_turn hr hy) he
 
@@ -121,8 +121,8 @@ private theorem exists_mirror (x : ℝ × ℝ) (hx : x.2 ∈ fundamentalInterval
   · exact ⟨true, by change -(1/2) ≤ 2 * (1/4) - x.2; linarith,
       by change 2 * (1/4) - x.2 < -(1/2)+1; linarith⟩
 
-theorem toTubeCoordinates_diff {r : ℝ} (hr : r < 1/4) {x y : ChartDomain}
-    (hx : |x.1.2| ≤ 1/4 + r) (hy : |y.1.2| ≤ 1/4 + r)
+theorem toTubeCoordinates_diff {r : ℝ} (hr : r < 1 / 4) {x y : ChartDomain}
+    (hx : |x.1.2| ≤ 1 / 4 + r) (hy : |y.1.2| ≤ 1 / 4 + r)
     (he : toTubeCoordinates false x = toTubeCoordinates true y) :
     ∃ i, y = (mirror i x.1, x.2) ∧ |x.1.2 - edgeEndpoint i| ≤ r := by
   obtain ⟨i, hi⟩ := exists_mirror x.1 (mem_turn hr hx)

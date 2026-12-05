@@ -46,8 +46,13 @@ variable {P : VectorBundle X V} {Q : VectorBundle X W} {A : VectorConnection X V
 theorem covariantDerivativeWithin_of_cle (z : E) :
     (P.hom Q).covariantDerivativeWithin (A.hom B) (fun y => (u y).toContinuousLinearMap) s x z =
       (B x - P.transportWithin Q u A s x) z ∘L (u x).toContinuousLinearMap := by
-  ext
-  simp [transportWithin, covariantDerivativeWithin, VectorConnection.hom_apply]
+  ext w
+  simp only [transportWithin, covariantDerivativeWithin, sub_apply, add_apply, neg_apply,
+    ContinuousLinearMap.sub_comp, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearEquiv.coe_coe, ContinuousLinearMap.flip_apply]
+  rw [VectorConnection.hom_apply A B x z (u x).toContinuousLinearMap,
+    VectorConnection.hom_apply A 0 x z (u x).toContinuousLinearMap]
+  simp
   abel
 
 theorem transportWithin_eq_iff :

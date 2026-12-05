@@ -96,7 +96,8 @@ lemma exists_local [RegularModel X 1] (hg : g.SmoothMetricWithin n s x) (ho : o.
       ((RegularModel.isOpen 1 x).mem_nhds (RegularModel.mem 1 x))] with y hy hoy hyc
     have hr : LinearOrientation.Pos (o y) (o x) ((tangentBundle X).frame x
       y).symm.toContinuousLinearMap :=
-      ⟨((tangentBundle X).frame x y).symm.bijective, by rw [coe_tangentBundle_frame_symm hyc];
+      ⟨((tangentBundle X).frame x y).symm.bijective, by
+        rw [coe_tangentBundle_frame_symm hyc]
         exact hoy⟩
     rw [Solder.orient_eq_iff]
     exact (LinearOrientation.Pos.of_comp_right hy hr.symm).cmap_eq

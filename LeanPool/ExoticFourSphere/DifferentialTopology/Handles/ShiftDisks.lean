@@ -47,6 +47,7 @@ open _root_.ExoticFourSphere.DifferentialTopology.Handles.HeightTranslation
 variable {V W C : Set complexTwoSpace} {a b : Collar V} {χ : thickenedTorus →
   complexTwoSpace} {δ r η θ : ℝ}
 
+/-- The outer strip subset of `thickenedTorus`. -/
 def outerStrip (r δ : ℝ) : Set thickenedTorus :=
     TorusFactor.second.radialCylinder '' cylinderOver (Icc r δ)
 lemma outerCylinder_eq : outerCylinder χ r δ = χ '' outerStrip r δ := by rw[outerCylinder,

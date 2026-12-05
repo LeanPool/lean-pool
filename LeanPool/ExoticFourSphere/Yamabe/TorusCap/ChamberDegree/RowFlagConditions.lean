@@ -40,6 +40,7 @@ abbrev flagBoundaryTarget : BoundaryTarget torusSubgroup where
     (Finset.empty_subset _))).prod
     ((lowSpinorRepresentation c t).prod (lowTransverseRepresentation t))
 
+/-- The flag lin continuous linear map of type `TangentialTrace →L[ℝ] FlagD c t`. -/
 def flagLin : TangentialTrace →L[ℝ] FlagD c t :=
   (weakLin t).prod
     ((wLow c t ∘L (spinorSpace t).subtypeL ∘L TangentialTrace.spinorProjection t).prod
@@ -90,6 +91,7 @@ theorem adm_flag : (incoming t).Admissible (flagRow c t) := by
       from ContinuousLinearMap.ext (flagLin_weakIncl c t)]
   exact isFredholm_inl
 
+/-- The flag incl continuous linear map of type `FlagD c t →L[ℝ] TangentialTrace`. -/
 def flagIncl : FlagD c t →L[ℝ] TangentialTrace :=
   let w := fst ℝ (WeakBoundaryTarget t) (LowSpinor c t × LowTransverse t)
   let s := snd ℝ (WeakBoundaryTarget t) (LowSpinor c t × LowTransverse t)

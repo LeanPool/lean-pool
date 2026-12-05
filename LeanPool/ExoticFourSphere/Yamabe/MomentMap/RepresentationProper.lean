@@ -97,6 +97,8 @@ theorem normSq_eq_zero (v : CoefficientSpace) : normSq v = 0 ↔ v = 0 := by
     · change Continuous (fun u : Fin 3 → ℂ =>
         Real.sqrt 2 * lower T 1 * u 1 - 2 * diagonalCoefficient T 1 * u 2)
       fun_prop
+  have evaluation (w : Weight) : Continuous (fun v : CoefficientSpace => v w) :=
+    continuous_apply w
   apply continuous_pi
   rintro (⟨a, b, c⟩ | ⟨a, b, c⟩)
   · change Continuous (fun v : CoefficientSpace =>
@@ -104,20 +106,20 @@ theorem normSq_eq_zero (v : CoefficientSpace) : normSq v = 0 ↔ v = 0 := by
       doublet T 1 (fun i => v (.inl (a, i, c))) b +
       doublet T 2 (fun i => v (.inl (a, b, i))) c)
     exact (((continuous_apply a).comp ((doubletContinuous 0).comp
-      (continuous_pi fun _ => continuous_apply _))).add
+      (continuous_pi fun i => evaluation (.inl (i, b, c))))).add
       ((continuous_apply b).comp ((doubletContinuous 1).comp
-        (continuous_pi fun _ => continuous_apply _)))).add
+        (continuous_pi fun i => evaluation (.inl (a, i, c)))))).add
       ((continuous_apply c).comp ((doubletContinuous 2).comp
-        (continuous_pi fun _ => continuous_apply _)))
+        (continuous_pi fun i => evaluation (.inl (a, b, i)))))
   · change Continuous (fun v : CoefficientSpace =>
       doublet T 0 (fun i => v (.inr (i, b, c))) a +
       triplet T (fun i => v (.inr (a, i, c))) b +
       sign c * circle T * v (.inr (a, b, c)))
     exact (((continuous_apply a).comp ((doubletContinuous 0).comp
-      (continuous_pi fun _ => continuous_apply _))).add
+      (continuous_pi fun i => evaluation (.inr (i, b, c))))).add
       ((continuous_apply b).comp (tripletContinuous.comp
-        (continuous_pi fun _ => continuous_apply _)))).add
-      (continuous_const.mul (continuous_apply _))
+        (continuous_pi fun i => evaluation (.inr (a, i, c)))))).add
+      (continuous_const.mul (evaluation (.inr (a, b, c))))
 
 @[fun_prop] theorem continuous_J : Continuous J := by
   apply continuous_pi

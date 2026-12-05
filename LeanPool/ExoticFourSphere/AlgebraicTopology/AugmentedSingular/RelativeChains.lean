@@ -78,7 +78,7 @@ lemma vanish_empty (x : ChainGroup k X (n + 1)) : SupportedIn ∅ x ↔ x = 0 :=
 
 variable (A)
 lemma supported_le_of_generators {L : Submodule k (ChainGroup k X n)}
-    (h : ∀ x, Within A x → basis x ∈L) : (supportedComplex k A).S ≤ L := support_le (k:=k) _ h
+    (h : ∀ x, Within A x → basis x ∈ L) : (supportedComplex k A).S ≤ L := support_le (k:=k) _ h
 variable {A}
 
 variable (f : C(X, Y))
@@ -105,8 +105,9 @@ lemma embed_range (w : IsEmbedding f) : LinearMap.range
   · rintro _ ⟨x, rfl⟩; exact push_target _ x
   intro y hy
   choose a ha using hy
-  have hb : Continuous a := w.continuous_iff.mpr (by rw [show (f ∘ a) = (y : Δ n →
-    Y) from funext ha]; exact y.continuous)
+  have hb : Continuous a := w.continuous_iff.mpr (by
+    rw [show (f ∘ a) = (y : Δ n → Y) from funext ha]
+    exact y.continuous)
   refine ⟨basis (show Simplex X n from ⟨a, hb⟩),?_⟩
   rw [map_basis]; exact congrArg _ (ContinuousMap.ext ha)
 
@@ -128,8 +129,9 @@ lemma subspaceInclusion_range (A : Set X) : LinearMap.range
 
 variable (A)
 def subspaceInclusion : Hom (chain k A) (supportedComplex k A).complex :=
-  ⟨((mapChains (subtypeMap A)).f).codRestrict _ fun x => by rw [← subspaceInclusion_range];
-    exact LinearMap.mem_range_self _ _,
+  ⟨((mapChains (subtypeMap A)).f).codRestrict _ (fun x => by
+    rw [← subspaceInclusion_range]
+    exact LinearMap.mem_range_self _ _),
     fun x => Subtype.ext ((mapChains _).comm x)⟩
 lemma subspaceInclusion_inc : (subspaceInclusion (k := k) A).compose
     (supportedComplex k A).inclusion = mapChains (subtypeMap A) := Hom.ext _ _ fun _ _ => rfl

@@ -246,6 +246,7 @@ lemma geometry_good (hf : ContDiff ℝ ∞ f) : (geometry f p).IsPositive ↔ Cu
   rw [MetricCoefficients.IsPositive, Matrix.posDef_iff_dotProduct_mulVec, and_iff_right h]
   simp only [star_trivial, bilinear, Curved]
 
+/-- The matrix map continuous linear map of type `Vec →L[ℝ] Vec`. -/
 def matrixMap (A : Mat) : Vec →L[ℝ] Vec :=
   A.mulVecLin.toContinuousLinearMap
 

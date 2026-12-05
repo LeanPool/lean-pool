@@ -261,6 +261,7 @@ end IsChange
 
 section Reflection
 
+/-- The reflect continuous linear map of type `CornerTangent →L[ℝ] CornerTangent`. -/
 def reflect : CornerTangent →L[ℝ] CornerTangent where
   toFun v := ((v.1.1, -v.1.2), (v.2.1, -v.2.2))
   map_add' _ _ := by simp [add_comm]

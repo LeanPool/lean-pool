@@ -32,6 +32,7 @@ lemma injective_of_exact (e : Exact f g) [Subsingleton M] : Injective g :=
     (LinearMap.injective_iff_eq_zero_of_exact e).mpr (eq_zero_of_subsingleton_domain f)
 lemma surjective_of_exact (e : Exact f g) [Subsingleton P] : Surjective f :=
     (LinearMap.surjective_iff_eq_zero_of_exact e).mpr (eq_zero_of_subsingleton_codomain g)
+/-- The equiv kernel linear equivalence `M ≃ₗ[R] LinearMap.ker g`. -/
 def equivKernel (e : Exact f g) (h : Injective f) : M ≃ₗ[R] LinearMap.ker g :=
      -- ofInjective?
      (LinearEquiv.ofInjective f h).trans (LinearEquiv.ofEq _ _ e.linearMap_ker_eq.symm)
@@ -66,6 +67,10 @@ end Homology
 namespace Rel
 variable (R) {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 variable (U : Set X)
+/--
+The subspace homology linear equivalence
+`Homology R (↥U) n ≃ₗ[R] (subcomplexOf R U).complex.H n`.
+-/
 abbrev subspaceHomologyEquiv (n) : Homology R (↥U) n ≃ₗ[R] (subcomplexOf R U).complex.H n :=
     Excision.homologyEquiv_subspace ..
 lemma inclusion_subspaceEquiv (n x) : (subcomplexOf R U).inclusion.homologyMap n
@@ -87,6 +92,9 @@ lemma vanishes_subcomplex [ContractibleSpace (↥U)] (n) : Subsingleton
     ((subcomplexOf R U).complex.H (n + 1)) := by have : Subsingleton (Homology R (↥U) (n + 1)) :=
       vanishes_of_contractible ..; exact (subspaceHomologyEquiv R U _).symm.injective.subsingleton
 
+/--
+The connecting linear equivalence `relativeHomology R U (n + 2) ≃ₗ[R] Homology R (↥U) (n+1)`.
+-/
 def connectingEquiv [ContractibleSpace X] (n : ℕ) : relativeHomology R U (n + 2) ≃ₗ[R] Homology R
     (↥U) (n+1) := (LinearEquiv.ofBijective ((subcomplexOf R U).shortExact.connectingMap (n+1)) (by
  have : Subsingleton ((singularComplex R X).H (n + 1)) := vanishes_of_contractible ..; have

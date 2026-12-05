@@ -54,7 +54,7 @@ public theorem pd {n : ℤ} {a : cochainComplex X} (hn : (cochainComplex X).HasD
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 /-- Evaluation by signed point count. -/
-public theorem tr_signed (f : C(X,E)) (o : LinearOrientation E) (y : E) (sgn : X → ℤˣ)
+public theorem tr_signed (f : C(X, E)) (o : LinearOrientation E) (y : E) (sgn : X → ℤˣ)
     (hf : (f ⁻¹' {y}).Finite)
     (hsign : ∀ x, f x = y → t.positive (sgn x • o) f x) :
     t.trace (cochainComplex.pull f (thom o y)) = ∑ x ∈ hf.toFinset, ((sgn x : ℤ) : ℚ) :=
@@ -65,7 +65,7 @@ variable {Y : Type*} [TopologicalSpace Y] [MetrizableSpace Y] {d' : ℤ}
 /-- Gysin compatibility, tangent first. We only need `i` to identify
 with an open subset of the zero fiber (implicit in `ProductCharts`
 and injectivity), and support conditions are relative to this fiber. -/
-public theorem tr_gysin (u : TraceAtlas d' Y) (i : C(X,Y)) (g : C(Y,E)) (o : LinearOrientation E)
+public theorem tr_gysin (u : TraceAtlas d' Y) (i : C(X, Y)) (g : C(Y, E)) (o : LinearOrientation E)
     (h : t.ProductCharts u i g o) (hi : Function.Injective i) (b : cochainComplex Y)
     (hz : Disjoint (supp ((cochainComplex Y).d b)) (g ⁻¹' {0}))
     (hc : IsCompact (supp b ∩ g ⁻¹' {0}))

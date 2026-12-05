@@ -24,13 +24,15 @@ namespace FaceAttachment
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
 -- The corner pillow
 
-def solidCone (E : Type)[NormedAddCommGroup E] : Set (E×ℝ) :=
+/-- The solid cone subset of `(E×ℝ)`. -/
+def solidCone (E : Type) [NormedAddCommGroup E] : Set (E×ℝ) :=
  {z|0 ≤ z.2 ∧ ‖z.1‖+z.2 ≤ 1}
-def coneGraph (E : Type)[NormedAddCommGroup E] : Set (E×ℝ) :=
+/-- The cone graph subset of `(E×ℝ)`. -/
+def coneGraph (E : Type) [NormedAddCommGroup E] : Set (E×ℝ) :=
  {z|0 ≤ z.2 ∧ ‖z.1‖+z.2 = 1}
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-lemma fst_mem_closedUnitBall {x : E×ℝ} (a : x ∈ solidCone E) : x.1 ∈ closedUnitBall E :=
+lemma fst_mem_closedUnitBall {x : E × ℝ} (a : x ∈ solidCone E) : x.1 ∈ closedUnitBall E :=
     mem_closedBall_zero_iff.mpr
      (le_trans (le_add_of_nonneg_right a.1) a.2)
 
@@ -50,7 +52,7 @@ lemma ballPair_coneGraph (dim : Module.finrank ℝ E = n) :
  · ext ⟨x, t⟩; simp [unitSphereSet, f]; grind
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-lemma mem_interior_solidCone {x : E×ℝ} : x ∈ interior (solidCone E) ↔ 0 < x.2 ∧ ‖x.1‖+x.2 <1 := by
+lemma mem_interior_solidCone {x : E × ℝ} : x ∈ interior (solidCone E) ↔ 0 < x.2 ∧ ‖x.1‖+x.2 <1 := by
  constructor
  · intro h
    have h0: ∀ᶠ t in 𝓝 x.2, (x.1,t)∈solidCone E :=
@@ -87,7 +89,6 @@ lemma ballFace_solidCone (dim : Module.finrank ℝ E = n) :
    constructor
    · exact add_nonneg (smul_nonneg g d.1) (smul_nonneg h f.1)
    · change ‖r • u.1 + t • v.1‖+ (r • u.2 + t • v.2) ≤ 1
-
      have p := norm_add_le (r • u.1) (t • v.1)
      rw[norm_smul_of_nonneg g, norm_smul_of_nonneg h] at p
      rw [smul_eq_mul, smul_eq_mul]
@@ -173,7 +174,6 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n + 1)
    intro t
    obtain ⟨x, a⟩ := b.target_iff.mpr t
    exact ⟨(x, 0), ⟨b.mem_source a, rfl⟩, (g x).trans (b.extension_eq a)⟩
-
  have Rg : f '' (unitSphereSet E ×ˢ {0}) = J := by
    ext y
    constructor
@@ -193,7 +193,6 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n + 1)
       have t0 : 0 ≤ t := a.1
       exact Prod.ext (b.run_inj (fst_mem_closedUnitBall a) (fst_mem_closedUnitBall b')
          (smul_right_injective F (show (1 + t) ≠ 0 by positivity) i)) rfl)
-
  refine ⟨Z, T, q,?_,?_⟩
  · apply Subset.antisymm _ (subset_inter (m.trans sphere_subset_closedBall) q.face_sub)
    rintro _ ⟨a, y, i, rfl⟩
@@ -214,7 +213,6 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n + 1)
    simpa [RadialCoordinates.radiusAdjustment_apply (1 : ℝ) (yg.pos s) (yg.lt s)] using
      ((RadialCoordinates.strictMono_adjustment (yg.pos s) (yg.lt s) (xg.pos s)
          (xg.lt s)).le_iff_le (a := t) (b := 1 + h s))
-
  have H (s : RadialCoordinates.Directions F) : L s.val = (1 + h s) • s.val := by
    calc _ = L ((1:ℝ)•s.val):=by rw [one_smul]
         _ = _ := by unfold L; rw[RadialCoordinates.shift_axis _ _ _ _ zero_le_one,
@@ -234,7 +232,6 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n + 1)
      refine (hb s (1 + x.2) (add_nonneg zero_le_one j.1)).mpr ?_
      rw [th s _ (b.graph_extension (fst_mem_closedUnitBall j))]
      linarith[j.2]
-
    intro y l
    rcases le_or_gt ‖y‖ 1 with k|k
    · exact Or.inl (mem_closedBall_zero_iff.mpr k)
@@ -248,7 +245,6 @@ lemma exists_attached_ball {D J : Set F} (d : Module.finrank ℝ F = n + 1)
    refine Or.inr ⟨(x,‖y‖-1), ⟨sub_nonneg.mpr k.le, by dsimp; linarith⟩,?_⟩
    simp only [f, b.extension_eq a, add_sub_cancel]
    exact (RadialCoordinates.show_dir n).symm
-
  apply Subset.antisymm
  · rintro y (⟨a, i⟩|⟨x, j, rfl⟩)
    · let s : RadialCoordinates.Directions F := ⟨y, a⟩
@@ -271,7 +267,7 @@ end FaceAttachment
 /-- For the shelling certificate. Need the ball being added to be faced. On the
 other side, just specify the ball and that the attaching polyhedron is precisely
 what it touches, in the boundary. -/
-theorem BallPair.attach_face {X : Type}[TopologicalSpace X][T2Space X] {U R V A C E : Set X} {n : ℕ}
+theorem BallPair.attach_face {X : Type} [TopologicalSpace X] [T2Space X] {U R V A C E : Set X} {n : ℕ}
    (h : BallPair (n + 1) U R) (w : BallFace n V A C E) (l : U ∩ V = A) (f : A ⊆ R) :
    BallPair (n + 1) (U ∪ V) ((R\A) ∪ C) := by
  let F := CoordinateSpace (n + 1)
@@ -286,7 +282,6 @@ theorem BallPair.attach_face {X : Type}[TopologicalSpace X][T2Space X] {U R V A 
  let d := b.restrict a (H.trans sphere_subset_closedBall) (b.run_matches a) w.face.compact.isClosed
  obtain ⟨p, y, z,-⟩ := w.chooseFace k d (fun _ _ e =>
     b.run_matches (w.face.1.trans a) e.1)
-
  have e := b.enlarges_restrict a (H.trans sphere_subset_closedBall) (b.run_matches a)
     w.face.compact.isClosed
  have g := b.agrees_compare p d e y l.le t.le

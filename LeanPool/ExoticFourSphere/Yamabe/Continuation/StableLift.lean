@@ -142,6 +142,7 @@ variable {I X Y R Q : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup R] [NormedSpace ℝ R] [TopologicalSpace Q]
 
+/-- Data for lift problem consisting of `U`, `proj`, `f`, `p`. -/
 structure LiftProblem (I X Y R Q : Type) [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup R] [NormedSpace ℝ R] [TopologicalSpace Q] where
@@ -292,6 +293,7 @@ variable (P : LiftProblem I X Y R Q)
 
 variable {J : Type} [Fintype J]
 
+/-- The allowed subset of `(J → R)`. -/
 @[expose]
 def allowed (l : J → I) (q : Q) : Set (J → R) :=
   {v | ∀ x ∈ P.U, P.proj x = q → P.rough l x v = 0 ∧ (P.f x = 0 → v = 0)}
@@ -455,6 +457,7 @@ theorem full_smooth (l : J → I) (m : S → I) : ContDiff ℝ 1 (P.full l m) :=
   unfold full rough
   fun_prop
 
+/-- The along continuous linear map of type `(X × (S → ℝ)) →L[ℝ] X × (J → R) × (S → ℝ)`. -/
 @[expose]
 def Along : (X × (S → ℝ)) →L[ℝ] X × (J → R) × (S → ℝ) :=
   .prod (.fst ..) (.prod 0 (.snd ..))
@@ -464,6 +467,7 @@ def Along : (X × (S → ℝ)) →L[ℝ] X × (J → R) × (S → ℝ) :=
 def Regular (l : J → I) (m : S → I) (u : X × (J → R) × (S → ℝ)) : Prop :=
   SplitSurjective (fderiv ℝ (P.full l m) u ∘L Along)
 
+/-- The row continuous linear map of type `(S → ℝ) →L[ℝ] Y`. -/
 @[expose]
 def row (x : X) (m : S → I) : (S → ℝ) →L[ℝ] Y :=
   ∑ i, (ContinuousLinearMap.proj i).smulRight (P.p (m i) x)

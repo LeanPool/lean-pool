@@ -124,6 +124,7 @@ lemma weighted_mem (f : (ι → ℤ) → E) :
     ENNReal.toReal_ofNat,
     Real.rpow_ofNat, WeightedSquareSummable]
 
+/-- The weighted linear linear equivalence `Modes ι E s ≃ₗ[ℝ] lp (fun _n : ι → ℤ => E) 2`. -/
 def weightedLinear : Modes ι E s ≃ₗ[ℝ] lp (fun _n : ι → ℤ => E) 2 where
   toFun a := ⟨fun n => frequencyWeight s n • a.coef n, (weighted_mem _).mpr a.mem⟩
   map_add' a b := by ext n; exact smul_add _ _ _
@@ -159,6 +160,7 @@ lemma weighted_coef_le (a : Modes ι E s) (n : ι → ℤ) : frequencyWeight s n
 lemma coef_le (a : Modes ι E s) (n : ι → ℤ) : ‖a.coef n‖ ≤ (frequencyWeight s n)⁻¹ * ‖a‖ :=
   (le_inv_mul_iff₀ (frequencyWeight_pos s n)).mpr (weighted_coef_le _ _)
 
+/-- The coef l continuous linear map of type `Modes ι E s →L[ℝ] E`. -/
 def coefL (n : ι → ℤ) : Modes ι E s →L[ℝ] E :=
   LinearMap.mkContinuous ⟨⟨fun a => a.coef n, fun _ _ => rfl⟩, fun _ _ => rfl⟩
     (frequencyWeight s n)⁻¹ (fun a => a.coef_le n)

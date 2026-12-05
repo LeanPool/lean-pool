@@ -22,6 +22,7 @@ open scoped VanKampen Function unitInterval
 noncomputable section
 variable {X : Type} [TopologicalSpace X] [T2Space X]
 open LocalHomology SingularChains SingularChains.Chains RelativeChains
+/-- Data for ball chart consisting of `f`, `openEmbedding`. -/
 structure BallChart (X : Type) [TopologicalSpace X] where
  /-- F of `BallChart`, of type `fourSpace → X`. -/
  f : fourSpace → X

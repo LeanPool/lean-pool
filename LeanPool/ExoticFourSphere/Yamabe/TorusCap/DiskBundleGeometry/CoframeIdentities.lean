@@ -68,7 +68,7 @@ private lemma cert_coframe (p) : FlatFrame orient (coframe p) :=
 private lemma cert_ambient (p) : FlatFrame orientAmbient (ambient p) :=
   .of_pos (tangentBundle_flat _) (radial_identities.sm_ambient p) (radial_identities.ambient_pos p)
 
-private lemma collar_formula (p) {z} (hz : 3/5 ≤ (reverseRadius z).1) (v : TangentFiber Z) :
+private lemma collar_formula (p) {z} (hz : 3 / 5 ≤ (reverseRadius z).1) (v : TangentFiber Z) :
     ambient p (markedPolar p (reverseRadius z)) (markedPolarTan p (reverseRadius z) (-v.1, v.2)) =
       Solder.rotate (k p) Hexagonal.frame z v := by
   rw [coordinate_identities.shift_cyl _ _ hz]
@@ -76,7 +76,7 @@ private lemma collar_formula (p) {z} (hz : 3/5 ≤ (reverseRadius z).1) (v : Tan
   rw [neg_neg]
   rfl
 
-private lemma pull_collar (p) {z} (hz : 3/5 ≤ (reverseRadius z).1) :
+private lemma pull_collar (p) {z} (hz : 3 / 5 ≤ (reverseRadius z).1) :
     Solder.pull (markedPolar p ∘ reverseRadius) (ambient p) z = Solder.rotate (k p)
       Hexagonal.frame z := by
   refine ContinuousLinearMap.ext fun v => ?_

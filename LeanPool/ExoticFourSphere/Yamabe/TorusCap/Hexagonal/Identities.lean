@@ -97,9 +97,13 @@ private lemma curvature_zero {G : Type} [Group G] [TopologicalSpace G] [Space G]
     (x : X) : (1 : Bundle X G).curvatureWithin 0 univ x = 0 := by
   have hp (y : X) :
       (1 : Bundle X G).potentialWithin ((1 : Bundle X G).frame x) 0 univ y = 0 := by
-    simp [Bundle.potentialWithin, Bundle.gaugeWithin, Lie.logDerivativeWithin]
+    simp only [Bundle.potentialWithin, Bundle.gaugeWithin, Pi.inv_apply, Bundle.frame_one, inv_one,
+      map_one, ContinuousLinearEquiv.toContinuousLinearMap_one, Pi.zero_apply,
+      ContinuousLinearMap.comp_zero, Lie.logDerivativeWithin, inv_inv, zero_add]
     exact diffWithin_const (1⁻¹ * 1 * 1 : G) univ y
-  simp [Bundle.curvatureWithin, hp, exteriorDerivativeWithin, diffWithin_const]
+  simp only [Bundle.curvatureWithin, Nat.reduceAdd, exteriorDerivativeWithin, hp,
+    Alternating.of1_zero, Alternating.pull_zero, diffWithin_const, Alternating.wedge_zero_right,
+    smul_zero, add_zero]
   rw [← ContinuousAlternatingMap.alternatizeUncurryFinCLM_apply, map_zero]
 
 private lemma curvature (x) : g.curvatureWithin univ x = 0 := by

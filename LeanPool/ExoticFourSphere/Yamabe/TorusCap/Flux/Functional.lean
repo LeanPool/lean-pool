@@ -81,6 +81,10 @@ private def triOf {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   let f : V →L[ℝ] TangentialFiber →L[ℝ] ℝ := (compL ℝ TangentialFiber V ℝ).flip c ∘L ip
   compL ℝ TangentialFiber V _ f ∘L b
 
+/--
+The tri continuous linear map of type
+`TangentialFiber →L[ℝ] TangentialFiber →L[ℝ] TangentialFiber →L[ℝ] ℝ`.
+-/
 def tri : TangentialFiber →L[ℝ] TangentialFiber →L[ℝ] TangentialFiber →L[ℝ] ℝ :=
   (2 : ℝ) • triOf (GaugeAlgebra.bracket.bilinearComp (TangentialFiber.connectionComponent 0)
     (TangentialFiber.connectionComponent 1)) (TangentialFiber.connectionComponent 2)
@@ -136,7 +140,13 @@ private theorem cubic_shift (t : TorusAngles) (x : TangentialFiber) :
   rw [cubic_eq, cubic_eq, nonlin_expand, TangentialFiber.inner_eq]
   have ha1 : (flatReference t).connection 1 = 0 := by simp
   have ha2 : (flatReference t).connection 2 = 0 := by simp
-  simp [-a_center, ha1, ha2, inner_add_left, TangentialFiber.a_sym, Fin.sum_univ_three]
+  simp only [
+    Fin.isValue, TangentialFiber.a_add, Pi.add_apply, map_add, ha1, zero_add, _root_.add_apply,
+    ha2, inner_add_left, TangentialFiber.v_sym, E4.basis, Fin.succ_zero_eq_one,
+    TangentialFiber.v_adjoint, TangentialFiber.v_add, v_center, TangentialFiber.a_sym,
+    TangentialFiber.a_adjoint, Pi.sub_apply, Fin.sum_univ_three, ne_eq, Fin.reduceEq,
+    not_false_eq_true, Pi.single_eq_of_ne, zero_ne_one, sub_self, inner_zero_left,
+    Pi.single_eq_same, zero_sub, inner_neg_left, sub_zero]
   rw [GaugeAlgebra.inner_bracket _ (x.connection 2) (x.connection 1),
     real_inner_comm (x.connection 2)]
   ring

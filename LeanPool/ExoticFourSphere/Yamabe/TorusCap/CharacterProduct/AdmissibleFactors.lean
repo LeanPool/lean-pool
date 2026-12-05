@@ -70,6 +70,10 @@ theorem WallGuard.isolatedLocus {T : Set X} (hd : WallGuard a T A)
 
 namespace CharacterProduct
 
+/--
+Data for degree problem consisting of `representation`, `equation`, `constraintSet`, `region`,
+`exists_index`, `guard`.
+-/
 structure DegreeProblem (a : AffineAction G X) (Y : Type)
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y] where
   /-- Representation of `DegreeProblem`, of type `SmoothRepresentation G Y`. -/

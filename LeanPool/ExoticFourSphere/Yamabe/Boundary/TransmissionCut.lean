@@ -45,7 +45,7 @@ structure CompatibleOperators
     (m : ℕ) (σ : Fin 4 → E →L[ℝ] F)
     (DX : V.whole.bundle.SobolevSections (m + 1) →L[ℝ] W.whole.bundle.SobolevSections m)
     (DL : V.left.bundle.SobolevSections (m + 1) →L[ℝ] W.left.bundle.SobolevSections m)
-    (DR : V.right.bundle.SobolevSections (m+1) →L[ℝ] W.right.bundle.SobolevSections m) : Prop where
+    (DR : V.right.bundle.SobolevSections (m + 1) →L[ℝ] W.right.bundle.SobolevSections m) : Prop where
   good : g.Regular
   source : V.Compatible g
   target : W.Compatible g

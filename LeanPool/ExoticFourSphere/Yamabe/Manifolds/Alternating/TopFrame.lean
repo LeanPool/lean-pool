@@ -24,6 +24,7 @@ variable {n : ℕ} {E V : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   {e : (Fin n → ℝ) →L[ℝ] E}
 
+/-- The eval col linear equivalence `Alternating E V n ≃L[ℝ] V`. -/
 def evalCol (he : Function.Bijective e) : Alternating E V n ≃L[ℝ] V :=
   evalBasis (Density.frameBasis e he)
 

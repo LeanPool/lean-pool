@@ -29,6 +29,7 @@ open MulAut (conj)
 open scoped unitInterval Function
 variable {X ι κ G : Type*} [TopologicalSpace X] [Group G]
 
+/-- Data for star cover consisting of `U`, `V`, `E`, `center`, `sideBasepoint`. -/
 structure StarCover (ι κ X : Type*) [TopologicalSpace X] where
   /-- U of `StarCover`, of type `Set X`. -/
   U : Set X

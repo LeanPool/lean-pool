@@ -26,7 +26,7 @@ namespace QuotientComparison
 
 variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
     [CompactSpace X] [CompactSpace Y] [CompactSpace Z] {bX : Set X} {bY : Set Y} {bZ U : Set Z}
-    {z : Z} (p : QuotientComparison bX bY bZ) {n : ℕ} {N : Set (X×Y)}
+    {z : Z} (p : QuotientComparison bX bY bZ) {n : ℕ} {N : Set (X × Y)}
 
 omit [CompactSpace Z] in
 /-- Freeze over another region. Exact formal step; not claiming continuity of the relation
@@ -73,19 +73,20 @@ theorem insert_replacement (d : NestedCompression bZ (nonsingletonFibers p.left.
   let Q := (p.fixedGraph.glueUnion Z0 f).cast (preimage_union ..).symm (show _
     = j.quotientMap.q ⁻¹' L from
     (congrArg (· ∪ (j.quotientMap.q ⁻¹' d.innerClosed)) H).trans (preimage_union ..).symm)
-  let k : QuotientComparison bX bY bZ := {
-    left := p.left
-    right := j.quotientMap
-    fixedSet := L
-    inside := p.inside.trans subset_union_left
-    fixed_closed := p.fixed_closed.union d.isClosed_inner
-    fixedGraph := Q
-    commutes := ?o
-    regular_frontier_left := ?l
-    regular_frontier_right := ?r
-    separateLeft := ?i
-    separateRight := ?j }
-  refine ⟨k, ?_, ?_, ?_, ?_⟩
+  refine
+    let k : QuotientComparison bX bY bZ := {
+      left := p.left
+      right := j.quotientMap
+      fixedSet := L
+      inside := p.inside.trans subset_union_left
+      fixed_closed := p.fixed_closed.union d.isClosed_inner
+      fixedGraph := Q
+      commutes := ?o
+      regular_frontier_left := ?l
+      regular_frontier_right := ?r
+      separateLeft := ?i
+      separateRight := ?j }
+    ⟨k, ?_, ?_, ?_, ?_⟩
   case l =>
     apply disjoint_left.mpr; intro z m i
     rcases frontier_union_subset _ _ m with ⟨t,-⟩|⟨-, t⟩
@@ -107,7 +108,8 @@ theorem insert_replacement (d : NestedCompression bZ (nonsingletonFibers p.left.
       (b ▸ e)
   case i =>
     intro z m i o; have l := closure_mono j.singular_subset o; rw [closure_union] at l
-    rcases l with l|l; exact p.separateLeft z (fun h => m (Or.inl h)) i l
+    rcases l with l | l
+    · exact p.separateLeft z (fun h => m (Or.inl h)) i l
     have g : z ∈ d.outerClosed := closure_minimal (fun _ h => subset_of_eq d.range_compression
       (image_subset_range _ _ h))
       d.isClosed_outer l
@@ -193,10 +195,10 @@ def transport {u : X} {K : Set X} {S D : Set Y} (p : NestedCompression bX A K u)
     fixes_inner := ?_
     avoids_closure := ?_
     avoids_image_closure := ?_ }
-  · exact e ▸ image_sdiff f.injective _ _ ▸ disjoint_image_of_injective f.injective
-    p.disjoint_outerShell
-  · exact e ▸ image_sdiff f.injective _ _ ▸ disjoint_image_of_injective f.injective
-    p.disjoint_innerShell
+  · exact e ▸ image_sdiff f.injective _ _ ▸
+      disjoint_image_of_injective f.injective p.disjoint_outerShell
+  · exact e ▸ image_sdiff f.injective _ _ ▸
+      disjoint_image_of_injective f.injective p.disjoint_innerShell
   · rw [range_comp, range_comp, f.symm.surjective.range_eq, image_univ, p.range_compression]
   · ext x; obtain ⟨x, rfl⟩ := f.surjective x
     rw [mem_preimage, H, f.injective.mem_set_image, p.mem_outer_iff, h]; rfl
@@ -251,7 +253,8 @@ theorem enlarge_fixedSet (N : Set (X × Y)) (o : IsOpen N) (u : p.graph ⊆ N) {
     (z : x ∈ nonsingletonFibers p.left.q) : ∃ a : QuotientComparison bX bY bZ,
       p.fixedSet ⊆ a.fixedSet ∧ a.fixedGraph.Enlarges p.fixedGraph ∧
       a.left = p.left ∧ x ∈ a.fixedSet ∧ a.graph ⊆ N := by
-  by_cases h : x ∈ p.fixedSet; exact ⟨p, Subset.rfl, Subset.rfl, rfl, h, u⟩
+  by_cases h : x ∈ p.fixedSet
+  · exact ⟨p, Subset.rfl, Subset.rfl, rfl, h, u⟩
   obtain ⟨B, i, r⟩ := p.exists_product_neighborhood h o u
   let U := (B ∩ p.fixedSetᶜ) ∩ (closure (nonsingletonFibers p.right.q))ᶜ
   obtain ⟨c⟩ := NestedCompression.exists_compression w (A := nonsingletonFibers p.left.q) (show
@@ -280,7 +283,8 @@ theorem include_in_fixedSet {N : Set (X × Y)} (o : IsOpen N) (u : p.graph ⊆ N
     obtain ⟨a, j, l, g, z, t⟩ := k.enlarge_fixedSet v w N o i (show c ∈ _ from d.symm ▸ b
       (Finset.mem_insert_self ..))
     refine ⟨a, l.trans K, g.trans d, fun x t => ?_, t⟩
-    rcases Finset.mem_insert.mp t with rfl|u; exact z
+    rcases Finset.mem_insert.mp t with rfl | u
+    · exact z
     exact j (m u)
 
 include v w in

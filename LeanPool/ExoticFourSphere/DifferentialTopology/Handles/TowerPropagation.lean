@@ -99,6 +99,7 @@ end TowerStage
 
 namespace Tower
 
+/-- The extended support subset of `complexTwoSpace`. -/
 def extendedSupport (x : Tower) (a : x.Terminal → Set complexTwoSpace) : Set complexTwoSpace :=
     x.support ∪ ⋃i, a i
 

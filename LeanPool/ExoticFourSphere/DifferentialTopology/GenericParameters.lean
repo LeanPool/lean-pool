@@ -54,7 +54,7 @@ instance : (genericParameters S).NeBot := neBot_of_le (inf_le_right (a := 𝓝 (
 variable {X : Type} [TopologicalSpace X] [SecondCountableTopology X]
 
 lemma genericParameters_local {p : S → X → Prop}
-    (a :∀ z : S×X,
+    (a : ∀ z : S×X,
        ∃U∈𝓝 z, ∀ᶠs in genericParameters S, ∀x,(s,x)∈U→p s x):
     ∀ᶠs in genericParameters S,∀x,p s x:=by
  choose U h k using a
@@ -66,22 +66,22 @@ lemma genericParameters_local {p : S → X → Prop}
  obtain ⟨z, b, i⟩ := mem_iUnion₂.mp q
  exact d z b _ i
 
-lemma genericParameters_avoid (B : Set (S×X))
-    (a:∀z∈B,∃U∈𝓝[B] z, ∀ᶠs in genericParameters S, ∀x,(s,x)∉U) :
-    ∀ᶠs in genericParameters S,∀x,(s,x)∉B:=by
+lemma genericParameters_avoid (B : Set (S × X))
+    (a : ∀ z ∈ B, ∃ U ∈ 𝓝[B] z, ∀ᶠ s in genericParameters S, ∀ x, (s, x) ∉ U) :
+    ∀ᶠ s in genericParameters S, ∀ x, (s, x) ∉ B := by
  classical
  let U (z) := if h : z ∈ B then (a z h).choose else ∅
  obtain ⟨r, v, m, w⟩ := TopologicalSpace.countable_cover_nhdsWithin (s := B) (f := U)
     (fun z t => show U z ∈ 𝓝[B] z by
        simpa [U, t] using (a z t).choose_spec.1)
- filter_upwards[(eventually_countable_ball m
-    (p := fun s z _ =>∀ x, (s, x) ∉ U z)).2 (fun z l => by simpa[U,
-      v l] using (a z (v l)).choose_spec.2)] with s d
+ have avoidLocal (z) (l : z ∈ r) : ∀ᶠ s in genericParameters S, ∀ x, (s, x) ∉ U z := by
+   simpa [U, v l] using (a z (v l)).choose_spec.2
+ filter_upwards [(eventually_countable_ball m).2 avoidLocal] with s d
  intro x c
  obtain ⟨z, b, i⟩ := mem_iUnion₂.mp (w c)
  exact d z b _ i
 
-lemma clm_det_zero (h:S→L[ℝ] S)(q:¬Surjective ⇑h):h.det = 0:=
+lemma clm_det_zero (h : S →L[ℝ] S) (q : ¬Surjective ⇑h) : h.det = 0 :=
    LinearMap.det_eq_zero_iff_ker_ne_bot.2
      (fun e => q ((LinearMap.injective_iff_surjective).1 (LinearMap.ker_eq_bot.mp e)))
 

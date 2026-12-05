@@ -27,6 +27,7 @@ variable {k : Type u} [CommRing k] {X : Type v} [TopologicalSpace X]
 section
 variable (b : X) [PathConnectedSpace X]
 
+/-- The basepoint map linear map of type `ChainGroup k X 0 →ₗ[k] ChainGroup k X 1`. -/
 def basepointMap (b : X) : ChainGroup k X 0 →ₗ[k] ChainGroup k X 1 :=
     linearExtension (fun _ => pointChain b)
 lemma boundary_pathContraction (x : ChainGroup k X 1) : (chain k X).d
@@ -48,6 +49,7 @@ lemma vanishes_reduced_zero : (chain k X).Vanishes 1 := by
 -- unreduced H₀.S.A.
 /-- Augmentation map defined by `(chain k X).d`. -/
 def augmentationMap : (ordinary k X).M 0 →ₗ[k] ChainGroup k X 0 := (chain k X).d
+/-- The augmentation homology linear map of type `homology k X 0 →ₗ[k] ChainGroup k X 0`. -/
 def augmentationHomology : homology k X 0 →ₗ[k] ChainGroup k X 0 :=
  ((ordinary k X).boundary 0).liftQ (augmentationMap.comp ((ordinary k X).Z 0).subtype) fun x hx
    => by

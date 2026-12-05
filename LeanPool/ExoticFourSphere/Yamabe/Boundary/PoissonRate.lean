@@ -62,6 +62,7 @@ private lemma scaleL_left (s t : ℝ) (x : Modes (Fin 3) E s) :
   rw [smul_smul, ← Real.rpow_add (mu_pos k), sub_add_sub_cancel,
       sub_self, Real.rpow_zero, one_smul]
 
+/-- The mu scale linear equivalence `Modes (Fin 3) E s ≃L[ℝ] Modes (Fin 3) E t`. -/
 def muScale (s t : ℝ) : Modes (Fin 3) E s ≃L[ℝ] Modes (Fin 3) E t where
   __ := (scaleL s t).toLinearMap
   invFun := scaleL t s

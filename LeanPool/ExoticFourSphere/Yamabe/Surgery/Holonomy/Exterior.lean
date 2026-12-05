@@ -21,6 +21,7 @@ noncomputable section
 
 namespace Yamabe.Surgery.Holonomy
 
+/-- Data for exterior facts consisting of `inside`. -/
 structure ExteriorFacts (S : Set blockManifold) : Prop where
   /-- Includes block interiors. -/
   inside (z : BlockPoint) (hz : z ∈ interior BlockPoint.core) : blockMap z ∈ S

@@ -68,6 +68,7 @@ variable (s : ValidScales δ ρ) (f : angleMaps C)
 def childChart (i : C.Outlet) (x : SquareBoundary) (z : ℂ) : boundaryProduct C :=
     insertionChart i.1 (twistedChildChart s (f i.1) i.2 x z)
 
+/-- The child interior subset of `(boundaryProduct C)`. -/
 def childInterior (i : C.Outlet) : Set (boundaryProduct C) :=
     {a|∃ x : SquareBoundary,∃ z, ‖z‖<1 ∧ childChart s f i x z = a}
 

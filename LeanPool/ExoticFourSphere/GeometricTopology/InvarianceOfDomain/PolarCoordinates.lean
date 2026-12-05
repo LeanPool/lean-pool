@@ -95,10 +95,10 @@ def inversionHomeomorph (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- Abbreviation for `OnePoint.some x`. -/
 abbrev point (x : E) := OnePoint.some x
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-@[simp] theorem point_mem {s : Set E} (x : E) : point x ∈ point '' s ↔ x ∈ s :=
+theorem point_mem {s : Set E} (x : E) : point x ∈ point '' s ↔ x ∈ s :=
   OnePoint.coe_injective.mem_set_image
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-@[simp] theorem far_free {s : Set E} : ∞ ∉ point '' s := OnePoint.infty_notMem_image_coe
+theorem far_free {s : Set E} : ∞ ∉ point '' s := OnePoint.infty_notMem_image_coe
 
 @[simp] theorem earth_far : inversionHomeomorph E ∞ = point 0 := rfl
 @[simp] theorem far_earth : inversionHomeomorph E (point 0) =∞ :=

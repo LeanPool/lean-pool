@@ -26,7 +26,7 @@ variable [SmoothRetract X] [Fintype ι]
  {D : ι → Type} [∀ i, NormedAddCommGroup (D i)] [∀ i, NormedSpace ℝ (D i)] [∀ i,
    FiniteDimensional ℝ (D i)]
 
-lemma SmoothAt.all {f : X →∀ i, D i} {x : X} (d :∀ i, SmoothAt (fun y => f y i) x) :
+lemma SmoothAt.all {f : X → ∀ i, D i} {x : X} (d : ∀ i, SmoothAt (fun y => f y i) x) :
     SmoothAt f x := by
  have : Nonempty X := ⟨x⟩
  unfold SmoothAt SmoothNear at *
@@ -79,8 +79,10 @@ lemma exists_local_coordinates [T2Space X] (a : SmoothChart X) (x : X) (w : x �
    by_cases l : y ∈ e.source
    · let r (z : a.targetSpace) := (b z, b z • embed z)
      have H : SmoothAt (e ∘ c.inverseChart) (c.chartMap y) := h y ⟨m, l⟩
-     have q : SmoothAt r ((e ∘ c.inverseChart) (c.chartMap y)) := by have :=
-       d.smoothAt ((e ∘ c.inverseChart) (c.chartMap y)); unfold r; fun_prop
+     have q : SmoothAt r ((e ∘ c.inverseChart) (c.chartMap y)) := by
+       have := d.smoothAt ((e ∘ c.inverseChart) (c.chartMap y))
+       unfold r
+       fun_prop
      refine (H.thenComp q).congrOfEqOnNhd ?_
      filter_upwards[tcm.eventually (e.open_source.eventually_mem l)] with _ u
      exact ite_eq_left u
@@ -101,8 +103,8 @@ lemma exists_local_coordinates [T2Space X] (a : SmoothChart X) (x : X) (w : x �
 variable [CompactSpace X] [T2Space X]
 
 /-- Smooth retraction on a compact space with compatible charts. -/
-lemma exists_compatible_retract (A : Set (SmoothChart X)) (cov :∀ x : X,∃ a ∈ A, x ∈ a.domain)
-    (c :∀ a ∈ A,∀ b ∈ A, Compatible a b) :
+lemma exists_compatible_retract (A : Set (SmoothChart X)) (cov : ∀ x : X,∃ a ∈ A, x ∈ a.domain)
+    (c : ∀ a ∈ A, ∀ b ∈ A, Compatible a b) :
     ∃ _g : SmoothRetract X, ∀ a ∈ A, IsSmooth a := by
  classical
  choose s sA ws using cov
@@ -117,7 +119,6 @@ lemma exists_compatible_retract (A : Set (SmoothChart X)) (cov :∀ x : X,∃ a 
  have T (a) (m : a ∈ A) (x) (l : x ∈ a.domain) :
     SmoothAt (p ∘ a.inverseChart) (a.chartMap x) := by
     refine SmoothAt.all (fun i => (g i.val).smooth a (c a m _ (sA i.val)) x l)
-
  have ct : Continuous p := by
    rw[continuous_iff_continuousAt]
    intro x
@@ -144,7 +145,6 @@ lemma exists_compatible_retract (A : Set (SmoothChart X)) (cov :∀ x : X,∃ a 
    ((SmoothAt.eval (p x) i).thenComp (SmoothAt.snd _)).thenComp (by
      change SmoothAt retract (( (g i.val).coordinates x).2)
      rw[(g i.val).agrees x d]; exact SmoothAt.smooth_retract _)
-
  have l' : x ∈ b.domain := (g i.val).subsetSource d
  have y := c _ (sA i.val) a m x ⟨l', l⟩
  rw[←o.eq_of_nhds] at y

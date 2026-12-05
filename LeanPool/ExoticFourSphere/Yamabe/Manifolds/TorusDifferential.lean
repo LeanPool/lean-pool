@@ -65,7 +65,7 @@ lemma diffWithin_coe_circle_comp_apply {f : X → ℝ}
 
 @[aos A]
 lemma diffWithin_circleLog_comp (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1 /2) :
+    (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1 / 2) :
     diffWithin (fun y => circleLog (f y)) s x = diffWithin f s x := by
   apply (diffWithin_comp_smoothAt hx hs (smoothAt_circleLog h) hf).trans
   rw [diff_circleLog h]
@@ -193,7 +193,7 @@ lemma diffWithin_torusQuotient_comp_apply {f : X → ι → ℝ}
 
 @[aos A]
 lemma diffWithin_torusLog_comp (hx : x ∈ s) (hs : UniqueDiffOnLeaves s)
-    (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1 /2) :
+    (hf : SmoothWithin 1 f s x) (h : ‖f x‖ < 1 / 2) :
     diffWithin (fun y => torusLog (f y)) s x = diffWithin f s x := by
   apply (diffWithin_comp_smoothAt hx hs (smoothAt_torusLog h) hf).trans
   rw [diff_torusLog h]

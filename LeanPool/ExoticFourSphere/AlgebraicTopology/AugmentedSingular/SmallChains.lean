@@ -98,6 +98,9 @@ lemma eventually_small_basis (x : Simplex X n) (h : Within (interior A ∪ inter
     h (fun _ hx => interior_subset hx) (fun _ hx => interior_subset hx)
 
 -- eventual property is a submodule. avoiding repeats
+/--
+The eventually small construction in `SmallChains`, valued in `Submodule k (ChainGroup k X n)`.
+-/
 def eventuallySmall (A B : Set X) : Submodule k (ChainGroup k X n) where
  carrier := {x | ∀ᶠ t in atTop, (iterateSubdivision t).f x∈ ((supportedComplex k A).plus
    (supportedComplex k B)).S}

@@ -53,6 +53,7 @@ theorem ext {w w' : TangentialFiber} (ha : ∀ i, w.connection i = w'.connection
     (hv : w.spinor = w'.spinor) : w = w' :=
   congrArg₂ mk (funext ha) hv
 
+/-- The mk CLM linear equivalence `((Fin 3 → GaugeAlgebra) × Spinor) ≃L[ℝ] TangentialFiber`. -/
 def mkCLM : ((Fin 3 → GaugeAlgebra) × Spinor) ≃L[ℝ] TangentialFiber :=
   LinearEquiv.toContinuousLinearEquiv {
     toFun := fun x => mk x.1 x.2

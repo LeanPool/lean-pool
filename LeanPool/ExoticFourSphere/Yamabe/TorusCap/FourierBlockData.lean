@@ -43,9 +43,17 @@ def nablaBlock (i : Fin 3) : CoefficientPair TangentialFiber →L[ℝ] Coefficie
 def hessianBlock : CoefficientPair TangentialFiber →L[ℝ] CoefficientPair TangentialFiber :=
   ∑ i, CoefficientPair.map (TangentialFiber.sym i) ∘L nablaBlock t k i
 
+/--
+The div block continuous linear map of type
+`CoefficientPair TangentialFiber →L[ℝ] CoefficientPair GaugeAlgebra`.
+-/
 def divBlock : CoefficientPair TangentialFiber →L[ℝ] CoefficientPair GaugeAlgebra :=
   ∑ i, CoefficientPair.map (TangentialFiber.connectionComponent i) ∘L nablaBlock t k i
 
+/--
+The grad block continuous linear map of type
+`CoefficientPair GaugeAlgebra →L[ℝ] CoefficientPair TangentialFiber`.
+-/
 def gradBlock : CoefficientPair GaugeAlgebra →L[ℝ] CoefficientPair TangentialFiber :=
   ∑ i, CoefficientPair.map (TangentialFiber.vec i) ∘L
     (freq k (Hexagonal.e i) • CoefficientPair.J + CoefficientPair.map (GaugeAlgebra.bracket
@@ -53,6 +61,10 @@ def gradBlock : CoefficientPair GaugeAlgebra →L[ℝ] CoefficientPair Tangentia
 
 namespace BoundaryFiber
 
+/--
+The covariant derivative on the coefficient pair of type
+`CoefficientPair BoundaryFiber →L[ℝ] CoefficientPair BoundaryFiber`.
+-/
 def nablaBlock (i : Fin 3) : CoefficientPair BoundaryFiber →L[ℝ] CoefficientPair BoundaryFiber :=
   freq k (Hexagonal.e i) • CoefficientPair.J + CoefficientPair.map (ad ((flatReference
     t).connection i))
@@ -71,6 +83,10 @@ def tangentialPotential : TorusAngles →L[ℝ] TangentialFiber →L[ℝ] Tangen
 
 namespace BoundaryFiber
 
+/--
+The potential continuous linear map of type
+`TorusAngles →L[ℝ] BoundaryFiber →L[ℝ] BoundaryFiber`.
+-/
 def potential : TorusAngles →L[ℝ] BoundaryFiber →L[ℝ] BoundaryFiber :=
   ∑ i, compL ℝ BoundaryFiber BoundaryFiber BoundaryFiber (sym i) ∘L ad ∘L
     TangentialFiber.connectionComponent i ∘L flatReference

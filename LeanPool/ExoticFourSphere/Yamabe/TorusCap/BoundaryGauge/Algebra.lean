@@ -161,6 +161,7 @@ abbrev Cols (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :=
 
 variable [FiniteDimensional ℝ E]
 
+/-- The lift linear equivalence `(E →L[ℝ] E) ≃L[ℝ] Cols E`. -/
 def lift (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] :
     (E →L[ℝ] E) ≃L[ℝ] Cols E :=
   (LinearMap.toContinuousLinearMap.symm.trans

@@ -48,7 +48,8 @@ end SmoothGroupHom
 
 variable [∀ i, LieGroup (G i)]
 
-theorem Lie.pi_ee {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
+omit [Fintype ι] in
+theorem Lie.pi_ee [Finite ι] {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
     {x : ∀ i, X i} {f : ∀ i, X i → X i}
     (hf : ∀ i, ∀ᶠ y in 𝓝 (x i), f i y = y) :
     ∀ᶠ z in 𝓝 x, (fun i => f i (z i)) = z := by
