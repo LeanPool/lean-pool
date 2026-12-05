@@ -72,7 +72,7 @@ theorem of_le (hf : b.MixedSectionWithin n m f s p x) (hn : n' ≤ n) :
   hf.localFrame.of_le hn
 
 omit [Domain X] [HighOrder m] in
-theorem lower (hf : b.MixedSectionWithin n m f s p x) {m' : ℕ} [HighOrder m'] (hm : m' ≤ m) :
+theorem lower (hf : b.MixedSectionWithin n m f s p x) {m' : ℕ} (hm : m' ≤ m) :
     b.MixedSectionWithin n m' f s p x :=
   hf.localFrame.lower hm
 

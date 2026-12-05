@@ -220,6 +220,7 @@ instance : IsIsometricSMul Sp1 Sp1 :=
 instance : IsIsometricSMul Sp1ᵐᵒᵖ Sp1 :=
   ⟨fun g => Isometry.of_dist_eq (fun h k => dist_mul_right h k g.unop)⟩
 
+/-- Coe hom defined by `coe map_one' := coe_one map_mul' := coe_mul`. -/
 def coeHom : Sp1 →* ℍ where
   toFun := coe
   map_one' := coe_one
@@ -292,7 +293,9 @@ theorem qab_normSq : Complex.normSq (qa q) + Complex.normSq (qb q) =
   simp [Complex.normSq_apply]
   ring
 
+/-- The value of `qa (g : ℍ)`. -/
 def a (g : Sp1) : ℂ := qa (g : ℍ)
+/-- The value of `qb (g : ℍ)`. -/
 def b (g : Sp1) : ℂ := qb (g : ℍ)
 
 @[simp] theorem qa_coe : qa (g : ℍ) = g.a := rfl
@@ -396,6 +399,7 @@ def qmat : ℍ →ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℂ where
     fin_cases i <;> fin_cases j <;> rw [Matrix.algebraMap_matrix_apply] <;>
       simp [h1,h2]
 
+/-- The value of `qmat.toMonoidHom.comp coeHom`. -/
 def mat : Sp1 →* Matrix (Fin 2) (Fin 2) ℂ :=
   qmat.toMonoidHom.comp coeHom
 

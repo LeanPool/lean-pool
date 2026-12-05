@@ -242,6 +242,7 @@ structure DensityBounds (μ : Measure X) (sd asd χ : X → ℝ) (L R : ℝ) : P
 
 variable [CompactSpace X] [T2Space X] [BorelSpace X]
 
+omit [T2Space X] in
 theorem DensityBounds.smallEnergy {μ : Measure X} [IsFiniteMeasure μ]
     {sd asd χ : X → ℝ} {L R : ℝ}
     (h : DensityBounds μ sd asd χ L R)

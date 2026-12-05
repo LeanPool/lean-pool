@@ -114,10 +114,12 @@ where
       | .mdata _ f => go n (mkAppN f e.getAppArgs)
       | _ => e
 
+/-- Apply a function to fresh bound variables and normalize the head of its body. -/
 def etaBody (fn : Expr) (arity : Nat) : Expr :=
   headNorm <| mkAppN (fn.liftLooseBVars 0 arity)
     (Array.ofFn fun i : Fin arity => .bvar (arity - 1 - i.val))
 
+/-- Choose a rewrite lookup key from dependence on the bound variables and the head symbol. -/
 def bodyKey (body : Expr) (arity : Nat) : Key :=
   if independent then .const else
   match body.getAppFn with
@@ -146,6 +148,7 @@ structure Focus where
   root : Expr
   deriving Inhabited
 
+/-- Recognize a supported differentiation operation at the head of an expression. -/
 def focus? (ops : Ops) (e : Expr) : Option Focus :=
   go 128 e
 where
@@ -197,6 +200,7 @@ structure Context extends Ops where
   rules : Std.HashMap (Shape × Key) (List Rule) := {}
   deriving Inhabited
 
+/-- Collect the names of successive universal binders and return the remaining type. -/
 def binderNames (type : Expr) : Expr × Array Name :=
   go 2048 type #[]
 where
@@ -207,6 +211,7 @@ where
       | .forallE n _ b _ => go fuel b (ns.push n.eraseMacroScopes)
       | result => (result, ns)
 
+/-- Collect operators declared by registered differentiation rules. -/
 def collectOps (entries : List Entry) : MetaM Ops := do
   let mut ops : Ops := {}
   let env ← getEnv
@@ -225,6 +230,7 @@ def collectOps (entries : List Entry) : MetaM Ops := do
     | _ => pure ()
   return ops
 
+/-- Validate a rule and index it by the differentiation operator and body it matches. -/
 def indexRule (ops : Ops) (source : Source) (type : Expr) (priority : Nat)
     (kind : Kind) : Except String ((Shape × Key) × Rule) := do
   let (result, names) := binderNames type
@@ -240,6 +246,7 @@ def indexRule (ops : Ops) (source : Source) (type : Expr) (priority : Nat)
     | .eval f i => pure (.eval, some (← idx f, ← idx i))
   return ((p.shape, key), { source, priority, params? })
 
+/-- Build the rewrite index from registered rules, local rules, and exclusions. -/
 def mkContext (config : Config) (extra : Array Source := #[]) (excluded : NameSet := {})
     (only : Bool := false) : MetaM Context := do
   let env ← getEnv
@@ -273,6 +280,7 @@ from the temporary matching metavariable context. No proof search or other
 tactics run during rewriting.
 -/
 
+/-- Synthesize instance arguments in passes as earlier arguments become resolved. -/
 def synthInsts (xs : Array Expr) (bis : Array BinderInfo) (allowStuck := false) : MetaM Unit := do
   for _ in [:xs.size + 1] do
     let mut pending? := none
@@ -307,12 +315,14 @@ structure Step where
   rhs : Expr
   deriving Inhabited
 
+/-- Instantiate a rule argument and reject unresolved expression metavariables. -/
 def exportArg (e : Expr) : MetaM Expr := do
   let e ← instantiateMVars e
   if e.hasExprMVar || (← hasAssignableMVar e) then throwError
     "unresolved metavariable in{indentExpr e}"
   return e
 
+/-- Match a rewrite rule and check its arguments in a fresh metavariable context. -/
 def tryRule (ctx : Context) (p : Focus) (rule : Rule)
     (split? : Option (Expr × Expr)) : MetaM Step :=
   withNewMCtxDepth <| withReducibleAndInstances do
@@ -350,6 +360,7 @@ def tryRule (ctx : Context) (p : Focus) (rule : Rule)
       return .side type
     return { source := rule.source, proof, args, rhs }
 
+/-- Try candidate rewrite rules in order and return the first successful step. -/
 def tryRules (ctx : Context) (p : Focus) (rules : List Rule)
     (split? : Option (Expr × Expr) := none) : MetaM (Option Step) := do
   for rule in rules do
@@ -360,10 +371,12 @@ def tryRules (ctx : Context) (p : Focus) (rules : List Rule)
       trace[dy.tryRule] "{p.norm}\nrule {rule.source}: {ex.toMessageData}"
   return none
 
+/-- Return an expression’s reduced type when it is a dependent function type. -/
 def binder? (e : Expr) : MetaM (Option Expr) := do
   let t ← whnfD (← inferType e)
   return if t.isForall then some t else none
 
+/-- The value of `.lam binder.bindingName! binder.bindingDomain! body binder.binderInfo`. -/
 def lam (binder body : Expr) : Expr :=
   .lam binder.bindingName! binder.bindingDomain! body binder.binderInfo
 
@@ -395,6 +408,7 @@ def chainSplit? (fn body : Expr) : MetaM (Option (Expr × Expr)) := do
   let outer := lam mid (mkAppN f (args.set! i (.bvar 0)))
   return some (inner.eta, outer.eta)
 
+/-- Look up and try rules for the focused differentiation operation. -/
 def step? (ctx : Context) (p : Focus) : MetaM (Option Step) := do
   let rules k := ctx.rules.getD (p.shape, k) []
   let body := etaBody p.fn p.op.arity
@@ -423,6 +437,7 @@ structure Rewrite where
   proof : Expr
   deriving Inhabited
 
+/-- Compose consecutive rewrites and combine their equality proofs by transitivity. -/
 def trans (old : Expr) (r : Rewrite) (s? : Option Rewrite) : MetaM Rewrite := do
   let some s := s? | return r
   let type ← inferType old
@@ -478,6 +493,7 @@ where
       modify fun s => { s with reach := s.reach.insert e yes }
       return yes
 
+/-- Use or create a side-condition proof metavariable in the current local scope. -/
 def sideGoal (type : Expr) : M Expr := do
   let key : CacheKey := (← scopeId, type)
   if let some proof := (← get).side.get? key then return proof
@@ -500,6 +516,7 @@ def useStep (ctx : Context) (visit : Visit) (e : Expr) (step : Step) : M Rewrite
   if ctx.config.single then return r
   trans e r (← visit step.rhs)
 
+/-- Rewrite a function application by descending into its function and argument. -/
 def appCongr (ctx : Context) (visit : Visit) (f a : Expr) : M (Option Rewrite) := do
   let r? ← visit f
   let g := (r?.map (·.rhs)).getD f
@@ -523,6 +540,7 @@ def appCongr (ctx : Context) (visit : Visit) (f a : Expr) : M (Option Rewrite) :
     return some ⟨mkApp f s.rhs, mkApp6 (mkConst ``congrArg us) α β a s.rhs f s.proof⟩
   | none, none => return none
 
+/-- Rewrite a lambda body or a proposition under a binder and lift the proof. -/
 def binderCongr (visit : Visit) (e : Expr) : M (Option Rewrite) := do
   if e.isForall && !(← isProp e) then return none
   let α := e.bindingDomain!
@@ -543,6 +561,7 @@ def binderCongr (visit : Visit) (e : Expr) : M (Option Rewrite) := do
       let c := mkConst ``forall_congr [u]
       return some ⟨rhs, mkApp4 c α lhsFn rhsFn pf⟩
 
+/-- Rewrite a supported operator at the current node, then descend by congruence. -/
 def visitCore (ctx : Context) (visit : Visit) (input : Expr) : M (Option Rewrite) := do
   let mut e := headNorm input
   if let some p := focus? ctx.toOps e then
@@ -561,6 +580,7 @@ def visitCore (ctx : Context) (visit : Visit) (input : Expr) : M (Option Rewrite
     binderCongr visit e
   else return none
 
+/-- Memoize rewrites by expression and scope, detecting recursive rewrite loops. -/
 def visitCached (ctx : Context) (visit : Visit) (e : Expr) : M (Option Rewrite) :=
   withIncRecDepth do
     checkSystem "dy"
@@ -582,11 +602,13 @@ def visitCached (ctx : Context) (visit : Visit) (e : Expr) : M (Option Rewrite) 
         modify fun s => { s with cache := s.cache.insert k (.done none) }
     return result
 
+/-- Traverse expressions recursively within a fixed rewrite-depth budget. -/
 def visit (ctx : Context) (fuel : Nat) (e : Expr) : M (Option Rewrite) :=
   match fuel with
   | 0 => throwError "dy recursion depth exceeded"
   | n + 1 => visitCached ctx (visit ctx n) e
 
+/-- Run the differential rewrite traversal and collect the unsolved side goals. -/
 def rewrite (ctx : Context) (e : Expr) : MetaM (Option Rewrite × Array MVarId) := do
   let e ← instantiateMVars e
   let (r, s) ← (visit ctx 8192 e).run {}
@@ -596,7 +618,9 @@ def rewrite (ctx : Context) (e : Expr) : MetaM (Option Rewrite × Array MVarId) 
 
 open Lean.Parser.Tactic
 
+/-- A rewrite-rule name or an exclusion written with a leading minus sign. -/
 syntax dyArg := ("-" noWs)? ident
+/-- Optional configuration and rule selection for the differential rewrite tactic. -/
 syntax dyArgs := optConfig (&" only")? (" [" dyArg,* "]")?
 
 /-- Read the tactic options and rewrite-rule selection. -/

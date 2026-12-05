@@ -37,9 +37,11 @@ open ProductGeometry
 def mirror (e : Seam) (x : Cyl) : Cyl :=
   (-x.1, (-e.sign) • x.2)
 
+/-- Seam flip defined by `Prod.map (mirror e) e.iso`. -/
 def seamFlip (e : Seam) : CollarProduct → CollarProduct :=
   Prod.map (mirror e) e.iso
 
+/-- Seam flip inv defined by `Prod.map (mirror e) e.isoInv`. -/
 def seamFlipInv (e : Seam) : CollarProduct → CollarProduct :=
   Prod.map (mirror e) e.isoInv
 
@@ -50,6 +52,7 @@ def seam (e : Seam) : CollarProduct → CollarProduct :=
 theorem seam_eq (e : Seam) :
     seam e = Prod.map id e.rot ∘ seamFlip e ∘ shear Pants.area e.alpha := rfl
 
+/-- Seam inv defined by `shear Pants.area (-e.alpha) ∘ seamFlipInv e ∘ Prod.map id e.rotInv`. -/
 def seamInv (e : Seam) : CollarProduct → CollarProduct :=
   shear Pants.area (-e.alpha) ∘ seamFlipInv e ∘ Prod.map id e.rotInv
 

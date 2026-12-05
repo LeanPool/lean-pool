@@ -90,6 +90,7 @@ open Classical in
   if hx : x ∈ half then ⟨x, hx, height b x, b, rfl⟩ else default
 
 -- Reflection index for points outside half.
+/-- Over edge defined by `Classical.epsilon fun i => q i x < -1`. -/
 @[expose] def overEdge (x : B) : Fin 3 :=
   Classical.epsilon fun i => q i x < -1
 

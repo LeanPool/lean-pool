@@ -121,7 +121,7 @@ lemma continuousInjection_radialCollar : ContinuousInjection (radialCollar (E :=
   exact Subtype.ext (smul_right_injective _ (by linarith [y.2.prop.2]) h)
 
 lemma radialCollar_compactPushout (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] :
+ :
     CompactPushout (cylinderSlice (unitSphere E) 1) sphereToDisk radialCollar halveRadius := by
   refine ⟨⟨continuousInjection_radialCollar, continuousInjection_halveRadius,?_⟩,
     cylinderSlice_continuousInjection _ _, continuousInjection_sphereToDisk _, fun w =>

@@ -101,6 +101,7 @@ def augmentation : Chains R X 0 →ₗ[R] R := linearExtend (fun _=> (1:R))
   DFunLike.congr_fun (show (augmentation R).comp (boundary (X := X) R 0) = 0 from ext (fun t =>
   by simp [Fin.sum_univ_two])) x
 
+/-- Abbreviation for `ContinuousMap.Homotopy (ContinuousMap.id X) (ContinuousMap.const X x)`. -/
 abbrev ContractionTo (x : X) := ContinuousMap.Homotopy (ContinuousMap.id X) (ContinuousMap.const
   X x)
 variable {w : X} (H : ContractionTo w) (t : SingularSimplex X n)

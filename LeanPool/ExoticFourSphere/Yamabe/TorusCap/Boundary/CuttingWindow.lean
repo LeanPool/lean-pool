@@ -105,6 +105,7 @@ def tangentialJet (k : ℕ) : i.Configurations →ᴬ[ℝ] Trace (M + 1 - k) Tan
 def normalJet (k : ℕ) : i.Configurations →ᴬ[ℝ] Trace (M + 1 - k) GaugeAlgebra :=
   (Modes.map BoundaryFiber.normalL).toContinuousAffineMap.comp (a.configurationJets k)
 
+/-- Normal field defined by `BoundaryFiber.normalL (a.fieldsOnCollar x z)`. -/
 def normalField (x : i.Configurations) (z : TorusCylinder) : GaugeAlgebra :=
     BoundaryFiber.normalL (a.fieldsOnCollar x z)
 

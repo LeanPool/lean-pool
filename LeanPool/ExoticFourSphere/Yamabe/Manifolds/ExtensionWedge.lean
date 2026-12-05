@@ -72,10 +72,10 @@ theorem mem (hs : IsWedgeAt s x) : x ∈ s := by
 
 theorem congr (hs : IsWedgeAt s x) (ht : t =ᶠ[𝓝 x] s) : IsWedgeAt t x := by
   obtain ⟨I,v,hv,h⟩ := hs
-  exact ⟨I,v,hv,(ht.and h).mono fun _ hy => (iff_of_eq hy.1).trans hy.2⟩
+  exact ⟨I,v,hv,(ht.and h).mono fun _ hy => hy.1.trans hy.2⟩
 
 theorem inter (hs : IsWedgeAt s x) (ht : t ∈ 𝓝 x) : IsWedgeAt (s ∩ t) x :=
-  hs.congr (by filter_upwards [ht] with y hy; exact propext (and_iff_left hy))
+  hs.congr (by filter_upwards [ht] with y hy; exact and_iff_left hy)
 
 theorem of_mem (h : s ∈ 𝓝 x) : IsWedgeAt s x :=
   ⟨∅,0,by simp,by filter_upwards [h] with y hy; simp [hy]⟩

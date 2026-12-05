@@ -120,6 +120,7 @@ instance : NormedAddCommGroup (HilbertSections p) where
   toAddCommGroup := inferInstance
   dist_eq := by exact modelNorm.dist_eq
 
+/-- Model inner defined by `InnerProductSpace.ofCore (core p).toCore`. -/
 @[implicit_reducible]
 def modelInner : InnerProductSpace ℝ (HilbertSections p) :=
   InnerProductSpace.ofCore (core p).toCore

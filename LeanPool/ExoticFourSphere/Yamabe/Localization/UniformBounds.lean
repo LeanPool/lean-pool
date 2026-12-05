@@ -176,8 +176,10 @@ theorem prescription_bounds
     exact ⟨(coercive_moment hord).mono one_le_momentBound hm, (growth_moment hord).mono hm⟩
   · let q₀ := Equation.ordinary P q.solderForm
     have hord : q₀.prescription x = Spinor.moment := rfl
-    let q₁ : Equation X := { q with prescription := fun y => TwistedAlmostKahler.prescription
-      Calibration.coefficients t (weightFactor B) (b.kahlerData y) (q.solderForm y) }
+    let q₁ : Equation X := { q with
+      prescription := fun y =>
+        TwistedAlmostKahler.prescription Calibration.coefficients t (weightFactor B)
+          (b.kahlerData y) (q.solderForm y) }
     have hw := hb.weight hB h0
     have hp := one_le_calibrationBound hB
     have hc : q₁.Coercive (calibrationBound B) x := fun v =>

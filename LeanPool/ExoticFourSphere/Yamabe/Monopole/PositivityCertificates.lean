@@ -586,6 +586,7 @@ theorem diag_certified (s : Center) (w : W) :
 
 end Eval
 
+/-- The value of `2*(pairing (response s i) ξ).re`. -/
 @[expose] public def linm (s : Center) (ξ : CoefficientSpace) (i : A) : ℝ :=
   2*(pairing (response s i) ξ).re
 
@@ -593,6 +594,7 @@ end Eval
 @[expose] public def tang (s : Center) (ξ : CoefficientSpace) (i : A) : ℝ :=
   (pairing (response s i) ξ).im
 
+/-- The value of `4*(pairing (response s i) (J ξ)).normSq`. -/
 @[expose] public def linn₂ (s : Center) (ξ : CoefficientSpace) (i : A) : ℝ :=
   4*(pairing (response s i) (J ξ)).normSq
 

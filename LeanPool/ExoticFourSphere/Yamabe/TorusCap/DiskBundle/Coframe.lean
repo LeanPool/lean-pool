@@ -163,6 +163,7 @@ def coreFrame : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) :=
   (firstLongitudeLength p • ContinuousLinearMap.fst ℝ ℝ ℝ).prod
     (secondLongitudeLength • ContinuousLinearMap.snd ℝ ℝ ℝ)
 
+/-- Cigar defined by `profile p r vol := 1 frame := coreFrame p`. -/
 def cigar (r : ℝ) : Radial where
   mer := profile p r
   vol := 1

@@ -81,7 +81,7 @@ theorem diff_wrap (z : B) : diff wrap z = ContinuousLinearMap.id ℝ (B) := by
     diff_prod1, diff_prod2]
   rfl
 
-theorem hyper_pos (p : ℝ) : 0 < p^2 + C^2 :=
+theorem hyper_pos (p : ℝ) : 0 < p^2 + C ^ 2 :=
   add_pos_of_nonneg_of_pos (sq_nonneg _) (pow_pos C_pos _)
 
 private theorem regular_lift {P : Type} [TopologicalSpace P] [Space P] (r : P) (z : B) :
@@ -94,7 +94,7 @@ private theorem regular_lift {P : Type} [TopologicalSpace P] [Space P] (r : P) (
 private theorem pull_fermi {x : Pants} {L : (B) →L[ℝ] (B)} {p : ℝ}
     (h : L.IsInvertible)
     (hg : ∀ v w, Pants.metric x (L v) (L w) =
-      v.1 * w.1 / (p ^ 2 + C ^ 2) + v.2 * w.2 * (p ^ 2 + C^2))
+      v.1 * w.1 / (p ^ 2 + C ^ 2) + v.2 * w.2 * (p ^ 2 + C ^ 2))
     (ha : ∀ v w, Pants.area x ![L v, L w] = v.1 * w.2 - v.2 * w.1) :
     SurfaceCalibration.pull L (pantsHyper x) = hyper C p := by
   have g : (Pants.metric x).pull L = (hyper C p).metric := by
@@ -273,13 +273,13 @@ private theorem metric_compare {p u K B : ℝ} (hp : |p| ≤ 1) (hK : 0 < K)
     (hu : K⁻¹ ≤ u) (hpu : p ^ 2 * u ≤ K) (kb : K ≤ B) (hB : K * (1 + C ^ 2) ≤ B)
     (a b : ℝ) :
     p^2 * (u * a * a + u⁻¹ * b * b) ≤
-      B * ((p^2 + C^2)⁻¹ * a * a + (p^2 + C^2) * b * b) := by
+      B * ((p^2 + C ^ 2)⁻¹ * a * a + (p^2 + C ^ 2) * b * b) := by
   have hp' : p^2 ≤ 1 := by simpa using pow_le_pow_left₀ (abs_nonneg _) hp 2
   have h₂ : u⁻¹ ≤ K :=
     (inv_le_comm₀ ((inv_pos.mpr hK).trans_le hu) hK).mpr hu
   calc
     _ = (p^2*u)*a^2 + (u⁻¹*p^2)*b^2 := by ring
-    _ ≤ (B*(p^2 + C^2)⁻¹)*a^2 + (B*(p^2 + C^2))*b^2 := by
+    _ ≤ (B*(p^2 + C ^ 2)⁻¹)*a^2 + (B*(p^2 + C ^ 2))*b^2 := by
       apply add_le_add
       · refine mul_le_mul_of_nonneg_right (hpu.trans ?_) (sq_nonneg _)
         rw [← div_eq_mul_inv, le_div_iff₀ (hyper_pos _)]
@@ -297,7 +297,7 @@ theorem pantsStatic_bounds : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Pants, 0 < x.bound
   obtain ⟨K,hK,h⟩ := converted_bounds
   obtain ⟨D,hD⟩ := isCompact_core.bddAbove_image
     ((continuous_boundary.pow 2).continuousOn)
-  let B := max (max K D) (K*(1 + C^2))
+  let B := max (max K D) (K*(1 + C ^ 2))
   have kb : K ≤ B := le_max_of_le_left (le_max_left _ _)
   have db : D ≤ B := le_max_of_le_left (le_max_right _ _)
   have hb : 1 ≤ B := hK.trans kb

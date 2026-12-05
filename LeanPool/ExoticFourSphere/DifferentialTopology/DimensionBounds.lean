@@ -34,6 +34,7 @@ structure ParametrizedMap (Y : Type) where
 
 attribute [instance] ParametrizedMap.topology ParametrizedMap.smoothRetract
 omit [TopologicalSpace Y] [SmoothRetract Y] in
+/-- Parametrize map defined by `X map := f`. -/
 def parametrizeMap (f : X → Y) : ParametrizedMap Y where
  source := X
  map := f

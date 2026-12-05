@@ -32,9 +32,11 @@ open Manifolds Monopole
 open scoped Yamabe.NormedInstances
 open TorusCap
 
+/-- Drum base defined by `HybridGeometry.ordinary (Solder.metric (DiskBundle.coframe p))`. -/
 def drumBase (p : Slope) : HybridGeometry DiskBundle :=
   HybridGeometry.ordinary (Solder.metric (DiskBundle.coframe p))
 
+/-- Hex base defined by `HybridGeometry.ordinary (Solder.metric Hexagonal.frame)`. -/
 def hexBase : HybridGeometry (ℝ × Tor3) :=
   HybridGeometry.ordinary (Solder.metric Hexagonal.frame)
 

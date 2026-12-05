@@ -100,7 +100,7 @@ lemma inclusion_eq_zero (a b : R) : (puncturedSubcomplex R).inclusion.homologyMa
 The equiv kernel degree zero linear equivalence
 `R≃ₗ[R] LinearMap.ker ((puncturedSubcomplex R).inclusion.homologyMap 0)`.
 -/
-def equivKernel_degreeZero : R≃ₗ[R] LinearMap.ker ((puncturedSubcomplex R).inclusion.homologyMap
+def equivKernelDegreeZero : R≃ₗ[R] LinearMap.ker ((puncturedSubcomplex R).inclusion.homologyMap
   0) :=
  let g := (halfLineEquiv R).toLinearMap.comp ((LinearMap.id : R →ₗ[R] R).prod (-LinearMap.id))
  LinearEquiv.ofBijective (g.codRestrict _ (fun x => (inclusion_eq_zero R x (-x)).mpr rfl)) (by
@@ -114,11 +114,11 @@ def equivKernel_degreeZero : R≃ₗ[R] LinearMap.ker ((puncturedSubcomplex R).i
 /--
 The local homology one linear equivalence `relativeHomology R (puncturedSet (0:ℝ)) 1≃ₗ[R] R`.
 -/
-def localHomology_one_equiv : relativeHomology R (puncturedSet (0 : ℝ)) 1 ≃ₗ[R] R := by
+def localHomologyOneEquiv : relativeHomology R (puncturedSet (0 : ℝ)) 1 ≃ₗ[R] R := by
   have : Subsingleton ((singularComplex R ℝ).H 1) := vanishes_of_contractible ..
   exact (Rank.equivKernel ((puncturedSubcomplex R).shortExact.exact_left 0)
     (Rank.injective_of_exact ((puncturedSubcomplex R).shortExact.exact_right 0))).trans
-    (equivKernel_degreeZero R).symm
+    (equivKernelDegreeZero R).symm
 lemma vanishes_elsewhere (n : ℕ) (h : n ≠ 1) : Subsingleton
     (relativeHomology R (puncturedSet (0 : ℝ)) n) := by
  cases n with

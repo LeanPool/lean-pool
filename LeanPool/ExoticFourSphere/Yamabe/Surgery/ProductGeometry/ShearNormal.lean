@@ -65,8 +65,8 @@ private lemma split :
   abel
 
 public lemma torsion_of_de (hs : 0 < s)
-    (h : exteriorDerivative (frame a s f) z = complexPair 0 (
-      (deriv (fun r => (size s r)⁻¹) z.1.1 • dp) ⋏ᵣ δ a f z +
+    (h : exteriorDerivative (frame a s f) z =
+      complexPair 0 ((deriv (fun r => (size s r)⁻¹) z.1.1 • dp) ⋏ᵣ δ a f z +
       (size s z.1.1)⁻¹ • ((deriv (deriv f) z.1.1 • dp) ⋏ᵣ dA a z))) :
     torsion a s f z =
       SurfaceCalibration.weightedTorsion (frame a s f) (potential a f) (normal a s f
@@ -163,12 +163,24 @@ private lemma HasD.radial {α : Form (Collar X) ℝ 1} {b : Alternating Four ℝ
 private lemma hasD_cyldt (z : Cyl) : HasD (fun _ => Cyl.dt) z 0 :=
   ⟨Cyl.vsm_dt z, Cyl.dr_dt z⟩
 
+private lemma diff_fst_collar (z : Collar X) :
+    diff (E := Plane × Plane) (F := Plane) (@Prod.fst Cyl X) z = .fst ℝ Plane Plane :=
+  diff_prod1 z
+
 private lemma hasD_dp (z : Collar X) : HasD (fun _ => dp) z 0 := by
   have h : HasD (fun _ => Cyl.dp) z.1 0 := ⟨Cyl.vsm_dp _, Cyl.dr_dp _⟩
-  simpa only [diff_prod1, dp] using h.pull (y := z) smoothAt_fst
+  have hp := h.pull (f := @Prod.fst Cyl X) (y := z) smoothAt_fst
+  convert hp using 1
+  funext x
+  change Cyl.dp.pull (ContinuousLinearMap.fst ℝ Plane Plane) = Cyl.dp.pull (diff Prod.fst x)
+  rw [diff_fst_collar]
 
 private lemma hasD_dt (z : Collar X) : HasD (fun _ => dt) z 0 := by
-  simpa only [diff_prod1, dt] using (hasD_cyldt _).pull (y := z) smoothAt_fst
+  have hp := (hasD_cyldt z.1).pull (f := @Prod.fst Cyl X) (y := z) smoothAt_fst
+  convert hp using 1
+  funext x
+  change Cyl.dt.pull (ContinuousLinearMap.fst ℝ Plane Plane) = Cyl.dt.pull (diff Prod.fst x)
+  rw [diff_fst_collar]
 
 private lemma hasD_dA (ha : Smooth ⊤ a) (z : Collar X) : HasD (dA a) z 0 := by
   let g : Collar X → Cyl := fun y => (0, a y.2)

@@ -50,14 +50,17 @@ theorem potential_apply (x : E4) (v : Fin 1 → E4) :
 /-- Weight on the normalized transverse plane. -/
 def mass (P : CornerProfile) (x : E4) : ℝ := P.weightProfile ((channels x).1 / 40)
 
+/-- Model ak defined by `TwistedAlmostKahler.ofPresentation (E := E4) e potential (mass P) x`. -/
 def modelAK (P : CornerProfile) (x : E4) : TwistedAlmostKahler E4 :=
   TwistedAlmostKahler.ofPresentation (E := E4) e potential (mass P) x
 
+/-- Model defined by `Gram.std E4 σ _ := i kahlerData := modelAK P`. -/
 def model (P : CornerProfile) (i : ℝ) : HybridGeometry E4 where
   g _ := Gram.std E4
   σ _ := i
   kahlerData := modelAK P
 
+/-- Core model defined by `c regularityConstant := C model := model P`. -/
 def coreModel (P : CornerProfile) (c C : ℝ) : CoreModel where
   radiusFactor := c
   regularityConstant := C

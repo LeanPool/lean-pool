@@ -54,33 +54,54 @@ lemma homotopyEquiv (f : X ≃ₕ Y) (p : EulerFactor k X e) : EulerFactor k Y e
    (p.product_left u)⟩
 lemma homeomorph (f : X ≃ₜ Y) (p : EulerFactor k X e) : EulerFactor k Y e :=
     homotopyEquiv f.toHomotopyEquiv p
-lemma empty [IsEmpty X] : EulerFactor k X 0 := by constructor; intro Z _ y _; rw [zero_mul];
+lemma empty [IsEmpty X] : EulerFactor k X 0 := by
+  constructor
+  intro Z _ y _
+  rw [zero_mul]
   exact HasEulerCharacteristic.empty
+
 lemma contractible [ContractibleSpace X] : EulerFactor k X 1 := by
- constructor; intro Z _ y u; rw [one_mul]; exact HasEulerCharacteristic.homotopyEquiv
-   (contractible_factor Z X).symm u
-lemma characteristic (p : EulerFactor k X a) :
-    HasEulerCharacteristic k X a := by rw [← mul_one a]; exact HasEulerCharacteristic.homeomorph
-      (Homeomorph.prodUnique X Unit) (p.product_left HasEulerCharacteristic.contractible)
+  constructor
+  intro Z _ y u
+  rw [one_mul]
+  exact HasEulerCharacteristic.homotopyEquiv (contractibleFactor Z X).symm u
+
+lemma characteristic (p : EulerFactor k X a) : HasEulerCharacteristic k X a := by
+  rw [← mul_one a]
+  exact HasEulerCharacteristic.homeomorph (Homeomorph.prodUnique X Unit)
+    (p.product_left HasEulerCharacteristic.contractible)
+
 lemma product_right (p : EulerFactor k Y b) (q : HasEulerCharacteristic k X a) :
-    HasEulerCharacteristic k (X × Y)
-    (a*b) := by rw [mul_comm]; exact HasEulerCharacteristic.homeomorph (Homeomorph.prodComm Y X)
-      (p.product_left q)
-lemma product (p : EulerFactor k X a) (q : EulerFactor k Y b) : EulerFactor k (X × Y) (a*b) := by
- constructor; intro Z _ l k; rw [mul_assoc]; exact HasEulerCharacteristic.homeomorph
-   (Homeomorph.prodAssoc X Y Z).symm (p.product_left (q.product_left k))
+    HasEulerCharacteristic k (X × Y) (a * b) := by
+  rw [mul_comm]
+  exact HasEulerCharacteristic.homeomorph (Homeomorph.prodComm Y X) (p.product_left q)
+
+lemma product (p : EulerFactor k X a) (q : EulerFactor k Y b) :
+    EulerFactor k (X × Y) (a * b) := by
+  constructor
+  intro Z _ l k
+  rw [mul_assoc]
+  exact HasEulerCharacteristic.homeomorph (Homeomorph.prodAssoc X Y Z).symm
+    (p.product_left (q.product_left k))
 lemma sum (p : EulerFactor k X a) (q : EulerFactor k Y b) : EulerFactor k (X ⊕ Y) (a + b) := by
  constructor; intro Z _ y u; rw [add_mul]; exact HasEulerCharacteristic.homeomorph
    Homeomorph.sumProdDistrib.symm (HasEulerCharacteristic.sum (p.product_left u) (q.product_left u))
 
-lemma discrete_equiv [DiscreteTopology X] [DiscreteTopology Y] (f : X≃ Y)
-    (p : EulerFactor k X e) : EulerFactor k Y e := homeomorph
-    (X := X) (Y := Y) { f with continuous_toFun := continuous_of_discreteTopology,
-      continuous_invFun := continuous_of_discreteTopology } p
-lemma fin (n) : EulerFactor k (Fin n) n := by induction n with
- | zero => rw [Nat.cast_zero]; exact EulerFactor.empty
- | succ n ih => rw [Nat.cast_succ]; exact discrete_equiv finSumFinEquiv (X :=
-   (Fin n⊕Fin 1)) (sum ih contractible)
+lemma discrete_equiv [DiscreteTopology X] [DiscreteTopology Y] (f : X ≃ Y)
+    (p : EulerFactor k X e) : EulerFactor k Y e :=
+  homeomorph (X := X) (Y := Y) {
+    f with
+    continuous_toFun := continuous_of_discreteTopology
+    continuous_invFun := continuous_of_discreteTopology } p
+
+lemma fin (n) : EulerFactor k (Fin n) n := by
+  induction n with
+  | zero =>
+    rw [Nat.cast_zero]
+    exact EulerFactor.empty
+  | succ n ih =>
+    rw [Nat.cast_succ]
+    exact discrete_equiv finSumFinEquiv (X := Fin n ⊕ Fin 1) (sum ih contractible)
 lemma finite_discrete [Fintype X] [DiscreteTopology X] : EulerFactor k X (Fintype.card X) :=
     discrete_equiv (Fintype.equivFin X).symm (fin _)
 
@@ -95,8 +116,11 @@ lemma open_cover (p : Set.univ ⊆ interior A ∪ interior B) (x : EulerFactor k
  constructor; intro V _ u l; rw [sub_mul, add_mul]
  let U : Set V := univ
  apply HasEulerCharacteristic.open_cover (A := A ×ˢ U) (B := B ×ˢ U)
- · rw [interior_prod_eq, interior_prod_eq, isOpen_univ.interior_eq]; intro x _; rcases p
-   (mem_univ x.1) with h|h; exacts [Or.inl ⟨h, mem_univ _⟩, Or.inr ⟨h, mem_univ _⟩]
+ · rw [interior_prod_eq, interior_prod_eq, isOpen_univ.interior_eq]
+   intro x _
+   rcases p (mem_univ x.1) with h | h
+   · exact Or.inl ⟨h, mem_univ _⟩
+   · exact Or.inr ⟨h, mem_univ _⟩
  · exact HasEulerCharacteristic.homeomorph (subtypeProdHomeomorph V A).symm (x.product_left l)
  · exact HasEulerCharacteristic.homeomorph (subtypeProdHomeomorph V B).symm (y.product_left l)
  rw [Set.prod_inter_prod, Set.inter_self]; exact HasEulerCharacteristic.homeomorph
@@ -109,12 +133,12 @@ lemma punctured_succ {n} (p : EulerFactor k (Punct (0 : EuclideanSpaceModel n)) 
    0) Suspension.splitCoordinates_zero).toHomotopyEquiv.symm
  rw [show 2 - a = 1 + 1 - a by ring]; apply open_cover (PuncturedProduct.cover_interiors (0
    : EuclideanSpaceModel n))
- · exact homotopyEquiv (PuncturedProduct.homotopyEquiv_factor _ (by norm_num : (0
+ · exact homotopyEquiv (PuncturedProduct.homotopyEquivFactor _ (by norm_num : (0
    : ℝ)<1*1)).symm contractible
- · exact homotopyEquiv (PuncturedProduct.homotopyEquiv_factor _ (by norm_num : (0
+ · exact homotopyEquiv (PuncturedProduct.homotopyEquivFactor _ (by norm_num : (0
    : ℝ)<(-1)*(-1))).symm contractible
  exact homotopyEquiv ((PuncturedProduct.overlapHomeomorph _).toHomotopyEquiv.trans
-   (contractible_factor _ ℝ)).symm p
+   (contractibleFactor _ ℝ)).symm p
 lemma punctured_plane : EulerFactor k (Punct (0 : EuclideanSpaceModel 2)) 0 := by
  let _ : IsEmpty (Punct (0 : EuclideanSpaceModel 0)) := ⟨fun x => x.2 (Subsingleton.elim x.val 0)⟩
  exact (show 2-(2 - 0 : ℤ) = 0 by ring) ▸ (@punctured_succ k _  (2-(0

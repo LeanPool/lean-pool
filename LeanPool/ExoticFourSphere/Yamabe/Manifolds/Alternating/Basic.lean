@@ -29,6 +29,7 @@ variable {E F G U V W : Type*}
 
 /-! ### Linearity -/
 
+/-- Cast degree l defined by `h ▸ LinearIsometryEquiv.refl ℝ _`. -/
 @[expose] def castDegreeL (h : m = n) : Alternating E V m ≃ₗᵢ[ℝ] Alternating E V n :=
   h ▸ LinearIsometryEquiv.refl ℝ _
 

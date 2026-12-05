@@ -23,6 +23,7 @@ namespace Yamabe.Surgery.BlockPoint
 
 open Manifolds
 
+/-- The value of `productArea (Pants.area z.coordinates.1) (Pants.area z.coordinates.2)`. -/
 @[expose] def area (z : BlockPoint) : Alternating ((ℝ × ℝ) × (ℝ × ℝ)) ℝ 2 :=
   productArea (Pants.area z.coordinates.1) (Pants.area z.coordinates.2)
 

@@ -46,7 +46,7 @@ omit [MeasurableSpace X] [BorelSpace X] in
 /-- Interior smoothing on one piece. The Dirichlet isomorphism is used only at
 the smooth reference connection. -/
 theorem smoothable_of_dirichlet (h : CollarCompatible t B q)
-    (m : ℕ) [HighOrder m]
+    (m : ℕ)
     (hb : ∀ A : Connection X AdjointGaugeGroup, B.bundle.adjointGaugeBundle.SmoothConnection ⊤ A →
       Function.Bijective
         ((Row B.bundle q.solderForm A m ∘L sobolevOrbitDerivative B.bundle A (m + 1)).prod
@@ -86,7 +86,7 @@ variable [CompactSpace L] [CompactSpace R] [CompactSpace X] [Boundaryless X]
 omit [MeasurableSpace X] [BorelSpace X] [MeasurableSpace L] [BorelSpace L] [MeasurableSpace R]
     [BorelSpace R] in
 /-- Both pieces admit interior smoothing by gauges identity on the seam. -/
-theorem smoothable_pair (h : GluingCompatible g b q) (m : ℕ) [HighOrder m] :
+theorem smoothable_pair (h : GluingCompatible g b q) (m : ℕ) :
     Smoothable b.left.bundle (leftEq g b.rotationBundle q) g.leftTube.seam m ∧
     Smoothable b.right.bundle (rightEq g b.rotationBundle q) g.rightTube.seam m := by
   constructor

@@ -52,6 +52,10 @@ lemma lift_isCycle (e : C.Cycle z) : ∃ (x : _) (_ : A.Cycle (n := n) x)
   obtain ⟨x, hx⟩ := (S.ker n (B.d y)).mp (by rw [← g.comm, (Cycle.iff_d_eq_zero _).mp e])
   exact ⟨x, S.reflects_cycles (by rw [hx]; exact Cycle.d _), y, rfl, hx.symm⟩
 -- for computing δ from a cycle and arbitrary witness; only well-defined mod boundary cosets.
+/--
+Connecting class defined by
+`homologyClass (S.lift_isCycle e).choose ((S.lift_isCycle e).choose_spec.choose)`.
+-/
 def connectingClass (z : C.M (n + 1)) (e : C.Cycle z) : A.H n :=
   homologyClass (S.lift_isCycle e).choose ((S.lift_isCycle e).choose_spec.choose)
 lemma lifts_differ_by_boundary (a : g.f y = z) (a' : g.f y' = z') (b : B.d y = f.f x)

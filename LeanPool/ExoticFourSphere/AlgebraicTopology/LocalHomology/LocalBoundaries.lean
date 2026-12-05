@@ -29,9 +29,10 @@ abbrev quotientMap (n) : Chains R X n →ₗ[R] (complementComplex R U).quotient
     (complementComplex R U).quotientMap.f n
 lemma complementChains_antitone {U V : Set X} (h : U ⊆ V) (n) :
     complementChains R V n ≤ complementChains R U n := subcomplex_mono (compl_subset_compl.mpr h) n
-lemma complementChains_union (n) : complementChains R
-    (U ∪ V) n = complementChains R U n ⊓ complementChains R V n := by rw [complementChains,
-      compl_union]; exact congrArg (fun p => Subcomplex.scope p n) subcomplex_inter
+lemma complementChains_union (n : ℕ) :
+    complementChains R (U ∪ V) n = complementChains R U n ⊓ complementChains R V n := by
+  simp only [complementChains, compl_union, supportedIn, subcomplex_inter]
+  rfl
 
 /-- Cycles defined by `((complementComplex R U).quotientComplex.Z n).comap (quotientMap R U n)`. -/
 def cycles (n) := ((complementComplex R U).quotientComplex.Z n).comap (quotientMap R U n)
@@ -52,17 +53,25 @@ lemma mem_boundaries {y : Chains R X (n + 1)} : boundary R n y ∈ boundaries R 
 /-- The is primitive condition `boundary R n x - z ∈ complementChains R U n`. -/
 def IsPrimitive (z : Chains R X n) (x : Chains R X (n + 1)) : Prop :=
     boundary R n x - z ∈ complementChains R U n
-lemma cycle_iff_relative_boundary_zero (x) : x ∈ cycles R U (n + 1) ↔ IsPrimitive U
-    (0 : Chains R X n) x := by rw [IsPrimitive, sub_zero]; exact (complementComplex R
-      U).relative_cycle_iff
+lemma cycle_iff_relative_boundary_zero (x) :
+    x ∈ cycles R U (n + 1) ↔ IsPrimitive U (0 : Chains R X n) x := by
+  rw [IsPrimitive, sub_zero]
+  exact (complementComplex R U).relative_cycle_iff
+
 lemma difference_mem_cycles {z : Chains R X n} {x y} (t : IsPrimitive U z x)
     (v : IsPrimitive U z y) : x - y ∈ cycles R U (n + 1) := by
- rw [cycle_iff_relative_boundary_zero, IsPrimitive, map_sub, sub_zero]; exact Eq.mp (by unfold
-   IsPrimitive at t v; congr 1; abel) (Submodule.sub_mem _ t v)
+ rw [cycle_iff_relative_boundary_zero, IsPrimitive, map_sub, sub_zero]
+ unfold IsPrimitive at t v
+ rw [show boundary R n x - boundary R n y =
+   (boundary R n x - z) - (boundary R n y - z) by abel]
+ exact Submodule.sub_mem _ t v
 lemma relative_boundary_congr {z : Chains R X n} {x y} (t : x - y ∈ cycles R U (n + 1))
     (v : IsPrimitive U z y) : IsPrimitive U z x := by
- rw [cycle_iff_relative_boundary_zero, IsPrimitive, map_sub, sub_zero] at t; unfold IsPrimitive
-   at v ⊢; exact Eq.mp (by congr 1; abel) (Submodule.add_mem _ t v)
+ rw [cycle_iff_relative_boundary_zero, IsPrimitive, map_sub, sub_zero] at t
+ unfold IsPrimitive at v ⊢
+ rw [show boundary R n x - z =
+   (boundary R n x - boundary R n y) + (boundary R n y - z) by abel]
+ exact Submodule.add_mem _ t v
 lemma restrict_primitive {K L : Set X} {z : Chains R X n} {x} (u : L ⊆ K)
     (t : IsPrimitive K z x) : IsPrimitive L z x := complementChains_antitone R u n t
 lemma boundaries_antitone {U V : Set X} (u : U ⊆ V) : boundaries R V n ≤ boundaries R U n := by
@@ -88,22 +97,36 @@ theorem glue_primitives (p : IsClosed U) (q : IsClosed V) {z : Chains R X n} {x 
      show boundary R n (boundary R _ w) = 0 from (singularComplex R X).sq n w, sub_zero,
      smallChains_eq_sup]; refine Submodule.mem_sup.mpr ⟨_, bx,-(boundary R n y - z),
      Submodule.neg_mem _ cy,?_⟩; abel))
- rw [smallChains_eq_sup] at h; obtain ⟨u, i, v, j, h⟩ := Submodule.mem_sup.mp h
- let l := x - u; have a : l - x ∈ boundaries R U (n + 1) := relative_boundary_of_disjoint_support U
-   (show l - x ∈ complementChains R U (n + 1) by dsimp [l]; rw [show x - u - x
-   = -u by abel]; exact Submodule.neg_mem _ i)
- have b : l - y ∈ boundaries R V (n + 1) := (mem_boundaries_iff V).2 ⟨w + r,
-   by rw [map_add]; refine (Eq.mp ?_ (show v ∈ complementChains R V (n + 1) from j)); dsimp [l];
-   congr 1; rw [show x - u - y-(boundary R (n + 1) w + boundary R (n + 1) r)
-   = x - y - boundary R (n + 1) w - boundary R (n + 1) r - u by abel,← h, add_sub_cancel_left]⟩
- exact ⟨l, show IsPrimitive _ _ _ by rw [IsPrimitive, complementChains_union]; exact
-   ⟨relative_boundary_congr U (m_le _ _ _ a) bx, relative_boundary_congr V (m_le _ _ _ b) cy⟩, a, b⟩
+ rw [smallChains_eq_sup] at h
+ obtain ⟨u, hu, v, hv, huv⟩ := Submodule.mem_sup.mp h
+ let l := x - u
+ have ha : l - x ∈ boundaries R U (n + 1) := by
+   apply relative_boundary_of_disjoint_support
+   change x - u - x ∈ complementChains R U (n + 1)
+   rw [show x - u - x = -u by abel]
+   exact Submodule.neg_mem _ hu
+ have hb : l - y ∈ boundaries R V (n + 1) := by
+   refine (mem_boundaries_iff V).2 ⟨w + r, ?_⟩
+   dsimp only [l]
+   rw [map_add, show x - u - y - (boundary R (n + 1) w + boundary R (n + 1) r) =
+     x - y - boundary R (n + 1) w - boundary R (n + 1) r - u by abel,
+     ← huv, add_sub_cancel_left]
+   exact hv
+ refine ⟨l, ?_, ha, hb⟩
+ rw [IsPrimitive, complementChains_union]
+ exact ⟨relative_boundary_congr U (m_le _ _ _ ha) bx,
+   relative_boundary_congr V (m_le _ _ _ hb) cy⟩
+
 -- void_iff etc in mesh phrasing
 variable (R)
 lemma void_iff (n) : Subsingleton (relativeHomology R Uᶜ n) ↔ cycles R U n ≤ boundaries R U n := by
- rw [relativeHomology, ChainComplex.void_iff]; constructor; exact fun k =>
-   Submodule.comap_mono k; intro k x h; obtain ⟨c, rfl⟩ := (complementComplex R
-   U).shortExact.sur n x; exact k h
+ rw [relativeHomology, ChainComplex.void_iff]
+ constructor
+ · exact fun h => Submodule.comap_mono h
+ · intro h z hz
+   obtain ⟨c, rfl⟩ := (complementComplex R U).shortExact.sur n z
+   exact h hz
+
 -- uniqueness is one degree up
 variable {R}
 theorem inter_le_boundaries_union (p : IsClosed U) (q : IsClosed V)

@@ -30,6 +30,7 @@ open scoped Matrix ContDiff
   MetricCoefficients.pack !![U s (p 0),0;0,stretchFactor s d (p 0)/(p 1)^2]
     (V s (p 0) + Real.log (p 1))
 
+/-- The value of `rampAt (w (p 1)) (speed w (p 1)) p`. -/
 @[expose] def ramp (w : ℝ → ℝ) (p : Vec) : MetricCoefficients :=
   rampAt (w (p 1)) (speed w (p 1)) p
 
@@ -62,16 +63,21 @@ theorem ramp_symm (w : ℝ → ℝ) (p : Vec) : (ramp w p).matrix.IsSymm := bloc
 
 namespace Ramp
 
+/-- The value of `p 0 / w (p 1)`. -/
 @[expose] def z (w : ℝ → ℝ) (p : Vec) : ℝ := p 0 / w (p 1)
+/-- The value of `p 1 * deriv (speed w) (p 1)`. -/
 @[expose] def e (w : ℝ → ℝ) (p : Vec) : ℝ := p 1 * deriv (speed w) (p 1)
+/-- The value of `1 + d * stretchWeight z`. -/
 @[expose] def k (z d : ℝ) : ℝ := 1 + d * stretchWeight z
 
 -- Second defect component.
+/-- The value of `d * (1 - z^2 * j z - stretchWeight z)`. -/
 @[expose] def q (z d : ℝ) : ℝ := d * (1 - z^2 * j z - stretchWeight z)
 
 -- First and second components of log-weight gradient.
 /-- The derivative given by `deriv ell z + d * deriv stretchWeight z / k z d / 2`. -/
 @[expose] def a (z d : ℝ) : ℝ := deriv ell z + d * deriv stretchWeight z / k z d / 2
+/-- The value of `-z*d * a z d + e * stretchWeight z / k z d / 2`. -/
 @[expose] def b (z d e : ℝ) : ℝ := -z*d * a z d + e * stretchWeight z / k z d / 2
 /-- Gradient sq defined by `(a z d)^2 / j z + (b z d e)^2 / k z d`. -/
 @[expose] def gradientSq (z d e : ℝ) : ℝ := (a z d)^2 / j z + (b z d e)^2 / k z d

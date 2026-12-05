@@ -44,6 +44,7 @@ open Complex (I)
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {a : TwistedAlmostKahler E} {θ : E →L[ℝ] E4}
 
+/-- Abbreviation for `SpinGaugeGroup.split (a.adapt θ)`. -/
 abbrev chosen (a : TwistedAlmostKahler E) (θ : E →L[ℝ] E4) : SpinGaugeGroup :=
   SpinGaugeGroup.split (a.adapt θ)
 

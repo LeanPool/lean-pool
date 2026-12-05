@@ -142,6 +142,7 @@ instance : NormedAddCommGroup (Modes ι E s) :=
 instance : NormedSpace ℝ (Modes ι E s) :=
   NormedSpace.induced ℝ _ _ weightedLinear
 
+/-- Weighted defined by `weightedLinear norm_map' _ := rfl`. -/
 def weighted : Modes ι E s ≃ₗᵢ[ℝ] lp (fun _n : ι → ℤ => E) 2 where
   toLinearEquiv := weightedLinear
   norm_map' _ := rfl

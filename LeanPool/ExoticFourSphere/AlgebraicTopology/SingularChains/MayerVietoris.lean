@@ -108,6 +108,7 @@ variable (R) {X : Type*} [TopologicalSpace X]
 open Chains
 namespace Excision
 variable (U V : Set X)
+/-- Intersection chain map defined by `Subcomplex.inclusionOfLE subcomplex_inter.le`. -/
 def intersectionChainMap : ChainMap (subcomplexOf R (U ∩ V)).complex
     ((subcomplexOf R U ⊓ subcomplexOf R V) : Subcomplex (singularComplex R X)).complex :=
     Subcomplex.inclusionOfLE subcomplex_inter.le

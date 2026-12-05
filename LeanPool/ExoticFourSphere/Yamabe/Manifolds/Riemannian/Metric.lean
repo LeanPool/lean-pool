@@ -45,6 +45,7 @@ end
 def Riemannian.pullWithin (f : X → Y) (s : Set X) (g : Riemannian Y) : Riemannian X :=
   fun x => (g (f x)).pull (diffWithin f s x)
 
+/-- Abbreviation for `Riemannian.pullWithin f univ g`. -/
 abbrev Riemannian.pull (f : X → Y) (g : Riemannian Y) : Riemannian X :=
   Riemannian.pullWithin f univ g
 
@@ -64,6 +65,7 @@ variable [NormedSpace ℝ V]
 def pullWithin (f : X → Y) (s : Set X) (θ : Solder Y V) : Solder X V :=
   fun x => θ (f x) ∘L diffWithin f s x
 
+/-- Abbreviation for `pullWithin f univ θ`. -/
 abbrev pull (f : X → Y) (θ : Solder Y V) : Solder X V :=
   pullWithin f univ θ
 

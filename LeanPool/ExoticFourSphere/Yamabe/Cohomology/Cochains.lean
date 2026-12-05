@@ -74,6 +74,7 @@ lemma one_run (x : X) (l) : (1 : TupleCochain X).run x l = if l.isEmpty then 1 e
 @[simp] lemma one_run_nil (x : X) : (1 : TupleCochain X).run x [] = 1 := rfl
 @[simp] lemma S_one (x : X) : prepend x 1 = 0 := rfl
 
+/-- Multiply tuple cochains recursively by splitting at the first entry of the remaining list. -/
 @[expose] def mulAux (a b : TupleCochain X) (x : X) : List X → ℚ
   | [] => a.run x [] * b.run x []
   | y :: l => mulAux (prepend x a) b y l + a.run x [] * b.run x (y :: l)
@@ -159,6 +160,7 @@ instance : Ring (TupleCochain X) where
 instance : Algebra ℚ (TupleCochain X) :=
   Algebra.ofModule smul_mul' mul_smul'
 
+/-- Evaluate a tuple cochain on the single point `x` as an algebra homomorphism. -/
 @[expose] def eval (x : X) : TupleCochain X →ₐ[ℚ] ℚ :=
   AlgHom.ofLinearMap { toFun a := a.run x [], map_add' _ _ := rfl, map_smul' _ _ := rfl }
     rfl (fun _ _ => rfl)
@@ -179,6 +181,7 @@ instance : Algebra ℚ (TupleCochain X) :=
 
 @[simp] lemma S_discreteₗ (x : X) (f) : prepend x (discreteₗ f) = 0 := rfl
 
+/-- Regard a function on points as a cochain supported in degree zero. -/
 @[expose] def discrete : (X → ℚ) →ₐ[ℚ] TupleCochain X :=
   AlgHom.ofLinearMap discreteₗ rfl (by
     intro f g
@@ -207,6 +210,7 @@ lemma discrete_mul_run (f : X → ℚ) (a : TupleCochain X) (x l) :
 @[simp] lemma pullₗ_nil (f : X → Y) (a x) :
     (pullₗ f a).run x [] = a.run (f x) [] := rfl
 
+/-- Pull tuple cochains back by applying a function to every entry. -/
 @[expose] def pull (f : X → Y) : TupleCochain Y →ₐ[ℚ] TupleCochain X :=
   AlgHom.ofLinearMap (pullₗ f)
     (by ext x l; cases l <;> simp [run_cons])
@@ -230,6 +234,7 @@ lemma pull_comp (g : Y → Z) (f : X → Y) (a : TupleCochain Z) :
 @[simp] lemma pull_discrete (f : X → Y) (p : Y → ℚ) :
     pull f (discrete p) = discrete (p ∘ f) := by ext x l; simp [pull_run, discrete_run]
 
+/-- Project onto cochains of degree `i` by keeping only lists of length `i`. -/
 @[expose] def p (i : ℤ) : TupleCochain X →ₗ[ℚ] TupleCochain X where
   toFun a := ⟨fun x l => if i = l.length then a.run x l else 0⟩
   map_add' _ _ := by
@@ -247,6 +252,7 @@ lemma p_run (i : ℤ) (a : TupleCochain X) (x l) :
 lemma pull_p (f : X → Y) (i a) : pull f (p i a) = p i (pull f a) := by
   ext x l; simp [pull_run, p_run]
 
+/-- The degree sign operator as a linear map. In degree `i` it multiplies by `(-1)^i`. -/
 @[expose] def σₗ : TupleCochain X →ₗ[ℚ] TupleCochain X where
   toFun a := ⟨fun x l => (-1)^l.length * a.run x l⟩
   map_add' _ _ := by ext x l; exact mul_add _ _ _
@@ -261,6 +267,7 @@ lemma σₗ_run (a : TupleCochain X) (x l) :
   rw [← run_cons]
   simp [σₗ_run, pow_succ, ← run_cons]
 
+/-- The degree sign operator as an algebra homomorphism. -/
 @[expose] def σ : TupleCochain X →ₐ[ℚ] TupleCochain X :=
   AlgHom.ofLinearMap σₗ (by ext x l; cases l <;> simp [run_cons]) (by
     intro a b
@@ -289,6 +296,7 @@ private def dAux' (a : TupleCochain X) : TupleCochain X := ⟨dAux a⟩
 @[simp] private lemma S_dAux' (x : X) (a) :
     prepend x (dAux' a) = a - a.run x [] • 1 - dAux' (prepend x a) := rfl
 
+/-- The tuple-cochain differential as a rational linear map. -/
 def d : TupleCochain X →ₗ[ℚ] TupleCochain X where
   toFun := dAux'
   map_add' a b := by

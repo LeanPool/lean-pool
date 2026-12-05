@@ -29,10 +29,10 @@ variable {T X Y S : Type}
    Y] [SmoothRetract Y]
  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
-variable {K L : Set (T×X)} {f g : T×X → Y}
+variable {K L : Set (T × X)} {f g : T × X → Y}
 
-lemma FixedFirstJet.track (w:FixedFirstJet f g L)(a:∀z∈L,SmoothAt g z):FixedFirstJet (track f)
-    (track g) L where
+lemma FixedFirstJet.track (w : FixedFirstJet f g L) (a : ∀ z ∈ L, SmoothAt g z) :
+    FixedFirstJet (track f) (track g) L where
  smoothAt _ m := (w.smoothAt _ m).track
  eqOn _ m := Prod.ext rfl (w.eqOn m)
  sameDifferential z m := by
@@ -41,20 +41,20 @@ lemma FixedFirstJet.track (w:FixedFirstJet f g L)(a:∀z∈L,SmoothAt g z):Fixed
       w.sameDifferential _ m]
 
 variable {p n m : ℕ}
-variable {r:T×X→S→L[ℝ] Ambient Y}{b:T×X→ℝ}
+variable {r : T × X → S →L[ℝ] Ambient Y} {b : T × X → ℝ}
 
 lemma embeddingOn_perturbedTrack
-    (hT : HasDimension T p) (hX : HasDimension X n) (hY : HasDimension Y m) (h : p + 2*n < m)
-    (d:PerturbationFamily r)(a:∀x,SmoothAt b x)(j:support b = Lᶜ)
+    (hT : HasDimension T p) (hX : HasDimension X n) (hY : HasDimension Y m) (h : p + 2 * n < m)
+    (d : PerturbationFamily r) (a : ∀ x, SmoothAt b x) (j : support b = Lᶜ)
     (w : EmbeddingOn (track f) L) :
     ∀ᶠs in genericParameters S,∀K,(∀x∈K,RegularPerturbation f r b s x)→EmbeddingOn (track
       (perturbedMap f r b s)) K:=by
  filter_upwards[genericParameters_track_immersionAt f d b, genericParameters_time f d b] with s
    i t K y
- have g:∀z∈L,SmoothAt f z:=fun z m=>(w.smoothAt _ m).thenComp (SmoothAt.snd _)
+ have g:∀ z ∈ L,SmoothAt f z:=fun z m=>(w.smoothAt _ m).thenComp (SmoothAt.snd _)
  have c : FixedFirstJet (track (perturbedMap f r b s)) (track f) L :=
    (fixedFirstJet_perturbedMap s g d a j).track g
- have ne {z : T×X} (m : z ∉ L) : b z ≠ 0 := by rwa [←mem_support, j]
+ have ne {z : T × X} (m : z ∉ L) : b z ≠ 0 := by rwa [←mem_support, j]
  constructor
  · intro z l
    by_cases u:z∈L
@@ -76,10 +76,10 @@ lemma FixedFirstJet.embeddingOn {f g : X → Y} {K : Set X} (a : FixedFirstJet f
 lemma exists_generalPosition_track (k : IsCompact K) (l : IsCompact L)
     {A : Set (ParametrizedMap Y)} (a : A.Countable)
     (c : ContinuousOn f K) (w : EmbeddingOn (track g) L) (q : EqOn g f (L ∩ K))
-    (hT : HasDimension T p) (hX : HasDimension X n) (hY : HasDimension Y m) (h : p + 2*n < m) :
+    (hT : HasDimension T p) (hX : HasDimension X n) (hY : HasDimension Y m) (h : p + 2 * n < m) :
     ∃ᶠs in compactOpenNhds K f, FixedFirstJet s g L ∧ GeneralPosition s K L A ∧
       EmbeddingOn (track s) K:=by
- obtain ⟨S, _, _, _, u, d⟩ := exists_perturbationFamily (T×X) (Ambient Y)
+ obtain ⟨S, _, _, _, u, d⟩ := exists_perturbationFamily (T × X) (Ambient Y)
  obtain ⟨b, j, _, r⟩ := trivialMeridian l.isClosed.isOpen_compl
  have z:∀x∈L,SmoothAt g x:=fun _ m=>(w.smoothAt _ m).thenComp (SmoothAt.snd _)
  refine compactOpenNhds_frequent (frequently_smooth_with_prescribed_germ k l c z q) ?_
@@ -150,7 +150,7 @@ lemma smooth_family_with_endpoints (a : EmbeddingOn f K) (b : EmbeddingOn g K) (
    exact ((SmoothAt.snd _).thenComp (b.smoothAt _ m)).congrOfEqOnNhd (v x m)
 
 lemma HomotopicOn.ambient_isotopy (a : EmbeddingOn f K) (b : EmbeddingOn g K) (k : IsCompact K)
-    (hy : HasDimension Y m) (hx : HasDimension X n) (h : 1 + 2*n < m)
+    (hy : HasDimension Y m) (hx : HasDimension X n) (h : 1 + 2 * n < m)
     (o : IsOpen U) (v : HomotopicOn f g K U) :
     AmbientIsotopicOn f g K U ∅ := by
  obtain ⟨q, t⟩ := v
@@ -178,7 +178,7 @@ lemma HomotopicOn.ambient_isotopy (a : EmbeddingOn f K) (b : EmbeddingOn g K) (k
       (y.eqOn (show (1, x) ∈ _ from ⟨Or.inr rfl, n⟩)).trans (j n)
  exact (AmbientIsotopicOn.congrNear i.symm).trans (q.trans (AmbientIsotopicOn.congrNear j'))
 
-lemma IsAmbientIsotopyEnd.homotopicOn_here {d:Y≃ₜY} (a:IsAmbientIsotopyEnd d U):
+lemma IsAmbientIsotopyEnd.homotopicOn_here {d : Y ≃ₜ Y} (a : IsAmbientIsotopyEnd d U) :
    HomotopicOn id (⇑d) U U := by
  obtain ⟨p, v, l, r, J, k, i, j⟩ := a
  refine ⟨p, (continuous_snd.comp v.cont).continuousOn,?_, fun x _ => l x, fun x _ => r x, by simp⟩
@@ -187,7 +187,7 @@ lemma IsAmbientIsotopyEnd.homotopicOn_here {d:Y≃ₜY} (a:IsAmbientIsotopyEnd d
  have w := j z.1 (p z) (fun d => h (i d))
  exact h ((v.of_track z.1).bijective.1 (show p (z.1, z.2) = p (z.1, p z) from w.symm) ▸ m.2)
 
-lemma IsAmbientIsotopyEnd.homotopicOn {d:Y≃ₜY}(a:IsAmbientIsotopyEnd d U):
+lemma IsAmbientIsotopyEnd.homotopicOn {d : Y ≃ₜ Y} (a : IsAmbientIsotopyEnd d U) :
    HomotopicOn id (⇑d) univ univ Uᶜ := by
  obtain ⟨p, v, l, r, J, k, i, j⟩ := a
  exact ⟨p, (continuous_snd.comp v.cont).continuousOn, fun _ _ => trivial,

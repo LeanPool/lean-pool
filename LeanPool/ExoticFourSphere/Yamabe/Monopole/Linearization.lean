@@ -58,6 +58,7 @@ def linearizationWithin (q : Equation X) (B : Bundle X SpinGaugeGroup) (z dz : C
       q.diracWithin B z.A dz.v s x +
       Spinor.diracTerm (q.solderForm x) (ContinuousLinearMap.prod 0 (dz.A x)) (z.v x))
 
+/-- Abbreviation for `q.linearizationWithin B z dz univ`. -/
 abbrev linearization (q : Equation X) (B : Bundle X SpinGaugeGroup) (z dz : Configuration X) :=
     q.linearizationWithin B z dz univ
 

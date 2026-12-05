@@ -471,7 +471,7 @@ theorem regular (h : Sweep a b F i)
 /-- Apply Sard and degree invariance to an equation whose zeros cut out a
 sub-island of the master island family `K`. -/
 theorem branch {Z : Type}
-    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]
+    [NormedAddCommGroup Z]
     {M : P → X → Z}
     (h : Sweep a b F i)
     (hk : ∀ᶠ q in 𝓝 p, IsolatedFamilyAt a M K q)

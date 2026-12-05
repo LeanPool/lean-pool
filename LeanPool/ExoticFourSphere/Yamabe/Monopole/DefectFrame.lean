@@ -69,12 +69,15 @@ def H : Form X ℂ 2 :=
 def F : X → DualityComponents GaugeAlgebra :=
   f.e.sd f.G
 
+/-- Wedge coefficients defined by `TwistedAlmostKahler.wedgeCoefficients (f.e x) (f.N x)`. -/
 def wedgeCoefficients (x : X) : Calibration.WedgeCoefficients :=
   TwistedAlmostKahler.wedgeCoefficients (f.e x) (f.N x)
 
+/-- The value of `both (f.A x p) (Alternating.to1 (f.α x) p)`. -/
 def D (x : X) (p : E) : Spinor → Spinor :=
   both (f.A x p) (Alternating.to1 (f.α x) p)
 
+/-- The value of `both (f.G x ![p,q]) (f.W x ![p,q])`. -/
 def R (x : X) (p q : E) : Spinor → Spinor :=
   both (f.G x ![p,q]) (f.W x ![p,q])
 
@@ -82,6 +85,7 @@ def R (x : X) (p q : E) : Spinor → Spinor :=
 def u (x : X) : E →L[ℝ] Spinor :=
   Alternating.to1 (f.U x)
 
+/-- The value of `f.u x (f.e.frame x i)`. -/
 def w (x : X) (i : Fin 4) : Spinor :=
   f.u x (f.e.frame x i)
 
@@ -119,6 +123,7 @@ def dj₁ (φ : Spinor → ℂ) (h : ℝ) (b : Calibration.WedgeCoefficients)
   2 * (delta eta v w F +
     h * (torsionTerm (tau φ) b v w + gamma (tau φ) v w F).re)
 
+/-- The value of `2 * delta θ v w F`. -/
 def dj₂ (θ : Spinor → Spinor →L[ℝ] ℝ)
     (v : Spinor) (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra) : ℝ :=
   2 * delta θ v w F

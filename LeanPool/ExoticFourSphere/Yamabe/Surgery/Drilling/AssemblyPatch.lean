@@ -84,6 +84,7 @@ structure Valid (o : Orientation X) : Prop where
 /-- The metric is `(k.geometry t).g`. -/
 def g (t : ℝ) : Riemannian X := (k.geometry t).g
 
+/-- The value of `Taper.solder k.scale (yaw t)`. -/
 def f (t : ℝ) : Solder AmbientCapPoint E4 := Taper.solder k.scale (yaw t)
 
 /-- Drilled path: retain twisted almost Kähler in the raw data (used only where σ>0,

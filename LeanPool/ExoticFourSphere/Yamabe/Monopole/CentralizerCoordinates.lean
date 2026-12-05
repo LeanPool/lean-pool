@@ -42,6 +42,7 @@ theorem exp_mem (x : CentralizerAlgebra s) :
   rw [e, ← Sp1.diag_exp]
   exact ⟨_,rfl⟩
 
+/-- The value of `mk _ (exp_mem s x)`. -/
 def exp (x : CentralizerAlgebra s) : CentralizerGroup s :=
   mk _ (exp_mem s x)
 

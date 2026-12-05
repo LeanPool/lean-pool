@@ -102,8 +102,10 @@ lemma subcomplexMap_term (w : x ∈ T.S) : (subcomplexMap h).f (T.term x w) = U.
 lemma relativeMap_proj (x : A.M n) : (relativeMap h).f (T.quotientMap.f x) = U.quotientMap.f
     (f.f x) := rfl
 
+/-- Abbreviation for `subcomplexMap (T:=T) (U:=L) (f:=.id A) p`. -/
 abbrev inclusionMap (p : ContainedIn T L) : Hom T.complex L.complex :=
     subcomplexMap (T:=T) (U:=L) (f:=.id A) p
+/-- Abbreviation for `relativeMap (T:=T) (U:=L) (f:=.id A) p`. -/
 abbrev relativeInclusion (p : ContainedIn T L) : Hom T.quotientComplex L.quotientComplex :=
     relativeMap (T:=T) (U:=L) (f:=.id A) p
 lemma inc_comp_inclusionMap {p : ContainedIn T L} :
@@ -112,6 +114,7 @@ lemma inc_comp_inclusionMap {p : ContainedIn T L} :
 -- representation of relative classes
 /-- Abbreviation for `T.quotientComplex.Cycle (T.quotientMap.f x)`. -/
 abbrev RelativeCycle (T : Subcomplex A) (x : A.M n) := T.quotientComplex.Cycle (T.quotientMap.f x)
+/-- Abbreviation for `T.quotientComplex.IsBoundary (T.quotientMap.f x)`. -/
 abbrev RelativeBoundary (T : Subcomplex A) (x : A.M n) :=
     T.quotientComplex.IsBoundary (T.quotientMap.f x)
 variable (T)
@@ -152,6 +155,7 @@ lemma RelativeBoundary.add (hx : T.RelativeBoundary x) (hy : T.RelativeBoundary 
 lemma RelativeBoundary.smul (hx : T.RelativeBoundary x) (r : k) : T.RelativeBoundary
     (r • x) := by rw [RelativeBoundary, map_smul]; exact IsBoundary.smul hx r
 
+/-- Abbreviation for `homologyClass (T.quotientMap.f x) hx`. -/
 abbrev relativeClass (x : A.M n) (hx : T.RelativeCycle x) : T.quotientComplex.H n :=
     homologyClass (T.quotientMap.f x) hx
 lemma relativeClass_eq (hx : T.RelativeCycle x) (hy : T.RelativeCycle y) :

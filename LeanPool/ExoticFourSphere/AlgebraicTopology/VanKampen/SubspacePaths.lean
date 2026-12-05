@@ -142,6 +142,7 @@ lemma homotopy_naturality {f g : C(X, Y)} (F : f.Homotopy g) (p : Arrow x y) :
   | mk p => exact Path.Homotopic.Quotient.eq.mpr (Path.Homotopic.map_trans_evalAt F p)
 end
 
+/-- Abbreviation for `Path.Homotopic.prod p q`. -/
 abbrev prodPathClass (p : Arrow x y) (q : Arrow a b) : Arrow (x, a) (y, b) :=
   Path.Homotopic.prod p q
 

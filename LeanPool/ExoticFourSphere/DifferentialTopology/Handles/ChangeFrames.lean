@@ -23,6 +23,7 @@ variable {n m : ℕ}
 
 variable [Nonempty (unitEuclideanSphere m)] {u : attachingChartDomain n m}
 
+/-- Abbreviation for `radialCoordinates (radialDirection u.2) u.1 ‖u.2‖`. -/
 abbrev swapRadialCoordinates (u : attachingChartDomain n m) : attachingChartDomain m n :=
     radialCoordinates (radialDirection u.2) u.1 ‖u.2‖
 

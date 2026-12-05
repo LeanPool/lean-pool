@@ -91,6 +91,7 @@ public theorem charge_identity [CompactSpace X] {o : Orientation X}
         t.side.boundarySign * Flux.charge u i := by
   have hd : Module.finrank ℝ E = 4 := by
     rw [← (LinearEquiv.ofBijective _ (hp _ (t.centralSlice_domain 0)).1).finrank_eq]
+    change Module.finrank ℝ (ℝ × (Fin 3 → ℝ)) = 4
     simp [Module.finrank_prod]
   have h := MarkedFillings.relativeCharge_formula hd (by simp) ht hc ho
     regular_threeTorusOrientation hp hB

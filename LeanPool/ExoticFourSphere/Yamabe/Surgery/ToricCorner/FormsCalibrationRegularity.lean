@@ -330,8 +330,9 @@ theorem signedCalibration_shows {f : ℝ → Vec → MetricCoefficients} {r : �
       · exact hsM
       · exact (SmoothFormFamilyAt.of_slice (vsm_dp₁ x) r).add (SmoothFormFamilyAt.smul hsC
         (SmoothFormFamilyAt.of_slice (vsm_dp₀ x) r))
-    · exact SmoothFormFamilyAt.smul (hsM.inv hg.self_of_nhds.m_pos.ne')
-      (SmoothFormFamilyAt.of_slice (vsm_dt₁ x) r)
+    · apply SmoothFormFamilyAt.smul
+      · exact hsM.inv hg.self_of_nhds.m_pos.ne'
+      · exact SmoothFormFamilyAt.of_slice (vsm_dt₁ x) r
   · exact SmoothFormFamilyAt.of_slice (hasDr_alpha x).smooth.slice r
   · filter_upwards [momFam.continuousAt.eventually hs.eventually,
       momFam.continuousAt.eventually hg.eventually_nhds] with z hz hg'

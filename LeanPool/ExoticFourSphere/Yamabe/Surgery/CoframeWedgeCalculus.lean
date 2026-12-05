@@ -67,8 +67,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 local notation "A" => Alternating E ℝ
 
+/-- The value of `0`. -/
 @[expose] def z (i : ℕ) : A i := 0
+/-- The value of `Alternating.of0 x`. -/
 @[expose] def sc (x : ℝ) : A 0 := Alternating.of0 x
+/-- The value of `a ⋏ᵣ p + r`. -/
 @[expose] def hor (i j : ℕ) (a : A i) (p : A j) (r : A (i + j)) : A (i + j) :=
   a ⋏ᵣ p + r
 
@@ -241,6 +244,7 @@ structure Context where
   /-- Multiplication of `Context`, of type `Expr`. -/
   mul : Expr
 
+/-- The value of `mkAppN (mkAppN (mkConst n [c.level]) c.args) xs`. -/
 def Context.app (c : Context) (n : Name) (xs : Array Expr) : Expr :=
   mkAppN (mkAppN (mkConst n [c.level]) c.args) xs
 
@@ -260,24 +264,30 @@ inductive NormalForm where
 | hor (e : Expr) (d : Nat) (a : Atom) (p r : NormalForm)
 deriving Inhabited
 
+/-- Recover the Lean expression represented by a normalized exterior product. -/
 def NormalForm.e : NormalForm → Expr
 | .zero e _ | .sca e _ | .hor e .. => e
 
+/-- The exterior degree of the normal form. Scalar forms have degree zero. -/
 def NormalForm.d : NormalForm → Nat
 | .zero _ d | .hor _ d .. => d
 | .sca .. => 0
 
 /-- Lit defined by `mkNatLit`. -/
 def lit := mkNatLit
+/-- The value of `lit a.d`. -/
 def Atom.i (a : Atom) := lit a.d
+/-- The value of `lit p.d`. -/
 def NormalForm.i (p : NormalForm) := lit p.d
 
 def Context.z (c : Context) (d : Nat) : NormalForm :=
   .zero (c.app ``z #[lit d]) d
 
+/-- Construct the scalar case of an exterior-product normal form. -/
 def Context.s (c : Context) (x : Expr) : NormalForm :=
   .sca (c.app ``sc #[x]) x
 
+/-- Construct the normal form for wedging a normalized atom on the left. -/
 def Context.h (c : Context) (a : Atom) (p r : NormalForm) : NormalForm :=
   .hor (c.app ``hor #[a.i,p.i,a.e,p.e,r.e]) r.d a p r
 
@@ -285,6 +295,7 @@ def Context.h (c : Context) (a : Atom) (p r : NormalForm) : NormalForm :=
 `operation = newNF`. -/
 abbrev Res := NormalForm × Expr
 
+/-- Add two exterior-product normal forms and construct the normalization equality. -/
 def plus (c : Context) (fuel : Nat) (l r : NormalForm) : MetaM Res := do
   let fuel + 1 := fuel | throwError "blade: expression too deep"
   Core.checkSystem "blade"
@@ -308,6 +319,7 @@ def plus (c : Context) (fuel : Nat) (l r : NormalForm) : MetaM Res := do
   | _, _ => throwError "blade: expected equal degrees"
 termination_by structural fuel
 
+/-- Multiply a normal form by a scalar and construct the normalization equality. -/
 def scale (c : Context) (fuel : Nat) (x : Expr) (q : NormalForm) : MetaM Res := do
   let fuel + 1 := fuel | throwError "blade: expression too deep"
   match q with
@@ -328,6 +340,7 @@ def smart (c : Context) (a : Atom) (p r : NormalForm) : MetaM Res :=
     let u := c.h a p r
     return (u, ← mkEqRefl u.e)
 
+/-- Insert an exterior generator into order, retaining the permutation sign. -/
 def insAtom (c : Context) (fuel : Nat) (a : Atom) (q : NormalForm) : MetaM Res := do
   let fuel + 1 := fuel | throwError "blade: expression too deep"
   if let .zero .. := q then
@@ -349,6 +362,7 @@ def insAtom (c : Context) (fuel : Nat) (a : Atom) (q : NormalForm) : MetaM Res :
   return (c.h a q (c.z (a.d + q.d)), c.app ``insertFirst #[a.i,q.i,a.e,q.e])
 termination_by structural fuel
 
+/-- Multiply exterior-product normal forms, normalizing exterior generator order. -/
 def times (c : Context) (fuel : Nat) (l q : NormalForm) : MetaM Res := do
   let fuel + 1 := fuel | throwError "blade: expression too deep"
   match l, q with
@@ -392,6 +406,7 @@ def atomic (c : Context) (d : Nat) (e : Expr) : M Res := do
     pure a
   return (c.h a (c.s c.one) (c.z d), c.app ``atAtom #[a.i,a.e])
 
+/-- Read the concrete natural-number exterior degree from an expression. -/
 def degree (d : Expr) : MetaM Nat := do
   if let some n ← getNatValue? (← whnfD d) then return n
   throwError "blade: expected concrete degree, got {d}"
@@ -444,6 +459,7 @@ def normalize (c : Context) (fuel d : Nat) (e : Expr) : M Res := do
   return res
 termination_by structural fuel
 
+/-- Close a normalized zero-form goal or keep the residual scalar equalities. -/
 def close (c : Context) (q : NormalForm) : StateRefT (Array MVarId) MetaM Expr :=
   match q with
   | .zero .. => pure (c.app ``closeZ #[q.i])
@@ -456,6 +472,7 @@ def close (c : Context) (q : NormalForm) : StateRefT (Array MVarId) MetaM Expr :
     let hr ← close c r
     return c.app ``closeHor #[a.i,p.i,a.e,p.e,r.e,hp,hr]
 
+/-- Normalize both sides of a form equality and return the remaining goals. -/
 def run (goal : MVarId) : MetaM (List MVarId) := goal.withContext do
   let type ← instantiateMVars (← goal.getType)
   let some (_,lhs,_) := type.eq? | throwError "blade: expected form equality"

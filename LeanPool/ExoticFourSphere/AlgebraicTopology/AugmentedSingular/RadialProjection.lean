@@ -67,7 +67,8 @@ lemma radial_avoids_point {r : ℝ} (h : 0 ≤ r) (t : I) (x : Punct p) :
 
 variable {r} (G : 0 ≤ r) (v : S ⊆ closedBall p r) (K : Convex ℝ S)
 
-abbrev complement_subset_puncture (P : p ∈ S) : Sᶜ ⊆ punct p :=
+/-- Abbreviation for `compl_subset_compl.mpr (singleton_subset_iff.mpr P)`. -/
+abbrev complementSubsetPuncture (P : p ∈ S) : Sᶜ ⊆ punct p :=
     compl_subset_compl.mpr (singleton_subset_iff.mpr P)
 
 include v G in
@@ -96,19 +97,19 @@ lemma radialPush_notMem (x : Punct p) (hx : x.val ∉ S) (t : I) : radialPush r 
 
 include K in
 theorem quasiIso_complement_inclusion (H : Bornology.IsBounded S) :
-    (AugmentedSingular.mapChains (k := k) (inclusionOfSubset (complement_subset_puncture
+    (AugmentedSingular.mapChains (k := k) (inclusionOfSubset (complementSubsetPuncture
       P))).QuasiIso := by
   obtain ⟨r, hr, W⟩ := H.subset_closedBall_lt 0 p
   apply quasiIso_of_homotopy_inverse (g := retreat hr.le W)
   · -- x already outside S: retract/inclusion mixture; build hom id → composition
     apply Homotopic.symm; refine ⟨{
       toFun := fun (w : I × (Sᶜ : Set E)) => ⟨radialPush r w.1 (inclusionOfSubset
-        (complement_subset_puncture P) w.2), radialPush_notMem P hr.le K (inclusionOfSubset
-        (complement_subset_puncture P) w.2) w.2.2 w.1⟩
+        (complementSubsetPuncture P) w.2), radialPush_notMem P hr.le K (inclusionOfSubset
+        (complementSubsetPuncture P) w.2) w.2.2 w.1⟩
       continuous_toFun := ?_, map_zero_left := fun x => Subtype.ext (radial_start _ _),
         map_one_left := fun _ => rfl }⟩
     apply Continuous.subtype_mk; exact (continuous_radialPush r).comp (f := fun (w : I × (Sᶜ
-      : Set E)) => (w.1, inclusionOfSubset (complement_subset_puncture P) w.2)) (by fun_prop)
+      : Set E)) => (w.1, inclusionOfSubset (complementSubsetPuncture P) w.2)) (by fun_prop)
   apply Homotopic.symm; exact ⟨{
       toFun := fun w => ⟨radialPush r w.1 w.2, radial_avoids_point hr.le w.1 w.2⟩
       continuous_toFun := (continuous_radialPush r).subtype_mk _, map_zero_left := fun x =>

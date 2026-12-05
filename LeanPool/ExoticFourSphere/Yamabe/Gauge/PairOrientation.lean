@@ -37,9 +37,14 @@ variable (P : OperatorPair G X Y)
 /-- Determinant orientation torsor of a Fredholm pair. -/
 abbrev Orientation : Type := DetOrientation P.gaugeFixed
 
+/-- Via row defined by `DetOrientation.segmentTransport P.gaugeFixed (P.augment B)`. -/
 def viaRow (B : X →L[ℝ] G) : P.Orientation →ₛ DetOrientation (P.augment B) :=
   DetOrientation.segmentTransport P.gaugeFixed (P.augment B)
 
+/--
+Orientation bundle defined by
+`IsFredholm identify P Q := determinantBundle.identify P.gaugeFixed Q.gaugeFixed`.
+-/
 def orientationBundle : SignBundle (Orientation (G := G) (X := X) (Y := Y)) where
   admissible := IsFredholm
   identify P Q := determinantBundle.identify P.gaugeFixed Q.gaugeFixed
@@ -64,6 +69,7 @@ instance : AddCommGroup (OperatorPair G X Y) := equivProd.addCommGroup
 
 instance : Module ℝ (OperatorPair G X Y) := equivProd.addEquiv.module ℝ
 
+/-- Abbreviation for `orientationBundle.pathTransport Ps`. -/
 abbrev pathTransport (Ps : I → OperatorPair G X Y) : (Ps 0).Orientation →ₛ (Ps 1).Orientation :=
   orientationBundle.pathTransport Ps
 

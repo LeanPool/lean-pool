@@ -19,6 +19,7 @@ noncomputable section
 namespace Yamabe.TorusCap
 open Manifolds Monopole
 
+/-- Parallel gauge defined by `axialSymmetry t k (y 0)`. -/
 @[expose]
 def parallelGauge (t : TorusAngles) (k : GaugeGroup) (y : Tor3) : GaugeGroup :=
   axialSymmetry t k (y 0)
@@ -34,8 +35,12 @@ def torusInclusion : CentralizerGroup ∅ →G BoundaryGauges := by
   letI : Nonempty (CentralizerGroup ∅ →G BoundaryGauges) := ⟨1⟩
   exact Classical.epsilon fun f : CentralizerGroup ∅ →G BoundaryGauges => ∀ k y, f k y = k.val
 
+/--
+Abbreviation for `{ GroupType := CentralizerGroup t.roots, traceHom := parallelInclusion t }`.
+-/
 abbrev parallelSubgroup (t : TorusAngles) : BoundarySubgroup traceAction :=
   { GroupType := CentralizerGroup t.roots, traceHom := parallelInclusion t }
+/-- Abbreviation for `{ GroupType := CentralizerGroup ∅, traceHom := torusInclusion }`. -/
 abbrev torusSubgroup : BoundarySubgroup traceAction :=
   { GroupType := CentralizerGroup ∅, traceHom := torusInclusion }
 

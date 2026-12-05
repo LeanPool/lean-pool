@@ -75,6 +75,9 @@ variable {X E F : Type*} [TopologicalSpace X] [Space X] [Model X E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   (e : E ≃L[ℝ] F)
 
+/--
+Rechart defined by `e ∘ coord x mark := Model.mark fromCoords x p := fromCoords x p ∘ e.symm`.
+-/
 @[implicit_reducible] def rechart : Model X F where
   coord x := e ∘ coord x
   mark := Model.mark

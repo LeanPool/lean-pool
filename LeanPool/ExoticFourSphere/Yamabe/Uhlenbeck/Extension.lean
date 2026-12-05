@@ -156,7 +156,7 @@ private theorem extend_general {s u : Set X}
 
 /-- Extend bundle and solution across the limit leaf wherever
 limiting frames exist locally. -/
-theorem extend_cloud_aug [Unparameterized X] {s : Set F} (hs : IsOpen s)
+theorem extend_cloud_aug {s : Set F} (hs : IsOpen s)
     (hf : ∀ x, (.limitPoint, x) ∈ s → BoundaryChartAt ⊤ x)
     {P : Bundle F SO4} (hP : P.RegularOn ⊤ s)
     {q : AugmentedEquation F W} (hq : q.RegularBackgroundOn P ρ s)
@@ -239,7 +239,7 @@ theorem frame_of_iso {x : X} {u : Set X} {B C : Bundle X SpinGaugeGroup}
 
 omit [FiniteDimensional ℝ E] in
 /-- Gauges relating smoothly extending configurations themselves extend. -/
-theorem extend_iso_cloud [Unparameterized X] {s : Set F} (hs : IsOpen s)
+theorem extend_iso_cloud {s : Set F} (hs : IsOpen s)
     (hf : ∀ x, (.limitPoint, x) ∈ s → BoundaryChartAt ⊤ x)
     {P : Bundle F SO4} {α : Connection F SO4} (ha : P.SmoothConnectionOn ⊤ α s)
     {B C : Bundle F SpinGaugeGroup} (hb : B.RegularOn ⊤ s) (hc : C.RegularOn ⊤ s)

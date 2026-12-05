@@ -42,6 +42,7 @@ lemma smooth_family : ContDiff ℝ ∞ (uncurry (perturb f a)) :=
  (h.comp contDiff_snd).add (((u.comp contDiff_snd).smul (contDiff_fst.comp contDiff_fst)).add
      (((u.mul contDiff_snd).comp contDiff_snd).smul (contDiff_snd.comp contDiff_fst)))
 
+/-- Slice derivative defined by `deriv (curry f x.1) x.2`. -/
 def sliceDerivative {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : parameterPlane → E) (x : parameterPlane) :=
  deriv (curry f x.1) x.2

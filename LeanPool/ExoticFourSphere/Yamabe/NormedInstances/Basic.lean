@@ -49,41 +49,74 @@ namespace Yamabe.NormedInstances
 section
 variable {E : Type*} [n : NormedAddCommGroup E]
 include n
+/--
+Scoped shortcut for the seminormed additive commutative group inherited from the normed
+additive group.
+-/
 @[reducible] scoped instance (priority := 5000) instSeminormedAddCommGroup :
     SeminormedAddCommGroup E := inferInstance
+/-- Scoped shortcut for the additive commutative group inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instAddCommGroup : AddCommGroup E := inferInstance
+/-- Scoped shortcut for the additive group inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instAddGroup : AddGroup E := inferInstance
+/-- Scoped shortcut for the subtraction and negation inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instSubNegMonoid : SubNegMonoid E := inferInstance
+/-- Scoped shortcut for the negation inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instNeg : Neg E := inferInstance
+/-- Scoped shortcut for the subtraction inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instSub : Sub E := inferInstance
+/--
+Scoped shortcut for the additive commutative monoid inherited from the normed additive group.
+-/
 @[reducible] scoped instance (priority := 5000) instAddCommMonoid : AddCommMonoid E := inferInstance
+/-- Scoped shortcut for the additive monoid inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instAddMonoid : AddMonoid E := inferInstance
+/--
+Scoped shortcut for the addition and its zero identity inherited from the normed additive
+group.
+-/
 @[reducible] scoped instance (priority := 5000) instAddZeroClass : AddZeroClass E := inferInstance
+/-- Scoped shortcut for the addition inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instAdd : Add E := inferInstance
+/-- Scoped shortcut for the zero inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instZero : Zero E := inferInstance
+/-- Scoped shortcut for the pseudometric inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instPseudoMetricSpace :
     PseudoMetricSpace E := inferInstance
+/-- Scoped shortcut for the uniformity inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instUniformSpace : UniformSpace E := inferInstance
+/-- Scoped shortcut for the topology inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instTopologicalSpace :
     TopologicalSpace E := inferInstance
+/-- Scoped shortcut for the norm inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instNorm : Norm E := inferInstance
+/-- Scoped shortcut for the distance inherited from the normed additive group. -/
 @[reducible] scoped instance (priority := 5000) instDist : Dist E := inferInstance
 variable [v : NormedSpace ℝ E]
 include v
+/-- Scoped shortcut for the real module inherited from the real normed space. -/
 @[reducible] scoped instance (priority := 5000) instModuleReal : Module ℝ E := inferInstance
+/--
+Scoped shortcut for the distributive real scalar action inherited from the real normed space.
+-/
 @[reducible] scoped instance (priority := 5000) instDistribMulActionReal :
     DistribMulAction ℝ E := inferInstance
+/-- Scoped shortcut for the real scalar action inherited from the real normed space. -/
 @[reducible] scoped instance (priority := 5000) instMulActionReal : MulAction ℝ E := inferInstance
+/-- Scoped shortcut for the real semigroup action inherited from the real normed space. -/
 @[reducible] scoped instance (priority := 5000) instSemigroupActionReal :
     SemigroupAction ℝ E := inferInstance
+/-- Scoped shortcut for the real scalar multiplication inherited from the real normed space. -/
 @[reducible] scoped instance (priority := 5000) instSMulReal : SMul ℝ E := inferInstance
 end
 
 section
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
+/-- Scoped shortcut for the operator-norm additive group on real continuous linear maps. -/
 scoped instance (priority := 6000) instNormedAddCommGroupContinuousLinearMapRealId :
     NormedAddCommGroup (E →L[ℝ] F) := inferInstance
+/-- Scoped shortcut for the real operator-norm space of continuous linear maps. -/
 scoped instance (priority := 6000) instNormedSpaceRealContinuousLinearMapId :
     NormedSpace ℝ (E →L[ℝ] F) := inferInstance
 
@@ -93,8 +126,10 @@ scoped instance (priority := 6000) [FiniteDimensional ℝ E] [FiniteDimensional 
     FiniteDimensional ℝ (E →L[ℝ] F) := inferInstance
 
 variable {ι : Type*} [Fintype ι]
+/-- Scoped shortcut for the operator-norm additive group on real continuous alternating maps. -/
 scoped instance (priority := 6000) instNormedAddCommGroupContinuousAlternatingMapReal :
     NormedAddCommGroup (E [⋀^ι]→L[ℝ] F) := inferInstance
+/-- Scoped shortcut for the real operator-norm space of continuous alternating maps. -/
 scoped instance (priority := 6000) instNormedSpaceRealContinuousAlternatingMap :
     NormedSpace ℝ (E [⋀^ι]→L[ℝ] F) := inferInstance
 scoped instance (priority := 6000) [CompleteSpace F] :

@@ -41,15 +41,25 @@ omit [FiniteDimensional ℝ E] [RegularModel X ⊤] [FiniteDimensional ℝ V] in
   rw [Bundle.derivativeOneFormWithin, Bundle.covariantDerivativeWithin_zero, Pi.zero_apply]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [RegularModel X ⊤] in
-@[aos A] theorem Bundle.derivativeOneFormWithin_const_smul [RegularModel X 0] (hs
+theorem Bundle.derivativeOneFormWithin_const_smul (hs
   : UniqueDiffOnLeaves s) (hx : x ∈ s) (c : ℝ) :
     P.derivativeOneFormWithin g A (c • v) s x = c • P.derivativeOneFormWithin g A v s x :=
   Bundle.covariantDerivativeWithin_const_smul hx hs c
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
-@[aos A] theorem Bundle.derivativeOneFormWithin_neg (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) :
+theorem Bundle.derivativeOneForm_const_smul (c : ℝ) :
+    P.derivativeOneForm g A (c • v) x = c • P.derivativeOneForm g A v x :=
+  Bundle.derivativeOneFormWithin_const_smul uniqueDiffOnLeaves_univ (mem_univ x) c
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [RegularModel X ⊤] in
+theorem Bundle.derivativeOneFormWithin_neg (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) :
     P.derivativeOneFormWithin g A (-v) s x = -P.derivativeOneFormWithin g A v s x := by
   rw [← neg_one_smul ℝ v, Bundle.derivativeOneFormWithin_const_smul hs hx, neg_one_smul]
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
+theorem Bundle.derivativeOneForm_neg :
+    P.derivativeOneForm g A (-v) x = -P.derivativeOneForm g A v x :=
+  Bundle.derivativeOneFormWithin_neg uniqueDiffOnLeaves_univ (mem_univ x)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
 @[aos A] theorem Bundle.derivativeOneFormWithin_add (hs : UniqueDiffOnLeaves s) (hx : x ∈ s)
@@ -77,17 +87,27 @@ omit [FiniteDimensional ℝ E] [RegularModel X ⊤] [FiniteDimensional ℝ V] in
   = 0 := by
   simp only [Bundle.covariantDivergenceWithin, Bundle.derivativeOneFormWithin_zero, map_zero]
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
-@[aos A] theorem Bundle.covariantDivergenceWithin_const_smul (hs : UniqueDiffOnLeaves s) (hx
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [RegularModel X ⊤] in
+theorem Bundle.covariantDivergenceWithin_const_smul (hs : UniqueDiffOnLeaves s) (hx
   : x ∈ s) (c : ℝ) :
     P.covariantDivergenceWithin g A (c • v) s x = c • P.covariantDivergenceWithin g A v s x := by
   simp only [Bundle.covariantDivergenceWithin, Bundle.derivativeOneFormWithin_const_smul hs hx,
     map_smul]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
-@[aos A] theorem Bundle.covariantDivergenceWithin_neg (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) :
+theorem Bundle.covariantDivergence_const_smul (c : ℝ) :
+    P.covariantDivergence g A (c • v) x = c • P.covariantDivergence g A v x :=
+  Bundle.covariantDivergenceWithin_const_smul uniqueDiffOnLeaves_univ (mem_univ x) c
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [RegularModel X ⊤] in
+theorem Bundle.covariantDivergenceWithin_neg (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) :
     P.covariantDivergenceWithin g A (-v) s x = -P.covariantDivergenceWithin g A v s x := by
   simp only [Bundle.covariantDivergenceWithin, Bundle.derivativeOneFormWithin_neg hs hx, map_neg]
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
+theorem Bundle.covariantDivergence_neg :
+    P.covariantDivergence g A (-v) x = -P.covariantDivergence g A v x :=
+  Bundle.covariantDivergenceWithin_neg uniqueDiffOnLeaves_univ (mem_univ x)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
 @[aos A] theorem Bundle.covariantDivergenceWithin_add (hs : UniqueDiffOnLeaves s) (hx : x ∈ s)
@@ -118,7 +138,7 @@ omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
     ContinuousLinearMap.toLinearMap_zero, map_zero]
 
 omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
-@[aos A] theorem divergenceWithin_const_smul [RegularModel X 0] (hs : UniqueDiffOnLeaves s) (hx
+theorem divergenceWithin_const_smul (hs : UniqueDiffOnLeaves s) (hx
   : x ∈ s) (c : ℝ) :
     divergenceWithin g (c • v) s x = c • divergenceWithin g v s x := by
   unfold divergenceWithin
@@ -126,9 +146,19 @@ omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
     map_smul]
 
 omit [FiniteDimensional ℝ E] in
-@[aos A] theorem divergenceWithin_neg (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) :
+theorem divergence_const_smul (c : ℝ) :
+    divergence g (c • v) x = c • divergence g v x :=
+  divergenceWithin_const_smul uniqueDiffOnLeaves_univ (mem_univ x) c
+
+omit [FiniteDimensional ℝ E] [RegularModel X ⊤] in
+theorem divergenceWithin_neg (hs : UniqueDiffOnLeaves s) (hx : x ∈ s) :
     divergenceWithin g (-v) s x = -divergenceWithin g v s x := by
   rw [← neg_one_smul ℝ v, divergenceWithin_const_smul hs hx, neg_one_smul]
+
+omit [FiniteDimensional ℝ E] in
+theorem divergence_neg :
+    divergence g (-v) x = -divergence g v x :=
+  divergenceWithin_neg uniqueDiffOnLeaves_univ (mem_univ x)
 
 omit [FiniteDimensional ℝ E] in
 @[aos A] theorem divergenceWithin_add (hs : UniqueDiffOnLeaves s) (hx : x ∈ s)

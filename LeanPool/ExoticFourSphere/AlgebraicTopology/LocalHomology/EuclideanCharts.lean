@@ -119,6 +119,7 @@ theorem chart_union_compl {K : Set X} (h : K ⊆ range f.val) : range f.val ∪ 
       · exact Or.inl (h e)
       · exact Or.inr e)
 variable {R}
+/-- Chart map defined by `inducedRelativeMap _ _ _ f.val (fun _ h => h)`. -/
 def chartMap (K : Set X) : ChainMap (relativeComplex R (f.val ⁻¹' Kᶜ)) (relativeComplex R Kᶜ) :=
     inducedRelativeMap _ _ _ f.val (fun _ h => h)
 variable (R)
@@ -172,7 +173,7 @@ lemma quasiIso_restrict_point [T2Space X] (h : IsCompact K) (p : Convex ℝ K)
 
 theorem rank_one_top (v : HasEuclideanAtlas X (n + 1)) (x : X) : Nonempty
     (HomologyAt R X {x} (n + 1)≃ₗ[R] R) := by
- obtain ⟨f, p, rfl⟩ := v x; exact ⟨(chartEquiv R f p (n + 1)).trans (Suspension.rel_top R n)⟩
+ obtain ⟨f, p, rfl⟩ := v x; exact ⟨(chartEquiv R f p (n + 1)).trans (Suspension.relativeTop R n)⟩
 theorem vanishes_elsewhere (v : HasEuclideanAtlas X (n + 1)) (x : X) (j) (h : j ≠ n + 1) :
     Subsingleton (HomologyAt R X {x} j) := by
  obtain ⟨f, p, rfl⟩ := v x; have := Suspension.rel_else R n j h; exact (chartEquiv R f p

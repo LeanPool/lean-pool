@@ -230,6 +230,7 @@ theorem of_apply {f : A → B} (h : ∀ (s : ℤˣ) a, f (s • a) = s • f a) 
     of f a = f a := by
   rw [of, pair_apply, ← h, sdiv_smul]
 
+/-- The value of `of (fun a => of (f a))`. -/
 def of₂ (f : A → B → C) : A →ₛ B →ₛ C :=
   of (fun a => of (f a))
 

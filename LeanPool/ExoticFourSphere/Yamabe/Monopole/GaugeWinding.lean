@@ -33,6 +33,7 @@ instance : IsTopologicalGroup UniversalGaugeCover :=
 instance : ProperSpace UniversalGaugeCover :=
   inferInstanceAs (ProperSpace ((Fin 3 → Sp1) × Multiplicative ℝ))
 
+/-- Equiv defined by `MulEquiv.refl ((Fin 3 → Sp1) × Multiplicative ℝ)`. -/
 def equiv : UniversalGaugeCover ≃* (Fin 3 → Sp1) × Multiplicative ℝ :=
   MulEquiv.refl ((Fin 3 → Sp1) × Multiplicative ℝ)
 

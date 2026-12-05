@@ -64,6 +64,7 @@ public theorem GaugeEquivalence.reg' (h : GaugeEquivalence side k z z') : P0.Smo
   (h.reg.actWithin (ud_slab _) regularOn_one regularOn_one h.gauge.smoothBundleMapOn).congr (fun
     _ hx => h.eqOn hx)
 
+/-- Frozen defined by `k (0,x.2)`. -/
 @[expose] public def frozen (k : Cyl → SpinGaugeGroup) (x : Cyl) : SpinGaugeGroup :=
   k (0,x.2)
 
@@ -177,6 +178,7 @@ public theorem trace_le_size (hz : P0.SmoothConfigOn 6 z (slab side)) (θ : Toru
 
 variable {k : Cyl → SpinGaugeGroup} {z' : Configuration Cyl}
 
+/-- Seam g defined by `SpinGaugeGroup.vert (k (0,y))`. -/
 @[expose] public def seamG (k : Cyl → SpinGaugeGroup) (y : Tor3) : GaugeGroup :=
   SpinGaugeGroup.vert (k (0,y))
 

@@ -103,7 +103,7 @@ private theorem smoothAssociatedConnectionOn (hs : IsOpen s) (hB : B.RegularOn �
 
 omit [FiniteDimensional ℝ W] in
 private theorem vw_prod {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [FiniteDimensional ℝ V] {σ : SpinGaugeGroup →G (V ≃L[ℝ] V)} {v : X → V} {x : X}
+ {σ : SpinGaugeGroup →G (V ≃L[ℝ] V)} {v : X → V} {x : X}
     (hv : (B.push σ).SmoothSectionWithin ⊤ v s x) (hy : (B.push ρ).SmoothSectionWithin ⊤ y s x) :
     (B.push (σ.prodGL ρ)).SmoothSectionWithin ⊤ (fun x => (v x, y x)) s x := by
   rw [show B.push (σ.prodGL ρ) = (B.push σ).sum (B.push ρ) from rfl]

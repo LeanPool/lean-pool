@@ -36,6 +36,7 @@ def expansionTime (t : ℝ) : ℝ := smoothTransition (3*t - 2)
 /-- First-stage interpolation, concentrated on the inner disk. -/
 def blend (t r : ℝ) : ℝ := cigarTime t * smoothTransition (6 - r)
 
+/-- The value of `smoothTransition (4*(r - 2)) * smoothTransition (4*(4 - r))`. -/
 def bump (r : ℝ) : ℝ :=
   smoothTransition (4*(r - 2)) * smoothTransition (4*(4 - r))
 

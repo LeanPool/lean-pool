@@ -29,6 +29,7 @@ universe u v
 variable {k : Type u} [CommRing k] {X : Type v} [TopologicalSpace X]
  {K L M : Set X} {n : ℕ} {z : ChainGroup k X n} {a b c : ChainGroup k X (n + 1)}
 
+/-- Abbreviation for `SupportedIn Kᶜ ((chain k X).d a - z)`. -/
 abbrev IsPrimitive (K : Set X) (z : ChainGroup k X n) (a : ChainGroup k X (n + 1)) :=
     SupportedIn Kᶜ ((chain k X).d a - z)
 lemma relativeBoundary_iff_exists_primitive :
@@ -38,7 +39,7 @@ lemma primitive_zero_iff : IsPrimitive K 0 a ↔
     (awayFrom k K).RelativeCycle a := by rw [relativeCycle_iff]; simp [IsPrimitive, SupportedIn,
       awayFrom]
 lemma IsPrimitive.trim (hx : IsPrimitive L z a) (w : K ⊆ L) : IsPrimitive K z a :=
-    complement_inclusion w n hx
+    complementInclusion w n hx
 lemma IsPrimitive.change (h : IsPrimitive K z a) (p : (awayFrom k K).RelativeBoundary (b - a)) :
     IsPrimitive K z b := by
  have Z : (awayFrom k K).RelativeCycle (b - a) := IsBoundary.cycle p
@@ -64,6 +65,7 @@ def primitiveSetoid (K : Set X) (z : ChainGroup k X n) : Setoid {a // IsPrimitiv
 /-- Primitive torsor defined by `Quotient (primitiveSetoid K z)`. -/
 def PrimitiveTorsor (K : Set X) (z : ChainGroup k X n) := Quotient (primitiveSetoid K z)
 
+/-- Primitive class defined by `Quotient.mk (primitiveSetoid K z) ⟨a, hx⟩`. -/
 def primitiveClass (hx : IsPrimitive K z a) : PrimitiveTorsor K z :=
     Quotient.mk (primitiveSetoid K z) ⟨a, hx⟩
 
@@ -82,7 +84,7 @@ def restrictClass (p : K ⊆ L) (z : ChainGroup k X n) : PrimitiveTorsor L z →
    x y h =>
   (primitiveClass_eq_iff ..).2 (RelativeBoundary.mono ((primitiveClass_eq_iff ..).1 (show
     primitiveClass (K:=L) (a:=x.val) x.2 = primitiveClass (K:=L) (a:=y.val) y.2 from
-    Quotient.sound h)) (complement_inclusion p))
+    Quotient.sound h)) (complementInclusion p))
 lemma restrictClass_primitiveClass (h : IsPrimitive L z a) (p : K ⊆ L) : restrictClass p z
     (primitiveClass h) = primitiveClass (IsPrimitive.trim h p) := rfl
 lemma restrictClass_comp (p : K ⊆ L) (q : L ⊆ M) (w : PrimitiveTorsor M z) : restrictClass p z
@@ -124,17 +126,19 @@ lemma bijective_restrictClass (hx : IsPrimitive L z a) (p : K ⊆ L)
    hx).bijective)
 
 -- identify PrimitiveTorsor K 0 with Hgroup with *no choice of anchor*
-abbrev zero_primitive (K : Set X) : IsPrimitive (k := k) (n := n) K 0 0 :=
+/-- Abbreviation for `primitive_zero_iff.mpr (RelativeCycle.of Cycle.zero)`. -/
+abbrev zeroPrimitive (K : Set X) : IsPrimitive (k := k) (n := n) K 0 0 :=
     primitive_zero_iff.mpr (RelativeCycle.of Cycle.zero)
+/-- Zero torsor equiv defined by `primitiveEquivHomology (zeroPrimitive K)`. -/
 def zeroTorsorEquiv (K : Set X) : PrimitiveTorsor K (0 : ChainGroup k X n) ≃
-    (relativeComplex k K).H (n + 1) := primitiveEquivHomology (zero_primitive K)
+    (relativeComplex k K).H (n + 1) := primitiveEquivHomology (zeroPrimitive K)
 lemma zeroTorsorEquiv_apply (h : IsPrimitive K 0 a) : zeroTorsorEquiv K
     (primitiveClass h) = relativeClass a (primitive_zero_iff.mp h) := by
  rw [zeroTorsorEquiv, primitiveEquiv_apply, relativeClass_eq, sub_zero,
    sub_self]; exact RelativeBoundary.of IsBoundary.zero
 lemma zeroTorsorEquiv_restrictClass (p : K ⊆ L) (x : PrimitiveTorsor L (0 : ChainGroup k X n)) :
     zeroTorsorEquiv K (restrictClass p 0 x) = (restrictionMap p).homologyMap (n + 1)
-    (zeroTorsorEquiv L x) := primitiveEquiv_restrict (zero_primitive _) p x
+    (zeroTorsorEquiv L x) := primitiveEquiv_restrict (zeroPrimitive _) p x
 end AlgebraicTopology.AugmentedSingular.LocalHomology
 
 end

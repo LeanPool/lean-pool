@@ -139,7 +139,7 @@ private lemma chart_calc (h : AlmostKahlerEndpoint P q a)
       exact TwistedAlmostKahler.conn_rotate _ Bundle.regularAt_one se hb ht
     intro v
     unfold Bundle.gauge
-    rw [Bundle.gaugeWithin_congr_right hc,
+    rw [Bundle.gaugeWithin_congr_right (E := E4) hc,
       Bundle.gaugeWithin_gaugeWithin (mem_univ _) uniqueDiffOnLeaves_univ Bundle.regularAt_one
         (hb.of_le le_top) Bundle.regularAt_one (ht.of_le le_top) (hk.of_le le_top), hkt]
     refine gauge_R M w v c ?_

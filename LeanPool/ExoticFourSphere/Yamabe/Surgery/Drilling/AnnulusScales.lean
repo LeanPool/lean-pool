@@ -32,6 +32,7 @@ namespace Yamabe.Surgery.Drilling.HolonomyTransfer
 /-- Radius of the outside end. -/
 def reach (R : ℝ) : ℝ := exp (0.56 * R)
 
+/-- The value of `exp (-R) / 40`. -/
 def k (R : ℝ) : ℝ := exp (-R) / 40
 
 lemma k_pos (R : ℝ) : 0 < k R := div_pos (Real.exp_pos _) (by norm_num)

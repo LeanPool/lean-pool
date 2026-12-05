@@ -39,10 +39,17 @@ structure PerturbationFamily (n : X → S →L[ℝ] E) : Prop where
  prescribesDerivative (x : X) {v : Ambient X} (h : v ∈ tangentSpace x) (i : v ≠ 0) (w : E) :
     ∃ r : S, n x r = 0 ∧ differential n x v r = w
 
+/--
+Instance topology defined by `inferInstance attribute [local instance high] instanceTopology`.
+-/
 @[reducible] def instanceTopology (G : Type) [NormedAddCommGroup G] : TopologicalSpace G :=
   inferInstance
 attribute [local instance high] instanceTopology
 
+/--
+Instance add comm group defined by
+`inferInstance attribute [local instance high] instanceAddCommGroup`.
+-/
 @[reducible] def instanceAddCommGroup (G : Type) [NormedAddCommGroup G] : AddCommMonoid G :=
   inferInstance
 attribute [local instance high] instanceAddCommGroup

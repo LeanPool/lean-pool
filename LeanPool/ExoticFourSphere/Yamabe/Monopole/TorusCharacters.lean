@@ -76,6 +76,10 @@ end CentralizerGroup
 
 namespace Weight
 
+/--
+Tchar defined by
+`CentralizerGroup.descend (DiagonalTorus.pairingG w.coeff) w.char_k1 w.char_k2`.
+-/
 def tchar (w : Weight) : CentralizerGroup ∅ →G Circle :=
   CentralizerGroup.descend (DiagonalTorus.pairingG w.coeff) w.char_k1 w.char_k2
 
@@ -102,6 +106,10 @@ theorem char_k1 (a : Axis) : a.char DiagonalTorus.k1 = 1 :=
 theorem char_k2 (a : Axis) : a.char DiagonalTorus.k2 = 1 :=
   ker a _ (by intro i; fin_cases i <;> simp [DiagonalTorus.k2])
 
+/--
+Tchar defined by
+`CentralizerGroup.descend (DiagonalTorus.pairingG a.coeff) a.char_k1 a.char_k2`.
+-/
 def tchar (a : Axis) : CentralizerGroup ∅ →G Circle :=
   CentralizerGroup.descend (DiagonalTorus.pairingG a.coeff) a.char_k1 a.char_k2
 

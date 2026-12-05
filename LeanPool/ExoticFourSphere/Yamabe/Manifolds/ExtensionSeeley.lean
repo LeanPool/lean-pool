@@ -354,6 +354,7 @@ variable {E F P : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace P]
 
+/-- The value of `Real.smoothTransition (2 * (1 - r^2))`. -/
 def χ (r : ℝ) := Real.smoothTransition (2 * (1 - r^2))
 
 theorem χ_zero {r} (h : 1 < |r|) : χ r = 0 :=
@@ -377,6 +378,7 @@ def domain (s : Set E) : Set (E × ℝ) :=
 /-- Cut defined by `χ z.2 • f z.1`. -/
 def cut (f : E → F) (z : E × ℝ) := χ z.2 • f z.1
 
+/-- Cut jet defined by `taylorJetWithin (fun p => cut (f p)) (s ×ˢ univ)`. -/
 def cutJet (f : P → E → F) (s : Set E) :=
   taylorJetWithin (fun p => cut (f p)) (s ×ˢ univ)
 
@@ -491,6 +493,7 @@ namespace Face
 section
 variable (D : Face E)
 
+/-- The value of `weight i • cut f (D.lift (node i) x)`. -/
 def term (f : E → F) (i : Index) (x : E) :=
   weight i • cut f (D.lift (node i) x)
 

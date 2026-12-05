@@ -69,15 +69,19 @@ def gaugeMatch (g : (i.prod i').GaugeGroup) : Prop :=
 def lieMatch (ξ : Lie (i.prod i').GaugeGroup) : Prop :=
   ∀ k < M + 2, a.lieJets k ξ.1 = b.lieJets k ξ.2
 
+/-- The value of `piAff fun k => diffAff (a.normalJet k.val) (b.normalJet k.val)`. -/
 def r : (i.prod i').Configurations →ᴬ[ℝ] ∀ k, NormalTrace k :=
   piAff fun k => diffAff (a.normalJet k.val) (b.normalJet k.val)
 
+/-- The value of `diffAff (a.tangentialJet k.val) (b.tangentialJet k.val)`. -/
 def τ (k : Fin (M + 1)) : (i.prod i').Configurations →ᴬ[ℝ] TangentialTraceSpace k :=
   diffAff (a.tangentialJet k.val) (b.tangentialJet k.val)
 
+/-- The value of `f.tr.symm.toContinuousLinearMap.toContinuousAffineMap.comp (a.τ b 0)`. -/
 def q : (i.prod i').Configurations →ᴬ[ℝ] p.TraceSpace :=
   f.tr.symm.toContinuousLinearMap.toContinuousAffineMap.comp (a.τ b 0)
 
+/-- The value of `a.τ b k.succ`. -/
 def t (k : Fin M) : (i.prod i').Configurations →ᴬ[ℝ] TangentialTraceSpace k.succ :=
   a.τ b k.succ
 

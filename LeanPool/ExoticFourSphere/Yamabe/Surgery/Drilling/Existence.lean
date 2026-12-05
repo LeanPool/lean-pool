@@ -48,7 +48,7 @@ open ContinuousLinearMap
 variable {s : PairedFillings} {k : PatchData (s.filling .old)} (v : k.Valid (s.orientation .old))
 variable (ok : s.Compatible) (align : ChartCompatibility s k.c)
 
-private theorem little {w : AmbientCapPoint} (hw : ‖w.1‖ ≤ 5/4) : w ∈ disk 10 :=
+private theorem little {w : AmbientCapPoint} (hw : ‖w.1‖ ≤ 5 / 4) : w ∈ disk 10 :=
   lt_of_le_of_lt hw (by norm_num)
 
 private theorem cap_small (x : DiskBundle) : ‖(DiskBundle.val x).1‖ ≤ 5/4 :=
@@ -60,7 +60,7 @@ private abbrev shell (x : ℝ × Tor3) : AmbientCapPoint :=
 private theorem shell_smooth : Smooth 1 shell := by
   exact (tube_identities.sm_cyl .old).comp tube_identities.sm_revR
 
-private theorem shell_hex (x : ℝ × Tor3) (hx : |x.1| < 1/4) :
+private theorem shell_hex (x : ℝ × Tor3) (hx : |x.1| < 1 / 4) :
     hexBase.g x = Gram.pull (diff shell x)
       (Solder.metric (DiskBundle.ambient .old) (shell x)) := by
   have h : 3/5 ≤ 1 - x.1 := by linarith [(abs_lt.mp hx).2]
@@ -73,18 +73,18 @@ private theorem diff_cap (k : PatchData (s.filling .old)) (x : DiskBundle) :
 
 include v
 
-private theorem f_end {w : AmbientCapPoint} (hw : ‖w.1‖ ≤ 5/4) :
+private theorem f_end {w : AmbientCapPoint} (hw : ‖w.1‖ ≤ 5 / 4) :
     k.f 1 w = DiskBundle.ambient .old w :=
   Taper.solder_end v.one_le (by norm_num [yaw]) hw
 
-private theorem metric_end {w : AmbientCapPoint} (hw : ‖w.1‖ ≤ 5/4) :
+private theorem metric_end {w : AmbientCapPoint} (hw : ‖w.1‖ ≤ 5 / 4) :
     Gram.pull (diff k.c w) ((k.out 1).g (k.c w)) =
       Solder.metric (DiskBundle.ambient .old) w := by
   refine (k.pull_patch k.g k.f 1 (little hw)).trans ?_
   unfold Solder.metric
   rw [v.f_end hw]
 
-private theorem cut_end {w : AmbientCapPoint} (hw : ‖w.1‖ ≤ 5/4) :
+private theorem cut_end {w : AmbientCapPoint} (hw : ‖w.1‖ ≤ 5 / 4) :
     (k.out 1).σ (k.c w) = 0 := by
   rw [(v.augmented 1).inside w (hw.trans (by norm_num)), act_one (by norm_num), sub_self]
 
@@ -199,7 +199,6 @@ public theorem _root_.ExoticFourSphere.Yamabe.Surgery.Drilling.exists_drilling_g
   ] with R hcost hpocket hcorr hs
   rcases hs with ⟨hR, hrad, hε⟩
   intro s ok b raw ref align
-
   -- ReferenceGeometry with matched pin: all we need for patching.
   let k : PatchData (s.filling .old) :=
     ⟨⟨capped (Real.exp (-R) / 40) raw, align.cornerChart⟩, R, b ∘ depth U.maxDepth⟩
@@ -212,7 +211,6 @@ public theorem _root_.ExoticFourSphere.Yamabe.Surgery.Drilling.exists_drilling_g
     initial := fun t _ hw =>
       ((ref.corner _).capped_flat ref.cornerChart hR hrad _ hw).1 }
   obtain ⟨d, db, df⟩ := v.exists_initialCapMatching ok align
-
   -- Late geometry (during activation and taper) retains Flat.
   let scale (t : ℝ) := Real.exp (-depth U.maxDepth t * R)
   have scalePos (t) : 0 < scale t := Real.exp_pos _
@@ -225,7 +223,6 @@ public theorem _root_.ExoticFourSphere.Yamabe.Surgery.Drilling.exists_drilling_g
     change (b (depth U.maxDepth t)).VanishingTransitionMarker _ _ _ _
     rw [depth_late _ ht]
     exact ref.terminal.mono le_rfl hε (Real.exp_pos _).le
-
   -- The augmentation properties suffice for pocket and corridor.
   have pok (t : ℝ) := hpocket (s.filling .old) (s.orientation .old) (k.geometry t) (k.out t) raw
     (act t) (yaw t) (t < 3/4)
@@ -236,7 +233,6 @@ public theorem _root_.ExoticFourSphere.Yamabe.Surgery.Drilling.exists_drilling_g
   rw [← align.right] at pok
   have cor (t : ℝ) := hcorr s raw ref.cornerChart align (k.geometry t) (k.out t)
     (ref.corner (depth U.maxDepth t)) _ _ (v.augmented t)
-
   refine ⟨{
     toInitialCapMatching := d
     scale := scale

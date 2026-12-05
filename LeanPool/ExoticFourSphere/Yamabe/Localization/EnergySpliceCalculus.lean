@@ -147,8 +147,8 @@ public theorem Cut.current (cut : Cut θ χ b D) (ht : P.SmoothSolder ⊤ θ)
   by_cases hx : x ∈ tsupport χ
   · exact leibniz_error_le θ χ α x (norm x hx)
       (exteriorDerivative_smul ((cut.smooth x).of_le le_top) ((smooth x hx).of_le le_top))
-  · have zd : exteriorDerivative β x = 0 := (exteriorDerivative_congr (zero hx)).trans
-    (exteriorDerivativeWithin_zero univ x)
+  · have zd : exteriorDerivative β x = 0 :=
+      (exteriorDerivative_congr (zero hx)).trans (exteriorDerivativeWithin_zero univ x)
     have zc : θ.topScalar (exteriorDerivative β) x = 0 := by rw [Solder.topScalar, zd]; rfl
     rw [zc, image_eq_zero_of_notMem_tsupport hx, zero_mul, sub_zero, abs_zero]
     positivity

@@ -117,6 +117,7 @@ def ordinary (k : Type u) [CommRing k] (X : Type v) [TopologicalSpace X] :
   { M := fun n => ChainGroup k X (n + 1), d := (chain k X).d, sq := (chain k X).sq }
 /-- Abbreviation for `(ordinary k X).H`. -/
 abbrev homology (k : Type u) [CommRing k] (X : Type v) [TopologicalSpace X] := (ordinary k X).H
+/-- Abbreviation for `augmentedHomology k X (i + 1)`. -/
 abbrev reduced (k : Type u) [CommRing k] (X : Type v) [TopologicalSpace X] (i : ℕ) :=
     augmentedHomology k X (i + 1)
 

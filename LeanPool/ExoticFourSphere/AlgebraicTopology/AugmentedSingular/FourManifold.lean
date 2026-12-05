@@ -89,8 +89,9 @@ variable (P : EuclideanAtlas X 4) (e : HasEulerCharacteristic ℚ X 2)
 include P e
 lemma rational_H2_vanishes : (chain ℚ X).Vanishes 3 := by
   let l := chain ℚ X; have V : l.HasEulerCharacteristic (-1) := e
-  have h₀ (n) (v : l.Vanishes n) : Module.finrank ℚ (l.H n) = 0 := by let _ :=
-    vanishes_iff.mp v; exact Module.finrank_zero_of_subsingleton
+  have h₀ (n) (v : l.Vanishes n) : Module.finrank ℚ (l.H n) = 0 := by
+    let : Subsingleton (l.H n) := vanishes_iff.mp v
+    exact Module.finrank_zero_of_subsingleton
   let _ := V.finite 3
   have a : ∀ i ≥ 6, l.Vanishes i := fun i h => vanishes_above_dimension P (by omega)
   have b : Module.finrank ℚ (l.H 5) = 1 := (Nonempty.some (top_homology_rank_one (k :=

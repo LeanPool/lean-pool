@@ -47,7 +47,6 @@ lemma eventually_inducedSign_eq
     (fun x y => inducedSign b f y (A y) = inducedSign b f x (A x))
     (fun u j => ?_)
     (fun _ _ _ _ _ _ p q => q.trans p) k g
-
  exact (b.orientation ((v u j).forward (m u j))
    (m u j).smoothAt.continuousAt.continuousWithinAt
    ((m u j).smoothAt.differential_smooth.continuousAt.continuousWithinAt.clm_comp (c u
@@ -68,7 +67,8 @@ lemma CountablyParametrized.exists_orientationGerm {k} (t : CountablyParametrize
    u.localDiffeoAt.near
  obtain a := t.isPathConnected_complement d small o c
  obtain ⟨y, q⟩ := a.nonempty
- have h := eventually_inducedSign_eq (L := differential p) (A := inverseDifferential p)
+ have h := eventually_inducedSign_eq (U := U \ K) (L := differential p)
+    (A := inverseDifferential p)
     (fun _ i => (r i.1).coordinate)
     (fun _ i => (r i.1).smoothAt_inverseDifferential.continuousAt)
     (fun _ j => e _ j.2)
@@ -84,7 +84,7 @@ lemma OrientationGerm.center (a : OrientationGerm b f K A L s x) : TangentFrame 
   (show ∀ᶠ u in 𝓝 x, TangentFrame u _ _ ∧ _ from a).self_of_nhds.1
 
 lemma OrientationGerm.compare
-    (t : ∃ᶠ z in 𝓝 x,z∉K)
+    (t : ∃ᶠ z in 𝓝 x, z ∉ K)
     (e : ∀ x, x ∉ K → LocalDiffeoAt f x)
     (a : OrientationGerm b f K A L s x)
     (c : OrientationGerm b f K C M u x) :

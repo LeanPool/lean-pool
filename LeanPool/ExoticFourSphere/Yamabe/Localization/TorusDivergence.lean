@@ -120,6 +120,7 @@ public theorem integral_divg {V : X → E} (hv : (tangentBundle X).SmoothSection
         t.domain (0, y) (1, 0)) := by
   have hd : Module.finrank ℝ E = 4 := by
     rw [← (LinearEquiv.ofBijective _ (hp _ (t.centralSlice_domain 0)).1).finrank_eq]
+    change Module.finrank ℝ (ℝ × (Fin 3 → ℝ)) = 4
     simp [Module.finrank_prod]
   let α : Form X ℝ 3 := fun x => Alternating.contract (V x) (g.volumeForm o 4 x)
   have hg1 : g.SmoothMetric 1 := hg.of_le le_top

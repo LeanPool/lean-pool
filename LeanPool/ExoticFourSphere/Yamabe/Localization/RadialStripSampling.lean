@@ -66,6 +66,7 @@ private theorem exists_radius {a b : ℝ} (ha : 0 < a) (hab : a ≤ b / 2)
 
 variable {G : Type}
 
+/-- Loop avg defined by `∫ t in Icc (0 : ℝ) 1, f (x.1, x.2 + e t)`. -/
 def loopAvg [Add G] (f : ℝ × G → ℝ) (e : ℝ → G) (x : ℝ × G) :=
   ∫ t in Icc (0 : ℝ) 1, f (x.1, x.2 + e t)
 
@@ -190,6 +191,7 @@ theorem sample (ha : 0 < a) (hab : a ≤ b / 2)
 open Real (exp log)
 variable {R L : ℝ}
 
+/-- The value of `exp (0.9 * R) * f + ((1 + L^2) * exp (-0.035 * R)) * r⁻¹`. -/
 def cost (R L r f : ℝ) :=
   exp (0.9 * R) * f + ((1 + L^2) * exp (-0.035 * R)) * r⁻¹
 
@@ -269,6 +271,7 @@ theorem continuousOn_cost (ha : 0 < a)
 theorem cost_nonneg {r d : ℝ} (hr : 0 < r) (hd : 0 ≤ d) :
     0 ≤ cost R L r d := by unfold cost; positivity
 
+/-- Scale given by `4 * exp (-0.1 * R) + (1 + L^2) * exp (-0.025 * R)`. -/
 def scale (R L : ℝ) :=
   4 * exp (-0.1 * R) + (1 + L^2) * exp (-0.025 * R)
 

@@ -341,7 +341,7 @@ end Cone
 section Lift
 
 theorem lift {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
-    [MetrizableSpace X] (i : C(Y,X)) (hi : IsClosedEmbedding i)
+    [MetrizableSpace X] (i : C(Y, X)) (hi : IsClosedEmbedding i)
     (a : cochainComplex X) (b : cochainComplex Y)
     (ha : ∀ y, GermEq (i y) ((cochainComplex X).d a) 0) (hb : cochainComplex.pull i a
       = (cochainComplex Y).d b) :
@@ -360,7 +360,7 @@ section Base
 
 variable {X E B : Type} [TopologicalSpace X] [TopologicalSpace E] [TopologicalSpace B]
 
-def Germs.push {M : RationalComplex.{0}} (g : Germs E M) (p : C(E,B)) (h : IsClosedMap p) :
+def Germs.push {M : RationalComplex.{0}} (g : Germs E M) (p : C(E, B)) (h : IsClosedMap p) :
     Germs B M where
   Eq y a b := ∀ x, p x = y → g.Eq x a b
   refl _ _ := g.refl
@@ -381,7 +381,7 @@ variable (X)
 theorem bounded_cochainComplex : Germs.Bounded (cochainComplex X) :=
   ⟨-1, fun n hn a ha => ha.eq.symm.trans (cochainComplex.p_negative n (by omega) a)⟩
 
-def inc (p : C(E,B)) (y : B) : C(p ⁻¹' {y}, E) := ⟨Subtype.val,continuous_subtype_val⟩
+def inc (p : C(E, B)) (y : B) : C(p ⁻¹' {y}, E) := ⟨Subtype.val,continuous_subtype_val⟩
 
 def ptMap := ContinuousMap.const X ()
 
@@ -412,7 +412,7 @@ variable [MetrizableSpace X] [MetrizableSpace E] [MetrizableSpace B]
     obtain ⟨c,hc,e⟩ := lift _ he a b (fun _ => ha) hb
     exact ⟨c,hc (),e⟩
 
-variable (p : C(E,B)) (h : IsClosedMap p)
+variable (p : C(E, B)) (h : IsClosedMap p)
 
 @[implicit_reducible] def over (h : IsClosedMap p) : Resolution B where
   M := cochainComplex E
@@ -461,7 +461,7 @@ theorem avg {D M : Type} [Fintype D] [Nonempty D]
 pullback is an isomorphism in cohomology, by averaging/descent. -/
 theorem transfer {X Y D : Type} [TopologicalSpace X] [TopologicalSpace Y]
     [MetrizableSpace Y] [Group D] [Finite D] [MulAction D X] [ContinuousConstSMul D X]
-    (p : C(X,Y)) (h : IsQuotientCoveringMap p D)
+    (p : C(X, Y)) (h : IsQuotientCoveringMap p D)
     (triv : ∀ (g : D) (a : cochainComplex X), (cochainComplex X).d a = 0 →
       (cochainComplex X).cl (cochainComplex.pull ⟨_, continuous_const_smul g⟩ a)
         = (cochainComplex X).cl a) :
@@ -511,7 +511,7 @@ variable {G : Type} [TopologicalSpace G] [MetrizableSpace G] [CompactSpace G]
 /-- In a family of maps out of a compact space, the pulled-back class
 is locally constant. Only closedness near a given image is necessary. -/
 theorem family {Y X : Type} [TopologicalSpace Y] [MetrizableSpace Y]
-    [TopologicalSpace X] (f : Y → C(G,X))
+    [TopologicalSpace X] (f : Y → C(G, X))
     (hf : Continuous fun z : G × Y => f z.2 z.1)
     (a : cochainComplex X) (y : Y) (ha : ∀ g, GermEq (f y g) ((cochainComplex X).d a) 0) :
     ∀ᶠ z in 𝓝 y,
@@ -682,7 +682,7 @@ structure SphereClass (d : ℤ) (u : H X) : Prop where
   z {n} : n ≠ d → n ≠ 0 → (cochainComplex X).Vanishes n
 
 theorem SphereClass.lift {u : H X} (l : SphereClass d u)
-    (p : C(X,Y)) (hp : (cochainComplex.pullbackHom p).QuasiIso) :
+    (p : C(X, Y)) (hp : (cochainComplex.pullbackHom p).QuasiIso) :
     ∃ v : H Y, SphereClass d v ∧ (cochainComplex.pullbackHom p).onCohomology v = u := by
   let f := cochainComplex.pullbackHom p
   obtain ⟨v,hv,e⟩ := hp.surj d u l.homogeneous
@@ -740,7 +740,7 @@ lemma pmul {a : cochainComplex X} (ha : (cochainComplex X).HasDegree k a) (b : c
     (cochainComplex X).p n (a * b) = a * (cochainComplex X).p (n - k) b := by
   simpa [ha.eq] using cochainComplex.p_p_mul k (n - k) a b
 
-def cupHom (f : C(X,Y)) (hk : Even k)
+def cupHom (f : C(X, Y)) (hk : Even k)
     (z : (cochainComplex.pullbackHom f).cone) (hz : (cochainComplex.pullbackHom
       f).cone.HasDegree k z)
     (dz : (cochainComplex.pullbackHom f).cone.d z = 0) :
@@ -784,13 +784,13 @@ def cupHom (f : C(X,Y)) (hk : Even k)
         zpow_one, div_neg, one_div_one, neg_one_smul, neg_mul,
         ← sub_eq_add_neg, sub_sub_cancel]
 
-abbrev cone (p : C(X,Y)) [MetrizableSpace X] [MetrizableSpace Y]
+abbrev cone (p : C(X, Y)) [MetrizableSpace X] [MetrizableSpace Y]
     (h : IsClosedMap p) : Resolution Y :=
   (rel p h).cone
 
 variable [MetrizableSpace X] [MetrizableSpace Y]
 
-def cup (p : C(X,Y)) (h : IsClosedMap p) (hk : Even k)
+def cup (p : C(X, Y)) (h : IsClosedMap p) (hk : Even k)
     (z : (cone p h).M) (hz : (cone p h).M.HasDegree k z) (dz : (cone p h).M.d z = 0) :
     ((base Y).shift k).Hom (cone p h) where
   f := cupHom p hk z hz dz
@@ -815,7 +815,7 @@ def cup (p : C(X,Y)) (h : IsClosedMap p) (hk : Even k)
         a)).trans (congrArg _ e)
 
 /-- It suffices to construct a Thom cocycle. -/
-theorem even_of_thom (p : C(X,Y)) (h : IsClosedMap p)
+theorem even_of_thom (p : C(X, Y)) (h : IsClosedMap p)
     (hk : Even k) (hk' : 0 < k)
     (z : (cone p h).M) (hz : (cone p h).M.HasDegree k z) (dz : (cone p h).M.d z = 0)
     (l : ∀ y, CyclicGenerator ((cone p h).S y) k (((cone p h).S y).cl ((cone p h).ρ y z)))
@@ -834,7 +834,7 @@ theorem even_of_thom (p : C(X,Y)) (h : IsClosedMap p)
   intro n hn
   generalize hd : (n + 1).toNat = m
   induction m using Nat.strong_induction_on generalizing n with
-  | h m ih =>
+  | ind m ih =>
     by_cases neg : n < 0
     · exact H.Z_negative n neg
     have van : ((cochainComplex Y).shift k).Vanishes n :=
@@ -863,7 +863,7 @@ section
 variable [MetrizableSpace B]
 
 /-- Extending a stalk cohomology class to a cochain closed near a fiber. -/
-lemma extend {p : C(E,B)} (h : IsClosedMap p)
+lemma extend {p : C(E, B)} (h : IsClosedMap p)
     (b : B) {u : H (p ⁻¹' {b})} {d : ℤ} (hu : (cochainComplex (p ⁻¹' {b})).ClassHasDegree d u) :
     ∃ c, (cochainComplex E).HasDegree d c ∧ (over p h).g.Eq b ((cochainComplex E).d c) 0 ∧
       (cochainComplex (p ⁻¹' {b})).cl (cochainComplex.pull (inc p b) c) = u := by
@@ -886,7 +886,7 @@ namespace AlmostFreeQuotient
 variable [TopologicalSpace G] [MetrizableSpace G] [CompactSpace G]
     [Group G] [IsTopologicalGroup G] [PreconnectedSpace G]
     [MulAction G E] [ContinuousSMul G E]
-    {p : C(E,B)} (hp : AlmostFreeQuotient G p)
+    {p : C(E, B)} (hp : AlmostFreeQuotient G p)
 
 section
 

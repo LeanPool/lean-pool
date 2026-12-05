@@ -98,6 +98,10 @@ variable (p : QuotientComparison bX bY bZ)
 
 namespace QuotientComparison
 
+/--
+Corresponds defined by
+`p.fixedGraph.rel x y ∨ (p.left.q x ∉ p.fixedSet ∧ p.left.q x = p.right.q y)`.
+-/
 def corresponds (x : X) (y : Y) :=
     p.fixedGraph.rel x y ∨ (p.left.q x ∉ p.fixedSet ∧ p.left.q x = p.right.q y)
 

@@ -107,6 +107,7 @@ namespace ChargeTerms
 instance : Add ChargeTerms where
   add a b := ⟨a.toIntegralTerms + b.toIntegralTerms, a.asd + b.asd, a.cw + b.cw⟩
 
+/-- Surplus defined by `a.cw i + volumeTarget * target i`. -/
 def surplus (a : ChargeTerms) (i : Node) : ℝ :=
   a.cw i + volumeTarget * target i
 

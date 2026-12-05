@@ -39,6 +39,7 @@ instance : BorelSpace CoveringGaugeGroup :=
 instance : PathConnectedSpace CoveringGaugeGroup :=
   inferInstanceAs (PathConnectedSpace ((Fin 3 → Sp1) × Circle))
 
+/-- Equiv defined by `MulEquiv.refl ((Fin 3 → Sp1) × Circle)`. -/
 def equiv : CoveringGaugeGroup ≃* (Fin 3 → Sp1) × Circle :=
   MulEquiv.refl ((Fin 3 → Sp1) × Circle)
 

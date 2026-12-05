@@ -40,6 +40,7 @@ abbrev circleCoord (θ : UnitCircle) := θ.val
   mem_sphere_zero_iff_norm.mp θ.prop
 instance : CompactSpace UnitCircle := isCompact_iff_compactSpace.mp (isCompact_sphere ..)
 
+/-- Abbreviation for `unitCircle ×ˢ closedDisk r`. -/
 abbrev solidTorus (r : ℝ := 1) : Set ComplexPlanePair := unitCircle ×ˢ closedDisk r
 /-- Abbreviation for `unitCircle ×ˢ openDisk 1`. -/
 abbrev openFiberTorus : Set ComplexPlanePair := unitCircle ×ˢ openDisk 1

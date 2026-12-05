@@ -33,7 +33,7 @@ structure SurgeryBijection (f : AttachingMaps k h X) (g : AttachingMaps h k Y) (
     ∀ z : attachingChartDomain (h i) (k i), z.2 ≠ 0 → c (f i (swapRadialCoordinates z)) = g i z
 
 omit [TopologicalSpace X] [SmoothRetract X] in
-lemma exists_surgeryBijection [Nonempty X] (f : AttachingMaps k h X) (p
+lemma exists_surgeryBijection (f : AttachingMaps k h X) (p
   : (openExterior f).Nonempty) :
     ∃ (Y : Type) (_ : Nonempty Y) (g : AttachingMaps h k Y) (c : X → Y), SurgeryBijection f g c
       := by
@@ -121,7 +121,7 @@ lemma unique_parameters {i j} {z : attachingChartDomain (h i) (k i)}
   rw [sigma_mk_injective t]
 
 /-- Images near the core and near a fixed point of the exterior remain distinct. -/
-lemma eventually_ne [Finite I] (v : IsOpen (openExterior f)) (s : 0 < δ)
+lemma eventually_ne (v : IsOpen (openExterior f)) (s : 0 < δ)
     {i} (z : attachingChartDomain (h i) (k i)) (m : z.2 = 0) (x) (d : x ∈ openExterior f) :
     ∀ᶠ p in 𝓝 (z,x), g i p.1 ≠ c p.2 := by
   have j : ∀ᶠ p in 𝓝 (z,x), ∀ w ∈ (univ : Set (unitEuclideanSphere (k i))),

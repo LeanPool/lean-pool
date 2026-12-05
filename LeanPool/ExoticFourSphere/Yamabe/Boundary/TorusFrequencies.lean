@@ -21,9 +21,11 @@ namespace Yamabe.Boundary
 open TorusCap
 open scoped Real
 
+/-- The value of `2 * π * ∑ i, (k i : ℝ) * v i`. -/
 @[expose] def freq (k : Fin 3 → ℤ) (v : Fin 3 → ℝ) : ℝ :=
   2 * π * ∑ i, (k i : ℝ) * v i
 
+/-- The value of `Real.sqrt (1 + ∑ i, (freq k (Hexagonal.e i)) ^ 2)`. -/
 @[expose] def mu (k : Fin 3 → ℤ) : ℝ :=
   Real.sqrt (1 + ∑ i, (freq k (Hexagonal.e i)) ^ 2)
 

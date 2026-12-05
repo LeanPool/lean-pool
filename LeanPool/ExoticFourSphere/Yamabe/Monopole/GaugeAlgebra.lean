@@ -42,6 +42,7 @@ instance : MeasurableSpace GaugeAlgebra :=
 instance : BorelSpace GaugeAlgebra :=
   inferInstanceAs (BorelSpace (EuclideanSpace ℝ Axis))
 
+/-- The value of `LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ Axis)`. -/
 def vec : GaugeAlgebra ≃ₗᵢ[ℝ] EuclideanSpace ℝ Axis :=
   LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ Axis)
 
@@ -89,6 +90,7 @@ theorem inner_eq (x y : GaugeAlgebra) : ⟪x, y⟫ = ∑ a, x a * y a := by
   rw [← vec.inner_map_map, PiLp.inner_apply]
   simp [mul_comm]
 
+/-- Basis defined by `EuclideanSpace.basisFun Axis ℝ`. -/
 def basis : OrthonormalBasis Axis ℝ GaugeAlgebra :=
   EuclideanSpace.basisFun Axis ℝ
 

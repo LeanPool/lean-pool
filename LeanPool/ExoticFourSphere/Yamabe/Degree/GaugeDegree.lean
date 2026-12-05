@@ -49,6 +49,7 @@ def Equivariant (a : AffineAction G X) (b : SmoothRepresentation G Y) (f : X →
 def linearization (a : AffineAction G X) (f : X → Y) (x : X) : OperatorPair (Lie G) X Y :=
   ⟨a.velocity x, fderiv ℝ f x⟩
 
+/-- The condition `∀ x, (linearization a f x).Orientation`. -/
 abbrev OrientationField (a : AffineAction G X) (f : X → Y) :=
   ∀ x, (linearization a f x).Orientation
 

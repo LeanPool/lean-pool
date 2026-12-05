@@ -109,6 +109,7 @@ theorem patch_is [MetrizableSpace X] {ι : Type*} (U : ι → Set X) (ho : ∀ i
   self _ a := pull_id a
   trans _ _ a := (pull_comp _ _ a).symm
 
+/-- The value of `pullbackHom (inc U)`. -/
 @[expose] def res (U : Opens X) : RationalComplex.Hom (cochainComplex X) ((presheaf X) U) :=
   pullbackHom (inc U)
 

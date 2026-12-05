@@ -30,8 +30,10 @@ abbrev CoordinateSpace (n : ℕ) := Fin (n + 1) → ℝ
 def barycenter (n) : DomainSimplex n := simplexSet.barycenter
 lemma barycenter_coord (n) i : barycenter n i = (n + 1 : ℝ)⁻¹ := by
  change (simplexSet.barycenter : DomainSimplex n).val i = _; simp [simplexSet.barycenter]
+/-- Contract to barycenter defined by `linearContraction (convex_simplexSet _) (barycenter n)`. -/
 def contractToBarycenter (n) : ContractionTo (barycenter n) :=
     linearContraction (convex_simplexSet _) (barycenter n)
+/-- Abbreviation for `coneSimplex (contractToBarycenter m) g`. -/
 abbrev barycentricCone (g : SingularSimplex (DomainSimplex m) n) :=
     coneSimplex (contractToBarycenter m) g
 lemma barycentricCone_apply (g : SingularSimplex (DomainSimplex m) n) s c :

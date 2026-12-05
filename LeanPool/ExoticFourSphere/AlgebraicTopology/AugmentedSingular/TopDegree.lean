@@ -62,16 +62,16 @@ lemma isBoundary_of_one_stalk {x : X} (hx : (awayFrom k Set.univ).RelativeCycle 
  have W : IsOpen T := by
    apply isOpen_iff_mem_nhds.mpr; intro x e; obtain ⟨V, v, l, w⟩ := relativeBoundary_on_nhds (x
      := z) e; exact mem_of_superset (v.mem_nhds (l (mem_singleton _))) fun x c =>
-     w.mono (complement_inclusion (singleton_subset_iff.mpr c))
+     w.mono (complementInclusion (singleton_subset_iff.mpr c))
  have C : IsClosed T := by
    apply isOpen_compl_iff.mp; apply isOpen_iff_mem_nhds.mpr; intro x e
    refine mem_of_superset ((P.isOpen_patch x).mem_nhds (P.mem_openPatch x)) (fun y s E => e ?_)
    apply RelativeBoundary.mono (?_ : (awayFrom k (P.closedPatch x)).RelativeBoundary z)
-     (complement_inclusion (singleton_subset_iff.mpr (P.patch_subset x (P.mem_openPatch x))))
+     (complementInclusion (singleton_subset_iff.mpr (P.patch_subset x (P.mem_openPatch x))))
    let p := P.orientationPatch x (k := k)
    have l := P.patch_subset x s
    have J : (awayFrom k (P.closedPatch x)).RelativeCycle z := RelativeCycle.mono hx
-     (complement_inclusion (subset_univ _))
+     (complementInclusion (subset_univ _))
    apply (relativeClass_zero J).mp; apply (p.stalk_iso y l n).injective; rw [restricts,
      map_zero]; exact (relativeClass_zero ..).mpr E
  have l := IsClopen.eq_univ (s := T) ⟨C, W⟩ ⟨x, p⟩

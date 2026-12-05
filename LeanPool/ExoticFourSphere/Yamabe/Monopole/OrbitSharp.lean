@@ -38,6 +38,7 @@ abbrev S := Fin 3 → ℂ
 /-- Sym defined by `x 0 * y 2 - x 1 * y 1 + x 2 * y 0`. -/
 def sym (x y : S) : ℂ := x 0 * y 2 - x 1 * y 1 + x 2 * y 0
 
+/-- Cross defined by `![ x 0 * y 1 - x 1 * y 0, x 0 * y 2 - x 2 * y 0, x 1 * y 2 - x 2 * y 1 ]`. -/
 def cross (x y : S) : S := ![
   x 0 * y 1 - x 1 * y 0,
   x 0 * y 2 - x 2 * y 0,
@@ -148,7 +149,9 @@ end
 
 section
 
+/-- The value of `z (.inl (a, b, 0))`. -/
 def P (z : CoefficientSpace) (a b : Fin 2) := z (.inl (a, b, 0))
+/-- The value of `z (.inl (a, b, 1))`. -/
 def Q (z : CoefficientSpace) (a b : Fin 2) := z (.inl (a, b, 1))
 
 /-- Sends `i` to `z (.inr (0, i, 0))`. -/
@@ -168,6 +171,7 @@ def triB (z : CoefficientSpace) (b a c : Fin 2) := z (.inl (a, b, c))
 /-- Det defined by `p 0 0 * p 1 1 - p 0 1 * p 1 0`. -/
 def det (p : Fin 2 → Fin 2 → ℂ) := p 0 0 * p 1 1 - p 0 1 * p 1 0
 
+/-- Mixed defined by `p 0 0 * q 1 1 - p 0 1 * q 1 0 - p 1 0 * q 0 1 + p 1 1 * q 0 0`. -/
 def mixed (p q : Fin 2 → Fin 2 → ℂ) :=
   p 0 0 * q 1 1 - p 0 1 * q 1 0 - p 1 0 * q 0 1 + p 1 1 * q 0 0
 

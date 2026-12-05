@@ -514,8 +514,8 @@ theorem atom_deriv (k : ℤ) (z w : ℝ → ℂ) (z' w' v : ℂ)
     have hd := (hz.mul hw).mul
       ((phase_smooth.differentiable (by simp) _).hasFDerivAt.comp_hasDerivAt _ hw)
     rcases h with h | h <;> simpa [h, phase_one, phase_zero] using! hd
-  · simp only [h2, and_false, or_false, ↓reduceIte] at h
-    rwa [← h.2.2]
+  · simp only [h2, and_false, or_false] at h
+    simpa only [h2, ↓reduceIte, ← h.2.2] using hw
 
 /-!
 Tuple of such sections on the lifted group. `Q` is bare quaternionic

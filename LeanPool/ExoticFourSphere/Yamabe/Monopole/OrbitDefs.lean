@@ -63,6 +63,7 @@ def coord : CalibratedOrbit → Weight → ℂ
   | .plus => singular 0
   | .minus => singular 1
 
+/-- The value of `Spinor.mk i.coord`. -/
 def v (i : CalibratedOrbit) : Spinor := Spinor.mk i.coord
 
 @[simp] theorem v_apply (i : CalibratedOrbit) (w : Weight) : i.v w = i.coord w :=

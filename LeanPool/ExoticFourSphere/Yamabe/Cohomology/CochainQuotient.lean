@@ -252,6 +252,7 @@ public def cochainComplex (X : Type*) [TopologicalSpace X] : RationalComplex whe
     obtain ⟨a,rfl⟩ := mk_surj x
     rw [op_p_mk, op_d_mk, op_d_mk, op_p_mk, TupleCochain.d_p]
 
+/-- Product defined by `ProductData.ofAlgebra (Cochains X)`. -/
 public def cochainComplex.product : ProductData (cochainComplex X) :=
     ProductData.ofAlgebra (Cochains X)
 
@@ -262,6 +263,7 @@ public instance : Algebra ℚ (cochainComplex X) := cochainComplex.product.toMon
 public section
 namespace cochainComplex
 
+/-- The value of `AlgHom.ofLinearMap mk.toLinearMap (map_one mk) (map_mul mk)`. -/
 def of : TupleCochain X →ₐ[ℚ] (cochainComplex X) :=
   AlgHom.ofLinearMap mk.toLinearMap (map_one mk) (map_mul mk)
 

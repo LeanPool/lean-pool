@@ -239,9 +239,11 @@ section
 
 /-! ## Integrating a divergence inequality -/
 
+/-- Differential given by `fderiv ℝ f x (E4.basis i)`. -/
 @[expose] public def d (i : Fin 4) (f : E4 → ℝ) (x : E4) : ℝ :=
   fderiv ℝ f x (E4.basis i)
 
+/-- Diverg defined by `∑ i, d i (p i) x`. -/
 @[expose] public def diverg (p : Fin 4 → E4 → ℝ) (x : E4) : ℝ :=
   ∑ i, d i (p i) x
 
@@ -576,9 +578,11 @@ public structure Currents (r : ℝ) (q : Fin 4 → E4 → ℝ) (u v f k : E4 →
 @[expose] public def Weight (w u : E4 → ℝ) : Prop :=
   w = (fun _ => 1) ∨ w = u
 
+/-- Density defined by `φ x ^ 2 * w x * u x`. -/
 @[expose] public def density (φ w u : E4 → ℝ) (x : E4) :=
   φ x ^ 2 * w x * u x
 
+/-- Energy defined by `w x * (φ x ^ 2 * v x + u x * ∑ i, d i φ x ^ 2)`. -/
 @[expose] public def energy (φ w u v : E4 → ℝ) (x : E4) :=
   w x * (φ x ^ 2 * v x + u x * ∑ i, d i φ x ^ 2)
 

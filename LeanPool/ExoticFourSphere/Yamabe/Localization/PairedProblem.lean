@@ -86,6 +86,7 @@ def dirC (k : CapGaugeGroup) : Prop := ∀ z, k (P.tubeC.centralSlice z) = 1
 
 /-- Clamp defined by `P.s.clamp P.e.bundle (configuration x)`. -/
 def clamp (x : P.ExteriorSpace) : ℝ := P.s.clamp P.e.bundle (configuration x)
+/-- Exterior size defined by `tubeSize P.tubeE P.e θ (configuration x)`. -/
 def exteriorSize (θ : TorusAngles) (x : P.ExteriorSpace) : ℝ :=
     tubeSize P.tubeE P.e θ (configuration x)
 /-- Cap size defined by `tubeSize P.tubeC P.cap P.φ (configuration y)`. -/

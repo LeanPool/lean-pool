@@ -91,6 +91,7 @@ coordinate order (pin x, transverse y). -/
 def Bend.crossZ (b : Bend) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![-1, 0; b.int, 1]
 
+/-- Cross defined by `!![-1, 0; b.d, 1]`. -/
 def Bend.cross (b : Bend) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![-1, 0; b.d, 1]
 
@@ -103,6 +104,7 @@ def switch : Matrix (Fin 2) (Fin 2) ℝ := !![0,1;1,0]
 /-- Swap defined by `⟨s.y,s.x,s.frame * switchZ,s.exceptional⟩`. -/
 def Sector.swap (s : Sector) : Sector := ⟨s.y,s.x,s.frame * switchZ,s.exceptional⟩
 
+/-- Basis defined by `.of fun i j => s.frame i j`. -/
 noncomputable def Sector.basis (s : Sector) : Matrix (Fin 2) (Fin 2) ℝ :=
   .of fun i j => s.frame i j
 

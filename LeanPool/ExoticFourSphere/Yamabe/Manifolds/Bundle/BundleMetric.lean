@@ -25,6 +25,7 @@ namespace Yamabe.Manifolds.Bundle
 
 variable {X E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- Abbreviation for `P.hom (P.hom (1 : VectorBundle X ℝ))`. -/
 abbrev gram (P : VectorBundle X E) : VectorBundle X (Gram E) :=
   P.hom (P.hom (1 : VectorBundle X ℝ))
 

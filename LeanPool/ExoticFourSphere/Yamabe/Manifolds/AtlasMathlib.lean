@@ -180,6 +180,7 @@ theorem based_mathPatch : BasedAtlas ⊤ (mathPatch I (X := X)) where
 /-- Space mathlib defined by `(based_mathPatch I X).space`. -/
 @[implicit_reducible] def spaceMathlib : Space X := (based_mathPatch I X).space
 
+/-- Model mathlib defined by `spaceMathlib I X; Model X E := (based_mathPatch I X).model`. -/
 @[implicit_reducible] def modelMathlib :
     letI := spaceMathlib I X; Model X E :=
   (based_mathPatch I X).model

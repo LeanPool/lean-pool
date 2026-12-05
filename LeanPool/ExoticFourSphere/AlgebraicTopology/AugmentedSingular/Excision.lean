@@ -41,6 +41,7 @@ lemma iteratedHomotopy_mapsInto (t : ℕ) {A : AugmentedComplex.Subcomplex (chai
 /-- The cell union is `(supportedComplex k A).plus (supportedComplex k B)`. -/
 def cellUnion (k : Type u) [CommRing k] (A B : Set X) :=
     (supportedComplex k A).plus (supportedComplex k B)
+/-- Abbreviation for `supportedComplex k (Set.univ : Set X)`. -/
 abbrev fullSubcomplex (k : Type u) [CommRing k] (X : Type v) [TopologicalSpace X] :=
     supportedComplex k (Set.univ : Set X)
 lemma sum_le_union (A B : Set X) : ContainedIn (cellUnion k A B) (supportedComplex k (A ∪ B)) :=
@@ -113,6 +114,10 @@ lemma relative_cycle_iff (x : ChainGroup k Y n) : (supportedComplex k B).Relativ
    supported_pushforward_iff f w _
 
 omit w in
+/--
+Relative pushforward defined by
+`relativeMap (push_carry f (A := f ⁻¹' B) (D := B) (fun _ h => h))`.
+-/
 def relativePushforward (B : Set X) : Hom (supportedComplex k (f ⁻¹' B)).quotientComplex
     (supportedComplex k B).quotientComplex :=
     relativeMap (push_carry f (A := f ⁻¹' B) (D := B) (fun _ h => h))

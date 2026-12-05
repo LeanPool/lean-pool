@@ -21,18 +21,19 @@ namespace DifferentialTopology.Handles
 variable {I : Type} {A : Set I} {d : I → ambientSelfMap} {U V : Set complexTwoSpace}
 
 section
-variable [TopologicalSpace I][DiscreteTopology I]
-         {R : I× ℂ → complexTwoSpace}
-lemma index_locally_constant {p : I× ℂ} :
+variable [TopologicalSpace I] [DiscreteTopology I]
+         {R : I × ℂ → complexTwoSpace}
+lemma index_locally_constant {p : I × ℂ} :
    ∀ᶠq in 𝓝[diskParameters A] p,q.1 = p.1:=
   Eventually.filter_mono nhdsWithin_le_nhds (continuousAt_fst.eventually
       (show ∀ᶠx in 𝓝 p.1,x = p.1 by simp))
 
-lemma continuity_diskParameters (t :∀ i ∈ A, ContinuousOn (fun z => R (i, z)) closedUnitDisk) :
+lemma continuity_diskParameters (t : ∀ i ∈ A, ContinuousOn (fun z => R (i, z)) closedUnitDisk) :
   ContinuousOn R (diskParameters A) := by
  intro x i
  refine ContinuousWithinAt.congr_of_eventuallyEq (f := fun p => R (x.1, p.2)) ?_ ?_ ?_
- · exact ((t x.1 i.1).comp continuousOn_snd (fun _ j => j.2)) _ i
+ · have hp : MapsTo Prod.snd (diskParameters A) closedUnitDisk := fun _ j => j.2
+   exact ((t x.1 i.1).comp continuousOn_snd hp) x i
  · exact index_locally_constant.mono (by rintro ⟨i, y⟩ e; simp_all)
  · rfl
 
@@ -59,7 +60,6 @@ lemma GenericImmersion.exists_diskFamily_extension (b : GenericDiskFamily d A V)
       exact ⟨by simpa [g, i] using b.localDiffeoAt _ j,
           j'.eq_of_nhds.trans (m.eqOn j).symm, (differential_congrNear j').trans
             (m.sameDifferential _ j).symm⟩
-
     have w := a p.1 _ v.2
     have e:evaluateDiskFamily g =ᶠ[𝓝 p] R:=by
        filter_upwards[(inverseGerms_prod_discrete p.1 p.2).rightInverseNear,
@@ -81,10 +81,10 @@ end
 /-- Perturb and add arbitrary auxiliaries (complementary indices) in general position. -/
 lemma GenericDiskFamily.exists_generic_diskFamily [Finite I]
   (b : GenericDiskFamily d A V)
-  {R : I× ℂ → complexTwoSpace} {goal : I → (ℂ → complexTwoSpace) → Prop}
+  {R : I × ℂ → complexTwoSpace} {goal : I → (ℂ → complexTwoSpace) → Prop}
   (e : EqOn R (evaluateDiskFamily d) (diskParameters A))
-  (c :∀ i, ContinuousOn (R ∘ fun z => (i, z)) closedUnitDisk)
-  (s:∀i,∀ᶠt in compactOpenNhds closedUnitDisk (R ∘ fun z=>(i,z)),goal i t):
+  (c : ∀ i, ContinuousOn (R ∘ fun z => (i, z)) closedUnitDisk)
+  (s : ∀ i, ∀ᶠ t in compactOpenNhds closedUnitDisk (R ∘ fun z => (i, z)), goal i t) :
  ∃ g : I → ambientSelfMap, EqOn g d A ∧ GenericDiskFamily g univ V ∧ ∀ i, goal i (diskMap (g i))
    := by
  let : TopologicalSpace I :=⊥
@@ -103,7 +103,7 @@ lemma GenericDiskFamily.exists_generic_diskFamily [Finite I]
 
 variable {J : Type} {r : J → I} {c : J → ambientSelfMap}
 /-- Reindex samples defined by `(r p.1, p.2)`. -/
-def reindexSamples (r : J → I) (p : J× ℂ) : I× ℂ := (r p.1, p.2)
+def reindexSamples (r : J → I) (p : J × ℂ) : I× ℂ := (r p.1, p.2)
 
 lemma diskParameters_cast (r : J → I) : diskParameters
     (range r) = reindexSamples r '' diskParameters univ := by
@@ -137,11 +137,11 @@ lemma GenericDiskFamily.of_reindex_range (b : GenericDiskFamily c univ V) (e : d
  rintro _ ⟨_, t, rfl⟩ z
  exact (x.2 _ t z).imp (congr_arg _) (congr_arg _)
 
-lemma GenericDiskFamily.extend_with_vanishing_disks [Finite I][Finite J]
+lemma GenericDiskFamily.extend_with_vanishing_disks [Finite I] [Finite J]
     (b : GenericDiskFamily d univ V)
  {r : J → ℂ → complexTwoSpace} {goal : J → (ℂ → complexTwoSpace) → Prop}
- (t :∀ j, ContinuousOn (r j) closedUnitDisk)
- (s:∀j,∀ᶠf in compactOpenNhds closedUnitDisk (r j),goal j f):
+ (t : ∀ j, ContinuousOn (r j) closedUnitDisk)
+ (s : ∀ j, ∀ᶠ f in compactOpenNhds closedUnitDisk (r j), goal j f) :
  ∃ g : I⊕J → ambientSelfMap, g ∘ Sum.inl = d ∧ GenericDiskFamily g univ V ∧ ∀ j,
    goal j (diskMap (g (.inr j))) := by
  let y : I⊕J → ambientSelfMap := Sum.elim d (fun _ _ => 0)

@@ -27,7 +27,7 @@ open scoped Yamabe.NormedInstances
 venues X E
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] in
+    [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ E] in
 /-- Identification for the metric and orientation in the would-be drill
 disk, before any drilling modification of the geometry. -/
 theorem capped_flat

@@ -156,6 +156,7 @@ end Symbol
 
 namespace HS
 
+/-- Abbreviation for `PiLp 2 (fun _ : Fin (Module.finrank ℝ E) => E)`. -/
 abbrev Cols (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :=
   PiLp 2 (fun _ : Fin (Module.finrank ℝ E) => E)
 

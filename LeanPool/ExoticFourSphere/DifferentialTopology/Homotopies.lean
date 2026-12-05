@@ -36,6 +36,7 @@ structure RelativeHomotopy (a : ℝ × X → Y) (f g : X → Y) (K : Set X) (U :
  final : EqOn (fun x => a (1, x)) g K
  fixedOn :∀ t ∈ timeInterval,∀ x ∈ K, x ∈ P → a (t, x) = f x
 
+/-- The condition `∃ a : ℝ × X → Y, RelativeHomotopy a f g K U P`. -/
 def HomotopicOn (f g : X → Y) (K : Set X) (U : Set Y) (P : Set X := ∅) : Prop :=
  ∃ a : ℝ ×  X → Y, RelativeHomotopy a f g K U P
 

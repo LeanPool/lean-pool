@@ -248,7 +248,8 @@ private theorem isOpen_inclusion_higherStrata (s : StratifiedSpace gr) (k : ℕ)
     Set.ext_iff.mp hreg ⟨x, hx⟩
   refine ⟨IsEmbedding.of_comp (includeHigherStrata s k).continuous
     continuous_subtype_val IsEmbedding.subtypeVal, ?_⟩
-  convert! ((s.upper k).inter hV).preimage (continuous_subtype_val (p := higherStrata s k)) using 1
+  have hsub : Continuous (Subtype.val : higherStrata s k → s.X) := continuous_subtype_val
+  convert! ((s.upper k).inter hV).preimage hsub using 1
   ext x
   constructor
   · rintro ⟨y, rfl⟩

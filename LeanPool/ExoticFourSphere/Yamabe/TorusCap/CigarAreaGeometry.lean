@@ -42,6 +42,7 @@ variable (p : Slope) (A : Connection DiskBundle AdjointGaugeGroup)
 abbrev frame : Solder DiskBundle E4 := DiskBundle.coframe p
 /-- Abbreviation for `joinedConnection base (frame p) A`. -/
 abbrev connection : Connection DiskBundle SpinGaugeGroup := joinedConnection base (frame p) A
+/-- Abbreviation for `Alternating.pull (frame p x).inverse (base.curvature (connection p A) x)`. -/
 abbrev curvature (x : DiskBundle) :=
     Alternating.pull (frame p x).inverse (base.curvature (connection p A) x)
 /-- Abbreviation for `gauss p (radius (val x))`. -/

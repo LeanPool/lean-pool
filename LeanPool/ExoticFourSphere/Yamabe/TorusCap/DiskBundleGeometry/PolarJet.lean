@@ -33,9 +33,11 @@ private def wrap : PolarVec → ℝ × UnitAddCircle × CoreTorus :=
 /-- Chart defined by `polar ∘ wrap`. -/
 public def chart : PolarVec → ℂ × CoreTorus := polar ∘ wrap
 
+/-- Theta defined by `Solder.pull chart (ambient p)`. -/
 @[expose] public def theta (p : Slope) : Solder PolarVec E4 :=
   Solder.pull chart (ambient p)
 
+/-- Gamma defined by `Connection.pull chart (alphaAmbient p)`. -/
 @[expose] public def gamma (p : Slope) : Connection PolarVec SO4 :=
   Connection.pull chart (alphaAmbient p)
 

@@ -65,15 +65,21 @@ abbrev InteriorProblem.prod (i : InteriorProblem p) (j : InteriorProblem p') : I
   traceMap := Prod.map i.traceMap j.traceMap
   equation := Prod.map i.equation j.equation
 
+/-- Product given by `m.Space × m'.Space traceMap := m.traceMap.prodMap m'.traceMap`. -/
 abbrev IncomingSpace.prod (m : IncomingSpace p) (m' : IncomingSpace p') : IncomingSpace
     (p.prod p') where
   Space := m.Space × m'.Space
   traceMap := m.traceMap.prodMap m'.traceMap
 
+/-- Abbreviation for `w.GroupType traceHom := w.traceHom.prod w.traceHom`. -/
 abbrev BoundarySubgroup.diag (w : BoundarySubgroup p) : BoundarySubgroup (p.prod p) where
   GroupType := w.GroupType
   traceHom := w.traceHom.prod w.traceHom
 
+/--
+Abbreviation for
+`r.Target × s.Target representation := r.representation.prod s.representation`.
+-/
 abbrev BoundaryTarget.diagProd {w : BoundarySubgroup p} (r s : BoundaryTarget w) :
     BoundaryTarget w.diag where
   Target := r.Target × s.Target

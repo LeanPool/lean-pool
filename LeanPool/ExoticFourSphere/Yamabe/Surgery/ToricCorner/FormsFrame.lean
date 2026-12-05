@@ -33,9 +33,13 @@ def momentumComponent (v : CornerTangent) : Vec := ![v.1.1, v.2.1]
 /-- Angular component defined by `![v.1.2, v.2.2]`. -/
 def angularComponent (v : CornerTangent) : Vec := ![v.1.2, v.2.2]
 
+/-- The value of `Alternating.pull (ContinuousLinearMap.fst ℝ _ _) Cyl.dp`. -/
 def dp₀ : Alternating CornerTangent ℝ 1 := Alternating.pull (ContinuousLinearMap.fst ℝ _ _) Cyl.dp
+/-- The value of `Alternating.pull (ContinuousLinearMap.snd ℝ _ _) Cyl.dp`. -/
 def dp₁ : Alternating CornerTangent ℝ 1 := Alternating.pull (ContinuousLinearMap.snd ℝ _ _) Cyl.dp
+/-- The value of `Alternating.pull (ContinuousLinearMap.fst ℝ _ _) Cyl.dt`. -/
 def dt₀ : Alternating CornerTangent ℝ 1 := Alternating.pull (ContinuousLinearMap.fst ℝ _ _) Cyl.dt
+/-- The value of `Alternating.pull (ContinuousLinearMap.snd ℝ _ _) Cyl.dt`. -/
 def dt₁ : Alternating CornerTangent ℝ 1 := Alternating.pull (ContinuousLinearMap.snd ℝ _ _) Cyl.dt
 
 def MetricCoefficients.firstForm (d : MetricCoefficients) : Alternating CornerTangent ℂ 1 :=

@@ -263,6 +263,7 @@ theorem SpecialUnitaryRotation.det_eq_one (g : SpecialUnitaryRotation) :
 @[simp] theorem SpecialUnitaryRotation.inv_inv (g : SpecialUnitaryRotation) : g.inv.inv = g
   := by cases g; simp [SpecialUnitaryRotation.inv]
 
+/-- Spin 2 defined by `![g.a * u 0 + g.b * u 1, -conj g.b * u 0 + g.a * u 1]`. -/
 def spin2 (g : SpecialUnitaryRotation) (u : Fin 2 → ℂ) : Fin 2 → ℂ :=
   ![g.a * u 0 + g.b * u 1, -conj g.b * u 0 + g.a * u 1]
 

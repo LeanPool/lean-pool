@@ -74,7 +74,7 @@ private lemma cost (hz : B.SmoothConfig ⊤ z) :
   · exact Clutching.integrable_norm_node_sd_curv_sq h.bundle.rotationBundle h.solder
       h.bundle.adjointGaugeBundle (reg 1) (some 1)
   · have e := Clutching.mul_charge_energy h.bundle.rotationBundle h.solder
-    h.bundle.adjointGaugeBundle (reg 2) (some 1)
+      h.bundle.adjointGaugeBundle (reg 2) (some 1)
     rw [h.target, Clutching.target_some, mul_neg_one, neg_mul, neg_neg] at e
     rw [h.volume]
     exact e.le.trans (sub_le_self _ (integral_nonneg fun _ => sq_nonneg _))

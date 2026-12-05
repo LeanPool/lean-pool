@@ -113,6 +113,7 @@ abbrev Clutch := E4 → AdjointGaugeGroup
 /-- Abbreviation for `Node → ℝ`. -/
 abbrev Weight := Node → ℝ
 
+/-- Density defined by `chernWeil 1 A i x E4.basis`. -/
 def density (A : Potential) (i : Node) (x : E4) : ℝ :=
   chernWeil 1 A i x E4.basis
 

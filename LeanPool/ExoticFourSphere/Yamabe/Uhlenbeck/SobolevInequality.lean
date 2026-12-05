@@ -25,6 +25,7 @@ namespace Yamabe.Uhlenbeck.Estimates
 variable {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
   {f : E4 → E} {g : E4 → F} {C : ℝ} {s : Set E4}
 
+/-- Smooth mag defined by `Real.sqrt (‖f x‖ ^ 2 + ε ^ 2) - ε`. -/
 @[expose] def smoothMag (f : E4 → E) (ε : ℝ) (x : E4) : ℝ :=
   Real.sqrt (‖f x‖ ^ 2 + ε ^ 2) - ε
 

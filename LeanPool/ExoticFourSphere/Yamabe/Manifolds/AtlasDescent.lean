@@ -122,6 +122,7 @@ theorem based : BasedAtlas n h.descendedChart where
 /-- Space defined by `h.based.space`. -/
 @[implicit_reducible] def space : Space X := h.based.space
 theorem plain : letI := h.space; Unparameterized X := h.based.plain
+/-- Model defined by `h.space; Model X E := h.based.model`. -/
 @[implicit_reducible] def model : letI := h.space; Model X E := h.based.model
 theorem reg : letI := h.space; letI := h.model; RegularModel X n := h.based.reg
 

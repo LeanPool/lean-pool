@@ -41,6 +41,7 @@ def connection (w : TangentialFiber) : Fin 3 → GaugeAlgebra := (WithLp.ofLp w)
 /-- Spinor defined by `(WithLp.ofLp w).2`. -/
 def spinor (w : TangentialFiber) : Spinor := (WithLp.ofLp w).2
 
+/-- The value of `WithLp.toLp 2 (WithLp.toLp 2 a, v)`. -/
 def mk (a : Fin 3 → GaugeAlgebra) (v : Spinor) : TangentialFiber :=
   WithLp.toLp 2 (WithLp.toLp 2 a, v)
 

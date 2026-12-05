@@ -63,22 +63,30 @@ lemma glue_primitives (P : IsClosed K) (Q : IsClosed L) (h : IsPrimitive K x a)
    (awayFrom k K).RelativeBoundary (c - a) ∧ (awayFrom k L).RelativeBoundary (c - b) := by
  let T := cellUnion k Kᶜ Lᶜ; obtain ⟨d, H⟩ := relativeBoundary_iff_exists_primitive.mp w; let y
    := (chain k X).d d-(a - b); change SupportedIn (K ∩ L)ᶜ y at H
- have l := smallChain_approximation (k:=k) (A:=Kᶜ) (B:=Lᶜ) (by rw
-   [P.isOpen_compl.interior_eq,Q.isOpen_compl.interior_eq])
+ have l := smallChain_approximation (k := k) (A := Kᶜ) (B := Lᶜ) (by
+   rw [P.isOpen_compl.interior_eq, Q.isOpen_compl.interior_eq])
  have V : T.RelativeCycle y := (T.relativeCycle_iff y).mpr (by
-   rw [show (chain k X).d y = -((chain k X).d a - x)+((chain k X).d b - x) by dsimp only [y]; rw
-     [map_sub, (chain k X).sq, map_sub]; abel]
+   have hy : (chain k X).d y = -((chain k X).d a - x) + ((chain k X).d b - x) := by
+     dsimp only [y]
+     rw [map_sub, (chain k X).sq, map_sub]
+     abel
+   rw [hy]
    exact (mem_sum_iff ..).mpr ⟨_, (supportedComplex k Kᶜ).S.neg_mem h, _, p, rfl⟩)
  rw [compl_inter] at H; obtain ⟨z, E, r⟩ := l.reduce_cycle H V; obtain ⟨i, hi, j, hj, bm⟩ :=
    (mem_sum_iff ..).mp r
  let c := b - j
  have J : c - b = -j := by dsimp only [c]; abel
- have E : c - a = (chain k X).d (z - d)+i := by dsimp only [y] at bm; rw [eq_sub_of_add_eq bm,
-   map_sub]; dsimp only [c]; abel
- have u : (awayFrom k K).RelativeBoundary (c - a) := by rw [E]; exact RelativeBoundary.add
-   (RelativeBoundary.of (IsBoundary.d _)) (RelativeBoundary.away hi)
- have v : (awayFrom k L).RelativeBoundary (c - b) := by rw [J]; exact RelativeBoundary.away
-   ((awayFrom k L).S.neg_mem hj)
+ have E : c - a = (chain k X).d (z - d) + i := by
+   dsimp only [y] at bm
+   rw [eq_sub_of_add_eq bm, map_sub]
+   dsimp only [c]
+   abel
+ have u : (awayFrom k K).RelativeBoundary (c - a) := by
+   rw [E]
+   exact RelativeBoundary.add (RelativeBoundary.of (IsBoundary.d _)) (RelativeBoundary.away hi)
+ have v : (awayFrom k L).RelativeBoundary (c - b) := by
+   rw [J]
+   exact RelativeBoundary.away ((awayFrom k L).S.neg_mem hj)
  exact ⟨c, primitive_union (h.change u) (p.change v), u, v⟩
 
 /-- The condition `∀ x : X, RankOneAt (relativeComplex k {x}) (m + 1)`. -/
@@ -91,7 +99,8 @@ lemma LocallyDetectsBoundaries.empty : LocallyDetectsBoundaries k m (∅ : Set X
   RelativeBoundary.away (show SupportedIn (∅ᶜ) x by rw [compl_empty]; exact supportedIn_all _)
 lemma OrientationPatch.above (w : OrientationPatch k m K) : LocallyDetectsBoundaries k m K := by
  classical
- rcases K.eq_empty_or_nonempty with rfl|b; exact LocallyDetectsBoundaries.empty
+ rcases K.eq_empty_or_nonempty with rfl | b
+ · exact LocallyDetectsBoundaries.empty
  obtain ⟨x, hx⟩ := b; intro n z _ q
  have e := relativeCycle_of_singletons (fun x hx => show (awayFrom k {x}).RelativeCycle z from
    IsBoundary.cycle (q x hx))
@@ -101,7 +110,7 @@ lemma LocallyDetectsBoundaries.vanish (D : HasLocalOrientationModule k X m) (h :
     (p : (awayFrom k K).RelativeCycle x) (q : LocallyDetectsBoundaries k m K) :
     (awayFrom k K).RelativeBoundary x :=
     q x (by omega) fun x' hx => (D x').vanishes_elsewhere n (by omega) _
- (show (awayFrom k {x'}).RelativeCycle x from p.mono (complement_inclusion
+ (show (awayFrom k {x'}).RelativeCycle x from p.mono (complementInclusion
    (singleton_subset_iff.mpr hx)))
 lemma LocallyDetectsBoundaries.union (d : HasLocalOrientationModule k X m) (P : IsClosed K)
     (Q : IsClosed L)

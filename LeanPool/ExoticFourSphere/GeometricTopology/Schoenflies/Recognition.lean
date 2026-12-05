@@ -25,8 +25,8 @@ abbrev E4 := EuclideanSpace ℝ (Fin 4)
 abbrev puncture {Y : Type*} (y : Y) : Set Y := {y}ᶜ
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 /-- Abbreviation for `AlgebraicTopology.Compactification.Stereographic.S4`. -/
-abbrev S4 := AlgebraicTopology.Compactification.Stereographic.S4
-theorem punctured_sphere_homeomorphic (y:Y) (h : Nonempty (Y ≃ₜ S4)) : Nonempty
+noncomputable abbrev S4 := AlgebraicTopology.Compactification.Stereographic.S4
+theorem punctured_sphere_homeomorphic (y : Y) (h : Nonempty (Y ≃ₜ S4)) : Nonempty
     ((puncture y)≃ₜE4) := by
  obtain ⟨e⟩ := h
  exact ⟨(e.subtype (fun z => by simp [puncture])).trans
@@ -72,7 +72,7 @@ variable [T2Space X] [T2Space Y]
 -- when both domain and target spheres, twin beds have arbitrary cell neighborhoods disjoint e
 -- Q sphere homeo purely topological; never gave chart on Q!
 include n v
-theorem cell_neighborhood_in_sphere (d : Nonempty (X≃ₜ S4)) (h : Nonempty (Y≃ₜ S4)) (g : a ≠ b)
+theorem cell_neighborhood_in_sphere (d : Nonempty (X ≃ₜ S4)) (h : Nonempty (Y ≃ₜ S4)) (g : a ≠ b)
     (W : Set X) (o : IsOpen W) (x : c.fiber a ⊆ W) :
     ∃ j : E4 → X, IsOpenEmbedding j ∧ c.fiber a ⊆ range j ∧ range j ⊆ W := by
  obtain ⟨f⟩ := punctured_sphere_homeomorphic e d
@@ -85,13 +85,15 @@ theorem cell_neighborhood_in_sphere (d : Nonempty (X≃ₜ S4)) (h : Nonempty (Y
       |>.mp y)))
  refine ⟨Subtype.val ∘ F, isOpen_compl_singleton.isOpenEmbedding_subtypeVal.comp u,
    fun y b => ?_, fun _ k => ?_⟩
- have : y ∈ puncture e := by
-   intro m; apply second_mem_puncture n; exact (c.mem_fiber .. |>.mp b).symm.trans ((show y
-     = e from m) ▸ v)
- obtain ⟨z, k⟩ := q (A.mem_fiber (⟨y, this⟩ : puncture e) ..|>.mpr (Subtype.ext (c.mem_fiber
-   ..|>.mp b)))
- exact ⟨z, congrArg Subtype.val k⟩
- rcases k with ⟨z, rfl⟩; exact v' (mem_range_self _)
+ · have hy : y ∈ puncture e := by
+     intro m
+     apply second_mem_puncture n
+     exact (c.mem_fiber .. |>.mp b).symm.trans ((show y = e from m) ▸ v)
+   obtain ⟨z, hz⟩ := q (A.mem_fiber (⟨y, hy⟩ : puncture e) .. |>.mpr
+     (Subtype.ext (c.mem_fiber .. |>.mp b)))
+   exact ⟨z, congrArg Subtype.val hz⟩
+ · rcases k with ⟨z, rfl⟩
+   exact v' (mem_range_self _)
 end ProperQuotient
 
 variable {e : Collar X E4} {q : Double e Y}
@@ -103,7 +105,7 @@ abbrev pointAtInfinity := @OnePoint.infty E4
 /-- Abbreviation for `OnePoint.some (0 : E4)`. -/
 abbrev origin := OnePoint.some (0 : E4)
 -- the SOP result on open half of double sphere
-theorem interior_homeomorphic_of_double (q : Double e Y) (b : Nonempty (Y≃ₜ S4)) : Nonempty
+theorem interior_homeomorphic_of_double (q : Double e Y) (b : Nonempty (Y ≃ₜ S4)) : Nonempty
     (((e.boundaryᶜ:Set X):Type _)≃ₜE4) := by
  let : T2Space X := q.closedEmbedding_left.toIsEmbedding.t2Space
  let L : (e.boundaryᶜ:Set X)≃ₜ (q.leftInterior:Set Y):=

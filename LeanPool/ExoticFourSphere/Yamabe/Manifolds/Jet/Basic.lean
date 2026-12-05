@@ -185,6 +185,10 @@ def strategies (t : Pattern) (r : OpenRule) : List (MetaM Expr) :=
 
 end SmoothWithinRules
 
+/--
+Config defined by
+`{ strategies := SmoothWithinRules.strategies fast := SmoothWithinRules.fast }`.
+-/
 def config : Engine.Config := {
   strategies := SmoothWithinRules.strategies
   fast := SmoothWithinRules.fast

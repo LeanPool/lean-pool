@@ -87,6 +87,10 @@ local notation "Y₀" => partialArray p b v m h o
 lemma symmetric_partialArray (u : ∀ i ≤ m, ∀ j ≤ m, b i j = b j i) i j : Y₀ i j = Y₀ j i := by
  unfold partialArray; split_ifs <;> (try rfl); apply u <;> unfold InBlock at * <;> omega
 -- inside rows reading equals stuffing whole
+/--
+Inserted row defined by
+`insertBlock (if InBlock h 2 i then v else p.zero) o m (deleteDiagonal b i)`.
+-/
 def insertedRow (i : ℕ) := insertBlock (if InBlock h 2 i then v else p.zero) o m (deleteDiagonal
   b i)
 lemma into_b (i j : ℕ) (t : i ≤ m) : deleteDiagonal Y₀ (o + i) j = insertedRow p b v m h o i j := by

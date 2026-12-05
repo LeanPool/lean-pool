@@ -42,7 +42,7 @@ theorem NegativeCharge.dim_top : NegativeCharge.top.expectedDimension = 0 := rfl
 theorem NegativeCharge.le (k : NegativeCharge) : k.val ≤ targetCharges := by
   intro i
   have := k.property i
-  show k.val i ≤ -1
+  change k.val i ≤ -1
   omega
 
 venue X (Rn 4)

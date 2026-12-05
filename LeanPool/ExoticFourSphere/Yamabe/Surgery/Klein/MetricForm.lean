@@ -59,6 +59,7 @@ private theorem contDiffOn_T : ContDiffOn ℝ ∞ T D := by
   · intro x hx
     exact Real.sqrt_ne_zero'.mpr (sub_pos.mpr hx)
 
+/-- G clm defined by `T x ^ 2 • dotGram + T x ^ 4 • (dotGram x).smulRight (dotGram x)`. -/
 public def gCLM (x : B) : Gram :=
   T x ^ 2 • dotGram + T x ^ 4 • (dotGram x).smulRight (dotGram x)
 

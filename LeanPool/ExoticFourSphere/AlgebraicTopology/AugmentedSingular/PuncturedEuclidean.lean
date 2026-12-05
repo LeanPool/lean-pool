@@ -83,7 +83,7 @@ lemma slide_mem (y : Side x e) (t : I) : 0 < e*slide t y ∨ y.val.val.2 ≠ x :
 
 -- Equivalences
 
-def homotopyEquiv_factor : (Side x e) ≃ₕ V where
+def homotopyEquivFactor : (Side x e) ≃ₕ V where
  toFun := projection x e
  invFun := constantSection x h
  left_inv := by
@@ -119,7 +119,7 @@ def overlapHomeomorph : (↥(Side x 1 ∩ Side x (-1))) ≃ₜ ℝ × Punct x wh
 end PuncturedProduct
 -- product with a contractible factor
 variable {W : Type*} [TopologicalSpace W]
-def contractible_factor (V W : Type*) [TopologicalSpace V] [TopologicalSpace W]
+def contractibleFactor (V W : Type*) [TopologicalSpace V] [TopologicalSpace W]
     [ContractibleSpace W] : (W × V) ≃ₕ V :=
  ((Classical.choice (ContractibleSpace.hequiv_unit W)).prodCongr (HomotopyEquiv.refl V)).trans
  (((Homeomorph.prodComm Unit V).trans (Homeomorph.prodUnique V Unit)).toHomotopyEquiv)
@@ -161,14 +161,14 @@ theorem concentrated_at_origin : RankOneAt (chain k (Punct (0 : EuclideanSpaceMo
    apply suspension (PuncturedProduct.cover_interiors (0 : EuclideanSpaceModel n))
    · intro i
      exact (Hom.vanishes_iff _ (quasiIso_homotopyEquiv
-       (PuncturedProduct.homotopyEquiv_factor _ (by norm_num : (0 : ℝ) < 1 * 1)) i)).mpr
+       (PuncturedProduct.homotopyEquivFactor _ (by norm_num : (0 : ℝ) < 1 * 1)) i)).mpr
        contractible_vanishes
    · intro i
      exact (Hom.vanishes_iff _ (quasiIso_homotopyEquiv
-       (PuncturedProduct.homotopyEquiv_factor _ (by norm_num : (0 : ℝ) < (-1) * (-1))) i)).mpr
+       (PuncturedProduct.homotopyEquivFactor _ (by norm_num : (0 : ℝ) < (-1) * (-1))) i)).mpr
        contractible_vanishes
    exact (rankOneAt_iff_of_homotopyEquiv ((PuncturedProduct.overlapHomeomorph
-     _).toHomotopyEquiv.trans (contractible_factor _ ℝ))).mpr ih
+     _).toHomotopyEquiv.trans (contractibleFactor _ ℝ))).mpr ih
 
 lemma concentrated_puncture (x : EuclideanSpaceModel n) : RankOneAt (chain k (Punct x)) n :=
  (rankOneAt_iff_of_homotopyEquiv (puncturedHomeomorph (Homeomorph.addLeft x) (add_zero

@@ -141,12 +141,15 @@ private lemma integrate_decay {R C : ℝ} (hR : 0 ≤ R) (g : ℝ → F)
 @[expose] public def measure (ι : Type*) [Fintype ι] : Measure (ℝ × (ι → ℝ)) :=
   (volume.restrict (Ioc 0 1)).prod volume
 
+/-- Carrier defined by `w z.1 • f z.2`. -/
 @[expose] public def carrier (f : (ι → ℝ) → F) (w : ℝ → ℝ) (z : ℝ × (ι → ℝ)) : F :=
   w z.1 • f z.2
 
+/-- The value of `Real.cos (phase n (z.1 • z.2) + a)`. -/
 @[expose] public def wave (n : ι → ℤ) (a : ℝ) (z : ℝ × (ι → ℝ)) : ℝ :=
   Real.cos (phase n (z.1 • z.2) + a)
 
+/-- Symbol defined by `∫ z, wave n a z • carrier f w z ∂measure ι`. -/
 @[expose] public def symbol (f : (ι → ℝ) → F) (w : ℝ → ℝ) (n : ι → ℤ) (a : ℝ) : F :=
   ∫ z, wave n a z • carrier f w z ∂measure ι
 
@@ -201,6 +204,7 @@ public lemma KernelConditions.estimate (h : KernelConditions f w) :
 
 open Manifolds
 
+/-- Shift defined by `x + torusQuotient (z.1 • z.2)`. -/
 @[expose] public def shift (x : UnitAddTorus ι) (z : ℝ × (ι → ℝ)) : UnitAddTorus ι :=
   x + torusQuotient (z.1 • z.2)
 

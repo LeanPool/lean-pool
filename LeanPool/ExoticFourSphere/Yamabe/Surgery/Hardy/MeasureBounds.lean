@@ -168,9 +168,11 @@ def cuffMeasure (a : ℝ) : Measure CuffCoords := (intervalMeasure a).prod volum
 /-- Angle normal to seam and location in transverse cuff. -/
 abbrev Params := UnitAddCircle × CuffCoords
 
+/-- Distribution defined by `ENNReal.ofReal (r⁻¹) • volume.prod (cuffMeasure r)`. -/
 def distribution (r : ℝ) : Measure Params :=
   ENNReal.ofReal (r⁻¹) • volume.prod (cuffMeasure r)
 
+/-- Ribbons defined by `(distribution r).prod (intervalMeasure L)`. -/
 def ribbons (r L : ℝ) : Measure (Params × ℝ) :=
   (distribution r).prod (intervalMeasure L)
 
@@ -179,6 +181,7 @@ def order {α : Type*} : Bool → α × α → α × α
   | false => id
   | true => Prod.swap
 
+/-- Pair cuffs defined by `((zt.2, zt.1.1), zt.1.2)`. -/
 def pairCuffs (zt : Params × ℝ) : CuffCoords × CuffCoords :=
   ((zt.2, zt.1.1), zt.1.2)
 

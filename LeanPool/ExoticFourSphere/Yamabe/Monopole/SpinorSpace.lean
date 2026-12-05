@@ -41,6 +41,7 @@ instance : Nontrivial Spinor :=
 instance : MeasurableSpace Spinor := borel _
 instance : BorelSpace Spinor := ⟨rfl⟩
 
+/-- The value of `LinearIsometryEquiv.refl _ _`. -/
 def vec : Spinor ≃ₗᵢ[ℂ] EuclideanSpace ℂ Weight :=
   LinearIsometryEquiv.refl _ _
 
@@ -50,6 +51,7 @@ def coeff (v : Spinor) (i : Weight) : ℂ := vec v i
 instance : CoeFun Spinor (fun _ => Weight → ℂ) :=
   ⟨coeff⟩
 
+/-- The value of `vec.symm (WithLp.toLp 2 f)`. -/
 def mk (f : Weight → ℂ) : Spinor :=
   vec.symm (WithLp.toLp 2 f)
 

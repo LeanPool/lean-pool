@@ -53,6 +53,7 @@ structure Chamber where
 def Chamber.cell (c : Chamber) : Set TorusAngles :=
   {t | t ∈ alcove ∧ ∀ w : Weight, w.eval t ∈ Set.Icc (c.floor w : ℝ) ((c.floor w : ℝ) + 1)}
 
+/-- The value of `Finset.univ.filter (fun w => w.eval t = (c.floor w : ℝ))`. -/
 def Chamber.plus (c : Chamber) (t : TorusAngles) : Finset Weight :=
   Finset.univ.filter (fun w => w.eval t = (c.floor w : ℝ))
 

@@ -178,6 +178,7 @@ private lemma eval_single (k : Fin 3 → ℤ) (v : E)
 
 end ExtensionProfile
 
+/-- The value of `κ z.1 * Real.exp (r * mu k * z.1) * cas k z.2`. -/
 @[expose] def wave (r : ℝ) (κ : ℝ → ℝ) (k : Fin 3 → ℤ) (z : TorusCylinder) : ℝ :=
   κ z.1 * Real.exp (r * mu k * z.1) * cas k z.2
 

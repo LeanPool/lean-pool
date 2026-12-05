@@ -45,6 +45,7 @@ abbrev capBoundaryTarget : BoundaryTarget (parallelSubgroup t) where
   representation := (TangentialTrace.posRep t).prod ((TangentialTrace.longitudinalRep t).prod
     (LowModes.transverseRepresentation t))
 
+/-- Cap row defined by `proj t (u - referenceTrace t)`. -/
 def capRow (u : TangentialTrace) : IncomingTrace t :=
   proj t (u - referenceTrace t)
 

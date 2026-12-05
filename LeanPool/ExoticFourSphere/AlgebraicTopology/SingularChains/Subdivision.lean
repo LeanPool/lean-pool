@@ -23,6 +23,10 @@ open Set Function Topology Filter unitInterval Chains Diameter
 noncomputable section
 variable (R : Type*) [CommRing R] {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {n m : ℕ}
 -- coop with desired contraction exactly
+/--
+Simplex faces defined by
+`{ X := DomainSimplex j := facet face_comp_face := fun _ _ t => facet_facet t }`.
+-/
 def simplexFaces : UniversalFaces.{0} :=
  { X := DomainSimplex
    j := facet
@@ -41,6 +45,7 @@ def identityChains : simplexFaces.Chain R where
      => (-1:R)^i.val • c) (pushforward_generator R (facet i) (ContinuousMap.id (DomainSimplex
      n))).symm
 
+/-- Subdivision chains defined by `barycentricContraction.extension ((identityChains R).x 0)`. -/
 def subdivisionChains : simplexFaces.Chain R :=
     barycentricContraction.extension ((identityChains R).x 0)
 /-- Subdivided simplex defined by `(subdivisionChains R).x n`. -/
@@ -56,6 +61,7 @@ lemma subdividedSimplex_succ (n) : subdividedSimplex R (n + 1) = cone R
    ((identityChains R).x 0) from rfl, UniversalFaces.ContractionData.extendedChains]
  rw [simplexFaces.alternatingPushforward_apply R] at h; exact h
 
+/-- Subdivision defined by `identityEvaluation.chainMap (subdivisionChains R)`. -/
 def subdivision : ChainMap (singularComplex R X) (singularComplex R X) :=
     identityEvaluation.chainMap (subdivisionChains R)
 /-- Abbreviation for `(subdivision R).f n`. -/

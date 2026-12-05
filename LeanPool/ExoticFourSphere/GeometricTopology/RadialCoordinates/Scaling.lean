@@ -233,6 +233,7 @@ structure PositiveRadii (k m : Directions E → ℝ) : Prop where
 
 variable {k l m : Directions E → ℝ}
 
+/-- Radial map defined by `radiusAdjustment (k u) (l u) (m u) r • u.val`. -/
 def radialMap (k l m : Directions E → ℝ) (u : Directions E) (r : ℝ) : E :=
     radiusAdjustment (k u) (l u) (m u) r • u.val
 

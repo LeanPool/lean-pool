@@ -23,6 +23,7 @@ open Manifolds
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {m n : ℕ}
 
+/-- Complex wedge defined by `Alternating.wedge (ContinuousLinearMap.mul ℝ ℂ) a b`. -/
 def complexWedge (a : Alternating E ℂ m) (b : Alternating E ℂ n) : Alternating E ℂ (m + n) :=
   Alternating.wedge (ContinuousLinearMap.mul ℝ ℂ) a b
 
@@ -38,12 +39,15 @@ def imPart (e : Alternating E ℂ n) : Alternating E ℝ n := Alternating.map Co
 /-- Complex defined by `Alternating.map Complex.ofRealCLM a`. -/
 def complex (a : Alternating E ℝ n) : Alternating E ℂ n := Alternating.map Complex.ofRealCLM a
 
+/-- Conj part defined by `Alternating.map (Complex.conjCLE : ℂ →L[ℝ] ℂ) e`. -/
 def conjPart (e : Alternating E ℂ n) : Alternating E ℂ n :=
     Alternating.map (Complex.conjCLE : ℂ →L[ℝ] ℂ) e
 
+/-- Complex pair defined by `complex a + Complex.I • complex b`. -/
 def complexPair (a b : Alternating E ℝ n) : Alternating E ℂ n :=
   complex a + Complex.I • complex b
 
+/-- Complex gram defined by `Gram.pull e.to1 (Gram.std ℂ)`. -/
 def complexGram (e : Alternating E ℂ 1) : Gram E :=
   Gram.pull e.to1 (Gram.std ℂ)
 

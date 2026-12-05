@@ -50,6 +50,7 @@ theorem unique_right {x y y'} (u : p.rel x y) (v : p.rel x y') : y = y' :=
 theorem unique_left {x x' y} (u : p.rel x y) (v : p.rel x' y) : x = x' :=
   (p.injective_iff u v).mpr rfl
 
+/-- Transport a compact graph along equalities of its domain and range. -/
 def cast (u : U = U') (v : V = V') : CompactGraph U' V' where
   rel := p.rel
   compact := p.compact
@@ -57,6 +58,7 @@ def cast (u : U = U') (v : V = V') : CompactGraph U' V' where
   target_iff := v ▸ p.target_iff
   injective_iff := p.injective_iff
 
+/-- Reverse the two coordinates of a compact graph. -/
 def symm : CompactGraph V U where
   rel x y := p.rel y x
   compact := (Homeomorph.prodComm Y X).isCompact_preimage.mpr p.compact
@@ -64,6 +66,7 @@ def symm : CompactGraph V U where
   target_iff := p.source_iff
   injective_iff h k := (p.injective_iff h k).symm
 
+/-- Compose two compact graphs by matching their shared middle coordinate. -/
 def trans [T2Space Y] (q : CompactGraph V W) : CompactGraph U W where
   rel x z := ∃ y, p.rel x y ∧ q.rel y z
   compact := by
@@ -85,6 +88,7 @@ def trans [T2Space Y] (q : CompactGraph V W) : CompactGraph U W where
       exact ⟨x, y, r, v⟩⟩
   injective_iff := fun ⟨_, a, b⟩ ⟨_, r, s⟩ => (p.injective_iff a r).trans (q.injective_iff b s)
 
+/-- Take the product of two compact graphs, pairing their source and target coordinates. -/
 def prod (q : CompactGraph R S) : CompactGraph (U ×ˢ R) (V ×ˢ S) where
   rel x y := p.rel x.1 y.1 ∧ q.rel x.2 y.2
   compact := by
@@ -126,6 +130,7 @@ theorem matchesInter (h : p.Matches U' V') (k : p.Matches U'' V'') :
 theorem matchesComplement (h : p.Matches U' V') :
     p.Matches (U'ᶜ) (V'ᶜ) := fun _ _ t => not_congr (h t)
 
+/-- Restrict the graph to a closed source subset that matches the chosen target subset. -/
 def restrict (h : U' ⊆ U) (k : V' ⊆ V) (u : p.Matches U' V') (c : IsClosed U') :
     CompactGraph U' V' where
   rel x y := p.rel x y ∧ x ∈ U'
@@ -191,6 +196,7 @@ theorem enlarges_left (q : CompactGraph U' V') (e : p.Agrees q) : (p.glueUnion q
 theorem enlarges_right (q : CompactGraph U' V') (e : p.Agrees q) : (p.glueUnion q e).Enlarges q :=
   fun _ z => Or.inr z
 
+/-- The empty graph between the empty subsets of two spaces. -/
 def empty (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] :
     CompactGraph (∅ : Set X) (∅ : Set Y) where
   rel _ _ := False
@@ -199,6 +205,7 @@ def empty (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] :
   target_iff := by simp
   injective_iff h := False.elim h
 
+/-- Glue finitely many compact graphs whose restrictions agree on overlaps. -/
 def glueFamily {A : ι → Set X} {B : ι → Set Y} {I : Set ι} (h : I.Finite)
     (m : ∀ i : ι, CompactGraph (A i) (B i)) (e : ∀ i ∈ I, ∀ j ∈ I, (m i).Agrees (m j)) :
     CompactGraph (⋃ i ∈ I, A i) (⋃ i ∈ I, B i) where
@@ -235,11 +242,13 @@ def ofImages {E : Set Z} (c : IsCompact E) (f : Z → X) (g : Z → Y) (u : Cont
     rcases b with ⟨z, v, rfl, rfl⟩
     exact h w u z v
 
+/-- The compact graph of a continuous injection on a compact set with prescribed image. -/
 def ofInjection (h : IsCompact U) (f : X → Y) (c : ContinuousOn f U) (eq : f '' U = V)
     (inj : InjOn f U) : CompactGraph U V :=
   ofImages h id f continuous_id.continuousOn c (Set.image_id _) eq
     (fun _ a _ b => ⟨(congrArg f ·), inj a b⟩)
 
+/-- The value of `ofInjection h id continuous_id.continuousOn (Set.image_id _) (injOn_id _)`. -/
 def refl (h : IsCompact U) : CompactGraph U U :=
     ofInjection h id continuous_id.continuousOn (Set.image_id _) (injOn_id _)
 

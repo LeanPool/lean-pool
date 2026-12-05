@@ -44,9 +44,11 @@ def hyperV (c p : ℝ) : ℝ := Real.log (hyperH c p)
 
 namespace Profile
 
+/-- Frame defined by `complexPair (Real.sqrt (U p) • Cyl.dp) ((Real.sqrt (U p))⁻¹ • Cyl.dt)`. -/
 def frame (U : ℝ → ℝ) (p : ℝ) : Alternating (ℝ×ℝ) ℂ 1 :=
   complexPair (Real.sqrt (U p) • Cyl.dp) ((Real.sqrt (U p))⁻¹ • Cyl.dt)
 
+/-- The value of `Real.exp (V p) * Real.sqrt (U p)`. -/
 def q (U V : ℝ → ℝ) (p : ℝ) : ℝ := Real.exp (V p) * Real.sqrt (U p)
 
 /-- Log slope defined by `p * U p + deriv U p / (2 * U p)`. -/

@@ -59,7 +59,7 @@ theorem PreservesOrientationOn.density_pullFormWithin (hp : o.PreservesOrientati
   unfold Density.pullWithin density
   rw [(hp x hx).sgn_comp]; rfl
 
-theorem RegularOn.density [RegularModel X 1] [FiniteDimensional ℝ E] (ho : o.RegularOn s)
+theorem RegularOn.density [RegularModel X 1] (ho : o.RegularOn s)
     (hω : ((1 : VectorBundle X V).forms n).SmoothSectionOn 0 ω s) : (o.density ω).RegularOn s := by
   refine ⟨equivOn_density _ _ _, ?_⟩
   intro x hx e

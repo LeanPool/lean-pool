@@ -37,10 +37,12 @@ def attempt? (act : MetaM α) : MetaM (Option α) := do
     s.restore
     return none
 
+/-- Require equality by definitional reduction and metavariable unification. -/
 def unify (e v : Expr) : MetaM Unit := do
   unless e == v || (← isDefEq e v) do
     throwError "can't unify {e} and {v}"
 
+/-- Unify the universe arguments of two applications of the same constant. -/
 def unifyLevels (e v : Expr) : MetaM Unit := do
   -- same constant
   for a in e.constLevels!, b in v.constLevels! do
@@ -61,6 +63,7 @@ structure Pattern where
 /-- Type defined by `mkAppN p.head p.args`. -/
 def Pattern.type (p : Pattern) : Expr := mkAppN p.head p.args
 
+/-- The value of `p.args[p.spec.fnIdx]!`. -/
 def Pattern.fn (p : Pattern) : Expr := p.args[p.spec.fnIdx]!
 
 /-- Pred defined by `p.head.constName!`. -/
@@ -70,6 +73,7 @@ def mkPattern? (d : Data) (e : Expr) : Option Pattern := do
   let (_, spec, fn) ← goal? d e
   return ⟨e.getAppFn, e.getAppArgs, spec, etaBody fn spec.arity⟩
 
+/-- Open the pattern’s function type with local declarations for its arguments. -/
 def Pattern.withBinders (p : Pattern) (k : Array Expr → MetaM α) : MetaM α := do
   -- Whnf at least default here as the function type itself may be a definition.
   let cfg ← getConfig
@@ -218,6 +222,7 @@ def matchGeneric (p t : Pattern) : MetaM Unit := do
 
 /-! ### Generic split rules -/
 
+/-- Decompose a pattern application at the argument marked for matching. -/
 def splitArgs (t : Pattern) (k : Nat) : MetaM (Expr × Expr × Expr) := t.withBinders fun xs => do
   if k >= t.spec.arity || !t.body.isApp then throwError "nothing to split"
   let body := t.body.instantiateRev xs
@@ -280,6 +285,7 @@ def prodProj? (e : Expr) : Option (Bool × Expr × Nat) := do
     return (n == ``Prod.fst, e.getArg! 2, e.getAppNumArgs - 3)
   none
 
+/-- Extract the selected product field when the expression is a constructor application. -/
 def projVal? (e z : Expr) (fst : Bool) (extra : Nat) : Option Expr := do
   if z.isAppOfArity ``Prod.mk 4 then
     return mkAppN (z.getArg! (if fst then 2 else 3)) (e.getAppArgs.extract (e.getAppNumArgs -
@@ -408,6 +414,7 @@ def localRules (d : Data) : MetaM Index := do
     index := index.insert k (⟨.inl decl.fvarId, priority⟩ :: index.getD k [])
   return index
 
+/-- Look up candidate jet rules for the predicate and head of a local pattern. -/
 def candidates (d : Data) (index : Index) (t : Pattern) : List Candidate :=
   let k := localKey t
   let k0 := ({pred := t.pred}, none)
@@ -433,6 +440,7 @@ def unfoldEarly (n : Name) : Bool :=
   n == ``Function.comp || n == ``id || n == ``Function.const || n == ``Function.uncurry ||
   n == ``Function.curry || n == ``Prod.map || n == ``Prod.swap
 
+/-- Unfold a pattern head when the tactic configuration permits it. -/
 def unfold? (cfg : Config) (t : Pattern) : MetaM (Option Expr) :=
   t.withBinders fun xs => do
     let e := t.body.instantiateRev xs
@@ -462,6 +470,7 @@ def accept (before : MetavarContext) (goal : MVarId) (proof : Expr) : MetaM (Arr
   unless ← goal.checkedAssign proof do throwError "can't assign proof"
   return goals
 
+/-- Attempt one indexed jet rule, restoring tactic state on failure. -/
 def tryCandidate (cfg : Config) (d : Data) (goal : MVarId) (t : Pattern)
     (c : Candidate) : MetaM (Option (Array MVarId)) := attempt? do
   let before ← getMCtx
@@ -477,6 +486,7 @@ def tryCandidate (cfg : Config) (d : Data) (goal : MVarId) (t : Pattern)
       return gs
   throwError "not applicable"
 
+/-- Try to reduce a jet goal using one applicable indexed rule. -/
 def oneStep (cfg : Config) (d : Data) (idx : Index) (goal : MVarId)
     (t : Pattern) : MetaM (Option (Array MVarId)) := do
   let mut cur := {t with body := headProj t.body}
@@ -547,10 +557,12 @@ def index (d : Data) (k : ContextKey) : M Index := do
   modify fun s => {s with indices := s.indices.insert k i}
   return i
 
+/-- Keep a goal pending when the jet tactic cannot reduce it further. -/
 def leave (g : MVarId) : M Unit := do
   trace[jet] "stuck"
   modify fun s => {s with goals := s.goals.push g}
 
+/-- Close the goal with a non-implementation-detail local assumption of the same type. -/
 def exactAssumption (g : MVarId) (ty : Expr) : MetaM Bool := do
   for d in ← getLCtx do
     if !d.isImplementationDetail && d.type == ty then
@@ -595,6 +607,7 @@ def run (cfg : Config) (d : Data) : Nat → MVarId → M Unit
             | none => leave g
         modify fun s => {s with cache := s.cache.insert k (some g)}
 
+/-- Run jet rule search over the given goals and return the goals that remain. -/
 def solve (cfg : Config) (goals : List MVarId) : MetaM (List MVarId) := do
   let d := ext.getState (← getEnv)
   let old ← getPostponed

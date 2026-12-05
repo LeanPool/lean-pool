@@ -89,13 +89,11 @@ theorem valid {r : ℝ} (hr : exp (-2 * s.R) ≤ r) (hr1 : r ≤ 1) :
   have hu : UniqueDiffOnLeaves (s.annulus r).domain :=
     (uniqueDiffOnLeaves_selfModel.mpr (uniqueDiffOn_Icc (by linarith : r
       < reach s.R))).prod uniqueDiffOnLeaves_univ
-
   have fit {z} (hz : z ∈ (s.annulus r).domain) : s.Fits z :=
     s.fits_of_reach (hrp.trans_le hz.1.1) hz.1.2
   have d {z} (hz : z ∈ (s.annulus r).domain) :
       diffWithin (s.annulus r).parametrization (s.annulus r).domain z = diff s.ann z :=
     diffWithin_eq_diff hz hu ((fit hz).localDiffeomorphismAt.smoothAt.of_le le_top)
-
   have outside {z} (hz : z ∈ (s.annulus r).outerBand) : 8 < z.1 :=
     (by norm_num : (8 : ℝ) < 10).trans (hl.trans hz.1.1)
   have fit' {z} (hz : z ∈ (s.annulus r).outerBand) : s.Fits z :=
@@ -104,7 +102,6 @@ theorem valid {r : ℝ} (hr : exp (-2 * s.R) ≤ r) (hr1 : r ≤ 1) :
     (fit' hz).full (outside hz)
   have hb {z} (hz : z ∈ (s.annulus r).outerBand) : 0 < s.b.σ (s.ann z) := by
     rw [calibrated hz]; exact zero_lt_one
-
   refine {
     innerRadius_pos := hrp
     innerRadius_le := (by linarith : r ≤ reach s.R / 2)

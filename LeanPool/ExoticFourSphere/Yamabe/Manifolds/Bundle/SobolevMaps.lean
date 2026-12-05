@@ -51,7 +51,7 @@ theorem MixedMapWithin.of_le {n' : ℕ∞} (h : P.MixedMapWithin Q n m u s z x)
   ⟨h.frame.of_le hn⟩
 
 omit [Domain X] [HighOrder m] in
-theorem MixedMapWithin.lower {m' : ℕ} [HighOrder m'] (h : P.MixedMapWithin Q n m u s z x)
+theorem MixedMapWithin.lower {m' : ℕ} (h : P.MixedMapWithin Q n m u s z x)
     (hm : m' ≤ m) : P.MixedMapWithin Q n m' u s z x :=
   ⟨h.frame.lower hm⟩
 

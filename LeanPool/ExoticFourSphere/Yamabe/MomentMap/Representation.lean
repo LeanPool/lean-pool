@@ -108,6 +108,7 @@ def realMoment (v : CoefficientSpace) (i : Axis) : ℝ := (pairing v (act (gener
 /-- Complex moment defined by `conj (I * omega v (act (generator i) v))`. -/
 def complexMoment (v : CoefficientSpace) (i : Axis) : ℂ := conj (I * omega v (act (generator i) v))
 
+/-- Moment sq defined by `∑ i, ((realMoment v i) ^ 2 + Complex.normSq (complexMoment v i))`. -/
 def momentSq (v : CoefficientSpace) : ℝ :=
     ∑ i, ((realMoment v i) ^ 2 + Complex.normSq (complexMoment v i))
 

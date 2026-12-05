@@ -72,7 +72,7 @@ lemma FramedSurgery.relabel {D : Type} [Finite D] {k' h' : D → ℕ}
     homeomorphTrace_pair', one_left]
 
 omit [CompactSpace X] [CompactSpace Z] [Finite I] in
-lemma mem_closedExterior_iff {D : Type} [Finite D] {k' h' : D → ℕ} {m : AttachingMaps k' h' Z}
+lemma mem_closedExterior_iff {D : Type} {k' h' : D → ℕ} {m : AttachingMaps k' h' Z}
     (a : AdmissibleAttachingMaps f) (b : AdmissibleAttachingMaps m)
     (e : X ≃ₜ Z)
     (i : attachingRegions k h ≃ₜ attachingRegions k' h')
@@ -97,7 +97,7 @@ lemma mem_coreImages_iff (f : AttachingMaps k h X) (x : X) :
   obtain rfl : v = 0 := p; exact mem_coreImages f i u
 
 omit [CompactSpace X] [CompactSpace Z] [Finite I] [SmoothRetract X] [SmoothRetract Z] in
-lemma mem_openExterior_iff {D : Type} [Finite D] {k' h' : D → ℕ} {m : AttachingMaps k' h' Z}
+lemma mem_openExterior_iff {D : Type} {k' h' : D → ℕ} {m : AttachingMaps k' h' Z}
     (e : X ≃ₜ Z)
     (i : attachingRegions k h ≃ₜ attachingRegions k' h')
     (u : ∀ z, e (attachingMap f z) = attachingMap m (i z))
@@ -123,6 +123,7 @@ lemma AdmissibleAttachingMaps.cast (a : AdmissibleAttachingMaps f) (m : IsDiffeo
   ⟨fun _ _ w => (a.localDiffeoAt _ _ w).join (m.localDiffeoAt _), e.injective.comp a.injective⟩
 
 omit [CompactSpace X] [CompactSpace Z] [SmoothRetract X] [SmoothRetract Z] in
+omit [Finite I] in
 lemma openExterior_cast (e : X ≃ₜ Z) (f : AttachingMaps k h X) :
     e '' openExterior f = openExterior (mapAttachingFamily (⇑e) f) := by
   ext x; obtain ⟨y, rfl⟩ := e.surjective x
@@ -133,7 +134,7 @@ namespace FramedSurgery
 variable (a : FramedSurgery f g c)
 include a
 
-omit [CompactSpace X] [CompactSpace Y] [CompactSpace Z] [CompactSpace W] in
+omit [CompactSpace X] [CompactSpace Y] [CompactSpace Z] [CompactSpace W] [Finite I] in
 lemma cast (m : IsDiffeomorphism ⇑e) (n : IsDiffeomorphism ⇑d) :
     FramedSurgery (mapAttachingFamily (⇑e) f) (mapAttachingFamily (⇑d) g) (d ∘ c ∘ e.symm) := by
   refine ⟨a.sourceAdmissible.cast m, a.targetAdmissible.cast n, ?_,?_,?_⟩

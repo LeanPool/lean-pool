@@ -6,6 +6,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.ExoticFourSphere.DifferentialTopology.FrameLoops
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import LeanPool.ExoticFourSphere.DifferentialTopology.AvoidancePaths
 public import LeanPool.ExoticFourSphere.DifferentialTopology.CircleCoordinates
 public import LeanPool.ExoticFourSphere.DifferentialTopology.Orientations
@@ -31,7 +32,7 @@ variable {X : Type}
 
 omit [FiniteDimensional ℝ E] in
 lemma HomotopicOn.linspace {K : Set X} {A : Set E} {f g : X → E}
-   (c : ContinuousOn f K) (d : ContinuousOn g K) (m :∀ x ∈ K,∀ t ∈ timeInterval,
+   (c : ContinuousOn f K) (d : ContinuousOn g K) (m : ∀ x ∈ K, ∀ t ∈ timeInterval,
      f x + t • (g x - f x) ∈ A) :
    HomotopicOn f g K A := by
  refine HomotopicOn.intro (fun z => f z.2 + z.1 • (g z.2 - f z.2)) ?_ (fun _ w => m _ w.2 _ w.1)
@@ -40,34 +41,34 @@ lemma HomotopicOn.linspace {K : Set X} {A : Set E} {f g : X → E}
  fun_prop
 
 section
-variable {A : E×F →L[ℝ] E×F}
+variable {A : E × F →L[ℝ] E×F}
 
 /-- Lower right block. -/
-def secondBlock (A:E×F →L[ℝ] E×F) : F→L[ℝ] F:=
+def secondBlock (A : E×F →L[ℝ] E × F) : F→L[ℝ] F:=
  ContinuousLinearMap.snd ℝ E F ∘L (A ∘L ContinuousLinearMap.inr ℝ E F)
 
-omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F] in
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 @[fun_prop] lemma continuous_secondBlock : Continuous (secondBlock (E := E) (F := F))
   := by unfold secondBlock; fun_prop
 
-omit [FiniteDimensional ℝ E][FiniteDimensional ℝ F] in
-lemma snd_eq_secondBlock {B:E→L[ℝ] E}(h:∀r,A (r,0)=(B r,0))(v:E×F):(A v).2 = secondBlock A v.2:=by
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
+lemma snd_eq_secondBlock {B : E→L[ℝ] E} (h : ∀r, A (r, 0) = (B r, 0)) (v : E×F):(A v).2 = secondBlock A v.2:=by
  calc
    _ = (A (v.1, 0)+A (0, v.2)).2 := by rw [← map_add]; simp
    _ = _ := by rw [h, Prod.snd_add, zero_add]; rfl
 
 omit [FiniteDimensional ℝ E] in
-lemma secondBlock_invertible {B:E→L[ℝ] E}(a:A.IsInvertible)(h:∀r,A (r,0)=(B r,0)):
+lemma secondBlock_invertible {B : E→L[ℝ] E} (a : A.IsInvertible) (h : ∀r, A (r, 0) = (B r, 0)):
    (secondBlock A).IsInvertible := by
  apply iso_surj
  intro v; obtain ⟨u, p⟩ := a.surjective (0, v)
  exact ⟨u.2, by rw[←snd_eq_secondBlock h, p]⟩
 
-lemma homotopicOn_blockDiagonal {A:X → E×F →L[ℝ] E×F}
-   {B:X→E→L[ℝ] E} (c:Continuous A)(d:Continuous B)
-   (a :∀ x, (A x).IsInvertible)
-   (b :∀ x, (B x).IsInvertible)
-   (h :∀ x r, A x (r, 0) = (B x r, 0)) :
+lemma homotopicOn_blockDiagonal {A : X → E × F →L[ℝ] E×F}
+   {B : X→E→L[ℝ] E} (c : Continuous A) (d : Continuous B)
+   (a : ∀ x, (A x).IsInvertible)
+   (b : ∀ x, (B x).IsInvertible)
+   (h : ∀ x r, A x (r, 0) = (B x r, 0)) :
    HomotopicOn A (fun x => (B x).prodMap (secondBlock (A x))) univ (isomorphismLocus _ _) := by
  refine HomotopicOn.linspace c.continuousOn
    (((ContinuousLinearMap.prodMapL ℝ E E F F).continuous.comp
@@ -82,15 +83,15 @@ end
 
 section
 open ContinuousLinearMap
-lemma invertible_one_add_squareZero {N:E→L[ℝ] E}
-    (a :∀ u, N (N u) = 0) : (1 + N).IsInvertible := by
+lemma invertible_one_add_squareZero {N : E→L[ℝ] E}
+    (a : ∀ u, N (N u) = 0) : (1 + N).IsInvertible := by
  have e : (1 + N)*(1 - N) = 1 := by
    rw [add_mul, one_mul, mul_sub, mul_one, show N*N = 0 from ext a, sub_zero, sub_add_cancel]
  have d : (1 - N)*(1 + N) = 1 := by
    rw [mul_add, mul_one, sub_mul, one_mul, show N*N = 0 from ext a, sub_zero, sub_add_cancel]
  exact iso_unit.mpr ⟨⟨_, _, e, d⟩, rfl⟩
-lemma homotopy_one_add_squareZero {N:X→E→L[ℝ] E}
-    (c : Continuous N) (a :∀ x u, N x (N x u) = 0) :
+lemma homotopy_one_add_squareZero {N : X→E→L[ℝ] E}
+    (c : Continuous N) (a : ∀ x u, N x (N x u) = 0) :
     HomotopicOn (fun _ => 1) (fun x => 1 + N x) univ (isomorphismLocus E E) := by
  apply HomotopicOn.linspace continuousOn_const (by fun_prop)
  intro x _ t _
@@ -107,7 +108,7 @@ lemma exists_continuous_dualFamily {v : X → E} (c : Continuous v) (n :∀ x, v
  simp [s]
 
 /-- Move off the line of the first column. -/
-lemma exists_nonvanishing_shear {f : unitCircle → ℝ×F} (a :∀ x, SmoothAt f x) (n :∀ x, f x ≠ 0)
+lemma exists_nonvanishing_shear {f : unitCircle → ℝ × F} (a : ∀ x, SmoothAt f x) (n : ∀ x, f x ≠ 0)
     (d : 2 ≤ finrank ℝ F) :
     ∃ w : F,∀ x, (f x).2+(f x).1 • w ≠ 0 := by
  let C := {x|(f x).1 ≠ 0}
@@ -124,7 +125,7 @@ lemma exists_nonvanishing_shear {f : unitCircle → ℝ×F} (a :∀ x, SmoothAt 
  exact j ⟨x, e, by simp [p, (eq_neg_of_add_eq_zero_left b), smul_smul, e]⟩
 
 section
-variable {f g : X → ℝ×F} {v : X → F}
+variable {f g : X → ℝ × F} {v : X → F}
 local notation "EL" => ℝ×F →L[ℝ] ℝ×F
 open ContinuousLinearMap (fst snd inl inr lsmul)
 lemma homotopic_shear (v : X → F) (c : Continuous v) :
@@ -143,7 +144,6 @@ lemma col_homotopicOn (c : Continuous f) (n :∀ x, (f x).2 ≠ 0) :
  have u x : (1+ Q x) (f x) = (1, (f x).2) := by
     rw [add_apply]; unfold Q
     simp [Prod.ext_iff, h]
-
  obtain ⟨M, p, b⟩ := homotopic_shear (fun x =>-(f x).2) (by fun_prop)
  refine ⟨_, p.composeLinearMap (homotopy_one_add_squareZero (N :=
    Q) (by unfold Q; fun_prop) (by intro x u; unfold Q; simp)),?_⟩
@@ -163,8 +163,10 @@ lemma drop_column {A : unitCircle → EL}
  have j := q (fun _ m => (b _ m).continuousAt.continuousWithinAt) ∅ (fun _ w => w.2.elim)
  let r : ℝ×F := (1, (0 : F))
  have h := fun x => mem_isomorphismLocus.mp (j.swap.maps (mem_univ x))
- obtain ⟨v, z⟩ := exists_nonvanishing_shear (f := fun x => (B x r)) (by intro x; have :=
-   b x trivial; fun_prop)
+ obtain ⟨v, z⟩ := exists_nonvanishing_shear (f := fun x => (B x r)) (by
+   intro x
+   have hb := b x trivial
+   fun_prop)
     (fun x => (map_ne_zero_iff _ (h x).injective).mpr (by simp [r, Prod.ext_iff])) d
  obtain ⟨L, y, e⟩ := homotopic_shear (fun _ : unitCircle => v) continuous_const
  have cB := continuousOn_univ.mp j.swap.cont

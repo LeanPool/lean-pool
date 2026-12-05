@@ -30,6 +30,7 @@ def MixedSectionWithin (b : VectorBundle X E) (n : ℕ∞) (m : ℕ) (f : P → 
     (p : P) (x : X) : Prop :=
   MixedRegularityWithin n m (fun q y => (b.frame x y).symm (f q y)) s p x
 
+/-- Abbreviation for `b.MixedSectionWithin n m f Set.univ`. -/
 abbrev MixedSection (b : VectorBundle X E) n m (f : P → X → E) :=
   b.MixedSectionWithin n m f Set.univ
 

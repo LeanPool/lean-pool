@@ -50,12 +50,14 @@ variable {f : EuclideanChart X (n + 1)} {K L : Set X}
 namespace ConvexPatch
 omit [T2Space X] in
 lemma isCompact (h : ConvexPatch f K) :
-    IsCompact K := by obtain ⟨A, a, _, rfl⟩ := h.exists_compact_convex; exact a.image
-      (map_continuous _)
+    IsCompact K := by
+  obtain ⟨A, a, _, rfl⟩ := h.exists_compact_convex
+  exact a.image f.val.continuous
 omit [T2Space X] in
 lemma subset_chart (h : ConvexPatch f K) :
-    K ⊆ range f.val := by obtain ⟨A, _, _, rfl⟩ := h.exists_compact_convex; exact
-      image_subset_range ..
+    K ⊆ range f.val := by
+  obtain ⟨A, _, _, rfl⟩ := h.exists_compact_convex
+  exact image_subset_range ..
 omit [T2Space X] in
 lemma inter (h : ConvexPatch f K) (b : ConvexPatch f L) : ConvexPatch f (K ∩ L) := by
  -- ext
@@ -77,7 +79,7 @@ def DetectsBoundaries (n) (K : Set X) :=
     ∀ j : ℕ, n ≤ j → ∀ x ∈ cycles R K (j + 1), (∀ p ∈ K, x ∈ boundaries R {p} (j + 1)) →
       x ∈ boundaries R K (j + 1)
 lemma cycles_le_boundaries (v : HasEuclideanAtlas X (n + 1)) (k : DetectsBoundaries R n K)
-    (t : n< j) : cycles R K (j + 1) ≤ boundaries R K (j + 1) := by
+    (t : n < j) : cycles R K (j + 1) ≤ boundaries R K (j + 1) := by
  intro x h; exact k j t.le x h fun p w => (void_iff ..).1 (vanishes_elsewhere R v p (j + 1) (by
    omega)) (cycles_antitone (singleton_subset_iff.mpr w) h)
 theorem add (v : HasEuclideanAtlas X (n + 1)) (c : IsClosed K) (l : IsClosed L)
@@ -88,16 +90,21 @@ theorem add (v : HasEuclideanAtlas X (n + 1)) (c : IsClosed K) (l : IsClosed L)
    t a (Or.inl b)), q j w x (cycles_antitone subset_union_right h) (fun a b => t a (Or.inr b))⟩
 omit [T2Space X] in
 lemma boundary_empty (x : Chains R X n) : x ∈ boundaries R ∅ n :=
-    relative_boundary_of_disjoint_support _ (by rw [complementChains,
-      compl_empty]; exact mem_supportedIn_univ x)
+    relative_boundary_of_disjoint_support _ (by
+      rw [complementChains, compl_empty]
+      exact mem_supportedIn_univ x)
 lemma detects_empty (X : Type*) [TopologicalSpace X] (n) : DetectsBoundaries R n (∅ : Set X) :=
   fun _ _ x _ _ => boundary_empty R x
 lemma detects_convexPatch (p : ConvexPatch f K) : DetectsBoundaries R n K := by
- rcases K.eq_empty_or_nonempty with t|⟨x, k⟩; rw [t]; exact detects_empty R X n
- intro j _ y z q; obtain ⟨A, a, h, rfl⟩ := p.exists_compact_convex; rcases k with ⟨x, k,
-   rfl⟩; have l : f.val x ∈ f.val '' A := mem_image_of_mem _ k
- exact localize_at_point (f.val x) _ l (quasiIso_restrict_point R f a h k
-   (compl_subset_compl.mpr (singleton_subset_iff.mpr l))) y z (q _ l)
+  rcases K.eq_empty_or_nonempty with t | ⟨x, k⟩
+  · rw [t]
+    exact detects_empty R X n
+  · intro j _ y z q
+    obtain ⟨A, a, h, rfl⟩ := p.exists_compact_convex
+    rcases k with ⟨x, k, rfl⟩
+    have l : f.val x ∈ f.val '' A := mem_image_of_mem _ k
+    exact localize_at_point (f.val x) _ l (quasiIso_restrict_point R f a h k
+      (compl_subset_compl.mpr (singleton_subset_iff.mpr l))) y z (q _ l)
 lemma detects_union_patches {ι : Type*} (v : HasEuclideanAtlas X (n + 1)) (s : Finset ι)
     (F : ι → Set X) (t : ∀ i, ConvexPatch f (F i)) : DetectsBoundaries R n (⋃ i ∈ s, F i) := by
  classical
@@ -131,25 +138,31 @@ lemma detects_finiteUnion {ι : Type*} (k : HasEuclideanAtlas X (n + 1)) (s : Fi
  classical
  induction s using Finset.induction with
  | empty => simpa using detects_empty R X n
- | insert i s h ih => obtain ⟨a, f, l⟩ := t i; rw [Finset.set_biUnion_insert]; have w
-   : IsCompact (⋃ i ∈ s, F i) := s.isCompact_biUnion fun i _ => (t i).1; exact add R k
-   a.isClosed w.isClosed (detects_compact_patch R k f a l) ih (detects_compact_patch R k f
-   (a.inter w) (inter_subset_left.trans l))
+ | insert i s hi ih =>
+   obtain ⟨a, f, l⟩ := t i
+   rw [Finset.set_biUnion_insert]
+   have w : IsCompact (⋃ i ∈ s, F i) := s.isCompact_biUnion fun i _ => (t i).1
+   exact add R k a.isClosed w.isClosed (detects_compact_patch R k f a l) ih
+     (detects_compact_patch R k f (a.inter w) (inter_subset_left.trans l))
 
 /-- proof of stalk separation. -/
 theorem detects_compact (k : HasEuclideanAtlas X (n + 1)) (c : IsCompact K) :
     DetectsBoundaries R n K := by
- have v (p : K) : ∃ U : Set X, U ∈ 𝓝 p.val ∧ ∃ f : EuclideanChart X (n + 1), ConvexPatch f U := by
-   obtain ⟨f, h⟩ := k p; obtain ⟨Y, t, a, _⟩ := ConvexPatch.exists_near _ h univ_mem; exact ⟨Y,
-     a, f, t⟩
- choose F a f t using v; obtain ⟨s, h⟩ := c.elim_finite_subcover (fun i =>
-   interior (F i)) (fun _ => isOpen_interior) (fun p h => mem_iUnion.mpr ⟨⟨p, h⟩,
-   mem_interior_iff_mem_nhds.mpr (a ⟨p, h⟩)⟩)
- -- dependent!
- rw [show K= ⋃ i∈ s, K∩ F i from by simp_rw [← inter_iUnion]; apply Eq.symm; exact
-   inter_eq_self_of_subset_left (h.trans (iUnion₂_mono (fun i _=> interior_subset)))]
- exact detects_finiteUnion R k s (fun i => K ∩ F i) (fun i => ⟨c.inter (t i).isCompact, f i,
-   inter_subset_right.trans (t i).subset_chart⟩)
+  have v (p : K) : ∃ U : Set X, U ∈ 𝓝 p.val ∧
+      ∃ f : EuclideanChart X (n + 1), ConvexPatch f U := by
+    obtain ⟨f, h⟩ := k p
+    obtain ⟨Y, t, a, _⟩ := ConvexPatch.exists_near _ h univ_mem
+    exact ⟨Y, a, f, t⟩
+  choose F a f t using v
+  obtain ⟨s, h⟩ := c.elim_finite_subcover (fun i => interior (F i)) (fun _ => isOpen_interior)
+    (fun p hp => mem_iUnion.mpr ⟨⟨p, hp⟩, mem_interior_iff_mem_nhds.mpr (a ⟨p, hp⟩)⟩)
+  have representation : K = ⋃ i ∈ s, K ∩ F i := by
+    simp_rw [← inter_iUnion]
+    exact (inter_eq_self_of_subset_left (h.trans (iUnion₂_mono
+      (fun i _ => interior_subset)))).symm
+  rw [representation]
+  exact detects_finiteUnion R k s (fun i => K ∩ F i) (fun i =>
+    ⟨c.inter (t i).isCompact, f i, inter_subset_right.trans (t i).subset_chart⟩)
 
 theorem subsingleton_above_dimension (k : HasEuclideanAtlas X (n + 1)) (c : IsCompact K) (j : ℕ)
     (u : n + 1 < j) : Subsingleton (HomologyAt R X K j) := by

@@ -111,6 +111,7 @@ namespace Orientation
 
 variable {d : ℤ} (o : s.Orientation Tok d)
 
+/-- Top cycles defined by `s.topCycles o.graded d o.exact`. -/
 @[expose] def topCycles : SupportCosheaf X E :=
   s.topCycles o.graded d o.exact
 

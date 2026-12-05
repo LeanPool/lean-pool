@@ -30,6 +30,7 @@ open Finsupp
 section
 variable {K}
 variable (f : k →+* K)
+/-- The value of `{ f with map_smul' := fun x y => map_mul f x y }`. -/
 def lin : k →ₛₗ[f] K := { f with map_smul' := fun x y => map_mul f x y }
 
 /-- Change coefficients defined by `mapRange.linearMap (lin f)`. -/
@@ -95,6 +96,7 @@ lemma boundary_of_multiple (r) (hr : 0 < r) (h : (A.chain (ZMod r)).Vanishes (n 
    sub_self]); exact ⟨u, cancel A r hr (by erw [← (A.chain ℤ).d.map_smul, e, map_sub,
    (A.chain ℤ).sq, sub_zero, hy])⟩
 
+/-- Rationalize defined by `mapRange.linearMap (lin (Int.castRingHom ℚ))`. -/
 def rationalize (α : Type*) : (α →₀ℤ) →ₛₗ[Int.castRingHom ℚ] α →₀ℚ :=
     mapRange.linearMap (lin (Int.castRingHom ℚ))
 lemma rationalize_single {α : Type*} (a : α) (z : ℤ) : rationalize α (single a z) = single a

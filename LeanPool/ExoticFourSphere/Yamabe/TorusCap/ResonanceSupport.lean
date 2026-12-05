@@ -47,6 +47,7 @@ public theorem expandW (w : Spinor) :
     ∑ b, w b • Spinor.basis b = w := by
   simpa only [Spinor.basis_repr, Spinor.vec_apply] using Spinor.basis.sum_repr w
 
+/-- Coeff defined by `lowModeTrilinear (vec a) (Spinor.basis b) (Spinor.basis c)`. -/
 public def coeff (a : Axis) (b c : Weight) : ℂ :=
   lowModeTrilinear (vec a) (Spinor.basis b) (Spinor.basis c)
 

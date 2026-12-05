@@ -58,6 +58,7 @@ lemma compact_closedAttachingDomain (n m : ℕ) : IsCompact (closedAttachingDoma
   range_attachingCoordinates n m ▸ isCompact_range (continuousInjection_attachingCoordinates n
     m).continuous
 
+/-- Attaching map defined by `f z.1 (attachingCoordinates z.2)`. -/
 def attachingMap (f : AttachingMaps k h X) (z : attachingRegions k h) :=
     f z.1 (attachingCoordinates z.2)
 /-- Indexed attachment defined by `⟨i, asAttachment z w⟩`. -/

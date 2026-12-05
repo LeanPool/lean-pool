@@ -35,7 +35,6 @@ public theorem even
     (model : ∃ p : H →ₜ* G, HasLocalSections p ∧
       ∃ i : p.ker →ₜ* BasedMap b G, ∃ e : p.ker ≃ₕ BasedMap b G, ∀ x, e x = i x) :
     OddVanishes B := by
-
   obtain ⟨p,hp,i,e,he⟩ := model
   have orb : Orbit.AlmostFreeQuotient G (P.project p) := {
     quotient := Sections.quotient (P.project_split p) (P.project_cont p)

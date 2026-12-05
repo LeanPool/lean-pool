@@ -94,7 +94,7 @@ private lemma pullToTubeCoordinates (b : Bool) (z : ChartDomain) :
           SurfaceCalibration.signed_one]
 
 private lemma commutePoint (b : Bool) {z : ChartDomain}
-    (hz : toTubeCoordinates b z ∈ zone) (hs : |z.1.2| ≤ 1/4) :
+    (hz : toTubeCoordinates b z ∈ zone) (hs : |z.1.2| ≤ 1 / 4) :
     tube ∘ toTubeCoordinates b =ᶠ[𝓝 z] blockMap ∘ xMap b ∘ collarAndSeam := by
   obtain ⟨hp, hu⟩ := (toTubeCoordinates_tubeDomain b z).mp hz
   filter_upwards [

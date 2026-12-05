@@ -58,6 +58,7 @@ variable {p : ℕ}
 def pullFormWithin (f : X → Y) (s : Set X) (α : Form Y V p) : Form X V p :=
   fun x => Alternating.pull (diffWithin f s x) (α (f x))
 
+/-- Abbreviation for `pullFormWithin (V := V) (p := p) f Set.univ`. -/
 abbrev pullForm (f : X → Y) := pullFormWithin (V := V) (p := p) f Set.univ
 
 /-- Exterior derivative within a set: alternation of first jets calculated in the

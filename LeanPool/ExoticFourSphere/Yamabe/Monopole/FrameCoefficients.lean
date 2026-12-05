@@ -30,6 +30,7 @@ variable {q : Equation X} {z : Configuration X} {B : Bundle X SpinGaugeGroup} {g
 abbrev fq (B : Bundle X SpinGaugeGroup) (g : X → SpinGaugeGroup) (q : Equation X) :=
   q.frame B.rotationBundle (1 : Bundle X SpinGaugeGroup).rotationBundle (SpinGaugeGroup.rot ∘ g⁻¹)
 
+/-- Abbreviation for `B.act 1 g⁻¹ z`. -/
 abbrev fz (B : Bundle X SpinGaugeGroup) (g : X → SpinGaugeGroup) (z : Configuration X) :=
   B.act 1 g⁻¹ z
 
@@ -69,6 +70,7 @@ lemma dLie_pos_half {ξ : Lie SpinGaugeGroup} {r : ℝ} (he : ξ.1.1 = halfSpin 
   rw [show ImaginaryQuaternion.quat ImaginaryQuaternion.Z = (I : Quaternion ℝ) by ext <;> simp
     [ImaginaryQuaternion.Z], Spinor.scalar_complex]
 
+/-- Abbreviation for `Connection.push SpinGaugeGroup.pos (q.conn z.A)`. -/
 abbrev repConn (q : Equation X) (z : Configuration X) :=
   Connection.push SpinGaugeGroup.pos (q.conn z.A)
 

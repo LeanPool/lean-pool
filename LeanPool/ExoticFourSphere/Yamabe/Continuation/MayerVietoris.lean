@@ -40,8 +40,10 @@ def incl (u : Set X) : C(u, X) := ⟨_, continuous_subtype_val⟩
 
 variable (u v : Set X)
 
+/-- The value of `.inclusion inter_subset_left`. -/
 def L : C(↥(u ∩ v), u) := .inclusion inter_subset_left
 
+/-- The value of `.inclusion inter_subset_right`. -/
 def R : C(↥(u ∩ v), v) := .inclusion inter_subset_right
 
 theorem pull_L (a : H X) : H.pull (L u v) (H.pull (incl u) a) = H.pull (incl (u ∩ v)) a :=

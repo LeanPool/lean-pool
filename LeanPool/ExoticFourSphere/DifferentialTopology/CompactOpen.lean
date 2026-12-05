@@ -84,6 +84,7 @@ lemma glue_germs [T2Space X] {f g : X → Y} (k : IsCompact K) (l : IsCompact L)
 def compactOpenSubbasis (K : Set X) (Y : Type*) [TopologicalSpace Y] : Set (Set (X → Y)) :=
  {A| ∃ C ⊆ K, ∃ V, IsCompact C ∧ IsOpen V ∧ A = {f : X → Y|MapsTo f C V}}
 
+/-- Compact open nhds defined by `@nhds _ (generateFrom (compactOpenSubbasis K Y)) f`. -/
 def compactOpenNhds (K : Set X) (f : X → Y) : Filter (X → Y) :=
  @nhds _ (generateFrom (compactOpenSubbasis K Y)) f
 

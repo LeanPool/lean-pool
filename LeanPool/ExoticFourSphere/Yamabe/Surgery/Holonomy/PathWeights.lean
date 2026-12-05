@@ -44,6 +44,7 @@ structure Weights (G : Type) [Group G] where
     first ⟨b,i⟩ * second ⟨b,j⟩ = second ⟨b,j⟩ * first ⟨b,i⟩
   tree : seam ⟨false,1⟩ = 1
 
+/-- The value of `w.seam s.edge * if s = ⟨⟨false,1⟩,1⟩ then w.first ⟨true,1⟩ else 1`. -/
 def Weights.jump {G : Type} [Group G] (w : Weights G) (s : Sector) : G :=
   w.seam s.edge * if s = ⟨⟨false,1⟩,1⟩ then w.first ⟨true,1⟩ else 1
 

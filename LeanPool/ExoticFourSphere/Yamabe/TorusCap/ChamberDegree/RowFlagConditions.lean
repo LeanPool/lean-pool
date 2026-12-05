@@ -50,6 +50,7 @@ theorem flagLin_apply (u : TangentialTrace) :
     flagLin c t u = (weakLin t u, wLow c t (TangentialTrace.spinorProjection t u),
       zLow t (TangentialTrace.transverseProjection t u)) := by rfl
 
+/-- Flag row defined by `flagLin c t (u - referenceTrace t)`. -/
 @[expose] def flagRow (u : TangentialTrace) : FlagD c t :=
   flagLin c t (u - referenceTrace t)
 

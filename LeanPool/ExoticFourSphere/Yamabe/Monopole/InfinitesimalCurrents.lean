@@ -72,6 +72,7 @@ lemma InfinitesimallyEquivariant.add {D D' : V → V} {L L' : W → W}
 def skew (B : V → V →L[ℝ] W) (v p q : V) : W :=
   fderiv ℝ B v p q - fderiv ℝ B v q p
 
+/-- The value of `skew B v p q + B v F`. -/
 def rhs (B : V → V →L[ℝ] W) (v p q F : V) : W :=
   skew B v p q + B v F
 

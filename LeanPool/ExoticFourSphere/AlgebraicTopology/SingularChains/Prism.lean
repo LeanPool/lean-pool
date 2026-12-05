@@ -38,8 +38,10 @@ lemma nullHomotopic_prism (n) : (ContinuousMap.id (prism.X n)).Nullhomotopic :=
     id_nullhomotopic (I× DomainSimplex n)
 def prismExtension : prism.ContractionData :=
     ⟨fun n => (nullHomotopic_prism n).choose, fun n => (nullHomotopic_prism n).choose_spec.some⟩
+/-- Time slice defined by `ContinuousMap.prodMk (.const _ t) (.id _)`. -/
 def timeSlice (t : I) (n) : SingularSimplex (I× DomainSimplex n) n :=
     ContinuousMap.prodMk (.const _ t) (.id _)
+/-- Slice chain defined by `generator (timeSlice t n)`. -/
 def sliceChain (t : I) : prism.Chain R where
  x n := generator (timeSlice t n)
  -- type

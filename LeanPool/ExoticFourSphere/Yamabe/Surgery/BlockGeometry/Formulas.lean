@@ -314,7 +314,7 @@ variable {C S R ε δ : ℝ} {f : SectorFamily} {a : ToricCorner.Sector} {z : Co
 
 theorem toric_plain (hf : ToricCorner.SectorConditions C S R ε δ f) (ha : a.Valid)
     (hz : z ∈ quad)
-    (edge : δ ≤ z.2.1 ∨ (a.x.pace = .special ∧ ToricCorner.thin R (0.55*S) ≤ z.2.1)) :
+    (edge : δ ≤ z.2.1 ∨ (a.x.pace = .special ∧ ToricCorner.thin R (0.55 * S) ≤ z.2.1)) :
     Same z (toric f a)
       (fun _ y => ToricCorner.signedCalibration (a.x.seam.plain (a.x.pace.base S R)) (momentum
         y)) := by

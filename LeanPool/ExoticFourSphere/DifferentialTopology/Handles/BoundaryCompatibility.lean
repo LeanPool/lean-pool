@@ -59,6 +59,7 @@ lemma VariableCylinder.prod {x y : X → W} {f : W → X × ℝ} {h : X → ℝ}
     rfl
 
 variable {l m : P → U} {x : X → W} {y : Y → W} {n : I × U → W}
+/-- The condition `∀ z v, x z = y v → e z = v`. -/
 def IdentifiesOverBase (x : X → W) (y : Y → W) (e : X ≃ₜ Y) :=
   ∀ z v, x z = y v → e z = v
 

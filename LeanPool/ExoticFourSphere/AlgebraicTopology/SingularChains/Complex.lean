@@ -62,6 +62,7 @@ def boundariesInCycles (n) := (A.boundarySubmodule n).comap (A.Z n).subtype
 abbrev H (n) := A.Z n ⧸ (A.boundariesInCycles n)
 /-- Class map defined by `(A.boundariesInCycles n).mkQ`. -/
 def classMap (n) : A.Z n →ₗ[R] A.H n := (A.boundariesInCycles n).mkQ
+/-- The value of `A.classMap n ⟨x, hx⟩`. -/
 def cl {n} (x) (hx : x ∈ A.Z n) : A.H n := A.classMap n ⟨x, hx⟩
 lemma exists_representative (n) (x : A.H n) : ∃ c h, A.cl c h = x := by
  obtain ⟨⟨c, h⟩, rfl⟩ := (A.boundariesInCycles n).mkQ_surjective x; exact ⟨c, h, rfl⟩

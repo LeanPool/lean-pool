@@ -105,6 +105,7 @@ lemma quasi_tr (h : f.IsQuasiIso) (a : (mapSubcomplex w).IsQuasiIso) :
     (quotientChainMap w).IsQuasiIso :=
     A.shortExact.quasiIso_right F.shortExact (first w) (quotient_commutes w) a h
 end
+/-- Extend defined by `quotientChainMap (f := ChainMap.id C) (fun n => h n)`. -/
 def extend (h : A ≤ B) : ChainMap A.quotientComplex B.quotientComplex :=
     quotientChainMap (f := ChainMap.id C) (fun n => h n)
 lemma extend_quotient {n : ℕ} (h : A ≤ B) (x) : (extend h).f n

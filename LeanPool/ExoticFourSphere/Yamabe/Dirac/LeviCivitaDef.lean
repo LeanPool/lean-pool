@@ -63,6 +63,7 @@ variable (σ : E →L[ℝ] S →L[ℝ] T) (ς : E →L[ℝ] T →L[ℝ] S)
     (E →L[ℝ] V) →L[ℝ] (E →L[ℝ] S) →L[ℝ] S :=
   compL ℝ _ _ S (contractTwo σ ς) ∘L (w.precompR E).precompL E
 
+/-- Abbreviation for `Dirac.curvatureTerm r.σ r.ς (V := Lie K) r.ρ.dLie`. -/
 abbrev CliffordAction.curvatureTerm [CompleteSpace S] {rot : K →G (E ≃L[ℝ] E)}
     (r : CliffordAction rot S T) :=
   Dirac.curvatureTerm r.σ r.ς (V := Lie K) r.ρ.dLie

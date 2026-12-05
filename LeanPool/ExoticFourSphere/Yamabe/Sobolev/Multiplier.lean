@@ -77,6 +77,7 @@ lemma norm_diagS_le {C : ℝ} (h : ∀ n, |σ n| ≤ C * frequencyWeight (s - t)
 
 end diagS
 
+/-- Shift defined by `weighted.trans weighted.symm`. -/
 def shift (s t : ℝ) : Modes ι E s ≃ₗᵢ[ℝ] Modes ι E t :=
   weighted.trans weighted.symm
 

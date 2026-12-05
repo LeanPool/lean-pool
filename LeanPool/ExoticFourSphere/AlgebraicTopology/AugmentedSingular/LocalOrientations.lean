@@ -66,7 +66,7 @@ lemma open_agreement {p : Ω ⊆ K} {q : U' ⊆ L} (o : IsOpen Ω) (v : IsOpen U
     (singleton_subset_iff.mpr (q w)))).mp e)
   refine mem_of_superset (inter_mem (H.mem_nhds (D (mem_singleton _))) (inter_mem (o.mem_nhds u)
     (v.mem_nhds w))) ?_
-  rintro x ⟨r, i, j⟩; exact ⟨i, j, (primitiveClass_eq_iff ..).mpr (Z.mono (complement_inclusion
+  rintro x ⟨r, i, j⟩; exact ⟨i, j, (primitiveClass_eq_iff ..).mpr (Z.mono (complementInclusion
     (singleton_subset_iff.mpr r)))⟩
 
 -- choose *one* site per point
@@ -135,9 +135,9 @@ lemma union (A : IsCompact K) (B : IsCompact L) (p : LocallyDetectsBoundaries k 
      (singleton_subset_iff.mpr L))).1 ((e x K).symm.trans (w x L))))
  refine ⟨primitiveClass hc, fun x h => ?_⟩
  rcases h with h|h
- · rw [e x h]; exact (primitiveClass_eq_iff .. |>.2 (P.mono (complement_inclusion
+ · rw [e x h]; exact (primitiveClass_eq_iff .. |>.2 (P.mono (complementInclusion
    (singleton_subset_iff.mpr h)))).symm
- rw [w x h]; exact (primitiveClass_eq_iff .. |>.2 (Q.mono (complement_inclusion
+ rw [w x h]; exact (primitiveClass_eq_iff .. |>.2 (Q.mono (complementInclusion
    (singleton_subset_iff.mpr h)))).symm
 
 variable (P' : EuclideanAtlas X n)

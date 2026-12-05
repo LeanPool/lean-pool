@@ -47,6 +47,7 @@ local notation "B" => ℝ × ℝ
 def q (i : Fin 3) (x : B) : ℝ :=
   if i = 0 then x.1 else if i = 1 then x.2 else -x.1 - x.2
 
+/-- The value of `q (i + 1) x - q (i - 1) x`. -/
 def z (i : Fin 3) (x : B) := q (i + 1) x - q (i - 1) x
 
 /-- The dot is `(x.1 * y.1 + x.2 * y.2 + (x.1 + x.2)*(y.1 + y.2))/3`. -/
@@ -56,8 +57,10 @@ def dot (x y : B) : ℝ :=
 /-- The subset of `x` satisfying `dot x x < 1`. -/
 def D : Set B := {x | dot x x < 1}
 
+/-- The value of `1 / √(1 - dot x x)`. -/
 def T (x : B) : ℝ := 1 / √(1 - dot x x)
 
+/-- The value of `T x ^ 2 * dot u v + T x ^ 4 * dot x u * dot x v`. -/
 def g (x u v : B) : ℝ :=
   T x ^ 2 * dot u v + T x ^ 4 * dot x u * dot x v
 
@@ -67,10 +70,14 @@ def det (u v : B) : ℝ := u.1 * v.2 - u.2 * v.1
 /-- Area defined by `T x ^ 3 / √3 * det u v`. -/
 def area (x u v : B) : ℝ := T x ^ 3 / √3 * det u v
 
+/-- The value of `T x * (1 - q i x)`. -/
 def S (i : Fin 3) (x : B) := T x * (1 - q i x)
+/-- The value of `T x * (2 - q i x) / √2`. -/
 def H (i : Fin 3) (x : B) := T x * (2 - q i x) / √2
+/-- The value of `T x * z i x / √6`. -/
 def Y (i : Fin 3) (x : B) := T x * z i x / √6
 
+/-- The value of `4 * arsinh (1 / √2)`. -/
 def C : ℝ := 4 * arsinh (1 / √2)
 
 /-- The to cuff is `(C * S i x, arsinh (-Y i x / √(1 + S i x ^ 2)) / C)`. -/
@@ -97,8 +104,10 @@ def fromCuff (i : Fin 3) (w : B) : B :=
 /-- From seam defined by `-fromCuff i w`. -/
 def fromSeam (i : Fin 3) (w : B) := -fromCuff i w
 
+/-- The value of `√(p^2 + C^2) * sinh (C * (1/4 - t))`. -/
 def bd (p t : ℝ) := √(p^2 + C^2) * sinh (C * (1/4 - t))
 
+/-- Reflect defined by `fromSeam i (-(toSeam i x).1, (toSeam i x).2)`. -/
 def reflect (i : Fin 3) (x : B) :=
   fromSeam i (-(toSeam i x).1, (toSeam i x).2)
 

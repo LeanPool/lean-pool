@@ -98,7 +98,7 @@ omit [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [FiniteDimensional ℝ 
 lemma continuousInjection_halfBlock : ContinuousInjection (halfBlock (E := E) (F := F)) :=
     continuousInjection_halveRadius.prod (ContinuousInjection.identity _)
 
-omit [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] in
+omit [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [FiniteDimensional ℝ E] in
 lemma compactPushout_plug :
     CompactPushout (cylinderSlice (attachingRegion E F) 1) attachingFace faceCollar halfBlock := by
   refine ⟨⟨continuousInjection_slab, continuousInjection_halfBlock,?_⟩,
@@ -140,7 +140,7 @@ lemma boundaryGluing_blocks :
   · exact .inr ⟨((w, u), t), rfl⟩
   · exact .inl ⟨(u, w), rfl⟩
 
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
+omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 lemma compactPushout_reverse :
     CompactPushout (cylinderSlice (attachingRegion F E) 1) beltFace faceCollar (halfBlock ∘
       Prod.swap) :=

@@ -329,8 +329,8 @@ section Products
 variable {G : Type} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 
 /-- Abbreviation for `G →G (T ≃L[ℝ] T)`. -/
-abbrev Rho (G T : Type) [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
-    [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T] :=
+abbrev Rho (G T : Type) [Group G] [TopologicalSpace G] [Space G]
+    [NormedAddCommGroup T] [NormedSpace ℝ T] :=
   G →G (T ≃L[ℝ] T)
 
 /-- The condition `∀ g u, ‖τ g u‖ = ‖u‖`. -/
@@ -356,34 +356,35 @@ variable {ι Q W : Type}
 
 namespace Pair
 
+/-- The value of `SmoothGroupHom.conjGL (SmoothGroupHom.prodGL τ σ) (cle E F).symm`. -/
 def rep : Rho G (Pair E F) :=
   SmoothGroupHom.conjGL (SmoothGroupHom.prodGL τ σ) (cle E F).symm
 
-omit [FiniteDimensional ℝ (Lie G)] in
+omit [FiniteDimensional ℝ (Lie G)] [LieGroup G] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem action (g : G) (x : Pair E F) :
     rep τ σ g x = mk (τ g x.fst) (σ g x.snd) := rfl
 
-omit [FiniteDimensional ℝ (Lie G)] in
+omit [FiniteDimensional ℝ (Lie G)] [LieGroup G] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem fst_inter : Intertwines (rep τ σ) τ (fstL E F) :=
   fun _ _ => rfl
 
-omit [FiniteDimensional ℝ (Lie G)] in
+omit [FiniteDimensional ℝ (Lie G)] [LieGroup G] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem snd_inter : Intertwines (rep τ σ) σ (sndL E F) :=
   fun _ _ => rfl
 
-omit [FiniteDimensional ℝ (Lie G)] in
+omit [FiniteDimensional ℝ (Lie G)] [LieGroup G] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem inl_inter : Intertwines τ (rep τ σ) (inl E F) := by
   intro g u
   simp [action, inl_eq, mk]
 
-omit [FiniteDimensional ℝ (Lie G)] in
+omit [FiniteDimensional ℝ (Lie G)] [LieGroup G] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem inr_inter : Intertwines σ (rep τ σ) (inr E F) := by
   intro g u
   simp [action, inr_eq, mk]
 
 variable {τ σ}
 
-omit [FiniteDimensional ℝ (Lie G)] in
+omit [LieGroup G] [FiniteDimensional ℝ (Lie G)] in
 theorem orth (h : IsOrthogonal τ) (h' : IsOrthogonal σ) : IsOrthogonal (rep τ σ) := by
   intro g x
   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
@@ -391,7 +392,7 @@ theorem orth (h : IsOrthogonal τ) (h' : IsOrthogonal σ) : IsOrthogonal (rep τ
   exact congrArg₂ (· + ·)
     (congrArg (· ^ 2) (h g x.fst)) (congrArg (· ^ 2) (h' g x.snd))
 
-omit [FiniteDimensional ℝ (Lie G)] in
+omit [LieGroup G] [FiniteDimensional ℝ (Lie G)] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 theorem sec {P : Bundle E4 G} {s : Set E4} {f : E4 → Pair E F}
     (h : SmoothSection P τ (fun x => (f x).fst) s)
     (h' : SmoothSection P σ (fun x => (f x).snd) s) :
@@ -413,14 +414,17 @@ end Pair
 
 namespace FourComponents
 
+/--
+The value of `SmoothGroupHom.conjGL (SmoothGroupHom.piGL (fun _ : Fin 4 => τ)) (cle E).symm`.
+-/
 def rep : Rho G (FourComponents E) :=
   SmoothGroupHom.conjGL (SmoothGroupHom.piGL (fun _ : Fin 4 => τ)) (cle E).symm
 
-omit [FiniteDimensional ℝ (Lie G)] in
+omit [FiniteDimensional ℝ (Lie G)] [LieGroup G] [FiniteDimensional ℝ E] in
 theorem action_apply (g : G) (x : FourComponents E) (j : Fin 4) :
     rep τ g x j = τ g (x j) := rfl
 
-omit [FiniteDimensional ℝ (Lie G)] in
+omit [FiniteDimensional ℝ (Lie G)] [LieGroup G] [FiniteDimensional ℝ E] in
 theorem single_inter (j : Fin 4) :
     Intertwines τ (rep τ) (single E j) := by
   intro g x
@@ -430,14 +434,14 @@ theorem single_inter (j : Fin 4) :
 
 variable {τ}
 
-omit [FiniteDimensional ℝ (Lie G)] in
+omit [LieGroup G] [FiniteDimensional ℝ (Lie G)] in
 theorem orth (h : IsOrthogonal τ) : IsOrthogonal (rep τ) := by
   intro g u
   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
   rw [norm_sq, norm_sq]
   exact Finset.sum_congr rfl fun j _ => congrArg (· ^ 2) (h g (u j))
 
-omit [FiniteDimensional ℝ (Lie G)] in
+omit [LieGroup G] [FiniteDimensional ℝ (Lie G)] [FiniteDimensional ℝ E] in
 theorem sec {P : Bundle E4 G} {s : Set E4} {f : E4 → FourComponents E}
     (h : ∀ j, SmoothSection P τ (fun x => f x j) s) :
     SmoothSection P (rep τ) f s := by
@@ -497,6 +501,7 @@ variable {ι G Q : Type} [Group G] [TopologicalSpace G] [Space G] [LieGroup G]
 
 variable {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T]
 
+/-- Block rep defined by `FourComponents.rep (Pair.rep ρ (Lie.Ad G))`. -/
 def blockRep (ρ : Rho G Q) : Rho G (FourComponents (Pair Q (Lie G))) :=
   FourComponents.rep (Pair.rep ρ (Lie.Ad G))
 
@@ -516,6 +521,7 @@ def X (j : Fin 4) (i : ι) (x : E4) : E4 :=
 def δ (τ : Rho G T) (j : Fin 4) (u : ι → E4 → T) (i : ι) (x : E4) : T :=
   covariantDeriv (s.P i) (s.A i) τ (s.X j i x) (u i) x
 
+/-- The value of `s.δ s.ρ j s.q`. -/
 def ν (j : Fin 4) : ι → E4 → Q := s.δ s.ρ j s.q
 
 /-- Curvature in the moving frame (`curvatureComponents` is in fixed coordinates). -/
@@ -525,6 +531,7 @@ def F (j k : Fin 4) (i : ι) (x : E4) : Lie G :=
 /-- First column of curvature data we use: temporal-spatial components. -/
 abbrev b (j : Fin 4) := s.F 0 j
 
+/-- The value of `FourComponents.mk (fun j => Pair.mk (s.ν j i x) (s.b j i x))`. -/
 def w (i : ι) (x : E4) : FourComponents (Pair Q (Lie G)) :=
   FourComponents.mk (fun j => Pair.mk (s.ν j i x) (s.b j i x))
 
@@ -598,7 +605,7 @@ theorem F_sec (h : s.SmoothAtSlice i) (j k : Fin 4) :
     SmoothSection (s.P i) (Lie.Ad G) (s.F j k i) s.dom :=
   h.regularConnection.curvature_field_sec (h.frame j) (h.frame k)
 
-omit [HasInnerProduct (Lie G)] in
+omit [HasInnerProduct (Lie G)] [FiniteDimensional ℝ (Lie G)] in
 theorem w_sec (h : s.SmoothAtSlice i) :
     SmoothSection (s.P i) s.σ (s.w i) s.dom :=
   FourComponents.sec fun j => Pair.sec (h.ν_sec j) (h.F_sec 0 j)
@@ -932,7 +939,7 @@ open scoped ENNReal RealInnerProductSpace
 @[expose] def curvSmall (ρ : Rho G Q) : ℝ :=
   hardySmall / (1 + ‖(blockRep ρ).dLie‖)
 
-omit [HasInnerProduct (Lie G)] in
+omit [HasInnerProduct (Lie G)] [FiniteDimensional ℝ (Lie G)] in
 theorem curvSmall_pos (ρ : Rho G Q) : 0 < curvSmall ρ :=
   div_pos hardySmall_pos (by positivity)
 

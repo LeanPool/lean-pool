@@ -29,6 +29,7 @@ def referenceConnection (t : TorusAngles) : DiskBundle → TangentFiber DiskBund
     ContinuousLinearMap.fst ℝ ℝ ℝ ∘L ContinuousLinearMap.snd ℝ _ _
   fun _ => da.smulRight ((-(2 * Real.pi)) • TorusAngles.lie t)
 
+/-- Reference configuration defined by `Configuration.pair (referenceConnection t) 0`. -/
 def referenceConfiguration (t : TorusAngles) : Configuration DiskBundle :=
   Configuration.pair (referenceConnection t) 0
 

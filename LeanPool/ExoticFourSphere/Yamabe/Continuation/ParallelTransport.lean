@@ -38,6 +38,7 @@ variable
 
 local notation "J" => Set.Icc (0 : ℝ) 1
 
+/-- Transport values defined by `v transport T p := P.parallelTransport A (T.chartSegment p)`. -/
 def transportValues (P : Bundle X G) (A : Connection X G) (v : X → V) : TransportValues X G V where
   vertex := v
   transport T p := P.parallelTransport A (T.chartSegment p)

@@ -28,6 +28,7 @@ private theorem exp_strict :
     HasStrictFDerivAt exp ((ContinuousLinearEquiv.refl ℝ A : A ≃L[ℝ] A) : A →L[ℝ] A) 0 :=
   hasStrictFDerivAt_exp_zero
 
+/-- The value of `HasStrictFDerivAt.localInverse exp _ 0 exp_strict`. -/
 public def log : A → A :=
   HasStrictFDerivAt.localInverse exp _ 0 exp_strict
 

@@ -251,6 +251,7 @@ def band (n : ℤ) (b : Bool) : Set ℝ :=
 /-- Deterministic choice of band; ties go to the front. -/
 def cell (t : ℝ) : ℤ := ⌊t + 1/4⌋
 
+/-- The value of `decide ((cell t : ℝ) + 1/4 < t)`. -/
 def page (t : ℝ) : Bool :=
   decide ((cell t : ℝ) + 1/4 < t)
 
@@ -313,9 +314,11 @@ theorem period_trivial {r : Fin 3 → G} (h : ∀ i, period r i = 1) (h2 : r 2 =
 
 variable (r : Fin 3 → G) (i : Fin 3)
 
+/-- Factor defined by `period r i ^ n * (if b then r (i + 1) else 1)`. -/
 def factor (n : ℤ) (b : Bool) : G :=
   period r i ^ n * (if b then r (i + 1) else 1)
 
+/-- The value of `factor r i (cell t) (page t) * h (page t)`. -/
 def hat (t : ℝ) (h : Bool → G) : G :=
   factor r i (cell t) (page t) * h (page t)
 
@@ -601,6 +604,7 @@ def r (i : Fin 3) : G :=
   C.sectionMap false false (dotSeamChart i, dotSeamChart 2) / C.sectionMap true false
     (dotSeamChart i, dotSeamChart 2)
 
+/-- The value of `C.swap.r`. -/
 def s : Fin 3 → G := C.swap.r
 
 theorem r_two : C.r 2 = 1 := by
@@ -661,12 +665,17 @@ theorem commute (i j : Fin 3) : Commute (C.r i) (C.s j) := by
 
 /-! ### Cuff frames -/
 
+/-- First section defined by `hat C.r i (raw i x) (fun a => C.sectionMap a b (cuffL i x, y))`. -/
 def firstSection (i : Fin 3) (b : Bool) (x : ℝ × ℝ) (y : Pants) : G :=
   hat C.r i (raw i x) (fun a => C.sectionMap a b (cuffL i x, y))
 
+/-- Second section defined by `hat C.s j (raw j y) (fun b => C.sectionMap a b (x, cuffL j y))`. -/
 def secondSection (j : Fin 3) (a : Bool) (x : Pants) (y : ℝ × ℝ) : G :=
   hat C.s j (raw j y) (fun b => C.sectionMap a b (x, cuffL j y))
 
+/--
+Corner section defined by `hat C.r i (raw i x) (fun a => C.secondSection j a (cuffL i x) y)`.
+-/
 def cornerSection (i j : Fin 3) (x y : ℝ × ℝ) : G :=
   hat C.r i (raw i x) (fun a => C.secondSection j a (cuffL i x) y)
 

@@ -34,6 +34,7 @@ variable {X E : Type}
   [TopologicalSpace X] [Space X] [Model X E]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+/-- Abbreviation for `B.configDifferences.SobolevSections m`. -/
 abbrev ConfigurationSpace (B : Bundle X SpinGaugeGroup) (m : ℕ) :=
     B.configDifferences.SobolevSections m
 

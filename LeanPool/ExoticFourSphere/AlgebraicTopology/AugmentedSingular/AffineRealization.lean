@@ -37,6 +37,7 @@ namespace SimplexInterpolation
 variable (A : SimplexInterpolation X) (B : SimplexInterpolation Y)
 /-- The condition `∀ n (a : Fin n → X) w, f (A.κ a w) = B.κ (f ∘ a) w`. -/
 def Respect (f : X → Y) := ∀ n (a : Fin n → X) w, f (A.κ a w) = B.κ (f ∘ a) w
+/-- Realize defined by `FaceSystem.map (f := fun _ => A.κ) (fun _ i x => A.map_face x i)`. -/
 def realize : (complex k X).Hom (chain k X) := FaceSystem.map (f := fun _ => A.κ) (fun _ i x =>
   A.map_face x i)
 lemma realize_basis (a : Fin n → X) : A.realize.f (Tuple.generator a) =
@@ -122,6 +123,7 @@ lemma interpolate_vertices : (standard n).κ vertex = ContinuousMap.id _ := by
 lemma realize_vertices : (realize (standard n) (k := k)).f (Tuple.generator vertex) = basis
     (ContinuousMap.id _) := by rw [realize_basis, interpolate_vertices]
 -- an associative mixture respects all simplex combinations. Examples below
+/-- The condition `∀ n (a : Fin n → X), Respect (standard n) A (A.κ a)`. -/
 abbrev Associative (A : SimplexInterpolation X) := ∀ n (a : Fin n → X),
   Respect (standard n) A (A.κ a)
 lemma associative_convex {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] {U : Set E}
@@ -134,6 +136,7 @@ lemma associative_convex {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
  apply Subtype.ext; change linearCombination a (linearCombination b w.1)
    = linearCombination c w.1; rw [q]; rfl
 lemma associative_standard : Associative (standard n) := associative_convex _
+/-- Cylinder defined by `ofConvex (convex_Icc (𝕜 := ℝ) 0 1)`. -/
 def cylinder : SimplexInterpolation unitInterval := ofConvex (convex_Icc (𝕜 := ℝ) 0 1)
 lemma respects_lift (f : Fin m → Fin n) : Respect (standard m) (standard n) (lift f) := by
   suffices e : lift f = (standard n).κ (vertex ∘ f) by rw [e]; apply associative_standard

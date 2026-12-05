@@ -46,6 +46,7 @@ lemma class_eq_iff {u v : BasedSimplex x n} : toClass u = toClass v ↔ u.act.Ho
     (boundary n) := Quotient.eq
 -- existence of filler for exact representatives.For array n+1.H
 local notation "N" => Fin (n+2)
+/-- The condition `∃ a : SingularSimplex X (n + 1),∀ i, a.comp (facet i) = (v i).act`. -/
 def ExtendsToSimplex (v : N → BasedSimplex x n) :=
     ∃ a : SingularSimplex X (n + 1),∀ i, a.comp (facet i) = (v i).act
 lemma panel_motion {v w : N → BasedSimplex x n} (p : ExtendsToSimplex v)

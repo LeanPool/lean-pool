@@ -21,6 +21,7 @@ namespace DifferentialTopology
 
 variable {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
+/-- Local homeo at defined by `∃e:OpenPartialHomeomorph X Y,x∈e.source ∧ f=ᶠ[𝓝 x] e`. -/
 def LocalHomeoAt (f : X → Y) (x : X) :=
  ∃e:OpenPartialHomeomorph X Y,x∈e.source ∧ f=ᶠ[𝓝 x] e
 

@@ -31,8 +31,10 @@ open Manifolds
 /-- Pform defined by `p 0 • dp₀ + p 1 • dp₁`. -/
 def pform (p : Vec) : Alternating CornerTangent ℝ 1 := p 0 • dp₀ + p 1 • dp₁
 
+/-- The value of `complexPair (pform (d.1 0)) dt₀`. -/
 def MetricCoefficients.z0 (d : MetricCoefficients) : Alternating CornerTangent ℂ 1 :=
     complexPair (pform (d.1 0)) dt₀
+/-- The value of `complexPair (pform (d.1 1)) dt₁`. -/
 def MetricCoefficients.z1 (d : MetricCoefficients) : Alternating CornerTangent ℂ 1 :=
     complexPair (pform (d.1 1)) dt₁
 
@@ -49,6 +51,7 @@ def MetricCoefficients.nPiece (d : MetricCoefficients) (a b : Vec)
   : Alternating CornerTangent ℂ 3 :=
   (pform a ⋏ᵣ (d.firstForm ⋏ᵢ d.secondForm)) + d.curlPiece b
 
+/-- Slope vec defined by `grad2 (fun p => (f p).logWeight)`. -/
 def slopeVec (f : Vec → MetricCoefficients) : Vec → Vec :=
   grad2 (fun p => (f p).logWeight)
 

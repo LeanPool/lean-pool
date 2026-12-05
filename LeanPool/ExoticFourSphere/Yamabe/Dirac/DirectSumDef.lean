@@ -95,6 +95,9 @@ def CliffordAction.prod (a : CliffordAction r S₁ T₁) (b : CliffordAction r S
   adj := a.adj.prod b.adj
   cliff := a.cliff.prod b.cliff
 
+/--
+Product given by `a.toCliffordAction.prod b.toCliffordAction cliff' := a.cliff'.prod b.cliff'`.
+-/
 @[implicit_reducible]
 def CliffordPair.prod (a : CliffordPair r S₁ T₁) (b : CliffordPair r S₂ T₂) :
     CliffordPair r (S₁ × S₂) (T₁ × T₂) where

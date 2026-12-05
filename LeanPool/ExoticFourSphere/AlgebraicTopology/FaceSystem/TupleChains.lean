@@ -46,6 +46,7 @@ lemma boundary_basis (x : Fin (n + 1) → X) : (complex k X).d (generator x) =�
 lemma ext_tupleMap {f g : (complex k X).M n →ₗ[k] W}
     (h : ∀ x : Fin n→ X, f (generator x)=g (generator x)) : f = g := ext_chainMap h
 
+/-- The value of `FaceSystem.map (f := fun _ a => f ∘ a) (fun _ _ _ => rfl)`. -/
 def push (f : X → Y) : (complex k X).Hom (complex k Y) := FaceSystem.map (f := fun _ a =>
   f ∘ a) (fun _ _ _ => rfl)
 @[simp] lemma push_axis (f : X → Y) (a : Fin n → X) : (push (k := k) f).f (generator a)

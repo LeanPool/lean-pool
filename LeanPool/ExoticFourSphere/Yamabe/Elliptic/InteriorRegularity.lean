@@ -160,7 +160,7 @@ include hD hP hQ
 
 include F in
 omit hQ in
-lemma via_triv [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y]
+lemma via_triv [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace Y]
     [CompactSpace Y] [Boundaryless Y]
     {x : X} {φ : X → Y} {ψ : Y → X} {c : ℝ}
     {D' : (Y → V) → Y → W} {σ' : Y → (F →L[ℝ] ℝ) → V → W}

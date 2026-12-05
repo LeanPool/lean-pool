@@ -45,6 +45,7 @@ theorem compress_mem (x : E) : compress a d x ∈ ball (0 : E) d := mem_ball_zer
 def targetBall := ball (0 : E) d
 /-- Inverse factor defined by `max 1 ((d-a)/(d-‖y‖))`. -/
 def inverseFactor (y : E) := max 1 ((d - a)/(d-‖y‖))
+/-- Expand defined by `@inverseFactor E _ a d y.val • y.val`. -/
 def expand (y : (targetBall (E := E) (d := d) : Set E)) := @inverseFactor E _ a d y.val • y.val
 theorem forward_backward (x : E) : expand (a := a)
     (d := d) ⟨compress a d x, compress_mem ha had x⟩ = x := by

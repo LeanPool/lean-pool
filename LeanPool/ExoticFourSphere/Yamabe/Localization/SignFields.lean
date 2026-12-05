@@ -164,6 +164,9 @@ def signal (x : X) (z : Alternating E ℝ 2) :=
 /-- Orbit cutoff defined by `ψ (S.chi x) * S.p.orbitCutoff (S.rep x)`. -/
 def orbitCutoff (x : X) := ψ (S.chi x) * S.p.orbitCutoff (S.rep x)
 
+/--
+Bounds defined by `Estimates S.p z (S.chi x) (S.reg x) (S.dist x) (S.kineticDensity x) C ρ L`.
+-/
 def Bounds (C ρ L : ℝ) (x : X) (z : V) :=
   Estimates S.p z (S.chi x) (S.reg x) (S.dist x) (S.kineticDensity x) C ρ L
 

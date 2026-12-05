@@ -66,6 +66,7 @@ def closedBallImage : Set X := T.back '' Metric.closedBall T.a T.r
 /-- Open testing ball. -/
 def openBallImage : Set X := T.back '' Metric.ball T.a T.r
 
+/-- Chart segment defined by `T.back (AffineMap.lineMap (T.coord p.1) (T.coord p.2) t)`. -/
 def chartSegment (p : X × X) (t : ℝ) : X :=
   T.back (AffineMap.lineMap (T.coord p.1) (T.coord p.2) t)
 

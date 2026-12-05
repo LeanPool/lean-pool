@@ -188,6 +188,10 @@ def outerTube := rightEdge ×ⁿ rightEdge ×ⁿ squareBoundary
 /-- Outer tube boundary defined by `seam ×ⁿ squareBoundary`. -/
 def outerTubeBoundary := seam ×ⁿ squareBoundary
 
+/--
+First tube boundary defined by
+`firstTube U \ (U ×ⁿ (leftEdge\leftVertices) ×ⁿ (bottomEdge\bottomVertices))`.
+-/
 def firstTubeBoundary (U) :=
     firstTube U \ (U ×ⁿ (leftEdge\leftVertices) ×ⁿ (bottomEdge\bottomVertices))
 /--
@@ -266,6 +270,9 @@ def Holes : EncodedSet planeTriple :=
       squareBoundary) ∪ (secondTube squareBoundary \ secondTubeBoundary squareBoundary)
 /-- Outside defined by `tripleTorus \ Holes`. -/
 def Outside : EncodedSet planeTriple := tripleTorus \ Holes
+/--
+Filled complement defined by `Outside ∪ firstTubeBoundary square ∪ secondTubeBoundary square`.
+-/
 def filledComplement : EncodedSet planeTriple :=
     Outside ∪ firstTubeBoundary square ∪ secondTubeBoundary square
 

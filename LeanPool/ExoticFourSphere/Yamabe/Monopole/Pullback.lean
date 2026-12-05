@@ -27,6 +27,7 @@ variable {X : Type} [TopologicalSpace X] [Space X]
 def Monopole.Configuration.pullW (f : X → Y) (z : Configuration Y) (s : Set X) : Configuration X :=
   Configuration.pair (Connection.pullWithin f s z.A) (z.v ∘ f)
 
+/-- Abbreviation for `Configuration.pullW f z Set.univ`. -/
 abbrev Monopole.Configuration.pull (f : X → Y) (z : Configuration Y) : Configuration X :=
   Configuration.pullW f z Set.univ
 

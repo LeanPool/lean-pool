@@ -127,6 +127,7 @@ namespace Yamabe.Surgery.ToricCorner.Shear
 /-- Dev defined by `p 1 + A * p 0`. -/
 @[expose] public def dev (A : ℝ) (p : Vec) : ℝ := p 1 + A * p 0
 
+/-- Cutoff defined by `Real.smoothTransition (2 - ρ * p 1)`. -/
 @[expose] public def cutoff (ρ : ℝ) (p : Vec) : ℝ :=
   Real.smoothTransition (2 - ρ * p 1)
 

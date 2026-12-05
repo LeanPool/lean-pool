@@ -40,12 +40,15 @@ namespace Shear
 /-! An extended formula allowing a real shear amount `A`.
 Used to normalize bounds in a singular aspect ratio limit. -/
 
+/-- The value of `p 1 + A * shearShift s (p 0)`. -/
 @[expose] def disp (A s : ℝ) (p : Vec) : ℝ :=
   p 1 + A * shearShift s (p 0)
 
+/-- Slope defined by `A * deriv wave (p 0 / s)`. -/
 @[expose] def slope (A s : ℝ) (p : Vec) : ℝ :=
   A * deriv wave (p 0 / s)
 
+/-- Accel defined by `A * deriv (deriv wave) (p 0 / s) / s`. -/
 @[expose] def accel (A s : ℝ) (p : Vec) : ℝ :=
   A * deriv (deriv wave) (p 0 / s) / s
 

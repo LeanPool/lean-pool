@@ -59,6 +59,7 @@ structure LocalFrame (w : P → X → SurfaceCalibration E)
 def RegularAt (w : P → X → SurfaceCalibration E) (p : P) (x : X) : Prop :=
   ∃ e a, LocalFrame w e a p x
 
+/-- Pull field defined by `pull (diff g x) (w (g x))`. -/
 def pullField (g : X → Y) (w : Y → SurfaceCalibration F) (x : X) : SurfaceCalibration E :=
   pull (diff g x) (w (g x))
 

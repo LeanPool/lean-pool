@@ -45,6 +45,7 @@ def vertical {X : Type} (B₁ B₂ : Bundle X SpinGaugeGroup) (u : X → SpinGau
     Restriction B₁ B₂ :=
   ⟨id, u⟩
 
+/-- The value of `vertical B B 1`. -/
 def id {X : Type} (B : Bundle X SpinGaugeGroup) : Restriction B B :=
   vertical B B 1
 

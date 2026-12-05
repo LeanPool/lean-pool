@@ -37,6 +37,7 @@ open scoped ContDiff
 /-- First variable is the shape coordinate, second the momentum. -/
 abbrev Profile₂ := ℝ → ℝ → ℝ
 
+/-- The value of `deriv (U · p) d`. -/
 def dq (U : Profile₂) (d p : ℝ) : ℝ :=
   deriv (U · p) d
 
@@ -314,6 +315,7 @@ end Blend
 private def dial : ContDiffBump (0.25 : ℝ) :=
   ⟨0.06, 0.1, by norm_num, by norm_num⟩
 
+/-- Fraction defined by `-Real.log x / (S * R)`. -/
 @[expose] def fraction (S R x : ℝ) : ℝ :=
   -Real.log x / (S * R)
 

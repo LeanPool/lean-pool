@@ -35,7 +35,9 @@ variable {X : Type} [TopologicalSpace X] [Space X] [Model X Plane]
 variable (w : X → Alternating Plane ℝ 2) (a : X → UnitAddCircle)
 variable (data : X → SurfaceCalibration Plane) (s : ℝ) (f : ℝ → ℝ) (z : Collar X)
 
+/-- The value of `Cyl.dp.pull (.fst ℝ _ _)`. -/
 def dp : Alternating Four ℝ 1 := Cyl.dp.pull (.fst ℝ _ _)
+/-- The value of `Cyl.dt.pull (.fst ℝ _ _)`. -/
 def dt : Alternating Four ℝ 1 := Cyl.dt.pull (.fst ℝ _ _)
 /-- D a defined by `Alternating.of1 (da a z)`. -/
 def dA : Alternating Four ℝ 1 := Alternating.of1 (da a z)
@@ -65,9 +67,11 @@ def normal : SurfaceCalibration Four :=
   SurfaceCalibration.ofFrame (frame a s f z) (pinchedCollar s z.1.1).weight
     ((pinchedCollar s z.1.1).logDerivative.pull (proj a f z)) (torsion a s f z)
 
+/-- Across defined by `SurfaceCalibration.pullField (drift w a f) data z`. -/
 def across : SurfaceCalibration Four :=
   SurfaceCalibration.pullField (drift w a f) data z
 
+/-- Patch defined by `SurfaceCalibration.pair (normal a s f z) (across w a data f z)`. -/
 def patch : SignedCalibration Four :=
   SurfaceCalibration.pair (normal a s f z) (across w a data f z)
 

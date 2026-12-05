@@ -352,6 +352,7 @@ The end pre is `(w 0, ![(w 1 : UnitAddCircle), (w 2 : UnitAddCircle), (w 3 : Uni
 def endPre (w : E4) : ℝ × Tor3 :=
   (w 0, ![(w 1 : UnitAddCircle), (w 2 : UnitAddCircle), (w 3 : UnitAddCircle)])
 
+/-- End cover defined by `DiskBundle.ann p ∘ endPre`. -/
 def endCover (p : Slope) : E4 → DiskBundle :=
   DiskBundle.ann p ∘ endPre
 
@@ -551,6 +552,7 @@ open Filter Set Topology
 open Manifolds TorusCap
 open scoped Yamabe.NormedInstances
 
+/-- Slice defined by `DiskBundle.ann p ∘ Prod.mk r`. -/
 def slice (p : Slope) (r : ℝ) : Tor3 → DiskBundle :=
   DiskBundle.ann p ∘ Prod.mk r
 

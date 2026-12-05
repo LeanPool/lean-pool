@@ -29,13 +29,13 @@ variable {X Y E : Type}
 variable {U : Set Y}
 
 omit [SmoothRetract X] in
-lemma HomotopicOn.single {x:X}{A:E→L[ℝ] E}(m:A.IsInvertible)(s:detSign A = 1) :
-    HomotopicOn (1:X→E→L[ℝ] E) (fun _=>A) {x} (isomorphismLocus E E):=
+lemma HomotopicOn.single {x : X} {A : E →L[ℝ] E} (m : A.IsInvertible) (s : detSign A = 1) :
+    HomotopicOn (1 : X → E →L[ℝ] E) (fun _ => A) {x} (isomorphismLocus E E) :=
  detSign_homotopicOn (iso_one _) m (s.trans (detSign_one E).symm)
 
 lemma pointed {f g : E → Y}
     (a : LocalDiffeoAt f 0) (b : LocalDiffeoAt g 0) (e : f 0 = g 0)
-    (s:detSign (inverseDifferential f 0 ∘L differential g 0)=1)(u:U∈𝓝 (f 0)):
+    (s : detSign (inverseDifferential f 0 ∘L differential g 0) = 1) (u : U ∈ 𝓝 (f 0)) :
     AmbientIsotopicOn f g {0} U ∅ := by
  let := discreteRetract Unit
  let c (_ : Unit) := f 0
@@ -45,7 +45,6 @@ lemma pointed {f g : E → Y}
        Filter.Eventually.of_forall fun _ => e⟩
  have i := h f a rfl
  have j := h g b e.symm
-
  have p:frameTransition (g∘Prod.snd) (f∘Prod.snd) ()=inverseDifferential f 0 ∘L differential g 0:=by
    apply ContinuousLinearMap.ext; intro v
    rw[frameTransition_eq, normalCoordinate_eq, d.localDiffeoAt.inv_comp a, d.inverseDifferential_eq]
@@ -72,15 +71,14 @@ lemma centered_chart (x : X) (e : localDim x = finrank ℝ E) :
      (by simpa using h.flip),?_⟩
  simp [h.leftInverse_apply]
 
-lemma IsAmbientIsotopyEnd.orientationSign_eq_one (b:Orientation Y E)
-    {e:Y≃ₜ Y}(a:IsAmbientIsotopyEnd e U)(x:Y):
+lemma IsAmbientIsotopyEnd.orientationSign_eq_one (b : Orientation Y E)
+    {e : Y ≃ₜ Y} (a : IsAmbientIsotopyEnd e U)(x:Y):
     orientationSign b b (⇑e) x = 1 := by
  obtain ⟨p, m, u, r, _⟩ := a
  let t (s : ℝ) := orientationSign b b (fun y => p (s, y)) x
  have d(s:ℝ): t =ᶠ[𝓝 s] fun _=>t s:=
     (continuousAt_id.prodMk (continuousAt_const (y := x))).eventually (orientationSign_track b b
       (m.localDiffeoAt (s, x)))
-
  have h := isPreconnected_Icc.induction₂' (fun s r => t s = t r)
     (fun s _ => ((d s).mono fun _ e => ⟨e.symm, e⟩).filter_mono nhdsWithin_le_nhds)
     (fun _ _ _ _ _ _ => Eq.trans) one_mem_timeInterval zero_mem_timeInterval
@@ -96,7 +94,8 @@ variable {x : X} {f g : X → Y}
 lemma pointed_chart
     {L : E → X} (o : LocalDiffeoAt L 0) (l : L 0 = x)
     (a : LocalDiffeoAt f x) (b : LocalDiffeoAt g x) (e : f x = g x)
-    (s:detSign (inverseDifferential (f∘ L) 0 ∘L differential (g∘ L) 0)=1) (u:U∈𝓝 (f x)):
+    (s : detSign (inverseDifferential (f ∘ L) 0 ∘L differential (g ∘ L) 0) = 1)
+    (u : U ∈ 𝓝 (f x)) :
     AmbientIsotopicOn f g {x} U ∅ := by
  obtain ⟨m, p, t, d⟩ := pointed (o.join (l.symm ▸ a)) (o.join (l.symm ▸ b))
       (by simpa [l] using e) s (by simpa [l] using u)
@@ -124,7 +123,7 @@ lemma point_orientationSign
 
 omit [SmoothRetract X] in
 lemma IsAmbientIsotopyEnd.orbit
-    {M:Y≃ₜ Y}(h:IsAmbientIsotopyEnd M U)(f:X→Y)(K:Set X):
+    {M : Y ≃ₜ Y} (h : IsAmbientIsotopyEnd M U) (f : X → Y) (K : Set X) :
     AmbientIsotopicOn f (M ∘ f) K U ∅ :=
  ⟨M, h, fun _ i => i.elim, Filter.EventuallyEq.rfl⟩
 

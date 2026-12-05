@@ -103,6 +103,7 @@ def circleG : Circle →G CoveringGaugeGroup := ⟨circle, smooth_circle⟩
 @[no_expose] def ex (x : GaugeAlgebra) : CoveringGaugeGroup :=
   mk (fun i => Lie.exp Sp1 (GaugeAlgebra.pr i x)) (Lie.exp Circle (GaugeAlgebra.last x))
 
+/-- The value of `GaugeAlgebra.mk (fun i => Lie.log Sp1 (pr i g)) (Lie.log Circle (last g))`. -/
 @[no_expose] def lg (g : CoveringGaugeGroup) : GaugeAlgebra :=
   GaugeAlgebra.mk (fun i => Lie.log Sp1 (pr i g)) (Lie.log Circle (last g))
 

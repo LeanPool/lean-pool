@@ -30,6 +30,7 @@ open Set Filter Topology Manifolds CornerCoord BlockPoint
 
 namespace ExceptionalCoordinates
 
+/-- Abbreviation for `blockMap ∘ sectorMap (Sector.first 4)`. -/
 abbrev f : CornerCoord → blockManifold :=
   blockMap ∘ sectorMap (Sector.first 4)
 

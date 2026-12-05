@@ -66,7 +66,7 @@ theorem toric_first (hf : ToricCorner.SectorConditions C S R ε δ f)
     (hz : z ∈ quad)
     (hy : 0 < z.2.1)
     (hamt : a.x.seam.amt = 0)
-    (edge : δ ≤ z.2.1 ∨ (a.x.pace = .special ∧ thin R (0.55*S) ≤ z.2.1)) :
+    (edge : δ ≤ z.2.1 ∨ (a.x.pace = .special ∧ thin R (0.55 * S) ≤ z.2.1)) :
     Same z (toric f a)
       (fun _ y => SurfaceCalibration.prod (pinchedCollar (a.x.pace.base S R) y.1.1) (cusp
         y.2.1)) := by
@@ -78,7 +78,7 @@ theorem toric_first (hf : ToricCorner.SectorConditions C S R ε δ f)
 theorem toric_second (hf : ToricCorner.SectorConditions C S R ε δ f) (s : Sector)
     (hz : z ∈ quad)
     (hx : 0 < z.1.1)
-    (edge : δ ≤ z.1.1 ∨ (s.prev.ray.pace = .special ∧ thin R (0.55*S) ≤ z.1.1)) :
+    (edge : δ ≤ z.1.1 ∨ (s.prev.ray.pace = .special ∧ thin R (0.55 * S) ≤ z.1.1)) :
     Same z (toric f s.toricLabel)
       (fun _ y => SurfaceCalibration.prod (cusp y.1.1) (pinchedCollar (s.prev.ray.pace.base S R)
         y.2.1)) := by

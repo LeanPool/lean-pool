@@ -22,6 +22,7 @@ open Set Function Filter Topology TopologicalSpace
 noncomputable section
 namespace DifferentialTopology.Handles
 
+/-- Abbreviation for `handleBlock P Q × timeParameter`. -/
 abbrev thickenedBlock (P Q : Type) [NormedAddCommGroup P] [NormedAddCommGroup Q] :=
   handleBlock P Q × timeParameter
 

@@ -91,8 +91,10 @@ def SmoothAt.tangentMap (a : SmoothAt f x) : tangentSpace x →ₗ[ℝ] tangentS
 @[simp] lemma tangentMap_apply (a : SmoothAt f x) (v : tangentSpace x) :
     (a.tangentMap v).val = differential f x v.val := rfl
 
+/-- The condition `∀ w ∈ tangentSpace (f x), ∃ v, differential f x v = w`. -/
 def SurjectiveDifferential (f : X → Y) (x : X) :=
     ∀ w ∈ tangentSpace (f x), ∃ v, differential f x v = w
+/-- The condition `∀ v ∈ tangentSpace x, differential f x v = 0 → v = 0`. -/
 def InjectiveDifferential (f : X → Y) (x : X) := ∀ v ∈ tangentSpace x, differential f x v = 0 →
   v = 0
 

@@ -130,10 +130,17 @@ namespace DifferentialTopology
 variable {E : Type}
  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+/--
+Operator topology defined by `inferInstance attribute [local instance high] operatorTopology`.
+-/
 @[reducible] def operatorTopology (G : Type) [NormedAddCommGroup G] : TopologicalSpace G :=
   inferInstance
 attribute [local instance high] operatorTopology
 
+/--
+Operator add comm group defined by
+`inferInstance attribute [local instance high] operatorAddCommGroup`.
+-/
 @[reducible] def operatorAddCommGroup (G : Type) [NormedAddCommGroup G] : AddCommMonoid G :=
   inferInstance
 attribute [local instance high] operatorAddCommGroup
@@ -142,6 +149,7 @@ attribute [local instance high] operatorAddCommGroup
   := inferInstance
 attribute [local instance high] operatorModule
 
+/-- Abbreviation for `E →L[ℝ] E →L[ℝ] ℝ`. -/
 abbrev BilinearForm (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
  E →L[ℝ] E →L[ℝ] ℝ
 

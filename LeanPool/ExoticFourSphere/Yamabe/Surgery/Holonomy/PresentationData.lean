@@ -43,12 +43,15 @@ def strip : Set (ℝ × ℝ) := {x | x.1 ∈ Ico 0 Klein.width}
 /-- Front defined by `Pants.core ∩ side false`. -/
 def front : Set Pants := Pants.core ∩ side false
 
+/-- Corner map defined by `blockMap (BlockPoint.sectorMap s ((x.1.1, x.1.2), x.2.1, x.2.2))`. -/
 def cornerMap (s : Sector) (x : (ℝ × ℝ) × ℝ × ℝ) : blockManifold :=
   blockMap (BlockPoint.sectorMap s ((x.1.1, x.1.2), x.2.1, x.2.2))
 
+/-- First collar map defined by `blockMap (BlockPoint.firstMap e ((x.1.1, x.1.2), x.2))`. -/
 def firstCollarMap (e : Seam) (x : (ℝ × ℝ) × Pants) : blockManifold :=
   blockMap (BlockPoint.firstMap e ((x.1.1, x.1.2), x.2))
 
+/-- Second collar map defined by `blockMap (BlockPoint.secondMap e ((x.2.1, x.2.2), x.1))`. -/
 def secondCollarMap (e : Seam) (x : Pants × (ℝ × ℝ)) : blockManifold :=
   blockMap (BlockPoint.secondMap e ((x.2.1, x.2.2), x.1))
 

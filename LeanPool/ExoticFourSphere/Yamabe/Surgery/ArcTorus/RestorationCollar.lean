@@ -452,7 +452,7 @@ theorem bound (hz : z ∈ zone S R) :
 
 omit pace in
 private theorem axis {p a b : ℝ} (hp : |p| ≤ 1)
-    (ha : p^2 * a ≤ K) (hb : b ≤ K) (hk : 0 ≤ K)
+    (ha : p ^ 2 * a ≤ K) (hb : b ≤ K) (hk : 0 ≤ K)
     (v : ℝ × ℝ) :
     p^2 * (a * v.1^2 + b * v.2^2) ≤ (2*K) * ‖v‖^2 := by
   have hb' : p^2 * b ≤ K :=
@@ -521,7 +521,7 @@ private theorem size_bound {d} (hd : logCutoff ≤ d) : Blend.size d ≤ convert
 private theorem thin_size : thin R 1 = Blend.size R := by simp [thin, Blend.size]
 
 private theorem same_outer {s p : ℝ} (hs : s ≤ convertWidth)
-    (hp : 2*convertWidth ≤ |p|) :
+    (hp : 2 * convertWidth ≤ |p|) :
     Converted.U s p = hyperU Klein.C p ∧ Converted.V s p = hyperV Klein.C p :=
   ⟨Converted.U_hyper hs hp, Converted.V_hyper hs hp⟩
 

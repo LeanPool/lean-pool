@@ -86,7 +86,7 @@ lemma detects_boundaries (D : HasLocalOrientationModule k X m) (e : IsCompact K)
    obtain ⟨U, A, B, C⟩ := relativeBoundary_on_nhds (h x x.2)
    obtain ⟨y, r, hr, yx, b⟩ := exists_patch_subset F (p x.2) (A.mem_nhds (B (mem_singleton _)))
    exact ⟨closedBall y r, yx ▸ center_mem_interior F hr, isCompact_closedBall _ _,
-     convex_closedBall _ _, C.mono (complement_inclusion b)⟩
+     convex_closedBall _ _, C.mono (complementInclusion b)⟩
  choose V H IC UX EX using W
  obtain ⟨S, VV⟩ := e.elim_finite_subcover (fun x => interior (f '' V x)) (fun _ =>
    isOpen_interior) (fun x p => mem_iUnion.mpr ⟨(⟨x, p⟩ : K), H _⟩)
@@ -94,15 +94,18 @@ lemma detects_boundaries (D : HasLocalOrientationModule k X m) (e : IsCompact K)
    obtain ⟨i, hi, H⟩ := mem_iUnion₂.mp (VV hx); exact mem_iUnion₂.mpr ⟨i, hi, interior_subset H⟩
  let R (A : Set X) := ∃ V : Set _, A = f '' V ∧ IsCompact V ∧ Convex ℝ V
  refine RelativeBoundary.mono (?_ : (awayFrom k (⋃ i ∈ S, f '' V i)).RelativeBoundary z)
-   (complement_inclusion U)
+   (complementInclusion U)
  refine finite_union_induction D R ?_ ?_ ?_ S (fun i => f '' V i) (fun i _ => ⟨V i, rfl, IC _,
    UX _⟩) z k' ?_
  · rintro K L ⟨A, rfl, C, x⟩ ⟨B, rfl, d, y⟩; exact ⟨A ∩ B, (image_inter F.injective).symm,
    C.inter d, x.inter y⟩
  · rintro K ⟨A, rfl, C, p⟩; exact C.image f.continuous
- · rintro K ⟨V, rfl, C, p⟩; rcases V.eq_empty_or_nonempty with rfl|V; exacts [by rw
-   [image_empty]; exact LocallyDetectsBoundaries.empty, (orientationPatch_image F p C V).above]
- intro x u; obtain ⟨i, hi, v⟩ := mem_iUnion₂.mp u; exact (EX i).mono (complement_inclusion
+ · rintro K ⟨V, rfl, C, p⟩
+   rcases V.eq_empty_or_nonempty with rfl | hV
+   · rw [image_empty]
+     exact LocallyDetectsBoundaries.empty
+   · exact (orientationPatch_image F p C hV).above
+ intro x u; obtain ⟨i, hi, v⟩ := mem_iUnion₂.mp u; exact (EX i).mono (complementInclusion
    (singleton_subset_iff.mpr v))
 end Frame
 open _root_.ExoticFourSphere.AlgebraicTopology.AugmentedSingular.LocalHomology.Frame

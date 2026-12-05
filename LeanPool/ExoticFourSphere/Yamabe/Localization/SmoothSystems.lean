@@ -93,7 +93,6 @@ public theorem RegularFamily.evolve {c : S → HybridGeometry X} {θ : S → Sol
   have ori (s : S) (x : X) :
       ∀ᶠ z in 𝓝 (s, x), o z.2 = (θ z.1).orient z.2 :=
     .of_forall fun z => congrFun (ho z.1).symm _
-
   refine ⟨ord.solder, ?_, ⟨?_, ?_⟩⟩
   · intro s x hx
     refine (ord.alpha s x hx).add (B := fun y j =>

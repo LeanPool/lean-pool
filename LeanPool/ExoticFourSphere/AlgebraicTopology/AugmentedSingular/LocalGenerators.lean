@@ -33,13 +33,15 @@ variable {K L M : Set X} {a : X} {n m : ℕ} {x : ChainGroup k X n}
 abbrev awayFrom (k : Type u) [CommRing k] (K : Set X) := supportedComplex k Kᶜ
 /-- Abbreviation for `(awayFrom k K).quotientComplex`. -/
 abbrev relativeComplex (k : Type u) [CommRing k] (K : Set X) := (awayFrom k K).quotientComplex
-abbrev complement_inclusion (h : K ⊆ L) : ContainedIn (awayFrom k L) (awayFrom k K) :=
+/-- Abbreviation for `contained (compl_subset_compl.mpr h)`. -/
+abbrev complementInclusion (h : K ⊆ L) : ContainedIn (awayFrom k L) (awayFrom k K) :=
     contained (compl_subset_compl.mpr h)
+/-- Abbreviation for `relativeInclusion (complementInclusion h)`. -/
 abbrev restrictionMap (h : K ⊆ L) : Hom (relativeComplex k L) (relativeComplex k K) :=
-    relativeInclusion (complement_inclusion h)
+    relativeInclusion (complementInclusion h)
 theorem restricts (hx : (awayFrom k L).RelativeCycle x) (p : K ⊆ L) :
     (restrictionMap p (k := k)).homologyMap n (relativeClass x hx) = relativeClass x
-    (hx.mono (complement_inclusion p)) := rfl
+    (hx.mono (complementInclusion p)) := rfl
 lemma restrictionMap_congr (p : K ⊆ L) (q : L ⊆ M) : (restrictionMap q (k := k)).compose
     (restrictionMap p) = restrictionMap (p.trans q) := by
  apply Hom.ext; intro n x; obtain ⟨y, rfl⟩ := (awayFrom k M).exists_lift x; rfl
@@ -66,7 +68,7 @@ lemma orientationPatch_convex (K : Set (EuclideanSpaceModel m)) (H : Convex ℝ 
      (Suspension.concentrated_puncture _)) fun i => Suspension.contractible_vanishes
  refine ShortExact.quasiIso_of_ladder (q := (Hom.id (chain k _))) (pair_seq (k :=
    k) Kᶜ) (pair_seq (k := k) (punct x)) (p := AugmentedSingular.mapChains (inclusionOfSubset
-   (complement_subset_puncture a))) ?_ ?_ (L x a) ?_
+   (complementSubsetPuncture a))) ?_ ?_ (L x a) ?_
  · rw [map_comp, comp_inclusionOfSubset]; apply Hom.ext; intro _ _; rfl
  · apply Hom.ext; intro n y; rfl
  exact (Hom.id _).quasiIso_of_bijective (fun _ => ⟨fun _ _ e => e, fun x => ⟨x, rfl⟩⟩)

@@ -111,6 +111,7 @@ theorem mem_interior {z : BlockPoint} :
 the absolute momentum is below `Klein.width`. -/
 abbrev CollarProduct := (ℝ × UnitAddCircle) × Pants
 
+/-- First map defined by `mk e.block (Pants.cuff e.cuff x.1, x.2)`. -/
 def firstMap (e : Seam) (x : CollarProduct) : BlockPoint :=
   mk e.block (Pants.cuff e.cuff x.1, x.2)
 
@@ -118,6 +119,7 @@ def firstMap (e : Seam) (x : CollarProduct) : BlockPoint :=
 def firstGet (e : Seam) (z : BlockPoint) : CollarProduct :=
   (Pants.inverseCollar e.cuff z.coordinates.1, z.coordinates.2)
 
+/-- Second map defined by `mk e.block (x.2, Pants.cuff e.cuff x.1)`. -/
 def secondMap (e : Seam) (x : CollarProduct) : BlockPoint :=
   mk e.block (x.2, Pants.cuff e.cuff x.1)
 
@@ -125,6 +127,7 @@ def secondMap (e : Seam) (x : CollarProduct) : BlockPoint :=
 def secondGet (e : Seam) (z : BlockPoint) : CollarProduct :=
   (Pants.inverseCollar e.cuff z.coordinates.2, z.coordinates.1)
 
+/-- Sector map defined by `mk s.edge.block (Pants.cuff s.edge.cuff x.1, Pants.cuff s.cuff x.2)`. -/
 def sectorMap (s : Sector) (x : CornerCoord) : BlockPoint :=
   mk s.edge.block (Pants.cuff s.edge.cuff x.1, Pants.cuff s.cuff x.2)
 

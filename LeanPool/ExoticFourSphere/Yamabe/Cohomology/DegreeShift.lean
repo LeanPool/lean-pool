@@ -70,6 +70,7 @@ namespace RationalComplex.Hom
 
 variable {X : RationalComplex} {Y : RationalComplex} (f : X.Hom Y) (k : ℤ)
 
+/-- Shift defined by `f.f d := f.d p _ := f.p _`. -/
 def shift : (X.shift k).Hom (Y.shift k) where
   f := f.f
   d := f.d

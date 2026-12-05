@@ -42,7 +42,7 @@ def prod_homotopyEquiv (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
   [ContractibleSpace Y] :
     ContinuousMap.HomotopyEquiv (X × Y) X :=
   (Homeomorph.prodComm _ _).toHomotopyEquiv.trans
-    (AlgebraicTopology.AugmentedSingular.contractible_factor X Y)
+    (AlgebraicTopology.AugmentedSingular.contractibleFactor X Y)
 
 theorem simplyConnected_prod_interval (d : Module.finrank ℝ E = 4) {a b : ℝ} (k : a < b) :
     SimplyConnectedSpace (S × Ioo a b) := by

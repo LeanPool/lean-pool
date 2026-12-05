@@ -52,6 +52,7 @@ def surplus (o : Orientation X) (B : Bundle X SpinGaugeGroup) (z : Configuration
   o.integralForm univ (chernWeil B.adjointGaugeBundle z.A i) + o'.integralForm univ (chernWeil
     B'.adjointGaugeBundle z'.A i) + volumeTarget * target i
 
+/-- Heat flux defined by `∫ x, q.heat z x ∂q.metric.volumeMeasure`. -/
 def heatFlux (q : Equation X) (z : Configuration X) : ℝ :=
   ∫ x, q.heat z x ∂q.metric.volumeMeasure
 

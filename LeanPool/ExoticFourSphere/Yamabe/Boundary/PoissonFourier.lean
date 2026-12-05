@@ -50,6 +50,7 @@ private lemma Cut.ct (hf : Cut f) : Continuous (fun t => (f t : ℂ)) :=
 private def lift (f : ℝ → ℝ) : AddCircle (1 : ℝ) → ℂ :=
   AddCircle.liftIoc 1 a (fun t => (f t : ℂ))
 
+/-- Coeff defined by `fourierCoeff (lift f) n`. -/
 def coeff (f : ℝ → ℝ) (n : ℤ) : ℂ :=
   fourierCoeff (lift f) n
 

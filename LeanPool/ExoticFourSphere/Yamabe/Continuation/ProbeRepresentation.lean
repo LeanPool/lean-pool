@@ -45,6 +45,7 @@ instance : CompleteSpace AuxiliaryFiber := by infer_instance
 def equiv : AuxiliaryFiber ≃L[ℝ] (GaugeAlgebra × Spinor) :=
   WithLp.prodContinuousLinearEquiv 2 ℝ GaugeAlgebra Spinor
 
+/-- The value of `ContinuousLinearMap.fst .. |>.comp equiv.toContinuousLinearMap`. -/
 def ad : AuxiliaryFiber →L[ℝ] GaugeAlgebra :=
   ContinuousLinearMap.fst .. |>.comp equiv.toContinuousLinearMap
 
@@ -57,6 +58,7 @@ def tri : AuxiliaryFiber →L[ℝ] Spinor := Spinor.tri.comp pos
 
 theorem tri_apply (u : AuxiliaryFiber) : tri u = Spinor.tri (pos u) := by rfl
 
+/-- The value of `equiv.symm (a, v)`. -/
 def mk (a : GaugeAlgebra) (v : Spinor) : AuxiliaryFiber :=
   equiv.symm (a, v)
 

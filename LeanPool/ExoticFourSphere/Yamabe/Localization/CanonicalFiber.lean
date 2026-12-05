@@ -300,7 +300,10 @@ private lemma sd_omega (F : Alternating E GaugeAlgebra 2) {e : E →L[ℝ] E4}
   rw [DualityComponents.plusVia_apply, DualityComponents.minusVia_apply,
     DualityComponents.plus_apply, DualityComponents.minus_apply]
   simp only [hcoord, TwistedAlmostKahler.omega_apply]
-  simp +decide
+  simp +decide only [E4.basis, Fin.isValue, Matrix.cons_val_zero, ContinuousLinearMap.id_apply,
+    Rn.basis_apply, ↓reduceIte, Matrix.cons_val_one, Matrix.cons_val_fin_one, mul_one,
+    mul_zero, sub_zero, sub_self, add_zero, zero_add, neg_zero, zero_div,
+    zero_smul, map_neg]
   rw [hdouble]
   constructor <;> apply DualityComponents.ext <;> intro i <;> fin_cases i <;> simp +decide
 

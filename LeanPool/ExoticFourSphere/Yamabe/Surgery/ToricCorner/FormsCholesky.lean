@@ -28,6 +28,7 @@ def firstScale (d : MetricCoefficients) : ℝ := Real.sqrt d.matrix.det / d.seco
 /-- Shear coefficient defined by `d.matrix 1 0 / d.matrix 1 1`. -/
 def shearCoefficient (d : MetricCoefficients) : ℝ := d.matrix 1 0 / d.matrix 1 1
 
+/-- Lower defined by `!![d.firstScale, 0; d.secondScale * d.shearCoefficient, d.secondScale]`. -/
 def lower (d : MetricCoefficients) : Mat :=
     !![d.firstScale, 0; d.secondScale * d.shearCoefficient, d.secondScale]
 
@@ -56,6 +57,7 @@ theorem IsPositive.m_sq (h : d.IsPositive) : d.secondScale^2 = d.matrix 1 1 :=
 theorem IsPositive.l_sq (h : d.IsPositive) : d.firstScale^2 = d.matrix.det / d.matrix 1 1 := by
   rw [firstScale, div_pow, h.m_sq, Real.sq_sqrt h.det_pos.le]
 
+/-- Shear matrix defined by `!![a^2 + b^2*z^2, b^2*z; b^2*z, b^2]`. -/
 def shearMatrix (a b z : ℝ) : Mat :=
   !![a^2 + b^2*z^2, b^2*z; b^2*z, b^2]
 

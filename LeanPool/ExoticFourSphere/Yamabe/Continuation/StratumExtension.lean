@@ -55,6 +55,7 @@ attribute [instance] StratifiedSpace.topX StratifiedSpace.met StratifiedSpace.lc
 
 variable {gr : ℕ → ℤ}
 
+/-- Abbreviation for `{x : s.X // s.stratumIndex x = k ∧ s.regular x}`. -/
 abbrev StratifiedSpace.regularStratum (s : StratifiedSpace gr) (k : ℕ) : Type :=
   {x : s.X // s.stratumIndex x = k ∧ s.regular x}
 

@@ -30,7 +30,7 @@ def InGeneralPosition (e : Y → Y) (R : Set Y) (A B : Set (ParametrizedMap Y)) 
    f.map x ∈ R → localDim x + localDim z ≤ localDim (g.map z) →
    e (f.map x) = g.map z → TransverseAt (e ∘ f.map) g.map x z
 
-variable {n:Y→S→L[ℝ] Ambient Y}{A B:Set (ParametrizedMap Y)}
+variable {n : Y → S →L[ℝ] Ambient Y} {A B : Set (ParametrizedMap Y)}
 
 lemma genericParameters_inGeneralPosition (d : PerturbationFamily n) (b : Y → ℝ)
     (A0 : A.Countable) (B0 : B.Countable) :
@@ -47,7 +47,7 @@ lemma genericParameters_inGeneralPosition (d : PerturbationFamily n) (b : Y → 
                       (m _) k (by rw [localDim_split]; rwa [←k] at j))
 
 lemma eventually_admissible_perturbation {b : Y → ℝ} (d : PerturbationFamily n)
-    (a :∀ x, SmoothAt b x) (k : HasCompactSupport b) :
+    (a : ∀ x, SmoothAt b x) (k : HasCompactSupport b) :
    ∀ᶠs in 𝓝 (0:S),∀x,RegularPerturbation id n b s x:=by
  have y := k.isCompact.eventually_uniform_on_compact (q := RegularPerturbation id n b)
     (fun x _ => (regularPerturbation_zero (SmoothAt.id x) (d.smoothAt x) (a x)).near)
@@ -61,7 +61,7 @@ lemma eventually_admissible_perturbation {b : Y → ℝ} (d : PerturbationFamily
  rw [ambientPerturbation_of_cutoff_zero _ _ _ r]; exact surjectiveDifferential_retract _
 
 lemma perturbation_compactDeformation {b : Y → ℝ} (d : PerturbationFamily n)
-    (a :∀ x, SmoothAt b x) (k : HasCompactSupport b) :
+    (a : ∀ x, SmoothAt b x) (k : HasCompactSupport b) :
    CompactDeformation (perturbation id n b) 0 (tsupport b) where
  smoothAt x := (regularPerturbation_zero (SmoothAt.id x) (d.smoothAt x) (a x)).smoothAt
  initial := perturbation_zero _ _ _
@@ -86,14 +86,12 @@ lemma frequently_transverse_fixed_outside {R U : Set Y} (o : IsOpen R)
           ((perturbation_compactDeformation d a k).ambientIsotopy i).filter_mono inf_le_left]
             with s y l q
  obtain ⟨e, r, v⟩ := q
- refine ⟨e, funext v, r,?_,?_⟩
- have e0 : (⇑e) = perturbedMap id n b s := funext v
-
- rw [e0]
- exact fixedFirstJet_perturbedMap s (fun x _ => SmoothAt.id _) d a (by simpa)
- rw [show (⇑e) = perturbedMap id n b s from funext v,←w]
- exact l y
-
+ refine ⟨e, funext v, r, ?_, ?_⟩
+ · have e0 : (⇑e) = perturbedMap id n b s := funext v
+   rw [e0]
+   exact fixedFirstJet_perturbedMap s (fun x _ => SmoothAt.id _) d a (by simpa)
+ · rw [show (⇑e) = perturbedMap id n b s from funext v, ← w]
+   exact l y
 variable {R K U : Set Y}
 
 lemma InGeneralPosition.disjoint {L : Set Y} {m n d : ℕ} {g : Y → Y}

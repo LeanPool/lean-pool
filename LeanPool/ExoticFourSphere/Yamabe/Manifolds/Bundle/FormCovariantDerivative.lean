@@ -39,6 +39,7 @@ def Bundle.covariantExteriorWithin (P : VectorBundle X V) (A : X → E →L[ℝ]
         (Alternating.wedge (ContinuousLinearMap.id ℝ (V →L[ℝ] V))
           (Alternating.of1 (A x)) (α x))
 
+/-- Abbreviation for `P.covariantExteriorWithin A α Set.univ`. -/
 abbrev Bundle.covariantExterior (P : VectorBundle X V) (A : X → E →L[ℝ] EndL V) (α : Form X V p) :=
   P.covariantExteriorWithin A α Set.univ
 

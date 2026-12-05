@@ -106,6 +106,7 @@ instance : CoeSort (MeasuredManifold.{u,v} E) (Type u) where
 venue.{u} X E
 variable (X)
 
+/-- Abbreviation for `X`. -/
 abbrev of : MeasuredManifold E where
   carrier := X
 

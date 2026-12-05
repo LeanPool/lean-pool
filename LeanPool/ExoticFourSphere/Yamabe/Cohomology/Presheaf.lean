@@ -69,6 +69,7 @@ def comp (g : G.Map K) (f : F.Map G) : F.Map K where
   onSections U := (g U).comp (f U)
   comm e a := by simp [Map.comm]
 
+/-- The value of `.id _ comm _ _ := rfl`. -/
 def id (F : Presheaf X) : F.Map F where
   onSections _ := .id _
   comm _ _ := rfl
@@ -122,6 +123,7 @@ def push (f : C(X, Y)) : Presheaf Y where
   self _ := F.self _
   trans _ _ := F.trans _ _
 
+/-- The value of `g (Opens.comap f U) comm _ := g.comm _`. -/
 def Map.push {F : Presheaf X} {G : Presheaf X} (g : F.Map G) (f : C(X, Y)) :
     (F.push f).Map (G.push f) where
   onSections U := g (Opens.comap f U)

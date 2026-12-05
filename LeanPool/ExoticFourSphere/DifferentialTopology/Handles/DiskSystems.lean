@@ -63,6 +63,7 @@ structure GenericDiskFamily (d : I → ambientSelfMap) (A : Set I) (V : Set comp
      evaluateDiskFamily d p ∈ V → evaluateDiskFamily d p = evaluateDiskFamily d q →
        DoublePointCondition d A p q
 
+/-- The condition `∀ p ∈ diskParameters A, evaluateDiskFamily d p ∈ V → ‖p.2‖ < 1`. -/
 def BoundaryOutside (d : I → ambientSelfMap) (A : Set I) (V : Set complexTwoSpace) :=
    ∀ p ∈ diskParameters A, evaluateDiskFamily d p ∈ V → ‖p.2‖ < 1
 

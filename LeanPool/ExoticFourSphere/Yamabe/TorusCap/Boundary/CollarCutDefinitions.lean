@@ -31,6 +31,10 @@ def cutConfig (z : Configuration X) : Configuration Cyl :=
   (B.bundle.pull t.embedding).actWithin 1 B.frame⁻¹ (Configuration.pullW t.embedding z t.domain)
     t.domain
 
+/--
+Cut var defined by
+`Configuration.linAct B.frame⁻¹ (Configuration.pullW t.embedding v t.domain)`.
+-/
 def cutVar (v : Configuration X) : Configuration Cyl :=
   Configuration.linAct B.frame⁻¹ (Configuration.pullW t.embedding v t.domain)
 
@@ -42,6 +46,7 @@ def configurationLocal (z : Configuration X) : Cyl → BoundaryFiber :=
 def variationLocal (v : Configuration X) : Cyl → BoundaryFiber :=
   pack ∘ cutVar t B v
 
+/-- Output local defined by `packOut ∘ Output.act B.frame⁻¹ (f ∘ t.embedding)`. -/
 def outputLocal (f : Output X) : Cyl → TangentialFiber :=
   packOut ∘ Output.act B.frame⁻¹ (f ∘ t.embedding)
 
@@ -59,6 +64,7 @@ def configurationPointwiseTrace (z : Configuration X) (y : Tor3) : TangentialFib
 /-- The variation pointwise trace is `(variationLocal t B v (0,y)).tan`. -/
 def variationPointwiseTrace (v : Configuration X) (y : Tor3) : TangentialFiber :=
     (variationLocal t B v (0,y)).tan
+/-- Gauge pointwise trace defined by `gaugeLocal t B u (0,y)`. -/
 def gaugePointwiseTrace (u : X → SpinGaugeGroup) (y : Tor3) : SpinGaugeGroup :=
   gaugeLocal t B u (0,y)
 /-- Lie pointwise trace defined by `lieLocal t B ξ (0,y)`. -/

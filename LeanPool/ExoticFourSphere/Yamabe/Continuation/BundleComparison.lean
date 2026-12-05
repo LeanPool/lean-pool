@@ -56,6 +56,10 @@ theorem mk_act (g : G) (x : X) (t : T) :
     P.associatedClass i (P.act g x,t) = P.associatedClass i (x,t * i g) :=
   ((P.mk_eq i _ _).mpr ⟨g,rfl,rfl⟩).symm
 
+/--
+Project defined by
+`Quotient.lift (fun a => P.p a.1) (fun _ _ ⟨g,h,_⟩ => (P.orbit _ _).mpr ⟨g,h⟩)`.
+-/
 @[expose] def project : P.AssociatedBundle i → B :=
   Quotient.lift (fun a => P.p a.1)
     (fun _ _ ⟨g,h,_⟩ => (P.orbit _ _).mpr ⟨g,h⟩)

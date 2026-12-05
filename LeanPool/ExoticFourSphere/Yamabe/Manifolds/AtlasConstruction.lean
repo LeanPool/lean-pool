@@ -316,6 +316,7 @@ theorem ok (x : X) :
     (c x).Compatible n :=
   h.ok_of_fits (h.regular x).toTopological (fun z ↦ h.fits z x) (h.fits x)
 
+/-- Model defined by `h.space; Model X E := letI := h.space modelPatches c`. -/
 @[implicit_reducible] def model : letI := h.space; Model X E :=
   letI := h.space
   modelPatches c
@@ -356,6 +357,7 @@ variable {A : Set (Patch X E)} (h : SmoothAtlas n A)
 /-- Abbreviation for `h.based.space`. -/
 abbrev space : Space X := h.based.space
 theorem plain : letI := h.space; Unparameterized X := h.based.plain
+/-- Abbreviation for `h.space; Model X E := h.based.model`. -/
 abbrev model : letI := h.space; Model X E := h.based.model
 theorem reg : letI := h.space; letI := h.model; RegularModel X n := h.based.reg
 

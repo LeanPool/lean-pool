@@ -142,6 +142,7 @@ theorem induction {motive : X.H → Prop} (a : X.H)
 theorem pd (n : ℤ) (x : X) : X.p n (X.d x) = X.d (X.p (n - 1) x) := by
   rw [X.d_project, sub_add_cancel]
 
+/-- The value of `X.cl ∘ₗ X.p n ∘ₗ X.representative`. -/
 def π (n : ℤ) : X.H →ₗ[ℚ] X.H := X.cl ∘ₗ X.p n ∘ₗ X.representative
 
 theorem π_cl (n : ℤ) {x : X} (hx : X.d x = 0) :
@@ -273,6 +274,7 @@ theorem maps_classHasDegree {a : X.H} (ha : X.ClassHasDegree n a) : Y.ClassHasDe
     (f.onCohomology a) := by
   rw [ClassHasDegree, f.π, ha.eq]
 
+/-- The value of `LinearMap.id d _ := rfl p _ _ := rfl`. -/
 def id (X : RationalComplex) : X.Hom X where
   f := LinearMap.id
   d _ := rfl

@@ -89,8 +89,8 @@ private lemma proj_embed (i : Fin 3) (q) : proj i (embed i q) = q := by
 private lemma proj_ext {i : Fin 3} {v w : GaugeAlgebra} (he : proj i v = proj i w)
     (hne : ∀ j, j ≠ i → GaugeAlgebra.pr j v = GaugeAlgebra.pr j w) : v = w := by
   simp only [proj_def] at he
-  have hl : GaugeAlgebra.last v = GaugeAlgebra.last w := by simpa using congrArg (fun q : ℍ =>
-    q.re) he
+  have hl : GaugeAlgebra.last v = GaugeAlgebra.last w := by
+    simpa using congrArg (fun q : ℍ => q.re) he
   rw [hl, add_right_inj] at he
   refine GaugeAlgebra.ext_pr (fun j => ?_) hl
   obtain rfl | h := eq_or_ne j i

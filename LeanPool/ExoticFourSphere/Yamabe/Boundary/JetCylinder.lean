@@ -18,6 +18,7 @@ noncomputable section
 
 /-- Abbreviation for `ℝ × UnitAddTorus (Fin 3)`. -/
 abbrev TorusCylinder := ℝ × UnitAddTorus (Fin 3)
+/-- Periodize defined by `@Fin.cons 3 (fun _ => UnitAddCircle) z.1 z.2`. -/
 def periodize (z : TorusCylinder) : UnitAddTorus (Fin 4) :=
   @Fin.cons 3 (fun _ => UnitAddCircle) z.1 z.2
 
@@ -76,6 +77,7 @@ theorem slit_nhdsBasis (s : Side) :
 
 namespace Jet
 
+/-- The value of `comap Prod.fst (𝓝[times s] (0 : ℝ))`. -/
 def nb (s : Side) : Filter TorusCylinder := comap Prod.fst (𝓝[times s] (0 : ℝ))
 
 theorem nb_basis (s : Side) :

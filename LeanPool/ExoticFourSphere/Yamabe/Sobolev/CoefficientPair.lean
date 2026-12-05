@@ -57,6 +57,7 @@ def swap : CoefficientPair E →L[ℝ] CoefficientPair E :=
   rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)]
   simp [WithLp.prod_norm_sq_eq_of_L2, add_comm]
 
+/-- The value of `lift (-WithLp.sndL 2 ℝ E E) (WithLp.fstL 2 ℝ E E)`. -/
 def J : CoefficientPair E →L[ℝ] CoefficientPair E :=
   lift (-WithLp.sndL 2 ℝ E E) (WithLp.fstL 2 ℝ E E)
 

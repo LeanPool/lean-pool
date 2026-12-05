@@ -50,7 +50,7 @@ lemma scaledShear_in (hs : 0 < s) : scaledShear s =ᶠ[𝓝 0] id := by
   simp [scaledShear, rescale, hp]
   field_simp
 
-lemma scaledShear_out (hs : 0 < s) {p : ℝ} (hp : 3*ToricCorner.ExceptionalProfile.cut*s ≤ p) :
+lemma scaledShear_out (hs : 0 < s) {p : ℝ} (hp : 3 * ToricCorner.ExceptionalProfile.cut * s ≤ p) :
     scaledShear s =ᶠ[𝓝 p] fun _ => 0 := by
   have hw := ToricCorner.wave_eventuallyEq_zero (z := p/s)
     (((le_div_iff₀ hs).mpr hp).trans (le_abs_self _))
@@ -331,7 +331,7 @@ lemma alignment (e : Seam) (i : Fin 3) {z : Pair} (h₁ : 0 < z.2.1)
       (converted_cusp (hp.trans_le (le_abs_self _)) hp.ne' hy.le)
 
 private lemma area_kernel (x : Pants) (v : Plane)
-    (h : ∀ u, Pants.area x ![v,u] = 0) : v = 0 := by
+    (h : ∀ u, Pants.area x ![v, u] = 0) : v = 0 := by
   obtain ⟨f,z,rfl,-,hf⟩ := darboux x
   have hs : Sends (Pants.area (f z)) (diff f z) := hf.self_of_nhds
   obtain ⟨t,rfl⟩ := hs.surjective v

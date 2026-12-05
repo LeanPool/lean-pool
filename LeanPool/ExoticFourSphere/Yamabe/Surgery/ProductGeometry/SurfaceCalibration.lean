@@ -27,6 +27,7 @@ open scoped Matrix
 section
 variable (U0 U1 V0 V1 : ℝ → ℝ)
 
+/-- The value of `MetricCoefficients.pack !![U0 (p 0),0;0,U1 (p 1)] (V0 (p 0)+V1 (p 1))`. -/
 def diag (p : Vec) : MetricCoefficients :=
   MetricCoefficients.pack !![U0 (p 0),0;0,U1 (p 1)] (V0 (p 0)+V1 (p 1))
 

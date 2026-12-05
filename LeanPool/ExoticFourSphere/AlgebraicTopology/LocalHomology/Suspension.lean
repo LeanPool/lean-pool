@@ -124,9 +124,9 @@ lemma relative_quasiIso_projection :
 Exc map defined by
 `inducedRelativeMap R (overlap V) (lowerSet V) (incl (upperSet V)) (fun _ h => h)`.
 -/
-def exc_map := inducedRelativeMap R (overlap V) (lowerSet V) (incl (upperSet V)) (fun _ h => h)
+def excisionMap := inducedRelativeMap R (overlap V) (lowerSet V) (incl (upperSet V)) (fun _ h => h)
 omit [NormedSpace ℝ V] in
-lemma exc_h : (exc_map R V).IsQuasiIso :=
+lemma exc_h : (excisionMap R V).IsQuasiIso :=
     Rel.excision R _ (isOpen_slitComplement ..) ((isOpen_slitComplement V
       1).isOpenEmbedding_subtypeVal) (cover V)
 def suspensionEquiv (n) : relativeHomology R (puncturedSet (0:ℝ× V))
@@ -164,10 +164,11 @@ instance pathConnected_puncturedSpace (n : ℕ) : PathConnectedSpace
  apply isPathConnected_iff_pathConnectedSpace.mp; refine
    isPathConnected_compl_singleton_of_one_lt_rank (Module.one_lt_rank_of_one_lt_finrank ?_) _; simp
 -- lemmas for induction (positive dimensions)
-def rel_top : ∀ n:ℕ, relativeHomology R (puncturedSet (0:coordinateSpace (n + 1))) (n + 1) ≃ₗ[R] R
- | 0 => (punctureEquiv R lineHomeomorph 0 0 rfl _).trans (LineOne.localHomology_one_equiv R)
+def relativeTop : ∀ n : ℕ,
+    relativeHomology R (puncturedSet (0 : coordinateSpace (n + 1))) (n + 1) ≃ₗ[R] R
+ | 0 => (punctureEquiv R lineHomeomorph 0 0 rfl _).trans (LineOne.localHomologyOneEquiv R)
  | n + 1 => ((punctureEquiv R (splitCoordinates (n + 1)) 0 0 (splitCoordinates_zero _) _).trans
-   (suspensionEquiv R (coordinateSpace (n + 1)) n)).trans (rel_top n)
+   (suspensionEquiv R (coordinateSpace (n + 1)) n)).trans (relativeTop n)
 lemma rel_else (n j) (h : j ≠ n + 1) : Subsingleton
     (relativeHomology R (puncturedSet (0 : coordinateSpace (n + 1))) j) := by
  induction n generalizing j with

@@ -25,6 +25,7 @@ namespace RadialCollapse
 variable {r : ℝ} (p : 0 < r)
 /-- Rate defined by `(r - t.val)/r`. -/
 def rate (r : ℝ) (t : Ray) : ℝ := (r - t.val)/r
+/-- Inward defined by `OnePoint.some (max 0 (rate r x.2) • x.1.val)`. -/
 def inward (r : ℝ) (x : UnitSphere E × Ray) : OnePoint E :=
   OnePoint.some (max 0 (rate r x.2) • x.1.val)
 /-- Outward defined by `if x.2.val < r then`. -/

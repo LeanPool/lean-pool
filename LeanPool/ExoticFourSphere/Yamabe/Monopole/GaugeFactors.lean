@@ -38,6 +38,7 @@ theorem ext_pr {x y : GaugeAlgebra} (h : ∀ i, pr i x = pr i y) (h' : last x = 
   · exact congrArg (fun z : ImaginaryQuaternion => z a) (h i)
   · exact h'
 
+/-- The value of `ofFun <| Sum.elim (fun p => u p.1 p.2) (fun _ => r)`. -/
 def mk (u : Fin 3 → ImaginaryQuaternion) (r : ℝ) : GaugeAlgebra :=
   ofFun <| Sum.elim (fun p => u p.1 p.2) (fun _ => r)
 

@@ -41,9 +41,11 @@ omit [TopologicalSpace Y] in
 lemma exists_common_extension {Z} [TopologicalSpace Z] (f g : Y → Z) (h : EqOn f g (U ∩ V)) :
     ∃ F : Y → Z, EqOn f F U ∧ EqOn g F V := by
  classical
- refine ⟨fun y => if y ∈ U then f y else g y, fun y h =>?_, fun y v =>?_⟩; exact (ite_eq_left
-   h).symm; by_cases p : y ∈ U; exact (ite_eq_left p |>.trans (h (x := y) ⟨p,
-   v⟩)).symm; exact (ite_eq_right p).symm
+ refine ⟨fun y => if y ∈ U then f y else g y, fun y h => ?_, fun y v => ?_⟩
+ · exact (ite_eq_left h).symm
+ · by_cases p : y ∈ U
+   · exact ((ite_eq_left p).trans (h (x := y) ⟨p, v⟩)).symm
+   · exact (ite_eq_right p).symm
 section
 variable [NormalSpace Y] (k : IsClosed K) (f : Y → X) (p : ContinuousOn f K)
 include k p
@@ -55,8 +57,11 @@ lemma extendsNear_union {d} (e : OpenPartialHomeomorph X (Fin d → ℝ)) (h : U
  let D : Set Y := (K ∩ f ⁻¹' e.sourceᶜ) ∪ (C ∩ g ⁻¹' e.sourceᶜ); have L : IsClosed D :=
    (p.preimage_isClosed_of_isClosed k e.open_source.isClosed_compl).union
    (k'.preimage_isClosed_of_isClosed isClosed_closure e.open_source.isClosed_compl)
- have s : U ⊆ Dᶜ := by intro x p' r'; rcases r' with v'|v'; exact v'.2 (v x p'); exact v'.2 ((r
-   ⟨G v'.1, h p'⟩) ▸ v x p')
+ have s : U ⊆ Dᶜ := by
+   intro x p' r'
+   rcases r' with v' | v'
+   · exact v'.2 (v x p')
+   · exact v'.2 ((r ⟨G v'.1, h p'⟩) ▸ v x p')
  obtain ⟨T, t, F, W⟩ := normal_exists_closure_subset H L.isOpen_compl s
  let y := closure T; have a₀ (x : Y) (h : x ∈ y ∩ K) : f x ∈ e.source := not_not.mp (fun v =>
    W h.1 (.inl ⟨h.2, v⟩)); have a₁ (x : Y) (h : x ∈ y ∩ C) : g x ∈ e.source :=
@@ -82,9 +87,11 @@ lemma extendsNear_union {d} (e : OpenPartialHomeomorph X (Fin d → ℝ)) (h : U
    exists_common_extension (U := Z) (V := A) f' g (fun x v => t1 x ⟨subset_closure v.1.1,
    subset_closure v.2⟩); refine ⟨Z ∪ A, union_subset_union w1 E, z.union i, r',
    ((e.symm.continuousOn.comp F'.continuous.continuousOn inter_subset_right).congr
-   l'.symm).union_of_isOpen ((q.mono (subset_closure.trans G)).congr w.symm) z i,?_⟩; intro x u;
-   rcases u.1 with b|b; exact (t0 ⟨subset_closure b.1, u.2⟩).symm.trans (l' b); exact (r ⟨G
-   (subset_closure b), u.2⟩).trans (w b)
+   l'.symm).union_of_isOpen ((q.mono (subset_closure.trans G)).congr w.symm) z i, ?_⟩
+ intro x u
+ rcases u.1 with b | b
+ · exact (t0 ⟨subset_closure b.1, u.2⟩).symm.trans (l' b)
+ · exact (r ⟨G (subset_closure b), u.2⟩).trans (w b)
 end
 
 theorem exists_extension [NormalSpace Y] [T2Space Y] (t : LocallyEuclidean X) (k : IsCompact K)
@@ -104,12 +111,16 @@ theorem exists_extension [NormalSpace Y] [T2Space Y] (t : LocallyEuclidean X) (k
  have L (r : Finset K) : ExtendsNear f K (⋃ i ∈ r, W i) := by
    classical
    -- a MapsTo syntax
-   induction r using Finset.induction with | empty=> exact ⟨∅,by
-     simp,isOpen_empty,f,continuousOn_empty _, fun _ _=>rfl⟩ | insert i o h ih=>
-     rw [Finset.set_biUnion_insert]; exact extendsNear_union k.isClosed f p (e i)
-     inter_subset_left (w i) (fun i=> (@a _ i)) (o.finite_toSet.isClosed_biUnion (fun i _=>w i)) ih
- have t : K ⊆ ⋃ i ∈ T, W i := fun x t => by obtain ⟨i, p, v⟩ := mem_iUnion₂.mp (h t); exact
-   mem_iUnion₂.mpr ⟨i, p, t, subset_closure v⟩
+   induction r using Finset.induction with
+   | empty => exact ⟨∅, by simp, isOpen_empty, f, continuousOn_empty _, fun _ _ => rfl⟩
+   | insert i o h ih =>
+     rw [Finset.set_biUnion_insert]
+     exact extendsNear_union k.isClosed f p (e i) inter_subset_left (w i)
+       (fun i => @a _ i) (o.finite_toSet.isClosed_biUnion (fun i _ => w i)) ih
+ have t : K ⊆ ⋃ i ∈ T, W i := by
+   intro x hx
+   obtain ⟨i, p, v⟩ := mem_iUnion₂.mp (h hx)
+   exact mem_iUnion₂.mpr ⟨i, p, hx, subset_closure v⟩
  obtain ⟨U, i, h, V, T', l⟩ := L T; exact ⟨U, t.trans i, h, V, T', (fun x p =>
    (l (show x ∈ U ∩ K from ⟨i (t p), p⟩)).symm)⟩
 
@@ -121,10 +132,13 @@ lemma totalize_apply [Nonempty X] (x : A) : totalize q x.val = q x := dite_eq_le
 lemma agrees_on_domain [Nonempty X] [NormalSpace Y] [T2Space Y] (p : LocallyEuclidean X)
     (h : IsCompact A) : ∃ U : Set Y,∃ w : A ⊆ U, IsOpen U ∧ ∃ f : C(U, X), ∀ x :
     A, q x = f ⟨x.val, w x.prop⟩ := by
- have t : ContinuousOn (totalize q) A := continuousOn_iff_continuous_domRestrict.mpr (by erw
-   [show A.domRestrict (totalize q) = q from funext (totalize_apply q)]; exact q.continuous);
-   obtain ⟨U, p, H, f, W, e⟩ := exists_extension p h (totalize q) t; exact ⟨U, p, H,
-   ⟨U.domRestrict f, W.domRestrict⟩, fun x => ((totalize_apply q x).symm.trans (e x.prop).symm)⟩
+ have t : ContinuousOn (totalize q) A := by
+   apply continuousOn_iff_continuous_domRestrict.mpr
+   rw [show A.domRestrict (totalize q) = q from funext (totalize_apply q)]
+   exact q.continuous
+ obtain ⟨U, p, H, f, W, e⟩ := exists_extension p h (totalize q) t
+ exact ⟨U, p, H, ⟨U.domRestrict f, W.domRestrict⟩,
+   fun x => (totalize_apply q x).symm.trans (e x.prop).symm⟩
 end LocallyEuclidean
 end
 end AlgebraicTopology.HomotopySphere
@@ -158,7 +172,8 @@ abbrev VertexEmbedding (k m : ℕ) := Fin (k + 1) ↪o Fin (m + 1)
 def faceMap (f : VertexEmbedding k n) : C(DomainSimplex k, DomainSimplex n) :=
     ⟨_, simplexSet.continuous_map (⇑f)⟩
 lemma dimension_le (f : VertexEmbedding k n) :
-    k ≤ n := by have h := Fintype.card_le_of_injective (⇑f) f.injective; simp at h; exact h
+    k ≤ n := by simpa only [Fintype.card_fin, Nat.add_le_add_iff_right] using
+      (Fintype.card_le_of_injective (⇑f) f.injective)
 lemma faceMap_coord (f : VertexEmbedding k n) (x : DomainSimplex k) (i) : faceMap f x
     (f i) = x i := by change simplexSet.map _ x _ = _; simp [FunOnFinite.linearMap_apply_apply,
       Finset.filter_eq']
@@ -168,14 +183,18 @@ lemma coord_zero_of_notMem (f : VertexEmbedding k n) (x : DomainSimplex k) {j : 
    = _; simp [FunOnFinite.linearMap_apply_apply, h]
 lemma faceMap_comp (f : VertexEmbedding k l) (e : VertexEmbedding l n) : (faceMap e).comp
     (faceMap f) = faceMap (f.trans e) :=
-    ContinuousMap.ext (fun s => by change simplexSet.map _ (simplexSet.map _ s)
-      = simplexSet.map _ s; rw [simplexSet.map_comp_apply]; rfl)
+    ContinuousMap.ext (fun s => by
+      change simplexSet.map _ (simplexSet.map _ s) = simplexSet.map _ s
+      rw [simplexSet.map_comp_apply]
+      rfl)
 /-- The delete vertex is `(Fin.succAboveOrderEmb i).trans f`. -/
 def deleteVertex (f : VertexEmbedding (k + 1) n) (i : Fin (k + 2)) : VertexEmbedding k n :=
     (Fin.succAboveOrderEmb i).trans f
 lemma faceMap_comp_facet (f : VertexEmbedding (k + 1) n) (i) : (faceMap f).comp
-    (facet i) = faceMap (deleteVertex f i) := by unfold deleteVertex; rw [← faceMap_comp
-      (Fin.succAboveOrderEmb i) f]; rfl
+    (facet i) = faceMap (deleteVertex f i) := by
+  unfold deleteVertex
+  rw [← faceMap_comp (Fin.succAboveOrderEmb i) f]
+  rfl
 variable (y : X)
 -- canonical minimal representation of a geographic point. existence by induction drop-zero.Not
 -- using parent coords in state.L validity needed.K proof.
@@ -183,29 +202,39 @@ variable {B : Set (DomainSimplex n)}
 /-- Abbreviation for `range (faceMap f) ⊆ B`. -/
 abbrev MapsInto (f : VertexEmbedding k n) := range (faceMap f) ⊆ B
 lemma restrict_deleteVertex (f : VertexEmbedding (k + 1) n) (h : MapsInto (B := B) f) (i) :
-    MapsInto (B := B) (deleteVertex f i) := by rintro _ ⟨x, rfl⟩; rw [← faceMap_comp_facet];
-      exact h (mem_range_self _)
+    MapsInto (B := B) (deleteVertex f i) := by
+  rintro _ ⟨x, rfl⟩
+  rw [← faceMap_comp_facet]
+  exact h (mem_range_self _)
 lemma exists_minimal_face (f : VertexEmbedding k n) (s : MapsInto (B := B) f)
     (z : DomainSimplex k) : ∃ l : ℕ,∃ e : VertexEmbedding l n, MapsInto (B := B) e ∧ ∃ y :
     DomainSimplex l, faceMap f z = faceMap e y ∧ y ∉ Faces.boundary l := by
  induction k with
  | zero => exact ⟨0, f, s, z, rfl, boundary_zero ▸ notMem_empty z⟩
- | succ k ih => by_cases p : z ∈ Faces.boundary (k + 1); obtain ⟨i, v⟩ := p; obtain ⟨x, rfl⟩ :=
-   (Faces.mem_range_facet _ i).2 v; rw [show faceMap f (facet i x)
-   = faceMap (deleteVertex f i) x from DFunLike.congr_fun (faceMap_comp_facet f i) x]; exact ih
-   _ (restrict_deleteVertex f s i) x; exact ⟨k + 1, f, s, z, rfl, p⟩
+ | succ k ih =>
+   by_cases p : z ∈ Faces.boundary (k + 1)
+   · obtain ⟨i, v⟩ := p
+     obtain ⟨x, rfl⟩ := (Faces.mem_range_facet _ i).2 v
+     rw [show faceMap f (facet i x) = faceMap (deleteVertex f i) x from
+       DFunLike.congr_fun (faceMap_comp_facet f i) x]
+     exact ih _ (restrict_deleteVertex f s i) x
+   · exact ⟨k + 1, f, s, z, rfl, p⟩
 lemma exists_relative_interior_face (x : DomainSimplex n) : ∃ l : ℕ,∃ e :
     VertexEmbedding l n, ∃ y : DomainSimplex l, x = faceMap e y ∧ y ∉ boundary l := by
- let f := (OrderIso.refl (Fin (n + 1))).toOrderEmbedding; obtain ⟨l, e,-, y, p, q⟩ :=
-   exists_minimal_face f (subset_univ _) x; exact ⟨l, e, y, (simplexSet.map_id_apply
-   x).symm.trans p, q⟩
+ let f := (OrderIso.refl (Fin (n + 1))).toOrderEmbedding
+ obtain ⟨l, e, -, y, p, q⟩ := exists_minimal_face f (subset_univ _) x
+ exact ⟨l, e, y, (simplexSet.map_id_apply x).symm.trans p, q⟩
 lemma range_eq_of_common_interior_point {i j} (f : VertexEmbedding i n)
     (g : VertexEmbedding j n) (x : DomainSimplex i) (y : DomainSimplex j) (p : x ∉ Faces.boundary i)
     (q : y ∉ Faces.boundary j) (s : faceMap f x = faceMap g y) : range f = range g := by
- have h {i} (f : VertexEmbedding i n) (x : DomainSimplex i) (p : x ∉ Faces.boundary i) : range f
-   = {i | faceMap f x i ≠ 0} := Set.ext (fun t => by constructor; rintro ⟨i, rfl⟩ z; exact p ⟨i,
-   (faceMap_coord f x i).symm.trans z⟩; intro h; exact not_not.mp fun k =>
-   h (coord_zero_of_notMem f x k))
+ have h {i} (f : VertexEmbedding i n) (x : DomainSimplex i) (p : x ∉ Faces.boundary i) :
+     range f = {i | faceMap f x i ≠ 0} := by
+   ext t
+   constructor
+   · rintro ⟨i, rfl⟩ z
+     exact p ⟨i, (faceMap_coord f x i).symm.trans z⟩
+   · intro h
+     exact not_not.mp fun k => h (coord_zero_of_notMem f x k)
  rw [h f x p, h g y q, s]
 lemma dimension_eq_of_range_eq (f : VertexEmbedding k n) (g : VertexEmbedding m n)
     (p : range f = range g) : k = m := by
@@ -213,10 +242,10 @@ lemma dimension_eq_of_range_eq (f : VertexEmbedding k n) (g : VertexEmbedding m 
    := by rw [Nat.card_congr (Equiv.ofInjective f f.injective).symm, Nat.card_fin]
  rw [← Nat.add_left_inj (n:=1),← a f,← a g,p] -- Nat naming
 -- direction?
-lemma eq_of_range_eq (f g : VertexEmbedding k n) (p : range f= range g) : f = g :=
+lemma eq_of_range_eq (f g : VertexEmbedding k n) (p : range f = range g) : f = g :=
   DFunLike.coe_injective ((f.strictMono.range_inj_of_wellFoundedLT g.strictMono).mp p)
 -- def not lemma
-def restrictFace (f : VertexEmbedding k n) (s : MapsInto (B:=B) f) : C(DomainSimplex k,B):=
+def restrictFace (f : VertexEmbedding k n) (s : MapsInto (B := B) f) : C(DomainSimplex k,B):=
   ⟨fun x=>⟨faceMap f x,s (mem_range_self x)⟩, Continuous.subtype_mk (map_continuous _) _⟩
 -- coherent.L.When intersection may zero-only?
 variable {x : X} {p : ℕ → Prop} (H : ContractionSystem x p n) (v : C(B, X)) (t : I)
@@ -243,9 +272,13 @@ lemma agree_at_common_point {k j} (x : DomainSimplex k) (f : VertexEmbedding k n
       k' (a i)).trans (faceMap_coord a y i)))]
  induction k with
  | zero => exact u f g (boundary_zero ▸ notMem_empty x) q h s r
- | succ k ih => by_cases p : x ∈ boundary _; obtain ⟨i, w⟩ := p; obtain ⟨x, rfl⟩ :=
-   (mem_range_facet _ i).2 w; exact (restrict_facet H v t s i x).trans (ih x _ _
-   ((DFunLike.congr_fun (faceMap_comp_facet f i) x).symm.trans h)); exact u f g p q h _ _
+ | succ k ih =>
+   by_cases p : x ∈ boundary _
+   · obtain ⟨i, w⟩ := p
+     obtain ⟨x, rfl⟩ := (mem_range_facet _ i).2 w
+     exact (restrict_facet H v t s i x).trans (ih x _ _
+       ((DFunLike.congr_fun (faceMap_comp_facet f i) x).symm.trans h))
+   · exact u f g p q h _ _
 lemma faceHomotopies_agree {j : ℕ} (x : DomainSimplex k) (f : VertexEmbedding k n)
     (s : MapsInto (B := B) f) (g : VertexEmbedding j n) (r : MapsInto (B := B) g)
     (y : DomainSimplex j) (h : faceMap f x = faceMap g y) :
@@ -255,8 +288,10 @@ lemma faceHomotopies_agree {j : ℕ} (x : DomainSimplex k) (f : VertexEmbedding 
 -- pack maps from compact disjoint union
 abbrev FaceIndex := Σ i : Fin (n + 1), { f : VertexEmbedding i n// MapsInto (B := B) f }
 instance finite_faceIndex : Finite
-    (FaceIndex (B := B)) := by have (i : Fin (n + 1)) : Finite (VertexEmbedding i n) :=
-      Finite.of_injective (fun x : VertexEmbedding i n => ⇑x) DFunLike.coe_injective; infer_instance
+    (FaceIndex (B := B)) := by
+  have (i : Fin (n + 1)) : Finite (VertexEmbedding i n) :=
+    Finite.of_injective (fun x : VertexEmbedding i n => ⇑x) DFunLike.coe_injective
+  infer_instance
 abbrev FaceCylinders (B : Set (DomainSimplex n)) :=
     Σ i : FaceIndex (B := B), (I × DomainSimplex i.1.val)
 /-- The cover map continuous map of type `C(FaceCylinders B, I × B)`. -/
@@ -285,9 +320,13 @@ lemma exists_contraction (p0 : ∀ i ≤ n, p i) (t : CoveredByFaces B) : Nonemp
    : u (i, ⟨faceMap f z, r (mem_range_self z)⟩) = H.homotopy k (v.comp (restrictFace f r)) (i,
    z) := DFunLike.congr_fun S (show FaceCylinders B from ⟨⟨⟨k, Nat.lt_succ_of_le (dimension_le
    f)⟩, f, r⟩, i, z⟩);
- refine ⟨u,?_,?_⟩; rintro ⟨x, h⟩; obtain ⟨l, f, ⟨y, rfl⟩, r⟩ := t x h; exact (K f r 0 y).trans
-   (H.at_zero _ (dimension_le f) _ y); rintro ⟨x, h⟩; obtain ⟨l, f, ⟨y, rfl⟩, r⟩ :=
-   t x h; exact (K f r 1 y).trans (H.at_one _ (dimension_le f) (p0 _ (dimension_le f)) _ y)
+ refine ⟨u, ?_, ?_⟩
+ · rintro ⟨x, h⟩
+   obtain ⟨l, f, ⟨y, rfl⟩, r⟩ := t x h
+   exact (K f r 0 y).trans (H.at_zero _ (dimension_le f) _ y)
+ · rintro ⟨x, h⟩
+   obtain ⟨l, f, ⟨y, rfl⟩, r⟩ := t x h
+   exact (K f r 1 y).trans (H.at_one _ (dimension_le f) (p0 _ (dimension_le f)) _ y)
 end FaceEmbedding
 end
 end AlgebraicTopology.HomotopySphere

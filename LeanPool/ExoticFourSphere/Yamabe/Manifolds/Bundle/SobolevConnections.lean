@@ -78,7 +78,7 @@ theorem SmoothConnection.cSob {a : Connection X G} (h : P.SmoothConnection ⊤ a
 omit [FiniteDimensional ℝ E] [DimensionLEFour E] [T2Space X] [SecondCountableTopology X]
     [LocallyCompactSpace X] [Unparameterized X] [RegularModel X ⊤] [FiniteDimensional ℝ (Lie G)]
       [HighOrder m] in
-theorem MixedConnectionWithin.of_le {n' : ℕ∞} {m' : ℕ} [HighOrder m']
+theorem MixedConnectionWithin.of_le {n' : ℕ∞} {m' : ℕ}
     (h : P.MixedConnectionWithin n m A s p x) (hn : n' ≤ n) (hm : m' ≤ m) :
     P.MixedConnectionWithin n' m' A s p x :=
   mixedConnectionWithin_iff.mpr <| (h.coefficient_regular.of_le hn).lower hm
@@ -241,7 +241,7 @@ theorem MixedConnectionWithin.push (h : P.MixedConnectionWithin n m A s p x)
 
 omit [FiniteDimensional ℝ (Lie G)] [FiniteDimensional ℝ (Lie H)] in
 theorem MixedConnectionWithin.of_push₂
-    {J : Type} [Group J] [TopologicalSpace J] [Space J] [LieGroup J] [FiniteDimensional ℝ (Lie J)]
+    {J : Type} [Group J] [TopologicalSpace J] [Space J] [LieGroup J]
     (hP : P.RegularAt ⊤ x) (ρ : G →G H) (σ : G →G J)
     (l : Lie H × Lie J →L[ℝ] Lie G)
     (hl : ∀ v, l (ρ.dLie v, σ.dLie v) = v)

@@ -289,6 +289,7 @@ theorem natural (e : V ≤ U) (a) :
   (cochainComplex.pull_comp _ _ _).symm.trans (cochainComplex.pull_comp (incl (.id X) e)
     (restrict p V) a)
 
+/-- Restriction defined by `cochainComplex.pullbackHom (restrict p U) comm := natural p`. -/
 @[implicit_reducible] def restriction : (base X).Map (blocks p) where
   onSections U := cochainComplex.pullbackHom (restrict p U)
   comm := natural p

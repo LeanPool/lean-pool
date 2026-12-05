@@ -47,7 +47,6 @@ private def chart0 (p : E →ₜ* G)
   right_inv y := by
     have : p y.2 = 1 := y.2.2
     simp [this, hs]
-    rfl
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 

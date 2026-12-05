@@ -94,8 +94,9 @@ private theorem adjacent (a : Axis) (i j : Fin u.n) (hi : i.val < k.val) (hj : k
   rw [Weight.coeff_flip, Pi.neg_apply, u.axial, u.axial] at h
   have hl := axis_lb u a
   dsimp only at hl
-  cases he : upper u.t u.axis <;> simp [he] at h hl <;>
-    rcases hl with hl|⟨hl, ha⟩
+  cases he : upper u.t u.axis <;>
+    simp only [he, Bool.false_eq_true, ite_false, ite_true] at h hl <;>
+    rcases hl with hl | ⟨hl, ha⟩
   · exfalso; omega
   · exact ⟨ha, by omega, by omega⟩
   · exfalso; omega

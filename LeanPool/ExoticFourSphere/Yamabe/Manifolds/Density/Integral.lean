@@ -106,6 +106,7 @@ irreducible_def volume (ρ : Density X n ℝ) : Measure X :=
 def Integrable (ρ : Density X n V) (s : Set X) : Prop :=
   MeasureTheory.IntegrableOn (ρ.ratio (referenceDensity X n)) s (referenceMeasure X n)
 
+/-- Integral defined by `∫ x in s, ρ.ratio (referenceDensity X n) x ∂(referenceMeasure X n)`. -/
 def integral (ρ : Density X n V) (s : Set X) : V :=
   ∫ x in s, ρ.ratio (referenceDensity X n) x ∂(referenceMeasure X n)
 

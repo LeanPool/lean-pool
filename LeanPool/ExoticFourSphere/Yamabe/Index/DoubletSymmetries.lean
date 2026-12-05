@@ -167,7 +167,8 @@ private lemma anti (i : Fin 3) :
   apply CoveringGaugeGroup.ext
   · intro l
     fin_cases i <;> fin_cases l <;>
-      simp [K, jq, k1, k2, z, invertCircle] <;>
+      simp only [K, jq, k1, k2, z, invertCircle, Fin.reduceFinMk, Fin.isValue, Fin.zero_eta,
+        Fin.mk_one, map_mul, one_ne_zero, Fin.reduceEq, ↓reduceIte, mul_one] <;>
       apply Sp1.ext_ab <;> simp [Sp1.a_mul, Sp1.b_mul]
   · apply Circle.ext
     fin_cases i <;> simp [K, jq, k1, k2, z, invertCircle, coe_ci]

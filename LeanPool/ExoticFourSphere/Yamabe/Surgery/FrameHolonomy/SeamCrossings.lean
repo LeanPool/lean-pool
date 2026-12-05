@@ -222,6 +222,7 @@ def aw (e : Seam) (a : ℝ) (x : Pants) : ℝ :=
 def destFiber (e : Seam) (j : Fin 3) (a b : ℝ) : ℝ :=
   -(e.sign : ℝ) * (a + e.twist j * b) + e.shift j
 
+/-- Drift defined by `e.rotAdd (e.perm j) q - e.rotFinal (e.perm j)`. -/
 def drift (e : Seam) (j : Fin 3) (q : ℝ) : ℝ :=
   e.rotAdd (e.perm j) q - e.rotFinal (e.perm j)
 
@@ -614,6 +615,7 @@ namespace BlockSections
 
 variable (L : BlockSections R A) (e : Seam) (j : Fin 3) (a : ℝ)
 
+/-- The value of `L.seam e * corr e (e.perm j) (L.sections e.dst.block).r`. -/
 def jump : G :=
   L.seam e * corr e (e.perm j) (L.sections e.dst.block).r
 

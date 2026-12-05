@@ -45,6 +45,7 @@ public structure Polar : Prop where
   inv (x) (hx : 0 < x.1) : (diff DiskBundle.polar x).IsInvertible
   surjective (w : A) (hw : 0 < ‖w.1‖) : ∃ x, DiskBundle.polar x = w ∧ x.1 = ‖w.1‖
 
+/-- Abbreviation for `Solder.metric (solder R t)`. -/
 public abbrev geometry (R t : ℝ) : Riemannian (A) :=
   Solder.metric (solder R t)
 
@@ -240,6 +241,7 @@ public abbrev region : Set (A) := {w | ‖w.1‖ < 8}
 public theorem measurable_region : MeasurableSet region :=
   (isOpen_lt continuous_fst.norm continuous_const).measurableSet
 
+/-- Abbreviation for `Solder.metric (fun _ ↦ DiskBundle.std.toContinuousLinearMap)`. -/
 public abbrev standard : Riemannian (A) :=
   Solder.metric (fun _ ↦ DiskBundle.std.toContinuousLinearMap)
 

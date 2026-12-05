@@ -78,14 +78,14 @@ lemma frequently_genericImmersion (k : IsCompact K) (l : IsCompact L)
 section
 variable {I : Type} {A : Set I} {d : I → ambientSelfMap}
 
-variable [TopologicalSpace I][SmoothRetract I][DiscreteTopology I]
+variable [TopologicalSpace I] [SmoothRetract I] [DiscreteTopology I]
 
 lemma dimension_indexed_planes : HasDimension (I× ℂ) 2 := fun x => by rw[localDim_split,
   dimension_discrete, localDim_complex]
 
 lemma GenericImmersion.of_generic_immersion
     (c : GenericImmersion (evaluateDiskFamily d) (diskParameters A) V)
-   (h :∀ p ∈ diskParameters A, LocalDiffeoAt (d p.1) (p.2, 0)) : GenericDiskFamily d A V :=
+   (h : ∀ p ∈ diskParameters A, LocalDiffeoAt (d p.1) (p.2, 0)) : GenericDiskFamily d A V :=
  ⟨h, fun {p q} i j n u v => by
      obtain ⟨a, b⟩ := c.doublePoints _ i _ j n u v
      have z := inverseGerms_prod_discrete p.1 p.2
@@ -108,9 +108,9 @@ lemma GenericDiskFamily.genericImmersion_of_diskFamily (b : GenericDiskFamily d 
  exact ⟨((a.front (z p).smoothAt (z p).localDiffeoAt.surjectiveDifferential).swap.front (z
    q).smoothAt (z q).localDiffeoAt.surjectiveDifferential).swap.congrNear (w _) (w _), t⟩
 
-variable {R : I× ℂ → complexTwoSpace}
+variable {R : I × ℂ → complexTwoSpace}
 lemma GenericImmersion.of_extension (c : GenericImmersion R (diskParameters A) V)
-    (h :∀ u ∈ diskParameters A, LocalDiffeoAt (d u.1) (u.2, 0))
+    (h : ∀ u ∈ diskParameters A, LocalDiffeoAt (d u.1) (u.2, 0))
     (m : FixedFirstJet (evaluateDiskFamily d) R (diskParameters A)) : GenericDiskFamily d A V :=
  GenericImmersion.of_generic_immersion (c.of_fixed_jet m) h
 
@@ -120,7 +120,6 @@ lemma diskParameters_compact [Finite I] : IsCompact (diskParameters A) :=
 end
 
 lemma closedUnitDisk_homotopicOn : HomotopicOn (fun _ => 0) id closedUnitDisk closedUnitDisk := by
-
  refine ⟨fun w => w.1 • w.2, by fun_prop, fun w i => ?_, fun _ _ => zero_smul .., fun _ _ =>
    one_smul ..,
     fun _ _ _ _ h => h.elim⟩
@@ -128,7 +127,7 @@ lemma closedUnitDisk_homotopicOn : HomotopicOn (fun _ => 0) id closedUnitDisk cl
  exact (mul_le_of_le_one_left (norm_nonneg _) i.1.2).trans (mem_closedUnitDisk_iff.mp i.2)
 
 lemma exists_thickening_of_immersion {f : ℂ → complexTwoSpace}
-    (a :∀ x ∈ closedUnitDisk, ImmersionAt f x) :
+    (a : ∀ x ∈ closedUnitDisk, ImmersionAt f x) :
  ∃ d : ambientSelfMap, ∀ x ∈ closedUnitDisk, ThickeningAt d f x :=
  frame_thickeningAt _ isCompact_closedUnitDisk a (by simp) closedUnitDisk_homotopicOn
 

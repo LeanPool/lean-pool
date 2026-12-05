@@ -41,6 +41,9 @@ def orbitDistanceDensity (b : HybridGeometry X) (q : Equation X) (z : Configurat
   : ℝ :=
   b.energyCutoff x * ((b.kahlerData x).distCalibratedOrbits (q.solderForm x) (z.v x)) ^ 2
 
+/--
+Orbit distance integral defined by `∫ x, orbitDistanceDensity b q z x ∂q.metric.volumeMeasure`.
+-/
 def orbitDistanceIntegral (b : HybridGeometry X) (q : Equation X) (z : Configuration X) : ℝ :=
   ∫ x, orbitDistanceDensity b q z x ∂q.metric.volumeMeasure
 

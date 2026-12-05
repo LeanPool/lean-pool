@@ -184,10 +184,12 @@ structure LiftProblem (I X Y R Q : Type) [NormedAddCommGroup X] [NormedSpace ℝ
 namespace LiftProblem
 variable (P : LiftProblem I X Y R Q)
 
+/-- Rough defined by `P.f x + ∑ j, P.a (v j) (P.p (l j) x)`. -/
 @[expose]
 def rough {J : Type} [Fintype J] (l : J → I) (x : X) (v : J → R) : Y :=
   P.f x + ∑ j, P.a (v j) (P.p (l j) x)
 
+/-- The value of `P.f x + ∑ j, v j • P.p (l j) x`. -/
 @[expose]
 def fin {J : Type} [Fintype J] (l : J → I) (x : X) (v : J → ℝ) : Y :=
   P.f x + ∑ j, v j • P.p (l j) x
@@ -447,6 +449,7 @@ variable (P : LiftProblem I X Y R Q)
 
 variable {J S : Type} [Fintype J] [Fintype S]
 
+/-- The value of `P.rough l u.1 u.2.1 + ∑ i, u.2.2 i • P.p (m i) u.1`. -/
 @[expose]
 def full (l : J → I) (m : S → I) (u : X × (J → R) × (S → ℝ)) : Y :=
   P.rough l u.1 u.2.1 + ∑ i, u.2.2 i • P.p (m i) u.1

@@ -36,6 +36,7 @@ instance (b : X) : Group (BasedLoopClass b) where
  mul_one := trans_refl
  inv_mul_cancel := symm_trans
 
+/-- Based closure defined by `a.trans (d.trans c.symm)`. -/
 def basedClosure {b x y} (a : PathClass (X := X) b x) (c : PathClass b y)
     (d : PathClass x y) : BasedLoopClass b :=
  a.trans (d.trans c.symm)
@@ -145,6 +146,7 @@ lemma loopClass_isPathTransport (b : X) : IsPathTransport univ (loopTransport b)
 def TransportEquivalent (U : Set X) (p q : timeParameter → X) :=
     ∀ {G : Type} [Group G], ∀ H, IsPathTransport (G := G) U H → H p = H q
 
+/-- The condition `∀ {G : Type} [Group G], ∀ H, IsPathTransport (G := G) U H → H p = 1`. -/
 def TrivialForAllTransports (U : Set X) (p : timeParameter → X) :=
   ∀ {G : Type} [Group G], ∀ H, IsPathTransport (G := G) U H → H p = 1
 

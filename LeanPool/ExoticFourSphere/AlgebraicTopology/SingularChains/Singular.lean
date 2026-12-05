@@ -144,6 +144,7 @@ lemma commutes_boundary (n x) : pushforward R f n (boundary R n x) = boundary R 
 end Chains
 open Chains
 
+/-- Abbreviation for `Chains.singular (X := X) R`. -/
 abbrev singularComplex := Chains.singular (X := X) R
 /-- Abbreviation for `(singularComplex R X).H n`. -/
 abbrev Homology (n) := (singularComplex R X).H n

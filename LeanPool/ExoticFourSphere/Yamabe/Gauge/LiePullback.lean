@@ -201,12 +201,14 @@ def expAux (x : lieSub f g) : LiePullback f g :=
 theorem lieSub_complemented : (lieSub f g).ClosedComplemented :=
   Hilbertizable.closedComplemented (lieSub f g) (isClosed_lieSub f g)
 
+/-- The value of `(lieSub_complemented f g).choose`. -/
 def projAux : (Lie G × Lie K) →L[ℝ] lieSub f g :=
   (lieSub_complemented f g).choose
 
 theorem projAux_apply_coe (x : lieSub f g) : projAux f g x = x :=
   (lieSub_complemented f g).choose_spec x
 
+/-- The value of `projAux f g (Lie.log G x.fst, Lie.log K x.snd)`. -/
 def logAux (x : LiePullback f g) : lieSub f g :=
   projAux f g (Lie.log G x.fst, Lie.log K x.snd)
 

@@ -42,6 +42,7 @@ def edge (a : Cyl → SpinGaugeGroup) (y : Tor3) := a (0,y)
 /-- Abbreviation for `trivialB.act trivialB a w`. -/
 abbrev adjust (a : Cyl → SpinGaugeGroup) (w : Configuration Cyl) := trivialB.act trivialB a w
 
+/-- Abbreviation for `trivialB.GaugeOn trivialB n a s`. -/
 abbrev GaugeOnCollar (s : Set Cyl) (n : ℕ∞) (a : Cyl → SpinGaugeGroup) :=
     trivialB.GaugeOn trivialB n a s
 

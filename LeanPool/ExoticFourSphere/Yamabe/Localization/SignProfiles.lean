@@ -31,8 +31,10 @@ structure Profiles (V : Type) where
   /-- Orbit cutoff of `Profiles`, of type `V → ℝ`. -/
   orbitCutoff : V → ℝ
 
+/-- The value of `x ^ 2 * (3 - 2 * x)`. -/
 def ψ (x : ℝ) : ℝ := x ^ 2 * (3 - 2 * x)
 
+/-- The value of `x * (1 - x)`. -/
 def τ (x : ℝ) : ℝ := x * (1 - x)
 
 /-- Derivative bound at `z` for profile `b`, cutoff `x`, kinetic density `k`,

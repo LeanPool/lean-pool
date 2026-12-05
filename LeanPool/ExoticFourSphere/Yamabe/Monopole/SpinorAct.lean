@@ -115,12 +115,15 @@ theorem tensor_adjoint (A B C : M₂) (S : M₃) (D : M₂) :
 
 /-! ## Lie action matrices -/
 
+/-- Upper defined by `x (.inl (r,2)) + Complex.I * x (.inl (r,1))`. -/
 @[expose] def upper (r : Fin 3) (x : GaugeAlgebra) : ℂ :=
   x (.inl (r,2)) + Complex.I * x (.inl (r,1))
 
+/-- The value of `Complex.I * x (.inl (r,0))`. -/
 @[expose] def cart (r : Fin 3) (x : GaugeAlgebra) : ℂ :=
   Complex.I * x (.inl (r,0))
 
+/-- Double mat defined by `!![cart r x, upper r x; -conj (upper r x), -(cart r x)]`. -/
 @[expose] def doubleMat (r : Fin 3) (x : GaugeAlgebra) : M₂ :=
   !![cart r x, upper r x; -conj (upper r x), -(cart r x)]
 
@@ -130,6 +133,7 @@ theorem tensor_adjoint (A B C : M₂) (S : M₃) (D : M₂) :
      -conj g, 0, g;
      0, -conj g, -(2 * cart 1 x)]
 
+/-- Charge defined by `![Complex.I * x (.inr ()), -(Complex.I * x (.inr ()))]`. -/
 @[expose] def charge (x : GaugeAlgebra) : Fin 2 → ℂ :=
   ![Complex.I * x (.inr ()), -(Complex.I * x (.inr ()))]
 

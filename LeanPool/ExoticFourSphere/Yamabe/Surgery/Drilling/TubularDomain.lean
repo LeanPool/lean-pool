@@ -256,6 +256,7 @@ transitions to 0 before 8. -/
 @[expose] def bell : X → ℝ :=
   (k.zone 10).indicator fun x => bump (k.back x).1
 
+/-- Sigma defined by `1 - act t * k.bell x`. -/
 @[expose] def sigma (t : ℝ) (x : X) : ℝ :=
   1 - act t * k.bell x
 
@@ -349,6 +350,7 @@ structure Patchable : Prop where
     yaw t ≤ 0 ∨ 6 ≤ ‖w.1‖ → Riemannian.pull k.c (g t) w = (θ t).metric w
   fixed (t : ℝ) (w : AmbientCapPoint) : 6 ≤ ‖w.1‖ → θ t w = θ 1 w
 
+/-- Frame defined by `Solder.pull k.back (θ t)`. -/
 def frame (t : ℝ) : Solder X E4 :=
   Solder.pull k.back (θ t)
 

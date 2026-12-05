@@ -38,7 +38,6 @@ theorem static_symm_lift (σ : Equiv.Perm (Fin 3)) (b : Bool) {s : ℤ}
     (i : Fin 3) {z : B} (hz : |z.1| < width) :
     SurfaceCalibration.pull (diff (symm σ b) (cuffL i z)) (pantsStatic (symm σ b (cuffL i z))) =
       SurfaceCalibration.signed s (pantsStatic (cuffL i z)) := by
-
   -- Build the affine angle change and differentiate the collar relation.
   let L : (B) →L[ℝ] (B) :=
     (ContinuousLinearMap.fst ℝ ℝ ℝ).prod ((s : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ)
@@ -63,7 +62,6 @@ theorem static_symm_lift (σ : Equiv.Perm (Fin 3)) (b : Bool) {s : ℤ}
   rw [diff_comp ((smooth_symm σ b _).of_le le_top) ((cuffL_localDiffeomorphismAt i
     hz).smoothAt.of_le le_top),
     diff_comp ((cuffL_localDiffeomorphismAt (σ i) hT).smoothAt.of_le le_top) sa, dT] at d
-
   -- Compare after pulling along the invertible derivative of this chart.
   apply pull_injective (cuffL_localDiffeomorphismAt i hz)
   rw [SurfaceCalibration.pull_signed, static_lift i hz, ← SurfaceCalibration.pull_comp, d,
@@ -88,7 +86,6 @@ public theorem pantsStatic_symm (σ : Equiv.Perm (Fin 3)) (b : Bool) {s : ℤ}
       rintro ⟨j,hj⟩
       obtain ⟨i,rfl⟩ := σ.surjective j
       exact e ⟨i, (depth_symm i b x σ).symm.trans_lt hj⟩
-
     rw [pantsStatic, dite_eq_right n, pantsStatic, dite_eq_right e]
     exact pantsHyper_symm σ b hs x
 

@@ -27,6 +27,7 @@ def nablaTangentialFiber (t : TorusAngles) (i : Fin 3) (u : Tor3 → TangentialF
 def boundaryHessian (t : TorusAngles) (u : Tor3 → TangentialFiber) (y : Tor3) : TangentialFiber :=
   ∑ i, TangentialFiber.sym i (nablaTangentialFiber t i u y)
 
+/-- Boundary div defined by `∑ i, (nablaTangentialFiber t i u y).connection i`. -/
 def boundaryDiv (t : TorusAngles) (u : Tor3 → TangentialFiber) (y : Tor3) : GaugeAlgebra :=
   ∑ i, (nablaTangentialFiber t i u y).connection i
 

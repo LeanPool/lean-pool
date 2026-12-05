@@ -81,8 +81,12 @@ lemma exterior_openEmbedding : IsOpenEmbedding a.exteriorMap := by
    (p := fun x => x ∈ modelExterior))).codRestrict _ _
  refine ⟨h,?_⟩
  rw [show range a.exteriorMap = Subtype.val ⁻¹' (range a.f) from by
-       ext x; constructor; rintro ⟨x, rfl⟩; exact ⟨x.val, rfl⟩
-       rintro ⟨y, h⟩; exact ⟨⟨y, a.mem_exterior_iff.mp (h ▸ x.prop)⟩, Subtype.ext h⟩]
+       ext x
+       constructor
+       · rintro ⟨x, rfl⟩
+         exact ⟨x.val, rfl⟩
+       · rintro ⟨y, h⟩
+         exact ⟨⟨y, a.mem_exterior_iff.mp (h ▸ x.prop)⟩, Subtype.ext h⟩]
  exact a.openEmbedding.isOpen_range.preimage continuous_subtype_val
 
 def collar : Collar a.exterior E4 :=
@@ -91,27 +95,35 @@ theorem collar_boundary : a.collar.boundary = Subtype.val ⁻¹' a.boundarySpher
  have l (x : UnitSphere E4) : (a.collar.ray (zeroSection E4 x)).val = a.f x.val := by
     change a.f ((1+(0 : ℝ)) • x.val) = _; rw [add_zero, one_smul]
  ext x
- constructor; rintro ⟨v, rfl⟩
- change (a.collar.ray (zeroSection E4 v)).val ∈ a.boundarySphere; rw [l]; exact mem_image_of_mem
-   _ v.prop
- rintro ⟨y, h, e⟩
- exact ⟨⟨y, h⟩, Subtype.ext ((l _).trans e)⟩
+ constructor
+ · rintro ⟨v, rfl⟩
+   change (a.collar.ray (zeroSection E4 v)).val ∈ a.boundarySphere
+   rw [l]
+   exact mem_image_of_mem _ v.prop
+ · rintro ⟨y, h, e⟩
+   exact ⟨⟨y, h⟩, Subtype.ext ((l _).trans e)⟩
 lemma interior_eq_compl : a.exterior\a.boundarySphere = (a.f '' closedBall 0 1)ᶜ := by
- ext x; constructor; rintro ⟨m, n⟩ ⟨y, h, rfl⟩
- rcases lt_or_eq_of_le (mem_closedBall_zero_iff.mp h) with i|j
- · exact (a.mem_exterior_iff.mp m).not_gt i
- exact n (mem_image_of_mem _ (mem_sphere_zero_iff_norm.mpr j))
- intro v
- exact ⟨fun k => v (image_mono ball_subset_closedBall k), fun k =>
-   v (image_mono sphere_subset_closedBall k)⟩
+ ext x
+ constructor
+ · rintro ⟨m, n⟩ ⟨y, h, rfl⟩
+   rcases lt_or_eq_of_le (mem_closedBall_zero_iff.mp h) with i | j
+   · exact (a.mem_exterior_iff.mp m).not_gt i
+   · exact n (mem_image_of_mem _ (mem_sphere_zero_iff_norm.mpr j))
+ · intro v
+   exact ⟨fun k => v (image_mono ball_subset_closedBall k), fun k =>
+     v (image_mono sphere_subset_closedBall k)⟩
 
 theorem interior_openEmbedding [T2Space X] : IsOpenEmbedding
     (Subtype.val ∘ Subtype.val : (a.collar.boundaryᶜ : Set a.exterior) → X) := by
  rw [a.collar_boundary]; refine ⟨IsEmbedding.subtypeVal.comp IsEmbedding.subtypeVal,?_⟩
  rw [show range _ = a.exterior\a.boundarySphere from by
-      ext x; constructor; rintro ⟨w, rfl⟩; exact ⟨w.val.prop, w.prop⟩
-      rintro ⟨i, j⟩; exact ⟨(⟨⟨x, i⟩, j⟩ : (((Subtype.val : a.exterior →
-        X) ⁻¹' a.boundarySphere)ᶜ : Set a.exterior)), rfl⟩]
+      ext x
+      constructor
+      · rintro ⟨w, rfl⟩
+        exact ⟨w.val.prop, w.prop⟩
+      · rintro ⟨i, j⟩
+        exact ⟨(⟨⟨x, i⟩, j⟩ : (((Subtype.val : a.exterior → X) ⁻¹'
+          a.boundarySphere)ᶜ : Set a.exterior)), rfl⟩]
  rw [a.interior_eq_compl]
  exact a.isClosed_closedBallImage.isOpen_compl
 end

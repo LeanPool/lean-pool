@@ -95,7 +95,7 @@ lemma AdmissibleAttachingMaps.reframe (p : AdmissibleAttachingMaps f) :
       (p.localDiffeoAt (e i) (Prod.map (sphereIsometry (a i)) (b i) z)
         (((b i).norm_map _).le.trans w))
 
-omit [CompactSpace X] [SmoothRetract X] in
+omit [CompactSpace X] [SmoothRetract X] [Finite I] in
 lemma reframe_openExterior :
     openExterior (reframe e a b f) = openExterior f := by
   ext x
@@ -116,7 +116,7 @@ lemma reframe_mem_edge_iff (z : attachingRegions k h) :
     obtain ⟨t, rfl⟩ := (rim_sphereToDisk y).mpr d
     exact ⟨⟨_, x, t⟩, rfl⟩
 
-omit [CompactSpace X] in
+omit [CompactSpace X] [Finite I] in
 lemma reframe_closedExterior (p : AdmissibleAttachingMaps f) :
     closedExterior (reframe e a b f) = closedExterior f := by
   ext x
@@ -125,7 +125,7 @@ lemma reframe_closedExterior (p : AdmissibleAttachingMaps f) :
     (fun z => (reframe_mem_edge_iff z).trans ((reframe_mem_edge_iff _).trans
       (by exact iff_of_eq (congrArg (· = 1) ((b z.1).norm_map z.2.2.val)))).symm) x
 
-omit [CompactSpace X] [CompactSpace Y] in
+omit [CompactSpace X] [CompactSpace Y] [Finite I] in
 lemma FramedSurgery.reframe (p : FramedSurgery f g c) :
     FramedSurgery (reframe e a b f) (reframe e b a g) c := by
   refine ⟨p.sourceAdmissible.reframe a b, p.targetAdmissible.reframe b a, ?_,?_,?_⟩
@@ -144,7 +144,7 @@ lemma FramedSurgery.trace_reframe (p : FramedSurgery f g c) :
     (fun z => by rw [reframe_closedExterior _ _ p.sourceAdmissible]; rfl) (fun _ _ => rfl)
   simpa using t
 
-omit [CompactSpace X] [CompactSpace Y] in
+omit [CompactSpace X] [CompactSpace Y] [Finite I] in
 lemma FramedSurgery.reindex (p : FramedSurgery f g c) (q : D ≃ I) :
     FramedSurgery (k := k ∘ q) (h := h ∘ q) (fun i => f (q i)) (fun i => g (q i)) c :=
   p.reframe (e := q) (k' := k ∘ q) (h' := h ∘ q) (fun _ => .refl ..) (fun _ => .refl ..)

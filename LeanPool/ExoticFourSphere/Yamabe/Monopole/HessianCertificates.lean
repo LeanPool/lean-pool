@@ -97,9 +97,14 @@ noncomputable def addHead (i j : Nat) (c : DyadicInterval) (t : Form) (step : Fo
         (.cons i j (c.add d) (step s)) (Nat.beq i k && Nat.beq j l))
       (Nat.ble (key i j) (key k l))
 
+/-- The value of `Form.rec (motive := fun _ => Form → Form) (fun f => f) addHead`. -/
 noncomputable def add : Form → Form → Form :=
   Form.rec (motive := fun _ => Form → Form) (fun f => f) addHead
 
+/--
+Smul ball defined by
+`Form.rec (motive := fun _ => Form) nil (fun i j c _ => .cons i j (b.mulRaw c))`.
+-/
 noncomputable def smulBall (b : DyadicInterval) : Form → Form :=
   Form.rec (motive := fun _ => Form) nil (fun i j c _ => .cons i j (b.mulRaw c))
 
@@ -109,9 +114,11 @@ noncomputable def smul (a : RealCoefficient) (f : Form) : Form :=
   | none => nil
   | some a => f.smulBall a
 
+/-- The value of `Form.rec (motive := fun _ => Form) nil (fun i j c _ => .cons i j c.neg)`. -/
 noncomputable def neg : Form → Form :=
   Form.rec (motive := fun _ => Form) nil (fun i j c _ => .cons i j c.neg)
 
+/-- Cons sym defined by `Bool.rec (.cons j i) (.cons i j) (Nat.ble i j)`. -/
 noncomputable def consSym (i j : Nat) : DyadicInterval → Form → Form :=
   Bool.rec (.cons j i) (.cons i j) (Nat.ble i j)
 
@@ -126,6 +133,7 @@ noncomputable def sq : Form → Form :=
 /-- Linear defined by `.cons i 0 ⟨denominator, 0, 0⟩ nil`. -/
 def linear (i : Nat) : Form := .cons i 0 ⟨denominator, 0, 0⟩ nil
 
+/-- Bound given by `Form.rec (motive := fun _ => Nat) 0 (fun _ _ c _ => Nat.add c.bound)`. -/
 noncomputable def bound : Form → Nat :=
   Form.rec (motive := fun _ => Nat) 0 (fun _ _ c _ => Nat.add c.bound)
 
@@ -159,9 +167,11 @@ def cen (k : Nat) : RealCoefficient := some ⟨k, 0, 1⟩
 
 /-- Half defined by `some ⟨549755813888, 0, 0⟩`. -/
 def half : RealCoefficient := some ⟨549755813888, 0, 0⟩
+/-- The value of `cen 1554944255988`. -/
 def rt : RealCoefficient := cen 1554944255988
 /-- Kap defined by `cen 388736063997`. -/
 def kap : RealCoefficient := cen 388736063997
+/-- The value of `cen 595051405018`. -/
 def f : RealCoefficient := cen 595051405018
 /-- A 0 defined by `cen 500376593371`. -/
 def a0 : RealCoefficient := cen 500376593371
@@ -242,7 +252,9 @@ def idx : W → Nat
   | .inl (a, b, c) => 4*a.val + 2*b.val + c.val
   | .inr (a, s, d) => 8 + 6*a.val + 2*s.val + d.val
 
+/-- The value of `.linear (idx w)`. -/
 def xr (w : W) : Form := .linear (idx w)
+/-- The value of `.linear (20 + idx w)`. -/
 def xi (w : W) : Form := .linear (20 + idx w)
 
 def opp : W → W
@@ -296,9 +308,11 @@ def sumW (u : W → Form) : Form :=
 def sumA (u : A → Form) : Form :=
   (sum₃ fun k => sum₃ fun h => u (.inl (k, h))).add (u (.inr ()))
 
+/-- Conj dot r defined by `sumW fun w => ((wr w).smul (v w).r).add ((wi w).smul (v w).i)`. -/
 def conjDotR (v : W → ComplexInterval) (wr wi : W → Form) : Form :=
   sumW fun w => ((wr w).smul (v w).r).add ((wi w).smul (v w).i)
 
+/-- Conj dot i defined by `sumW fun w => ((wi w).smul (v w).r).add ((wr w).smul (v w).i).neg`. -/
 def conjDotI (v : W → ComplexInterval) (wr wi : W → Form) : Form :=
   sumW fun w => ((wi w).smul (v w).r).add ((wr w).smul (v w).i).neg
 
@@ -318,6 +332,7 @@ def dnHalfSq (v : W → ComplexInterval) : Form :=
 def xSq (w : W) : Form := (xr w).sq.add (xi w).sq
 def reserve : RealCoefficient := some ⟨4123168604160, 0, 0⟩ -- 15/4
 
+/-- Diagonal defined by `cadd (cint (2*(grade s w - 1) + 8*tilt s w)) (cneg reserve)`. -/
 def diagonal (s : Center) (w : W) : RealCoefficient :=
   cadd (cint (2*(grade s w - 1) + 8*tilt s w)) (cneg reserve)
 

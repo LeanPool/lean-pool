@@ -47,6 +47,7 @@ lemma boundary_intervalSimplex (p : C(↥I, X)) : boundary R 0
  rw [boundary_generator,Fin.sum_univ_two,terminal_face,initial_face]; change _ = pointChain R
    ((p.comp intervalSimplex) (vertex 1))-pointChain R ((p.comp intervalSimplex) (vertex 0));
    simp [pointChain,sub_eq_add_neg]
+/-- Abbreviation for `generator (p.toContinuousMap.comp intervalSimplex)`. -/
 abbrev pathChain {x y : X} (p : Path x y) : Chains R X 1 :=
     generator (p.toContinuousMap.comp intervalSimplex)
 -- dot notation

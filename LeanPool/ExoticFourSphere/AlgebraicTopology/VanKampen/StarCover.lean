@@ -105,13 +105,16 @@ abbrev SideGroup (i) := Loops (P.V i) (P.sideBasepoint i)
 /-- Abbreviation for `Loops (P.E i j) (P.overlapBasepoint i j)`. -/
 abbrev OverlapGroup (i j) := Loops (P.E i j) (P.overlapBasepoint i j)
 
+/-- The value of `mapBasedLoops (P.leftInclusion i j) (P.leftPath i j)`. -/
 def left (i j) : P.OverlapGroup i j →* P.CenterGroup :=
     mapBasedLoops (P.leftInclusion i j) (P.leftPath i j)
+/-- Right defined by `mapBasedLoops (P.rightInclusion i j) (P.rightPath i j)`. -/
 def right (i j) : P.OverlapGroup i j →* P.SideGroup i :=
     mapBasedLoops (P.rightInclusion i j) (P.rightPath i j)
 
 /-- From u defined by `mapBasedLoops (into P.U) (.refl P.basepoint)`. -/
 def fromU : P.CenterGroup →* Loops X P.basepoint := mapBasedLoops (into P.U) (.refl P.basepoint)
+/-- From v defined by `mapBasedLoops (into (P.V i)) (P.connectingPath i P.preferred)`. -/
 def fromV (i) : P.SideGroup i →* Loops X P.basepoint :=
     mapBasedLoops (into (P.V i)) (P.connectingPath i P.preferred)
 

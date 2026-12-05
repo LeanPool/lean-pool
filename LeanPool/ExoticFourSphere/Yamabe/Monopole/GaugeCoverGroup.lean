@@ -81,9 +81,13 @@ instance : SmoothGroup UniversalGaugeCover where
 def prG (i : Fin 3) : UniversalGaugeCover →G Sp1 := ⟨pr i, smooth_pr i⟩
 @[simp] theorem prG_apply (i : Fin 3) (g : UniversalGaugeCover) : prG i g = pr i g := rfl
 
+/--
+The value of `mk (fun i => Lie.exp Sp1 (GaugeAlgebra.pr i x)) (GaugeAlgebra.last x / (2 * π))`.
+-/
 @[no_expose] def ex (x : GaugeAlgebra) : UniversalGaugeCover :=
   mk (fun i => Lie.exp Sp1 (GaugeAlgebra.pr i x)) (GaugeAlgebra.last x / (2 * π))
 
+/-- The value of `GaugeAlgebra.mk (fun i => Lie.log Sp1 (pr i g)) (2 * π * last g)`. -/
 @[no_expose] def lg (g : UniversalGaugeCover) : GaugeAlgebra :=
   GaugeAlgebra.mk (fun i => Lie.log Sp1 (pr i g)) (2 * π * last g)
 

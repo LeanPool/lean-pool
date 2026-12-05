@@ -38,10 +38,12 @@ variable (s : Parameters)
 
 @[expose] public section
 
+/-- The value of `tolerance t * s.σ`. -/
 def ε (t : ℝ) : ℝ := tolerance t * s.σ
 
 theorem ε_pos (t : ℝ) : 0 < s.ε t := mul_pos (tolerance_pos t) s.σ_pos
 
+/-- Prescription defined by `prescribe s.p (s.ε t) h (moment v) (s.grade v) (s.chi v)`. -/
 def prescription (t h : ℝ) (v : Spinor) : DualityComponents GaugeAlgebra :=
   prescribe s.p (s.ε t) h (moment v) (s.grade v) (s.chi v)
 

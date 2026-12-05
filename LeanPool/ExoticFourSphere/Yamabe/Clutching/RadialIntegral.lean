@@ -91,8 +91,10 @@ lemma alt_vect (p : ℍ) (hp : ‖p‖ = 1) (f : E4 [⋀^Fin 4]→ₗ[ℝ] ℝ) 
   rw [smul_apply, det_vect_raw, Quaternion.normSq_eq_norm_mul_self, hp]
   simp
 
+/-- The value of `RoundSphere.unitQuaternion x`. -/
 def u (x : E4) : ℍ := RoundSphere.unitQuaternion x
 
+/-- The value of `E4.quat.symm (u x * axis i)`. -/
 def v (x : E4) (i : Fin 4) : E4 := E4.quat.symm (u x * axis i)
 
 open scoped RealInnerProductSpace
@@ -146,6 +148,7 @@ def cutF (χ : ℝ → ℝ) (x : E4) (w z : E4) : ℍ :=
   (deriv χ ‖x‖ * R w) • θ z - (deriv χ ‖x‖ * R z) • θ w
     + ((χ ‖x‖)^2 - χ ‖x‖) • (θ w * θ z - θ z * θ w)
 
+/-- The value of `2 * (⟪F 0 1, F 2 3⟫ - ⟪F 0 2, F 1 3⟫ + ⟪F 0 3, F 1 2⟫)`. -/
 def ff (F : Fin 4 → Fin 4 → ℍ) :=
   2 * (⟪F 0 1, F 2 3⟫ - ⟪F 0 2, F 1 3⟫ + ⟪F 0 3, F 1 2⟫)
 

@@ -94,6 +94,10 @@ variable (F : DegreeProblem a Y)
 /-- The condition `∀ x, F.equation x = 0 → x ∈ F.constraintSet`. -/
 def ContainsZeros : Prop := ∀ x, F.equation x = 0 → x ∈ F.constraintSet
 
+/--
+Absolute degree defined by
+`absDegree? a F.representation F.equation (zeros F.equation F.region)`.
+-/
 def absoluteDegree? : Option ℕ :=
   absDegree? a F.representation F.equation (zeros F.equation F.region)
 
@@ -204,6 +208,7 @@ theorem Line.equiv (z : Line a) : Equivariant a z.rep z.r := by
   intro g x
   rw [z.lin, z.act]
 
+/-- The value of `F.row z.rep z.r z.equiv z.sm`. -/
 def DegreeProblem.line (F : DegreeProblem a Y) (z : Line a) : DegreeProblem a (Y × ℂ) :=
   F.row z.rep z.r z.equiv z.sm
 
@@ -242,6 +247,7 @@ namespace DegreeProblem
 
 variable (F : DegreeProblem a Y)
 
+/-- The value of `F.row (bandRep d) (band d) (band_equiv d) (band_smooth d)`. -/
 def slot (d : Fin n → Line a) : DegreeProblem a (Y × (Fin n → ℂ)) :=
   F.row (bandRep d) (band d) (band_equiv d) (band_smooth d)
 

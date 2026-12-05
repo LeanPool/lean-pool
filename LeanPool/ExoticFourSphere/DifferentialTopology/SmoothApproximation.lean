@@ -113,6 +113,7 @@ lemma frequently_smooth (k : IsCompact K) (a : ContinuousOn f K) :
  (frequently_smooth_with_prescribed_germ k isCompact_empty a (h :=
    f) (by simp) (by simp [EqOn])).mono fun _ p => p.1
 
+/-- Interpolate points defined by `retract (h := ⟨u⟩) (embed u+ e • (embed v - embed u))`. -/
 def interpolatePoints (e : ℝ) (u v : Y) : Y := retract (h := ⟨u⟩) (embed u+ e • (embed v - embed u))
 
 @[simp] lemma interpolatePoints_zero (u v : Y) : interpolatePoints 0 u v = u

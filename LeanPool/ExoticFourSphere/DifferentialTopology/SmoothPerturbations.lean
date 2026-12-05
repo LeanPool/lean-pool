@@ -29,6 +29,7 @@ variable (f : X → Y) (n : X → S →L[ℝ] Ambient Y) (b : X → ℝ)
 /-- Ambient perturbation defined by `embed (f w.2) + (b w.2*b w.2) • n w.2 w.1`. -/
 def ambientPerturbation (w : S × X) := embed (f w.2) + (b w.2*b w.2) • n w.2 w.1
 
+/-- Perturbation defined by `retract (h := ⟨f w.2⟩) (ambientPerturbation f n b w)`. -/
 def perturbation (w : S × X) : Y := retract (h := ⟨f w.2⟩) (ambientPerturbation f n b w)
 /-- Perturbed map defined by `perturbation f n b (s, x)`. -/
 def perturbedMap (s : S) (x : X) : Y := perturbation f n b (s, x)

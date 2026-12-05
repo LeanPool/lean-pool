@@ -41,6 +41,10 @@ abbrev PolarVec := ℝ × ℝ × ℝ × ℝ
 def polarTan (r : ℝ) (u : UnitAddCircle) (v : PolarVec) : Vec :=
   ((AddCircle.toCircle u : ℂ) * (v.1 + Complex.I * ((2 * π * r * v.2.1 : ℝ) : ℂ)), v.2.2)
 
+/--
+Marked polar tan defined by
+`polarTan z.1 (-z.2 1) (v.1, -v.2 1, v.2 0 + p.nat * v.2 1, v.2 2)`.
+-/
 def markedPolarTan (p : Slope) (z : ℝ × Tor3) (v : ℝ × (Fin 3 → ℝ)) : Vec :=
   polarTan z.1 (-z.2 1) (v.1, -v.2 1, v.2 0 + p.nat * v.2 1, v.2 2)
 

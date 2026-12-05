@@ -36,6 +36,7 @@ instance : FiniteDimensional ℝ TrilinearSummand :=
 /-- The incl is `(LinearMap.range Spinor.tri.toLinearMap).subtypeL`. -/
 def incl : TrilinearSummand →L[ℝ] Spinor :=
   (LinearMap.range Spinor.tri.toLinearMap).subtypeL
+/-- The value of `Spinor.tri.toLinearMap.rangeRestrict.toContinuousLinearMap`. -/
 def pr : Spinor →L[ℝ] TrilinearSummand :=
   Spinor.tri.toLinearMap.rangeRestrict.toContinuousLinearMap
 

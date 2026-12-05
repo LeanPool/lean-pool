@@ -206,7 +206,7 @@ omit [FiniteDimensional ℝ F] [HasBoundaryCharts X ⊤] [CompactSpace X] [Finit
     [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X] [Unparameterized X]
       [RegularModel X ⊤] [HighOrder m]
     in
-private theorem mono (h : Bootstrap B m sol) {n : ℕ} [HighOrder n] (hle : n ≤ m) :
+private theorem mono (h : Bootstrap B m sol) {n : ℕ} (hle : n ≤ m) :
     Bootstrap B n sol := by
   refine ⟨h.regular_bundle, fun x => ?_⟩
   obtain ⟨C, hC, hs, he⟩ := h.framed_eq x

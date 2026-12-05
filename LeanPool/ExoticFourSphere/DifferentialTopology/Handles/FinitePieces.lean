@@ -23,6 +23,7 @@ variable {I : Type} {A B U V : I → Type}
  [∀ i, TopologicalSpace (U i)]
  [∀ i, TopologicalSpace (V i)]
 
+/-- Abbreviation for `Sigma.map id f`. -/
 abbrev sigmaMap (f : ∀ i, A i → B i) : Sigma A → Sigma B :=
   Sigma.map id f
 

@@ -135,6 +135,7 @@ end
 
 section
 
+/-- Ambient extension defined by `embed (f v.1)+n v.1 v.2`. -/
 def ambientExtension (f : X → Y) (n : X → E →L[ℝ] Ambient Y) (v : X × E):Ambient Y:=
  embed (f v.1)+n v.1 v.2
 /-- Local addition with a vertical frame. -/

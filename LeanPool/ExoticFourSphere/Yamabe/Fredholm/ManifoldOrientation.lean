@@ -69,7 +69,7 @@ namespace Yamabe.Manifolds
 /-- A field of orientations. -/
 abbrev Orientation (X : Type*) {E : Type*}
     [TopologicalSpace X] [Space X] [Model X E]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] := X → LinearOrientation (TangentFiber X)
+    [NormedAddCommGroup E] := X → LinearOrientation (TangentFiber X)
 
 namespace Orientation
 
@@ -101,6 +101,7 @@ def prod (o : Orientation X) (p : Orientation Y) : Orientation (X × Y) :=
 def pullWithin (p : Orientation Y) (f : X → Y) (s : Set X) : Orientation X :=
   fun x => (LinearOrientation.cmap (diffWithin f s x)).symm (p (f x))
 
+/-- Abbreviation for `pullWithin p f Set.univ`. -/
 abbrev pull (p : Orientation Y) (f : X → Y) : Orientation X :=
   pullWithin p f Set.univ
 

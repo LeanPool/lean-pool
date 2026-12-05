@@ -68,6 +68,9 @@ def pull (f : C(X, Y)) : cochainComplex Y →ₐ[ℚ] cochainComplex X :=
 theorem pull_of (f : C(X, Y)) (a : TupleCochain Y) : pull f (of a) = of (TupleCochain.pull f a) :=
   desc_of _ _ _
 
+/--
+The value of `desc (of.comp TupleCochain.σ) fun _ _ h => of_eq.mpr fun x => (of_eq.mp h x).σ`.
+-/
 def σ : cochainComplex X →ₐ[ℚ] cochainComplex X :=
   desc (of.comp TupleCochain.σ) fun _ _ h => of_eq.mpr fun x => (of_eq.mp h x).σ
 

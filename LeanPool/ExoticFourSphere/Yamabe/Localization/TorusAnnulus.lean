@@ -50,6 +50,7 @@ variable {X : Type}
 /-- Domain defined by `Set.Icc c.innerRadius c.outerRadius ×ˢ (Set.univ : Set Tor3)`. -/
 def domain (c : TorusAnnulus X) := Set.Icc c.innerRadius c.outerRadius ×ˢ (Set.univ : Set Tor3)
 
+/-- Outer band defined by `Set.Ioo (c.outerRadius / 2) c.outerRadius ×ˢ (Set.univ : Set Tor3)`. -/
 def outerBand (c : TorusAnnulus X) :=
     Set.Ioo (c.outerRadius / 2) c.outerRadius ×ˢ (Set.univ : Set Tor3)
 

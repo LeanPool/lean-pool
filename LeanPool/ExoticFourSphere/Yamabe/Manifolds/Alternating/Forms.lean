@@ -55,6 +55,7 @@ abbrev GradedForm (E V : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace Alternating
 
+/-- Equiv 0 defined by `ContinuousAlternatingMap.constOfIsEmptyLIE ℝ E V (Fin 0)`. -/
 def equiv0 : V ≃ₗᵢ[ℝ] Alternating E V 0 :=
   ContinuousAlternatingMap.constOfIsEmptyLIE ℝ E V (Fin 0)
 
@@ -78,6 +79,7 @@ def to1 (a : Alternating E V 1) : E →L[ℝ] V := equiv1.symm a
 def pullL (f : E →L[ℝ] F) : Alternating F V n →L[ℝ] Alternating E V n :=
   ContinuousAlternatingMap.compContinuousLinearMapCLM f
 
+/-- The value of `a.compContinuousLinearMap f`. -/
 def pull (f : E →L[ℝ] F) (a : Alternating F V n) : Alternating E V n :=
   a.compContinuousLinearMap f
 
@@ -88,6 +90,7 @@ The map l continuous linear map of type
 def mapL : (U →L[ℝ] V) →L[ℝ] Alternating E U n →L[ℝ] Alternating E V n :=
   ContinuousLinearMap.compContinuousAlternatingMapCLM ℝ E U V (Fin n)
 
+/-- The value of `f.compContinuousAlternatingMap a`. -/
 def map (f : U →L[ℝ] V) (a : Alternating E U n) : Alternating E V n :=
   f.compContinuousAlternatingMap a
 
@@ -98,6 +101,7 @@ The contract l used in `Alternating`, with type
 def contractL : E →L[ℝ] Alternating E V (n + 1) →L[ℝ] Alternating E V n :=
   ContinuousAlternatingMap.curryLeftLI.toContinuousLinearMap.flip
 
+/-- Contract defined by `a.curryLeft x`. -/
 def contract (x : E) (a : Alternating E V (n + 1)) : Alternating E V n :=
   a.curryLeft x
 

@@ -72,6 +72,7 @@ abbrev Configuration : Type := ↥(l.a.orbitProjection '' l.U)
 def Solution (s : ParameterStage I) (p : s.parameters) (q : l.Configuration) : Prop :=
   ∃ x ∈ l.U, l.a.orbitProjection x = q.val ∧ l.eval s p x = 0
 
+/-- Abbreviation for `{v : s.parameters × l.Configuration // l.Solution s v.1 v.2}`. -/
 abbrev SolutionOrbit (s : ParameterStage I) : Type :=
   {v : s.parameters × l.Configuration // l.Solution s v.1 v.2}
 

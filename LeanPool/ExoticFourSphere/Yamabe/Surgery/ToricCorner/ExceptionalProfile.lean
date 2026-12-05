@@ -41,19 +41,25 @@ def j (z : ℝ) : ℝ := (d z)⁻¹
 /-- Hamiltonian partner, satisfies v' = z j. -/
 def v (z : ℝ) : ℝ := ∫ t in 1..z, t * j t
 
+/-- The value of `∫ t in 0..z, j t`. -/
 def f' (z : ℝ) : ℝ := ∫ t in 0..z, j t
 
+/-- The value of `z * f' z - v z`. -/
 @[expose] def f (z : ℝ) : ℝ := z * f' z - v z
 
+/-- The value of `f' 1 + 1`. -/
 @[expose] def a : ℝ := f' 1 + 1
 
 /-- Weight defined by `Real.exp (v z) * Real.sqrt (j z)`. -/
 @[expose] def weight (z : ℝ) : ℝ := Real.exp (v z) * Real.sqrt (j z)
 
+/-- The value of `j (x/s) / s^2`. -/
 @[expose] def U (s x : ℝ) : ℝ := j (x/s) / s^2
 
+/-- The value of `v (x/s) + Real.log s`. -/
 @[expose] def V (s x : ℝ) : ℝ := v (x/s) + Real.log s
 
+/-- The value of `f (x/s) - Real.log s`. -/
 @[expose] def F (s x : ℝ) : ℝ := f (x/s) - Real.log s
 
 private theorem d_lower (z : ℝ) : 1 / 1600 ≤ d z := by

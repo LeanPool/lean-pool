@@ -51,6 +51,7 @@ lemma scaledRadius_le (x : DomainSimplex n) : scaledRadius n x ≤ 1 := by
  have k := minCoordinate_nonneg x; change 1-F * minCoordinate x ≤ _; have i : 0 ≤ F := by positivity
  nlinarith
 local notation "c" => (F⁻¹)
+/-- Expanded coordinate defined by `c + x.val.2*(x.val.1 i - c)`. -/
 def expandedCoordinate (x : expansionDomain (scaledRadius n)) (i : Fin (n + 1)) : ℝ :=
     c + x.val.2*(x.val.1 i - c)
 lemma vertex_count_pos : 0 < F := by positivity

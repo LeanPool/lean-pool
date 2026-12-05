@@ -106,7 +106,6 @@ public theorem oddVanishes_orbitImage_of_diffeomorphicSphere
     (model : ∀ b : X, ∃ p : H →ₜ* GaugeGroup, HasLocalSections p ∧
       ∃ i : p.ker →ₜ* BasedMap b GaugeGroup, ∃ e : p.ker ≃ₕ BasedMap b GaugeGroup, ∀ x, e x = i x) :
     OddVanishes ↥(a.orbitProjection '' U) := by
-
   obtain ⟨e,-⟩ := h
   have := inf_four
   have : Infinite X := Infinite.of_injective _ e.symm.injective

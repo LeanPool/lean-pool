@@ -98,9 +98,9 @@ structure TransversePuncture (U : Set X) (f : coordinatePlane → X) (z : coordi
 
 variable {f : coordinatePlane → X} {z : coordinatePlane}
 
-lemma ParametrizedCodimTwo.pierce {p : ParametrizedMap X} (u :∃ μ, DefiningSubmersion U μ (f z))
+lemma ParametrizedCodimTwo.pierce {p : ParametrizedMap X} (u : ∃ μ, DefiningSubmersion U μ (f z))
     (b : ParametrizedCodimTwo U p (f z))
-    (m :∀ t : p.source, SmoothAt p.map t → localDim z + localDim t ≤ localDim (f z) → f z
+    (m : ∀ t : p.source, SmoothAt p.map t → localDim z + localDim t ≤ localDim (f z) → f z
       = p.map t → TransverseAt f p.map z t) :
     TransversePuncture U f z := by
     obtain ⟨t, r, h, a, c⟩ := b
@@ -115,7 +115,7 @@ lemma ParametrizedCodimTwo.pierce {p : ParametrizedMap X} (u :∃ μ, DefiningSu
       (B.smoothLeft.thenComp j.smoothAt) (by rw [localDim_coordinatePlane,
       localDim_coordinatePlane])).2 i⟩, i⟩
 
-lemma TransversePuncture.isolated (a:TransversePuncture U f z): ∀ᶠy in 𝓝 z, f y∉U→y = z:=by
+lemma TransversePuncture.isolated (a : TransversePuncture U f z) : ∀ᶠy in 𝓝 z, f y∉U→y = z:=by
  obtain ⟨μ, u⟩ := a.hasDefiningFunction
  obtain ⟨T, l, j⟩ := (a.transverse _ u).toImmersionAt.inj
  filter_upwards[l, a.smoothAt.continuousAt.eventually u.exterior_iff] with y r s w
@@ -144,13 +144,13 @@ lemma ThinDifference.pierce (a : ThinDifference U V R) (k : IsCompact K) (b : Ma
    exact ⟨h, j.pierce (a.regularPart _ v h) (t.transverseFamily z y (by simp) q (.inl d))⟩
 
 lemma finite_punctures (k : IsCompact K) (o : IsOpen U) (c : ContinuousOn f K)
-  (z :∀ y ∈ K, f y ∉ U → TransversePuncture U f y) : {y| y ∈ K ∧ f y ∉ U}.Finite :=
+  (z : ∀ y ∈ K, f y ∉ U → TransversePuncture U f y) : {y| y ∈ K ∧ f y ∉ U}.Finite :=
  k.finite_of_locally_unique fun y l => by
    by_cases m : f y ∈ U
    · exact ((c y l).eventually (o.mem_nhds m)).mono fun _ w i => (i w).elim
    exact (z y l m).isolated.filter_mono nhdsWithin_le_nhds
 
-lemma TransversePuncture.continuousInto (p:TransversePuncture U f z):∀ᶠr in 𝓝[>]0,ContinuousInto
+lemma TransversePuncture.continuousInto (p : TransversePuncture U f z):∀ᶠr in 𝓝[>]0,ContinuousInto
     (f∘localSquareLoop z r) U:=by
    let B := {y|f y ∈ U ∧ SmoothAt f y}
    have W : B ∈ 𝓝[≠]z := eventually_punctured_iff.mpr ((p.isolated.and

@@ -20,8 +20,10 @@ open Manifolds
 
 namespace Cyl
 
+/-- The value of `Alternating.of1 (ContinuousLinearMap.fst ℝ ℝ ℝ)`. -/
 def dp : Alternating (ℝ×ℝ) ℝ 1 := Alternating.of1 (ContinuousLinearMap.fst ℝ ℝ ℝ)
 
+/-- The value of `Alternating.of1 (ContinuousLinearMap.snd ℝ ℝ ℝ)`. -/
 def dt : Alternating (ℝ×ℝ) ℝ 1 := Alternating.of1 (ContinuousLinearMap.snd ℝ ℝ ℝ)
 
 /-- Area defined by `Alternating.scalarWedge dp dt`. -/

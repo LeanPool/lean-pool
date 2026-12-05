@@ -107,6 +107,7 @@ def metric : CalibrationClass E → Gram E := lift SignedCalibration.metric (fun
 /-- Weight defined by `lift SignedCalibration.weight (fun _ => rfl)`. -/
 def weight : CalibrationClass E → ℝ := lift SignedCalibration.weight (fun _ => rfl)
 
+/-- Log derivative defined by `lift SignedCalibration.logDerivative (fun _ => rfl)`. -/
 def logDerivative : CalibrationClass E → Alternating E ℝ 1 :=
     lift SignedCalibration.logDerivative (fun _ => rfl)
 

@@ -49,6 +49,7 @@ instance : Setoid (CompactCospan X Y) where
      fun ⟨e, a, b⟩ ⟨h, s, t⟩ => ⟨e.trans h,
        fun x => by simp [a, s], fun y => by simp [b, t]⟩⟩
 
+/-- Trace defined by `Quotient (inferInstance : (Setoid (CompactCospan X Y)))`. -/
 def Trace (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] :=
   Quotient (inferInstance : (Setoid (CompactCospan X Y)))
 

@@ -84,6 +84,7 @@ def gaugeWithin (P Q : Bundle X G) (u : X → G) (A : Connection X G) (s : Set X
   fun x => (Lie.Ad G (u x)).toContinuousLinearMap ∘L A x +
     Lie.logDerivativeWithin ((P.frame x)⁻¹ * u⁻¹ * Q.frame x) s x
 
+/-- Abbreviation for `P.gaugeWithin Q u A Set.univ`. -/
 abbrev gauge (P Q : Bundle X G) (u : X → G) (A : Connection X G) :=
   P.gaugeWithin Q u A Set.univ
 
@@ -92,6 +93,7 @@ def potentialWithin (P : Bundle X G) (g : X → G) (A : Connection X G) (s : Set
   : Connection X G :=
   P.gaugeWithin 1 g⁻¹ A s
 
+/-- Abbreviation for `P.potentialWithin g A Set.univ`. -/
 abbrev potential (P : Bundle X G) (g : X → G) (A : Connection X G) :=
   P.potentialWithin g A Set.univ
 
@@ -127,6 +129,7 @@ def covariantDerivativeWithin (P : VectorBundle X V) (A : VectorConnection X V) 
     E →L[ℝ] V :=
   diffWithin (fun y => (P.frame x y).symm (v y)) s x + (A x).flip (v x)
 
+/-- Abbreviation for `P.covariantDerivativeWithin A v Set.univ`. -/
 abbrev covariantDerivative (P : VectorBundle X V) (A : VectorConnection X V) (v : X → V) :=
   P.covariantDerivativeWithin A v Set.univ
 

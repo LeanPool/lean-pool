@@ -50,6 +50,7 @@ lemma pushforward_timeSlice (f : C(X, Y)) (t : I) (x : ChainGroup k X n) :
       x).symm
 
 variable (k X)
+/-- Abbreviation for `push (timeSlice t (X := X))`. -/
 abbrev tupleInclusion (t : I) : (complex k X).Hom (complex k (I × X)) := push (timeSlice t (X := X))
 def tupleHomotopy : ChainHomotopy (tupleInclusion k X 1) (tupleInclusion k X 0) :=
  Fill.chainHomotopy _ _ (fun _ x => (0, x 0)) (by

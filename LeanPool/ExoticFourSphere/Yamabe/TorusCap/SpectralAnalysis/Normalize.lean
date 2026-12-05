@@ -77,6 +77,7 @@ private lemma principal_sq : b₀ ^ 2 = 1 - boost * boost := by
 
 private def potential : TorusAngles →L[ℝ] EndF := Modes.mapL ∘L BoundaryFiber.potential
 
+/-- The value of `b₀ + boost * potential t`. -/
 def Q (t : TorusAngles) : EndF := b₀ + boost * potential t
 
 lemma mod_Q (t) : Q t ≈ₖ b₀ := calc

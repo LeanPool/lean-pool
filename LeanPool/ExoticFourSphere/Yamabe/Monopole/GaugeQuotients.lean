@@ -282,6 +282,7 @@ end Lift
 @[simp] theorem proj0_k1 : proj0 k1 = 1 := (proj0_eq_one _).mpr (.inr (.inl rfl))
 @[simp] theorem proj0_k2 : proj0 k2 = 1 := (proj0_eq_one _).mpr (.inr (.inr (.inl rfl)))
 
+/-- The value of `proj0 zLift`. -/
 def z : GaugeGroup := proj0 zLift
 
 @[simp] theorem proj0_zLift : proj0 zLift = z := by rfl

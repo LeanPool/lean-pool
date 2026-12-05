@@ -53,6 +53,7 @@ theorem cone_hasDegree (n : ℤ) (z : f.cone) :
     f.cone.HasDegree n z ↔ X.HasDegree n z.1 ∧ Y.HasDegree (n - 1) z.2 := by
   rw [HasDegree,cone_p,Prod.ext_iff]; rfl
 
+/-- First projection given by `LinearMap.fst .. d _ := rfl p _ _ := rfl`. -/
 def fst : f.cone.Hom X where
   f := LinearMap.fst ..
   d _ := rfl

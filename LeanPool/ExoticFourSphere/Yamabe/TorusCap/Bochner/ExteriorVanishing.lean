@@ -165,8 +165,8 @@ private theorem massive_raw
     (hD : fullSymbol.operator q.solderForm B.bundle (joinedConnection B.bundle q.solderForm A) u
       = v)
     (hD' : fullSymbol.neg q.solderForm B.bundle (joinedConnection B.bundle q.solderForm A) v = -u)
-    (hz : (∫ z, ⟪packConfiguration ((B.push fullSymbol.ρ).inTubeFrame t u (0,z)),
-      packEquation ((B.push fullSymbol.τ).inTubeFrame t v (0,z))⟫) = 0) :
+    (hz : (∫ z, ⟪packConfiguration ((B.push fullSymbol.ρ).inTubeFrame t u (0, z)),
+      packEquation ((B.push fullSymbol.τ).inTubeFrame t v (0, z))⟫) = 0) :
     u = 0 ∧ v = 0 := by
   have hp := h.bundle.regular_bundle
   have ht := smoothSolder_solderForm h

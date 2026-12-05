@@ -148,7 +148,7 @@ lemma ak_comp (a : X → TwistedAlmostKahler E) (hg : LocalDiffeomorphismAt ⊤ 
   rw [TwistedAlmostKahler.mpull, hm.eq_of_nhds, diff_congr hm]
   rfl
 
-omit [FiniteDimensional ℝ G] in
+omit [FiniteDimensional ℝ G] [FiniteDimensional ℝ E] in
 lemma presents_comp {o : Orientation X} {a : Riemannian X} {b : X → TwistedAlmostKahler E}
     {e : Solder Z E4} {α : Form Z ℝ 1}
     (h : TwistedAlmostKahler.Presents (o.pull g) (a.pull g) (TwistedAlmostKahler.mpull g b) e α
@@ -180,7 +180,7 @@ lemma Lift.cap_eq (h : Lift f v y) (ht : DoubleCornerChart δ raw)
   exact ht.capped_doubleAngle _ _ hs
 
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
-    [BorelSpace X] [Unparameterized X] in
+    [BorelSpace X] [Unparameterized X] [FiniteDimensional ℝ E] in
 /-- Twisted almost Kähler presentation in incoming coordinates by lifting. -/
 lemma Lift.presents (h : Lift f v y) (hb : P.LocalModel δ R raw o b) (ht : DoubleCornerChart δ raw)
     (hs : k R * ‖(f y).1‖ < δ) :

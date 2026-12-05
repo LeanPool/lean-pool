@@ -49,6 +49,7 @@ namespace Density
 
 local notation "vol" => MeasureTheory.volume
 
+/-- Jacobian given by `d (p x) (diffWithin p c x)`. -/
 def jacobian (d : Density X n ℝ) (p : (D n) → X) (c : Set (D n)) (x : D n) : ℝ :=
   d (p x) (diffWithin p c x)
 

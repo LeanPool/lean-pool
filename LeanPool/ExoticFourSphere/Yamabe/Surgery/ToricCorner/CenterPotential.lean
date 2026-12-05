@@ -61,6 +61,7 @@ def rim (r : Seam) (p : Vec) : ℝ :=
   ExceptionalProfile.F (width r) (p 0) - 1 - Real.log (rise r p) +
     ExceptionalProfile.a * (p 1 + r.bend.d / 2 * p 0)
 
+/-- Reduced defined by `ExceptionalProfile.F (width r) x - ExceptionalProfile.a * x / width r`. -/
 def reduced (r : Seam) (x : ℝ) : ℝ :=
   ExceptionalProfile.F (width r) x - ExceptionalProfile.a * x / width r
 
@@ -74,6 +75,7 @@ def innerPotential (M : ℝ) (s : Sector) (p : Vec) : ℝ :=
   let z := s.basis *ᵥ p
   M + 1/24 * (ExceptionalProfile.f (z 0) + ExceptionalProfile.f (z 1))
 
+/-- Potential defined by `smoothMax (innerPotential M s p) (outer s p)`. -/
 def potential (M : ℝ) (s : Sector) (p : Vec) : ℝ :=
   smoothMax (innerPotential M s p) (outer s p)
 

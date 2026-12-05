@@ -68,7 +68,7 @@ private theorem loss_le (t : ℝ) (v : Spinor) :
 
 private theorem remainder_coarse (L : ℝ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ h, 1 ≤ h → h ≤ L → ∀ t N v w,
-      s.remainder t h N v w ≤ A * ‖N‖^2 * v.distCalibratedOrbits^2 + tolerance t
+      s.remainder t h N v w ≤ A * ‖N‖^2 * v.distCalibratedOrbits ^ 2 + tolerance t
         * v.distRegularOrbit^2 := by
   obtain ⟨T, hT⟩ := s.adjusted_bound
   refine ⟨16*L^2*T^2, by positivity, fun h hh hu t N v w ↦ ?_⟩
@@ -115,7 +115,7 @@ private theorem remainder_near_reg (hL : 0 < L) (hδ : 0 < δ) :
 private theorem remainder_sharp (hL : 0 < L) (hδ : 0 < δ) :
     ∃ r > 0, ∀ v : Spinor, v.distRegularOrbit < r →
       ∀ h, 1 ≤ h → h ≤ L → ∀ N, Ramp h N → ∀ t w, s.remainder t h N v w
-        ≤ δ*v.distCalibratedOrbits^2 := by
+        ≤ δ*v.distCalibratedOrbits ^ 2 := by
   obtain ⟨r, hr, h⟩ := s.remainder_near_reg hL hδ
   obtain ⟨r', hr', he⟩ := Spinor.distRegularOrbit_eq_distCalibratedOrbits_small
   refine ⟨_, lt_min hr hr', fun v hv ↦ ?_⟩
@@ -140,11 +140,11 @@ the four types of error. -/
 private theorem error_cases
     (hA : 0 ≤ A) (hδ : 0 < δ) (hr : 0 < r)
     (hc : 2 * (A + 1) ≤ K) (hi : K⁻¹ < r)
-    (hk : A * K⁻¹ ^ 2 ≤ δ) (hk' : A * (L / 8) + 1 ≤ K * r^2) (hu : h ≤ L)
-    (coarse : z ≤ A * ‖N‖ ^ 2 * v.distCalibratedOrbits ^ 2 + tolerance t * v.distRegularO rbit^2)
-    (sharp : v.distRegularOrbit < r → Ramp h N → z ≤ δ * v.distCalibratedOrbits^2)
+    (hk : A * K⁻¹ ^ 2 ≤ δ) (hk' : A * (L / 8) + 1 ≤ K * r ^ 2) (hu : h ≤ L)
+    (coarse : z ≤ A * ‖N‖ ^ 2 * v.distCalibratedOrbits ^ 2 + tolerance t * v.distRegularOrbit ^ 2)
+    (sharp : v.distRegularOrbit < r → Ramp h N → z ≤ δ * v.distCalibratedOrbits ^ 2)
     (he : ErrorBounds K t h N v err) :
-    z ≤ δ * v.distCalibratedOrbits^2 + err := by
+    z ≤ δ * v.distCalibratedOrbits ^ 2 + err := by
   have hK : 0 ≤ K := le_trans (by positivity) hc
   have hc' : z ≤ (A * ‖N‖^2 + 1) * v.distRegularOrbit^2 := by
     linear_combination coarse + v.distRegularOrbit^2*tolerance_le_one t +
@@ -152,8 +152,8 @@ private theorem error_cases
   cases he with
   | small hn he =>
     linear_combination coarse + v.distRegularOrbit^2*tolerance_le t + he
-      + v.distCalibratedOrbits^2*hk +
-      v.distCalibratedOrbits^2 * A * pow_le_pow_left₀ (norm_nonneg _) hn 2
+      + v.distCalibratedOrbits ^ 2*hk +
+      v.distCalibratedOrbits ^ 2 * A * pow_le_pow_left₀ (norm_nonneg _) hn 2
   | ramp hn he =>
     rcases lt_or_ge v.distRegularOrbit r with hv | hv
     · exact le_add_of_le_of_nonneg (sharp hv hn) (le_trans (by positivity) he)
@@ -173,7 +173,7 @@ private theorem eventually_scaled_inv (A : ℝ) (hδ : 0 < δ) :
 
 private theorem bound_remainder (hL : 0 < L) (hδ : 0 < δ) :
     ∀ᶠ K : ℝ in atTop, ∀ h, 1 ≤ h → h ≤ L → ∀ t N v w {err}, ErrorBounds K t h N v err →
-      s.remainder t h N v w ≤ δ * v.distCalibratedOrbits^2 + err := by
+      s.remainder t h N v w ≤ δ * v.distCalibratedOrbits ^ 2 + err := by
   obtain ⟨A, hA, hc⟩ := s.remainder_coarse L
   obtain ⟨r, hr, hs⟩ := s.remainder_sharp hL hδ
   filter_upwards [eventually_ge_atTop (2*(A + 1)), eventually_inv_lt hr,
@@ -203,7 +203,7 @@ private theorem source_eq (h : ℝ) (N : WedgeCoefficients) (v : Spinor) (w : Fi
   ∀ h, s.low ≤ h → h ≤ L →
     ∀ t N v (w : Fin 4 → Spinor) (F : DualityComponents GaugeAlgebra) {err},
       ErrorBounds K t h N v err →
-      K⁻¹ * (v.distCalibratedOrbits^2 + ∑ i, ‖w i‖^2) ≤
+      K⁻¹ * (v.distCalibratedOrbits ^ 2 + ∑ i, ‖w i‖^2) ≤
         1 + (s.toCoefficients 0).source h N v w F - ‖partB F‖^2 + ‖F - s.prescription t h v‖^2 + err
 
 public theorem defect (hL : 0 < L) :
@@ -221,7 +221,7 @@ public theorem defect (hL : 0 < L) :
     potential hh (s.p_le hl) (s.ε_pos t) (s.good.chi_range v).1
       ‖v‖ (moment v) (s.grade v) F +
     s.base v + hd + kinetic_lower hh w / 32 +
-    v.distCalibratedOrbits^2*hi.le + (∑ i, ‖w i‖^2)*hi'.le
+    v.distCalibratedOrbits ^ 2*hi.le + (∑ i, ‖w i‖^2)*hi'.le
 
 end Parameters
 end Yamabe.Monopole.Calibration.Construction

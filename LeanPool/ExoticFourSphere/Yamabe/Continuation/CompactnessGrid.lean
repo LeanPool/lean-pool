@@ -65,6 +65,7 @@ structure Compactness (F : CompactFamily I P W) (r : I → ℕ) : Prop where
       ∃ j, r i < r j ∧ ∃ x₀, F.accepts j p₀ x₀ ∧
         Tendsto (fun a => F.observation i (x a)) u (𝓝 (F.observation j x₀))
 
+/-- The value of `F.X (e j) observation j := F.observation (e j) accepts j := F.accepts (e j)`. -/
 def pull (F : CompactFamily I P W) (e : J → I) : CompactFamily J P W where
   X j := F.X (e j)
   observation j := F.observation (e j)
@@ -162,6 +163,7 @@ theorem Compactness.split {F : CompactFamily I P W} {r : I → ℕ}
       simp only [O]
       exact ht
 
+/-- Abbreviation for `{v : P × F.X i // F.accepts i v.1 v.2}`. -/
 abbrev Solution (F : CompactFamily I P W) (i : I) : Type :=
   {v : P × F.X i // F.accepts i v.1 v.2}
 

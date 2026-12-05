@@ -39,12 +39,16 @@ abbrev handleBlocks (k m : I → ℕ) := Σ i, handleBlock (euclidean (k i)) (eu
 /-- Abbreviation for `Σ i, commonBoundary (euclidean (k i)) (euclidean (m i))`. -/
 abbrev commonBoundaries (k m : I → ℕ) := Σ i, commonBoundary (euclidean (k i)) (euclidean (m i))
 
+/-- Abbreviation for `sigmaMap (fun _ => attachingFace)`. -/
 abbrev attachingFaces (k m : I → ℕ) : attachingRegions k m → handleBlocks k m :=
   sigmaMap (fun _ => attachingFace)
+/-- Abbreviation for `sigmaMap (fun _ => beltFace)`. -/
 abbrev beltFaces (k m : I → ℕ) : attachingRegions m k → handleBlocks k m :=
   sigmaMap (fun _ => beltFace)
+/-- Abbreviation for `sigmaMap (fun _ => attachingEdge)`. -/
 abbrev attachingEdges (k m : I → ℕ) : commonBoundaries k m → attachingRegions k m :=
   sigmaMap (fun _ => attachingEdge)
+/-- Abbreviation for `sigmaMap (fun _ => beltEdge)`. -/
 abbrev beltEdges (k m : I → ℕ) : commonBoundaries k m → attachingRegions m k :=
   sigmaMap (fun _ => beltEdge)
 

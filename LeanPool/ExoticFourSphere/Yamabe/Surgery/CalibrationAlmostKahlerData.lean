@@ -34,9 +34,11 @@ def SignedCalibration.trio (w : SignedCalibration E) : Set
 def CalibrationClass.almostKahler (w : CalibrationClass E) : TwistedAlmostKahler E :=
   ⟨w.weight, ⋃ u : SignedCalibration E, ⋃ (_ : u.forgetSign = w), u.trio⟩
 
+/-- Almost kahler defined by `w.forgetSign.almostKahler`. -/
 def SignedCalibration.almostKahler (w : SignedCalibration E) : TwistedAlmostKahler E :=
     w.forgetSign.almostKahler
 
+/-- Torsion defined by `TwistedAlmostKahler.torsion w.metric w.almostKahler`. -/
 def SignedCalibration.torsion (w : SignedCalibration E) : TwistedAlmostKahler.Torsion :=
     TwistedAlmostKahler.torsion w.metric w.almostKahler
 
@@ -47,6 +49,7 @@ structure SignedCalibration.Bound (B C : ℝ) (w : SignedCalibration E) : Prop w
   norm : w.torsion.norm ≤ B
   torsionRatio : w.torsion.p ≤ 0.8
 
+/-- Torsion defined by `TwistedAlmostKahler.torsion w.metric w.almostKahler`. -/
 def CalibrationClass.torsion (w : CalibrationClass E) : TwistedAlmostKahler.Torsion :=
     TwistedAlmostKahler.torsion w.metric w.almostKahler
 

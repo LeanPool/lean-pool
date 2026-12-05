@@ -103,6 +103,7 @@ lemma label_mass (h : Costs μ C L ε e G D K R d s T F W) {B : ℝ}
     _ ≤ _ := by
       exact mul_le_mul hB ht ht0 ((le_of_lt hL).trans hLB)
 
+/-- Final bound defined by `max L (max (L^3) (L * (1 + C * L)))`. -/
 public def finalBound (C L : ℝ) : ℝ :=
   max L (max (L^3) (L * (1 + C * L)))
 
@@ -147,6 +148,7 @@ variable (S : TestFields X V)
 
 @[expose] public section
 
+/-- Weighted excess defined by `r x * S.chi x ^ 8 * max 0 (S.reg x - ρ)`. -/
 def weightedExcess (r : X → ℝ) (ρ : ℝ) (x : X) :=
   r x * S.chi x ^ 8 * max 0 (S.reg x - ρ)
 

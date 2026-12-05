@@ -205,8 +205,8 @@ include E in
 omit [CompactSpace X] in
 /-- Apply the fiber derivative of a smooth family of bundle maps. -/
 private lemma deriv_mix {F G : Type}
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
     {P : VectorBundle X F} {Q : VectorBundle X G}
     (h : T → X → F → G)
     (hh : (P.pull Prod.snd).SmoothFiberMap (Q.pull Prod.snd) ⊤

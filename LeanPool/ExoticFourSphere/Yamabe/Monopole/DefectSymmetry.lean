@@ -38,9 +38,11 @@ def energy (w : Fin 4 → Spinor) : ℝ := ∑ i, ‖w i‖ ^ 2
 lemma energy_nn (w : Fin 4 → Spinor) : 0 ≤ energy w :=
   Finset.sum_nonneg fun _ _ => sq_nonneg _
 
+/-- The value of `‖w 0 + I • w 1‖ ^ 2 + ‖w 2 + I • w 3‖ ^ 2`. -/
 def qs (w : Fin 4 → Spinor) : ℝ :=
   ‖w 0 + I • w 1‖ ^ 2 + ‖w 2 + I • w 3‖ ^ 2
 
+/-- Cliff sum defined by `∑ i, cliff (E4.basis i) (w i)`. -/
 def cliffSum (w : Fin 4 → Spinor) : Spinor :=
   ∑ i, cliff (E4.basis i) (w i)
 

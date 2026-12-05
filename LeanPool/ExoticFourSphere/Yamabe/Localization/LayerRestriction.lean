@@ -205,6 +205,7 @@ open scoped Yamabe.NormedInstances
 
 namespace Layer
 
+/-- Equation defined by `cylinderEquation.pull Subtype.val`. -/
 def equation (s : Side) : Equation (Layer s) :=
   cylinderEquation.pull Subtype.val
 

@@ -21,6 +21,7 @@ public noncomputable section
 namespace Yamabe.TorusCap.LowModes
 open Yamabe.Manifolds Yamabe.Monopole Yamabe.Gauge Chambers
 
+/-- Abbreviation for `Axis.tchar (lowerAxis t i)`. -/
 abbrev transverseCharacter (t : TorusAngles) (i : ↥t.roots) : CentralizerGroup ∅ →G Circle :=
   Axis.tchar (lowerAxis t i)
 

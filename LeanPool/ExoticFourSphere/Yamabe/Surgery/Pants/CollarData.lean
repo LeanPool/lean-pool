@@ -37,6 +37,7 @@ def cuff (i : Fin 3) (x : ℝ × A) : Pants :=
 def inverseCollar (i : Fin 3) (y : Pants) : ℝ × A :=
   Classical.epsilon (fun x => |x.1| < width ∧ cuff i x = y)
 
+/-- Cuff l defined by `cuff i (x.1,x.2)`. -/
 def cuffL (i : Fin 3) (x : ℝ × ℝ) : Pants :=
   cuff i (x.1,x.2)
 
@@ -45,6 +46,7 @@ Band membership is simply `depth i y < width`. -/
 def depth (i : Fin 3) (y : Pants) : ℝ :=
   (toCuff i y.coordinate).1
 
+/-- Boundary defined by `Finset.univ.inf' Finset.univ_nonempty (fun i => depth i y)`. -/
 def boundary (y : Pants) : ℝ :=
   Finset.univ.inf' Finset.univ_nonempty (fun i => depth i y)
 

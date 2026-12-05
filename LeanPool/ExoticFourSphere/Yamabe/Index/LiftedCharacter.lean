@@ -118,6 +118,7 @@ variable (k : K)
 /-- Lift defined by `CoveringGaugeGroup.mk (fun i => ev (k i) g) 1`. -/
 def lift (g : U) : CoveringGaugeGroup := CoveringGaugeGroup.mk (fun i => ev (k i) g) 1
 
+/-- Together defined by `SpinGaugeGroup.proj ((ev (-1) g, g.2), GaugeGroup.proj (lift k g))`. -/
 def together (g : U) : SpinGaugeGroup :=
   SpinGaugeGroup.proj ((ev (-1) g, g.2), GaugeGroup.proj (lift k g))
 

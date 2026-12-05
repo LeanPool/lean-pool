@@ -96,7 +96,6 @@ theorem exists_relative_identification (r : Bool) (f : Correspondence firstEndFa
         W.Enlarges (productIdentification f (lowerVertex r) (isCompact_lowerVertex r)) ∧
         W.Enlarges (productIdentification g (upperVertex r) (isCompact_upperVertex r)) ∧
         W.Enlarges (productIdentification identifySeam (verticalEdge r) (isCompact_edge r)) := by
-
  let bot := productIdentification f (lowerVertex r) (isCompact_lowerVertex r)
  let top := productIdentification g (upperVertex r) (isCompact_upperVertex r)
  let side := productIdentification identifySeam (verticalEdge r) (isCompact_edge r)
@@ -118,12 +117,10 @@ theorem exists_relative_identification (r : Bool) (f : Correspondence firstEndFa
          (by cases r <;> decide +kernel))))
       (by cases r <;> decide +kernel)
       (by cases r <;> decide +kernel)
-
  have p := CubicalShelling.agrees_of_disjoint bot top
    (by cases r <;> decide +kernel) (by cases r <;> decide +kernel)
  have q := CompactGraph.agrees_union_left p bs ts
  let rimW := (bot.glueUnion top p).glueUnion side q
-
  let boundary := (square ×ⁿ lowerVertex r ∪ square ×ⁿ upperVertex r) ∪ squareBoundary ×ⁿ
    verticalEdge r
  have k : BallPair 3 (square ×ⁿ verticalEdge r).s boundary.s := by

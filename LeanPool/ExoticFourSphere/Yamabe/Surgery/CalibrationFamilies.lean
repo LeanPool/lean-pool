@@ -67,6 +67,7 @@ structure LocalFrame (w : P → X → SignedCalibration E)
 def RegularAt (w : P → X → SignedCalibration E) (p : P) (x : X) : Prop :=
   ∃ e f a, LocalFrame w e f a p x
 
+/-- Pull field defined by `pull (diff g x) (w (g x))`. -/
 def pullField (g : X → Y) (w : Y → SignedCalibration F) (x : X) : SignedCalibration E :=
   pull (diff g x) (w (g x))
 
@@ -82,6 +83,7 @@ namespace CalibrationClass
 def RegularAt (w : P → X → CalibrationClass E) (p : P) (x : X) : Prop :=
   ∃ v, SignedCalibration.RegularAt v p x ∧ ∀ᶠ z in 𝓝 (p, x), (v z.1 z.2).forgetSign = w z.1 z.2
 
+/-- Pull field defined by `pull (diff g x) (w (g x))`. -/
 def pullField (g : X → Y) (w : Y → CalibrationClass F) (x : X) : CalibrationClass E :=
   pull (diff g x) (w (g x))
 

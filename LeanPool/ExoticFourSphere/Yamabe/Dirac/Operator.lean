@@ -68,21 +68,27 @@ variable {rot : K →G (E ≃L[ℝ] E)}
 
 -- Also apply to CR via dot syntax.
 
+/-- Abbreviation for `Dirac.operatorWithin r.σ θ r.ρ`. -/
 abbrev operatorWithin [CompleteSpace S] (r : CliffordAction rot S T) (θ : Solder X E) :=
   Dirac.operatorWithin r.σ θ r.ρ
 
+/-- Abbreviation for `Dirac.operator r.σ θ r.ρ`. -/
 abbrev operator [CompleteSpace S] (r : CliffordAction rot S T) (θ : Solder X E) :=
   Dirac.operator r.σ θ r.ρ
 
+/-- Abbreviation for `Dirac.operatorWithin r.ς θ r.τ`. -/
 abbrev oppositeWithin [CompleteSpace T] (r : CliffordAction rot S T) (θ : Solder X E) :=
   Dirac.operatorWithin r.ς θ r.τ
 
+/-- Abbreviation for `Dirac.operator r.ς θ r.τ`. -/
 abbrev neg [CompleteSpace T] (r : CliffordAction rot S T) (θ : Solder X E) :=
   Dirac.operator r.ς θ r.τ
 
+/-- Abbreviation for `Dirac.principalSymbol r.σ θ`. -/
 abbrev principalSymbol (r : CliffordAction rot S T) (θ : Solder X E) :=
   Dirac.principalSymbol r.σ θ
 
+/-- Abbreviation for `Dirac.principalSymbol r.ς θ`. -/
 abbrev oppositeSymbol (r : CliffordAction rot S T) (θ : Solder X E) :=
   Dirac.principalSymbol r.ς θ
 

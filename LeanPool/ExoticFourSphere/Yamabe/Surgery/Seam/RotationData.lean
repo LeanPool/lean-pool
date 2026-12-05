@@ -45,6 +45,7 @@ open Pants Klein
 local notation "A" => AddCircle (1 : ℝ)
 variable (e : Seam)
 
+/-- The value of `six false true false false false false`. -/
 @[expose] def flip : Seam → Bool :=
   six false true false false false false
 

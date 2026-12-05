@@ -53,7 +53,6 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
           (DiskBundle.equation p) 1 y L ε := by
   filter_upwards [eventually_good (half_pos eff.eta_pos)] with
     ρ hρ s b ε d t small surgery e p tx φ θ h u v x y sec label sol
-
   -- Both pieces are standard on their respective sides of the seam.
   have ok := surgery.compatible
   have rot : e.bundle.rotationBundle = s.exteriorBundle.bundle :=
@@ -69,7 +68,6 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
   have cover := tube_identities.covers p
   have orient := radial_identities.regular_orientation
   have pos := coframe_identities.tube_pos p
-
   -- Small guard plus trace conditions give boundary signs.
   have good : Flux.EnergyBoundsAt (η / 2) u v :=
     hρ p φ label θ sol.memAlcove sol.edges.test sol.edges.parameterRange
@@ -77,7 +75,6 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
         sol.smoothExterior sol.edges.exteriorTrace sol.edges.exteriorSize)
       (trace_close cap.tube (by rw [DiskBundle.tube_width]; norm_num) cap.bundle
         sol.smoothCap sol.edges.capTrace sol.edges.capSize)
-
   -- Energy hypotheses on exterior and cap.
   have re : Energy.EstimateHypotheses b s.exteriorOrientation s.exteriorEquation e.bundle x A C
     t := {
@@ -105,7 +102,6 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
     config := sol.smoothCap
     op := sol.solvesCap
     edge := edge cover sol.edges.capTrace good.small_cap }
-
   -- The input sector charge and drum label pay exactly the target.
   -- Hence ChernWeil surplus is the difference of boundary Chern-Simons
   -- charges.
@@ -121,7 +117,6 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
     unfold Energy.surplus Energy.volumeTarget
     rw [add_right_comm, he, sub_eq_add_neg]
     exact congrArg (_ + ·) hc
-
   -- The surplus absorbs any adverse boundary term.
   have posSurplus (i) : 0 ≤ Energy.surplus s.exteriorOrientation e.bundle x DiskBundle.orient 1
     y i := by
@@ -135,7 +130,6 @@ public theorem bound_pair {A C L η : ℝ} (eff : Energy.EstimateConstants A C L
       spin_identity cap sol.smoothCap sol.solvesCap sol.edges.capTrace cover orient pos]
     simp only [ok.side, DiskBundle.tube_side, Side.boundarySign, surplus]
     linarith only [good.spin_le]
-
   obtain ⟨fe, free, fc, _⟩ :=
     eff.pair small surgery.strong re aux guardMass posSurplus heat
   refine ⟨?_, re, fe, free, aux, fc⟩

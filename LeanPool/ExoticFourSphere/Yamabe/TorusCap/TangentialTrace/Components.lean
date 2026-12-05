@@ -59,6 +59,7 @@ lemma projection_lowMode_def (t : TorusAngles) : projection t .low = parallelPro
 lemma projection_longitudinal_def (t : TorusAngles) : projection t .longitudinal = spectral t
     {0} - parallelProjection t := by rfl
 
+/-- Energy b defined by `∫ y, ⟪boundaryHessian t u y, v y⟫`. -/
 @[expose] def energyB (t : TorusAngles) (u v : TangentialTrace) : ℝ :=
   ∫ y, ⟪boundaryHessian t u y, v y⟫
 

@@ -124,6 +124,7 @@ def punctGen : Path unitPoint unitPoint := oncePath punctEnd punctStart punctCov
 /-- Circle iso defined by `winding positivePeriod.ne'`. -/
 def circleIso : Loops Circle 1 ≃* MultiplicativeInt := winding positivePeriod.ne'
   Circle.isAddQuotientCoveringMap_exp ⟨0, Circle.exp_zero⟩
+/-- Punct iso defined by `winding nonzeroPeriodC punctCover ⟨0, punctStart⟩`. -/
 def punctIso : Loops PuncturedPlane unitPoint ≃* MultiplicativeInt :=
     winding nonzeroPeriodC punctCover ⟨0, punctStart⟩
 
@@ -148,6 +149,7 @@ lemma toPathClass_snd (p : Loops (X × Y) (x, y)) : toPathClass
     (pairMap x y p).2 = Path.Homotopic.projRight (toPathClass p) :=
   toPathClass_mapLoops ..
 
+/-- Prod loop defined by `toLoop (Path.Homotopic.prod (toPathClass p) (toPathClass q))`. -/
 def prodLoop (p : Loops X x) (q : Loops Y y) : Loops (X×Y) (x, y) :=
   toLoop (Path.Homotopic.prod (toPathClass p) (toPathClass q))
 

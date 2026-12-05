@@ -105,6 +105,7 @@ def six {α : Sort*} (a b c d e f : α) (x : Seam) : α :=
 def dst : Seam → Seam :=
   six ⟨false,0⟩ ⟨true,1⟩ ⟨true,2⟩   ⟨false,1⟩ ⟨true,0⟩ ⟨false,2⟩
 
+/-- Source defined by `six ⟨false,0⟩ ⟨true,0⟩ ⟨true,2⟩ ⟨true,1⟩ ⟨false,1⟩ ⟨false,2⟩`. -/
 def source : Seam → Seam :=
   six ⟨false,0⟩ ⟨true,0⟩ ⟨true,2⟩   ⟨true,1⟩ ⟨false,1⟩ ⟨false,2⟩
 

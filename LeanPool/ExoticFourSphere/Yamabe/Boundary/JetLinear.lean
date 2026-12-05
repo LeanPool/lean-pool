@@ -66,7 +66,7 @@ theorem match_one (hf : SobolevGerm m s f) (hg : SobolevGerm m t g)
 
 omit [FiniteDimensional ℝ E] [HighOrder m] in
 theorem MatchingJets.lower (h : MatchingJets m k s f t g)
-    {m' : ℕ} [HighOrder m'] (hkm : k ≤ m') (hle : m' ≤ m) : MatchingJets m' k s f t g :=
+    {m' : ℕ} (hkm : k ≤ m') (hle : m' ≤ m) : MatchingJets m' k s f t g :=
   ⟨h.left.lower hle, h.right.lower hle, hkm, h.agrees⟩
 
 omit [FiniteDimensional ℝ E] in

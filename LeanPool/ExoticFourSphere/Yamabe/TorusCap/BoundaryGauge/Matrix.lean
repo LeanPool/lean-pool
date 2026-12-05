@@ -31,12 +31,15 @@ open Yamabe.Manifolds
 variable {R : Type} [NormedRing R] [NormedAlgebra ℝ R]
     (c : Fin 3 → R)
 
+/-- The value of `sliceDerivative i Q y + (c i * Q y - Q y * c i)`. -/
 @[expose] def D (i : Fin 3) (Q : Tor3 → R) (y : Tor3) : R :=
   sliceDerivative i Q y + (c i * Q y - Q y * c i)
 
+/-- The value of `∑ i, D c i (a i) y`. -/
 @[expose] def div (a : Fin 3 → Tor3 → R) (y : Tor3) : R :=
   ∑ i, D c i (a i) y
 
+/-- The value of `div c (fun i => D c i Q)`. -/
 @[expose] def lap (Q : Tor3 → R) : Tor3 → R :=
   div c (fun i => D c i Q)
 

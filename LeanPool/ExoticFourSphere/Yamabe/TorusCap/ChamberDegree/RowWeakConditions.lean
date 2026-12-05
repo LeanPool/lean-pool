@@ -28,6 +28,7 @@ variable (t : TorusAngles)
 
 namespace ChamberDegree
 
+/-- Abbreviation for `WeakBoundaryTarget t traceMap := weakIncl t`. -/
 abbrev incoming : IncomingSpace traceAction where
   Space := WeakBoundaryTarget t
   traceMap := weakIncl t
@@ -71,6 +72,7 @@ abbrev bBoundaryTarget : BoundaryTarget (parallelSubgroup t) where
   Target := TangentialTrace.longitudinal t
   representation := TangentialTrace.longitudinalRep t
 
+/-- B row defined by `TangentialTrace.longitudinalProjection t (u - referenceTrace t)`. -/
 @[expose] def bRow (u : TangentialTrace) : TangentialTrace.longitudinal t :=
   TangentialTrace.longitudinalProjection t (u - referenceTrace t)
 

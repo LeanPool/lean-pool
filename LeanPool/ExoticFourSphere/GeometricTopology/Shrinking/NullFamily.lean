@@ -64,6 +64,7 @@ structure CollapsesExactly (A : Set X) (f : X → Y) : Prop where
   surjective : Surjective f
   fiber_eq_iff (x y : X) : f x = f y ↔ x = y ∨ (x ∈ A ∧ y ∈ A)
 
+/-- The condition `∀ ε > (0:ℝ), ∃ p : X ≃ₜ X, EqOn p id Uᶜ ∧ ∀ x, dist (p x) (f x) < ε`. -/
 def ApproximableRel (U : Set X) (f : X → X) := ∀ ε > (0:ℝ), ∃ p : X ≃ₜ X,
   EqOn p id Uᶜ ∧ ∀ x, dist (p x) (f x) < ε
 

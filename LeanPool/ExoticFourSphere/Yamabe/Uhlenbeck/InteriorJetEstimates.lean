@@ -174,7 +174,7 @@ theorem ev (h : d.Valid) : ∀ᶠ i in d.l, ∀ x ∈ d.dom, (.at i, x) ∈ d.ba
 
 /-- Smoothness on the cloud gives base coefficients in the bootstrap algebra. -/
 theorem to_base (h : d.Valid)
-    {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {f : FilterLimit d.l × E4 → W} (hf : ∀ p ∈ d.base, SmoothAt ⊤ f p) :
     d.bg.SmoothCoefficient f :=
   ⟨fun _ hx => hf _ (h.lim hx), h.ev.mono fun _ hi _ hx => hf _ (hi _ hx)⟩
@@ -194,6 +194,7 @@ variable {U W : Type}
   [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
 
+omit [FiniteDimensional ℝ U] in
 /-- Evaluating any prescription (in the sense of `Monopole.Prescription`) on q gives a
 weight-zero term. More generally we allow a fixed equivariant linear map
 before applying the prescription, such as projection onto v. -/

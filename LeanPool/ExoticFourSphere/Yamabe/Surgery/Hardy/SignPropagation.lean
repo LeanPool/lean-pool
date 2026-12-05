@@ -69,13 +69,11 @@ public theorem hardy_transfer {C C' r₀ : ℝ}
   have hr : 0 < r := lt_min hr₀ (by norm_num [Seam.rotLo])
   let A := max C' r⁻¹
   have hA : 1 ≤ A := hC'.trans (le_max_left _ _)
-
   have estimate : SignEstimate μ (SignTestData.slice C) A Klein.width :=
     signEstimate_pants (zero_le_one.trans hA) width_pos (zero_le_one.trans hC)
   obtain ⟨K,hK, h⟩ := estimate
   refine ⟨max K 1, le_max_right _ _, ?_⟩
   filter_upwards [eventual_scales K hr] with R hR
-
   intro X E _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ o g a ι wall d hv hc he
   have he' : ExceptionalHardyBound ι g R A r := by
     intro s hs z hx hy
@@ -87,7 +85,6 @@ public theorem hardy_transfer {C C' r₀ : ℝ}
     ⟨C, A, r, R, o, g, a, ι, wall, d, hv, hc, he', hR.2, min_le_right _ _,
       hA, le_max_right _ _⟩
   refine ⟨?_, c.volume_total⟩
-
   intro f s e test small
   let u : SignTestData c := ⟨f, s, e, test⟩
   have hnonneg : 0 ≤ ∫ x, e x ∂g.volumeMeasure := integral_nonneg test.e_nonneg

@@ -25,8 +25,9 @@ variable {X Y : Type}
 variable {K L : Set X} {U R : Set Y} {t m n : ℕ} {f g : X → Y}
 
 lemma avoid_position (k : IsCompact K) (l : IsCompact L)
-    (c:ContinuousOn f K)(w:∀x∈L,SmoothAt g x)(q:EqOn g f (L∩K))
-    (h : CountablyParametrized t R) (dx : HasDimension X n) (dy : HasDimension Y m) (v : n+t<m) :
+    (c : ContinuousOn f K) (w : ∀ x ∈ L, SmoothAt g x) (q : EqOn g f (L ∩ K))
+    (h : CountablyParametrized t R) (dx : HasDimension X n) (dy : HasDimension Y m)
+    (v : n + t < m) :
     ∃ᶠa in compactOpenNhds K f,
        (∀ x ∈ K, SmoothAt a x) ∧ FixedFirstJet a g L ∧ ∀ x ∈ K, x ∉ L → a x ∉ R := by
  obtain ⟨A, u, p⟩ := h
@@ -34,7 +35,8 @@ lemma avoid_position (k : IsCompact K) (l : IsCompact L)
     ⟨z.2.smoothAt, z.1, fun x i j => z.2.off p i j (by rw[dx, dy]; exact v)⟩
 
 lemma frequently_smooth_avoiding (k : IsCompact K) (c : ContinuousOn f K)
-    (h : CountablyParametrized t R) (dx : HasDimension X n) (dy : HasDimension Y m) (v : n+t<m) :
+    (h : CountablyParametrized t R) (dx : HasDimension X n) (dy : HasDimension Y m)
+    (v : n + t < m) :
     ∃ᶠa in compactOpenNhds K f,
        (∀ x ∈ K, SmoothAt a x) ∧ MapsTo a K Rᶜ :=
  (avoid_position (g := f) k isCompact_empty c (by simp) (fun _ _ => rfl) h dx dy v).mono
@@ -73,7 +75,8 @@ lemma exists_smooth_path_avoiding (h : CountablyParametrized t R) (dy : HasDimen
    · rwa [w]
  exact z x m i
 
-lemma CountablyParametrized.cut (h : CountablyParametrized t R) (dy : HasDimension Y m) (v : 1+t<m)
+lemma CountablyParametrized.cut (h : CountablyParametrized t R) (dy : HasDimension Y m)
+    (v : 1 + t < m)
     (o : IsOpen U)
     {x y : Y} (c : JoinedIn U x y) (q : x ∉ R) (r : y ∉ R) :
     JoinedIn (U\R) x y := by
@@ -91,7 +94,8 @@ lemma CountablyParametrized.cut (h : CountablyParametrized t R) (dy : HasDimensi
    (b x m).continuousAt.continuousWithinAt)).mono
        (image_subset_iff.mpr i)
 
-lemma CountablyParametrized.point (h : CountablyParametrized t R) (dy : HasDimension Y m) (v : t<m)
+lemma CountablyParametrized.point (h : CountablyParametrized t R) (dy : HasDimension Y m)
+    (v : t < m)
     (o : IsOpen U) (d : U.Nonempty) :
     (U\R).Nonempty := by
  obtain ⟨x, l⟩ := d
@@ -104,7 +108,8 @@ lemma CountablyParametrized.point (h : CountablyParametrized t R) (dy : HasDimen
  exact ⟨_, u rfl, d.2 rfl⟩
 
 lemma CountablyParametrized.isPathConnected_complement (h : CountablyParametrized t R)
-    (dy : HasDimension Y m) (v : 1 + t < m)
+    (dy : HasDimension Y m)
+    (v : 1 + t < m)
     (o : IsOpen U) (d : IsConnected U) : IsPathConnected (U\R) :=
  isPathConnected_iff.mpr
    ⟨h.point dy (by omega) o d.nonempty, fun _ q _ r =>

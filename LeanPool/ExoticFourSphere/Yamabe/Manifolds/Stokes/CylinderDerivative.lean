@@ -64,6 +64,7 @@ lemma contract_reg {ω : Form (ℝ × Y) V (n + 1)} {k : ℕ∞}
     hz))).congr_of_eventuallyEq_of_mem
     (toContinuousMap_contract ω z) hz
 
+/-- The value of `diffWithin (ω.toContinuousMap z) s z (1, 0)`. -/
 def rate (ω : Form (ℝ × Y) V n) (s : Set (ℝ × Y)) (z : ℝ × Y) :=
   diffWithin (ω.toContinuousMap z) s z (1, 0)
 

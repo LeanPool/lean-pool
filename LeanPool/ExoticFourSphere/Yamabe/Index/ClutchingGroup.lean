@@ -68,14 +68,18 @@ def doublet (u : Sp1) : ℝ := 2 * (u : ℍ).re
 /-- Node trace defined by `doublet (ev (k i) g)`. -/
 def nodeTrace (k : K) (g : U) (i : Fin 3) : ℝ := doublet (ev (k i) g)
 
+/-- The value of `doublet (ev (-1) g) * doublet g.2`. -/
 def χS (g : U) : ℝ := doublet (ev (-1) g) * doublet g.2
 
+/-- The value of `χS g * (nodeTrace k g 0 ^ 2 + nodeTrace k g 1 ^ 2 + nodeTrace k g 2 ^ 2 - 2)`. -/
 def χD (k : K) (g : U) : ℝ :=
   χS g * (nodeTrace k g 0 ^ 2 + nodeTrace k g 1 ^ 2 + nodeTrace k g 2 ^ 2 - 2)
 
+/-- The value of `doublet g.2 * (nodeTrace k g 0 * nodeTrace k g 1 * nodeTrace k g 2)`. -/
 def χT (k : K) (g : U) : ℝ :=
   doublet g.2 * (nodeTrace k g 0 * nodeTrace k g 1 * nodeTrace k g 2)
 
+/-- The value of `χT k g + doublet g.2 * 2 * nodeTrace k g 0 * (nodeTrace k g 1 ^ 2 - 1)`. -/
 def χM (k : K) (g : U) : ℝ :=
   χT k g + doublet g.2 * 2 * nodeTrace k g 0 * (nodeTrace k g 1 ^ 2 - 1)
 

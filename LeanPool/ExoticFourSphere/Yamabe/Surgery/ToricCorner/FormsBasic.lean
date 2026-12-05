@@ -79,6 +79,7 @@ The curl vec given by
 def curlVec (f : Vec → MetricCoefficients) (x : Vec) : Vec :=
   fun i => grad2 (fun y => (f y).1 i 1) x 0 - grad2 (fun y => (f y).1 i 0) x 1
 
+/-- Defect vec defined by `grad2 (fun y => (f y).2) x - (f x).matrix *ᵥ x`. -/
 def defectVec (f : Vec → MetricCoefficients) (x : Vec) : Vec :=
   grad2 (fun y => (f y).2) x - (f x).matrix *ᵥ x
 

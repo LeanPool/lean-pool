@@ -38,9 +38,15 @@ theorem isCompact_strip (r : ℝ) : IsCompact (strip (E := E) r) := by
     let := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : E) 1)
     exact isCompact_univ
  have b : IsCompact B := IsEmbedding.subtypeVal.isCompact_iff.mpr (by
-     rw [show Subtype.val '' B = Icc (0 : ℝ) r from by
-         ext t; constructor; rintro ⟨y, h, rfl⟩; exact ⟨y.prop, h⟩
-         intro v; exact ⟨⟨t, v.1⟩, v.2, rfl⟩]; exact isCompact_Icc)
+   have himage : Subtype.val '' B = Icc (0 : ℝ) r := by
+     ext t
+     constructor
+     · rintro ⟨y, h, rfl⟩
+       exact ⟨y.prop, h⟩
+     · intro v
+       exact ⟨⟨t, v.1⟩, v.2, rfl⟩
+   rw [himage]
+   exact isCompact_Icc)
  exact (show A ×ˢ B = strip r by ext x; exact ⟨fun h => h.2, fun h => ⟨mem_univ _, h⟩⟩) ▸ a.prod b
 variable {T : Type*} [TopologicalSpace T] (gamma : UnitSphere E × Ray → T) (z : T)
 open scoped Classical in
@@ -119,8 +125,10 @@ theorem mem_left_or_right (q : Q) : q ∈ range j.l ∪ range j.r := j.cover ▸
 /-- Abbreviation for `Sum.elim j.l j.r q`. -/
 abbrev foldMap (q : Sum V V) : Q := Sum.elim j.l j.r q
 theorem surjective_foldMap : Surjective j.foldMap := by
- intro q; rcases j.mem_left_or_right q with ⟨x, rfl⟩|⟨x, rfl⟩; exact ⟨.inl _,
-   rfl⟩; exact ⟨.inr _, rfl⟩
+  intro q
+  rcases j.mem_left_or_right q with ⟨x, rfl⟩ | ⟨x, rfl⟩
+  · exact ⟨.inl _, rfl⟩
+  · exact ⟨.inr _, rfl⟩
 variable [T2Space Q] [CompactSpace V]
 /-- The continuous fold continuous map of type `C(Sum V V, Q)`. -/
 def continuousFold : C(Sum V V, Q) :=
@@ -133,11 +141,14 @@ theorem isQuotientMap_fold : IsQuotientMap (j.continuousFold : Sum V V → Q) :=
 abbrev leftInterior := j.l '' e.boundaryᶜ
 omit [T2Space Q] [CompactSpace V] in
 theorem leftInterior_eq_compl : j.leftInterior = (range j.r)ᶜ := by
- ext x; constructor; rintro ⟨x, w, rfl⟩ ⟨y, h⟩; exact w (((j.overlap_iff _ _).mp h.symm).2)
- intro v
- obtain ⟨x, rfl⟩ := (j.mem_left_or_right x).resolve_right v
- refine mem_image_of_mem _ (fun k => v ?_)
- exact ⟨_, ((j.overlap_iff x x).mpr ⟨rfl, k⟩).symm⟩
+  ext x
+  constructor
+  · rintro ⟨x, w, rfl⟩ ⟨y, h⟩
+    exact w (((j.overlap_iff _ _).mp h.symm).2)
+  · intro v
+    obtain ⟨x, rfl⟩ := (j.mem_left_or_right x).resolve_right v
+    refine mem_image_of_mem _ (fun k => v ?_)
+    exact ⟨_, ((j.overlap_iff x x).mpr ⟨rfl, k⟩).symm⟩
 open RadialCollapse
 variable [NormedSpace ℝ E] [ProperSpace E]
 variable {u : ℝ} (p : 0 < u)

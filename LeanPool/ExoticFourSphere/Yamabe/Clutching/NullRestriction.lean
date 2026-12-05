@@ -156,7 +156,9 @@ private theorem frame_zero {s : Set X} [ContractibleSpace s]
     ∃ f, B.SmoothFrameOn 0 f s := by
   obtain ⟨x, hx, k, hk, hm, h0, h1⟩ := contraction s
   have ld : IsLocallyClosed (Icc (0:ℝ) 1 ×ˢ s) :=
-    ⟨_, _, hs.preimage continuous_snd, isClosed_Icc.preimage continuous_fst, inter_comm _ _⟩
+    ⟨_, _, hs.preimage continuous_snd, isClosed_Icc.preimage continuous_fst, by
+      ext z
+      exact and_comm⟩
   exact Bundle.frame_contractible
     (HereditarilyLindelofSpace.isLindelof s)
     ((hB.of_le le_top).regularOn)

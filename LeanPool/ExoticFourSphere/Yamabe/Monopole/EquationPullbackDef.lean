@@ -39,6 +39,7 @@ def frameW (P Q : Bundle X SO4) (a : X → SO4) (q : Equation X) (s : Set X) : E
   prescription x := Prescription.rotate SpinGaugeGroup.pos SpinGaugeGroup.selfDual (a x)
     (q.prescription x)
 
+/-- Abbreviation for `frameW P Q a q Set.univ`. -/
 abbrev frame (P Q : Bundle X SO4) (a : X → SO4) (q : Equation X) : Equation X :=
   frameW P Q a q Set.univ
 

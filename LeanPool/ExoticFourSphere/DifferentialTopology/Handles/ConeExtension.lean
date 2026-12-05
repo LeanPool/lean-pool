@@ -34,6 +34,7 @@ structure RadialGauge {Z : Type} [TopologicalSpace Z]
   injectiveAwayFromCenter : ∀ x y, c x = c y → x.2 ≠ 0 → x = y
   covers : ∀ x, x ≠ o → x ∈ range c
 
+/-- Compact radial body defined by `IsCompact K ∧ ∃ o c, RadialGauge K o c`. -/
 def CompactRadialBody {Z : Type} [TopologicalSpace Z] (K : Set Z) :=
   IsCompact K ∧ ∃ o c, RadialGauge K o c
 

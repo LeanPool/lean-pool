@@ -56,10 +56,12 @@ omit [FiniteDimensional ℝ W] in
 private lemma source (R : SpinGaugeGroup →G (W ≃L[ℝ] W)) (u : Sp1)
     (hu : R (SpinGaugeGroup.spin (1,u)) = 1) (x : AntiSelfDual.Target W) :
     AntiSelfDual.targetRepresentation SpinGaugeGroup.rot R (SpinGaugeGroup.spin (1,u)) x = x := by
-  simp [AntiSelfDual.targetRepresentation, AntiSelfDual.selfDualRepresentation,
-    DualityComponents.rotMap_apply, hu]
-  apply Prod.ext _ rfl
+  simp only [AntiSelfDual.targetRepresentation, AntiSelfDual.selfDualRepresentation,
+    DualityComponents.rotMap_apply, hu, SmoothGroupHom.prodGL_apply_apply,
+    SmoothGroupHom.comp_apply, SmoothGroupHom.prod_apply, SpinGaugeGroup.rot_spin]
+  refine Prod.ext ?_ rfl
   ext i
+  simp only [DualityComponents.mapL_apply, ContinuousLinearEquiv.one_apply]
   rfl
 
 private lemma rot_trace (k : K) (g : U) :

@@ -209,7 +209,7 @@ lemma parallel_ext
   symm
   apply sub_eq_zero.mp
   apply (h x).act_ne
-  show Spinor.act ((z'.A - z.A) x u) _ = 0
+  change Spinor.act ((z'.A - z.A) x u) _ = 0
   rw [← nabla_shift par, add_sub_cancel, e, par']
   rfl
 
