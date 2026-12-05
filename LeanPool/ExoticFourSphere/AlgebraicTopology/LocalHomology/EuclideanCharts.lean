@@ -52,9 +52,10 @@ variable (w : 0 < r)
 include w in
 lemma projectOutside_mem (q : K ⊆ ball x r) (y : Punctured x) : extendRadius x y.val (scale r y)
   ∉ K := fun e => by
- have h := q e; rw [mem_ball, dist_extendRadius _ _ (scale_nonneg w y), scale, add_mul,
-   div_mul_cancel₀ _ (dist_ne_zero.mpr y.prop), one_mul] at h; exact (not_lt_of_ge (by linarith
-   [dist_nonneg (x := y.val) (y := x)])) h
+  have h := q e
+  rw [mem_ball, dist_extendRadius _ _ (scale_nonneg w y), scale, add_mul,
+    div_mul_cancel₀ _ (dist_ne_zero.mpr y.prop), one_mul] at h
+  exact (not_lt_of_ge (by linarith [dist_nonneg (x := y.val) (y := x)])) h
 
 /-- The project outside continuous map of type `C(Punctured x, ↥(Kᶜ : Set V))`. -/
 def projectOutside (q : K ⊆ ball x r) : C(Punctured x, ↥(Kᶜ : Set V)) where
@@ -69,7 +70,7 @@ lemma quasiIso_on_puncture (q : K ⊆ ball x r) (p : Convex ℝ K) (t : x ∈ K)
  let f := restrictMap _ _ (ContinuousMap.id V) (compl_subset_puncture t); let g :=
    projectOutside w q; apply Homology.via_inv R f g
  · refine ⟨{ toFun y := ⟨extendRadius x y.2.val ((1-(y.1 : ℝ))*scale r (f y.2)),
-   extendRadius_mem_compl p t _ y.2.prop (mul_nonneg (unitInterval.one_minus_nonneg _)
+   extendRadius_mem_compl p t _ y.2.prop (mul_nonneg (unitInterval.one_sub_nonneg _)
    (scale_nonneg w (f y.2)))⟩
              continuous_toFun := ?_
              map_zero_left := ?_
@@ -78,7 +79,7 @@ lemma quasiIso_on_puncture (q : K ⊆ ball x r) (p : Convex ℝ K) (t : x ∈ K)
    · intro z; apply Subtype.ext; change extendRadius x z.val (_*_) = extendRadius x z.val _; simp
    intro z; apply Subtype.ext; simp [extendRadius, add_comm x]
  refine ⟨{ toFun y := ⟨extendRadius x y.2.val ((1-(y.1 : ℝ))*scale r y.2),
-   extendRadius_ne_center y.2.prop (mul_nonneg (unitInterval.one_minus_nonneg _) (scale_nonneg w
+   extendRadius_ne_center y.2.prop (mul_nonneg (unitInterval.one_sub_nonneg _) (scale_nonneg w
    y.2))⟩
            continuous_toFun := ?_, map_zero_left := ?_, map_one_left := ?_ }⟩
  · dsimp [extendRadius, add_comm x]; fun_prop
@@ -113,7 +114,10 @@ def translationEquiv (x : coordinateSpace (n + 1)) (j) : relativeHomology R {x}�
   (punctureEquiv R (Homeomorph.addRight x) 0 x (zero_add _) _).symm
 omit [T1Space X] in
 theorem chart_union_compl {K : Set X} (h : K ⊆ range f.val) : range f.val ∪ Kᶜ = Set.univ :=
-    eq_univ_of_forall (fun x => by by_cases e : x ∈ K; exact Or.inl (h e); exact Or.inr e)
+    eq_univ_of_forall (fun x => by
+      by_cases e : x ∈ K
+      · exact Or.inl (h e)
+      · exact Or.inr e)
 variable {R}
 def chartMap (K : Set X) : ChainMap (relativeComplex R (f.val ⁻¹' Kᶜ)) (relativeComplex R Kᶜ) :=
     inducedRelativeMap _ _ _ f.val (fun _ h => h)

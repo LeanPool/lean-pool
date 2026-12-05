@@ -136,8 +136,8 @@ private theorem growth_on_orbit (hs : s.OrbitConditions) (x : Spinor) (hx
 
 /-! ## Off orbit: positivity at zero penalty -/
 
-private theorem sharp_algebra {x y : ℝ} (hx : 0 ≤ x) (h : x^2 ≤ y)
-    (hb : 1 - 2*x^2 + y^2 ≤ 0) : x = 1 ∧ y = 1 := by
+private theorem sharp_algebra {x y : ℝ} (hx : 0 ≤ x) (h : x ^ 2 ≤ y)
+    (hb : 1 - 2 * x ^ 2 + y ^ 2 ≤ 0) : x = 1 ∧ y = 1 := by
   have hy : (y - 1)^2 ≤ 0 := by linear_combination hb + 2*h
   have he : y = 1 := sub_eq_zero.mp (sq_eq_zero_iff.mp (hy.antisymm (sq_nonneg _)))
   subst y

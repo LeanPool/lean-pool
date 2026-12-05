@@ -159,7 +159,7 @@ theorem row_family {P : Type} [TopologicalSpace P] [PreconnectedSpace P]
 theorem row_segment {c : SmoothRepresentation G V} (r s : X → V)
     (er : Equivariant a c r) (sr : ContDiff ℝ ∞ r)
     (es : Equivariant a c s) (ss : ContDiff ℝ ∞ s)
-    (ht : ∀ t ∈ Icc (0:ℝ) 1, ∀ x,
+    (ht : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x,
       F.equation x = 0 → (1 - t) • r x + t • s x = 0 → x ∈ F.constraintSet) :
     F.rowDeg c r = F.rowDeg c s := by
   let m (t : ℝ) (x : X) := (1 - t) • r x + t • s x

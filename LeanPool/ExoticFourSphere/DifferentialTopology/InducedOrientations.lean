@@ -40,7 +40,7 @@ lemma detSign_scale {t : ℝ} (p : 0 < t) : detSign (t • (1 : F →L[ℝ] F))=
 omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ G] in
 lemma iso_product {A : E →L[ℝ] F} {D : Type} [NormedAddCommGroup D] [NormedSpace ℝ D]
     [FiniteDimensional ℝ D]
-    {B : D →L[ℝ] G} (a : A.IsInvertible) (b : B.IsInvertible ):
+    {B : D →L[ℝ] G} (a : A.IsInvertible) (b : B.IsInvertible) :
     (A.prodMap B).IsInvertible := make_iso (a.bijective.prodMap b.bijective)
 
 lemma local_frame (x : X) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -109,14 +109,14 @@ lemma inv_iso (p : E ≃L[ℝ] F) : (p : E →L[ℝ] F).inverse=(p.symm : F →L
 def Orientation.iso (p : F ≃L[ℝ] E) : Orientation F E:=
  (Orientation.std F |>.rebase (iso_iso p.symm))
 
-lemma Orientation.read_iso (p : F ≃L[ℝ] E) (x : F) (A : E →L[ℝ] F ):
+lemma Orientation.read_iso (p : F ≃L[ℝ] E) (x : F) (A : E →L[ℝ] F) :
     (Orientation.iso p).frameSign x A = detSign ((p : F →L[ℝ] E) ∘L A):=by
  rw[detSign_comm (iso_iso p)]
  change detSign (A ∘L (p.symm : E →L[ℝ] F).inverse)=_
  rw[inv_iso]
  rfl
 
-lemma orientationSign_iso {x : F} {f : F → F} (p : F ≃L[ℝ] E) (a : LocalDiffeoAt f x):
+lemma orientationSign_iso {x : F} {f : F → F} (p : F ≃L[ℝ] E) (a : LocalDiffeoAt f x) :
     orientationSign (.iso p) (.iso p) f x = detSign (differential f x) := by
  rw [orientationSign_eq _ _ a ((tangentFrame_id x).rebase (iso_iso p.symm)),
    Orientation.read_iso, Orientation.read_iso,

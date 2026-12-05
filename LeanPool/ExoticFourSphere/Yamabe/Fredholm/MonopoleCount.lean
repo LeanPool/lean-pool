@@ -400,7 +400,6 @@ public theorem count_two (hB : B.Regular ⊤) (hq : q.RegularBackground B.rotati
   have : Fact (B.Regular ⊤) := ⟨hB⟩
   obtain ⟨h, hg, hpos, hact⟩ := hm
   have hz' : SolutionSet q B z' := hact ▸ hz.act hq rfl hg
-
   let g : SobolevGaugeGroup B (gaugeOrder + 2) := SobolevGaugeGroup.mk h
     (SobolevGaugeGroup.sobolevGauge_of_smooth B _ hg.rotationBundle (hg.of_le
     le_top).smoothBundleMap)
@@ -416,7 +415,6 @@ public theorem count_two (hB : B.Regular ⊤) (hq : q.RegularBackground B.rotati
     exact hact
   have hx : x ∈ sobolevLocus q B S W := mem_sobolevLocus_toConfigurationSpace hz hw
   have hy : y ∈ sobolevLocus q B S W := mem_sobolevLocus_toConfigurationSpace hz' hw'
-
   rw [count_eq_raw hi]
   obtain ⟨hf, hp⟩ := (integrality_iff_raw hq hS).mp hi
   refine degree_two_orbits (u := a.lin g) (v := b.lin g) (w := Lie.Ad (SobolevGaugeGroup B
@@ -536,7 +534,6 @@ public theorem count_iso
   have : Fact (B'.Regular ⊤) := ⟨hB'⟩
   refine count_compare (integrality_iso hB hB' hrot hq u hu he) fun i i' => ?_
   obtain ⟨e, hgh, hxe⟩ := exists_iso hrot hq u hu
-
   -- Compatibility of the gauge condition in the larger, Sobolev group follows by density.
   have hs : ∀ g, g ∈ cutSubgroup B S ↔ e.groupHom g ∈ cutSubgroup B' S' := by
     let k : SobolevGaugeGroup B (gaugeOrder + 2) ≃ₜ SobolevGaugeGroup B' (gaugeOrder + 2) :=
@@ -557,7 +554,6 @@ public theorem count_iso
   obtain ⟨hf', _⟩ := (integrality_iff_raw hq' hS').mp i'
   rw [count_eq_raw i, count_eq_raw i']
   refine d.absoluteDegree_eq hf hf' ho (hI.sobolev_isolatedLocus hq hS) ?_
-
   -- The Sobolev isolated solution sets correspond by transporting the saturating data.
   change ∀ z, SolutionSet q B z →
       d.domainEquiv (toConfigurationSpace B (gaugeOrder + 1) z) = toConfigurationSpace B'

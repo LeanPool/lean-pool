@@ -122,8 +122,8 @@ theorem ray_zero (b i : Bool) {z : Params} (h : z.2.1 ∈ Ioo 0 c.r) :
   have h₀ : (0:ℝ) ∈ Ico 0 c.r := ⟨le_rfl, c.r_pos⟩
   have h' := Ioo_subset_Ico_self h
   have hp := c.patch_domain b (z := ray i z 0)
-    (by cases i; exact h₀; exact h')
-    (by cases i; exact h'; exact h₀)
+    (by cases i <;> assumption)
+    (by cases i <;> assumption)
   exact ⟨hp.1, hp.2.1⟩
 
 omit [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
@@ -154,8 +154,8 @@ theorem radial_positive (b i : Bool) {z : Params} (h : z.2.1 ∈ Ioo 0 c.r)
     DifferentiableAt ℝ (u.radial b i z) t ∧
     (c.L * deriv (u.radial b i z) t)^2 ≤ c.A * u.energyDensity (patch b (ray i z t)) := by
   have ht' : t ∈ Ioo 0 c.r := ⟨ht.1, ht.2.trans_le c.short⟩
-  have h₁ : (ray i z t).1.1 ∈ Ioo 0 c.r := by cases i; exact ht'; exact h
-  have h₂ : (ray i z t).2.1 ∈ Ioo 0 c.r := by cases i; exact h; exact ht'
+  have h₁ : (ray i z t).1.1 ∈ Ioo 0 c.r := by cases i <;> assumption
+  have h₂ : (ray i z t).2.1 ∈ Ioo 0 c.r := by cases i <;> assumption
   obtain ⟨hp, hd, hi⟩ := c.patch_domain b (Ioo_subset_Ico_self h₁) (Ioo_subset_Ico_self h₂)
   obtain ⟨hr, dr⟩ := ray_regular i z t
   have hi := hi h₁.1 h₂.1

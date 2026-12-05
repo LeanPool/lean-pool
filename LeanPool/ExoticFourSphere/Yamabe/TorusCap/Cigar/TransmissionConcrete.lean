@@ -73,7 +73,8 @@ private theorem extension (t : TorusAngles) :
     DiskBundle.sym t z.1.val z.2) := by
     have hf : Smooth ⊤ (fun z : CentralizerGroup t.roots × DiskBundle => (z.1.val, z.2)) :=
       (CentralizerGroup.smooth_val.comp smooth_fst).prodMk smooth_snd
-    have hs := (DiskBundle.smoothOn_sym t).comp (s := Set.univ) hf.smoothOn (by intro z hz;
+    have hs := (DiskBundle.smoothOn_sym t).comp (s := Set.univ) hf.smoothOn (by
+      intro z hz
       exact comm_cen t z.1)
     exact smoothOn_univ.mp hs
   obtain ⟨ψ, hψ, hsm⟩ :=

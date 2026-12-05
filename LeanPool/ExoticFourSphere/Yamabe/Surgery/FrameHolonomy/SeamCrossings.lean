@@ -429,7 +429,7 @@ theorem aw_jump (e : Seam) (a : ℝ) {x : Pants}
   have hg := (L.sections e.dst.block).horizontal_secondSection e.dst.cuff e.flip y v
     ((continuous_iso e).comp continuous_snd).continuousOn vc
     (fun _ h => ⟨iso_side e h.2, ribbon_zero _, (R.aw_mem e _ h.2).2⟩)
-  have hm := match_ratio (R := R) _ _ _ _ (fun _ h => R.aw_eq e _ _ h.2)
+  have hm := match_ratio (R := R) (d := d) _ _ _ _ (fun _ h => R.aw_eq e _ _ h.2)
     hf hg hd (x := (a, x)) (y := (-e.alphaLift basepoint, basepoint))
     ⟨trivial, hx⟩ ⟨trivial, basepoint_mem⟩
   have hz : v (-e.alphaLift basepoint, basepoint) = (0, 0) := by simp [v, aw]
@@ -661,7 +661,7 @@ private theorem corridor_jump (x : ℝ × ℝ) (hx : x ∈ R.corridor e j a) :
     rw [R.collar_eq _ _ _ _ _ hz.1] at hs
     exact ⟨hu, ribbon_zero _, ⟨ribbon_core _ hu, ribbon_core _ (ribbon_zero _)⟩, hs⟩
   have hg := (L.sections e.dst.block).horizontal_cornerSection _ _ u v uc vc hm
-  have hr := match_ratio (R := R) (f := L.sourceCC e j a) (g := L.targetCC e j a)
+  have hr := match_ratio (R := R) (d := d) (f := L.sourceCC e j a) (g := L.targetCC e j a)
     _ _ _ _ (fun z hz => R.collar_eq e j a z.1 z.2 hz.1)
     hf hg (R.corridor_connected e j a) hx (R.corridor_launch ..)
   apply eq_mul_of_div_eq

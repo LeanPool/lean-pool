@@ -406,7 +406,7 @@ theorem test_bound (hu : 0 < z.2.1) (h : HasBound s C L z)
 
 theorem small (hu : 0 < z.2.1) (h : HasBound s C L z)
     {η δ : ℝ} (hδ : 0 < δ) (hs : |z.2.1 * deriv s.b z.2.1| ≤ δ)
-    (hη : 2*(3*(C*δ)) ≤ min 0.8 η) :
+    (hη : 2 * (3 * (C * δ)) ≤ min 0.8 η) :
     CalibrationClass.Bound 1 1 (model s L z).forgetSign ∧ (model s L z).forgetSign.torsion.norm
       ≤ η := by
   have hr : (model s L z).Representable := (repA s L z).pair (repB z)

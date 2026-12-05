@@ -35,29 +35,50 @@ lemma exists_zero (h : p 0 → NullHomotopicRelBoundary x 0) : Nonempty (Contrac
  classical
  have v (f : SingularSimplex X 0) : ∃ H : C(I × DomainSimplex 0, X), (∀ x', H (0, x') = f x') ∧
    (p 0 → ∀ t, H (1, t) = x) ∧ (f = ContinuousMap.const _ x → ∀ t, H t = x) := by
-   by_cases t : f = ContinuousMap.const _ x; subst f; exact ⟨.const _ x, fun _ => rfl,
-     fun _ _ => rfl, fun _ _ => rfl⟩; let L : IsEmpty (boundary 0) :=
-     boundary_zero ▸ inferInstanceAs (IsEmpty ↥(∅: Set (DomainSimplex 0))); obtain ⟨a, v,-, w⟩
-     := extend_boundary_homotopy f (ContinuousMap.const _ x) (fun y =>
-     isEmptyElim y) (fun _ t => rfl) h; exact ⟨a, v, w, fun u => (t u).elim⟩
- choose G a b c using v; let f : ∀ n, SingularSimplex X n → C(I × DomainSimplex n, X) :=
-   Function.update (fun n (p : SingularSimplex X n) => ContinuousMap.const (↥I × DomainSimplex
-   n) x) 0 G; have t : f 0 = G := update_self ..; exact ⟨⟨f, by intro n p X t'; obtain rfl :=
-   Nat.eq_zero_of_le_zero p; rw [t]; exact a X t', by intro n p u y q; obtain rfl :=
-   Nat.eq_zero_of_le_zero p; rw [t]; exact b y u q, by intro n l v; obtain rfl :=
-   Nat.eq_zero_of_le_zero l; rw [t]; exact c _ rfl v, by intro n v; omega⟩⟩
+   by_cases t : f = ContinuousMap.const _ x
+   · subst f
+     exact ⟨.const _ x, fun _ => rfl, fun _ _ => rfl, fun _ _ => rfl⟩
+   · let L : IsEmpty (boundary 0) :=
+       boundary_zero ▸ inferInstanceAs (IsEmpty ↥(∅ : Set (DomainSimplex 0)))
+     obtain ⟨a, v, -, w⟩ := extend_boundary_homotopy f (ContinuousMap.const _ x)
+       (fun y => isEmptyElim y) (fun _ t => rfl) h
+     exact ⟨a, v, w, fun u => (t u).elim⟩
+ choose G a b c using v
+ let f : ∀ n, SingularSimplex X n → C(I × DomainSimplex n, X) :=
+   Function.update (fun n (_ : SingularSimplex X n) => ContinuousMap.const (↥I × DomainSimplex n) x)
+     0 G
+ have t : f 0 = G := update_self ..
+ refine ⟨⟨f, ?_, ?_, ?_, ?_⟩⟩
+ · intro n p X t'
+   obtain rfl := Nat.eq_zero_of_le_zero p
+   rw [t]
+   exact a X t'
+ · intro n p u y q
+   obtain rfl := Nat.eq_zero_of_le_zero p
+   rw [t]
+   exact b y u q
+ · intro n l v
+   obtain rfl := Nat.eq_zero_of_le_zero l
+   rw [t]
+   exact c _ rfl v
+ · intro n v
+   omega
 -- higher prescription gluing
 variable (g : ContractionSystem x p n)
 /-- Face homotopy defined by `g.homotopy n (f.comp (facet i))`. -/
-def faceHomotopy (f : SingularSimplex X (n+1)) (i : Fin (n+2)) := g.homotopy n (f.comp (facet i))
+def faceHomotopy (f : SingularSimplex X (n + 1)) (i : Fin (n + 2)) :=
+  g.homotopy n (f.comp (facet i))
 -- pair compatibility using ContractionSystem hypothesis and actual maps
 lemma faceHomotopies_agree (f : SingularSimplex X (n + 1)) {i j : Fin (n + 2)}
     {t t' : DomainSimplex n} (h : facet i t = facet j t') (y : I) : faceHomotopy g f i
     (y, t) = faceHomotopy g f j (y, t') := by
  cases n with
  -- false spelling
- | zero=> by_cases t:i = j; subst j; rw [(Faces.isClosedEmbedding_facet i).injective h]; exact
-   (boundary_zero ▸ (Faces.mem_boundary_of_face_intersection t h)).elim
+ | zero =>
+   by_cases t : i = j
+   · subst j
+     rw [(Faces.isClosedEmbedding_facet i).injective h]
+   · exact (boundary_zero ▸ (Faces.mem_boundary_of_face_intersection t h)).elim
  | succ n =>
    let H (i : Fin (n + 3)) : C(DomainSimplex (n + 1), X) := (faceHomotopy g f i).comp
      (ContinuousMap.prodMk (.const _ y) (.id _)); refine agree_on_intersection (f := H) (V :=
@@ -82,8 +103,11 @@ lemma exists_extended_homotopy (f : SingularSimplex X (n + 1))
       : C(I × DomainSimplex (n + 1), X), (∀ x', H (0, x') = f x') ∧
      (∀ i t s, H (t, facet i s) = faceHomotopy g f i (t, s)) ∧ (p (n + 1) → ∀ t, H (1, t) = x) ∧
        (f = ContinuousMap.const _ x → ∀ t, H t = x) := by
- by_cases v : f = ContinuousMap.const _ x; subst f; refine ⟨ContinuousMap.const _ x, fun t =>
-   rfl, fun i t s => ?_, fun _ _ => rfl, fun _ _ => rfl⟩; exact (g.const n le_rfl _).symm
+ by_cases v : f = ContinuousMap.const _ x
+ · subst f
+   refine ⟨ContinuousMap.const _ x, fun _ => rfl, fun i t s => ?_, fun _ _ => rfl,
+     fun _ _ => rfl⟩
+   exact (g.const n le_rfl _).symm
  obtain ⟨a, k, c, u⟩ := extend_boundary_homotopy f (boundaryHomotopy g f) (p := p) (by
    rintro ⟨x, i, t⟩; obtain ⟨x, rfl⟩ := (mem_range_facet x i).2 t; exact
      ((boundaryHomotopy_apply g f x 0 i).trans (g.at_zero n le_rfl _ _)).symm) (by
@@ -98,22 +122,41 @@ lemma extend_succ (h : p (n + 1) → NullHomotopicRelBoundary x (n + 1)) (w : p 
    SingularSimplex X m → C(I× DomainSimplex m, X) := Function.update g.homotopy (n + 1) H
  have e : G (n + 1) = H := update_self ..; have r (i) (h : i ≤ n) : G i = g.homotopy i :=
    update_of_ne (by omega : i ≠ n + 1) ..
- refine ⟨G, ?_, ?_, ?_,?_⟩
- · intro i v b x; by_cases l : i = n + 1; subst i; rw [e]; exact a b x; rw [r i (by omega),
-   g.at_zero i (by omega)]
- · intro i v c' f t'; by_cases l : i = n + 1; subst i; rw [e]; exact c f c' t'; rw [r i (by
-   omega), g.at_one i (by omega) c']
- · intro i v t'; by_cases u : i = n + 1; subst i; rw [e]; exact t _ rfl t'; rw [r i (by omega),
-   g.const i (by omega)]
- intro i v f u p y; by_cases l : i = n; subst i; rw [e, b f y u p,
-   r n le_rfl]; rfl; rw [r (i + 1) (by omega), r i (by omega)]; exact g.face_compat i (by omega) _
-   _ _ _
+ refine ⟨G, ?_, ?_, ?_, ?_⟩
+ · intro i v f t'
+   by_cases l : i = n + 1
+   · subst i
+     rw [e]
+     exact a f t'
+   · rw [r i (by omega), g.at_zero i (by omega)]
+ · intro i v c' f t'
+   by_cases l : i = n + 1
+   · subst i
+     rw [e]
+     exact c f c' t'
+   · rw [r i (by omega), g.at_one i (by omega) c']
+ · intro i v t'
+   by_cases u : i = n + 1
+   · subst i
+     rw [e]
+     exact t _ rfl t'
+   · rw [r i (by omega), g.const i (by omega)]
+ · intro i v f u p y
+   by_cases l : i = n
+   · subst i
+     rw [e, b f y u p, r n le_rfl]
+     rfl
+   · rw [r (i + 1) (by omega), r i (by omega)]
+     exact g.face_compat i (by omega) _ _ _ _
 omit g
 lemma exists_through_dimension (h : ∀ i ≤ n, p i → NullHomotopicRelBoundary x i)
     (w : ∀ i < n, p (i + 1) → p i) : Nonempty
-    (ContractionSystem x p n) := by induction n with | zero => exact exists_zero (h 0 le_rfl)|
-      succ n ih => exact ((ih (fun i b => h i (by omega)) (fun i b =>
-      w i (by omega))).some).extend_succ (h _ le_rfl) (w _ (by omega))
+    (ContractionSystem x p n) := by
+  induction n with
+  | zero => exact exists_zero (h 0 le_rfl)
+  | succ n ih =>
+    exact ((ih (fun i b => h i (by omega)) (fun i b => w i (by omega))).some).extend_succ
+      (h _ le_rfl) (w _ (by omega))
 end ContractionSystem
 end
 end AlgebraicTopology.SimplexHomotopy.SkeletalHomotopy

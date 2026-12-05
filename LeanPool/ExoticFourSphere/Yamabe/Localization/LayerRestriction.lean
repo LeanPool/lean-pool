@@ -255,7 +255,7 @@ lemma equation_restrict {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGrou
 
 /-- Replace the ambient tube by the fixed layer, preserving cut data. -/
 theorem restrict {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equation X}
-    (ok : CollarCompatible t B q) {s : Side} (side : t.side = s) (width : t.width = 1/4)
+    (ok : CollarCompatible t B q) {s : Side} (side : t.side = s) (width : t.width = 1 / 4)
     {z : Configuration X} (smooth : B.bundle.SmoothConfig ⊤ z) (sol : q.operator B.bundle z = 0)
     {L ε : ℝ} (hd : SmallEnergyOn q B.bundle z L ε t.range) :
     ∃ w : Configuration (Layer s), (1 : Bundle (Layer s) SpinGaugeGroup).SmoothConfig ⊤ w ∧

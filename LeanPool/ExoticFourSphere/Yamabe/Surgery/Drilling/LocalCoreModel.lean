@@ -73,7 +73,7 @@ private theorem birth {c : ℝ} (hc : 0 < c) (ha : act ≠ 1)
   refine ⟨M,potential,?_⟩
   intro w h
   have hw : w ∈ tube c := by
-    show ‖(channels w).1‖ < c
+    change ‖(channels w).1‖ < c
     rwa [h, norm_zero]
   have nh : ∀ᶠ x in 𝓝 w, LocalGeometry P act o b j θ M x :=
     ((isOpen_lt channels.continuous.fst.norm continuous_const).eventually_mem hw).mono snap
@@ -152,7 +152,7 @@ private theorem cal
 omit [MeasurableSpace X] [T2Space X] [SecondCountableTopology X] [LocallyCompactSpace X]
     [BorelSpace X] [Unparameterized X] in
 private theorem snapshot
-    (hc0 : c ≤ 1/100)
+    (hc0 : c ≤ 1 / 100)
     (t : DoubleCornerChart δ raw) (ref : P.LocalModel δ R raw o b) (hk : coreRadius R * 10 < δ)
     (pos : DiskBundle.orient.PreservesOrientation o (capped (coreRadius R) raw ∘ DiskBundle.val))
     (aug : Augmented (capped (coreRadius R) raw) act tap (Taper.solder R tap) b b₂)

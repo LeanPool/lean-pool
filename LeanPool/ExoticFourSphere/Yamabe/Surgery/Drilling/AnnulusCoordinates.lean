@@ -138,6 +138,7 @@ lemma metric_comp (a : Riemannian X) (hg : LocalDiffeomorphismAt ⊤ g (u y))
   rfl
 
 omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ G] in
+omit [FiniteDimensional ℝ E] in
 lemma ak_comp (a : X → TwistedAlmostKahler E) (hg : LocalDiffeomorphismAt ⊤ g (u y))
     (hu : LocalDiffeomorphismAt ⊤ u y)
     (hm : m =ᶠ[𝓝 y] g ∘ u) :

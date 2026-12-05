@@ -294,21 +294,18 @@ public theorem costs (B C₀ : ℝ) (hB : 1 ≤ B) (hC₀ : 1 ≤ C₀) :
   intro X _ k o hk v t hb
   refine ⟨?_, fun vol ν h => flat X k o hk v t ν C (hB.trans ble) vol
     (h.mono cle le_rfl (Real.exp_pos _).le)⟩
-
   have grad := gradient C gle X k.toDrillingDomain t (k.out t).g (k.f t) (v.after t).pull (by
     intro w hw u
     have base : k.f t w = Taper.flat k.scale w :=
       Taper.solder_start v.one_le (.inr ((by norm_num : (6:ℝ) ≤ 7).trans hw))
     rw [base]
     exact hor w (Taper.flatProfile k.scale _) rfl rfl u)
-
   intro x
   refine {
     σ := k.sigma_mem t x
     dσ := grad x ((v.after t).metric x).isGram
     scalar := ?_
     almostKahler := ?_ }
-
   · intro h
     have hx : x ∈ k.zone 8 := by
       by_contra h'

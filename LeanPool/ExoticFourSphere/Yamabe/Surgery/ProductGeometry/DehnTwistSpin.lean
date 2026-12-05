@@ -84,7 +84,7 @@ theorem area :
   rw [complexArea, rePart_complexPair, imPart_complexPair, Alternating.pull_scalarWedge]
   rfl
 
-theorem area_std (h : 0 < p z ^ 2 + L^2) :
+theorem area_std (h : 0 < p z ^ 2 + L ^ 2) :
     (spin L g G b z).area = dp ⋏ᵣ dt := by
   rw [area_formula, Alternating.scalarWedge_smul_left, Alternating.scalarWedge_smul_right,
     inv_smul_smul₀ (H_ne h)]
@@ -163,7 +163,7 @@ theorem jet_b {b : ℝ → ℝ} (hb : ContDiff ℝ ∞ b) (z : Z) :
     rfl
   exact hu.chain hb
 
-theorem jet_H (h : 0 < p z ^ 2 + L^2) :
+theorem jet_H (h : 0 < p z ^ 2 + L ^ 2) :
     ScalarJet (H L) ((p z / H L z) • dp) z := by
   apply chainAt (g := hyperH L) (jet_p z)
   · unfold hyperH
@@ -178,7 +178,7 @@ theorem jet_H (h : 0 < p z ^ 2 + L^2) :
     simp only [Pi.pow_apply]
     ring
 
-theorem jet_H_inv (h : 0 < p z ^ 2 + L^2) :
+theorem jet_H_inv (h : 0 < p z ^ 2 + L ^ 2) :
     ∃ c : ℝ, ScalarJet (fun y => (H L y)⁻¹) (c • dp) z := by
   have hi : SmoothAt ⊤ (fun x : ℝ => x⁻¹) (H L z) :=
     SmoothAt.of_contDiffOn (contDiffOn_id.inv (fun _ hx => hx)) (compl_singleton_mem_nhds (H_ne h))
@@ -354,7 +354,7 @@ theorem jet_beta (z : Z) :
   simpa only [mul_smul, smul_zero, add_zero, zero_add] using
     (closed_dt z).add ((jet_b hb z).smul h)
 
-theorem jet_e (hz : 0 < p z ^ 2 + L^2) :
+theorem jet_e (hz : 0 < p z ^ 2 + L ^ 2) :
     FormJet (e L g b) (complexPair 0 (curl L g b z)) z := by
   obtain ⟨c, hc⟩ := jet_H_inv hz
   have h : FormJet (fun y => (H L y)⁻¹ • dp) 0 z :=
@@ -372,7 +372,7 @@ theorem jet_connection (z : Z) :
     b _)]
   module
 
-theorem law (hz : 0 < p z ^ 2 + L^2) :
+theorem law (hz : 0 < p z ^ 2 + L ^ 2) :
     SurfaceCalibration.FrameIdentities (spin L g G b) (e L g b) (connection g G b) z where
   weight_pos := zero_lt_one
   logDerivative := by
@@ -395,7 +395,7 @@ theorem regular {P : Type} [TopologicalSpace P] [Space P]
     (hG : ContDiff ℝ ∞ G)
     (hd : ∀ p, deriv G p = p * deriv g p)
     (hb : ContDiff ℝ ∞ b)
-    (hz : 0 < p z ^ 2 + L^2) (a : P) :
+    (hz : 0 < p z ^ 2 + L ^ 2) (a : P) :
     SurfaceCalibration.RegularAt (fun _ : P => spin L g G b) a z := by
   refine ⟨fun _ => e L g b, fun _ => connection g G b, {
     smoothWeight := smoothAt_const (y := (1:ℝ))
@@ -428,7 +428,7 @@ theorem square (x y r : ℝ) :
   nlinarith [sq_nonneg (y - r*x), sq_nonneg (r*y)]
 
 theorem metric_num (x y H t a C : ℝ) (hH : H ≠ 0)
-    (hC : 3 + 2*(t*H^2*a)^2 ≤ C) :
+    (hC : 3 + 2 * (t * H ^ 2 * a) ^ 2 ≤ C) :
     (H⁻¹*x)^2 + (H*(y + t*a*x))^2 ≤ C * ((H⁻¹*x)^2 + (H*y)^2) := by
   rw [show H*(y + t*a*x) = H*y + (t*H^2*a)*(H⁻¹*x) by field_simp]
   exact (square _ _ _).trans (mul_le_mul_of_nonneg_right hC (by positivity))
@@ -442,7 +442,7 @@ theorem gram_pair {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   simp [sq]
 
 theorem metric_spin {C : ℝ} (hH : H L z ≠ 0)
-    (hC : 3 + 2*(b (u z) * H L z ^ 2 * deriv g (p z))^2 ≤ C) (v : V) :
+    (hC : 3 + 2 * (b (u z) * H L z ^ 2 * deriv g (p z)) ^ 2 ≤ C) (v : V) :
     (spin L g G b z).metric v v ≤ C * (hyper L z.1.1).metric v.1 v.1 := by
   change complexGram (e L g b z) v v ≤ C * complexGram (complexPair _ _) v.1 v.1
   rw [e, gram_pair, gram_pair]
@@ -470,7 +470,7 @@ theorem wed {a : Alternating V ℝ 1} {b : Alternating V ℂ 1} {m : Gram V} {r 
   exact (norm_sub_le _ _).trans (add_le_add (h _ _) (h _ _))
 
 theorem bound_at {C : ℝ} (hH : H L z ≠ 0)
-    (hC : 3 + 2*(b (u z) * H L z ^ 2 * deriv g (p z))^2 ≤ C)
+    (hC : 3 + 2 * (b (u z) * H L z ^ 2 * deriv g (p z)) ^ 2 ≤ C)
     (hT : 2 * (|H L z ^ 2 * deriv g (p z)| + |G (p z)|) ≤ C) :
     SpinBound C L g G b z := by
   refine ⟨metric_spin hH hC, ?_⟩
@@ -546,7 +546,7 @@ public theorem spin_regular {P : Type} [TopologicalSpace P] [Space P]
     (hG : ContDiff ℝ ∞ G)
     (hd : ∀ p, deriv G p = p * deriv g p)
     (hb : ContDiff ℝ ∞ b)
-    (hz : 0 < z.1.1^2 + L^2) (a : P) :
+    (hz : 0 < z.1.1 ^ 2 + L ^ 2) (a : P) :
     SurfaceCalibration.RegularAt (fun _ : P => spin L g G b) a z :=
   Coframe.regular hg hG hd hb hz a
 

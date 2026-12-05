@@ -342,12 +342,16 @@ private theorem hyper_law {c : ℝ} (h : 0 < x.1 ^ 2 + c ^ 2) :
   frame := by
     simpa only [profile_hyper h] using (law (hyper_ok h)).frame
 
-theorem hyper_shows {c : ℝ} (h : 0 < x.1^2 + c^2) (r : P) :
+theorem hyper_shows {c : ℝ} (h : 0 < x.1 ^ 2 + c ^ 2) (r : P) :
     SurfaceCalibration.LocalFrame (fun _ (y : Cyl) => hyper c y.1)
       (fun _ y => complexPair ((hyperH c y.1)⁻¹ • Cyl.dp) (hyperH c y.1 • Cyl.dt))
       (fun _ y => y.1 • Cyl.dt) r x := by
+  have frame_eq : (fun (_ : P) (y : Cyl) => Profile.frame (hyperU c) y.1) =
+      (fun _ y => complexPair ((hyperH c y.1)⁻¹ • Cyl.dp) (hyperH c y.1 • Cyl.dt)) :=
+    funext fun _ => funext fun y => hyper_frame c y.1
+  rw [← frame_eq]
   have s := profile_shows (hyper_ok h) r
-  refine ⟨smoothAt_const,s.smoothFirst,s.smoothConnection,?_⟩
+  refine ⟨smoothAt_const, s.smoothFirst, s.smoothConnection, ?_⟩
   filter_upwards [((continuousAt_snd.fst.pow 2).add continuousAt_const).eventually
     (lt_mem_nhds h)] with z hz
   exact hyper_law hz

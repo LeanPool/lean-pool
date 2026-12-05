@@ -72,7 +72,7 @@ private theorem contract_remove (α : Alternating E V (n + 1)) (b : Fin (n + 1) 
   push_cast at h
   exact h.symm
 
-theorem Alternating.alternatingUncurry_contract_top [FiniteDimensional ℝ E] (hn : finrank ℝ E = n+1)
+theorem Alternating.alternatingUncurry_contract_top [FiniteDimensional ℝ E] (hn : finrank ℝ E = n +1)
     (α : Alternating E V (n + 1)) (A : E →L[ℝ] E)
     {f : E →L[ℝ] Alternating E V n} (hf : ∀ v, f v = contract (A v) α) :
     ContinuousAlternatingMap.alternatizeUncurryFin f =

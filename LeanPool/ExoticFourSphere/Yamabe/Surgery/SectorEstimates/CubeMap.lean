@@ -6,6 +6,7 @@ Authors: OpenAI
 module
 
 public import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
+import Mathlib.Analysis.Calculus.Deriv.Pi
 public import LeanPool.ExoticFourSphere.Yamabe.Surgery.SectorEstimates.Aggregate
 public import LeanPool.ExoticFourSphere.Yamabe.Manifolds.MeasuredManifold
 public import LeanPool.ExoticFourSphere.Yamabe.Rn.Coordinates
@@ -115,7 +116,7 @@ private lemma line_bound
     (hu : ∀ x ∈ Q, ContDiffAt ℝ 1 u x)
     (he : ContinuousOn e Q)
     (hb : ∀ x ∈ Q, u x ^ 2 ≤ e x ∧
-      ∀ i, (fderiv ℝ u x (Pi.single i 1))^2 ≤ e x)
+      ∀ i, (fderiv ℝ u x (Pi.single i 1)) ^ 2 ≤ e x)
     {x : QSpace} (hx : x ∈ Q) (i : Fin 4) :
     |u x| ^ 3 ≤ ∫ t in Icc (0:ℝ) 1,
       4 * (u (Function.update x i t)^2 * √(e (Function.update x i t))) := by

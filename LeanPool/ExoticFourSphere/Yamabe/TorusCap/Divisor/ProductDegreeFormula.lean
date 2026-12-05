@@ -235,7 +235,6 @@ theorem cross_rotate (P Q : OperatorPair Z X (Y × ℂ))
   have seg (z) : ∀ r : unitInterval, (Q.segment (R z) r).IsFredholm := by
     have hn : Q.AgreeModuloCompact (R z) := hu ▸ (near u).symm.trans (near z)
     exact fun r => hn.isFredholm_segment hq _
-
   -- Vary the last row continuously. The sign is constant as z moves.
   have lc : IsLocallyConstant (fun z => (R z).crossSign (Q.segmentTransport (R z) o)) := by
     rw [IsLocallyConstant.iff_eventually_eq]
@@ -351,7 +350,6 @@ theorem branch_degree {ρ : G →G Circle} {u : X → ℂ}
     simp [hx']
   have hm (x) (hx : x ∈ K) :=
     hmatch x (hk.zero x hx) (hk.free x hx) ⟨_, hne x hx, hd x hx⟩ (hr x hx)
-
   have hv := (hu.glob hf).valid hor ho (show IsolatedLocus a (row f u) K by
     rw [hu']
     exact isolatedLocus_branch hk ht.continuous hne)
@@ -394,7 +392,6 @@ theorem regular_degreeTriangle {Ks Kt : Set X}
       fun he => disjoint_left.mp hd hx ((hmem' x).mpr ⟨((hmem x).mp hx).1, he⟩)
     have hne' (x) (hx : x ∈ Kt) : s x ≠ 0 :=
       fun he => disjoint_left.mp hd.symm hx ((hmem x).mpr ⟨((hmem' x).mp hx).1, he⟩)
-
     have hg := hu.glob hf
     obtain ⟨o, ho⟩ := hg.exists_orient
     obtain ⟨hvs, hds⟩ := branch_degree hf hs ht.sm hu rfl hks hne hrs hor ho
@@ -550,7 +547,6 @@ theorem law_submersive
     rw [h, h', mul_zero]; exact ⟨rfl, rfl⟩
   have zjc (p x) (h : J p x = 0) : C p x = 0 :=
     zac _ _ (congrArg Prod.fst h)
-
   -- Continue the island of C and cut out the branch sub-islands.
   obtain ⟨K, rfl, hK⟩ := hC.deform hk
   have hd (x) := (hsm.differentiable (by simp) (0, x)).hasFDerivAt
@@ -567,13 +563,11 @@ theorem law_submersive
     intro y
     obtain ⟨v, hv⟩ := hsub x hx ((y.1, 0),y.2)
     exact ⟨v, congrArg (fun z => (z.1.1, z.2)) hv⟩
-
   -- Choose one parameter generic for A, B, and J.
   have ev := (hC.persists hK).and <| (hA.branch hK zac hsa).and <|
     (hB.branch hK zbc hsb).and (hJ.branch hK zjc hsub)
   have : (localFilter (0 : P)).NeBot := Transversality.residual_neBot _
   obtain ⟨p, ⟨ic, dc⟩, ⟨ra, ia, da⟩, ⟨rb, ib, db⟩, rj, ij, -⟩ := ev.exists
-
   -- At that parameter, the two divisors are disjoint, since J has negative index.
   have disj : Disjoint (zeros (A p) (K p)) (zeros (B p) (K p)) := by
     rw [disjoint_left]
@@ -581,7 +575,6 @@ theorem law_submersive
     have hb' := congrArg Prod.snd hb
     have hj : J p x = 0 := Prod.ext ha hb'
     exact no_solutions (hJ.glob p) (by decide) ij rj (x := x) ⟨hx, hj⟩
-
   unfold Law
   rw [dc, da, db]
   exact regular_degreeTriangle (hf p) (hs p) (ht p) ic ia ib ra rb rfl rfl disj

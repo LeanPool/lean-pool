@@ -68,7 +68,6 @@ theorem nabla_lower (K : ℝ) :
   have he : freq k (Hexagonal.e i) • CoefficientPair.J x =
       nablaBlock θ k i x - CoefficientPair.map (L i θ) x := by
     simp [nablaBlock, L]
-
   have h : |freq k (Hexagonal.e i)| * ‖x‖ ≤ ‖nablaBlock θ k i x‖ + S * |K| * ‖x‖ := by
     nth_rw 1 [← CoefficientPair.norm_J x]
     rw [← Real.norm_eq_abs, ← norm_smul, he]
@@ -219,7 +218,6 @@ theorem mode_ode (h : TemporalBounds C (side b) θ z) (k : Freq)
   have hq : Continuous (q t) := (quad.continuous.comp hu.continuous).clm_apply hu.continuous
   have hb : pair3 (boundaryHessian 0 (u t)) k = hessianBlock 0 k (pair3 (u t) k) :=
     cfPair_boundaryHessian hu 0 k
-
   have hshift := hessianBlock_add 0 θ k
   rw [zero_add] at hshift
   have he : modeF b θ z k t - modeB b θ k (modeU b z k t) = pair3 (v t) k := by
@@ -273,7 +271,6 @@ theorem families (I : Type*) (C K : ℝ) :
       (le_add_of_nonneg_right (norm_nonneg _)) (by norm_num)
     exact (mul_le_mul_of_nonneg_right hw (norm_nonneg _)).trans
       (h4 i t ⟨ht.1, ht.2.trans_lt ha⟩ k)
-
   · intro s hs a ha
     obtain ⟨T, hT, htame⟩ := tame_forcing quad E (‖tangentialPotential‖ * K) hs
     refine ⟨T, hT, ?_⟩

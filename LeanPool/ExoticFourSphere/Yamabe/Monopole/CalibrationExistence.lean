@@ -126,7 +126,7 @@ private theorem remainder_sharp (hL : 0 < L) (hδ : 0 < δ) :
 
 variable {A K r z t h err : ℝ} {N : WedgeCoefficients} {v : Spinor}
 
-private theorem crude (hA : 0 ≤ A) (hc : 2*(A + 1) ≤ K) (N : WedgeCoefficients) (v : Spinor) :
+private theorem crude (hA : 0 ≤ A) (hc : 2 * (A + 1) ≤ K) (N : WedgeCoefficients) (v : Spinor) :
     (A * ‖N‖^2 + 1) * v.distRegularOrbit^2 ≤ K * (1 + ‖v‖^2) * (1 + ‖N‖^2) := by
   have hd : v.distRegularOrbit^2 ≤ 2 * (1 + ‖v‖^2) := by
     linear_combination pow_le_pow_left₀ infDist_nonneg (distRegularOrbit_bounds v).1 2
@@ -139,10 +139,10 @@ private theorem crude (hA : 0 ≤ A) (hc : 2*(A + 1) ≤ K) (N : WedgeCoefficien
 the four types of error. -/
 private theorem error_cases
     (hA : 0 ≤ A) (hδ : 0 < δ) (hr : 0 < r)
-    (hc : 2*(A + 1) ≤ K) (hi : K⁻¹ < r)
-    (hk : A*K⁻¹^2 ≤ δ) (hk' : A*(L/8) + 1 ≤ K*r^2) (hu : h ≤ L)
-    (coarse : z ≤ A * ‖N‖^2 * v.distCalibratedOrbits^2 + tolerance t * v.distRegularOrbit^2)
-    (sharp : v.distRegularOrbit < r → Ramp h N → z ≤ δ*v.distCalibratedOrbits^2)
+    (hc : 2 * (A + 1) ≤ K) (hi : K⁻¹ < r)
+    (hk : A * K⁻¹ ^ 2 ≤ δ) (hk' : A * (L / 8) + 1 ≤ K * r^2) (hu : h ≤ L)
+    (coarse : z ≤ A * ‖N‖ ^ 2 * v.distCalibratedOrbits ^ 2 + tolerance t * v.distRegularO rbit^2)
+    (sharp : v.distRegularOrbit < r → Ramp h N → z ≤ δ * v.distCalibratedOrbits^2)
     (he : ErrorBounds K t h N v err) :
     z ≤ δ * v.distCalibratedOrbits^2 + err := by
   have hK : 0 ≤ K := le_trans (by positivity) hc

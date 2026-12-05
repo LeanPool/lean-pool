@@ -20,9 +20,9 @@ noncomputable section
 namespace GeometricTopology
 
 namespace CompactGraph
-variable {X Y X' Y': Type} [TopologicalSpace X] [TopologicalSpace Y]
+variable {X Y X' Y' : Type} [TopologicalSpace X] [TopologicalSpace Y]
  [TopologicalSpace X'] [TopologicalSpace Y']
- {U U' U'': Set X} {V V' V'': Set Y} {R R': Set X'} {S S': Set Y'}
+ {U U' U'' : Set X} {V V' V'' : Set Y} {R R' : Set X'} {S S' : Set Y'}
  {f : CompactGraph U V} {g : CompactGraph U' V'}
 
 lemma enlarge_tensor (a : f.Enlarges g) {j : CompactGraph R S} {k : CompactGraph R' S'}
@@ -45,18 +45,18 @@ lemma agrees_union_right {j : CompactGraph U'' V''} (e : g.Agrees j) (a : f.Agre
 end CompactGraph
 
 namespace CubicalShelling
-variable {X Y : Type}[TopologicalSpace X][TopologicalSpace Y][CubicalPartition
-  X][CubicalPartition Y]
+variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [CubicalPartition
+  X] [CubicalPartition Y]
 /-- Abbreviation for `CompactGraph p.s q.s`. -/
 abbrev Correspondence (p : EncodedSet X) (q : EncodedSet Y) := CompactGraph p.s q.s
 -- type abbrev?
-lemma agrees_of_match {u u' u'': EncodedSet X} {v v' v'': EncodedSet Y} {p : Correspondence u v}
+lemma agrees_of_match {u u' u'' : EncodedSet X} {v v' v'' : EncodedSet Y} {p : Correspondence u v}
     {q : Correspondence u' v'}
     (t : Correspondence u'' v'') (a : CompactGraph.Enlarges p t) (b : CompactGraph.Enlarges q t)
     (h : (u ∩ u').bits = u''.bits) (k : (v ∩ v').bits = v''.bits) : CompactGraph.Agrees p q :=
   CompactGraph.agrees_compare p q t a b ((u ∩ u').eq u'' h).le ((v ∩ v').eq v'' k).le
 
-lemma agrees_of_disjoint {u u': EncodedSet X} {v v': EncodedSet Y} (p : Correspondence u v)
+lemma agrees_of_disjoint {u u' : EncodedSet X} {v v' : EncodedSet Y} (p : Correspondence u v)
     (q : Correspondence u' v')
     (h : (u ∩ u').bits = 0) (k : (v ∩ v').bits = 0) : CompactGraph.Agrees p q :=
    agrees_of_match (u := u) (v := v) (u' := u') (v' := v') (u'' := EncodedSet.empty _) (v'' :=
@@ -119,8 +119,8 @@ theorem exists_relative_identification (r : Bool) (f : Correspondence firstEndFa
       (by cases r <;> decide +kernel)
       (by cases r <;> decide +kernel)
 
- have p := CubicalShelling.agrees_of_disjoint bot top (by cases r <;> decide +kernel) (by cases
-   r <;> decide +kernel)
+ have p := CubicalShelling.agrees_of_disjoint bot top
+   (by cases r <;> decide +kernel) (by cases r <;> decide +kernel)
  have q := CompactGraph.agrees_union_left p bs ts
  let rimW := (bot.glueUnion top p).glueUnion side q
 
@@ -129,11 +129,9 @@ theorem exists_relative_identification (r : Bool) (f : Correspondence firstEndFa
  have k : BallPair 3 (square ×ⁿ verticalEdge r).s boundary.s := by
     cases r
     · exact ((segmentBall ⊠ᵒ segmentBall) ⊠ᵒ (negativeEndpoint ⊠ᵒ segmentBall)).ballPair_of_eq
-      (square ×ⁿ verticalEdge false) boundary
-        (by decide +kernel) (by decide +kernel)
-    exact ((segmentBall ⊠ᵒ segmentBall) ⊠ᵒ (positiveEndpoint ⊠ᵒ segmentBall)).ballPair_of_eq
-      (square ×ⁿ verticalEdge true) boundary
-        (by decide +kernel) (by decide +kernel)
+        (square ×ⁿ verticalEdge false) boundary (by decide +kernel) (by decide +kernel)
+    · exact ((segmentBall ⊠ᵒ segmentBall) ⊠ᵒ (positiveEndpoint ⊠ᵒ segmentBall)).ballPair_of_eq
+        (square ×ⁿ verticalEdge true) boundary (by decide +kernel) (by decide +kernel)
  obtain ⟨W, v⟩ := (slabPair r).extend k rimW
  exact ⟨W, v.trans fun _ t => Or.inl (Or.inl t),
        v.trans fun _ t => Or.inl (Or.inr t), v.trans fun _ t => Or.inr t⟩
@@ -192,8 +190,8 @@ theorem cube_lock : Nonempty RelativeIdentification := by
      (CompactGraph.agrees_union_right q (CompactGraph.agrees_union_left h (agrees_bottom eb)
        (agrees_top et))
           (CompactGraph.agrees_union_left h (agrees_bottom wb) (agrees_top wt)))
- refine ⟨B.cast (M.eq filledComplement (by decide +kernel)) (N.eq solidTorus (by decide
-   +kernel)), ?_, ?_⟩
+ refine ⟨B.cast (M.eq filledComplement (by decide +kernel)) (N.eq solidTorus (by decide +kernel)),
+   ?_, ?_⟩
  · intro p x
    have a : identifySeam.rel (outerFaceMap p.1) p.1 := ⟨p.1, x.1, rfl, rfl⟩
    have u : p.2 ∈ squareBoundary.s := x.2

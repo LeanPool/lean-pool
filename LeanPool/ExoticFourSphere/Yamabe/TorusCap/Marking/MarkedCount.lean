@@ -320,7 +320,6 @@ theorem trace_sub (g : SobolevGaugeGroup d.B (gaugeOrder + 2)) :
 theorem matching : Cutting.Match d.closed (d.outer.prod d.cap) d.spl d.gauge := by
   have h := Cutting.match_of_glue d.gluing_compatible d.sub.inclG Subtype.val_injective
     (incl_bij d.sub) (fun g hg => ⟨⟨g, (d.trace_sub g).mp hg⟩, rfl⟩)
-
   have hel : Collar.leftEq d.gl d.pb.rotationBundle d.q = d.s.exteriorEquation :=
     CountTransfer.Matching.leftEq d.fit d.see.compatible
   have her : Collar.rightEq d.gl d.pb.rotationBundle d.q = DiskBundle.equation d.p :=
@@ -347,11 +346,9 @@ theorem into (x : d.closed.Configurations) (hx : x ∈ d.U) :
   have he : configuration y = z := config_toConfigurationSpace (sobolevConfig_of_xSm hz.1)
   have hsy : SolutionSet d.q d.B (configuration y) := he.symm ▸ hz
   have hwy : d.W (configuration y) := he.symm ▸ hw
-
   obtain ⟨u, hu, h⟩ := d.see.restriction d.label d.sector d.mark d.fit y hsy.1 hsy.2 hwy.2
   have hus : u ∈ d.sub := d.sub.isClopen.connectedComponent_subset d.sub.one_mem hu
   let u' : d.closed.GaugeGroup := ⟨u, hus⟩
-
   refine ⟨u' * g⁻¹, ?_⟩
   rw [hx, AffineAction.mul_act, AffineAction.inv_act_act]
   exact h

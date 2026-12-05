@@ -359,8 +359,8 @@ lemma supported (hk : Injective w.traceHom) (h : H) (hc : h.fst.2 = 1) :
 
 variable {ue : Set e.Configurations} {u : Set (e.Configurations × c.Configurations)}
     (isolatedSolutionLocus : (e.prod c).IsIsolatedSolutionLocus w.diag (Prod.map rowe row) u)
-    (cut : ∀ x, (x,z) ∈ u ↔ x ∈ ue)
-    (orbit : ∀ x y, (x,y) ∈ (e.prod c).sol (Prod.map rowe row) u →
+    (cut : ∀ x, (x, z) ∈ u ↔ x ∈ ue)
+    (orbit : ∀ x y, (x, y) ∈ (e.prod c).sol (Prod.map rowe row) u →
       ∃ g, c.gaugeTrace g = 1 ∧ c.action.act g z = y)
 
 include hz cut in

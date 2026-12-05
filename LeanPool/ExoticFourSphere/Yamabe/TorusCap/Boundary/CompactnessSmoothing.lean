@@ -119,7 +119,7 @@ theorem flux_supported {u : TangentialTrace} (bc : Supported t u) (r : TorusAngl
   exact energy_pos ..
 
 theorem seamMode_eq {z : Configuration Cyl} {u : TangentialTrace}
-    (hu : ∀ y, u y = (pack (z (0,y))).tan) :
+    (hu : ∀ y, u y = (pack (z (0, y))).tan) :
     seamMode z k = block k u := by
   rw [seamMode, ← funext hu]
   exact cfPair_eq_block u k

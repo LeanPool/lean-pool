@@ -40,17 +40,20 @@ def basedEndpoint (f : SingularSimplex X (n + 1)) : BasedSimplex x (n + 1) where
  front y w := by obtain ⟨i, v'⟩ := w; obtain ⟨y, rfl⟩ := (mem_range_facet y i).2 v'; exact
    (t.face_compat n h f 1 y i).trans (t.at_one n (by omega) v (f.comp (facet i)) y)
 lemma class_eq_endpoint (f : BasedSimplex x (n + 1)) : f.toClass =
-    (basedEndpoint t h v f.act).toClass := BasedSimplex.class_eq_iff.mpr (by
-   refine ⟨{ toContinuousMap := t.homotopy _ f.act
-             map_zero_left := t.at_zero _ h _
-             map_one_left _ := rfl
-             -- w shadow stale
-             prop' s:= fun x w=>?_ }⟩; obtain ⟨i,q⟩:=w; obtain ⟨x,rfl⟩:=
-               (mem_range_facet _ i).2 q; exact ((t.face_compat n h _ s x i).trans (show
-               t.homotopy n (f.act.comp (facet i)) (s,x)=_ from by rw [show f.act.comp (facet
-               i)=ContinuousMap.const _ _ from ContinuousMap.ext (fun z=>
-               f.front (facet i z) (facet_mem_boundary ..))]; exact t.const n (by omega)
-               _)).trans (f.front _ (facet_mem_boundary ..)).symm)
+    (basedEndpoint t h v f.act).toClass := by
+  apply BasedSimplex.class_eq_iff.mpr
+  refine ⟨{
+    toContinuousMap := t.homotopy _ f.act
+    map_zero_left := t.at_zero _ h _
+    map_one_left _ := rfl
+    prop' s := fun y hy => ?_ }⟩
+  obtain ⟨i, q⟩ := hy
+  obtain ⟨z, rfl⟩ := (mem_range_facet _ i).2 q
+  have hface : f.act.comp (facet i) = ContinuousMap.const _ _ :=
+    ContinuousMap.ext fun v => f.front (facet i v) (facet_mem_boundary ..)
+  exact (t.face_compat n h _ s z i).trans (by
+    rw [hface, t.const n (by omega)]
+    exact (f.front _ (facet_mem_boundary ..)).symm)
 end
 include t in
 theorem nullHomotopic_succ (h : n + 2 ≤ m) (e : n ≥ 1) (v : p n)
@@ -94,11 +97,18 @@ lemma nullHomotopic_zero : NullHomotopicRelBoundary x 0 := by
            prop' t := fun _ h => (boundary_zero ▸ h).elim }⟩; rw [Subsingleton.elim t a]; exact
              p.source
 lemma boundary_one (x : DomainSimplex 1) : x ∈ boundary 1 ↔ x = vertex 0 ∨ x = vertex 1 := by
- constructor; intro y; obtain ⟨i, y⟩ := y; obtain ⟨x, rfl⟩ := (Faces.mem_range_facet x i).2 y;
-   have : Subsingleton (DomainSimplex 0) := inferInstanceAs (Subsingleton ↥(simplexSet (Fin
-   1))); rw [Subsingleton.elim x (vertex 0), face_vertex]; fin_cases i; exact Or.inr rfl; exact
-   Or.inl rfl
- rintro (rfl|rfl); exact ⟨1, rfl⟩; exact ⟨0, rfl⟩
+  constructor
+  · intro y
+    obtain ⟨i, y⟩ := y
+    obtain ⟨x, rfl⟩ := (Faces.mem_range_facet x i).2 y
+    have : Subsingleton (DomainSimplex 0) := inferInstanceAs (Subsingleton ↥(simplexSet (Fin 1)))
+    rw [Subsingleton.elim x (vertex 0), face_vertex]
+    fin_cases i
+    · exact Or.inr rfl
+    · exact Or.inl rfl
+  · rintro (rfl | rfl)
+    · exact ⟨1, rfl⟩
+    · exact ⟨0, rfl⟩
 lemma nullHomotopic_one : NullHomotopicRelBoundary x 1 := by
  intro f; let h := SingularChains.Paths.intervalHomeomorph; let g : Path x x :=
    ⟨f.act.comp ⟨h.symm, h.symm.continuous⟩, by
@@ -107,21 +117,27 @@ lemma nullHomotopic_one : NullHomotopicRelBoundary x 1 := by
      = vertex 1 from (h.symm_apply_eq.mpr rfl)]; exact f.front _ ⟨0, rfl⟩⟩
  obtain ⟨p⟩ := Path.Homotopic.Quotient.eq.mp (show Path.Homotopic.Quotient.mk g
    = Path.Homotopic.Quotient.mk (.refl x) from Subsingleton.elim ..)
- have G (y : DomainSimplex 1) : f.act y = g (h y) := by change _
-   = f.act (h.symm (h y)); rw [Homeomorph.symm_apply_apply]
+ have G (y : DomainSimplex 1) : f.act y = g (h y) := by
+   change f.act y = f.act (h.symm (h y))
+   rw [Homeomorph.symm_apply_apply]
  refine ⟨{ toContinuousMap := p.toHomotopy.toContinuousMap.comp (ContinuousMap.prodMk .fst
    (SingularChains.Paths.intervalSimplex.comp .snd))
            map_zero_left y := (p.map_zero_left _).trans (G y).symm
            map_one_left y := p.map_one_left (h y)
            prop' t := fun y u => ?_ }⟩
- change p (t, h y) = _; rw [f.front y u]; rcases (boundary_one y).1 u with k|k; rw [k]; exact
-   p.source t; rw [k]; exact p.target t
+ change p (t, h y) = _
+ rw [f.front y u]
+ rcases (boundary_one y).1 u with k | k
+ · rw [k]
+   exact p.source t
+ · rw [k]
+   exact p.target t
 end Base
 
 variable (x : X) (k : ∀ i, Subsingleton (Homology ℤ X (i + 1)))
 include k
 lemma nullHomotopic_all_dimensions : ∀ i, NullHomotopicRelBoundary x i := by
- intro n; induction n using Nat.strong_induction_on with | h n ih =>
+ intro n; induction n using Nat.strong_induction_on with | ind n ih =>
    cases n with
    | zero => exact Base.nullHomotopic_zero
    | succ n =>

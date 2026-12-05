@@ -51,8 +51,7 @@ theorem potential_apply (x : E4) (v : Fin 1 → E4) :
 def mass (P : CornerProfile) (x : E4) : ℝ := P.weightProfile ((channels x).1 / 40)
 
 def modelAK (P : CornerProfile) (x : E4) : TwistedAlmostKahler E4 :=
-  TwistedAlmostKahler.ofFrame (e x) (mass P x) (TwistedAlmostKahler.bare e potential x)
-    (TwistedAlmostKahler.weighted e potential (mass P) x)
+  TwistedAlmostKahler.ofPresentation (E := E4) e potential (mass P) x
 
 def model (P : CornerProfile) (i : ℝ) : HybridGeometry E4 where
   g _ := Gram.std E4

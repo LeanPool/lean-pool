@@ -52,7 +52,7 @@ lemma dir_mid
 
 variable {l : Filter I} [l.NeBot] {t : Tube X Tor3}
   {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equation X}
-  (ready : CollarCompatible t B q) (width : 1/8 < t.width)
+  (ready : CollarCompatible t B q) (width : 1 / 8 < t.width)
   (side : t.side ≠ .both)
   {L ρ : ℝ} {δ : I → ℝ} (dlim : Tendsto δ l (𝓝 0))
   {z : I → Configuration X} {θ : I → TorusAngles} {r : I → TangentialTrace}
@@ -79,7 +79,6 @@ lemma facts_arrive
     apply inc
     refine ⟨(0, y), ⟨?_, mem_univ _⟩, rfl⟩
     cases t.side <;> norm_num [times]
-
   have hmid := dir.mono fun _ hi => dir_mid ht side seam hi
   obtain ⟨hv,hf⟩ :=
     smallEnergy_limitFlat hb.regular_bundle ready.validEquation dlim (smooth.and dim) hw
@@ -87,7 +86,6 @@ lemma facts_arrive
   refine ⟨hv,hf,?_⟩
   have z6 : ∀ x ∈ core t, B.bundle.SmoothConfigAt 6 z₀ x :=
     fun x hx => (arr.smooth x (inc hx)).of_le le_top
-
   -- Traces converge.
   obtain ⟨r',r₀,hr,hr₀,htr⟩ := arr.conv.trace ht hb hw seam
   have trace_eq : r' =ᶠ[l] r := by
@@ -95,7 +93,6 @@ lemma facts_arrive
     apply TangentialTrace.ext
     intro y
     rw [h1, h3, seam_act_dir ht hb hw seam hg h2]
-
   -- Sizes converge despite gauges.
   have lim : Tendsto (fun i => tubeSize t B (θ i) (z i)) l
       (𝓝 (tubeSize t B θ₀ z₀)) := by
@@ -103,7 +100,6 @@ lemma facts_arrive
     filter_upwards [smooth,arr.gauge,hmid] with i hz hg hm
     exact tubeSize_dir ht width hb hw inc (fun x _ => (hz x).of_le le_top)
       (hg.of_le le_top) hm _
-
   refine ⟨r₀, hr₀, hr.congr' trace_eq, ?_, ?_, ?_⟩
   · rw [hr₀]
     exact seam_flat ht hb seam arr.smooth hv hf

@@ -214,8 +214,8 @@ public theorem RegularAt.transfer (h : b.RegularAt o' (f x))
     hs, fun hx => ?_⟩
   have hb := h.almostKahler (hm.self_of_nhds.σ ▸ hx)
   refine (hb.pull hf hi).congr ?_ hg ?_
-  · exact hp.mono fun z hz => ((Fredholm.LinearOrientation.cmap (diff f z)).eq_symm_apply).mpr
-    hz.cmap_eq
+  · exact hp.mono fun z hz =>
+      ((Fredholm.LinearOrientation.cmap (diff f z)).eq_symm_apply).mpr hz.cmap_eq
   · filter_upwards [hm, hs.continuousAt.eventually (lt_mem_nhds hx)] with z hz hpos
     exact hz.almostKahler hpos
 

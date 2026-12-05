@@ -70,7 +70,6 @@ structure PatchData extends DrillingDomain X where
 end
 
 namespace PatchData
-open Classical
 variable (k : PatchData X)
 
 /-- For patching, only the metric has to match in cap coordinates;

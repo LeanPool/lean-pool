@@ -205,8 +205,8 @@ structure FrameBounds (ρ : SpinGaugeGroup →G (W ≃L[ℝ] W)) (q : AugmentedE
 
 lemma standard_rw {X : Type} [TopologicalSpace X] [Space X] [Model X E4]
     (ht : tangentBundle X = 1) {s : Set X} {x : X} :
-    Riemannian.SmoothMetricWithin ⊤ (fun _ ↦ Gram.std E4) s x := by
-  change (tangentBundle X).SmoothFiberMetricWithin _ _ _ _
+    Riemannian.SmoothMetricWithin (E := E4) ⊤ (fun (_ : X) ↦ Gram.std E4) s x := by
+  change (tangentBundle X (E := E4)).SmoothFiberMetricWithin _ _ _ _
   rw [ht]
   exact Bundle.smoothFiberMetricWithin_const (.std E4)
 
@@ -232,8 +232,8 @@ lemma near {X : Type} [TopologicalSpace X] [Space X] [Model X E4]
     have z : ‖θ.frame x j - E4.basis j‖ < d := by
       simpa [Solder.frame, h0] using hd
     exact (hcj.sub continuousAt_const).norm.eventually (ge_mem_nhds z)
-  · have hc := (h.metric_one.smoothWithin_relativeDensity (standard_rw
-    ht)).continuousWithinAt.continuousAt hs
+  · have hc := (h.metric_one.smoothWithin_relativeDensity
+      (standard_rw (X := X) ht)).continuousWithinAt.continuousAt hs
     have e : θ.metric x = Gram.std E4 := by
       change (Gram.std E4).pull (θ x) = _
       rw [h0]
@@ -262,9 +262,11 @@ lemma eventually_frameBounds
 
 lemma cov_rel {s : Set E4} {g : Riemannian E4} (hs : IsOpen s) (hg : g.SmoothMetricOn ⊤ s) :
     ChangeOfVariables volume g.volumeMeasure id s (g.relativeDensity fun _ ↦ Gram.std E4) := by
-  refine (Riemannian.volumeMeasure_std E4) ▸ ?_
-  exact Riemannian.cov_relativeDensity hs.measurableSet (fun _ _ ↦
-    standard_rw (tangentBundle_self _)) hg
+  have hstd : ((fun (_ : E4) => Gram.std E4) : Riemannian E4).volumeMeasure = volume :=
+    Riemannian.volumeMeasure_std E4
+  rw [← hstd]
+  exact Riemannian.cov_relativeDensity hs.measurableSet
+    (fun _ _ ↦ standard_rw (X := E4) (tangentBundle_self E4)) hg
 
 omit [FiniteDimensional ℝ W] in
 lemma energy_transfer {s : Set E4} {q : AugmentedEquation E4 W}

@@ -89,7 +89,7 @@ lemma exists_gluing (u : U.Nonempty) (g : Overlap U V r) :
    trans {i j l} h k := by
       cases i <;> cases j <;> cases l <;> dsimp only [rel] at *
       all_goals try subst_vars
-      all_goals first | exact h | exact k | rfl | skip
+      all_goals try first | exact h | exact k | rfl
       · rename_i x y z; exact Subtype.ext (g.uniqueLeft x.prop y.prop z.prop h k)
       · rename_i x y z; exact Subtype.ext (g.uniqueRight y.prop x.prop z.prop h k)
  }
@@ -117,13 +117,12 @@ The condition
 `∀ N : Set H, IsOpen N ↔ ((∀x∈U, s x ∈ N → ∀ᶠu in 𝓝 x,s u∈N) ∧ (∀y∈V, t y ∈ N → ∀ᶠu in 𝓝 y,t u∈N))`.
 -/
 def HasFinalTopology [TopologicalSpace H] (U : Set X) (V : Set Y) (s : X → H)
-    (t : Y → H) :=∀ N : Set H, IsOpen N ↔
+    (t : Y → H) := ∀ N : Set H, IsOpen N ↔
    ((∀x∈U, s x ∈ N → ∀ᶠu in 𝓝 x,s u∈N) ∧ (∀y∈V, t y ∈ N → ∀ᶠu in 𝓝 y,t u∈N))
 
 omit [SmoothRetract X] [SmoothRetract Y] in
 lemma exists_gluing_charts (U : Set X) (V : Set Y) (s : X → H) (t : Y → H) :
     ∃ _h : TopologicalSpace H, HasFinalTopology (U := U) (V := V) (s := s) (t := t) := by
-
   refine ⟨{
     IsOpen N := (∀x∈U, s x ∈ N → ∀ᶠu in 𝓝 x,s u∈N) ∧
         (∀y∈V, t y ∈ N → ∀ᶠu in 𝓝 y,t u∈N)

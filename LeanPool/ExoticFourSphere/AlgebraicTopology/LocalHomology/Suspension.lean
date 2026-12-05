@@ -65,12 +65,15 @@ abbrev lowerSet := slitComplement V (-1)
 abbrev upperSet := slitComplement V 1
 omit [NormedSpace ℝ V] in
 lemma cover : range (incl (upperSet V)) ∪ lowerSet V = univ := by
- refine eq_univ_of_forall fun p =>?_; rw [show range (incl (upperSet V))
-   = (upperSet V) from Subtype.range_coe_subtype]; change p ∈ _ ∨ _; by_cases h : p.val.2 = 0
- · have k : p.val.1 ≠ 0 := fun t => p.property (show p.val = (0 : ℝ×V) from Prod.ext t h);
-   rcases lt_or_gt_of_ne k with k|k; right; exact Or.inl (by simp_all); left; exact Or.inl (by
-   simp_all)
- exact Or.inl (Or.inr h)
+  refine eq_univ_of_forall fun p => ?_
+  rw [show range (incl (upperSet V)) = upperSet V from Subtype.range_coe_subtype]
+  change p ∈ _ ∨ _
+  by_cases h : p.val.2 = 0
+  · have k : p.val.1 ≠ 0 := fun t => p.property (show p.val = (0 : ℝ × V) from Prod.ext t h)
+    rcases lt_or_gt_of_ne k with k | k
+    · exact Or.inr (Or.inl (by simp_all))
+    · exact Or.inl (Or.inl (by simp_all))
+  · exact Or.inl (Or.inr h)
 /-- Overlap defined by `incl (upperSet V) ⁻¹' lowerSet V`. -/
 def overlap := incl (upperSet V) ⁻¹' lowerSet V
 -- inc second types W
@@ -96,15 +99,23 @@ def overlapCoordinates : C(ℝ× (Punctured (0 : V)), ↥(overlap V)) where
 def height : C(↥(overlap V), ℝ) := ⟨fun p => p.val.val.val.1, by fun_prop⟩
 omit [NormedSpace ℝ V] in
 lemma quasiIso_projection : (inducedMap R (proj V)).IsQuasiIso := by
- let f := ContinuousMap.comp (overlapCoordinates V) (ContinuousMap.prodMk (.const _ 0) (.id _));
-   apply Homology.via_inv R (proj V) f _ (ContinuousMap.Homotopic.refl _); refine ⟨{ toFun :=
-   fun p => overlapCoordinates V ((p.1 : ℝ)*height V p.2, proj V p.2), continuous_toFun := ?_,
-   map_zero_left := ?_, map_one_left := ?_ }⟩
- · fun_prop
- · intro; apply Subtype.ext; apply Subtype.ext; apply Subtype.ext; apply Prod.ext; exact
-   zero_mul _; rfl
- intro; apply Subtype.ext; apply Subtype.ext; apply Subtype.ext; apply Prod.ext; exact one_mul
-   _; rfl
+  let f := ContinuousMap.comp (overlapCoordinates V) (ContinuousMap.prodMk (.const _ 0) (.id _))
+  apply Homology.via_inv R (proj V) f _ (ContinuousMap.Homotopic.refl _)
+  refine ⟨{
+    toFun := fun p => overlapCoordinates V ((p.1 : ℝ) * height V p.2, proj V p.2)
+    continuous_toFun := by fun_prop
+    map_zero_left := ?_
+    map_one_left := ?_ }⟩
+  · intro
+    apply Subtype.ext
+    apply Subtype.ext
+    apply Subtype.ext
+    exact Prod.ext (zero_mul _) rfl
+  · intro
+    apply Subtype.ext
+    apply Subtype.ext
+    apply Subtype.ext
+    exact Prod.ext (one_mul _) rfl
 lemma relative_quasiIso_projection :
     (inducedRelativeMap R (overlap V) _ (secondProjection V) (mapsTo_puncture V)).IsQuasiIso :=
     q_pair R _ _ (secondProjection V) (mapsTo_puncture V) (Homology.vanish_maps _ _)
@@ -137,13 +148,16 @@ def lineHomeomorph : coordinateSpace 1≃ₜ ℝ where
 The split coordinates homeomorphism between the spaces in
 `coordinateSpace (n + 1)≃ₜ (ℝ × coordinateSpace n)`.
 -/
-def splitCoordinates (n:ℕ) : coordinateSpace (n + 1)≃ₜ (ℝ × coordinateSpace n) where
+def splitCoordinates (n : ℕ) : coordinateSpace (n + 1)≃ₜ (ℝ × coordinateSpace n) where
  toFun v := (v 0, fun i => v i.succ)
  invFun p := Fin.cons p.1 p.2
  left_inv v := by funext k; cases k using Fin.cases <;> simp
  right_inv p := by simp
  continuous_toFun := by fun_prop
- continuous_invFun := by apply Continuous.finCons; exact continuous_fst; exact continuous_snd
+ continuous_invFun := by
+   apply Continuous.finCons
+   · exact continuous_fst
+   · exact continuous_snd
 lemma splitCoordinates_zero (n) : splitCoordinates n 0 = 0 := rfl
 instance pathConnected_puncturedSpace (n : ℕ) : PathConnectedSpace
     (Punctured (0 : coordinateSpace (n + 2))) := by

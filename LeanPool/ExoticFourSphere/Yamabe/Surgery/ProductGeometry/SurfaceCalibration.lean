@@ -200,7 +200,7 @@ public theorem weave_profile {U0 V0 U1 V1 : ℝ → ℝ} {p : ToricCorner.Vec} {
   ToricCorner.MetricCoefficients}
     (h0 : Profile.Valid U0 V0 (p 0)) (h1 : Profile.Valid U1 V1 (p 1))
     (he : f =ᶠ[𝓝 p] (fun z =>
-      ToricCorner.MetricCoefficients.pack !![U0 (z 0),0;0,U1 (z 1)] (V0 (z 0)+V1 (z 1)))) :
+      ToricCorner.MetricCoefficients.pack !![U0 (z 0), 0; 0, U1 (z 1)] (V0 (z 0) + V1 (z 1)))) :
     ToricCorner.signedCalibration f p = SurfaceCalibration.prod (profile U0 V0 (p 0)) (profile
       U1 V1 (p 1)) :=
   (signedCalibration_congr he).trans (match_diag h0 h1)

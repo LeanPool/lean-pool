@@ -175,7 +175,7 @@ private theorem regularWithBoundAt_merged
     (htube : ∀ z ∈ g.tube.domain, bY.MatchesAt bX g.tube.embedding z)
     (fl : ∀ a, RegularWithBoundAt K C oA bA a)
     (fr : ∀ b, RegularWithBoundAt K C oB bB b)
-    (ft : ∀ y, RegularWithBoundAt K C (Orientation.real.prod oY) bY (0,y)) :
+    (ft : ∀ y, RegularWithBoundAt K C (Orientation.real.prod oY) bY (0, y)) :
     ∀ x, RegularWithBoundAt K C oX bX x := by
   refine g.induction _ (fun a ha => ?_) (fun b hb => ?_) (fun y => ?_)
   · exact (regularWithBoundAt_iff (good.localDiffeomorphismAt_left ha) (Eventually.of_forall hl)
@@ -204,7 +204,6 @@ public theorem extend_to_filling (s : PairedFillings) (ok : s.Compatible)
   have old : (L.b₂ 1).Regular (s.orientation .old) := L.good.good _
   have eg : bE.Regular s.exteriorOrientation := old.transfer (ok.glue _).smooth_left (ok.left _) me
   have eb : bE.Bound B C := h.transfer old (ok.glue _).smooth_left (ok.glue _).invertible_left me
-
   -- Replace the cap, matching the fixed cylinder.
   have ml : TubeMatch (s.glue .new).leftTube hexBase bE := by
     rw [ok.left_collar .new, ← ok.left_collar .old]

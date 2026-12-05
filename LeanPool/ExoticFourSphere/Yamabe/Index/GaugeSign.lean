@@ -393,7 +393,6 @@ public theorem preservesOrientation_of_sectionAction_char (hB : B.Regular ⊤)
   rw [Fredholm.PreservesOrientation, dite_eq_left hb]
   intro u hu
   subst g
-
   -- Represent the symbol automorphisms on the three spaces in the gauge pair.
   have hc : B.configDifferences.Regular ⊤ := ((regular_tangentBundle X).hom
     hB.gaugeAlgebraBundle).sum hB.positiveSpinors
@@ -405,7 +404,6 @@ public theorem preservesOrientation_of_sectionAction_char (hB : B.Regular ⊤)
   obtain ⟨z, hz⟩ := exists_rep hB.gaugeAlgebraBundle (fun (p : SymbolAutomorphisms B) t =>
     (p.val.val t).1)
     rfl (fun _ _ => rfl) (fun p => (symbolAutomorphism_ok p).ga) (gaugeOrder + 2)
-
   -- Apply the abstract criterion, taking the principal pair as base.
   obtain ⟨A, hA⟩ := hB.adjointGaugeBundle.exists_conn
   have hθ : B.rotationBundle.SmoothSolder ⊤ q.solderForm := fun t => hq.solder t (Set.mem_univ _)

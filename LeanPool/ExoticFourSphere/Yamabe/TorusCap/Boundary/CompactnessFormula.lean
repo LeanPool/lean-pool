@@ -113,7 +113,9 @@ local notation "frame" => Hexagonal.frameL.toContinuousLinearMap
 def curvature : Z →L[ℝ] Z →L[ℝ] DualityComponents GaugeAlgebra :=
   let a : Z →L[ℝ] Alternating (TangentFiber Cyl) GaugeAlgebra 1 :=
     Alternating.equiv1.toContinuousLinearEquiv.toContinuousLinearMap ∘L fst ℝ _ _
-  (compL ℝ _ _ _ (DualityComponents.plusVia frame) ∘L
+  let selfDual : Alternating (TangentFiber Cyl) GaugeAlgebra 2 →L[ℝ]
+      DualityComponents GaugeAlgebra := DualityComponents.plusVia frame
+  (compL ℝ _ _ _ selfDual ∘L
     ((2⁻¹ : ℝ) • (Alternating.wedgeL (Lie.ad AdjointGaugeGroup)).bilinearComp a a)) -
   Spinor.momentB.bilinearComp (snd ℝ _ _) (snd ℝ _ _)
 
@@ -235,10 +237,9 @@ theorem hasDeriv_formula (u v : BoundaryFiber) (a b : TangentialFiber) :
   have h : HasDerivAt (fun t : ℝ => u + t • v) v 0 := by
     simpa using ((hasDerivAt_id' (0:ℝ)).smul_const v).const_add u
   apply HasDerivAt.add
-
   · simpa using ((hasDerivAt_id' (0:ℝ)).smul_const b).const_add a
-  · simpa only [Function.comp_def, zero_smul, add_zero, add_comm (quadraticTerm v u)
-    (quadraticTerm u v)] using
+  · simpa only [Function.comp_def, zero_smul, add_zero,
+      add_comm (quadraticTerm v u) (quadraticTerm u v)] using
       (quadraticTerm.hasFDerivAt.comp_hasDerivAt 0 h).clm_apply h
 
 public theorem formula : ∃ Q, Formula Q := by

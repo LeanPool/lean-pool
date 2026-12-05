@@ -87,6 +87,7 @@ lemma CalibrationClass.Representable.volForm {w : CalibrationClass E} (h : w.Rep
 
 variable [Manifolds.RegularModel X ⊤] {o : Orientation X}
 
+omit [FiniteDimensional ℝ E] in
 lemma SmoothFormFamilyAt.eventually_posAlt {n : ℕ} {a : P → Form X ℝ n}
     (ha : SmoothFormFamilyAt a p x) (hd : finrank ℝ E = n)
     (ho : o.RegularWithin Set.univ x) (hp : (o x).PositiveForm (a p x)) :
@@ -141,7 +142,7 @@ lemma LocalFrame.ak_matches (h : LocalFrame w e f a p x) (hd : finrank ℝ E = 4
   rw [h.law.frame, posAlt_ofFrame_iff hd] at hv
   refine ⟨h.law.weight_pos, hv.isInvertible, ?_, ?_, ?_, ?_⟩
   · change o x = (LinearOrientation.cmap (mkQuad _ _)).symm
-    (LinearOrientation.coordinateOrientation 4)
+      (LinearOrientation.coordinateOrientation 4)
     rw [← hv.2, SignEquiv.symm_apply_apply]
   · exact h.law.g.trans (gram_mkQuad _ _).symm
   · exact h.law.curvature.trans (h.law.area.trans (omega_mkQuad _ _).symm)

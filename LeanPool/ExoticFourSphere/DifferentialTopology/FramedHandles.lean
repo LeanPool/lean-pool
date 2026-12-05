@@ -51,11 +51,11 @@ variable {j h g : X × E → Y} {f : X → Y}
 
 lemma thickeningAt_handle
     (k : IsCompact K) (a : ∀ x ∈ K, ThickeningAt j f x)
-    (l : IsCompact L)(p : ∀x∈L, ThickeningAt h f x)
+    (l : IsCompact L) (p : ∀ x ∈ L, ThickeningAt h f x)
     {A : E →L[ℝ] E} (d : A.IsInvertible)
     (m : HomotopicOn (fun _ => A) (frameTransition h j) (L ∩ K) (isomorphismLocus E E)) :
     ∃ w, (∀ x ∈ K, ThickeningAt w f x) ∧
-       (∀x∈L, w=ᶠ[𝓝 (x,0)] h)∧ HomotopicOn (fun _=>A) (frameTransition w j) K (isomorphismLocus
+       (∀x ∈ L, w=ᶠ[𝓝 (x,0)] h)∧ HomotopicOn (fun _=>A) (frameTransition w j) K (isomorphismLocus
          E E):=by
  obtain ⟨r, u, v⟩ := HomotopicOn.extend k (l.inter k) (f := fun _ =>
    A) continuousOn_const isomorphismLocus_open
@@ -67,8 +67,8 @@ lemma thickeningAt_handle
 
 variable {x y : X}
 lemma homotopicOn_frameTransition
-    (a : ∀ x ∈L, ThickeningAt j f x) (p : ∀ x ∈L, ThickeningAt h f x)
-    (b :x∈L)
+    (a : ∀ x ∈ L, ThickeningAt j f x) (p : ∀ x ∈ L, ThickeningAt h f x)
+    (b : x ∈ L)
     (q : HomotopicOn (fun _ => x) id L L)
     {A : E →L[ℝ] E} (d : A.IsInvertible)
     (t : detSign (frameTransition h j x) = detSign A) :
@@ -82,10 +82,10 @@ lemma extend_endpoint_frames (k : IsCompact K) (a : ∀ x ∈ K, ThickeningAt j 
     (l : IsCompact L) (r : IsCompact R)
     (i : L ⊆ K) (s : R ⊆ K) (u : x ∈ L) (v : y ∈ R) (z : Disjoint L R)
     (p : HomotopicOn (fun _ => x) id L L) (m : HomotopicOn (fun _ => y) id R R)
-    (c : ∀ x ∈L, ThickeningAt h f x) (d : ∀ x ∈R, ThickeningAt g f x)
+    (c : ∀ x ∈ L, ThickeningAt h f x) (d : ∀ x ∈ R, ThickeningAt g f x)
     (e : detSign (frameTransition g j y) = detSign (frameTransition h j x)) :
     ∃ w, (∀ x ∈ K, ThickeningAt w f x) ∧
-       (∀x∈L, w=ᶠ[𝓝 (x,0)] h)∧(∀x∈R, w=ᶠ[𝓝 (x,0)] g):=by
+       (∀x ∈ L, w=ᶠ[𝓝 (x,0)] h)∧(∀x∈R, w=ᶠ[𝓝 (x,0)] g):=by
  obtain ⟨n, U, V⟩ := glue_germs (f := h) (g := g) (l.prod (isCompact_singleton (x := (0 : E))))
     (r.prod (isCompact_singleton (x := (0 : E))))
     (fun _ n => (Set.disjoint_left.1 z n.1.1 n.2.1).elim)
@@ -111,11 +111,11 @@ lemma extend_frames_of_orientationSign_eq (k : IsCompact K) (cK : IsPreconnected
     (l : IsCompact L) (r : IsCompact R)
     (i : L ⊆ K) (s : R ⊆ K) (u : x ∈ L) (v : y ∈ R) (z : Disjoint L R)
     (p : HomotopicOn (fun _ => x) id L L) (m : HomotopicOn (fun _ => y) id R R)
-    (c : ∀ x ∈L, ThickeningAt h f x)(d : ∀ x ∈R, ThickeningAt g f x)
-    (o : Orientation (X × E) (F × E)) (b : Orientation Y (F ×E))
+    (c : ∀ x ∈ L, ThickeningAt h f x) (d : ∀ x ∈ R, ThickeningAt g f x)
+    (o : Orientation (X × E) (F × E)) (b : Orientation Y (F × E))
     (e : orientationSign o b g (y, 0) = orientationSign o b h (x, 0)) :
     ∃ w, (∀ x ∈ K, ThickeningAt w f x) ∧
-       (∀x∈L, w=ᶠ[𝓝 (x,0)] h)∧(∀x∈R, w=ᶠ[𝓝 (x,0)] g):=by
+       (∀x ∈ L, w=ᶠ[𝓝 (x,0)] h)∧(∀x∈R, w=ᶠ[𝓝 (x,0)] g):=by
  refine extend_endpoint_frames k a l r i s u v z p m c d ?_
  have H := orientationSign_constant_on o b (cK.prod (isPreconnected_singleton (x := (0
    : E)))) (f := j)
@@ -128,12 +128,12 @@ lemma extend_frames_of_orientationSign_eq (k : IsCompact K) (cK : IsPreconnected
 
 lemma extend_frames_up_to_twist (k : IsCompact K) (a : ∀ x ∈ K, ThickeningAt j f x)
     (l : IsCompact L) (r : IsCompact R)
-    (i : L⊆K) (s : R⊆K) (u : x∈L) (v : y∈R) (z : Disjoint L R)
+    (i : L ⊆ K) (s : R ⊆ K) (u : x ∈ L) (v : y ∈ R) (z : Disjoint L R)
     (p : HomotopicOn (fun _ => x) id L L) (m : HomotopicOn (fun _ => y) id R R)
-    (c : ∀x∈L, ThickeningAt h f x) (d : ∀x∈R, ThickeningAt g f x)
-    {M : E →L[ℝ] E} (me : M.det < 0):
+    (c : ∀ x ∈ L, ThickeningAt h f x) (d : ∀ x ∈ R, ThickeningAt g f x)
+    {M : E →L[ℝ] E} (me : M.det < 0) :
     ∃N∈({1,M}:Set (E →L[ℝ] E)), ∃w,(∀x∈K,ThickeningAt w f x) ∧
-       (∀x∈L, w=ᶠ[𝓝 (x,0)] h)∧(∀x∈R, w=ᶠ[𝓝 (x,0)] changeNormalFrame g (fun _=>N)):=by
+       (∀x ∈ L, w=ᶠ[𝓝 (x,0)] h)∧(∀x∈R, w=ᶠ[𝓝 (x,0)] changeNormalFrame g (fun _=>N)):=by
  suffices e:∃N∈({1,M}:Set (E →L[ℝ] E)), N.IsInvertible ∧
      detSign (frameTransition g j y)*detSign N = detSign (frameTransition h j x) by
    obtain ⟨N, U, V, W⟩ := e

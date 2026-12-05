@@ -27,7 +27,7 @@ section
 variable {F : Type}
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-variable (p:E ≃L[ℝ] F×ℝ)
+variable (p : E ≃L[ℝ] F × ℝ)
 
 /-- The orientation extends over the outward *last* radial coordinate. -/
 def outward : Orientation (unitSphere E) F :=
@@ -38,12 +38,12 @@ lemma orientationSign_fromPolar (x : unitSphere E) :
     orientationSign ((outward p).prod (.std ℝ)) (.iso p) fromPolar (x, 1) = 1 :=
       orientationSign_inducedOrientation _ _
 
-lemma outwardOrientation_eq (x:unitSphere E) (A:F→L[ℝ] E) :
+lemma outwardOrientation_eq (x : unitSphere E) (A : F →L[ℝ] E) :
     (outward p).frameSign x A =
-      detSign ((p:E→L[ℝ] F×ℝ) ∘L differential fromPolar (x,1) ∘L A.prodMap (1:ℝ→L[ℝ] ℝ)):=
+      detSign ((p : E→L[ℝ] F × ℝ) ∘L differential fromPolar (x,1) ∘L A.prodMap (1 : ℝ →L[ℝ] ℝ)):=
         Orientation.read_iso p (fromPolar (x,1)) _
 
-lemma orientationSign_sphereIsometry (t:E ≃ₗᵢ[ℝ] E) (x:unitSphere E) :
+lemma orientationSign_sphereIsometry (t : E ≃ₗᵢ[ℝ] E) (x : unitSphere E) :
     orientationSign (outward p) (outward p) (sphereIsometry t) x = detSign
       (t.toContinuousLinearEquiv:E→L[ℝ] E):=by
  let A := Orientation.iso p
@@ -72,8 +72,8 @@ variable {F : Type}
 variable (p : OrthogonalSplit E F ℝ)
 
 lemma chartDifferential_zero :
-    (p.equiv:E→L[ℝ] F×ℝ) ∘L differential fromPolar (p.stereographic 0,1) ∘L (differential
-      p.stereographic 0).prodMap (1:ℝ→L[ℝ] ℝ)=
+    (p.equiv:E→L[ℝ] F × ℝ) ∘L differential fromPolar (p.stereographic 0,1) ∘L (differential
+      p.stereographic 0).prodMap (1 : ℝ →L[ℝ] ℝ)=
     ((2:ℝ) • (1:F→L[ℝ] F)).prodMap 1:=by
  apply ContinuousLinearMap.ext
  intro v
@@ -86,19 +86,19 @@ lemma chartDifferential_zero :
    p.zero_stereographic, p.pole_val]
  simp
 
-lemma orientationSign_stereographic_compare (q:E ≃L[ℝ] F×ℝ) (x:F):
-    orientationSign (.std F) (outward q) p.stereographic x = detSign ((q:E→L[ℝ] F×ℝ) ∘L
-      (p.equiv.symm:F×ℝ→L[ℝ] E)):=by
+lemma orientationSign_stereographic_compare (q : E ≃L[ℝ] F × ℝ) (x : F) :
+    orientationSign (.std F) (outward q) p.stereographic x = detSign ((q : E→L[ℝ] F × ℝ) ∘L
+      (p.equiv.symm : F × ℝ →L[ℝ] E)):=by
  rw[orientationSign_constant_on _ _ isPreconnected_univ p.diffeoOn_stereographic.localDiffeoAt
    (mem_univ x) (mem_univ 0),
     orientationSign_read _ (p.inverseGerms_stereographic 0).localDiffeoAt, outwardOrientation_eq]
- let y:=(q:E→L[ℝ] F×ℝ) ∘L (p.equiv.symm:F×ℝ→L[ℝ] E)
- have e:(q:E→L[ℝ] F×ℝ)=y ∘L (p.equiv:E→L[ℝ] F×ℝ):= ContinuousLinearMap.ext fun _=>by simp [y]
+ let y:=(q : E→L[ℝ] F × ℝ) ∘L (p.equiv.symm : F × ℝ →L[ℝ] E)
+ have e:(q : E→L[ℝ] F × ℝ)=y ∘L (p.equiv:E→L[ℝ] F × ℝ):= ContinuousLinearMap.ext fun _=>by simp [y]
  change _ = detSign y
  rw [e]
  let R:=differential fromPolar (p.stereographic 0,1) ∘L (differential p.stereographic 0).prodMap
-   (1:ℝ→L[ℝ] ℝ)
- change detSign (y ∘L (p.equiv:E→L[ℝ] F×ℝ) ∘L R)=detSign y
+   (1 : ℝ →L[ℝ] ℝ)
+ change detSign (y ∘L (p.equiv:E→L[ℝ] F × ℝ) ∘L R)=detSign y
  rw [p.chartDifferential_zero]
  have s := iso_smul (iso_one F) (t := (2 : ℝ)) (by norm_num)
  have t := iso_one ℝ
@@ -112,8 +112,8 @@ lemma orientationSign_stereographic (x : F) :
    1))).trans (detSign_one _)
 
 lemma reflect_detSign :
-    detSign ((p.equiv:E→L[ℝ] F×ℝ) ∘L (p.reflect.equiv.symm:F×ℝ→L[ℝ] E))= -1:=by
- let n:=(-1:ℝ) • (1:ℝ→L[ℝ] ℝ)
+    detSign ((p.equiv:E→L[ℝ] F × ℝ) ∘L (p.reflect.equiv.symm:F × ℝ →L[ℝ] E))= -1:=by
+ let n:=(-1:ℝ) • (1 : ℝ →L[ℝ] ℝ)
  have d : n.det < 0 := by
     unfold n ContinuousLinearMap.det
     rw [ContinuousLinearMap.toLinearMap_smul, LinearMap.det_smul]
@@ -129,8 +129,7 @@ lemma orientationSign_reflect_stereographic (x : F) : orientationSign (.std F)
 /-- Orthogonal reflection reversing outward orientation. -/
 lemma transition_detSign :
     detSign ((p.reflect.transition p).toContinuousLinearEquiv:E→L[ℝ] E)= -1:=by
-
- change detSign ((p.equiv.symm:F×ℝ→L[ℝ] E) ∘L (p.reflect.equiv:E→L[ℝ] F×ℝ))= -1
+ change detSign ((p.equiv.symm : F × ℝ →L[ℝ] E) ∘L (p.reflect.equiv:E→L[ℝ] F × ℝ))= -1
  rw[detSign_comm (iso_iso _)]
  simpa only [reflect_reflect] using p.reflect.reflect_detSign
 

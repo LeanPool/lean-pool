@@ -24,7 +24,7 @@ variable {X Y Z W S : Type}
    Z] [SmoothRetract Z] [TopologicalSpace W] [SmoothRetract W]
  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
 
-variable (f : S×X → W) (g : S×Y → W) (h : S×Z → W)
+variable (f : S × X → W) (g : S × Y → W) (h : S × Z → W)
     (s : S) (x : X) (y : Y) (z : Z)
 
 /-- Arbitrary movement of the first of three, fixing other two. -/
@@ -35,12 +35,12 @@ def ParameterSubmersion : Prop :=∀ v ∈ tangentSpace (f (s, x)),
        differential (fun t => h (t, z)) s q = 0
 
 /-- First pair defined by `(f (p.1, p.2.1), g (p.1, p.2.2.1))`. -/
-def firstPair (p : S×X×Y×Z) := (f (p.1, p.2.1), g (p.1, p.2.2.1))
+def firstPair (p : S × X × Y × Z) := (f (p.1, p.2.1), g (p.1, p.2.2.1))
 
 /-- Second pair defined by `(g (p.1, p.2.2.1), h (p.1, p.2.2.2))`. -/
-def secondPair (p : S×X×Y×Z) := (g (p.1, p.2.2.1), h (p.1, p.2.2.2))
+def secondPair (p : S × X × Y × Z) := (g (p.1, p.2.2.1), h (p.1, p.2.2.2))
 
-lemma tangentProjection_applied (x : X×Y) (v : Ambient (X×Y)) : tangentProjection x v =
+lemma tangentProjection_applied (x : X × Y) (v : Ambient (X × Y)) : tangentProjection x v =
     (tangentProjection x.1 v.1, tangentProjection x.2 v.2) := by rw [tangentProjection_split]; rfl
 
 variable {f g h s x y z}
@@ -66,7 +66,7 @@ lemma transverse_triple_family
  simp [a.left.differential_project, b.left.differential_project, b.right.differential_project,
    d.left.differential_project, d.right.differential_project, j, k, l, i]
 
-lemma triple_point_exclusion (f : S×X → W) (g : S×Y → W) (h : S×Z → W) :
+lemma triple_point_exclusion (f : S × X → W) (g : S × Y → W) (h : S × Z → W) :
     ∀ᶠs in genericParameters S,∀x:X,∀y:Y,∀z:Z,
         SmoothAt f (s, x) → SmoothAt g (s, y) → SmoothAt h (s, z) →
         TransverseAt (fun u => g (s, u)) (fun v => h (s, v)) y z →
@@ -79,7 +79,7 @@ lemma triple_point_exclusion (f : S×X → W) (g : S×Y → W) (h : S×Z → W) 
  change localDim (x, y, z)<localDim (f (s, x), g (s, y))
  simpa only [localDim_split, two_mul,←e,←add_assoc] using m
 
-variable {n:X→S→L[ℝ] Ambient W} (f:X→W)(d:PerturbationFamily n)(b:X→ℝ)
+variable {n : X → S →L[ℝ] Ambient W} (f : X → W) (d : PerturbationFamily n) (b : X → ℝ)
 include d in
 lemma genericParameters_triples :
     ∀ᶠs in genericParameters S,∀x y z:X,

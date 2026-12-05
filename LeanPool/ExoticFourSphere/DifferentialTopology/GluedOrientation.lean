@@ -34,7 +34,7 @@ def LocallyStable (P : FrameSign X E) (x : X) : Prop :=
        ContinuousAt A x ∧ ContinuousAt L x ∧
        ∀ᶠu in 𝓝 x, TangentFrame u (A u) (L u) ∧ P u (A u)=P x (A x))
 
-def Orientation.ofRead (P : FrameSign X E) (h :∀ x, LocallyStable P x) : Orientation X E where
+def Orientation.ofRead (P : FrameSign X E) (h : ∀ x, LocallyStable P x) : Orientation X E where
  frameSign := P
  transformationRule {x _ _} v := fun {_} => (h x).1 _ _ v _
  localFrame x := (h x).2
@@ -43,13 +43,13 @@ variable {P : FrameSign X E} {x : X}
 
 lemma locallyStable_of_differential {f : X → Y} (a : LocalDiffeoAt f x)
     (b : Orientation Y E)
-    (h:∀ᶠu in 𝓝 x, ∀ A L, TangentFrame u A L → P u A = b.frameSign (f u) (differential f u ∘L A)):
+    (h : ∀ᶠ u in 𝓝 x, ∀ A L, TangentFrame u A L →
+      P u A = b.frameSign (f u) (differential f u ∘L A)) :
     LocallyStable P x := by
  constructor
  · intro A L v p q
    rw [h.self_of_nhds _ _ v, h.self_of_nhds _ _ (v.rebase q),← b.transformationRule (v.forward a) q]
    rfl
-
  obtain ⟨p, q, u⟩ := has_chart x E (a.same.trans (b.height _))
  refine ⟨_, _, u.localDiffeoAt.smoothAt_inverseDifferential.continuousAt,
    u.smoothAt.differential_smooth.continuousAt,?_⟩
@@ -63,12 +63,12 @@ lemma locallyStable_of_differential {f : X → Y} (a : LocalDiffeoAt f x)
  rw [i _ _ j.coordinate, h.self_of_nhds _ _ u.localDiffeoAt.coordinate]
  exact ⟨j.coordinate, k⟩
 
-def Orientation.pull (b : Orientation Y E) (f : X → Y) (a :∀ x, LocalDiffeoAt f x) :
+def Orientation.pull (b : Orientation Y E) (f : X → Y) (a : ∀ x, LocalDiffeoAt f x) :
     Orientation X E :=
  ofRead (fun u A=>b.frameSign (f u) (differential f u ∘L A))
    fun x => locallyStable_of_differential (a x) b (Eventually.of_forall <| by simp)
 
-lemma orientationSign_pull (b : Orientation Y E) (f : X → Y) (a :∀ x, LocalDiffeoAt f x) (x : X) :
+lemma orientationSign_pull (b : Orientation Y E) (f : X → Y) (a : ∀ x, LocalDiffeoAt f x) (x : X) :
      orientationSign (b.pull f a) b f x = 1 := Int.units_mul_self _
 
 variable {b : Orientation X E} {c : Orientation Y E}
@@ -137,7 +137,6 @@ lemma separated_across_charts {Xv : X} {Yv : Y}
 omit [SmoothRetract X] in
 lemma separated_within_chart [T2Space X] {x y : X} (i : x ∈ e.source) (j : y ∈ e.source)
    (u : (𝓝 (e x) ⊓ 𝓝 (e y)).NeBot) : e x = e y := by
-
   apply congrArg (⇑e)
   rw[← e.left_inv i,←e.left_inv j]
   exact tendsto_nhds_unique (l := (𝓝 (e x) ⊓ 𝓝 (e y)))
@@ -211,12 +210,11 @@ lemma exists_orientation : Nonempty (Orientation H E) := by
  refine ⟨Orientation.ofRead P (fun w =>?_)⟩
  by_cases d : w ∈ e.target
  · exact locallyStable_of_differential (f := e.symm) (i w d).localDiffeoAt b
-   ((e.open_target.eventually_mem d).mono fun _ k _ _ _ => ite_eq_left k)
+     ((e.open_target.eventually_mem d).mono fun _ k _ _ _ => ite_eq_left k)
  obtain ⟨x, m, rfl⟩ : w ∈ p '' p.source := (a.cover (mem_univ w)).resolve_left <| by
     rintro ⟨y, n, l⟩
     exact d (l ▸ e.map_source n)
  refine locallyStable_of_differential (f := p.symm) (j _ (p.map_source m)).localDiffeoAt c ?_
-
  filter_upwards [p.open_target.eventually_mem (p.map_source m)] with z y A L v
  by_cases k : z ∈ e.target
  · refine (ite_eq_left k).trans ?_
@@ -242,8 +240,8 @@ theorem exists_oriented_gluing [Nonempty X] [Nonempty Y]
    (g : IsCompact K) (l : IsCompact L)
    (loc : LocalRule b c U V r)
    (law : Overlap U V r)
-   (west:∀x∈U,x∈K ∨ ∃y∈L, r x y)
-   (east:∀y∈V,y∈L ∨ ∃x∈K, r x y):
+   (west : ∀ x ∈ U, x ∈ K ∨ ∃ y ∈ L, r x y)
+   (east : ∀ y ∈ V, y ∈ L ∨ ∃ x ∈ K, r x y) :
    ∃ (H : Type) (_t : TopologicalSpace H) (_ : CompactSpace H) (_ : SmoothRetract H)
       (_ : Orientation H E) (s : X → H) (t : Y → H),
       QuotientData U V r s t ∧ DiffeoOn s U ∧ DiffeoOn t V := by
@@ -251,7 +249,6 @@ theorem exists_oriented_gluing [Nonempty X] [Nonempty Y]
  obtain ⟨_, w⟩ := exists_gluing_charts U V s t
  obtain ⟨e, rfl, rfl⟩ := k.exists_partialHomeomorph w loc o p
  obtain ⟨q, rfl, rfl⟩ := k.flip.exists_partialHomeomorph w.flip loc.flip p o
-
  have d := (g.image_of_continuousOn (e.continuousOn.mono m)).union
        (l.image_of_continuousOn (q.continuousOn.mono n))
  have f : e '' K ∪ q '' L = univ := univ_subset_iff.mp fun z _ => by

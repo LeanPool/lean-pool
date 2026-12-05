@@ -99,7 +99,7 @@ end TemporalBounds
 
 /-- Rewrite the first-order part on temporal fields. -/
 private theorem temporal_first {s : Set ℝ} (hs : UniqueDiffOnLeaves s) {u : Cyl → TangentialFiber}
-    {t : ℝ} (ht : t ∈ s) {y : Tor3} (hu : SmoothWithin 1 u (s ×ˢ univ) (t,y)) :
+    {t : ℝ} (ht : t ∈ s) {y : Tor3} (hu : SmoothWithin 1 u (s ×ˢ univ) (t, y)) :
     firstW (BoundaryFiber.ofTan ∘ u) (s ×ˢ univ) (t,y) =
       diffWithin (fun x => u (x,y)) s t 1 + boundaryHessian 0 (fun w => u (t,w)) y := by
   have he : (t,y) ∈ s ×ˢ univ := ⟨ht, mem_univ _⟩
@@ -140,7 +140,6 @@ theorem TemporalBounds.evol (h : TemporalBounds C (side b) θ z)
     rw [firstW, firstW, diffWithin_congr_on he eq]
   have hop := (formula.choose_spec.packOut_opW (ud_halfOpen _) hz he).symm
   rw [hf, h.pack_eq he, h.op he, Pi.zero_apply, map_zero] at hop
-
   change firstW _ (s ×ˢ univ) _ + _ = _ at hop
   rw [temporal_first (udSpan b) ha (hu _ he), add_assoc, add_eq_zero_iff_eq_neg] at hop
   let v (x : ℝ) := u (x,y)
@@ -180,7 +179,6 @@ theorem smooth_of_decay {I : Type*} (l : Ultrafilter I)
     (hd : ∀ s : ℝ, ∀ a < len, ∃ D : ℝ, ∀ i, ∀ t ∈ Icc 0 a, ∀ k,
       frequencyWeight s k * ‖hartleyCoefficient (field b (z i) t) k‖ ≤ D) :
     TemporalGaugeSmooth l (side b) z := by
-
   obtain ⟨v, hv⟩ := rapid_smooth l len (sign b) principal quad (fun i => field b (z i))
     (fun i _ ht => ((h i).smooth_field ht).continuous)
     (fun i t ht y => by rw [principal_apply]; exact (h i).evol ht y) hd

@@ -60,7 +60,7 @@ variable {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equatio
 section One
 
 variable {z : Configuration X}
-variable (hR : CollarCompatible t B q) (hw : 1/8 < t.width)
+variable (hR : CollarCompatible t B q) (hw : 1 / 8 < t.width)
 include hR hw
 
 section
@@ -122,7 +122,7 @@ private def castBack (t : Tube X Tor3) (B : FramedBundle X Tor3 SpinGaugeGroup)
 
 local notation "V" => t.embedding '' halfOpen t.side
 
-variable (hR : CollarCompatible t B q) (hw : 1/8 < t.width) (hn : 6 ≤ n)
+variable (hR : CollarCompatible t B q) (hw : 1 / 8 < t.width) (hn : 6 ≤ n)
 include hR hw hn
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableTopology X]
@@ -216,8 +216,8 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace X] [T2Space X] [SecondCountableT
 public theorem compact_edges {n : ℕ∞} (hn : 6 ≤ n)
     {t : Tube X Tor3} {B : FramedBundle X Tor3 SpinGaugeGroup} {q : Equation X}
     {t' : Tube X' Tor3} {B' : FramedBundle X' Tor3 SpinGaugeGroup} {q' : Equation X'}
-    (hR : CollarCompatible t B q) (hs : t.side = .neg) (hw : 1/8 < t.width)
-    (hR' : CollarCompatible t' B' q') (hs' : t'.side = .pos) (hw' : 1/8 < t'.width)
+    (hR : CollarCompatible t B q) (hs : t.side = .neg) (hw : 1 / 8 < t.width)
+    (hR' : CollarCompatible t' B' q') (hs' : t'.side = .pos) (hw' : 1 / 8 < t'.width)
     {K : Set TorusAngles} (hK : IsCompact K)
     {I : Type} {l : Ultrafilter I}
     {z : I → Configuration X} {z' : I → Configuration X'}

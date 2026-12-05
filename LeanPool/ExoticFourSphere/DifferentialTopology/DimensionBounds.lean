@@ -33,7 +33,7 @@ structure ParametrizedMap (Y : Type) where
  map : source → Y
 
 attribute [instance] ParametrizedMap.topology ParametrizedMap.smoothRetract
-omit [TopologicalSpace Y][SmoothRetract Y] in
+omit [TopologicalSpace Y] [SmoothRetract Y] in
 def parametrizeMap (f : X → Y) : ParametrizedMap Y where
  source := X
  map := f
@@ -67,13 +67,13 @@ lemma CountablyParametrized.union (a : CountablyParametrized n K)
  obtain ⟨A, d, i⟩ := a; obtain ⟨B, h, j⟩ := b
  exact ⟨_, d.union h, fun y m => m.elim (i.mono subset_union_left y) (j.mono subset_union_right y)⟩
 
-lemma countablyParametrized_source {R : Set X} (f : X → Y) (a :∀ x ∈ R, SmoothAt f x)
-    (b :∀ x ∈ R, localDim x ≤ n) : CountablyParametrized n (f '' R) :=
+lemma countablyParametrized_source {R : Set X} (f : X → Y) (a : ∀ x ∈ R, SmoothAt f x)
+    (b : ∀ x ∈ R, localDim x ≤ n) : CountablyParametrized n (f '' R) :=
  ⟨_, countable_singleton (parametrizeMap f), by rintro _ ⟨x, m, rfl⟩; exact ⟨_, rfl, x, a _ m,
    b _ m, rfl⟩⟩
 
 lemma CountablyParametrized.image (i : CountablyParametrized n K) (f : Y → Z)
-    (a :∀ x ∈ K, SmoothAt f x) : CountablyParametrized n (f '' K) := by
+    (a : ∀ x ∈ K, SmoothAt f x) : CountablyParametrized n (f '' K) := by
  obtain ⟨A, b, d⟩ := i
  refine ⟨_, b.image (fun t => parametrizeMap (f ∘ t.map)),?_⟩
  rintro _ ⟨x, m, rfl⟩
@@ -84,11 +84,11 @@ lemma _root_.ExoticFourSphere.DifferentialTopology.countablyParametrized (a : K.
   : CountablyParametrized n K := by
  refine ⟨_, a.image (fun y => parametrizeMap (fun _ : Fin 0 → ℝ => y)),?_⟩
  intro y m; refine ⟨_, ⟨y, m, rfl⟩, (0 : Fin 0 → ℝ), SmoothAt.const ..,?_, rfl⟩
- show localDim (0 : Fin 0 → ℝ) ≤ _
+ change localDim (0 : Fin 0 → ℝ) ≤ _
  rw[localDim_eq_finrank, finrank_zero_iff.2 (by infer_instance)]; exact Nat.zero_le _
 
 lemma countablyParametrized_biUnion {α : Type*} {A : Set α} {K : α → Set Y}
-    (a : A.Countable) (h :∀ i ∈ A, CountablyParametrized n (K i))
+    (a : A.Countable) (h : ∀ i ∈ A, CountablyParametrized n (K i))
       : CountablyParametrized n (⋃i ∈ A, K i) := by
  choose U b c using h
  refine ⟨_, a.biUnion b,?_⟩
@@ -97,8 +97,8 @@ lemma countablyParametrized_biUnion {α : Type*} {A : Set α} {K : α → Set Y}
  obtain ⟨q, w, t⟩ := c i d y m
  exact ⟨q, mem_iUnion₂.2 ⟨i, d, w⟩, t⟩
 
-lemma countablyParametrized_iUnion {α : Type*}[Countable α] {K : α → Set Y}
-    (h :∀ i, CountablyParametrized n (K i)) : CountablyParametrized n (⋃i, K i) := by
+lemma countablyParametrized_iUnion {α : Type*} [Countable α] {K : α → Set Y}
+    (h : ∀ i, CountablyParametrized n (K i)) : CountablyParametrized n (⋃i, K i) := by
  simpa using countablyParametrized_biUnion (K := K) countable_univ (fun i _ => h i)
 
 lemma CountablyParametrized.prod {L : Set Z} (a : CountablyParametrized n K)
@@ -111,7 +111,7 @@ lemma CountablyParametrized.prod {L : Set Z} (a : CountablyParametrized n K)
  exact ⟨_, ⟨(p, q), ⟨c, b⟩, rfl⟩, (x, w), s.split t, (localDim_split _).trans_le (add_le_add d
    h), Prod.ext e g⟩
 
-lemma local_countablyParametrized (a :∀ x ∈ K,∃ s ∈ 𝓝[K] x, CountablyParametrized n s) :
+lemma local_countablyParametrized (a : ∀ x ∈ K, ∃ s ∈ 𝓝[K] x, CountablyParametrized n s) :
     CountablyParametrized n K := by
  classical
  choose U h w using fun x =>

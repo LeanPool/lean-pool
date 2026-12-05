@@ -213,8 +213,9 @@ lemma covariantDerivativeWithin_alternatingTensors_apply (hx : x ∈ s) (hs : Un
   have ev : v₀ x = v x := by funext i; unfold v₀; rw [hP]; rfl
   rw [ea, ev] at h
   simp only [covariantDerivativeWithin, add_apply, ContinuousLinearMap.flip_apply,
-    ContinuousAlternatingMap.add_apply, VectorConnection.alt_apply,
-    ContinuousAlternatingMap.map_update_add, Finset.sum_add_distrib, e, h]
+    ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.map_update_add,
+    Finset.sum_add_distrib, e, h]
+  rw [VectorConnection.alt_apply A B x z (a x) (v x)]
   dsimp [a₀, v₀]
   abel
 

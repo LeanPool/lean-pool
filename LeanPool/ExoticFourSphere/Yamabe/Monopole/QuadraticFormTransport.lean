@@ -56,7 +56,7 @@ theorem v_cmp (i : CalibratedOrbit) :
 
 -- Diagonal action.
 theorem diag_cmp (a b c d : ℤ) (T : GaugeAlgebra) (ξ : Spinor)
-    (h : ∀ r k, T (.inl (r,k)) = if k = 0 then (![a,b,c] r : ℤ) else 0)
+    (h : ∀ r k, T (.inl (r, k)) = if k = 0 then (![a, b, c] r : ℤ) else 0)
     (h' : T (.inr ()) = d) :
     diagSpin (ev a b c d) (toMomentCoordinates ξ) = toMomentCoordinates (herm T ξ) := by
   have f (r i k) : doubleMat r T i k =

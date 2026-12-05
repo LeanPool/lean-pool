@@ -49,7 +49,6 @@ public theorem hit_aux (hs : DiffeomorphicSphere X)
   have hv : ∃ i, AuxiliaryFiber.tri (v.2 i) ≠ 0 := by
     use ⟨s₀, hs₀⟩
     simpa only [v, ProbeTuple.mk_apply] using hn₀
-
   -- Orbit compatibility: the stabilizer of this input preserves the desired output.
   have he : ∀ g : GaugeGroup, finishRep _ (SpinGaugeGroup.gauge g) v = v →
     outRep (SpinGaugeGroup.gauge g) w = w := by
@@ -66,7 +65,6 @@ public theorem hit_aux (hs : DiffeomorphicSphere X)
     · obtain ⟨z, rfl⟩ := (hstab g hg').1
       rw [outRep, SpinGaugeGroup.out_apply, SpinGaugeGroup.selfDual_circle]
       exact Prod.ext rfl (SpinGaugeGroup.neg_circle_fixed _ (hw hc))
-
   -- Realize by prescribing on final probe values.
   have hP : P.Regular ⊤ := hr ▸ hB.rotationBundle
   obtain ⟨f, hf⟩ := exists_finish hP y hv he

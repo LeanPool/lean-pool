@@ -51,7 +51,7 @@ def diskImages (d : I → ambientSelfMap) (A : Set I) : Set complexTwoSpace :=
     (evaluateDiskFamily d) '' diskParameters A
 
 /-- Clause at distinct preimages: transverse pair and no triple. -/
-def DoublePointCondition (d : I → ambientSelfMap) (A : Set I) (p q : I× ℂ) :=
+def DoublePointCondition (d : I → ambientSelfMap) (A : Set I) (p q : I × ℂ) :=
    TransverseAt (diskMap (d p.1)) (diskMap (d q.1)) p.2 q.2 ∧
    ∀ r ∈ diskParameters A, evaluateDiskFamily d r = evaluateDiskFamily d p → (r = p ∨ r = q)
 
@@ -112,12 +112,12 @@ lemma GenericDiskFamily.isCompact_diskImages [Finite I] (b : GenericDiskFamily d
 variable {f g : I → ambientSelfMap}
 
 /-- Same disk germ defined by `f p.1 =ᶠ[𝓝 (p.2, (0:ℂ))] d p.1`. -/
-def SameDiskGerm (d f:I→ambientSelfMap)(p:I× ℂ) := f p.1 =ᶠ[𝓝 (p.2, (0:ℂ))] d p.1
+def SameDiskGerm (d f : I → ambientSelfMap) (p : I × ℂ) := f p.1 =ᶠ[𝓝 (p.2, (0:ℂ))] d p.1
 
 lemma SameDiskGerm.eval_eq {p} (e : SameDiskGerm d f p) :
     evaluateDiskFamily f p = evaluateDiskFamily d p :=
  (show _ =ᶠ[𝓝 (p.2,(0:ℂ))] _ from e).eq_of_nhds
-lemma SameDiskGerm.eventuallyEq_diskMap {p}(e:SameDiskGerm d f p):diskMap
+lemma SameDiskGerm.eventuallyEq_diskMap {p} (e : SameDiskGerm d f p):diskMap
     (f p.1)=ᶠ[𝓝 p.2] diskMap (d p.1):=
  EventuallyEq.comp_tendsto e (continuousAt_id.prodMk_nhds continuousAt_const)
 
@@ -138,7 +138,7 @@ lemma RelativeDiskPerturbation.mono (t : RelativeDiskPerturbation d f A V) (h : 
  ⟨fun _ i v => t.fixedOutside _ (diskParameters_mono h i) (compl_subset_compl.mpr l v),
  fun _ i v => t.movesInside _ (diskParameters_mono h i) (compl_subset_compl.mpr l v)⟩
 
-lemma RelativeDiskPerturbation.mem_iff (t : RelativeDiskPerturbation d f A V) {p : I× ℂ}
+lemma RelativeDiskPerturbation.mem_iff (t : RelativeDiskPerturbation d f A V) {p : I × ℂ}
     (i : p ∈ diskParameters A) :
  evaluateDiskFamily f p ∈ V ↔ evaluateDiskFamily d p ∈ V :=
   not_iff_not.mp ⟨fun u => by rwa[ (t.movesInside p i u).eval_eq], fun u =>
@@ -160,7 +160,7 @@ lemma RelativeDiskPerturbation.preserves_disjoint (t : RelativeDiskPerturbation 
    (disjoint_left.mp l i) j)
 
 lemma RelativeDiskPerturbation.preserves_doublePointCondition (t : RelativeDiskPerturbation d f A V)
-   {p q : I× ℂ} (i : p ∈ diskParameters A) (j : q ∈ diskParameters A)
+   {p q : I × ℂ} (i : p ∈ diskParameters A) (j : q ∈ diskParameters A)
    (v : evaluateDiskFamily f p ∉ V) (e : evaluateDiskFamily f p = evaluateDiskFamily f q)
    (a : evaluateDiskFamily d p = evaluateDiskFamily f p → evaluateDiskFamily d p
      = evaluateDiskFamily d q → DoublePointCondition d A p q) :
@@ -186,12 +186,12 @@ lemma RelativeDiskPerturbation.extend_boundaryOutside (t : RelativeDiskPerturbat
  exact a _ i ((t.movesInside _ i v).eval_eq.symm ▸ h)
 
 lemma RelativeDiskPerturbation.eq_off_support {i z} (t : RelativeDiskPerturbation d f A V)
-  (h : i ∈ A) (s :‖z‖= 1)
+  (h : i ∈ A) (s : ‖z‖ = 1)
   (v : diskMap (d i) z ∉ V) :
     diskMap (f i) z = diskMap (d i) z :=
  (t.fixedOutside (i, z) ⟨h, mem_closedUnitDisk_iff.mpr s.le⟩ v).eval_eq
 
-lemma closedUnitDisk_nhds {z : ℂ} (h :‖z‖<1) : closedUnitDisk ∈ 𝓝 z :=
+lemma closedUnitDisk_nhds {z : ℂ} (h : ‖z‖ < 1) : closedUnitDisk ∈ 𝓝 z :=
   closedBall_mem_nhds_of_mem (mem_ball_zero_iff.mpr h)
 
 end DifferentialTopology.Handles

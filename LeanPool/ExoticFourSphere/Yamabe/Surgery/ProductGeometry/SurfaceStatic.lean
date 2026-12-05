@@ -94,8 +94,8 @@ private theorem regular_lift {P : Type} [TopologicalSpace P] [Space P] (r : P) (
 private theorem pull_fermi {x : Pants} {L : (B) →L[ℝ] (B)} {p : ℝ}
     (h : L.IsInvertible)
     (hg : ∀ v w, Pants.metric x (L v) (L w) =
-      v.1 * w.1 / (p^2 + C^2) + v.2 * w.2 * (p^2 + C^2))
-    (ha : ∀ v w, Pants.area x ![L v,L w] = v.1 * w.2 - v.2 * w.1) :
+      v.1 * w.1 / (p ^ 2 + C ^ 2) + v.2 * w.2 * (p ^ 2 + C^2))
+    (ha : ∀ v w, Pants.area x ![L v, L w] = v.1 * w.2 - v.2 * w.1) :
     SurfaceCalibration.pull L (pantsHyper x) = hyper C p := by
   have g : (Pants.metric x).pull L = (hyper C p).metric := by
     refine ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun w => ?_
@@ -107,7 +107,6 @@ private theorem pull_fermi {x : Pants} {L : (B) →L[ℝ] (B)} {p : ℝ}
     rw [Cyl.area_apply, ← ha, Alternating.pull_apply]
     congr 1
     funext i; fin_cases i <;> rfl
-
   rw [pantsHyper, SurfaceCalibration.pull_flat h, g, a, Alternating.pull_zero]
   exact SurfaceCalibration.flat_eq_ofFrame _ _ _
 
@@ -223,7 +222,7 @@ theorem pantsStatic_cuff (i : Fin 3) {z : Cyl} (hz : |z.1| < width) :
   rw [static_band (cuff_mem_band i hz), boundary_cuff i hz, ← SurfaceCalibration.pull_comp,
     inv_comp (cuff_invLocalDiffeomorphismAt i hz), SurfaceCalibration.pull_id]
 
-theorem pantsStatic_hyper (h : 2*convertWidth ≤ x.boundary) :
+theorem pantsStatic_hyper (h : 2 * convertWidth ≤ x.boundary) :
     pantsStatic x = pantsHyper x := by
   by_cases e : ∃ i, x ∈ band i
   · obtain ⟨i,hi⟩ := e
@@ -271,7 +270,7 @@ theorem pantsStatic_regular {P : Type} [TopologicalSpace P] [Space P] (r : P)
     exact pantsStatic_hyper (le_of_lt hz)
 
 private theorem metric_compare {p u K B : ℝ} (hp : |p| ≤ 1) (hK : 0 < K)
-    (hu : K⁻¹ ≤ u) (hpu : p^2*u ≤ K) (kb : K ≤ B) (hB : K*(1 + C^2) ≤ B)
+    (hu : K⁻¹ ≤ u) (hpu : p ^ 2 * u ≤ K) (kb : K ≤ B) (hB : K * (1 + C ^ 2) ≤ B)
     (a b : ℝ) :
     p^2 * (u * a * a + u⁻¹ * b * b) ≤
       B * ((p^2 + C^2)⁻¹ * a * a + (p^2 + C^2) * b * b) := by
@@ -315,7 +314,6 @@ theorem pantsStatic_bounds : ∃ K : ℝ, 1 ≤ K ∧ ∀ x : Pants, 0 < x.bound
     rw [static_band hi]
     have up := (conv_ok _ hx).pos
     refine ⟨bk.trans hq₁,hq₂.trans kb,?_,?_⟩
-
     · intro v hv
       have t : UnitBallBound (converted 0 x.boundary).metric K (converted 0
         x.boundary).logDerivative :=
