@@ -39,8 +39,8 @@ namespace CornerTorusCondition
 variable (c : CornerTorusCondition a χ)
 include c
 lemma exists_simultaneous_torusCharts
-   (e : collarUnion a ⊆ W) (l :∃ K ⊆ V, IsCompact K ∧ W ⊆ collarUnion a ∪ K)
-   (b :∀ i, (a i).interiorSupport ⊆ regularLocus W) :
+   (e : collarUnion a ⊆ W) (l : ∃ K ⊆ V, IsCompact K ∧ W ⊆ collarUnion a ∪ K)
+   (b : ∀ i, (a i).interiorSupport ⊆ regularLocus W) :
     ∃ h : ℝ, 0 < h ∧ Pairwise (Disjoint on fun i => χ i '' puncturedBidisk h) ∧
         ∀ i, TorusChart V W (a i).interiorSupport (χ i) h := by
  obtain ⟨K, u, k, m⟩ := l
@@ -56,9 +56,9 @@ lemma exists_simultaneous_torusCharts
 
 variable {J : Type} [Finite I] [Finite J]
 lemma exists_tori_disjoint_of_compact (o : IsOpen V) (y : InessentialIn V V)
-   (e : collarUnion a ⊆ W) (l :∃ K ⊆ V, IsCompact K ∧ W ⊆ collarUnion a ∪ K)
-   (r : IsOpen (V\W)) (z : LiftsMeridians (V\W) V)
-   (b :∀ i, (a i).interiorSupport ⊆ regularLocus W)
+   (e : collarUnion a ⊆ W) (l : ∃ K ⊆ V, IsCompact K ∧ W ⊆ collarUnion a ∪ K)
+   (r : IsOpen (V \ W)) (z : LiftsMeridians (V \ W) V)
+   (b : ∀ i, (a i).interiorSupport ⊆ regularLocus W)
    {L : Set complexTwoSpace} (d : IsCompact L) (g : L ⊆ V)
    (m : J → I) :
     ∃ D : J → twoTorus → complexTwoSpace, TorusFillings V W D ∧

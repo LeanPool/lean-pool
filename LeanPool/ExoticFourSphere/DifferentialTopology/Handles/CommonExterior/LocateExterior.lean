@@ -47,7 +47,6 @@ lemma exists_compact_connected_enlargement {K U : Set CompactifiedSpace}
  choose S b g h w' a using claim
  obtain ⟨l, z⟩ := c.elim_finite_subcover (interior ∘ S)
      (fun _ => isOpen_interior) (fun _ q => mem_iUnion.mpr ⟨⟨_, q⟩, w' _⟩)
-
  refine ⟨_, isCompact_iUnion (fun x : (l : Set K) => b x.val),
     isPreconnected_iUnion ⟨m, mem_iInter.mpr fun x => h x.val⟩ (fun x => g x.val),
     ?_, iUnion_subset fun x => a x.val⟩
@@ -61,9 +60,11 @@ lemma connected_complement_of_dim_two (c : IsCompact L) (p : CountablyParametriz
  have u : DenseRange compactify := OnePoint.denseRange_coe.comp
     squareCoordinates.surjective.denseRange OnePoint.continuous_coe
  refine ⟨⟨∞, fun h => mem_range_iff.mp (image_subset_range _ _ h) rfl⟩,?_⟩
- have q := p.isPathConnected_complement (m := 4) (by intro x; rw[localDim_split,
-   localDim_eq_finrank, localDim_eq_finrank]; simp) (by norm_num)
-     isOpen_univ isConnected_univ
+ have dimension : HasDimension ComplexPlanePair 4 := by
+   intro x
+   rw [localDim_split, localDim_eq_finrank, localDim_eq_finrank]
+   simp
+ have q := p.isPathConnected_complement dimension (by norm_num) isOpen_univ isConnected_univ
  replace q := (q.isConnected.image _ isOpenEmbedding_compactify.continuous.continuousOn).2
  rw [image_sdiff isOpenEmbedding_compactify.injective, image_univ] at q
  exact q.subset_closure (sdiff_subset_compl _ _)
@@ -119,7 +120,6 @@ variable {z : complexTwoSpace}
    mem_ball_zero_iff, not_lt]; tauto
 @[simp] lemma openAnnularBlock_iff {a b c} : z ∈ openAnnularBlock a b c ↔
  a<‖z.1‖ ∧ ‖z.1‖<b ∧ ‖z.2‖<c := by
-
  simp only[openAnnularBlock, mem_prod, Set.mem_sdiff, mem_closedBall_zero_iff,
    mem_ball_zero_iff, not_le]; tauto
 lemma openAnnularBlock_sub (a b c) : openAnnularBlock a b c ⊆ closedAnnularBlock a b c :=
@@ -127,9 +127,9 @@ lemma openAnnularBlock_sub (a b c) : openAnnularBlock a b c ⊆ closedAnnularBlo
  rw [closedAnnularBlock_iff]; exact ⟨(openAnnularBlock_iff.mp i).1.le,
    (openAnnularBlock_iff.mp i).2.1.le, (openAnnularBlock_iff.mp i).2.2.le⟩
 
-@[simp] lemma norm_fst_coordinates :‖(squareCoordinates z).1‖= ‖z.1‖ :=
+lemma norm_fst_coordinates :‖(squareCoordinates z).1‖= ‖z.1‖ :=
   GeometricTopology.TorusEmbedding.norm_meter _
-@[simp] lemma norm_snd_coordinates :‖(squareCoordinates z).2‖= ‖z.2‖ :=
+lemma norm_snd_coordinates :‖(squareCoordinates z).2‖= ‖z.2‖ :=
   GeometricTopology.TorusEmbedding.norm_meter _
 
 lemma mem_annulus_iff : compactify z ∈ outerAnnulus ↔ z ∈ closedAnnularBlock 1 3 outerRadius := by
@@ -176,7 +176,6 @@ lemma boundaryPoint_mem_shell :
 def outsideDisk (a : ℝ) := {z : ℂ | ‖z‖>a}
 lemma connected_complement : IsConnected (innerRegionᶜ) := by
  refine ⟨⟨0, by norm_num[innerRegion]⟩,?_⟩
-
  rw[show innerRegionᶜ = (ball (0 : ℂ) 1 ×ˢ univ ∪ univ ×ˢ outsideDisk 2) ∪ outsideDisk 3 ×ˢ univ by
     ext p
     simp only[innerRegion, mem_compl_iff, closedAnnularBlock_iff, mem_union, mem_prod,
@@ -200,8 +199,7 @@ lemma connected_complement_union (x : Tower) :
  have q := (parametrizable_support x).isPathConnected_complement (m :=
    4) localDim_complexTwoSpace (by norm_num)
      (compact_region 1 3 2).isClosed.isOpen_compl connected_complement
- rw[show innerRegionᶜ\x.support = (univ\(innerRegion ∪ x.support)) by simp [compl_union,
-   sdiff_eq]] at q
+ rw[show innerRegionᶜ\x.support = (univ\(innerRegion ∪ x.support)) by simp [sdiff_eq]] at q
  replace q := (q.isConnected.image _ isOpenEmbedding_compactify.continuous.continuousOn).2
  rw [image_sdiff isOpenEmbedding_compactify.injective, image_univ] at q
  exact q.subset_closure (sdiff_subset_compl _ _)
@@ -232,11 +230,16 @@ structure CompactExterior (x : Tower) (U : Set complexTwoSpace) (C : Set Compact
 
  exteriorControl : Disjoint TowerModel.collarFootprint (compactify ⁻¹' C)
 
-lemma protected_subset : innerRegion ⊆ outerRegion := by intro x w; rw[closedAnnularBlock_iff]
-  at w⊢; grind
+lemma protected_subset : innerRegion ⊆ outerRegion := by
+  intro x w
+  rw [closedAnnularBlock_iff] at w ⊢
+  grind
 lemma annulus_subset_protected :
-    closedAnnularBlock 1 3 outerRadius ⊆ innerRegion := by intro x w; rw[closedAnnularBlock_iff]
-      at w⊢; unfold outerRadius at w; grind
+    closedAnnularBlock 1 3 outerRadius ⊆ innerRegion := by
+  intro x w
+  rw [closedAnnularBlock_iff] at w ⊢
+  unfold outerRadius at w
+  grind
 lemma collar_norms {z : complexTwoSpace} (m : z ∈ TowerModel.collarFootprint) :
     ‖z.1‖= 1 ∧ ‖z.2‖ ≤ 1 := ⟨mem_unitCircleSet.mp m.1, mem_closedBall_zero_iff.mp m.2⟩
 lemma collar_subset_protected : TowerModel.collarFootprint ⊆ innerRegion := by
@@ -261,7 +264,6 @@ lemma exists_compactExterior (w : AdmissibleNeighborhood x U) :∃ C, CompactExt
    apply image_mono
    refine union_subset ?_ (w.containsTower.trans subset_union_left)
    intro z q
-
    rw[mem_union, w.modelOnAnnulus z (protected_subset q), openAnnularBlock_iff]
    rw[closedAnnularBlock_iff] at q; grind
  obtain ⟨M, k, p, r, b⟩ := exists_compact_connected_enlargement o.isClosed_compl.isCompact t
@@ -269,7 +271,6 @@ lemma exists_compactExterior (w : AdmissibleNeighborhood x U) :∃ C, CompactExt
  have h {y} : (compactify y ∈ M) → y ∉ innerRegion ∧ y ∉ x.support := fun a =>
    ⟨fun d => b a (mem_image_of_mem _ (Or.inl d)), fun d => b a (mem_image_of_mem _ (Or.inr d))⟩
  have j {z} (u : z ∈ exteriorShell) : 2 ≤‖z.1‖ := (closedAnnularBlock_iff.mp u.1).1
-
  refine ⟨_, ⟨k.union (case_exteriorShell.image isOpenEmbedding_compactify.continuous),
     .union (compactify (4, 0)) (r i) (mem_image_of_mem _ outerPoint_mem_shell) p
           (preconnected_shell.image _ isOpenEmbedding_compactify.continuous.continuousOn),
@@ -277,7 +278,6 @@ lemma exists_compactExterior (w : AdmissibleNeighborhood x U) :∃ C, CompactExt
     ⟨_, Or.inr (mem_image_of_mem _ boundaryPoint_mem_shell), mem_annulus_iff.mpr (by
       norm_num[outerRadius] : (3, 0) ∈ closedAnnularBlock _ _ _)⟩,
     ?_,?_,?_⟩⟩
-
  · rintro q ⟨(u|⟨y, v, rfl⟩), n⟩
    · obtain ⟨_, rfl⟩ := annulus_subset_range n
      exact ((h u).1 (annulus_subset_protected (mem_annulus_iff.mp n))).elim
@@ -291,21 +291,21 @@ lemma exists_compactExterior (w : AdmissibleNeighborhood x U) :∃ C, CompactExt
    · exact (q (mem_image_of_mem _ m)).elim
    have e : 2 ≤‖y.1‖ := le_of_not_gt <| fun a =>
      q (mem_image_of_mem _ ((w.modelOnAnnulus _ ((openAnnularBlock_sub _ _ _) v)).mpr a))
-
    by_cases f : compactify y ∈ exteriorSet
    · exact Or.inl (Or.inr (mem_image_of_mem _ ⟨closedAnnularBlock_iff.mpr ⟨e,
         (closedAnnularBlock_iff.mp ((openAnnularBlock_sub ..) v)).2⟩, f⟩))
-   exact Or.inr ⟨_, rfl, mem_annulus_iff.mpr (by rw[closedAnnularBlock_iff];
-     rw[mem_exterior_iff] at f; grind),
-         by rw[norm_fst_coordinates]; linarith⟩
-
+   refine Or.inr ⟨_, rfl, mem_annulus_iff.mpr ?_, ?_⟩
+   · rw [closedAnnularBlock_iff]
+     rw [mem_exterior_iff] at f
+     grind
+   · rw [norm_fst_coordinates]
+     linarith
  · refine disjoint_left.mpr ?_
    rintro y v (g|⟨y', e, r'⟩)
    · exact (h g).2 v
    obtain rfl := isOpenEmbedding_compactify.injective r'
    exact (j e).not_gt ((w.modelOnAnnulus _ (closedAnnularBlock_iff.mpr
      ⟨le_trans (by norm_num) (j e), (closedAnnularBlock_iff.mp e.1).2⟩)).mp (w.containsTower v))
-
  refine disjoint_left.mpr ?_
  rintro y v (g|⟨y', e, r'⟩)
  · exact (h g).1 (collar_subset_protected v)

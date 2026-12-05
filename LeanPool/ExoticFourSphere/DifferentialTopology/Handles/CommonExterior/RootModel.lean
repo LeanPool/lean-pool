@@ -43,8 +43,10 @@ lemma subset_image_ball {A : Set complexTwoSpace}
     (b : GeometricTopology.TorusEmbedding.SupportedEmbedding SupportsTower identityChart A) :
      ∃ r : ℝ, 0 < r ∧ b.attachingRegion.carrier ⊆ point '' ball 0 r := by
  obtain ⟨r, k, e⟩ := (b.isCompact.image squareCoordinates.continuous).isBounded.subset_ball_lt 0 0
- exact ⟨_, k, by rw[show b.attachingRegion.carrier = (point ∘ squareCoordinates) '' A from rfl,
-   image_comp]; exact image_mono e⟩
+ refine ⟨_, k, ?_⟩
+ change (point ∘ squareCoordinates) '' A ⊆ point '' ball 0 r
+ rw [image_comp]
+ exact image_mono e
 
 /-- Exterior region defined by `(compactify ⁻¹' C)ᶜ \ innerRegion`. -/
 def exteriorRegion (C : Set CompactifiedSpace) := (compactify ⁻¹' C)ᶜ \ innerRegion
@@ -88,7 +90,6 @@ theorem transfer_from_compactification {x : Tower} {U} (v : x.Admissible)
    subset_image_ball b, ash⟩, isOpenEmbedding_compactify.isOpenMap _ w.openSet,
       fun y k => (h.exteriorModel _ k).elim (fun e =>.inr ⟨_, _, h.preconnected, e, i, j,
         h.boundarySubset ⟨i, j⟩, d, h.boundarySubset⟩) (.inl)⟩
-
  obtain ⟨e, s, t⟩ := exists_chart_fixing_reserved_set a ⟨_, _, b, rfl⟩
       (GeometricTopology.TorusEmbedding.InvariantCondition.refinable
         (GeometricTopology.TorusCompression.attachingRegion_condition
@@ -103,8 +104,10 @@ theorem transfer_from_compactification {x : Tower} {U} (v : x.Admissible)
  · intro x h
    rw[mem_ball_zero_iff] at h
    by_cases b :‖x‖ ≤ 3/2
-   · exact t (show compactify (x, 0) ∈ Rect.closed _ _ by rw[compactify, Rect.mem_closed,
-     norm_fst_coordinates, norm_snd_coordinates]; norm_num[b])
+   · apply t
+     change compactify (x, 0) ∈ Rect.closed (3 / 2) (1 / 2)
+     rw [compactify, Rect.mem_closed, norm_fst_coordinates, norm_snd_coordinates]
+     norm_num [b]
    push Not at b
    rw[diskMap, F (show (x, 0) ∈ _ from closedAnnularBlock_iff.mpr
       ⟨by simpa using show (5 : ℝ)/4 ≤‖x‖ by linarith,

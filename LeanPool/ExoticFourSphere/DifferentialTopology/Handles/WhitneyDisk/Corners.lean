@@ -28,7 +28,15 @@ def cornerCoordinates (x : complexTwoSpace) : complexTwoSpace :=
 
 variable {x : complexTwoSpace}
 lemma upperSheet_iff_snd_zero : OnUpperSheet x ↔ (cornerCoordinates x).2 = 0 := by
-  simp [OnUpperSheet, cornerCoordinates, Complex.ext_iff, sub_eq_zero, eq_comm]
+  constructor
+  · rintro ⟨height, normal⟩
+    refine Complex.ext ?_ normal
+    change 1 - x.1.im = 0
+    rw [height, sub_self]
+  · intro zero
+    have height : 1 - x.1.im = 0 := congrArg Complex.re zero
+    have normal : x.2.im = 0 := congrArg Complex.im zero
+    exact ⟨(sub_eq_zero.mp height).symm, normal⟩
 lemma lowerSheet_iff_fst_zero : OnLowerSheet x ↔ (cornerCoordinates x).1 = 0 := by
   simp [OnLowerSheet, cornerCoordinates, Complex.ext_iff, sub_eq_zero]
 
@@ -73,7 +81,8 @@ lemma cornerCoordinates_localDiffeoAt (s) : LocalDiffeoAt cornerCoordinates (cor
  exact ((LocalDiffeoAt.id _).congrNear (inverse_chart_at_corner
    s).leftInverseNear).of_comp_localDiffeoAt (cornerChart_localDiffeoAt s)
 
-lemma eventually_bidisk_subset {U} (h : U∈𝓝 (0 : complexTwoSpace)):∀ᶠr in 𝓝[>] 0,puncturedBidisk r⊆U:= by
+lemma eventually_bidisk_subset {U} (h : U ∈ 𝓝 (0 : complexTwoSpace)) :
+    ∀ᶠ r in 𝓝[>] 0, puncturedBidisk r ⊆ U := by
  obtain ⟨u, w, q⟩ := Metric.mem_nhds_iff.mp h
  filter_upwards [Eventually.filter_mono nhdsWithin_le_nhds (eventually_lt_nhds w)]
    with r p
@@ -81,7 +90,7 @@ lemma eventually_bidisk_subset {U} (h : U∈𝓝 (0 : complexTwoSpace)):∀ᶠr 
    rw[Prod.norm_def]
    exact max_lt h.1.2 h.2.2).trans p))
 
-lemma eventually_on_bidisk {P : complexTwoSpace → Prop} (h : ∀ᶠx :complexTwoSpace in 𝓝 0, P x) :
+lemma eventually_on_bidisk {P : complexTwoSpace → Prop} (h : ∀ᶠ x : complexTwoSpace in 𝓝 0, P x) :
      ∀ᶠr in 𝓝[>] 0,∀x∈puncturedBidisk r, P x:= (eventually_bidisk_subset h).mono fun _ e _ h=>e h
 
 /-- The interior of the bigon occupies a quadrant near the corner. -/

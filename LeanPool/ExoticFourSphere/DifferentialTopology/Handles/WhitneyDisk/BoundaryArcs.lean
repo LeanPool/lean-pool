@@ -25,8 +25,8 @@ variable {M : Type}
 
 /-- Extension of thickening germs at two ends. -/
 lemma extend_thickening_along_segment {f : ℂ → M} {i : complexTwoSpace → M}
-    (p :∀ z ∈ realSegment, ThickeningAt i f z)
-   {j : Bool → complexTwoSpace → M} (h :∀ s, ThickeningAt (j s) f (signedEndpoint s))
+    (p : ∀ z ∈ realSegment, ThickeningAt i f z)
+   {j : Bool → complexTwoSpace → M} (h : ∀ s, ThickeningAt (j s) f (signedEndpoint s))
    (b : Orientation M complexTwoSpace)
    (t : orientationSign standardOrientation b (j true) (signedEndpoint true, 0)
      = orientationSign standardOrientation b (j false) (signedEndpoint false, 0)) :
@@ -47,8 +47,8 @@ lemma extend_thickening_along_segment {f : ℂ → M} {i : complexTwoSpace → M
   exact ⟨k, l, fun | false => m _ rfl| true => n _ rfl⟩
 
 lemma extend_thickening_along_arc {f : ℂ → M} {i : complexTwoSpace → M}
-    (p :∀ z ∈ realSegment, ThickeningAt i f z)
-   {r q} (a :∀ x : complexTwoSpace, InverseGerms r q x) (v :∀ s, r (signedEndpoint s, 0)
+    (p : ∀ z ∈ realSegment, ThickeningAt i f z)
+   {r q} (a : ∀ x : complexTwoSpace, InverseGerms r q x) (v :∀ s, r (signedEndpoint s, 0)
      = cornerPoint s)
    {j : Bool → complexTwoSpace → M} (h :∀ s, ThickeningAt (j s ∘ r) f (signedEndpoint s))
    (b : Orientation M complexTwoSpace)
@@ -69,7 +69,6 @@ lemma extend_thickening_along_arc {f : ℂ → M} {i : complexTwoSpace → M}
            (mem_univ (signedEndpoint true, 0)) (mem_univ (signedEndpoint false, 0))]
   obtain ⟨k, c, e⟩ := extend_thickening_along_segment p h b w
   refine ⟨k ∘ q, fun z w => (c z w).congrNear ?_, fun s =>?_⟩
-
   · exact (a _).leftInverseNear.mono fun _ h => congr_arg k h
   rw [←v s]
   have p : Tendsto q (𝓝 (r (signedEndpoint s, 0))) (𝓝 (signedEndpoint s, 0)) :=
@@ -82,7 +81,7 @@ lemma inverseGerms_restoreParabola (x) : InverseGerms restoreParabola straighten
  simpa using (inverseGerms_straightenParabola (restoreParabola x)).flip
 
 lemma thickening_of_germ {f : ℂ → M} {j k : complexTwoSpace → M} {p q}
-   (a :∀ x : complexTwoSpace, InverseGerms p q x)
+   (a : ∀ x : complexTwoSpace, InverseGerms p q x)
    (v :∀ z ∈ realSegment, ThickeningAt (j ∘ p) f z)
    (e:k =ᶠ[𝓝ˢ (segmentImage p)] j):
      ∀ z ∈ realSegment, ThickeningAt (k ∘ p) f z :=
@@ -97,10 +96,10 @@ structure BoundaryFraming (f g : ℂ → M) (j : complexTwoSpace → M) : Prop w
 /-- Thickened ribbon.  The corner charts are supplied already parametrized
 by the two transverse sheets we are following. -/
 lemma exists_boundaryFraming {f g : ℂ → M} {i l : complexTwoSpace → M}
-  (a :∀ z ∈ realSegment, ThickeningAt i f z)
-  (d :∀ z ∈ realSegment, ThickeningAt l g z)
+  (a : ∀ z ∈ realSegment, ThickeningAt i f z)
+  (d : ∀ z ∈ realSegment, ThickeningAt l g z)
   {q : Bool → complexTwoSpace → M}
-  (t :∀ s, LocalDiffeoAt (q s) (signedEndpoint s, signedEndpoint s) ∧
+  (t : ∀ s, LocalDiffeoAt (q s) (signedEndpoint s, signedEndpoint s) ∧
        (∀ z, q s (z, signedEndpoint s) = f z) ∧ ∀ z, q s (signedEndpoint s, z) = g z)
   (b : Orientation M complexTwoSpace)
   (r : orientationSign standardOrientation b (q false) (signedEndpoint false,
@@ -113,7 +112,6 @@ lemma exists_boundaryFraming {f g : ℂ → M} {i l : complexTwoSpace → M}
  have L s : ThickeningAt (n s ∘ upperChart) f (signedEndpoint s) :=
      ⟨(inverseGerms_upperChart _).localDiffeoAt.join <|by rw[upperChart_signedEndpoint]; exact A s,
        (straightenCorner_upperChart s).mono fun _ e => (congr_arg (q s) e).trans ((t s).2.1 _)⟩
-
  have R s : ThickeningAt (n s ∘ restoreParabola) g (signedEndpoint s) :=
      ⟨(inverseGerms_restoreParabola _).localDiffeoAt.join <|by
        rw[restoreParabola_signedEndpoint]; exact A s,
@@ -125,11 +123,9 @@ lemma exists_boundaryFraming {f g : ℂ → M} {i l : complexTwoSpace → M}
    rw [orientationSign_join standardOrientation standardOrientation b
      (straightenCorner_localDiffeoAt s) (straightenCorner_cornerPoint s ▸ (t s).1),
          straightenCorner_cornerPoint, orientationSign_straightenCorner]
-
  have h : orientationSign standardOrientation b (n true) (cornerPoint true)
    = orientationSign standardOrientation b (n false) (cornerPoint false) := by
    rw[e true, e false, orientationSign_cornerCoordinates, r, neg_mul_neg]
-
  obtain ⟨u, w, U⟩ := extend_thickening_along_arc a inverseGerms_upperChart
    upperChart_signedEndpoint L b h
  obtain ⟨v, z, V⟩ := extend_thickening_along_arc d inverseGerms_restoreParabola
@@ -168,11 +164,9 @@ variable {N : Type} {A B D : Set M} {f g : ℂ → M} {i j : complexTwoSpace →
 lemma ParametrizesArc.eventually_mem_sheet_iff (a : ParametrizesArc f A) {x}
     (t : ThickeningAt i f x) :
    ∀ᶠv in 𝓝 (x,0),i v∈A ↔ v.2 = 0:=by
-
  obtain ⟨_, r⟩ := t.localDiffeoAt.inverseGerms
  have b := ((a x).2 _
      (t.near.and ((continuousAt_id.prodMk_nhds continuousAt_const).eventually r.leftInverseNear)))
-
  filter_upwards [r.leftInverseNear, t.localDiffeoAt.smoothAt.continuousAt.eventually
     (t.apply_zero.symm ▸ b), continuousAt_fst.eventually t.near] with z h c m
  constructor
@@ -194,7 +188,7 @@ lemma BoundaryFraming.right_signedEndpoint (a : BoundaryFraming f g j) (s) : g
     (signedEndpoint s) = j (cornerPoint s) := by rw [←a.lowerChart_eq
       (signedEndpoint_realSegment s), restoreParabola_signedEndpoint]
 lemma BoundaryFraming.upper_incidence (c : BoundaryFraming f g j) (a : ParametrizesArc f A) {z}
-  (e:z∈segmentImage upperChart) :∀ᶠx in 𝓝 z,j x∈A↔OnUpperSheet x:=by
+  (e : z ∈ segmentImage upperChart) :∀ᶠx in 𝓝 z,j x∈A↔OnUpperSheet x:=by
  obtain ⟨x, h, rfl⟩ := e
  have r := a.eventually_mem_sheet_iff (c.upperFrame _ h)
  have m : ContinuousAt upperCoordinates (upperChart (x, 0)) := (smoothAt_upperCoordinates
@@ -202,7 +196,7 @@ lemma BoundaryFraming.upper_incidence (c : BoundaryFraming f g j) (a : Parametri
  filter_upwards[m.eventually (by simpa using r)] with x s
  rw [← upperChart_upperCoordinates x, onUpperSheet_upperChart]; exact s
 lemma BoundaryFraming.lower_incidence (c : BoundaryFraming f g j) (a : ParametrizesArc g A) {z}
-  (e:z∈segmentImage restoreParabola) :∀ᶠx in 𝓝 z,j x∈A↔OnLowerSheet x:=by
+  (e : z ∈ segmentImage restoreParabola) :∀ᶠx in 𝓝 z,j x∈A↔OnLowerSheet x:=by
  obtain ⟨x, h, rfl⟩ := e
  have r := a.eventually_mem_sheet_iff (c.lowerFrame _ h)
  have m : ContinuousAt straightenParabola (restoreParabola (x, 0)) :=
@@ -237,9 +231,8 @@ lemma onLowerSheet_closed : IsClosed {z|OnLowerSheet z} := by
 
 lemma BoundaryFraming.compatibleCharts_boundary (c : BoundaryFraming f g j) (u : IsClosed A)
     (v : IsClosed B) (w : IsClosed D)
-  (a:IntersectionArc A B D f)(b:IntersectionArc B A D g):∀ᶠx in 𝓝ˢ (inFirstPlane
+  (a : IntersectionArc A B D f) (b : IntersectionArc B A D g):∀ᶠx in 𝓝ˢ (inFirstPlane
     bigonBoundary),CompatibleCharts A B D j x:=by
-
  rw[eventually_nhdsSet_iff_forall]
  intro x r
  have d : ContinuousAt j x := (c.localDiffeoAt_boundary r).smoothAt.continuousAt
@@ -269,7 +262,6 @@ lemma BoundaryFraming.compatibleCharts_boundary (c : BoundaryFraming f g j) (u :
      rw [←onLowerSheet_bigonBoundary] at i; exact h i.2
    filter_upwards [onLowerSheet_closed.isOpen_compl.eventually_mem h,
         d.eventually (v.isOpen_compl.eventually_mem m)] with z g k using iff_of_false k g
-
  refine d.eventually (w.isOpen_compl.eventually_mem ?_)
  rw [bigonBoundary_segmentImage] at r
  rcases r with (⟨_, h, rfl⟩|⟨_, h, rfl⟩)
@@ -284,7 +276,7 @@ structure DisjointArcs (A B D : Set M) (F : N → ℂ → M) : Prop where
  disjoint :∀ {x}, x ∈ realSegment →∀ {y}, y ∈ realSegment →∀ {n m}, F n x = F m y → n = m ∧ x = y
 
 lemma arc_intersection {x y : ℂ} (l : x ∈ realSegment) (r : y ∈ realSegment)
-   {n m : N} (h : DisjointArcs A B D F) (t : DisjointArcs B A D G) (c :∀ n,
+   {n m : N} (h : DisjointArcs A B D F) (t : DisjointArcs B A D G) (c : ∀ n,
      BoundaryFraming (F n) (G n) (J n))
    (e : J n (upperChart (x, 0)) = J m (restoreParabola (y, 0))) :
     n = m ∧ upperChart (x, 0) = restoreParabola (y, 0) := by
@@ -294,10 +286,10 @@ lemma arc_intersection {x y : ℂ} (l : x ∈ realSegment) (r : y ∈ realSegmen
     m).right_signedEndpoint s|>.trans ((c m).left_signedEndpoint s).symm)
   simp [upperChart_signedEndpoint, restoreParabola_signedEndpoint]
 
-lemma whitneyNeighborhood_of_arcs (c :∀ n, BoundaryFraming (F n) (G n) (J n)) (u : IsClosed A)
+lemma whitneyNeighborhood_of_arcs (c : ∀ n, BoundaryFraming (F n) (G n) (J n)) (u : IsClosed A)
     (v : IsClosed B) (w : IsClosed D)
   (h : DisjointArcs A B D F) (t : DisjointArcs B A D G)
-  (full : A ∩ B ⊆ D ∪ ⋃n, range (F n ∘ signedEndpoint)) :
+  (full : A ∩ B ⊆ D ∪ ⋃ n, range (F n ∘ signedEndpoint)) :
   WhitneyNeighborhood A B D J := by
   have m (n n': N) (x y) (d : x ∈ inFirstPlane bigonBoundary) (f
     : y ∈ inFirstPlane bigonBoundary) (e : J n x = J n' y) : n = n' ∧ x = y := by
@@ -313,7 +305,6 @@ lemma whitneyNeighborhood_of_arcs (c :∀ n, BoundaryFraming (F n) (G n) (J n)) 
     simp
   have a (n : N) : DiffeoOn (J n) (inFirstPlane bigonBoundary) :=
      ⟨fun _ e => (c _).localDiffeoAt_boundary e, fun _ i _ j b => (m _ _ _ _ i j b).2⟩
-
   refine ⟨⟨fun _ => (a _).homeoOn, fun _ => (c _).compatibleCharts_boundary u v w (h.arcs _)
     (t.arcs _),
       fun _ _ z => disjoint_left.mpr ?_,?_⟩, a⟩

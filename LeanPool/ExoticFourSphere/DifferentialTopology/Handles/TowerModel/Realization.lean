@@ -112,12 +112,11 @@ lemma eventually_exists_presentation :
      exists_small_collar ((t.realizable_localBox k i).inward) ((k.move i).finalBoundary)
        (t.isOpen i) ((Tower.inlet_subset _).trans (t.containsTower i))]
     with ρ c s
-
  choose x h y C z using s
  exact ⟨⟨c, x, h, y, C, z⟩⟩
 
 theorem exists_successor_neighborhoods (u : Realizable (attach r a) U)
-    (b :∀ i, (a i).HasLevels (v::l)) :
+    (b : ∀ i, (a i).HasLevels (v::l)) :
    ∀ᶠδ in 𝓝[>] 0,∃(k:Successors a (v::l) δ), ∃N, OutletNeighborhoods k U N:=by
  filter_upwards[exists_successors a u.admissible b,
     (eventually_fitsIn r.surface u.openSet u.inward (r.surface_interior_subset.trans
@@ -143,7 +142,7 @@ theorem realize_successor {j} (k : Successors a (v::(d++terminalPattern)) δ)
     (g : StageOutlets k ρ N)
     (pm : CollarAgreement p r.surface.attachingBoundary.chart δ)
     (u : DepthChange m n j)
-    (h :∀ i, IsRealization (k.trimmedTowers i) (v::d) n (g.collars i) (availableNeighborhood r N
+    (h : ∀ i, IsRealization (k.trimmedTowers i) (v::d) n (g.collars i) (availableNeighborhood r N
       δ i)) :
     IsRealization (attach r a) (m::v::d) j p U := by
  choose y hy using h
@@ -156,11 +155,10 @@ theorem realize_successor {j} (k : Successors a (v::(d++terminalPattern)) δ)
  have a : Nonempty (StageRealization p U (k.retainedSkeleton y) j) :=
    glue_realizations Z L (core_subset_neighborhood _ k.ready)
     (c.edge_disjoint_core k.ready) (t.fits _ pm) ?cost ?w ?v
- exact ⟨_, a.some.restrict_protected x⟩
+ · exact ⟨_, a.some.restrict_protected x⟩
  case cost =>
   obtain ⟨⟨C, e,-⟩, w⟩ := c.exists_stageCut (untwisted_of_plain r)
   exact Or.imp (fun x => ⟨x.1, x.2, C, e⟩) (fun x => ⟨x.1, w x.2⟩) u
-
  case w =>
   intro i
   apply (c.surfaceWithCollars_scaledBoundary k.ready i).trans
@@ -168,7 +166,6 @@ theorem realize_successor {j} (k : Successors a (v::(d++terminalPattern)) δ)
   rw[(y i).compatible.framedCircle_image_eq, FramedCircle.support,
     (k.move i).finalBoundary.image_attachingCircle_eq]
   exact .rfl
-
  case v =>
   rintro i x ⟨w, u⟩
   have v : x ∈ (k.trimmedTowers i).attachingBoundary.support := Classical.byContradiction fun e =>
@@ -180,7 +177,7 @@ theorem realize_terminal_stage (fern : CompressionCriterion)
     (t : OutletNeighborhoods k U N)
     (g : StageOutlets k ρ N)
     (pm : CollarAgreement p r.surface.attachingBoundary.chart δ)
-    (e : m =.uncapped) :
+    (e : m = .uncapped) :
     IsRealization (attach r a) [m] 0 p U := by
  let c : StageChart r.surface p g.radii g.collars := ⟨k.regularChart, pm, g.targetFit⟩
  let A := realizedCut c (untwisted_of_plain r)
@@ -228,7 +225,7 @@ inductive RealizesDepth : List StageType → ℕ → Prop
 
 /-- Realization of a tower at the prescribed depth under the compression criterion. -/
 theorem exists_realization_at_depth (fern : CompressionCriterion) (a : RealizesDepth l n)
-    (b : Realizable x U) (g : x.HasLevels (l++terminalPattern)) :
+    (b : Realizable x U) (g : x.HasLevels (l ++ terminalPattern)) :
    ∀ᶠδ in 𝓝[>] 0, ∀p:TorusParametrization,CollarAgreement p x.attachingBoundary.chart δ →
      IsRealization x l n p U:=by
  induction a generalizing x U with

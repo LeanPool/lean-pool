@@ -39,10 +39,8 @@ lemma eventually_right_corner_chart :
        DiffeoOn (cornerChart true) (puncturedBidisk d) ∧
      ∀ x ∈ puncturedBidisk d, (cornerChart true x ∈ openCollar r ↔ PositiveRays x) ∧
        cornerChart true x ∉ scaledDiskChart r '' attachingCircle := by
-
  obtain ⟨W, o, v, j⟩ := (cornerChart_localDiffeoAt true).diffeoOn_singleton.extends_to_open
    isCompact_singleton
-
  have x : cornerChart true 0 ∈ U := cornerChart_zero _ ▸ h.containsCollar
    (bigonBoundary_truncatedBigon (corner_mem_both_sheets _).1)
  filter_upwards [eventually_bidisk_subset (o.mem_nhds (singleton_subset_iff.mp v)),
@@ -66,10 +64,9 @@ lemma mem_collar_interior {x} (a : x ∈ openCollar r) (b : x ∉ scaledDiskChar
  rw [show (h.boundaryCollar i).interiorSupport = (q ∘ J i ∘ scaledDiskChart r) '' diskExterior
    from h.outerRegion_eq_image i,
      show _ ∘ _ ∘ _ = _ from (comp_assoc q _ _).symm, image_comp]
-
  exact mem_image_of_mem _ <| (outer_openCollar h.radius_pos).le ⟨a, b⟩
 
-variable [Finite N][Nonempty M]
+variable [Finite N] [Nonempty M]
 lemma cornerTorusCondition : CornerTorusCondition h.boundaryCollar (rightChart q J) := by
  refine ⟨h.eventually_right_corner_chart.mono (fun _ ⟨m, s, v⟩ i =>
     ⟨s.join (h.diffeoOn_modelExterior i) m, fun _ a =>
@@ -81,7 +78,6 @@ lemma cornerTorusCondition : CornerTorusCondition h.boundaryCollar (rightChart q
           <|image_subset_iff.mpr m)
         (by dsimp only; rw[rightChart,←comp_assoc, image_comp]; exact image_mono
           <|image_subset_iff.mpr m)),?_⟩
-
  obtain ⟨e, s, w, b⟩ := h.sheets.exists_exterior_chart
  intro K v k
  rw[←w] at v
@@ -95,7 +91,6 @@ lemma cornerTorusCondition : CornerTorusCondition h.boundaryCollar (rightChart q
     rintro ⟨x, y, r⟩
     have g : J i (cornerChart true 0) ∈ commonExterior A B := s ▸ r ▸ e.map_target (v y)
     exact ((h.mem_collar_iff i (bigonBoundary_truncatedBigon j)).mpr g).2 j
-
  have : ContinuousAt (J i ∘ cornerChart true) 0 :=
     ((h.charts_diffeoOn i).smoothAt _ (h.containsCollar <| bigonBoundary_truncatedBigon
       j)).continuousAt.comp (cornerChart_localDiffeoAt true).smoothAt.continuousAt

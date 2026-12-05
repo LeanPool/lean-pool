@@ -47,7 +47,6 @@ lemma exists_inward_neighborhood {t : CollaredTower V} (o : IsOpen U) (v : U ⊆
    (mem_nhdsSet_iff_forall.mpr t.admissible.boundaryModel)
  obtain ⟨M, x, y, z, k⟩ := exists_open_between_and_isCompact_closure isCompact_attachingCircle
    (u.inter h) (subset_inter l c)
-
  set F := t.tower.attachingBoundary.chart '' (closure M ∩ R)
  have m : IsClosed F := ((k.inter_right (isClosed_le continuous_const
    continuous_fst.norm)).image_of_continuousOn
@@ -71,11 +70,10 @@ lemma exists_inward_neighborhood {t : CollaredTower V} (o : IsOpen U) (v : U ⊆
         p.injOn (z k).2 (z (subset_closure g)).2 r ▸ l,
      fun j => ⟨_, ⟨subset_closure g, j⟩, rfl⟩⟩
  simp only [Set.mem_sdiff, f, n, m', true_and, R, mem_ofPred_eq, not_le]
-
  exact ⟨And.right, fun h => ⟨fun w => h.not_ge w.1, h⟩⟩
 end CollaredTower
 
-variable {I : Type}[Finite I]
+variable {I : Type} [Finite I]
 lemma TowerFamily.PairwiseDisjoint.exists_separated_tower_neighborhoods {G : TowerFamily I V}
    (p : G.PairwiseDisjoint) (o : IsOpen V) :
    ∃ N : I → Set complexTwoSpace,
@@ -94,7 +92,6 @@ lemma TowerFamily.PairwiseDisjoint.exists_separated_tower_neighborhoods {G : Tow
      subset_inter (m i).2.1 (subset_inter ((m i).2.1.trans (m i).2.2)
        <|subset_iInter₂ fun j w => subset_sdiff.mpr
           ⟨(m i).2.1.trans (m i).2.2, (p w).mono (G i).image (G j).collarAgreement⟩),?_⟩⟩
-
  exact fun j d => disjoint_left.mpr fun _ e => (mem_iInter₂.mp e.2.2 j d).2
 
 variable {a : I → Collar V}
@@ -112,7 +109,6 @@ theorem AmbientTowerDomain.exists_disk_fillings
     CollaredTower.exists_inward_neighborhood (r i).1 (r i).2.1 (r i).2.2.1
  choose d t g using fun i =>
     goal _ (G i).admissible (h i) _ (o i) (b i) (u i)
-
  have l i : N i ⊆ U i := (e i).trans sdiff_subset
  refine ⟨d, fun i => ⟨(t i).trans (s i ▸ (G i).sameBoundary), (g i).mono_right ?_⟩,
    fun i j n => (q n).mono ((g _).image_subset.trans (l i)) ((g _).image_subset.trans (l j))⟩

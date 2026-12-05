@@ -92,7 +92,6 @@ theorem arbitraryDepth_of_compressionCriterion (fern : CompressionCriterion) :
     (disjoint_union_right.mpr ⟨B.disjointFromBoundary.symm, disjoint_iUnion_right.mpr B.avoids⟩))
  have a : p '' attachingCircle ⊆ L := by rw[root_eq j]; exact x.inlet_subset.trans r
  obtain ⟨s, t, m⟩ := ((exists_rescaled_root v o a).and (Ioo_mem_nhdsGT pos)).exists
-
  refine ⟨{
    V := U ∩ L
    lo := s

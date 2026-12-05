@@ -46,7 +46,7 @@ def paddedPattern (d : List StageType) :=.uncapped::.uncapped::d ++
     [.partiallyCapped,.partiallyCapped]
 
 /-- Agreement of the torus parametrization and the boundary chart after normal rescaling. -/
-def AgreesOnCollar (p:TorusParametrization)(f:ambientSelfMap) :=
+def AgreesOnCollar (p : TorusParametrization) (f : ambientSelfMap) :=
     ∃δ>0,(p:ambientSelfMap)=ᶠ[𝓝ˢ attachingCircle](f ∘ scaleNormal δ)
 variable {p : TorusParametrization} {x y : ambientSelfMap}
 
@@ -94,7 +94,7 @@ lemma eventually_of_collar :
       continuous_rescale.continuousAt.eventually
       (k.filter_mono (nhds_le_nhdsSet (rescale_zero u)))
 
-theorem exists_matching_scale (a:AgreesOnCollar p x){P:ℝ→Prop}(v:∀ᶠδ in 𝓝[>] 0,P δ):
+theorem exists_matching_scale (a : AgreesOnCollar p x) {P : ℝ → Prop} (v : ∀ᶠ δ in 𝓝[>] 0, P δ) :
   ∀ᶠs in 𝓝[>] 0,∃(h:0 < s)(u:s ≤ 1)(δ:ℝ),0<δ∧CollarAgreement (p.scale s h u) x δ∧P δ:= by
  obtain ⟨r, d, t⟩ := a
  have f : Tendsto (r * ·) (𝓝[>] 0) (𝓝[>] 0) := by
@@ -108,7 +108,7 @@ theorem exists_matching_scale (a:AgreesOnCollar p x){P:ℝ→Prop}(v:∀ᶠδ in
  refine ⟨z.1, z.2, _, mul_pos d z.1, l.mono (fun _ k =>?_ ), b⟩
  exact k.trans (congrArg x (congrFun (scaleNormal_mul s r) _))
 
-lemma CollarAgreement.agreesOnCollar {δ} (h : CollarAgreement p x δ) (u : 0<δ) :
+lemma CollarAgreement.agreesOnCollar {δ} (h : CollarAgreement p x δ) (u : 0 < δ) :
     AgreesOnCollar p x := ⟨_, u,
    h.filter_mono (nhdsSet_mono (fun _ d => GeometricTopology.TorusEmbedding.cap_in
      (collar_subset_cap d)))⟩
@@ -117,7 +117,6 @@ lemma AgreesOnCollar.scale (u : AgreesOnCollar p x) {s : ℝ} (d : 0 < s) (t : s
     AgreesOnCollar (p.scale s d t) x := by
  obtain ⟨r, i, w⟩ := u
  refine ⟨r*s, mul_pos i d, eventually_nhdsSet_iff_forall.mpr fun z l =>?_⟩
-
  filter_upwards[((continuous_rescale.comp (continuous_const.prodMk continuous_id) :
    Continuous (scaleNormal s)).tendsto z).eventually
        (w.filter_mono (nhds_le_nhdsSet (show scaleNormal s z ∈ attachingCircle from
@@ -171,14 +170,12 @@ lemma exists_small_collar
  obtain ⟨a, m, u, b⟩ := g.diffeoOn.extends_to_partialHomeomorph isCompact_attachingCircle
  have k:∀ᶠy in 𝓝ˢ attachingCircle,g.chart y∈N:= eventually_nhdsSet_iff_forall.mpr fun _ d=>
     (g.diffeoOn.smoothAt _ d).continuousAt.eventually (o.eventually_mem (r (mem_image_of_mem _ d)))
-
  filter_upwards [(eventually_of_collar
    (Eventually.and (show ∀ᶠ z in 𝓝ˢ attachingCircle,z∈a.source from a.open_source.mem_nhdsSet.mpr m)
     (k.and (Eventually.and c (eventually_nhdsSet_iff_forall.mpr e))))).filter_mono
       nhdsWithin_le_nhds,
     self_mem_nhdsWithin]
     with δ w (p : 0<δ)
-
  have z : RegularEmbedding (g.chart ∘ scaleNormal δ) collarFootprint := (smooth_rescaling p).compose
     (DiffeoOn.flat.mp (show DiffeoOn g.chart a.source from by rw[← b]; exact u))
      (fun _ h => (w.self_of_nhdsSet _ h).1)
@@ -186,7 +183,7 @@ lemma exists_small_collar
       mapsTo_iff_image_subset.mp fun _ h => (w.self_of_nhdsSet _ h).2.1⟩
 
 section regular
-variable {a:complexTwoSpace} {S V:Set complexTwoSpace} (h:∀ᶠb in 𝓝 a,b∈S↔b∈V)
+variable {a : complexTwoSpace} {S V : Set complexTwoSpace} (h : ∀ᶠ b in 𝓝 a, b ∈ S ↔ b ∈ V)
 include h
 
 lemma eventually_closure_iff : ∀ᶠb in 𝓝 a,b∈closure S ↔ b∈closure V:=by
@@ -204,15 +201,12 @@ theorem regular_open_near_roots (h : CollarFits p U) :
    ∀ᶠz in 𝓝ˢ (attachingImage p),z∈interior (closure U) ↔ z∈U:=by
  obtain ⟨e, u, q, a⟩ := (DiffeoOn.flat.mpr p.smooth_embedding).extends_to_partialHomeomorph
    isCompact_collarFootprint
-
  have k x (d : x ∈ collarFootprint) :
    ∀ᶠy in 𝓝 x, y ∈ (p:ambientSelfMap) ⁻¹' U ↔ y∈ GeometricTopology.TorusEmbedding.openDiskCylinder:=
    (h.filter_mono (nhds_le_nhdsSet d)).mono fun y r => r.trans
      (GeometricTopology.TorusEmbedding.mem_openDiskCylinder y).symm
-
  have m : closure GeometricTopology.TorusEmbedding.openDiskCylinder = closedBall 0 1 ×ˢ univ
    := by simp[closure_prod_eq, closure_ball]
-
  have n : interior (closure GeometricTopology.TorusEmbedding.openDiskCylinder)
    = GeometricTopology.TorusEmbedding.openDiskCylinder := by
     rw[m, interior_prod_eq, interior_closedBall _ one_ne_zero, interior_univ]
@@ -225,7 +219,6 @@ theorem regular_open_near_roots (h : CollarFits p U) :
            : ambientSelfMap) ⁻¹' U)
           by rw [←a, e.preimage_closure])
          (and_iff_right f))).trans g
-
  constructor
  · rintro _ ⟨x, d, rfl⟩
    apply (j x d).self_of_nhds.mpr; rw[m]
@@ -266,7 +259,7 @@ lemma support_eq_roots_union {x : Tower} (a : AgreesOnCollar p x.attachingBounda
 
 /-- Choosing admissible torus data in a prescribed neighborhood of the tower skeleton. -/
 theorem fits_near_skeleton {x : Tower} {S : Set complexTwoSpace} (v : x.Admissible)
-    (b :∃ d, x.HasLevels (paddedPattern d))
+    (b : ∃ d, x.HasLevels (paddedPattern d))
    (a : AgreesOnCollar p x.attachingBoundary.chart)
    (m : x.interiorSupport ⊆ U) (o : IsOpen U) (h : CollarFits p U)
    (r : IsOpen S) (t : collaredSupport p x ⊆ S) :
@@ -278,11 +271,9 @@ theorem fits_near_skeleton {x : Tower} {S : Set complexTwoSpace} (v : x.Admissib
    rintro y (u|u)
    · exact (f.filter_mono (nhds_le_nhdsSet u)).mono fun _ m => m.mp
    exact (o.eventually_mem (m u)).mono fun _ i _ => i
-
  obtain ⟨L, ⟨l, q,-⟩, e⟩ := (isCompact_collaredSupport _
    _).nhdsSet_basis_isCompact_isClosed.mem_iff.mp
      (inter_mem j (r.mem_nhdsSet.mpr t))
-
  let A := L ∩ closure U
  have z : interior A = interior L ∩ U := by
    rw[interior_inter]
@@ -292,13 +283,11 @@ theorem fits_near_skeleton {x : Tower} {S : Set complexTwoSpace} (v : x.Admissib
    (nhds_le_nhdsSet c l)
  have N {x} (d : x ∈ collarFootprint) : p x ∈ interior L :=
     w (Or.inl (mem_image_of_mem _ d))
-
  have U': CollarFits p (interior A) := eventually_nhdsSet_iff_forall.mpr (fun x d =>
     ((h.filter_mono (nhds_le_nhdsSet d)).and
       (((DiffeoOn.flat.mpr p.smooth_embedding).smoothAt _ d).continuousAt.eventually
         (isOpen_interior.eventually_mem (N d)))).mono fun y c =>
          (z ▸ (show p y ∈ interior L ∩ U ↔ ‖y.1‖<1 from (and_iff_right c.2).trans c.1)))
-
  refine ⟨A, fun _ i => (e i.1).2, ⟨⟨x, v,?_, a, b⟩, admissibleRegion_of_collarFits
    isOpen_interior U',
     q.inter_right isClosed_closure,

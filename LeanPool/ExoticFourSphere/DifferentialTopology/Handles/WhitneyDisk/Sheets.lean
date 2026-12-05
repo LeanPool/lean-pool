@@ -21,8 +21,10 @@ namespace DifferentialTopology.Handles.WhitneyDisk
 
 /-- The range given by `Set.range (fun t : Icc (-1 : ℝ) 1 => (toComplex t.val 0))`. -/
 def realSegment := Set.range (fun t : Icc (-1 : ℝ) 1 => (toComplex t.val 0))
-lemma isCompact_realSegment : IsCompact realSegment := isCompact_range (by unfold toComplex;
-  fun_prop)
+lemma isCompact_realSegment : IsCompact realSegment := by
+  apply isCompact_range
+  unfold toComplex
+  fun_prop
 lemma isPreconnected_realSegment : IsPreconnected realSegment :=
  letI := isPreconnected_iff_preconnectedSpace.mp (isPreconnected_Icc (a := (-1 : ℝ)) (b := 1))
  isPreconnected_range (by unfold toComplex; fun_prop)
@@ -60,7 +62,7 @@ lemma inverseGerms_upperChart x : InverseGerms upperChart upperCoordinates x :=
 /-- The two arcs. -/
 def segmentImage (p : complexTwoSpace → complexTwoSpace) := (fun x : ℂ => p (x, 0)) '' realSegment
 
-lemma isCompact_segmentImage {p q} (h :∀ x, InverseGerms p q x) : IsCompact (segmentImage p) :=
+lemma isCompact_segmentImage {p q} (h : ∀ x, InverseGerms p q x) : IsCompact (segmentImage p) :=
  isCompact_realSegment.image (((continuous_iff_continuousAt.mpr fun x =>
    (h x).smoothAt.continuousAt).comp (by fun_prop : Continuous fun x : ℂ => (x, (0 : ℂ)))))
 
@@ -76,15 +78,15 @@ lemma isCompact_segmentImage {p q} (h :∀ x, InverseGerms p q x) : IsCompact (s
 lemma onUpperSheet_bigonBoundary : inFirstPlane bigonBoundary ∩
     {z|OnUpperSheet z} = segmentImage upperChart := by
  ext x; constructor
-
  · rintro ⟨⟨⟨⟨b, _⟩, _⟩, d⟩, ⟨h, _⟩⟩
    exact ⟨toComplex x.1.re 0, mem_realSegment.mpr ⟨⟨by simp; nlinarith, by simp; nlinarith⟩, rfl⟩,
      Prod.ext (Complex.ext rfl (by simp[upperChart, h])) (by simp [upperChart, show x.2
        = 0 from d])⟩
  rintro ⟨z, h, rfl⟩
  obtain ⟨⟨m, l⟩, q⟩ := mem_realSegment.mp h
- simp[mem_inFirstPlane, upperChart, OnUpperSheet, q, bigonBoundary, closedBigon, openBigon]
- rw[abs_le]; exact ⟨m, l⟩
+ have norm_bound : |z.re| ≤ 1 := abs_le.mpr ⟨m, l⟩
+ simp [mem_inFirstPlane, upperChart, OnUpperSheet, q, bigonBoundary, closedBigon, openBigon,
+   norm_bound]
 
 lemma onLowerSheet_bigonBoundary : inFirstPlane bigonBoundary ∩
     {z|OnLowerSheet z} = segmentImage restoreParabola := by
@@ -95,8 +97,9 @@ lemma onLowerSheet_bigonBoundary : inFirstPlane bigonBoundary ∩
        show x.2 = 0 from d])⟩
  rintro ⟨z, h, rfl⟩
  obtain ⟨⟨m, l⟩, q⟩ := mem_realSegment.mp h
- simp[mem_inFirstPlane, restoreParabola, OnLowerSheet, q, bigonBoundary, closedBigon, openBigon]
- rw[abs_le]; exact ⟨m, l⟩
+ have norm_bound : |z.re| ≤ 1 := abs_le.mpr ⟨m, l⟩
+ simp [mem_inFirstPlane, restoreParabola, OnLowerSheet, q, bigonBoundary, closedBigon, openBigon,
+   norm_bound]
 
 lemma bigonBoundary_segmentImage :
     inFirstPlane bigonBoundary = segmentImage upperChart ∪ segmentImage restoreParabola := by
@@ -111,7 +114,6 @@ lemma segmentImage_cornerPoint {x} (a : x ∈ segmentImage upperChart)
  obtain ⟨t, s⟩ := a.2
  have z := (mem_inFirstPlane.mp b.1).2
  have r : x.1.re^2 = 1 := (show OnLowerSheet x from b.2).1.symm.trans t
-
  rcases le_total x.1.re 0 with h|h
  · exact ⟨false, Prod.ext (Complex.ext (by simp[cornerPoint, endpointSign]; nlinarith) t) z⟩
  exact ⟨true, Prod.ext (Complex.ext (by simp[cornerPoint, endpointSign]; nlinarith) t) z⟩
@@ -138,8 +140,9 @@ Straighten corner defined by
 -/
 def straightenCorner (s) := Prod.map (signedRootChart s) (signedRootChart s) ∘ cornerCoordinates
 lemma straightenCorner_localDiffeoAt (s) : LocalDiffeoAt (straightenCorner s) (cornerPoint s) :=
- (cornerCoordinates_localDiffeoAt s).join <| by rw [cornerCoordinates_cornerPoint]; exact
-   (signedRootChart_localDiffeoAt s).prodMap (signedRootChart_localDiffeoAt s)
+ (cornerCoordinates_localDiffeoAt s).join <| by
+   rw [cornerCoordinates_cornerPoint]
+   exact (signedRootChart_localDiffeoAt s).prodMap (signedRootChart_localDiffeoAt s)
 
 @[simp] lemma straightenCorner_cornerPoint (s) : straightenCorner s (cornerPoint s)
   = (signedEndpoint s, signedEndpoint s) := by simp [straightenCorner, cornerCoordinates,
@@ -149,24 +152,24 @@ lemma eventual_signedRootChart (s) :
      ∀ᶠz in 𝓝 (signedEndpoint s), signedRootChart s (toComplex (1 - z.re^2) z.im)=z:=by
  have l (z : ℂ) (h : 0 < endpointSign s*z.re) : toComplex (endpointSign s * |z.re|) z.im = z :=
     Complex.ext (by
-       simp
+       simp only [toComplex_re]
        cases s
-       · rw[abs_of_neg]; simp [endpointSign]
-         unfold endpointSign at h; norm_num at h; linarith
-       rw[abs_of_pos]; simp[endpointSign]; unfold endpointSign at h; norm_num at h; linarith)
+       · have negative : z.re < 0 := by simpa [endpointSign] using h
+         simp [abs_of_neg negative, endpointSign]
+       have positive : 0 < z.re := by simpa [endpointSign] using h
+       simp [abs_of_pos positive, endpointSign])
        rfl
-
  filter_upwards[((continuous_const.mul Complex.continuous_re).tendsto (signedEndpoint s)).eventually
         (eventually_gt_nhds <| show 0 < endpointSign s * (signedEndpoint s).re by cases
           s<;>norm_num [endpointSign])]
      with z u
  simpa [signedRootChart, Real.sqrt_sq_eq_abs] using l z u
 
-lemma straightenCorner_upperChart(s) : ∀ᶠz in 𝓝 (signedEndpoint s), straightenCorner s
+lemma straightenCorner_upperChart (s) : ∀ᶠz in 𝓝 (signedEndpoint s), straightenCorner s
     (upperChart (z,0))=(z,signedEndpoint s):= by
  filter_upwards [eventual_signedRootChart s] with z h
  simp [straightenCorner, upperChart, cornerCoordinates, h]
-lemma straightenCorner_restoreParabola(s) : ∀ᶠz in 𝓝 (signedEndpoint s), straightenCorner s
+lemma straightenCorner_restoreParabola (s) : ∀ᶠz in 𝓝 (signedEndpoint s), straightenCorner s
     (restoreParabola (z,0))=(signedEndpoint s,z):= by
  filter_upwards [eventual_signedRootChart s] with z h
  simp [straightenCorner, restoreParabola, cornerCoordinates, h]
@@ -218,8 +221,10 @@ lemma orientationSign_straightenCorner s :
     (cornerPoint s) := by
   rw [straightenCorner, orientationSign_join standardOrientation standardOrientation
     standardOrientation (cornerCoordinates_localDiffeoAt s)
-     (by rw [cornerCoordinates_cornerPoint]; exact (signedRootChart_localDiffeoAt s).prodMap
-       (signedRootChart_localDiffeoAt s)), cornerCoordinates_cornerPoint]
+     (by
+       rw [cornerCoordinates_cornerPoint]
+       exact (signedRootChart_localDiffeoAt s).prodMap (signedRootChart_localDiffeoAt s)),
+    cornerCoordinates_cornerPoint]
   erw [orientationSign_prod (.std _) (.std _) (.std _) (.std _) (signedRootChart_localDiffeoAt
     s) (signedRootChart_localDiffeoAt s),
      Int.units_mul_self, mul_one]

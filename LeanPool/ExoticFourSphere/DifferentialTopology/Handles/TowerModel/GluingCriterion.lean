@@ -32,18 +32,18 @@ open GeometricTopology.TorusCompression
 variable {p q : TorusParametrization} {U X : Set complexTwoSpace}
 /-- Abbreviation for `GeometricTopology.TorusEmbedding.ReplacementSupport`. -/
 abbrev modelCollar := GeometricTopology.TorusEmbedding.ReplacementSupport
-lemma exists_plugs_of_depth_zero {I : Type}[Finite I] {p} {a : Cut p I} (g : IteratedCut 0 a) :
+lemma exists_plugs_of_depth_zero {I : Type} [Finite I] {p} {a : Cut p I} (g : IteratedCut 0 a) :
       ∃ C, a.Realizable C ∧ HasPlugs C := by
  obtain ⟨v, x, y,-⟩ := g.exists_small_child_tori (fun _ => (0 : ℝ)) 0 1 (fun _ _ _ _ =>
    by simp) continuous_const.continuousOn one_pos
  exact ⟨_, x, y⟩
 
 /-- Composition of compatible cuts with the required depth relation. -/
-lemma iteratedCut_compose {I : Type}[Finite I] {J : I → Type}[∀ i, Finite (J i)] {a : Cut p I}
+lemma iteratedCut_compose {I : Type} [Finite I] {J : I → Type} [∀ i, Finite (J i)] {a : Cut p I}
   {b : GeometricTopology.TorusCompression.ChildCuts (κ := J) a} (w
     : GeometricTopology.TorusCompression.CompatibleCuts a b) {n m}
-  (k : (m = 0 ∧ n = 0 ∧∃ C, a.Realizable C) ∨ (m = n + 1 ∧ AdmitsAngularControl a))
-  (t :∀ i, IteratedCut n (b i)) :
+  (k : (m = 0 ∧ n = 0 ∧ ∃ C, a.Realizable C) ∨ (m = n + 1 ∧ AdmitsAngularControl a))
+  (t : ∀ i, IteratedCut n (b i)) :
    IteratedCut m (w.composeCuts a b) := by
  rcases k with ⟨rfl, rfl, C, h⟩|⟨rfl, h⟩
  · choose D U P using fun i => exists_plugs_of_depth_zero (t i)
@@ -74,8 +74,10 @@ variable {n m : ℕ}
 
 lemma StageRealization.restrict_protected (b : StageRealization p U X n) {V} (v : V ⊆ X) :
     Nonempty (StageRealization p U V n) :=
-  ⟨{b with covers := v.trans b.covers, disjointFromBoundary := b.disjointFromBoundary.mono_right
-    v, avoids := fun _ => (b.avoids _).mono_left v}⟩
+  ⟨{ b with
+      covers := v.trans b.covers
+      disjointFromBoundary := b.disjointFromBoundary.mono_right v
+      avoids := fun _ => (b.avoids _).mono_left v }⟩
 
 lemma StageRealization.cut_subset (b : StageRealization p U X n) {V} (v : U ⊆ V)
     (r : attachingImage p ⊆ V) :
@@ -96,9 +98,9 @@ lemma modelCollar.enlarge_collar {U V P K T : Set complexTwoSpace}
 
 section Merge
 
-variable {I : Type}[Finite I] {a : Cut p I}
+variable {I : Type} [Finite I] {a : Cut p I}
 variable {N Y : I → Set complexTwoSpace}
-variable (b :∀ j, StageRealization (a.childEmbeddings j) (N j\a.K) (Y j) n)
+variable (b : ∀ j, StageRealization (a.childEmbeddings j) (N j \ a.K) (Y j) n)
 /-- The family of child cuts for extending the current collection of cuts. -/
 abbrev extendedCut := GeometricTopology.TorusCompression.ChildCuts (κ := fun j => (b j).Index) a
 /-- Sends `j` to `(b j).cut`. -/
@@ -124,10 +126,10 @@ lemma compatibleCuts : GeometricTopology.TorusCompression.CompatibleCuts a (cutF
 
 theorem glue_realizations
   (u : X ⊆ a.K) (s : Disjoint a.boundary X)
-  (r : a.K\U ⊆ attachingImage p)
-  (k : (m = 0 ∧ n = 0 ∧∃ C, a.Realizable C) ∨ (m = n + 1 ∧ AdmitsAngularControl a))
-  (w :∀ i, attachingImage (a.childEmbeddings i) ∩ X ⊆ Y i)
-  (v :∀ i, a.K ∩ Y i ⊆ X) :
+  (r : a.K \ U ⊆ attachingImage p)
+  (k : (m = 0 ∧ n = 0 ∧ ∃ C, a.Realizable C) ∨ (m = n + 1 ∧ AdmitsAngularControl a))
+  (w : ∀ i, attachingImage (a.childEmbeddings i) ∩ X ⊆ Y i)
+  (v : ∀ i, a.K ∩ Y i ⊆ X) :
    Nonempty (StageRealization p U (X ∪⋃i, Y i) m) := by
  let z := compatibleCuts b g
  let f := z.composeCuts a (cutFamily b)
@@ -143,7 +145,6 @@ theorem glue_realizations
     pairwiseDisjoint :=?dis
     avoids :=?away
     contained := fun ⟨i, t⟩ => ((b i).contained t).trans (sdiff_subset.trans (g.contained i)) }⟩
-
  case ar =>
   rintro x ⟨(l|l), q⟩
   · exact r ⟨l, q⟩

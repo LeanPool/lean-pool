@@ -93,7 +93,6 @@ lemma thickenedChart_image (v : ContainsSiteDirections C P) (n : 1 ∈ P) :
  have l {x t} (e : ray x t = y) (u : x ∈ P) (t': t ∈ timeInterval) : False :=
    p x u (e ▸ extendedPlaneChart_mem_radialImage C (x := x) t' (e ▸ j.2))
  have q : ‖y‖ ∈ timeInterval := ⟨norm_nonneg _, mem_closedUnitDisk_iff.mp j.1⟩
-
  refine ⟨(‖y‖, radialDirection y, 0),
    ⟨⟨norm_pos_iff.mpr (fun e => l (by simp [ray, e] : ray 1 0 = y) n zero_mem_timeInterval), q.2⟩,
     (fun u => l (scale_radialDirection y) u q), rfl⟩,?_⟩
@@ -101,7 +100,6 @@ lemma thickenedChart_image (v : ContainsSiteDirections C P) (n : 1 ∈ P) :
 
 lemma compression_to_spine (f : P.Finite) (v : ContainsSiteDirections t.sites P) (n : 1 ∈ P) :
    Compression t.image (t.parametrization '' spine t.sites P) := by
-
  have k : (t.chart ∘ thickenedChart t.sites) '' radialParameters P =
          t.image \ t.parametrization '' spine t.sites P := by
     rw [image_comp, thickenedChart_image _ v n, FramedSurface.image,
@@ -121,7 +119,6 @@ lemma compression_to_spine (f : P.Finite) (v : ContainsSiteDirections t.sites P)
  have E := eventually_mem_image_iff t.diffeoOn t.sites.isCompact_zeroSection (thickenedChart_map
    _ v i)
  rw [FramedSurface.image_eq]
-
  have d : ContinuousAt (fun y => (polarMap y).1) z := (polarMap_diffeoOn.smoothAt _
    i.1.1).continuousAt.fst
  filter_upwards[G.continuousAt.eventually E,
@@ -130,7 +127,6 @@ lemma compression_to_spine (f : P.Finite) (v : ContainsSiteDirections t.sites P)
     (continuousAt_snd.fst.eventually (f.isClosed.isOpen_compl.eventually_mem i.2.1)),
     continuousAt_fst.eventually (lt_mem_nhds i.1.1)]
     with y e j h g
-
  have q : HandleSites.extendedPlaneChart t.sites (polarMap y).1 ∈ t.sites.surface ↔ y.1 ≤ 1 :=
     (t.sites.mem_filling_iff_norm_le_one j).2.1.trans (by rw [show ‖(polarMap y).1‖= _ from
       norm_fromPolar (q := (y.2.1, y.1)) g.le])
@@ -168,7 +164,6 @@ theorem compress_surface : SurfaceCompression := by
    intro x m
    obtain ⟨z, rfl⟩ := h m
    exact ⟨_, mem_iUnion₂.mpr ⟨z, Or.inr (Or.inr m), boundary_mem_radialImage t.sites⟩, rfl⟩
-
  · have j := (finite_radialImages_inter_axes _ p).image t.parametrization
    rw[t.embeddingOn_parametrization.injOn.image_inter n
      (t.sites.axisCircles_subset_interior.trans sdiff_subset), image_axisCircles] at j

@@ -97,7 +97,7 @@ lemma compatibleCharts {x} (e : x ∈ U) : CompatibleCharts A B D (J i) x :=
  (h.compatible.agreesNear i).self_of_nhdsSet _ e
 lemma mem_modelExterior_iff {x} (e : x ∈ U) :
     x ∈ modelExterior U ↔ J i x ∈ commonExterior A B := by
-  show (x ∈ U ∧ ¬OnUpperSheet x ∧ ¬OnLowerSheet x) ↔ J i x ∉ A ∧ J i x ∉ B
+  change (x ∈ U ∧ ¬OnUpperSheet x ∧ ¬OnLowerSheet x) ↔ J i x ∉ A ∧ J i x ∉ B
   rw [(h.compatibleCharts i e).1, (h.compatibleCharts i e).2.1, and_iff_right e]
 lemma mem_collar_iff {x} (e : x ∈ truncatedBigon r) : x ∈ openCollar r ↔ J i x ∈ commonExterior
   A B :=
@@ -119,19 +119,16 @@ lemma pairwise_disjoint_chart_images : Pairwise
   intro a b u
   apply disjoint_left.mpr
   rintro _ ⟨x, l, rfl⟩ ⟨y, r, t⟩
-
   exact disjoint_left.mp (h.compatible.disjoint u) ⟨x, l.1, rfl⟩
     ⟨y, r.1, h.sheets.diffeoOn_commonExterior.injOn (h.mapsTo_commonExterior b r)
       (h.mapsTo_commonExterior a l) t⟩
 
 lemma isOpen_exterior_diff_collar : IsOpen (exteriorImage A B q \ (q ∘ J i) '' openCollar r) := by
-
  have j : commonExterior A B \ J i '' truncatedBigon r = commonExterior A B \ J i '' openCollar
    r := by
    apply Subset.antisymm (sdiff_subset_sdiff Subset.rfl (image_mono sdiff_subset))
    rintro t ⟨m, u⟩
    exact ⟨m, fun ⟨x, w, e⟩ => u ⟨_, (h.mem_collar_iff i w).mpr (e.symm ▸ m), e⟩⟩
-
  have o := h.sheets.isOpen_commonExterior.sdiff ((isCompact_truncatedBigon r).image_of_continuousOn
     ((h.charts_diffeoOn i).cont.mono h.containsCollar)).isClosed
  rw[j] at o
@@ -174,7 +171,7 @@ lemma mem_collar_image_iff {z} (x : scaledDiskChart r z ∈ openCollar r) :
    trivial).continuousAt.eventually
       ((isOpen_modelExterior h.openDomain).eventually_mem <| h.collar_subset_modelExterior x)]
         with y m
- show (q ∘ J i) (scaledDiskChart r y) ∈ _ ↔ _
+ change (q ∘ J i) (scaledDiskChart r y) ∈ _ ↔ _
  rw[←scaledDiskChart_openCollar h.radius_pos]
  exact ⟨fun ⟨u, t, e⟩ => ((h.diffeoOn_modelExterior i).injOn (h.collar_subset_modelExterior t) m
    e) ▸ t, mem_image_of_mem _⟩

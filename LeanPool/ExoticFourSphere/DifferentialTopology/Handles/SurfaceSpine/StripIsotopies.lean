@@ -19,36 +19,32 @@ namespace DifferentialTopology.Handles.SurfaceSpine
 open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
 open scoped ContDiff unitInterval
 
-variable {X : Type}[TopologicalSpace X][SmoothRetract X]
+variable {X : Type} [TopologicalSpace X] [SmoothRetract X]
 
-variable {O W A : Set complexTwoSpace} {f : ℝ×X → complexTwoSpace} {M H : Set X} {d : ℝ}
+variable {O W A : Set complexTwoSpace} {f : ℝ × X → complexTwoSpace} {M H : Set X} {d : ℝ}
 
 /-- A product family of strips reaching past the outer edge of the compactum. -/
 lemma exists_oriented_chart_into (o : IsOpen O) (k : IsCompact M) (l : d ≤ 1)
     (s : DiffeoOn f (Icc d 1 ×ˢ M))
     (i : MapsTo f (Icc d 1 ×ˢ M) O)
-    (h:∀z∈Icc d 1×ˢM, ∀ᶠ y in 𝓝 z, f y∈A↔y.1 ≤ 1∧y.2∈H)
-    (b : A\W ⊆ f '' (Ioc d 1 ×ˢ M)) :
+    (h : ∀ z ∈ Icc d 1 ×ˢ M, ∀ᶠ y in 𝓝 z, f y ∈ A ↔ y.1 ≤ 1 ∧ y.2 ∈ H)
+    (b : A \ W ⊆ f '' (Ioc d 1 ×ˢ M)) :
      ∃ q : SmoothHomeomorph complexTwoSpace, q.SupportedIn O ∧ MapsTo (⇑q) A W := by
-
  let T := {y|f y ∈ O ∧ (f y ∈ A ↔ y.1 ≤ 1 ∧ y.2 ∈ H)}
  have t : Icc d 1 ×ˢ M ⊆ interior T := fun z j => mem_interior_iff_mem_nhds.mpr
    (((s.localDiffeoAt _ j).smoothAt.continuousAt.eventually (o.eventually_mem (i j))).and (h z j))
-
  obtain ⟨U, u, n, v⟩ := s.extends_to_open (isCompact_Icc.prod k)
  let G := U ∩ interior T
  have e : Icc d 1 ×ˢ M ⊆ G := subset_inter n t
  have V := u.inter (isOpen_interior (s := T))
  obtain ⟨D, R, a, m, w, y, c⟩ := generalized_tube_lemma
    isCompact_Icc k V e
-
  obtain ⟨r, jr, shine, zr⟩ := exists_smooth_cutoff k (fun x g => m.eventually_mem (y g))
  let D' := connectedComponentIn D d
  have n': Icc d 1 ⊆ D' := isPreconnected_Icc.subset_connectedComponentIn ⟨le_rfl, l⟩ w
  obtain ⟨p, K, j, g, d', v', ρ⟩ := exists_supported_vertical_isotopy (W := R)
     (a.connectedComponentIn (x := d)) isPreconnected_connectedComponentIn
     (n' ⟨l, le_rfl⟩) (n' ⟨le_rfl, l⟩) jr zr
-
  have mono (x : X) : StrictMono (fun t => (p (1, t, x)).1) := by
     have hc : Continuous (fun t => (p (1, t, x)).1) := continuous_iff_continuousAt.mpr
        (fun t => ((d'.jointlySmooth 1 one_mem_timeInterval (t, x)).continuousAt.comp
@@ -63,7 +59,6 @@ lemma exists_oriented_chart_into (o : IsOpen O) (k : IsCompact M) (l : d ≤ 1)
     specialize h' (by linarith : t + 1 < t + 2)
     simp only[a' (t + 1) (by linarith), a' (t + 2) (by linarith)] at h'
     exfalso; linarith
-
  have g': K ⊆ G := g.trans ((Set.prod_mono (connectedComponentIn_subset _ _) Subset.rfl).trans c)
  obtain ⟨_, _, J, J',-⟩ := d'.transfer (v.mono inter_subset_left) V j g'
  obtain ⟨q, y', qq⟩ := J _ one_mem_timeInterval
@@ -79,17 +74,14 @@ lemma exists_oriented_chart_into (o : IsOpen O) (k : IsCompact M) (l : d ≤ 1)
        y'.fixed_outside x kx]
     exact by_contra fun wx => kx (image_mono ((Set.prod_mono Ioc_subset_Icc_self
         Subset.rfl).trans e) (b ⟨jx, wx⟩))
-
  rintro ⟨a, r'⟩ i rfl
  obtain ⟨j', u'⟩ := (show _ ∈ T from interior_subset i.2).2.mp jx
-
  let z := p (1, a, r')
  have jz : z ∈ G := by
     by_cases c : (a, r') ∈ K
     · exact g' (d'.maps _ one_mem_timeInterval c)
     rwa [show z = _ from d'.supported 1 _ c]
  rw[qq, J' _ one_mem_timeInterval _ i]
-
  have pz : z.1 ≤ 1 + r r'*(d - 1) := calc
     _ ≤ (p (1, 1, r')).1 := (mono r').monotone j'
     _ = _ := by simp[v']
@@ -108,10 +100,9 @@ variable {K : Set complexTwoSpace}
 lemma compression_of_radial_parametrization
  (k : IsCompact A) (j : IsCompact K) (v : K ⊆ A)
  (s : DiffeoOn f (Ioc 0 1 ×ˢ M))
- (h:∀z∈Ioc 0 1×ˢM, ∀ᶠ y in 𝓝 z, f y∈A↔y.1 ≤ 1∧y.2∈M)
- (b : f '' (Ioc 0 1 ×ˢ M) = A\K) :
+ (h : ∀ z ∈ Ioc 0 1 ×ˢ M, ∀ᶠ y in 𝓝 z, f y ∈ A ↔ y.1 ≤ 1 ∧ y.2 ∈ M)
+ (b : f '' (Ioc 0 1 ×ˢ M) = A \ K) :
    Compression A K := by
-
  refine ⟨k, j, v,?_⟩
  intro O W o w t i
  let D := Ioc (0 : ℝ) 1 ×ˢ M
@@ -130,7 +121,6 @@ lemma compression_of_radial_parametrization
        have p : 0<(g y).1 := z.1.1
        filter_upwards[h _ z, continuousAt_fst.eventually (lt_mem_nhds p)] with p b c
        exact b.trans ⟨fun j => ⟨⟨c, j.1⟩, j.2⟩, fun j => ⟨j.1.2, j.2⟩⟩
-
     have D': f '' _ ∈ 𝓝 y := u.rightInvOn_invFunOn e ▸
        (s.localDiffeoAt _ z).image_mem_nhds (inter_mem m d)
     filter_upwards[self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds D']
@@ -138,7 +128,6 @@ lemma compression_of_radial_parametrization
     change g (f p) ∈ a
     rw [show g (f p) = p from s.injOn.leftInvOn_invFunOn (j.mp h.1)]
     exact l
-
  obtain ⟨x, l, min⟩ := (k.diff w).exists_isMinOn n r.fst
  have g0 := u.mapsTo_invFunOn l
  obtain ⟨δ, d, e⟩ := exists_between (show 0 < (g x).1 from g0.1.1)
@@ -189,7 +178,6 @@ lemma exists_collarCompression : CollarCompression := by
  intro p
  have c : attachingCircle ⊆ collarFootprint := fun _ h =>
    GeometricTopology.TorusEmbedding.cap_in (TowerModel.collar_subset_cap h)
-
  have e : normalPolarMap '' Ioc 0 1 ×ˢ unitCylinder = collarFootprint \ attachingCircle := by
     refine Subset.antisymm ?_ ?_
     · rintro _ ⟨x, h, rfl⟩
@@ -206,7 +194,6 @@ lemma exists_collarCompression : CollarCompression := by
    (image_mono c)
    (diffeoOn_normalPolarMap.join b (mapsTo_iff_image_subset.mpr (e.le.trans sdiff_subset)))
    ?_ (by rw [image_comp, e, p.smooth_embedding.inj.image_sdiff_subset c]; rfl)
-
  intro z h
  have m : normalPolarMap z ∈ collarFootprint := (mem_collarFootprint_iff h.1.1).mpr ⟨h.1.2, h.2⟩
  filter_upwards [continuousAt_fst.eventually (lt_mem_nhds h.1.1),

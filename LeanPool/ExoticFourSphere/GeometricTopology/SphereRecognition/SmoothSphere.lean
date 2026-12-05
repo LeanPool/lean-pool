@@ -105,7 +105,7 @@ theorem homeomorphic_of_homotopy
       SphereExtensionProperty.of_homotopyEquiv _ v (fill_euclideanSphere (by decide)),
       SphereExtensionProperty.of_homotopyEquiv _ v (fill_euclideanSphere (by decide))⟩
 
-open AlgebraicTopology AlgebraicTopology.SingularChains in
+open ExoticFourSphere.AlgebraicTopology ExoticFourSphere.AlgebraicTopology.SingularChains in
 omit [IsManifold (𝓡 4) ∞ X] in
 theorem homotopy_of_H2 [SimplyConnectedSpace X] (h₂ : Subsingleton (Homology ℤ X 2)) :
     Nonempty (ContinuousMap.HomotopyEquiv X Yamabe.Sphere4) := by

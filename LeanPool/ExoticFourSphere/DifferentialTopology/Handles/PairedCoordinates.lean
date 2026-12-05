@@ -36,7 +36,7 @@ variable {δ r η θ s t : ℝ}
 /-- Sends `c` to `if c then halfInterval.upperEndpoint else`. -/
 def signedEndpoint : Bool → ℝ := fun c => if c then halfInterval.upperEndpoint else
   halfInterval.lowerEndpoint
-@[simp] lemma parameter_mem_interval (c) : signedEndpoint c ∈ Icc halfInterval.lowerEndpoint
+lemma parameter_mem_interval (c) : signedEndpoint c ∈ Icc halfInterval.lowerEndpoint
   halfInterval.upperEndpoint := by cases c <;>norm_num [signedEndpoint, halfInterval]
 
 lemma crossingArc_end (c) : crossingArc r η (signedEndpoint c) = toComplex (-r)

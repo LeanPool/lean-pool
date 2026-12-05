@@ -31,11 +31,10 @@ variable {U : Set complexTwoSpace}
 Every open neighborhood of the surface contains the thickened image for sufficiently small
 thickness.
 -/
-lemma eventually_neighborhood_subset (o:IsOpen U)(h:t.image⊆U):∀ᶠδ in 𝓝 0,
+lemma eventually_neighborhood_subset (o : IsOpen U) (h : t.image ⊆ U):∀ᶠδ in 𝓝 0,
   thickenedImage t δ ⊆ U:=by
  simp only [thickenedImage, image_subset_iff]
  change ∀ᶠδ in 𝓝 0,∀⦃x⦄, x∈unitNeighborhood t.sites → normalChart t δ x ∈ U
-
  apply (isCompact_unitNeighborhood t.sites).eventually_uniform_on_compact
  intro x d
  simp only [normalChart, comp_apply]
@@ -45,8 +44,9 @@ lemma eventually_neighborhood_subset (o:IsOpen U)(h:t.image⊆U):∀ᶠδ in �
  exact o.eventually_mem (h (mem_image_of_mem _ d.1))
 
 lemma eventually_mem_ambient (e : InwardBoundary t.attachingBoundary U)
-    (x:ℂ)(r:x∈unitCircleSet):∀ᶠv in 𝓝 (t.sites.planeInclusion x,(0:ℂ)), v.1∈t.sites.interior →
-      t.chart v∈ U:=by
+    (x : ℂ) (r : x ∈ unitCircleSet) :
+    ∀ᶠ v in 𝓝 (t.sites.planeInclusion x, (0 : ℂ)),
+      v.1 ∈ t.sites.interior → t.chart v ∈ U := by
  have h : (x, 0) ∈ attachingCircle := attachingCircle_iff.mpr ⟨mem_unitCircleSet.mp r, rfl⟩
  have j := t.sites.puncturedDisk_subset_chart (t.sites.unitCircle_subset_puncturedDisk r)
  have u := t.sites.diffeoOn_thickenedBase_attachingCircle.localDiffeoAt _ h
@@ -69,7 +69,6 @@ lemma eventually_fitsIn (o : IsOpen U) (e : InwardBoundary t.attachingBoundary U
  have q:∀ᶠδ in 𝓝 0,∀x∈unitNeighborhood t.sites, x.1∈t.sites.interior→ normalChart t δ x∈U:=by
    apply (isCompact_unitNeighborhood t.sites).eventually_uniform_on_compact
    intro x d
-
    have a:∀ᶠv in 𝓝 (x.1,(0:ℂ)), v.1∈t.sites.interior → t.chart v∈U:=by
      by_cases b : x.1 ∈ t.sites.boundary
      · obtain ⟨w, r, l⟩ := b
@@ -81,7 +80,6 @@ lemma eventually_fitsIn (o : IsOpen U) (e : InwardBoundary t.attachingBoundary U
          (o.eventually_mem k)).mono fun _ m _ => m
    exact (((cont_scaledNormalMap _).tendsto (_, x)).mono_right (by rw[uncurry_apply_pair,
      zero_scaledNormalMap])).eventually a
-
  filter_upwards [q] with δ j
  rintro p v _ ⟨⟨x, r, rfl⟩, a⟩
  exact (image_inlet v).le (mem_image_of_mem _ (show x ∈ _ from ⟨Classical.byContradiction fun n =>
@@ -92,7 +90,6 @@ lemma squareNorm_eq (z) :‖toComplex.symm z‖= max |Complex.re z| |Complex.im 
 lemma mem_square_iff {a v} (w : RegularChart t δ) (u : a ∈ t.sites.handles)
     (h : (a, v) ∈ chosenNeighborhood t) :
    t.chart (a, v) ∈ thickenedImage t δ ↔ |Complex.re v| ≤ δ ∧ |Complex.im v| ≤ δ := by
-
  rw[←max_le_iff,←squareNorm_eq v]
  constructor
  · rintro ⟨⟨c, z⟩, m, e⟩
@@ -102,7 +99,6 @@ lemma mem_square_iff {a v} (w : RegularChart t δ) (u : a ∈ t.sites.handles)
    rw[coefficient_eq_one _ u, interpolateSquare_end] at r
    rw [←r, map_smul, toComplex.symm_apply_apply, norm_smul_of_nonneg w.pos.le, nullFrameLoop_norm]
    exact (mul_le_of_le_one_right w.pos.le (mem_closedBall_zero_iff.mp m.2))
-
  intro d; refine ⟨(a, quarterTurn.symm (δ⁻¹ • toComplex.symm v)),
    ⟨Or.inr u, mem_closedBall_zero_iff.mpr ?_⟩, congrArg t.chart (Prod.ext rfl ?_)⟩
  · simp only [norm_inverse_rotation, norm_smul_of_nonneg (inv_pos.mpr w.pos).le]
@@ -139,11 +135,9 @@ lemma normalThickness_eq (x : complexTwoSpace) :
  |y.2.re|= |1-‖x.1‖| ∧ |y.2.im| ≤‖x.2‖ := by
  intro y
  change |(Handles.toComplex _ _).re|= _ ∧ |(Handles.toComplex _ _).im| ≤ _
-
  rw[toComplex_re, toComplex_im]
  constructor
- · cases i.2<;> simp[TorusFactor.signedDistance, rotateNormal]
-   rw [abs_sub_comm]
+ · cases i.2 <;> simp [TorusFactor.signedDistance, rotateNormal, abs_sub_comm]
  exact (Complex.abs_im_le_norm ..).trans_eq (wheel_norm ..)
 
 /-- The local tests for the thickened surface and cap at an outlet. -/
@@ -169,7 +163,6 @@ lemma regularOutlet_near_collar :
    t.outletRotation i) i.2 i.1.prop k)
  filter_upwards [c.fst (sites_neighborhood _ v), c ((isOpen_domain _).mem_nhds u)] with x g r
  obtain ⟨d, e⟩ := normalThickness_eq t i x
-
  constructor
  · intro δ w l
    change t.chart _ ∈ _ ↔ _
@@ -184,8 +177,8 @@ lemma regularOutlet_near_collar :
 lemma _root_.ExoticFourSphere.DifferentialTopology.Handles.tendsto_one_sub :
    Tendsto (fun d : ℝ => 1 - d) (𝓝[>] 0) (𝓝[<] 1) := by
  refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
- · simpa using (show Continuous (fun d : ℝ => 1 - d) by fun_prop).tendsto 0 |>.mono_left
-   (nhdsWithin_le_nhds (s := Ioi _))
+ · have continuity : Continuous (fun d : ℝ => 1 - d) := by fun_prop
+   simpa using (continuity.tendsto (0 : ℝ)).mono_left (nhdsWithin_le_nhds (s := Ioi 0))
  filter_upwards[self_mem_nhdsWithin] with d (h : 0 < d) using sub_lt_self _ h
 
 lemma regularOutlet_near_annulus:∀ᶠδ in 𝓝[>] 0,∀x∈zeroSlice
@@ -217,7 +210,6 @@ lemma eventually_outletCompatibility :∀ᶠδ in 𝓝[>] 0, OutletCompatibility
  · rintro _ ⟨x, u, rfl⟩
    exact (((h _ u).self_of_nhds).test w (n u)).mpr (abs_le.mpr ⟨by linarith[w.pos, u.1.2],
      by linarith[u.1.1]⟩)
-
  · intro x m
    have g := mem_trimmedDisk p (sub_le_self _ w.pos.le) m
    filter_upwards [
@@ -235,7 +227,6 @@ lemma eventually_outletCompatibility :∀ᶠδ in 𝓝[>] 0, OutletCompatibility
    calc
     δ<1 - s*‖y.1‖ ↔ s*‖y.1‖ < s*1 := by unfold s; constructor <;>intro d<;>linarith
     _ ↔ ‖y.1‖<1 := mul_lt_mul_iff_of_pos_left p
-
  rintro _ ⟨g, x, u, rfl⟩
  have e := ((h _ u).self_of_nhds).cap w (n u) g
  rw [abs_of_nonneg (sub_nonneg.mpr u.1.2)] at e
@@ -253,7 +244,6 @@ theorem separate_successor
  obtain ⟨e,pos,q',z,p,v,r⟩:=((show ∀ᶠe:ℝ in 𝓝[>] 0, 0 < e from self_mem_nhdsWithin).and
        ((regularOutlet_near_annulus t i).and l)).exists
  have w : t.image ⊆ z.supportᶜ := disjoint_right.mp ((k.mono_left (v.enters (sub_lt_self _ pos))))
-
  filter_upwards [eventually_regularChart t, l, (eventually_neighborhood_subset t
    z.compact_support.isClosed.isOpen_compl w).filter_mono nhdsWithin_le_nhds]
      with δ m d j
@@ -268,7 +258,7 @@ theorem separate_successor
 /-- Abbreviation for `t.image ∪ ⋃i, outletAnnulus t δ i`. -/
 abbrev surfaceWithCollars (t : FramedSurface) (δ) := t.image ∪ ⋃i, outletAnnulus t δ i
 
-lemma core_subset_neighborhood (r :∀ i, OutletCompatibility t δ i) :
+lemma core_subset_neighborhood (r : ∀ i, OutletCompatibility t δ i) :
     surfaceWithCollars t δ ⊆ thickenedImage t δ :=
    union_subset (surface_subset_neighborhood ..) (iUnion_subset fun i => (r i).annulusSubset)
 
@@ -276,7 +266,7 @@ variable {t} {p : TorusParametrization} {ρ : ℝ} {f : t.Outlet → TorusParame
   : ValidScales δ ρ}
 
 namespace StageChart
-variable (c : StageChart t p s f) (r :∀ i, OutletCompatibility t δ i)
+variable (c : StageChart t p s f) (r : ∀ i, OutletCompatibility t δ i)
 include c
 lemma edge_disjoint_surface : Disjoint (boundaryImage t s) t.image :=
  (no_image _ c.regularChart).mono_left (image_mono stageModel_sub)

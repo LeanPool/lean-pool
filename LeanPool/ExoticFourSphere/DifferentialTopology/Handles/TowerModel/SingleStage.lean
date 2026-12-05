@@ -29,7 +29,7 @@ open DifferentialTopology.Handles.Tower (attach Admissible)
 variable {m : StageType} {r : TowerStage m} {a : r.Outlet → Tower} {n : StageType}
 
 /-- A framed surface with no handles realizes any prescribed sequence of stages. -/
-lemma exists_single_stage (t : FramedSurface) (d : t.sites.sites =∅) (n : StageType)
+lemma exists_single_stage (t : FramedSurface) (d : t.sites.sites = ∅) (n : StageType)
     (l : List StageType) :
    ∃ x : Tower, x.HasLevels (n::l) ∧ x.HasLevels [n] ∧ x.Admissible ∧ x.attachingBoundary
      = t.attachingBoundary ∧
@@ -52,7 +52,7 @@ structure SuccessorAt (a : r.Outlet → Tower) (i : r.surface.Outlet) (x : Tower
      x.interiorSupport = (r.cap i.1).interiorImage
 
 lemma exists_successor (a : r.Outlet → Tower) (b : (attach r a).Admissible)
-    {l : List StageType} (h :∀ j, (a j).HasLevels (n::l))
+    {l : List StageType} (h : ∀ j, (a j).HasLevels (n::l))
     (i : r.surface.Outlet) :
     ∃ x : Tower, x.Admissible ∧ x.HasLevels (n::l) ∧ x.support ⊆ (attach r a).interiorSupport ∧
         SameBoundaryGerm x.attachingBoundary.chart (r.surface.outgoingBoundary i).chart ∧
@@ -64,7 +64,6 @@ lemma exists_successor (a : r.Outlet → Tower) (b : (attach r a).Admissible)
  obtain ⟨e, rfl⟩ := stage_and_factor_of_not_isFreeFactor d
  obtain ⟨x, u, v, k, w, y⟩ := exists_single_stage (r.cap p) (r.capsHaveNoSites e p.val p.prop) n l
  have z : x.interiorSupport = (r.cap p).interiorImage := by rw[Tower.interiorSupport, y, w]; rfl
-
  refine ⟨x, k, u, y ▸ (r.caps e p.prop).trans (Tower.stageInterior_subset a),
    w ▸ r.boundaryMatches e p,
        z ▸ (r.disjointFromSurface e _ p.prop).symm, fun g => (d g).elim, fun _ => ⟨⟨_, v⟩, y, z⟩⟩
@@ -96,7 +95,7 @@ variable {x : Tower} {l : List StageType}
 lemma not_leaf_of_nonempty_depth {l} (h : x.HasLevels (n::l)) :¬x.IsTerminal := by
  obtain ⟨_, _, rfl,-⟩ := Tower.exists_attachment_of_depth_cons h
  exact Tower.not_depth_nil_attach
-lemma isEmpty_outlets (h :∀ j, (a j).HasLevels (n::l)) (d : SingleLevel (attach r a)) :
+lemma isEmpty_outlets (h : ∀ j, (a j).HasLevels (n::l)) (d : SingleLevel (attach r a)) :
     IsEmpty r.Outlet :=
    ⟨fun i => not_leaf_of_nonempty_depth (h i) ((Tower.depth_attach.mp d.choose_spec).2 i)⟩
 
@@ -121,7 +120,7 @@ structure Successors (a : r.Outlet → Tower) (l : List StageType) (δ : ℝ) wh
   off i : Disjoint (thickenedImage r.surface δ) (trimmedTowers i).interiorSupport
 
 theorem exists_successors (a : r.Outlet → Tower) (b : (attach r a).Admissible)
-    (h :∀ j, (a j).HasLevels (n::l)) :
+    (h : ∀ j, (a j).HasLevels (n::l)) :
   ∀ᶠδ in 𝓝[>] 0,Nonempty (Successors a (n::l) δ):=by
  choose X O F I S U P using exists_successor a b h
  filter_upwards[eventually_regularChart r.surface, eventually_all.mpr fun i =>
@@ -178,10 +177,10 @@ lemma exists_restricted_child (i : r.Outlet) (h : CoreTower (k.trimmedTowers i.v
  exact sdiff_subset_sdiff_left z
 
 /-- The stage collars together with the supports of the retained child towers. -/
-abbrev retainedSkeleton {d} (h :∀ i, CoreTower (k.trimmedTowers i) d) :=
+abbrev retainedSkeleton {d} (h : ∀ i, CoreTower (k.trimmedTowers i) d) :=
   surfaceWithCollars r.surface δ ∪ ⋃i, (h i).tower.support
 
-lemma stage_subset_restored {d} (h :∀ i, CoreTower (k.trimmedTowers i) d) :
+lemma stage_subset_restored {d} (h : ∀ i, CoreTower (k.trimmedTowers i) d) :
     r.support ⊆ retainedSkeleton k h := by
  rintro w (x|⟨e, p, t, u⟩)
  · exact Or.inl (Or.inl x)
@@ -195,7 +194,7 @@ lemma stage_subset_restored {d} (h :∀ i, CoreTower (k.trimmedTowers i) d) :
 
 variable (q : Successors a (n::l) δ)
 
-theorem exists_supported_core (h :∀ i, CoreTower (q.trimmedTowers i) (v::d)) :
+theorem exists_supported_core (h : ∀ i, CoreTower (q.trimmedTowers i) (v::d)) :
    ∃ G : CoreTower (attach r a) (m::v::d),
       G.tower.support ⊆ retainedSkeleton q h := by
  choose j b u g y w t using fun i => q.exists_restricted_child i (h i.val)
@@ -207,7 +206,6 @@ theorem exists_supported_core (h :∀ i, CoreTower (q.trimmedTowers i) (v::d)) :
          union_subset_union .rfl (iUnion_mono w), fun p =>?_⟩,?_⟩
  · have i := isEmpty_outlets zs p
    exact union_subset subset_union_left (iUnion_subset fun v => (i.false v).elim)
-
  refine union_subset (q.stage_subset_restored h)
    (iUnion_subset fun i => ?_)
  rw [y i]
@@ -215,7 +213,7 @@ theorem exists_supported_core (h :∀ i, CoreTower (q.trimmedTowers i) (v::d)) :
    (fun _ t => Or.inr (mem_iUnion.mpr ⟨_, t⟩))
    (fun _ t => Or.inl (Or.inr (mem_iUnion.mpr ⟨_, t⟩)))
 
-theorem exists_single_stage_core (b : (attach r a).Admissible) (e : m =.uncapped) : ∃ G :
+theorem exists_single_stage_core (b : (attach r a).Admissible) (e : m = .uncapped) : ∃ G :
     CoreTower (attach r a) [m], G.tower.support ⊆ r.surface.image := by
  refine ⟨⟨Tower.singleStage r, Tower.singleStage_ok r, Tower.singleStage_hasLevels r,
    SameBoundaryGerm.refl,?_,?_⟩,?_⟩
@@ -224,9 +222,10 @@ theorem exists_single_stage_core (b : (attach r a).Admissible) (e : m =.uncapped
    rw[Tower.singleStage_W]
    have ⟨_, g⟩ := Tower.depth_attach.mp p.choose_spec
    refine union_subset .rfl (iUnion_subset fun i => ?_)
-   refine (show (a i).support ⊆ (a i).attachingBoundary.support by nth_rw 1
-     [Tower.eq_leaf_of_depth_nil (g i)]; exact .rfl).trans
-      ((b.entry_interiorSupport i).trans r.nostrict)
+   have support_subset : (a i).support ⊆ (a i).attachingBoundary.support := by
+     nth_rw 1 [Tower.eq_leaf_of_depth_nil (g i)]
+     exact .rfl
+   exact support_subset.trans ((b.entry_interiorSupport i).trans r.nostrict)
  change (Tower.singleStage r).support ⊆ _
  rw[Tower.singleStage_W, r.support_of_single_sheet (by simp[e])]
 

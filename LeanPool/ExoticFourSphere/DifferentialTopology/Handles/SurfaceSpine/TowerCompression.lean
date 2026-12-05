@@ -28,7 +28,7 @@ open DifferentialTopology.Handles.Tower (attach)
 variable {U K S : Set complexTwoSpace}
 lemma preconnected_union_of_meeting {α : Type} {w : Set α} {f : α → Set complexTwoSpace}
     (h : w.Finite)
-    (p : IsPreconnected K) (t :∀ i ∈ w, IsPreconnected (f i)) (c :∀ i ∈ w, (K ∩ f i).Nonempty) :
+    (p : IsPreconnected K) (t : ∀ i ∈ w, IsPreconnected (f i)) (c : ∀ i ∈ w, (K ∩ f i).Nonempty) :
      IsPreconnected (K ∪⋃i ∈ w, f i) := by
  induction w, h using Set.Finite.induction_on with
  | empty => simpa using p
@@ -87,7 +87,6 @@ lemma inessentialNeighborhood_ball (m : AgreesOnCollar p x.attachingBoundary.cha
       disjoint_iff_inter_eq_empty.mp l, empty_union,
       inter_eq_self_of_subset_right (boundary_subset_roots m)]
    exact x.attachingBoundary.isPreconnected_image
-
  let g : ℝ×complexTwoSpace → complexTwoSpace := fun z => scaleNormal (1 - z.1) z.2
  have u : MapsTo g (timeInterval ×ˢ TowerModel.collarFootprint) TowerModel.collarFootprint := by
     rintro ⟨t, y⟩ ⟨h, d, e⟩
@@ -133,9 +132,9 @@ variable {t : FramedSurface}
 /-- Relative compression of attached towers meeting only at the outgoing circles. -/
 lemma compressible_union_at_exits (leaf : SurfaceCompression)
    (J : t.Outlet → Set complexTwoSpace)
-   (h :∀ i, CompressibleRelativeTo (outgoingCircle t i) (J i))
-   (e :∀ i, t.image ∩ J i = outgoingCircle t i)
-   (x :∀ i j, i ≠ j → J i ∩ J j ⊆ t.image) :
+   (h : ∀ i, CompressibleRelativeTo (outgoingCircle t i) (J i))
+   (e : ∀ i, t.image ∩ J i = outgoingCircle t i)
+   (x : ∀ i j, i ≠ j → J i ∩ J j ⊆ t.image) :
       CompressibleRelativeTo t.attachingBoundary.support (t.image ∪⋃i, J i) := by
  intro M k f
  obtain ⟨S, b, d, a, v, w⟩ := leaf t M k f
@@ -156,7 +155,7 @@ lemma compressible_union_at_exits (leaf : SurfaceCompression)
    ⟨u.1, (e i).le ⟨w.contained (Or.inl u.1), u.2⟩⟩)
 
 lemma CompressibleRelativeTo.compressible_relative_image (leaf : SurfaceCompression)
-    (t : FramedSurface) (u : t.sites.sites =∅) :
+    (t : FramedSurface) (u : t.sites.sites = ∅) :
     CompressibleRelativeTo t.attachingBoundary.support t.image := by
  intro M q f
  obtain ⟨S, k, d, w, j, y⟩ := leaf t M q f
@@ -168,9 +167,9 @@ variable {m : StageType} {r : TowerStage m}
 -- following the same induction as for TowerStage.propagationPiece
 lemma CompressibleRelativeTo.compressible_iterated_union (leaf : SurfaceCompression)
     {C : r.Outlet → Set complexTwoSpace}
-    (c :∀ i, CompressibleRelativeTo (r.outletCircle i).support (C i) ∧
+    (c : ∀ i, CompressibleRelativeTo (r.outletCircle i).support (C i) ∧
       (r.outletCircle i).support ⊆ C i)
-    (j :∀ i, r.support ∩ C i ⊆ (r.outletCircle i).support)
+    (j : ∀ i, r.support ∩ C i ⊆ (r.outletCircle i).support)
     (d : Pairwise (fun i k => C i ∩ C k ⊆ r.support)) :
     CompressibleRelativeTo r.surface.attachingBoundary.support (r.support ∪⋃i, C i) := by
   classical
@@ -191,7 +190,6 @@ lemma CompressibleRelativeTo.compressible_iterated_union (leaf : SurfaceCompress
      refine Subset.antisymm (union_subset (r.body.trans subset_union_left) (iUnion_subset m')) ?_
      rintro x ((j|⟨e, p, u, k⟩)|t)
      · left; exact j
-
      · refine Or.inr (mem_iUnion.mpr ⟨(⟨p, u⟩, TorusFactor.first),?_⟩)
        have n :¬ IsFreeFactor m TorusFactor.first := by rw[e]; simp[IsFreeFactor]
        unfold Y; rw[dite_eq_right n]; exact k.1
@@ -208,7 +206,6 @@ lemma CompressibleRelativeTo.compressible_iterated_union (leaf : SurfaceCompress
       = (r.cap p).attachingBoundary.support from (r.boundaryMatches e p).framedCircle_image_eq.symm]
     exact ⟨CompressibleRelativeTo.compressible_relative_image leaf _ (r.capsHaveNoSites e _
       p.prop), FramedSurface.attachingBoundary_subset_image _⟩
-
   have s1 (i) : r.surface.image ∩ Y i = (r.surface.outgoingBoundary i).support := by
      refine Subset.antisymm ?_ (subset_inter ((r.surface.outgoingBoundary_subset_interior
        i).trans sdiff_subset) (s0 i).2)
@@ -223,7 +220,6 @@ lemma CompressibleRelativeTo.compressible_iterated_union (leaf : SurfaceCompress
   refine compressible_union_at_exits leaf Y (fun _ => (s0 _).1) s1 ?_
   have yC (i : r.Outlet) (k : r.surface.Outlet) (n : i.val ≠ k) : C i ∩ Y k ⊆ r.surface.image := by
      intro x q
-
      suffices v : x ∈ r.support from w _ (j i ⟨v, q.1⟩)
      unfold Y at q
      split at q

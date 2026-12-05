@@ -25,7 +25,7 @@ namespace DifferentialTopology.Handles.WhitneyDisk
 variable {M : Type}
  [TopologicalSpace M] [SmoothRetract M]
 
-variable [CompactSpace M][Nonempty M]
+variable [CompactSpace M] [Nonempty M]
 variable {I N : Type} [Finite I] [DecidableEq I] [Finite N]
   {l p : FramedTwoSpheres I M}
   {D : I → M → twoSphere}
@@ -33,20 +33,21 @@ variable {I N : Type} [Finite I] [DecidableEq I] [Finite N]
 
 omit [CompactSpace M] [Finite N] in
 lemma exists_sheetPair (a : AlgebraicallyDual l p D)
-    (w :∃ f : M → euclidean 4, DiffeoOn f (openExterior l))
+    (w : ∃ f : M → euclidean 4, DiffeoOn f (openExterior l))
     (v : FillsExteriorLoops l p) :∃ q, SheetPair (coreImages l) (coreImages p)
       (distinguishedPoints l x) q := by
-
  obtain ⟨h, t⟩ := w
  let r: euclidean 4≃L[ℝ] complexTwoSpace:=(LinearEquiv.ofFinrankEq _ _
       (by simp[complexTwoSpace, finrank_prod,
         Complex.finrank_real_complex])).toContinuousLinearEquiv
  let q := r ∘ h
- have d : DiffeoOn q (openExterior l) :=
-     t.join
-       (⟨fun z _ => LocalDiffeoAt.of_iso (by fun_prop) (by rw[differential_iso]; exact iso_iso
-         _), r.injective.injOn⟩ :
-        DiffeoOn ⇑r univ) (mapsTo_univ ..)
+ have coordinate_diffeo : DiffeoOn (⇑r) univ := by
+   refine ⟨?_, r.injective.injOn⟩
+   intro z _
+   refine LocalDiffeoAt.of_iso (by fun_prop) ?_
+   rw [differential_iso]
+   exact iso_iso _
+ have d : DiffeoOn q (openExterior l) := t.join coordinate_diffeo (mapsTo_univ ..)
  refine ⟨_, a.leftAdmissible.isCompact_coreImages.isClosed,
    a.rightAdmissible.isCompact_coreImages.isClosed, distinguishedIntersections_subset, d,
    inessential_iff_fill.mpr ?_⟩
@@ -61,9 +62,8 @@ lemma exists_sheetPair (a : AlgebraicallyDual l p D)
 
 omit [Nonempty M] [Finite N] [CompactSpace M] [Finite I] in
 lemma cancelingPair (a : AlgebraicallyDual l p D) (k : IntersectionPairing l p D f g x y)
-   {e:M≃ₜM}(c:SeparatesSheets (coreImages l) (coreImages p) (distinguishedPoints l x) e):
+   {e : M ≃ₜ M} (c : SeparatesSheets (coreImages l) (coreImages p) (distinguishedPoints l x) e) :
     GeometricCancellation (p := 2) (q := 2) l p e (x ∘ Sum.inl) (y ∘ Sum.inl) := by
-
  have j (i : I) : coreSphere l i (x (.inl i)) = coreSphere p i (y (.inl i)) :=
    k.intersection_eq (.inl i)
  have h(i:I) : ⇑e=ᶠ[𝓝 (coreSphere l i (x (.inl i)))] id:= c.1.filter_mono (nhds_le_nhdsSet ⟨i,rfl⟩)
@@ -77,14 +77,13 @@ lemma cancelingPair (a : AlgebraicallyDual l p D) (k : IntersectionPairing l p D
      apply e.injective
      rw [←m,←j,←q]
      exact (h n).eq_of_nhds.symm
-
  obtain rfl : r = n := a.rightAdmissible.coreIndex_eq d
  exact ⟨rfl, (a.leftAdmissible.core_embeddingOn r).injOn trivial trivial q.symm,
             (a.rightAdmissible.core_embeddingOn r).injOn trivial trivial d⟩
 
 omit [CompactSpace M] in
 theorem exists_whitney_neighborhoods (a : AlgebraicallyDual l p D)
-    (w :∃ f : M → euclidean 4, DiffeoOn f (openExterior l))
+    (w : ∃ f : M → euclidean 4, DiffeoOn f (openExterior l))
     (v : FillsExteriorLoops l p) (b : Orientation M planePair) :
     ∃ (N : Type) (_ : Finite N) (f g : N → I) (x y : intersectionIndex I N → twoSphere),
       IntersectionPairing l p D f g x y ∧

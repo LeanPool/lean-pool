@@ -23,7 +23,7 @@ open GeometricTopology.TorusEmbedding (TorusParametrization compactify
   isOpenEmbedding_compactify squareCoordinates)
 open scoped GeometricTopology.TorusSubdivision GeometricTopology.InvarianceOfDomain.Point OnePoint
 
-lemma straighten_collar (g:FramedCircle):∃ e:complexTwoSpace ≃ₜ complexTwoSpace,
+lemma straighten_collar (g : FramedCircle):∃ e:complexTwoSpace ≃ₜ complexTwoSpace,
   IsDiffeomorphism ⇑e ∧ SameBoundaryGerm (e ∘ g.chart) id:=by
  have p : EmbeddingOn circleInPlane univ := ⟨fun _ _ => (thickening_circleCollar _).immersionAt,
    inj_circleInPlane.injOn⟩
@@ -38,7 +38,6 @@ lemma straighten_collar (g:FramedCircle):∃ e:complexTwoSpace ≃ₜ complexTwo
  obtain ⟨m, b, d⟩ := exists_plane_isomorphism_of_sign (detSign (differential k.chart
    (circleInPlane 1)))
  let M:= (1:ℂ→L[ℝ] ℂ).prodMap m
-
  have n : M.IsInvertible := (iso_one ℂ).prodMap b
  have h : IsDiffeomorphism ⇑M := ⟨fun x => LocalDiffeoAt.of_iso (SmoothAt.lin _ _) (by
    rw[differential_lin]; exact n), n.bijective⟩

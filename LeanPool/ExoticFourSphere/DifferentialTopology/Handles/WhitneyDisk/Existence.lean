@@ -24,7 +24,8 @@ variable {X Y E F : Type}
  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 lemma orientationSign_rebase {f : X → Y} {x : X}
- (u:Orientation X E)(v:Orientation Y E){A:F→L[ℝ] E}(i:A.IsInvertible)(p:LocalDiffeoAt f x) :
+ (u : Orientation X E) (v : Orientation Y E) {A : F →L[ℝ] E} (i : A.IsInvertible)
+ (p : LocalDiffeoAt f x) :
  orientationSign (u.rebase i) (v.rebase i) f x = orientationSign u v f x := by
  obtain ⟨B, L, t⟩ := (u.rebase i).exists_frame x
  rw [orientationSign_eq _ _ p t, orientationSign_eq u v p (t.rebase i.inverse)]
@@ -52,7 +53,7 @@ variable {I N : Type} [Finite I] [DecidableEq I]
 include m k
 omit [CompactSpace M] [Finite I] in
 lemma exists_crossing_coordinates (U : DisjointCharts f x F) (V : DisjointCharts g y G)
-  {L:complexTwoSpace→L[ℝ] planePair}(i:L.IsInvertible)
+  {L : complexTwoSpace →L[ℝ] planePair} (i : L.IsInvertible)
   (n : N) (s : Bool) :
   let P := Prod.map (F n) (G n)
   let z := (signedEndpoint s, signedEndpoint s)
@@ -62,14 +63,12 @@ lemma exists_crossing_coordinates (U : DisjointCharts f x F) (V : DisjointCharts
       orientationSign standardOrientation (b.rebase i) q z =
         orientationSign standardOrientation (productOrientation.rebase i) P z
           * (attachmentSign b l (f n) * intersectionSign (I := I) (.inr (n, s))) := by
-
   intro P z
   obtain ⟨H, a, u, v, w⟩ := m.local_orientation_formula k b (.inr (n, s))
   have d : LocalDiffeoAt P z :=
      ((U.diffeoOn n).localDiffeoAt z.1 trivial).prodMap ((V.diffeoOn n).localDiffeoAt z.2 trivial)
   have e : P z = (x (.inr (n, s)), y (.inr (n, s))) :=
      Prod.ext (U.endpoints n s) (V.endpoints n s)
-
   have A : LocalDiffeoAt H (P z) := by rw [e]; exact a
   refine ⟨H ∘ P, d.join A, fun t =>?_, fun t =>?_,?_⟩
   · change H (_, G n (signedEndpoint s)) = _
@@ -86,7 +85,6 @@ omit [CompactSpace M] [Finite I] [Finite N] in
 lemma boundaryFraming_of_placement (U : DisjointCharts f x F) (V : DisjointCharts g y G)
     (n : N) :
     ∃ j, BoundaryFraming (embeddedArcs l f F n) (embeddedArcs p g G n) j := by
-
  obtain ⟨⟨L, i⟩⟩ := nonempty_invertible_map
  choose q a d e u using exists_crossing_coordinates m k b U V (show L.IsInvertible from i) n
  obtain ⟨_, z⟩ := U.exists_arc_thickening m.leftAdmissible n; obtain ⟨_, t⟩ :=
@@ -102,11 +100,11 @@ lemma boundaryFraming_of_placement (U : DisjointCharts f x F) (V : DisjointChart
  simp [intersectionSign]
 
 /-- Abbreviation for `distinguishedIntersections l (x ∘ Sum.inl)`. -/
-abbrev distinguishedPoints {I M N : Type}[TopologicalSpace M][SmoothRetract M]
+abbrev distinguishedPoints {I M N : Type} [TopologicalSpace M]
     (l : FramedTwoSpheres I M) (x : intersectionIndex I N → twoSphere) :=
       distinguishedIntersections l (x ∘ Sum.inl)
 
-omit m b [Finite N] [DecidableEq I] [Finite I] [CompactSpace M] in
+omit m b [Finite N] [DecidableEq I] [Finite I] [CompactSpace M] [SmoothRetract M] in
 lemma distinguishedPoints_eq : distinguishedPoints l x = distinguishedPoints p y := by
  unfold distinguishedPoints distinguishedIntersections
  rw [show (fun i => coreSphere l i ((x ∘ Sum.inl) i)) = (fun i =>
@@ -124,7 +122,6 @@ lemma exists_whitneyNeighborhood :∃ J : N → complexTwoSpace → M, WhitneyNe
  choose J a using boundaryFraming_of_placement m k b U V
  have h : coreImages l ∩ coreImages p ⊆ range (intersectionPoint l f x)
    := by rw[s]; exact k.exhaustive
-
  refine ⟨_, whitneyNeighborhood_of_arcs a m.leftAdmissible.isCompact_coreImages.isClosed
    m.rightAdmissible.isCompact_coreImages.isClosed (distinguishedIntersections_closed _ _)
     (U.family_of_embeddedArcs m.leftAdmissible h Subset.rfl)

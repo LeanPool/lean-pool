@@ -19,15 +19,15 @@ namespace DifferentialTopology.Handles.SurfaceSpine
 open GeometricTopology.EmbeddedArc GeometricTopology.SmoothEmbedding
 open scoped ContDiff unitInterval
 
-variable {X : Type}[TopologicalSpace X][SmoothRetract X]
+variable {X : Type} [TopologicalSpace X] [SmoothRetract X]
   {f : ℝ → X} {T : Set ℝ} {A : Set X}
 
 /-- The locally immersed into condition `∃g, ImmersionAt g x∧g x∈A ∧ f=ᶠ[𝓝[≠] x]g`. -/
 def LocallyImmersedInto (f : ℝ → X) (A : Set X) (x : ℝ) : Prop :=
    ∃g, ImmersionAt g x∧g x∈A ∧ f=ᶠ[𝓝[≠] x]g
 
-lemma adjust_immersion_on (j : T.Finite) (p :∀ x, x ∉ T → ImmersionAt f x)
-   (w :∀ x ∈ T, LocallyImmersedInto f A x) :
+lemma adjust_immersion_on (j : T.Finite) (p : ∀ x, x ∉ T → ImmersionAt f x)
+   (w : ∀ x ∈ T, LocallyImmersedInto f A x) :
    ∃ g, (∀ x, ImmersionAt g x) ∧ MapsTo g T A ∧ EqOn g f Tᶜ := by
  classical
  let g (x) := if h : x ∈ T then (w x h).choose x else f x
@@ -64,18 +64,15 @@ variable (C : HandleSites) {x : unitCircle} {t : ℝ} {p : ScaledDisk}
 
 lemma approaches_axes_at_center (d : p ∈ C.sites) (h : p.center = ray x t) :
  LocallyImmersedInto (C.extendedPlaneChart ∘ ray x) C.axisCircles t := by
-
  let y := p.radius⁻¹ • x.val
  have n : y ≠ 0 := smul_ne_zero (inv_ne_zero p.radius_pos.ne') (unitSphere.ne x)
  have e (u) : ray x u = p.parametrize ((u - t) • y) := by
     rw[ScaledDisk.parametrize, h, ray, smul_comm p.radius, smul_inv_smul₀ p.radius_pos.ne']
     rw[sub_smul, ray]; abel
-
  obtain ⟨g, q, r, m⟩ := extends_torusParam_radially (inversion_ne_zero n)
  have a := q.join
     ((C.diffeoOn_torusInclusion d).embeddingOn.immersionAt _ (puncturedTorus_subset_chart
       (axes_subset_puncturedTorus r)))
-
  let f (w : ℝ) := w - t
  have v : f t = 0 := sub_self _
  have u : ImmersionAt f t :=
@@ -83,12 +80,10 @@ lemma approaches_axes_at_center (d : p ∈ C.sites) (h : p.center = ray x t) :
       ⟨by unfold f; fun_prop, by fun_prop, Eventually.of_forall fun z => sub_add_cancel ..⟩
  refine ⟨_, u.join (v ▸ a :
     ImmersionAt (C.torusInclusion p ∘ g) (f t)), ?_,?_⟩
-
  · simp only[comp_apply, v]
    exact mem_iUnion₂.mpr ⟨_, d, _, r, rfl⟩
  rw [eventuallyEq_nhdsWithin_iff]
  have g': ContinuousAt f t := by unfold f; fun_prop
-
  have h': ContinuousAt (fun r =>‖f r • y‖) t := by fun_prop
  filter_upwards[g'.eventually (v.symm ▸ m), h'.eventually (gt_mem_nhds (a :=
    _) (show ‖_‖<2 from by rw[v]; simp))]

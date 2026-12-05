@@ -24,14 +24,16 @@ variable {c : ℝ} {f g : ℝ → ℝ}
 /-- Piecewise at defined by `if x < c then f x else g x`. -/
 def piecewiseAt (c : ℝ) (f g : ℝ → ℝ) (x : ℝ) := if x < c then f x else g x
 
-lemma increasingAt_piecewise (a :∀ x, x ≤ c → DifferentialTopology.IncreasingAt f x)
-    (b :∀ x, c ≤ x → DifferentialTopology.IncreasingAt g x)
-    (e:f=ᶠ[𝓝 c]g)(x:ℝ):
+lemma increasingAt_piecewise (a : ∀ x, x ≤ c → DifferentialTopology.IncreasingAt f x)
+    (b : ∀ x, c ≤ x → DifferentialTopology.IncreasingAt g x)
+    (e : f =ᶠ[𝓝 c] g) (x : ℝ) :
     DifferentialTopology.IncreasingAt (piecewiseAt c f g) x := by
  rcases lt_trichotomy x c with h|h|h
  · exact (a x h.le).congrNear ((gt_mem_nhds h).mono fun _ q => ite_eq_left q)
- · exact (b x h.ge).congrNear ((h.symm ▸ e: f=ᶠ[𝓝 x]g).mono (fun _ q=>by unfold
-   piecewiseAt;split <;>simp_all))
+ · apply (b x h.ge).congrNear
+   filter_upwards [(h.symm ▸ e : f =ᶠ[𝓝 x] g)] with y equal
+   unfold piecewiseAt
+   split <;> simp_all
  exact (b x h.le).congrNear ((lt_mem_nhds h).mono fun _ q => ite_eq_right q.not_gt)
 
 /-- Affine profile defined by `1/2+ 1/64*x`. -/
@@ -47,14 +49,15 @@ def lowerTail (x : ℝ) := -x⁻¹
 lemma increasingAt_sub_inv (a : ℝ) {x : ℝ} (n : x ≠ 0) : DifferentialTopology.IncreasingAt
     (fun t => a - t⁻¹) x := by
  refine ⟨by fun_prop,?_⟩
- simp[differentialProc]
+ simp only [differentialProc, one_div, sub_neg_eq_add, zero_add, inv_pos]
  positivity
 
 lemma increasingAt_upperTail {x : ℝ} (n : x ≠ 0) :
     DifferentialTopology.IncreasingAt upperTail x := increasingAt_sub_inv 1 n
 lemma increasingAt_lowerTail {x : ℝ} (n : x ≠ 0) :
-    DifferentialTopology.IncreasingAt lowerTail x := by change DifferentialTopology.IncreasingAt
-      (fun t => -t⁻¹) _; simpa using increasingAt_sub_inv 0 n
+    DifferentialTopology.IncreasingAt lowerTail x := by
+  change DifferentialTopology.IncreasingAt (fun t => -t⁻¹) x
+  simpa using increasingAt_sub_inv 0 n
 
 /--
 Data for increasing profile consisting of `profile`, `increasingAt`, `upperTail`, `central`,
@@ -85,7 +88,6 @@ instance : Nonempty IncreasingProfile := by
     filter_upwards[q, lt_mem_nhds (by norm_num : (-8 : ℝ)< -3)] with _ d y
     simp[g, piecewiseAt, d, y.not_gt]
  have e := increasingAt_piecewise (fun _ _ => a _) (fun _ _ => increasingAt_affineProfile _) c
-
  have h:piecewiseAt (-3) g affineProfile =ᶠ[𝓝 3] l:=by
     filter_upwards[m, lt_mem_nhds (by norm_num : (-3 : ℝ)<3), gt_mem_nhds (by norm_num : (3
       : ℝ)<8)] with _ d y z
@@ -97,8 +99,10 @@ instance : Nonempty IncreasingProfile := by
    simp[piecewiseAt, (by linarith[(abs_le.mp d).2] : x < 3),
       not_lt.mpr (by linarith[(abs_le.mp d).1] :-3 ≤ x)]
  intro x d
- simp[piecewiseAt, (by linarith : x < 3), (by linarith : x < -3)]
- intro j; rw [le_antisymm d j, w.eq_of_nhds]
+ simp only [piecewiseAt, ite_eq_left (by linarith : x < 3), ite_eq_left (by linarith : x < -3)]
+ split
+ · rfl
+ · next outside => rw [le_antisymm d (le_of_not_gt outside), w.eq_of_nhds]
 
 /-- Abbreviation for `(Classical.arbitrary IncreasingProfile).profile`. -/
 abbrev chosenProfile := (Classical.arbitrary IncreasingProfile).profile
@@ -127,11 +131,10 @@ lemma profile_surjOn_Ioo {y : ℝ} (d : y ∈ Ioo (0 : ℝ) 1) :∃ t, chosenPro
  have z : 0 < x := by linarith[h.1]
  refine intermediate_value_univ (-x) x (continuous_iff_continuousAt.mpr fun _ =>
      (localDiffeoAt_profile _).smoothAt.continuousAt) ?_
-
  rw [profile_eq_lowerTail _ (by linarith[h.1]), profile_eq_upperTail _ h.1.le, upperTail,
    lowerTail, inv_neg, neg_neg]
- exact ⟨((inv_lt_comm₀ z d.1).mpr h.2.1).le, by linarith[(inv_lt_comm₀ z (sub_pos.mpr d.2)).mpr
-   h.2.2]⟩
+ have upper_bound := (inv_lt_comm₀ z (sub_pos.mpr d.2)).mpr h.2.2
+ exact ⟨((inv_lt_comm₀ z d.1).mpr h.2.1).le, by linarith⟩
 
 /-- Sends `z : ℂ` to `(circleParam (chosenProfile z.re), circleParam (chosenProfile z.im))`. -/
 def torusParam := fun z : ℂ => (circleParam (chosenProfile z.re), circleParam (chosenProfile z.im))
@@ -157,17 +160,19 @@ lemma exists_torusParam_off_axes {t : twoTorus} (n : t ∉ axes) :∃ z, torusPa
   obtain ⟨y, f⟩ := profile_surjOn_Ioo (by simpa using argumentLift_gt (a := 0) (by simpa using q))
   exact ⟨⟨x, y⟩, Prod.ext (by simp [torusParam, e]) (by simp [torusParam, f])⟩
 
-lemma torusParam_on_disk {x} (m :‖x‖ ≤ 2) : torusParam x = diskInTorus x := by
+lemma torusParam_on_disk {x} (m : ‖x‖ ≤ 2) : torusParam x = diskInTorus x := by
   simp [torusParam, show chosenProfile x.re = affineProfile x.re from
       (Classical.arbitrary IncreasingProfile).central _ ((Complex.abs_re_le_norm x).trans m),
       show chosenProfile x.im = affineProfile x.im from
       (Classical.arbitrary IncreasingProfile).central _ ((Complex.abs_im_le_norm x).trans m),
       affineProfile, diskInTorus, DifferentialTopology.Handles.torusParam, ScaledDisk.parametrize]
 
-lemma circleParam_profile_eventually {x:ℝ}(n:x≠0): ∀ᶠt in 𝓝 (0:ℝ),
+lemma circleParam_profile_eventually {x : ℝ} (n : x ≠ 0) : ∀ᶠt in 𝓝 (0:ℝ),
     t ≠ 0 → circleParam (chosenProfile (t⁻¹*x)) = circleParam (t*(-x⁻¹)) := by
- filter_upwards [continuous_abs.continuousAt.eventually (gt_mem_nhds
-      (show |(0 : ℝ)| < |x|/8 by simp; positivity))] with t q p
+ have positive : |(0 : ℝ)| < |x| / 8 := by
+   rw [abs_zero]
+   exact div_pos (abs_pos.mpr n) (by norm_num)
+ filter_upwards [continuous_abs.continuousAt.eventually (gt_mem_nhds positive)] with t q p
  have r : 8 ≤|t⁻¹*x| := by
     rw[abs_mul, abs_inv, mul_comm,←div_eq_mul_inv]
     exact (le_div_iff₀ (by positivity)).mpr (by linarith)

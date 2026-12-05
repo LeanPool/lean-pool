@@ -51,13 +51,13 @@ lemma axialCoordinate_eq (r x) : axialCoordinate r x = signedSigmoid
 @[fun_prop] lemma smoothAt_axialCoordinate (r x) : SmoothAt (axialCoordinate r) x := by
  exact (smoothAt_straightenedBoundary r x).thenComp (g := fun z => z.1.re) (by fun_prop)
 variable {r δ : ℝ}
-lemma lowerPole_in (v:0<δ):∀ᶠr in atTop,lowerPole∈lowerArc r δ:=by
+lemma lowerPole_in (v : 0 < δ):∀ᶠr in atTop,lowerPole∈lowerArc r δ:=by
  have a : Tendsto (fun r => Real.exp (-r)) atTop (𝓝 0) := Real.tendsto_exp_atBot.comp
    tendsto_neg_atTop_atBot
  have j : Tendsto (fun r => sigmoid (-r)) atTop (𝓝 0) := by
    simpa [sigmoid] using! a.div ((tendsto_const_nhds (x := (1 : ℝ))).add a) (by simp)
  filter_upwards [j.eventually (gt_mem_nhds v)] with r hr
- show straightenedBoundary r lowerPole ∈ ball 0 δ
+ change straightenedBoundary r lowerPole ∈ ball 0 δ
  rw[mem_ball_zero_iff, Prod.norm_def, straightenedBoundary_fst, straightenedBoundary_snd]
  simpa [lowerPole, v, abs_of_pos (sigmoid_mem_unitInterval _).1] using! (show max 0 (sigmoid
    (-r))<δ from max_lt v hr)
@@ -68,7 +68,7 @@ lemma realPart_eq_of_axialCoordinate_eq (p : 0 < r) {y : unitCircle}
     (h : axialCoordinate r x = axialCoordinate r y) : x.val.re = y.val.re := by
  exact mul_left_cancel₀ p.ne' (by
     rw [axialCoordinate_eq, axialCoordinate_eq] at h; simpa using congr_arg inverseSignedSigmoid h)
-lemma im_neg_on_lowerArc (p : 0 < r) (s : δ<1/4) (v : x ∈ lowerArc r δ) :
+lemma im_neg_on_lowerArc (p : 0 < r) (s : δ < 1 / 4) (v : x ∈ lowerArc r δ) :
     x.val.im < 0 := by
  have w := mem_ball_zero_iff.mp v
  rw [Prod.norm_def, straightenedBoundary_fst, straightenedBoundary_snd] at w
@@ -96,7 +96,8 @@ lemma axialCoordinate_injectiveOn_lowerArc {y : unitCircle} (a : x.val.im < 0) (
 
 /-- Lower semicircle defined by `radialDirection (toComplex u (-Real.sqrt (1 - u^2)))`. -/
 def lowerSemicircle (u : ℝ) := radialDirection (toComplex u (-Real.sqrt (1 - u^2)))
-@[fun_prop] lemma smoothAt_lowerSemicircle {u : ℝ} (h : u^2 < 1) : SmoothAt lowerSemicircle u := by
+@[fun_prop]
+lemma smoothAt_lowerSemicircle {u : ℝ} (h : u ^ 2 < 1) : SmoothAt lowerSemicircle u := by
  have : 0 < Real.sqrt (1 - u^2) := Real.sqrt_pos.mpr <|sub_pos.mpr h
  have n : toComplex u (-Real.sqrt (1 - u^2)) ≠ 0 := fun w =>
    this.ne (neg_eq_zero.mp (congr_arg Complex.im w)).symm
@@ -127,22 +128,22 @@ lemma axialCoordinate_lowerSemicircle (p : 0 < r) (w : x.val.im < 0) : LocalDiff
  filter_upwards [show ∀ᶠy:unitCircle in 𝓝 x,y.val.im < 0 from
     (Complex.continuous_im.comp continuous_subtype_val).continuousAt.eventually (gt_mem_nhds w)]
       with y t
- show lowerSemicircle _ = y
+ change lowerSemicircle _ = y
  rw[h, lowerSemicircle_at t]
 
-lemma lowerArc_diffeoOn (p : 0 < r) (s : δ<1/4) :
+lemma lowerArc_diffeoOn (p : 0 < r) (s : δ < 1 / 4) :
     DiffeoOn (axialCoordinate r) (lowerArc r δ) :=
  ⟨fun _ v => axialCoordinate_lowerSemicircle p (im_neg_on_lowerArc p s v),
    fun _ v _ w => axialCoordinate_injectiveOn_lowerArc (im_neg_on_lowerArc p s v)
      (im_neg_on_lowerArc p s w) p⟩
 
-lemma extend_rotation_from_lowerArc (p : 0<r) (d : 0<δ) (s : δ<1/4) (h : lowerPole ∈ lowerArc r δ) :
+lemma extend_rotation_from_lowerArc (p : 0 < r) (d : 0 < δ) (s : δ < 1 / 4)
+    (h : lowerPole ∈ lowerArc r δ) :
     ∃ V : Set unitCircle, IsOpen V ∧ V.Nonempty ∧
     ∀ F : unitCircle → unitCircle, (∀ x, SmoothAt F x) → EqOn F 1 Vᶜ →
      ∃ f : ℝ → unitCircle, SupportedRotation δ f ∧
         (∀ x ∈ lowerArc r δ, f (axialCoordinate r x) = F x) ∧
         (∀ x ∉ lowerArc r δ, F x = 1) := by
-
  classical
  have o : IsOpen (lowerArc r δ) := isOpen_ball.preimage (continuous_straightenedBoundary r)
  have z := lowerArc_diffeoOn p s
@@ -153,12 +154,10 @@ lemma extend_rotation_from_lowerArc (p : 0<r) (d : 0<δ) (s : δ<1/4) (h : lower
     ((e.continuousAt l).tendsto.abs.eventually (eventually_lt_nhds
        (show |e lowerPole|<δ/2 from by rw[g, abs_zero]; positivity))))
  refine ⟨interior K, isOpen_interior, ⟨_, mem_interior_iff_mem_nhds.mpr k⟩,?_⟩
-
  intro F b u
  let f (t : ℝ) := if t ∈ e.target then F (e.symm t) else (1 : unitCircle)
  have i (a : unitCircle) (w : a ∈ e.source) : f (e a) = F a := by
    simp [f, e.map_source w, e.left_inv w]
-
  have off (t) (w : t ∉ e '' K) : f t = 1 := by
    by_cases a : t ∈ e.target
    · rw[←e.right_inv a, i _ (e.map_target a)]

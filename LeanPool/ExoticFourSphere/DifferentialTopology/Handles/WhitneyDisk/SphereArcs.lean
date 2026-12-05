@@ -47,8 +47,9 @@ def sphericalArc (t : ℝ) : ℂ → twoSphere := sphereSplitting.stereographic 
 lemma sphericalArc_sep {t u} {x y} (a : x ∈ realSegment) (b : y ∈ realSegment)
     (l : sphericalArc t x = sphericalArc u y) : t = u ∧ x = y := by
  obtain h := sphereSplitting.stereographic_inj l
- have e := congr_arg Complex.im h
- simp [horizontalLine, (mem_realSegment.mp a).2, (mem_realSegment.mp b).2] at e
+ have positions_equal : t = u := by
+   simpa [horizontalLine, (mem_realSegment.mp a).2, (mem_realSegment.mp b).2] using
+     congrArg Complex.im h
  subst u
  exact ⟨rfl, add_right_cancel h⟩
 
@@ -79,14 +80,13 @@ structure DisjointCharts (g : N → I) (x : intersectionIndex I N → twoSphere)
  disjoint :∀ {z}, z ∈ realSegment →∀ {w}, w ∈ realSegment →∀ {n m}, g n = g m → F n z = F m w →
    n = m ∧ z = w
 
-variable [Finite N][Finite I]
+variable [Finite N] [Finite I]
 lemma exists_disjoint_charts {g : N → I} {x : intersectionIndex I N → twoSphere}
-    (v :∀ i, InjOn x {w|sphereIndex g w = i}) :
+    (v : ∀ i, InjOn x {w|sphereIndex g w = i}) :
    ∃ F, DisjointCharts g x F := by
  let r (n : N) : ℝ := ↑((Finite.equivFin N n).val)
  have c : Injective r := Nat.cast_injective.comp <| Fin.val_injective.comp (Finite.equivFin
    N).injective
-
  choose h a b using fun i => ambientIsotopy_finite (height_euclideanSphere 3) (by decide)
     isOpen_univ isPreconnected_twoSphere (Set.toFinite _)
     (mapsTo_univ _ _) (mapsTo_univ _ _) (pairedParameter_inj c _) (v i)
@@ -95,7 +95,6 @@ lemma exists_disjoint_charts {g : N → I} {x : intersectionIndex I N → twoSph
    ..)).join
        (⟨fun _ _ => (a _).localDiffeoAt _, (h (g n)).injective.injOn⟩ : DiffeoOn ⇑(h (g n)) univ)
        (mapsTo_univ ..)
-
  · exact fun n s => b _ (.inr (n, s)) rfl
  · intro n z
    rw [← b (g n) (.inl (g n)) rfl]
@@ -104,7 +103,8 @@ lemma exists_disjoint_charts {g : N → I} {x : intersectionIndex I N → twoSph
  rw [comp_apply, comp_apply, e] at t
  exact (sphericalArc_sep Z W <| (h _).injective t).imp (fun h => c h) id
 
-variable {M : Type}[TopologicalSpace M][SmoothRetract M][CompactSpace M] {l : FramedTwoSpheres I M}
+variable {M : Type} [TopologicalSpace M] [SmoothRetract M] [CompactSpace M]
+ {l : FramedTwoSpheres I M}
  {g : N → I} {x : intersectionIndex I N → twoSphere} {F : N → ℂ → twoSphere}
 
 /-- Sends `z` to `coreSphere l (sphereIndex g z) (x z)`. -/
@@ -164,11 +164,9 @@ lemma family_of_embeddedArcs {B D : Set M}
    (h : coreImages l ∩ B ⊆ range (intersectionPoint l g x))
    (d : D ⊆ distinguishedIntersections l (x ∘ Sum.inl)) :
   DisjointArcs (coreImages l) B D (embeddedArcs l g F) := by
-
   refine ⟨fun n => ⟨a.isEmbeddedArc m n, fun z i p =>?_, fun _ _ e =>
     a.not_distinguishedIntersections m _ _ (d e)⟩,
       fun {_} Z {_} W {_ _} e => a.arcs_jointly_injective m Z W e⟩
-
   obtain ⟨w, e⟩ := h ⟨(a.isEmbeddedArc m n z).1, p⟩
   rcases w with i|⟨k, s⟩
   · exact False.elim (a.not_distinguishedIntersections m _ _ ⟨i, e⟩)
@@ -180,8 +178,10 @@ lemma exists_arc_thickening (n) :∃ j : complexTwoSpace → M,∀ z ∈ realSeg
     (embeddedArcs l g F n) z := by
  let J:ℂ≃L[ℝ] euclidean 2 :=(linearIsometryOfDim (by
    simp[Complex.finrank_real_complex])).toContinuousLinearEquiv
- have q : LocalDiffeoAt J 0 := LocalDiffeoAt.of_iso (by fun_prop) (by rw[differential_iso];
-   exact iso_iso _)
+ have q : LocalDiffeoAt J 0 := by
+   refine LocalDiffeoAt.of_iso (by fun_prop) ?_
+   rw [differential_iso]
+   exact iso_iso _
  refine ⟨l (g n) ∘ Prod.map (F n) ⇑J, fun z h => ⟨?_,?_⟩⟩
  · refine ((a.diffeoOn n|>.localDiffeoAt z trivial).prodMap q).join ?_
    simp only [Prod.map, map_zero]

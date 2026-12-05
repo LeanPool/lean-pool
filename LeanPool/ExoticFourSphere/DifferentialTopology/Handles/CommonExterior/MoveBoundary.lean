@@ -26,7 +26,7 @@ open GeometricTopology.TorusEmbedding (TorusParametrization compactify
 open scoped GeometricTopology.TorusSubdivision GeometricTopology.InvarianceOfDomain.Point OnePoint
 open TowerModel
 
-lemma exists_thickening {Q:complexTwoSpace→Prop}(h:∀ᶠx in 𝓝ˢ attachingCircle,Q x):
+lemma exists_thickening {Q : complexTwoSpace → Prop} (h : ∀ᶠ x in 𝓝ˢ attachingCircle, Q x) :
     ∃ d : ℝ, 0 < d ∧∀ x ∈ closedAnnularBlock (1 - d) (1 + d) d, Q x := by
  obtain ⟨V, o, m, p⟩ := mem_nhdsSet_iff_exists.mp h
  obtain ⟨d, l, e⟩ := isCompact_attachingCircle.exists_cthickening_subset_open o m
@@ -65,7 +65,6 @@ lemma normalize_boundary
  obtain ⟨r, ⟨y, b, c, m⟩, l, q⟩ := ((a.trim n s).and (Ioo_mem_nhdsLT
       (show max (1 - d) 0 < 1 by simp [j]))).exists
  obtain ⟨f⟩ := exists_rescaling c.pos q j
-
  have k : closedAnnularBlock r (1 + d) d ⊆ closedAnnularBlock (1 - d) (1 + d) d := by
     intro z w; rw [closedAnnularBlock_iff] at w⊢; grind
  have r' : Disjoint y.interiorSupport (closedAnnularBlock r (1 + d) d) := by
@@ -88,10 +87,12 @@ lemma normalize_boundary
     rintro _ ⟨z, w, rfl⟩
     have p :‖(radialScaling r z).1‖= r := by
       rw[radialScaling_eq, norm_smul_of_nonneg c.pos.le, (attachingCircle_iff.mp w).1, mul_one]
-    have g : radialScaling r z ∈ closedAnnularBlock r (1 + d) d := by rw [closedAnnularBlock_iff,
-      p]; simp [radialScaling_eq, (attachingCircle_iff.mp w).2]; grind
+    have g : radialScaling r z ∈ closedAnnularBlock r (1 + d) d := by
+      have normal : (radialScaling r z).2 = 0 := by
+        simpa [radialScaling_eq] using (attachingCircle_iff.mp w).2
+      rw [closedAnnularBlock_iff, p, normal, norm_zero]
+      grind
     exact (u _ (k g)).1.mpr (p.trans_lt q)
-
  refine ⟨_, _, f, _, b.admissible_image f.ambientEquiv, Tower.hasLevels_map (m _ t) _,?_,
    ⟨f.radialHomeomorph.isOpenMap _ o,?_,?_,?_⟩⟩
  · rw[y.map_attachingBoundary]
@@ -122,7 +123,6 @@ lemma exists_filling_of_normalization
       (r _ (f.norm_fst.trans ((congrArg _ p.1).trans f.at_one)) (f.snd_eq_zero p.2))]
     with x q
    simp only [Homeomorph.trans_apply, q, id_eq, Homeomorph.symm_apply_apply]
-
  rw[diskMap, Homeomorph.trans_apply, Homeomorph.trans_apply]
  change u _ ∈ f.radialHomeomorph.symm ⁻¹' _
  rw [←Homeomorph.image_eq_preimage_symm]

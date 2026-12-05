@@ -23,10 +23,10 @@ variable {f : ℝ → unitCircle}
 The triangular differential is
 `(∀ w, (A w).1 = w.1) ∧ ∀ t, A (0, t) = normalRotation x (0, t)`.
 -/
-def TriangularDifferential (A:complexTwoSpace→L[ℝ]complexTwoSpace)(x:unitCircle):Prop:=
+def TriangularDifferential (A : complexTwoSpace →L[ℝ] complexTwoSpace) (x : unitCircle):Prop:=
  (∀ w, (A w).1 = w.1) ∧ ∀ t, A (0, t) = normalRotation x (0, t)
 
-lemma rotateNormal_triangularDifferential (z : complexTwoSpace) (h :∀ x, SmoothAt f x) :
+lemma rotateNormal_triangularDifferential (z : complexTwoSpace) (h : ∀ x, SmoothAt f x) :
     TriangularDifferential (differential (rotateNormal f) z) (f z.1.re) := by
  have k := (rotateNormal_localDiffeoAt h z).smoothAt
  constructor
@@ -50,7 +50,7 @@ lemma rotateNormal_triangularDifferential (z : complexTwoSpace) (h :∀ x, Smoot
  erw [ContinuousLinearMap.prod_apply, differential_lin]
  simp [differentialProc]
 
-variable {x:unitCircle}{A:complexTwoSpace→L[ℝ] complexTwoSpace}
+variable {x : unitCircle} {A : complexTwoSpace →L[ℝ] complexTwoSpace}
 lemma TriangularDifferential.triangular_interpolation (v : TriangularDifferential A x) (s : ℝ) :
     TriangularDifferential (A + s • (normalRotation x - A)) x :=
   ⟨fun w => by
@@ -71,14 +71,13 @@ lemma TriangularDifferential.framedCircle (v : TriangularDifferential A x) : A.I
 
 lemma homotopicTo_normalRotation
    {δ r : ℝ} {F : unitCircle → unitCircle}
-   (y :∀ x, straightenedBoundary r x ∈ rotationChartDomain δ)
+   (y : ∀ x, straightenedBoundary r x ∈ rotationChartDomain δ)
    (c : Continuous F)
    (h : SupportedRotation δ f)
-   (a :∀ x ∈ lowerArc r δ, f (axialCoordinate r x) = F x)
-   (e :∀ x ∉ lowerArc r δ, F x = 1) :
+   (a : ∀ x ∈ lowerArc r δ, f (axialCoordinate r x) = F x)
+   (e : ∀ x ∉ lowerArc r δ, F x = 1) :
    HomotopicOn (differential (localizedRotation δ f) ∘ straightenedBoundary r) (normalRotation ∘
      F) univ (isomorphismLocus _ _) := by
-
  have p : Continuous (normalRotation ∘ F) := by
     unfold normalRotation
     change Continuous (fun x => ContinuousLinearMap.prodMapL ℝ ℂ ℂ ℂ ℂ (1, planeRotation (F x)))
@@ -99,8 +98,11 @@ lemma homotopicTo_normalRotation
    from m)),←a _ m]
    exact rotateNormal_triangularDifferential _ h.1
  erw [differential_congrNear (rotation_eq_id_near_exterior h (y _) m), e _ m]
- exact ⟨fun _ => by simp[differentialProc]; erw [tangentProjection_eq_id]; rfl,
-     fun _ => by simp[differentialProc, normalRotation]; erw[tangentProjection_eq_id]; rfl⟩
+ constructor
+ · intro w
+   simp [differentialProc, tangentProjection_apply_vector]
+ · intro t
+   simp [differentialProc, normalRotation, tangentProjection_apply_vector]
 
 end DifferentialTopology.Handles.WhitneyDisk
 

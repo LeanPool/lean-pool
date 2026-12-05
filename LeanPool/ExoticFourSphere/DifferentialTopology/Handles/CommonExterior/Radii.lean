@@ -39,7 +39,6 @@ structure RadialChange (r d : ℝ) where
 
 lemma exists_rescaling (p : 0 < r) (q : r < 1) (u : 0 < d) :
     Nonempty (RadialChange r d) := by
-
  obtain ⟨a, b, e⟩ := isAmbientIsotopyEnd_point isPreconnected_Ioi
    ((isOpen_Ioi (a := (1 : ℝ))).mem_nhdsSet.mpr Subset.rfl)
    (mem_Ioi.mpr (one_lt_inv₀ p |>.mpr q))
@@ -51,14 +50,12 @@ lemma exists_rescaling (p : 0 < r) (q : r < 1) (u : 0 < d) :
    (mem_Ioi.mpr (show (2 : ℝ)<4 by norm_num))
  let g := a.trans c
  have l : IsAmbientIsotopyEnd g (Ioi 1) := b.trans (m.weaken (Ioi_subset_Ioi (by norm_num)))
-
  let k:ℝ≃ₜℝ:=(ContinuousLinearEquiv.smulLeft (R₁:=ℝ)
     (Units.mk0 r⁻¹ (inv_ne_zero p.ne'))).toHomeomorph
  have j(x)(v:k x ≤ 1):⇑(k.trans g)=ᶠ[𝓝 x] k:=
     (l.germ.filter_mono <| nhds_le_nhdsSet (show k x ∈ (Ioi (1 : ℝ))ᶜ from not_lt.mpr
       v)).comp_tendsto
         (k.continuous.tendsto x)
-
  exact ⟨{
     homeomorph := k.trans g
     increasingAt := fun x => (DifferentialTopology.IncreasingAt.scale (inv_pos.mpr p) x).join
@@ -98,12 +95,14 @@ lemma smooth : IsDiffeomorphism
  refine IsDiffeomorphism.prodMap (f.radialProfile.diffeo fun p u => ⟨_,
    (f.strictMono.le_iff_le.mp (show f.homeomorph 0 ≤ f.homeomorph (f.homeomorph.symm p) by
         rw[f.map_zero, f.homeomorph.apply_symm_apply]; exact u)),
-      (f.homeomorph.apply_symm_apply p).ge⟩)
-      (⟨fun z=>show LocalDiffeoAt ⇑(inverseScale d • (1:ℂ→L[ℝ] ℂ)) z from LocalDiffeoAt.of_iso
-        (SmoothAt.lin (inverseScale d • (1:ℂ→L[ℝ] ℂ)) z) (by rw[differential_lin]; exact
-        iso_smul (iso_one _) (verticalScale_pos f.width_pos).ne'),
-      (ContinuousLinearEquiv.smulLeft (R₁ := ℝ) (M₁ := ℂ)
-         (Units.mk0 _ (verticalScale_pos f.width_pos).ne')).bijective⟩)
+      (f.homeomorph.apply_symm_apply p).ge⟩) ?_
+ refine ⟨?_, (ContinuousLinearEquiv.smulLeft (R₁ := ℝ) (M₁ := ℂ)
+   (Units.mk0 _ (verticalScale_pos f.width_pos).ne')).bijective⟩
+ intro z
+ change LocalDiffeoAt (⇑(inverseScale d • (1 : ℂ →L[ℝ] ℂ))) z
+ refine LocalDiffeoAt.of_iso (SmoothAt.lin (inverseScale d • (1 : ℂ →L[ℝ] ℂ)) z) ?_
+ rw [differential_lin]
+ exact iso_smul (iso_one _) (verticalScale_pos f.width_pos).ne'
 
 /-- Radial homeomorph defined by `f.smooth.toHomeomorph`. -/
 def radialHomeomorph := f.smooth.toHomeomorph

@@ -62,7 +62,6 @@ lemma preserves_incidence {x} (h : x ∈ U) :
   by_cases j : straightenParabola x ∈ ball 0 δ
   · have r := a.avoids_upperSheet (rotateNormal f (straightenParabola x))
       (mem_closedBall_zero_iff.mpr ((rotateNormal_norm ..).trans_le (mem_ball_zero_iff.mp j).le))
-
     simp only [changeFraming, comp_apply, (localizedRotation_at f j).eq_of_nhds]
     refine ⟨r.1, iff_of_false r.2 (a.onUpperSheet_in <| ball_subset_closedBall j),?_⟩
     rw [onLowerSheet_iff, onLowerSheet_iff, straightenParabola_restoreParabola]
@@ -75,9 +74,11 @@ lemma fixed_on_upperArc {x} (e : OnUpperSheet x) : changeFraming δ f x = x := b
     a.onUpperSheet_in (ball_subset_closedBall j) e]
 
 omit a in lemma diffeoOn (z : SupportedRotation δ f) : DiffeoOn (changeFraming δ f)
-  (rotationDomain U δ) :=
-  ((diffeoOn_straightenParabola _).join (diffeoOn_localizedRotation z) (fun _ x =>
-    x.2)).join (diffeoOn_restoreParabola univ) (fun _ _ => trivial)
+    (rotationDomain U δ) := by
+  have maps : MapsTo straightenParabola (rotationDomain U δ) (rotationChartDomain δ) :=
+    fun _ membership => membership.2
+  exact ((diffeoOn_straightenParabola _).join (diffeoOn_localizedRotation z) maps).join
+    (diffeoOn_restoreParabola univ) (fun _ _ => trivial)
 lemma mapsTo_initialDomain : MapsTo (changeFraming δ f) (rotationDomain U δ) U :=
  fun _ x => (a.preserves_incidence x.1).1
 
@@ -87,8 +88,8 @@ def lowerNeighborhood (U : Set complexTwoSpace) := restoreParabola ⁻¹' (U\ {x
 lemma rotation_homotopic_on_lowerNeighborhood
     (z : SupportedRotation δ f) {c : unitCircle → complexTwoSpace}
     (h : Continuous c)
-    (y :∀ x, c x ∈ rotationChartDomain δ)
-    (w :∀ x, c x ∈ lowerNeighborhood U) :
+    (y : ∀ x, c x ∈ rotationChartDomain δ)
+    (w : ∀ x, c x ∈ lowerNeighborhood U) :
     HomotopicOn (localizedRotation δ f ∘ c) c univ (lowerNeighborhood U) := by
   apply HomotopicOn.linspace ((diffeoOn_localizedRotation z).cont.comp h.continuousOn (fun x _
     => y x)) h.continuousOn
@@ -105,14 +106,12 @@ lemma rotation_homotopic_on_lowerNeighborhood
 variable {N : Type} {J : N → complexTwoSpace → M} {A B D : Set M}
 
 lemma sheetNeighborhood_changeFraming
-   (t : SheetNeighborhood A B D J U) (p :∀ i, DiffeoOn (J i) U)
-   (F : N → ℝ → unitCircle) (v :∀ i, SupportedRotation δ (F i)) :
+   (t : SheetNeighborhood A B D J U) (p : ∀ i, DiffeoOn (J i) U)
+   (F : N → ℝ → unitCircle) (v : ∀ i, SupportedRotation δ (F i)) :
    let H := fun i => J i ∘ changeFraming δ (F i)
    SheetNeighborhood A B D H (rotationDomain U δ) ∧∀ i, DiffeoOn (H i) (rotationDomain U δ) := by
-
  have s (i) : DiffeoOn (J i ∘ changeFraming δ (F i)) (rotationDomain U δ) :=
     (diffeoOn (v i)).join (p i) a.mapsTo_initialDomain
-
  have b (i) : (J i ∘ changeFraming δ (F i)) '' rotationDomain U δ ⊆ J i '' U := by
     rw [image_comp]; exact image_mono <|image_subset_iff.mpr a.mapsTo_initialDomain
  refine ⟨⟨fun i => (s i).homeoOn, fun i => mem_of_superset

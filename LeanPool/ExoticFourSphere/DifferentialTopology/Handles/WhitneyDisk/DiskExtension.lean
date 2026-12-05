@@ -31,7 +31,7 @@ variable (h : FramedNeighborhood A B D q J r U)
 include h
 
 lemma agrees_on_disk [Nonempty M]
-    {i:N}{d:complexTwoSpace≃ₜcomplexTwoSpace}
+    {i : N} {d : complexTwoSpace ≃ₜ complexTwoSpace}
     (c : SameBoundaryGerm d (h.boundaryCircle i).chart)
     (v : MapsTo (diskMap d) (ball 0 1) (exteriorImage A B q)) :
     ∃H:complexTwoSpace→M, H=ᶠ[𝓝ˢ (truncatedBigon r)] J i ∧ ∀z∈closedUnitDisk,
@@ -48,9 +48,8 @@ lemma agrees_on_disk [Nonempty M]
       <| ((inverseGerms_scaledDiskChart h.radius_pos y).smoothAt.continuousAt.eventually <|
           (isOpen_modelExterior h.openDomain).eventually_mem (h.collar_subset_modelExterior
             (h.mapsTo_collar f))))) ?_
-
     rintro _ ⟨z, ⟨u, t⟩, rfl⟩
-    show e.symm (d (inverseDiskChart r _)) = _
+    change e.symm (d (inverseDiskChart r _)) = _
     change d z = q (J i (scaledDiskChart r z)) at u
     rw [inverseDiskChart_scaledDiskChart h.radius_pos, u,←l, e.left_inv (a.symm ▸
       h.mapsTo_commonExterior i t)]
@@ -67,7 +66,6 @@ lemma agrees_on_disk [Nonempty M]
   have n := h.radius_pos
   have r' : H=ᶠ[𝓝 (scaledDiskChart r (z,0))] g:=
     R.filter_mono <| nhds_le_nhdsSet <| mem_image_of_mem _ ⟨m, rfl⟩
-
   have m : d (z, 0) ∈ e.target := b.symm ▸ u
   refine ⟨((inverseGerms_scaledDiskChart n (z, 0)).flip.localDiffeoAt.localHomeoAt.join
       (g := e.symm ∘ d) ?_).congrNear r',?_⟩
@@ -88,7 +86,7 @@ omit h in lemma mem_collar_or_inner_disk (p : 0 < r) {x} (u : x ∈ inFirstPlane
  · exact .inl (scaledDiskChart_side p (attachingCircle_iff.mpr ⟨e, rfl⟩))
  exact .inr ⟨z, mem_ball_zero_iff.mpr e, rfl⟩
 
-variable [Finite N][Nonempty M]
+variable [Finite N] [Nonempty M]
 lemma extend_sheetNeighborhood (b : TowerDiskFilling) : ∃ H :
     N → complexTwoSpace → M, SheetNeighborhood A B D H (inFirstPlane closedBigon) := by
  obtain ⟨d, a, L⟩ := h.ambientTowerDomain.exists_disk_fillings b
@@ -98,7 +96,6 @@ lemma extend_sheetNeighborhood (b : TowerDiskFilling) : ∃ H :
  have u (i) (x) (t : x ∈ inFirstPlane closedBigon) :
     LocalHomeoAt (H i) x ∧ ∀ᶠy in 𝓝 x,CompatibleCharts A B D (H i) y:= by
    rcases mem_collar_or_inner_disk h.radius_pos t with j|⟨z, b, rfl⟩
-
    · have v := (m i).filter_mono (nhds_le_nhdsSet j)
      refine ⟨((h.compatible.homeoOn i).localHomeoAt x (h.containsCollar j)).congrNear v,?_⟩
      filter_upwards[v, h.openDomain.eventually_mem (h.containsCollar j)] with y b u
@@ -119,7 +116,6 @@ lemma extend_sheetNeighborhood (b : TowerDiskFilling) : ∃ H :
     intro r'
     exact ((a j).2 v).2 <| mem_iUnion.mpr ⟨i, x, (h.mem_collar_iff i t).mpr (r'.symm ▸ e),
         (congr_arg q r').trans l⟩
-
  have unique (i j : N) {x y} (s : x ∈ inFirstPlane closedBigon) (t
    : y ∈ inFirstPlane closedBigon) (e : H i x = H j y) :
       i = j ∧ x = y := by
@@ -129,7 +125,6 @@ lemma extend_sheetNeighborhood (b : TowerDiskFilling) : ∃ H :
       obtain rfl : i = j := by_contra fun n => disjoint_left.mp (h.compatible.disjoint n)
          ⟨_, h.containsCollar l, e⟩ ⟨_, h.containsCollar g, rfl⟩
       exact ⟨rfl, (h.compatible.homeoOn i).injOn (h.containsCollar l) (h.containsCollar g) e⟩
-
     · exact (k i j l b e).elim
     · exact (k j i g v1 e.symm).elim
     have q := congr_arg q e
@@ -141,7 +136,6 @@ lemma extend_sheetNeighborhood (b : TowerDiskFilling) : ∃ H :
     fun i => eventually_nhdsSet_iff_forall.mpr fun x s => (u i x s).2,
     ?_, h.compatible.coversIntersections.trans ?_⟩
  · refine fun _ _ n => disjoint_left.mpr ?_
-
    rintro _ ⟨x, u, rfl⟩ ⟨y, v, e⟩
    exact n (unique _ _ u v e.symm).1
  exact union_subset_union_right _ (iUnion_mono fun i => range_subset_iff.mpr fun x =>
