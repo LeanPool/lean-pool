@@ -1,0 +1,41 @@
+slug: exotic-four-sphere
+title: An exotic smooth four-sphere
+summary: >-
+  Constructs a smooth four-manifold homeomorphic to the standard four-sphere
+  and proves that it is not diffeomorphic to the standard sphere. It follows
+  that the smooth Poincaré conjecture in dimension four is false. The proof
+  uses a torus filling and a comparison of nonabelian monopole counts.
+branch: differential topology
+entry_module: LeanPool.ExoticFourSphere
+authors:
+- OpenAI
+source:
+  url: https://github.com/openai/math/blob/14ea6cac63e09eabec378c78c21b8c106640cc33/lean/docs/381.md
+  github_repo: openai/math
+  commit: 14ea6cac63e09eabec378c78c21b8c106640cc33
+  announcement_url: https://github.com/openai/math/pull/7
+  announcement_date: '2026-12-05'
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- OAI.Yamabe.exotic_four_sphere_exists
+- OAI.Geometry.SmoothPoincare.smooth_dimension_four_false
+main_results:
+- declaration: OAI.Yamabe.exotic_four_sphere_exists
+  informal: >-
+    There exists a smooth four-manifold homeomorphic to the standard four-sphere
+    and admitting no diffeomorphism to it.
+  source_ref: OpenAI, Exotic four-spheres and the smooth Poincaré conjecture, Lean formalization scope.
+- declaration: OAI.Geometry.SmoothPoincare.smooth_dimension_four_false
+  informal: >-
+    The statement that every Hausdorff smooth four-manifold homotopy equivalent
+    to the standard four-sphere is diffeomorphic to it is false.
+  source_ref: OpenAI, Exotic four-spheres and the smooth Poincaré conjecture, Comparator target.
+tags:
+- differential-topology
+- four-manifolds
+- smooth-poincare-conjecture
+msc:
+- 57R60
+- 57K40
